@@ -33,6 +33,15 @@ Provisional question: when does unimodal EEG pretraining reduce synchronized dat
 
 NeuroBOLT and UnEBOLT are different output regimes. Do not compare Thalamus r with seven-signal or 64-ROI average. LaBraM/CBraMod are EEG backbones, not original EEG-to-fMRI systems; their regression adaptations must be described as such. Keep MARBLE and other alternatives available; no requirement to run every comparator just to inflate tables.
 
+
+### Additional literature checks (Dec 11, 2026)
+
+- [UniEFS (ICML 2026)](https://proceedings.mlr.press/v306/li26gp.html): highly relevant modern context-aware synthesis reference. Its [project page](https://soupeeli.github.io/UniEFS/) lists code/data as coming soon; the GitHub repository currently contains website assets, not training code. Cite and discuss; do not prioritize an unverified reimplementation for the ICME deadline.
+- [NVCode (Nov 2026 preprint)](https://arxiv.org/abs/2611.31194): relevant stochastic synthesis competitor. The cited GitHub repository returned 404 during access check. Recheck availability before promising reproduction.
+- [MEL (Aug 2026 preprint)](https://arxiv.org/abs/2608.29304): closely relevant to spectral/coordinate-preserving features; review when designing physiological controls. Public training code not verified.
+
+Core direct comparators remain NeuroBOLT and UnEBOLT, with MARBLE as the next task-native comparator if feasible. LaBraM and CBraMod are backbone controls and possible parent models, not originally EEG-to-fMRI models. Choose the actual parent only after matched baseline results; UnEBOLT is a plausible candidate for joint 64-ROI output. Keep band-power ridge and a trained-from-scratch counterpart as controls. No change to next batch: NeuroBOLT only.
+
 ### Immediate instruction: one baseline, one experiment sequence
 
 **Only NeuroBOLT is active in the next execution batch.** Read BASELINE_FIDELITY.md, ICME_POST_PILOT_PLAN.md, ICME_PILOT_PROTOCOL.md and ICME_PILOT_REPORT.md. Start from official revision already pinned; original paper and source are linked. Prior smoke at 056470f used one Thalamus target, 4 scans, 4 epochs, batch16 and release-direct BOLD, vs native paper 18 train scans, paper 30 epochs, batch64 and filtered/scaled targets. Same acquisition cohort does not mean same protocol.
