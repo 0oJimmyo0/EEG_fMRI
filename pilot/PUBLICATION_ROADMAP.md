@@ -1,5 +1,7 @@
 # Two-track publication roadmap (proposed, 2026-12-11)
 
+**Sequential baseline-first policy:** [BASELINE_FIRST_WORKFLOW.md](BASELINE_FIRST_WORKFLOW.md) controls both papers. The current batch is NeuroBOLT reproduction/bridge only; complete and review each reference before the next, then freeze matched comparisons, diagnose, change one model component, pilot, and scale conditionally. Earlier calendar items are planning windows, not authorization to execute all experiments simultaneously.
+
 **Positioning first:** [ICME_POSITIONING.md](ICME_POSITIONING.md) is the active scientific claim/evidence gate; [ACMMM_POSITIONING.md](ACMMM_POSITIONING.md) defines the separate, deferred paper. The Dec 13 positioning gate precedes experimental expansion. Do not increase experiment count at the expense of a compelling research question.
 
 This plan follows Stage D and the [baseline fidelity gate](BASELINE_FIDELITY.md). It does not authorize unlocking the five test participants, changing the historical calibration budget, or starting new experiments. All dates below except official conference dates are internal planning targets.
