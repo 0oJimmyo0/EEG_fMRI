@@ -85,4 +85,4 @@ In priority order; each addition must answer a new research question.
 
 **Pilot compute cap:** 15–30 GPU-hours planned; profile the first scan and adapter run before revising. CPU ridge/band-power; one GPU for frozen extraction and another only if parallel training helps. No distributed training, LoRA, fMRI FM preprocessing, extra modalities or full pretraining until the pilot decision.
 
-**Status:** No experiments marked complete. Upstream code and dataset descriptions inspected, but downloads, timing, local permissions, compatibility, contamination and runtimes have not been executed or verified.
+**Status (December 10, 2026):** The NeuroBOLT development timing gate passed. The structured masking screen fell short of the 0.02 mean ROI correlation improvement target. Keep the test split locked and retain fixed four-bin pooling for the next view comparison. [Pilot results and rerun instructions](pilot/README.md)

@@ -2,7 +2,7 @@
 
 **Working research direction:** Pair-efficient, physiology-aware alignment of pretrained brain representations.
 
-**Status:** Hypothesis-first pilot (December 2026). One dataset, one frozen EEG encoder, fixed fMRI ROI targets. No experimental performance claims yet.
+**Status:** The December 2026 NeuroBOLT development pilot passed the baseline timing check. Fixed pooling led the matched-budget comparison. The five test participants remain locked. See the [pilot results and rerun instructions](pilot/README.md).
 
 This repository investigates whether independently trained or shared-backbone brain encoders can learn transferable representations of simultaneously measured neural activity using primarily unpaired data and limited paired calibration.
 
