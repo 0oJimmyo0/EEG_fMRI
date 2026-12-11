@@ -1,5 +1,7 @@
 # EEG–fMRI pilot
 
+> **Post-ICME-pilot decision (Dec 11):** [ICME_POST_PILOT_PLAN.md](pilot/ICME_POST_PILOT_PLAN.md) is the next operational plan. Conditional GO for paired-data efficiency, not general preprocessing-by-pretraining interaction. Prioritize the same-cohort paper-protocol baseline bridge before interpreting low supervised scores. Larger calibration budgets, external data processing and final test remain gated. [Pilot report](pilot/ICME_PILOT_REPORT.md).
+
 > **ICME 2027 pilot decision — CONDITIONAL GO for a narrower question.** With four paired calibration participants, frozen CBraMod reached ROI r = 0.275 on centered 1–45 Hz input, versus 0.249 for four-bin band power. Its advantage over architecture-matched random features held across both input conditions. The preprocessing-by-pretraining interaction did not replicate across LaBraM and CBraMod. The [pilot report](pilot/ICME_PILOT_REPORT.md) records the validity checks, comparator feasibility and practical gates. Read the [protocol](pilot/ICME_PILOT_PROTOCOL.md) for reproducibility and the [publication roadmap](pilot/PUBLICATION_ROADMAP.md) for conditional planning. Further paired budgets, independent data access and locked evaluation require explicit approval. ACM MM is deferred.
 
 
