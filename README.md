@@ -2,11 +2,11 @@
 
 **Working research direction:** Pair-efficient, physiology-aware alignment of pretrained brain representations.
 
-**Status:** Feasibility and protocol development (December 2026). No experimental performance claims yet.
+**Status:** Hypothesis-first pilot (December 2026). One dataset, one frozen EEG encoder, fixed fMRI ROI targets. No experimental performance claims yet.
 
 This repository investigates whether independently trained or shared-backbone brain encoders can learn transferable representations of simultaneously measured neural activity using primarily unpaired data and limited paired calibration.
 
-- [Fast-track pilot checklist and downloads](FAST_TRACK.md) — start here
+- [Fast-track pilot checklist and downloads](FAST_TRACK.md) — **start here; scale only after the pilot decision**
 - [Project plan and milestone tracker](PROJECT_PLAN.md)
 - [Existing paired-export audit](audit_paired_npz.py)
 
