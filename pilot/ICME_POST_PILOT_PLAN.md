@@ -2,6 +2,8 @@
 
 Evidence: [ICME pilot report](ICME_PILOT_REPORT.md), commit `056470fa2dd9790cb33ad53c3b294062fcf81111`. **CONDITIONAL GO** for a narrowed question. No additional calibration budget, external dataset processing or test-set access authorized by this document. ICME first; ACM MM deferred.
 
+**Execution override:** follow [BASELINE_FIRST_WORKFLOW.md](BASELINE_FIRST_WORKFLOW.md). Phase A is now sequential, starting only with NeuroBOLT; stop after its report and review before beginning UnEBOLT or supervised backbone comparisons. No innovation or scale-up before matched baselines are frozen. The steps below are a reference inventory, not a single batch to execute.
+
 ## Scientific interpretation
 
 Under calibration-only grouped selection, frozen CBraMod has +0.070/+0.071 correlation over architecture-matched frozen random features in release/common inputs (5/5 dev participants for each), but the preprocessing interaction is +0.001. LaBraM interaction is -0.042, with all five participants in the mean direction. Thus a universal preprocessing-by-pretraining advantage is unsupported. Preprocessing remains a necessary control, not the main novelty.
