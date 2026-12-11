@@ -1,6 +1,6 @@
 # EEG–fMRI pilot
 
-[Stage C v1 results and run instructions](pilot/ROUND3.md) cover the four-participant controlled comparison. The five NeuroBOLT test participants remain locked. The checklist below records the original pilot plan.
+[Stage C v1 results and run instructions](pilot/ROUND3.md) cover the four-participant controlled comparison. [Stage D results](pilot/ROUND4.md) describe the subsequent information-preservation screen. The five NeuroBOLT test participants remain locked. The checklist below records the original pilot plan.
 
 **v0.3 | 2026-12-10 | Target: 3–5 working days, 15–30 aggregate GPU-hours.** Planning targets, not measured runtimes. Two A6000s available. The goal is evidence for a decision, not a complete foundation model. Scale only after the pilot. See [PROJECT_PLAN.md](PROJECT_PLAN.md) for conditional paper-scale work.
 
@@ -88,3 +88,5 @@ In priority order; each addition must answer a new research question.
 **Pilot compute cap:** 15–30 GPU-hours planned; profile the first scan and adapter run before revising. CPU ridge/band-power; one GPU for frozen extraction and another only if parallel training helps. No distributed training, LoRA, fMRI FM preprocessing, extra modalities or full pretraining until the pilot decision.
 
 **Status (December 11, 2026).** Stage C reached its four-participant decision. The phase LeJEPA projector improved over generic LeJEPA (0.147 vs 0.121) and trailed dimension-matched phase augmentation averaging (0.203), fixed band power (0.258) and spectral–contextual fusion (0.253). Fusion led squared-error performance among the practical full-montage controls. Keep band power and fusion as references, investigate representation limits before further architecture development, and keep the five test participants locked. [Stage C audit and results](pilot/ROUND3.md)
+
+**Stage D decision (December 11, 2026).** Centered 1–45 Hz preprocessing raised four-bin LaBraM from 0.190 to 0.267 ROI r across the same three draws. Region-by-time pooling reached 0.268. Fusion reached 0.276, while the simpler temporal pool led R² under R² selection (0.062). Cross-fitted residuals gave mixed gains. Prioritize reproducible EEG preprocessing and temporal readouts, with fusion and intermediate layers as separate exploratory comparisons. Stop at the four-participant budget and keep the test cohort locked. [Stage D report](pilot/ROUND4.md)
