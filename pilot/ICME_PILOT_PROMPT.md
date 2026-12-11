@@ -1,4 +1,6 @@
-# ICME 2027 — pilot-first execution prompt (active)
+# ICME 2027 — pilot-first execution prompt (completed historical pilot)
+
+The pilot is complete at 056470f. Next execution follows [BASELINE_FIRST_WORKFLOW.md](BASELINE_FIRST_WORKFLOW.md), one baseline at a time. Do not rerun the historical instructions below as a new batch.
 
 Start from the latest GitHub main. This is the operational entry point for ICME, not authorization to unlock test subjects or enlarge the paired budget. Read ICME_POSITIONING.md, ICME_EXPERIMENT_PLAN.md, BASELINE_FIDELITY.md, PUBLICATION_ROADMAP.md, ROUND3.md and ROUND4.md. Preserve prior experiment artifacts. ACM MM is deferred.
 
