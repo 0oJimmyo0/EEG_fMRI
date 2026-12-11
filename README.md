@@ -6,6 +6,7 @@
 
 This repository investigates whether independently trained or shared-backbone brain encoders can learn transferable representations of simultaneously measured neural activity using primarily unpaired data and limited paired calibration.
 
+- [Fast-track pilot checklist and downloads](FAST_TRACK.md) — start here
 - [Project plan and milestone tracker](PROJECT_PLAN.md)
 - [Existing paired-export audit](audit_paired_npz.py)
 
