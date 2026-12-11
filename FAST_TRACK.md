@@ -1,5 +1,8 @@
 # EEG–fMRI pilot
 
+> **ACTIVE PRIORITY — ICME 2027 (Dec 11):** read [paper positioning](pilot/ICME_POSITIONING.md) first. Every experiment must support a falsifiable claim and a defensible distinction from prior work. Then follow [ICME_EXPERIMENT_PLAN.md](pilot/ICME_EXPERIMENT_PLAN.md), [baseline fidelity](pilot/BASELINE_FIDELITY.md), and [publication roadmap](pilot/PUBLICATION_ROADMAP.md). The older pilot/Stage E instructions below are historical or conditional; do not resume LeJEPA/UBM work for ICME. [ACM MM](pilot/ACMMM_POSITIONING.md) is deferred. Keep the four-participant calibration budget and five locked test participants unchanged until explicit approval. Commit public-safe completed changes; sensitive outputs stay local.
+
+
 [Stage C v1 results and run instructions](pilot/ROUND3.md) cover the four-participant controlled comparison. [Stage D results](pilot/ROUND4.md) describe the subsequent information-preservation screen. The five NeuroBOLT test participants remain locked. The checklist below records the original pilot plan.
 
 **v0.3 | 2026-12-10 | Target: 3–5 working days, 15–30 aggregate GPU-hours.** Planning targets, not measured runtimes. Two A6000s available. The goal is evidence for a decision, not a complete foundation model. Scale only after the pilot. See [PROJECT_PLAN.md](PROJECT_PLAN.md) for conditional paper-scale work.
