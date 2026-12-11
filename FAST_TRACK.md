@@ -1,4 +1,6 @@
-# Hypothesis-first pilot (active checklist)
+# EEG–fMRI pilot
+
+[Stage C v1 results and run instructions](pilot/ROUND3.md) cover the four-participant controlled comparison. The five NeuroBOLT test participants remain locked. The checklist below records the original pilot plan.
 
 **v0.3 | 2026-12-10 | Target: 3–5 working days, 15–30 aggregate GPU-hours.** Planning targets, not measured runtimes. Two A6000s available. The goal is evidence for a decision, not a complete foundation model. Scale only after the pilot. See [PROJECT_PLAN.md](PROJECT_PLAN.md) for conditional paper-scale work.
 
@@ -30,7 +32,7 @@ hf download NeurdyLab/NeuroBOLT --repo-type dataset --local-dir "$DATA_DIR/neuro
 | [FewShotKDVigilance](https://github.com/neurdylab/FewShotKDVigilance) | Only if needed to interpret local exports. |
 
 - [ ] Run the NeuroBOLT loader on one scan, retain paired .set/.fdt files and use trusted publisher .pkl files only in isolated environment; convert to non-executable arrays. Confirm channel names/units, TR, timestamps, discarded samples, ROI ordering, existing filtering, artifact-removal provenance and no double lag. Follow NeuroBOLT's documented 16-s EEG-before-BOLD convention initially; do not redo scanner correction, fMRI registration or ROI extraction when derivatives are valid.
-- [ ] Freeze grouped 12 train / 5 development / 5 test participants if 22 eligible; adjust counts to actual participants, not scans. Group repeated runs together. Fit all learned normalization and calibration on train only; keep dev for method selection, test locked until shortlist fixed.
+- [ ] Freeze grouped 12 train / 5 development / 5 test participants if 22 eligible; adjust counts to actual participants, not scans. Group repeated runs together. Fit all learned normalization and calibration on train only; keep development for method selection and keep the test cohort locked.
 - [ ] Choose 5–10 h of existing compatible unpaired EEG, with evaluation participants/recordings excluded. If unavailable, use training-subject EEG with fMRI hidden for a smoke test only; obtain independent unpaired data before asserting external-data transfer.
 
 **Deliverable:** verified sample pairs, split manifest (private), dataset/checkpoint versions, and timing checks. No raw data or identifiers in public Git.
@@ -60,7 +62,7 @@ Concrete first view test (not an established optimal HRF): group the 16 one-seco
 
 ## 4. Decision (days 4–5)
 
-- [ ] Fix configurations based on dev, run finalists and controls on locked test participants. Repeat at least 3 seeds/calibration draws for finalists where feasible; report per-subject differences and uncertainty. With only five test participants, treat conclusions as exploratory; no definitive significance claim.
+- [ ] Compare finalists and controls in the same three four-participant development draws. Report participant-paired differences and keep the locked cohort excluded. Treat this screen as exploratory.
 - [ ] Produce ONE table: method, pair budget (training + selection participants/minutes), held-out ROI r, R², retrieval, GPU-hours, trainable params. Plot paired-efficiency curves only for finalists. Write a short decision memo: strongest baseline, effect size, consistency, controls, failure modes, next step.
 
 | Result | Action |
@@ -71,7 +73,7 @@ Concrete first view test (not an established optimal HRF): group the 16 one-seco
 | B0 or B3 wins | Revise hypothesis; consider representation limits or more appropriate target rather than architecture stacking |
 | All near shifted/noise controls | Stop learning work; debug data or change task/dataset |
 
-A practical internal screening target is improvement of ~0.02 absolute mean ROI r over strongest applicable control at low pair budget, with positive differences for most test participants, not a significance threshold. Predeclare this before test; smaller consistent gains may merit an independent replication, larger noisy gains do not establish success. No nuisance-only data means no strong claim about neural specificity.
+A practical internal screening target is improvement of ~0.02 absolute mean ROI r over strongest applicable control at low pair budget, with positive differences for most development participants. This is a practical screen; smaller consistent gains may merit an independent replication, larger noisy gains do not establish success. No nuisance-only data means no strong claim about neural specificity.
 
 ## 5. Scale only after gate passes
 
@@ -85,4 +87,4 @@ In priority order; each addition must answer a new research question.
 
 **Pilot compute cap:** 15–30 GPU-hours planned; profile the first scan and adapter run before revising. CPU ridge/band-power; one GPU for frozen extraction and another only if parallel training helps. No distributed training, LoRA, fMRI FM preprocessing, extra modalities or full pretraining until the pilot decision.
 
-**Status (December 10, 2026):** The NeuroBOLT development timing gate passed. The structured masking screen fell short of the 0.02 mean ROI correlation improvement target. Keep the test split locked and retain fixed four-bin pooling for the next view comparison. [Pilot results and rerun instructions](pilot/README.md)
+**Status (December 11, 2026).** Stage C reached its four-participant decision. The phase LeJEPA projector improved over generic LeJEPA (0.147 vs 0.121) and trailed dimension-matched phase augmentation averaging (0.203), fixed band power (0.258) and spectral–contextual fusion (0.253). Fusion led squared-error performance among the practical full-montage controls. Keep band power and fusion as references, investigate representation limits before further architecture development, and keep the five test participants locked. [Stage C audit and results](pilot/ROUND3.md)

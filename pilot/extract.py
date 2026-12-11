@@ -13,6 +13,7 @@ import numpy as np
 import pandas as pd
 from scipy import signal
 import torch
+from protocol import allowed_scans, frame_indices, windows as eeg_windows
 
 
 FS = 200
@@ -57,7 +58,9 @@ def verify_inputs(scan, root, files):
     return list(expected.values())
 
 
-def read_run(scan, root, files, vocabulary):
+def read_run(scan, root, files, vocabulary, split):
+    if scan not in allowed_scans(split):
+        raise ValueError("Scan is outside the authorized training/development split")
     eeg_set, _, bold_path = verify_inputs(scan, root, files)
     raw = mne.io.read_raw_eeglab(eeg_set, preload=True, verbose="ERROR")
     names = [name.upper().rstrip("'") for name in raw.ch_names]
@@ -77,10 +80,8 @@ def read_run(scan, root, files, vocabulary):
     roi = frame.drop(columns=["global signal clean", "global signal raw"])
     if len(roi) != len(trigger_samples) or roi.shape[1] != 64:
         raise ValueError(f"Trigger/ROI mismatch: {len(trigger_samples)} vs {roi.shape}")
-    if not np.allclose(np.diff(trigger_samples), TR * FS, atol=2, rtol=0):
-        raise ValueError("Irregular scanner triggers")
     eeg = raw.get_data(picks=picks, units="uV").astype(np.float32)
-    valid = np.flatnonzero((trigger_samples >= HISTORY * FS) & (trigger_samples <= eeg.shape[1]))
+    valid = frame_indices(trigger_samples, eeg.shape[1], HISTORY * FS, TR * FS)
     bold = roi.to_numpy(dtype=np.float32)[valid]
     if not (np.isfinite(eeg).all() and np.isfinite(bold).all()):
         raise ValueError("Nonfinite EEG or BOLD")
@@ -132,8 +133,7 @@ def embed(eeg, ends, model, input_channels, device, batch_size):
     indices = [(frequencies >= low) & (frequencies < high) for low, high in BANDS]
     band_features, temporal = [], []
     for start in range(0, len(ends), batch_size):
-        windows = np.stack([eeg[:, end - HISTORY * FS:end]
-                            for end in ends[start:start + batch_size]])
+        windows = eeg_windows(eeg, ends[start:start + batch_size])
         _, density = signal.welch(windows, fs=FS, nperseg=400, axis=-1)
         band_features.append(np.stack([
             np.log(np.maximum(density[..., band].sum(-1), 1e-12)) for band in indices
@@ -161,7 +161,7 @@ def embed_context(eeg, ends, model, channels, device, batch_size):
     try:
         for start in range(0, len(ends), batch_size):
             batch = ends[start:start + batch_size]
-            windows = np.stack([eeg[:, end - HISTORY * FS:end] for end in batch])
+            windows = eeg_windows(eeg, batch)
             blocks = windows.reshape(len(batch), eeg.shape[0], 4, 4 * FS)
             frequency, density = signal.welch(blocks, fs=FS, nperseg=400, axis=-1)
             bands = [np.log(np.maximum(density[..., (frequency >= lo) & (frequency < hi)].sum(-1), 1e-12))
@@ -189,7 +189,7 @@ def main():
     p.add_argument("--smoke", type=int)
     p.add_argument("--batch-size", type=int, default=16)
     p.add_argument("--contextual", action="store_true")
-    p.add_argument("--groups", nargs="+", choices=("train", "dev", "test"), default=["train", "dev"])
+    p.add_argument("--groups", nargs="+", choices=("train", "dev"), default=["train", "dev"])
     p.add_argument("--device", default="cuda")
     args = p.parse_args()
 
@@ -197,6 +197,7 @@ def main():
     if metadata["sha"] != RELEASE:
         raise ValueError("Unexpected data revision")
     split = split_recordings(metadata)
+    scans = allowed_scans(split, args.groups)
     files = {f["rfilename"]: f for f in metadata["siblings"]}
     cache = args.run / ("context" if args.contextual else "cache")
     cache.mkdir(parents=True, exist_ok=True)
@@ -205,7 +206,6 @@ def main():
     device = torch.device(args.device)
     model, vocabulary = load_encoder(args.labram.resolve(), args.checkpoint, device)
     print(f"encoder_params={sum(p.numel() for p in model.parameters())} device={device}", flush=True)
-    scans = sum([split[group] for group in args.groups], [])
     if args.smoke:
         scans = scans[:args.smoke]
     for scan in scans:
@@ -213,7 +213,7 @@ def main():
         if out.exists():
             continue
         tick = time.monotonic()
-        eeg, ends, bold, frames, qc = read_run(scan, args.data, files, vocabulary)
+        eeg, ends, bold, frames, qc = read_run(scan, args.data, files, vocabulary, split)
         # The same window supports band-power and frozen-token baselines.
         input_channels = [0] + [vocabulary.index(ch) + 1 for ch in qc["channels"]]
         if args.contextual:

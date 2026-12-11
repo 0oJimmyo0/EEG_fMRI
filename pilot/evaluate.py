@@ -9,6 +9,7 @@ import time
 import numpy as np
 from sklearn.linear_model import Ridge
 from sklearn.preprocessing import StandardScaler
+from protocol import allowed_scans
 
 
 ALPHAS = (0.1, 1.0, 10.0)
@@ -24,20 +25,17 @@ def group(scan):
 
 def load_runs(root, groups=("train", "dev")):
     split = json.loads((root / "split.json").read_text())
-    subjects = [{group(scan) for scan in split[part]} for part in ("train", "dev", "test")]
-    if sum(map(len, subjects)) != len(set.union(*subjects)):
-        raise ValueError("Participant crosses a split boundary")
+    scans = allowed_scans(split, groups)
     runs = {}
     reference = None
-    for part in groups:
-        for scan in split[part]:
-            with np.load(root / "cache" / f"{scan}.npz", allow_pickle=False) as archive:
-                qc = json.loads(archive["qc"].item())
-                schema = (qc["channels"], qc["roi_columns"])
-                if reference is not None and schema != reference:
-                    raise ValueError("EEG channel or BOLD ROI order changed across runs")
-                reference = schema
-                runs[scan] = {key: archive[key].astype(np.float32) for key in ("tokens", "band", "bold")}
+    for scan in scans:
+        with np.load(root / "cache" / f"{scan}.npz", allow_pickle=False) as archive:
+            qc = json.loads(archive["qc"].item())
+            schema = (qc["channels"], qc["roi_columns"])
+            if reference is not None and schema != reference:
+                raise ValueError("EEG channel or BOLD ROI order changed across runs")
+            reference = schema
+            runs[scan] = {key: archive[key].astype(np.float32) for key in ("tokens", "band", "bold")}
     return split, runs
 
 
