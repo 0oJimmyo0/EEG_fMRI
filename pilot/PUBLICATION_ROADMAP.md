@@ -1,19 +1,21 @@
 # Two-track publication roadmap (proposed, 2026-12-11)
 
+**Positioning first:** [ICME_POSITIONING.md](ICME_POSITIONING.md) is the active scientific claim/evidence gate; [ACMMM_POSITIONING.md](ACMMM_POSITIONING.md) defines the separate, deferred paper. The Dec 13 positioning gate precedes experimental expansion. Do not increase experiment count at the expense of a compelling research question.
+
 This plan follows Stage D and the [baseline fidelity gate](BASELINE_FIDELITY.md). It does not authorize unlocking the five test participants, changing the historical calibration budget, or starting new experiments. All dates below except official conference dates are internal planning targets.
 
 ## Conference constraints
 
-- [ICME 2027 dates](https://2027.ieeeicme.org/about/important-dates): regular paper deadline December 30, 2026, 11:59 PM Pacific (December 31, 1:59 AM Central); notification March 24, 2027. [Instructions](https://2027.ieeeicme.org/authors/initial-author-instructions): six pages including references, double blind, no significantly overlapping submission under review elsewhere.
+- [ICME 2027 dates](https://2027.ieeeicme.org/about/important-dates): regular paper deadline December 30, 2026 (official CFP and website timezone wording differ; confirm CMT, target Dec 29 internally); notification March 24, 2027. [Instructions](https://2027.ieeeicme.org/authors/initial-author-instructions): six pages including references, double blind, no significantly overlapping submission under review elsewhere.
 - [ACM MM 2027](https://2027.acmmm.org/): November 8–12, Hong Kong. Submission deadline not yet announced; plan for an April deadline. [2026 author instructions](https://2026.acmmm.org/site/author-instructions.html) prohibit substantial overlap with published or concurrently reviewed work. Recheck 2027 rules when available.
 
 ## Paper A — ICME (conditional submission)
 
 **Active experiment specification:** [ICME_EXPERIMENT_PLAN.md](ICME_EXPERIMENT_PLAN.md). Expand the empirical contribution to preprocessing × pretraining interactions, matched calibration curves, temporal specificity and complementary features; one optional preprocessing-consistency readout is gated against existing controls. This specification supersedes the earlier narrower experimental description; calendar and publication separation remain.
 
-Working title: **Preprocessing-Sensitive Cross-Modal Transfer of EEG Foundation Models for BOLD Prediction**.
+Working title: **Do EEG Foundation Models Transfer Across Modalities? A Data-Efficient Study of EEG-to-fMRI Prediction**.
 
-Question: under matched held-out-subject calibration, how do input preprocessing and temporal pooling affect the utility of frozen EEG representations for EEG-to-BOLD regression, relative to spectral and supervised baselines?
+Question: under matched held-out-subject calibration, does unimodal pretraining reduce paired supervision for continuous BOLD prediction, and how does input compatibility condition that advantage?
 
 Existing evidence: Stage D release-direct vs centered 1–45 Hz contextual LaBraM 0.190 vs 0.267 development ROI r; band power 0.258; large spectral-contextual fusion 0.276. Five repeatedly consulted development participants; no definitive test results. Preprocessing is a familiar technique, not a novel algorithm. Contribution must be a systematic, reproducible, generalizable empirical result, not a single tuning improvement. Related novelty threats include NeuroBOLT and the newly released NeuroSync-Bench (arXiv:2612.10634). Do not claim to introduce EEG-fMRI benchmarking.
 
@@ -40,7 +42,7 @@ Existing evidence: Stage D release-direct vs centered 1–45 Hz contextual LaBra
 
 ## Paper B — ACM MM (independent contribution)
 
-Working title: **Pair-Efficient Cross-Modal Alignment of Neural Foundation Models through Physiology-Aware Representation Learning**.
+Working title: **Pair-Efficient Alignment of Neural Foundation Representations under Modality-Specific Observability**. Deferred until ICME decision; see dedicated positioning document.
 
 Question: can independently trained or unified neural foundation encoders acquire transferable cross-modal geometry with limited paired calibration, preserving complementary information and outperforming strong fixed and paired learning controls? Must be a distinct methodological or scientific contribution, not Paper A with more datasets.
 
