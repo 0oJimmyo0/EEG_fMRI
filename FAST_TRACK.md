@@ -1,91 +1,88 @@
-# Fast-track pilot — 7–10 working days
+# Hypothesis-first pilot (active checklist)
 
-**Priority:** test the scientific hypothesis before building a full multimodal foundation model. This pilot supersedes the original calendar until the go/no-go review. Dates and GPU-hours are planning targets, not measured runtimes.
+**v0.3 | 2026-12-10 | Target: 3–5 working days, 15–30 aggregate GPU-hours.** Planning targets, not measured runtimes. Two A6000s available. The goal is evidence for a decision, not a complete foundation model. Scale only after the pilot. See [PROJECT_PLAN.md](PROJECT_PLAN.md) for conditional paper-scale work.
 
-## 0. Reuse code, not pipelines from scratch (day 1)
+## Question
 
-Clone into a sibling directory outside the public project; pin each upstream commit and respect licenses (NeuroBOLT is GPL-3.0; keep it as a separate dependency unless compatible redistribution is intended).
+Can physiological-timescale within-EEG predictive view learning improve EEG-to-fMRI prediction with a small paired calibration set, relative to direct alignment, fixed filtering and generic self-supervision? This adapts Platonic Reasoning to neural measurement physics. The pilot uses fixed ROI targets, not an fMRI foundation model; success motivates, but does not prove, general multimodal foundation model alignment.
+
+## 1. Data and upstream setup (day 1)
+
+- [ ] Use existing authorized local data only if native cleaned EEG, synchronized ROI targets and metadata are immediately available. Time-box the audit to half a day; use `audit_paired_npz.py` and inspect provenance. If derived EEG indices are all that is available, do not feed them to LaBraM.
+- [ ] Otherwise download [NeuroBOLT](https://huggingface.co/datasets/NeurdyLab/NeuroBOLT) (22 participants, 29 eyes-closed resting scans; author-cleaned 26-channel 200 Hz EEG, DiFuMo-64 plus two global signals, TR 2.1 s). Use all eligible participants after a 2–3 scan smoke test. Check access/license, revision, overlap with local cohorts and EEG backbone pretraining; keep data outside Git.
+- [ ] Reuse existing LaBraM environment/checkpoint. Clone only missing dependencies into a sibling folder and pin upstream commits.
 
 ```bash
 mkdir -p ../eegfmri_upstream
 cd ../eegfmri_upstream
 git clone --depth 1 https://github.com/soupeeli/NeuroBOLT.git
-git clone --depth 1 https://github.com/facebookresearch/universal-brain.git
-git clone --depth 1 https://github.com/galilai-group/platonic-reasoning.git
-git clone --depth 1 https://github.com/neurdylab/FewShotKDVigilance.git
 git clone --depth 1 https://github.com/935963004/LaBraM.git
+git clone --depth 1 https://github.com/galilai-group/platonic-reasoning.git
+# Set DATA_DIR to approved storage; install huggingface_hub if needed.
+hf download NeurdyLab/NeuroBOLT --repo-type dataset --local-dir "$DATA_DIR/neurobolt"
 ```
 
-| Repo | Reuse | When |
-|---|---|---|
-| NeuroBOLT | dataset_maker/, fetcher.py, making_difumo.py, scan_split_example.xlsx, model inference | Immediately |
-| UBM | tutorials/eeg_meg_decoding.ipynb, load_processor/load_encoder; later fmri_volumetric.ipynb | Immediately, EEG first |
-| Platonic Reasoning | docs/REPRODUCE.md, train.py, platonic/, platonic_reasoning/, tests/; study calibration, view selection and anti-collapse objective | Immediately, inspect before porting; do not install full text stack |
-| FewShotKDVigilance | data_preprocessing/, vigilance_datasets/, cohort splits and few-shot transfer code | Audit existing local exports |
-| LaBraM | Existing EEG encoder code/checkpoints | Reuse existing environment if available |
+| Upstream | Reuse now |
+|---|---|
+| NeuroBOLT | `fetcher.py`, `dataset_maker/`, example scan splits, data loading/windowing and BOLD prediction evaluation; `making_difumo.py` only for later external data. GPL-3.0: keep as separate dependency; comply with license. |
+| LaBraM | Frozen base checkpoint, native channel mapping, preprocessing and token extraction. Reuse installed environment rather than clone/install again. |
+| Platonic Reasoning | `train.py`, `platonic/`, `platonic_reasoning/`, docs/tests: inspect view selection, latent predictive training and linear mapping; port only necessary components. No text decoder or full text environment. |
+| [FewShotKDVigilance](https://github.com/neurdylab/FewShotKDVigilance) | Only if needed to interpret local exports. |
 
-Keep each upstream in its native environment (NeuroBOLT Python 3.9, UBM Python >=3.12). Export arrays instead of forcing dependencies together. Do not copy licensed code blindly.
+- [ ] Run the NeuroBOLT loader on one scan, retain paired .set/.fdt files and use trusted publisher .pkl files only in isolated environment; convert to non-executable arrays. Confirm channel names/units, TR, timestamps, discarded samples, ROI ordering, existing filtering, artifact-removal provenance and no double lag. Follow NeuroBOLT's documented 16-s EEG-before-BOLD convention initially; do not redo scanner correction, fMRI registration or ROI extraction when derivatives are valid.
+- [ ] Freeze grouped 12 train / 5 development / 5 test participants if 22 eligible; adjust counts to actual participants, not scans. Group repeated runs together. Fit all learned normalization and calibration on train only; keep dev for method selection, test locked until shortlist fixed.
+- [ ] Choose 5–10 h of existing compatible unpaired EEG, with evaluation participants/recordings excluded. If unavailable, use training-subject EEG with fMRI hidden for a smoke test only; obtain independent unpaired data before asserting external-data transfer.
 
-Optional later: [NATVIEW preprocessing](https://github.com/NathanKlineInstitute/NATVIEW_EEGFMRI), [NeuralBench](https://github.com/facebookresearch/neuroai), [UnEBOLT](https://github.com/neurdylab/UnEBOLT), [MARBLE](https://github.com/emeelkaa/marble). The latter two links are author/paper references; direct code availability still needs confirmation. NeuroSync-Bench is a protocol reference; do not wait for its implementation.
+**Deliverable:** verified sample pairs, split manifest (private), dataset/checkpoint versions, and timing checks. No raw data or identifiers in public Git.
 
-## 1. Data now (days 1–2)
+## 2. Cache once; cheap falsification first (days 1–2)
 
-- [ ] Run existing audit script against approved local data. Verify whether native cleaned EEG signals, timestamps and ROI data are accessible; derived indices alone are not raw EEG input.
-- [ ] Download [NeuroBOLT public dataset](https://huggingface.co/datasets/NeurdyLab/NeuroBOLT) if equivalent authorized local data are not available. 22 participants, 29 scans; 26-channel preprocessed 200 Hz EEG, aligned DiFuMo-64 ROI time series plus two global signals. Approximately 1.36 GB EEG + 4.47 MB ROI directory. This may overlap local Vanderbilt data: verify identity before counting as independent.
-- [ ] Use first 2–3 public scans for smoke test, then all eligible participants for grouped evaluation.
-- [ ] Review original dataset license/consent and pin the HF revision. Store outside repository. Files include .set/.fdt and .pkl; only load trusted publisher files in isolated environment and convert to non-executable arrays.
-- [ ] Inspect sampling rates, units, EEG trigger markers, fMRI TR=2.1 s, ROI column order, alignment and filtering. Verify no lag is applied twice. Retain both EEG sidecar files.
-- [ ] Freeze group splits before scaling or fitting: e.g. 12 train/5 dev/5 test participants if all 22 eligible; keep all repeated scans together. Treat the pilot as exploratory; final test protocol and independent cohort must remain untouched by tuning.
+- [ ] Extract frozen LaBraM temporal embeddings once from native 1-s patches, pool across valid channels, retain time indices, and form 16-s sequences matching each BOLD target. Verify patch/token dimensions with actual code. Cache FP16 on disk. For band-power features use the same EEG support.
+- [ ] Use only 64 fixed ROI columns as primary target; exclude two global signals from aggregate primary metric (optional separately). Preserve author preprocessing; document any additional scaling.
+- [ ] Primary: predict BOLD ROI vector at TR using EEG history, with exactly the same target and receptive field for every method. Secondary: same-run matching with fixed candidate counts, excluding overlapping effective signal support and near-time negatives. Preprocessed BOLD is low-pass filtered; account for autocorrelation, report unknown filter support, do not claim causal forecasting.
+- [ ] Run B0 log-band-power + ridge, B1 frozen LaBraM pooled + ridge, B2 fixed physiological-timescale pooling of the same tokens + ridge. Compare matched temporal context, train-only scaling and same tuning budget. Include temporally shuffled/circular-shifted targets with sufficiently large offsets, far-lag controls and nuisance-only baseline if available.
+- [ ] Score development participants: mean per-subject per-ROI Pearson r (primary), out-of-sample R² and retrieval AUROC/Recall@1 (secondary). Record compute. Compare per-subject results, not independently sampled windows.
 
-Download examples (run with Hugging Face CLI installed, outside repo):
-```bash
-hf download NeurdyLab/NeuroBOLT --repo-type dataset \
-  --include "EEG_set/sub01-scan01*" "fMRI_difumo64/sub01-scan01*" \
-  --local-dir "$DATA_DIR/neurobolt"
-# After QC:
-hf download NeurdyLab/NeuroBOLT --repo-type dataset \
-  --include "EEG_set/*" "fMRI_difumo64/*" \
-  --local-dir "$DATA_DIR/neurobolt"
-```
+**Gate 1:** Is there stable above-shuffle time-specific signal on development participants? If not, inspect timing, artifacts, context and targets; do not add a neural network blindly. If band power beats LaBraM, keep it as a strong baseline; do not automatically discard the idea. Fixed pooling improvement alone is not evidence of view learning.
 
-For the pilot, **use fixed ROI targets rather than UBM-fMRI**. These ROI data cannot be fed into UBM's fsLR tokenizer. A 64-ROI anchor is a valid test of view-induced predictability but not evidence of two-foundation-model alignment.
+## 3. One small learning experiment (days 2–4)
 
-Unpaired EEG: reuse already prepared eligible train-only EEG from existing projects, ideally 5–20 hours initially. Use compatible montages and exclude all paired dev/test participants and recordings; if no independent corpus is ready, use training-subject EEG with fMRI ignored as a smoke test only, then add independent EEG before claiming unpaired-data benefits.
+Use identical frozen tokens, target dimensions, trainable adapter capacity (<1M target), unpaired examples, optimizer/steps, temporal support and paired subjects. Keep fMRI out of adapter training.
 
-## 2. Frozen feature cache and baseline (days 2–4)
+Concrete first view test (not an established optimal HRF): group the 16 one-second EEG tokens into four 4-s bins. Generic view retains 8 randomly sampled tokens; physiology-timescale view retains 2 randomly sampled tokens per bin. Both preserve timestamps and the same number of visible tokens. Sample two views of each type. The structured view preserves coverage of slow dynamics while varying local observations. Compare to fixed four-bin pooling without training; the 4-s choice is an initial hypothesis, not a physiological law.
 
-- [ ] Use existing LaBraM-base first; UBM-Tiny or Small EEG second if compatible. Keep weights frozen. Cache temporal token pools (8-s native EEG windows, aligned physical time indices). Use original 200 Hz EEG and correct encoder normalization.
-- [ ] Establish conventional log-band-power features. Use author-defined 16-s EEG preceding BOLD TR for translation as a starting point; verify exact timing. For retrieval use fixed non-overlapping lag-aware segments (e.g. 32 s) and same-run candidates with an exclusion zone based on effective receptive fields and filter support.
-- [ ] Fit on train participants only: band-power ridge, frozen embedding ridge, reduced-rank regression/CCA, capacity-matched MLP; add paired contrastive baseline.
-- [ ] Evaluate same-run retrieval (AUROC, Recall@1, fixed candidate count), fixed-target ROI prediction (per-ROI Pearson r and R²), and paired temporal shuffle/far-lag controls. Add nuisance controls when confounds available; absence of confounds limits claims.
-- [ ] Record peak VRAM, throughput and cached storage. No distributed training.
+- [ ] B3 direct paired capacity-matched MLP (strong nonlinear control).
+- [ ] V1 generic random-masking predictive adapter; predict fixed frozen full-window teacher summaries (e.g. four bin means). Fixed nonconstant targets avoid a jointly trainable collapsed teacher. Use same architecture for V2.
+- [ ] V2 temporal-coverage-preserving predictive adapter as above. If using original JEPA implementation instead, match its predictor/target and anti-collapse safeguards in both arms.
+- [ ] Verify both variants train, nontrivial embedding variance and held-out unimodal prediction loss; at inference use identical full-window input and pooling. Fit identical ridge readouts from adapted embeddings to the fixed BOLD target. Include nonlearned B2 and frozen B1; do not attribute gains to JEPA without these controls.
+- [ ] On development, first screen 4 paired training participants (fixed subset); then compare finalists on nested 2/4/8/all training participants if feasible. Use the same calibration subjects for every method; all paired dev used for selecting views/hyperparameters counts toward total budget, reported separately and summed. Keep test locked.
+- [ ] No hyperparameter sweep beyond a small shared regularization grid. Compare paired contrastive baseline only if moving to full study (or if needed to resolve a pilot ambiguity).
 
-Gate 1: meaningful above-control performance on held-out participants; if not, debug synchronization, artifacts, window support and targets rather than adding architecture.
+## 4. Decision (days 4–5)
 
-## 3. Minimal Platonic-inspired test (days 4–7)
+- [ ] Fix configurations based on dev, run finalists and controls on locked test participants. Repeat at least 3 seeds/calibration draws for finalists where feasible; report per-subject differences and uncertainty. With only five test participants, treat conclusions as exploratory; no definitive significance claim.
+- [ ] Produce ONE table: method, pair budget (training + selection participants/minutes), held-out ROI r, R², retrieval, GPU-hours, trainable params. Plot paired-efficiency curves only for finalists. Write a short decision memo: strongest baseline, effect size, consistency, controls, failure modes, next step.
 
-Use fixed fMRI anchor targets, fixed dimensions, same encoder/adapter capacity and same calibration data.
+| Result | Action |
+|---|---|
+| V2 beats generic V1, direct B1/B3 and fixed B2 at matched total paired budget, stable across subjects/seeds and controls | Advance to scale-up; verify independent dataset and fMRI FM anchor |
+| V2 ≈ V1 | No physiology-specific evidence; reconsider view construction, test spectral-envelope views with one matched raw-signal extraction |
+| B2 ≈ or beats V2 | Prefer simple temporal aggregation; investigate whether learned adaptation is necessary |
+| B0 or B3 wins | Revise hypothesis; consider representation limits or more appropriate target rather than architecture stacking |
+| All near shifted/noise controls | Stop learning work; debug data or change task/dataset |
 
-- [ ] V0 no extra training: direct frozen mapping.
-- [ ] V1 generic: random token/time masking with predictive or consistency objective.
-- [ ] V2 physiological: matched temporal-context views preserving slow spectral-envelope information; verify on raw features before using cached token proxies.
-- [ ] V3 physiological: multi-timescale/HRF-scale temporal views; compare fixed filtering without training.
-- [ ] Train small (<1M target) adapters on unpaired EEG only, with identical optimizer, steps, objective and anti-collapse checks; reuse upstream JEPA loss where applicable. Do not claim exact reproduction of text PVS.
-- [ ] Select views on paired dev data; fit ridge/low-rank map on 2/4/8/all eligible calibration participants using nested subsets; count paired selection/tuning overhead equally for all methods.
-- [ ] Compare to direct ridge, MLP, paired contrastive, generic-view and fixed-filter baselines on same held-out subjects and fixed target.
-- [ ] Repeat 3 seeds/calibration draws for finalists; report subject-level paired uncertainty, not window-independent p values.
+A practical internal screening target is improvement of ~0.02 absolute mean ROI r over strongest applicable control at low pair budget, with positive differences for most test participants, not a significance threshold. Predeclare this before test; smaller consistent gains may merit an independent replication, larger noisy gains do not establish success. No nuisance-only data means no strong claim about neural specificity.
 
-Gate 2: physiological view learning must outperform generic view learning and direct alignment at matched budget, with no obvious collapse/shortcut. If no gain, test whether fixed filtering explains any benefit; avoid stacking modules.
+## 5. Scale only after gate passes
 
-## 4. Decision and extension (days 8–10)
+In priority order; each addition must answer a new research question.
 
-- [ ] Produce a compact baseline table, paired-efficiency curve and ROI prediction summary, with per-subject results and caveats.
-- [ ] If gains persist, replicate on UBM EEG and add a compatible fMRI foundation anchor.
-- [ ] For UBM-fMRI smoke test, use [CineBrain EEG](https://huggingface.co/datasets/Fudan-fMRI/CineBrain) and [CIFTI fMRI](https://www.modelscope.cn/datasets/Jianxionggao/CineBrain_fMRI_CIFTI), one participant first. Verify access, fsLR axes/order, TR and synchronization; six subjects are insufficient as sole validation.
-- [ ] For independent evaluation use [NATVIEW](https://fcon_1000.projects.nitrc.org/indi/retro/nat_view.html) author-cleaned derivatives (22 subjects); download selected processed files, extract DiFuMo64 with NeuroBOLT code, verify same atlas/normalization/timing. Start with rest, then naturalistic conditions and stimulus controls.
-- [ ] Alternative: [ds002739](https://openneuro.org/datasets/ds002739) preprocessed task EEG and fMRI; verify actual available derivatives and timing before downloading all files.
-- [ ] Audit pretraining overlap for every checkpoint and dataset. Use independent external evaluation and avoid using the original NeuroBOLT fine-tuned checkpoints as an independent baseline if trained on test subjects.
+- [ ] Replicate on [NATVIEW](https://fcon_1000.projects.nitrc.org/indi/retro/nat_view.html) author-preprocessed derivatives, first 1–3 participants then eligible cohort; reuse [NATVIEW scripts](https://github.com/NathanKlineInstitute/NATVIEW_EEGFMRI) and NeuroBOLT DiFuMo extraction. Validate atlas, timing, filtering, subject independence, motion and physiological controls. Do not download raw data unless required.
+- [ ] Clone [UBM](https://github.com/facebookresearch/universal-brain) and test frozen EEG Small/Base as a second backbone. For fMRI use one compatible [CineBrain CIFTI](https://www.modelscope.cn/datasets/Jianxionggao/CineBrain_fMRI_CIFTI) participant with [matching EEG](https://huggingface.co/datasets/Fudan-fMRI/CineBrain). Validate fs_LR 91,282 grayordinates/order and 1 Hz input; no direct ROI-to-UBM substitution. UBM v0.1 is not the flagship paper checkpoint. Audit overlaps.
+- [ ] If suitable, compare shared UBM versus independent EEG/fMRI encoders; layer-wise alignment, lag/HRF effects, CCA/reduced-rank anchor selection; preserve original embeddings.
+- [ ] Expand paired-budget curves, repeated subject splits, nuisance controls, fixed-target transfer and paired contrastive baselines. Add third modality only if it demonstrates a distinct benefit (not required).
+- [ ] Revisit [PROJECT_PLAN.md](PROJECT_PLAN.md) and closest related work for publication-grade claims, including semi-supervised EEG–fMRI translation. ACM MM 2027 remains provisional.
 
-**Pilot budget:** 30–60 aggregate GPU-hours as an initial allocation (not measured). One GPU for feature extraction and one for adapter runs; CPU for ridge/CCA. Defer additional modalities, large-scale LoRA, joint pretraining and full CIFTI conversion. After pilot success, revisit the detailed project plan for external validation and paper-quality evaluation.
+**Pilot compute cap:** 15–30 GPU-hours planned; profile the first scan and adapter run before revising. CPU ridge/band-power; one GPU for frozen extraction and another only if parallel training helps. No distributed training, LoRA, fMRI FM preprocessing, extra modalities or full pretraining until the pilot decision.
 
-**Unverified:** download execution, actual tensor compatibility, local data permissions and overlap, upstream environment installation, exact timing and performance. No tasks are marked completed.
+**Status:** No experiments marked complete. Upstream code and dataset descriptions inspected, but downloads, timing, local permissions, compatibility, contamination and runtimes have not been executed or verified.
