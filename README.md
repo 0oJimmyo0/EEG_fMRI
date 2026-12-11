@@ -1,8 +1,16 @@
 # EEG–fMRI Representation Learning
 
-**Working research direction:** Pair-efficient, physiology-aware alignment of pretrained brain representations.
+**Active priority: ICME 2027.** Understand when unimodal EEG foundation model pretraining reduces paired supervision for cross-modal BOLD prediction, and how input compatibility conditions that benefit. **Deferred track: ACM MM 2027** — independently learned EEG–fMRI foundation representation alignment, a distinct research question.
 
-**Status:** The December 2026 NeuroBOLT development pilot passed the baseline timing check. Fixed pooling led the matched-budget comparison. The five test participants remain locked. See the [pilot results and rerun instructions](pilot/README.md).
+**Status:** Stage D completed at four calibration participants per draw. Centered 1–45 Hz input improved frozen LaBraM development ROI Pearson r from 0.190 to 0.267; band power remained about 0.258. These are exploratory results from five repeatedly evaluated development participants. The five test participants remain locked. See [Stage D](pilot/ROUND4.md).
+
+### Start here — motivation before experiments
+
+- [ICME paper positioning and claim-to-evidence gates](pilot/ICME_POSITIONING.md) — **first read; active priority**
+- [ICME experimental execution specification](pilot/ICME_EXPERIMENT_PLAN.md)
+- [Baseline fidelity gate](pilot/BASELINE_FIDELITY.md)
+- [Two-track publication calendar](pilot/PUBLICATION_ROADMAP.md)
+- [ACM MM positioning](pilot/ACMMM_POSITIONING.md) — deferred, separate contribution
 
 This repository investigates whether independently trained or shared-backbone brain encoders can learn transferable representations of simultaneously measured neural activity using primarily unpaired data and limited paired calibration.
 
@@ -10,7 +18,7 @@ This repository investigates whether independently trained or shared-backbone br
 - [Project plan and milestone tracker](PROJECT_PLAN.md)
 - [Existing paired-export audit](audit_paired_npz.py)
 
-## Scientific motivation
+## Long-term scientific motivation (ACM MM track)
 
 EEG observes electrical activity with high temporal resolution; fMRI measures delayed hemodynamic responses with complementary spatial specificity. Both reflect aspects of neural activity, but neither is an invertible measurement of the other. Simultaneous acquisitions are more costly and less abundant than unimodal datasets. A model that requires extensive synchronized data or tries to reconstruct all missing-modality information may therefore be unnecessarily expensive or scientifically ill-posed.
 
@@ -33,7 +41,7 @@ Meta's [Universal Brain Model (UBM)](https://github.com/facebookresearch/univers
 
 Potential applications include EEG-based estimation of observable fMRI-derived network features and transfer of brain-state information from expensive to accessible measurements. These are research hypotheses, not demonstrated clinical capabilities. The project does not claim to reconstruct arbitrary brain activity, infer individual mental states, establish causal mechanisms, or replace MRI.
 
-## Proposed contribution and boundaries
+## Long-term proposed contribution and boundaries (ACM MM track)
 
 1. A leakage-aware audit of alignment across shared and independent pretrained brain encoders.
 2. Physiology-aware Platonic view selection with an explicitly accounted paired-data budget.
@@ -42,7 +50,7 @@ Potential applications include EEG-based estimation of observable fMRI-derived n
 
 The main methodological hypothesis is view-induced alignment, not the use of UBM, JEPA, HRF correction, or multimodal fusion in isolation. If a conventional linear or spectral baseline matches the proposed method, report that outcome and narrow the claims.
 
-Initial scope: EEG + fMRI, two A6000 GPUs, frozen backbones, cached features. No new foundation model pretraining, voxel-level generation, language modeling, or extra modality until the primary experiments pass their gates. ACM MM 2027 is a provisional target, subject to results and official deadlines.
+Initial scope: EEG + fMRI, two A6000 GPUs, frozen backbones, cached features. No new foundation model pretraining, voxel-level generation, language modeling, or extra modality until the primary experiments pass their gates. The current ICME priority is controlled continuous prediction, not the long-term alignment method. ACM MM 2027 is provisional, subject to distinct results and official deadlines.
 
 ## Closest literature
 
