@@ -1,5 +1,7 @@
 # EEG–fMRI pilot
 
+**Current ICME priority:** NeuroBOLT only. The [replication status and safety gates](pilot/BASELINE_NEUROBOLT_REPORT.md) distinguish the historical smoke test from the outstanding official-code bridge. Keep five participants locked and limit the new batch to two aggregate A6000 GPU-hours.
+
 > **Next command:** [BASELINE_REPLICATION_PROMPT.md](pilot/BASELINE_REPLICATION_PROMPT.md). Reuse the authors' original cloned training/evaluation scripts, not a custom reimplementation. NeuroBOLT only; stop after the report. All prior data-access gates remain.
 
 > **CURRENT EXECUTION ORDER (supersedes all earlier batch instructions):** [BASELINE_FIRST_WORKFLOW.md](pilot/BASELINE_FIRST_WORKFLOW.md). Positioning → official baseline reproduction → matched baseline freeze → diagnosis → one model change → pilot → approved scale-up. Execute only the NeuroBOLT baseline bridge in the next batch, then stop and report. No UnEBOLT/other training, new method, budget expansion or test access until reviewed. ACM MM follows the same sequence later.
