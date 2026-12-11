@@ -2,6 +2,10 @@
 
 **Active policy, December 11, 2026.** This is the execution order for both papers and supersedes earlier instructions that interleave baseline verification, new architecture, preprocessing sweeps, and scale-up. Scientific positioning remains first. Existing pilots are exploratory evidence and are preserved; their results are not certified reproductions. ICME is active; ACM MM is deferred. No new training budget, external signal access, or locked-test access is authorized by this document.
 
+## Official-code-first rule
+
+Clone the paper-linked official source and use the authors' training, evaluation, preprocessing and configuration scripts directly whenever feasible. Keep a pinned pristine checkout; isolate and document minimal compatibility, data-access or task-interface patches. Do not rewrite working upstream code or silently substitute custom training loops. Follow [BASELINE_REPLICATION_PROMPT.md](BASELINE_REPLICATION_PROMPT.md) for the NeuroBOLT-only batch, then repeat sequentially for later baselines.
+
 ## Shared sequential gates
 
 0. **Positioning:** one-sentence question, why the audience cares, nearest-work gap, falsifiable claim. Identify a task-native parent model and comparators before designing a new method.
