@@ -8,6 +8,10 @@ Stage D shows that centered 1–45 Hz input raises four-bin contextual LaBraM co
 
 All findings so far are exploratory on five repeatedly consulted development participants. The five test participants and eight associated runs remain locked. No new cohort, backbone or architecture yet. Keep the historical split, existing data read-only, pinned upstreams and project-local environment. Preserve original artifacts and use a separate versioned run directory. Keep identifiers, paths, caches, logs, checkpoints, predictions and participant-level outputs private under ignored local directories. Sync public-safe code and aggregate reports to GitHub after each completed milestone.
 
+## E−1 — baseline fidelity gate
+
+Follow [BASELINE_FIDELITY.md](BASELINE_FIDELITY.md) before new methodology or publication-level comparison. Verify original source/protocols, then smoke-test the official supervised NeuroBOLT and task-fine-tuned LaBraM comparators on authorized four-participant subsets. Distinguish original paper-native results from matched-budget reimplementations and internal fixed-feature ablations. Existing Stage D results remain exploratory. No test access or larger calibration budget is authorized.
+
 ## E0 — cheap fixed-reference verification
 
 - [ ] Use Stage D audited caches; reproduce published four-participant results for common-passband band power, simple 800-d temporal LaBraM, and 4,520-d fusion.
