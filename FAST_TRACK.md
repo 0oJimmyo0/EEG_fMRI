@@ -1,5 +1,7 @@
 # EEG–fMRI pilot
 
+> **Next command:** [BASELINE_REPLICATION_PROMPT.md](pilot/BASELINE_REPLICATION_PROMPT.md). Reuse the authors' original cloned training/evaluation scripts, not a custom reimplementation. NeuroBOLT only; stop after the report. All prior data-access gates remain.
+
 > **CURRENT EXECUTION ORDER (supersedes all earlier batch instructions):** [BASELINE_FIRST_WORKFLOW.md](pilot/BASELINE_FIRST_WORKFLOW.md). Positioning → official baseline reproduction → matched baseline freeze → diagnosis → one model change → pilot → approved scale-up. Execute only the NeuroBOLT baseline bridge in the next batch, then stop and report. No UnEBOLT/other training, new method, budget expansion or test access until reviewed. ACM MM follows the same sequence later.
 
 > **Post-ICME-pilot decision (Dec 11):** [ICME_POST_PILOT_PLAN.md](pilot/ICME_POST_PILOT_PLAN.md) contains the broader baseline bridge context; the new baseline-first workflow controls execution order. Conditional GO for paired-data efficiency, not general preprocessing-by-pretraining interaction. Prioritize the same-cohort paper-protocol baseline bridge before interpreting low supervised scores. Larger calibration budgets, external data processing and final test remain gated. [Pilot report](pilot/ICME_PILOT_REPORT.md).
