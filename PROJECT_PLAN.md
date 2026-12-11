@@ -1,13 +1,13 @@
 # Project plan and tracker
 
-**Version:** 0.1 — 2026-12-10  
+**Version:** 0.3 — 2026-12-10  
 **Target:** ACM MM 2027 main track (provisional; verify official CFP)  
 **Resources:** 2 × RTX A6000; initial compute cap 300 aggregate GPU-hours, subject to pilot throughput.  
 **Status convention:** Check a box only when its deliverable is reviewed; unverified tasks remain unchecked.
 
 ## Immediate execution priority
 
-Use [FAST_TRACK.md](FAST_TRACK.md) as the active pilot checklist. Complete a 7–10 working day proof-of-concept using preprocessed NeuroBOLT data or equivalent authorized local exports before starting the full roadmap below. The original phases remain the post-pilot research and publication plan; their calendar is superseded for the initial pilot.
+Use [FAST_TRACK.md](FAST_TRACK.md) as the only active pilot checklist: target 3–5 working days and 15–30 aggregate GPU-hours, one preprocessed paired dataset, one frozen EEG encoder, fixed ROI targets and one controlled view-learning comparison. Complete the pilot decision before undertaking the full roadmap below. All subsequent phases and the 300 GPU-hour publication-scale budget are conditional; their calendar is superseded until the pilot is reviewed.
 
 ## Research hypotheses and success criteria
 
