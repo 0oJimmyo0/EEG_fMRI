@@ -2,6 +2,8 @@
 
 **Priority:** ICME first. No implementation or new datasets on the ACM MM track until the December ICME gate, unless explicitly approved. April 2027 is a planning window, not a verified submission deadline; official 2027 dates and policies must be rechecked.
 
+**Baseline-first requirement:** [BASELINE_FIRST_WORKFLOW.md](BASELINE_FIRST_WORKFLOW.md) defines the deferred comparator registry and sequential reproduction gates. Establish the native retrieval/anchor/reference method before proposing physiological view learning or a new alignment architecture. Freeze the matched protocol and introduce one change at a time.
+
 ## Positioning
 
 Working title: **Pair-Efficient Alignment of Neural Foundation Representations under Modality-Specific Observability**.
