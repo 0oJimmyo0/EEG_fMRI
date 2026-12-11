@@ -131,8 +131,11 @@ def main():
     if len(set(weights.values())) != len(weights):
         raise ValueError("Weight hashes must differ across initializations")
     picks = [0] + [vocab.index(ch) + 1 for ch in CHANNELS]
-    modes = MODES + FACTORIAL if args.factorial else MODES
-    destination = RUN / backbone
+    if args.factorial and backbone != "labram":
+        raise ValueError("Secondary factorial is scoped to LaBraM")
+    modes = FACTORIAL if args.factorial else MODES
+    label = f"{backbone}-factorial" if args.factorial else backbone
+    destination = RUN / label
     destination.mkdir(parents=True, exist_ok=True)
     runs = {}
     for scan in session.scans:
@@ -172,7 +175,7 @@ def main():
         print(backbone, len(runs), "/", len(session.scans), flush=True)
     if {name: fingerprint(model) for name, model in models.items()} != weights:
         raise ValueError("Encoder state changed during extraction")
-    save(RUN / f"{backbone}.json", {"backbone": backbone, "provenance": source, "modes": modes,
+    save(RUN / f"{label}.json", {"backbone": label, "provenance": source, "modes": modes,
                                    "weight_hashes": weights, "runs": runs,
                                    "parameters": sum(p.numel() for p in models["pretrained"].parameters()),
                                    "elapsed_seconds": time.monotonic() - started})

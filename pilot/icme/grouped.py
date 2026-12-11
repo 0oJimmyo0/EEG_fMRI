@@ -99,7 +99,7 @@ def frozen(session, backbone):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("family", choices=("fixed", "labram", "cbramod"))
+    parser.add_argument("family", choices=("fixed", "labram", "cbramod", "labram-factorial"))
     args = parser.parse_args()
     if not (RUN / "replay.json").is_file():
         raise ValueError("Verified historical replay is required")

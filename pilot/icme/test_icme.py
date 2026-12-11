@@ -5,10 +5,13 @@ import numpy as np
 import torch
 
 from c0 import retrieval, score, timeline
+from evaluate import CANDIDATE_GAP
 from extract import FS, HISTORY
 from extract_frozen import epochs, fingerprint, independent_weights
 from grouped import inner_folds, masks, select
 from protocol import allowed_scans, require_config
+from readouts import Ridge
+from robust import TwoViewRidge
 from tokens import waveforms
 
 
@@ -58,10 +61,24 @@ class ICMEChecks(unittest.TestCase):
         self.assertAlmostEqual(row["bias"], 2.)
         tied = np.ones((96, 2))
         negatives = timeline(len(tied))
-        self.assertGreaterEqual(np.abs(negatives - np.arange(len(tied))[:, None]).min(), 16)
+        self.assertGreaterEqual(np.abs(negatives - np.arange(len(tied))[:, None]).min(), CANDIDATE_GAP)
         result = retrieval(tied, tied, negatives)
         self.assertEqual(result["retrieval_auc"], .5)
         self.assertAlmostEqual(result["recall_at_1"], 1 / (1 + negatives.shape[1]))
+
+    def test_consistency_zero_and_stacked_equivalence(self):
+        rng = np.random.default_rng(7)
+        first = rng.normal(size=(60, 8))
+        second = rng.normal(size=(60, 8)) + 2
+        y = rng.normal(size=(60, 4)) + 4
+        alpha = .03
+        ridge = Ridge(first)
+        expected = ridge.prediction(ridge.project(second), ridge.response(y), alpha)
+        path = TwoViewRidge(first, second, y, "consistency", 0.)
+        np.testing.assert_allclose(path.predict(second, alpha), expected, atol=1e-10)
+        stacked = TwoViewRidge(first, second, y, "stacked", 0.)
+        average = TwoViewRidge(first, second, y, "averaged", .25)
+        np.testing.assert_allclose(stacked.predict(second, alpha), average.predict(second, alpha), atol=1e-10)
 
     def test_fingerprint_and_random_guard(self):
         with self.assertRaises(ValueError):
