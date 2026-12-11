@@ -5,6 +5,10 @@
 **Resources:** 2 × RTX A6000; initial compute cap 300 aggregate GPU-hours, subject to pilot throughput.  
 **Status convention:** Check a box only when its deliverable is reviewed; unverified tasks remain unchecked.
 
+## Immediate execution priority
+
+Use [FAST_TRACK.md](FAST_TRACK.md) as the active pilot checklist. Complete a 7–10 working day proof-of-concept using preprocessed NeuroBOLT data or equivalent authorized local exports before starting the full roadmap below. The original phases remain the post-pilot research and publication plan; their calendar is superseded for the initial pilot.
+
 ## Research hypotheses and success criteria
 
 - H1: pretrained representations contain time-specific cross-modal information beyond spectral/ROI features, recording identity and nuisance controls.
