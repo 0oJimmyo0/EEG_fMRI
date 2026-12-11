@@ -1,6 +1,6 @@
 # Baseline fidelity audit and reproduction gate
 
-**Status:** static audit at `1f7e8dfc74745b52635ccf0c81f2acace1710680`; new comparator runs are proposed, not executed. Complete the gate before claiming that our method beats or fails against published methods. Preserve the five locked test participants and all historical runs. Four paired calibration participants per draw remain the initial budget.
+**Status:** static audit at `1f7e8dfc74745b52635ccf0c81f2acace1710680`. The [ICME pilot report](ICME_PILOT_REPORT.md) records the subsequent single-ROI feasibility study. Complete the matched-budget or paper-native gate before ranking published methods. Preserve the five locked test participants and all historical runs. Four paired calibration participants per draw remain the initial budget.
 
 ## Distinguish three comparison tracks
 
@@ -51,4 +51,4 @@
 
 Produce one fidelity matrix (paper-native / matched-budget / ablation / unavailable), a protocol diff, smoke-test results and blockers. A failure to reproduce a paper's number under different splits, targets or budgets does not invalidate the paper. Do not cite paper scores in a common leaderboard unless the evaluation is actually matched. No test unlocking or new dataset/model scale-up without approval. Commit public-safe source/config/report changes; keep paths, IDs, weights, raw data and individual predictions under ignored local storage.
 
-The original paper's full PDF was not accessible to the reviewing assistant through direct browsing; table-indexed proceedings excerpts and official source were inspected. Verify the original complete PDF locally before asserting exact reproduction. The cluster execution and checkpoint availability remain unverified in this audit.
+The ICME pilot audit verified the original paper's full PDF and matched it against the pinned code. The differences and the status of checkpoint and cluster execution are in the [pilot report](ICME_PILOT_REPORT.md).

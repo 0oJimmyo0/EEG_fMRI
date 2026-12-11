@@ -13,7 +13,8 @@ fi
 export EEGFMRI_PYTHON LABRAM_ROOT LABRAM_CHECKPOINT NEUROBOLT_DATA
 export PYTHONNOUSERSITE=1 PYTHONDONTWRITEBYTECODE=1 PYTHONPATH="$PWD/pilot:$PWD/pilot/stage_c:$PWD/pilot/stage_d:$PWD/pilot/icme"
 export OMP_NUM_THREADS=8 OPENBLAS_NUM_THREADS=8 MKL_NUM_THREADS=8
-export XDG_CACHE_HOME="$PWD/.work/cache" TMPDIR="$PWD/.work/tmp" MNE_DONTWRITE_HOME=true
+export XDG_CACHE_HOME="$PWD/.work/runs/icme-pilot-v1/cache"
+export TMPDIR="$PWD/.work/runs/icme-pilot-v1/tmp" MNE_DONTWRITE_HOME=true
 export TRITON_CACHE_DIR="$XDG_CACHE_HOME/triton" CUDA_CACHE_PATH="$XDG_CACHE_HOME/cuda"
 mkdir -p "$XDG_CACHE_HOME" "$TMPDIR"
 task="${1:?}"

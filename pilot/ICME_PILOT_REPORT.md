@@ -39,3 +39,74 @@ The optional CPU experiment used release-direct as the reference input and cente
 | Consistency ridge | 0.229 | 0.247 | 0.219 | 0.037 | 0.042 | 0.978 | 0.975 |
 
 The worst-view improvement over the strongest conventional control was +0.030 and directionally positive in all five development participants. With R² selection, consistency ridge scored 0.222 worst-view correlation versus 0.197 for stacked views, with improvement in 4/5 participants. Both views together at inference gave 0.248 with consistency ridge and 0.246 with averaged-view training under correlation selection. The penalty selected the largest tested value in all draws. This supports a limited robustness follow-up claim if independently confirmed, with direct harmonized CBraMod and band power as practical references.
+
+## Supervised baseline fidelity
+
+| Comparator | Reference recipe | Pilot treatment | Remaining evidence |
+| --- | --- | --- | --- |
+| Official NeuroBOLT | Generic LaBraM initializes the spatial-temporal branch. The official multiscale spectral branch and scalar head train end-to-end. Code uses 0.5 Hz EEG high-pass, epoch centering, µV/100 input and BOLD low-pass at 0.15 Hz followed by run-centered 95th-percentile absolute scaling. | Official model class and generic checkpoint. Preserved EEG processing. Shared release BOLD targets, two model families, one exact Thalamus target and one historical draw. Fixed short AdamW and cosine schedule. | Reproduce paper hyperparameters and matched representative targets. The paper lists 30 epochs, five warmup epochs, AdamW betas (0.9, 0.99), 0.65 layer decay and intersubject batch 64. Released defaults use 20 epochs and leave betas unspecified. |
+| Supervised LaBraM | The pretrained backbone can be fine-tuned for a downstream readout. | Generic initialization and task-specific head on mean patch tokens. Same four people, target, sample indices and fixed short schedule as the official model. | Include equal-budget tuning and an explicitly scoped matched multi-output baseline. |
+| Frozen LaBraM and band power | Internal controls using 16 seconds of EEG. | Native contextual four-bin pooling or four-bin spectral features and grouped-selected ridge on the same Thalamus samples and upstream-style input. | Retain the 64-target internal controls for the distinct main experiment. |
+| UnEBOLT | Joint ROI time series and derived connectivity at 64, 128 or 256 targets. | Code audited, no training run. The release describes using generic LaBraM initialization and its own scan split. | Candidate joint-output comparator with a guarded data loader, fixed output definition and authorization for the final protocol. |
+| MARBLE | Joint 64-output alternative using temporal Mamba and ROI queries. | Code audited, no training run. Repository includes DiFuMo maps and training scripts. | Pin a project-local Mamba dependency stack, check architecture flags and train on a permitted matched split. Checkpoint release is pending. |
+
+The release BOLD scale and the paper-normalized BOLD scale define different targets. Run-wise normalization in the paper cannot be fitted using held-out BOLD and then presented as deployable prediction in release units. The feasibility run uses the same fixed release targets for all models and keeps its single-ROI metrics separate. The upstream training entry point can load and score test scans, so the feasibility runner directly imports the model and supplies only guarded data. No task-trained NeuroBOLT weights were used. [Official paper](https://proceedings.neurips.cc/paper_files/paper/2024/file/29c294ddc628c94cd2c636383ef106c1-Paper-Conference.pdf), [Pinned NeuroBOLT code](https://github.com/soupeeli/NeuroBOLT/tree/b51b966516a9b0c0a87e6ee6a7b997101a443394)
+
+Both smoke models passed finite-gradient, backbone-parameter update, deterministic repeated evaluation and full-calibration MSE checks. The runs used four epochs and batch size 16. NeuroBOLT reduced calibration MSE from 0.992 to 0.801. Fine-tuned LaBraM reduced it from 1.300 to 0.308. An initial launch exposed an undeclared spectral attention dependency, which was installed in a private pilot-local target. A second launch exposed the official model's intentionally frozen integer channel tensor. The wrapper now leaves its trainability intact. The initial two-epoch run passed gradient checks and did not pass the combined update and loss-reduction check based on the first contiguous calibration segment. The final feasibility check used mean MSE over the entire calibration set and no development feedback to select a checkpoint.
+
+| Thalamus only | Pearson r | Evaluation R² | Calibration-mean skill | RMSE | Trainable parameters |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Official NeuroBOLT | 0.280 | 0.055 | 0.055 | 0.970 | 7,906,985 |
+| Fine-tuned LaBraM | 0.253 | −0.018 | −0.017 | 1.007 | 5,820,137 |
+| Band power + ridge | 0.266 | 0.047 | 0.047 | 0.975 | 521 |
+| Frozen LaBraM + ridge | 0.254 | 0.065 | 0.065 | 0.965 | 801 |
+| Weighted fusion + ridge | 0.276 | 0.058 | 0.058 | 0.969 | 1,321 |
+
+## Filtering versus centering
+
+In the LaBraM-only factorial, epoch centering improved pretrained r from 0.187 to 0.201 and random r from 0.157 to 0.189. Filtering alone scored 0.234 with pretrained weights and 0.247 with random weights, effectively matching the jointly centered-and-filtered condition (0.234 and 0.247). R²-based calibration selection supports the same ordering of preprocessing gains. Adding the upstream-style 0.5 Hz high-pass plus epoch centering provided an intermediate pretrained reference (r = 0.218). Band-power changes were small because its spectral estimate already detrends each segment. In this dataset, most of the benefit came from the 1–45 Hz filter and extended to random features.
+
+## Joint 64-ROI results
+
+The table uses calibration-only correlation selection. Random-feature rows average the three fixed initializations. The last column is the highest mean ROI correlation among all six timing controls. The SD ratio is prediction divided by target standard deviation. Bias is in released BOLD units. The calibration-mean skill score uses the paired calibration target mean as the reference. The table omits single-ROI results.
+
+| Representation | Initialization | Input | Dim. / rank | Readout parameters | ROI r | R² eval. | Cal. skill | RMSE | SD ratio | Bias | AUROC / R@1 | Best timing r |
+| --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Band power | Fixed | Release-direct | 520 / 19.6 | 33,344 | 0.244 | 0.027 | 0.027 | 0.983 | 0.170 | −0.023 | 0.564 / 0.075 | 0.063 |
+| Band power | Fixed | Centering only | 520 / 19.6 | 33,344 | 0.244 | 0.027 | 0.027 | 0.983 | 0.170 | −0.023 | 0.564 / 0.075 | 0.063 |
+| Band power | Fixed | 1–45 Hz only | 520 / 19.1 | 33,344 | 0.249 | 0.025 | 0.025 | 0.984 | 0.125 | −0.063 | 0.562 / 0.075 | 0.065 |
+| Band power | Fixed | Centered 1–45 Hz | 520 / 19.1 | 33,344 | 0.249 | 0.025 | 0.025 | 0.984 | 0.125 | −0.063 | 0.562 / 0.075 | 0.065 |
+| Band power | Fixed | 0.5 Hz + centering | 520 / 19.5 | 33,344 | 0.248 | 0.025 | 0.025 | 0.984 | 0.125 | −0.063 | 0.562 / 0.076 | 0.066 |
+| LaBraM | Pretrained | Release-direct | 800 / 101.9 | 51,264 | 0.187 | −0.006 | −0.006 | 0.999 | 0.239 | 0.085 | 0.538 / 0.068 | 0.028 |
+| LaBraM | Frozen random (3 seeds) | Release-direct | 800 / 100.1 | 51,264 | 0.157 | 0.012 | 0.013 | 0.990 | 0.190 | 0.015 | 0.544 / 0.069 | 0.027 |
+| LaBraM | Pretrained | Centering only | 800 / 111.5 | 51,264 | 0.201 | 0.016 | 0.016 | 0.989 | 0.200 | 0.074 | 0.543 / 0.069 | 0.031 |
+| LaBraM | Frozen random (3 seeds) | Centering only | 800 / 152.0 | 51,264 | 0.189 | 0.026 | 0.026 | 0.983 | 0.129 | −0.015 | 0.551 / 0.074 | 0.027 |
+| LaBraM | Pretrained | 1–45 Hz only | 800 / 107.8 | 51,264 | 0.234 | −0.173 | −0.173 | 1.073 | 0.231 | 0.088 | 0.556 / 0.071 | 0.059 |
+| LaBraM | Frozen random (3 seeds) | 1–45 Hz only | 800 / 230.0 | 51,264 | 0.247 | 0.007 | 0.007 | 0.993 | 0.013 | −0.010 | 0.541 / 0.072 | 0.045 |
+| LaBraM | Pretrained | Centered 1–45 Hz | 800 / 107.8 | 51,264 | 0.234 | −0.172 | −0.171 | 1.073 | 0.231 | 0.087 | 0.556 / 0.071 | 0.060 |
+| LaBraM | Frozen random (3 seeds) | Centered 1–45 Hz | 800 / 230.0 | 51,264 | 0.247 | 0.007 | 0.007 | 0.993 | 0.013 | −0.010 | 0.541 / 0.072 | 0.045 |
+| LaBraM | Pretrained | 0.5 Hz + centering | 800 / 110.3 | 51,264 | 0.218 | 0.013 | 0.014 | 0.990 | 0.155 | 0.044 | 0.547 / 0.071 | 0.030 |
+| CBraMod | Pretrained | Release-direct | 800 / 47.6 | 51,264 | 0.212 | −0.001 | −0.001 | 0.997 | 0.323 | 0.039 | 0.553 / 0.075 | 0.025 |
+| CBraMod | Frozen random (3 seeds) | Release-direct | 800 / 40.9 | 51,264 | 0.143 | −0.040 | −0.040 | 1.016 | 0.283 | 0.055 | 0.551 / 0.072 | 0.011 |
+| CBraMod | Pretrained | Centered 1–45 Hz | 800 / 71.2 | 51,264 | 0.275 | 0.031 | 0.031 | 0.981 | 0.060 | −0.010 | 0.565 / 0.080 | 0.097 |
+| CBraMod | Frozen random (3 seeds) | Centered 1–45 Hz | 800 / 85.3 | 51,264 | 0.205 | 0.029 | 0.029 | 0.982 | 0.115 | −0.030 | 0.543 / 0.072 | 0.027 |
+
+With R² selection, harmonized CBraMod had r = 0.280, evaluation R² = 0.061 and RMSE = 0.966. Harmonized LaBraM had r = 0.260, evaluation R² = 0.055 and RMSE = 0.969. Harmonized band power had r = 0.253, evaluation R² = 0.023 and RMSE = 0.985. For the interaction itself, the SD across random initializations was 0.030 for LaBraM and 0.028 for CBraMod. All seeds agreed on the negative LaBraM interaction. CBraMod's interaction changed sign across seeds.
+
+The strongest aligned CBraMod score of 0.275 exceeded its strongest timing control (0.097), and the strongest aligned band power score of 0.249 exceeded its strongest timing control (0.065). Timing checks bound specificity at the tested offsets. The primary release did not provide audited motion and physiological covariates sufficient for a nuisance-only control, so specificity against such shared signals remains open.
+
+## Compute and verification
+
+The accounting records 12 minutes 42 seconds of aggregate A6000 allocation (0.212 GPU-hours), including the three unsuccessful supervised attempts. LaBraM extraction used 5 minutes 43 seconds across primary and factorial jobs, and CBraMod used 2 minutes 21 seconds. These are shared extraction times across conditions and seeds. Spectral references, readouts, historical replay, statistics and consistency fitting ran on CPU. The contextual readouts fit 51,264 coefficients including intercepts. Spectral readouts fit 33,344. Each frozen feature encoder used 5.82M LaBraM or 4.88M CBraMod parameters in addition to the fitted readout.
+
+The successful supervised jobs measured approximately 70 seconds for four NeuroBOLT epochs and 39 seconds for four LaBraM fine-tuning epochs, excluding data loading and evaluation. Linear extrapolation on the same draw suggests about 8.7 minutes for a 30-epoch scalar NeuroBOLT fit, about 1.0 A6000-hour for seven targets on one draw and about 3.1 hours for seven on all three draws before calibration-only model selection. A joint 64-output head would require one fit per draw and adds about 12.7k final-layer parameters to the scalar model. Its batch size, accuracy and runtime need direct measurement. Plan separately for temporal controls, nested calibration folds, larger budgets and independent-cohort preparation. This estimate covers training wall time on the measured hardware and is sensitive to the batch size, schedule and number of fit runs.
+
+The six ICME, four Stage D and nine Stage C synthetic tests passed. The frozen extraction manifests validated all 21 authorized scans with unchanged model state and matched frame and trigger arrays. Ninety joint-output prediction archives, two supervised prediction archives and both private figures passed file and shape validation.
+
+## Pilot decision
+
+**CONDITIONAL GO for a revised research question.** The prespecified cross-backbone interaction gate failed under correlation selection. CBraMod met the alternative criterion of a stable pretraining advantage across the two tested inputs and the practical criterion against band power in harmonized EEG. LaBraM's result shows that improved prediction after harmonization can reflect an even larger gain in random features. These findings support asking when a frozen EEG backbone adds predictive information under scarce calibration and testing whether that advantage changes the slope of a paired-data learning curve.
+
+The strongest claim currently supported is a CBraMod advantage in the original development cohort at four calibration participants. The cohort has been evaluated repeatedly, CBraMod's absolute performance depends on its input, and no independent replication or paired-budget slope was measured. The robustness result justifies an optional follow-up under input mismatch if the main transfer claim replicates. Its mathematical form already has a conventional stacked-view analogue.
+
+Before the December 21 submission decision, resolve whether a matched supervised joint-output comparison and synchronized NATVIEW rest replication can be completed with the intended controls. A later scale-up needs explicit approval, prespecified grouped learning curves, an independent cohort, and a single separately authorized locked evaluation. Internal target December 29. [Official deadline, December 30, 2026 AoE](https://ieee-cas.org/files/ieeecass/2026-11/icme27-cfp_web-06.pdf)
