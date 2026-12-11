@@ -2,9 +2,11 @@
 
 **Active priority: ICME 2027.** Understand when unimodal EEG foundation model pretraining reduces paired supervision for cross-modal BOLD prediction, and how input compatibility conditions that benefit. **Deferred track: ACM MM 2027** — independently learned EEG–fMRI foundation representation alignment, a distinct research question.
 
-**Status:** Stage D completed at four calibration participants per draw. Centered 1–45 Hz input improved frozen LaBraM development ROI Pearson r from 0.190 to 0.267; band power remained about 0.258. These are exploratory results from five repeatedly evaluated development participants. The five test participants remain locked. See [Stage D](pilot/ROUND4.md).
+**Status:** ICME pilot completed at four calibration participants per draw. CBraMod reached development ROI r = 0.275 vs spectral 0.249, with consistent benefit over frozen random features, but no cross-backbone preprocessing-by-pretraining interaction. These are exploratory results, not faithful supervised baseline reproductions. Five test participants remain locked. See [ICME pilot report](pilot/ICME_PILOT_REPORT.md).
 
-### Start here — motivation before experiments
+### Start here — motivation and baseline reproduction before innovation
+
+**Active execution order:** [BASELINE_FIRST_WORKFLOW.md](pilot/BASELINE_FIRST_WORKFLOW.md). Reproduce and freeze direct competitors one by one before any model-side changes. Next batch: official NeuroBOLT only.
 
 - [ICME paper positioning and claim-to-evidence gates](pilot/ICME_POSITIONING.md) — **first read; active priority**
 - [ICME experimental execution specification](pilot/ICME_EXPERIMENT_PLAN.md)
