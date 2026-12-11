@@ -1,5 +1,7 @@
 # NeuroBOLT Gate 1 pilot
 
+See the [round 2 audit](ROUND2.md) for the controlled implementation checks.
+
 ## Development results
 
 Using 12 calibration participants, fixed four-bin pooling reached mean ROI

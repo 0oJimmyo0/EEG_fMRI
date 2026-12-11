@@ -150,12 +150,45 @@ def embed(eeg, ends, model, input_channels, device, batch_size):
     return np.concatenate(band_features), np.concatenate(temporal)
 
 
+def embed_context(eeg, ends, model, channels, device, batch_size):
+    """Encode contiguous four-second blocks and complete pre-trigger windows."""
+    out = {key: [] for key in ("ctx4", "ctx16", "band4")}
+    original_positions = model.time_embed
+    sliced_positions = {
+        n: torch.nn.Parameter(original_positions[:, :n].detach(), requires_grad=False)
+        for n in (4, HISTORY)
+    }
+    try:
+        for start in range(0, len(ends), batch_size):
+            batch = ends[start:start + batch_size]
+            windows = np.stack([eeg[:, end - HISTORY * FS:end] for end in batch])
+            blocks = windows.reshape(len(batch), eeg.shape[0], 4, 4 * FS)
+            frequency, density = signal.welch(blocks, fs=FS, nperseg=400, axis=-1)
+            bands = [np.log(np.maximum(density[..., (frequency >= lo) & (frequency < hi)].sum(-1), 1e-12))
+                     for lo, hi in BANDS]
+            out["band4"].append(np.stack(bands, axis=-1).transpose(0, 2, 1, 3).reshape(len(batch), -1))
+            patches = windows.reshape(len(batch), eeg.shape[0], HISTORY, FS)
+            for n in (4, HISTORY):
+                model.time_embed = sliced_positions[n]
+                x = patches.reshape(len(batch), eeg.shape[0], HISTORY // n, n, FS)
+                x = x.transpose(0, 2, 1, 3, 4).reshape(-1, eeg.shape[0], n, FS)
+                x = torch.from_numpy(x).to(device) / 100
+                with torch.inference_mode(), torch.autocast(device.type, enabled=device.type == "cuda"):
+                    t = model.forward_features(x, input_chans=channels, return_patch_tokens=True)
+                    t = t.reshape(len(x), eeg.shape[0], n, 200).mean(dim=1)
+                out[f"ctx{n}"].append(t.float().cpu().numpy().reshape(len(batch), HISTORY, 200).astype(np.float16))
+    finally:
+        model.time_embed = original_positions
+    return {key: np.concatenate(value) for key, value in out.items()}
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     for name in ("data", "release", "labram", "checkpoint", "run"):
         p.add_argument(f"--{name}", type=Path, required=True)
     p.add_argument("--smoke", type=int)
     p.add_argument("--batch-size", type=int, default=16)
+    p.add_argument("--contextual", action="store_true")
     p.add_argument("--groups", nargs="+", choices=("train", "dev", "test"), default=["train", "dev"])
     p.add_argument("--device", default="cuda")
     args = p.parse_args()
@@ -165,7 +198,7 @@ def main():
         raise ValueError("Unexpected data revision")
     split = split_recordings(metadata)
     files = {f["rfilename"]: f for f in metadata["siblings"]}
-    cache = args.run / "cache"
+    cache = args.run / ("context" if args.contextual else "cache")
     cache.mkdir(parents=True, exist_ok=True)
     (args.run / "split.json").write_text(json.dumps(split, indent=2) + "\n")
     mne.set_log_level("ERROR")
@@ -183,15 +216,19 @@ def main():
         eeg, ends, bold, frames, qc = read_run(scan, args.data, files, vocabulary)
         # The same window supports band-power and frozen-token baselines.
         input_channels = [0] + [vocabulary.index(ch) + 1 for ch in qc["channels"]]
-        band, tokens = embed(eeg, ends, model, input_channels, device, args.batch_size)
-        if not (np.isfinite(tokens).all() and np.isfinite(band).all()):
+        if args.contextual:
+            features = embed_context(eeg, ends, model, input_channels, device, args.batch_size)
+        else:
+            band, tokens = embed(eeg, ends, model, input_channels, device, args.batch_size)
+            features = {"band": band, "tokens": tokens}
+        if not all(np.isfinite(array).all() for array in features.values()):
             raise ValueError("Nonfinite feature cache")
         temp = out.with_suffix(".partial")
         with temp.open("wb") as stream:
-            np.savez(stream, band=band, tokens=tokens, bold=bold, frames=frames,
+            np.savez(stream, **features, bold=bold, frames=frames,
                      trigger_samples=ends, qc=json.dumps(qc))
         temp.replace(out)
-        print(f"Cached {tokens.shape}, BOLD {bold.shape}, source {qc['source_rate']} Hz, "
+        print(f"Cached {list(features)}, BOLD {bold.shape}, source {qc['source_rate']} Hz, "
               f"{qc['triggers']} triggers in {time.monotonic() - tick:.1f}s", flush=True)
     if device.type == "cuda":
         print(f"peak_cuda_mib={torch.cuda.max_memory_allocated() / 2**20:.1f}", flush=True)

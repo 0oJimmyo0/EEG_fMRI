@@ -49,11 +49,22 @@ def mask(count, structured, generator, device):
     return torch.zeros_like(ranks, dtype=torch.bool).scatter_(1, indices, True)
 
 
+def variable_mask(count, structured, generator, device):
+    # The expected number of visible seconds is eight, including full inputs.
+    probabilities = torch.tensor([0.4, 0.3, 0.2, 0.1], device=device)
+    sizes = torch.multinomial(probabilities, count, replacement=True, generator=generator) + 1
+    noise = torch.rand((count, 16), generator=generator, device=device)
+    if structured:
+        positions = noise.reshape(count, 4, 4).argsort(-1).argsort(-1)
+        return (positions < sizes[:, None, None]).flatten(1)
+    return noise.argsort(-1).argsort(-1) < 4 * sizes[:, None]
+
+
 def teacher(x):
     return x.reshape(len(x), 4, 4, 200).mean(dim=2).flatten(1)
 
 
-def fit_model(x, y, variant, width, seed):
+def fit_model(x, y, variant, width, seed, mixed_masks=False):
     torch.manual_seed(seed)
     rng = torch.Generator(device=x.device).manual_seed(seed)
     views = torch.Generator(device=x.device).manual_seed(seed + 1)
@@ -66,7 +77,8 @@ def fit_model(x, y, variant, width, seed):
         if variant == "paired":
             visible = torch.ones((BATCH, 16), dtype=torch.bool, device=x.device)
         else:
-            visible = mask(2 * BATCH, variant == "structured", views, x.device)
+            draw_mask = variable_mask if mixed_masks else mask
+            visible = draw_mask(2 * BATCH, variant == "structured", views, x.device)
             xb, yb = xb.repeat(2, 1, 1), yb.repeat(2, 1)
         loss = F.mse_loss(model(xb, visible), yb)
         opt.zero_grad(set_to_none=True)
