@@ -2,6 +2,8 @@
 
 This is the active ICME experiment specification, subordinate to the [publication calendar](PUBLICATION_ROADMAP.md) and [baseline fidelity gate](BASELINE_FIDELITY.md). No new runs completed. All existing results are exploratory. Preserve five locked test participants; expanded paired budgets, external datasets, and final test access require explicit approval. Commit public-safe code/aggregate documentation after each milestone; keep private artifacts local. Use December 29 as internal submission deadline (official regular paper date Dec 30).
 
+**Current override:** [BASELINE_FIRST_WORKFLOW.md](BASELINE_FIRST_WORKFLOW.md) supersedes the earlier simultaneous experiment schedule. Run only the NeuroBOLT bridge first, then review each next baseline, freeze matched controls and diagnose before any proposed method or additional budget. This document remains an experiment inventory and publication-scale reference, not a command to launch all arms.
+
 ## P0. Positioning gate (before new experiments)
 
 Read [ICME_POSITIONING.md](ICME_POSITIONING.md) first. The claim-to-evidence contract controls scope and prioritization. By Dec 13, write a concise novelty matrix, identify the intended reader benefit, and verify modern comparator availability (UnEBOLT and MARBLE as well as NeuroBOLT). Prioritize the preprocessing × pretraining interaction and actual paired-data benefit; optional readouts/analyses only if they answer this question. A substantial gap from NeuroSync-Bench is required; no claim of novelty from retrieval controls, generic fusion or filtering alone. The method is conditional, not a promised contribution.
