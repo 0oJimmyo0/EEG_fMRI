@@ -9,6 +9,8 @@ This plan follows Stage D and the [baseline fidelity gate](BASELINE_FIDELITY.md)
 
 ## Paper A — ICME (conditional submission)
 
+**Active experiment specification:** [ICME_EXPERIMENT_PLAN.md](ICME_EXPERIMENT_PLAN.md). Expand the empirical contribution to preprocessing × pretraining interactions, matched calibration curves, temporal specificity and complementary features; one optional preprocessing-consistency readout is gated against existing controls. This specification supersedes the earlier narrower experimental description; calendar and publication separation remain.
+
 Working title: **Preprocessing-Sensitive Cross-Modal Transfer of EEG Foundation Models for BOLD Prediction**.
 
 Question: under matched held-out-subject calibration, how do input preprocessing and temporal pooling affect the utility of frozen EEG representations for EEG-to-BOLD regression, relative to spectral and supervised baselines?
