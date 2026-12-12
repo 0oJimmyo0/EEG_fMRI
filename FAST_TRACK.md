@@ -1,6 +1,6 @@
 # EEG–fMRI pilot
 
-**Current ICME status (Dec 12):** The four-participant [UnEBOLT pilot](pilot/BASELINE_UNEBOLT_REPORT.md) has completed its paper-native 64-ROI bridge. Participant-average r is 0.235 for UnEBOLT versus 0.265 band power, 0.247 frozen LaBraM and 0.279 frozen CBraMod with calibration-MSE-selected ridge. This is a different split from the paper. The release-direct arm is queued. Test participants remain locked; no new model or additional calibration data are authorized.
+**Current ICME status (Dec 12):** The four-participant [UnEBOLT pilot](pilot/BASELINE_UNEBOLT_REPORT.md) has completed its paper-native 64-ROI bridge. Participant-average r is 0.235 for UnEBOLT versus 0.265 band power, 0.247 frozen LaBraM and 0.279 frozen CBraMod with calibration-MSE-selected ridge. This is a different split from the paper. The matched release-direct arm is complete: participant-average r is 0.271 for UnEBOLT and 0.254 / 0.235 / 0.269 for MSE-selected band power / frozen LaBraM / frozen CBraMod. These target protocols have different scales. Test participants remain locked; no new model or additional calibration data are authorized.
 
 The prior NeuroBOLT 4- and 12-participant Thalamus diagnostic is complete; see the [scaling report](pilot/BASELINE_NEUROBOLT_SCALING_REPORT.md). Do not start another NeuroBOLT experiment. The [UnEBOLT prompt](pilot/UNEBOLT_PILOT_PROMPT.md) and [baseline-first workflow](pilot/BASELINE_FIRST_WORKFLOW.md) control the current batch.
 

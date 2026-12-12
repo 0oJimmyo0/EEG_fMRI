@@ -1,6 +1,6 @@
 # UnEBOLT pilot
 
-Status: **partial**. The paper-native four-participant bridge and its matched comparisons are complete; the release-direct arm is queued. Exact paper-split reproduction remains blocked by the locked partition. The locked test cohort has not been opened. Update this report after the jobs finish; do not treat preflight measurements as a replication result.
+Status: **partial**. Both four-participant target-protocol bridges and their matched comparisons are complete. Exact paper-split reproduction remains blocked by the locked partition; there is no claimed faithful paper-split result. The locked test cohort has not been opened.
 
 ## Published configuration and result
 
@@ -12,17 +12,17 @@ The verified paper/released recipe uses 20 epochs, batch 64, AdamW at 0.0003 and
 
 The authorized draw contains four participants and four scans, 2,268 usable aligned windows (79.38 minutes at one frame per 2.1 seconds). The unchanged development cohort contains five participants and six scans, with 3,402 windows. Source hashes, EEG channel and ROI order, frame selection and full 64-ROI targets passed verification for all ten scans. Previous verified boundary annotations and EEG comparisons are reused for the identical checksummed sources; the original epoching implementation is equivalent. The five test participants and eight scans remain locked.
 
-The official architecture, optimizer, scheduler and training engine are reused. The auditable changes in [upstream.patch](unebolt/upstream.patch) disable download and test access, validate the four-person allowlist before each scan read, bypass unversioned window caches, process validation as complete scans, and allow calibration-only refit. A small loss guard prevents nonfinite gradients for constant predictions or targets; synthetic ordinary-case output equals pristine upstream exactly. Eight synthetic tests pass, including denial before file reads and batch-independent full-scan metrics.
+The original EEG path resamples to 200 Hz, applies a 0.5 Hz high-pass, forms 16-second baseline-corrected windows in microvolts, and divides model inputs by 100. The official architecture, optimizer, scheduler and training engine are reused. The auditable changes in [upstream.patch](unebolt/upstream.patch) disable download and test access, validate the four-person allowlist before each scan read, bypass unversioned window caches, process validation as complete scans, and allow calibration-only refit. A small loss guard prevents nonfinite gradients for constant predictions or targets; synthetic ordinary-case output equals pristine upstream exactly. Eight synthetic tests pass, including denial before file reads and batch-independent full-scan metrics.
 
-The pretrained generic LaBraM initialization has SHA-256 `7c50583826afac76c4ab18f43d958df40496c8229accc09ed6a227c9bb57c37c`; 219 required backbone tensors loaded and the original model has 8,076,217 trainable parameters. A6000 preflight produced finite gradients, updated the backbone, and reduced tiny synthetic-subset loss from 0.2832 to 0.000369. A full 64-example forward/backward passed with peak allocated GPU memory 14.53 GB. These are preflight checks, not paired-data results.
+The pretrained generic LaBraM initialization has SHA-256 `7c50583826afac76c4ab18f43d958df40496c8229accc09ed6a227c9bb57c37c`; 219 required backbone tensors loaded and the original model has 8,076,217 trainable parameters. A6000 preflight produced finite gradients, updated the backbone, and reduced tiny synthetic-subset loss from 0.2832 to 0.000369. A full 64-example forward/backward passed with peak allocated GPU memory 14.53 GB. A subsequent check using eight windows from one authorized calibration scan reduced the same loss from 0.3344 to 0.00339 over 80 steps, with finite gradients; it took 48 A6000 seconds and was run after the initial synthetic preflight. These checks are not development results.
 
 The project-local reused environment avoids a redundant full install; exact package inventories are in [base](unebolt/requirements.freeze.txt) and [extras](unebolt/requirements.extras.freeze.txt). It uses Python 3.11, PyTorch 2.12.1/CUDA 13.2, timm 0.4.12 and PyYAML 6.0.2. The authors specify Python 3.9, PyTorch 2.0.1 and timm 0.6.12; the latter fails to import on Python 3.11 due to a dataclass incompatibility, so this remains an environment discrepancy. The verified LaBraM checkpoint is reused; no author-trained UnEBOLT checkpoint with unknown participant provenance is evaluated. Storage snapshot was 24.0 TiB used of 25.5 TiB group quota; remaining capacity is shared, not reserved. No duplicate full EEG-window caches or per-epoch model checkpoints are created.
 
 ## Reproducibility and planned evaluation
 
-Private manifests, logs, participant-level outputs and checkpoints remain under `.work`. Recreate a clean checkout at the pinned revision, apply `pilot/unebolt/upstream.patch`, configure project-local paths, and run the scripts under [pilot/unebolt](unebolt/). The first native fold launch uses `sbatch -A neurogroup_acc -p batch_gpu --time=00:25:00 --output=.work/runs/unebolt-pilot/native-fold-0-%j.log pilot/unebolt/train.sbatch 0`; folds 1–3 differ only in fold number. Scripts specify the architecture and training parameters. The run uses four leave-one-participant-out folds; the mean complete-scan composite validation loss fixes the refit epoch before development scoring. The frozen refit retains the original 20-epoch scheduler and stops at that epoch. The four-fold mean selected epoch 6 (one-based) for both the composite loss and MSE. Each complete fold took 5:27–5:36 of allocated A6000 time; the six-epoch refit took 2:13. The upstream checkpoint helper concatenated the run name onto the output-directory string because the initial launcher omitted a trailing slash; the private checkpoint is preserved at that path, and the launcher and scorer now handle the separator correctly. Exact paper-native reproduction, this different split, and the matched controls must remain separate.
+Private manifests, logs, participant-level outputs and checkpoints remain under `.work`. Recreate a clean checkout at the pinned revision, apply `pilot/unebolt/upstream.patch`, configure project-local paths, and run the scripts under [pilot/unebolt](unebolt/). The first native fold launch uses `sbatch -A neurogroup_acc -p batch_gpu --time=00:25:00 --output=.work/runs/unebolt-pilot/native-fold-0-%j.log pilot/unebolt/train.sbatch 0`; folds 1–3 differ only in fold number. Scripts specify the architecture and training parameters. The release-direct fold launch uses the same command with `pilot/unebolt/train.sbatch 0 release` after native scoring; refits use `pilot/unebolt/refit.sbatch native` or `release`, and scoring uses `pilot/unebolt/evaluate_native.sbatch native` or `release`. The run uses four leave-one-participant-out folds; the mean complete-scan composite validation loss fixes the refit epoch before development scoring. The frozen refit retains the original 20-epoch scheduler and stops at that epoch. The four-fold mean selected epoch 6 (one-based) for both the composite loss and MSE. Each complete fold took 5:27–5:36 of allocated A6000 time; the six-epoch refit took 2:13. The upstream checkpoint helper concatenated the run name onto the output-directory string because the initial launcher omitted a trailing slash; the private checkpoint is preserved at that path, and the launcher and scorer now handle the separator correctly. Exact paper-native reproduction, this different split, and the matched controls must remain separate.
 
-The release-direct arm has not yet been measured. The prior CBraMod cache uses different EEG filtering. The restricted extractor generated upstream-filter features for only the ten authorized scans in 28 seconds on one A6000, using official CBraMod revision `49c390945fba84348fd5688890a97d49970890cd` and checkpoint SHA-256 `0792cb808c14e6b7a2bb2ce1dff379bc47bc54c49a779825bdfeb33bf8157178`. Two setup retries failed before processing any scans and count against the budget. The aggregate limit is two A6000 GPU-hours including preflight and retries.
+The release-direct arm was run after the native comparison, with a separate target path and no shared target-window cache. The prior CBraMod cache uses different EEG filtering. The restricted extractor generated upstream-filter features for only the ten authorized scans in 28 seconds on one A6000, using official CBraMod revision `49c390945fba84348fd5688890a97d49970890cd` and checkpoint SHA-256 `0792cb808c14e6b7a2bb2ce1dff379bc47bc54c49a779825bdfeb33bf8157178`. Two setup retries failed before processing any scans and count against the budget. The aggregate limit is two A6000 GPU-hours including preflight and retries.
 
 ## Native calibration curves
 
@@ -62,7 +62,7 @@ These are **paper-recipe results on our different split**, not faithful reproduc
 | Frozen LaBraM + ridge | 0.2472 | 0.0573 | 0.0575 | 0.2426 | 0.4923 | 0.0127 | 0.0198 |
 | Frozen CBraMod + ridge | 0.2786 | 0.0768 | 0.0770 | 0.2377 | 0.4872 | 0.0182 | 0.0028 |
 
-The matched target temporal variance is 0.2573. Mean absolute ROI bias is 0.0558, 0.0611, 0.0429 and 0.0392 respectively. Participant-average UnEBOLT correlations range from 0.0455 to 0.3131. Sorted participant-level differences in correlation, UnEBOLT minus each MSE-selected control, are band power `[-0.118, -0.047, -0.012, -0.001, 0.027]`, LaBraM `[-0.075, -0.008, -0.003, 0.011, 0.013]`, and CBraMod `[-0.103, -0.065, -0.057, -0.017, 0.023]`.
+The band-power readout has 520 inputs and 33,344 fitted coefficients including intercepts; each frozen 800-dimensional backbone readout has 51,264 fitted coefficients including intercepts. The matched target temporal variance is 0.2573. Mean absolute ROI bias is 0.0558, 0.0611, 0.0429 and 0.0392 respectively. Participant-average UnEBOLT correlations range from 0.0455 to 0.3131. Sorted participant-level differences in correlation, UnEBOLT minus each MSE-selected control, are band power `[-0.118, -0.047, -0.012, -0.001, 0.027]`, LaBraM `[-0.075, -0.008, -0.003, 0.011, 0.013]`, and CBraMod `[-0.103, -0.065, -0.057, -0.017, 0.023]`.
 
 The authors' connectivity metrics are computed from the complete predicted and true ROI time series for each scan; the table below averages scans, rather than participants. Tcorr is scan-average temporal Pearson correlation across ROIs, Pixcorr is FC-edge correlation, and ConnMSE is FC-edge MSE.
 
@@ -74,3 +74,58 @@ The authors' connectivity metrics are computed from the complete predicted and t
 | Frozen CBraMod + ridge | 0.2833 | 0.4111 | 0.1198 | 0.5076 | 0.6443 |
 
 Calibration-correlation-selected ridge sensitivity gives participant-average r 0.2379, 0.2527 and 0.2722 for band power, frozen LaBraM and frozen CBraMod respectively. Thalamus-only participant-average correlations are 0.1353, 0.2895, 0.2717 and 0.3155 in the same order as the main table; this scalar secondary analysis must not be compared to the 64-ROI averages. Full private aggregate and participant records remain in `.work`.
+
+## Release-direct calibration curves
+
+Four-fold participant-macro means; epoch 8 is selected by calibration composite loss. The target scale differs from the native arm, so loss magnitudes are not directly comparable.
+
+| Epoch | Train loss | Validation loss | Validation MSE |
+|---:|---:|---:|---:|
+| 1 | 1.0236 | 1.0116 | 1.0153 |
+| 2 | 1.0107 | 1.0057 | 1.0095 |
+| 3 | 1.0081 | 0.9986 | 1.0052 |
+| 4 | 0.9881 | 0.9927 | 1.0131 |
+| 5 | 0.9473 | 0.9332 | 0.9543 |
+| 6 | 0.9315 | 0.9674 | 0.9964 |
+| 7 | 0.8799 | 1.0228 | 1.0695 |
+| 8 | 0.8610 | 0.9177 | 0.9389 |
+| 9 | 0.8538 | 0.9776 | 1.0131 |
+| 10 | 0.8367 | 0.9858 | 1.0249 |
+| 11 | 0.8161 | 0.9992 | 1.0421 |
+| 12 | 0.8052 | 1.0068 | 1.0505 |
+| 13 | 0.7876 | 1.0283 | 1.0780 |
+| 14 | 0.7846 | 1.0538 | 1.1097 |
+| 15 | 0.7822 | 0.9948 | 1.0360 |
+| 16 | 0.7680 | 1.0695 | 1.1293 |
+| 17 | 0.7599 | 1.0473 | 1.1013 |
+| 18 | 0.7581 | 1.0660 | 1.1247 |
+| 19 | 0.7598 | 1.0645 | 1.1229 |
+| 20 | 0.7542 | 1.0641 | 1.1224 |
+
+## Release-direct results on the same split
+
+This matched-protocol arm uses the release-direct 64-ROI target values without native filtering or run-wise q95 normalization. All EEG samples, model, original 20-epoch schedule and grouped validation protocol are held fixed. The refit epoch is 8, selected from calibration-only composite loss; the refit took 3:16 A6000 time. These results have a different target scale from the native arm and are not paper-native replication.
+
+| Model | Pearson r | R² eval | R² train | MSE | RMSE | Prediction variance | Bias |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Official UnEBOLT | 0.2708 | 0.0557 | 0.0558 | 0.9391 | 0.9685 | 0.1492 | -0.0159 |
+| Band power + ridge | 0.2537 | 0.0453 | 0.0455 | 0.9486 | 0.9736 | 0.0917 | -0.0558 |
+| Frozen LaBraM + ridge | 0.2351 | 0.0524 | 0.0526 | 0.9418 | 0.9701 | 0.0486 | 0.0380 |
+| Frozen CBraMod + ridge | 0.2692 | 0.0721 | 0.0723 | 0.9225 | 0.9599 | 0.0695 | 0.0044 |
+
+The temporal target variance is 0.9938. Mean absolute ROI bias is 0.0683, 0.1213, 0.0835 and 0.0753 respectively. Calibration-MSE-selected ridge penalties are alpha 10 for each control. Correlation-selected ridge sensitivity gives participant-average r 0.2276, 0.2415 and 0.2625 for band power, LaBraM and CBraMod. UnEBOLT participant-average correlation ranges from 0.0333 to 0.3643. Sorted participant differences, UnEBOLT minus MSE-selected control, are band power `[-0.051, -0.020, 0.004, 0.037, 0.116]`, LaBraM `[0.001, 0.011, 0.012, 0.074, 0.080]` and CBraMod `[-0.036, -0.001, 0.004, 0.014, 0.028]`.
+
+| Model | Tcorr, scan mean | Pixcorr | ConnMSE | F1@25% | F1@50% |
+|---|---:|---:|---:|---:|---:|
+| Official UnEBOLT | 0.2801 | 0.2829 | 0.2037 | 0.4015 | 0.5809 |
+| Band power + ridge | 0.2596 | 0.3609 | 0.1332 | 0.4696 | 0.6295 |
+| Frozen LaBraM + ridge | 0.2482 | 0.4279 | 0.0973 | 0.5222 | 0.6579 |
+| Frozen CBraMod + ridge | 0.2741 | 0.4214 | 0.1237 | 0.5136 | 0.6513 |
+
+Thalamus-only participant-average correlations are 0.3162, 0.2727, 0.2541 and 0.3028 respectively. These are secondary single-ROI results and must not be mixed with 64-ROI averages. Relative ranking differs between target protocols, but this is a single calibration draw and reused development cohort; it is not evidence of a causal preprocessing effect or a basis for development-set hyperparameter selection.
+
+## Compute and interpretation
+
+Slurm accounting totals **3,271 seconds (0.909 aggregate A6000 GPU-hours)** across both target arms, both scores, frozen-CBraMod extraction, the synthetic and calibration-data preflights, and two failed setup retries. The native four folds used 22:09, the release-direct folds 22:42; native and release refits used 2:13 and 3:16 respectively. Native and release scoring jobs used 38 and 44 seconds. Runs used one A6000 each, at most two concurrently. Logs, predictions, scan-specific values and retained refit checkpoints remain under `.work`. Their SHA-256 values are `a77ed495c41adca5377f9db43e19a46a8b15a55586771bff337327042680cb57` (native epoch 6) and `dcd54b6e6bbe6e599f31a9e191af3989174c2e9e210951646707cfcf225c8dc6` (release-direct epoch 8).
+
+The matched native pilot does not recover the published cross-subject result. On this split, native UnEBOLT has lower participant-average correlation than each MSE-selected matched control; on release-direct targets it has higher correlation than band power and LaBraM and approximately matches CBraMod, which has lower MSE. These observations are limited to one four-participant draw and a reused five-participant development cohort. The target transforms and selection protocol differ from the published split, native targets use retrospective run statistics, and the Python/PyTorch/timm versions differ from the authors' environment. No test cohort was opened and no independent confirmation was performed.
