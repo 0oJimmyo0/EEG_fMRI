@@ -88,3 +88,25 @@ def verify_scan_hashes(scan, root):
             actual = hashlib.file_digest(stream, 'sha256').hexdigest()
         if actual != files[key]['lfs']['sha256']:
             raise ValueError('Authorized scan failed release checksum')
+
+
+def validate_manifest_rows(manifest, rows, *, refit=False):
+    """Dispatch only explicitly scoped manifests; the four-person path stays unchanged."""
+    if set(manifest) == {'split', 'draw'}:
+        return validate_rows(manifest['split'], manifest['draw'], rows, refit=refit)
+    if set(manifest) != {'split', 'draw', 'authorization'} or manifest['authorization'] != {
+        'participant_budget': 12, 'scan_budget': 15, 'gpu_hours': 3,
+        'scope': 'neurobolt-native-scaling', 'approved': True,
+    }:
+        raise ValueError('Missing or unexpected scaling authorization')
+    if any(set(row) != {'scan', 'role'} or row['role'] not in ('train', 'val') for row in rows):
+        raise ValueError('Invalid scan role')
+    from scaling_guard import validate_scaling, expected_validation_groups
+    if not refit:
+        held = frozenset(r['scan'].split('-', 1)[0] for r in rows if r['role'] == 'val')
+        if held not in expected_validation_groups(manifest['split']):
+            raise ValueError('Validation group differs from prespecified folds')
+    return validate_scaling(manifest['split'], manifest['draw'],
+                            [r['scan'] for r in rows if r['role'] == 'train'],
+                            [r['scan'] for r in rows if r['role'] == 'val'],
+                            budget=12, refit=refit)

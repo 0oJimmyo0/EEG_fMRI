@@ -1,3 +1,5 @@
+> **Active diagnostic:** The 12-participant NeuroBOLT scaling run is approved and underway under a three-A6000-hour cap. See [scaling report](pilot/BASELINE_NEUROBOLT_SCALING_REPORT.md) and [storage/environment snapshot](pilot/STORAGE_AND_ENVIRONMENTS.md). The test partition stays locked; stop after this diagnostic.
+
 # EEG–fMRI pilot
 
 **Current ICME status (Dec 11):** NeuroBOLT authorized bridge completed at `dcff3af` (1.122 A6000-hours). Static review of [report](pilot/BASELINE_NEUROBOLT_REPORT.md), [official-code patch](pilot/neurobolt/upstream.patch), training, selection and evaluation supports accepting the one-draw Thalamus comparator under the matched protocol, with exact paper-native split reproduction still BLOCKED. Native target r=.277, release-direct r=.241; spectral and frozen ridge remain competitive. One draw/ROI and five reused development participants do not establish general low-pair superiority. Neural and ridge checkpoint/penalty selection objectives differ (MSE vs correlation); retain native settings, report a matched-objective sensitivity before final comparative claims. No new training or private output verification in this review.
