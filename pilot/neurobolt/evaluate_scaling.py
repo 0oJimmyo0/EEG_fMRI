@@ -33,6 +33,9 @@ def main():
     args = parser.parse_args()
     if torch.cuda.device_count() != 1 or 'A6000' not in torch.cuda.get_device_name():
         raise ValueError('Expected exactly one A6000')
+    feature_check = json.loads((ROOT / 'feature-verification.json').read_text())
+    if feature_check != {'calibration_scans': 15, 'mode': 'upstream', 'band_dimensions': 520, 'labram_dimensions': 800}:
+        raise ValueError('Calibration feature provenance verification is incomplete')
     epoch = int((ROOT / f'{args.mode}-selected-epoch.txt').read_text())
     refit = ROOT / f'{args.mode}-refit'
     checkpoints = list(refit.glob(f'**/checkpoint-epoch{epoch}.pth'))

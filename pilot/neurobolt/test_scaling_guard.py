@@ -42,3 +42,19 @@ class ScalingManifestTest(unittest.TestCase):
         for authorization in ({}, {'approved': False}, {'approved': True}):
             with self.assertRaises(ValueError):
                 validate_manifest_rows({'split': {}, 'draw': [], 'authorization': authorization}, [])
+
+    def test_wrong_prespecified_group_rejected(self):
+        from guard import validate_manifest_rows
+        from scaling_guard import expected_validation_groups
+        split = {'train': [f'p{i:02d}-1' for i in range(12)] + [f'p{i:02d}-2' for i in range(3)]}
+        approval = {'participant_budget': 12, 'scan_budget': 15, 'gpu_hours': 3,
+                    'scope': 'neurobolt-native-scaling', 'approved': True}
+        manifest = {'split': split, 'draw': split['train'], 'authorization': approval}
+        with patch('scaling_guard.allowed_scans', side_effect=lambda s, groups: tuple(s['train'])):
+            correct = expected_validation_groups(split)[0]
+            wrong = set(correct)
+            wrong.pop()
+            wrong.add(next(p for p in sorted(f'p{i:02d}' for i in range(12)) if p not in correct))
+            rows = [{'scan': s, 'role': 'val' if s.split('-')[0] in wrong else 'train'} for s in split['train']]
+            with self.assertRaises(ValueError):
+                validate_manifest_rows(manifest, rows)

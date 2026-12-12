@@ -1,4 +1,4 @@
-> **Active diagnostic:** The 12-participant NeuroBOLT scaling run is approved and underway under a three-A6000-hour cap. See [scaling report](pilot/BASELINE_NEUROBOLT_SCALING_REPORT.md) and [storage/environment snapshot](pilot/STORAGE_AND_ENVIRONMENTS.md). The test partition stays locked; stop after this diagnostic.
+> **Active diagnostic:** The 12-participant NeuroBOLT scaling diagnostic is complete using 1.882 aggregate A6000 GPU-hours. Participant-macro Thalamus r improved from 0.277 at four participants to 0.334 at twelve on the same development cohort. See [scaling report](pilot/BASELINE_NEUROBOLT_SCALING_REPORT.md) and [storage/environment snapshot](pilot/STORAGE_AND_ENVIRONMENTS.md). The test partition stays locked; stop for review after this diagnostic.
 
 # EEG–fMRI pilot
 
