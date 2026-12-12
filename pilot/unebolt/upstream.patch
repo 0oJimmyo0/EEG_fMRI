@@ -1,0 +1,603 @@
+diff --git a/customized_losses.py b/customized_losses.py
+index 7512ed2..1084543 100644
+--- a/customized_losses.py
++++ b/customized_losses.py
+@@ -35,7 +35,7 @@ class CustomMSECorrLoss(torch.nn.Module):
+             y_true_centered = y_true - y_true_mean
+ 
+             numerator = (y_pred_centered * y_true_centered).sum(dim=0)
+-            denominator = torch.sqrt((y_pred_centered ** 2).sum(dim=0)) * torch.sqrt((y_true_centered ** 2).sum(dim=0))
++            denominator = torch.sqrt((y_pred_centered ** 2).sum(dim=0).clamp_min(1e-20)) * torch.sqrt((y_true_centered ** 2).sum(dim=0).clamp_min(1e-20))
+ 
+             temporal_correlation = numerator / (denominator + 1e-8)  # per-ROI temporal correlation
+             temporal_correlation_loss = 1 - temporal_correlation.mean()  # average over ROIs
+@@ -54,9 +54,11 @@ class CustomMSECorrLoss(torch.nn.Module):
+ 
+                 # stack (2, num_roi) and compute the Pearson correlation
+                 combined = torch.cat([pred_i, true_i], dim=0)  # (2, num_roi)
+-                correlation_matrix = torch.corrcoef(combined)  # (2, 2)
+-
+-                correlation = correlation_matrix[0, 1]  # Pearson correlation between pred and true
++                # corrcoef is undefined for constant vectors; use zero correlation there.
++                if torch.var(pred_i, unbiased=False) == 0 or torch.var(true_i, unbiased=False) == 0:
++                    correlation = pred_i.sum() * 0
++                else:
++                    correlation = torch.corrcoef(combined)[0, 1]
+                 batch_correlations.append(correlation)
+ 
+             # average Pearson-correlation loss over the batch
+diff --git a/dataset_maker/get_datasets.py b/dataset_maker/get_datasets.py
+index 18ec80a..ea2aea4 100644
+--- a/dataset_maker/get_datasets.py
++++ b/dataset_maker/get_datasets.py
+@@ -15,12 +15,16 @@ import math
+ import pickle
+ 
+ 
++_PERMITTED_SCANS = frozenset()
++
+ def download_vu_dataset(sub, scan, path_to_dataset, output_eegmneraw=False, out_eegchan='EEG', difumo_dim=64):
+     # File layout follows the public HuggingFace dataset NeurdyLab/NeuroBOLT
+     # (difumo_dim selects the DiFuMo resolution, e.g. 64 -> fMRI_difumo64):
+     #   <root>/EEG_set/sub{NN}-scan{MM}_eeg.set
+     #   <root>/fMRI_difumo{difumo_dim}/sub{NN}-scan{MM}_difumo{difumo_dim}_roi.pkl
+     patient = 'sub{:02d}-scan{:02d}'.format(int(sub), int(scan))
++    from unebolt_guard import verify_scan
++    verify_scan(patient, path_to_dataset, _PERMITTED_SCANS)
+     eeg_path_set_file = os.path.join(path_to_dataset, 'EEG_set', f'{patient}_eeg.set')
+     fMRI_path_difumo = os.path.join(path_to_dataset, f'fMRI_difumo{difumo_dim}',
+                                     f'{patient}_difumo{difumo_dim}_roi.pkl')
+@@ -151,34 +155,7 @@ def prepare_onesub_dataloader(args):
+ 
+ def prepare_full_dataloader(args):
+     if args.prepro_datapath:
+-        # Load preprocessed data
+-        try:
+-            with open(args.prepro_datapath, 'rb') as file:
+-                train_data, val_data, test_data, args_data = pickle.load(file)
+-        except FileNotFoundError:
+-            raise FileNotFoundError(f"File not found: {args.prepro_datapath}")
+-        except Exception as e:
+-            raise RuntimeError(f"Error loading data from {args.prepro_datapath}: {e}")
+-
+-        # Unpack data tensors
+-        eeg_train_tensor, fmri_train_tensor = train_data
+-        eeg_val_tensor, fmri_val_tensor = val_data
+-        eeg_test_tensor, fmri_test_tensor = test_data
+-
+-        # Create TensorDatasets
+-        train_dataset = torch.utils.data.TensorDataset(eeg_train_tensor, fmri_train_tensor)
+-        val_dataset = torch.utils.data.TensorDataset(eeg_val_tensor, fmri_val_tensor)
+-        test_dataset = torch.utils.data.TensorDataset(eeg_test_tensor, fmri_test_tensor)
+-
+-        # Optional: Log dataset creation
+-        print("Datasets successfully created:")
+-        print(f"  Train: {len(train_dataset)} samples")
+-        print(f"  Validation: {len(val_dataset)} samples")
+-        print(f"  Test: {len(test_dataset)} samples")
+-        return train_dataset, test_dataset, val_dataset
+-
+-    # No preprocessed pickle given: build from the public HuggingFace dataset
+-    # (downloads on first use, then caches each scan under <dataset_root>/cache/).
++        raise ValueError('Preprocessed split pickles are forbidden')
+     from dataset_maker import hf_data
+     return hf_data.build_split_datasets(args)
+ 
+diff --git a/dataset_maker/hf_data.py b/dataset_maker/hf_data.py
+index cc6a943..ee994dd 100644
+--- a/dataset_maker/hf_data.py
++++ b/dataset_maker/hf_data.py
+@@ -46,15 +46,7 @@ CROP = 3200
+ 
+ def ensure_dataset(data_root, repo_id=HF_REPO_ID, difumo_dim=64):
+     """Download the HuggingFace dataset into ``data_root`` if not already present."""
+-    eeg_dir = os.path.join(data_root, "EEG_set")
+-    fmri_dir = os.path.join(data_root, f"fMRI_difumo{difumo_dim}")
+-    if os.path.isdir(eeg_dir) and os.path.isdir(fmri_dir):
+-        return
+-    from huggingface_hub import snapshot_download
+-    os.makedirs(data_root, exist_ok=True)
+-    print(f"[hf_data] '{eeg_dir}' not found; downloading {repo_id} -> {data_root} ...")
+-    snapshot_download(repo_id=repo_id, repo_type="dataset", local_dir=data_root)
+-    print("[hf_data] download complete.")
++    raise ValueError('Automatic dataset downloads are disabled')
+ 
+ 
+ def _process_fmri_series(df_fmri, labels_roi_full, args):
+@@ -72,6 +64,8 @@ def _process_fmri_series(df_fmri, labels_roi_full, args):
+     if fmri_np.ndim < 2:
+         fmri_np = fmri_np[np.newaxis, ...]
+ 
++    if args.target_mode == 'release':
++        return fmri_np
+     fs = 1 / args.TR
+     nyquist = 0.5 * fs
+     low = 0.15 / nyquist
+@@ -84,6 +78,9 @@ def _process_fmri_series(df_fmri, labels_roi_full, args):
+ def _read_fmri(sub, scan, args):
+     """Read only the DiFuMo fMRI ROI pickle for the requested resolution (no EEG .set)."""
+     patient = 'sub{:02d}-scan{:02d}'.format(int(sub), int(scan))
++    from unebolt_guard import verify_scan
++    from dataset_maker import get_datasets
++    verify_scan(patient, args.dataset_root, get_datasets._PERMITTED_SCANS)
+     path = os.path.join(args.dataset_root, f'fMRI_difumo{args.difumo_dim}',
+                         f'{patient}_difumo{args.difumo_dim}_roi.pkl')
+     df_fmri = pd.read_pickle(path)
+@@ -129,59 +126,9 @@ def load_or_build_scan(sub, scan, args, cache_dir):
+     re-segmentation is needed for data cached by earlier versions.
+     """
+     patient = 'sub{:02d}-scan{:02d}'.format(int(sub), int(scan))
+-    eeg_cache = os.path.join(cache_dir, f"{patient}_16s_eeg.pkl")
+-    fmri_cache = os.path.join(
+-        cache_dir, f"{patient}_16s_difumo{args.difumo_dim}_{_sanitize(args.labels_roi)}_fmri.pkl")
+-    legacy_cache = os.path.join(cache_dir, f"{patient}_16s_{args.nb_roi}roi.pkl")
+-    os.makedirs(cache_dir, exist_ok=True)
+-
+-    def _load(path):
+-        if os.path.exists(path):
+-            with open(path, "rb") as f:
+-                return pickle.load(f)
+-        return None
+-
+-    def _save(path, obj):
+-        with open(path, "wb") as f:
+-            pickle.dump(obj, f)
+-
+-    eeg_blob = _load(eeg_cache)     # {"eeg": eeg_list, "select_ind": ...} or None
+-    fmri_list = _load(fmri_cache)   # fmri_list or None
+-    if eeg_blob is not None and fmri_list is not None:
+-        return eeg_blob["eeg"], fmri_list  # fast path: both decoupled caches present
+-
+-    legacy = _load(legacy_cache)    # (eeg_list, fmri_list) or None
+-    legacy_matches = legacy is not None and len(np.atleast_1d(legacy[1][0])) == args.nb_roi
+-
+-    eeg_list = eeg_blob["eeg"] if eeg_blob is not None else None
+-    select_ind = eeg_blob.get("select_ind") if eeg_blob is not None else None
+-
+-    # Migrate the (resolution-independent) EEG from the old combined cache, no re-segmentation.
+-    if eeg_list is None and legacy is not None:
+-        eeg_list, select_ind = legacy[0], None
+-        _save(eeg_cache, {"eeg": eeg_list, "select_ind": None})
+-
+-    # Migrate the fMRI target if the legacy cache is the same ROI resolution.
+-    if fmri_list is None and legacy_matches:
+-        fmri_list = legacy[1]
+-
+-    # If EEG is still missing, or we need select_ind to build the fMRI, run one full pass.
+-    if eeg_list is None or (fmri_list is None and select_ind is None):
+-        seg_eeg, seg_fmri, select_ind = _segment_scan(sub, scan, args)
+-        if eeg_list is None:
+-            eeg_list = seg_eeg
+-        if fmri_list is None:
+-            fmri_list = seg_fmri
+-        _save(eeg_cache, {"eeg": eeg_list, "select_ind": select_ind})
+-
+-    # New resolution with the EEG already cached: build only the fMRI target (no EEG .set read).
+-    if fmri_list is None:
+-        fmri_list = _segment_fmri(sub, scan, args, select_ind)
+-
+-    _save(fmri_cache, fmri_list)
+-    print(f"[hf_data] {patient}: {len(eeg_list)} samples "
+-          f"(eeg cache + difumo{args.difumo_dim}/{_sanitize(args.labels_roi)} fmri cache)")
+-    return eeg_list, fmri_list
++    # Avoid legacy, unversioned and cross-target caches: segment using authors' code.
++    eeg, fmri, _ = _segment_scan(sub, scan, args)
++    return eeg, fmri
+ 
+ 
+ def build_split_datasets(args):
+@@ -199,34 +146,27 @@ def build_split_datasets(args):
+ 
+     Each scan is segmented (or loaded from cache) and concatenated per split.
+     """
+-    ensure_dataset(args.dataset_root, difumo_dim=args.difumo_dim)
+-    cache_dir = os.path.join(args.dataset_root, "cache")
+-
+-    with open(args.split_file, "r", encoding="utf-8") as f:
++    import json
++    from unebolt_guard import validate_split, validate_view
++    from dataset_maker import get_datasets
++    get_datasets._PERMITTED_SCANS = frozenset()
++    with open(args.guard_manifest, encoding='utf-8') as f:
++        manifest = json.load(f)
++    with open(args.split_file, encoding='utf-8') as f:
+         split = yaml.safe_load(f)
+-
+-    eeg_data = {"train": [], "val": [], "test": []}
+-    fmri_data = {"train": [], "val": [], "test": []}
+-
+-    for split_name in ("train", "val", "test"):
+-        for scan in split.get(split_name) or []:
+-            sub_ind, scan_ind = re.findall(r'\d+', str(scan))
+-            print(f"[hf_data] preparing {scan} ({split_name}) ...")
+-            eeg_list, fmri_list = load_or_build_scan(sub_ind, scan_ind, args, cache_dir)
+-            eeg_data[split_name] += eeg_list
+-            fmri_data[split_name] += fmri_list
+-
+-    def make_dataset(split):
+-        eeg_tensor = convert_to_tensor(eeg_data[split])
+-        fmri_tensor = convert_to_tensor(fmri_data[split]).squeeze()
+-        return torch.utils.data.TensorDataset(eeg_tensor, fmri_tensor)
+-
+-    train_dataset = make_dataset("train")
+-    val_dataset = make_dataset("val")
+-    test_dataset = make_dataset("test")
+-
+-    print("Datasets successfully created:")
+-    print(f"  Train: {len(train_dataset)} samples")
+-    print(f"  Validation: {len(val_dataset)} samples")
+-    print(f"  Test: {len(test_dataset)} samples")
+-    return train_dataset, test_dataset, val_dataset
++    permitted = validate_split(manifest, split, refit=args.refit_epoch is not None)
++    validate_view(args.dataset_root, permitted)
++    get_datasets._PERMITTED_SCANS = permitted
++    training_eeg, training_bold, validation = [], [], []
++    for role in ('train', 'val'):
++        for scan in split[role]:
++            sub, run = re.findall(r'\d+', scan)
++            eeg, bold = load_or_build_scan(sub, run, args, None)
++            if role == 'train':
++                training_eeg += eeg; training_bold += bold
++            else:
++                validation.append((scan, torch.utils.data.TensorDataset(
++                    convert_to_tensor(eeg), convert_to_tensor(bold).squeeze(-1))))
++    train = torch.utils.data.TensorDataset(convert_to_tensor(training_eeg),
++                                           convert_to_tensor(training_bold).squeeze(-1))
++    return train, None, validation
+diff --git a/engine.py b/engine.py
+index 66a0212..b56fb31 100644
+--- a/engine.py
++++ b/engine.py
+@@ -135,58 +135,20 @@ def train_one_epoch(model: torch.nn.Module, criterion: torch.nn.Module,
+ 
+ 
+ @torch.no_grad()
+-def evaluate(data_loader, model, device, criterion=None, header='Test:', ch_names=None, metrics=['mse'],
+-             is_binary=True, spec_chan=None):
+-    input_chans = None
+-    if ch_names is not None:
+-        input_chans = utils.get_input_chans(ch_names)
+-    if criterion is None:
+-        criterion = CustomMSECorrLoss(loss_weights={"mse": 0.8, "temporal": 0.1, "roi": 0.1})
+-
+-    metric_logger = utils.MetricLogger(delimiter="  ")
+-
+-    # switch to evaluation mode
++def evaluate(data_loader, model, device, criterion=None, header='Val:', ch_names=None,
++             metrics=['mse'], is_binary=True, spec_chan=None, return_predictions=False):
++    """Evaluate one whole scan; composite loss and FC metrics are batch independent."""
++    input_chans = utils.get_input_chans(ch_names) if ch_names is not None else None
++    criterion = criterion or CustomMSECorrLoss(loss_weights={'mse': .8, 'temporal': .1, 'roi': .1})
+     model.eval()
+-    pred = []
+-    true = []
+-    for step, batch in enumerate(metric_logger.log_every(data_loader, 10, header)):
+-        EEG = batch[0]
+-        target = batch[-1]
+-        EEG = EEG.float().to(device, non_blocking=True) / 100
+-
+-        EEG = rearrange(EEG, 'B N (A T) -> B N A T', T=200)
+-        target = target.to(device, non_blocking=True)
+-        if is_binary:
+-            target = target.float().unsqueeze(-1)
+-
+-        # compute output
+-        with torch.cuda.amp.autocast(enabled=False):  # disabled to avoid NaN loss (kept from original)
+-            if input_chans is not None:
+-                output = model(EEG, input_chans=input_chans,input_chans_spect=spec_chan)
+-            else:
+-                output = model(EEG)
+-            loss = criterion(output, target)
+-
+-        output = output.cpu()
+-        target = target.cpu()
+-
+-        results = utils.get_metrics(output.numpy(), target.numpy(), metrics, is_binary)
+-        pred.append(output)
+-        true.append(target)
+-
+-        batch_size = EEG.shape[0]
+-        metric_logger.update(loss=loss.item())
+-        for key, value in results.items():
+-            metric_logger.meters[key].update(value, n=batch_size)
+-
+-    # gather the stats from all processes
+-    metric_logger.synchronize_between_processes()
+-    print('* loss {losses.global_avg:.3f}'
+-          .format(losses=metric_logger.loss))
+-    if len(true[0]) < 200:  # see if it's testing on whole scan
+-        pred = torch.cat(pred, dim=0).numpy()
+-        true = torch.cat(true, dim=0).numpy()
+-
+-    ret = utils.get_metrics(pred, true, metrics, is_binary)
+-    ret['loss'] = metric_logger.loss.global_avg
+-    return ret
++    pred, true = [], []
++    for eeg, target in data_loader:
++        eeg = rearrange(eeg.float().to(device) / 100, 'B N (A T) -> B N A T', T=200)
++        output = model(eeg, input_chans=input_chans, input_chans_spect=spec_chan) if input_chans is not None else model(eeg)
++        pred.append(output.float().cpu()); true.append(target.float().cpu())
++    pred, true = torch.cat(pred), torch.cat(true)
++    result = utils.get_metrics(pred.numpy(), true.numpy(), metrics, is_binary)
++    result['loss'] = float(criterion(pred, true))
++    if return_predictions:
++        result['predictions'], result['targets'] = pred.numpy(), true.numpy()
++    return result
+diff --git a/main.py b/main.py
+index afe285a..fd2fb70 100644
+--- a/main.py
++++ b/main.py
+@@ -15,6 +15,8 @@ we extend our gratitude to the authors for their contributions:
+ """
+ 
+ import argparse
++import hashlib
++import random
+ import datetime
+ import numpy as np
+ import time
+@@ -41,6 +43,9 @@ import models.unebolt_model
+ 
+ def get_args():
+     parser = argparse.ArgumentParser('UnEBOLT intra- and inter-subject training script', add_help=False)
++    parser.add_argument('--guard_manifest', required=True)
++    parser.add_argument('--target_mode', choices=('native', 'release'), default='native')
++    parser.add_argument('--refit_epoch', type=int, default=None)
+     parser.add_argument('--batch_size', default=64, type=int)
+     parser.add_argument('--epochs', default=20, type=int)
+     parser.add_argument('--update_freq', default=1, type=int)
+@@ -259,7 +264,11 @@ def initialize_encoder(model, args):
+         checkpoint = torch.hub.load_state_dict_from_url(
+             args.pretrained_weights, map_location='cpu', check_hash=True)
+     else:
+-        checkpoint = torch.load(args.pretrained_weights, map_location='cpu')
++        with open(args.pretrained_weights, 'rb') as f:
++            if hashlib.file_digest(f, 'sha256').hexdigest() != '7c50583826afac76c4ab18f43d958df40496c8229accc09ed6a227c9bb57c37c':
++                raise ValueError('Unexpected generic initialization')
++        with torch.serialization.safe_globals([argparse.Namespace, (np._core.multiarray.scalar, "numpy.core.multiarray.scalar"), np.dtype, np.dtypes.Float64DType, np.dtypes.Float32DType]):
++            checkpoint = torch.load(args.pretrained_weights, map_location='cpu', weights_only=True)
+     print("Initializing weights from %s" % args.pretrained_weights)
+ 
+     if args.train_test_mode == 'full_retainvu':
+@@ -290,6 +299,12 @@ def initialize_encoder(model, args):
+         if "relative_position_index" in key:
+             checkpoint_model.pop(key)
+ 
++    backbone = {k for k in state_dict if k.startswith(('patch_embed.', 'blocks.', 'pos_embed', 'time_embed', 'cls_token')) and 'relative_position_index' not in k}
++    missing_backbone = backbone - checkpoint_model.keys()
++    bad_shapes = [k for k in backbone & checkpoint_model.keys() if state_dict[k].shape != checkpoint_model[k].shape]
++    if missing_backbone or bad_shapes or len(backbone) < 200:
++        raise ValueError(f'Incomplete generic backbone: missing={len(missing_backbone)}, shapes={bad_shapes}')
++    print('Verified', len(backbone), 'backbone weights')
+     utils.load_state_dict(model, checkpoint_model, prefix=args.model_prefix)
+ 
+ 
+@@ -335,6 +350,8 @@ def get_dataset(args):
+ def main(args):
+     print(args)
+ 
++    if args.train_test_mode != 'interscan' or args.dataset != 'VU' or args.eval or args.resume or args.auto_resume or not args.pretrained_weights or args.pretrained_weights.startswith('https') or args.prepro_datapath or args.disable_eval_during_finetuning:
++        raise ValueError('Only guarded intersubject training from generic initialization is permitted')
+     device = torch.device(args.device)
+ 
+     # fix the seed for reproducibility
+@@ -343,6 +360,7 @@ def main(args):
+     torch.cuda.manual_seed(seed)
+     torch.cuda.manual_seed_all(seed)
+     np.random.seed(seed)
++    random.seed(seed)
+ 
+     cudnn.benchmark = True
+ 
+@@ -350,17 +368,8 @@ def main(args):
+     # ch_names: list of strings, channel names of the dataset. It should be in capital letters.
+     dataset_train, dataset_test, dataset_val, ch_names, metrics, spec_chan_ind = get_dataset(args)
+ 
+-    if args.disable_eval_during_finetuning:
+-        dataset_val = None
+-        dataset_test = None
+-
+-    if dataset_val is not None:
+-        sampler_val = torch.utils.data.SequentialSampler(dataset_val)
+-        if type(dataset_test) == list:
+-            sampler_test = [torch.utils.data.SequentialSampler(d) for d in dataset_test]
+-        else:
+-            sampler_test = torch.utils.data.SequentialSampler(dataset_test)
+-
++    if dataset_test is not None:
++        raise ValueError('Test data is forbidden')
+     if args.log_dir is not None:
+         os.makedirs(args.log_dir, exist_ok=True)
+         log_writer = utils.TensorboardLogger(log_dir=args.log_dir)
+@@ -380,48 +389,9 @@ def main(args):
+         shuffle=False
+     )
+ 
+-    if dataset_val is not None:
+-        if args.dataset == "VU" and args.train_test_mode == 'interscan':
+-            # One batch per scan, so val/test metrics (incl. per-scan FC) are computed
+-            # scan-by-scan. Batch size = samples / (number of scans in that split),
+-            # derived from the split file so it adapts automatically when the split changes.
+-            with open(args.split_file, "r", encoding="utf-8") as f:
+-                _split = yaml.safe_load(f)
+-            n_val = max(1, len(_split.get("val") or []))
+-            n_test = max(1, len(_split.get("test") or []))
+-            bs_val = max(1, len(dataset_val) // n_val)
+-            bs_test = max(1, len(dataset_test) // n_test)
+-        else:
+-            bs_val = len(dataset_val)
+-            bs_test = len(dataset_test)
+-
+-        data_loader_val = torch.utils.data.DataLoader(
+-            dataset_val, sampler=sampler_val,
+-            batch_size=bs_val,
+-            num_workers=args.num_workers,
+-            pin_memory=args.pin_mem,
+-            drop_last=False
+-        )
+-        if type(dataset_test) == list:
+-            data_loader_test = [torch.utils.data.DataLoader(
+-                dataset, sampler=sampler,
+-                # batch_size=int(1.5 * args.batch_size),
+-                batch_size=1,
+-                num_workers=args.num_workers,
+-                pin_memory=args.pin_mem,
+-                drop_last=False
+-            ) for dataset, sampler in zip(dataset_test, sampler_test)]
+-        else:
+-            data_loader_test = torch.utils.data.DataLoader(
+-                dataset_test, sampler=sampler_test,
+-                batch_size=bs_test,
+-                num_workers=args.num_workers,
+-                pin_memory=args.pin_mem,
+-                drop_last=False
+-            )
+-    else:
+-        data_loader_val = None
+-        data_loader_test = None
++    data_loader_val = [(scan, torch.utils.data.DataLoader(dataset, batch_size=args.batch_size,
++                       shuffle=False, num_workers=args.num_workers, pin_memory=args.pin_mem))
++                       for scan, dataset in dataset_val]
+ 
+     model = get_models(args)
+ 
+@@ -502,117 +472,37 @@ def main(args):
+         args=args, model=model, model_without_ddp=model_without_ddp,
+         optimizer=optimizer, loss_scaler=loss_scaler, model_ema=model_ema)
+ 
+-    if args.eval:
+-        test_mse = []
+-        test_corr = []
+-        for data_loader in data_loader_test:
+-            test_stats = evaluate(data_loader, model, device, criterion=criterion, header='Test:',
+-                                  ch_names=ch_names, metrics=metrics, is_binary=(args.nb_roi == 1))
+-            test_mse.append(test_stats['mse'])
+-            test_corr.append(test_stats['corr'])
+-        print(f"======MSE: {np.mean(test_mse)} {np.std(test_mse)}, corr: {np.mean(test_corr)} {np.std(test_corr)},"
+-              f"conn_spacorr:{test_stats['conn_spatial_corr']}")
+-        exit(0)
+-
+     print(f"Start training for {args.epochs} epochs")
+     start_time = time.time()
+-    max_corr_test = 0.0
+-    min_loss = 10
+-    for epoch in range(args.start_epoch, args.epochs):
++    if args.refit_epoch is not None and not (0 <= args.refit_epoch < args.epochs):
++        raise ValueError('Invalid selected refit epoch')
++    final_epoch = args.epochs if args.refit_epoch is None else args.refit_epoch + 1
++    for epoch in range(args.start_epoch, final_epoch):
+         if log_writer is not None:
+             log_writer.set_step(epoch * num_training_steps_per_epoch * args.update_freq)
+-
+-        train_stats = train_one_epoch(
+-            model, criterion, data_loader_train, optimizer,
++        train_stats = train_one_epoch(model, criterion, data_loader_train, optimizer,
+             device, epoch, loss_scaler, args.clip_grad, model_ema,
+             log_writer=log_writer, start_steps=epoch * num_training_steps_per_epoch,
+             lr_schedule_values=lr_schedule_values, wd_schedule_values=wd_schedule_values,
+             num_training_steps_per_epoch=num_training_steps_per_epoch, update_freq=args.update_freq,
+-            ch_names=ch_names, is_binary=args.nb_roi == 1, spec_chan=spec_chan_ind
+-        )
+-
+-        if data_loader_val is not None:
+-            val_stats = evaluate(data_loader_val, model, device, criterion=criterion, header='Val:',
+-                                 ch_names=ch_names, metrics=metrics, is_binary=args.nb_roi == 1)
+-            print(f"Correlation of the network on the {len(dataset_val)} val EEG: {val_stats['corr']:.2f}")
+-            test_stats = evaluate(data_loader_test, model, device, criterion=criterion, header='Test:',
+-                                  ch_names=ch_names, metrics=metrics, is_binary=args.nb_roi == 1)
+-            print(f"Correlation of the network on the {len(dataset_test)} test EEG: {test_stats['corr']:.2f}")
+-            train_corr = train_stats["corr"]
+-            val_mse = val_stats["loss"]
+-            val_corr = val_stats["corr"]
+-            test_mse = test_stats["mse"]
+-            test_corr = test_stats["corr"]
+-            conncorr = test_stats["conn_spatial_corr"]
+-            epochname = f"{epoch}" + f"-trcorr{train_corr:.2f}-valloss{val_mse:.4f}-valcorr{val_corr:.4f}-testmse{test_mse:.4f}-testcorr{test_corr:.4f}-conncorr{conncorr:.4f}"
+-            val_conncorr = val_stats["conn_spatial_corr"]
+-            print(f"[epoch {epoch}] Tcorr val/test = {val_corr:.4f}/{test_corr:.4f} | "
+-                  f"FC-corr val/test = {val_conncorr:.4f}/{conncorr:.4f} | "
+-                  f"test ConnMSE={test_stats['conn_mse']:.4f} "
+-                  f"F1@.25/.5={test_stats['f1_025']:.3f}/{test_stats['f1_05']:.3f}")
+-            if args.output_dir:
+-                _csv_path = os.path.join(args.output_dir, "metrics.csv")
+-                _write_header = not os.path.exists(_csv_path)
+-                with open(_csv_path, mode="a", encoding="utf-8") as _cf:
+-                    if _write_header:
+-                        _cf.write("epoch,train_corr,val_tcorr,val_fc_corr,test_tcorr,test_fc_corr,"
+-                                  "test_conn_mse,test_f1_025,test_f1_05,val_loss,test_mse\n")
+-                    _cf.write(f"{epoch},{train_corr:.6f},{val_corr:.6f},{val_conncorr:.6f},"
+-                              f"{test_corr:.6f},{conncorr:.6f},{test_stats['conn_mse']:.6f},"
+-                              f"{test_stats['f1_025']:.6f},{test_stats['f1_05']:.6f},"
+-                              f"{val_stats['loss']:.6f},{test_mse:.6f}\n")
+-            if min_loss > val_stats["loss"]:
+-                min_loss = val_stats["loss"]
+-                max_corr_test = test_stats["corr"]
+-                if args.output_dir and args.save_ckpt and test_corr > 0:
+-                    utils.save_model(
+-                        args=args, model=model, model_without_ddp=model_without_ddp, optimizer=optimizer,
+-                        loss_scaler=loss_scaler, epoch=epochname, model_ema=model_ema)
+-
+-            # Periodic save: keep a checkpoint every --save_ckpt_freq epochs
+-            # (--save_ckpt_freq 1 = every epoch), in addition to the best-val-loss one above.
+-            if args.output_dir and args.save_ckpt and args.save_ckpt_freq and (epoch + 1) % args.save_ckpt_freq == 0:
+-                utils.save_model(
+-                    args=args, model=model, model_without_ddp=model_without_ddp, optimizer=optimizer,
+-                    loss_scaler=loss_scaler, epoch=epochname, model_ema=model_ema)
+-
+-            print(f'Min loss val: {min_loss:.2f}, max corr test: {max_corr_test:.2f}')
+-            if log_writer is not None:
+-                for key, value in val_stats.items():
+-                    if key == 'corr':
+-                        log_writer.update(correlation=float(value), head="val", step=epoch)
+-                    elif key == 'mse':
+-                        log_writer.update(MSE=float(value), head="val", step=epoch)
+-                    elif key == 'loss':
+-                        log_writer.update(loss=float(value), head="val", step=epoch)
+-                    elif key == 'conn_spatial_corr':
+-                        log_writer.update(conn_spatial_corr=float(value), head="val", step=epoch)
+-
+-                for key, value in test_stats.items():
+-                    if key == 'corr':
+-                        log_writer.update(correlation=float(value), head="test", step=epoch)
+-                    elif key == 'mse':
+-                        log_writer.update(MSE=float(value), head="test", step=epoch)
+-                    elif key == 'loss':
+-                        log_writer.update(loss=float(value), head="test", step=epoch)
+-                    elif key == 'conn_spatial_corr':
+-                        log_writer.update(conn_spatial_corr=float(value), head="test", step=epoch)
+-
+-            log_stats = {**{f'train_{k}': float(v) for k, v in train_stats.items()},
+-                         **{f'val_{k}': float(v) for k, v in val_stats.items()},
+-                         **{f'test_{k}': float(v) for k, v in test_stats.items()},
+-                         'epoch': epoch,
+-                         'n_parameters': n_parameters}
+-        else:
+-            log_stats = {**{f'train_{k}': float(v) for k, v in train_stats.items()},
+-                         'epoch': epoch,
+-                         'n_parameters': n_parameters}
+-
++            ch_names=ch_names, is_binary=args.nb_roi == 1, spec_chan=spec_chan_ind)
++        log_stats = {**{f'train_{k}': float(v) for k,v in train_stats.items()},
++                     'epoch': epoch, 'n_parameters': n_parameters}
++        if args.refit_epoch is None:
++            participants = {}
++            for scan, loader in data_loader_val:
++                result = evaluate(loader, model, device, criterion=criterion, ch_names=ch_names,
++                                  metrics=metrics, is_binary=args.nb_roi == 1)
++                participants.setdefault(scan.split('-', 1)[0], []).append(result)
++            for key in ('loss','mse','corr','conn_spatial_corr','conn_mse','f1_025','f1_05'):
++                log_stats['val_' + key] = float(np.mean([np.mean([v[key] for v in group]) for group in participants.values()]))
++        elif epoch == args.refit_epoch and args.output_dir and args.save_ckpt:
++            utils.save_model(args=args, model=model, model_without_ddp=model_without_ddp,
++                             optimizer=optimizer, loss_scaler=loss_scaler, epoch=epoch, model_ema=model_ema)
+         if args.output_dir:
+-            if log_writer is not None:
+-                log_writer.flush()
+-            with open(os.path.join(args.output_dir, "log.txt"), mode="a", encoding="utf-8") as f:
+-                f.write(json.dumps(log_stats) + "\n")
++            if log_writer is not None: log_writer.flush()
++            with open(os.path.join(args.output_dir, 'log.txt'), 'a', encoding='utf-8') as f:
++                f.write(json.dumps(log_stats) + '\n')
+ 
+     total_time = time.time() - start_time
+     total_time_str = str(datetime.timedelta(seconds=int(total_time)))

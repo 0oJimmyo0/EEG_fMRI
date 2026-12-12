@@ -1,8 +1,8 @@
 # EEG–fMRI pilot
 
-**Current ICME status (Dec 12):** NeuroBOLT 4- and 12-participant native Thalamus bridge/diagnostic completed; [scaling report](pilot/BASELINE_NEUROBOLT_SCALING_REPORT.md) at ee65e9d. Participant r .277→.334, scan r .299→.358; all five dev improved. Partial paper replication, exact split blocked. No intermediate 8-person run now. Larger sample and changed fold/step counts confound causal attribution. One ROI, seed and subset only.
+**Current ICME status (Dec 12):** The four-participant [UnEBOLT pilot](pilot/BASELINE_UNEBOLT_REPORT.md) has completed its paper-native 64-ROI bridge. Participant-average r is 0.235 for UnEBOLT versus 0.265 band power, 0.247 frozen LaBraM and 0.279 frozen CBraMod with calibration-MSE-selected ridge. This is a different split from the paper. The release-direct arm is queued. Test participants remain locked; no new model or additional calibration data are authorized.
 
-**Next batch, after review/approval:** [UNEBOLT_PILOT_PROMPT.md](pilot/UNEBOLT_PILOT_PROMPT.md). Official UnEBOLT only, return to four-person pilot, native 64 ROI then release-direct; preserve test lock. No further NeuroBOLT scaling or new model-side modification. Reuse verified upstream resources, inspect automatic downloads and target-mode cache keys, preserve native loss. Proposed 2 aggregate GPU-hours subject to profiling. [Baseline-first workflow](pilot/BASELINE_FIRST_WORKFLOW.md), [storage snapshot](pilot/STORAGE_AND_ENVIRONMENTS.md). No experiments launched by this review.
+The prior NeuroBOLT 4- and 12-participant Thalamus diagnostic is complete; see the [scaling report](pilot/BASELINE_NEUROBOLT_SCALING_REPORT.md). Do not start another NeuroBOLT experiment. The [UnEBOLT prompt](pilot/UNEBOLT_PILOT_PROMPT.md) and [baseline-first workflow](pilot/BASELINE_FIRST_WORKFLOW.md) control the current batch.
 
 **Deferred method hypotheses:** [ICME_INNOVATION_CANDIDATES.md](pilot/ICME_INNOVATION_CANDIDATES.md). Complete and freeze baselines first; diagnose complementary signal, then test one residual or consistency adaptation, not both simultaneously. No authorization to launch new methods.
 
