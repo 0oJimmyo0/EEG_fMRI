@@ -1,8 +1,10 @@
 # EEG–fMRI pilot
 
+**Active CBraMod batch (Dec 12):** [CBraMod report](pilot/BASELINE_CBRAMOD_REPORT.md) records partial verified work. The historical release-direct references were independently replayed, official-source lineage was corrected, and the official model passed A6000 preflight and synthetic trainer checks. Random-backbone ridge reached participant-macro r=.2372 and the frozen pretrained encoder with a trained head reached .2650; full fine-tuning is in progress. Two aggregate A6000-hours are approved; keep the original four-person calibration split and locked test. Stop after this batch.
+
 **Current ICME status (Dec 12):** NeuroBOLT and UnEBOLT authorized bridges completed; [UnEBOLT report](pilot/BASELINE_UNEBOLT_REPORT.md) at 835157b. Native 64-ROI CBraMod .279 vs UnEBOLT .235; release-direct .269 vs .271 with CBraMod lower MSE. Both target protocols separate. Exact paper splits blocked, one calibration draw, no locked test. NeuroBOLT 4/12 diagnostic remains complete; no further scaling now.
 
-**Next proposed batch after review:** [ICME_VERIFIED_EXECUTION_PROMPT.md](pilot/ICME_VERIFIED_EXECUTION_PROMPT.md) is the controlling launch prompt, with mandatory independent checks and bounded automatic repairs. [CBRAMOD_BASELINE_PLAN.md](pilot/CBRAMOD_BASELINE_PLAN.md) supplies background. Official-code supervised pretrained/scratch CBraMod controls on same four-person release-direct protocol; verify source revision, then supervised LaBraM separately. No new model architecture yet. Keep test locked and no larger paired budget. Proposed cap 2 GPU-hours subject to approval/profile. No experiments launched by this review.
+**Controlling prompt:** [ICME_VERIFIED_EXECUTION_PROMPT.md](pilot/ICME_VERIFIED_EXECUTION_PROMPT.md), with mandatory independent checks and bounded automatic repairs; [CBRAMOD_BASELINE_PLAN.md](pilot/CBRAMOD_BASELINE_PLAN.md) supplies background. Supervised LaBraM is a separate later batch after review. No new model architecture or larger paired budget is authorized.
 
 **Deferred method hypotheses:** [ICME_INNOVATION_CANDIDATES.md](pilot/ICME_INNOVATION_CANDIDATES.md). Complete and freeze baselines first; diagnose complementary signal, then test one residual or consistency adaptation, not both simultaneously. No authorization to launch new methods.
 
