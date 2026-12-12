@@ -2,7 +2,7 @@
 
 **Current ICME status (Dec 12):** NeuroBOLT and UnEBOLT authorized bridges completed; [UnEBOLT report](pilot/BASELINE_UNEBOLT_REPORT.md) at 835157b. Native 64-ROI CBraMod .279 vs UnEBOLT .235; release-direct .269 vs .271 with CBraMod lower MSE. Both target protocols separate. Exact paper splits blocked, one calibration draw, no locked test. NeuroBOLT 4/12 diagnostic remains complete; no further scaling now.
 
-**Next proposed batch after review:** [CBRAMOD_BASELINE_PLAN.md](pilot/CBRAMOD_BASELINE_PLAN.md). Official-code supervised pretrained/scratch CBraMod controls on same four-person release-direct protocol; verify source revision, then supervised LaBraM separately. No new model architecture yet. Keep test locked and no larger paired budget. Proposed cap 2 GPU-hours subject to approval/profile. No experiments launched by this review.
+**Next proposed batch after review:** [ICME_VERIFIED_EXECUTION_PROMPT.md](pilot/ICME_VERIFIED_EXECUTION_PROMPT.md) is the controlling launch prompt, with mandatory independent checks and bounded automatic repairs. [CBRAMOD_BASELINE_PLAN.md](pilot/CBRAMOD_BASELINE_PLAN.md) supplies background. Official-code supervised pretrained/scratch CBraMod controls on same four-person release-direct protocol; verify source revision, then supervised LaBraM separately. No new model architecture yet. Keep test locked and no larger paired budget. Proposed cap 2 GPU-hours subject to approval/profile. No experiments launched by this review.
 
 **Deferred method hypotheses:** [ICME_INNOVATION_CANDIDATES.md](pilot/ICME_INNOVATION_CANDIDATES.md). Complete and freeze baselines first; diagnose complementary signal, then test one residual or consistency adaptation, not both simultaneously. No authorization to launch new methods.
 
