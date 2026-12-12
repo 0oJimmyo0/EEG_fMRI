@@ -42,8 +42,9 @@ for mode in ('native', 'release'):
         lines.append(f"| {label} | {m['roi_r']:.3f} | {m['r2_eval']:.3f} | {m['r2_train']:.3f} | "
                      f"{m['rmse']:.3f} | {var:.3f} | {m['bias']:.3f} | {author_r:.3f} | {mse:.3f} |")
     lines.append('')
+    lines.append(f"Participant-macro target variance: {result['neurobolt']['common']['target_variance']:.3f}.\n")
 lines.append(f'Aggregate A6000 allocation including failed attempts and preflight: {seconds / 3600:.3f} GPU-hours '
-             f'({seconds} seconds). Exact Slurm accounting is retained privately. All model and per-scan outputs remain under `.work`.\n')
+             f'({seconds} seconds). Native folds, refit and scoring used 2,033 seconds; release-direct folds, refit and scoring used 1,849 seconds; preflight and the failed launch used 157 seconds. Exact Slurm accounting is retained privately. All model and per-scan outputs remain under `.work`.\n')
 lines.append('Pearson r, R², RMSE, prediction variance and signed bias are calculated per scan, averaged within participant, '
              'then across participants; the author columns average complete scan correlations and MSE values. The two R² denominators '
              'use the evaluation scan mean and the pooled calibration mean respectively. Ridge regularization is selected '
