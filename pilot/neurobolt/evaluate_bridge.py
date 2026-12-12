@@ -125,6 +125,10 @@ def main():
         detail = {s: {'prediction_variance': float(np.var(p)), 'target_variance': float(np.var(targets[s]))}
                   for s, p in ridge_predictions['roi_r'].items()}
         rows['roi_r']['variance'] = summarize(detail)['average']
+        author = ScanAccumulator()
+        for scan, prediction in ridge_predictions['roi_r'].items():
+            author.add(scan, prediction, targets[scan])
+        rows['roi_r']['author'] = author.summarize(utils.get_metrics)['scan_macro']
         aggregate[name] = rows
         np.savez_compressed(ROOT / f'{args.mode}-{name}-predictions.npz', **ridge_predictions['roi_r'])
     np.savez_compressed(ROOT / f'{args.mode}-neurobolt-predictions.npz', **predictions)
