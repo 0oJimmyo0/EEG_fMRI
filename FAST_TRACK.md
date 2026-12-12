@@ -1,6 +1,6 @@
 # EEG–fMRI pilot
 
-**Current ICME priority:** NeuroBOLT only. The [replication status and safety gates](pilot/BASELINE_NEUROBOLT_REPORT.md) distinguish the historical smoke test from the outstanding official-code bridge. Keep five participants locked and limit the new batch to two aggregate A6000 GPU-hours.
+**Current ICME priority:** NeuroBOLT only. The [replication status and safety gates](pilot/BASELINE_NEUROBOLT_REPORT.md) distinguish the historical smoke test from the outstanding official-code bridge. Keep five participants locked and limit the new batch to two aggregate A6000 GPU-hours. The official-code bridge has passed permitted-scan and A6000 preflight checks; four calibration-only native-target folds are running under the two-GPU-hour cap.
 
 > **Next command:** [BASELINE_REPLICATION_PROMPT.md](pilot/BASELINE_REPLICATION_PROMPT.md). Reuse the authors' original cloned training/evaluation scripts, not a custom reimplementation. NeuroBOLT only; stop after the report. All prior data-access gates remain.
 
