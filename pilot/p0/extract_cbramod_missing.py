@@ -147,27 +147,9 @@ def main():
         "records": records,
         "elapsed_seconds": time.monotonic() - started,
     }
-    (output / "manifest.json").write_text(json.dumps(summary, sort_keys=True, indent=2) + …16860 tokens truncated… "r2_train": 0.055824495035538726,
-        "rmse": 0.9685452060826257,
-        "roi_r": 0.2708302959235177,
-        "target_variance": 0.9938195364491097
-      },
-      "reported_pearson_r": 0.2708,
-      "scan_average": {
-        "bias": -0.02862277361649268,
-        "constant_prediction_rois": 0.0,
-        "constant_target_rois": 0.0,
-        "edge_mse": 0.20367001109316848,
-        "edge_r": 0.2828819908099197,
-        "mse": 0.9426531601619527,
-        "prediction_variance": 0.17042062965086127,
-        "r2_eval": 0.05410868583002471,
-        "r2_train": 0.05424967910016162,
-        "rmse": 0.9704466795777105,
-        "roi_r": 0.2800525853644366,
-        "target_variance": 0.9960285275294308
-      }
-    }
-  },
-  "tolerance": 0.0001
-}
+    (output / "manifest.json").write_text(json.dumps(summary, sort_keys=True, indent=2) + "\n")
+    print("Completed missing pretrained and random CBraMod features.", flush=True)
+
+
+if __name__ == "__main__":
+    main()
