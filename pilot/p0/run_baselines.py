@@ -12,6 +12,7 @@ from sklearn.preprocessing import StandardScaler
 
 from guard import folds, participant, require_scans, roles
 from metrics import aggregate, complete_scan
+from feature_registry import resolve_cbramod_feature
 
 
 ROOT = Path(".work/runs/primary-cohort-p0")
@@ -37,39 +38,46 @@ def sha(path):
 
 
 def load_feature(scan, name, feature_verification):
-    if name == "band_power_ridge" or name == "frozen_labram_ridge":
+    # Only read explicitly authorized source rows. Do not infer model identity from scan membership.
+    manifest = json.loads((ROOT / "manifest.json").read_text())
+    if scan not in manifest["caches"]:
+        raise ValueError("Feature scan not in sealed manifest")
+    source_sha = manifest["caches"][scan]["context_sha256"]
+    context_path = CONTEXT / f"{scan}.npz"
+    if sha(context_path) != source_sha:
+        raise ValueError("Feature context checksum mismatch")
+    if name in ("band_power_ridge", "frozen_labram_ridge"):
         path = STAGE_D / f"{scan}-pooled.npz"
+        entry = json.loads((STAGE_D.parent / "upstream-extraction.json").read_text())["runs"][scan]
+        if entry["source"] != source_sha or sha(path) != entry["pooled"]:
+            raise ValueError("Spectral/LaBraM cache provenance mismatch")
         with np.load(path, allow_pickle=False) as z:
             raw = z["spectral"] if name == "band_power_ridge" else z["temporal"]
             feature = raw.transpose(0, 2, 1, 3).reshape(len(raw), -1) if name == "band_power_ridge" else raw
             frames, triggers = z["frames"], z["trigger_samples"]
         expected_shape = (567, 520) if name == "band_power_ridge" else (567, 800)
-    else:
-        if scan in json.loads(Path(".work/runs/unebolt-pilot/cbramod-upstream.json").read_text())["runs"]:
-            path = CB_PREV / f"{scan}.npz"
-        elif scan in json.loads(Path(".work/runs/cbramod-pilot/random-calibration.json").read_text())["runs"]:
-            path = CB_RANDOM / "random-calibration" / f"{scan}.npz"
-        elif scan in json.loads(Path(".work/runs/cbramod-pilot/random-development.json").read_text())["runs"]:
-            path = CB_RANDOM / "random-development" / f"{scan}.npz"
-        else:
-            model = "pretrained" if name == "frozen_cbramod_ridge" else "random"
-            path = ROOT / "cbramod-missing-retry1" / f"{model}-{scan}.npz"
+    elif name in ("frozen_cbramod_ridge", "random_cbramod_ridge"):
+        pre = json.loads((CB_PREV.parent / "cbramod-upstream.json").read_text())["runs"]
+        random_fit = json.loads((CB_RANDOM / "random-calibration.json").read_text())["runs"]
+        random_dev = json.loads((CB_RANDOM / "random-development.json").read_text())["runs"]
+        path, entry = resolve_cbramod_feature(
+            scan, name, pre, random_fit, random_dev, feature_verification["new_records"],
+            CB_PREV, CB_RANDOM, ROOT / "cbramod-missing-retry1",
+        )
+        if entry["source_context_sha256"] != source_sha or sha(path) != entry["sha256"]:
+            raise ValueError("CBraMod cache provenance mismatch")
         with np.load(path, allow_pickle=False) as z:
             feature = z["features"]
             frames, triggers = z["frames"], z["triggers"]
         expected_shape = (567, 800)
-        if path.parent.name == "cbramod-missing-retry1":
-            model = "pretrained" if name == "frozen_cbramod_ridge" else "random"
-            entry = feature_verification["new_records"][f"{model}:{scan}"]
-            if sha(path) != entry["sha256"]:
-                raise ValueError("New CBraMod feature hash changed after verification")
-    with np.load(CONTEXT / f"{scan}.npz", allow_pickle=False) as ctx:
+    else:
+        raise ValueError("Unknown feature model")
+    with np.load(context_path, allow_pickle=False) as ctx:
         if not (np.array_equal(frames, ctx["frames"]) and np.array_equal(triggers, ctx["trigger_samples"])):
             raise ValueError("Feature rows do not align with authorized source context")
     if feature.shape != expected_shape or not np.isfinite(feature).all():
         raise ValueError(f"Invalid {name} feature shape or values")
     return feature.astype(np.float64, copy=False)
-
 
 def load_target(scan, manifest, role, allowed):
     require_scans([scan], role, allowed)
@@ -171,7 +179,7 @@ def main():
                                                 if point["alpha"] == alpha) for row in rows]))
                  for alpha in GRID}
         selected[name] = min(GRID, key=lambda alpha: (means[alpha], alpha))
-    # Median of fold-selected grid values is frozen before any development target is loaded.
+    # Mean calibration-fold MSE minimizer is frozen before any development target is loaded.
     full_y = np.concatenate([targets[s] for s in train_scans])
     full_mean = full_y.mean(0)
     final_predictions = prediction_registry(("training_mean", *FEATURES))
