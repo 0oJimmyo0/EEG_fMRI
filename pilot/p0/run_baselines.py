@@ -16,6 +16,9 @@ from feature_registry import resolve_cbramod_feature
 
 
 ROOT = Path(".work/runs/primary-cohort-p0")
+# Preserve the original P0 inputs, seals and results; repaired runs use a new namespace.
+OUTPUT = ROOT / "correction-v2"
+PUBLIC_RESULTS = Path("pilot/p0/results/primary-cohort-corrected-v2.json")
 SPLIT_PATH = Path(".work/runs/neurobolt-round2/split.json")
 CONTEXT = Path(".work/runs/neurobolt-round2/context")
 STAGE_D = Path(".work/runs/stage-d-v1/upstream")
@@ -26,7 +29,7 @@ FEATURES = ("band_power_ridge", "frozen_labram_ridge", "frozen_cbramod_ridge", "
 
 
 def verify_seal():
-    seal = json.loads((ROOT / "baseline-code-seal-v3.json").read_text())
+    seal = json.loads((OUTPUT / "baseline-code-seal-v4.json").read_text())
     for filename, expected in seal["files_sha256"].items():
         if sha(filename) != expected:
             raise ValueError("Baseline code/configuration changed after verification")
@@ -151,6 +154,9 @@ def fold_scores(name, features, targets, train_scans, val_scans, fold_i):
 def main():
     start = time.monotonic()
     verify_seal()
+    for path in (OUTPUT / "baseline-results-private.json", OUTPUT / "development-predictions-private.npz", PUBLIC_RESULTS):
+        if path.exists():
+            raise FileExistsError("Refusing to overwrite corrected P0 results")
     manifest = json.loads((ROOT / "manifest.json").read_text())
     feature_verification = json.loads((ROOT / "feature-verification.json").read_text())
     split = json.loads(SPLIT_PATH.read_text())
@@ -210,10 +216,10 @@ def main():
                "training_recording_minutes": len(train_scans) * 567 * 2.1 / 60,
                "training_participants": 12, "training_scans": 15, "development_scans": 6,
                "locked_test_read": False}
-    private_path = ROOT / "baseline-results-private.json"
+    private_path = OUTPUT / "baseline-results-private.json"
     private_path.write_text(json.dumps(private, sort_keys=True, indent=2) + "\n")
     os.chmod(private_path, 0o600)
-    pred_path = ROOT / "development-predictions-private.npz"
+    pred_path = OUTPUT / "development-predictions-private.npz"
     np.savez_compressed(pred_path, **{f"{name}::{scan}": pred for name, rows in final_predictions.items() for scan, pred in rows.items()})
     os.chmod(pred_path, 0o600)
 
@@ -224,7 +230,7 @@ def main():
                                           "validation_participant_mse": row["validation"]["participant_average"]["mse"],
                                           "validation_scan_mse": row["validation"]["scan_average"]["mse"]}
                                          for row in fold_rows[name]]}
-    public = {"experiment": "ICME-P0-primary-cohort-baselines", "version": 1,
+    public = {"experiment": "ICME-P0-primary-cohort-baselines", "version": 2,
               "models": public_models,
               "validation": {"selection": "participant-macro complete-scan MSE; calibration only",
                              "ridge_alpha_rule": "alpha minimizing the mean participant-macro validation MSE across four grouped folds",
@@ -234,7 +240,7 @@ def main():
                                              for name, rows in fold_rows.items()}},
               "resource": {"cpu_runtime_seconds": private["runtime_seconds_cpu_including_dev_evaluation"],
                            "a6000_gpu_hours": 0.0122, "test_access": False}}
-    out = Path("pilot/p0/results/primary-cohort.json")
+    out = PUBLIC_RESULTS
     tmp = out.with_suffix(".partial")
     tmp.write_text(json.dumps(public, sort_keys=True, indent=2) + "\n")
     tmp.replace(out)
