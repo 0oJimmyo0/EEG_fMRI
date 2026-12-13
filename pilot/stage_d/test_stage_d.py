@@ -1,5 +1,20 @@
+Lmod has detected the following error: Unable to load module because of error
+when evaluating modulefile:
+     /panfs/accrepfs.vampire/accre/software/custom/StdEnvACCRE/2023.lua:
+[string "add_property( "lmod", "sticky")..."]:35: attempt to call a nil value
+(global 'check_vm')
+     Please check the modulefile and especially if there is a line number
+specified in the above message 
+While processing the following module(s):
+    Module fullname   Module Filename
+    ---------------   ---------------
+    StdEnvACCRE/2023  /panfs/accrepfs.vampire/accre/software/custom/StdEnvACCRE/2023.lua
 """Synthetic regression checks for Stage D. No data or checkpoint access."""
 import unittest
+import os
+from pathlib import Path
+import subprocess
+import sys
 
 import numpy as np
 from sklearn.linear_model import Ridge as SkRidge
@@ -12,6 +27,19 @@ from tokens import REGION_PICKS, bins, pooling, waveforms
 
 
 class StageDTests(unittest.TestCase):
+    def test_job_imports_stage_c_audit_before_f0_audit_package(self):
+        root = Path(__file__).resolve().parents[2]
+        job = (root / "pilot/stage_d/job.sbatch").read_text()
+        line = next(line for line in job.splitlines() if "PYTHONPATH=" in line)
+        value = line.split("PYTHONPATH=", 1)[1].strip().strip('"').replace("$PWD", str(root))
+        env = os.environ.copy()
+        env["PYTHONPATH"] = value
+        code = "import audit; from audit import CHANNELS, ROUND2, audited, cache; print(audit.__file__)"
+        result = subprocess.run([sys.executable, "-c", code], cwd=root, env=env,
+                                text=True, capture_output=True)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(Path(result.stdout.strip()), root / "pilot/stage_c/audit.py")
+
     def test_primal_and_dual(self):
         rng = np.random.default_rng(20)
         for n, d in ((50, 8), (12, 21)):

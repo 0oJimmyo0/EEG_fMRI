@@ -1,0 +1,228 @@
+Lmod has detected the following error: Unable to load module because of error
+when evaluating modulefile:
+     /panfs/accrepfs.vampire/accre/software/custom/StdEnvACCRE/2023.lua:
+[string "add_property( "lmod", "sticky")..."]:35: attempt to call a nil value
+(global 'check_vm')
+     Please check the modulefile and especially if there is a line number
+specified in the above message 
+While processing the following module(s):
+    Module fullname   Module Filename
+    ---------------   ---------------
+    StdEnvACCRE/2023  /panfs/accrepfs.vampire/accre/software/custom/StdEnvACCRE/2023.lua
+{
+  "independent_verification": {
+    "implementation": "SciPy Pearson, sklearn R2/MSE, independent covariance FC calculation",
+    "locked_test_access": false,
+    "maximum_absolute_metric_difference": 1.6653345369377348e-16,
+    "prediction_sha256": "971884e9610000794a85bbb78430beee88dd64447701a4b30722f4d0a6f42bc2",
+    "source_manifest_sha256": "dc542c4fd490ddb9304e3060a8611cabe709d2770369dbe9fcfdd4e1dc9bc120"
+  },
+  "models": {
+    "band_power_ridge": {
+      "development_metrics": {
+        "participant_average": {
+          "bias": -0.08879971612343125,
+          "constant_prediction_rois": 0.0,
+          "constant_target_rois": 0.0,
+          "edge_mse": 0.1661286099924154,
+          "edge_r": 0.36328048346286707,
+          "mse": 0.92642179505585,
+          "prediction_variance": 0.056038238471916045,
+          "r2_eval": 0.06795681160525084,
+          "r2_train": 0.06812658391037968,
+          "rmse": 0.9619295446051046,
+          "roi_r": 0.28164957158930903,
+          "target_variance": 0.9938195364491097
+        },
+        "scan_average": {
+          "bias": -0.08560253366996896,
+          "constant_prediction_rois": 0.0,
+          "constant_target_rois": 0.0,
+          "edge_mse": 0.17472958475630462,
+          "edge_r": 0.34534453006633825,
+          "mse": 0.924010212903493,
+          "prediction_variance": 0.05842605577439131,
+          "r2_eval": 0.07235120924263257,
+          "r2_train": 0.0724945062064631,
+          "rmse": 0.9607485739719914,
+          "roi_r": 0.28889005211090457,
+          "target_variance": 0.9960285275294308
+        }
+      },
+      "features": "four-bin band-power features",
+      "label": "Band power + ridge",
+      "verification_status": "verified"
+    },
+    "frozen_cbramod_ridge": {
+      "development_metrics": {
+        "participant_average": {
+          "bias": -0.028192198876111074,
+          "constant_prediction_rois": 0.0,
+          "constant_target_rois": 0.0,
+          "edge_mse": 0.1568863358602896,
+          "edge_r": 0.37541754537781247,
+          "mse": 0.9062809890448202,
+          "prediction_variance": 0.05319743545851474,
+          "r2_eval": 0.0883631739463002,
+          "r2_train": 0.08852738183836259,
+          "rmse": 0.9515282211370695,
+          "roi_r": 0.29906049241259086,
+          "target_variance": 0.9938195364491097
+        },
+        "scan_average": {
+          "bias": -0.03991722585907722,
+          "constant_prediction_rois": 0.0,
+          "constant_target_rois": 0.0,
+          "edge_mse": 0.1647457544683557,
+          "edge_r": 0.35750471017027613,
+          "mse": 0.9063326882491715,
+          "prediction_variance": 0.05713731102776007,
+          "r2_eval": 0.09024714921689907,
+          "r2_train": 0.09038579458894107,
+          "rmse": 0.951618564957801,
+          "roi_r": 0.30694238713161,
+          "target_variance": 0.9960285275294308
+        }
+      },
+      "features": "official pretrained CBraMod pooled features; 800 dimensions",
+      "label": "Frozen pretrained CBraMod + ridge",
+      "verification_status": "verified"
+    },
+    "frozen_labram_ridge": {
+      "development_metrics": {
+        "participant_average": {
+          "bias": 0.0267004176271688,
+          "constant_prediction_rois": 0.0,
+          "constant_target_rois": 0.0,
+          "edge_mse": 0.13284393434265052,
+          "edge_r": 0.4210116979874476,
+          "mse": 0.924068213045808,
+          "prediction_variance": 0.03263940082060566,
+          "r2_eval": 0.0702566591233306,
+          "r2_train": 0.07042707994438568,
+          "rmse": 0.960957354769377,
+          "roi_r": 0.2763358582550829,
+          "target_variance": 0.9938195364491097
+        },
+        "scan_average": {
+          "bias": 0.01363072269687532,
+          "constant_prediction_rois": 0.0,
+          "constant_target_rois": 0.0,
+          "edge_mse": 0.1435521560412074,
+          "edge_r": 0.39807152976307103,
+          "mse": 0.9198132193447878,
+          "prediction_variance": 0.03538567785935639,
+          "r2_eval": 0.07648658222855206,
+          "r2_train": 0.07663039319313832,
+          "rmse": 0.9587617626465742,
+          "roi_r": 0.29060685169553063,
+          "target_variance": 0.9960285275294308
+        }
+      },
+      "feature_identity": {
+        "atol": 0.001,
+        "checkpoint_sha256": "7c50583826afac76c4ab18f43d958df40496c8229accc09ed6a227c9bb57c37c",
+        "maximum_absolute_error": 0.0,
+        "official_revision": "c431221e6cfd23dbfa9950e0180682fb322b0548",
+        "rtol": 0.001,
+        "scan_count": 21,
+        "state_fingerprint_sha256": "f4c39e984c0df024fce3d77ca148f5611a8ea4a8e19c731d3a3e43cd59af0173",
+        "status": "exact official replay match"
+      },
+      "features": "official LaBraM pooled temporal features; 800 dimensions",
+      "label": "Frozen LaBraM + ridge",
+      "verification_status": "verified"
+    },
+    "random_cbramod_ridge": {
+      "development_metrics": {
+        "participant_average": {
+          "bias": -0.019343664790111476,
+          "constant_prediction_rois": 0.0,
+          "constant_target_rois": 0.0,
+          "edge_mse": 0.14117947642439826,
+          "edge_r": 0.37479914805768577,
+          "mse": 0.9271647152706608,
+          "prediction_variance": 0.03275408627040418,
+          "r2_eval": 0.06716429148531607,
+          "r2_train": 0.06733523053957165,
+          "rmse": 0.9625245980339177,
+          "roi_r": 0.25986322553919516,
+          "target_variance": 0.9938195364491097
+        },
+        "scan_average": {
+          "bias": -0.02070869663185888,
+          "constant_prediction_rois": 0.0,
+          "constant_target_rois": 0.0,
+          "edge_mse": 0.14898557636020462,
+          "edge_r": 0.35991420682658704,
+          "mse": 0.9253922531600288,
+          "prediction_variance": 0.03520637989234447,
+          "r2_eval": 0.0709367766884986,
+          "r2_train": 0.07108104756496551,
+          "rmse": 0.9616497394143959,
+          "roi_r": 0.26969415601151475,
+          "target_variance": 0.9960285275294308
+        }
+      },
+      "features": "independently initialized official CBraMod pooled features; 800 dimensions",
+      "label": "Frozen random CBraMod + ridge",
+      "verification_status": "verified"
+    },
+    "training_mean": {
+      "development_metrics": {
+        "participant_average": {
+          "bias": -0.008321115700032442,
+          "constant_prediction_rois": 64.0,
+          "constant_target_rois": 0.0,
+          "edge_mse": 0.3217308376308955,
+          "edge_r": 0.0,
+          "mse": 0.9939766711305683,
+          "prediction_variance": 3.345270696324494e-06,
+          "r2_eval": -0.00018469653728759756,
+          "r2_train": 0.0,
+          "rmse": 0.9969450082672658,
+          "roi_r": 0.0,
+          "target_variance": 0.9938195364491097
+        },
+        "scan_average": {
+          "bias": -0.007223642229973682,
+          "constant_prediction_rois": 64.0,
+          "constant_target_rois": 0.0,
+          "edge_mse": 0.3109453929465886,
+          "edge_r": 0.0,
+          "mse": 0.9961601846443039,
+          "prediction_variance": 3.345270696324494e-06,
+          "r2_eval": -0.00015591435072480285,
+          "r2_train": 0.0,
+          "rmse": 0.9980427668700637,
+          "roi_r": 0.0,
+          "target_variance": 0.9960285275294308
+        }
+      },
+      "features": "training-target mean; no EEG feature encoder",
+      "label": "Training mean",
+      "verification_status": "verified"
+    }
+  },
+  "protocol": {
+    "dataset_release_sha": "dcec0d2c7fb2e8902b54f5b0245e847667937ea4",
+    "development_participants": 5,
+    "development_scans": 6,
+    "feature_window": "16 seconds; 567 frames per scan",
+    "locked_test_access": false,
+    "selection": "participant-grouped calibration folds; participant-macro complete-scan MSE; refit on all 12 training participants",
+    "target": "release-direct 64-ROI BOLD",
+    "training_participants": 12,
+    "training_scans": 15
+  },
+  "random_cbramod_reference": {
+    "implementation": "scikit-learn StandardScaler + Ridge(solver=svd); alpha scaled by training sample count",
+    "locked_test_access": false,
+    "max_abs_prediction_difference": 3.552713678800501e-15,
+    "selected_alpha": 10.0
+  },
+  "result_sha256": "a455913e46af1d5e897e5cff0f7d0e75cfd539485fb07cb9fa67b7e2e4b90af3",
+  "schema": "icme-verified-p0-baseline-registry-v1",
+  "source_result": "primary-cohort-corrected-v2.json",
+  "status": "verified for the declared project-matched frozen-feature/readout protocol"
+}

@@ -1,3 +1,14 @@
+Lmod has detected the following error: Unable to load module because of error
+when evaluating modulefile:
+     /panfs/accrepfs.vampire/accre/software/custom/StdEnvACCRE/2023.lua:
+[string "add_property( "lmod", "sticky")..."]:35: attempt to call a nil value
+(global 'check_vm')
+     Please check the modulefile and especially if there is a line number
+specified in the above message 
+While processing the following module(s):
+    Module fullname   Module Filename
+    ---------------   ---------------
+    StdEnvACCRE/2023  /panfs/accrepfs.vampire/accre/software/custom/StdEnvACCRE/2023.lua
 # F0 baseline-fidelity audit
 
 **Date:** 2026-12-13
@@ -80,6 +91,10 @@ The repair ledger is [pilot/p0/REPAIR_LEDGER.md](p0/REPAIR_LEDGER.md). The block
 5. P0 is a matched frozen-feature/readout benchmark, not a neural baseline training comparison. No architecture innovation or next-stage model is authorized by this report.
 
 **Recommendation:** accept the corrected P0 readout results with the stated model-fidelity limitations. Keep the overall fidelity gate open and stop at F0 for review. Do not start F1, UnEBOLT follow-up, another baseline, or an innovation until approval.
+
+## F0.2 closeout supplement
+
+F0.2 supersedes the LaBraM-cache portion of blocker 3 above for the Stage D temporal features consumed by P0. The actual P0 feature family was replayed using the pinned official LaBraM implementation and checkpoint on all 21 authorized training/development scans; every cached temporal feature matched exactly. No P0 feature, prediction, fit or metric was changed. Historical cache families not consumed by P0 remain outside this verification. Details, aggregate evidence and the final registry are in [F0.2 report](F0_2_LABRAM_CACHE_REPORT.md), [aggregate replay evidence](audit/evidence/F0_2_LABRAM_REPLAY_EVIDENCE.json), and [verified P0 registry](p0/results/verified-baseline-registry.json).
 
 ## F0.1 closeout supplement
 

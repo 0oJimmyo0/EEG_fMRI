@@ -1,4 +1,17 @@
+Lmod has detected the following error: Unable to load module because of error
+when evaluating modulefile:
+     /panfs/accrepfs.vampire/accre/software/custom/StdEnvACCRE/2023.lua:
+[string "add_property( "lmod", "sticky")..."]:35: attempt to call a nil value
+(global 'check_vm')
+     Please check the modulefile and especially if there is a line number
+specified in the above message 
+While processing the following module(s):
+    Module fullname   Module Filename
+    ---------------   ---------------
+    StdEnvACCRE/2023  /panfs/accrepfs.vampire/accre/software/custom/StdEnvACCRE/2023.lua
 # ICME P0 — corrected primary-cohort frozen baselines
+
+**F0.2 feature provenance:** The P0-consumed Stage D LaBraM temporal features match the pinned official LaBraM encoder and generic checkpoint exactly on all 21 permitted training/development scans. The independent P0 metric replay also passed. See [F0.2 cache verification](F0_2_LABRAM_CACHE_REPORT.md) and the [verified baseline registry](p0/results/verified-baseline-registry.json).
 
 **Status:** verified for the authorized project-matched frozen-feature/readout protocol. This is not an exact NeuroBOLT or LaBraM paper reproduction. The five locked test participants/eight scans were not accessed.
 

@@ -1,3 +1,14 @@
+Lmod has detected the following error: Unable to load module because of error
+when evaluating modulefile:
+     /panfs/accrepfs.vampire/accre/software/custom/StdEnvACCRE/2023.lua:
+[string "add_property( "lmod", "sticky")..."]:35: attempt to call a nil value
+(global 'check_vm')
+     Please check the modulefile and especially if there is a line number
+specified in the above message 
+While processing the following module(s):
+    Module fullname   Module Filename
+    ---------------   ---------------
+    StdEnvACCRE/2023  /panfs/accrepfs.vampire/accre/software/custom/StdEnvACCRE/2023.lua
 # Experiment findings and artifact index
 
 This index collects the public research findings and identifies which execution artifacts are published. Reports distinguish paper results, faithful reproductions, authorized-split bridges, and matched-task comparisons. The five locked test participants remain inaccessible.
@@ -11,7 +22,7 @@ This index collects the public research findings and identifies which execution 
 | NeuroBOLT | Authorized four-person bridge and 12-person scaling diagnostic; exact paper split blocked by locked-partition policy; scaling is consistent with data scarcity but does not establish causality | [Four-person report](BASELINE_NEUROBOLT_REPORT.md), [scaling report](BASELINE_NEUROBOLT_SCALING_REPORT.md), [curve plots](neurobolt/) |
 | UnEBOLT | Official architecture and training engine run on the authorized four-person split; native and release-direct target arms and matched controls reported separately; results are partial reproductions | [UnEBOLT report](BASELINE_UNEBOLT_REPORT.md), [implementation and safeguards](unebolt/) |
 | CBraMod | Frozen, random, trained-head, pretrained fine-tuning, and random full-training arms; corrected aggregate curves, participant-paired differences, connectivity, and compute are reported | [CBraMod report](BASELINE_CBRAMOD_REPORT.md), [`cbramod/results`](cbramod/results/) |
-| F0 baseline fidelity | Official-source audits, launch gates, production checkpoint loading, patched-code inventory, test outcomes, unresolved historical `ctx16` cache identity issue | [F0 fidelity report](BASELINE_FIDELITY_AUDIT_REPORT.md), [test log](audit/F0_TEST_LOG.txt), [F0.1 test log](audit/F0_1_TEST_LOG.md), [repair ledger](audit/F0_1_REPAIR_LEDGER.md), [GPU replay evidence](audit/evidence/F0_1_GPU_REPLAY_EVIDENCE.md), [proposed F0.2 targeted check](F0_2_LABRAM_CACHE_PLAN.md) |
+| F0 baseline fidelity | Official-source audits, launch gates, production checkpoint loading, patched-code inventory, and completed F0.2 parity verification of the exact LaBraM feature family used by P0; historical unused `ctx16` cache identity remains unresolved | [F0 fidelity report](BASELINE_FIDELITY_AUDIT_REPORT.md), [F0.2 report](F0_2_LABRAM_CACHE_REPORT.md), [verified P0 registry](p0/results/verified-baseline-registry.json), [F0.2 repair ledger](audit/F0_2_REPAIR_LEDGER.md), [F0.2 aggregate replay evidence](audit/evidence/F0_2_LABRAM_REPLAY_EVIDENCE.json), [test log](audit/F0_TEST_LOG.txt), [F0.1 test log](audit/F0_1_TEST_LOG.md), [F0.1 repair ledger](audit/F0_1_REPAIR_LEDGER.md), [F0.1 GPU replay evidence](audit/evidence/F0_1_GPU_REPLAY_EVIDENCE.md) |
 
 The P0 and CBraMod result directories contain machine-readable aggregate results and training curves. NeuroBOLT training curves are included as plots; UnEBOLT's complete 20-epoch train/validation/MSE curve values are tabulated in its report. The Stage C and Stage D reports preserve their tested comparisons and decision outcomes.
 
@@ -30,5 +41,5 @@ The superseded P0 seal generator drafts `seal_correction_v5.py` through `seal_co
 - The original NeuroBOLT and UnEBOLT paper splits include scans that are locked here. Their public reports therefore label the executed results as authorized-split bridges or partial reproductions.
 - NeuroBOLT's 12-participant diagnostic is a single seed/subset comparison on a reused development cohort, not a causal learning-curve estimate.
 - UnEBOLT's native target transformation uses run statistics from each evaluated run; the release-direct arm has a different scale and is reported separately.
-- The historical ROUND2 `ctx16` LaBraM cache does not match the exact current A6000 extractor replay within predeclared tolerance. Its checkpoint and source hashes were not recorded when produced. The failure and source-parity pass are both published; the cache was not silently replaced. P0 uses a separate Stage D pooled feature family; whether those consumed arrays match is the question in the proposed F0.2 plan, which has not been executed.
+- The historical ROUND2 `ctx16` LaBraM cache does not match the exact current A6000 extractor replay within predeclared tolerance. Its checkpoint and source hashes were not recorded when produced. The failure and source-parity pass remain documented; the unused cache was not replaced. F0.2 separately replayed P0's Stage D pooled feature family from the pinned official checkpoint and found exact equality on all 21 allowed scans.
 - Earlier result artifacts, including the invalid P0 v1 random-CBraMod output, are retained with explicit validity labels. Corrected results supersede only the affected result family.
