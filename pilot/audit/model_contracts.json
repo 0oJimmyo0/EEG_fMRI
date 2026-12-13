@@ -1,0 +1,42 @@
+{
+  "schema": "eegfmri-model-replication-contracts-v1",
+  "models": {
+    "NeuroBOLT": {
+      "paper": "https://arxiv.org/abs/2410.05341",
+      "official_repository": "https://github.com/soupeeli/NeuroBOLT",
+      "revision": "b51b966516a9b0c0a87e6ee6a7b997101a443394",
+      "readme_environment": "Python 3.9; PyTorch 2.0; CUDA 11.8; LaBraM-base initialization",
+      "readme_entrypoints": ["main.py", "engine.py", "dataset_maker/get_datasets.py", "utils.py"],
+      "paper_execution_discrepancies": ["paper inter-subject split 18/5/6 differs from authorized 12/5/5 participant split", "paper Appendix D reports no additional EEG high-pass for main experiment while released loader applies 0.5 Hz high-pass", "paper reports seven-signal evaluation; current P0 is 64 ROI matched benchmark"],
+      "current_f0_status": "source and README reviewed; prior official-code bridge reports are evidence, but full native parity and every production checkpoint load remain unverified"
+    },
+    "UnEBOLT": {
+      "paper": "https://proceedings.mlr.press/v315/li26g.html",
+      "official_repository": "https://github.com/neurdylab/UnEBOLT",
+      "revision": "09a382897b85820854ddd4e47a1f851fa43d32d9",
+      "readme_environment": "Python 3.9; PyTorch 2.0; CUDA 11.8; LaBraM-base initialization",
+      "readme_entrypoints": ["main.py", "engine.py", "inference.py", "dataset.py", "losses.py"],
+      "paper_execution_discrepancies": ["README training recipe specifies 20 epochs; paper configuration and local patch semantics require an explicit reconciliation", "README may automatically download/caches data and inference defaults to test", "project's existing BOLD regression adaptation differs from native UnEBOLT objective"],
+      "current_f0_status": "source and README reviewed; previous pilot is project-matched adaptation, not exact native reproduction; no new execution authorized"
+    },
+    "CBraMod": {
+      "paper": "https://proceedings.iclr.cc/paper_files/paper/2025/file/bbbd6d915cb90be21c1254a82d45cedd-Paper-Conference.pdf",
+      "official_repository": "https://github.com/wjq-learning/CBraMod",
+      "revision": "b9e961003214326972c567eff390e75b0287e32a",
+      "checkpoint_sha256": "0792cb808c14e6b7a2bb2ce1dff379bc47bc54c49a779825bdfeb33bf8157178",
+      "readme_environment": "README provides requirements-based setup; pretrained checkpoint hosted by weighting666/CBraMod",
+      "readme_entrypoints": ["pretrain_main.py", "finetune_main.py", "models/cbramod.py"],
+      "paper_execution_discrepancies": ["paper benchmarks EEG classification; P0 frozen ridge and supervised EEG-to-BOLD are task adaptations"],
+      "current_f0_status": "official raw encoder and checkpoint replay verified exactly for pretrained and random feature families on all 21 authorized scans; task-specific adaptation is not a native paper reproduction"
+    },
+    "LaBraM": {
+      "paper": "https://openreview.net/notes/edits/attachment?id=UCYxa2zEe4&name=pdf",
+      "official_repository": "https://github.com/935963004/LaBraM",
+      "revision": "c431221e6cfd23dbfa9950e0180682fb322b0548",
+      "readme_environment": "Python 3.11; PyTorch 2.0.1; CUDA 11.8; native channel map and tokenizer",
+      "readme_entrypoints": ["main_pretrain.py", "run_class_finetuning.py", "models/", "datasets/"],
+      "paper_execution_discrepancies": ["official downstream tasks are EEG classification; frozen ridge to BOLD is a project probe", "historical feature extraction used fork revision 72023b7cad5e864442441855e3e3a1195d7e532c and still needs numerical parity to official revision"],
+      "current_f0_status": "official and fork source revisions identified; forward-output parity and complete production weight equality remain unverified"
+    }
+  }
+}

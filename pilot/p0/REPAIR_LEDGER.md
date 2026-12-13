@@ -57,3 +57,36 @@ Failures below preceded final development scoring; no choice was made from devel
 ## Remaining P0 failures
 
 No unresolved failures. Do not interpret a later model's low score as an implementation defect without a reproducible correctness check.
+
+## F0 corrected random-CBraMod feature identity — attempt 1
+
+- Finding: independent source review showed that the v1 random-CBraMod readout used pretrained features on the ten overlapping historical scans and random features on eleven newly extracted training scans.
+- Root cause: the cache loader matched scan membership before dispatching on the requested encoder family. Valid shapes and checksums did not establish model identity.
+- Regression coverage: model-first feature resolution tests reject overlapping, duplicated, missing, wrong-hash, unregistered and unauthorized cache rows. The actual loader was also checked on all 15 training and six development scans.
+- Correction: `feature_registry.py` selects by model family first, requires a unique cache candidate and checks its source and file hashes. All corrections use the new correction-v2 namespace; v1 output remains unchanged and invalid for the random row.
+- Verification: both official CBraMod encoders were strictly instantiated from the same official source; the pretrained checkpoint SHA-256 is `0792cb...57178`; pretrained and random state fingerprints differ. Historical and newly extracted features match official encoder replay exactly across all 21 scans and 11,907 windows per encoder (zero maximum absolute and relative-L2 error). Feature identity verification read no development BOLD and no locked data.
+- Impact: all v1 random-CBraMod validation choices, predictions, metrics and ranking are invalid. Corrected results are independently recomputed and stored in `primary-cohort-corrected-v2.json`. Other P0 model rows reproduce within floating-point tolerance.
+
+## P0 test import path — attempts 1–3
+
+- Failure: test discovery first could not resolve `pilot/extract.py`, then `pilot/icme/extract_frozen.py`, and then resolved a legacy top-level `audit` import to the new package rather than `pilot/stage_c/audit.py`.
+- Root cause: the P0 test suite depends on several isolated project paths and import precedence matters because of the legacy module name.
+- Correction: the audit runner constructs the complete ordered path, placing `pilot/stage_c` before `pilot`, and includes the official CBraMod checkout and repository root.
+- Verification: the final runner passes all 27 P0 tests and four audit-gate tests; its complete static run compiled 337 Python files and checked 83 shell/Slurm files with no syntax failures.
+- Impact: failed invocations opened no data and wrote no results.
+
+## Independent scikit-learn grouped ridge replay — attempt 1
+
+- Failure: the first verifier run raised `KeyError: 'mse'` before writing verification output.
+- Root cause: the independently computed fold aggregate returns nested scan/participant summaries; the new reference read the metric at the wrong level.
+- Regression test: synthetic two-scan/one-participant plus one-scan/second-participant metrics assert participant-macro weighting and exercise the helper used by the independent selection.
+- Correction: select from `participant_average.mse` through a named helper. No fit or selection rule changed.
+- Verification: independent scikit-learn grouped alpha selection matched α=10; predictions matched to `3.55e-15`, and complete-scan metrics matched to `1.67e-16`.
+- Impact: the earlier completed corrected fit and predictions were retained; the failed verifier wrote no result. The final verification was rerun after the repair.
+
+## Public control aggregation — correction
+
+- Finding: a first local corrected JSON draft stored scan names under the new timing and static-connectivity controls.
+- Correction: the public writer now emits only scan- and participant-averaged control summaries; the scan-keyed draft was copied to a private `.work/audit` file. The seal generator reads the checkpoint path from the local environment rather than embedding an internal absolute path.
+- Regression test: the control aggregation test verifies the expected scan and participant means and confirms the returned schema contains no scan-result map. A final output scan-key check passes.
+- Verification: the final corrected JSON contains cohort aggregates only; independent full-scan verification passed. Test and intermediate logs remain private.

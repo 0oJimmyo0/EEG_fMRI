@@ -3,8 +3,11 @@
 import hashlib
 import json
 import os
+import sys
 import time
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
 import numpy as np
 from scipy.linalg import eigh
@@ -13,6 +16,7 @@ from sklearn.preprocessing import StandardScaler
 from guard import folds, participant, require_scans, roles
 from metrics import aggregate, complete_scan
 from feature_registry import resolve_cbramod_feature
+from pilot.audit.p0_contract import require_f0_receipt
 
 
 ROOT = Path(".work/runs/primary-cohort-p0")
@@ -29,7 +33,7 @@ FEATURES = ("band_power_ridge", "frozen_labram_ridge", "frozen_cbramod_ridge", "
 
 
 def verify_seal():
-    seal = json.loads((OUTPUT / "baseline-code-seal-v4.json").read_text())
+    seal = json.loads((OUTPUT / "baseline-code-seal-v7.json").read_text())
     for filename, expected in seal["files_sha256"].items():
         if sha(filename) != expected:
             raise ValueError("Baseline code/configuration changed after verification")
@@ -153,6 +157,8 @@ def fold_scores(name, features, targets, train_scans, val_scans, fold_i):
 
 def main():
     start = time.monotonic()
+    # Fail before opening manifests, signal caches, targets or predictions.
+    require_f0_receipt()
     verify_seal()
     for path in (OUTPUT / "baseline-results-private.json", OUTPUT / "development-predictions-private.npz", PUBLIC_RESULTS):
         if path.exists():

@@ -3,13 +3,20 @@
 import hashlib
 import json
 import os
+import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
 import numpy as np
 from scipy.stats import pearsonr
 from sklearn.metrics import mean_squared_error, r2_score
 
 from guard import require_scans, roles
+from pilot.audit.p0_contract import require_f0_receipt
+from run_baselines import FEATURES, GRID, load_feature
+from sklearn.linear_model import Ridge
+from sklearn.preprocessing import StandardScaler
 
 
 ROOT = Path(".work/runs/primary-cohort-p0")
@@ -55,6 +62,7 @@ def independent_scan(pred, target, train_mean):
         "mse": float(mean_squared_error(target.reshape(-1), pred.reshape(-1))),
         "rmse": float(np.sqrt(mean_squared_error(target.reshape(-1), pred.reshape(-1)))),
         "prediction_variance": float(np.var(pred)),
+        "prediction_roi_temporal_variance": np.var(pred, axis=0).tolist(),
         "target_variance": float(np.var(target)),
         "bias": float(np.mean(pred - target)),
         "edge_r": edge_r,
@@ -64,8 +72,81 @@ def independent_scan(pred, target, train_mean):
     }
 
 
+def matched_shift_scores(pred, target, offset):
+    """Compare equal-length, non-wrapping windows at a fixed nonzero lag."""
+    pred = np.asarray(pred, dtype=np.float64)
+    target = np.asarray(target, dtype=np.float64)
+    if offset == 0 or abs(offset) >= len(pred):
+        raise ValueError("Timing control requires a nonzero within-scan offset")
+    if offset > 0:
+        x, y = pred[:-offset], target[offset:]
+    else:
+        x, y = pred[-offset:], target[:offset]
+    if len(x) != len(y) or len(x) == 0:
+        raise ValueError("Timing-control windows are not matched")
+    per_roi = []
+    for roi in range(64):
+        if np.std(x[:, roi]) <= 1e-12 or np.std(y[:, roi]) <= 1e-12:
+            per_roi.append(0.)
+        else:
+            per_roi.append(float(pearsonr(x[:, roi], y[:, roi]).statistic))
+    return {"offset_frames": int(offset), "matched_frames": int(len(x)),
+            "roi_r": float(np.mean(per_roi)), "mse": float(mean_squared_error(y.reshape(-1), x.reshape(-1)))}
+
+
+def static_fc_reference(train_targets):
+    matrices = [fc_matrix(value) for value in train_targets]
+    if not matrices:
+        raise ValueError("Static FC reference requires calibration scans")
+    return np.mean(matrices, axis=0)
+
+
+def static_fc_scores(pred, target, reference):
+    edge = np.triu_indices(64, 1)
+    ref_edges, pred_edges, target_edges = reference[edge], fc_matrix(pred)[edge], fc_matrix(target)[edge]
+    return {"static_train_edge_mse": float(mean_squared_error(target_edges, ref_edges)),
+            "static_train_edge_r": float(pearsonr(target_edges, ref_edges).statistic)
+            if np.std(target_edges) > 1e-12 and np.std(ref_edges) > 1e-12 else 0.,
+            "model_edge_mse": float(mean_squared_error(target_edges, pred_edges)),
+            "model_edge_r": float(pearsonr(target_edges, pred_edges).statistic)
+            if np.std(target_edges) > 1e-12 and np.std(pred_edges) > 1e-12 else 0.}
+
+
+def sklearn_random_reference(split, targets, feature_verification, selected_alpha, dev):
+    """Independent StandardScaler + sklearn Ridge replay for corrected random features."""
+    train_scans = require_scans(split["train"], "train", roles(split))
+    groups = sorted({scan.split("-", 1)[0] for scan in train_scans})
+    folds = [(tuple(s for s in train_scans if s.split("-", 1)[0] != person),
+              tuple(s for s in train_scans if s.split("-", 1)[0] == person)) for person in groups]
+    features = {s: load_feature(s, "random_cbramod_ridge", feature_verification) for s in (*train_scans, *dev)}
+    curve = {alpha: [] for alpha in GRID}
+    for fit, val in folds:
+        x = np.concatenate([features[s] for s in fit])
+        y = np.concatenate([targets[s] for s in fit])
+        scaler = StandardScaler().fit(x)
+        xz = scaler.transform(x)
+        for alpha in GRID:
+            model = Ridge(alpha=alpha * len(x), solver="svd").fit(xz, y)
+            scan_mse = {}
+            for scan in val:
+                pred = model.predict(scaler.transform(features[scan]))
+                scan_mse[scan] = {"mse": float(np.mean((pred - targets[scan]) ** 2))}
+            curve[alpha].append(participant_macro_mse(scan_mse, val))
+    mean_curve = {alpha: float(np.mean(values)) for alpha, values in curve.items()}
+    selected = min(GRID, key=lambda alpha: (mean_curve[alpha], alpha))
+    if selected != selected_alpha:
+        raise ValueError(f"Independent sklearn random ridge selected alpha {selected}, expected {selected_alpha}")
+    x = np.concatenate([features[s] for s in train_scans])
+    y = np.concatenate([targets[s] for s in train_scans])
+    scaler = StandardScaler().fit(x)
+    model = Ridge(alpha=selected * len(x), solver="svd").fit(scaler.transform(x), y)
+    predictions = {s: model.predict(scaler.transform(features[s])) for s in dev}
+    return {"selected_alpha": selected, "fold_alpha_mse": mean_curve, "predictions": predictions}
+
+
 def macro(rows, scans):
-    keys = tuple(next(iter(rows.values())))
+    keys = tuple(key for key, value in next(iter(rows.values())).items()
+                 if np.asarray(value).ndim == 0)
     per_scan = {key: float(np.mean([rows[s][key] for s in scans])) for key in keys}
     people = {}
     for scan in scans:
@@ -77,7 +158,27 @@ def macro(rows, scans):
     return {"scan_average": per_scan, "participant_average": per_participant}, per_person
 
 
+def participant_macro_mse(rows, scans):
+    aggregate, _ = macro(rows, scans)
+    return aggregate["participant_average"]["mse"]
+
+
+def aggregate_control_rows(rows, scans, fields):
+    """Aggregate complete-scan control metrics without exposing scan identifiers."""
+    people = {}
+    for scan in scans:
+        people.setdefault(scan.split("-", 1)[0], []).append(rows[scan])
+    scan_average = {field: float(np.mean([rows[s][field] for s in scans])) for field in fields}
+    by_person = {person: {field: float(np.mean([row[field] for row in values])) for field in fields}
+                 for person, values in people.items()}
+    participant_average = {field: float(np.mean([row[field] for row in by_person.values()]))
+                           for field in fields}
+    return {"scan_average": scan_average, "participant_average": participant_average,
+            "scan_count": len(scans), "participant_count": len(people)}
+
+
 def main():
+    require_f0_receipt()
     private = json.loads((OUTPUT / "baseline-results-private.json").read_text())
     result_path = Path("pilot/p0/results/primary-cohort-corrected-v2.json")
     public = json.loads(result_path.read_text())
@@ -100,15 +201,41 @@ def main():
             raise ValueError("Saved prediction coverage mismatch")
         predictions = {model: {scan: archive[f"{model}::{scan}"].astype(np.float64) for scan in dev}
                        for model in public["models"]}
+    feature_verification = json.loads((ROOT / "feature-verification.json").read_text())
+    random_reference = sklearn_random_reference(split, target_data, feature_verification,
+                                                private["selected_alpha_grouped_cv"]["random_cbramod_ridge"], dev)
+    random_diff = max(float(np.max(np.abs(random_reference["predictions"][s]
+                                         - predictions["random_cbramod_ridge"][s]))) for s in dev)
+    if random_diff > 2e-7:
+        raise ValueError(f"Independent scikit-learn random-ridge prediction mismatch: {random_diff}")
     labels = {person: f"participant_{i+1:02d}"
               for i, person in enumerate(sorted({s.split("-", 1)[0] for s in dev}))}
     checked, participant_rows = {}, {}
+    roi_variances, timing, static_connectivity = {}, {}, {}
+    train_fc = static_fc_reference([target_data[s] for s in train])
     max_diff = 0.
     for model, pred_by_scan in predictions.items():
         scans = {scan: independent_scan(pred_by_scan[scan], target_data[scan], train_mean) for scan in dev}
         aggregated, by_person = macro(scans, dev)
         checked[model] = aggregated
         participant_rows[model] = {labels[person]: values for person, values in by_person.items()}
+        roi_variances[model] = {
+            "scan_average": np.mean([scans[s]["prediction_roi_temporal_variance"] for s in dev], axis=0).tolist(),
+            "participant_average": np.mean([
+                np.mean([scans[s]["prediction_roi_temporal_variance"] for s in dev
+                         if s.split("-", 1)[0] == person], axis=0)
+                for person in sorted({s.split("-", 1)[0] for s in dev})], axis=0).tolist(),
+        }
+        timing[model] = {}
+        for offset in (-120, 120):
+            shift_rows = {scan: matched_shift_scores(pred_by_scan[scan], target_data[scan], offset)
+                          for scan in dev}
+            timing[model][str(offset)] = aggregate_control_rows(
+                shift_rows, dev, ("roi_r", "mse", "matched_frames"))
+        static_rows = {scan: static_fc_scores(pred_by_scan[scan], target_data[scan], train_fc)
+                       for scan in dev}
+        static_connectivity[model] = aggregate_control_rows(
+            static_rows, dev, ("static_train_edge_mse", "static_train_edge_r", "model_edge_mse", "model_edge_r"))
         for level in ("scan_average", "participant_average"):
             for metric, value in aggregated[level].items():
                 original = private["development"][model][level][metric]
@@ -118,6 +245,20 @@ def main():
                     raise ValueError(f"Independent metric mismatch: {model}/{level}/{metric}: {difference}")
     # Add an anonymized participant-level table to the public aggregate results.
     public["participant_level"] = participant_rows
+    public["per_roi_temporal_prediction_variance"] = roi_variances
+    public["temporal_alignment_controls"] = {
+        "design": "same predictions and samples; non-wrapping fixed +/-120-frame target offsets; equal windows per comparison",
+        "offsets_frames": [-120, 120], "scan_results": timing, "locked_test_access": False,
+    }
+    public["static_training_connectivity_reference"] = {
+        "design": "mean of scan-wise Pearson FC matrices from 15 calibration scans; compared on complete development scans",
+        "scan_results": static_connectivity, "locked_test_access": False,
+    }
+    public["random_ridge_independent_reference"] = {
+        "implementation": "scikit-learn StandardScaler + Ridge(solver=svd); alpha scaled by training sample count",
+        "selected_alpha": random_reference["selected_alpha"],
+        "max_abs_prediction_difference": random_diff, "locked_test_access": False,
+    }
     public["independent_verification"] = {
         "implementation": "SciPy Pearson, sklearn R2/MSE, independent covariance FC calculation",
         "maximum_absolute_metric_difference": max_diff,

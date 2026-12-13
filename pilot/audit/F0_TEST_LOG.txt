@@ -1,0 +1,30 @@
+F0 executable audit log
+Date: 2026-12-13
+Code used: project-local Python 3.11.5 environment.
+
+Static checks: 337 Python files compiled with compile(); 83 .sh/.sbatch files passed bash -n; zero failures.
+
+$ python -m unittest discover -s pilot/p0 -p test_*.py
+
+...........................
+----------------------------------------------------------------------
+Ran 27 tests in 1.406s
+
+OK
+
+$ python -m unittest discover -s pilot/audit -p test_*.py
+
+....
+----------------------------------------------------------------------
+Ran 4 tests in 0.142s
+
+OK
+
+Feature identity audit: passed on 15 training and six development scans for each feature model; development BOLD not loaded; locked test access false.
+Corrected-ridge reference: independent scikit-learn selected alpha 10 and matched saved predictions within 3.55e-15.
+Independent metric verification: maximum absolute difference 1.67e-16.
+All audit logs containing scan-level artifacts remain under .work/audit/.
+
+Closeout rerun (Dec 13, 2026): `python pilot/audit/execute_f0_audit.py` passed again: 337 Python files compiled, 83 shell/Slurm files passed `bash -n`, all 27 P0 tests and all four audit-gate tests passed. A direct `unittest discover -s pilot/p0` invocation without the runner's required ordered `PYTHONPATH` failed to import two tests; it opened no data. The repository runner supplies those paths and passed the complete suites. This invocation issue is why the runner is the supported audit command.
+
+Latest-main isolated-worktree rerun (system Python 3.11.4): the first run lacked the unvendored official CBraMod checkout on `PYTHONPATH`, so `test_feature_encoder` could not import `models.cbramod`. No data or experiment artifact was accessed. Re-running `env PYTHONPATH=<pinned official CBraMod checkout> python pilot/audit/execute_f0_audit.py` passed: 125 Python files compiled, 38 shell/Slurm files parsed, all 27 P0 tests and four audit-gate tests passed. The official clone is an explicit external prerequisite and is not copied into Git.
