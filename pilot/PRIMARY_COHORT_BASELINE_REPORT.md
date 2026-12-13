@@ -1,6 +1,6 @@
 # ICME P0 — primary-cohort frozen baseline evaluation
 
-Status: **completed and independently verified** for the authorized NeuroBOLT training and development cohorts. This is a full-cohort frozen-feature baseline comparison, not a paper-native model reproduction. The five test participants remain locked.
+Status: **historical P0 v1 results; correction required**. [Independent source review](P0_CODE_REVIEW.md) identified a model-specific cache dispatch bug: the random CBraMod row mixes pretrained and random features and is invalid. All original numbers below are preserved for audit, not a finalized comparison. The patched loader and new tests require execution on ACCRE; corrected results are not yet available. The original metric arithmetic was independently verified for the saved predictions, not their feature identity. Dataset QA remains provisionally accepted. This is a full-cohort frozen-feature baseline comparison, not a paper-native model reproduction. The five test participants remain locked.
 
 ## Scope and protocol
 
