@@ -1,14 +1,3 @@
-Lmod has detected the following error: Unable to load module because of error
-when evaluating modulefile:
-     /panfs/accrepfs.vampire/accre/software/custom/StdEnvACCRE/2023.lua:
-[string "add_property( "lmod", "sticky")..."]:35: attempt to call a nil value
-(global 'check_vm')
-     Please check the modulefile and especially if there is a line number
-specified in the above message 
-While processing the following module(s):
-    Module fullname   Module Filename
-    ---------------   ---------------
-    StdEnvACCRE/2023  /panfs/accrepfs.vampire/accre/software/custom/StdEnvACCRE/2023.lua
 # EEG–fMRI pilot
 
 **F0.1 audit closeout (Dec 13):** The corrected P0 results are accepted; no P0 experiments were repeated. The scanner now inventories allowlisted patched model checkouts and READMEs, patches, imports and executable dependencies while excluding private data/cache/run trees. Audit receipts hash inputs before/after checks and reject stale dependencies, commands, evidence or unauthorized configurations. The audit suite passes 25 tests; static checks compiled 386 Python files and checked 50 shell/Slurm files. NeuroBOLT's production `main.py` and preflight share a checkpoint loader that compared 219 loaded tensors to the official generic checkpoint and recorded per-block fingerprints. Both NeuroBOLT Slurm launchers require a fresh receipt before output creation or model execution. NeuroBOLT training remains blocked because the local Python 3.11.5 / PyTorch 2.12.1 / CUDA 13.2 environment differs from its README requirements; no environment was changed and no training was run. Official LaBraM and the historical fork produced identical outputs on CPU and A6000 for the tested default feature path, but the fork is source-divergent. Two approved sequential A6000 diagnostics replayed the exact project extractor on authorized calibration windows; historical FP16 cache features still exceed parity tolerance. Their missing checkpoint/source fingerprints prevent attribution. No cached features or accepted P0 results were changed. See [F0.1 closeout](pilot/BASELINE_FIDELITY_AUDIT_REPORT.md#f01-closeout-supplement), [tests](pilot/audit/F0_1_TEST_LOG.md), and [repair ledger](pilot/audit/F0_1_REPAIR_LEDGER.md). Stop for review; no model training or subsequent baseline is authorized by this closeout.

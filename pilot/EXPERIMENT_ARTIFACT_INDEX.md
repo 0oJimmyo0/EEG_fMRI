@@ -1,14 +1,3 @@
-Lmod has detected the following error: Unable to load module because of error
-when evaluating modulefile:
-     /panfs/accrepfs.vampire/accre/software/custom/StdEnvACCRE/2023.lua:
-[string "add_property( "lmod", "sticky")..."]:35: attempt to call a nil value
-(global 'check_vm')
-     Please check the modulefile and especially if there is a line number
-specified in the above message 
-While processing the following module(s):
-    Module fullname   Module Filename
-    ---------------   ---------------
-    StdEnvACCRE/2023  /panfs/accrepfs.vampire/accre/software/custom/StdEnvACCRE/2023.lua
 # Experiment findings and artifact index
 
 This index collects the public research findings and identifies which execution artifacts are published. Reports distinguish paper results, faithful reproductions, authorized-split bridges, and matched-task comparisons. The five locked test participants remain inaccessible.
