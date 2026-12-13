@@ -1,4 +1,4 @@
-# CBraMod baseline: verified execution in progress
+# CBraMod baseline: verified bridge results
 
 Status: **verified for the authorized bridge**. All five CBraMod arms completed calibration-only fitting and development evaluation; saved predictions were independently rescored. This is an EEG-to-BOLD adaptation of the authors' downstream recipe, not a reproduction of an EEG-to-fMRI experiment from the CBraMod paper.
 
