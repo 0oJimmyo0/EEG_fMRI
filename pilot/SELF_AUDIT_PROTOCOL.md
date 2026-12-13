@@ -1,5 +1,15 @@
 # Mandatory self-audit and official replication protocol
 
+## Required skill activation
+
+Use $source-driven-development throughout implementation and $verification-before-completion after every implementation task. Use $systematic-debugging whenever a verification check fails or experimental results deviate from expectations.
+
+Every implementation must be verified against the approved research plan and official reference implementation. Do not silently modify experimental methodology or proceed to subsequent tasks until the relevant verification checks pass.
+
+Never equate successful execution with methodological correctness.
+
+Include these instructions explicitly in every future implementation and experiment prompt. Read the corresponding installed skill instructions before applying them; if a required skill is unavailable, report the blocker rather than claiming it was used. Existing research permissions and audit gates remain unchanged.
+
 Applies to every experiment, script, config, upstream patch, cache builder, dependency change and result-producing command. Current batch F0 only; BASELINE_FIDELITY_GATE.md controls authorized scope. This policy supersedes older launch instructions, not data/compute permissions. Five test participants remain locked. P1/innovation blocked.
 
 ## 1. README-first replication contract
