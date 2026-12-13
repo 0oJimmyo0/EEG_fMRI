@@ -1,18 +1,22 @@
 # F0.1 verification log
 
-**Base:** synced latest `main` at `348673435e4799d351d0dfbbd5a18291c3466771` (the branch advanced during this task and F0.1 was rebased before final verification). **Scope:** audit-only; no training, P0 refit, new GPU allocation or test-participant access.
+**Base:** latest synced `main` tree at `e1b7351ef2827f3a54fb6baa64826d166bcf2e76`. **Scope:** F0.1 audit plus the user-approved, bounded LaBraM GPU precision diagnostic; no training, P0 refit, test-participant access or development-target access.
 
 | Check | Result |
 |---|---|
-| `PYTHONPATH=pilot/audit python -m unittest discover -s pilot/audit -p 'test_*.py' -v` | 21 tests passed after fixing the integrated runner's pinned CBraMod import path (receipt integrity/races, stale dependencies, command/config/evidence validation, private-root scanner boundaries, launcher ordering/authorization, README environment contract, 250-to-200 Hz event handling, and LaBraM source identity) |
+| `PYTHONPATH=pilot/audit python -m unittest discover -s pilot/audit -p 'test_*.py' -v` | 25 tests passed in the resumed verification (receipt integrity/races, stale dependencies, command/config/evidence validation, private-root scanner boundaries, launcher ordering/authorization, README environment contract, 250-to-200 Hz event handling, exact project extractor invocation, CUDA autocast/FP16 storage and bounded single-A6000 launcher) |
 | `python -m compileall -q pilot/audit pilot/neurobolt` | Passed |
-| Scanner over current project, allowlisted pristine/patched trees and historical LaBraM fork | 386 Python files compiled; 49 shell/Slurm files passed `bash -n`; zero failures |
-| Current-source inventory | 842 files; 12 NeuroBOLT working-copy files; 165 statically resolved Python imports; READMEs, requirements, patches and runtime dependencies included; private data/cache/run roots excluded |
+| Scanner over current project, allowlisted pristine/patched trees and historical LaBraM fork | 386 Python files compiled; 50 shell/Slurm files passed `bash -n`; zero failures |
+| Current-source inventory | 843 files; 12 NeuroBOLT working-copy files; 165 statically resolved Python imports; READMEs, requirements, patches and runtime dependencies included; private data/cache/run roots excluded |
 | Official NeuroBOLT patch | `git apply --check` passed against pristine `b51b966516a9b0c0a87e6ee6a7b997101a443394`; working-copy `git diff --check` passed |
 | NeuroBOLT launchers | Both `train.sbatch` and `train_scaling.sbatch` pass `bash -n`; launcher test rejects unauthorized modes/configurations |
 | NeuroBOLT production checkpoint loader | CPU `get_models` plus production `initialize_finetune_weights`: PASS; checkpoint SHA-256 `7c50583826afac76c4ab18f43d958df40496c8229accc09ed6a227c9bb57c37c`; 219 tensors compared exactly with checkpoint values; 16 state groups fingerprinted |
-| LaBraM official versus historical fork | Official revision `c431221e6cfd23dbfa9950e0180682fb322b0548`; fork revision `72023b7cad5e864442441855e3e3a1195d7e532c`. CPU FP32, eight matched authorized calibration windows, identical checkpoint and upstream preprocessing: max absolute difference 0, RMSE 0, `atol=1e-6`, `rtol=1e-5`; 221 matched tensors and loaded-state fingerprints equal. The fork is source-divergent and its historic CUDA-autocast cache comparison remains unresolved |
-| GPU/training | Not run. No new GPU budget was used |
+| LaBraM official versus historical fork | Official revision `c431221e6cfd23dbfa9950e0180682fb322b0548`; fork revision `72023b7cad5e864442441855e3e3a1195d7e532c`. CPU FP32 and A6000 CUDA-autocast FP16, same checkpoint and preprocessing: current official/fork outputs exactly match (`max abs=0`, `RMSE=0`), with 221 matched tensors and equal fingerprints. Fork remains source-divergent |
+| Historical context-cache replay | Exact `pilot.extract.embed_context` CUDA-autocast/FP16 path on the first 16 authorized calibration windows: cache mismatch `max abs=0.0302734`, `RMSE=0.00590273`, relative L2 `0.00251484`, outside predeclared `atol=rtol=1e-3`. Direct-model replay matched this. CPU project-extractor replay also mismatched (max abs `0.0742188`, RMSE `0.0153105`). Historical cache provenance omits checkpoint and source hashes, so root cause remains unresolved; P0 outputs were not changed |
+| Result-status semantics | Added a regression test so overall `PASS` requires both source and cache parity; preserved the original private diagnostics and wrote private `classified-v2` sidecars marking source parity `PASS`, cache parity `MISMATCH`, overall `PARTIAL` |
+| GPU allocation | Two sequential single-A6000 diagnostic jobs, 80 seconds aggregate wall time (about 0.022 A6000 GPU-hours); no simultaneous GPU use, training, development/test target access, or cache regeneration |
+| Reverification after resumed edits | 25 tests passed; `compileall`, Slurm `bash -n`, and `git diff --check` passed |
+| Integrated `python pilot/audit/execute_f0_audit.py` after resumed edits | PASS; P0 and audit regression suites passed, 386 Python files compiled, 50 shell/Slurm files checked, zero failures, 843 inventoried files |
 
 The first integrated `execute_f0_audit.py` run failed the P0 test import because its test environment prepended a nonexistent project-root `CBraMod/` directory. The P0 extractor explicitly imports `models.cbramod` from the pristine pinned upstream checkout. The runner now requires and prepends `.work/upstream/CBraMod`; a regression test verifies this source path, and the full integrated audit was rerun successfully.
 
@@ -22,4 +26,4 @@ The first LaBraM run used the historical fork for both arguments; its artifact i
 
 ## Commands for the private signal/model checks
 
-The private commands use local `LABRAM_CHECKPOINT`, `LABRAM_ROOT`, and `NEUROBOLT_DATA` values loaded from `.work/env/local.sh`; their resolved paths are intentionally not published. They ran `pilot/neurobolt/production_weight_audit.py` with the project NeuroBOLT venv, and `pilot/audit/labram_parity.py` with the pinned official and historical model roots. Aggregate outputs and fingerprints remain in private `.work` artifacts; public files contain only counts and aggregate tolerances.
+The private commands use local `LABRAM_CHECKPOINT`, `LABRAM_ROOT`, and `NEUROBOLT_DATA` values loaded from `.work/env/local.sh`; their resolved paths are intentionally not published. They ran `pilot/neurobolt/production_weight_audit.py` with the project NeuroBOLT venv, and `pilot/audit/labram_parity.py` with the pinned official and historical model roots. The two A6000 jobs were 15335332 (direct model replay) and 15335705 (exact `pilot.extract.embed_context` replay); both used one A6000 and only the first 16 windows of one existing calibration scan. Aggregate outputs and fingerprints remain in private `.work` artifacts; public files contain only counts and aggregate tolerances.

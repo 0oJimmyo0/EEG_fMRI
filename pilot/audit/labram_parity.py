@@ -20,7 +20,10 @@ OFFICIAL_REVISION = "c431221e6cfd23dbfa9950e0180682fb322b0548"
 HISTORICAL_REVISION = "72023b7cad5e864442441855e3e3a1195d7e532c"
 ATOL = 1e-6
 RTOL = 1e-5
+CACHE_ATOL = 1e-3
+CACHE_RTOL = 1e-3
 FS = 200
+HISTORICAL_BATCH_SIZE = 16
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(PROJECT_ROOT / "pilot"))
 from protocol import frame_indices
@@ -55,6 +58,30 @@ def validate_source_identity(official_revision: str, historical_revision: str,
         raise RuntimeError("Official and historical LaBraM sources resolve to the same repository")
 
 
+def precision_contract(cuda_autocast_fp16: bool, window_count: int) -> tuple[str, str]:
+    if cuda_autocast_fp16 and window_count != HISTORICAL_BATCH_SIZE:
+        raise ValueError("CUDA cache replay must use the original 16-window batch size")
+    return (("cuda_autocast_fp16", "float16") if cuda_autocast_fp16
+            else ("cpu_fp32", "float32"))
+
+
+def cache_storage_features(features: np.ndarray, *, cuda_autocast_fp16: bool) -> np.ndarray:
+    return np.asarray(features, dtype=np.float16 if cuda_autocast_fp16 else np.float32)
+
+
+def classify_parity_status(source_parity: bool, cache_parity: bool) -> tuple[str, str, str]:
+    source_status = "PASS" if source_parity else "FAIL"
+    cache_status = "PASS" if cache_parity else "MISMATCH"
+    overall = "PASS" if source_parity and cache_parity else "PARTIAL" if source_parity else "FAIL"
+    return overall, source_status, cache_status
+
+
+def project_context_features(eeg, ends, model, channels, device, batch_size=HISTORICAL_BATCH_SIZE):
+    """Replay the exact project extractor that produced the context cache."""
+    from extract import embed_context
+    return embed_context(eeg, ends, model, channels, device, batch_size)["ctx16"]
+
+
 def source_channel_vocabulary(utils_path: Path) -> list[str]:
     """Read the literal upstream channel vocabulary without importing optional metrics."""
     tree = ast.parse(utils_path.read_text(encoding="utf-8"))
@@ -75,6 +102,8 @@ def _child(argv):
     parser.add_argument("--input", type=Path, required=True)
     parser.add_argument("--checkpoint", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--cuda-autocast-fp16", action="store_true")
+    parser.add_argument("--project-context-extractor", action="store_true")
     args = parser.parse_args(argv)
     sys.path.insert(0, str(args.repo.resolve()))
     import torch
@@ -104,14 +133,27 @@ def _child(argv):
             value = model.state_dict()[key].detach().contiguous().view(torch.uint8).numpy().tobytes()
             state_hash.update(key.encode() + b"\0" + hashlib.sha256(value).digest())
     model.eval().requires_grad_(False)
+    device = torch.device("cuda" if args.cuda_autocast_fp16 else "cpu")
+    if args.cuda_autocast_fp16:
+        if not torch.cuda.is_available() or "A6000" not in torch.cuda.get_device_name(0):
+            raise RuntimeError("CUDA autocast replay requires the allocated A6000 GPU")
+    model.to(device)
     sample = np.load(args.input, allow_pickle=False)
     batch_size = int(sample["window"].shape[0])
-    x = torch.from_numpy(sample["window"].copy()).float().reshape(batch_size, 26, 16, 200) / 100
     vocab = source_channel_vocabulary(args.repo / "utils.py")
     channels = [0] + [vocab.index(ch) + 1 for ch in CHANNELS]
-    with torch.inference_mode():
-        tokens = model.forward_features(x, input_chans=channels, return_patch_tokens=True)
-        features = tokens.reshape(batch_size, 26, 16, 200).mean(dim=1).float().numpy()
+    if args.project_context_extractor:
+        if "eeg" not in sample or "ends" not in sample:
+            raise RuntimeError("Exact project extractor replay requires raw EEG and aligned triggers")
+        features = project_context_features(sample["eeg"], sample["ends"], model, channels,
+                                            device, HISTORICAL_BATCH_SIZE)
+    else:
+        x = torch.from_numpy(sample["window"].copy()).to(device).float().reshape(batch_size, 26, 16, 200) / 100
+        with torch.inference_mode(), torch.autocast(device.type, enabled=args.cuda_autocast_fp16):
+            tokens = model.forward_features(x, input_chans=channels, return_patch_tokens=True)
+            features = tokens.reshape(batch_size, 26, 16, 200).mean(dim=1).float().cpu().numpy()
+    if not args.project_context_extractor:
+        features = cache_storage_features(features, cuda_autocast_fp16=args.cuda_autocast_fp16)
     np.savez(args.output, features=features)
     source_files = {}
     repo_root = args.repo.resolve()
@@ -131,7 +173,10 @@ def _child(argv):
     return {"state_sha256": state_hash.hexdigest(), "matched_tensors": len(loaded_keys),
             "feature_shape": list(features.shape), "missing_key_count": len(report.missing_keys),
             "unexpected_keys": report.unexpected_keys, "imported_source_files": source_files,
-            "adapter_active": adapter is not None, "lora_module_count": lora_module_count}
+            "adapter_active": adapter is not None, "lora_module_count": lora_module_count,
+            "precision_mode": "cuda_autocast_fp16" if args.cuda_autocast_fp16 else "cpu_fp32",
+            "stored_dtype": str(features.dtype), "device": torch.cuda.get_device_name(0) if args.cuda_autocast_fp16 else "cpu",
+            "torch_version": torch.__version__, "cuda_runtime": torch.version.cuda}
 
 
 def main(argv=None):
@@ -145,7 +190,15 @@ def main(argv=None):
     parser.add_argument("--context-dir", type=Path, required=True)
     parser.add_argument("--release-manifest", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--cuda-autocast-fp16", action="store_true")
+    parser.add_argument("--project-context-extractor", action="store_true")
+    parser.add_argument("--window-count", type=int, default=8)
     args = parser.parse_args(argv)
+    precision_mode, stored_dtype = precision_contract(args.cuda_autocast_fp16, args.window_count)
+    if args.project_context_extractor:
+        stored_dtype = "float16"
+    if args.window_count <= 0 or args.window_count > HISTORICAL_BATCH_SIZE:
+        raise ValueError("Window count must be between 1 and the original 16-window extraction batch")
     if args.checkpoint.is_symlink() or digest(args.checkpoint) != EXPECTED_CHECKPOINT:
         raise RuntimeError("Checkpoint provenance does not match the audited generic LaBraM checkpoint")
     official_revision = subprocess.check_output(["git", "-C", str(args.official_root), "rev-parse", "HEAD"], text=True).strip()
@@ -167,8 +220,8 @@ def main(argv=None):
     with np.load(context_path, allow_pickle=False) as z:
         if "trigger_samples" not in z or "ctx16" not in z or "qc" not in z:
             raise RuntimeError("Authorized context cache lacks input alignment evidence")
-        ends = z["trigger_samples"][:8].astype(np.int64)
-        historical_feature = z["ctx16"][:8].astype(np.float32)
+        ends = z["trigger_samples"][:args.window_count].astype(np.int64)
+        historical_feature = z["ctx16"][:args.window_count].astype(np.float32)
         qc = json.loads(str(z["qc"].item()))
     if tuple(qc.get("channels", ())) != CHANNELS:
         raise RuntimeError("Cached EEG channel order differs from the locked 26-channel order")
@@ -192,7 +245,7 @@ def main(argv=None):
         raise RuntimeError("Resampled scanner events differ from the audited EEG-BOLD alignment")
     picks = [names.index(name) for name in CHANNELS]
     eeg = raw.get_data(picks=picks, units="uV").astype(np.float32)
-    if (raw.info["sfreq"] != FS or len(ends) != 8 or
+    if (raw.info["sfreq"] != FS or len(ends) != args.window_count or
             ends.min() < 3200 or ends.max() > eeg.shape[-1]):
         raise RuntimeError("Cached calibration window does not match 200-Hz, 16-second preprocessing")
     window = np.stack([eeg[:, end - 3200:end] for end in ends])
@@ -200,12 +253,16 @@ def main(argv=None):
     with tempfile.TemporaryDirectory(dir=args.output.parent) as temp:
         temp = Path(temp)
         source_input, official_output, historical_output = temp / "input.npz", temp / "official.npz", temp / "historical.npz"
-        np.savez(source_input, window=window)
+        np.savez(source_input, window=window, eeg=eeg, ends=ends)
         results = {}
         for label, repo, output in (("official", args.official_root, official_output),
                                     ("historical", args.historical_root, historical_output)):
             child_cmd = [sys.executable, str(Path(__file__).resolve()), "--child", "--repo", str(repo),
                          "--input", str(source_input), "--checkpoint", str(args.checkpoint), "--output", str(output)]
+            if args.cuda_autocast_fp16:
+                child_cmd.append("--cuda-autocast-fp16")
+            if args.project_context_extractor:
+                child_cmd.append("--project-context-extractor")
             check = subprocess.run(child_cmd, check=False, capture_output=True, text=True)
             if check.returncode:
                 raise RuntimeError(f"{label} LaBraM replay failed: {check.stderr[-1500:]}")
@@ -224,6 +281,7 @@ def main(argv=None):
             raise RuntimeError("Official, historical, and cached feature dimensions differ")
         delta = official.astype(np.float64) - historical.astype(np.float64)
         cached_delta = historical.astype(np.float64) - historical_feature.astype(np.float64)
+        official_cached_delta = official.astype(np.float64) - historical_feature.astype(np.float64)
         cached_norm = float(np.linalg.norm(historical_feature.astype(np.float64)))
         imported_sources_equal = (results["official"]["loaded_state"]["imported_source_files"] ==
                                   results["historical"]["loaded_state"]["imported_source_files"])
@@ -232,7 +290,12 @@ def main(argv=None):
                         results["historical"]["loaded_state"]["state_sha256"])
         adapters_disabled = all(not results[k]["loaded_state"]["adapter_active"] and
                                 results[k]["loaded_state"]["lora_module_count"] == 0 for k in results)
-        metrics = {"status": "PASS" if numeric_parity and state_parity and adapters_disabled else "FAIL",
+        cached_parity = bool(np.allclose(historical, historical_feature,
+                                         atol=CACHE_ATOL, rtol=CACHE_RTOL))
+        overall_status, source_status, cache_status = classify_parity_status(
+            numeric_parity and state_parity and adapters_disabled, cached_parity)
+        metrics = {"status": overall_status, "source_parity_status": source_status,
+                   "historical_cache_status": cache_status,
                    "source_tree_equivalence": "NO; historical fork adds adapter/LoRA support and utility changes",
                    "scan_count": 1, "sample_count": len(window), "input_shape": list(window.shape),
                    "feature_shape": list(official.shape), "input_preprocessing": "official release EEG, 26 fixed channels, µV, 200 Hz, contiguous 16-s pre-trigger window, divide by 100 in encoder",
@@ -242,7 +305,20 @@ def main(argv=None):
                    "historical_cached_max_abs": float(np.max(np.abs(cached_delta))),
                    "historical_cached_rmse": float(np.sqrt(np.mean(cached_delta * cached_delta))),
                    "historical_cached_relative_l2": float(np.linalg.norm(cached_delta) / max(cached_norm, 1e-12)),
-                   "historical_cached_comparison": "unresolved across FP32 CPU replay versus historical CUDA autocast and fp16 storage",
+                   "official_cached_max_abs": float(np.max(np.abs(official_cached_delta))),
+                   "official_cached_rmse": float(np.sqrt(np.mean(official_cached_delta * official_cached_delta))),
+                   "precision_mode": precision_mode, "cache_storage_dtype": stored_dtype,
+                   "extraction_method": ("pilot.extract.embed_context ctx16" if args.project_context_extractor
+                                         else "parity harness direct forward_features"),
+                   "historical_extraction_batch_size": HISTORICAL_BATCH_SIZE,
+                   "cache_comparison_tolerance": {"atol": CACHE_ATOL, "rtol": CACHE_RTOL},
+                   "historical_cached_within_tolerance": cached_parity,
+                   "historical_cached_comparison": ("same CUDA-autocast/FP16 path replayed" if args.cuda_autocast_fp16
+                                                    else "CPU FP32 versus historical CUDA-autocast/FP16 remains incomparable"),
+                   "runtime": {k: results["historical"]["loaded_state"][k]
+                              for k in ("device", "torch_version", "cuda_runtime")},
+                   "slurm_job_id": os.environ.get("SLURM_JOB_ID"),
+                   "project_extractor_sha256": digest(PROJECT_ROOT / "pilot/extract.py"),
                    "state_fingerprints_equal": state_parity,
                    "default_adapter_disabled": adapters_disabled,
                    "imported_source_modules_equal": imported_sources_equal,

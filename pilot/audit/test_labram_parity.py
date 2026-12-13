@@ -4,7 +4,8 @@ import tempfile
 import numpy as np
 
 from labram_parity import (HISTORICAL_REVISION, OFFICIAL_REVISION,
-                           prepare_signal, source_channel_vocabulary,
+                           cache_storage_features, classify_parity_status, precision_contract,
+                           prepare_signal, project_context_features, source_channel_vocabulary,
                            validate_source_identity)
 
 
@@ -29,6 +30,40 @@ class FakeMne:
 
 
 class LabramPreprocessingTests(unittest.TestCase):
+    def test_overall_status_does_not_hide_historical_cache_mismatch(self):
+        self.assertEqual(classify_parity_status(True, False), ("PARTIAL", "PASS", "MISMATCH"))
+        self.assertEqual(classify_parity_status(True, True), ("PASS", "PASS", "PASS"))
+        self.assertEqual(classify_parity_status(False, False), ("FAIL", "FAIL", "MISMATCH"))
+
+    def test_cuda_cache_replay_uses_original_full_batch_and_fp16_storage(self):
+        self.assertEqual(precision_contract(True, 16), ("cuda_autocast_fp16", "float16"))
+        self.assertEqual(precision_contract(False, 8), ("cpu_fp32", "float32"))
+        with self.assertRaisesRegex(ValueError, "16-window"):
+            precision_contract(True, 8)
+        values = np.asarray([0.1, 1.25], dtype=np.float32)
+        saved = cache_storage_features(values, cuda_autocast_fp16=True)
+        self.assertEqual(saved.dtype, np.float16)
+        np.testing.assert_array_equal(saved.astype(np.float32), values.astype(np.float16).astype(np.float32))
+
+    def test_cuda_replay_launcher_is_single_a6000_and_bounded(self):
+        source = Path(__file__).with_name("labram_parity_cuda.sbatch").read_text()
+        self.assertIn("#SBATCH --gres=gpu:nvidia_rtx_a6000:1", source)
+        self.assertIn("#SBATCH --time=00:15:00", source)
+        self.assertIn("--cuda-autocast-fp16 --window-count 16", source)
+        self.assertIn("--project-context-extractor", source)
+        self.assertIn("Diagnostic output must stay under private .work/audit", source)
+        self.assertIn("Refusing to overwrite", source)
+        self.assertNotIn("pilot/neurobolt/train", source)
+
+    def test_context_replay_uses_exact_project_cache_field(self):
+        from unittest.mock import patch
+        eeg, ends, model, channels, device = object(), object(), object(), object(), object()
+        sentinel = np.asarray([[1]], dtype=np.float16)
+        with patch("extract.embed_context", return_value={"ctx16": sentinel, "ctx4": None, "band4": None}) as call:
+            out = project_context_features(eeg, ends, model, channels, device, 16)
+        self.assertIs(out, sentinel)
+        call.assert_called_once_with(eeg, ends, model, channels, device, 16)
+
     def test_250_hz_source_preserves_and_resamples_scanner_events(self):
         raw, triggers = prepare_signal(FakeRaw(), FakeMne())
         self.assertEqual(raw.info["sfreq"], 200)
