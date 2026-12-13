@@ -13,6 +13,7 @@ from guard import require_scans, roles
 
 
 ROOT = Path(".work/runs/primary-cohort-p0")
+OUTPUT = ROOT / "correction-v2"
 
 
 def sha(path):
@@ -77,8 +78,8 @@ def macro(rows, scans):
 
 
 def main():
-    private = json.loads((ROOT / "baseline-results-private.json").read_text())
-    result_path = Path("pilot/p0/results/primary-cohort.json")
+    private = json.loads((OUTPUT / "baseline-results-private.json").read_text())
+    result_path = Path("pilot/p0/results/primary-cohort-corrected-v2.json")
     public = json.loads(result_path.read_text())
     manifest = json.loads((ROOT / "manifest.json").read_text())
     split = json.loads(Path(".work/runs/neurobolt-round2/split.json").read_text())
@@ -93,7 +94,7 @@ def main():
         with np.load(path, allow_pickle=False) as archive:
             target_data[scan] = archive["bold"].astype(np.float64)
     train_mean = np.concatenate([target_data[s] for s in train]).mean(0)
-    with np.load(ROOT / "development-predictions-private.npz", allow_pickle=False) as archive:
+    with np.load(OUTPUT / "development-predictions-private.npz", allow_pickle=False) as archive:
         expected_keys = {f"{model}::{scan}" for model in public["models"] for scan in dev}
         if set(archive.files) != expected_keys:
             raise ValueError("Saved prediction coverage mismatch")
@@ -120,14 +121,14 @@ def main():
     public["independent_verification"] = {
         "implementation": "SciPy Pearson, sklearn R2/MSE, independent covariance FC calculation",
         "maximum_absolute_metric_difference": max_diff,
-        "prediction_sha256": sha(ROOT / "development-predictions-private.npz"),
+        "prediction_sha256": sha(OUTPUT / "development-predictions-private.npz"),
         "source_manifest_sha256": sha(ROOT / "manifest.json"),
         "locked_test_access": False,
     }
     temp = result_path.with_suffix(".partial")
     temp.write_text(json.dumps(public, sort_keys=True, indent=2) + "\n")
     temp.replace(result_path)
-    private_path = ROOT / "independent-verification-private.json"
+    private_path = OUTPUT / "independent-verification-private.json"
     private_path.write_text(json.dumps(checked, sort_keys=True, indent=2) + "\n")
     os.chmod(private_path, 0o600)
     print(f"Independent full-scan verification passed; maximum metric difference {max_diff:.3g}.")
