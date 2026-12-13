@@ -1,5 +1,15 @@
 # EEG-fMRI repository execution rules
 
+## Required skill activation
+
+Use $source-driven-development throughout implementation and $verification-before-completion after every implementation task. Use $systematic-debugging whenever a verification check fails or experimental results deviate from expectations.
+
+Every implementation must be verified against the approved research plan and official reference implementation. Do not silently modify experimental methodology or proceed to subsequent tasks until the relevant verification checks pass.
+
+Never equate successful execution with methodological correctness.
+
+Include these instructions explicitly in every future implementation and experiment prompt. Read the corresponding installed skill instructions before applying them; if a required skill is unavailable, report the blocker rather than claiming it was used. Existing research permissions and audit gates remain unchanged.
+
 Before editing or running experiments, read [pilot/SELF_AUDIT_PROTOCOL.md](pilot/SELF_AUDIT_PROTOCOL.md), [pilot/BASELINE_FIDELITY_GATE.md](pilot/BASELINE_FIDELITY_GATE.md), and [FAST_TRACK.md](FAST_TRACK.md). These rules apply throughout this repository.
 
 - Official README-first: pin original paper-linked code, follow original setup, preprocessing, weights, training and inference as closely as authorized. Preserve clean upstream; document each necessary deviation; never silently replace official code.
