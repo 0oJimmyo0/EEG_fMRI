@@ -4,6 +4,8 @@
 
 **Current ICME status (Dec 12):** NeuroBOLT and UnEBOLT authorized bridges completed; [UnEBOLT report](pilot/BASELINE_UNEBOLT_REPORT.md) at 835157b. Native 64-ROI CBraMod .279 vs UnEBOLT .235; release-direct .269 vs .271 with CBraMod lower MSE. Both target protocols separate. Exact paper splits blocked, one calibration draw, no locked test. NeuroBOLT 4/12 diagnostic remains complete; no further scaling now.
 
+**Proposed strategy change (pending approval):** [ICME_PRIMARY_COHORT_PLAN.md](pilot/ICME_PRIMARY_COHORT_PLAN.md). Move from four-person pilots to the existing full 12-person training partition, keep development and locked test unchanged. Start with frozen-feature benchmark/QA only; UnEBOLT then CBraMod supervised full-training runs separately after review. Target-side diagnostic before one model modification; NATVIEW independent confirmation later. No additional data access or training authorized yet. The verification/repair protocol below remains mandatory.
+
 **Controlling prompt:** [ICME_VERIFIED_EXECUTION_PROMPT.md](pilot/ICME_VERIFIED_EXECUTION_PROMPT.md), with mandatory independent checks and bounded automatic repairs; [CBRAMOD_BASELINE_PLAN.md](pilot/CBRAMOD_BASELINE_PLAN.md) supplies background. Supervised LaBraM is a separate later batch after review. No new model architecture or larger paired budget is authorized.
 
 **Deferred method hypotheses:** [ICME_INNOVATION_CANDIDATES.md](pilot/ICME_INNOVATION_CANDIDATES.md). Complete and freeze baselines first; diagnose complementary signal, then test one residual or consistency adaptation, not both simultaneously. No authorization to launch new methods.
