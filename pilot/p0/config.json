@@ -1,0 +1,58 @@
+{
+  "experiment": "ICME-P0-primary-cohort-baselines",
+  "version": 1,
+  "dataset": {
+    "name": "NeuroBOLT",
+    "release": "dcec0d2c7fb2e8902b54f5b0245e847667937ea4",
+    "training_participants": 12,
+    "training_scans": 15,
+    "development_participants": 5,
+    "development_scans": 6,
+    "test_access": false
+  },
+  "target": "release-direct-64-ROI",
+  "eeg": {
+    "sample_rate_hz": 200,
+    "channels": 26,
+    "window_seconds": 16,
+    "samples_per_window": 3200,
+    "model_input_scale": "microvolts divided by 100 once",
+    "preprocessing": "official NeuroBOLT upstream 0.5-Hz high-pass and epoch centering"
+  },
+  "feature_views": {
+    "band_power": "five log-power bands x 26 channels x four ordered 4-second bins; 520 dimensions",
+    "labram": "frozen pretrained patch tokens, channel mean, four ordered 4-second bins; 800 dimensions",
+    "cbramod": "frozen official pretrained or seed-12345 random encoder, channel mean, four ordered 4-second bins; 800 dimensions"
+  },
+  "models": [
+    "training-mean",
+    "band-power-ridge",
+    "frozen-pretrained-LaBraM-ridge",
+    "frozen-pretrained-CBraMod-ridge",
+    "frozen-random-CBraMod-ridge"
+  ],
+  "validation": {
+    "folds": 4,
+    "grouping": "participant",
+    "held_out_participants_per_fold": 3,
+    "seed": 42,
+    "selection_metric": "participant-macro complete-scan MSE",
+    "ridge_alpha_grid": "existing verified 11-value normalized grid 1e-7 through 1e3"
+  },
+  "metrics": [
+    "participant- and scan-average per-ROI Pearson correlation",
+    "evaluation-mean R2",
+    "training-mean R2",
+    "MSE",
+    "RMSE",
+    "prediction variance",
+    "bias",
+    "complete-scan functional-connectivity edge correlation and MSE"
+  ],
+  "compute": {
+    "cpu_preferred": true,
+    "maximum_aggregate_A6000_gpu_hours": 0.5,
+    "gpu_use": "only missing frozen feature extraction"
+  },
+  "selection_boundary": "Calibration folds only; development targets are scored after model/configuration freeze."
+}
