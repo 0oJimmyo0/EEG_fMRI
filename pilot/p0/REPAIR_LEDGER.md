@@ -90,3 +90,9 @@ No unresolved failures. Do not interpret a later model's low score as an impleme
 - Correction: the public writer now emits only scan- and participant-averaged control summaries; the scan-keyed draft was copied to a private `.work/audit` file. The seal generator reads the checkpoint path from the local environment rather than embedding an internal absolute path.
 - Regression test: the control aggregation test verifies the expected scan and participant means and confirms the returned schema contains no scan-result map. A final output scan-key check passes.
 - Verification: the final corrected JSON contains cohort aggregates only; independent full-scan verification passed. Test and intermediate logs remain private.
+
+## Seal-generator drafts — v5 through v8
+
+- The v5–v8 seal-generator drafts are preserved in the local checkout and were superseded by the published v9 implementation.
+- The older drafts contain private workspace file references, fixed scan labels and a local checkpoint path. They are not published. The v9 generator reads the checkpoint location from the local environment.
+- No additional model fitting or scan access is attributable to publishing or reviewing these drafts. The final correction-v2 results, tests and aggregate evidence are linked from [the primary-cohort report](../PRIMARY_COHORT_BASELINE_REPORT.md).

@@ -34,6 +34,7 @@ class LabramPreprocessingTests(unittest.TestCase):
         self.assertEqual(classify_parity_status(True, False), ("PARTIAL", "PASS", "MISMATCH"))
         self.assertEqual(classify_parity_status(True, True), ("PASS", "PASS", "PASS"))
         self.assertEqual(classify_parity_status(False, False), ("FAIL", "FAIL", "MISMATCH"))
+        self.assertEqual(classify_parity_status(True, None), ("PARTIAL", "PASS", "INCOMPARABLE"))
 
     def test_cuda_cache_replay_uses_original_full_batch_and_fp16_storage(self):
         self.assertEqual(precision_contract(True, 16), ("cuda_autocast_fp16", "float16"))

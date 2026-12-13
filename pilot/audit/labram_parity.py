@@ -69,10 +69,11 @@ def cache_storage_features(features: np.ndarray, *, cuda_autocast_fp16: bool) ->
     return np.asarray(features, dtype=np.float16 if cuda_autocast_fp16 else np.float32)
 
 
-def classify_parity_status(source_parity: bool, cache_parity: bool) -> tuple[str, str, str]:
+def classify_parity_status(source_parity: bool, cache_parity: bool | None) -> tuple[str, str, str]:
     source_status = "PASS" if source_parity else "FAIL"
-    cache_status = "PASS" if cache_parity else "MISMATCH"
-    overall = "PASS" if source_parity and cache_parity else "PARTIAL" if source_parity else "FAIL"
+    cache_status = "INCOMPARABLE" if cache_parity is None else "PASS" if cache_parity else "MISMATCH"
+    overall = ("PASS" if source_parity and cache_parity else
+               "PARTIAL" if source_parity else "FAIL")
     return overall, source_status, cache_status
 
 
@@ -290,8 +291,9 @@ def main(argv=None):
                         results["historical"]["loaded_state"]["state_sha256"])
         adapters_disabled = all(not results[k]["loaded_state"]["adapter_active"] and
                                 results[k]["loaded_state"]["lora_module_count"] == 0 for k in results)
-        cached_parity = bool(np.allclose(historical, historical_feature,
-                                         atol=CACHE_ATOL, rtol=CACHE_RTOL))
+        cached_parity = (bool(np.allclose(historical, historical_feature,
+                                          atol=CACHE_ATOL, rtol=CACHE_RTOL))
+                         if args.cuda_autocast_fp16 else None)
         overall_status, source_status, cache_status = classify_parity_status(
             numeric_parity and state_parity and adapters_disabled, cached_parity)
         metrics = {"status": overall_status, "source_parity_status": source_status,
