@@ -96,7 +96,10 @@ def make_window(data: np.ndarray, mask: np.ndarray, start: int, frames: int = 20
         raise ValueError("requested temporal window is outside the recording")
     if frames != 20:
         raise ValueError("this checkpoint contract is fixed to 20 temporal frames")
-    normalized, stats = normalize_like_swift(data)
+    if np.asarray(mask).shape != np.asarray(data).shape[:3] or not np.asarray(mask, dtype=bool).any():
+        raise ValueError("whole-brain mask is empty or does not match BOLD")
+    masked = np.where(np.asarray(mask, dtype=bool)[..., None], data, 0)
+    normalized, stats = normalize_like_swift(masked)
     spatial, crop_start, pad_before = crop_pad_brain(normalized, mask, 96, stats["background_fill"])
     window = spatial[..., start : start + frames].astype(np.float16, copy=False)
     if window.shape != (96, 96, 96, 20) or not np.isfinite(window).all():

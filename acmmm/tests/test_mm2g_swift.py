@@ -44,6 +44,16 @@ class SwiFTContractTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             make_window(data, mask, 1)
 
+    def test_window_masks_nonbrain_before_global_normalization(self):
+        data = np.zeros((4, 4, 4, 20), dtype=np.float32)
+        mask = np.zeros((4, 4, 4), dtype=bool)
+        mask[1:3, 1:3, 1:3] = True
+        data[mask, :] = np.arange(20, dtype=np.float32)
+        data[~mask, :] = 1e6  # must be excluded by the whole-brain mask
+        result = make_window(data, mask, 0)
+        self.assertEqual(result.tensor.shape, (1, 1, 96, 96, 96, 20))
+        self.assertLess(float(result.tensor.max()), 3.0)
+
     def test_rejects_nonfinite_and_constant_signal(self):
         with self.assertRaises(ValueError):
             normalize_like_swift(np.full((2, 2, 2, 2), np.nan))
