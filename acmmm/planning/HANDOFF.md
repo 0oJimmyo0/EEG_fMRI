@@ -27,7 +27,7 @@ RQ1: transferable independent representation geometry. RQ2: physiological delay 
 
 ## Repository, permissions and history
 
-MM-2D worktree began at local governance commit `b721d0d2e7fd2469b11d342b5256083c8cce9da7`. Earlier local acquisition documentation commit: `ae94d11692306b0891e0330a9decb611af9d606c`; prior recording checkpoint `04af59fe44491a68593314957578a06d2de75a27`. New MM-2D work is currently uncommitted pending final verification and scoped local commit. No push.
+MM-2D worktree began at local governance commit `b721d0d2e7fd2469b11d342b5256083c8cce9da7`. Earlier local acquisition documentation commit: `ae94d11692306b0891e0330a9decb611af9d606c`; prior recording checkpoint `04af59fe44491a68593314957578a06d2de75a27`. The verified MM-2D documentation and synthetic QA are locally committed as `1506e88d90f8376a918df7716d97e5b071fb1222`; no push. A handoff-only follow-up commit records this checkpoint.
 
 MM-0 PASS; MM-1 PARTIAL. The MM-2A.2 acquisition scope expired. MM-2D was separately authorized for read-only access to the exact already acquired 17 files, CPU timing/spatial QA and public source metadata; it expires at stage completion. The SwiFT checkpoint clone incident is a recorded scope deviation; no other checkpoint was acquired and none was opened/deserialized. No additional signals, atlas/reference payload, inference, alignment, training, GPU or Slurm occurred. No ICME/ICML changes or locked-data access. Five locked NeuroBOLT test participants remain inaccessible. No independent review agent was used. Skills were read manually from repository-local files; automatic activation is not claimed.
 
