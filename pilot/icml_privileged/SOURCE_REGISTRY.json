@@ -180,11 +180,12 @@
       "kind": "dataset+code",
       "url": "https://github.com/lucklab/ERP_CORE",
       "data_url": "https://osf.io/thsqg/",
-      "alternative_url": "https://nemar.org/dataset/nm000132",
-      "license": "CC BY-SA 4.0 stated by official repository; confirm data-specific terms",
-      "local_evidence": "No local raw data confirmed",
-      "status": "metadata only; no download",
-      "relevance": "Candidate P3 transient confirmation"
+      "alternative_url": "https://www.nemar.org/dataset/nm000132",
+      "revision": "NEMAR v1.1.1; author code c18b43d70d791ca914d90410afe4ff06d6f7f429",
+      "license": "ERP Info and author repository state CC BY-SA 4.0; NEMAR v1.1.1 states CC-BY-4.0; distribution-specific rights are unresolved",
+      "local_evidence": "Metadata manifest SHA-256 0d8f05e49bef1c31f0103725a64c42fe38d664327fb449228a34fc5394e4e7; exactly 40 P3 participants have expected raw and sidecar entries. A deterministic 24/8/8 role assignment (seed 20261214) is frozen privately before signal access. Train+validation raw set/fdt payload estimated at 1,698,377,437 bytes. No participant signals/events downloaded or read. Official P3 task scripts inspected from pinned author repository.",
+      "status": "PROVISIONALLY SELECTED P3 TASK CANDIDATE; metadata/source and payload qualified, but no signal QA; rights conflict and explicit download approval block retrieval",
+      "relevance": "Bounded transient EEG-only downstream pilot; subject-disjoint roles; no locked test access"
     },
     {
       "id": "cbramod",
@@ -195,10 +196,10 @@
       "checkpoint_url": "https://huggingface.co/weighting666/CBraMod/tree/500543c7e30bda1b22bfd51a49301b238dee21fd",
       "checkpoint_revision": "500543c7e30bda1b22bfd51a49301b238dee21fd",
       "expected_sha256": "0792cb808c14e6b7a2bb2ce1dff379bc47bc54c49a779825bdfeb33bf8157178",
-      "local_evidence": "Official pinned checkpoint present at project-local .work/weights/cbramod/pretrained_weights.pth; SHA-256 and exact size verified 2026-12-14. Prior P0 feature identity/replay records cite same checkpoint. No checkpoint tensor has been loaded during S0R.",
-      "status": "Official source/revision and checkpoint provenance available by hash/metadata; production-path parameter loading remains unverified.",
+      "local_evidence": "Official pinned checkpoint at project-local .work/weights/cbramod/pretrained_weights.pth; 19,775,842 bytes and expected SHA-256. Production-path strict loading verified all 211 tensors/4,924,000 elements. Additional downstream-path verification removed proj_out per the pinned README, found exact encoder-token parity, and passed synthetic sleep/ERP plus adapter/head gradient and freeze checks (evidence recorded in S2B report/receipt).",
+      "status": "Official source/checkpoint and production downstream feature path synthetically verified; real-data channel, unit, and task compatibility remain unverified.",
       "relevance": "Primary backbone; blocks fresh official initialization/extraction",
-      "current_feasibility": "Checkpoint availability no longer blocks model use; fresh production initialization and native forward parity still require an approved later stage."
+      "current_feasibility": "Checkpoint availability and official downstream feature extraction path verified; only synthetic input shapes tested, real signal qualification and baseline fitting remain separately gated."
     },
     {
       "id": "labram",

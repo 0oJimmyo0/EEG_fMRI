@@ -19,12 +19,24 @@
       "primary_metric": "participant-macro balanced accuracy"
     },
     "transient_event": {
-      "dataset": "Lee2019 ERP/OpenBMI, original GigaDB source",
-      "role": "candidate independent EEG-only downstream task, pending rights and download approval",
-      "input": "one-second trial, 62 EEG channels; only a versioned, justified resampling to the model's 200-point patch is allowed",
-      "participant_grouping": "both sessions for each participant remain in one role",
+      "dataset": "ERP CORE P3b Active Visual Oddball, NEMAR v1.1.1 / DOI 10.18115/D5JW4R",
+      "role": "provisional candidate selected for task suitability and bounded selective payload; no signal files downloaded; license reconciliation and separate download authorization required",
+      "candidate_split": {"eligible_participants": 40, "train": 24, "validation": 8, "locked_test": 8, "deterministic_seed": 20261214, "split_frozen_before_signal_access": true},
+      "input": "one-second event-locked EEG epoch [-200,+800] ms; author pipeline shifts event codes +26 ms, resamples 1024 Hz to 256 Hz, uses 30 scalp EEG channels in 10-10 montage after average P9/P10 reference; task adaptation to 200 Hz requires documented anti-alias resampling and pinned channel order",
+      "participant_grouping": "one recording per participant; keep all trials from each participant within one role",
       "primary_metric": "participant-macro balanced accuracy"
     }
+  },
+  "paired_training_common_support": {
+    "scan_frame_indices": "[60,507), inclusive frames 60 through 506",
+    "frames_per_scan": 447,
+    "scans": 15,
+    "paired_windows_total": 6705,
+    "applies_identically_to": ["A1", "A2", "A3", "A4", "A5"],
+    "shift_control_offsets_tr": [-60, 60],
+    "shift_policy": "no wrapping across scan boundaries; shifted targets are read only where both source and shifted indices exist",
+    "target_scaling": "one shared convention for BOLD-derived A3/A4/A5 targets, fitted using the corresponding training fold only",
+    "status": "candidate only; not an S3 authorization"
   },
   "arms": {
     "A0": "Untouched pretrained CBraMod; no paired adaptation.",
@@ -35,10 +47,10 @@
     "A5": "Precisely synchronized EEG/BOLD supervision."
   },
   "matching_contract": [
-    "Same paired EEG windows and participant exposure for A1-A5.",
+    "Same common-support paired EEG windows (6,705 total) and participant exposure for A1-A5.",
     "Same official pinned CBraMod encoder, 25,864-parameter zero-output residual token adapter and auxiliary head dimensions in A1-A5.",
     "Same common EEG feature-retention/denoising objective and target head across A1-A5; only the separate 64-dimensional privileged/proxy target differs by arm.",
-    "Same optimizer, learning-rate schedule, batch order, number of updates, initialization seed, target scaling and loss budget across A1-A5.",
+    "Same optimizer, learning-rate schedule, batch order, number of updates, initialization seed and loss budget across A1-A5; BOLD-derived A3/A4/A5 share training-fold-only target scaling.",
     "Same downstream labeled participants, examples, label budgets, splits and readout architecture for all arms.",
     "A0 uses the identical downstream readout and labeled budget but no adaptation.",
     "Discard all auxiliary BOLD heads before downstream evaluation; inference accepts EEG only.",

@@ -18,7 +18,7 @@
     "official_revision": "b9e961003214326972c567eff390e75b0287e32a",
     "checkpoint_revision": "500543c7e30bda1b22bfd51a49301b238dee21fd",
     "expected_checkpoint_sha256": "0792cb808c14e6b7a2bb2ce1dff379bc47bc54c49a779825bdfeb33bf8157178",
-    "local_checkpoint_status": "present at project-local .work/weights/cbramod/pretrained_weights.pth; 19,775,842 bytes and expected SHA-256 verified; CPU production-path strict initialization verified 2026-12-14 with all 211 checkpoint tensors/4,924,000 state elements equal, zero missing/unexpected keys; synthetic input behavior only, no real downstream signals loaded",
+    "local_checkpoint_status": "present at project-local .work/weights/cbramod/pretrained_weights.pth; 19,775,842 bytes and expected SHA-256 verified; CPU production-path strict initialization verified with all 211 checkpoint tensors/4,924,000 state elements equal and zero missing/unexpected keys; additional pinned-README downstream path sets proj_out=Identity and yields exact encoder-token parity on synthetic inputs; no real downstream signals loaded",
     "secondary": {"name":"LaBraM Base","revision":"c431221e6cfd23dbfa9950e0180682fb322b0548","checkpoint_sha256":"7c50583826afac76c4ab18f43d958df40496c8229accc09ed6a227c9bb57c37c"}
   },
   "rq1_draft": {
@@ -29,7 +29,7 @@
     "secondary_metrics": ["Pearson correlation", "R2 against complete-scan mean", "R2 against training mean", "RMSE", "per-participant delta", "prediction variance"]
   },
   "rq2_draft": {
-    "dataset_selection": "slow-state sleep and fast transient ERP, only after outcome-blind metadata, license, split, channel, context and checkpoint-overlap audits",
+    "dataset_selection": "ISRUC-Sleep Group I remains a previously exposed slow-state development benchmark pending authorized train/validation signal and label QA; ERP CORE P3b is the provisional transient-task candidate based on task suitability and metadata-qualified 24/8/8 participant split, but conflicting CC BY-SA 4.0 versus NEMAR CC-BY-4.0 terms block download until clarified; no dataset outcomes informed this choice",
     "arms": [
       {"id":"A0","target":"none","description":"untouched pretrained EEG encoder"},
       {"id":"A1","target":"EEG-derived only","description":"equally exposed EEG-only adaptation; no BOLD access"},

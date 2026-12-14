@@ -93,15 +93,59 @@
     },
     "erp_core_p3": {
       "official_source": "https://erpinfo.org/erp-core",
+      "author_code": "https://github.com/lucklab/ERP_CORE",
+      "author_code_revision": "c18b43d70d791ca914d90410afe4ff06d6f7f429",
+      "data_source": "https://www.nemar.org/dataset/nm000132",
+      "data_revision": "v1.1.1",
       "data_doi": "https://doi.org/10.18115/D5JW4R",
+      "metadata_manifest_url": "https://data.nemar.org/nm000132/v1.1.1/manifest.json",
+      "metadata_manifest_sha256": "0d8f05e49bef1c31f0103725a64c42fe38d664327fb449228a34fc5394e4e7",
       "official_metadata": {
         "participants": 40,
         "paradigms": 6,
-        "P3b_component": true,
-        "license": "CC BY-SA 4.0"
+        "task": "P3b Active Visual Oddball",
+        "channels": "30 EEG channels, 10-10 montage in NEMAR catalog",
+        "recording_sampling_rate_hz": 1024,
+        "original_author_processing_sampling_rate_hz": 256,
+        "original_author_reference": "average of P9 and P10",
+        "original_author_event_delay_correction_ms": 26,
+        "original_author_epoch_ms": [-200, 800],
+        "original_author_baseline_ms": [-200, 0],
+        "erpinfo_reuse_terms": "CC BY-SA 4.0",
+        "nemar_v1_1_1_catalog_reuse_terms": "CC-BY-4.0",
+        "author_github_license": "CC BY-SA 4.0"
       },
-      "local_copy": false,
-      "status": "NOT SELECTED: fallback has clear rights but is a different oddball protocol and exact P3 task payload/model preprocessing were not qualified in this pass; no download"
+      "p3_task_code_evidence": {
+        "target_codes": [11, 22, 33, 44, 55],
+        "nontarget_codes": [12, 13, 14, 15, 21, 23, 24, 25, 31, 32, 34, 35, 41, 42, 43, 45, 51, 52, 53, 54],
+        "source_file": ".work/upstream/ERP_CORE/P3/EEG_ERP_Processing/BDF_P3.txt",
+        "source_sha256": "76dfa486c11e04716fd01fe8d5d7c97a805d87741b26b38599aa0f5920bcd855",
+        "interpretation": "equal first/second code digits denote targets; unequal digits denote non-targets; source task file assigns correct-response bins"
+      },
+      "author_preprocessing_evidence": {
+        "raw_script": ".work/upstream/ERP_CORE/P3/EEG_ERP_Processing/1_Import_Raw_EEG_Shift_DS_Reref_Hpfilt.m",
+        "raw_script_sha256": "ad80f16dfd57fd288de1f731da554e4f4de495449ef7339d9ff3206439dde2d6",
+        "epoch_script": ".work/upstream/ERP_CORE/P3/EEG_ERP_Processing/5_Elist_Bin_Epoch.m",
+        "epoch_script_sha256": "ac8eb1702ee0c6a5143a1097ccf65a4e1ef5e6f0819115606d55aec9c6489d7c",
+        "reference_script": ".work/upstream/ERP_CORE/P3/EEG_ERP_Processing/Rereference_Add_Uncorrected_Bipolars_P3.txt",
+        "reference_script_sha256": "cb57407a0d5c28e2a6a93e9c555fcd8cc95b802a2bde80a478144089f6a08bae",
+        "epoch_events_separated_from_next_stimulus": "not confirmed from participant events; must be checked on authorized training/validation event files before signal processing"
+      },
+      "metadata_only_eligibility": {
+        "p3_participants_with_expected_raw_and_sidecar_files": 40,
+        "split_counts": {"train": 24, "validation": 8, "locked_test": 8},
+        "split_seed": 20261214,
+        "split_frozen_before_signal_access": true,
+        "private_roles_manifest_sha256": "4fa05d4f80b47dfdd2e14de6fc31efaa0fdd6abe19216cf6293d9b27664f21f4",
+        "private_train_validation_file_manifest_sha256": "2dfdc2dc6f3840d986ed75b2996373decf320e6c24f32a1288fb904149bb2e4e",
+        "train_validation_raw_set_fdt_bytes": 1698377437,
+        "train_validation_all_p3_subject_file_bytes": 1698910050,
+        "locked_test_files_in_train_validation_manifest": false,
+        "signal_files_downloaded": false,
+        "participant_level_events_or_signals_read": false
+      },
+      "license_resolution": "UNRESOLVED: ERP Info and author GitHub repository state CC BY-SA 4.0; NEMAR v1.1.1 catalog states CC-BY-4.0. Distribution-specific permission/rights must be clarified before downloading or redistributing NEMAR files.",
+      "status": "PROVISIONAL candidate selected for P3 task suitability and selective payload size; metadata/source qualified, signal QA and exact participant events unverified; download and baseline fitting not authorized"
     }
   }
 }

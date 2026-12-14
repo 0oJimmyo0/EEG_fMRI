@@ -1,0 +1,104 @@
+{
+  "receipt_version": 1,
+  "scope": "ICML-S2B-downstream-feasibility",
+  "created_utc": "2026-12-14T20:22:25.531272+00:00",
+  "status": "partial: applicable synthetic and metadata checks passed; signal QA and fitting blocked pending explicit authorization and license resolution",
+  "skill_usage": {
+    "source-driven-development": "manually applied",
+    "verification-before-completion": "manually applied",
+    "systematic-debugging": "manually applied for numerical assertion failure"
+  },
+  "source": {
+    "cbramod_revision": "b9e961003214326972c567eff390e75b0287e32a",
+    "readme_sha256": "2b2d9472395550ddd20cefbacd0371294936c6555ba2fc1a8bd1b1992cee2709",
+    "model_sha256": "caa7c5a0e4acd488a6f625b56f7b54dc4e7190d6b68ef5b76dff2cef86874a14"
+  },
+  "runtime": {
+    "python": "3.11.5",
+    "torch": "2.12.1"
+  },
+  "checkpoint": {
+    "sha256": "0792cb808c14e6b7a2bb2ce1dff379bc47bc54c49a779825bdfeb33bf8157178",
+    "bytes": 19775842,
+    "all_loaded_values_equal": true,
+    "loaded_tensors": 211,
+    "loaded_elements": 4924000
+  },
+  "erp_core_metadata": {
+    "author_code_revision": "c18b43d70d791ca914d90410afe4ff06d6f7f429",
+    "manifest_sha256": "0d8f05e49bef1c31f0103725a64c42fe38d664327fb44991228a34fc5394e4e7",
+    "metadata_audit_sha256": "863852a836897d937ee74ee3c27d36e5b9f7fa24adc1e7fd9bf54185d1bfb41c",
+    "participants": 40,
+    "split_counts": {
+      "train": 24,
+      "validation": 8,
+      "locked_test": 8
+    },
+    "train_validation_payload_bytes": 1698377437,
+    "private_roles_sha256": "4fa05d4f80b47dfdd2e14de6fc31efaa0fdd6abe19216cf6293d9b27664f21f4",
+    "private_train_validation_files_sha256": "2dfdc2dc6f3840d986ed75b2996373decf320e6c24f32a1288fb904149bb2e4e",
+    "train_validation_files_verified_against_private_roles": true,
+    "locked_test_files_in_trainval_manifest": false
+  },
+  "verification": {
+    "official_downstream_synthetic_check": "passed",
+    "projection_removed": true,
+    "direct_encoder_token_parity": true,
+    "adapter_and_head_checks": {
+      "trainable_parameters": 25864,
+      "expected_trainable_parameters": 25864,
+      "exact_initial_identity": true,
+      "finite_gradients": true,
+      "optimizer_steps": 2,
+      "adapter_and_head_updated": true,
+      "prediction_shape": [
+        2,
+        64
+      ],
+      "one_64d_prediction_per_window": true,
+      "no_cross_example_averaging": true,
+      "batch_independence_max_abs_difference": 5.960464477539063e-08,
+      "batch_independence_atol": 1e-06,
+      "batch_independence_rtol": 1e-05,
+      "frozen_backbone_bitwise_unchanged": true,
+      "auxiliary_head_removable": true,
+      "eeg_only_inference_finite": true
+    },
+    "test_count": 11,
+    "test_log_sha256": "420457e903bf82aba170a730fe5ad0c1b89f280b42589e7acb05b560e11e1bc9",
+    "test_log": "pilot/icml_privileged/s2/S2B_TEST_LOG.txt",
+    "gpu_hours": 0,
+    "participant_data_downloads": 0,
+    "downstream_fits": 0,
+    "S3_updates": 0
+  },
+  "public_inputs_sha256": {
+    "FAST_TRACK.md": "7177cbf1cbb54606a97218af2b61d4dbef96bb1cc8e82aefbc5370bcd4610b11",
+    "pilot/EXPERIMENT_ARTIFACT_INDEX.md": "32853f2d3d2d55d310cd17f0d648db65d3b1972f1d40ae0c0dbc2a52a70ab25d",
+    "pilot/S2B_FEASIBILITY_REPORT.md": "61fbc340ce3e01c2382119dab9310b51de32370e0fbe54bfa8426166d90c885c",
+    "pilot/icml_privileged/PROPOSED_CONFIGURATION.json": "2ddca2b756498ad090c6d1aece68a48bb04ca832eb71a0e6e5550ee7d64aac31",
+    "pilot/icml_privileged/SOURCE_REGISTRY.json": "b59b7b9a2748a5f6b1bacc4e31ba386aa8971e52351c7c4c3902acc5ca464702",
+    "pilot/icml_privileged/s2/S2B_CONFIG.json": "eb1540eb971e08c40db4dae8c5b8abb18d7fb61917f801b7beaf8e4731f75a64",
+    "pilot/icml_privileged/s2/S2B_BASELINE_REGISTRY.json": "55f1e6339e22eae8f553fb1ec3544a71a896cdb56e961e067697b0bc8aa7f7b7",
+    "pilot/icml_privileged/s2/S2_DATASET_MANIFEST.json": "1198e1ce784b30030bf18664d3b49a6b0174729cb2452422f6e6173e48a63c84",
+    "pilot/icml_privileged/s2/S3_MATCHED_PROTOCOL_CANDIDATE.json": "1466e00bf7188a10a98298ca1df5d1ca9abd1491e1d2f9f92857fab8e27690ad",
+    "pilot/icml_privileged/s2/audit_erp_core_manifest.py": "708ad93406a9938ce152227b4fa76e811dd09501ff7b1a08a9e264ec7839f877",
+    "pilot/icml_privileged/s2/make_s2b_receipt.py": "3a0fd2a84cd7b9ca2bf3e37aeb896e101ea258aa228f28c814daac955cadae4b",
+    "pilot/icml_privileged/s2/test_s2_adapter.py": "8486fe0958b34fa6fdc275a964f4aa33782566a2c9fa11894d7c5a8b5d228e87",
+    "pilot/icml_privileged/s2/test_s2_registry.py": "30ce6cc38679248e7f60b148871babc9dd6373cf5d9d8058d1b73bf9f1103f25",
+    "pilot/icml_privileged/s2/test_s2b.py": "7860288afaf00a77bd075419ad2f6fd3729e96da64b70eda741abac0a2af3316",
+    "pilot/icml_privileged/s2/verify_cbramod.py": "396027f75efef84b0d633d653ed5a25a2759a55c7058335965f3909bac407952",
+    "pilot/icml_privileged/s2/verify_cbramod_downstream.py": "25f34132840639496b639ea33a37c0c17d27f082bd5e19b66cbc369b009ff275",
+    "pilot/icml_privileged/s2/S2B_TEST_LOG.txt": "420457e903bf82aba170a730fe5ad0c1b89f280b42589e7acb05b560e11e1bc9",
+    "pilot/icml_privileged/s2/S2B_REPAIR_LEDGER.md": "e086fcf1ad606501fbc94992e3a2b4a9f25531885c93420e1620373f12dfc5d9"
+  },
+  "public_input_hashes_unchanged_during_receipt": true,
+  "blocked_or_not_run": [
+    "ISRUC train/validation value QA",
+    "ERP CORE participant channel/event QA",
+    "dataset downloads",
+    "downstream baseline fitting",
+    "S3 adaptation",
+    "all locked test access"
+  ]
+}
