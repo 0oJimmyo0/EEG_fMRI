@@ -35,3 +35,8 @@ Accordingly, the reconstructed map is suitable as a documented *candidate retain
 The original source reports the scanner trigger at each TR onset; the original preprocessing pipeline takes `R128` as its gradient-artifact trigger. Scanner-clock correspondence and hemodynamic delay are distinct. No HRF/physiological lag was estimated or applied, and no signal was shifted.
 
 Sources: [NATVIEW paper](https://www.nature.com/articles/s41597-023-02458-8); [pinned official preprocessing source](https://github.com/NathanKlineInstitute/NATVIEW_EEGFMRI/tree/a7ac63d526e13817e1031e8a910cc58b46a18ae7); [EEGLAB event and boundary semantics](https://eeglab.org/tutorials/ConceptsGuide/Data_Structures.html); [BIDS physiological-recording specification](https://bids-specification.readthedocs.io/en/stable/modality-specific-files/physiological-recordings.html).
+# MM-2B gate interpretation
+
+**Gate A (independent model qualification):** CBraMod's one-modality EEG input and frozen forward were verified in `../audits/MM_2B_EEG_VERIFICATION_REPORT.md`; this requires a valid EEG interval and does not rely on fMRI start-time correspondence.
+
+**Gate B (synchronized representation alignment): BLOCKED.** The prior reconstruction supports 288 original R128 event ordinals corresponding in sequence to 288 retained BOLD volumes; two markers lie within EEG intervals removed during processing. The run-specific initial-volume discard invocation is unavailable. Preserve the conditional ordinal mapping and unresolved time origin. Do not infer or tune physiological lag from either raw signals or model representations. No crossmodal comparison, retrieval or alignment occurred in MM-2B.

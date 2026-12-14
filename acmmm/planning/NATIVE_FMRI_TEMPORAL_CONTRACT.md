@@ -1,6 +1,6 @@
 # Native fMRI temporal-input contract — MM-2D
 
-**Status:** source-level comparison complete; no model weights or inference. NATVIEW offers a source-supported retained-volume event sequence, but exact run-specific dummy-volume history and spatial/atlas bridge remain conditional.
+**Status:** source-level comparison complete; no fMRI weights or inference. The independent CBraMod EEG smoke has no bearing on this fMRI contract. NATVIEW offers a source-consistent retained-volume event sequence, but exact run-specific dummy-volume history and spatial/atlas bridge remain conditional.
 
 ## Terms used in this contract
 
@@ -16,6 +16,12 @@
 Official [Brain-JEPA source](https://github.com/Eric-LRL/Brain-JEPA/tree/b1dfa93eb331d1e70476446b06fc8a1ac3c92345), inspected revision `b1dfa93eb331d1e70476446b06fc8a1ac3c92345`. Its source/config uses 450 ordered regions (50 Tian Scale III subcortical then 400 Schaefer cortical) and a 450×160 example. The source loader can read a longer series, select/downsample temporal input and interpolate to 160 frames; the approximately 0.735-s pretraining series with stride 3 yields nominal ~2.205-s frame spacing and a ~352.8-s 160-frame bin support. This is an observed source configuration, not a universal minimum for all possible forward calls. A shortened tensor or resized temporal axis is an adaptation unless matching pretraining/evaluation semantics are documented. Attention/output token scope must be assessed from the exact chosen path; token count alone does not establish locality.
 
 For NATVIEW TR 2.1 s, 160 consecutive retained volumes have 333.9 s between first and last volume onsets and 336 s of frame-bin support. Applying the private physical-time map and requiring the complete 336-s support to lie within one uninterrupted EEG interval yields 11 candidate starts, but only **one maximum disjoint context**; a valid candidate avoids both gap-contained marker ordinals. Additional filter/resampling/physiological margins can only reduce this. Thus the current run is not qualified for multi-candidate full-context retrieval with Brain-JEPA. Exact 450-ROI atlas extraction, order, coordinate map, normalization, checkpoint and run-specific dummy-volume provenance remain required.
+
+### Source-backed shorter-context adaptation
+
+Meta's NeuralBench adaptation is pinned to `facebookresearch/neuroai` revision `feb4a95409e7e3510bfc09f9be607d40a1662d40` (release 0.5.0). Its Brain-JEPA wrapper supports short time series by padding each ROI series to a multiple of the 16-frame patch size, adding the input channel dimension, and using temporal-position construction adjusted for the available temporal patch count. This changes the original implementation's fixed 10-position temporal grid; it is not native original-context inference. The wrapper's default frame rate is 1 Hz while original Brain-JEPA pretraining's 160-frame inputs were sampled at approximately 0.4535 Hz. Applying the adapter to NATVIEW's native 2.1-s TR without interpolation yields 16-frame support of 33.6 s, but remains a project adaptation in temporal sampling and normalization. No interpolation should be described as restoring absent physiological samples.
+
+Original Brain-JEPA and Meta adaptation can be compared at 160 frames on identical already-prepared input to audit checkpoint-tensor and token/position behavior; exact parity must be tested, not presumed. A conditional 16-frame input is useful for technical context feasibility only after spatial, atlas and normalization gates pass. The architecture has global self-attention over all ROI-by-time tokens, so even the 16-frame output's effective support is the entire 16-frame input, not a single 2.1-s token. Candidate counts must use full-window exclusion. The current recording's long uninterrupted EEG interval can hold multiple disjoint 16-frame windows geometrically; this does not clear timing gate B or constitute a valid retrieval experiment.
 
 ## SwiFT
 

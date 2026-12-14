@@ -45,3 +45,9 @@ The current recording therefore supports no multi-candidate full-context retriev
 ## Non-execution statement
 
 MM-2D performed no cross-modal similarity computation, lag search, retrieval construction, atlas extraction, model inference, GPU profiling, training or final evaluation. Any future experiment requires a separate stage authorization and a fresh verification receipt.
+
+## MM-2B evidence update and source-backed Brain-JEPA context contrast
+
+The one-recording CBraMod independent forward passed under the input adaptation documented in `../audits/MM_2B_EEG_VERIFICATION_REPORT.md`. This establishes neither cross-modal geometry nor synchronized alignment. Gate B remains blocked by the unresolved per-run dummy-volume history.
+
+Original Brain-JEPA (160 frames) versus the Meta short-context adapter (16 frames) is a future fMRI-only technical/source contrast, not a cross-modal diagnostic. Before execution, hold fixed checkpoint, atlas, ROI order, spatial positions, input normalization (or label the explicit adaptation), and selected NATVIEW recording; compare original and adapted implementations first at 160 frames. Verify checkpoint tensors, temporal and gradient positional values, token order, outputs and repeatability. Only then consider the adapter's 16-frame path (33.6 s frame-bin support at TR=2.1 s). Since attention is global, candidate exclusion must use the full 16-frame support. Do not select the context by EEG–fMRI similarity. This source-backed adaptation is not a new method claim. The exact fMRI model, assets, terms and stopping conditions are in `MM_2B_FMRI_ASSET_MANIFEST.md` and `MM_2B_FMRI_EXECUTION_CONTRACT.md`.

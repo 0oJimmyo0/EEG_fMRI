@@ -1,0 +1,13 @@
+# MM-2B-F — Minimal fMRI assets and checkpoint manifest
+
+**Status: BLOCKED pending exact asset identity, license and acquisition approval. No listed payload was acquired.** Public source metadata only.
+
+| Product | Exact candidate identity | Size / integrity metadata | Terms and purpose | Status |
+|---|---|---|---|---|
+| Brain-JEPA gradient positional mapping | Official Brain-JEPA `data/gradient_mapping_450.csv`, commit `b1dfa93eb331d1e70476446b06fc8a1ac3c92345` | 344,558 bytes; Git blob SHA-1 `403ba2d6ad0d3d64fe6d40079a4e71f6549a329b` (not SHA-256 and not a provider signature) | Supplies 450-row spatial gradient positional input; repository license is undeclared | Exact source object identified; license review required |
+| Brain-JEPA ep300 target encoder | Official author Drive folder's `Pretraining` artifact, file ID `1LL3gM-i5SLDWCFyvj71M3peLeU6V2qMR`; Meta loader names `jepa-ep300.pth.tar` | 1,513,861,285 bytes per pinned Meta loader; size check only, no cryptographic hash identified | Frozen feature encoder; author checkpoint license not found in original repository or loader documentation | Exact provider object/size identified; permission, current provider identity, integrity and isolated loading review required |
+| Schaefer-400 atlas labels | No exact release/file selected | Unknown | Needed for cortical ROI extraction and exact ordering | BLOCKED: choose/pin atlas revision, space, resolution, checksum, license, and extraction order from authoritative provider |
+| Tian-S3-50 atlas labels | No exact release/file selected | Unknown | Needed for subcortical ROI extraction; Schaefer-only features are not 450-region Brain-JEPA input | BLOCKED: choose/pin atlas revision, space, resolution, checksum, license, and extraction order from authoritative provider |
+| MNI152 3-mm reference image/mask | NATVIEW CCS source uses an `MNI152_T1_${res_std}mm` reference, but exact template package vintage and release file are not resolved | Unknown | Establish exact target grid and perform independent overlay/coverage QA; no header-code editing | BLOCKED: recover exact source-defined reference package identity and license |
+
+No verified authorized local copies were found in this task's approved inspection scope. No asset is approved merely because its size is below a budget. A future request must consolidate the gradient mapping, both atlas label products, exact MNI reference/mask if required, and checkpoint (only if the use terms pass) into one precise allowlist. Total bytes remain unknown until the atlas/reference objects are pinned; do not begin transfer before that request is approved.

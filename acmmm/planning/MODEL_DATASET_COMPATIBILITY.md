@@ -108,3 +108,12 @@ These labels mean source-level route plausibility only. None is `NATIVE VERIFIED
 2. From metadata only, create a BIDS/run/derivative inventory; verify source EEG reference/units/channel names, MR gradient/BCG state, scanner events, BOLD TR, surface/volume axes, atlas labels/order and censoring files.
 3. Write a model-by-model written input contract. For UBM fMRI require matching CIFTI axes and standard 91k ordering; do not use arbitrary ROI series as a proxy.
 4. Only after plan review, seek authorization for a tiny permitted smoke input and record output shape, finite values, device memory and exact source/checkpoint identity. No such test occurred in MM-1.1.
+# MM-2B compatibility update
+
+| Dataset product | Model | Updated status | Evidence / limitation |
+|---|---|---|---|
+| NATVIEW processed EEG from the single inspected run | CBraMod | **RELEASED-CODE INFERENCE VERIFIED WITH PROJECT ADAPTATION** | One deterministic boundary-contained, 19-channel, 30×200-sample input passed a strict frozen forward using the pre-existing checkpoint. The path performs one-time unit handling and 250→200-Hz resampling. NATVIEW's complete filter/reference processing equivalence to TUEG pretraining remains unresolved; not native-preprocessing fidelity or a downstream reproduction. |
+| NATVIEW preprocessed BOLD NIfTI | Original Brain-JEPA | **BLOCKED** | MNI152 3-mm transform lineage is source-supported, but actual header codes are scanner-anatomical; exact template vintage/overlay and run warp unavailable. No ordered Tian-S3-50 + Schaefer-400 series or approved atlas products. |
+| NATVIEW preprocessed BOLD NIfTI | Meta NeuralBench short-context Brain-JEPA | **SOURCE-BACKED ADAPTATION; INPUT BLOCKED** | Meta provides variable-length 450-ROI target-encoder wrapper. It changes context handling and uses mean padding; global attention still spans entire input. Same spatial, atlas, checkpoint-term and normalization blockers as original model. |
+| NATVIEW preprocessed BOLD NIfTI | SwiFT | **CONDITIONAL / NOT SELECTED** | Needs exact 2-mm MNI 96³ reference, mask and trained normalization bridge; no measured runtime advantage. Do not broaden work until Brain-JEPA's smaller ROI path is resolved. |
+| NATVIEW EEG–BOLD pair | CBraMod + any fMRI encoder | **GATE B BLOCKED** | Independent EEG qualification does not establish corresponding physical-time windows. The retained ordinal event map is source-consistent, but run-specific dummy-volume history is unresolved. No crossmodal similarity or retrieval was computed. |
