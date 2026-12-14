@@ -47,6 +47,6 @@ If normalization, checkpoint terms, gradient-file terms, exact atlas mapping or 
 
 - New public spatial asset payload: 242,634,642 bytes, exactly the nine-item allowlist; per-file sizes and SHA-256 values are in private ACCRE receipts.
 - Additional participant data/checkpoints/gradient file: 0 bytes.
-- CPU working directory: approximately 525,507,471 bytes at final size check, within the 10,000,000,000-byte ceiling.
+- Storage accounting: the earlier `du -sb` result of 525,507,471 bytes was apparent file size, not allocated storage. A fresh `du -sh` reports approximately 1.3 GB for `mm2f-work` and 290 MB for the separate spatial-assets directory (about 1.59 GB combined), within the 10,000,000,000-byte ceiling. The two measurements use different accounting modes and should not be compared as if they were the same quantity.
 - GPU-hours: 0; no model inference, training or paired analysis.
 - Next authorization required: exact checkpoint/gradient/normalization asset terms and one approved revised allowlist/receipt. No additional participant or dataset is needed to resolve this model gate.
