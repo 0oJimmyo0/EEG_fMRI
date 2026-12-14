@@ -1,6 +1,6 @@
 # ACM MM NeuroPlatonic handoff
 
-**Updated:** 2026-12-14 after MM-2D. **Current status:** MM-2D PARTIAL; stop here. MM-2B is NOT AUTHORIZED.
+**Updated:** 2026-12-14 at MM-2B start. **Current status:** MM-2D PARTIAL; MM-2B-E is conditionally authorized, while Gate B synchronized alignment remains blocked.
 
 ## Objective and publication standard
 
@@ -27,7 +27,7 @@ RQ1: transferable independent representation geometry. RQ2: physiological delay 
 
 ## Repository, permissions and history
 
-MM-2D worktree began at local governance commit `b721d0d2e7fd2469b11d342b5256083c8cce9da7`. Earlier local acquisition documentation commit: `ae94d11692306b0891e0330a9decb611af9d606c`; prior recording checkpoint `04af59fe44491a68593314957578a06d2de75a27`. The verified MM-2D documentation and synthetic QA are locally committed as `1506e88d90f8376a918df7716d97e5b071fb1222`; no push. A handoff-only follow-up commit records this checkpoint.
+MM-2D worktree began at local governance commit `b721d0d2e7fd2469b11d342b5256083c8cce9da7`. The verified MM-2D documentation and synthetic QA are locally committed as `1506e88d90f8376a918df7716d97e5b071fb1222`, with handoff update `f1a32241754ac5ede9cbdeaa8abc659a536a406d`; no push. MM-2B's additive scope amendment is being recorded on top of that revision before any renewed signal access.
 
 MM-0 PASS; MM-1 PARTIAL. The MM-2A.2 acquisition scope expired. MM-2D was separately authorized for read-only access to the exact already acquired 17 files, CPU timing/spatial QA and public source metadata; it expires at stage completion. The SwiFT checkpoint clone incident is a recorded scope deviation; no other checkpoint was acquired and none was opened/deserialized. No additional signals, atlas/reference payload, inference, alignment, training, GPU or Slurm occurred. No ICME/ICML changes or locked-data access. Five locked NeuroBOLT test participants remain inaccessible. No independent review agent was used. Skills were read manually from repository-local files; automatic activation is not claimed.
 
@@ -47,7 +47,7 @@ MM-0 PASS; MM-1 PARTIAL. The MM-2A.2 acquisition scope expired. MM-2D was separa
 
 ## Exact next task
 
-If approved, perform a metadata-only checkpoint/atlas/template provenance check and prepare exact public asset allowlists plus a fresh scope-specific proposal for one batch-one CBraMod and one Brain-JEPA forward. No data/checkpoint/atlas/template acquisition or inference is currently authorized. Resolve before MM-2B: (1) exact standard-template grid/header semantics and atlas mapping; (2) Brain-JEPA gradient/ROI asset and checkpoint terms/hash; (3) CBraMod checkpoint-specific electrode layout; (4) whether the source-consistent sequence map's residual dummy-volume uncertainty is accepted for one isolated forward. If any fails, revise the model/data pairing; do not weaken input contracts.
+First verify the additive policy amendment and source/data/checkpoint/environment preflight, then generate a fresh private receipt. If every gate passes, the only permitted model execution is one frozen batch-one CBraMod EEG forward on the already acquired development recording, under 0.25 aggregate A6000 GPU-hours. No new assets, training or fMRI inference. In parallel, inspect pinned Brain-JEPA and NeuralBench source and prepare (but do not execute or acquire) a minimal fMRI asset/inference package. Gate B stays blocked by run-specific dummy-volume history and spatial/atlas provenance. Do not calculate cross-modal similarity or retrieval.
 
 The proposed run, if later approved, is a single EEG 30×200-points input and one Brain-JEPA `[1,450,160]` context from corresponding physical-time support, explicitly treated as a technical single-context smoke, not matched-feature alignment or retrieval. Proposed later cap <=0.25 aggregate A6000 GPU-hours, subject to bounded new authorization. No model result exists.
 
