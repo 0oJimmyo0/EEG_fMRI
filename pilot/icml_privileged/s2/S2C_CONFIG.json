@@ -1,0 +1,66 @@
+{
+  "stage": "S2C",
+  "version": "s2c-v1",
+  "scope": "final bounded downstream dataset qualification and baseline feasibility",
+  "preserve": ["S0", "S1 negative result unchanged", "S2", "S2B", "P0"],
+  "access": {
+    "isruc": {
+      "historical_roles": {"train": 70, "validation": 15, "locked_test": 15},
+      "permitted_values": ["train", "validation"],
+      "required_raw_reconstruction": {"train_participants": 2, "validation_participants": 1},
+      "cache_shapes": {"sequence": [20, 6, 6000], "labels": [20]},
+      "label_ids": [0, 1, 2, 3, 4],
+      "policy": "no baseline fitting unless official-source reconstruction passes",
+      "execution": "train/validation cache value QA passed; source reconstruction blocked because only the full cohort archive is on the official download page and the cited subject endpoint timed out"
+    },
+    "erp_core_p3": {
+      "source": "NEMAR nm000132 v1.1.1",
+      "source_manifest_sha256": "0d8f05e49bef1c31f0103725a64c42fe38d664327fb44991228a34fc5394e4e7",
+      "role_manifest_sha256": "4fa05d4f80b47dfdd2e14de6fc31efaa0fdd6abe19216cf6293d9b27664f21f4",
+      "train_validation_file_manifest_sha256": "2dfdc2dc6f3840d986ed75b2996373decf320e6c24f32a1288fb904149bb2e4e",
+      "split": {"train": 24, "validation": 8, "locked_test": 8, "seed": 20261214},
+      "rights": "local research under conservative author-stated CC BY-SA 4.0; attribution and change record required; no redistribution of raw/adapted data or model weights",
+      "maximum_raw_bytes": 5368709120,
+      "policy": "baseline fitting blocked pending a source-faithful, reproducible artifact-exclusion path",
+      "execution": "one train-only participant smoke acquisition passed all five pinned-file size/checksum checks; signal/event metadata inspected; no full cohort acquisition or fitting"
+    }
+  },
+  "cbramod": {
+    "repository": "https://github.com/wjq-learning/CBraMod",
+    "revision": "b9e961003214326972c567eff390e75b0287e32a",
+    "checkpoint_sha256": "0792cb808c14e6b7a2bb2ce1dff379bc47bc54c49a779825bdfeb33bf8157178",
+    "downstream_path": ["strict checkpoint load", "proj_out=nn.Identity", "eval", "freeze", "torch.no_grad feature extraction"],
+    "python": "3.11.5",
+    "torch": "2.12.1",
+    "environment_policy": "reuse S2B environment; no package installation or environment duplication"
+  },
+  "erp_core_candidate_preprocessing": {
+    "source_code_revision": "c18b43d70d791ca914d90410afe4ff06d6f7f429",
+    "source_event_rules": "stimulus codes 11..55; diagonal two-digit codes are target, unequal digits non-target; correct response code 201 in 200-1000 ms after the stimulus",
+    "source_author_raw_metadata": {"sampling_hz": 1024, "recording_reference": "CMS", "source_unit": "microV", "channels_file_eeg": 30, "channels_file_eog": 3},
+    "author_processing": {"event_delay_ms": 26, "resample_hz": 256, "reference": "average P9/P10", "highpass_hz": 0.1, "epoch_ms": [-200, 800], "baseline_ms": [-200, 0]},
+    "project_input_candidate": {"eeg_channels": 28, "resample_hz": 200, "unit": "microV", "epoch_ms": [-200, 800], "no_subsequent_stimulus_in_window": true},
+    "deviations": ["direct 1024-to-200 Hz antialiased resampling in place of author 1024-to-256 Hz step", "task-specific CBraMod frozen-feature/classifier adaptation, not original ERP CORE analysis"],
+    "status": "unsealed: source history confirms unprocessed acquisition, but author component ordering depends on unavailable original ICA weights; author-pinned script says recomputing ICA invalidates the provided manual component selections"
+  },
+  "evaluation": {
+    "primary": "participant-macro balanced accuracy",
+    "sleep_secondary": ["macro-F1", "Cohen kappa"],
+    "erp_secondary": ["AUROC", "AUPRC"],
+    "comparable_foundation_readout": "same train-only normalized linear logistic readout for frozen pretrained and random CBraMod features",
+    "locked_participants": "inaccessible; no training, validation, fitting or metrics"
+  },
+  "resources": {
+    "cpu_cores_max": 8,
+    "allocated_cpu_wall_hours_max": 2,
+    "a6000_gpu_hours_max": 2,
+    "total_new_local_bytes_max": 10737418240,
+    "new_raw_bytes_per_dataset_max": 5368709120,
+    "quota_check": "pan_quota returned no per-user/group quota entries on PanFS; df reports 1.9 PiB available; S2C output tree hard-capped at 10 GiB"
+  },
+  "execution_state": {
+    "isruc": "train/validation cache value QA passed; source reconstruction blocked; no baseline fit",
+    "erp_core": "one train participant smoke files acquired and checksum-verified; cohort-wide preprocessing and baseline fitting blocked for review",
+    "s3": "not authorized and not executed"
+  }
+}
