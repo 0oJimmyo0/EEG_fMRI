@@ -132,9 +132,11 @@ def robust_ridge(groups, alpha: float, risk_lambda: float):
     def objective(z):
         b, t = z[:-1].reshape(p, q), z[-1]
         ls = losses(b)
-        # fit_ridge minimizes SSE + alpha*||B||^2. The robust objective is
-        # expressed in mean-risk units, so its matching penalty is alpha/N.
-        return ls.mean() + risk_lambda * t + (alpha / total_n) * np.sum(b * b)
+        # fit_ridge minimizes SSE + alpha*||B||_F^2. For balanced groups,
+        # mean group MSE averages all N*q scalar residuals, not just N rows.
+        # At lambda=0 the matching penalty is alpha/(N*q); unequal groups
+        # retain the explicitly group-macro loss, not pooled row weighting.
+        return ls.mean() + risk_lambda * t + (alpha / (total_n * q)) * np.sum(b * b)
     def constraints(z):
         return z[-1] - losses(z[:-1])
     init = fit_ridge(groups, alpha)
