@@ -1,6 +1,3 @@
-Warning: truncated output (original token count: 5849)
-Total output lines: 127
-
 # EEG–fMRI pilot
 
 **F1a NeuroBOLT anchor (Dec 13): BLOCKED at the README environment gate.** Recovery reused the existing prefix and attempted one constrained, binary-only dependency dry run; it made no package changes. ACCRE's injected `_manylinux.py` rejects the public Matplotlib 3.7.5 wheel, and the site wheelhouse lacks that wheel and MNE 1.4.2. ACCRE policy recommends an independent interpreter in Apptainer for this case; Apptainer 1.3.5 is available, but no duplicate image/environment was created pending review of storage and build location. The existing shared `.work/env/local.sh` points to LaBraM, so it must not be used for F1a. No signal loading, GPU work, or training occurred; P0/F0.2 artifacts remain unchanged and test participants remain locked. See [F1a report](pilot/F1_NEUROBOLT_ANCHOR_REPORT.md). Stop for review of the isolated environment route.
@@ -38,7 +35,34 @@ Total output lines: 127
 
 ## Question
 
-Can physiological-timescale within-EEG predictive view learning improve EEG-to-fMRI prediction with a small paired calibra…849 tokens truncated…a transfer.
+Can physiological-timescale within-EEG predictive view learning improve EEG-to-fMRI prediction with a small paired calibration set, relative to direct alignment, fixed filtering and generic self-supervision? This adapts Platonic Reasoning to neural measurement physics. The pilot uses fixed ROI targets, not an fMRI foundation model; success motivates, but does not prove, general multimodal foundation model alignment.
+
+## 1. Data and upstream setup (day 1)
+
+- [ ] Use existing authorized local data only if native cleaned EEG, synchronized ROI targets and metadata are immediately available. Time-box the audit to half a day; use `audit_paired_npz.py` and inspect provenance. If derived EEG indices are all that is available, do not feed them to LaBraM.
+- [ ] Otherwise download [NeuroBOLT](https://huggingface.co/datasets/NeurdyLab/NeuroBOLT) (22 participants, 29 eyes-closed resting scans; author-cleaned 26-channel 200 Hz EEG, DiFuMo-64 plus two global signals, TR 2.1 s). Use all eligible participants after a 2–3 scan smoke test. Check access/license, revision, overlap with local cohorts and EEG backbone pretraining; keep data outside Git.
+- [ ] Reuse existing LaBraM environment/checkpoint. Clone only missing dependencies into a sibling folder and pin upstream commits.
+
+```bash
+mkdir -p ../eegfmri_upstream
+cd ../eegfmri_upstream
+git clone --depth 1 https://github.com/soupeeli/NeuroBOLT.git
+git clone --depth 1 https://github.com/935963004/LaBraM.git
+git clone --depth 1 https://github.com/galilai-group/platonic-reasoning.git
+# Set DATA_DIR to approved storage; install huggingface_hub if needed.
+hf download NeurdyLab/NeuroBOLT --repo-type dataset --local-dir "$DATA_DIR/neurobolt"
+```
+
+| Upstream | Reuse now |
+|---|---|
+| NeuroBOLT | `fetcher.py`, `dataset_maker/`, example scan splits, data loading/windowing and BOLD prediction evaluation; `making_difumo.py` only for later external data. GPL-3.0: keep as separate dependency; comply with license. |
+| LaBraM | Frozen base checkpoint, native channel mapping, preprocessing and token extraction. Reuse installed environment rather than clone/install again. |
+| Platonic Reasoning | `train.py`, `platonic/`, `platonic_reasoning/`, docs/tests: inspect view selection, latent predictive training and linear mapping; port only necessary components. No text decoder or full text environment. |
+| [FewShotKDVigilance](https://github.com/neurdylab/FewShotKDVigilance) | Only if needed to interpret local exports. |
+
+- [ ] Run the NeuroBOLT loader on one scan, retain paired .set/.fdt files and use trusted publisher .pkl files only in isolated environment; convert to non-executable arrays. Confirm channel names/units, TR, timestamps, discarded samples, ROI ordering, existing filtering, artifact-removal provenance and no double lag. Follow NeuroBOLT's documented 16-s EEG-before-BOLD convention initially; do not redo scanner correction, fMRI registration or ROI extraction when derivatives are valid.
+- [ ] Freeze grouped 12 train / 5 development / 5 test participants if 22 eligible; adjust counts to actual participants, not scans. Group repeated runs together. Fit all learned normalization and calibration on train only; keep development for method selection and keep the test cohort locked.
+- [ ] Choose 5–10 h of existing compatible unpaired EEG, with evaluation participants/recordings excluded. If unavailable, use training-subject EEG with fMRI hidden for a smoke test only; obtain independent unpaired data before asserting external-data transfer.
 
 **Deliverable:** verified sample pairs, split manifest (private), dataset/checkpoint versions, and timing checks. No raw data or identifiers in public Git.
 
