@@ -1,14 +1,3 @@
-Lmod has detected the following error: Unable to load module because of error
-when evaluating modulefile:
-     /panfs/accrepfs.vampire/accre/software/custom/StdEnvACCRE/2023.lua:
-[string "add_property( "lmod", "sticky")..."]:35: attempt to call a nil value
-(global 'check_vm')
-     Please check the modulefile and especially if there is a line number
-specified in the above message 
-While processing the following module(s):
-    Module fullname   Module Filename
-    ---------------   ---------------
-    StdEnvACCRE/2023  /panfs/accrepfs.vampire/accre/software/custom/StdEnvACCRE/2023.lua
 # S0 scoped verification record
 
 - Base: `origin/main` at `d29516db0deb8881d85c62ca22e1a8ce3f07c1c7`.
@@ -33,6 +22,8 @@ While processing the following module(s):
 | Locked-test access | PASS | No test participant data or labels opened. |
 
 One validation invocation initially used paths relative to the wrong parent directory and could not locate the worktree files. Root cause was a working-directory mismatch; no artifact was modified. The corrected invocation from `.work/icml-s0` passed the whitespace and JSON checks above.
+
+The first GitHub API upload used shell command output that included ACCRE's startup diagnostic before file content. A post-publish comparison detected it in the remote tree. The local files were unaffected. The remote branch was repaired by replacing the affected blobs and adding a corrective commit; the final remote files must be checked against local contents before considering sync complete.
 
 ## Source/control notes
 

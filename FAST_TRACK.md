@@ -1,14 +1,3 @@
-Lmod has detected the following error: Unable to load module because of error
-when evaluating modulefile:
-     /panfs/accrepfs.vampire/accre/software/custom/StdEnvACCRE/2023.lua:
-[string "add_property( "lmod", "sticky")..."]:35: attempt to call a nil value
-(global 'check_vm')
-     Please check the modulefile and especially if there is a line number
-specified in the above message 
-While processing the following module(s):
-    Module fullname   Module Filename
-    ---------------   ---------------
-    StdEnvACCRE/2023  /panfs/accrepfs.vampire/accre/software/custom/StdEnvACCRE/2023.lua
 # EEG–fMRI pilot
 
 **F1a NeuroBOLT anchor (Dec 13): BLOCKED at the README environment gate.** Recovery reused the existing prefix and attempted one constrained, binary-only dependency dry run; it made no package changes. ACCRE's injected `_manylinux.py` rejects the public Matplotlib 3.7.5 wheel, and the site wheelhouse lacks that wheel and MNE 1.4.2. ACCRE policy recommends an independent interpreter in Apptainer for this case; Apptainer 1.3.5 is available, but no duplicate image/environment was created pending review of storage and build location. The existing shared `.work/env/local.sh` points to LaBraM, so it must not be used for F1a. No signal loading, GPU work, or training occurred; P0/F0.2 artifacts remain unchanged and test participants remain locked. See [F1a report](pilot/F1_NEUROBOLT_ANCHOR_REPORT.md). Stop for review of the isolated environment route.
