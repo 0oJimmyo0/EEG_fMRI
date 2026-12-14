@@ -1,0 +1,23 @@
+# BrainFLORA-to-foundation-model compatibility bridge
+
+## What the official fMRI release contains
+
+At pinned BrainFLORA source `531a97f...`, `configs/config.yaml` includes `fmridataset.num_voxels: 1280`, but this field is not the actual fMRI sample width. The source model maps a padded 7,000-value input through `proj_fmri`; the encoder records selected voxel counts 6,036, 5,944 and 5,238 for the three source subjects. The historical `utils/split_fmri.py` selects voxels belonging to 12 named visual ROIs, sorts and groups each image's responses along a 12-repeat axis. The current test loader averages that axis and outputs one query per image. These are stimulus-aligned, spatially selected beta response vectors, not continuous BOLD sequences, ROI time series, CIFTI grayordinates, or a 1,280-feature generic embedding. The HF test response blobs were not downloaded or opened, so payload shape/order/value checks remain a future gate.
+
+The original THINGS-fMRI BIDS dataset (OpenNeuro ds004192) is the candidate path for recovering source acquisition and stimulus timing without manufacturing sequence context. Using it would require a separately authorized acquisition and a new, source-verified preprocessing/label mapping pipeline. A BrainFLORA checkpoint reproduction alone does not produce native foundation-model inputs.
+
+## Candidate bridge classification
+
+| Encoder | Native input requirement from official sources | BrainFLORA release compatibility | Candidate classification |
+|---|---|---|---|
+| LaBraM | Continuous raw EEG channel patches; author README specifies filtering, 200 Hz resampling and µV units, and stresses channel order. | BrainFLORA EEG examples are released as short stimulus epochs (config says 63 channels × 250 samples at 250 Hz); this is not LaBraM's raw-continuous native path. Do not pad/concatenate unrelated images. | **REQUIRES ORIGINAL SIGNAL ACQUISITION**; THINGS-EEG2 raw-to-native conversion not yet verified. |
+| CBraMod | Official example uses segmented EEG shaped `(batch, channels, time_segments, 200 samples)`; pretrained configuration uses 200-point patches and fixed channel/segment convention. | Released BrainFLORA EEG short epochs do not establish required 4-second/context, channel map, or pretraining channel order. | **REQUIRES ORIGINAL SIGNAL ACQUISITION**; THINGS-EEG2 raw-to-native conversion not yet verified. |
+| Brain-JEPA | Continuous fMRI ROI series over 450 ROIs: Tian Scale III 50 subcortical + Schaefer-400 cortical; positional setup depends on ROI gradients and temporal position. Official repo describes UKB/HCP-Aging/ADNI pretraining. | BrainFLORA's selected visual-ROI beta vectors are not 450 ROI time series and cannot be reshaped into them. | **REQUIRES ORIGINAL SIGNAL ACQUISITION** for a new atlas/time-series pathway; otherwise substantial unverified conversion. |
+| Brain-OF Base | Official code provides modality-aware signal preprocessing and LEMON downstream configs; its fMRI data-maker extracts atlas ROI time series and chunks temporal windows. Current paper repo says variable channel counts via ARNESS, but that does not turn beta vectors into temporal data. | Current BrainFLORA beta response vectors lack an fMRI temporal sequence. Native inference is not established by the matching “fMRI” label or input width. | **REQUIRES ORIGINAL SIGNAL ACQUISITION**; original THINGS-fMRI to an official Brain-OF fMRI input recipe remains unverified. |
+| Universal Brain Model | Official README specifies EEG at 200 Hz / 8-s windows and fMRI at 1 Hz, 16-s windows, standard 91,282 fs_LR CIFTI grayordinates with a 5-s post-stimulus offset; processor performs documented scaling. | Current BrainFLORA betas are neither CIFTI nor 16-s time series. Arbitrary ROI/voxel interpolation is invalid. | **REQUIRES ORIGINAL SIGNAL ACQUISITION** plus a native CIFTI projection and windowing route; not directly compatible with released betas. |
+
+## Implication for the ACM MM question
+
+BrainFLORA is suitable as a task-native semantic image-retrieval parent, but its released input product alone cannot support the planned independently pretrained fMRI-foundation representation comparison. Native fMRI foundation inference remains an explicit project-level feasibility gate. If original THINGS-fMRI cannot be acquired and transformed under an official model's documented input contract while preserving stimulus correspondence, the semantic BrainFLORA direction must be revised or blocked. Do not equate the official BrainFLORA checkpoint run with the NeuroPlatonic experiment.
+
+The exact official source pins inspected for this bounded bridge are listed in `SOURCE_REGISTRY.md`. No foundation model checkpoint was downloaded or run.
