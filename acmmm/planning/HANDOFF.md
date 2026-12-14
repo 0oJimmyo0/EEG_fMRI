@@ -25,7 +25,7 @@ Compatibility remains conditional/blocked:
 - Repository: nested `eeg-fmri`; active worktree: `.work/acmmm-mm11`; branch `codex/acmmm-mm11`.
 - The MM-2A.2 documentation started from local HEAD `e08b287ae1be8bcaa5210a7494cacd23f423019b`. Confirm `git status`, branch and worktree list before continuing.
 - The one-run scope amendment was additive in root `AGENTS.md`; it expired at MM-2A.2 completion. ICME/ICML protections, five locked NeuroBOLT test participants, source-fidelity rules and executable guards were not changed by this stage.
-- All prior MM-0/MM-1, BrainFLORA, MM-2A and MM-2R commits remain local/unpushed. The MM-2A.2 documentation checkpoint is to be recorded in the final verification report after commit. Do not push.
+- All prior MM-0/MM-1, BrainFLORA, MM-2A and MM-2R commits remain local/unpushed. MM-2A.2 acquisition/recording documentation is committed as `ae94d11692306b0891e0330a9decb611af9d606c` (`Record NATVIEW acquisition and recording qualification`), local only and unpushed. Do not push.
 - Other worktrees, main, ICME and ICML artifacts were not changed.
 
 ## Skills and verification
