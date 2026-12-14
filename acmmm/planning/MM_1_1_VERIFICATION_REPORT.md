@@ -1,0 +1,41 @@
+# MM-1.1 verification report
+
+**Status: PARTIAL.** Evidence gaps remain in dataset source-version pinning, timing validation, independent-cohort overlap checks, official benchmark-code availability, and native model compatibility. The earlier draft incorrectly called `source-driven-development` unavailable; repository-local skill discovery was incomplete. All three required local skill files have now been read, their pinned revisions checked in `skills-lock.json`, and the correction recorded in `SOURCE_REGISTRY.md`. This discovery correction does not close the scientific evidence gaps. No participant signal arrays were accessed, no full dataset was downloaded, no preprocessing/model inference/experiment was run, and no GPU job or Slurm command was launched. GPU-hours used: 0.
+
+## Separate verification pass
+
+I re-opened the underlying source material after drafting the summaries, including NeuroSync-Bench’s main-paper dataset and protocol tables, its exclusion and marker-mismatch appendices, official OpenNeuro repository records for the candidate accessions, the official UBM README input table, Brain-JEPA’s official dataset/checkpoint sections, the NeuroBOLT and UnEBOLT papers, the official NeuroBOLT dataset card, and the NATVIEW/CineBrain source descriptions. The sources directly support the findings below; citations and exact locations are in `SOURCE_REGISTRY.md`.
+
+| Check | Result | Evidence / remaining issue |
+|---|---|---|
+| Required skill discovery and corrective review | VERIFIED | `.agents/skills/{source-driven-development,systematic-debugging,verification-before-completion}/SKILL.md` are present in this worktree; `skills-lock.json` pins upstream revisions. The initial unavailable-skill statement was a discovery-scope error and has been corrected. The source-driven skill was read after the initial draft, so it is not claimed as having guided that original drafting chronology. |
+| Candidate existence and accession identity | PARTIAL | OpenNeuro source repositories and NeuroSync accession list confirm the eight benchmark identifiers. CineBrain, NATVIEW and NeuroBOLT have author/provider pages. Current version snapshots still need to be frozen for every proposed cohort. |
+| Paper-to-dataset relationships | PARTIAL | NeuroSync and NeuroBOLT/UnEBOLT/MARBLE are directly supported by their papers. Bridging aggregate and NVCode rows are source-reported, but per-source cohort mapping and independent-code reproduction remain unresolved. |
+| Counts and definitions | PARTIAL | NeuroSync explicitly distinguishes participants, benchmark runs and hours. Dataset-level differing counts (e.g. ds006040 28 persons/276 benchmark runs; source README task descriptions) are retained with provenance. NeuroBOLT scans are not counted as participants. |
+| Simultaneous vs stimulus-aligned | PARTIAL | Benchmark cohorts are labeled simultaneous by their source audit; ds002739 is separately marked stimulus-clock only. Weakly paired datasets in NeuroSync are not counted as time-paired retrieval data. Run-level clock validation remains outstanding. |
+| Model-native inputs | PARTIAL | UBM’s native fMRI fs_LR 91k CIFTI and 1-Hz requirements are taken from official README. Brain-JEPA’s 450 ROI and BrainLM’s 424 ROI/200-step requirements are source-based. No inference validates them. |
+| Model compatibility labels | PARTIAL | Labels mean documented conversion plausibility only. UBM CIFTI axes are unverified; arbitrary ROI series are not labeled UBM-compatible. Long receptive-field and TR mismatches are stated. |
+| Access/license claims | PARTIAL | OpenNeuro CC0 per NeuroSync; NeuroBOLT card Apache-2.0; UBM/BrainOF code and weights licenses from official pages; NATVIEW data paper says CC BY 4.0. CineBrain release license and all revision-specific license terms need direct card/version review. |
+| Pretraining overlap | VERIFIED as unknown retained | No exhaustive participant-level comparison was performed. All selected foundation encoders are flagged UNKNOWN PRETRAINING OVERLAP, with known Brain-OF LEMON pretraining noted. |
+| Independent source cohorts | PARTIAL | NeuroBOLT/UnEBOLT/MARBLE are one shared resting cohort; ds003768 OpenNeuro/NEMAR is a mirror; ds002739/ds001512 is a release alias. No participant-level cross-source comparison was done. |
+| Ranking arithmetic | VERIFIED | Weighted score formula is `(Σ criterion_score × weight)/5`, yielding 0–100. Scores in the table were recomputed: ds006040=87, ds007216=87, ds003768=85, NeuroBOLT=74, ds002158=73, ds002336=73, ds002725=73, NATVIEW=67, ds006033=60, ds002739=59, CineBrain=57. Sensitivity discussion preserves the top three and changes no hard gate. |
+| Storage arithmetic | VERIFIED | Cache estimates use bytes and stated proxy-window count, then decimal MB: 12,496×768×2 = 19,193,856 B (19.2 MB); ×16 tokens = 307.1 MB; ×16×200×2=79,974,400 B (80.0 MB); ×12 layers=960.0 MB. Proxy count explicitly does not claim final cache rows. Raw size stays unknown. |
+| Published result comparability | VERIFIED | Documents prohibit pooling/re-ranking incompatible AUROC, scan-correlation, FC and video reconstruction metrics. |
+| Existing ICME files/artifacts | VERIFIED by scoped diff | ACM files are on a separate branch/worktree. The pre-existing main and F0-2 worktree changes were inspected and left untouched. No ICME file was edited by this task. |
+| Data/GPU restrictions | VERIFIED by command/work log | No dataset download, signal array read, checkpoint download, import/inference, preprocessing, Slurm submission or GPU command was run. Public web pages and repository documentation only. |
+
+## Source cross-check discrepancies preserved
+
+1. **ds003768 release version:** NeuroSync processes v1.0.0 while its cited original data descriptor points to v1.0.9. The registry records both, and current-version pinning remains open.
+2. **ds006040 channel description:** accession README says 64-channel acquisition; NeuroSync’s BIDS sidecar table says 63 EEG channels. Keep both reports; exact channel file/auxiliary handling is a later metadata check.
+3. **ds007216 version/count:** current dataset metadata exposes v1.1.0 while NeuroSync reports processing v1.0.0; catalog recording counts differ from ROI-run counts by design. No count was silently substituted.
+4. **ds002725/ds006033 clock uncertainty:** NeuroSync reports offsets consistent with several unmatched TRs for ds002725 and ten volume periods for ds006033. Those cohorts are not primary timing recommendations.
+5. **CineBrain details and overlap:** paper reports six participants, 20 runs/person, 0.8-s fMRI TR and 4-s BOLD lag; advertised CIFTI availability is not proof of native 91k grayordinate compatibility. The author dataset card also maps four CineBrain participants to separate fMRI-Shape/fMRI-Objaverse subject IDs. Access/license and file axes are unresolved.
+6. **NeuroBOLT protocol:** the project’s baseline fidelity gate records a paper/released-loader high-pass discrepancy and uncertainty in published target lineage. This qualification treats the cohort as a comparison source, not as an unquestioned exact reproduction target.
+7. **Benchmark implementation availability:** NeuroSync v1 says code/timing tables/candidate definitions will be released. A public official implementation was not located, so exact reproduction remains blocked.
+
+## Scope and acceptance disposition
+
+The task’s acceptance criteria are met only in part: there is a plausible conventional synchronized benchmark family and a plausible future native UBM route, independent unimodal EEG candidates are identified, and required documents exist. Full source-revision verification, per-file metadata/access manifests, exact independent cohort checks, a reproducible official NeuroSync implementation and any native model smoke test remain incomplete. Therefore MM-1.1 is **PARTIAL**, not PASS.
+
+The next authorized review should decide whether to obtain the NeuroSync release and run only a metadata/source-only verification phase, and whether UBM native-input qualification should start with CineBrain CIFTI metadata or a standard fMRIPrep-to-fs_LR path. This report does not authorize MM-1.2, data processing, checkpoint download or model execution.
