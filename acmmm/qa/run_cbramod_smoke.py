@@ -86,6 +86,23 @@ def main() -> int:
     ).strip()
     if official_revision != EXPECTED_SOURCE_REVISION:
         raise RuntimeError("official CBraMod checkout revision mismatch")
+    tracked_changes = subprocess.run(
+        ["git", "-C", str(args.official_source), "diff", "--quiet", "HEAD", "--"],
+        check=False,
+    )
+    if tracked_changes.returncode != 0:
+        raise RuntimeError("official CBraMod source checkout has tracked modifications")
+    source_files = {
+        "README.md": args.official_source / "README.md",
+        "models/cbramod.py": args.official_source / "models/cbramod.py",
+        "preprocessing/preprocessing_tueg_for_pretraining.py": (
+            args.official_source / "preprocessing/preprocessing_tueg_for_pretraining.py"
+        ),
+    }
+    for relative, path in source_files.items():
+        expected_hash = receipt.get("official_source_file_sha256", {}).get(relative)
+        if not expected_hash or sha256_file(path) != expected_hash:
+            raise RuntimeError("official CBraMod source file hash differs from the receipt")
 
     checkpoint_sha = verify_checkpoint_identity(str(args.checkpoint))
     if checkpoint_sha != receipt.get("checkpoint_sha256"):
@@ -116,7 +133,7 @@ def main() -> int:
     import torch
     if not torch.cuda.is_available():
         raise RuntimeError("CUDA is unavailable on the allocated execution host")
-    if not torch.cuda.get_device_name(0).upper().find("A6000") >= 0:
+    if "A6000" not in torch.cuda.get_device_name(0).upper():
         raise RuntimeError("allocated GPU is not an NVIDIA A6000")
 
     # PyTorch weights_only=True prevents arbitrary object reconstruction.
