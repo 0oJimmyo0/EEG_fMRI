@@ -7,6 +7,7 @@ import numpy as np
 from acmmm.qa.cbramod_input import (
     CBRAMOD_TUEG_REF_CHANNELS,
     EXPECTED_CHECKPOINT_SHA256,
+    canonicalize_electrode_names,
     prepare_contiguous_segment,
     select_encoder,
     verify_checkpoint_identity,
@@ -60,6 +61,18 @@ class CBraModInputContractTests(unittest.TestCase):
         wrong[0], wrong[1] = wrong[1], wrong[0]
         with self.assertRaisesRegex(ValueError, "channel identity/order"):
             prepare(channel_names=wrong, expected_channel_names=wrong)
+
+    def test_documented_10_10_names_map_to_same_legacy_model_sites(self):
+        source = tuple(name.replace("T3", "T7").replace("T4", "T8")
+                       .replace("T5", "P7").replace("T6", "P8")
+                       for name in CBRAMOD_TUEG_REF_CHANNELS)
+        canonical, selected = canonicalize_electrode_names(source)
+        self.assertEqual(canonical, CBRAMOD_TUEG_REF_CHANNELS)
+        self.assertEqual(selected, source)
+
+    def test_duplicate_alias_site_fails_closed(self):
+        with self.assertRaisesRegex(ValueError, "duplicate electrode"):
+            canonicalize_electrode_names(CBRAMOD_TUEG_REF_CHANNELS + ("T7",))
 
     def test_insufficient_context_and_boundary_segment_fail_closed(self):
         short = synthetic_data(seconds=31)

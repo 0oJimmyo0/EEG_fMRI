@@ -20,6 +20,7 @@ CBRAMOD_TUEG_REF_CHANNELS = (
     "FP1", "FP2", "F3", "F4", "C3", "C4", "P3", "P4", "O1", "O2",
     "F7", "F8", "T3", "T4", "T5", "T6", "FZ", "CZ", "PZ",
 )
+CBRAMOD_10_20_ALIASES = {"T7": "T3", "T8": "T4", "P7": "T5", "P8": "T6"}
 EXPECTED_CHECKPOINT_SHA256 = (
     "0792cb808c14e6b7a2bb2ce1dff379bc47bc54c49a779825bdfeb33bf8157178"
 )
@@ -54,6 +55,31 @@ def _unit_scale_to_uv(unit: str) -> float:
     if normalized in {"uv", "microvolt", "microvolts"}:
         return 1.0
     raise ValueError("unknown EEG unit; refusing implicit amplitude conversion")
+
+
+def canonicalize_electrode_names(source_names: Sequence[str]) -> tuple[tuple[str, ...], tuple[str, ...]]:
+    """Map documented 10-10 aliases to CBraMod's legacy 10-20 labels.
+
+    The 10-10 names T7/T8/P7/P8 denote the same electrode locations as the
+    legacy 10-20 names T3/T4/T5/T6. No positional interpolation is performed.
+    Returns both the canonical model order and source channel names in that
+    order, rejecting missing or duplicated sites.
+    """
+    actual_names = {}
+    for original in source_names:
+        name = str(original).upper().replace("EEG ", "").replace("EEG", "").strip()
+        for suffix in ("-REF", "-LE", " REF", " LE"):
+            name = name.removesuffix(suffix)
+        canonical = CBRAMOD_10_20_ALIASES.get(name, name)
+        if canonical in actual_names:
+            raise ValueError("duplicate electrode identity after standard-name aliasing")
+        actual_names[canonical] = str(original)
+    missing = [name for name in CBRAMOD_TUEG_REF_CHANNELS if name not in actual_names]
+    if missing:
+        raise ValueError("required CBraMod electrode identity is missing")
+    canonical_order = CBRAMOD_TUEG_REF_CHANNELS
+    source_order = tuple(actual_names[name] for name in canonical_order)
+    return canonical_order, source_order
 
 
 def prepare_contiguous_segment(
