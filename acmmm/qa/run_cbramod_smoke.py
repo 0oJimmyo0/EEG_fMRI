@@ -81,6 +81,8 @@ def main() -> int:
     ).strip()
     if actual_repo_revision != receipt.get("repository_revision"):
         raise RuntimeError("repository revision differs from the fresh receipt")
+    if sha256_file(Path(__file__).resolve()) != receipt.get("runner_sha256"):
+        raise RuntimeError("smoke runner differs from the fresh receipt")
     official_revision = subprocess.check_output(
         ["git", "-C", str(args.official_source), "rev-parse", "HEAD"], text=True
     ).strip()
