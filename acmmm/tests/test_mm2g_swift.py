@@ -6,6 +6,7 @@ from acmmm.qa.mm2g_swift import (
     crop_pad_brain,
     make_window,
     normalize_like_swift,
+    prepare_windows,
     validate_checkpoint_hparams,
     validate_representation,
 )
@@ -53,6 +54,18 @@ class SwiFTContractTests(unittest.TestCase):
         result = make_window(data, mask, 0)
         self.assertEqual(result.tensor.shape, (1, 1, 96, 96, 96, 20))
         self.assertLess(float(result.tensor.max()), 3.0)
+
+    def test_prepare_windows_uses_one_full_run_normalization(self):
+        data = np.zeros((6, 6, 6, 40), dtype=np.float32)
+        mask = np.zeros((6, 6, 6), dtype=bool)
+        mask[1:5, 1:5, 1:5] = True
+        data[mask, :] = np.arange(40, dtype=np.float32)
+        windows, stats = prepare_windows(data, mask, (0, 20))
+        self.assertEqual(len(windows), 2)
+        self.assertEqual([w.time_start for w in windows], [0, 20])
+        self.assertEqual(windows[0].tensor.shape, (1, 1, 96, 96, 96, 20))
+        self.assertEqual(windows[0].spatial_crop_start, windows[1].spatial_crop_start)
+        self.assertGreater(stats["std"], 0)
 
     def test_rejects_nonfinite_and_constant_signal(self):
         with self.assertRaises(ValueError):

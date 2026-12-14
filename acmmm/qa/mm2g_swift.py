@@ -108,6 +108,28 @@ def make_window(data: np.ndarray, mask: np.ndarray, start: int, frames: int = 20
     return PreparedWindow(tensor=tensor, spatial_crop_start=crop_start, pad_before=pad_before, time_start=int(start))
 
 
+def prepare_windows(data: np.ndarray, mask: np.ndarray, starts: tuple[int, ...], frames: int = 20) -> tuple[list[PreparedWindow], dict[str, float | int]]:
+    """Mask and normalize the complete run once, then extract fixed windows."""
+    x = np.asarray(data)
+    m = np.asarray(mask, dtype=bool)
+    if x.ndim != 4 or m.shape != x.shape[:3] or not m.any():
+        raise ValueError("BOLD and nonempty whole-brain mask geometry must match")
+    if frames != 20 or not starts or len(set(starts)) != len(starts):
+        raise ValueError("requires unique starts and the checkpoint's 20-frame context")
+    masked = np.where(m[..., None], x, 0)
+    normalized, stats = normalize_like_swift(masked)
+    spatial, crop_start, pad_before = crop_pad_brain(normalized, m, 96, stats["background_fill"])
+    prepared = []
+    for start in starts:
+        if not isinstance(start, (int, np.integer)) or start < 0 or start + frames > x.shape[3]:
+            raise ValueError("requested temporal window is outside the recording")
+        window = spatial[..., start : start + frames].astype(np.float16, copy=False)
+        if window.shape != (96, 96, 96, 20) or not np.isfinite(window).all():
+            raise ValueError("prepared window shape or values are invalid")
+        prepared.append(PreparedWindow(window[None, None, ...], crop_start, pad_before, int(start)))
+    return prepared, stats
+
+
 def validate_checkpoint_hparams(hparams: dict) -> None:
     """Check the checkpoint-specific architecture contract, not README defaults."""
     expected = {
