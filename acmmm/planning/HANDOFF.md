@@ -23,13 +23,15 @@ Conditional secondary direction: simultaneous physiology on CineBrain, after tim
 - MM-1.1: historical PARTIAL; original findings retained without changing their rationale.
 - MM-1.1R: PARTIAL; replacement benchmark direction documentation retained.
 - F1/MM-1.1F: PARTIAL. Pinned BrainFLORA source, exact evaluator, sampled metrics, splits, available file metadata, environment imports and foundation-model mismatch have been documented. No numerical reproduction has been executed.
-- F1 final docs are not committed yet; proposed next local commit is `Pin BrainFLORA retrieval reproduction contract and acquisition plan` after final safety/consistency review.
+- F1 source-audit/documentation commit: `9619a2866b4fe583b5360c81a96f2e6d8be76a57` (`Pin BrainFLORA retrieval reproduction contract and acquisition plan`). Local only; no remote push. The small follow-up commit containing this exact handoff pointer is the current branch HEAD; verify its identifier with `git log -1` because a commit cannot contain its own hash.
 
 ## Repository state
 
 - Root: `eeg-fmri` nested in the outer `EEGxPlore` workspace.
 - Active worktree: `eeg-fmri/.work/acmmm-mm11`; branch `codex/acmmm-mm11`.
-- Last verified commit before F1 docs: `559201cea08b5d3ee702a57b6a096a22ee384770`.
+- F0 documentation commit: `559201cea08b5d3ee702a57b6a096a22ee384770`.
+- F1 source-audit documentation commit: `9619a2866b4fe583b5360c81a96f2e6d8be76a57`.
+- Current branch HEAD is the follow-up handoff-pointer commit immediately after the F1 commit; see `git log -1` for its identifier.
 - F0 commit is local-only and not remotely backed up. Do not push.
 - Other registered worktrees and the main worktree were preserved. Do not reset, clean, stash, rebase, merge or edit unrelated changes.
 
