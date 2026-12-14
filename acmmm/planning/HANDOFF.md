@@ -18,6 +18,7 @@ The research direction remains simultaneous physiological temporal observability
 - Other worktrees, main and ICME/ICML plans remain untouched. `origin/main` last observed at `1687315fa0915e1af2b63407634fe545f874b111`; no merge/rebase/update was done.
 - MM-2A documentation checkpoint: `52d93ee6d98ad8b3fec6b1c6d527c4417b02d141` (`Qualify simultaneous EEG-fMRI acquisition feasibility`), local and unpushed. This is the substantive MM-2A content commit; any later pointer-only handoff commit is recorded in Git history.
 - MM-2R scoped documentation commit: `6c1e876b5f7dbfb6332ba1f8bfa97207ecf0206d` (`Prepare scoped NATVIEW acquisition authorization contract`), local only and unpushed. It contains only public-safe policy, source and metadata records; the participant-level candidate/allowlist remains in a mode-700 private folder outside the worktree.
+- Current MM-2A.2 approval/preflight commit: `92198a5e8bc10a7c33f03cc029e51b092887b38d` (`Authorize bounded ACM MM NATVIEW feasibility scope`), local only and unpushed. It adds the narrow ACM MM exception and verification/status records; no signal files, private manifests, credentials, participant identifiers, or executable guards are included.
 
 ## Completed and preserved work
 
