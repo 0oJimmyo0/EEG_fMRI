@@ -40,7 +40,7 @@ The Schaefer-400 TSV alone does not satisfy Brain-JEPA's Tian-S3-50 plus Schaefe
 
 - Proposed payload: 128,150,648 bytes core, or 129,120,194 bytes with all optional QC; both below 20,000,000,000 bytes.
 - Files are individually addressed BIDS-style objects, not an archive, so no extraction expansion is expected. Preserve `.nii.gz` compressed.
-- Proposed maximum for staging plus one verification copy: 258,240,388 bytes, plus filesystem allocation overhead; this is a planning margin, not confirmed project quota.
-- The 50 GB cap is not the limiting factor; actual project/user quota remains unverified and must be checked on an approved destination.
+- Proposed maximum for staging plus one verification copy: 258,240,388 bytes, plus filesystem allocation overhead; this is a planning margin. Group quota is separately verified in `NATVIEW_ACQUISITION_CONTRACT.md`; the dedicated child destination is not yet created.
+- The 50 GB cap is not the limiting factor. Read-only `accre_storage` reports group storage usage/quota/limit of 24.0/25.5/25.9 TiB (last updated 2026-12-13); the existing project directory is writable under the group PanFS `/data` storage. A dedicated owner-only child destination must be created after external permissions and the fresh receipt pass. The current ACCRE gateway has working HTTPS metadata access and `curl`/`wget` installed. No signal transfer has occurred.
 
-No dataset payload is authorized until the scope amendment is approved, provider registration/terms are confirmed, destination and quota are approved, and a fresh private receipt validates the exact 10- or 17-object allowlist.
+No dataset payload may be transferred until the approved scope exception's provider registration/terms and applicable institutional determination are confirmed, the exact destination is prepared, current provider metadata are revalidated, and a fresh private receipt validates the exact 17-object allowlist.

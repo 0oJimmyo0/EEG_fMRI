@@ -1,6 +1,6 @@
 # MM-2R authorization conflict
 
-**Status: acquisition remains blocked pending approval and policy update.** This is a policy diagnosis and proposal. No governing file or executable guard was changed.
+**Status: repository scope amendment approved and applied; signal acquisition remains blocked pending external access requirements and a fresh receipt.** No executable guard was changed.
 
 ## Controlling rules inspected
 
@@ -24,18 +24,17 @@
 
 Read-only inspection of the named project scripts found no universal repository-wide network or filesystem interceptor for arbitrary new datasets. Existing executable controls are scoped: e.g. NeuroBOLT/UnEBOLT scan allowlists, model launch gates, and hash-closed audit receipts. They fail closed for their defined ICME execution paths; they are not an ACM MM permission grant and an isolated Git worktree is not an exemption from `AGENTS.md`.
 
-The controlling prohibition is therefore explicit repository policy plus the active task's scope. Cluster account, data-transfer and filesystem policies are separate controls. Current shell is on `gw01.vm.accre.vu`; this check did not establish that it is an approved transfer node or confirm a user/project quota. Dataset access terms are a fourth, separate control.
+Before the 2026-12-14 exception, the controlling prohibition was explicit repository policy plus the active task's scope. The additive exception now authorizes only the exact one-run NATVIEW acquisition described in `AGENTS.md`, conditional on provider access terms and a fresh receipt. Cluster account, data-transfer and filesystem policies remain separate controls. Read-only checks verified an ACCRE gateway, external HTTPS metadata access, writable group PanFS storage and group quota. These checks do not waive provider access terms.
 
 ## Approval authority
 
-The inspected repository instructions do not name a specific person or role authorized to amend the project-wide scope. Because the proposed amendment would expand research access beyond the existing F0/P0 scope, obtain explicit approval from the researcher and repository owner/research supervisor responsible for the locked-cohort policy. If these are different people, both approvals should be recorded. No amendment is active until that approval is recorded and a scoped policy change is reviewed and committed.
+The repository instructions do not specify an additional supervisor approval step. The researcher approved the exact bounded exception in the preceding authorization; the repository owner separately approved it in the current authorization. The additive exception is recorded in root `AGENTS.md`. This establishes repository scope only; it does not substitute for NITRC registration, any applicable institutional HRPP/IRB determination, ACCRE access policy, or the required fresh scope-specific audit receipt. Those conditions remain prerequisites to signal access.
 
-## Required sequence
+## Remaining acquisition gates
 
-1. Researcher reviews and approves the exact text in `MM_2R_PROPOSED_SCOPE_AMENDMENT.md`.
-2. Repository owner/research supervisor confirms that the amendment does not conflict with institutional, cluster, IRB, or participant restrictions.
-3. Implement only the approved ACM MM scoped policy addition; do not change executable ICME/ICML guards.
-4. Run the repository's required documentation and self-audit review, then verify the policy diff and locked-data rules independently.
-5. Only after a fresh, approved MM-2A.2 receipt exists may the separately approved allowlist be acquired and CPU-inspected.
+1. Researcher and repository-owner approvals are recorded; repository policy does not specify an additional supervisor sign-off. The researcher states there is no IRB concern; no further institutional approval is presumed without an applicable policy requirement.
+2. Confirm active NITRC/INDI registration and noncommercial use before signal transfer.
+3. Revalidate the exact allowlist and current provider metadata, use the verified ACCRE gateway/storage, and issue a fresh scope-specific receipt.
+4. Only after these checks pass may the exact allowlist be acquired and CPU-inspected. Do not change executable ICME/ICML guards or access locked data.
 
-The current session stops at step 1. MM-2R does not apply the amendment or authorize data access.
+The current session stops before transfer because NITRC registration is unconfirmed and the researcher has asked about expanding beyond the single-dataset scope. The current amendment remains limited to the exact NATVIEW allowlist.
