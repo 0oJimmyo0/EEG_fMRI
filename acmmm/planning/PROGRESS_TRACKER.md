@@ -2,6 +2,8 @@
 
 Updated 2026-12-14 after MM-2B. **Scope:** one independent EEG foundation-model smoke is complete; fMRI source/asset qualification is partial; synchronized representation alignment remains blocked.
 
+The public-safe MM-2B documentation checkpoint is locally committed as `c362f8fab06dc0010ca7f366ebb3a4a5817a98d5`; it has not been pushed remotely.
+
 | Stage | Objective / authorized scope | Status | Verified deliverables / source pins | Unresolved / next action | Resources |
 |---|---|---|---|---|---|
 | MM-1.0/F0 | Recovery, skills and isolated documentation | VERIFIED | Prior recovery records and local documentation commits preserved | Remote backup not performed | 0 GPUh |

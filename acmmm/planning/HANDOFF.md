@@ -1,6 +1,6 @@
 # ACM MM NeuroPlatonic handoff
 
-**Updated:** 2026-12-14 after MM-2B. **Current repository branch:** `codex/acmmm-mm11`; nested worktree under `eeg-fmri/.work/acmmm-mm11`. **Latest verified source state before this documentation update:** `8b73a3b7c826028a9486fbb26a6ab3807662f611`. No remote push has occurred.
+**Updated:** 2026-12-14 after MM-2B. **Current repository branch:** `codex/acmmm-mm11`; nested worktree under `eeg-fmri/.work/acmmm-mm11`. **Verified implementation revision:** `8b73a3b7c826028a9486fbb26a6ab3807662f611`. **Local documentation checkpoint:** `c362f8fab06dc0010ca7f366ebb3a4a5817a98d5` (`Record MM-2B EEG qualification and fMRI blockers`). Local commit only; no remote push.
 
 ## Scientific objective and publication standard
 
