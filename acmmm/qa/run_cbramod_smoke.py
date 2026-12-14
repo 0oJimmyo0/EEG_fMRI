@@ -12,6 +12,9 @@ import time
 
 import numpy as np
 
+REPOSITORY_ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(REPOSITORY_ROOT))
+
 from acmmm.qa.cbramod_input import EXPECTED_CHECKPOINT_SHA256, verify_checkpoint_identity
 
 
@@ -74,7 +77,7 @@ def main() -> int:
     if not args.official_source.is_dir():
         raise RuntimeError("pinned official CBraMod source checkout is unavailable")
 
-    repo = Path(__file__).resolve().parents[2]
+    repo = REPOSITORY_ROOT
     import subprocess
     actual_repo_revision = subprocess.check_output(
         ["git", "rev-parse", "HEAD"], cwd=repo, text=True

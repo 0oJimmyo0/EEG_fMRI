@@ -1,6 +1,8 @@
 import tempfile
 import unittest
 from pathlib import Path
+import subprocess
+import sys
 
 import numpy as np
 
@@ -108,6 +110,19 @@ class CBraModInputContractTests(unittest.TestCase):
             import hashlib
             expected = hashlib.sha256(b"known fixture").hexdigest()
             self.assertEqual(verify_checkpoint_identity(str(checkpoint), expected), expected)
+
+    def test_smoke_runner_imports_when_started_outside_repository(self):
+        runner = Path(__file__).resolve().parents[1] / "qa" / "run_cbramod_smoke.py"
+        with tempfile.TemporaryDirectory() as directory:
+            result = subprocess.run(
+                [sys.executable, str(runner), "--help"],
+                cwd=directory,
+                check=False,
+                capture_output=True,
+                text=True,
+            )
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn("--receipt", result.stdout)
 
 
 if __name__ == "__main__":
