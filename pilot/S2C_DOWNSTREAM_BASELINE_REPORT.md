@@ -69,4 +69,3 @@ There are no participant-macro balanced accuracy, macro-F1, kappa, AUROC or AUPR
 ## Review required
 
 Please decide whether to provide the original ERP CORE ICA-weighted derivatives/weights and a compatible EEGLAB/ERPLAB runtime, or explicitly authorize a clearly labeled task-specific P3 adaptation that does not claim the complete author artifact-rejection pipeline. Separately, ISRUC needs either reachable, size-bounded official per-subject raw files for the frozen three-person reconstruction sample or explicit authorization to treat its existing derived cache as exploratory despite unresolved provenance. Until these decisions are made, no downstream baseline fitting should proceed. No S3 or dataset substitution is requested.
-
