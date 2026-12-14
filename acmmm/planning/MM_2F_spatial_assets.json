@@ -1,0 +1,164 @@
+{
+  "schema": "acmmm-mm2f-spatial-assets-v1",
+  "status": "FROZEN_ALLOWLIST_PENDING_FRESH_RECEIPT",
+  "date": "2026-12-14",
+  "total_expected_bytes": 242634642,
+  "resource_limits": {
+    "max_cumulative_transfer_bytes": 2000000000,
+    "max_additional_working_storage_bytes": 10000000000,
+    "max_aggregate_a6000_gpu_hours": 0.5,
+    "participant_signal_transfer_bytes": 0,
+    "new_recordings": 0,
+    "new_datasets": 0,
+    "max_new_checkpoints": 1,
+    "training": false,
+    "cross_modal_evaluation": false
+  },
+  "assets": [
+    {
+      "id": "A1",
+      "provider": "github.com/NathanKlineInstitute/NATVIEW_EEGFMRI",
+      "revision": "a7ac63d526e13817e1031e8a910cc58b46a18ae7",
+      "path": "fmri/templates/MNI152_T1_3mm.nii.gz",
+      "url": "https://raw.githubusercontent.com/NathanKlineInstitute/NATVIEW_EEGFMRI/a7ac63d526e13817e1031e8a910cc58b46a18ae7/fmri/templates/MNI152_T1_3mm.nii.gz",
+      "bytes": 425533,
+      "provider_identity": {
+        "type": "git_blob_sha1",
+        "value": "25bf5f72e1a7ae2d277b0e2b50ac4d2ebd0a7632"
+      },
+      "purpose": "Exact CCS 3-mm standard reference used by the pinned NATVIEW preprocessing source.",
+      "license_basis": "NATVIEW repository root CC BY-SA 4.0; retain notices and attribution."
+    },
+    {
+      "id": "A2",
+      "provider": "templateflow.s3.amazonaws.com/tpl-MNI152NLin6Asym",
+      "revision": "d5c2fc10da4a21f39ec0dbcf341b2223d8e3e3ab",
+      "path": "tpl-MNI152NLin6Asym_res-03_T1w.nii.gz",
+      "url": "https://templateflow.s3.amazonaws.com/tpl-MNI152NLin6Asym/tpl-MNI152NLin6Asym_res-03_T1w.nii.gz",
+      "bytes": 36894654,
+      "provider_identity": {
+        "type": "s3_etag_md5",
+        "value": "e7c5fad36fcae9708e4aaae3a0e1c9e2"
+      },
+      "purpose": "Independent FSL/MNI152 NLin6 3-mm reference for verifying the CCS target identity.",
+      "license_basis": "MNI/McGill permissive notice in pinned TemplateFlow repository."
+    },
+    {
+      "id": "A3",
+      "provider": "templateflow.s3.amazonaws.com/tpl-MNI152NLin2009cAsym",
+      "revision": "b58320ff13145bc8c9e9872075e42f00e8350684",
+      "path": "tpl-MNI152NLin2009cAsym_from-MNI152NLin6Asym_mode-image_xfm.h5",
+      "url": "https://templateflow.s3.amazonaws.com/tpl-MNI152NLin2009cAsym/tpl-MNI152NLin2009cAsym_from-MNI152NLin6Asym_mode-image_xfm.h5",
+      "bytes": 204735104,
+      "provider_identity": {
+        "type": "s3_etag_md5",
+        "value": "1f9b29f2d5cb898cc97243fe92ee9304"
+      },
+      "purpose": "Pinned official NLin6Asym-to-NLin2009cAsym image-space transform for both BOLD and atlas adaptation.",
+      "license_basis": "TemplateFlow/MNI license notice; retain attribution."
+    },
+    {
+      "id": "A4",
+      "provider": "templateflow.s3.amazonaws.com/tpl-MNI152NLin2009cAsym",
+      "revision": "b58320ff13145bc8c9e9872075e42f00e8350684",
+      "path": "tpl-MNI152NLin2009cAsym_res-02_desc-brain_T1w.nii.gz",
+      "url": "https://templateflow.s3.amazonaws.com/tpl-MNI152NLin2009cAsym/tpl-MNI152NLin2009cAsym_res-02_desc-brain_T1w.nii.gz",
+      "bytes": 451810,
+      "provider_identity": {
+        "type": "s3_etag_md5",
+        "value": "97adb4a6fc71850495e11d832a5e4e90"
+      },
+      "purpose": "Target-space anatomical overlay and coverage QA.",
+      "license_basis": "MNI/McGill permissive notice in pinned TemplateFlow repository."
+    },
+    {
+      "id": "A5",
+      "provider": "templateflow.s3.amazonaws.com/tpl-MNI152NLin2009cAsym",
+      "revision": "b58320ff13145bc8c9e9872075e42f00e8350684",
+      "path": "tpl-MNI152NLin2009cAsym_res-02_desc-brain_mask.nii.gz",
+      "url": "https://templateflow.s3.amazonaws.com/tpl-MNI152NLin2009cAsym/tpl-MNI152NLin2009cAsym_res-02_desc-brain_mask.nii.gz",
+      "bytes": 29576,
+      "provider_identity": {
+        "type": "s3_etag_md5",
+        "value": "5c1bbc73a04d9dd5b84330d712ffd760"
+      },
+      "purpose": "Target-space brain coverage QA; compare against transformed existing NATVIEW functional mask.",
+      "license_basis": "MNI/McGill permissive notice in pinned TemplateFlow repository."
+    },
+    {
+      "id": "A6",
+      "provider": "github.com/ThomasYeoLab/CBIG",
+      "revision": "634f676630929a71297852d01dd92a287103e861",
+      "path": "stable_projects/brain_parcellation/Schaefer2018_LocalGlobal/Parcellations/MNI/Schaefer2018_400Parcels_17Networks_order_FSLMNI152_2mm.nii.gz",
+      "url": "https://raw.githubusercontent.com/ThomasYeoLab/CBIG/634f676630929a71297852d01dd92a287103e861/stable_projects/brain_parcellation/Schaefer2018_LocalGlobal/Parcellations/MNI/Schaefer2018_400Parcels_17Networks_order_FSLMNI152_2mm.nii.gz",
+      "bytes": 69464,
+      "provider_identity": {
+        "type": "git_blob_sha1",
+        "value": "08f6a7f67d50fa196e56b1db07fba6303a68d872"
+      },
+      "purpose": "Official 400-region, 17-network cortical labels; transform with nearest-neighbor interpolation to NLin2009cAsym.",
+      "license_basis": "CBIG MIT license at the same source revision; cite Schaefer et al. (2018)."
+    },
+    {
+      "id": "A7",
+      "provider": "github.com/ThomasYeoLab/CBIG",
+      "revision": "634f676630929a71297852d01dd92a287103e861",
+      "path": "stable_projects/brain_parcellation/Schaefer2018_LocalGlobal/Parcellations/MNI/freeview_lut/Schaefer2018_400Parcels_17Networks_order.txt",
+      "url": "https://raw.githubusercontent.com/ThomasYeoLab/CBIG/634f676630929a71297852d01dd92a287103e861/stable_projects/brain_parcellation/Schaefer2018_LocalGlobal/Parcellations/MNI/freeview_lut/Schaefer2018_400Parcels_17Networks_order.txt",
+      "bytes": 18315,
+      "provider_identity": {
+        "type": "git_blob_sha1",
+        "value": "fcf752b967b8839a405e579528036c049c885a8e"
+      },
+      "purpose": "Map Schaefer volume label IDs to the exact 400 ordered parcel names.",
+      "license_basis": "CBIG MIT license at the same source revision; cite Schaefer et al. (2018)."
+    },
+    {
+      "id": "A8",
+      "provider": "github.com/yetianmed/subcortex",
+      "revision": "dcad93421ea8021d6c5738df0a915a2223cd82aa",
+      "path": "Group-Parcellation/3T/Subcortex-Only/Tian_Subcortex_S3_3T_2009cAsym.nii.gz",
+      "url": "https://raw.githubusercontent.com/yetianmed/subcortex/dcad93421ea8021d6c5738df0a915a2223cd82aa/Group-Parcellation/3T/Subcortex-Only/Tian_Subcortex_S3_3T_2009cAsym.nii.gz",
+      "bytes": 9653,
+      "provider_identity": {
+        "type": "git_blob_sha1",
+        "value": "887b0ec0325420101736540778953d69c60a4556"
+      },
+      "purpose": "Official 50-region Tian S3 subcortical volume in NLin2009cAsym.",
+      "license_basis": "Melbourne Subcortex Atlas license permits use subject to citing Tian et al. (2020)."
+    },
+    {
+      "id": "A9",
+      "provider": "github.com/yetianmed/subcortex",
+      "revision": "dcad93421ea8021d6c5738df0a915a2223cd82aa",
+      "path": "Group-Parcellation/3T/Subcortex-Only/Tian_Subcortex_S3_3T_label.txt",
+      "url": "https://raw.githubusercontent.com/yetianmed/subcortex/dcad93421ea8021d6c5738df0a915a2223cd82aa/Group-Parcellation/3T/Subcortex-Only/Tian_Subcortex_S3_3T_label.txt",
+      "bytes": 533,
+      "provider_identity": {
+        "type": "git_blob_sha1",
+        "value": "cea8cb7b7f3145f59810eab69bdbfddf4d76f71c"
+      },
+      "purpose": "Map Tian S3 volume label IDs to the exact 50 ordered parcel names.",
+      "license_basis": "Melbourne Subcortex Atlas license permits use subject to citing Tian et al. (2020)."
+    }
+  ],
+  "excluded_pending_terms": [
+    {
+      "name": "jepa-ep300.pth.tar",
+      "provider_id": "1LL3gM-i5SLDWCFyvj71M3peLeU6V2qMR",
+      "expected_bytes": 1513861285,
+      "reason": "No Brain-JEPA checkpoint use license/author permission or provider-authenticated cryptographic digest was found."
+    },
+    {
+      "name": "data/gradient_mapping_450.csv",
+      "provider_revision": "Brain-JEPA b1dfa93eb331d1e70476446b06fc8a1ac3c92345",
+      "expected_bytes": 344558,
+      "provider_identity": "Git blob SHA-1 403ba2d6ad0d3d64fe6d40079a4e71f6549a329b",
+      "reason": "The source repository does not declare a license for this data asset."
+    },
+    {
+      "name": "normalization_params_train.npz",
+      "reason": "No official release or use terms identified; author clarification is required to reproduce original normalization."
+    }
+  ]
+}

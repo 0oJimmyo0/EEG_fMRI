@@ -1,6 +1,12 @@
 # Native fMRI temporal-input contract — MM-2D
 
-**Status:** source-level comparison complete; no fMRI weights or inference. The independent CBraMod EEG smoke has no bearing on this fMRI contract. NATVIEW offers a source-consistent retained-volume event sequence, but exact run-specific dummy-volume history and spatial/atlas bridge remain conditional.
+**Prior MM-2D status:** source-level comparison complete; no fMRI weights or inference. The MM-2F update below preserves the separate physical-time and model-context gates.
+
+## MM-2F model-context update (2026-12-14)
+
+Brain-JEPA original 160-frame input at TR 2.1 s has 336-s frame-bin support and can yield at most one disjoint input within 288 retained BOLD volumes. This is an independent fMRI input-context count; it is not a synchronized EEG–fMRI candidate count. The short-context Meta adaptation's candidate upper bounds by volume count are 18 disjoint 16-frame, 9 disjoint 32-frame, or 4 disjoint 64-frame inputs before any preprocessing or eligibility margins. Global attention means each output uses its whole chosen context. These counts do not qualify retrieval or Gate B.
+
+The source target context is sampled at approximately 1/(3×0.735 s) ≈0.4535 Hz (~2.205 s/frame), while NATVIEW is TR 2.1 s. The exact original pretraining normalization statistics are not available. Any resampling to match frame rate or any substitute normalization must be labeled as an adaptation and cannot be selected using EEG–fMRI similarity. The 16-frame adapter also changes temporal positions/padding and preprocessing; run it only after the original-context/source comparison and all asset/use gates pass. Current status: no fMRI inference and Gate B blocked.
 
 ## Terms used in this contract
 

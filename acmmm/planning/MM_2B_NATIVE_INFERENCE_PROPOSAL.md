@@ -1,4 +1,6 @@
-# MM-2B independent model qualification and fMRI proposal
+# MM-2B independent model qualification and fMRI proposal (historical)
+
+**Superseded for the current fMRI work by `MM_2F_BRAINJEPA_INFERENCE_CONTRACT.md` and `MM_2F_FMRI_ASSET_MANIFEST.md`.** The previous proposal did not include a frozen asset allowlist. Preserve its technical findings; do not reuse its expired authorization.
 
 **Current outcome: MM-2B-E TECHNICAL PASS (one adapted CBraMod EEG smoke); MM-2B-S source contract verified; fMRI input and inference remain blocked.** The proposal below does not authorize additional assets or execution.
 

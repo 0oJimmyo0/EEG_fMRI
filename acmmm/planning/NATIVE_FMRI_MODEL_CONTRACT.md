@@ -1,6 +1,12 @@
 # Native fMRI model contracts — source-level and MM-2A actual inspection
 
-**Status: no fMRI model path is input-qualified or executed.** Public source comparison was extended for original Brain-JEPA and Meta NeuralBench's documented shorter-context adaptation. No fMRI checkpoint, atlas, template or transformation payload was downloaded; no fMRI forward pass was run.
+**Prior MM-2B/MM-2D status:** no fMRI model path had been input-qualified or executed. The following MM-2F source and asset contract is an update, not a claim of native inference.
+
+## MM-2F update (2026-12-14)
+
+The spatial pathway is now defined as an explicit transformation from NATVIEW's CCS/FSL MNI152 3-mm reference to TemplateFlow MNI152NLin2009cAsym, followed by separate 50-region Tian S3 and 400-region Schaefer 17-network extraction in the Brain-JEPA-required row order. The exact nine-object manifest is `MM_2F_FMRI_ASSET_MANIFEST.md`; total listed bytes are 242,634,642. The Schaefer atlas must be transformed with A3 using nearest-neighbor label interpolation; Tian S3 is already in the target space. No atlas payload has been reported as acquired yet.
+
+The author checkpoint and gradient mapping are excluded from the spatial allowlist because the Brain-JEPA repository has no declared license and no academic-use response is posted in issue #18. Original population normalization statistics are also unresolved. Thus ROI extraction can qualify the spatial path independently, but even successful extraction does not authorize or establish Brain-JEPA inference. If the volume-to-template QA fails or the transformation module is unavailable under cluster policy, keep the ROI input blocked and report the smallest specific dependency.
 
 | Model | Official documented input | Actual NATVIEW path and status |
 |---|---|---|

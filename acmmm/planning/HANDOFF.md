@@ -1,6 +1,6 @@
 # ACM MM NeuroPlatonic handoff
 
-**Updated:** 2026-12-14 after MM-2B. **Current repository branch:** `codex/acmmm-mm11`; nested worktree under `eeg-fmri/.work/acmmm-mm11`. **Verified implementation revision:** `8b73a3b7c826028a9486fbb26a6ab3807662f611`. **Local documentation checkpoint:** `c362f8fab06dc0010ca7f366ebb3a4a5817a98d5` (`Record MM-2B EEG qualification and fMRI blockers`). Local commit only; no remote push.
+**Updated:** 2026-12-14 during MM-2F. **Current repository branch:** `codex/acmmm-mm11`; nested worktree under `eeg-fmri/.work/acmmm-mm11`. **MM-2F starting revision:** `8be8d59d249defdcbbe270e9f9b4558dc5f3a42a`. The new MM-2F scope and asset records are under review; no MM-2F assets or checkpoints have been acquired at this update.
 
 ## Scientific objective and publication standard
 
@@ -18,6 +18,14 @@ Early development is intentionally resource-efficient; it does not constrain the
 - **MM-2B-F:** PARTIAL/BLOCKED. No fMRI assets or weights were acquired. Exact atlas revisions/order/license, template vintage/overlay, Brain-JEPA checkpoint use terms and cryptographic integrity remain unresolved.
 - **MM-2B-T:** BLOCKED. The 288 original R128 markers correspond ordinally to 288 retained BOLD volumes; two events fall in removed EEG intervals. The run-specific dummy-volume convention remains unresolved. No cross-modal similarity, alignment, retrieval or lag estimation occurred.
 - **MM-2B-P:** PARTIAL. A source-backed fMRI execution contract exists, but requires exact asset and license qualification plus separate acquisition/inference approval.
+
+## MM-2F current gates
+
+- Researcher-approved scope is additive and ACM MM-only. It covers the existing 17 NATVIEW files, exactly nine public spatial products (242,634,642 expected bytes), CPU spatial QA/ROI extraction, and conditional batch-one Brain-JEPA original-context and short-context technical inference, capped at 0.5 A6000 GPU-hours and 10,000,000,000 additional working-storage bytes. No new signals, other datasets, other checkpoints, training or paired metrics are allowed.
+- Exact spatial manifest is `MM_2F_FMRI_ASSET_MANIFEST.md` plus `MM_2F_spatial_assets.json`. The Brain-JEPA checkpoint, gradient mapping CSV and original normalization statistics are excluded or unavailable. The checkpoint and gradient-map terms remain unresolved; no checkpoint permission is inferred from Meta's implementation license.
+- The old MM-2D receipt expired. Issue a fresh private MM-2F receipt bound to the committed exact manifest and prior verified 17-file identity before any asset transfer or signal read. Do not copy participant identifiers or private file identities into Git.
+- ACCRE host is `gw02.vm.accre.vu`; approved project storage is private/writable and group quota has adequate headroom. Public HTTPS access works. ANTs/nibabel/FSL modules appear available through metadata, but module loading on this gateway fails because the site default `StdEnvACCRE/2023.lua` calls undefined `check_vm`. Validate the documented toolchain on a compliant CPU compute node; do not alter module files or inject compatibility functions.
+- Gate B remains blocked: the 288 marker/volume ordinal map is conditional on unknown run-specific dummy-volume handling. Independent fMRI inference does not clear this gate.
 
 ## CBraMod result details
 
@@ -61,7 +69,7 @@ The MM-2B exception is additive and expired at this stage. It permitted only the
 
 ## Exact next work package
 
-Do not rerun CBraMod or acquire fMRI assets yet. Resolve the precise authoritative atlas files/revisions and license terms for Schaefer-400, Tian-S3-50, and the NATVIEW MNI152 3-mm reference/warp; obtain explicit Brain-JEPA checkpoint use terms and provider identity/integrity evidence. Then submit one consolidated fMRI asset allowlist request. Only after approval, prepare ROI data and perform the proposed original-vs-Meta 160-frame source comparison; conditionally test one 16-frame adapter input. Gate B remains blocked until the run-specific dummy-volume/physical-time convention is resolved. No cross-modal computation is authorized by this handoff.
+Complete MM-2F only. Validate the nine-entry manifest (242,634,642 bytes), create a fresh private receipt anchored to the previous verified NATVIEW identity, and recheck provider metadata. Then acquire only the nine public spatial files into approved persistent project storage, verifying exact bytes plus available Git blob SHA-1 or S3 MD5/ETag and recording local SHA-256 privately. On an approved CPU route, verify source/template identity and spatial coverage, then extract the ordered 450-region series if QA passes. Do not download the Brain-JEPA checkpoint or gradient CSV while their terms remain unresolved; do not infer with substitute normalization unless a separately approved adaptation is defined. No paired evaluation is authorized. Stop at MM-2F and report the specific author clarification required for model inference.
 
 ## Mandatory stopping point and skills
 

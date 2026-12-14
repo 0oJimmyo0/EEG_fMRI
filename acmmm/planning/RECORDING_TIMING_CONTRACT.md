@@ -40,3 +40,6 @@ Sources: [NATVIEW paper](https://www.nature.com/articles/s41597-023-02458-8); [p
 **Gate A (independent model qualification):** CBraMod's one-modality EEG input and frozen forward were verified in `../audits/MM_2B_EEG_VERIFICATION_REPORT.md`; this requires a valid EEG interval and does not rely on fMRI start-time correspondence.
 
 **Gate B (synchronized representation alignment): BLOCKED.** The prior reconstruction supports 288 original R128 event ordinals corresponding in sequence to 288 retained BOLD volumes; two markers lie within EEG intervals removed during processing. The run-specific initial-volume discard invocation is unavailable. Preserve the conditional ordinal mapping and unresolved time origin. Do not infer or tune physiological lag from either raw signals or model representations. No crossmodal comparison, retrieval or alignment occurred in MM-2B.
+# MM-2F timing-gate note (2026-12-14)
+
+The existing 288-marker/288-volume source-consistent ordinal mapping remains conditional on run-specific dummy-volume history. This remains a hard stop for paired alignment, lag search and retrieval. The independent Brain-JEPA fMRI Gate A may use one deterministic fMRI-only 160-frame interval without claiming any EEG acquisition-start correspondence. No cross-modal result may be computed under MM-2F.

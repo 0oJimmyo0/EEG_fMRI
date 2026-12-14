@@ -164,6 +164,20 @@ For the earlier exact BrainFLORA files, Hugging Face manifest and native model r
 
 Private MM-2D/MM-2B source/data verification receipts and exact per-event mapping remain outside Git. The older CBraMod rows are historical; the later MM-2B evidence supersedes their no-inference status.
 
+## MM-2F pinned spatial and fMRI model sources (checked 2026-12-14)
+
+| Source | Exact revision/product | Evidence and status |
+|---|---|---|
+| NATVIEW/CCS source template | [`NathanKlineInstitute/NATVIEW_EEGFMRI`](https://github.com/NathanKlineInstitute/NATVIEW_EEGFMRI/tree/a7ac63d526e13817e1031e8a910cc58b46a18ae7), `fmri/templates/MNI152_T1_3mm.nii.gz` and `fmri/preprocessing/ccs_bids_05_funcpreproc_vol.sh` | Script selects `MNI152_T1_${res_std}mm.nii.gz` as `applywarp` reference and names standard-space output `.mni152.${res_std}mm`; this is source-level provenance, not per-run proof of the exact warp or current header code. Exact source object recorded in the nine-asset manifest. |
+| TemplateFlow source-space reference | [`tpl-MNI152NLin6Asym`](https://github.com/templateflow/tpl-MNI152NLin6Asym/tree/d5c2fc10da4a21f39ec0dbcf341b2223d8e3e3ab), 3-mm T1w object | Pinned public object metadata (36,894,654 bytes; ETag/MD5 recorded in manifest). Must compare against CCS template and actual BOLD before transform. |
+| TemplateFlow target transform/reference | [`tpl-MNI152NLin2009cAsym`](https://github.com/templateflow/tpl-MNI152NLin2009cAsym/tree/b58320ff13145bc8c9e9872075e42f00e8350684), NLin6→NLin2009 transform, target 2-mm T1w and mask | Three exact objects in manifest. Transform use is conditional on source-space identity and spatial QA. No transform has been applied. |
+| Schaefer atlas | [`ThomasYeoLab/CBIG`](https://github.com/ThomasYeoLab/CBIG/tree/634f676630929a71297852d01dd92a287103e861), 400 parcel/17-network FSLMNI152 volume and ordered table | Pinned atlas+label objects in manifest. CBIG MNI README specifies the volume aligns to the corresponding FSL MNI template; use only after confirming source-space compatibility. MIT license at pinned revision; nearest-neighbor label transform is planned, not executed. |
+| Tian atlas | [`yetianmed/subcortex`](https://github.com/yetianmed/subcortex/tree/dcad93421ea8021d6c5738df0a915a2223cd82aa), Tian S3 3T 2009cAsym volume and label table | Exact volume/label objects in manifest. Atlas license permits use subject to citation of Tian et al. (2020). No payload acquired yet. |
+| Brain-JEPA source/checkpoint | [`Eric-LRL/Brain-JEPA`](https://github.com/Eric-LRL/Brain-JEPA/tree/b1dfa93eb331d1e70476446b06fc8a1ac3c92345); Meta source loader at [`facebookresearch/neuroai`](https://github.com/facebookresearch/neuroai/tree/feb4a95409e7e3510bfc09f9be607d40a1662d40) | Original source repo has no declared license. Meta documents Drive file ID and expected 1,513,861,285-byte size; that does not establish checkpoint terms or provider cryptographic identity. GitHub issue #18 remains open, asking about academic permission and normalization statistics. Do not download/load yet. |
+| Brain-JEPA ROI order clarification | [Brain-JEPA issue #15](https://github.com/Eric-LRL/Brain-JEPA/issues/15) | Maintainer answered “The subcortical ones are at the first.” This supports Tian-first order only; it does not grant asset-use rights or fully specify volume-label mapping. |
+
+The machine-readable allowlist is `MM_2F_spatial_assets.json`; exact total is 242,634,642 bytes. Provider metadata are SHA-1 Git blobs for GitHub objects or S3 ETag/MD5 as stated, never represented as SHA-256. Actual local SHA-256 values and file-level transfer evidence must remain in approved private storage.
+
 ## MM-2B update (2026-12-14)
 
 | Source | Revision / inspected artifact | Verified result and limitation |

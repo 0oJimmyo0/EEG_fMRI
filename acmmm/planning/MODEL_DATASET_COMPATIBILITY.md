@@ -102,6 +102,18 @@ The earlier broad screen is superseded for CineBrain/NATVIEW by the following mo
 
 These labels mean source-level route plausibility only. None is `NATIVE VERIFIED`; that status requires an independently authorized and audited forward pass on verified data. CineBrain's provider archive segmentation and NATVIEW's catalog metadata do not establish physical-time continuity. Brain-JEPA's 450 ROI count is necessary but not sufficient; ROI definitions, order, gradients and temporal sampling must match. UBM CIFTI dimensionality alone is insufficient without brain-model axis/order identity.
 
+## MM-2F targeted update (2026-12-14)
+
+| Product | Model | Current MM-2F state | Required next check |
+|---|---|---|---|
+| Existing NATVIEW BOLD NIfTI | Brain-JEPA original | **SPATIAL INPUT UNDER QUALIFICATION; INFERENCE BLOCKED** | Verify CCS reference identity, then exact 450 ROI definitions/order/occupancy. Checkpoint and gradient-map terms, integrity, and original normalization remain unresolved. |
+| Existing NATVIEW BOLD NIfTI | Brain-JEPA Meta short-context wrapper | **ADAPTED INPUT PATH, NOT EXECUTED** | Same spatial/asset blockers; compare original/adapted source before any shorter-context inference. |
+| Existing NATVIEW BOLD NIfTI | CBraMod/LaBraM | **INCOMPATIBLE MODALITY** | EEG encoders are not fMRI encoders. |
+| Existing NATVIEW EEG | CBraMod | **FROZEN PRIOR TECHNICAL RESULT** | Do not rerun in MM-2F. Prior pass used documented project-specific input adaptation, not complete original-preprocessing equivalence. |
+| NATVIEW EEG–BOLD pair | Any pair | **GATE B BLOCKED** | No cross-modal calculation until run-specific dummy-volume/time-origin convention is resolved. |
+
+The exact nine public spatial products are listed in `MM_2F_FMRI_ASSET_MANIFEST.md`; no asset payload has been reported acquired yet. The nine-object allowlist does not include the Brain-JEPA checkpoint, gradient mapping CSV, or population normalization statistics.
+
 ## Staged source checks before later inference authorization
 
 1. Pin official Git commit, README blob, checkpoint version/hash, license and input processor for each selected encoder.
