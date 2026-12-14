@@ -1,24 +1,39 @@
-# MM-2A acquisition decision
+# MM-2A acquisition decision — proposed NATVIEW technical smoke
 
-**Decision: BLOCK acquisition and signal inspection pending resolution of repository permission conflict.** Date: 2026-12-13.
-
-## Governing conflict
-
-The MM-2A prompt conditionally authorizes one participant’s signal acquisition after source gates pass, and also says to stop if the authorization conflicts with repository guards. Current `AGENTS.md` limits the authorized scope to F0/P0, prohibits new cohort processing, and says existing permissions remain unchanged. `pilot/SELF_AUDIT_PROTOCOL.md` states “Current batch F0 only,” and `pilot/BASELINE_FIDELITY_GATE.md` blocks new data access. No applicable guard was modified or bypassed. Therefore no signal payload, header from a signal file, or archive member was accessed.
-
-## Candidate comparison from public metadata only
-
-| Gate | CineBrain | NATVIEW / NEMAR |
-|---|---|---|
-| Official source and public product | Yes; provider-listed HF release, Apache-2.0 tag, exact example archive sizes. Separate CIFTI product is advertised. | Yes; NITRC/INDI portal, official preprocessing code, NEMAR v1.0.0 derived release. |
-| Subset acquisition path | HF exposes participant-level TARs, not a documented run-level list. Two preprocessed example archives total 16,072,488,960 bytes. | NITRC file-list method and NEMAR filters support choosing subsets; exact paired run manifest/bytes not established. |
-| Native EEG route | Plausible only if continuous run is present and units/channels are verified. Current card/model loader describe clip/segment samples. | Plausible from continuous/raw BIDS products, but release/derivative continuity and marker provenance must be checked. |
-| Native fMRI route | Advertised CIFTI could support UBM if standard axes/order/TR are verified; not verified. | No standard-order fs_LR 91k product established; ROI conversion and license remain unknown. |
-| Timing | Simultaneous acquisition reported; paper notes 4-s fMRI lag, exact released convention unresolved. | Simultaneous acquisition and scanner markers reported; release manifest is inconsistent about available converted recordings. |
-| License | Dataset card’s Apache-2.0 tag is present; per-product CIFTI terms not verified. | NEMAR API reports `license: null`; use terms unresolved. |
+**Date:** 2026-12-14. **Decision type:** acquisition priority only; not permission to access data and not final primary-dataset selection.
 
 ## Decision
 
-No participant/run is selected and no internal preflight receipt is signed off. If the permission conflict is formally resolved, CineBrain is the first *candidate* for minimal acquisition because the provider lists a paired preprocessed archive total below the transfer cap and advertises CIFTI. Selection remains conditional on (1) permitted source-level authorization, (2) fMRI CIFTI manifest/terms/axes and timing support, (3) safe one-run extraction feasibility, (4) quota confirmation, and (5) tool support. NATVIEW is not selected until license and actual paired-run availability are resolved. Do not use model scores to select a participant.
+Prefer the original-provider NATVIEW Inscapes 600-second matched EEG–fMRI recording for the first bounded technical acquisition, **conditional on** the proposed repository policy amendment being approved and implemented, NITRC/FCP registration and noncommercial research-use basis being confirmed, approved transfer-host and project-quota checks passing, and a fresh exact-file audit receipt being issued.
 
-MM-2A.1 remains PARTIAL. MM-2A.2 is BLOCKED before acquisition. This decision is not permission to download if the governing guard changes; obtain a separately reviewed scope decision first.
+The metadata-qualified candidate is selected deterministically by the rule in `NATVIEW_ACQUISITION_CONTRACT.md`; its participant identifier and exact S3 keys are in the owner-only private allowlist outside Git. The candidate is assigned technical-development status and is not an untouched confirmation participant. No signal payload, archive member or signal header has been accessed. Public manifest metadata and per-object HTTP HEAD properties only were inspected.
+
+## Why NATVIEW precedes CineBrain for this narrow purpose
+
+| Criterion | NATVIEW | CineBrain |
+|---|---|---|
+| Individual products | Official NITRC CSV can be row-filtered to individual S3 objects. | Previously inspected release exposes participant-level TAR archives; a documented one-run retrieval route is still unresolved. |
+| Smallest metadata-listed pair | 10 core objects total 128,150,648 bytes; 17 including optional QC total 129,120,194 bytes. | Example participant preprocessed EEG+fMRI TAR pair totals 16,072,488,960 bytes. |
+| Recording task | Inscapes is provider-described as simultaneous EEG–fMRI, 600 seconds, TR 2.1 seconds. | Naturalistic audiovisual, simultaneous; separate CIFTI advertised but axis/order/license unresolved. |
+| Current hard gaps | Repository authorization, NITRC registration/terms, actual timing/continuity, Tian-S3 450 ROI path, transfer host/quota. | Repository authorization, archive member/granularity, continuity, CIFTI axes/order/license, release lag convention. |
+
+NATVIEW is smaller and has a clearer file-level acquisition path. That is not evidence that it is a better final scientific cohort. CineBrain remains a major later multimedia candidate and may be more suitable to a task-specific audiovisual claim after its products pass qualification.
+
+## Foundation-model implication
+
+CBraMod/LaBraM have a conditional continuous-EEG route only after channel/unit/sampling/continuity verification. Brain-JEPA is the preferred conditional independent fMRI anchor because its source training path downsamples to approximately 2.205-second samples, near NATVIEW's 2.1-second TR. However, NATVIEW does not provide the required 450 Tian-S3 + Schaefer-400 tensor directly in the current allowlist, and one 600-second run supports only one nonoverlapping full 160-frame Brain-JEPA context. Therefore the proposed acquisition can qualify input and timing feasibility but cannot support the planned full-context multi-candidate diagnostic by itself.
+
+BrainLM is not a drop-in rescue: its released checkpoint contract is 424 AAL-424 regions ordered by Y-coordinate by 200 frames; its pretraining temporal interval is materially faster than NATVIEW, and the official model route also needs unprovided AAL extraction/coordinates. See `NATIVE_FMRI_TEMPORAL_CONTRACT.md`.
+
+## Historical correction
+
+The earlier MM-2A decision held both datasets because licensing and run-level products were unresolved. This source-only follow-up found the original NATVIEW provider explicitly states CC BY 4.0 for data/code and describes consent for open-science sharing, while the central FCP/INDI site separately requires NITRC registration and restricts its stated usage right to noncommercial use. It also revealed an official row-filtered file-list acquisition path and exact object-size metadata. This narrows the access uncertainty but does not waive registration, resolve institutional interpretation, satisfy repository authorization, or establish native fMRI compatibility. The old “no run manifest” finding is superseded only as to file selection/size; actual signals remain uninspected.
+
+## Status
+
+- Repository authorization: BLOCKED pending researcher and repository-owner/research-supervisor review of `MM_2R_PROPOSED_SCOPE_AMENDMENT.md`.
+- Dataset/file metadata qualification: PARTIAL; exact private allowlist exists; public summary is in `MM_2A_ACQUISITION_MANIFEST.md`.
+- Data-use basis: PARTIAL; registration required; resolve use terms for intended institutional work before transfer.
+- Transfer infrastructure/quota: BLOCKED/UNVERIFIED; current shell is `gw01.vm.accre.vu`; `aws` absent, user/project quota not established.
+- MM-2A.2: NOT RUN. No participant signal or signal header access.
+- MM-2B: NOT AUTHORIZED. No checkpoints or inference.

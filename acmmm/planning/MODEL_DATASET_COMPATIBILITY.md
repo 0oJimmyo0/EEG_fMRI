@@ -1,5 +1,21 @@
 # Foundation-model and dataset compatibility
 
+## MM-2R simultaneous-recording update (source/metadata only)
+
+No model has been run on NATVIEW; labels below are source-level pathways, not verified native inference.
+
+| Dataset and model | Current classification | Evidence and remaining requirements |
+|---|---|---|
+| NATVIEW Inscapes processed EEG → CBraMod | CONDITIONAL NATIVE PATH | Individual processed `.set` plus BIDS metadata is available by official row-filtered object manifests. Must inspect continuity, exact channel order/units/reference, sampling/resampling history and scanner artifact-removal provenance after access approval; then apply only an approved official model processor. |
+| NATVIEW Inscapes processed EEG → LaBraM | CONDITIONAL NATIVE PATH | Same data gates, plus official LaBraM unit/filter/reference/channel mapping and 200-Hz temporal context contract. No historical feature cache is reusable by assumption. |
+| NATVIEW Inscapes volumetric BOLD → Brain-JEPA | REQUIRES SUBSTANTIAL VERIFIED PROCESSING; CANDIDATE ONLY | Official MNI152 3-mm preprocessed BOLD candidate and Schaefer-400 TSV are listed. Brain-JEPA requires 50 Tian-S3 subcortical plus 400 Schaefer cortical signals, exact order/coordinates or mapping, source-compatible normalization and 160-frame sequence semantics. The listed products do not provide the 450 vector directly. A 600-s run supports only one nonoverlapping 160-frame context at the documented 2.1-s TR. |
+| NATVIEW Inscapes volumetric BOLD → BrainLM | NON-NATIVE ADAPTATION REQUIRED / POOR FIT | Official released checkpoint config is 424 AAL-424 regions ordered by Y-coordinate × 200 frames with temporal patch 20; NATVIEW product is MNI152 3-mm with no AAL-424 file in the candidate allowlist, and 2.1-s sampling differs materially from the model's ~1-Hz pretraining. Code/model license is CC BY-NC-ND 4.0; check intended adaptation rights. Do not upsample/interpolate and call native. |
+| NATVIEW Inscapes volumetric BOLD → Brain-OF | UNVERIFIED | Requires model-specific ROI extraction/order, normalization and temporal contract; exact public checkpoint and pretraining compatibility remain open. |
+| NATVIEW Inscapes volumetric BOLD → UBM | BLOCKED / NO DOCUMENTED NATIVE PATH | The currently listed NATVIEW product is not verified fs_LR 91,282 grayordinate CIFTI in UBM order; converting from volumetric MNI space requires a documented surface/grayordinate route and timing validation. |
+| CineBrain CIFTI → UBM | UNVERIFIED | Separate advertised CIFTI product; axes/order, TR, license and run correspondence remain unverified. |
+
+Official model source revisions: Brain-JEPA `b1dfa93eb331d1e70476446b06fc8a1ac3c92345`; BrainLM `eded39c86c27e03f5ead1d6a14311e92d1305e5e`; NATVIEW preprocessing source `a7ac63d526e13817e1031e8a910cc58b46a18ae7`. The BrainLM public checkpoint list and license are metadata findings only; no checkpoint bytes were acquired. See `NATIVE_FMRI_TEMPORAL_CONTRACT.md` and `NATVIEW_ACQUISITION_CONTRACT.md`.
+
 ## v2 simultaneous-data status
 
 The following older tables preserve the semantic/NeuroSync dataset screen. They do not establish compatibility for a simultaneous physiological dataset.

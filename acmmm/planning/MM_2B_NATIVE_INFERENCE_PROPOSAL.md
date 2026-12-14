@@ -1,31 +1,49 @@
-# MM-2B native-inference proposal — blocked preflight
+# MM-2B native-inference proposal — blocked pending MM-2A review
 
-**Status: PROPOSAL BLOCKED.** No data or weights were acquired; no model inference was run. This document is not an authorization.
+**Proposal only; no data or weights acquired and no model inference run.** This task did not authorize MM-2B. A future authorization must separately cover checkpoint metadata/acquisition, isolated execution environment, and a bounded CPU/GPU forward test.
 
-## Candidate pair
+## Candidate independent pair
 
-| Role | Candidate source | Source revision inspected | Checkpoint status |
+| Role | Candidate | Source revision | Proposed status |
 |---|---|---|---|
-| EEG | [CBraMod](https://github.com/wjq-learning/CBraMod) | `b9e961003214326972c567eff390e75b0287e32a` | Public checkpoint identity, exact file size, hash and license were not pinned in this MM-2A pass. No weight downloaded. |
-| fMRI | [Brain-JEPA](https://github.com/Eric-LRL/Brain-JEPA) | `b1dfa93eb331d1e70476446b06fc8a1ac3c92345` | README links weights through Google Drive; exact file, size, hash and weight license remain unresolved. No weight downloaded. |
+| EEG | CBraMod; LaBraM as an alternative | CBraMod `b9e961003214326972c567eff390e75b0287e32a`; LaBraM `c431221e6cfd23dbfa9950e0180682fb322b0548` | Conditional; requires verified channel, unit, continuity and sampling contract from the selected run. |
+| fMRI | Brain-JEPA | `b1dfa93eb331d1e70476446b06fc8a1ac3c92345` | Preferred conditional anchor; requires verified 450 Tian-S3/Schaefer extraction, coordinates/order, normalization, checkpoint identity/license and timing. |
+| Alternative fMRI | BrainLM | `eded39c86c27e03f5ead1d6a14311e92d1305e5e` | Defer; AAL-424 extraction and physical-time sampling mismatch make it a poor drop-in substitute. |
 
-This pair is a candidate only. CBraMod's documented 200-Hz one-second patches and Brain-JEPA's 450-ROI, 160-sample example do not by themselves establish a valid CineBrain/NATVIEW input route. The dataset acquisition and spatial/timing gates failed or remain unresolved before model selection.
+The first technically minimal smoke, if MM-2A yields the expected products and MM-2B is separately approved, is one short valid CBraMod EEG input and one Brain-JEPA fMRI 450x160 context derived from the *same verified run interval*. This verifies source/checkpoint/input behavior only; it does not compute cross-modal similarity, select lag, train or establish a benchmark. If Brain-JEPA cannot be supplied with source-valid coordinates/normalization without substantial unreviewed conversion, stop and return to research review.
 
-## Required before a runnable proposal
+## Checkpoint and resource identity remain unresolved
 
-1. Researcher/repository-policy resolution for the explicit conflict with `AGENTS.md` and the baseline fidelity gate.
-2. Select a dataset and development run in a written preflight before inspecting any recording signals.
-3. Verify license, exact product manifest, transfer host approval, and project quota.
-4. Establish continuous EEG timing and the corresponding fMRI spatial product, TR, atlas/order and release-level lag convention.
-5. Pin checkpoint file identities and license terms; verify source-native preprocessing and exact temporal support.
-6. Obtain separate MM-2B authorization for model weights, isolated environment and a bounded CPU/GPU inference smoke.
+No Brain-JEPA checkpoint SHA, exact file, file size, cryptographic hash, license, or direct provider integrity metadata was established in this task. Its official README points to an external download; this is not enough to authorize or pin a checkpoint. CBraMod/LaBraM checkpoint identity, terms, actual loaded state, compatible environment and current cache identity must also be revalidated before a future run. Do not use repository history/checkpoint labels as proof of exact model state.
 
-## Future minimal test contract (not executable yet)
+No credible GPU-memory/runtime estimate can yet be given: selected data headers, exact checkpoint variants, model processor and native input/output path are unverified. The initial proposal should request one single-GPU test with a strict <=0.25 aggregate A6000 GPU-hour cap and no Slurm, but revise/approve that cap only after checkpoint sizes and model contracts are verified. GPU budget in the current MM-2R task is zero.
 
-After those gates, the smallest test should use one authorized matched interval, one valid native context per modality, and source-provided processors without padding or stitching unrelated segments. It should record exact input values/provenance, source/checkpoint hashes, tensor semantics, physical time support, output shape, finite values, variance, peak memory and runtime. It must not compute cross-modal similarity or select a lag; those belong to a separately approved diagnostic protocol.
+## Preflight sequence required after an MM-2A.2 approval
 
-An exact command, input shapes, checkpoint paths, GPU estimate and stop thresholds cannot be specified honestly until the dataset product and checkpoint identities are verified. Do not infer these from dimensions in paper examples.
+The actual NATVIEW transfer was not run. After written approval, policy amendment and a fresh receipt, use the owner-only allowlist and approved data-transfer host:
 
-## Stop conditions
+```bash
+set -euo pipefail
+test "$(hostname -f)" = "$APPROVED_TRANSFER_HOST"
+test -r "$PRIVATE_SELECTED_CSV"
+test -w "$APPROVED_DESTINATION"
+aws --version
+sha256sum "$PRIVATE_SELECTED_CSV"
+bash "$PINNED_NATVIEW_DOWNLOADER" -i "$PRIVATE_SELECTED_CSV" -o "$APPROVED_DESTINATION"
+python3 "$PRIVATE_VERIFY_SCRIPT" --manifest "$PRIVATE_ALLOWLIST" --root "$APPROVED_DESTINATION" --require-exact-files --verify-bytes --write-local-sha256
+```
 
-Stop if either native processor cannot consume the acquired product without an unreviewed scientific conversion; timing/lag provenance is ambiguous; exact checkpoint identity/license is unavailable; source/guard permissions conflict; or the test would exceed its separately approved resource cap. Do not substitute arbitrary ROI vectors or task betas for a native fMRI representation.
+All paths and the selected CSV remain private. The dataset downloader must retain TLS verification. Stop if `aws` or the official tool is unavailable; do not install it on the gateway or substitute a recursive download. The verification script must be independently reviewed before use; the placeholder above is not an implemented utility.
+
+After data inspection, separately approved MM-2B may then:
+
+1. Verify source/checkpoint revisions, file identity, licenses, required dependencies and exact native preprocessing against official upstream code.
+2. Create/use an isolated model-specific environment on an approved compute host, without credentials or unrelated sensitive mounts.
+3. Run fail-closed checks for physical units, sample rate, channel/ROI order, coordinates, context, normalization, recording time and checkpoint-loaded tensor identity.
+4. Execute one input per modality and verify finite output, expected output semantics/shape, nonzero variance, peak GPU memory and runtime.
+5. Independently reproduce the preprocessing and outputs on the same authorized samples within predeclared tolerances.
+6. Stop after the two single-input forward checks. No embedding similarity/retrieval, lag search, training, second participant, extra dataset or locked data.
+
+## Main scientific limitation
+
+The 600-second NATVIEW Inscapes run yields at most one nonoverlapping full 160-frame Brain-JEPA context at 2.1 seconds/TR. MM-2B can test one forward input but cannot qualify a multi-candidate full-context retrieval diagnostic. A later research decision must either find a scientifically valid longer-context/multiple-run evaluation with appropriate dependence handling or select a different qualified dataset/model. Do not manufacture context by concatenating separate runs or by shortening/padding the pretrained input without an approved model adaptation study.

@@ -1,6 +1,6 @@
 # ACM Multimedia 2027 — NeuroPlatonic master plan v2
 
-**Updated:** 2026-12-13. **Current authorization:** MM-2A source/public metadata qualification only. The task conditionally permits a one-recording acquisition, but active repository guards conflict; therefore MM-2A.2 signal access is blocked unless the repository-level authorization is resolved through review. No checkpoint acquisition, environment installation, preprocessing, inference, training, GPU/Slurm jobs or locked-data access is authorized.
+**Updated:** 2026-12-14. **Current authorization:** MM-2R policy/source/public-metadata review and an unimplemented amendment proposal only. NATVIEW is the preferred *technical acquisition candidate*, not the final primary dataset. MM-2A.2 remains blocked under current repository rules; no signal acquisition/header inspection, checkpoint acquisition, environment installation, preprocessing, inference, training, GPU/Slurm jobs or locked-data access is authorized. See `MM_2R_AUTHORIZATION_CONFLICT.md` and `MM_2R_PROPOSED_SCOPE_AMENDMENT.md`.
 
 ## Scientific objective
 
@@ -26,7 +26,7 @@ Prior project EEG-to-BOLD prediction results motivate caution but are not direct
 ## Dataset and model candidates
 
 - **Development candidate:** CineBrain simultaneous naturalistic EEG/fMRI. Six independent participants are too few for broad population claims; exact release timing, continuous EEG, CIFTI axes/order, lag application, and valid participant split remain gates.
-- **Independent confirmation candidate:** NATVIEW simultaneous naturalistic data, conditional on exact eligible-run manifest, clock/synchronization and native model pathway. Cohort/acquisition differences prevent interpreting a CineBrain–NATVIEW contrast as a causal TR effect.
+- **First technical acquisition candidate:** NATVIEW Inscapes, conditional on approved MM-2A.2 scope, NITRC/FCP registration/use basis, approved transfer host/quota and fresh allowlist receipt. The selected participant is technical-development only. CineBrain remains a major simultaneous multimedia candidate; cohort/acquisition differences prevent interpreting a CineBrain–NATVIEW contrast as a causal TR effect.
 - **Complementary semantic benchmark:** BrainFLORA/THINGS, kept as a distinct semantic/stimulus task. The completed BrainFLORA preflight is preserved in the existing contracts. Its selected beta-response vectors are not native continuous inputs for independent fMRI foundation models.
 - **Primary independent encoder pair candidate:** LaBraM or CBraMod EEG plus Brain-JEPA fMRI, only after exact native source/checkpoint/input contracts pass.
 - **Shared-backbone comparator:** Brain-OF Base or a released UBM variant, conditional on native input compatibility, checkpoint provenance and pretraining overlap.
@@ -80,4 +80,4 @@ The provisional aggregate envelope remains 240 A6000 GPU-hours (MM-0/1: 0; MM-2:
 
 ## Current stopping point
 
-MM-0 and MM-1 planning/source review are preserved. MM-2A.1 is PARTIAL; MM-2A.2 is BLOCKED before signal access by the repository guard and unresolved dataset product gates. Do not download signals or weights, install an environment, preprocess, infer, train, use Slurm/GPU, access locked data, modify ICME/ICML artifacts, or push remotely. Resolve the guard conflict and dataset/license/quota requirements before any acquisition; see `HANDOFF.md` and MM-2A audits.
+MM-0 and MM-1 planning/source review are preserved. MM-2R prepared, but did not apply, an ACM MM-only scope amendment. MM-2A.1 is PARTIAL; MM-2A.2 is BLOCKED before signal access. Do not download signals or weights, inspect headers, install an environment, preprocess, infer, train, use Slurm/GPU, access locked data, modify ICME/ICML artifacts, or push remotely. Obtain researcher plus repository-owner/research-supervisor approval, then update policy through review, confirm NITRC registration/use terms and approved transfer quota/host, and create a fresh exact receipt before any acquisition; see `HANDOFF.md` and MM-2R audit.
