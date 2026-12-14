@@ -141,3 +141,12 @@ The exact nine public spatial assets have been acquired and independently checke
 | NATVIEW preprocessed BOLD NIfTI | Meta NeuralBench short-context Brain-JEPA | **SOURCE-BACKED ADAPTATION; INPUT BLOCKED** | Meta provides variable-length 450-ROI target-encoder wrapper. It changes context handling and uses mean padding; global attention still spans entire input. Same spatial, atlas, checkpoint-term and normalization blockers as original model. |
 | NATVIEW preprocessed BOLD NIfTI | SwiFT | **CONDITIONAL / NOT SELECTED** | Needs exact 2-mm MNI 96³ reference, mask and trained normalization bridge; no measured runtime advantage. Do not broaden work until Brain-JEPA's smaller ROI path is resolved. |
 | NATVIEW EEG–BOLD pair | CBraMod + any fMRI encoder | **GATE B BLOCKED** | Independent EEG qualification does not establish corresponding physical-time windows. The retained ordinal event map is source-consistent, but run-specific dummy-volume history is unresolved. No crossmodal similarity or retrieval was computed. |
+
+## MM-2G update (2026-12-14): single-modality SwiFT result
+
+| Dataset product | Model | Updated status | Evidence / limitation |
+|---|---|---|---|
+| Existing NATVIEW preprocessed BOLD, transformed to the approved 2-mm reference and prepared as 96³×20 windows | SwiFT contrastive backbone | **BATCH-ONE FROZEN INFERENCE VERIFIED WITH DOCUMENTED SPATIAL/INPUT ADAPTATION** | Pinned official source and exact checkpoint identity verified; strict loading and tensorwise equality passed for 165 required backbone tensors. One batch-one forward returned finite/nonconstant `[1,288,2,2,2,20]` float32 features and same-input repeat max-absolute difference 0. This is not native NATVIEW preprocessing equivalence or paper reproduction. Batch-two parity exceeded the prespecified tolerance and is unqualified. |
+| NATVIEW EEG–fMRI matched observations | CBraMod + SwiFT | **GATE B BLOCKED** | The source-consistent 288 marker/volume ordinal sequence still lacks authoritative run-specific dummy-volume/time-origin history. No paired metric, similarity, lag selection, alignment or retrieval was run. |
+
+The MM-2G decision supersedes the earlier MM-2D row that marked SwiFT “conditional/not selected” for independent technical development. It does not resolve Brain-JEPA's separate checkpoint/use and normalization limitations or establish SwiFT-native spatial preprocessing. Preserve the one-run participant as development-only.

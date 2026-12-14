@@ -35,3 +35,17 @@ Start with the smallest qualified development setup, but expand participants, da
 ## Current stopping point
 
 MM-2B-E is frozen. MM-2F CPU spatial qualification is complete: exact nine public spatial assets acquired; the existing one-run recording transformed and extracted to a private, independently replayed 450×288 ROI matrix. Brain-JEPA inference did not run. The author-use question remains open; checkpoint and gradient mapping were not acquired; the original population normalization is unavailable. Gate B remains blocked by dummy-volume/time-origin uncertainty. Do not retry those dependencies with substitute permissions or normalization. The next step is targeted author clarification, not another general model or dataset survey. Any future additional participants, datasets, backbones or multimedia tasks must be proposed against a specific publication-quality claim and separately authorized.
+
+## Latest verified checkpoint — MM-2G (2026-12-14)
+
+This section supersedes earlier “current stopping point” statements about the latest fMRI encoder, without changing historical MM-2F results.
+
+| Stage | Objective | Status | Evidence | Remaining gate / next step | Resources |
+|---|---|---|---|---|---|
+| MM-2G | Qualify pinned SwiFT independent fMRI backbone on the existing NATVIEW run | **PARTIAL overall; batch-one independent frozen inference technically VERIFIED with documented spatial/input adaptation** | `../audits/MM_2G_VERIFICATION_REPORT.md`; exact pinned source/checkpoint, strict load and tensorwise match of 165 required tensors; finite/nonconstant `[1,288,2,2,2,20]` float32 output; same-input repeat max error 0 under frozen tolerance; six-window batch-one throughput | Batch-two parity exceeded the frozen tolerance and is unqualified. Native dataset preprocessing equivalence and golden-activation parity are not established. Gate B still requires authoritative run-specific dummy-volume/time-origin evidence. No scientific alignment result exists. | 54,309,305 new bytes (checkpoint + exact minimal dependency wheels); private workspace 279,333,758 B; 218 CPU job seconds; Slurm elapsed A6000 allocation 150 seconds = 0.0417 GPUh; conservative receipt cap accounting 0.2764/0.5 GPUh; 0 new signals |
+
+The inspected participant remains development-only. No additional data, model, participant, or dataset is authorized. Preserve the standing publication-quality expansion principle: if verified scientific findings warrant more independent participants, datasets, backbones, functional/multimedia tasks, or statistics, propose the specific claim addressed, cost, and bounded authorization rather than treating initial smoke-test limits as final-paper limits.
+
+### Current stopping point after MM-2G
+
+The current independent model pair is CBraMod EEG and SwiFT fMRI, each technically qualified only with its documented project-input adaptation. Freeze both implementations. Gate B is still **BLOCKED**. The next smallest research work package is MM-2T timing-provenance resolution for run-specific dummy-volume handling/time origin; do not run paired similarity, retrieval, alignment, lag selection, or training until this is resolved and separately authorized. Brain-JEPA remains deferred as a possible later fMRI cross-backbone validation model, not discarded.
