@@ -10,7 +10,7 @@
 - Starting worktree HEAD for F0: `1b7f4653ca6fad117757b3a4f809affd3dfac753`; after F0 commit: `559201cea08b5d3ee702a57b6a096a22ee384770`.
 - All three repo-local skills were read from `.agents/skills/`: `source-driven-development`, `verification-before-completion`, `systematic-debugging`. Applied manually; automatic skill activation is not claimed. `skills-lock.json` contains corresponding pins.
 - F0 documentation-only local commit is `559201cea08b5d3ee702a57b6a096a22ee384770` (`Preserve ACM MM research recovery and benchmark qualification`). It contains 27 `acmmm/` Markdown files, 984 insertions, no unrelated staged changes. The staged diff and public-safety scan were reviewed before commit. No remote push.
-- F1 documentation-only commit is `9619a2866b4fe583b5360c81a96f2e6d8be76a57` (`Pin BrainFLORA retrieval reproduction contract and acquisition plan`), limited to 15 ACM MM files. It was committed after the arithmetic, scope, safety and whitespace checks passed; no remote push.
+- F1 documentation-only commit is `9619a2844e2eef5645f62121b85f464d9e5fc53a` (`Pin BrainFLORA retrieval reproduction contract and acquisition plan`), limited to 15 ACM MM files. It was committed after the arithmetic, scope, safety and whitespace checks passed; no remote push.
 - Existing main, ICME files, guards, and other worktrees were not modified. No Git cleanup/reset/stash/rebase/merge or force-push occurred.
 
 ## Source audit record
