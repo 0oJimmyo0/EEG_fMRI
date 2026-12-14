@@ -38,39 +38,52 @@ def extract_ordered_450(
     bold_4d: np.ndarray,
     schaefer_400: np.ndarray,
     tian_s3_50: np.ndarray,
+    brain_mask: np.ndarray | None = None,
 ) -> tuple[np.ndarray, np.ndarray]:
     """Average BOLD within Tian 1..50 then Schaefer 1..400 labels.
 
-    Inputs must already occupy the same verified 3-D spatial grid. The output
-    uses the source-defined row order and retains the original BOLD time axis.
-    It deliberately performs no normalization or temporal resampling.
+    Inputs must already occupy the same verified 3-D spatial grid. An optional
+    binary target-space brain mask restricts extraction to in-brain voxels.
+    Atlas memberships are averaged independently; if the two maps overlap, the
+    shared voxel contributes to each map's corresponding ROI and is not silently
+    reassigned. The output uses the source-defined row order and retains the
+    original BOLD time axis. It performs no normalization or temporal resampling.
     """
     data = np.asarray(bold_4d)
     if data.ndim != 4:
         raise ValueError("BOLD input must be a 4-D spatial-by-time array")
     if not np.issubdtype(data.dtype, np.number) or not np.isfinite(data).all():
         raise ValueError("BOLD input contains nonfinite or nonnumeric values")
-    sch, sch_counts = _validate_atlas(schaefer_400, 400, "Schaefer-400")
-    tian, tian_counts = _validate_atlas(tian_s3_50, 50, "Tian-S3")
+    sch, _ = _validate_atlas(schaefer_400, 400, "Schaefer-400")
+    tian, _ = _validate_atlas(tian_s3_50, 50, "Tian-S3")
     if data.shape[:3] != sch.shape or data.shape[:3] != tian.shape:
         raise ValueError("BOLD and atlas spatial dimensions differ")
-    if np.any((sch > 0) & (tian > 0)):
-        raise ValueError("Tian and Schaefer atlases overlap in the target grid")
+    if brain_mask is None:
+        mask = np.ones(sch.shape, dtype=bool)
+    else:
+        raw_mask = np.asarray(brain_mask)
+        if raw_mask.shape != sch.shape:
+            raise ValueError("brain mask and atlas spatial dimensions differ")
+        if not np.isfinite(raw_mask).all() or not np.isin(raw_mask, (0, 1, False, True)).all():
+            raise ValueError("brain mask must contain only finite binary values")
+        mask = raw_mask.astype(bool, copy=False)
 
     rows: list[np.ndarray] = []
+    voxel_counts: list[int] = []
     for atlas, count in ((tian, 50), (sch, 400)):
         for label in range(1, count + 1):
-            values = data[atlas == label, :]
+            region = (atlas == label) & mask
+            values = data[region, :]
             if values.shape[0] == 0:
-                raise ValueError(f"empty parcel label {label}")
+                raise ValueError(f"empty in-mask parcel label {label}")
             mean = values.mean(axis=0, dtype=np.float64)
             if not np.isfinite(mean).all():
                 raise ValueError(f"nonfinite time series for label {label}")
             if np.ptp(mean) == 0:
                 raise ValueError(f"constant time series for label {label}")
             rows.append(mean)
+            voxel_counts.append(int(values.shape[0]))
     result = np.stack(rows, axis=0)
     if result.shape != (450, data.shape[3]):
         raise ValueError("extracted ROI matrix has unexpected shape")
-    counts = np.concatenate((tian_counts, sch_counts))
-    return result, counts
+    return result, np.asarray(voxel_counts, dtype=np.int64)

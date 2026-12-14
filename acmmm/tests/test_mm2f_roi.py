@@ -32,11 +32,27 @@ class Mm2fRoiTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "missing labels"):
             extract_ordered_450(self.bold, self.schaefer, broken)
 
-    def test_overlapping_atlases_fail_closed(self):
+    def test_overlapping_memberships_are_kept_independent(self):
         sch = self.schaefer.copy()
         sch[0, 0, 0] = 1
-        with self.assertRaisesRegex(ValueError, "overlap"):
-            extract_ordered_450(self.bold, sch, self.tian)
+        result, counts = extract_ordered_450(self.bold, sch, self.tian)
+        self.assertEqual(counts[0], 1)
+        self.assertEqual(counts[50], 2)
+        self.assertEqual(result[0, 0], 1.0)
+        self.assertEqual(result[50, 0], 501.0)
+
+    def test_brain_mask_is_validated_and_applied(self):
+        mask = np.ones((450, 1, 1), dtype=np.uint8)
+        mask[0, 0, 0] = 0
+        with self.assertRaisesRegex(ValueError, "empty in-mask parcel"):
+            extract_ordered_450(self.bold, self.schaefer, self.tian, brain_mask=mask)
+        wrong_shape = np.ones((450, 1, 2), dtype=np.uint8)
+        with self.assertRaisesRegex(ValueError, "brain mask and atlas"):
+            extract_ordered_450(self.bold, self.schaefer, self.tian, brain_mask=wrong_shape)
+        invalid = mask.astype(np.float32)
+        invalid[0, 0, 0] = np.nan
+        with self.assertRaisesRegex(ValueError, "finite binary"):
+            extract_ordered_450(self.bold, self.schaefer, self.tian, brain_mask=invalid)
 
     def test_nonfinite_and_constant_regions_fail_closed(self):
         broken = self.bold.copy()
