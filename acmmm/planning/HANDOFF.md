@@ -16,6 +16,7 @@ Primary dataset candidate is simultaneous CineBrain; NATVIEW is conditional inde
 - Earlier local commits: F0 recovery `559201cea08b5d3ee702a57b6a096a22ee384770`; BrainFLORA F1 `9619a2844e2eef5645f62121b85f464d9e5fc53a`; follow-ups `4b24801a85c65f33fe3b5b69b23351ed901bfd57`, `2d06b51be8126da558a4d99b5cea35f3d9e3c8b5`.
 - All listed commits are local/unpushed. MM-0/MM-1 documentation is locally committed in `6f372ea0fcffccb864a49d954b19a206ad5d8a4d` (`Record NeuroPlatonic MM-0 and MM-1 source review`); this handoff-pointer update is the following commit. No push.
 - Other worktrees, main and ICME/ICML plans remain untouched. `origin/main` last observed at `1687315fa0915e1af2b63407634fe545f874b111`; no merge/rebase/update was done.
+- MM-2A documentation checkpoint: `52d93ee6d98ad8b3fec6b1c6d527c4417b02d141` (`Qualify simultaneous EEG-fMRI acquisition feasibility`), local and unpushed. This is the substantive MM-2A content commit; any later pointer-only handoff commit is recorded in Git history.
 
 ## Completed and preserved work
 

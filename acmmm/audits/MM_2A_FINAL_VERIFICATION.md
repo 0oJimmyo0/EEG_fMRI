@@ -2,6 +2,8 @@
 
 **Final status:** MM-2A.1 **PARTIAL**; MM-2A.2 **BLOCKED / NOT RUN**. Date: 2026-12-13.
 
+The reviewed public-safe documentation change set was committed locally, without push, as `52d93ee6d98ad8b3fec6b1c6d527c4417b02d141`.
+
 ## Verification findings
 
 1. Repository/worktree was verified as nested `eeg-fmri`, worktree `.work/acmmm-mm11`, branch `codex/acmmm-mm11`, initial HEAD `98645cc1307a878fdb7b91bfae8ee85151ddcfb1`.

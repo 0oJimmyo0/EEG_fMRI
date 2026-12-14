@@ -2,7 +2,7 @@
 
 Updated 2026-12-13, after MM-0/MM-1 v2 documentation review. Statuses are scoped to planning/source qualification, not experimental validity.
 
-**MM-2A update 2026-12-13:** Source-only audit completed in current worktree. MM-2A.1 is PARTIAL. MM-2A.2 is BLOCKED before signal access by the active repository authorization guard. No payloads, weights, processing, inference, GPU/Slurm or locked data were used.
+**MM-2A update 2026-12-13:** Source-only audit documentation is locally committed as `52d93ee6d98ad8b3fec6b1c6d527c4417b02d141` (unpushed). MM-2A.1 is PARTIAL. MM-2A.2 is BLOCKED before signal access by the active repository authorization guard. No payloads, weights, processing, inference, GPU/Slurm or locked data were used.
 
 | Stage | Objective/dependencies | Authorized scope | Status | Deliverables / source pins | Verification and unresolved issues | Resource / next action |
 |---|---|---|---|---|---|---|
