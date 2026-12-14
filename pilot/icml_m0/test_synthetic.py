@@ -107,13 +107,36 @@ class SyntheticFeasibilityTests(unittest.TestCase):
         pooled = sim.fit_ridge(groups, alpha)
         robust = sim.robust_ridge(groups, alpha, risk_lambda)
         def objective(model):
-            xm, _, b = model
-            risks = np.array([np.mean((y - (x - xm) @ b) ** 2) for x, y, _ in groups])
-            # The ridge objective is SSE + alpha*||B||^2. On mean-risk scale,
-            # the matching coefficient is alpha / total sample count.
-            penalty = alpha * np.sum(b * b) / sum(len(g[0]) for g in groups)
+            b = model[2]
+            risks = np.array([np.mean((y - sim.predict(model, x)) ** 2)
+                              for x, y, _ in groups])
+            penalty = alpha * np.sum(b * b) / (
+                sum(len(g[0]) for g in groups) * b.shape[1])
             return risks.mean() + risk_lambda * risks.max() + penalty
         self.assertLessEqual(objective(robust), objective(pooled) + 1e-7)
+
+    def test_group_robust_zero_lambda_matches_independent_ridge(self):
+        rng = np.random.default_rng(124)
+        for q in (1, 3, 8):
+            groups = []
+            w = rng.normal(size=(4, q))
+            for _ in range(4):
+                x = rng.normal(size=(32, 4)) + 2
+                y = x @ w + 3 + rng.normal(scale=.2, size=(32, q))
+                groups.append((x, y, np.zeros_like(y)))
+            x = np.concatenate([g[0] for g in groups])
+            y = np.concatenate([g[1] for g in groups])
+            xm, ym = x.mean(0), y.mean(0)
+            alpha = 40.0
+            ref = np.linalg.lstsq(
+                np.vstack([x-xm, np.sqrt(alpha)*np.eye(x.shape[1])]),
+                np.vstack([y-ym, np.zeros((x.shape[1], q))]), rcond=None)[0]
+            got_xm, got_ym, got_b = sim.robust_ridge(groups, alpha, 0.0)
+            np.testing.assert_allclose(got_xm, xm, atol=1e-12)
+            np.testing.assert_allclose(got_ym, ym, atol=1e-12)
+            np.testing.assert_allclose(got_b, ref, atol=2e-5, rtol=2e-5)
+            np.testing.assert_allclose(sim.predict((got_xm, got_ym, got_b), x),
+                                       (x-xm)@ref+ym, atol=8e-5, rtol=2e-5)
 
     def test_paired_comparison_is_reproducible_and_direction_is_explicit(self):
         raw = []
