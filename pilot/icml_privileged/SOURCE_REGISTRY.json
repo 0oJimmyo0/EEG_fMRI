@@ -252,6 +252,56 @@
       "contribution": "Explains when paired simultaneous acquisition is warranted versus separate sessions; state/trial variability and spontaneous activity can make temporal correspondence important, while stable condition-level effects can be studied separately.",
       "status": "Full article read; no experiments by this project.",
       "relevance": "The scientific rationale for simultaneity itself is prior work. The candidate claim must test incremental downstream learning value of within-recording correspondence, not assert simultaneity has never been studied."
+    },
+    {
+      "id": "s1-sklearn-ledoit-wolf",
+      "title": "LedoitWolf covariance estimator",
+      "kind": "official-api-documentation",
+      "url": "https://scikit-learn.org/stable/modules/generated/sklearn.covariance.LedoitWolf.html",
+      "version": "scikit-learn 1.8.0",
+      "contribution": "Defines the shrinkage covariance implementation used for four-bin EEG covariance features.",
+      "status": "API and runtime version recorded; synthetic covariance result independently checked against a NumPy reference.",
+      "relevance": "Conventional covariance comparator in the S1 training-only diagnostic."
+    },
+    {
+      "id": "s1-sklearn-group-k-fold",
+      "title": "GroupKFold cross-validation",
+      "kind": "official-api-documentation",
+      "url": "https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.GroupKFold.html",
+      "version": "scikit-learn 1.8.0",
+      "contribution": "Provides non-overlapping group folds for participant-grouped model selection.",
+      "status": "Used in the fixed nested participant-grouped S1 protocol; exact fold assignments recorded in private run artifacts and aggregate counts published.",
+      "relevance": "Prevents windows from the same participant crossing fit and evaluation groups."
+    },
+    {
+      "id": "s1-scipy-symmetric-eigen",
+      "title": "SciPy symmetric/Hermitian eigenvalue solver",
+      "kind": "official-api-documentation",
+      "url": "https://docs.scipy.org/doc/scipy/reference/generated/scipy.linalg.eigh.html",
+      "version": "SciPy 1.17.0",
+      "contribution": "Reference API for symmetric covariance eigendecomposition used in the log-Euclidean transform.",
+      "status": "Synthetic SPD outputs compared with scipy.linalg.logm; runtime version recorded.",
+      "relevance": "Numerical reference for the S1 covariance matrix logarithm."
+    },
+    {
+      "id": "s1-mne-filter",
+      "title": "MNE filtering and resampling APIs",
+      "kind": "official-api-documentation",
+      "url": "https://mne.tools/stable/auto_tutorials/preprocessing/30_filtering_resampling.html",
+      "version": "MNE 1.12.1 runtime; preprocessing behavior parity checked against the existing verified P0 path.",
+      "contribution": "Documents signal filtering and resampling behavior used by the existing upstream-compatible preprocessing pipeline.",
+      "status": "The S1 covariance extractor reused the verified P0 operations; it did not replace their preprocessing implementation.",
+      "relevance": "Preprocessing equivalence evidence for covariance feature extraction."
+    },
+    {
+      "id": "s1-sklearn-ridge",
+      "title": "Ridge regression",
+      "kind": "official-api-documentation",
+      "url": "https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.Ridge.html",
+      "version": "scikit-learn 1.8.0",
+      "contribution": "Reference regularized linear regression used for feature-to-BOLD readouts.",
+      "status": "The independent verifier compared saved predictions to Ridge(solver=cholesky) for the primary aligned and shifted arms.",
+      "relevance": "Numerical verification of S1 ridge prediction implementation."
     }
   ],
   "resource_snapshot": {
