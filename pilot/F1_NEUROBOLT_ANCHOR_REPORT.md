@@ -42,19 +42,43 @@ The remaining official requirements are not yet a verified compatible set:
 
 This is an unresolved dependency-compatibility blocker, not a successful environment audit. The report does not authorize bypassing it with an unverified dependency set.
 
-## Storage and compute
+## Storage and compute (initial check; superseded by recovery recheck below)
 
-PanFS reports 1.9 PB globally available; `quota -s` did not return a per-user quota report. The new project-local environment occupies approximately 8.9 GB, its isolated conda package cache approximately 15 GB, and its pip cache approximately 65 MB. Existing environments, datasets, caches, and experiment artifacts were preserved. No A6000 allocation was used; F1a GPU use is 0.0 hours of the proposed 0.5-hour cap.
+The initial check recorded global PanFS free space and did not obtain the group quota. See the dated recovery recheck below for the authoritative group quota, current environment/cache sizes, and compute use. No A6000 allocation was used; F1a GPU use is 0.0 hours of the proposed 0.5-hour cap.
 
 ## Verification not performed
 
 Because the environment did not pass, there is no production-path checkpoint loading evidence, architecture parity, channel/input scaling verification, gradient or optimizer-update check, schedule check, checkpoint save/reload check, overlap test on actual event timestamps, small-subset overfit, training/validation curve, or held-out metric. No experimental result should be inferred from this attempt.
 
-## Decision needed
+## Initial decision request (superseded by recovery recheck below)
 
-Please review the environment blocker and choose one next step:
+The initial report asked about a compatibility exception or supported Python 3.9 package channel. The recovery recheck below identifies the ACCRE manylinux policy conflict and the available Apptainer module as the next path for review. F1a remains stopped before model or data execution.
 
-- authorize a narrowly scoped compatibility exception for the scientific dependency set while keeping Python 3.9 / PyTorch 2.0.0 / CUDA 11.8 and requiring an explicit import/runtime parity audit; or
-- provide/identify a site-supported Python 3.9 environment or package channel that satisfies the README requirements exactly.
+## Environment recovery recheck — December 13, 2026
 
-Until that dependency gate passes, F1a stops here. No other participant, model, dataset, or experiment was started.
+**Result: still blocked; no installation or model execution.** This recheck followed `pilot/F1_ENVIRONMENT_RECOVERY_PLAN.md` at project main `4ae2401ef9528e240709fb8e1f4fb9441612cae7` and preserved the accepted P0/F0.2 artifacts. The pristine NeuroBOLT checkout remains at `b51b966516a9b0c0a87e6ee6a7b997101a443394`. The 0.5 A6000-hour F1a allowance was not used.
+
+### Existing prefix and provenance
+
+- Reused the existing `.work/env/neurobolt-f1a` prefix; no duplicate environment was created. It is a Conda prefix created with ACCRE's `miniconda3/23.9.0-0` module. ACCRE currently marks Miniconda/Anaconda unsupported and recommends a module Python virtual environment or Apptainer. Its `bin/activate` script is absent, so all checks invoked the prefix's `bin/python` directly.
+- Runtime versions and package origins recorded before the dry run: Python `3.9.23` (conda-forge), PyTorch `2.0.0`, torchvision `0.15.0`, torchaudio `2.0.0`, and `pytorch-cuda` runtime `11.8` (PyTorch channel); NumPy `1.24.3`, SciPy `1.13.1`, pandas `2.2.3`, h5py `3.14.0`, scikit-learn `1.6.1`, Nilearn `0.12.0`, and Matplotlib `3.3.2` (conda-forge). PyTorch reports `torch.version.cuda == 11.8`. `torch.cuda.is_available()` is false on the login node; A6000 compatibility is unverified.
+- The [environment prefix provenance record](f1a/environment-prefix-provenance.json) records the source channel, artifact URL and SHA-256 for the 14 selected Conda runtime artifacts. All 14 cached package archives were independently hashed and matched their Conda metadata checksums. Triton's installed distribution metadata does not retain its source URL or artifact hash; this provenance gap is recorded rather than inferred.
+- Still absent from the prefix: MNE `1.4.2`, Matplotlib `3.7.5`, timm `0.4.12`, and linear-attention-transformer `0.19.1`. `pip check` still reports that installed Triton `2.0.0` requires missing `cmake` and `lit`.
+- The ACCRE wheelhouse reports wheels for timm `0.4.12`, cmake `3.31.0`, and lit `17.0.1`, but no MNE `1.4.2`, Matplotlib `3.7.5`, or linear-attention-transformer `0.19.1` wheel. The package dependency metadata for linear-attention-transformer `0.19.1` requires axial-positional-embedding, einops, linformer, local-attention, product-key-memory, and torch; the previous `.work/env/neurobolt-extras` overlay is not treated as proof that those packages are correctly installed into this prefix.
+- A shared private `.work/env/local.sh` points `EEGFMRI_PYTHON` at the LaBraM environment and sets `LABRAM_ROOT`/`LABRAM_CHECKPOINT`. It was not sourced or changed. An F1a command must use the NeuroBOLT prefix explicitly and must not inherit this cross-model launcher configuration.
+
+### Bounded resolver attempt and root cause
+
+The upstream `linear-attention-transformer==0.19.1 --no-deps` text was left untouched. A public-safe guard file, [`pilot/f1a/environment-recovery-constraints.txt`](f1a/environment-recovery-constraints.txt), separates the exact package pin and constrains the protected runtime and compiled numerical stack. The one install-resolution attempt was a binary-only pip dry run for Matplotlib `3.7.5`, MNE `1.4.2`, timm `0.4.12`, linear-attention-transformer `0.19.1`, cmake `3.31.0`, and lit `17.0.1`, with that guard file and the configured ACCRE wheelhouse. No packages were installed and the before/after core versions are unchanged.
+
+The dry run failed at Matplotlib resolution. A second dry-run command requested only Matplotlib to capture verbose wheel-tag diagnostics; it did not install anything. This is not a package-version conflict: ACCRE's active Python stack sets `PYTHONPATH=/cvmfs/soft.computecanada.ca/custom/python/site-packages`, where `_manylinux.py` marks manylinux1/2010/2014 and PEP 600 compatibility false. The installed Python's compatible tags consequently contain only `linux_x86_64` for compiled CPython wheels. Pip sees the public Matplotlib `3.7.5` `cp39-cp39-manylinux_2_17_x86_64` wheel but rejects it as incompatible; no matching version is in the site wheelhouse. ACCRE's [Python policy](https://help.accre.vanderbilt.edu/index.php?title=Python_on_the_ACCRE_cluster) explicitly discourages external manylinux wheels with its software stack, says not to seek support for that combination, and recommends an independent interpreter inside Apptainer without initializing the stack. We did not remove the policy hook or force-install the wheel.
+
+ACCRE exposes Apptainer `1.3.5` when `StdEnv/2023` is loaded; the module loads and prints its version. No image was built or downloaded because that would create another sizeable environment before the supported image layout and storage location are approved. The next viable path is to review a single isolated Apptainer-based environment (or obtain ACCRE support for a supported Python 3.9/toolchain combination); it must preserve the README pins and keep the training data outside the image. No additional Conda or pip solver attempts are authorized by this recovery pass.
+
+### Storage and audit status
+
+- `accre_storage` reports `/data/neurogroup` at `24.0 TiB` used / `25.5 TiB` quota / `25.9 TiB` hard limit (site report timestamp: 2026-12-13 20:43). This is the relevant shared group limit; global PanFS free space is not the project quota.
+- Current measured storage: NeuroBOLT prefix `9.8 GiB`, its Conda package cache `6.0 GiB`, pip cache `76 MiB`, and `neurobolt-extras` overlay `18 MiB`. The prefix and cache were preserved; the failed dry run added only small private logs and no package payloads. `quota -s` did not provide a separate user report.
+- Environment resolution failed, so the MNE resampling/epoching checks, SciPy preprocessing check, production checkpoint initialization, forward/gradient parity, checkpoint round trip, and A6000 runtime checks remain **BLOCKED / NOT RUN**. No EEG/BOLD arrays were opened, no access to development or locked-test scans occurred, and no training command or GPU job was launched.
+
+The F1a decision remains **blocked at environment recovery**. Continue only after review establishes the supported Apptainer/Python 3.9 installation route; then repeat the affected environment audit from the start before any production-model or data execution.
