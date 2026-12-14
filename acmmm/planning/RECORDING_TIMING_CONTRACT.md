@@ -1,6 +1,6 @@
-# Recording timing contract — MM-2A
+# Recording timing contract — MM-2D
 
-**Status: recording inspected; exact EEG-volume map remains unresolved.**
+**Status: source-supported retained-volume event map reconstructed; run-specific dummy-volume provenance remains conditional.** The private row-level map and file identities remain outside Git.
 
 ## Terms
 
@@ -22,12 +22,16 @@ These are separate. A documented 4-second BOLD lag is not scanner-clock synchron
 
 Do not shift or lag-correct any signal until the exact release preprocessing and event timing are verified. Preserve original acquisition timestamps and report any release-level transformation separately. A future diagnostic must predeclare lag sign, candidate support, and calibration-only selection. Similarity maximization on evaluation signals is prohibited.
 
-## NATVIEW actual recording evidence (MM-2A.2)
+## NATVIEW actual recording evidence (MM-2D)
 
-- The inspected EEG event table contains 286 `R128` events spanning about 25.34–623.32 s. The median inter-event interval is 2.1 s; 283 of 285 intervals are within 50 ms of 2.1 s, with two outliers. The official NATVIEW preprocessing code at `a7ac63d526e13817e1031e8a910cc58b46a18ae7` passes `R128` to the FMRIB gradient-correction routine. This supports interpreting `R128` as a scanner-related marker, but does not prove exact one-to-one correspondence to every volume in this derivative.
-- The fMRI NIfTI has 288 timepoints, TR 2.1 s, and 288 corresponding rows in the six-column motion file. There are two more fMRI volumes than EEG `R128` events. No dummy-volume count, omitted-volume mapping, or explicit per-volume acquisition timestamp was in the approved files. The BOLD sidecar is acquisition metadata, not a volume-onset schedule.
-- Ten EEG boundary annotations indicate data interruptions; their clipped interval union is 14.876 s. The longest boundary-free interval is 356.86 s. Thus a 600-second nominal task does not provide 600 seconds of continuous EEG support in this derivative.
-- Each scanner-trigger physio TSV has 452 rows and metadata `SamplingFrequency=62.5`, `StartTime=0`; its explicit time column spans about 606.88 s with median spacing 2.08 s, while the trigger channel is constant and the two files are byte-identical. BIDS specifies `StartTime` relative to the first sample of the corresponding neural acquisition and a single sampling frequency for the rows; the observed timestamp spacing and count do not support interpreting these as complete uniform-rate trigger recordings. They were not used to fabricate a clock map.
-- The available evidence supports same-session/task simultaneous acquisition at the dataset/run level, but exact volume-to-EEG correspondence and initial-volume handling remain **UNRESOLVED**. No physiological lag was applied or estimated, and no data shift was made.
+The previous MM-2A.2 interpretation is superseded where the original EEGLAB event provenance is available. The acquired `.set` retains `urevent` entries that MNE's current `event` table alone did not expose. Across removed intervals, the original-event table contains 288 `R128` events at regular 2.1-s spacing; the BOLD derivative contains 288 volumes at TR 2.1 s. The original NATVIEW EEG pipeline passes `R128` to FMRIB gradient-artifact correction, and the paper describes scanner-trigger synchronization. Together, this supports an ordinal one-to-one mapping of the 288 retained event sequence to output volume indices 0–287. It is a source-consistent mapping, not proof from a run-specific preprocessing log of the initial-volume setting.
 
-Relevant source: [official NATVIEW preprocessing source](https://github.com/NathanKlineInstitute/NATVIEW_EEGFMRI/blob/a7ac63d526e13817e1031e8a910cc58b46a18ae7/eeg/natview_eeg_preprocess_pipeline.m) and [BIDS physiological-recording specification](https://bids-specification.readthedocs.io/en/stable/modality-specific-files/physiological-recordings.html).
+The processed EEG retains 286 of those 288 markers as sample-linked events. Two original markers lie inside EEGLAB removed intervals. For 1,906 retained event links, adding the durations of preceding `boundary` events reconstructs the corresponding original `urevent` latency with maximum residual below 1e-9 s. Ten removed intervals total 18.12 s. The longest uninterrupted acquired EEG segment is **358.168 s**, correcting the prior 356.86-s estimate (which incorrectly subtracted initial-boundary duration from a continuous segment). Keep the two gap-contained trigger times in the private timeline; they do not represent measured EEG samples.
+
+The provider paper reports removal of five initial fMRI volumes and the official CCS script accepts `ndvols` and drops that many volumes. However, the authorized files contain neither a run-specific invocation/log with `ndvols=5` nor explicit volume onset sidecars. The 288-marker/288-output-volume count and spacing support mapping the retained derivative to the observed trigger sequence without subtracting five. Do **not** subtract five markers or shift this sequence. The statement “five initial volumes removed” is a paper-level protocol fact, not independently verified for this exact run. The relationship to any scanner dummy volumes before the first recorded task marker remains a bounded uncertainty.
+
+Accordingly, the reconstructed map is suitable as a documented *candidate retained-volume timeline* for a future bounded single-context smoke after its acquisition authority and spatial inputs are addressed. It does not establish full-run continuous EEG correspondence: the two gap-contained volumes lack EEG samples, and eligible contexts must avoid them and all boundaries. Do not use signal similarity to resolve an offset or physiological delay.
+
+The original source reports the scanner trigger at each TR onset; the original preprocessing pipeline takes `R128` as its gradient-artifact trigger. Scanner-clock correspondence and hemodynamic delay are distinct. No HRF/physiological lag was estimated or applied, and no signal was shifted.
+
+Sources: [NATVIEW paper](https://www.nature.com/articles/s41597-023-02458-8); [pinned official preprocessing source](https://github.com/NathanKlineInstitute/NATVIEW_EEGFMRI/tree/a7ac63d526e13817e1031e8a910cc58b46a18ae7); [EEGLAB event and boundary semantics](https://eeglab.org/tutorials/ConceptsGuide/Data_Structures.html); [BIDS physiological-recording specification](https://bids-specification.readthedocs.io/en/stable/modality-specific-files/physiological-recordings.html).

@@ -1,48 +1,47 @@
-# MM-5 diagnostic proposal (not authorized)
+# RQ1/RQ2 diagnostic experiment plan — post MM-2D
 
-> **MM-2A update (2026-12-13):** This remains an unexecuted proposal. The source review found no verified run-level signal, timing, CIFTI-axis, or native fMRI route. No common target timestamps, eligible windows, lag grid, or sample count can yet be frozen. Do not treat the proposed controls below as an executable experiment contract.
+**Status:** design refinement only; no representation, lag, retrieval, alignment or model experiment was run. The inspected NATVIEW recording is technical-development data and can never be described as untouched confirmation.
 
-This is a bounded future proposal for RQ1/RQ2. MM-0/MM-1 do not authorize sample acquisition or computation. Exact file manifests, checkpoints and metrics must be frozen only after MM-2 qualification and later approval.
+## Verified design inputs and limitations
 
-## Shared design constraints
+- The source-consistent retained BOLD/EEG event sequence has 288 volume ordinals at TR 2.1 s. Two event times fall inside removed EEG intervals, so each analysis window must use only measured contiguous support and avoid the gap-contained ordinals (0 and 201). Exact run-specific dummy-volume provenance remains conditional.
+- The longest uninterrupted EEG interval is 358.168 s. The processed BOLD has 288 frames. The 17-file acquisition did not include atlas/template payloads or a run-specific registration log.
+- The derivative filename and pinned CCS registration code support MNI152 3-mm lineage, but the NIfTI qform/sform codes are scanner-anatomical. Do not extract atlas features until the spatial semantics and exact template grid are independently checked.
+- CBraMod offers 1-s EEG patches at 200 Hz after a future verified anti-aliased 250→200-Hz conversion and channel-layout review. Brain-JEPA's candidate 160-frame context is 336 s in 2.1-s frame bins; the private time map permits 11 starts but at most one disjoint context. SwiFT's 20-frame context is 42 s in frame bins; 226 starts and at most 13 disjoint contexts across separate continuous intervals (eight in the longest segment) fit before margins, but its 96³/2-mm volumetric preprocessing bridge is unverified. No model is native-verified.
 
-- Development: one verified CineBrain run from an eligible participant only after source/rights/timing qualification; confirmation: NATVIEW after a frozen analysis. Six CineBrain participants require exploratory framing and participant-level reporting; do not claim population adequacy.
-- Candidate primary encoder pair: one native LaBraM or CBraMod EEG checkpoint and one native Brain-JEPA fMRI checkpoint. Brain-OF Base/UBM are conditional shared-backbone comparisons only after native processing and exposure audit. Exact checkpoint identities are not selected.
-- Keep query interval, paired event/time, eligible participant/run set, effective support, candidate labels, negative exclusion, temporal boundaries and evaluation code identical across factors. Use participant/run grouping; never random-split overlapping windows.
-- Paired exposures include lag, layer, view, hyperparameter and mapping selection. Split participants into calibration and evaluation before any selection; reuse identical calibration draws across methods.
-- Primary proposal: participant-macro bidirectional same-run Recall@K at a predeclared fixed candidate count; exact K, lag sign, candidate exclusion and aggregation remain unfrozen until source and protocol review. Calibrated geometry and predictive error are secondary.
-- Cost plan: CPU geometry/linear analysis first. Native embedding smoke later under MM-2's provisional <=10 A6000-hour envelope; no estimate for full training until throughput is measured. Diagnostic pilot allocation later proposed <=25 GPUh aggregate and needs explicit approval.
+## RQ1 proposal: independently pretrained geometry
 
-## RQ1: Is there useful cross-modal geometry?
+### Candidate experiment (only after future authorization)
 
-| Test | Dataset/products | Model/source/checkpoint | Factor and fixed conditions | Primary outcome/control | Eligibility, pair exposure and stop |
-|---|---|---|---|---|---|
-| R1.1 frozen independent geometry | One source-verified simultaneous CineBrain run; continuous EEG and continuous native fMRI representation, exact timing | LaBraM/CBraMod + Brain-JEPA; exact checkpoints TBD | Frozen direct representations, selected native layer(s); no trained cross-modal map; fixed aligned windows and same participants | Calibrated local/global similarity plus bidirectional retrieval; random-init and conventional feature controls | Requires native input pipeline and pair manifest. Paired test examples are evaluation only; any calibration must be separately counted. Stop if one modality is not native-compatible or pairing provenance fails. |
-| R1.2 shared vs independent | Same run/queries/candidates as R1.1 | Brain-OF Base or UBM only if both inputs supported; same independent pair | Shared-backbone representation vs independent pair; measure output dimensions/context and training exposure | Retrieval and geometry, not raw cross-coordinate cosine; within-modality/mean baseline | Same eligibility and no extra pair selection. Stop if shared model's processor/checkpoint/corpus is unresolved. |
-| R1.3 calibrated geometry and nulls | Same frozen cache; CineBrain dev participants | Same source pins | Similarity calibration, neighborhood metric and directed prediction held fixed | Aristotelian-style calibrated geometry; random feature; within-run block/circular shifts preserving autocorrelation where valid; nuisance/stimulus-only control | Null construction must account for boundaries, autocorrelation and effective support. Stop if null invalidates score or information leakage exists. |
+| Item | Frozen proposal |
+|---|---|
+| Dataset/products | Same approved NATVIEW technical-development run, but only after spatial and clock contracts plus exact ROI/reference products are approved. This run is feasibility/development, not independent validation. |
+| Models | Primary candidate CBraMod + Brain-JEPA; SwiFT is a conditional shorter-context alternative if its spatial conversion is independently justified. Exact checkpoints must be pinned before authorization. |
+| Unit | One eligible matched physical-time interval, with full EEG and fMRI model support recorded. Do not use overlapping windows as independent units. |
+| Primary outcomes | None frozen for this one-run feasibility test. A later multi-participant protocol must choose one bidirectional retrieval metric and calibrated geometry metric before results are seen. |
+| Controls | Independent frozen representations; conventional EEG band-power and fMRI ROI controls; random-feature controls; same-run temporal block/circular-shift nulls preserving autocorrelation; nuisance-only controls. Candidate counts and negative exclusion must be identical. |
+| Exposure | Calibration/selection pair counts for layer, lag, view or normalization selection are zero in a pure source-model smoke; any later selection exposure must be explicitly counted. |
+| Stop | Stop if sample-to-volume identity, atlas order, spatial reference, model state or no-boundary support is unresolved. A finite forward output is only technical evidence. |
 
-## RQ2: What explains temporal mismatch?
+## RQ2 proposal: timing and effective temporal context
 
-| Test | Data/model | Experimental factor | Fixed factors/outcome | Control | Pair and stop conditions |
-|---|---|---|---|---|---|
-| R2.1 lag | Same CineBrain query/run and native encoders | Zero lag, source-reported fixed lag, calibration-selected lag; exploratory grid later prespecified with sign convention | Same candidate sets, window and support; retrieval as primary, calibration-fitted lag only | Far-lag/time-shift controls; same calibration draw for all methods | Count every calibration pair. Stop if release has already shifted one modality or clock offset is unknown. |
-| R2.2 nominal/effective support | Same data; native encoder layers/tokens | Documented native context and any officially supported shorter/longer context; local vs pooled layer | Track physical input support, token dependencies, pooling support and eligible examples; retrieval | Matched duration/pooling control; do not concatenate unrelated trials or truncate undocumented context | No adaptation until source semantics verified. Stop if contexts can't be matched without changing input semantics. |
-| R2.3 temporal aggregation | Same windows and native embeddings | Uniform mean; source-based HRF-inspired weighting; generic low-pass and smoothness-matched kernels | Fix total support, output dimensionality and candidate population | Randomized/symmetric smooth kernel with matched temporal smoothness; no learned kernel on eval | Kernel/lag selection only in calibration, count pairs. Stop if kernel uses unsupported HRF assumptions or held-out tuning. |
-| R2.4 layer/locality | Same windows, participants, checkpoint | Intermediate/final layers; token/local versus pooled where official API supports | Same pair draws and fixed candidate sets | Prespecified layer subset or calibration-only selection, parameter-free pooling controls | Count layer choice as selection exposure. Stop if output semantics cannot be traced. |
-
-## Joint stop/go interpretation
-
-Stop the method idea if a fixed conventional lag/context/pooling/smoothing control eliminates the residual, or if the apparent signal is explained by stimulus identity, run/participant, nuisance or overlapping support. Advance to a single predictive-view method only if RQ1 is reproducible, RQ2 leaves a meaningful residual across a second encoder or cohort, and MM-1 novelty/scope review remains distinct from ICML/ICME. No result, metric threshold or final evaluation protocol is selected here.
-
-## MM-2A source-contract refinement (not executed)
-
-Any later RQ1/RQ2 protocol must distinguish five supports: (1) nominal signal input window, (2) encoder effective receptive field including attention/context, (3) pooling support, (4) physiological observation support, and (5) actual scanner/EEG synchronization. The source audit currently suggests CBraMod is pretrained on 30 one-second EEG patches and Brain-JEPA's example input is 450×160, but neither contract is yet reconciled to a specific continuous recording and TR. UBM's fMRI processor requires 91,282 fs_LR CIFTI entries at 1 Hz, a 16-second window, and an implementation-specific 5-second offset; this cannot be combined with CineBrain's reported 4-second lag until source-level shift semantics are resolved.
-
-| Contrast | Required fixed conditions | Required controls | Current validity |
+| Contrast | Verified factor | Fixed conditions and controls | Eligibility and stop condition |
 |---|---|---|---|
-| Zero vs source-reported lag vs calibration-selected lag | Identical verified physical times, participant/run, candidate set and support | Far-lag/time-shift; calibration-only selection | NOT SPECIFIABLE: release shift and clock mapping unknown |
-| Nominal vs effective context | Same eligible center times; report receptive field and pooling explicitly | Matched-duration pooling and boundary exclusion | NOT SPECIFIABLE: actual recording and model-pair support not reconciled |
-| HRF-inspired weighting vs uniform aggregation | Same temporal support, output dimension and eligible queries | Generic low-pass and smoothness-matched kernels | NOT SPECIFIABLE: physiology and lag direction unresolved |
-| Local/intermediate vs global/final features | Same windows and independently pinned checkpoints | Parameter-free pooling; calibration-only layer choice | NOT SPECIFIABLE: no actual native features or output token semantics verified on data |
+| Retained-volume timestamp vs EEG marker | Sequence ordinal mapping; no five-marker subtraction | Same event map; preserve the two missing EEG samples; compare against source-recorded timing only | Per-run `ndvols` is unknown. Do not label exact whole-run origin verified; do not infer offset by signal similarity. |
+| Brain-JEPA vs shorter-context SwiFT | 160 frames vs 20 frames, each in its own documented checkpoint configuration | Report input duration, training context, token scope, pooling, and physiology separately | Brain-JEPA fits at most one disjoint full context; SwiFT at most 13 disjoint 42-s contexts across all intervals (eight in the longest), before filter/edge margins. Stop if atlas/space conversion changes the scientific input contract. |
+| Lag | Zero plus a source-supported acquisition/physiology lag only if independent records define it | Freeze sign convention and physical times; far-offset and block-shift nulls preserve dependence | No lag grid is approved yet. Calibration-only selection on future distinct development participants; do not optimize this single inspected run. |
+| fMRI temporal weighting | Native sequence; uniform pooling; only later, a source-justified physiological weighting | Compare smoothness-matched nonphysiological kernels and equal support | Keep fixed samples and context. No HRF kernel can be chosen from this run's cross-modal score. |
+| EEG preparation | Existing processed 250-Hz signal to CBraMod 200-Hz input | Anti-aliasing, unit scale once, exact channel identity/order; segment before filter/resample across gaps | Stop if checkpoint training montage or signal units are not verified. |
+| Spatial pathway | Brain-JEPA ROI extraction vs candidate SwiFT volumetric path | Preserve exact template, atlas order, masks and preprocessing; no arbitrary ROI/voxel substitution | Requires separate exact allowlist for reference/atlas assets and reviewed CPU transformation. No extraction occurred here. |
 
-No paired exposure, candidate count, valid-window count, or GPU estimate is assigned. MM-2B native input verification must precede any retrieval or similarity experiment.
+## Candidate counting and retrieval validity
+
+For a 160-frame Brain-JEPA input at TR 2.1 s, physical support is 336 s when counting 160 frame bins (333.9 s from first to last onset). The private map yields 11 possible starts but only one maximum disjoint context across the boundary-free intervals; a valid context can avoid the two gap-contained event ordinals. This is enough for a single-pair forward smoke, not retrieval.
+
+For a 20-frame SwiFT input, the physical frame-bin support is 42 s (39.9 s onset span). The private event map yields 226 valid candidate starts and at most 13 disjoint full contexts across the ten separate EEG segments; at most eight lie in the single longest segment. Counts decrease with any predeclared filtering, resampling, lag, stimulus, or edge margin. Full-context SwiFT embeddings cannot be counted as local samples merely because the model returns a spatial token map. A retrieval protocol must treat every representation as depending on its complete 20-frame context unless the chosen source path proves otherwise.
+
+The current recording therefore supports no multi-candidate full-context retrieval comparison with Brain-JEPA. SwiFT could provide a small candidate set after margins, but does not yet supply a valid native spatial path and the 13 disjoint windows are temporally clustered within one participant/run. Do not treat them as independent participants or weaken exclusion margins. A later publication-quality study likely needs additional authorized participants/runs and independent validation; propose each expansion against a specific validated claim and reviewer need.
+
+## Non-execution statement
+
+MM-2D performed no cross-modal similarity computation, lag search, retrieval construction, atlas extraction, model inference, GPU profiling, training or final evaluation. Any future experiment requires a separate stage authorization and a fresh verification receipt.

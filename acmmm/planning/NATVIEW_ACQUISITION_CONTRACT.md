@@ -102,7 +102,7 @@ The researcher also stated there is no IRB concern. No additional supervisory or
 
 ## Inspection boundary and stop conditions
 
-CPU inspection established a readable EEG set (60 channels, 250 Hz, 639.468 s; boundary annotations) and 4-D fMRI NIfTI (288 volumes, TR 2.1 s). It did **not** establish exact EEG-volume timing or native fMRI atlas compatibility: there are 286 `R128` events versus 288 BOLD volumes; the physio sidecars are internally inconsistent; and the NIfTI qform/sform codes conflict with the MNI152 filename/grid label. Do not infer a physiological lag, download weights, or run forward inference. No additional recording may be acquired under this approval.
+**Historical MM-2A.2 conclusion, refined by MM-2D:** CPU inspection established a readable EEG set (60 channels, 250 Hz, 639.468 s; boundary annotations) and 4-D fMRI NIfTI (288 volumes, TR 2.1 s). The MNE `event` table had 286 retained `R128` events, but original EEGLAB `urevent` provenance later established 288 events at TR spacing, matching the 288 retained BOLD volumes ordinally; two marker times lie within removed EEG gaps. Run-specific dummy-volume invocation remains uncertain. The physio sidecars remain internally inconsistent. The NIfTI qform/sform codes conflict with the MNI152 label, while pinned CCS source and exact derivative suffix support a standard-space registration path. See `RECORDING_TIMING_CONTRACT.md` and `NATIVE_RECORDING_INSPECTION.md`; no physiological lag, header edit or atlas extraction was performed. The initial one-run transfer approval expired at MM-2A.2 completion; MM-2D is the current completed scope.
 
 ## NATVIEW versus CineBrain
 

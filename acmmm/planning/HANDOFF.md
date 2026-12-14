@@ -1,62 +1,56 @@
-# ACM MM handoff — NeuroPlatonic
+# ACM MM NeuroPlatonic handoff
 
-**Updated:** 2026-12-14 after MM-2A.2. **Current stage status:** MM-2A.2 is PARTIAL overall: exact-scope acquisition and local integrity checks passed; CPU recording inspection found unresolved fMRI spatial identity and EEG-to-volume timing. Stop at this boundary. MM-2B is not authorized.
+**Updated:** 2026-12-14 after MM-2D. **Current status:** MM-2D PARTIAL; stop here. MM-2B is NOT AUTHORIZED.
 
-## Research objective and publication standard
+## Objective and publication standard
 
-Study pair-efficient alignment of independently pretrained EEG and fMRI foundation representations under physiological temporal-observability mismatch. RQ1 asks whether transferable geometry exists; RQ2 tests lag/effective-support effects; RQ3 tests predictive temporal views under limited paired supervision; RQ4 asks about participant, acquisition, backbone and functional generalization. The NeuroPlatonic architecture remains unapproved.
+Study pair-efficient alignment of independently pretrained EEG/fMRI foundation representations under temporal-observability mismatch. Preserve publication-quality evidence as the goal. Start resource-efficiently with one qualified dataset/model pair and strong controls, but expand participants, datasets, conditions, backbones, calibration draws, unpaired data, validation or multimedia/functional tasks when verified findings show what additional claim or reviewer concern needs evidence. Estimate cost and request bounded separate authorization. Smoke tests are not publication-grade results; provisional budgets do not cap the eventual evidence. The current one-recording inspection permission does not expand.
 
-Use a resource-efficient development sequence, not a reduced publication standard. Begin with one qualified dataset and model pair, frozen backbones and strong conventional baselines. After every verified milestone, consider whether additional datasets, participants, conditions, backbones, calibration draws, unpaired data or functional tasks are required to support a claim or answer a reviewer concern. Name the evidence sought, estimate cost, and request bounded stage authorization. Provisional storage/GPU envelopes are not permanent caps. This principle does not expand the completed one-run permission.
+RQ1: transferable independent representation geometry. RQ2: physiological delay and nominal/effective context. RQ3: pair-efficient predictive views. RQ4: participant/acquisition/backbone/functional generalization. NeuroPlatonic architecture remains unapproved.
 
-## Current dataset and recording findings
+## Current verified evidence
 
-NATVIEW was used for one technical-development Inscapes recording. The private selected recording identity, exact object keys, hashes, signal values, detailed timing rows, and absolute storage path are outside Git in restricted mode-600/700 records. Do not copy them into public documentation. Seventeen allowlisted objects were acquired, 129,120,194 bytes total; all exact expected lengths and local SHA-256 checks passed. Local hashes establish subsequent identity, not independent provider authenticity. No archive extraction or extra asset acquisition occurred.
+- The same technical-development NATVIEW Inscapes recording remains the only signal source. MM-2D rehashed the exact existing 17 files against the private receipt: 17/17 match, total 129,120,194 bytes. The mode-600 receipt and 89,908-byte per-event timeline remain outside Git. No new neural signal, atlas or template was acquired. A 52,998,337-byte SwiFT checkpoint blob was inadvertently fetched into a no-checkout source clone; it was not opened or deserialized, and the disposable clone was removed. Actual packed transfer bytes are unknown; see `MM_2D_VERIFICATION_REPORT.md`.
+- EEG: 60 channels, 250 Hz, 159,867 samples, 639.468 s stored, average reference. MNE reports SI volts while the provider sidecar says µV; unit conversion must occur once. Ten removed-time boundaries total 18.12 s; longest uninterrupted interval 358.168 s. Source preprocessing recipe is known, per-run processing log is not.
+- Event timeline: 288 original `urevent` R128 markers are regular at 2.1 s and match the 288 retained BOLD volumes ordinally. 286 are linked to retained EEG samples; two marker times lie inside removed intervals. Restoring preceding boundary durations reconstructs 1,906 linked original events with residual <1e-9 s. This is a source-consistent retained sequence mapping; run-specific `ndvols`/dummy-volume history remains uncertain. Never subtract five from this matched sequence and never infer lag by signal similarity.
+- fMRI: 61×73×61×288 float32, 3-mm grid, TR 2.1 s, finite data. The path suffix is `mni152.3mm`; pinned CCS source uses an MNI152 3-mm reference and applies standard-space warp. Both qform/sform codes nevertheless declare scanner-anatomical coordinates. Exact template vintage, per-run warp log, overlay and atlas order remain unverified. Original header was not changed; no atlas extracted.
+- Brain-JEPA: 450 ordered Tian-S3-50 + Schaefer-400, 160-frame example. The private time map permits 11 possible starts but at most one disjoint 336-s-bin context; this is not a retrieval benchmark. SwiFT: official 96³×20 volumetric input; at most 13 disjoint 42-s windows across the ten continuous EEG intervals (eight in the longest interval), before margins. NATVIEW requires a substantial unverified 3-mm→2-mm reference/mask/normalization bridge. No model is native-verified. Keep Brain-JEPA as the conditional low-dimensional single-forward candidate; SwiFT remains a conditional shorter-context option without measured efficiency advantage.
+- CBraMod: 200-Hz, 200-sample patches; future path requires anti-aliased 250→200-Hz resampling, explicit volts→µV handling, and checkpoint-specific channel-layout verification.
 
-CPU inspection found a readable 60-channel EEG recording sampled at 250 Hz and a readable 288-volume NIfTI BOLD product with 2.1-second TR. EEG contains boundary annotations, so its full duration is not continuously valid. R128 marker count differs from BOLD volume count; available trigger-physio sidecars are internally inconsistent and dummy-volume correspondence is unknown. Same-session/task correspondence is supported, but an exact scanner clock to volume map is not. The NIfTI spatial transform codes conflict with the MNI-labelled grid metadata. No atlas extraction, model inference, alignment or retrieval occurred.
+## Source pins
 
-Compatibility remains conditional/blocked:
+- NATVIEW official preprocessing `a7ac63d526e13817e1031e8a910cc58b46a18ae7`.
+- CBraMod `b9e961003214326972c567eff390e75b0287e32a`.
+- Brain-JEPA `b1dfa93eb331d1e70476446b06fc8a1ac3c92345`.
+- SwiFT `0b07cb156d77a7de33078c8f6fe3ddffa7b5ae9c`.
+- Root repository/worktree branch: nested `eeg-fmri`; `.work/acmmm-mm11`; `codex/acmmm-mm11`.
 
-- EEG: CBraMod is a conditional candidate after verified resampling/channel treatment and exclusion of annotated gaps. LaBraM requires its own documented filtering/rate/channel path. No checkpoint or inference was used.
-- fMRI: Brain-JEPA requires a verified Schaefer-400 plus Tian-S3-50 spatial/ROI extraction and order; both transform identity and exact timing are unresolved. Its long context yields at most one full context within the longest boundary-free EEG interval, so this run cannot support a multi-candidate full-context retrieval test. BrainLM is not a drop-in temporal solution. Brain-OF/UBM remain conditional; UBM needs its native fs_LR/CIFTI pathway.
-- No model is “native verified.” See `MM_2A_RECORDING_VERIFICATION.md`, `NATIVE_FMRI_MODEL_CONTRACT.md`, `NATIVE_FMRI_TEMPORAL_CONTRACT.md`, and `MODEL_DATASET_COMPATIBILITY.md`.
+## Repository, permissions and history
 
-## Repository state and local commits
+MM-2D worktree began at local governance commit `b721d0d2e7fd2469b11d342b5256083c8cce9da7`. Earlier local acquisition documentation commit: `ae94d11692306b0891e0330a9decb611af9d606c`; prior recording checkpoint `04af59fe44491a68593314957578a06d2de75a27`. New MM-2D work is currently uncommitted pending final verification and scoped local commit. No push.
 
-- Repository: nested `eeg-fmri`; active worktree: `.work/acmmm-mm11`; branch `codex/acmmm-mm11`.
-- The MM-2A.2 documentation started from local HEAD `e08b287ae1be8bcaa5210a7494cacd23f423019b`. Confirm `git status`, branch and worktree list before continuing.
-- The one-run scope amendment was additive in root `AGENTS.md`; it expired at MM-2A.2 completion. ICME/ICML protections, five locked NeuroBOLT test participants, source-fidelity rules and executable guards were not changed by this stage.
-- All prior MM-0/MM-1, BrainFLORA, MM-2A and MM-2R commits remain local/unpushed. MM-2A.2 acquisition/recording documentation is committed as `ae94d11692306b0891e0330a9decb611af9d606c` (`Record NATVIEW acquisition and recording qualification`), local only and unpushed. Do not push.
-- Other worktrees, main, ICME and ICML artifacts were not changed.
+MM-0 PASS; MM-1 PARTIAL. The MM-2A.2 acquisition scope expired. MM-2D was separately authorized for read-only access to the exact already acquired 17 files, CPU timing/spatial QA and public source metadata; it expires at stage completion. The SwiFT checkpoint clone incident is a recorded scope deviation; no other checkpoint was acquired and none was opened/deserialized. No additional signals, atlas/reference payload, inference, alignment, training, GPU or Slurm occurred. No ICME/ICML changes or locked-data access. Five locked NeuroBOLT test participants remain inaccessible. No independent review agent was used. Skills were read manually from repository-local files; automatic activation is not claimed.
 
-## Skills and verification
+## Relevant files
 
-Read `.agents/skills/source-driven-development/SKILL.md`, `.agents/skills/verification-before-completion/SKILL.md`, `.agents/skills/systematic-debugging/SKILL.md`, and `skills-lock.json`. Instructions were applied manually; do not claim automatic activation. No independent review agent was used.
+- `planning/RECORDING_TIMING_CONTRACT.md`
+- `planning/NATIVE_RECORDING_INSPECTION.md`
+- `planning/NATIVE_EEG_MODEL_CONTRACT.md`
+- `planning/NATIVE_FMRI_MODEL_CONTRACT.md`
+- `planning/NATIVE_FMRI_TEMPORAL_CONTRACT.md`
+- `planning/MODEL_DATASET_COMPATIBILITY.md`
+- `planning/DIAGNOSTIC_EXPERIMENT_PLAN.md`
+- `planning/MM_2B_NATIVE_INFERENCE_PROPOSAL.md`
+- `planning/PROGRESS_TRACKER.md`, `DECISION_LOG.md`, `SOURCE_REGISTRY.md`, `MASTER_RESEARCH_PLAN.md`
+- `audits/MM_2D_VERIFICATION_REPORT.md`
+- Synthetic-only QA: `qa/recording_contract.py`, `tests/test_recording_contract.py`
 
-## Permissions and restrictions
+## Exact next task
 
-Researcher confirmed NITRC/INDI registration and noncommercial academic research use. Researcher also stated there is no IRB concern; repository policy did not establish a separate supervisor approval requirement. This completed the external provider requirement for the bounded scope. The amendment authorized only the exact private 17-object allowlist for one development recording, with CPU inspection, zero GPU, no checkpoint, no model inference/training, no Slurm, no additional participant/dataset, and a 20 GB transfer/50 GB storage ceiling. The scope is now complete/expired. No further signal acquisition is authorized here.
+If approved, perform a metadata-only checkpoint/atlas/template provenance check and prepare exact public asset allowlists plus a fresh scope-specific proposal for one batch-one CBraMod and one Brain-JEPA forward. No data/checkpoint/atlas/template acquisition or inference is currently authorized. Resolve before MM-2B: (1) exact standard-template grid/header semantics and atlas mapping; (2) Brain-JEPA gradient/ROI asset and checkpoint terms/hash; (3) CBraMod checkpoint-specific electrode layout; (4) whether the source-consistent sequence map's residual dummy-volume uncertainty is accepted for one isolated forward. If any fails, revise the model/data pairing; do not weaken input contracts.
 
-The five locked NeuroBOLT evaluation participants and artifacts remain inaccessible. Do not modify ICME or ICML experimental permissions, audit gates, or unrelated data. No BrainFLORA F2 execution is authorized. No model checkpoint was downloaded.
+The proposed run, if later approved, is a single EEG 30×200-points input and one Brain-JEPA `[1,450,160]` context from corresponding physical-time support, explicitly treated as a technical single-context smoke, not matched-feature alignment or retrieval. Proposed later cap <=0.25 aggregate A6000 GPU-hours, subject to bounded new authorization. No model result exists.
 
-## Historical risks to retain
+## Mandatory stopping point and skills
 
-- Random-CBraMod cache dispatch defect invalidated the historical approximately -0.030 result; corrected P0 development was approximately 0.2599.
-- LaBraM tested-path source parity did not prove historical cache parity; replay exceeded tolerance.
-- Prior structured masking and LeJEPA adaptations did not beat strong conventional controls; those were prediction/probe studies, not this alignment task.
-- BrainFLORA beta vectors are not native continuous fMRI foundation inputs.
-- The initial HTTPS transfer command omitted its URL and transferred zero bytes; this was logged privately, diagnosed, corrected, and followed by a successful exact-object GET smoke and complete verification. Do not hide this operational correction.
-
-## Exact next task and mandatory stop
-
-Prepare a narrow MM-2A.2 follow-up feasibility resolution for **only**: (1) authoritative spatial-transform provenance or a verified valid transformation into the Brain-JEPA atlas space, and (2) an independently supported EEG-marker-to-BOLD-volume timing map including dummy-volume handling. Use source metadata and existing acquired files; do not estimate lag by maximizing cross-modal similarity. If resolution requires additional data or products, request bounded authorization before acquisition.
-
-Only after these issues are resolved should a separate MM-2B request propose one minimal CBraMod-or-LaBraM and Brain-JEPA native forward pass, with exact checkpoint identity, atlas construction, timing support and environment. Do not execute MM-2B without approval. Stop now: no more data, no checkpoints, no environment installation, no inference, no alignment, no training, no GPU/Slurm, no locked data, and no push.
-
-## Progress statuses
-
-- MM-0: PASS.
-- MM-1: PARTIAL, accepted for bounded feasibility.
-- MM-2A.1: PARTIAL; actual recording opened, but native model/data pathways remain unresolved.
-- MM-2R: repository scope and provider access condition resolved for the one-run stage.
-- MM-2A.2: PARTIAL overall; acquisition PASS, recording/timing/native-fMRI qualification incomplete.
-- MM-2B onward: NOT STARTED / NOT AUTHORIZED.
+Stop at MM-2D. Do not acquire any further signals, checkpoint, atlas/template, install a large model environment, run inference/alignment/training, use GPU/Slurm, access locked data, alter ICME/ICML, or push. Any next code must use source-driven development, then fresh verification-before-completion; debug failures with systematic-debugging. Read `.agents/skills/source-driven-development/SKILL.md`, `.agents/skills/verification-before-completion/SKILL.md`, `.agents/skills/systematic-debugging/SKILL.md` and applicable repository policies before work.

@@ -16,6 +16,18 @@ No model has been run on NATVIEW; labels below are source-level pathways, not ve
 
 Official model source revisions: Brain-JEPA `b1dfa93eb331d1e70476446b06fc8a1ac3c92345`; BrainLM `eded39c86c27e03f5ead1d6a14311e92d1305e5e`; NATVIEW preprocessing source `a7ac63d526e13817e1031e8a910cc58b46a18ae7`. The BrainLM public checkpoint list and license are metadata findings only; no checkpoint bytes were acquired. See `NATIVE_FMRI_TEMPORAL_CONTRACT.md` and `NATVIEW_ACQUISITION_CONTRACT.md`.
 
+## MM-2D update: inspected NATVIEW recording and SwiFT alternative
+
+| Dataset and model | MM-2D classification | Evidence / remaining bridge |
+|---|---|---|
+| NATVIEW EEG → CBraMod | CONDITIONAL NATIVE PATH | Actual 60-channel, 250-Hz, average-referenced data; 288 original scanner markers, 286 retained sample-linked markers, 358.168-s longest continuous interval. Future route needs official anti-aliased resampling to 200 Hz, units converted once (MNE volts vs provider µV), exact pretrained channel-order/layout and boundary-aware segmentation. No checkpoint or inference. |
+| NATVIEW BOLD → Brain-JEPA | CONDITIONAL SPATIAL/TIMING PATH; NOT NATIVE VERIFIED | CCS source plus exact `.mni152.3mm` derivative naming support MNI152 3-mm transform lineage, but NIfTI q/sform codes are scanner-anatomical and no run-specific warp log/template overlay exists. Requires exact ordered Tian-S3-50 + Schaefer-400 atlas extraction and Brain-JEPA gradient map. The retained-volume trigger sequence maps 288 events to 288 volumes; exact per-run dummy-volume count remains undocumented. One 160-frame context can fit; not multiple disjoint full contexts. |
+| NATVIEW BOLD → SwiFT | SUBSTANTIAL UNVERIFIED VOLUMETRIC CONVERSION | Official source contains contrastive checkpoint path (52,998,337-byte Git object at pinned revision) and uses 96³×20 volumetric input. The no-checkout clone unexpectedly fetched the checkpoint blob into its Git pack; its disposable clone was removed without opening/deserializing the payload. Public repository license is Apache-2.0. NATVIEW requires exact template/mask, resampling from 3-mm MNI grid to model's 2-mm/96³ contract, and training-matched normalization. Private timing-map arithmetic yields at most 13 nonoverlapping 20-frame windows across the ten separate EEG intervals (eight in the longest interval), before margins. No native bridge or cost advantage is established. |
+| NATVIEW BOLD → BrainLM | NOT A DROP-IN; DEFERRED | AAL-424 spatial bridge and 200-frame context remain; 2.1-s data imply 420-s bin support, too long for the longest continuous EEG segment. |
+| NATVIEW BOLD → Brain-OF / UBM | CONDITIONAL / BLOCKED | Existing spatial pathways remain as previously documented; neither provides a simpler independent fMRI anchor for this volume. |
+
+Timing details and correction of the prior longest-segment estimate are in `RECORDING_TIMING_CONTRACT.md` and `NATIVE_RECORDING_INSPECTION.md`. No native inference or alignment has occurred.
+
 ## v2 simultaneous-data status
 
 The following older tables preserve the semantic/NeuroSync dataset screen. They do not establish compatibility for a simultaneous physiological dataset.
