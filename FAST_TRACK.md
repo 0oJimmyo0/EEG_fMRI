@@ -1,3 +1,14 @@
+Lmod has detected the following error: Unable to load module because of error
+when evaluating modulefile:
+     /panfs/accrepfs.vampire/accre/software/custom/StdEnvACCRE/2023.lua:
+[string "add_property( "lmod", "sticky")..."]:35: attempt to call a nil value
+(global 'check_vm')
+     Please check the modulefile and especially if there is a line number
+specified in the above message 
+While processing the following module(s):
+    Module fullname   Module Filename
+    ---------------   ---------------
+    StdEnvACCRE/2023  /panfs/accrepfs.vampire/accre/software/custom/StdEnvACCRE/2023.lua
 # EEG–fMRI pilot
 
 **F1a NeuroBOLT anchor (Dec 13): BLOCKED at the README environment gate.** Recovery reused the existing prefix and attempted one constrained, binary-only dependency dry run; it made no package changes. ACCRE's injected `_manylinux.py` rejects the public Matplotlib 3.7.5 wheel, and the site wheelhouse lacks that wheel and MNE 1.4.2. ACCRE policy recommends an independent interpreter in Apptainer for this case; Apptainer 1.3.5 is available, but no duplicate image/environment was created pending review of storage and build location. The existing shared `.work/env/local.sh` points to LaBraM, so it must not be used for F1a. No signal loading, GPU work, or training occurred; P0/F0.2 artifacts remain unchanged and test participants remain locked. See [F1a report](pilot/F1_NEUROBOLT_ANCHOR_REPORT.md). Stop for review of the isolated environment route.
@@ -125,3 +136,12 @@ In priority order; each addition must answer a new research question.
 **Publication planning (December 11, 2026):** [ICME / ACM MM roadmap](pilot/PUBLICATION_ROADMAP.md). Prioritize the baseline fidelity gate and fixed-reference validation for a conditional ICME submission; use a separate research question for ACM MM. The four-participant budget and locked test-set restrictions remain in effect until explicitly changed.
 
 **ICME experimental priority:** [ICME_EXPERIMENT_PLAN.md](pilot/ICME_EXPERIMENT_PLAN.md) defines four research questions, essential matched comparators, cross-cohort validation and a conditional lightweight consistency readout. Follow its deadline gates; no test access or calibration expansion without explicit approval.
+
+# ICML privileged-fMRI project (S0 only)
+
+- Current isolated research branch: `codex/icml-s0`, based on latest fetched `main` at `d29516db0deb8881d85c62ca22e1a8ce3f07c1c7`.
+- S0 report: `pilot/icml_privileged/S0_SOURCE_AND_NOVELTY_REPORT.md`.
+- S0 decision: **PAUSE**. Direct fMRI-teacher/EEG-student precedents create high novelty risk; the remaining candidate is a controlled aligned-versus-matched-supervision study of EEG-only slow-state and transient-task transfer, still requiring an exact prior-art audit.
+- Immediate resource blocker: pinned official CBraMod checkpoint absent locally. LaBraM checkpoint is present by metadata/hash only. No files were downloaded or model weights loaded.
+- No data signals, locked participants, GPU, installation, or later-stage experiment was accessed or used. S1+ require separate review and authorization.
+- Skills: `source-driven-development`, `verification-before-completion`, `systematic-debugging` were applied manually from local `.agents/skills` instructions. `skills-lock.json` entries exist, but installed skill file hashes did not match recorded lock hashes; see S0 report/audit note.

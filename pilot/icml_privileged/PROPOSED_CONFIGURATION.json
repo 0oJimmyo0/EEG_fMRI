@@ -1,0 +1,62 @@
+Lmod has detected the following error: Unable to load module because of error
+when evaluating modulefile:
+     /panfs/accrepfs.vampire/accre/software/custom/StdEnvACCRE/2023.lua:
+[string "add_property( "lmod", "sticky")..."]:35: attempt to call a nil value
+(global 'check_vm')
+     Please check the modulefile and especially if there is a line number
+specified in the above message 
+While processing the following module(s):
+    Module fullname   Module Filename
+    ---------------   ---------------
+    StdEnvACCRE/2023  /panfs/accrepfs.vampire/accre/software/custom/StdEnvACCRE/2023.lua
+{
+  "status": "draft_only_not_authorized_for_execution",
+  "stage": "S0 proposal for review",
+  "primary_question": "Does synchronized fMRI used only during training improve participant-disjoint EEG-only downstream performance beyond equally exposed EEG-only and matched sham/teacher controls?",
+  "primary_dataset": {
+    "name": "NeuroBOLT",
+    "revision": "dcec0d2c7fb2e8902b54f5b0245e847667937ea4",
+    "training_only": true,
+    "participants": 12,
+    "scans": 15,
+    "windows": 8505,
+    "eeg": {"channels": 26, "sampling_hz": 200, "window_seconds": 16},
+    "target": "release-direct DiFuMo-64",
+    "locked_test_access": false
+  },
+  "backbone": {
+    "primary": "CBraMod",
+    "official_revision": "b9e961003214326972c567eff390e75b0287e32a",
+    "checkpoint_revision": "500543c7e30bda1b22bfd51a49301b238dee21fd",
+    "expected_checkpoint_sha256": "0792cb808c14e6b7a2bb2ce1dff379bc47bc54c49a779825bdfeb33bf8157178",
+    "local_checkpoint_status": "missing; must be resolved before fresh official initialization or feature extraction",
+    "secondary": {"name":"LaBraM Base","revision":"c431221e6cfd23dbfa9950e0180682fb322b0548","checkpoint_sha256":"7c50583826afac76c4ab18f43d958df40496c8229accc09ed6a227c9bb57c37c"}
+  },
+  "rq1_draft": {
+    "validation": "participant-grouped outer cross-validation within 12 training participants; nested readout selection and fitting transforms only within training fold",
+    "comparators": ["training mean", "band power", "covariance", "band power + covariance", "frozen pretrained CBraMod", "frozen LaBraM", "random CBraMod", "spectral/foundation feature fusion"],
+    "controls": ["prespecified within-scan temporal shifts", "static run-level BOLD reference"],
+    "primary_metric": "participant-macro MSE",
+    "secondary_metrics": ["Pearson correlation", "R2 against complete-scan mean", "R2 against training mean", "RMSE", "per-participant delta", "prediction variance"]
+  },
+  "rq2_draft": {
+    "dataset_selection": "slow-state sleep and fast transient ERP, only after outcome-blind metadata, license, split, channel, context and checkpoint-overlap audits",
+    "arms": [
+      {"id":"A0","target":"none","description":"untouched pretrained EEG encoder"},
+      {"id":"A1","target":"EEG-derived only","description":"equally exposed EEG-only adaptation; no BOLD access"},
+      {"id":"A2","target":"cross-fitted conventional EEG-to-BOLD pseudo-target","description":"paired BOLD used by cross-fitted teacher; count this explicitly"},
+      {"id":"A3","target":"static train-run BOLD","description":"run-level target control"},
+      {"id":"A4","target":"prespecified within-run shifted BOLD","description":"temporal mismatch control"},
+      {"id":"A5","target":"aligned synchronized BOLD","description":"paired training-time supervision"}
+    ],
+    "matching": ["EEG examples/participant exposure", "model and trainable capacity", "optimization updates", "target normalization fit on training only", "auxiliary head/loss capacity", "downstream labels/heads", "selection budget"],
+    "inference": "EEG-only; discard BOLD prediction heads; no BOLD data/statistics at deployment",
+    "evaluation": "participant-disjoint; task-native temporal windows; report participant-macro metrics and paired uncertainty"
+  },
+  "gates": {
+    "current": "PAUSE_PENDING_HUMAN_REVIEW_AND_RESOURCE_RESOLUTION",
+    "no_stage_beyond_S0_authorized": true,
+    "rq3_conditional_on": ["replicated fMRI-specific downstream benefit", "meaningful reproducible EEG-native retention problem"],
+    "never_access": "NeuroBOLT locked test participants unless separately authorized and required by a preregistered claim"
+  }
+}
