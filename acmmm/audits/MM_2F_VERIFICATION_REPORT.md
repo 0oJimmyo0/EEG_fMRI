@@ -4,7 +4,7 @@
 
 ## Repository and policy
 
-- Nested repository: `eeg-fmri/.work/acmmm-mm11`; branch `codex/acmmm-mm11`; starting HEAD `8be8d59d249defdcbbe270e9f9b4558dc5f3a42a`.
+- Nested repository: `eeg-fmri/.work/acmmm-mm11`; branch `codex/acmmm-mm11`; MM-2F scope/manifest documentation commit `db0d7467dc8e4dfc81983112e0d6987aee000bf7`.
 - Outer `main` and other worktrees were not modified. MM-2F adds a separate scoped authorization in `AGENTS.md`, `pilot/BASELINE_FIDELITY_GATE.md`, and `pilot/SELF_AUDIT_PROTOCOL.md`. No executable guard, ICME/ICML permission, or locked-data rule was changed.
 - The three repository-local skills were read and manually applied. Automatic skill activation is not claimed.
 - The earlier MM-2D receipt is expired. A fresh MM-2F receipt must bind the committed public manifest, the prior private 17-file receipt identity, current worktree revision, storage destination, exact operation and budgets before any transfer or signal read.
@@ -22,6 +22,7 @@
 - Read-only checks ran on `gw02.vm.accre.vu`. `accre_storage` reports group storage at 24.0 TiB used, 25.5 TiB quota and 25.9 TiB hard limit. The approved project destination is private (mode 0700) and writable; filesystem capacity is not used as a substitute for group quota.
 - Outbound HTTPS utilities are present. `module spider` lists ANTs 2.6.5, FSL 6.0.7.20 and nibabel 5.2.0. However, `module load ants/2.6.5` fails on the gateway while evaluating site default `StdEnvACCRE/2023.lua`: `check_vm` is undefined. No module guard was edited and no package was installed. Validate the documented toolchain through an approved CPU compute-node job; if it also fails, stop and use the ACCRE support route rather than bypassing Lmod.
 - Existing Python has NumPy, SciPy, PyTorch and MNE but no nibabel, nilearn, TemplateFlow or ANTs Python package. No signal was read in MM-2F before a fresh receipt.
+- A narrowly scoped exact-allowlist HTTPS acquisition utility was added for the nine public assets. Its six synthetic unit checks passed: valid exact manifest, added-ID rejection, total mismatch rejection, unapproved-host rejection, Git blob identity, and S3 content identity. `compileall` and `git diff --check` passed. The utility refuses dirty/stale revision receipts and any destination inside a registered Git worktree. It has not yet been run against a real transfer.
 
 ## Current result and next gate
 
@@ -34,3 +35,4 @@ No MM-2F assets, signals, checkpoints or model outputs have been downloaded or g
 - [Brain-JEPA issue #15](https://github.com/Eric-LRL/Brain-JEPA/issues/15)
 - [CBIG Schaefer MNI atlas documentation](https://github.com/ThomasYeoLab/CBIG/blob/634f676630929a71297852d01dd92a287103e861/stable_projects/brain_parcellation/Schaefer2018_LocalGlobal/Parcellations/MNI/README.md)
 - [ACCRE Python and Slurm environment guidance](https://help.accre.vanderbilt.edu/index.php?title=Python_on_the_ACCRE_cluster)
+- [Python `urllib.request`](https://docs.python.org/3/library/urllib.request.html) and [`hashlib`](https://docs.python.org/3/library/hashlib.html) references for the standard-library HTTPS and digest APIs.
