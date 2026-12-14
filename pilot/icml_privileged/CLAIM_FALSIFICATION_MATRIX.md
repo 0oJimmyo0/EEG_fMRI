@@ -25,3 +25,14 @@ This is a candidate estimand, not a novelty claim. The comparison must hold part
 ## Claim status
 
 **High-risk but still testable gap; not established as novel.** The cited papers establish broad fMRI-assisted EEG learning, both simultaneous and separately acquired supervision, structured teacher targets, and correspondence shuffles. The reviewed papers do not on their face establish the exact matched, task-independent, independent-EEG-only downstream estimand above. A full methods-level audit is still necessary. If that audit finds a direct precedent, recommend **STOP** or **REDIRECT** rather than changing architecture.
+
+
+## S1 evidence update (Dec 14, 2026)
+
+| Claim | S1 observation | Decision |
+|---|---|---|
+| Frozen pretrained EEG features add practically useful held-out BOLD prediction beyond strong conventional features. | Adding pretrained CBraMod to band power plus log-covariance reduced participant-macro MSE by 0.75%; 7/12 participant wins; bootstrap 95% interval for the mean paired MSE difference crossed zero. Band power alone also outperformed the prespecified band+covariance comparator. | Prespecified practical screen failed. This does not establish whether fMRI privileged supervision benefits downstream EEG-only tasks. |
+| The incremental pretrained-feature effect depends on within-run timing correspondence. | Both conventional and augmented models performed worse after ±30-TR evaluation shifts. The aligned augmented model beat each shifted condition on all 12 participants, but timing sensitivity was not unique to pretrained features. | Evidence for timing-sensitive predictability in this cohort, not neural specificity or a pretrained-specific effect. |
+| S1 justifies the proposed downstream-transfer stage. | S1 is a BOLD prediction diagnostic and found no practically meaningful increment over the chosen feature fusion. No EEG-only downstream task was run. | PAUSE before S2; seek scientific review rather than infer transfer value. |
+
+Aggregate source: `S1_RESULTS_SUMMARY.json`; technical evidence and limitations: `S1_RQ1_REPORT.md`.

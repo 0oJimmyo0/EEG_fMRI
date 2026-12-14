@@ -1,6 +1,6 @@
 {
   "as_of": "2026-12-14",
-  "scope": "S0R metadata and file-presence only; no signal/label arrays or checkpoint tensors loaded",
+  "scope": "S0R metadata/file-presence inventory retained with an appended, separately scoped S1 execution record; S0R itself did not load arrays.",
   "checkpoint": {
     "model": "official CBraMod",
     "official_repository_revision": "b9e961003214326972c567eff390e75b0287e32a",
@@ -70,5 +70,28 @@
     "group_data": "24.0 TiB / 25.5 TiB quota",
     "user_home": "39.9 GiB / 186.3 GiB quota",
     "bulk_downloads_in_S0R": 0
+  },
+  "s1_execution": {
+    "stage": "S1_RQ1",
+    "status": "completed_and_independently_verified",
+    "authorized_role": "training_only",
+    "participants": 12,
+    "scans": 15,
+    "aligned_windows": 8505,
+    "target": "release-direct DiFuMo-64",
+    "development_or_locked_test_arrays_accessed": false,
+    "checkpoint_loaded": false,
+    "resources": {
+      "cpu_cores": 8,
+      "aggregate_allocated_wall_time_seconds_including_failed_attempts": 1579,
+      "aggregate_wall_time": "00:26:19",
+      "gpu_hours": 0,
+      "private_output_bytes_including_preserved_attempts": 254763851,
+      "approved_output_limit_bytes": 2147483648
+    },
+    "configuration_sha256": "2889ac7f078c19a583ebbd1db733f27d013f1d1e8fcb00682df2966e39e3cc4c",
+    "covariance_manifest_sha256": "fac77ffde8ad4bdb329e9a103939a030eff9ae65734b30b21c6f981c26fbae5b",
+    "public_aggregate_summary_sha256": "fa05a79bfc2be84e264dfe134e373333e8fb5537b3bf493b6f493fc1a5675c86",
+    "interpretation": "Predictability diagnostic only; no downstream-transfer, causal, or neural-specificity inference."
   }
 }
