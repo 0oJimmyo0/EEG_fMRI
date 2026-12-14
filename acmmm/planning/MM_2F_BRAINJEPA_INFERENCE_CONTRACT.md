@@ -1,50 +1,52 @@
-# MM-2F independent fMRI inference contract
+# MM-2F Brain-JEPA independent inference contract
 
-**Status:** fMRI inference BLOCKED pending checkpoint and gradient-map use terms; original normalization statistics are unavailable. Spatial/ROI work is separable and may proceed under the exact asset allowlist in `MM_2F_FMRI_ASSET_MANIFEST.md`. No checkpoint, gradient file or new signal has been acquired for this stage at the time of this contract.
+**Status: BLOCKED — no checkpoint acquired, loaded or executed.** The authorized spatial qualification is complete; the dependent model-use gates are not. This document preserves the actual input preparation and specifies the precise blocker without treating ROI extraction as model inference.
 
-## Gates
+## Gates kept separate
 
-### Gate A — Independent fMRI representation
+- **A, spatial/input preparation:** PASS WITH DOCUMENTED SPATIAL ADAPTATION. The approved nine public assets and existing NATVIEW recording yielded a privately stored `[450,288]` float32, finite, nonconstant and independently replayed ROI matrix. See `NATIVE_FMRI_MODEL_CONTRACT.md` and `audits/MM_2F_VERIFICATION_REPORT.md`.
+- **B, independent Brain-JEPA inference:** BLOCKED. The original author repository has no declared license, no posted permission response to issue #18, and no original population normalization statistics in the approved products. The gradient-position CSV is also from the unlicensed source repository. No checkpoint or gradient file was downloaded.
+- **C, synchronized EEG–fMRI evaluation:** BLOCKED independently by unresolved run-specific dummy-volume / physical acquisition-time convention. No cross-modal similarity, alignment, retrieval or lag optimization occurred.
 
-This gate does not require acquisition-start correspondence with EEG. It does require a valid fMRI spatial input, correctly ordered 450-region series, defensible temporal sampling/normalization, authorized checkpoint use, strict checkpoint identity/loading, valid model inputs and independently audited output. A Gate A pass is not an alignment result.
+## Frozen source contracts
 
-### Gate B — Synchronized alignment
+- Brain-JEPA source revision: `b1dfa93eb331d1e70476446b06fc8a1ac3c92345`.
+- Meta NeuralTrain/NeuralBench source revision: `feb4a95409e7e3510bfc09f9be607d40a1662d40`.
+- Meta loader constants: 450 ROIs, 160 original frames, 16-frame temporal patch, 768-dimensional tokens, pretraining sampling frequency `1/(3×0.735) = 0.4535147 Hz`.
+- Meta downstream input: `[B,450,N]`, Tian-S3 rows 1–50 then Schaefer rows 51–450; any remainder is mean-padded to a multiple of 16; output is ROI-major `[B,450×ceil(N/16),768]`.
+- Original Brain-JEPA training/data path uses a channel dimension and 160-frame input in the inspected configuration. Do not conflate its input contract with Meta's headless target-encoder wrapper.
 
-Still blocked. The ordinal mapping of 288 original R128 markers to 288 retained BOLD volumes is source-consistent, but two events occur in removed EEG intervals and run-specific dummy-volume history remains unresolved. Do not calculate cross-modal similarity, retrieval, alignment or lag-selection metrics under this contract.
+## Exact prepared data state
 
-## Frozen source and model contract
+The official CCS MNI152 3-mm source/template pathway and the actual BOLD affine/grid were checked. The original header was preserved. Mean-BOLD coverage was visually overlaid on the NLin2009cAsym target anatomy. The pinned TemplateFlow transform was applied to the continuous BOLD and Schaefer labels; Tian S3 was already in the target grid. Nearest-label handling, target brain masking, atlas-specific membership retention and all-label occupancy were checked. This remains an explicit spatial preprocessing adaptation, not the Brain-JEPA authors' complete native preprocessing.
 
-- Original Brain-JEPA: `Eric-LRL/Brain-JEPA`, commit `b1dfa93eb331d1e70476446b06fc8a1ac3c92345`; inspect `src/models/vision_transformer.py`, `src/datasets/ukbiobank_scale.py`, `src/datasets/hca_sex_datasets.py`, `configs/ukb_vitb_ep300.yaml`, and `data/gradient_mapping_450.csv`.
-- Meta NeuralBench adapter: `facebookresearch/neuroai`, commit `feb4a95409e7e3510bfc09f9be607d40a1662d40`; implementation `neuraltrain-repo/neuraltrain/models/brainjepa/{loader.py,model.py,vision_transformer.py}` and config `neuralbench-repo/neuralbench/models/brainjepa.yaml`.
-- Original model input after the dataset loader adds the channel axis is `[B,1,450,160]`. The 450 ROI order is Tian S3 50 first, then Schaefer 400 with 17-network naming/order. The original ViT uses temporal patches of 16 and global self-attention across the flattened ROI-by-time tokens.
-- At NATVIEW TR 2.1 s, 160 consecutive frames represent 336 seconds of frame-bin support (333.9 seconds from first to last onset). The run contains only one maximum disjoint 160-frame fMRI window, independent of the unresolved EEG timing.
-- Meta's shorter context wrapper is an adaptation. Its documented route accepts ROI time series, pads to a multiple of 16, adjusts/slices temporal positions, and uses a different preprocessing configuration (1-Hz detrending/z-scoring). A 16-frame NATVIEW context is 33.6 seconds by frame bins (31.5 seconds onset span) and still has a full-window receptive field due to global attention. Do not call it native original-pretraining inference or local-token inference.
+The private 450×288 result has preserved BOLD timepoints and no normalization. The single 288-volume run can hold one 160-frame fMRI-only context (336 s of frame-bin support; 333.9 s onset span), but not two disjoint original-context examples. The exact Brain-JEPA downstream recipe documented by Meta includes population robust scaling per ROI, whole-recording z-scoring and resampling to 0.4535147 Hz. The population statistics are unavailable. NeuralBench's per-run detrend/z-score at 1 Hz is a distinct adaptation, not a replacement that can be labeled original-preprocessing fidelity.
 
-## Checkpoint and preprocessing blockers
+## Checkpoint and gradient asset disposition
 
-The official Meta loader identifies `jepa-ep300.pth.tar` by Drive ID `1LL3gM-i5SLDWCFyvj71M3peLeU6V2qMR`, expected size 1,513,861,285 bytes, and loads the author model's `target_encoder` with `weights_only=True`; it verifies the byte size but supplies no provider-authenticated cryptographic digest. The original Brain-JEPA repository has no declared license. Official issue #18 asks whether academic use is permitted and remains open without a maintainer response as of 2026-12-14. Meta's MIT code license does not grant rights to the authors' weights. Do not download or deserialize the checkpoint until its use terms and identity are independently established.
+Meta's pinned loader identifies `jepa-ep300.pth.tar`, Google Drive ID `1LL3gM-i5SLDWCFyvj71M3peLeU6V2qMR`, expected size 1,513,861,285 bytes. It only verifies byte count; no provider-authenticated cryptographic checksum was found. The loader uses `torch.load(..., weights_only=True)` and checks that the loaded target encoder has no unexpected keys and no missing key other than the gradient buffer. These code checks do not grant checkpoint rights or establish source-provider authenticity.
 
-The 344,558-byte `gradient_mapping_450.csv` has exact source revision and Git blob SHA-1 in the asset manifest, but its repository declares no license. It is excluded from the spatial allowlist and may not be acquired/used until terms are clarified. The original population-level `normalization_params_train.npz` has not been located; the existing one-run NATVIEW data cannot reproduce population normalization. Per-run normalization would be an adaptation, not a native reproduction.
+The official [Brain-JEPA issue #18](https://github.com/Eric-LRL/Brain-JEPA/issues/18) remains open without a maintainer response as of 2026-12-14. It asks whether academic use is permitted and requests `normalization_params_train.npz`. The repository has no declared license. Meta's code license covers Meta's implementation only. The 450×30 gradient file is pinned at the Brain-JEPA revision and is used by the model for gradient-position embeddings, but it has no verified license either. It was not acquired. Thus the conditional “one checkpoint” ceiling is not itself permission to download or use it.
 
-Draft author inquiry (not sent): please confirm noncommercial academic use and restrictions for the checkpoint and gradient mapping; provide a provider-verifiable checkpoint digest and intended target-encoder key coverage; and identify/share the exact training normalization statistics and their terms. If a maintainer responds, update the asset manifest and obtain any exact allowlist revision/receipt required before acquisition.
+**Smallest external resolution:** a Brain-JEPA maintainer must confirm noncommercial academic research use and applicable restrictions separately for `jepa-ep300.pth.tar` and `gradient_mapping_450.csv`, provide or authenticate the expected checkpoint identity (ideally a SHA-256), and identify/share the original population normalization statistics with terms. No message has been sent. If only the rights are clarified but population statistics remain unavailable, original-preprocessing inference remains blocked; any substitute normalization requires a separately reviewed and approved adaptation contract.
 
-## Conditional execution, only after all gates pass
+## Proposed execution after blockers clear
 
-1. Finish spatial identity QA and source-backed ROI extraction using the frozen nine-object spatial manifest. Independently verify all 450 labels, order, parcel occupancy, finite nonconstant values and the preserved 288-volume time axis.
-2. Recover original normalization statistics and establish whether the NATVIEW temporal sampling follows the original ~2.205-s frame spacing. If not, freeze an explicitly labeled adaptation before model evaluation.
-3. After permission, integrity and safe-loading gates pass, run a single batch-one original-context forward on a deterministic 160-frame fMRI-only interval. Verify checkpoint tensor identity, expected 450×10 temporal-spatial tokens, position tensors, finite/noncollapsed outputs, repeatability and resource use. Do not use EEG or downstream outcomes to choose the interval/context.
-4. Only after the original-context implementation is verified, compare original and Meta adapter at a common supported context, then run one source-backed 16-frame technical test if parity/position checks pass. Keep checkpoint, atlas, labels, normalization and samples fixed; document the adapter's temporal-padding and preprocessing changes.
+No command is currently authorized to execute. After external terms and exact asset allowlist are resolved, issue one fresh stage-specific private receipt binding source revisions, data and asset hashes, approved use terms, exact command, output destination and resource cap. Then:
 
-No step above is currently an executable authorization until the excluded checkpoint/gradient dependencies are resolved. The current aggregate A6000 ceiling is 0.5 hours, one GPU and batch one; stop if measured memory/runtime, identity, license, spatial QA, normalization or tests fail. Training is prohibited.
+1. Use the source-pinned Meta target-encoder implementation and its `weights_only=True` loader in an isolated environment with no credentials or unrelated research mounts.
+2. Verify checkpoint size and author/provider identity before opening; compare every loaded target-encoder tensor against the approved checkpoint state, permitting only the documented gradient-position buffer handling.
+3. Load exact gradient mapping only after its terms pass; validate `[450,30]`, row order and label identity.
+4. Obtain original population normalization asset and reproduce robust per-ROI population scaling, recording-wide z-scoring (`ddof=1` where prescribed), and the documented resampling. Preserve explicit details of temporal interpolation and adaptation from NATVIEW's 2.1-s TR.
+5. Extract one deterministic 160-frame fMRI-only context from the single run. Verify input axes, 4,500 ROI×temporal tokens, output axis/order, finite/noncollapsed values, repeatability and predeclared numerical tolerances. Measure runtime and peak GPU memory within the 0.5 A6000 GPU-hour ceiling.
+6. Only if the original implementation passes, compare the pinned Meta short-context adapter at a common supported context and then one 16-frame fMRI-only context, with every preprocessing change named. This remains a technical context adaptation and not retrieval evidence.
 
-## Estimated compute
+If normalization, checkpoint terms, gradient-file terms, exact atlas mapping or integrity remains unresolved, stop before inference. Do not substitute per-run normalization silently.
 
-The original 160-frame input produces 450×10=4,500 tokens. The source's normal attention implementation forms a dense 12-head attention matrix; one fp32 `[12,4500,4500]` matrix is about 0.97 GB before Q/K/V, MLP and workspace. A single no-grad forward is plausibly feasible on one 48-GB A6000, but no measured fMRI profile exists. Profile batch one first after authorization; a 0.5-GPU-hour cap is a stop ceiling, not a promised runtime. The 16-frame adapter has 450 ROI×time-patch tokens but does not establish independent local temporal support.
+## Resource and stop record
 
-## Stop and reporting rules
-
-- If the checkpoint license remains unresolved, stop checkpoint download/inference; preserve spatial ROI work.
-- If the gradient data terms remain unresolved, do not use the source gradient mapping; stop original Brain-JEPA inference.
-- If population normalization remains unavailable, do not call the run native/pretraining-faithful; request a distinct, explicitly adaptation-scoped decision before using a substitute.
-- If the input-space, ordered atlas, full label occupancy or loaded model state fails, stop dependent inference.
-- Gate B remains blocked until authoritative run-specific dummy-volume/physical-time evidence is established. No alignment or retrieval is authorized here.
+- New public spatial asset payload: 242,634,642 bytes, exactly the nine-item allowlist; per-file sizes and SHA-256 values are in private ACCRE receipts.
+- Additional participant data/checkpoints/gradient file: 0 bytes.
+- CPU working directory: approximately 525,507,471 bytes at final size check, within the 10,000,000,000-byte ceiling.
+- GPU-hours: 0; no model inference, training or paired analysis.
+- Next authorization required: exact checkpoint/gradient/normalization asset terms and one approved revised allowlist/receipt. No additional participant or dataset is needed to resolve this model gate.

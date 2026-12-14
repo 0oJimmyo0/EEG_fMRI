@@ -1,6 +1,16 @@
-# Native fMRI temporal-input contract — MM-2D
+# Native fMRI temporal-input contract — MM-2F update
 
 **Prior MM-2D status:** source-level comparison complete; no fMRI weights or inference. The MM-2F update below preserves the separate physical-time and model-context gates.
+
+## MM-2F actual ROI and model-input disposition (2026-12-14)
+
+The approved CPU path produced and independently replayed a private `[450,288]` float32 series at the original 2.1-s BOLD sampling. The array is ordered Tian-S3 1–50, then Schaefer-400 1–400. No temporal normalization, resampling, trimming, or EEG-derived timing selection was applied. All rows are finite and nonconstant; the float32 replay matched the saved array exactly.
+
+This qualifies the ROI extraction as a source-backed **spatial** adaptation only. It does not satisfy Brain-JEPA's original temporal preparation. Meta's maintained documentation describes the author's downstream path as population robust-scaling per ROI, recording-wide z-scoring, and resampling to 0.4535147 Hz before 160-frame segments. The exact population statistics are not present in the approved assets. Meta's separate NeuralBench path uses per-recording detrending/z-scoring at 1 Hz and is explicitly an adaptation. Neither is executable as a faithful original-preprocessing inference here without the missing statistics/terms or a separately approved adapted protocol.
+
+At TR 2.1 s, a 160-frame input spans 336 s by frame bins (333.9 s between first and last onset). The run contains 288 volumes, so one 160-frame fMRI-only input can be formed, but not two disjoint full contexts. This is sufficient for a technical independent forward if all source, rights and preprocessing gates pass, not for a meaningful same-run full-context retrieval gallery. The shorter-context Meta model accepts `[B,450,N]`, mean-pads to a multiple of 16, and emits ROI-major tokens; it still has context-wide attention. It cannot be used to claim local or 2.1-s independent token support.
+
+The 288-marker/288-volume ordinal correspondence remains conditional on unknown run-specific dummy-volume handling. Independent fMRI inference does not need this pairing gate; any cross-modal evaluation does. Do not select offset, lag, normalization or context based on cross-modal similarity.
 
 ## MM-2F model-context update (2026-12-14)
 

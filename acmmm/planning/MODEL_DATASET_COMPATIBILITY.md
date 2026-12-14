@@ -114,6 +114,18 @@ These labels mean source-level route plausibility only. None is `NATIVE VERIFIED
 
 The exact nine public spatial products are listed in `MM_2F_FMRI_ASSET_MANIFEST.md`; no asset payload has been reported acquired yet. The nine-object allowlist does not include the Brain-JEPA checkpoint, gradient mapping CSV, or population normalization statistics.
 
+## MM-2F actual outcome (2026-12-14; supersedes the earlier MM-2F placeholder rows)
+
+| Product | Model | Updated classification | Evidence and limit |
+|---|---|---|---|
+| Existing NATVIEW processed EEG | CBraMod | **RELEASED-CODE FROZEN INFERENCE VERIFIED WITH PROJECT-SPECIFIC INPUT ADAPTATION** | Prior one-batch result is frozen; no rerun in this MM-2F stage. |
+| Existing NATVIEW BOLD after pinned template transform and ordered atlas extraction | Brain-JEPA | **SPATIAL ROI INPUT PREPARED; MODEL FORWARD BLOCKED** | Private `[450,288]` float32 array, Tian-first then Schaefer order, all 450 finite/nonconstant rows and exact float32 independent replay. The source-supported transform/atlas pipeline is a spatial adaptation. Author checkpoint and gradient map use terms and original population normalization are unresolved; no weights were loaded. |
+| Existing NATVIEW BOLD | Meta short-context Brain-JEPA wrapper | **SOURCE-BACKED ADAPTATION; MODEL FORWARD BLOCKED** | Meta accepts variable `N` but pads to a multiple of 16 and uses global context; it does not clear checkpoint rights or original normalization barriers. |
+| Existing NATVIEW BOLD | SwiFT | **CONDITIONAL FALLBACK; NOT EXECUTED** | Still requires the 2-mm volumetric input, appropriate normalization/mask and checkpoint-use review. The spatially qualified ROI pathway reduces the immediate need to expand model registry. |
+| NATVIEW EEG–BOLD recording | CBraMod + Brain-JEPA | **GATE B BLOCKED** | Run-specific dummy-volume/physical-time convention remains unresolved. No cross-modal metric was calculated. |
+
+The exact nine public spatial assets have been acquired and independently checked against their frozen manifest sizes and private local SHA-256 receipt. The frozen JSON manifest is retained unchanged because its digest is part of the acquisition receipt. It does not include the checkpoint, gradient CSV or normalization statistics. The one-run output remains a technical-development sample and must not be described as untouched confirmation.
+
 ## Staged source checks before later inference authorization
 
 1. Pin official Git commit, README blob, checkpoint version/hash, license and input processor for each selected encoder.
