@@ -138,6 +138,36 @@ class SyntheticFeasibilityTests(unittest.TestCase):
             np.testing.assert_allclose(sim.predict((got_xm, got_ym, got_b), x),
                                        (x-xm)@ref+ym, atol=8e-5, rtol=2e-5)
 
+    def test_gate_inference_preserves_training_mean(self):
+        rng = np.random.default_rng(51)
+        x = rng.normal(size=(20, 4)) + 2
+        y = rng.normal(size=(20, 8)) + 5
+        model = sim.fit_ridge([(x, y, y)], 1.0)
+        parent = sim.predict(model, x)
+        mu = model[1]
+        np.testing.assert_allclose(sim.apply_gate(model, x, np.zeros(8)),
+                                   np.broadcast_to(mu, parent.shape), atol=1e-12)
+        np.testing.assert_allclose(sim.apply_gate(model, x, np.ones(8)), parent, atol=1e-12)
+        gate = np.linspace(0.0, 1.0, 8)
+        np.testing.assert_allclose(sim.apply_gate(model, x, gate),
+                                   mu + (parent - mu) * gate, atol=1e-12)
+
+    def test_pooled_diagonal_shrinkage_matches_coordinatewise_reference(self):
+        groups, _ = sim.generate(47, "partial_private", 32, 4, 2, 0.35)
+        oof = sim.grouped_oof(groups, 1.0)
+        ys, ps = [], []
+        for i, (_, y, _) in enumerate(groups):
+            mu = np.concatenate([g[1] for j, g in enumerate(groups) if j != i]).mean(0)
+            ys.append(y - mu)
+            ps.append(oof[i] - mu)
+        y, p = np.concatenate(ys), np.concatenate(ps)
+        ref = np.array([np.clip(np.dot(p[:, j], y[:, j]) / np.dot(p[:, j], p[:, j]), 0, 1)
+                        if np.dot(p[:, j], p[:, j]) > 0 else 0 for j in range(p.shape[1])])
+        diagonal = sim.fit_gate(groups, oof, False, 0.0, coordinatewise=True)
+        np.testing.assert_allclose(diagonal, ref, atol=1e-12)
+        scalar = sim.fit_gate(groups, oof, False, 0.0)
+        self.assertLessEqual(np.sum((y-p*diagonal)**2), np.sum((y-p*scalar)**2) + 1e-10)
+
     def test_paired_comparison_is_reproducible_and_direction_is_explicit(self):
         raw = []
         for seed, delta in [(1, -0.2), (2, 0.1), (3, -0.1)]:
