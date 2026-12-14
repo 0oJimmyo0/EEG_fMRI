@@ -1,5 +1,7 @@
 # Dataset selection decision
 
+> **Historical decision record.** The semantic BrainFLORA-first choice below records MM-1.1R and remains valid for its semantic task. It was superseded as the future primary direction by the v2 simultaneous-physiology planning decision (D-015). See `REVISED_DATASET_PORTFOLIO.md`. Do not treat this historical record as the current dataset authorization.
+
 ## MM-1.1R supersession log (2026-12-13)
 
 The rankings and provisional synchronized-cohort selections below are historical MM-1.1 decisions. MM-1.1R changes the research decision: NeuroSync-Bench remains related work and novelty context, but is removed from the required experimental implementation registry because an official runnable evaluator/artifact set was not located. Its reported scientific findings are not declared invalid; we will neither wait for a code release nor reconstruct its benchmark.

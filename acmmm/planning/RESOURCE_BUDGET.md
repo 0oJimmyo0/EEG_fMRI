@@ -1,28 +1,19 @@
-# ACM MM resource plan
+# ACM MM resource budget (planning only)
 
-Planning ceilings only. No work in this stage consumes the provisional ACM MM allocation.
+Hardware provisionally available: two RTX A6000 GPUs with 48 GB each, plus Slurm/cluster infrastructure. Availability is not continuous. No MM-0/MM-1 GPU allocation is authorized or used.
 
-| Phase | Provisional A6000 GPU-hours | Current status |
+| Future phase | Provisional aggregate A6000 GPU hours | Purpose/limit |
 |---|---:|---|
-| Research qualification | 0 | Current scope; actual use 0 |
-| Data/model compatibility | 10 | Not authorized |
-| Baseline reproduction | 35 | Not authorized |
-| Scientific diagnosis | 25 | Not authorized |
-| Method development | 50 | Not authorized |
-| Final experiments | 80 | Not authorized |
-| Contingency | 40 | Not authorized |
-| **Total ceiling** | **240** | Planning estimate only |
+| MM-0/MM-1 literature and recovery | 0 | Source and documentation work. |
+| MM-2 native compatibility | 10 | Bounded one-run/one-person input and embedding smoke after approval. |
+| MM-3 data pipeline | CPU primarily | Any GPU use must be separately budgeted within approved cap. |
+| MM-4 baseline reproduction | 35 | Frozen representations/lightweight alignment; no foundation pretraining. |
+| MM-5 diagnosis | 25 | One controlled diagnostic series, not broad sweep. |
+| MM-6 method | 50 | Adapter/predictive-view pilots only after G3. |
+| MM-7 final experiments | 80 | Claim-directed experiments only after G4/G5 gates. |
+| Contingency | 40 | Reserved; use requires resource review. |
+| **Total ceiling** | **240** | Planning envelope only, not allocation or authorization. |
 
-## Current source-metadata sizes (not local measurements)
+Prefer frozen pretrained encoders, cached embeddings with full provenance, CPU linear/geometry baselines, and single-GPU jobs. Avoid full foundation pretraining, large generative/video diffusion replication, large joint multimodal pretraining, and combinatorial searches. Storage cannot be credibly estimated until exact approved source manifests, sample counts, embedding dimensions/layers and precision are known; do not infer subset sizes from repository card totals.
 
-The recovered source audit records approximately 241 GB for the full THINGS-EEG2 NEMAR release, 102 GB for the complete BrainFLORA HF bundle and 141 GB for the CineBrain HF release. These totals are not additive requirements: the selected retrieval subset has not been defined, EEG signals are absent from the BrainFLORA bundle, and file manifests/licenses have not been frozen. BrainFLORA's relevant checkpoint metadata totals about 1.30 GB, but no weights were downloaded. Exact local retrieval subset, temporary storage, cache volume, RAM and CPU cost remain unknown.
-
-## Proposed first reproduction estimate
-
-Proposal is an fMRI-only BrainFLORA checkpoint evaluation on the official preprocessed product and gallery, using the existing source evaluator with `--models single --modalities fmri`, after paper-version and manifest gates. GPU hours: **not established**; budget only a capped two-A6000 GPU-hour smoke allotment if separately approved, with CPU fallback for data/static checks. Storage: inspect manifest first; preliminary metadata upper bound is the full BrainFLORA HF bundle (102 GB), but that is not a justified retrieval download target. The exact fMRI subset/checkpoint bytes must be taken from current file metadata before approval. Do not download or execute now.
-
-If the official metadata cannot isolate the data products needed, stop and revise the proposal rather than allocate the full bundle by default.
-
-## Measurement policy
-
-After an approved first batch, record actual wall time, GPU utilization/peak memory, bytes read/written, CPU/RAM and cache shape. Update the budget based on measured throughput. Do not assume continuous GPU availability or plan distributed/full foundation pretraining. No number in this document authorizes a job.
+**Current consumption:** zero signal/checkpoint bytes, zero dependency installs, zero GPU-hours and zero Slurm jobs in MM-0/MM-1. Read-only Git metadata and public paper/source pages only.

@@ -1,69 +1,51 @@
-# ACM MM 2027 handoff
+# ACM MM handoff — NeuroPlatonic v2
 
-Updated 2026-12-13 after MM-1.1F preflight. This document is the resumption record; do not depend on chat history.
+Updated 2026-12-13. Read this before resuming. This project stops at MM-0/MM-1 planning; future stages require separate approval.
 
 ## Objective and direction
 
-Research objective under qualification: test whether independently pretrained EEG and fMRI representations can acquire compatible, useful geometry with limited shared supervision. The provisional direction is semantic/stimulus-aligned representation learning on THINGS, with BrainFLORA as a task-native retrieval parent. THINGS EEG/fMRI share stimuli across separate datasets and are not simultaneous observations of one neural state. No NeuroPlatonic architecture or final novelty claim is approved.
+Investigate independently pretrained EEG/fMRI foundation representations under physiological temporal observability and encoder effective-support mismatch, with limited simultaneous paired supervision. Four questions: RQ1 geometry, RQ2 lag/support, RQ3 pair-efficient predictive temporal views, RQ4 generalization/function. See `RESEARCH_QUESTIONS.md`.
 
-Conditional secondary direction: simultaneous physiology on CineBrain, after timing, native fMRI input and split checks. Participant-level nonsimultaneous transfer remains supporting only.
+Primary dataset candidate is simultaneous CineBrain; NATVIEW is conditional independent confirmation. BrainFLORA/THINGS is a distinct shared-stimulus semantic benchmark and its MM-1.1F preflight remains preserved. Physiological direction depends on native-compatible continuous signals and verified synchronization. No architecture or novelty claim is approved. Generic PVS/JEPA, contrastive projection, temporal positives, calibrated geometry, partial observability, shared/private factors and EEG-to-fMRI translation have direct precedents.
 
-## Dataset and model portfolio
+## Repository state and commits
 
-- BrainFLORA fMRI retrieval: source `531a97f0f761452596e93fc3bf6650b4cc706098`; HF metadata `697e09930aaa1bfdcda995b8079f72dfe0be743c`; BF-NATIVE paper-compatible split only for the released fMRI checkpoint. Required product manifest: `brainflora_fmri_acquisition_manifest.json`.
-- BrainFLORA is not an independent EEG/fMRI foundation-model alignment test. Its fMRI response products are averaged selected-visual-ROI beta vectors, not continuous fMRI sequences or native CIFTI/ROI-series inputs.
-- THINGS-EEG2 and THINGS-fMRI are complementary semantic cohorts, not participant-paired or simultaneous. THINGS images are research-use-only; do not redistribute.
-- Conditional simultaneous cohort: CineBrain/CineSync. Its participant count, timing, data products and independent task compatibility remain in the source audits.
-- Conditional common-backbone comparators: Brain-OF Base and Universal Brain Model. Independent candidates: LaBraM, CBraMod, Brain-JEPA. Source contracts and exact current commits are in `SOURCE_REGISTRY.md`; no weights were acquired.
-- NeuroSync-Bench is related work only. Do not reconstruct or execute its benchmark.
-
-## Completed stages and verified state
-
-- F0/MM-1.0: PASS. Recovered local ACM MM worktree and preserved all scoped docs in local commit `559201cea08b5d3ee702a57b6a096a22ee384770` (`Preserve ACM MM research recovery and benchmark qualification`). No remote push.
-- MM-1.1: historical PARTIAL; original findings retained without changing their rationale.
-- MM-1.1R: PARTIAL; replacement benchmark direction documentation retained.
-- F1/MM-1.1F: PARTIAL. Pinned BrainFLORA source, exact evaluator, sampled metrics, splits, available file metadata, environment imports and foundation-model mismatch have been documented. No numerical reproduction has been executed.
-- F1 source-audit/documentation commit: `9619a2844e2eef5645f62121b85f464d9e5fc53a` (`Pin BrainFLORA retrieval reproduction contract and acquisition plan`). Local only; no remote push. The small follow-up commit containing this exact handoff pointer is the current branch HEAD; verify its identifier with `git log -1` because a commit cannot contain its own hash.
-
-## Repository state
-
-- Root: `eeg-fmri` nested in the outer `EEGxPlore` workspace.
+- Root: `eeg-fmri`, nested under the outer EEGxPlore workspace.
 - Active worktree: `eeg-fmri/.work/acmmm-mm11`; branch `codex/acmmm-mm11`.
-- F0 documentation commit: `559201cea08b5d3ee702a57b6a096a22ee384770`.
-- F1 source-audit documentation commit: `9619a2844e2eef5645f62121b85f464d9e5fc53a`.
-- Current branch HEAD is the follow-up handoff-pointer commit immediately after the F1 commit; see `git log -1` for its identifier.
-- F0 commit is local-only and not remotely backed up. Do not push.
-- Other registered worktrees and the main worktree were preserved. Do not reset, clean, stash, rebase, merge or edit unrelated changes.
+- Starting HEAD for this MM-0/MM-1 update: `2d06b51be8126da558a4d99b5cea35f3d9e3c8b5`.
+- Earlier local commits: F0 recovery `559201cea08b5d3ee702a57b6a096a22ee384770`; BrainFLORA F1 `9619a2844e2eef5645f62121b85f464d9e5fc53a`; follow-ups `4b24801a85c65f33fe3b5b69b23351ed901bfd57`, `2d06b51be8126da558a4d99b5cea35f3d9e3c8b5`.
+- All listed commits are local/unpushed. Current MM-0/MM-1 changes are to be recorded in a separate scoped local documentation-only commit after verification; no push.
+- Other worktrees, main and ICME/ICML plans remain untouched. `origin/main` last observed at `1687315fa0915e1af2b63407634fe545f874b111`; no merge/rebase/update was done.
 
-## F1 findings and open blockers
+## Completed and preserved work
 
-1. The published fMRI BrainFLORA-uni values are 91.33 / 79.00 / 63.00 / 26.33 / 57.33 percent for 2-way, 4-way, 10-way, 100-way top-1 and 100-way top-5. Current code maps them as reference values. Current reproduction notes report 24.67/53.33 for the released fMRI checkpoint.
-2. Paper v3 describes cosine retrieval; pinned evaluator ranks with scaled raw dot products and performs no explicit L2 normalization. Checkpoint-to-paper lineage and scoring implementation are not sufficient for an exact numerical reproduction claim.
-3. BF-NATIVE includes held-out test images whose concepts occur in training. The newer `fmri_unseen` split removes 100 test concepts; the global `clean` split is a third protocol. No clean fMRI retrieval checkpoint is listed.
-4. Source splitter groups 12 responses per test image and loader averages the 12-response axis to 100 query rows/subject against a 100-class gallery. Payload shape/order and label alignment remain unverified until F2 assets are authorized and acquired.
-5. Exact F2a assets: 550,426,623 bytes including checkpoint; F2b all three subjects total 657,774,151 bytes. See JSON metadata manifest for paths, sizes and provider hashes. Image use is research-only; no redistribution.
-6. Current shell lacks required imports and CUDA is unavailable. Do not modify it; an isolated, pinned environment is required.
-7. Native foundation bridge is unresolved: BrainFLORA beta response vectors are not LaBraM/CBraMod continuous EEG or Brain-JEPA/Brain-OF/UBM native fMRI time series. Original THINGS acquisition and a source-verified conversion remain a project feasibility gate.
+- MM-1.0: PASS; recovered docs and manually read required repository-local skills.
+- MM-1.1 original: PARTIAL, historical and preserved. NeuroSync-led ranking is superseded; findings are not erased.
+- MM-1.1R: PARTIAL; benchmark replacement/direction qualification retained.
+- MM-1.1F/F1: PARTIAL; exact BrainFLORA source/retrieval/split/asset/environment preflight committed locally; no data/weight downloads or evaluator. F2a/F2b are paused, unexecuted proposals.
+- Current MM-0 v2 and MM-1 source/novelty docs are in this change set. Final verification and local commit are pending.
+
+## Files to read first
+
+1. `MASTER_RESEARCH_PLAN.md`; `RESEARCH_POSITIONING_V2.md`; `RESEARCH_QUESTIONS.md`.
+2. `PUBLICATION_SCOPE_MATRIX.md`; `LITERATURE_REGISTRY.md`; `LITERATURE_NOVELTY_MATRIX.md`.
+3. `DIAGNOSTIC_EXPERIMENT_PLAN.md`; `REVISED_DATASET_PORTFOLIO.md`; `BASELINE_REGISTRY.md`.
+4. `PROGRESS_TRACKER.md`, `DECISION_LOG.md`, `MM_0_REPOSITIONING_VERIFICATION.md`, `MM_1_LITERATURE_VERIFICATION.md`.
+5. BrainFLORA preflight contracts and earlier audits for history only.
 
 ## Permissions and restrictions
 
-Completed authorization covered repository/source inspection, code-only official clones, public paper/source/metadata review, documentation, a public-safe F0 local commit, and an F1 local documentation commit after review. It did not authorize participant signal or model-weight downloads, preprocessing, large environment installation, evaluator execution, inference/training, GPU or Slurm, locked data, ICME modifications, or remote pushes.
+Current task authorizes documentation, official public paper/source inspection and public metadata checks only. No participant signals, checkpoint downloads, installs, preprocessing, inference, training, GPU/Slurm, locked test access, ICME/ICML edits, architecture implementation or remote push. Five NeuroBOLT test participants and related artifacts remain inaccessible. Do not use ICME/ICML outcomes for ACM MM method selection.
 
-The five locked ICME test participants and all associated signals, targets, embeddings, predictions and artifacts remain inaccessible. Keep repository guards unchanged and do not use ICME test outcomes for ACM MM selection.
+## Historical implementation risks
 
-## Historical implementation defects to retain
+- Random-CBraMod cache dispatch defect invalidated historical -0.0300; corrected P0 development is 0.2599.
+- LaBraM source parity on the tested path did not prove historical cache parity; contextual replay exceeded tolerance (max abs 0.0302734, RMSE 0.00590273).
+- Historical structured masking/LeJEPA did not beat simple spectral/fusion controls. These concern prediction/probes, not direct cross-modal FM alignment.
+- BrainFLORA scoring/lineage and paper differences remain in F1 audit; beta vectors are not native continuous fMRI foundation inputs.
 
-- A random-CBraMod dispatch/cache bug mixed pretrained and random features; the old −0.0300 result is invalid. Corrected P0 result is reported as 0.2599.
-- LaBraM official/fork source parity passed for the tested frozen path, but the historical contextual cache replay exceeded declared tolerance (max abs 0.0302734; RMSE 0.00590273); its checkpoint/source provenance remains incomplete.
-- P0 is project-matched development, not exact paper reproduction or independent test evidence.
-- Earlier structured masking/LeJEPA changes did not beat simpler spectral/fusion controls.
+## Exact next task and stop point
 
-## Skills
+Finish independent source/document consistency checks for MM-0/MM-1 and record one scoped local documentation-only commit. Then stop for researcher review. Do not start MM-2, execute BrainFLORA, or acquire data. Any future MM-2 request must first settle publication overlap and approve exact CineBrain/NATVIEW synchronization/native-input tests. If no native fMRI path exists, revise the claim rather than substituting non-native vectors.
 
-Read and apply the repository-local `.agents/skills/source-driven-development/SKILL.md` throughout implementation, `.agents/skills/verification-before-completion/SKILL.md` after each implementation, and `.agents/skills/systematic-debugging/SKILL.md` if a verification fails or a result deviates. All were manually read for F0/F1; automatic activation is not claimed.
-
-## Exact next proposed task and stopping point
-
-Prepare for **F2a only**: after explicit approval, stage only the manifest-listed one-subject assets, create a disposable isolated environment, verify file hashes and rights/path isolation, then run the exact one-subject command in `FIRST_REPRODUCTION_PROPOSAL.md` under a proposed 2 aggregate A6000-hour cap for F2a+F2b combined. Review F2a technical evidence before asking for or proceeding to F2b. No command is authorized now.
-
-Stop at MM-1.1F. Do not download assets, install packages, run code, launch jobs, begin MM-1.2, implement foundation encoders or NeuroPlatonic, touch ICME, access locked data, or push remotely.
+Required skills: `.agents/skills/source-driven-development/SKILL.md`, `.agents/skills/verification-before-completion/SKILL.md`, `.agents/skills/systematic-debugging/SKILL.md`, and `skills-lock.json`. Applied manually; automatic skill activation is not claimed.

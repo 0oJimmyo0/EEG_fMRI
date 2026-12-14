@@ -1,5 +1,7 @@
 # Research direction comparison
 
+> **Historical MM-1.1R record.** The semantic-first recommendation in this file is retained with its original evidence and rationale. V2 revises the future primary candidate to simultaneous physiological alignment, conditional on native input and synchronization gates; see `RESEARCH_POSITIONING_V2.md` and `REVISED_DATASET_PORTFOLIO.md`.
+
 | Dimension | A — semantic Platonic alignment | B — physiological Platonic alignment | C — participant-level multimodal transfer |
 |---|---|---|---|
 | Main data | THINGS-EEG2, THINGS-fMRI, THINGS-Images; separate participants/acquisitions | CineBrain simultaneous EEG/fMRI/ECG, audiovisual naturalistic viewing | LEMON EEG/fMRI from the same people but separate recordings |

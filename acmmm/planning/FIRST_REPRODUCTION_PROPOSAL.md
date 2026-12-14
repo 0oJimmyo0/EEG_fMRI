@@ -1,5 +1,7 @@
 # F2 proposal: official BrainFLORA fMRI retrieval checkpoint evaluation
 
+> **Status update (2026-12-13): PAUSED.** This F2a/F2b proposal remains preserved as the historical BrainFLORA preflight. The researcher is reviewing the revised simultaneous physiological direction and publication-scope matrix. No command below is authorized now. BrainFLORA remains a conditional semantic benchmark, not the selected primary physiological experiment.
+
 **Proposal only. Not run or authorized by this document.** This proposes a bounded current-code checkpoint evaluation, not an exact proceedings-era numerical reproduction and not a NeuroPlatonic experiment.
 
 ## Frozen source and protocol

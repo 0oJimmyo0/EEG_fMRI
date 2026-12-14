@@ -1,5 +1,41 @@
 # Foundation-model and dataset compatibility
 
+## v2 simultaneous-data status
+
+The following older tables preserve the semantic/NeuroSync dataset screen. They do not establish compatibility for a simultaneous physiological dataset.
+
+| Candidate pairing | Status | Required verification before claiming compatibility |
+|---|---|---|
+| CineBrain continuous EEG → LaBraM | UNVERIFIED; potential compatibility after official preprocessing | Exact released continuous products, units, montage/coordinates, sampling, artifact state, boundaries and native context. |
+| CineBrain continuous EEG → CBraMod | UNVERIFIED; potential compatibility after source-verified conversion | Channel order, sampling, patch/window contract, model-supported context and official preprocessing. |
+| CineBrain fMRI/CIFTI → Brain-JEPA | REQUIRES SUBSTANTIAL UNVERIFIED CONVERSION | Brain-JEPA expects 450 ordered Schaefer-400/Tian III-50 ROI series with its temporal/normalization contract. CineBrain CIFTI axis/header/crosswalk not verified; arbitrary vectors are not acceptable. |
+| CineBrain fMRI/CIFTI → Brain-OF | UNVERIFIED | Released checkpoint processor, spatial/temporal contract, and pretraining exposure. |
+| CineBrain fMRI/CIFTI → UBM | REQUIRES VERIFIED STANDARD PROCESSING; currently UNVERIFIED | UBM documentation calls for 91,282 fs_LR grayordinates, 1-Hz sampling and 16-s windows; actual file axis/order, preprocessing and model variant must match. |
+| NATVIEW continuous EEG → LaBraM/CBraMod | UNVERIFIED; likely requires verified preprocessing | Exact sharing runs, marker provenance, units, montage, artifact status and native context. |
+| NATVIEW fMRI → Brain-JEPA/Brain-OF/UBM | UNVERIFIED; likely requires standard spatial processing | Exact derivative, ROI/grayordinate order, TR, normalization/confounds and simultaneously overlapping run. |
+| BrainFLORA/THINGS fMRI response vectors → independent fMRI foundation model | NOT NATIVE COMPATIBLE on the verified released product | F1 audit identifies selected visual beta-response vectors, not continuous ROI/CIFTI series. Keep task-specific unless original signal route and defensible conversion are separately qualified. |
+| BrainFLORA/THINGS EEG epochs → LaBraM/CBraMod | UNVERIFIED; original acquisition/reprocessing likely required | Released epochs do not establish native context. Do not concatenate unrelated trials to satisfy a window. |
+
+No model import, signal, checkpoint or inference was used to establish these labels. Proceed only through a separately approved MM-2 audit.
+
+## v2 simultaneous-data status
+
+The tables below preserve the earlier semantic/NeuroSync dataset screen. They are not evidence that a selected simultaneous dataset has passed native inference. For the v2 direction, the current source-level screen is:
+
+| Candidate pairing | Status | Required verification before any compatibility claim |
+|---|---|---|
+| CineBrain continuous EEG → LaBraM | UNVERIFIED; potential compatibility after official preprocessing | Exact released continuous products, units, montage/coordinates, sampling, artifact state, boundaries and native temporal context. |
+| CineBrain continuous EEG → CBraMod | UNVERIFIED; potential compatibility after source-verified conversion | Channel order, sampling, patch/window contract, model-supported context and official preprocessing. |
+| CineBrain fMRI/CIFTI → Brain-JEPA | REQUIRES SUBSTANTIAL UNVERIFIED CONVERSION | Brain-JEPA expects 450 ordered Schaefer-400/Tian III-50 ROI series with its temporal/normalization contract. CineBrain CIFTI axis/header/crosswalk not verified; arbitrary voxel/ROI vectors are not acceptable. |
+| CineBrain fMRI/CIFTI → Brain-OF | UNVERIFIED | Released checkpoint processor, exact spatial and temporal contract, and checkpoint training exposure. |
+| CineBrain fMRI/CIFTI → UBM | REQUIRES VERIFIED STANDARD PROCESSING; currently unverified | UBM source documents 91,282 fs_LR grayordinates, 1-Hz temporal sampling and 16-s windows; actual CIFTI ordering, processing pipeline and exact released model must match. |
+| NATVIEW continuous EEG → LaBraM/CBraMod | UNVERIFIED; likely requires verified preprocessing | Exact shareable runs, marker provenance, units, montage, artifact-cleaned/raw status and native context. |
+| NATVIEW fMRI → Brain-JEPA/Brain-OF/UBM | UNVERIFIED; likely requires standard spatial processing | Exact derivative, ROI/grayordinate order, TR, normalization, confounds and simultaneously overlapping run. |
+| BrainFLORA/THINGS fMRI response vectors → independent fMRI foundation model | NOT NATIVE COMPATIBLE on the verified released product | F1 audit identifies selected visual beta-response vectors, not continuous ROI/CIFTI time series. Preserve as task-specific semantic retrieval only unless original acquisition and defensible conversion are separately qualified. |
+| BrainFLORA/THINGS EEG epochs → LaBraM/CBraMod | UNVERIFIED; original acquisition/reprocessing likely required | Released epochs do not establish native context. Do not concatenate unrelated trials to satisfy a model window. |
+
+No model import, signal, checkpoint or inference was used to establish these labels. Proceed only through a separately approved MM-2 native-input audit.
+
 **Interpretation:** Documentation compatibility is not inference validation. No model was imported, weights downloaded or inference run for MM-1.1. Source revisions are pinned only where the project had already recorded them in the inspected baseline files; public-web checks of other repositories used their official default-branch documentation, not an immutable source checkout. Those rows remain partial until commit hashes and source blobs are captured.
 
 | Model | Official source and documented native input | Dataset fit under public metadata | Classification / unresolved requirements |
