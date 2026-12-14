@@ -1,5 +1,7 @@
 # MM-2R verification report
 
+> **Superseded status note (2026-12-14):** The original report below records the pre-authorization state and must be read as historical. The researcher subsequently confirmed NITRC/INDI registration and noncommercial academic use, approved the one-run scope, and the exact 17-object transfer and CPU inspection were completed under MM-2A.2. See `MM_2A_ACQUISITION_VERIFICATION.md` and `MM_2A_RECORDING_VERIFICATION.md` for the current outcome. Registration and provider access are no longer pending for the completed scope. No additional supervisor/IRB requirement was established by repository policy; this records the researcher's statement and does not purport to make a separate institutional determination.
+
 **Date:** 2026-12-14. **Scope:** repository authorization diagnosis, proposed policy amendment, public NATVIEW/Brain-JEPA/BrainLM metadata, and read-only ACCRE feasibility. No policy or executable guard was modified.
 
 ## Repository, skills, and policy

@@ -1,6 +1,6 @@
 # Native fMRI temporal-input contract — source-level qualification
 
-**No checkpoint was downloaded and no forward inference was run.** This document distinguishes native pretraining/context specifications from shapes accepted by source code and third-party adaptations.
+**One NATVIEW recording is now inspected; no checkpoint was downloaded and no forward inference was run.** This document distinguishes native pretraining/context specifications from shapes accepted by source code and third-party adaptations.
 
 ## Brain-JEPA (preferred conditional independent anchor)
 
@@ -24,4 +24,15 @@ The [NeuralBench Brain-JEPA documentation](https://facebookresearch.github.io/ne
 
 ## Anchor recommendation and stop condition
 
-Retain Brain-JEPA as the first *conditional* independent fMRI anchor because its source's effective temporal downsampling (~2.205 s) is closest to NATVIEW's acquired 2.1-s TR. Do not claim the native path is verified: the Tian-S3/450 extraction and checkpoint lineage/license are unresolved, and a 600-s run supplies only one nonoverlapping full-context candidate. BrainLM is a conditional alternative for a distinct context/support study, but its 424-AAL spatial extraction and much slower acquired temporal sampling make it a poor drop-in substitute. If the future scientific task requires multiple nonoverlapping full-native-context retrieval candidates, one NATVIEW run is insufficient; obtain a separate approved longer-recording plan or select a different qualified dataset/model. Do not shorten, pad, upsample or concatenate unrelated samples to manufacture compatibility.
+Retain Brain-JEPA as the first *conditional* independent fMRI anchor because its source's effective temporal downsampling (~2.205 s) is closest to NATVIEW's acquired 2.1-s TR. Do not claim the native path is verified: the Tian-S3/450 extraction, spatial transform and checkpoint lineage/license are unresolved. BrainLM is a conditional alternative for a distinct context/support study, but its AAL spatial extraction and slower native sampling make it a poor drop-in substitute. Do not shorten, pad or concatenate unrelated samples to manufacture compatibility.
+
+## Actual NATVIEW support check (MM-2A.2)
+
+The selected processed EEG set has 639.468 seconds of samples, but ten EEGLAB `boundary` annotations mark discontinuities. The union of clipped boundary intervals is about 14.876 seconds and the longest boundary-free segment is about 356.86 seconds. This is an upper bound before any new filtering/resampling margin. The BOLD series has 288 volumes at TR 2.1 seconds (nominal sample support about 604.8 seconds), but its exact volume-to-EEG time map is unresolved: the EEG event table has 286 `R128` markers, two fewer than BOLD volumes, and two R128 intervals differ from 2.1 seconds by more than 50 ms. No alignment, lag selection or temporal window was generated.
+
+- A 30-second CBraMod temporal context can fit several times within the longest uninterrupted EEG segment, but only after validating its 250-to-200-Hz resampling and channel contract. This does not create independently paired retrieval candidates.
+- A 160-frame Brain-JEPA input at 2.1-s sampling spans about 334 seconds between first and last samples and could fit once within the longest boundary-free segment if timing and spatial representation are established. It cannot yield multiple nonoverlapping full-context retrieval candidates on this run. Matching the source's approximately 2.205-s spacing would require an explicitly reviewed temporal resampling/adaptation.
+- BrainLM's 200 frames at 2.1 seconds span about 418 seconds between first and last samples, longer than the longest boundary-free EEG interval; it is unsuitable for a common full-support window on this run without changing its input contract.
+- The two physio sidecars each contain 452 rows but declare 62.5-Hz sampling. Their timestamps span about 606.88 seconds at a median interval of 2.08 seconds, the trigger value is constant, and the files are byte-identical. They do not establish a valid uniform 62.5-Hz trigger stream or resolve the clock map.
+
+Thus the run supports at most a future single-pair native-forward smoke after spatial and timing resolution; it cannot support a long-context, same-run multi-candidate retrieval diagnostic. MM-2A.2 did not authorize atlas extraction or inference.

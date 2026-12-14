@@ -1,6 +1,6 @@
 # ACM MM resource budget (planning only)
 
-Hardware provisionally available: two RTX A6000 GPUs with 48 GB each, plus Slurm/cluster infrastructure. Availability is not continuous. No MM-0/MM-1 GPU allocation is authorized or used.
+Hardware provisionally available: two RTX A6000 GPUs with 48 GB each, plus Slurm/cluster infrastructure. Availability is not continuous. Planning envelopes below do not permanently cap publication-quality scope or authorize jobs.
 
 | Future phase | Provisional aggregate A6000 GPU hours | Purpose/limit |
 |---|---:|---|
@@ -16,4 +16,10 @@ Hardware provisionally available: two RTX A6000 GPUs with 48 GB each, plus Slurm
 
 Prefer frozen pretrained encoders, cached embeddings with full provenance, CPU linear/geometry baselines, and single-GPU jobs. Avoid full foundation pretraining, large generative/video diffusion replication, large joint multimodal pretraining, and combinatorial searches. Storage cannot be credibly estimated until exact approved source manifests, sample counts, embedding dimensions/layers and precision are known; do not infer subset sizes from repository card totals.
 
-**Current consumption:** zero signal/checkpoint bytes, zero dependency installs, zero GPU-hours and zero Slurm jobs in MM-0/MM-1. Read-only Git metadata and public paper/source pages only.
+## Publication-quality expansion rule
+
+Begin with one technically qualified dataset, one independent EEG/fMRI foundation pair, frozen representations, strong conventional baselines and lightweight learning. This is an iteration strategy, not a permanent limit on the final paper. After each verified milestone, assess whether more participants, datasets, acquisition conditions, backbones, calibration draws, unpaired data or functional tasks are needed for a named claim or likely reviewer concern. Estimate cost, explain the evidence gained, and seek bounded additional authorization where appropriate. Do not reject scientifically necessary evidence solely because it exceeds this provisional envelope. Keep smoke tests distinct from publication-grade evidence and do not claim generalization beyond independent samples actually tested. All data and compute expansion still requires stage-specific authorization.
+
+Before publication, verify contribution differentiation, multimedia relevance, strong matched comparators, necessary ablations, paired-supervision efficiency, appropriate independent generalization, participant-level analysis, reproducibility and overlap policies.
+
+**Current MM-2A.2 consumption:** 129,120,194 bytes transferred from the exact approved NATVIEW allowlist; 17 files stored outside Git, with no archive expansion; 0 checkpoints, 0 dependency installs, 0 GPU-hours and 0 Slurm jobs. The downloaded recording was CPU-inspected. No model experiment occurred.

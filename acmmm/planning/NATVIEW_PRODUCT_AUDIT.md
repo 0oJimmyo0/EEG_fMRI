@@ -1,6 +1,6 @@
 # NATVIEW product audit — MM-2A.1
 
-**Status: PARTIAL; no signals or signal headers inspected.** Public source, file-list and object-HEAD metadata checked 2026-12-13. No acquisition is authorized by this audit.
+**Historical MM-2A.1 status (2026-12-13):** This source-only audit correctly recorded that no signals or headers had yet been inspected and that this audit itself granted no acquisition. Those statements are superseded by the separately approved MM-2A.2 scope and actual acquisition. The current acquisition/recording results are in `MM_2A_ACQUISITION_VERIFICATION.md` and `MM_2A_RECORDING_VERIFICATION.md`; no additional data access is authorized.
 
 ## Sources and release identity
 

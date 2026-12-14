@@ -1,6 +1,6 @@
 # Native EEG model contracts — source-level only
 
-**Status: CONDITIONAL; no native forward pass or data inspection.** Revisions are public Git `HEAD` values observed 2026-12-13; checkpoint files were not downloaded.
+**Status: conditional input pathway from one actual recording; no model forward pass.** Source revisions below are preserved; no checkpoint was downloaded. The authorized processed EEG set was inspected on CPU.
 
 | Model | Source and verified contract | Dataset implications / unresolved items |
 |---|---|---|
@@ -11,5 +11,6 @@
 ## Status by source dataset
 
 - CineBrain: **CONDITIONAL NATIVE PATH** for CBraMod/LaBraM/UBM only if one contiguous run and the official sampling/channel contracts are verified from actual archive metadata. Current paper/card disagreement on channel/ECG description is unresolved.
-- NATVIEW: **CONDITIONAL NATIVE PATH** for LaBraM/CBraMod after verified raw/derivative continuity, unit/reference, channel map and scanner-artifact processing. The 5000 Hz public catalog metadata is not a preprocessing recipe.
+- NATVIEW actual inspected EEG: 60 EEG channels, 250 Hz, 159,867 samples (639.468 s), common-average reference reported, provider channel units `uV`, channel positions present and 60/60 EEG labels matched the electrode table. All inspected EEG samples were finite and no channel was constant under the prespecified numerical check. Ten `boundary` annotations remain; longest boundary-free interval is 356.86 s. Official source documents the processing pipeline (R128 gradient correction; QRS/pulse removal; resample 250 Hz; 0.3–50 Hz; cleaning/ASR; average reference; ICA), but per-run logs and filter settings are absent from the acquired derivatives. Thus continuity is only segment-wise, not run-wide.
+- NATVIEW model bridge: **CONDITIONAL** for CBraMod after reviewing its exact electrode-layout and 200-Hz processing contract; this recording needs resampling and the 60-channel mapping must be validated. **NON-NATIVE ADAPTATION REQUIRED / PARTIAL** for LaBraM because the released derivative is 250 Hz and has been filtered to 0.3–50 Hz, unlike its documented 200-Hz, 0.1–75-Hz plus notch recipe. No inference has verified either path.
 - No model is **NATIVE VERIFIED**. Tensor-shape compatibility is not methodological verification.

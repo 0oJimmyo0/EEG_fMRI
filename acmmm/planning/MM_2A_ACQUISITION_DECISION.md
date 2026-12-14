@@ -1,39 +1,34 @@
-# MM-2A acquisition decision — NATVIEW technical smoke
+# MM-2A acquisition decision and outcome
 
-**Date:** 2026-12-14. **Decision type:** technical-acquisition priority only; the repository scope is approved, while actual transfer is conditional on external access gates and a fresh receipt. This is not final primary-dataset selection.
+**Date:** 2026-12-14. **Scope:** one NATVIEW Inscapes development recording, exact 17-object allowlist. This is a technical feasibility acquisition, not final selection of the paper's primary cohort.
 
-## Decision
+## Decision and authorization
 
-Prefer the original-provider NATVIEW Inscapes 600-second matched EEG–fMRI recording for the first bounded technical acquisition. The narrow repository amendment is now approved and in `AGENTS.md`. Transfer remains **conditional on** NITRC/INDI registration and noncommercial research-use basis, applicable institutional HRPP/IRB status, use of the verified ACCRE gateway and writable group PanFS storage, current provider metadata, and a fresh exact-file audit receipt.
+The original-provider NATVIEW run was retained as the first technical sample because the exact objects could be fetched individually over HTTPS, within a 129,120,194-byte allowlist. The researcher confirmed NITRC/INDI registration and noncommercial academic use. The repository owner approved and applied the narrow MM-2A.2 exception. The researcher stated there is no IRB concern; repository policy did not specify an additional supervisor approval. No further institutional requirement was inferred.
 
-The metadata-qualified candidate is selected deterministically by the rule in `NATVIEW_ACQUISITION_CONTRACT.md`; its participant identifier and exact S3 keys are in the owner-only private allowlist outside Git. The candidate is assigned technical-development status and is not an untouched confirmation participant. No signal payload, archive member or signal header has been accessed. Public manifest metadata and per-object HTTP HEAD properties only were inspected.
+The standing evidence-driven expansion principle does not expand this completed one-run authorization. No other participant, recording, dataset, stimulus, atlas or checkpoint was acquired.
 
-## Why NATVIEW precedes CineBrain for this narrow purpose
+## Acquisition outcome
 
-| Criterion | NATVIEW | CineBrain |
-|---|---|---|
-| Individual products | Official NITRC CSV can be row-filtered to individual S3 objects. | Previously inspected release exposes participant-level TAR archives; a documented one-run retrieval route is still unresolved. |
-| Smallest metadata-listed pair | 10 core objects total 128,150,648 bytes; 17 including optional QC total 129,120,194 bytes. | Example participant preprocessed EEG+fMRI TAR pair totals 16,072,488,960 bytes. |
-| Recording task | Inscapes is provider-described as simultaneous EEG–fMRI, 600 seconds, TR 2.1 seconds. | Naturalistic audiovisual, simultaneous; separate CIFTI advertised but axis/order/license unresolved. |
-| Current hard gaps | NITRC registration/terms, applicable institutional status, actual timing/continuity, Tian-S3 450 ROI path, exact-object transfer route verification. | Archive member/granularity, continuity, CIFTI axes/order/license, release lag convention. |
+- Fresh scope receipt: PASS, stored privately.
+- Current HTTPS HEAD checks: 17/17 exact byte count, ETag and Last-Modified match with the private allowlist.
+- Transfer mechanism: exact-object HTTPS via the original public S3 virtual-hosted endpoint with TLS verification. AWS CLI was unavailable. A small allowlisted metadata object verified GET behavior before the full transfer.
+- Acquired: 17/17 files, 129,120,194 bytes. Each local byte count and local SHA-256 is verified and recorded privately. The provider supplied no independent SHA-256; local hashes identify the acquired bytes but do not establish provider authenticity.
+- Destination: owner-only persistent ACCRE project storage outside all Git worktrees. No archive expansion; no GPU/Slurm use.
+- One initial curl attempt failed before a URL was passed and transferred zero bytes. The omitted positional URL was identified, the corrected command passed a small exact-object GET check, and the approved transfer then completed. This failure and correction remain in private evidence.
 
-NATVIEW is smaller and has a clearer file-level acquisition path. That is not evidence that it is a better final scientific cohort. CineBrain remains a major later multimedia candidate and may be more suitable to a task-specific audiovisual claim after its products pass qualification.
+## Actual recording qualification
 
-## Foundation-model implication
+The EEG file is readable as 60 EEG channels at 250 Hz, with 159,867 samples and a 639.468-second array. It includes ten boundary annotations, with a longest boundary-free interval of about 356.86 seconds. The official preprocessing source documents gradient artifact correction using `R128`, QRS/pulse correction, resampling to 250 Hz, non-EEG channel removal, 0.3–50 Hz filtering, cleaning/ASR, average reference and ICA/ICLabel. Per-run execution logs were not in the allowlist, so source code is processing provenance, not an independent proof that every operation completed for this file.
 
-CBraMod/LaBraM have a conditional continuous-EEG route only after channel/unit/sampling/continuity verification. Brain-JEPA is the preferred conditional independent fMRI anchor because its source training path downsamples to approximately 2.205-second samples, near NATVIEW's 2.1-second TR. However, NATVIEW does not provide the required 450 Tian-S3 + Schaefer-400 tensor directly in the current allowlist, and one 600-second run supports only one nonoverlapping full 160-frame Brain-JEPA context. Therefore the proposed acquisition can qualify input and timing feasibility but cannot support the planned full-context multi-candidate diagnostic by itself.
+The BOLD NIfTI is a 4-D, 288-volume series at TR 2.1 seconds. Its filename and 3-mm grid indicate an MNI152 derivative, but both qform/sform codes are 1 (scanner-anatomical), not a standard-space code. This conflicts with using the file as a confirmed MNI atlas space. A finite, 288-row six-column motion-confound file is present.
 
-BrainLM is not a drop-in rescue: its released checkpoint contract is 424 AAL-424 regions ordered by Y-coordinate by 200 frames; its pretraining temporal interval is materially faster than NATVIEW, and the official model route also needs unprovided AAL extraction/coordinates. See `NATIVE_FMRI_TEMPORAL_CONTRACT.md`.
+Exact timing remains unresolved. The EEG event table contains 286 `R128` events, while the NIfTI contains 288 volumes; two inter-event intervals deviate by more than 50 ms from 2.1 seconds. The two 452-row scanner-trigger physio sidecars are byte-identical, have constant trigger values, and declare 62.5 Hz despite timestamp rows spanning roughly 607 seconds at about 2.08-second intervals. They do not independently resolve a scanner-to-EEG clock map. No lag was applied or estimated.
 
-## Historical correction
+## Model implications and next gate
 
-The earlier MM-2A decision held both datasets because licensing and run-level products were unresolved. This source-only follow-up found the original NATVIEW provider explicitly states CC BY 4.0 for data/code and describes consent for open-science sharing, while the central FCP/INDI site separately requires NITRC registration and restricts its stated usage right to noncommercial use. It also revealed an official row-filtered file-list acquisition path and exact object-size metadata. Registration and institutional interpretation remain unresolved, and native fMRI compatibility is unverified. Repository scope is now authorized by the additive exception. The old “no run manifest” finding is superseded only as to file selection/size; actual signals remain uninspected.
+EEG input is a conditional path for CBraMod after its source-specific channel/time contract is verified; LaBraM additionally has a passband mismatch with the documented NATVIEW pipeline. Neither model was loaded. No native fMRI path is currently qualified: Brain-JEPA requires a valid ordered 450-region Tian-S3/Schaefer representation and verified coordinate transform; BrainLM similarly requires exact AAL-424 extraction; Brain-OF requires a documented ROI path; UBM requires the fs_LR CIFTI representation, which was not acquired. No model was run.
 
-## Status
+**MM-2A.2 aggregate status: PARTIAL.** Acquisition passed, but exact timing correspondence and the spatial coordinate contract remain unresolved. The smallest next research action is source-level resolution of (1) the NIfTI standard-space transform/provenance and (2) per-volume timing/dummy-volume mapping for this exact release. A separate MM-2B authorization is required before any atlas extraction, checkpoint download or native forward pass.
 
-- Repository authorization: APPROVED and applied additively in root `AGENTS.md` for MM-2A.2 only; executable guards unchanged.
-- Dataset/file metadata qualification: PARTIAL; exact private allowlist exists; public summary is in `MM_2A_ACQUISITION_MANIFEST.md`.
-- Data-use basis: PARTIAL; registration required; resolve use terms for intended institutional work before transfer.
-- Transfer infrastructure/quota: ACCRE gateway and group PanFS capacity verified; quota 25.5/25.9 TiB. `curl`/`wget` are available. AWS CLI module load fails under the site's module error; exact-object HTTPS fallback still requires a post-registration HEAD preflight.
-- MM-2A.2: NOT RUN. No participant signal or signal header access.
-- MM-2B: NOT AUTHORIZED. No checkpoints or inference.
+CineBrain remains a later multimedia candidate, not an automatic next acquisition. Any dataset/backbone/participant expansion must be proposed after a verified milestone with its scientific claim, cost and bounded authorization.

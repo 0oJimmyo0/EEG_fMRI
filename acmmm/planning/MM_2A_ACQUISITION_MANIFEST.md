@@ -1,6 +1,6 @@
 # MM-2A public-safe acquisition manifest
 
-**Proposal only. No payload downloaded, no signal header inspected, and no participant-level manifest committed.** Exact subject and object keys, per-object ETags/Last-Modified, and source-list hashes are in an owner-only private JSON allowlist outside the repository worktree.
+**Acquisition complete (2026-12-14).** The exact approved 17-object allowlist was acquired; no participant-level manifest, object keys, source-list hashes or local paths are committed. Private local SHA-256 and provider object metadata are retained in the owner-only acquisition record outside Git.
 
 ## Selected metadata-only candidate
 
@@ -36,11 +36,19 @@ The core objects each had provider `Content-Length`, ETag and Last-Modified meta
 
 The Schaefer-400 TSV alone does not satisfy Brain-JEPA's Tian-S3-50 plus Schaefer-400 input. The manifest excludes T1 anatomy, all other runs, raw EEG/BOLD payloads, videos/stimuli, whole-subject archives, atlas downloads and all checkpoints.
 
-## Footprint and caps
+## Original pre-acquisition footprint estimate
 
-- Proposed payload: 128,150,648 bytes core, or 129,120,194 bytes with all optional QC; both below 20,000,000,000 bytes.
+- The initial estimate was 128,150,648 bytes for the core or 129,120,194 bytes with optional QC; the approved optional-QC-inclusive 17-file allowlist was subsequently acquired at exactly 129,120,194 bytes.
 - Files are individually addressed BIDS-style objects, not an archive, so no extraction expansion is expected. Preserve `.nii.gz` compressed.
-- Proposed maximum for staging plus one verification copy: 258,240,388 bytes, plus filesystem allocation overhead; this is a planning margin. Group quota is separately verified in `NATVIEW_ACQUISITION_CONTRACT.md`; the dedicated child destination is not yet created.
-- The 50 GB cap is not the limiting factor. Read-only `accre_storage` reports group storage usage/quota/limit of 24.0/25.5/25.9 TiB (last updated 2026-12-13); the existing project directory is writable under the group PanFS `/data` storage. A dedicated owner-only child destination must be created after external permissions and the fresh receipt pass. The current ACCRE gateway has working HTTPS metadata access and `curl`/`wget` installed. No signal transfer has occurred.
+- The initial staging estimate was at most 258,240,388 bytes plus filesystem allocation overhead. The actual files remain compressed in owner-only persistent project storage outside Git. Fresh receipt, destination permission, quota and transfer outcomes are recorded in `MM_2A_ACQUISITION_VERIFICATION.md`.
 
-No dataset payload may be transferred until the approved scope exception's provider registration/terms and applicable institutional determination are confirmed, the exact destination is prepared, current provider metadata are revalidated, and a fresh private receipt validates the exact 17-object allowlist.
+## Actual transfer and storage outcome
+
+- Researcher confirmed active NITRC/INDI registration and noncommercial academic research use. The current repository scope authorizes only this one run and exact 17 objects. No separate institutional approval requirement was found in governing repository policy; the researcher stated there is no IRB concern.
+- All 17 object identities were rechecked by HTTPS HEAD against the existing private manifest (size, ETag and Last-Modified matched), and the fresh private pre-transfer receipt passed before GET.
+- Exact-object HTTPS through the official public S3 virtual-hosted endpoint was used with verified TLS. AWS CLI was unavailable; no package/module workaround was attempted. The direct HTTPS GET succeeded on an allowlisted metadata sidecar before the full transfer.
+- Acquired bytes: **129,120,194**; exact 17-file set verified by expected path, byte count and locally recorded SHA-256. No provider cryptographic SHA-256 was available; local SHA-256 verifies local file identity only.
+- Files are stored in owner-only persistent ACCRE project storage outside all Git worktrees. The NIfTI remained compressed; no extraction occurred. Observed additional storage is the file payload plus filesystem allocation, within the 50 GB cap.
+- No other participant, run, dataset, stimulus, atlas or checkpoint was acquired. GPU-hours and Slurm jobs: zero.
+
+See `MM_2A_ACQUISITION_VERIFICATION.md` and `MM_2A_RECORDING_VERIFICATION.md` for source, timing and methodological limitations.
