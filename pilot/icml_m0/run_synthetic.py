@@ -20,7 +20,7 @@ from scipy.stats import t as student_t
 
 
 ROOT = Path(__file__).resolve().parent
-CONFIG = ROOT / "config_v3.json"
+CONFIG = ROOT / "config_v4.json"
 SCENARIO_SEED = {"stable_shared": 1, "partial_private": 2,
                  "group_rotation": 3, "nuisance_sign_reversal": 4}
 
@@ -203,7 +203,7 @@ def grouped_oof(groups, alpha: float):
     return out
 
 
-def fit_gate(groups, oof, robust: bool, risk_lambda: float):
+def fit_gate(groups, oof, robust: bool, risk_lambda: float, *, coordinatewise=False):
     # Targets and parent predictions are centered by each fold's fitting-group mean.
     # The synthetic DGP has zero population means; the fold mean correction below
     # preserves the train-only centering protocol under finite sampling.
@@ -213,6 +213,10 @@ def fit_gate(groups, oof, robust: bool, risk_lambda: float):
         train_mean = np.concatenate([g[1] for g in fit]).mean(axis=0)
         ys.append(y - train_mean)
         ps.append(oof[i] - train_mean)
+    if not robust and coordinatewise:
+        den = sum(np.sum(p * p, axis=0) for p in ps)
+        num = sum(np.sum(p * y, axis=0) for p, y in zip(ps, ys))
+        return np.clip(np.divide(num, den, out=np.zeros_like(num), where=den > 0), 0.0, 1.0)
     if not robust:
         den = sum(float(np.sum(p * p)) for p in ps)
         num = sum(float(np.sum(p * y)) for p, y in zip(ps, ys))
@@ -232,6 +236,12 @@ def fit_gate(groups, oof, robust: bool, risk_lambda: float):
     if not result.success:
         raise RuntimeError(f"reliability gate optimization failed: {result.message}")
     return result.x[:-1]
+
+
+def apply_gate(model, x, gate):
+    """Gate deviations from the training mean, as in fit_gate and the risk identity."""
+    ym = model[1]
+    return ym + (predict(model, x) - ym) * gate
 
 
 def metric_rows(groups, predictions):
@@ -273,8 +283,11 @@ def run_replicate(seed, scenario, n, cfg, train_groups=None):
         "group_robust_ridge": robust,
     }
     predictions = {name: [predict(model, g[0]) for g in te] for name, model in models.items()}
-    predictions["pooled_oof_shrinkage"] = [predict(ridge, g[0]) * global_gate[0] for g in te]
-    predictions["gcpra_diagonal_gate"] = [predict(ridge, g[0]) * robust_gate for g in te]
+    predictions["pooled_oof_shrinkage"] = [apply_gate(ridge, g[0], global_gate[0]) for g in te]
+    predictions["gcpra_diagonal_gate"] = [apply_gate(ridge, g[0], robust_gate) for g in te]
+    if "pooled_oof_diagonal_shrinkage" in cfg.get("methods", []):
+        diagonal = fit_gate(tr, ridge_oof, False, cfg["group_risk_lambda"], coordinatewise=True)
+        predictions["pooled_oof_diagonal_shrinkage"] = [apply_gate(ridge, g[0], diagonal) for g in te]
     predictions["oracle_conditional_mean"] = [g[2] for g in te]
     rows = []
     for method, pred in predictions.items():
@@ -325,7 +338,10 @@ def paired_comparisons(raw_rows):
         for groups in sorted({k[1] for k in paired if k[0] == scenario}):
           for total_pairs in sorted({k[2] for k in paired if k[0] == scenario and k[1] == groups}):
             reps = [v for (s, gg, tt, _), v in paired.items() if s == scenario and gg == groups and tt == total_pairs]
-            for comparator in ("ridge", "reduced_rank_ridge", "pooled_oof_shrinkage", "group_robust_ridge"):
+            comparators = ["ridge", "reduced_rank_ridge", "pooled_oof_shrinkage", "group_robust_ridge"]
+            if all("pooled_oof_diagonal_shrinkage" in rep for rep in reps):
+                comparators.append("pooled_oof_diagonal_shrinkage")
+            for comparator in comparators:
                 delta = np.array([float(rep["gcpra_diagonal_gate"]["mean_group_mse"])
                                   - float(rep[comparator]["mean_group_mse"]) for rep in reps])
                 half = (float(student_t.ppf(0.975, len(delta) - 1) * delta.std(ddof=1) / np.sqrt(len(delta)))
@@ -367,7 +383,7 @@ def group_count_comparisons(raw_rows):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--output", type=Path, default=ROOT / "results_v3")
+    parser.add_argument("--output", type=Path, default=ROOT / "results_v4")
     args = parser.parse_args()
     started = time.perf_counter()
     cfg = json.loads(CONFIG.read_text())
@@ -381,7 +397,7 @@ def main():
     summary = aggregate(raw)
     paired = paired_comparisons(raw)
     group_counts = group_count_comparisons(raw)
-    args.output.mkdir(parents=True, exist_ok=True)
+    args.output.mkdir(parents=True, exist_ok=False)
     (args.output / "config.json").write_text(json.dumps(cfg, indent=2) + "\n")
     for filename, rows in (("raw_results.csv", raw), ("aggregate_results.csv", summary)):
         with (args.output / filename).open("w", newline="") as f:
