@@ -1,0 +1,34 @@
+{
+  "stage": "S2 downstream feasibility",
+  "execution_status": "NOT RUN: downstream training/evaluation awaits explicit execution approval",
+  "locked_test_accessed": false,
+  "primary_metric": "participant-macro balanced accuracy",
+  "methods": [
+    {
+      "id": "cbramod_pretrained_frozen",
+      "method": "Pinned official pretrained CBraMod encoder, frozen, paired with the authors' ISRUC downstream head structure for sleep; for ERP, use the same separately specified compact token readout as the random arm. The ERP head is a task adaptation, not an official CBraMod ERP reproduction.",
+      "sleep": "not run",
+      "erp": "not run"
+    },
+    {
+      "id": "cbramod_random_frozen",
+      "method": "Same official CBraMod architecture and matched task readout, independently initialized random encoder; no pretrained tensor loading",
+      "sleep": "not run",
+      "erp": "not run"
+    },
+    {
+      "id": "sleep_bandpower_covariance",
+      "method": "Train-fitted band-power and covariance features with a regularized classifier; all normalization and selection fit within training participants",
+      "sleep": "not run",
+      "erp": "not applicable"
+    },
+    {
+      "id": "erp_xdawn_shrinkage_lda",
+      "method": "Officially documented MOABB xDAWN plus shrinkage LDA reference, adapted to participant-disjoint evaluation; fit transforms on training participants only",
+      "sleep": "not applicable",
+      "erp": "not run"
+    }
+  ],
+  "shared_readout_and_splits": "To be sealed after dataset-level signal/label QA and before any model fitting; no validation/test signal or label arrays were read in this S2 metadata pass.",
+  "provenance": "Official CBraMod README and checkpoint path verified in S2 synthetic audit; no model weights or performance results were generated for random initialization."
+}

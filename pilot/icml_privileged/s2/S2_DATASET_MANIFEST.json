@@ -1,0 +1,107 @@
+{
+  "as_of": "2026-12-14",
+  "stage": "S2 bounded downstream feasibility; metadata and file-integrity audit only",
+  "locked_evaluation_data_accessed": false,
+  "datasets": {
+    "isruc_sleep_group1": {
+      "official_source": "https://sleeptight.isr.uc.pt/",
+      "official_dataset_description": "ISRUC-Sleep Group I: 100 subjects, one recording each; recordings visually scored by two experts",
+      "local_copy": "present outside Git; public-safe relative description: data/ISRUC/{seq,labels}",
+      "source_version": "Group I is consistent with the official 100-subject description; exact downloaded release/version is not recoverable from local source metadata",
+      "derived_inventory": {
+        "participant_groups": 100,
+        "sequence_files": 4462,
+        "label_files": 4462,
+        "matching_group_directories": true,
+        "matching_filenames_per_group": true,
+        "sequence_bytes": 25701691136,
+        "label_bytes": 1285056,
+        "sequence_file_bytes_each": 5760128,
+        "label_file_bytes_each": 288,
+        "inventory_used_names_stats_and_SHA256_only": true,
+        "NumPy_arrays_or_label_values_decoded": false,
+        "derived_SHA256_manifest_rows": 8924,
+        "derived_SHA256_manifest_sha256": "9c75b5b7009f25734e6f0a6899a44267536f8fc0e9be52ac35ebc67ec3e6b609",
+        "private_derived_SHA256_manifest": ".work/runs/s2-feasibility/isruc-derived-sha256.tsv"
+      },
+      "preprocessing_source": {
+        "upstream_repository": "https://github.com/wjq-learning/CBraMod",
+        "commit": "b9e961003214326972c567eff390e75b0287e32a",
+        "script": "preprocessing/ISRUC/prepare_ISRUC_1.py",
+        "script_sha256": "938f0228de8c222e3c860f546ad49e39acf6cecf8bbaad88c3488df34f8ec466",
+        "local_EEGxPlore_copy_sha256": "938f0228de8c222e3c860f546ad49e39acf6cecf8bbaad88c3488df34f8ec466",
+        "observed_steps_from_source": [
+          "MNE Raw filtering at 0.3-35 Hz",
+          "50 Hz notch filtering",
+          "active resampling call is commented out",
+          "takes dataframe signal columns 2 through 7 without saving channel names",
+          "truncates to complete 30-second epochs at an assumed 200 Hz",
+          "groups epochs in sequences of 20",
+          "maps source stage IDs 0,1,2,3,5 to contiguous IDs 0-4"
+        ],
+        "raw_source_location_recorded_by_script": "author-configured ISRUC Group I raw directory (not present at the recorded location on this system)",
+        "raw_source_location_available_here": false
+      },
+      "historical_split_metadata": {
+        "manifest": "EEGxPlore-ICASSP experiments/icassp2027/manifests/isruc/split_manifest.json",
+        "manifest_sha256": "253008f042c7698b17e5e9110c62c776d97238ba09ad6ffe82d75ad7b5839c79",
+        "generation_metadata_sha256": "eef82843028fad4e06d78eea757573def214aed96e90ab4c38599ac647c547f9",
+        "unit": "sequence-container filenames grouped by participant folder",
+        "participant_counts": {"train": 70, "validation": 15, "test": 15},
+        "participant_overlap_between_roles": 0,
+        "container_counts": {"train": 3017, "validation": 738, "test": 707},
+        "verified_from_metadata_only": true,
+        "used_for_S2_model_selection_or_evaluation": false
+      },
+      "lineage_and_semantic_gaps": [
+        "No original EDF/REC or expert annotation source files were available at the source path recorded by the preprocessing script.",
+        "The derived arrays do not preserve channel labels, reference derivations, units, sampling-rate metadata, original file hashes or source-to-derivative mapping.",
+        "The six selected channels are positional columns, not named channels; compatibility with the intended CBraMod input has not been semantically established.",
+        "Data/label value alignment, stage frequencies and dropped epochs cannot be confirmed without decoding authorized training/validation arrays.",
+        "The task and participants are previously exposed in EEGxPlore research and are development evidence, not independent confirmation.",
+        "The existing subject-disjoint split is known historically, but all test-role results remain inaccessible in S2."
+      ],
+      "status": "PARTIAL: derived file integrity and participant-disjoint historical role assignment are verified; raw provenance and signal/label semantics remain unverified"
+    },
+    "lee2019_erp": {
+      "official_source": "https://gigadb.org/dataset/100542",
+      "official_loader_documentation": "https://moabb.neurotechx.com/docs/generated/moabb.datasets.Lee2019_ERP.html",
+      "local_raw_copy": false,
+      "source_characteristics": {
+        "participants": 54,
+        "sessions": 2,
+        "EEG_channels": 62,
+        "additional_EMG_channels": 4,
+        "sampling_rate_hz": 1000,
+        "trial_window_seconds": 1,
+        "classes": ["Target", "NonTarget"],
+        "MOABB_selected_subject_access": "Lee2019_ERP.get_data(subjects=[...]) and subject_list support are documented"
+      },
+      "payload": {
+        "NEMAR_v1_0_5_catalog_size_bytes_rounded": 131700000000,
+        "one_listed_GigaDB_ERP_file_example_bytes_rounded": 889240000,
+        "selected_subject_exact_total": "not computed from a complete official GigaDB file inventory",
+        "no_data_downloaded": true
+      },
+      "rights": {
+        "MOABB_source_metadata": "CC0 1.0",
+        "NEMAR_v1_0_5_mirror_metadata": "GPL-3.0",
+        "resolution": "Do not use the NEMAR mirror until its redistribution terms are resolved; candidate source is the original GigaDB release, subject to confirming the applicable dataset license before retrieval."
+      },
+      "model_fit": "The pinned official CBraMod forward accepts synthetic [batch,62,1,200] input. A task pipeline would need a documented 1000-to-200 Hz resampling and unit convention; no ERP signals were loaded.",
+      "status": "METADATA-QUALIFIED CANDIDATE, NOT AUTHORIZED FOR DOWNLOAD OR EXECUTION"
+    },
+    "erp_core_p3": {
+      "official_source": "https://erpinfo.org/erp-core",
+      "data_doi": "https://doi.org/10.18115/D5JW4R",
+      "official_metadata": {
+        "participants": 40,
+        "paradigms": 6,
+        "P3b_component": true,
+        "license": "CC BY-SA 4.0"
+      },
+      "local_copy": false,
+      "status": "NOT SELECTED: fallback has clear rights but is a different oddball protocol and exact P3 task payload/model preprocessing were not qualified in this pass; no download"
+    }
+  }
+}

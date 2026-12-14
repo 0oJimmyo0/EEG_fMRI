@@ -145,9 +145,9 @@
       "kind": "dataset",
       "url": "https://sleeptight.isr.uc.pt/",
       "alternative_url": "https://nemar.org/dataset/nm000111",
-      "license": "Unresolved; NEMAR metadata reports n/a",
-      "local_evidence": "Local derived seq/labels directories each contain 100 group folders and 4,462 files by filesystem metadata only. No arrays/labels opened. No source checksum or split manifest found; provenance unverified. A separate generic metadata directory contains Recording_info.csv, but association with this local cache is not established and it is not treated as dataset provenance.",
-      "status": "Files exist locally as metadata inventory; source/version/labels/split lineage unverified; development-only candidate.",
+      "license": "Confirm official terms before any new download; no new retrieval performed.",
+      "local_evidence": "100 participant folders; 4,462 sequence and 4,462 label files; all derived files SHA-256 hashed as opaque bytes with a private-manifest digest recorded in S2_DATASET_MANIFEST.json. Upstream CBraMod preprocessing script matches the local copy exactly. The source raw files are absent at the path encoded in the script; channel names/derivations and signal-to-label values remain unverified. Historical metadata manifest records 70/15/15 participant groups with zero overlap; it was not used in S2.",
+      "status": "PARTIAL: derived-byte integrity and participant-disjoint historical split verified; source provenance and signal/label semantics unresolved. Previously exposed development benchmark only.",
       "relevance": "Potential slow-state task, not untouched confirmation"
     },
     {
@@ -157,9 +157,9 @@
       "url": "https://gigadb.org/dataset/100542",
       "loader_url": "https://moabb.neurotechx.com/docs/generated/moabb.datasets.Lee2019_ERP.html",
       "alternative_url": "https://nemar.org/dataset/nm000323",
-      "license": "MOABB documentation labels CC0 1.0; NEMAR v1.0.5 identifies GPL-3.0 and 131.7 GB full ERP dataset; establish rights for intended source/derivative and a selected-subject subset before retrieval.",
-      "local_evidence": "No local raw dataset directory found in the project data-root inventory. Official MOABB dataset documentation describes 54 participants, two sessions, 62 EEG channels at 1000 Hz, 1-second Target/NonTarget trials and CC0 metadata; its loader can fetch data. NEMAR lists a 132-GB ERP resource and GPL-3.0; exact source/derivative licensing and selected-subject payload size unresolved. No download.",
-      "status": "Official metadata/access path verified, but local data absent and license/size resolved only partially; viable future transient-task candidate, not ready for execution.",
+      "license": "MOABB metadata labels the original dataset CC0 1.0; NEMAR v1.0.5 mirror labels GPL-3.0. Do not use the mirror pending rights review; confirm applicable original GigaDB terms before download.",
+      "local_evidence": "No local raw copy. MOABB documents subject-selective access; 54 participants, two sessions, 62 EEG plus 4 EMG, 1000 Hz, one-second Target/NonTarget trials. GigaDB lists an ERP file example at about 889.24 MB; NEMAR catalog reports 131.7 GB for its release. Exact selected-subject total was not computed from a complete official file inventory. No download.",
+      "status": "METADATA-QUALIFIED candidate only; selected retrieval is documented, but original-source rights and subset size need resolution before download.",
       "relevance": "Candidate transient task; participant-level grouping required",
       "nemar_url": "https://nemar.org/dataset/nm000323",
       "nemar_version": "v1.0.5 (page inspected 2026-12-14)"

@@ -1,0 +1,33 @@
+{
+  "stage": "S2",
+  "mode": "metadata/source qualification plus CPU synthetic implementation verification only",
+  "approved_operations_used": [
+    "inspect dataset source and preprocessing code",
+    "inspect filenames and file sizes without decoding arrays or labels",
+    "hash local derived artifact bytes to verify file integrity",
+    "load the pinned official checkpoint on CPU using the upstream README path",
+    "synthetic forward, gradient and adapter checks"
+  ],
+  "not_authorized_or_not_executed": [
+    "new dataset downloads",
+    "GPU allocation",
+    "downstream supervised baseline fitting",
+    "paired fMRI adaptation",
+    "locked test access"
+  ],
+  "official_cbramod": {
+    "repository": "https://github.com/wjq-learning/CBraMod",
+    "revision": "b9e961003214326972c567eff390e75b0287e32a",
+    "checkpoint_revision": "500543c7e30bda1b22bfd51a49301b238dee21fd",
+    "checkpoint_sha256": "0792cb808c14e6b7a2bb2ce1dff379bc47bc54c49a779825bdfeb33bf8157178",
+    "checkpoint_bytes": 19775842,
+    "load_behavior": "README-style CBraMod() plus strict load_state_dict(torch.load(..., map_location=cpu))"
+  },
+  "synthetic_shapes": {
+    "isruc_candidate": [1, 6, 30, 200],
+    "lee2019_candidate": [1, 62, 1, 200]
+  },
+  "downstream_participant_roles": "No S2 labels were accessed; existing historical participant-disjoint split is inventoried but not used for fitting or evaluation.",
+  "execution_device": "CPU",
+  "max_threads": 2
+}
