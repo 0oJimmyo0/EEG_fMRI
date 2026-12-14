@@ -61,3 +61,5 @@ No independent review agent was used. The verification pass was performed direct
 ## Status
 
 MM-2R documentation proposal: PARTIAL pending written approval and policy implementation. MM-2A.1: PARTIAL. MM-2A.2: BLOCKED/NOT RUN. MM-2B: NOT AUTHORIZED. Signal bytes downloaded: 0. Checkpoint bytes downloaded: 0. GPU-hours: 0. Slurm jobs: 0.
+
+Scoped documentation was committed locally as `6c1e876b5f7dbfb6332ba1f8bfa97207ecf0206d`; no remote push occurred. The commit excludes the private allowlist and contains no changes outside `acmmm/`.

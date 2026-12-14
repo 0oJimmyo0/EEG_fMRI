@@ -17,7 +17,7 @@ The research direction remains simultaneous physiological temporal observability
 - All listed commits are local/unpushed. MM-0/MM-1 documentation is locally committed in `6f372ea0fcffccb864a49d954b19a206ad5d8a4d` (`Record NeuroPlatonic MM-0 and MM-1 source review`); this handoff-pointer update is the following commit. No push.
 - Other worktrees, main and ICME/ICML plans remain untouched. `origin/main` last observed at `1687315fa0915e1af2b63407634fe545f874b111`; no merge/rebase/update was done.
 - MM-2A documentation checkpoint: `52d93ee6d98ad8b3fec6b1c6d527c4417b02d141` (`Qualify simultaneous EEG-fMRI acquisition feasibility`), local and unpushed. This is the substantive MM-2A content commit; any later pointer-only handoff commit is recorded in Git history.
-- MM-2R documentation commit: to be recorded after final verification in this handoff; local only, no push. This commit contains only public-safe policy, source and metadata records; the participant-level candidate/allowlist remains in a mode-700 private folder outside the worktree.
+- MM-2R scoped documentation commit: `6c1e876b5f7dbfb6332ba1f8bfa97207ecf0206d` (`Prepare scoped NATVIEW acquisition authorization contract`), local only and unpushed. It contains only public-safe policy, source and metadata records; the participant-level candidate/allowlist remains in a mode-700 private folder outside the worktree.
 
 ## Completed and preserved work
 
