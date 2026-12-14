@@ -2,6 +2,23 @@
 
 **Access date:** 2026-12-13. “Official” means author/venue-maintained paper, author-linked repository, or canonical data provider. Where immutable code revision was not captured, the source is explicitly revision-unpinned.
 
+## MM-2A dataset and native-model source pins
+
+The following source-only revisions were obtained from public Git refs on 2026-12-13 and inspected from filtered/no-checkout clones outside the project worktree. No signal, LFS, or checkpoint payload was checked out. These are current source snapshots, not necessarily the versions used for the cited paper experiments.
+
+| Source | Revision | Relevant inspected paths / evidence | Qualification |
+|---|---|---|---|
+| [CineBrain modeling code](https://github.com/yanweifu-sii/CineBrain) | `f8b8ab2f210d30caacaab6c77518a52ffa6977a9` | `data_video.py`, `sample_brain_va.py`, generation training/inference entry points | Clip-level EEG/fMRI `.npy` loader; no standalone foundation retrieval evaluator verified. |
+| [CineBrain project repository](https://github.com/JianxGao/CineBrain) | `01e929b97a96a1ecc3bdcae1e844f434b2e5e77c` | Project files/README | Project/source relationship checked; product details in `CINEBRAIN_PRODUCT_AUDIT.md`. |
+| [NATVIEW preprocessing](https://github.com/NathanKlineInstitute/NATVIEW_EEGFMRI) | `a7ac63d526e13817e1031e8a910cc58b46a18ae7` | README and preprocessing scripts | Documents EEG artifact workflow; may require MATLAB/EEGLAB/FMRIB plugins. |
+| [CBraMod](https://github.com/wjq-learning/CBraMod) | `b9e961003214326972c567eff390e75b0287e32a` | `README.md`, `models/cbramod.py`, preprocessing | Source contract only; no checkpoint selected or downloaded. |
+| [LaBraM](https://github.com/935963004/LaBraM) | `c431221e6cfd23dbfa9950e0180682fb322b0548` | `README.md`, `modeling_pretrain.py` | Source contract only; prior caches are not presumed valid. |
+| [Brain-JEPA](https://github.com/Eric-LRL/Brain-JEPA) | `b1dfa93eb331d1e70476446b06fc8a1ac3c92345` | `README.md`, `configs/ukb_vitb_ep300.yaml`, `src/datasets/ukbiobank_scale.py` | 450 ROI example confirmed; checkpoint license/hash unresolved. |
+| [Brain-OF](https://github.com/HanningGuo/BrainOF) | `4b6f4e11f928ea9659c66d0b77871d8c2f0e624c` | README, config, data transform/model source | fMRI requires explicit ROI representation and source processor; no weights acquired. |
+| [Universal Brain Model](https://github.com/facebookresearch/universal-brain) | `8bb91c7dfe6336eb3839436aee4568d4b9bad0ed` | README, `universal_brain/configs/fmri.yaml`, `universal_brain/processor.py` | Documents fs_LR 91,282 CIFTI input for fMRI; CineBrain derivative axes remain unknown. |
+
+Provider metadata checked: CineBrain HF listing revision `bb3afbd08cb391445aa8cc92e6b3c72f4645945b`, README blob `c107b928e98dc55c1a7a165ea7890acc77b6f376`; NEMAR dataset `nm000254` v1.0.0, DOI `10.82901/nemar.nm000254.v1.0.0`, API source `https://api.nemar.org/datasets/nm000254`. Exact product-level license or cryptographic verification is not inferred from listing metadata. See individual product audits.
+
 ## Direct alignment, translation and benchmark papers
 
 | Reference | Publication/status and verified scope | Official paper / code / dataset source | Location inspected and reproducibility notes |

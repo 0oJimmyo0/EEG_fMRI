@@ -1,5 +1,7 @@
 # Revised dataset portfolio — v2 physiological priority
 
+> **MM-2A status update (2026-12-13):** Portfolio remains provisional. Source-only audit did not establish an acquisition-eligible recording or native fMRI route. The repository policy conflict stopped signal access. Do not treat this portfolio as a selected dataset.
+
 This document supersedes the semantic-first ranking in the previous version for future direction selection. The former content is preserved as `REVISED_DATASET_PORTFOLIO_MM11R_HISTORICAL.md` and the detailed BrainFLORA qualification remains in its source contracts. The older ranking remains valid only for the semantic task it studied. No dataset is yet approved for acquisition or experiment.
 
 ## Candidate roles
@@ -27,3 +29,7 @@ Do not use dataset overlap or public availability to assume independence. Record
 ## Statistical and storage limits
 
 CineBrain's six participants limit participant-level uncertainty and external validity. Thousands of windows do not increase independent participant count. NATVIEW's reported cohort is larger but actual eligible runs must be reconstructed from source manifests before a power or split claim. Full dataset sizes are not budgeted here because a verified exact acquisition subset/file manifest has not been established. No invented disk/RAM estimate is used.
+
+## MM-2A candidate comparison outcome
+
+CineBrain currently has the clearer public license tag and exact provider-listed participant archive sizes; its preprocessed EEG+fMRI archive pair is 16,072,488,960 bytes compressed, but the source exposes participant TARs rather than a verified run-level product. The archive can include unneeded runs, and extracted size/safe selection are unknown. Its advertised ModelScope CIFTI product is not header-, license-, or revision-verified. NATVIEW's NEMAR listing supports subset selection, but `license` is null and catalog availability fields are inconsistent; no exact paired run/file size is qualified. Neither candidate passes the hard acquisition/native-input gate. Thus the recommendation remains **resolve the permission conflict and the native fMRI product question before selecting an acquisition**; no dataset is selected in this stage.

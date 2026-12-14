@@ -1,6 +1,6 @@
 # ACM MM handoff — NeuroPlatonic v2
 
-Updated 2026-12-13. Read this before resuming. This project stops at MM-0/MM-1 planning; future stages require separate approval.
+Updated 2026-12-13 after MM-2A source-only preflight. Read this before resuming. MM-2A.1 remains PARTIAL; MM-2A.2 is BLOCKED before data access. No native inference or experiment has occurred.
 
 ## Objective and direction
 
@@ -44,8 +44,14 @@ Current task authorizes documentation, official public paper/source inspection a
 - Historical structured masking/LeJEPA did not beat simple spectral/fusion controls. These concern prediction/probes, not direct cross-modal FM alignment.
 - BrainFLORA scoring/lineage and paper differences remain in F1 audit; beta vectors are not native continuous fMRI foundation inputs.
 
+## MM-2A outcome and current permissions
+
+Official source-only clones are recorded in `SOURCE_REGISTRY.md`. CineBrain has provider-listed participant-level preprocessed EEG+fMRI archives totaling 16,072,488,960 compressed bytes for an example participant, but run-level contents, extracted footprint, continuity and fMRI/CIFTI axes are unverified. NATVIEW/NEMAR permits metadata-level subset selection, but a null catalog license and inconsistent recording availability block selection. No participant/run was selected; no preflight receipt was signed.
+
+The active repository guard explicitly blocks new cohort data access (`AGENTS.md:18`, `pilot/SELF_AUDIT_PROTOCOL.md:13`, `pilot/BASELINE_FIDELITY_GATE.md:2`). The task instructed stopping if that guard conflicts. No signals, headers, archive members, weights or locked artifacts were accessed. GPU/Slurm use was zero; data bytes downloaded were zero. No ICME/ICML files or guards were modified. No push occurred.
+
 ## Exact next task and stop point
 
-MM-0 repositioning documentation is VERIFIED within scope. MM-1 is PARTIAL: the bounded literature/code audit and diagnostic proposal are recorded, but novelty, ICML overlap and native model/data feasibility remain unresolved. The next work package is researcher review of the source/novelty matrix and approval or rejection of the proposed MM-2 native-input feasibility audit. Do not start MM-2, execute BrainFLORA, or acquire data before that approval. If no native fMRI path exists, revise the claim rather than substituting non-native vectors.
+MM-0 repositioning documentation is VERIFIED within scope. MM-1 remains PARTIAL. MM-2A.1 is PARTIAL and MM-2A.2 is BLOCKED. Next, the researcher must resolve the repository-level authorization conflict through the applicable review process and decide whether to qualify a different official fMRI product/dataset. Then re-evaluate permission, exact file/license manifest, transfer host and project quota before any acquisition. MM-2B is only a blocked proposal; do not acquire weights or run inference. If no native fMRI path exists, revise the claim rather than substituting non-native vectors. Do not resume BrainFLORA F2 or inspect locked evaluation data.
 
 Required skills: `.agents/skills/source-driven-development/SKILL.md`, `.agents/skills/verification-before-completion/SKILL.md`, `.agents/skills/systematic-debugging/SKILL.md`, and `skills-lock.json`. Applied manually; automatic skill activation is not claimed.

@@ -63,6 +63,17 @@ No model import, signal, checkpoint or inference was used to establish these lab
 
 These are documentation screens. **COMPATIBLE AFTER STANDARD PROCESSING** means the modalities could plausibly be converted to the documented model input; it does not mean the conversion has been implemented or validated. For every row, checkpoint pretraining membership remains **UNKNOWN PRETRAINING OVERLAP** unless an exact study manifest proves otherwise.
 
+## MM-2A source-only refinement (2026-12-13)
+
+The earlier broad screen is superseded for CineBrain/NATVIEW by the following more conservative source-contract status. No native inference was performed.
+
+| Dataset | CBraMod | LaBraM | Brain-JEPA | Brain-OF | UBM EEG | UBM fMRI |
+|---|---|---|---|---|---|---|
+| CineBrain release | CONDITIONAL NATIVE PATH; continuous 200-Hz-compatible input unverified | CONDITIONAL NATIVE PATH; paper band/filter differs from LaBraM contract | BLOCKED/UNVERIFIED: exact 450 ROI extraction/order and TR semantics absent | NON-NATIVE ADAPTATION REQUIRED pending verified ROI product | CONDITIONAL NATIVE PATH; continuous 8-s windows/channel positions unverified | BLOCKED pending CIFTI manifest, license, fs_LR axes/order and TR verification |
+| NATVIEW/NEMAR | CONDITIONAL; exact derivative continuity/reference/channel mapping unverified | CONDITIONAL; same plus source preprocessing compatibility | BLOCKED/UNVERIFIED: atlas mapping/order and temporal semantics absent | NON-NATIVE ADAPTATION REQUIRED pending explicit ROI route | CONDITIONAL; electrode positions and continuous input route unverified | BLOCKED: standard fs_LR 91k derivative not established |
+
+These labels mean source-level route plausibility only. None is `NATIVE VERIFIED`; that status requires an independently authorized and audited forward pass on verified data. CineBrain's provider archive segmentation and NATVIEW's catalog metadata do not establish physical-time continuity. Brain-JEPA's 450 ROI count is necessary but not sufficient; ROI definitions, order, gradients and temporal sampling must match. UBM CIFTI dimensionality alone is insufficient without brain-model axis/order identity.
+
 ## Staged source checks before later inference authorization
 
 1. Pin official Git commit, README blob, checkpoint version/hash, license and input processor for each selected encoder.

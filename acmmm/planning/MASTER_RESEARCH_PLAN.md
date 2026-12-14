@@ -1,6 +1,6 @@
 # ACM Multimedia 2027 — NeuroPlatonic master plan v2
 
-**Updated:** 2026-12-13. **Current authorization:** MM-0 and MM-1 planning and source review only. This plan does not authorize experiments, signal or checkpoint acquisition, environments, preprocessing, inference, training, GPU/Slurm jobs, or locked-data access.
+**Updated:** 2026-12-13. **Current authorization:** MM-2A source/public metadata qualification only. The task conditionally permits a one-recording acquisition, but active repository guards conflict; therefore MM-2A.2 signal access is blocked unless the repository-level authorization is resolved through review. No checkpoint acquisition, environment installation, preprocessing, inference, training, GPU/Slurm jobs or locked-data access is authorized.
 
 ## Scientific objective
 
@@ -80,4 +80,4 @@ The provisional aggregate envelope remains 240 A6000 GPU-hours (MM-0/1: 0; MM-2:
 
 ## Current stopping point
 
-Complete and verify MM-0 and MM-1 documents only. Do not advance to MM-2 or execute BrainFLORA/CineBrain/NATVIEW; do not download signals or weights, install an environment, preprocess, infer, train, use Slurm/GPU, access locked data, modify ICME/ICML artifacts, or push remotely. See `HANDOFF.md` for the next proposed task and limits.
+MM-0 and MM-1 planning/source review are preserved. MM-2A.1 is PARTIAL; MM-2A.2 is BLOCKED before signal access by the repository guard and unresolved dataset product gates. Do not download signals or weights, install an environment, preprocess, infer, train, use Slurm/GPU, access locked data, modify ICME/ICML artifacts, or push remotely. Resolve the guard conflict and dataset/license/quota requirements before any acquisition; see `HANDOFF.md` and MM-2A audits.

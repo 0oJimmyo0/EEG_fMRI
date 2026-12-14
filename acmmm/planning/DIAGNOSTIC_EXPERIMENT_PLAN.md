@@ -1,5 +1,7 @@
 # MM-5 diagnostic proposal (not authorized)
 
+> **MM-2A update (2026-12-13):** This remains an unexecuted proposal. The source review found no verified run-level signal, timing, CIFTI-axis, or native fMRI route. No common target timestamps, eligible windows, lag grid, or sample count can yet be frozen. Do not treat the proposed controls below as an executable experiment contract.
+
 This is a bounded future proposal for RQ1/RQ2. MM-0/MM-1 do not authorize sample acquisition or computation. Exact file manifests, checkpoints and metrics must be frozen only after MM-2 qualification and later approval.
 
 ## Shared design constraints
@@ -31,3 +33,16 @@ This is a bounded future proposal for RQ1/RQ2. MM-0/MM-1 do not authorize sample
 ## Joint stop/go interpretation
 
 Stop the method idea if a fixed conventional lag/context/pooling/smoothing control eliminates the residual, or if the apparent signal is explained by stimulus identity, run/participant, nuisance or overlapping support. Advance to a single predictive-view method only if RQ1 is reproducible, RQ2 leaves a meaningful residual across a second encoder or cohort, and MM-1 novelty/scope review remains distinct from ICML/ICME. No result, metric threshold or final evaluation protocol is selected here.
+
+## MM-2A source-contract refinement (not executed)
+
+Any later RQ1/RQ2 protocol must distinguish five supports: (1) nominal signal input window, (2) encoder effective receptive field including attention/context, (3) pooling support, (4) physiological observation support, and (5) actual scanner/EEG synchronization. The source audit currently suggests CBraMod is pretrained on 30 one-second EEG patches and Brain-JEPA's example input is 450×160, but neither contract is yet reconciled to a specific continuous recording and TR. UBM's fMRI processor requires 91,282 fs_LR CIFTI entries at 1 Hz, a 16-second window, and an implementation-specific 5-second offset; this cannot be combined with CineBrain's reported 4-second lag until source-level shift semantics are resolved.
+
+| Contrast | Required fixed conditions | Required controls | Current validity |
+|---|---|---|---|
+| Zero vs source-reported lag vs calibration-selected lag | Identical verified physical times, participant/run, candidate set and support | Far-lag/time-shift; calibration-only selection | NOT SPECIFIABLE: release shift and clock mapping unknown |
+| Nominal vs effective context | Same eligible center times; report receptive field and pooling explicitly | Matched-duration pooling and boundary exclusion | NOT SPECIFIABLE: actual recording and model-pair support not reconciled |
+| HRF-inspired weighting vs uniform aggregation | Same temporal support, output dimension and eligible queries | Generic low-pass and smoothness-matched kernels | NOT SPECIFIABLE: physiology and lag direction unresolved |
+| Local/intermediate vs global/final features | Same windows and independently pinned checkpoints | Parameter-free pooling; calibration-only layer choice | NOT SPECIFIABLE: no actual native features or output token semantics verified on data |
+
+No paired exposure, candidate count, valid-window count, or GPU estimate is assigned. MM-2B native input verification must precede any retrieval or similarity experiment.
