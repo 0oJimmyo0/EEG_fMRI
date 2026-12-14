@@ -1,0 +1,74 @@
+{
+  "as_of": "2026-12-14",
+  "scope": "S0R metadata and file-presence only; no signal/label arrays or checkpoint tensors loaded",
+  "checkpoint": {
+    "model": "official CBraMod",
+    "official_repository_revision": "b9e961003214326972c567eff390e75b0287e32a",
+    "huggingface_revision": "500543c7e30bda1b22bfd51a49301b238dee21fd",
+    "project_local_relative_path": ".work/weights/cbramod/pretrained_weights.pth",
+    "bytes": 19775842,
+    "sha256": "0792cb808c14e6b7a2bb2ce1dff379bc47bc54c49a779825bdfeb33bf8157178",
+    "env_variable": "CBRAMOD_CHECKPOINT",
+    "env_config": "private ignored .work/runs/icme-pilot-v1/local.sh",
+    "verified": "file existence, exact size/hash, and sourced variable path equality",
+    "not_verified": "checkpoint tensor names/values, production initialization coverage, forward parity"
+  },
+  "neurobolt": {
+    "dataset_revision": "dcec0d2c7fb2e8902b54f5b0245e847667937ea4",
+    "train_scans": 15,
+    "development_scans": 6,
+    "locked_test_scans_accessed": 0,
+    "train_windows_recorded": 8505,
+    "target": "aligned release-direct DiFuMo-64 metadata",
+    "metadata_manifest_sha256": "ae3a83c3f3c5862bcba8fa2bb65d433b87233ce5f7fab1e12e1c7c210b75014b",
+    "p0_access_manifest_sha256": "dc542c4fd490ddb9304e3060a8611cabe709d2770369dbe9fcfdd4e1dc9bc120",
+    "p0_feature_verification_sha256": "d41ff07750647614d33b4ff23dc52283b9249cb6c1c8706f50e0be5673b5ec84",
+    "p0_corrected_feature_identity_sha256": "11d2dd78e4385665be2ce82268573c7480c37f017678ec8d4a69df1bc91962c8",
+    "p0_cbramod_replay_sha256": "4bedda4bffd72ef6a216fb0bae89ed916751b7e5490d1ae939dc3b23887b5b73",
+    "feature_family_scan_counts": {
+      "band_power": 21,
+      "pretrained_CBraMod": 21,
+      "random_CBraMod": 21,
+      "LaBraM": 21
+    },
+    "family_scan_count_interpretation": "15 training + 6 permitted development scans per family; S1 must select training role only",
+    "cache_audit": "sealed metadata and file-presence; no cached tensor read in S0R",
+    "S1_without_reextracting_registered_features": true,
+    "covariance_cache": "not listed in verified P0 feature registry; full S1 comparator set needs separate authorized train-only extraction unless a sealed cache is found"
+  },
+  "stage_d_labram": {
+    "run_manifest_sha256": "d3203420c0710cb695173a9c6c937c9bb326364646d71ed88b04a4458bb49d5e",
+    "upstream_manifest_sha256": "a7b1558b969158b4268c4c72480e4a7449362b16742d6e051ad63773ce37f9ee",
+    "pooled_files_per_mode": 21,
+    "modes": [
+      "upstream",
+      "common",
+      "release"
+    ],
+    "note": "prior Stage-D records only; reuse the P0-verified LaBraM feature family for S1, do not infer that every mode is interchangeable"
+  },
+  "isruc": {
+    "local_derived_directory_present": true,
+    "seq_group_folders": 100,
+    "seq_file_count": 4462,
+    "label_group_folders": 100,
+    "label_file_count": 4462,
+    "inventory_method": "names/stat only; no .npy arrays or labels opened",
+    "source_revision_checksums_and_split_manifest": "not found",
+    "status": "not validated for independent confirmation"
+  },
+  "lee2019_erp": {
+    "local_raw_copy_found": false,
+    "official_loader": "MOABB Lee2019_ERP",
+    "metadata": "54 participants; 2 sessions; 62 EEG channels; 1000 Hz; 1-second Target/NonTarget trials",
+    "license_conflict": "MOABB metadata lists CC0; NEMAR catalog lists GPL-3.0",
+    "resource_size_issue": "NEMAR catalog reports 132 GB; selected-subject payload size not verified",
+    "downloaded": false
+  },
+  "storage_snapshot": {
+    "reported_at": "2026-12-13 latest ACCRE quota response",
+    "group_data": "24.0 TiB / 25.5 TiB quota",
+    "user_home": "39.9 GiB / 186.3 GiB quota",
+    "bulk_downloads_in_S0R": 0
+  }
+}

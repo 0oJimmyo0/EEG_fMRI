@@ -1,0 +1,193 @@
+{
+  "as_of": "2026-12-14",
+  "locked_test_access": false,
+  "datasets": [
+    {
+      "id": "D1",
+      "name": "NeuroBOLT",
+      "role": "primary paired supervision",
+      "source_revision": "dcec0d2c7fb2e8902b54f5b0245e847667937ea4",
+      "verified_train": {
+        "participants": 12,
+        "scans": 15,
+        "windows": 8505
+      },
+      "dev": {
+        "participants": 5,
+        "scans": 6,
+        "status": "existing verified partition; not used for S0 selection"
+      },
+      "locked_test": {
+        "participants": 5,
+        "scans": 8,
+        "status": "inaccessible"
+      },
+      "eeg": {
+        "channels": 26,
+        "sampling_hz": 200,
+        "window_seconds": 16,
+        "unit": "as represented by verified release/preprocessing; no S0 signal load"
+      },
+      "bold_target": "release-direct DiFuMo-64",
+      "license": "Apache-2.0 dataset card",
+      "local_status": "existing verified P0 registry and features; S0 used registry metadata only",
+      "compatible_models": [
+        "CBraMod",
+        "LaBraM",
+        "band-power/covariance controls"
+      ],
+      "caveats": [
+        "P0 is EEG-to-BOLD, not RQ2 downstream transfer",
+        "paper-native extra normalization differs from release-direct target and is not needed for proposed primary RQ2"
+      ],
+      "cache_availability": {
+        "scope": "metadata and file-presence check only; no arrays loaded",
+        "training_scans": 15,
+        "development_scans": 6,
+        "locked_test_scans": 0,
+        "families": {
+          "band_power": 21,
+          "pretrained_CBraMod": 21,
+          "random_CBraMod": 21,
+          "LaBraM": 21
+        },
+        "P0_training_windows": 8505,
+        "aligned_target": "release-direct DiFuMo-64 metadata in pinned NeuroBOLT manifest",
+        "S1_note": "Existing verified training feature families can support cached-feature S1 without re-extraction. The execution plan also names covariance controls; no covariance feature family is listed in the P0 registry, so the full planned comparator matrix would require separately authorized train-only covariance extraction or an explicit review of a cache not verified here."
+      }
+    },
+    {
+      "id": "D2",
+      "name": "NATVIEW resting-state paired EEG-fMRI",
+      "role": "independent paired replication candidate",
+      "source": "https://fcon_1000.projects.nitrc.org/indi/retro/nat_view.html",
+      "preprocessing": "https://github.com/NathanKlineInstitute/NATVIEW_EEGFMRI",
+      "license": "CC BY 4.0 indicated by official-source audit; derivative terms require confirmation",
+      "local_status": "no eligible pairs or local raw copy verified",
+      "eeg": "64-channel source description; exact rest pair montage/sample rate/triggers require per-recording audit",
+      "bold": "source derivatives and DiFuMo target mapping require exact version/order verification",
+      "compatible_models": [
+        "CBraMod conditional",
+        "LaBraM conditional"
+      ],
+      "blockers": [
+        "eligible synchronized rest pairs",
+        "source/derivative manifests",
+        "storage and quota",
+        "preprocessing and timing verification"
+      ]
+    },
+    {
+      "id": "D3",
+      "name": "ISRUC-Sleep Subgroup I",
+      "role": "slow-state development benchmark",
+      "source": "https://sleeptight.isr.uc.pt/",
+      "license": "unresolved in S0",
+      "local_status": "Derived seq/labels trees present (100 group folders and 4,462 files each by names/stat only); no array/label reads. Source/version/checksums/split lineage were not found; ISRUC is a development candidate only until provenance is established.",
+      "eeg": "30-second labeled epochs; exact channel set and sample rate per source",
+      "bold": null,
+      "compatible_models": [
+        "CBraMod conditional on native context/montage",
+        "LaBraM conditional"
+      ],
+      "caveats": [
+        "previously used, not untouched confirmation",
+        "no raw signals read"
+      ],
+      "local_metadata": "No Recording_info.csv inside the ISRUC dataset directory; a CSV in a separate generic metadata directory was not linked to ISRUC and is not accepted as provenance."
+    },
+    {
+      "id": "D4",
+      "name": "Lee2019 ERP / OpenBMI",
+      "role": "transient EEG downstream task",
+      "source": "https://gigadb.org/dataset/100542",
+      "loader": "https://moabb.neurotechx.com/docs/generated/moabb.datasets.Lee2019_ERP.html",
+      "license": "source/derivative discrepancy: MOABB CC0 metadata vs NEMAR GPL-3.0 listing; resolve",
+      "local_status": "No local raw copy found in project data-root inventory; MOABB describes loader/access; NEMAR catalog reports 132 GB and GPL-3.0, while MOABB metadata lists CC0. Resolve exact source/derivative license and selected-subject payload size before retrieval.",
+      "eeg": {
+        "participants": 54,
+        "sessions": 2,
+        "channels": 62,
+        "sampling_hz": 1000,
+        "trial_seconds": 1,
+        "labels": [
+          "target",
+          "non-target"
+        ]
+      },
+      "compatible_models": [
+        "CBraMod conditional on event-window support",
+        "LaBraM conditional"
+      ],
+      "caveats": [
+        "keep sessions grouped by participant",
+        "ensure windows exclude subsequent trials"
+      ],
+      "execution_feasibility": "Credible transient task candidate through official MOABB loader, but no local data and storage/license boundary unresolved; not required before S1."
+    },
+    {
+      "id": "D5",
+      "name": "HMC Sleep Staging",
+      "role": "conditional independent slow-state confirmation",
+      "source": "https://physionet.org/content/hmc-sleep-staging/1.1/",
+      "license": "confirm exact release terms before use",
+      "local_status": "no local raw copy confirmed",
+      "eeg": "native derivations include bipolar channels; do not rename to referential equivalents",
+      "compatible_models": [
+        "conditional after montage/context audit"
+      ],
+      "caveats": [
+        "only after successful pilot",
+        "no download"
+      ]
+    },
+    {
+      "id": "D6",
+      "name": "ERP CORE P3",
+      "role": "conditional independent transient confirmation",
+      "source": "https://github.com/lucklab/ERP_CORE",
+      "data": "https://osf.io/thsqg/",
+      "license": "official repository indicates CC BY-SA 4.0; confirm exact data terms",
+      "local_status": "no local raw copy confirmed",
+      "eeg": "P3 event eligibility, exact event codes and one-second boundaries must be prespecified",
+      "compatible_models": [
+        "CBraMod conditional",
+        "LaBraM conditional"
+      ],
+      "caveats": [
+        "no download",
+        "no outcome-based task exclusions"
+      ]
+    }
+  ],
+  "models": [
+    {
+      "name": "CBraMod",
+      "role": "primary EEG backbone",
+      "repository": "https://github.com/wjq-learning/CBraMod",
+      "revision": "b9e961003214326972c567eff390e75b0287e32a",
+      "checkpoint_revision": "500543c7e30bda1b22bfd51a49301b238dee21fd",
+      "expected_checkpoint_sha256": "0792cb808c14e6b7a2bb2ce1dff379bc47bc54c49a779825bdfeb33bf8157178",
+      "checkpoint_local_status": "present at project-local .work/weights/cbramod/pretrained_weights.pth; 19,775,842 bytes and SHA-256 matches pinned expected digest; no tensor loading in S0R",
+      "readme_reference_shape": "example code uses (batch, 22, 4, 200); target tasks must be verified against official forward and documented native fine-tuning",
+      "current_feasibility": "Weights available; actual production-path parameter loading remains unverified and is a later-stage gate."
+    },
+    {
+      "name": "LaBraM Base",
+      "role": "secondary backbone",
+      "repository": "https://github.com/935963004/LaBraM",
+      "revision": "c431221e6cfd23dbfa9950e0180682fb322b0548",
+      "checkpoint_expected_sha256": "7c50583826afac76c4ab18f43d958df40496c8229accc09ed6a227c9bb57c37c",
+      "checkpoint_local_status": "present; metadata/hash matches expected; weights not loaded in S0",
+      "readme_constraints": "Python 3.11, PyTorch 2.0.1/CUDA 11.8 per pinned README; preprocessing includes 0.1-75 Hz, 50 Hz notch, 200 Hz, microvolt units and order-sensitive channels",
+      "current_feasibility": "available by metadata only; production-path verification required in approved stage"
+    }
+  ],
+  "storage_and_compute": {
+    "quota_snapshot": "ACCRE report 2026-12-13: group 24.0/25.5 TiB; user home 39.9/186.3 GiB",
+    "new_data_downloaded": false,
+    "gpu_hours_used": 0,
+    "new_environment_created": false,
+    "locked_test_access": false
+  }
+}
