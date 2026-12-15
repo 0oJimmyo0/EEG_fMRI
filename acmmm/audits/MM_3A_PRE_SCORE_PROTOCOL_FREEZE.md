@@ -1,6 +1,6 @@
 # MM-3A pre-score technical qualification and protocol freeze
 
-**Date:** 2026-12-15  
+**Date:** 2026-12-15 (America/Chicago)
 **Status:** per-run timing/montage screen complete; D0 synthetic guards pass; scientific scoring has not started.  
 **Scope:** approved MM-3A development roles only. Reserved confirmation payloads remain unacquired and inaccessible.
 
@@ -23,7 +23,7 @@ Roles are anonymized aliases. Channel eligibility uses the pinned CBraMod channe
 | DEV-2 | 56 channels, 250 Hz, 176,990 samples; 18 known intervals totaling 21.06 s plus one unknown-duration start marker; 293 original and 288 retained R128 events; five missing markers occur in known removed intervals; residual 0 samples | Required CBraMod sites are absent; no interpolation is authorized | 293 volumes, TR 2.1 s, same source-grid dimensions and affine | Exclude from paired CBraMod comparisons by frozen technical rule; do not replace it |
 | DEV-3 | 53 channels, 250 Hz, 171,515 samples; 26 known intervals totaling 30.204 s; 293 original and 288 retained R128 events; five missing markers occur in known removed intervals; retained event/urevent residuals include both 0 and +98 samples | Required CBraMod sites are absent; no interpolation is authorized | 293 volumes, TR 2.1 s, same source-grid dimensions and affine | Exclude from paired comparisons: channel incompatibility and unresolved 98-sample timing residual; do not repair from signal similarity or replace it |
 
-The metadata auditor uses EEGLAB `event`, one-based `urevent` pointers and boundary durations; MNE annotation duration alone can clip a terminal removed interval. EEGLAB describes these fields in its [data-structure guide](https://eeglab.org/tutorials/ConceptsGuide/Data_Structures.html). A first-sample NaN-duration boundary in DEV-1 and DEV-2 remains an unresolved start marker, not an assumed duration. `R128` regularity is checked at 2.1-second spacing; no trigger is synthesized.
+DEV-1 was uniquely associated with one of the three newly acquired development bundles by matching the frozen channel/sample/BOLD-shape/TR/event signature and canonical source-channel order; the bundle contains 17/17 exact allowlisted objects with hashes matching the existing transfer receipt. The stored NIfTI TR is `2.0999999046` seconds and matches the frozen 2.1-second contract within its predeclared 1e-5-second header tolerance. The source affine, qform/sform codes, 293 original R128 markers, 288 retained markers, and zero-sample event/urevent residual reproduce the frozen per-run audit. This role association used no outcome or representation score. The participant-to-role mapping and file paths remain private. The metadata auditor uses EEGLAB `event`, one-based `urevent` pointers and boundary durations; MNE annotation duration alone can clip a terminal removed interval. EEGLAB describes these fields in its [data-structure guide](https://eeglab.org/tutorials/ConceptsGuide/Data_Structures.html). A first-sample NaN-duration boundary in DEV-1 and DEV-2 remains an unresolved start marker, not an assumed duration. `R128` regularity is checked at 2.1-second spacing; no trigger is synthesized.
 
 All four BOLD headers report the same 61×73×61, 3-mm source grid and qform/sform code 1. This header agreement does not itself prove anatomical registration. The source-defined spatial adaptation has already been qualified for DEV-0; DEV-1 still requires actual target-space overlay, mask/atlas occupancy, ordered ROI extraction and independent replay before its fMRI features can be accepted. DEV-2/DEV-3 fMRI assets are not needed for the paired CBraMod matrix after their frozen exclusions.
 
@@ -60,7 +60,7 @@ The exact selected volume indices and timestamps are retained only in the privat
 - The source-backed EEGLAB event auditor and synthetic cases cover removed intervals, missing triggers, unknown internal boundaries and nonzero event/urevent residuals.
 - Synthetic candidate checks cover full support, common C0/C5 eligibility, missing/irregular trigger timelines and nonoverlap.
 - Synthetic evaluation checks cover exact cache identity, participant-role leakage denial, C0/C5 candidate matching, minimum gallery size, linear CKA degeneracy, cyclic-shift enumeration, bidirectional MRR and tied scores.
-- Full ACM MM test suite: 65 tests passed in the existing `venv-nifti`; the default shell Python lacks `nibabel`, so the isolated existing environment is required. No packages were installed.
+- Full ACM MM test suite: 69 tests passed in the existing `venv-nifti`; the default shell Python lacks `nibabel`, so the isolated existing environment is required. No packages were installed.
 - These tests and metadata checks do not verify feature caches, actual encoder outputs, model-score numerics, or scientific correspondence. D0 is not yet complete until extraction/cache checks and actual evaluation identity tests pass.
 - No feature extraction, new spatial transform, inference, alignment, retrieval score or GPU/Slurm job has occurred in MM-3A to date.
 
