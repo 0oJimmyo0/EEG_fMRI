@@ -2,6 +2,8 @@
 
 **Status: PARTIAL EXECUTION; no completed downstream baseline metrics.** This closeout preserves the approved S2D exceptions and all S0–S2C evidence. S1's negative result is unchanged. No S3 work was started, and locked test participants were not opened.
 
+**Historical snapshot note (Dec 15, 2026):** The status above records the initial S2D closeout before the separately approved final classifier-only continuation. That continuation completed all 20 candidates with convergence limitations; see the [S2D-FIT completion report](S2D_FIT_COMPLETION_REPORT.md) and [public aggregate results](icml_privileged/s2/S2D_FIT_AGGREGATE_RESULTS.json). The original failure, cancellation, ERP smoke gate, and S0–S2C evidence remain unchanged.
+
 ## Decision summary
 
 | Area | Result |
