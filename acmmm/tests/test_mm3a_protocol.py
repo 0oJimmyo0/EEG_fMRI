@@ -5,11 +5,41 @@ from acmmm.qa.mm3a_protocol import (
     common_mapping_start_domain,
     support_is_eligible,
     validate_trigger_timeline,
+    validate_mm3a_eeg_feature_scope,
 )
 from acmmm.qa.recording_contract import max_disjoint_window_starts
 
 
 class MM3AProtocolTests(unittest.TestCase):
+    def test_eeg_feature_scope_uses_frozen_receipt_schema_and_denies_expansion(self):
+        receipt = {
+            "status": "FRESH_MM3A_EEG_FEATURE_PREPARATION_AUTHORIZED",
+            "stage": "MM-3A",
+            "manifest_sha256": "b9a84567b8f4f621d7018b18ce938f3a79b7c223c65aa2837df5339dc3258a68",
+            "roles_authorized": ["DEV-0", "DEV-1"],
+            "reserved_participants_access": "DENIED",
+            "transfer_bytes": 0,
+            "checkpoint_bytes": 0,
+            "gpu_hours": 0,
+            "cpu_max_cores": 2,
+            "cpu_max_allocated_core_hours": 2,
+            "cpu_max_elapsed_job_hours": 1,
+            "working_storage_bytes_cap": 5_000_000_000,
+        }
+        validate_mm3a_eeg_feature_scope(receipt, role="DEV-0")
+        for key, value, match in (
+            ("transfer_bytes", 1, "cannot transfer"),
+            ("gpu_hours", 0.01, "cannot transfer"),
+            ("reserved_participants_access", "ALLOWED", "remain denied"),
+            ("manifest_sha256", "wrong", "exact approved"),
+        ):
+            invalid = dict(receipt)
+            invalid[key] = value
+            with self.subTest(key=key), self.assertRaisesRegex(ValueError, match):
+                validate_mm3a_eeg_feature_scope(invalid, role="DEV-0")
+        with self.assertRaisesRegex(ValueError, "role is outside"):
+            validate_mm3a_eeg_feature_scope(receipt, role="RESERVED-0")
+
     def test_common_mapping_domain_does_not_extend_missing_triggers(self):
         self.assertEqual(
             common_mapping_start_domain(

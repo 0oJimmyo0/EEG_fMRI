@@ -9,7 +9,29 @@ approved MM-3A stage contract.
 from __future__ import annotations
 
 import math
-from collections.abc import Iterable, Sequence
+from collections.abc import Iterable, Mapping, Sequence
+
+
+def validate_mm3a_eeg_feature_scope(scope: Mapping[str, object], *, role: str) -> None:
+    """Fail closed on the fresh CPU-only EEG feature-preparation receipt."""
+    if scope.get("status") != "FRESH_MM3A_EEG_FEATURE_PREPARATION_AUTHORIZED":
+        raise ValueError("fresh MM-3A EEG feature-preparation scope is required")
+    if scope.get("stage") != "MM-3A" or scope.get("manifest_sha256") != (
+        "b9a84567b8f4f621d7018b18ce938f3a79b7c223c65aa2837df5339dc3258a68"
+    ):
+        raise ValueError("scope receipt is outside the exact approved MM-3A manifest")
+    roles = scope.get("roles_authorized")
+    if not isinstance(roles, list) or role not in roles or role not in {"DEV-0", "DEV-1"}:
+        raise ValueError("role is outside the approved CPU feature-preparation scope")
+    if scope.get("reserved_participants_access") != "DENIED":
+        raise ValueError("reserved participant access must remain denied")
+    if scope.get("transfer_bytes") != 0 or scope.get("checkpoint_bytes") != 0 or scope.get("gpu_hours") != 0:
+        raise ValueError("CPU feature-preparation scope cannot transfer assets or use GPUs")
+    if (int(scope.get("cpu_max_cores", 0)) > 8
+            or float(scope.get("cpu_max_allocated_core_hours", 0)) > 32
+            or float(scope.get("cpu_max_elapsed_job_hours", 0)) > 4
+            or int(scope.get("working_storage_bytes_cap", 0)) > 5_000_000_000):
+        raise ValueError("scope receipt exceeds the approved MM-3A resource ceilings")
 
 
 def validate_trigger_timeline(
