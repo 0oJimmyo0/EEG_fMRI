@@ -28,17 +28,17 @@ Complete the frozen T1-E scientific experiment testing whether the relative part
    - Execution gate `--dry-run` passed against the published GO receipt and private `.work/authorizations/t1-e.json`.
 
 ## Active Scheduler Jobs
-- `15375734_[1-4]` (`batch`, `neurogroup`, 16 CPUs, 32 GiB, 2h each): Running outer folds 1–4 in parallel (`--folds $SLURM_ARRAY_TASK_ID --max-workers 16`).
-- `15375738` (`batch`, `neurogroup`, 2 CPUs, 32 GiB, 20m, `afterok:15375734`): Dependent finalization job (`T1_RESUME=1`) to replay all 4 verified fold archives and write `summary.json` and `execution-complete.json`.
+- `15375739_[1-4]` (`batch`, `neurogroup`, 16 CPUs, 32 GiB, 1.5h each): Running outer folds 1–4 in parallel (`--folds $SLURM_ARRAY_TASK_ID --max-workers 16`, Slurm job IDs `15375739`, `15375741`, `15375742`, `15375743`).
+- `15375740` (`batch`, `neurogroup`, 2 CPUs, 32 GiB, 20m, `afterok:15375739`): Dependent finalization job (`T1_RESUME=1`) to replay all 4 verified fold archives and write `summary.json` and `execution-complete.json`.
 
 ## Remaining Actions
-1. Wait for `15375734_[1-4]` and `15375738` to complete.
+1. Wait for `15375739_[1-4]` and `15375740` to complete.
 2. Verify `execution-complete.json`, `summary.json`, independent replay, and `t1e-allocation-ledger.json`.
 3. Generate final T1-E deliverables (`TRANSFER_T1_EXECUTION_REPORT.md`, `TRANSFER_T1_RESULTS.md`, `TRANSFER_T1_FINAL_VERIFICATION_REPORT.md`, `TRANSFER_T1_SCIENTIFIC_DECISION.md`, `TRANSFER_T1_EXECUTION_RECEIPT.json`).
 4. Synchronize final public-safe reports to `origin/codex/t0-transfer` (draft PR #3).
 
 ## Recovery & Resume Instructions
-If interrupted before `15375738` completes:
-- Check `squeue -u $USER` and `sacct -j 15375734,15375738`.
+If interrupted before `15375740` completes:
+- Check `squeue -u $USER` and `sacct -j 15375739,15375740`.
 - Any completed fold has `fold-0{i}.npz` and `fold-0{i}.json` (`status: verified_complete`) in `.work/runs/t1-transfer/t1e-output/`.
 - Re-submit any incomplete fold with `sbatch --array=<missing_folds> pilot/transfer/t1/t1_execute.sbatch` and then `T1_RESUME=1 sbatch --cpus-per-task=2 --time=00:20:00 pilot/transfer/t1/t1_execute.sbatch`.

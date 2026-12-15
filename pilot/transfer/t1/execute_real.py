@@ -76,8 +76,8 @@ def dependency_identity(root: Path, environment: dict[str, str]) -> dict:
                 "himalaya_commit": revision, "himalaya_clean": True,
                 "numerical_threads": 1,
                 "blas_backends": sorted({json.dumps({key: p.get(key) for key in
-                                                      ("internal_api", "version", "threading_layer",
-                                                       "architecture")}, sort_keys=True)
+                                                      ("internal_api", "version", "threading_layer")},
+                                                     sort_keys=True)
                                           for p in pools})}
     encoded = json.dumps(identity, sort_keys=True, separators=(",", ":")).encode()
     identity["sha256"] = hashlib.sha256(encoded).hexdigest()

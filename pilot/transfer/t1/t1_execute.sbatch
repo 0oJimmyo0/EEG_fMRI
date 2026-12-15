@@ -5,7 +5,7 @@
 #SBATCH --partition=batch
 #SBATCH --cpus-per-task=16
 #SBATCH --mem=32G
-#SBATCH --time=02:00:00
+#SBATCH --time=01:30:00
 #SBATCH --output=../runs/t1-transfer/t1e-%j.out
 #SBATCH --error=../runs/t1-transfer/t1e-%j.err
 
