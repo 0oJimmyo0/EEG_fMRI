@@ -74,7 +74,9 @@ S2D Slurm records account for **0.525 aggregate A6000 GPU-hours**, including fai
 4. Runtime package origins are mixed and should be made explicit in any future execution receipt.
 5. The 15 locked ISRUC test and eight locked ERP participants remain inaccessible; no S3 adaptation was run.
 
-**Technical decision:** the feature pipelines and corrected scorer tests pass, but the end-to-end baseline matrix is incomplete. **Scientific decision:** no S2D hypothesis was evaluated. **Feasibility decision:** ISRUC features are available for exploratory analysis, but the frozen classifier matrix did not fit within the remaining authorized CPU allocation; ERP P3 did not pass its smoke gate. **Recommended next action:** PAUSE. If continuation is desired, review whether to authorize additional CPU allocation and whether the full ISRUC cache-derived comparison remains worth that cost. Any added allocation or protocol change requires authorization. Do not infer a result from the failed or canceled run, and do not begin S3.
+**Technical decision:** the feature pipelines and corrected scorer tests pass, but the end-to-end baseline matrix is incomplete. **Scientific decision:** no S2D hypothesis was evaluated. **Feasibility decision:** ISRUC features are available for exploratory analysis, but the frozen classifier matrix did not fit within the remaining authorized CPU allocation; ERP P3 did not pass its smoke gate.
+
+The latest main-branch [S2D classifier-completion review](ICML_S2D_FIT_COMPLETION_REVIEW.md) proposes one classifier-only continuation: up to 10 additional allocated CPU-core-hours and 10 additional aggregate elapsed job-hours, no GPU, no new data, and exactly the frozen 20 candidates. This is a proposal requiring explicit researcher authorization; it was not part of the executed scope. **Recommended next action:** PAUSE for review. Do not infer a result from the failed or canceled run, and do not begin S3.
 
 ## Public artifacts
 
