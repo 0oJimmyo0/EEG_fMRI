@@ -23,8 +23,10 @@ class SpatialExtraction:
     schaefer_labels: np.ndarray
     tian_labels: np.ndarray
     brain_mask: np.ndarray
+    observed_brain_support: np.ndarray
     roi: np.ndarray
     voxel_counts: np.ndarray
+    roi_coverage_fraction: np.ndarray
     tr_seconds: float
 
 
@@ -58,6 +60,27 @@ def _same_spatial_geometry(left: Any, right: Any) -> bool:
         and np.allclose(a_origin, b_origin, rtol=0, atol=1e-5)
         and np.allclose(a_direction, b_direction, rtol=0, atol=1e-6)
     )
+
+
+def observed_support_mask(bold: np.ndarray, brain_mask: np.ndarray) -> np.ndarray:
+    """Exclude target-mask voxels outside the transformed BOLD field of view.
+
+    NATVIEW's transformed 4-D derivative uses zero-valued background outside
+    the acquired support. A target-space anatomical mask can extend beyond
+    that field of view, so ROI means must not average those fill zeros as data.
+    """
+    data = np.asarray(bold)
+    mask = np.asarray(brain_mask)
+    if data.ndim != 4 or mask.ndim != 3 or data.shape[:3] != mask.shape:
+        raise ValueError("BOLD and brain mask must have matching spatial axes")
+    if not np.issubdtype(data.dtype, np.number) or not np.isfinite(data).all():
+        raise ValueError("BOLD must be finite numeric data")
+    if not np.isfinite(mask).all() or not np.isin(mask, (0, 1, False, True)).all():
+        raise ValueError("brain mask must be finite and binary")
+    support = np.any(data != 0, axis=3) & mask.astype(bool, copy=False)
+    if not support.any():
+        raise ValueError("BOLD has no observed voxels inside the target brain mask")
+    return support
 
 
 def transform_and_extract_450(
@@ -138,13 +161,25 @@ def transform_and_extract_450(
     schaefer_i = schaefer.astype(np.int32, copy=False)
     tian_i = tian.astype(np.int32, copy=False)
     mask = mask_values.astype(bool, copy=False)
-    roi, voxel_counts = extract_ordered_450(bold, schaefer_i, tian_i, brain_mask=mask)
+    observed = observed_support_mask(bold, mask)
+    roi, voxel_counts = extract_ordered_450(
+        bold, schaefer_i, tian_i, brain_mask=observed
+    )
+    coverage = []
+    for atlas, count in ((tian_i, 50), (schaefer_i, 400)):
+        for label in range(1, count + 1):
+            anatomical = (atlas == label) & mask
+            if not anatomical.any():
+                raise ValueError(f"empty anatomical parcel label {label}")
+            coverage.append(float(((atlas == label) & observed).sum() / anatomical.sum()))
     return SpatialExtraction(
         transformed_bold=bold,
         schaefer_labels=schaefer_i,
         tian_labels=tian_i,
         brain_mask=mask,
+        observed_brain_support=observed,
         roi=roi.astype(np.float32, copy=False),
         voxel_counts=voxel_counts,
+        roi_coverage_fraction=np.asarray(coverage, dtype=np.float32),
         tr_seconds=input_spacing[3],
     )
