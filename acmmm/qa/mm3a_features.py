@@ -200,3 +200,95 @@ def conventional_eeg_features(interval_uv: np.ndarray) -> dict[str, np.ndarray]:
         "log_covariance": log_covariance,
         "log_band_power_plus_covariance": np.concatenate((log_band_power.reshape(-1), log_covariance)),
     }
+
+
+def build_candidate_eeg_features(
+    data: np.ndarray,
+    *,
+    channel_names: Sequence[str],
+    sample_by_original_trigger_ordinal: Sequence[int | None],
+    boundary_samples: Sequence[int],
+    candidate_indices: Sequence[int],
+    source_unit: str,
+    trigger_offsets: Mapping[str, int] = {"C0": 0, "C5": 5},
+    second_context_offset_seconds: int = 12,
+) -> dict[str, object]:
+    """Prepare only the frozen matched C0/C5 EEG inputs and EEG controls.
+
+    Each BOLD candidate receives two 30-second CBraMod contexts whose union
+    spans 42 seconds, plus conventional features from that same 42-second
+    interval. Original scanner-trigger ordinals index the supplied sample map;
+    absent triggers fail closed. No modality scores or timing choice are made.
+    """
+    candidates = tuple(int(value) for value in candidate_indices)
+    if not candidates or len(set(candidates)) != len(candidates) or any(x < 0 for x in candidates):
+        raise ValueError("candidate indices must be nonempty, unique, and nonnegative")
+    if dict(trigger_offsets) != {"C0": 0, "C5": 5}:
+        raise ValueError("only the frozen C0/C5 trigger offsets are supported")
+    if second_context_offset_seconds != 12:
+        raise ValueError("the frozen second CBraMod context starts at +12 seconds")
+
+    trigger_samples = tuple(sample_by_original_trigger_ordinal)
+    context_anchors: dict[tuple[str, int], int] = {}
+    conventional_anchors: dict[tuple[str, int], int] = {}
+    source_bounds: dict[str, dict[int, tuple[tuple[int, int], tuple[int, int], tuple[int, int]]]] = {
+        "C0": {}, "C5": {}
+    }
+    for scenario, offset in trigger_offsets.items():
+        for candidate in candidates:
+            ordinal = candidate + int(offset)
+            if ordinal >= len(trigger_samples) or trigger_samples[ordinal] is None:
+                raise ValueError("candidate maps to an unobserved original R128 trigger")
+            anchor = int(trigger_samples[ordinal])
+            if anchor < 0 or anchor >= np.asarray(data).shape[1]:
+                raise ValueError("mapped scanner-trigger sample is outside the EEG data")
+            context_anchors[(f"{scenario}_A", candidate)] = anchor
+            second_anchor = anchor + second_context_offset_seconds * int(SOURCE_RATE_HZ)
+            context_anchors[(f"{scenario}_B", candidate)] = second_anchor
+            conventional_anchors[(scenario, candidate)] = anchor
+            source_bounds[scenario][candidate] = (
+                (anchor, anchor + 30 * int(SOURCE_RATE_HZ)),
+                (second_anchor, second_anchor + 30 * int(SOURCE_RATE_HZ)),
+                (anchor, anchor + CONVENTIONAL_CONTEXT_SECONDS * int(SOURCE_RATE_HZ)),
+            )
+
+    contexts = extract_boundary_safe_intervals(
+        data,
+        channel_names=channel_names,
+        anchors_by_key=context_anchors,
+        boundary_samples=boundary_samples,
+        source_unit=source_unit,
+        duration_seconds=30,
+    )
+    conventional = extract_boundary_safe_intervals(
+        data,
+        channel_names=channel_names,
+        anchors_by_key=conventional_anchors,
+        boundary_samples=boundary_samples,
+        source_unit=source_unit,
+        duration_seconds=CONVENTIONAL_CONTEXT_SECONDS,
+    )
+
+    by_scenario: dict[str, object] = {}
+    for scenario in ("C0", "C5"):
+        patches = np.stack([
+            np.stack([
+                cbramod_patches(contexts[(f"{scenario}_A", candidate)]),
+                cbramod_patches(contexts[(f"{scenario}_B", candidate)]),
+            ])
+            for candidate in candidates
+        ])
+        feature_dicts = [
+            conventional_eeg_features(conventional[(scenario, candidate)])
+            for candidate in candidates
+        ]
+        conventional_features = {
+            name: np.stack([features[name] for features in feature_dicts])
+            for name in feature_dicts[0]
+        }
+        by_scenario[scenario] = {
+            "cbramod_patches_uv": patches,
+            "conventional_features": conventional_features,
+            "source_bounds_samples": [source_bounds[scenario][candidate] for candidate in candidates],
+        }
+    return {"candidate_indices": candidates, "scenarios": by_scenario}

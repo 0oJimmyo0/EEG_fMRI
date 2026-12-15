@@ -6,6 +6,7 @@ from scipy.signal import resample_poly
 from acmmm.qa.cbramod_input import CBRAMOD_TUEG_REF_CHANNELS
 from acmmm.qa.mm3a_features import (
     cbramod_patches,
+    build_candidate_eeg_features,
     conventional_eeg_features,
     extract_boundary_safe_intervals,
 )
@@ -106,6 +107,55 @@ class MM3AFeaturePreparationTests(unittest.TestCase):
         self.assertTrue(all(np.isfinite(value).all() for value in features.values()))
         with self.assertRaisesRegex(ValueError, "nonpositive or nonfinite eigenvalue"):
             conventional_eeg_features(np.zeros((19, 42 * 200), dtype=np.float32))
+
+    def test_candidate_builder_preserves_c0_c5_targets_and_full_support(self):
+        rng = np.random.default_rng(91)
+        signal = rng.normal(0, 15e-6, size=(19, 20_000)).astype(np.float64)
+        trigger_samples = tuple(3_000 + index * 525 for index in range(20))
+        result = build_candidate_eeg_features(
+            signal,
+            channel_names=CBRAMOD_TUEG_REF_CHANNELS,
+            sample_by_original_trigger_ordinal=trigger_samples,
+            boundary_samples=(0, signal.shape[1]),
+            candidate_indices=(0,),
+            source_unit="V",
+        )
+        self.assertEqual(result["candidate_indices"], (0,))
+        for scenario in ("C0", "C5"):
+            features = result["scenarios"][scenario]
+            self.assertEqual(features["cbramod_patches_uv"].shape, (1, 2, 19, 30, 200))
+            self.assertEqual(features["conventional_features"]["log_band_power"].shape, (1, 95))
+            self.assertEqual(features["conventional_features"]["log_covariance"].shape, (1, 190))
+            self.assertTrue(np.isfinite(features["cbramod_patches_uv"]).all())
+        self.assertEqual(
+            result["scenarios"]["C0"]["source_bounds_samples"][0][2], (3_000, 13_500)
+        )
+        self.assertEqual(
+            result["scenarios"]["C5"]["source_bounds_samples"][0][2], (5_625, 16_125)
+        )
+
+    def test_candidate_builder_rejects_unobserved_timing_or_gap_crossing(self):
+        trigger_samples = tuple(3_000 + index * 525 for index in range(20))
+        missing = list(trigger_samples)
+        missing[5] = None
+        with self.assertRaisesRegex(ValueError, "unobserved"):
+            build_candidate_eeg_features(
+                self.signal_v[:, :20_000],
+                channel_names=CBRAMOD_TUEG_REF_CHANNELS,
+                sample_by_original_trigger_ordinal=missing,
+                boundary_samples=(0, 20_000),
+                candidate_indices=(0,),
+                source_unit="V",
+            )
+        with self.assertRaisesRegex(ValueError, "crosses a removed-time boundary"):
+            build_candidate_eeg_features(
+                self.signal_v[:, :20_000],
+                channel_names=CBRAMOD_TUEG_REF_CHANNELS,
+                sample_by_original_trigger_ordinal=trigger_samples,
+                boundary_samples=(0, 11_000, 20_000),
+                candidate_indices=(0,),
+                source_unit="V",
+            )
 
 
 if __name__ == "__main__":
