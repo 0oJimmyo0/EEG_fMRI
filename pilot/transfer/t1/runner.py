@@ -10,6 +10,7 @@ from collections import defaultdict
 from dataclasses import dataclass
 import argparse
 import json
+from pathlib import Path
 from typing import Mapping, Sequence
 
 import numpy as np
@@ -17,10 +18,12 @@ from sklearn.linear_model import Ridge
 from sklearn.preprocessing import StandardScaler
 
 from core import (
-    ALPHAS_NORMALIZED, Scan, apply_target_operator, banded_candidate_scores,
+    ALPHAS_NORMALIZED, ROI_COUNT, Scan, apply_target_operator, banded_candidate_scores,
+    banded_candidate_scores_reused_svd,
     common_support, fit_banded_ridge, fit_single_ridge, inner_leave_one_participant_out,
     interaction_did, outer_folds, participant, participant_macro, scan_metrics, training_scale,
-    validate_scan_contract,
+    ridge_grid_predictions_reused_svd,
+    validate_scan_contract, require_exact_endpoint, screening_relative_improvement,
 )
 
 
@@ -114,13 +117,13 @@ def _select_hyperparameters(scans: Sequence[Scan], train_ids: Sequence[str],
             yfit = _concat_targets(fit_scans, targets, support)
             mean, variance = training_scale([targets[s.scan_id] for s in fit_scans], support)
             xfit = np.concatenate([s.features[block_names[0]][support] for s in fit_scans])
-            scaler = StandardScaler().fit(xfit)
-            xfit_scaled = scaler.transform(xfit)
+            eval_by_scan = {scan.scan_id: scan.features[block_names[0]][support]
+                            for scan in val_scans}
+            predictions_by_alpha = ridge_grid_predictions_reused_svd(
+                xfit, yfit, eval_by_scan, alphas)
             for alpha in alphas:
-                model = Ridge(alpha=float(alpha) * len(yfit), fit_intercept=True, solver="svd")
-                model.fit(xfit_scaled, yfit)
                 for scan in val_scans:
-                    prediction = model.predict(scaler.transform(scan.features[block_names[0]][support]))
+                    prediction = predictions_by_alpha[float(alpha)][scan.scan_id]
                     metric = scan_metrics(prediction, targets[scan.scan_id][support], mean, variance)
                     scores[float(alpha)].append((scan.scan_id, scan.participant, metric["normalized_mse"]))
         curve = {str(a): _macro_validation_score(rows) for a, rows in scores.items()}
@@ -142,8 +145,8 @@ def _select_hyperparameters(scans: Sequence[Scan], train_ids: Sequence[str],
         mean, variance = training_scale([targets[s.scan_id] for s in fit_scans], support)
         xfit = _concat_blocks(fit_scans, block_names, support)
         xval = _concat_blocks(val_scans, block_names, support)
-        person_cube = banded_candidate_scores(xfit, xval, yfit, yval, alphas,
-                                             gamma_candidates, variance, himalaya_source)
+        person_cube = banded_candidate_scores_reused_svd(
+            xfit, xval, yfit, yval, alphas, gamma_candidates, variance)
         per_person_scores.append(person_cube)
     cube = np.stack(per_person_scores, axis=0)  # participant × gamma × alpha × ROI
     aggregate = cube.mean(axis=(0, 3))
@@ -184,7 +187,10 @@ def run_experiment(scans: Sequence[Scan], *, cutoffs_hz: Sequence[float],
                    families: Sequence[str] = tuple(FAMILY_BLOCKS),
                    gamma_candidates: Mapping[int, np.ndarray] | None = None,
                    himalaya_source=None, seed: int = 42,
-                   include_timing_controls: bool = True) -> dict:
+                   include_timing_controls: bool = True,
+                   archive_dir=None, archive_identity: Mapping | None = None,
+                   roi_order: Sequence[str] | None = None,
+                   cache_hashes: Mapping[str, str] | None = None) -> dict:
     """Run nested grouped OOF matrix over already-validated in-memory arrays."""
     validate_scan_contract(scans)
     scan_ids = [s.scan_id for s in scans]
@@ -198,7 +204,54 @@ def run_experiment(scans: Sequence[Scan], *, cutoffs_hz: Sequence[float],
     rows: dict[tuple[str, float, str, int], list[tuple[str, str, dict]]] = defaultdict(list)
     selected_inner: dict[tuple[str, float, int], float] = {}
     curves = []
+    replay_rows = []
     for fold_i, (fit_ids, held_ids) in enumerate(folds, 1):
+        if archive_dir is not None:
+            from archive import verify_resume
+            from verify_archive import replay_fold
+            archive_path = Path(archive_dir)
+            fold_npz = archive_path / f"fold-{fold_i:02d}.npz"
+            fold_json = archive_path / f"fold-{fold_i:02d}.json"
+            fold_tmp = (archive_path / f"fold-{fold_i:02d}.npz.tmp",
+                        archive_path / f"fold-{fold_i:02d}.json.tmp")
+            if any(path.exists() for path in fold_tmp):
+                raise ValueError("incomplete fold temporary artifact found; preserve and inspect before resume")
+            if fold_npz.exists() or fold_json.exists():
+                identity = dict(archive_identity or {})
+                if not identity or not (fold_npz.exists() and fold_json.exists()):
+                    raise ValueError("partial fold archive or missing execution identity")
+                meta = verify_resume(archive_path, identity, fold_i)
+                if meta.get("expected_scan_ids") != list(held_ids):
+                    raise ValueError("completed fold archive has a different participant split")
+                order = list(roi_order or meta["roi_order"])
+                fold_replay = replay_fold(archive_path, fold_i, identity, set(held_ids), order)
+                for row in fold_replay:
+                    key = (row["family"], float(row["cutoff_hz"]), row["pathway"], fold_i)
+                    rows[key].append((row["scan_id"], row["participant"], row["metrics"]))
+                for curve in meta.get("candidate_score_curves", []):
+                    curves.append(curve)
+                    selected_inner[(curve["family"], float(curve["cutoff_hz"]), fold_i)] = float(
+                        curve["inner_selection"]["selected_inner_nmse"])
+                for key, value in meta.get("selection_scores", {}).items():
+                    family, q = key.rsplit("|", 1)
+                    selected_inner[(family, float(q), fold_i)] = float(value)
+                replay_rows.extend(fold_replay)
+                continue
+        fold_archive_records = []
+
+        def save_prediction(scan_id, family, cutoff, pathway, prediction, indices,
+                            mean, variance, alpha, gamma):
+            if archive_dir is None:
+                return
+            fold_archive_records.append({
+                "scan_id": scan_id, "participant": by_id[scan_id].participant,
+                "family": family, "cutoff_hz": float(cutoff), "pathway": pathway,
+                "prediction": np.asarray(prediction), "target": by_id[scan_id].target,
+                "indices": np.asarray(indices), "train_mean": np.asarray(mean),
+                "train_variance": np.asarray(variance), "alpha": float(alpha),
+                "gamma": gamma, "source_hashes": dict(cache_hashes or {}),
+            })
+
         for q in cutoffs_hz:
             q = float(q)
             fit_y = [transformed[q][s] for s in fit_ids]
@@ -208,6 +261,8 @@ def run_experiment(scans: Sequence[Scan], *, cutoffs_hz: Sequence[float],
                 metric = scan_metrics(prediction, transformed[q][sid][support], train_mean, train_var)
                 rows[("training_mean", q, "target_mean", fold_i)].append(
                     (sid, by_id[sid].participant, metric))
+                save_prediction(sid, "training_mean", q, "target_mean", prediction,
+                                support, train_mean, train_var, 0.0, None)
         for family in families:
             block_count = len(FAMILY_BLOCKS[family])
             gamma_grid = None if block_count == 1 else (gamma_candidates or {}).get(block_count)
@@ -227,6 +282,20 @@ def run_experiment(scans: Sequence[Scan], *, cutoffs_hz: Sequence[float],
                 pred = native_predictions[sid][support]
                 metric = scan_metrics(pred, transformed[0.0][sid][support], train_mean, train_var)
                 rows[(family, 0.0, "direct", fold_i)].append((sid, by_id[sid].participant, metric))
+                save_prediction(sid, family, 0.0, "direct", native_predictions[sid],
+                                np.arange(len(native_predictions[sid])), train_mean, train_var,
+                                native_alpha, native_gamma)
+                if include_timing_controls:
+                    for offset in (-30, 30):
+                        shifted = native_model.predict(by_id[sid], support + offset)
+                        shifted_metric = scan_metrics(
+                            shifted, transformed[0.0][sid][support], train_mean, train_var)
+                        rows[(family, 0.0, f"aligned_train_shifted_eval_{offset:+d}TR", fold_i)].append(
+                            (sid, by_id[sid].participant, shifted_metric))
+                        save_prediction(sid, family, 0.0,
+                                        f"aligned_train_shifted_eval_{offset:+d}TR",
+                                        shifted, support, train_mean, train_var,
+                                        native_alpha, native_gamma)
             curves.append({"fold": fold_i, "family": family, "cutoff_hz": 0.0,
                            "alpha": native_alpha, "gamma": None if native_gamma is None else native_gamma.tolist(),
                            "inner_selection": native_curve})
@@ -235,9 +304,12 @@ def run_experiment(scans: Sequence[Scan], *, cutoffs_hz: Sequence[float],
                 if q == 0:
                     continue
                 for sid in held_ids:
-                    metric = _native_then_filter_score(
-                        native_predictions[sid], transformed[q][sid], fit_y, q, support)
+                    pred_q = apply_target_operator(native_predictions[sid], q)
+                    q_mean, q_var = training_scale([apply_target_operator(y, q) for y in fit_y], support)
+                    metric = scan_metrics(pred_q[support], transformed[q][sid][support], q_mean, q_var)
                     rows[(family, q, "native_then_filter", fold_i)].append((sid, by_id[sid].participant, metric))
+                    save_prediction(sid, family, q, "native_then_filter", pred_q,
+                                    np.arange(len(pred_q)), q_mean, q_var, native_alpha, native_gamma)
 
                 direct_alpha, direct_gamma, direct_curve = _select_hyperparameters(
                     scans, fit_ids, family, transformed[q], support, alphas, gamma_grid, himalaya_source)
@@ -251,12 +323,18 @@ def run_experiment(scans: Sequence[Scan], *, cutoffs_hz: Sequence[float],
                     pred_all = direct_model.predict(by_id[sid], indices)
                     metric = scan_metrics(pred_all[support], transformed[q][sid][support], direct_mean, direct_var)
                     rows[(family, q, "direct", fold_i)].append((sid, by_id[sid].participant, metric))
+                    save_prediction(sid, family, q, "direct", pred_all, indices,
+                                    direct_mean, direct_var, direct_alpha, direct_gamma)
                     if include_timing_controls:
                         for offset in (-30, 30):
                             shifted = direct_model.predict(by_id[sid], support + offset)
                             shifted_metric = scan_metrics(shifted, transformed[q][sid][support], direct_mean, direct_var)
                             rows[(family, q, f"aligned_train_shifted_eval_{offset:+d}TR", fold_i)].append(
                                 (sid, by_id[sid].participant, shifted_metric))
+                            save_prediction(sid, family, q,
+                                            f"aligned_train_shifted_eval_{offset:+d}TR",
+                                            shifted, support, direct_mean, direct_var,
+                                            direct_alpha, direct_gamma)
                 # Retune-vs-fixed regularization: Q-target readout fit at native parameters.
                 fixed_model = _fit_readout(scans, fit_ids, family, transformed[q], support,
                                            native_alpha, native_gamma, himalaya_source)
@@ -265,10 +343,70 @@ def run_experiment(scans: Sequence[Scan], *, cutoffs_hz: Sequence[float],
                     metric = scan_metrics(pred, transformed[q][sid][support], direct_mean, direct_var)
                     rows[(family, q, "direct_fixed_native_hyperparameters", fold_i)].append(
                         (sid, by_id[sid].participant, metric))
+                    pred_all = fixed_model.predict(by_id[sid], np.arange(len(by_id[sid].target)))
+                    save_prediction(sid, family, q, "direct_fixed_native_hyperparameters",
+                                    pred_all, np.arange(len(pred_all)), direct_mean, direct_var,
+                                    native_alpha, native_gamma)
                 curves.append({"fold": fold_i, "family": family, "cutoff_hz": q,
                                "alpha": direct_alpha,
                                "gamma": None if direct_gamma is None else direct_gamma.tolist(),
                                "inner_selection": direct_curve})
+        if archive_dir is not None:
+            from archive import mark_fold_verified, write_fold_archive
+            from verify_archive import replay_fold
+            identity = dict(archive_identity or {})
+            if not identity:
+                raise ValueError("prediction archives require a complete code/config/cache identity")
+            order = list(roi_order or [f"synthetic_roi_{i:02d}" for i in range(64)])
+            eligible = [f for f in ("F1_band_power", "F2_covariance", "F3_band_power_covariance")
+                        if f in families]
+            selection_scores = {}
+            for q in cutoffs_hz:
+                q = float(q)
+                candidates = [f for f in eligible if (f, q, fold_i) in selected_inner]
+                if not candidates:
+                    continue
+                chosen = min(candidates, key=lambda f: (selected_inner[(f, q, fold_i)], f))
+                for candidate in candidates:
+                    selection_scores[f"{candidate}|{q:g}"] = selected_inner[(candidate, q, fold_i)]
+                for sid in held_ids:
+                    source = next(r for r in fold_archive_records
+                                  if r["scan_id"] == sid and r["family"] == chosen
+                                  and float(r["cutoff_hz"]) == q and r["pathway"] == "direct")
+                    selected_record = dict(source)
+                    selected_record["family"] = "strongest_conventional"
+                    selected_record["selected_from_family"] = chosen
+                    fold_archive_records.append(selected_record)
+            fold_train_targets = {s: by_id[s].target for s in fit_ids}
+            expected_eps = []
+            for sid in held_ids:
+                for cutoff in cutoffs_hz:
+                    expected_eps.append((sid, "training_mean", float(cutoff), "target_mean"))
+                    expected_eps.append((sid, "strongest_conventional", float(cutoff), "direct"))
+                    for family in families:
+                        expected_eps.append((sid, family, float(cutoff), "direct"))
+                        if float(cutoff) == 0.0:
+                            if include_timing_controls:
+                                expected_eps.extend((sid, family, 0.0,
+                                                     f"aligned_train_shifted_eval_{offset:+d}TR")
+                                                    for offset in (-30, 30))
+                        else:
+                            expected_eps.extend((sid, family, float(cutoff), path) for path in
+                                                ("native_then_filter", "direct_fixed_native_hyperparameters"))
+                            if include_timing_controls:
+                                expected_eps.extend((sid, family, float(cutoff),
+                                                     f"aligned_train_shifted_eval_{offset:+d}TR")
+                                                    for offset in (-30, 30))
+            metadata = write_fold_archive(
+                archive_dir, fold_i, fold_archive_records, identity=identity,
+                expected_scan_ids=held_ids, roi_order=order,
+                training_targets=fold_train_targets, selection_scores=selection_scores,
+                candidate_score_curves=[curve for curve in curves if curve["fold"] == fold_i])
+            fold_replay = replay_fold(archive_dir, fold_i, identity, set(held_ids), order,
+                                      allow_unverified=True)
+            mark_fold_verified(archive_dir, fold_i, identity, held_ids, expected_eps,
+                               replay_rows=fold_replay)
+            replay_rows.extend(fold_replay)
     # The strongest eligible conventional reference is chosen within each outer
     # fold using only that fold's nested inner-CV scores, then its OOF rows copied.
     eligible = [f for f in ("F1_band_power", "F2_covariance", "F3_band_power_covariance")
@@ -286,8 +424,15 @@ def run_experiment(scans: Sequence[Scan], *, cutoffs_hz: Sequence[float],
     grouped_rows: dict[tuple[str, float, str], list[tuple[str, str, dict]]] = defaultdict(list)
     for (family, q, path, _fold), items in rows.items():
         grouped_rows[(family, q, path)].extend(items)
-    aggregate = {f"{family}|{q:g}|{path}": participant_macro(items)
-                 for (family, q, path), items in sorted(grouped_rows.items())}
+    expected_people = sorted({s.participant for s in scans})
+    expected_scan_ids = sorted(scan_ids)
+    aggregate = {}
+    for (family, q, path), items in sorted(grouped_rows.items()):
+        # Endpoints are complete scan predictions from each of the four OOF
+        # folds. Do not silently intersect partial participant coverage.
+        require_exact_endpoint(items, expected_scan_ids, expected_people,
+                               expected_folds=len(folds), frames=len(support), rois=ROI_COUNT)
+        aggregate[f"{family}|{q:g}|{path}"] = participant_macro(items)
     participant_nmse = {}
     for key, items in grouped_rows.items():
         per_person: dict[str, list[float]] = defaultdict(list)
@@ -302,8 +447,12 @@ def run_experiment(scans: Sequence[Scan], *, cutoffs_hz: Sequence[float],
     native_cbra = participant_nmse.get("F5_pretrained_cbramod|0|direct", {})
     low_band = participant_nmse.get("F1_band_power|0.05|direct", {})
     low_cbra = participant_nmse.get("F5_pretrained_cbramod|0.05|direct", {})
-    common_people = sorted(set(native_band) & set(native_cbra) & set(low_band) & set(low_cbra))
-    if common_people:
+    common_people = expected_people
+    primary_enabled = "F1_band_power" in families and "F5_pretrained_cbramod" in families
+    if primary_enabled and any(set(x) != set(expected_people)
+                               for x in (native_band, native_cbra, low_band, low_cbra)):
+        raise ValueError("primary contrast endpoint does not contain the exact expected cohort")
+    if primary_enabled and common_people:
         did_values = {p: interaction_did(native_band[p], native_cbra[p], low_band[p], low_cbra[p])
                       for p in common_people}
         rng = np.random.default_rng(20261214)
@@ -316,30 +465,79 @@ def run_experiment(scans: Sequence[Scan], *, cutoffs_hz: Sequence[float],
                    "descriptive_participant_bootstrap_95pct": np.quantile(boot, [0.025, 0.975]).tolist(),
                    "participant_level_values_no_identifiers": samples.tolist()}
     secondary_screening = {}
-    for q in (0.0, 0.05):
+    for q in ((0.0, 0.05) if "F7_conventional_pretrained_cbramod" in families else ()):
         reference = participant_nmse.get(f"strongest_conventional|{q:g}|direct", {})
         fused = participant_nmse.get(f"F7_conventional_pretrained_cbramod|{q:g}|direct", {})
-        people = sorted(set(reference) & set(fused))
+        if set(reference) != set(expected_people) or set(fused) != set(expected_people):
+            raise ValueError("fusion screening endpoint does not contain the exact expected cohort")
+        people = expected_people
         if people:
             rel = np.asarray([(reference[p] - fused[p]) / reference[p] for p in people])
+            macro_gain = screening_relative_improvement(
+                aggregate[f"strongest_conventional|{q:g}|direct"]["normalized_mse"],
+                aggregate[f"F7_conventional_pretrained_cbramod|{q:g}|direct"]["normalized_mse"])
             secondary_screening[f"F7_vs_inner_selected_conventional|{q:g}"] = {
-                "mean_relative_nmse_improvement": float(rel.mean()),
+                "macro_relative_nmse_improvement_G": macro_gain,
+                "mean_participant_relative_nmse_improvement_descriptive": float(rel.mean()),
                 "participants_improved": int(np.sum(rel > 0)),
                 "participant_count": len(people),
-                "screen_2pct_and_9_of_12_pass": bool(rel.mean() >= 0.02 and np.sum(rel > 0) >= 9),
+                "screen_2pct_and_9_of_12_pass": bool(macro_gain >= 0.02 and np.sum(rel > 0) >= 9),
             }
     for family in families:
         direct = participant_nmse.get(f"{family}|0.05|direct", {})
         post = participant_nmse.get(f"{family}|0.05|native_then_filter", {})
-        people = sorted(set(direct) & set(post))
+        if set(direct) != set(expected_people) or set(post) != set(expected_people):
+            raise ValueError("target-fitting endpoint does not contain the exact expected cohort")
+        people = expected_people
         if people:
             rel = np.asarray([(post[p] - direct[p]) / post[p] for p in people])
+            macro_gain = screening_relative_improvement(
+                aggregate[f"{family}|0.05|native_then_filter"]["normalized_mse"],
+                aggregate[f"{family}|0.05|direct"]["normalized_mse"])
             secondary_screening[f"direct_vs_native_then_filter|{family}|0.05"] = {
-                "mean_relative_nmse_improvement": float(rel.mean()),
+                "macro_relative_nmse_improvement_G": macro_gain,
+                "mean_participant_relative_nmse_improvement_descriptive": float(rel.mean()),
                 "participants_direct_better": int(np.sum(rel > 0)),
                 "participant_count": len(people),
-                "screen_2pct_pass": bool(rel.mean() >= 0.02),
+                "screen_2pct_pass": bool(macro_gain >= 0.02),
             }
+    independent_replay = None
+    if archive_dir is not None:
+        from verify_archive import replay_all
+        independent_replay = replay_all(
+            [replay_rows], set(expected_scan_ids), set(expected_people))
+        for key, replay_metric in independent_replay["aggregates"].items():
+            current = aggregate.get(key)
+            if current is None:
+                # The strongest-conventional endpoint is reconstructed from
+                # fold-selected candidate rows and also present in the archive.
+                raise ValueError(f"independent replay produced an unexpected endpoint: {key}")
+            for metric_name, replay_value in replay_metric.items():
+                if not np.isclose(replay_value, current[metric_name], atol=2e-10, rtol=2e-10):
+                    raise ValueError("runner summary differs from independent archive replay")
+        if primary is None or not np.isclose(
+                independent_replay["primary_interaction"]["difference_in_differences"],
+                primary["difference_in_differences"], atol=2e-10, rtol=2e-10):
+            raise ValueError("runner primary interaction differs from independent replay")
+        if (independent_replay["primary_interaction"]["absolute_screen_0_02_pass"]
+                != primary["absolute_screen_0_02_pass"]
+                or independent_replay["primary_interaction"][
+                    "participant_improvement_count_cbramod_over_band_native"]
+                != primary["participant_improvement_count_cbramod_over_band_native"]):
+            raise ValueError("runner primary screening decision differs from independent replay")
+        replay_screens = independent_replay["secondary_screening"]
+        if set(replay_screens) != set(secondary_screening):
+            raise ValueError("runner and independent replay screening endpoints differ")
+        for key, replay_screen in replay_screens.items():
+            current = secondary_screening[key]
+            for metric in ("macro_relative_nmse_improvement_G",
+                           "mean_participant_relative_nmse_improvement_descriptive"):
+                if not np.isclose(replay_screen[metric], current[metric], atol=2e-10, rtol=2e-10):
+                    raise ValueError("runner secondary screening differs from independent replay")
+            for metric in ("participants_improved", "participants_direct_better",
+                           "screen_2pct_pass", "screen_2pct_and_9_of_12_pass"):
+                if metric in replay_screen and replay_screen[metric] != current.get(metric):
+                    raise ValueError("runner secondary screening decision differs from independent replay")
     return {"support_frames": support.tolist(), "support_count": int(len(support)),
             "fold_count": len(folds), "families": list(families),
             "cutoffs_hz": [float(q) for q in cutoffs_hz],
@@ -354,6 +552,7 @@ def run_experiment(scans: Sequence[Scan], *, cutoffs_hz: Sequence[float],
                 for fold_i in range(1, len(folds) + 1) for q in cutoffs_hz
                 if [f for f in eligible if (f, float(q), fold_i) in selected_inner]},
             "selection_curves": curves,
+            "independent_archive_replay": independent_replay,
             "timing_protocol": "aligned train; evaluate source at t±30 TR without wrap; common support",
             "locked_test_access": False, "development_access": False}
 
@@ -367,24 +566,26 @@ def synthetic_scans(seed: int = 20261214, participants: int = 12,
     scans = []
     for p in range(participants):
         pid = f"sub{p + 1:02d}"
-        latent = rng.normal(size=(frames, 2))
-        target = np.column_stack([latent[:, 0] + 0.1 * rng.normal(size=frames),
-                                  latent[:, 1] + 0.1 * rng.normal(size=frames)])
-        target = np.pad(target, ((0, 0), (0, rois - target.shape[1])))
-        target[:, 2:] = rng.normal(size=(frames, rois - 2))
-        common = latent @ rng.normal(size=(2, 3)) + 0.1 * rng.normal(size=(frames, 3))
-        features = {
-            "band_power": common,
-            "covariance": rng.normal(size=(frames, 3)),
-            "random_cbramod": rng.normal(size=(frames, 3)),
-            "pretrained_cbramod": common + 0.2 * rng.normal(size=(frames, 3)),
-            "pretrained_labram": rng.normal(size=(frames, 3)),
-        }
-        scans.append(Scan(f"{pid}-scan1", pid, "train", features, target))
+        scan_count = 2 if p < 3 else 1  # 15 scans, 12 people, three multi-scan groups.
+        for scan_index in range(scan_count):
+            latent = rng.normal(size=(frames, 2))
+            target = np.column_stack([latent[:, 0] + 0.1 * rng.normal(size=frames),
+                                      latent[:, 1] + 0.1 * rng.normal(size=frames)])
+            target = np.pad(target, ((0, 0), (0, rois - target.shape[1])))
+            target[:, 2:] = rng.normal(size=(frames, rois - 2))
+            common = latent @ rng.normal(size=(2, 3)) + 0.1 * rng.normal(size=(frames, 3))
+            features = {
+                "band_power": common,
+                "covariance": rng.normal(size=(frames, 3)),
+                "random_cbramod": rng.normal(size=(frames, 3)),
+                "pretrained_cbramod": common + 0.2 * rng.normal(size=(frames, 3)),
+                "pretrained_labram": rng.normal(size=(frames, 3)),
+            }
+            scans.append(Scan(f"{pid}-scan{scan_index + 1}", pid, "train", features, target))
     return scans
 
 
-def run_synthetic_smoke() -> dict:
+def run_synthetic_smoke(archive_dir=None) -> dict:
     """Full family/operator integration through the runner with a tiny grid."""
     scans = synthetic_scans()
     gammas = {2: np.array([[0.5, 0.5], [0.9, 0.1], [0.1, 0.9]]),
@@ -393,8 +594,14 @@ def run_synthetic_smoke() -> dict:
     result = run_experiment(scans, cutoffs_hz=(0.0, 0.15, 0.10, 0.05), edge_guard=33,
                             alphas=(1e-2, 1e-1),
                             families=tuple(FAMILY_BLOCKS),
-                            gamma_candidates=gammas, include_timing_controls=True)
-    return {"synthetic_only": True, "seed": 20261214, **result}
+                            gamma_candidates=gammas, include_timing_controls=True,
+                            archive_dir=archive_dir,
+                            archive_identity=({"code": "synthetic-code", "config": "synthetic-config",
+                                               "cache": "synthetic-cache"} if archive_dir else None),
+                            roi_order=([f"synthetic_roi_{i:02d}" for i in range(64)] if archive_dir else None))
+    return {"synthetic_only": True, "seed": 20261214,
+            "synthetic_scan_count": len(scans),
+            "synthetic_participant_count": len({s.participant for s in scans}), **result}
 
 
 def enforce_serialized_result_cap(result: Mapping, max_bytes: int) -> bytes:

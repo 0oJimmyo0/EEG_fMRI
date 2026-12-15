@@ -270,6 +270,39 @@ def relative_improvement(reference: float, candidate: float) -> float:
     return (reference - candidate) / reference
 
 
+def screening_relative_improvement(reference_macro_nmse: float,
+                                   candidate_macro_nmse: float) -> float:
+    """Screen using the ratio of participant-macro NMSEs (protocol R2)."""
+    return relative_improvement(float(reference_macro_nmse), float(candidate_macro_nmse))
+
+
+def require_exact_endpoint(scan_rows: Sequence[tuple[str, str, dict]],
+                           expected_scan_ids: Sequence[str],
+                           expected_people: Sequence[str],
+                           expected_folds: int = 4,
+                           frames: int = 501, rois: int = ROI_COUNT) -> None:
+    """Reject missing/duplicate/unexpected scan rows before endpoint aggregation.
+
+    Each row is expected to represent a complete scan prediction; the supplied
+    metrics must include a 64-vector ROI result to guard against accidental
+    batch/window aggregation.
+    """
+    ids = [row[0] for row in scan_rows]
+    if len(ids) != len(set(ids)) or set(ids) != set(expected_scan_ids):
+        raise ValueError("endpoint scan coverage is incomplete, duplicated, or unexpected")
+    people = {row[1] for row in scan_rows}
+    if people != set(expected_people) or len(people) != 12:
+        raise ValueError("endpoint participant coverage is incomplete or unexpected")
+    if len(expected_scan_ids) != 15 or expected_folds != 4 or frames != 501 or rois != 64:
+        raise ValueError("T1 endpoint contract must be 12 participants/15 scans/4 folds/501x64")
+    for scan_id, person, metric in scan_rows:
+        if participant(scan_id) != person:
+            raise ValueError("endpoint participant identity differs from scan identity")
+        roi_mse = np.asarray(metric.get("roi_mse", ()))
+        if roi_mse.shape != (rois,) or not np.isfinite(roi_mse).all():
+            raise ValueError("endpoint is missing complete-scan ROI metrics")
+
+
 def fit_single_ridge(x_train: np.ndarray, y_train: np.ndarray,
                      x_eval: np.ndarray, normalized_alpha: float) -> np.ndarray:
     """Train-only scaling and P0/S1 normalized-alpha convention."""
@@ -285,10 +318,44 @@ def fit_single_ridge(x_train: np.ndarray, y_train: np.ndarray,
     return model.predict(scaler.transform(x_eval))
 
 
+def ridge_grid_predictions_reused_svd(
+        x_train: np.ndarray, y_train: np.ndarray,
+        x_eval_by_key: Mapping[str, np.ndarray],
+        normalized_alphas: Sequence[float]) -> dict[float, dict[str, np.ndarray]]:
+    """Compute the frozen Ridge alpha grid from one train-only SVD."""
+    x_train = _require_finite_2d(x_train, "x_train").astype(np.float64, copy=False)
+    y_train = _require_finite_2d(y_train, "y_train").astype(np.float64, copy=False)
+    if x_train.shape[0] != y_train.shape[0] or not x_eval_by_key:
+        raise ValueError("Ridge SVD-grid dimensions disagree")
+    for key, value in x_eval_by_key.items():
+        x = _require_finite_2d(value, f"x_eval[{key}]")
+        if x.shape[1] != x_train.shape[1]:
+            raise ValueError("Ridge SVD-grid feature dimension mismatch")
+    alphas = np.asarray(normalized_alphas, dtype=np.float64)
+    if np.any(~np.isfinite(alphas)) or np.any(alphas <= 0):
+        raise ValueError("Ridge normalized-alpha grid must be finite and positive")
+    scaler = StandardScaler().fit(x_train)
+    xs = scaler.transform(x_train)
+    y_mean = y_train.mean(axis=0)
+    yc = y_train - y_mean
+    u, singular, vt = np.linalg.svd(xs, full_matrices=False)
+    projection = u.T @ yc
+    eval_scaled = {key: scaler.transform(np.asarray(x, dtype=np.float64))
+                   for key, x in x_eval_by_key.items()}
+    result = {}
+    for norm_alpha in alphas:
+        factors = singular / (singular * singular + float(norm_alpha) * len(y_train))
+        coef = vt.T @ (factors[:, None] * projection)
+        result[float(norm_alpha)] = {key: x @ coef + y_mean
+                                     for key, x in eval_scaled.items()}
+    return result
+
+
 def _himalaya_source(source: str | Path | None = None):
     """Load pinned official source without installing or modifying an environment."""
     expected = "8d7a5218081c611ca56687f5d9e466845005744e"
-    path = Path(source or os.environ.get("T1_HIMALAYA_SOURCE", ".work/upstream/himalaya")).resolve()
+    default_source = Path(__file__).resolve().parents[4] / "upstream" / "himalaya"
+    path = Path(source or os.environ.get("T1_HIMALAYA_SOURCE", default_source)).resolve()
     if not (path / ".git").exists():
         raise RuntimeError(f"official Himalaya source checkout missing: {path}")
     import subprocess
@@ -343,9 +410,64 @@ def banded_candidate_scores(train_blocks: Sequence[np.ndarray], valid_blocks: Se
             alphas=float(norm_alpha) * n_train, fit_intercept=True,
             cv=split, return_weights=False, local_alpha=False,
             random_state=20261214, progress_bar=False, warn=False)
-        raw_mse = -np.asarray(fold_scores, dtype=np.float64)
+        # Himalaya's _select_best_alphas adds log(alpha)*1e-10 while choosing
+        # among alphas. We call its official solver once per prescribed alpha
+        # to preserve a gamma×alpha×ROI score cube; remove that internal tie
+        # slope so the project selects on the declared raw MSE objective.
+        raw_mse = (-np.asarray(fold_scores, dtype=np.float64)
+                   + np.log(float(norm_alpha) * n_train) * 1e-10)
         scores[:, ai, :] = raw_mse / fit_target_variance[None, :]
     return scores
+
+
+def banded_candidate_scores_reused_svd(
+        train_blocks: Sequence[np.ndarray], valid_blocks: Sequence[np.ndarray],
+        y_train: np.ndarray, y_valid: np.ndarray,
+        normalized_alphas: Sequence[float], gamma_candidates: np.ndarray,
+        fit_target_variance: np.ndarray) -> np.ndarray:
+    """Equivalent primal-SVD scoring that reuses each gamma decomposition.
+
+    This computes the same held-out MSE tensor as the pinned Himalaya solver,
+    but avoids recomputing the SVD once per alpha. It is only a candidate for
+    production use after parity tests against ``banded_candidate_scores``.
+    """
+    xt, xv = _standardized_blocks(train_blocks, valid_blocks)
+    y_train = _require_finite_2d(y_train, "y_train").astype(np.float64, copy=False)
+    y_valid = _require_finite_2d(y_valid, "y_valid").astype(np.float64, copy=False)
+    gamma_candidates = np.asarray(gamma_candidates, dtype=np.float64)
+    alphas = np.asarray(normalized_alphas, dtype=np.float64)
+    target_variance = np.asarray(fit_target_variance, dtype=np.float64)
+    if (len(xt) != len(xv) or gamma_candidates.ndim != 2
+            or gamma_candidates.shape[1] != len(xt)
+            or any(len(x) != y_train.shape[0] for x in train_blocks)
+            or any(len(x) != y_valid.shape[0] for x in valid_blocks)
+            or target_variance.shape != (y_train.shape[1],)
+            or np.any(target_variance <= 0) or np.any(~np.isfinite(target_variance))
+            or np.any(alphas <= 0) or np.any(~np.isfinite(alphas))):
+        raise ValueError("reused-SVD banded scorer inputs are inconsistent")
+    n_train = len(y_train)
+    result = np.empty((len(gamma_candidates), len(alphas), y_train.shape[1]), dtype=np.float64)
+    y_mean = y_train.mean(axis=0)
+    yc = y_train - y_mean
+    for gi, gamma in enumerate(gamma_candidates):
+        if (np.any(gamma <= 0) or not np.isclose(gamma.sum(), 1.0, rtol=0, atol=1e-12)):
+            raise ValueError("gamma candidates must be positive simplex rows")
+        x = np.concatenate([block * np.sqrt(weight)
+                            for block, weight in zip(xt, gamma, strict=True)], axis=1)
+        xe = np.concatenate([block * np.sqrt(weight)
+                             for block, weight in zip(xv, gamma, strict=True)], axis=1)
+        x_mean = x.mean(axis=0)
+        xc, xec = x - x_mean, xe - x_mean
+        u, singular, vt = np.linalg.svd(xc, full_matrices=False)
+        projection = u.T @ yc
+        for ai, norm_alpha in enumerate(alphas):
+            alpha = float(norm_alpha) * n_train
+            factors = singular / (singular * singular + alpha)
+            coef = vt.T @ (factors[:, None] * projection)
+            prediction = xec @ coef + y_mean
+            raw_mse = np.mean((y_valid - prediction) ** 2, axis=0)
+            result[gi, ai] = raw_mse / target_variance
+    return result
 
 
 def fit_banded_ridge(train_blocks: Sequence[np.ndarray], eval_blocks: Sequence[np.ndarray],

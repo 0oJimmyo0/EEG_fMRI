@@ -1,64 +1,29 @@
-# T1 — Real-data execution request (pending; not submitted)
+# T1-E execution request — decision pending
 
-## Decision requested
+## Current decision
 
-Review the frozen protocol and decide whether to authorize a separate real-data T1 run. This document is a request only. **No real-data authorization or job submission is implied.** Current recommendation: **NO-GO today** because the synthetic-only runner does not yet have a verified, sealed training-cache loader or real-prediction archive/replay path, and the ACCRE Lmod startup warning remains unresolved.
+**NO-GO for T1-E under the proposed eight allocated CPU-hour cap.** The frozen scientific matrix is unchanged. A real-dimension synthetic-target parity profile completed, while an earlier full-grid profile exceeded the 30-minute T1-R bound without producing a complete profile record. The completed measurements and uncertainty are documented in `TRANSFER_T1_RESOURCE_PROFILE.md`. T1-R does not authorize scientific fitting; no actual EEG–BOLD correspondence has been submitted to a readout, selection routine or performance metric.
 
-The scientific scope is limited to post-acquisition transformations of stored release-direct NeuroBOLT BOLD targets; there is no architectural change or novelty claim. The experiment must use only the 12 training participants / 15 scans and preserve the five exposed development participants as nonselection data and five locked participants as inaccessible.
+The implementation is prepared behind a fail-closed gate. A future run requires a reviewed readiness receipt with `t1e_decision: GO` and a separate private authorization bound to the final configuration, source and dependency fingerprint hashes. The runtime rechecks Python/package versions and module origins, clean pinned Himalaya revision, one-thread BLAS/OpenMP configuration and CPU-only Slurm envelope before reading training arrays. The current receipt says `NO-GO`, so the launcher rejects the command before reading training arrays.
 
-## Proposed resource envelope (estimate/request, not measured)
+## Frozen scientific matrix
 
-| Resource | Proposed cap | Basis and uncertainty |
-|---|---:|---|
-| GPU | 0 hours | Existing verified features are reused; no checkpoint load or feature extraction |
-| CPU allocation | 4 cores, at most 8 aggregate CPU-hours | T0 estimated 2–8 CPU-hours. T1 includes more model/operator/readout candidates; the real-dimension grid has not been benchmarked. Stop at the cap. |
-| Wall time | One job up to 2 hours, or sequential resume-safe fold jobs totaling no more than 8 allocated CPU-hours | Four cores × two hours = 8 CPU-hours. No automatic extension. |
-| Memory | Request 32 GiB | Conservative request based on multi-block ridge/fold arrays; not measured on real data |
-| Additional storage | Hard cap 2 GiB | Existing feature caches are read-only. Reserve space for private fold predictions, verification output, logs and manifests; stream/compress fold outputs and fail before exceeding the cap. T0's 0.1–0.6 GiB estimate predates the full pathway matrix and is not adopted as the cap. |
-| Output namespace | `.work/runs/t1-transfer/` | Private local artifacts only; no participant-level arrays, predictions, cache paths or private logs in GitHub |
+Use the existing 12 training participants, 15 scans, 567 rows per scan, release-direct ordered DiFuMo-64 targets, four participant-grouped outer folds and nine participant-grouped inner folds. Score frames 33–533 (501 frames) only. Retain F1–F8, the four fixed target operators, the 11 normalized alpha candidates, the 64 deterministic gamma candidates, direct and native-fit-then-filter paths, fixed-native-parameter controls, and nonwrapping ±30-TR evaluation shifts. Use exact official NeuroBOLT fifth-order BA Butterworth/filtfilt behavior. No development or locked-test data are permitted.
 
-These caps remain estimates pending a small, authorized real-cache throughput profile. If a profile predicts the grid cannot complete within limits, stop and return for review; do not shrink the sealed grid or alter the protocol silently.
+The protocol clarifications in the frozen protocol are controlling: Q0 timing controls are included; screening `G` uses the ratio of participant-macro NMSE values; expected cohort/pathway coverage is exact; F7 and target-specific fitting screens are fixed before outcomes; all fold archives require independent replay before completion.
 
-## Planned computational workload
+## Runnable command, gated
 
-The real candidate configuration is F1–F8 across four Q conditions, four outer participant folds, nine inner participant-held-out splits per fold, and 11 normalized alpha values. Himalaya block-combination arms additionally use 64 deterministic gamma candidates. Approximate inner candidate scoring counts are:
-
-- Five single-block families × 4 Q × 9 inner splits × 11 alpha × 4 outer folds = 7,920 ordinary Ridge candidate fits.
-- Three banded families × 4 Q × 9 inner splits × 11 alpha × 4 outer folds = 4,752 official Himalaya candidate-solver calls, each evaluating 64 gamma candidates.
-- Additional training-mean, native-fit-then-filter, fixed-native-hyperparameter, OOF prediction, and timing-control predictions.
-
-This count is not a runtime measurement. The synthetic full-matrix suite used tiny feature dimensions and only two alphas plus three/four gamma candidates; its 177.5-second elapsed runtime cannot be extrapolated to the real grid.
-
-## Preconditions before any submission
-
-1. Add and independently audit a read-only loader that checks the training-only scan allowlist before opening any file; it must reject dev/test roles before data decoding.
-2. Create a fresh private cache manifest with file SHA-256, participant-role token, scan identity, feature family/model identity, frame order, ROI order, 567×64 target shape, and preprocessing/source revision. Verify all 15 scans and all F1–F8 components against the existing registry. Do not regenerate features.
-3. Seal the exact private participant-to-fold manifest from the P0 role manifest before reads. Do not expose participant IDs in committed files.
-4. Implement streaming/compressed OOF prediction artifacts, output-cap enforcement, resume-safe fold state and a separate independent verifier. A fold may be marked complete only after metric replay; preserve failed artifacts and never overwrite.
-5. Resolve or formally disposition the observed ACCRE `StdEnvACCRE/2023.lua` `check_vm` module initialization warning; confirm package and module origins in the actual batch shell.
-6. Produce a fresh audit receipt binding code, configuration, dependencies, Himalaya source revision, dataset/cache manifests, exact command and output namespace.
-7. Re-run the affected full synthetic suite after each implementation change and complete the real-data preflight on allowed training-role metadata only.
-
-## Command and scheduler proposal
-
-The current CLI intentionally accepts `--mode synthetic` only. It rejects `--mode real`, and **there is no runnable real-data command today**. Do not submit the illustrative envelope below until all seven preconditions pass and a separate authorization is recorded.
-
-Based on the existing CPU-only `pilot/evaluate.sbatch` account/partition pattern, the proposed Slurm envelope is:
+From the isolated `.work/t0-transfer` worktree, the prepared command is:
 
 ```bash
-sbatch --account=neurogroup --partition=batch \
-  --cpus-per-task=4 --mem=32G --time=02:00:00 \
-  pilot/transfer/t1/real_data.sbatch
+sbatch pilot/transfer/t1/t1_execute.sbatch
 ```
 
-`pilot/transfer/t1/real_data.sbatch` does not exist yet. This is a resource-envelope example, not an executable submission command. A future reviewed script must source the project-local environment and private run configuration, set `CUDA_VISIBLE_DEVICES=''`, bind the fresh audit receipt, and launch the audited loader/runner with the sealed config and `.work/runs/t1-transfer/` output path. The only currently executable command is the synthetic verification command in `TRANSFER_T1_VERIFICATION_REPORT.md`.
+The batch script requests at most four CPU cores, 32 GiB RAM and two hours, sets CUDA visibility empty and BLAS/OpenMP threads to one, resolves the project-local environment and pinned clean Himalaya checkout, and invokes `execute_real.py`. The launcher checks the current readiness receipt, private authorization, config/source/dependency hashes, Slurm resource envelope, reserved output directory and cumulative eight-CPU-hour allocation ledger. With the current NO-GO receipt or absent authorization, it exits before loading arrays. This is a prepared command, not a submission or authorization.
 
-## Stop rules and requested human decisions
+To resume after a separately authorized interrupted run, submit `T1_RESUME=1 sbatch pilot/transfer/t1/t1_execute.sbatch`; the script then passes `--resume`. The default command does not resume and refuses an existing output namespace. Do not edit a completed output or reuse a stale readiness receipt.
 
-- No expansion to development or locked-test participants.
-- No checkpoint load, GPU allocation, feature regeneration, alternate filter/alpha/gamma grid, new target normalization, or architecture change.
-- Stop on missing/mismatched cache provenance, unauthorized path access, ROI/frame mismatch, nonfinite result, invalid normalization scale, output-cap breach, or incomplete independent replay.
-- Stop and report if the compute or storage cap is predicted to be exceeded.
-- The practical screening cutoffs remain effect-size screens, not significance criteria. A negative result is retained as-is.
+## Requested decision
 
-Requested decision after review: whether to authorize the bounded real-data preparation/preflight and subsequent execution once the listed software and provenance gates are closed. Until then, T1 remains **preparation complete / execution blocked**.
+Review the T1-R report and decide whether to (a) increase the CPU allocation based on the measured profile while preserving the complete frozen matrix, (b) approve the run only if a defensible equivalent implementation is proven to fit the existing cap, or (c) stop T1. Do not choose among those options from predictive outcomes; none have been computed.

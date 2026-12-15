@@ -11,12 +11,14 @@ from sklearn.preprocessing import StandardScaler
 
 from core import (
     ALPHAS_NORMALIZED, Scan, apply_target_operator, banded_candidate_scores,
-    common_support, fit_banded_ridge, fit_single_ridge, impulse_guard,
+    banded_candidate_scores_reused_svd, common_support, fit_banded_ridge, fit_single_ridge, impulse_guard,
     interaction_did, outer_folds, participant_macro, relative_improvement,
-    scan_metrics, shift_source_without_wrap, training_scale, validate_scan_contract,
+    ridge_grid_predictions_reused_svd, scan_metrics, shift_source_without_wrap,
+    training_scale, validate_scan_contract,
 )
 from runner import (_macro_validation_score, _native_then_filter_score,
                     enforce_serialized_result_cap, main, run_synthetic_smoke, synthetic_scans)
+from archive import verify_resume
 
 
 HIMALAYA = Path(__file__).resolve().parents[4] / "upstream" / "himalaya"
@@ -38,6 +40,35 @@ class BandedRidgeAdapterRegression(unittest.TestCase):
     def test_participant_macro_aggregation_checks_scan_identity(self):
         rows = [("sub01-scan1", "sub01", 0.4), ("sub02-scan1", "sub02", 0.6)]
         self.assertAlmostEqual(_macro_validation_score(rows), 0.5)
+
+    def test_reused_svd_matches_official_himalaya_full_gamma_alpha_score_tensor(self):
+        rng = np.random.default_rng(20261214)
+        x1 = rng.normal(size=(180, 7)); x2 = rng.normal(size=(180, 5))
+        y = x1[:, :2] @ np.array([[0.5, -0.2], [0.3, 0.7]]) + 0.2 * rng.normal(size=(180, 2))
+        gamma = np.array([[0.5, 0.5], [0.9, 0.1], [0.1, 0.9], [0.25, 0.75]])
+        alphas = (1e-3, 1e-1, 10.0)
+        variance = y[:140].var(axis=0)
+        reference = banded_candidate_scores([x1[:140], x2[:140]], [x1[140:], x2[140:]],
+                                            y[:140], y[140:], alphas, gamma, variance, HIMALAYA)
+        optimized = banded_candidate_scores_reused_svd(
+            [x1[:140], x2[:140]], [x1[140:], x2[140:]],
+            y[:140], y[140:], alphas, gamma, variance)
+        np.testing.assert_allclose(optimized, reference, atol=2e-10, rtol=2e-10)
+        self.assertEqual(np.argmin(optimized.mean(axis=2)), np.argmin(reference.mean(axis=2)))
+
+    def test_reused_svd_preserves_deterministic_near_tied_candidate_order(self):
+        rng = np.random.default_rng(47)
+        x1 = rng.normal(size=(100, 3)); x2 = rng.normal(size=(100, 2))
+        y = np.zeros((100, 2), dtype=np.float64)
+        gamma = np.array([[0.5, 0.5], [0.5, 0.5], [0.500000000001, 0.499999999999]])
+        alphas = (1e-3, 1e-2, 1e-1)
+        variance = np.ones(2)
+        reference = banded_candidate_scores([x1[:80], x2[:80]], [x1[80:], x2[80:]],
+                                            y[:80], y[80:], alphas, gamma, variance, HIMALAYA)
+        optimized = banded_candidate_scores_reused_svd(
+            [x1[:80], x2[:80]], [x1[80:], x2[80:]], y[:80], y[80:], alphas, gamma, variance)
+        np.testing.assert_allclose(optimized, reference, atol=2e-10, rtol=2e-10)
+        self.assertEqual(np.argmin(optimized.mean(axis=2)), np.argmin(reference.mean(axis=2)))
 
 
 class OperatorTests(unittest.TestCase):
@@ -141,6 +172,30 @@ class ReadoutTests(unittest.TestCase):
         ref = Ridge(alpha=alpha * len(x), fit_intercept=True, solver="svd")
         ref.fit(scaler.transform(x), y)
         np.testing.assert_allclose(actual, ref.predict(scaler.transform(xt)), atol=1e-11, rtol=1e-11)
+
+    def test_reused_svd_ridge_grid_matches_sklearn_for_every_alpha(self):
+        rng = np.random.default_rng(20261215)
+        x = rng.normal(size=(180, 17)); y = rng.normal(size=(180, 6))
+        evals = {"a": rng.normal(size=(31, 17)), "b": rng.normal(size=(27, 17))}
+        alphas = (1e-7, 1e-4, 0.01, 1.0, 100.0)
+        got = ridge_grid_predictions_reused_svd(x, y, evals, alphas)
+        scaler = StandardScaler().fit(x)
+        for alpha in alphas:
+            ref = Ridge(alpha=alpha * len(y), fit_intercept=True, solver="svd").fit(
+                scaler.transform(x), y)
+            for key in evals:
+                np.testing.assert_allclose(got[alpha][key],
+                                           ref.predict(scaler.transform(evals[key])),
+                                           atol=2e-10, rtol=2e-10)
+
+    def test_reused_svd_ridge_grid_constant_target_tie_is_alpha_order_invariant(self):
+        rng = np.random.default_rng(19)
+        x = rng.normal(size=(70, 8)); y = np.ones((70, 3)) * np.array([1., 2., 3.])
+        xe = rng.normal(size=(11, 8)); alphas = (1e-7, 1e-3, 1., 1e3)
+        result = ridge_grid_predictions_reused_svd(x, y, {"eval": xe}, alphas)
+        for alpha in alphas:
+            np.testing.assert_allclose(result[alpha]["eval"], np.tile(y.mean(0), (len(xe), 1)),
+                                       atol=2e-14, rtol=2e-14)
 
     def test_banded_fit_matches_independent_weighted_ridge_and_group_specificity(self):
         rng = np.random.default_rng(23)
@@ -253,9 +308,22 @@ class ScientificControlTests(unittest.TestCase):
         self.assertAlmostEqual(did, 0.0)
 
     def test_runner_synthetic_integration_and_output_cap(self):
-        result = run_synthetic_smoke()
+        with TemporaryDirectory() as directory:
+            result = run_synthetic_smoke(directory)
+            resumed = run_synthetic_smoke(directory)
+            identity = {"code": "synthetic-code", "config": "synthetic-config",
+                        "cache": "synthetic-cache"}
+            for fold in range(1, 5):
+                self.assertEqual(verify_resume(Path(directory), identity, fold)["status"],
+                                 "verified_complete")
+            self.assertEqual(result["metrics_participant_macro"],
+                             resumed["metrics_participant_macro"])
+            self.assertEqual(result["selected_conventional_family_per_outer_fold"],
+                             resumed["selected_conventional_family_per_outer_fold"])
         self.assertTrue(result["synthetic_only"])
         self.assertEqual(result["support_count"], 501)
+        self.assertEqual(result["synthetic_scan_count"], 15)
+        self.assertEqual(result["synthetic_participant_count"], 12)
         self.assertFalse(result["locked_test_access"])
         self.assertFalse(result["development_access"])
         self.assertEqual(len(result["families"]), 8)
@@ -263,6 +331,17 @@ class ScientificControlTests(unittest.TestCase):
         self.assertIn("F7_conventional_pretrained_cbramod|0.05|direct", result["metrics_participant_macro"])
         self.assertIn("F8_conventional_random_cbramod|0.15|native_then_filter", result["metrics_participant_macro"])
         self.assertIn("F6_pretrained_labram|0.1|aligned_train_shifted_eval_+30TR", result["metrics_participant_macro"])
+        self.assertIn("F5_pretrained_cbramod|0|aligned_train_shifted_eval_-30TR", result["metrics_participant_macro"])
+        self.assertEqual(result["independent_archive_replay"]["scan_count"], 15)
+        self.assertEqual(result["independent_archive_replay"]["participant_count"], 12)
+        self.assertAlmostEqual(
+            result["independent_archive_replay"]["primary_interaction"]["difference_in_differences"],
+            result["primary_interaction"]["difference_in_differences"], places=10)
+        self.assertEqual(
+            result["independent_archive_replay"]["primary_interaction"]["participant_improvement_count_cbramod_over_band_native"],
+            result["primary_interaction"]["participant_improvement_count_cbramod_over_band_native"])
+        self.assertEqual(set(result["independent_archive_replay"]["secondary_screening"]),
+                         set(result["secondary_screening"]))
         payload = enforce_serialized_result_cap(result, 5*1024*1024)
         self.assertGreater(len(payload), 100)
         with self.assertRaises(ValueError):
