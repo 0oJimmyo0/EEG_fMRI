@@ -10,6 +10,7 @@ from acmmm.qa.mm3a_alignment import (
     score_directions,
     transform_standardizer,
 )
+from acmmm.qa.mm3a_independent_verify import verify_diagnostics
 from acmmm.qa.run_mm3a_diagnostics import run_diagnostics, validate_scoring_preflight
 
 
@@ -94,6 +95,10 @@ class MM3AAlignmentTests(unittest.TestCase):
         self.assertTrue(all(row["selection_on_evaluation_role"] is False for row in result["d3_conventional_alignment"]))
         self.assertFalse(result["reserved_roles_accessed"])
         self.assertFalse(result["population_inference"])
+        audit = verify_diagnostics(cache, result)
+        self.assertEqual(audit["status"], "PASS_INDEPENDENT_NUMERICAL_REPLAY")
+        self.assertGreater(audit["numeric_check_count"], 1000)
+        self.assertLessEqual(audit["maximum_absolute_difference"], 1e-9)
 
     def test_scoring_preflight_binds_receipt_inputs_and_denials(self):
         receipt = {
