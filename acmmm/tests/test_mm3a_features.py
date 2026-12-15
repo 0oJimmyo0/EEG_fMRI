@@ -124,9 +124,13 @@ class MM3AFeaturePreparationTests(unittest.TestCase):
         for scenario in ("C0", "C5"):
             features = result["scenarios"][scenario]
             self.assertEqual(features["cbramod_patches_uv"].shape, (1, 2, 19, 30, 200))
+            self.assertEqual(features["centered_cbramod_patches_uv"].shape, (1, 19, 30, 200))
             self.assertEqual(features["conventional_features"]["log_band_power"].shape, (1, 95))
             self.assertEqual(features["conventional_features"]["log_covariance"].shape, (1, 190))
             self.assertTrue(np.isfinite(features["cbramod_patches_uv"]).all())
+            self.assertTrue(np.isfinite(features["centered_cbramod_patches_uv"]).all())
+        self.assertEqual(result["scenarios"]["C0"]["centered_source_bounds_samples"][0], (4_500, 12_000))
+        self.assertEqual(result["scenarios"]["C5"]["centered_source_bounds_samples"][0], (7_125, 14_625))
         self.assertEqual(
             result["scenarios"]["C0"]["source_bounds_samples"][0][2], (3_000, 13_500)
         )

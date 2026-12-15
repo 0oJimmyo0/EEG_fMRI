@@ -212,6 +212,7 @@ def build_candidate_eeg_features(
     source_unit: str,
     trigger_offsets: Mapping[str, int] = {"C0": 0, "C5": 5},
     second_context_offset_seconds: int = 12,
+    centered_context_offset_seconds: int = 6,
 ) -> dict[str, object]:
     """Prepare only the frozen matched C0/C5 EEG inputs and EEG controls.
 
@@ -227,9 +228,12 @@ def build_candidate_eeg_features(
         raise ValueError("only the frozen C0/C5 trigger offsets are supported")
     if second_context_offset_seconds != 12:
         raise ValueError("the frozen second CBraMod context starts at +12 seconds")
+    if centered_context_offset_seconds != 6:
+        raise ValueError("the frozen centered CBraMod context starts at +6 seconds")
 
     trigger_samples = tuple(sample_by_original_trigger_ordinal)
     context_anchors: dict[tuple[str, int], int] = {}
+    centered_anchors: dict[tuple[str, int], int] = {}
     conventional_anchors: dict[tuple[str, int], int] = {}
     source_bounds: dict[str, dict[int, tuple[tuple[int, int], tuple[int, int], tuple[int, int]]]] = {
         "C0": {}, "C5": {}
@@ -245,6 +249,8 @@ def build_candidate_eeg_features(
             context_anchors[(f"{scenario}_A", candidate)] = anchor
             second_anchor = anchor + second_context_offset_seconds * int(SOURCE_RATE_HZ)
             context_anchors[(f"{scenario}_B", candidate)] = second_anchor
+            centered_anchor = anchor + centered_context_offset_seconds * int(SOURCE_RATE_HZ)
+            centered_anchors[(scenario, candidate)] = centered_anchor
             conventional_anchors[(scenario, candidate)] = anchor
             source_bounds[scenario][candidate] = (
                 (anchor, anchor + 30 * int(SOURCE_RATE_HZ)),
@@ -256,6 +262,14 @@ def build_candidate_eeg_features(
         data,
         channel_names=channel_names,
         anchors_by_key=context_anchors,
+        boundary_samples=boundary_samples,
+        source_unit=source_unit,
+        duration_seconds=30,
+    )
+    centered_contexts = extract_boundary_safe_intervals(
+        data,
+        channel_names=channel_names,
+        anchors_by_key=centered_anchors,
         boundary_samples=boundary_samples,
         source_unit=source_unit,
         duration_seconds=30,
@@ -278,6 +292,10 @@ def build_candidate_eeg_features(
             ])
             for candidate in candidates
         ])
+        centered_patches = np.stack([
+            cbramod_patches(centered_contexts[(scenario, candidate)])
+            for candidate in candidates
+        ])
         feature_dicts = [
             conventional_eeg_features(conventional[(scenario, candidate)])
             for candidate in candidates
@@ -288,7 +306,17 @@ def build_candidate_eeg_features(
         }
         by_scenario[scenario] = {
             "cbramod_patches_uv": patches,
+            "centered_cbramod_patches_uv": centered_patches,
             "conventional_features": conventional_features,
             "source_bounds_samples": [source_bounds[scenario][candidate] for candidate in candidates],
+            "centered_source_bounds_samples": [
+                (
+                    int(sample_by_original_trigger_ordinal[candidate + int(trigger_offsets[scenario])])
+                    + centered_context_offset_seconds * int(SOURCE_RATE_HZ),
+                    int(sample_by_original_trigger_ordinal[candidate + int(trigger_offsets[scenario])])
+                    + (centered_context_offset_seconds + 30) * int(SOURCE_RATE_HZ),
+                )
+                for candidate in candidates
+            ],
         }
     return {"candidate_indices": candidates, "scenarios": by_scenario}
