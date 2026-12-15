@@ -17,7 +17,7 @@ The working title is *NeuroPlatonic: Pair-Efficient Alignment of Neural Foundati
 3. **RQ3 — Pair-efficient predictive views:** Do physiology-motivated unimodal predictive views improve held-out simultaneous retrieval over generic JEPA/PVS, ordinary paired alignment, nonlearned temporal aggregation, and matched smoothing at equal paired exposure, capacity, unpaired data, and compute?
 4. **RQ4 — Generalization and utility:** Does any verified benefit transfer to held-out participants/runs, an independent cohort, a different encoder, or a functional task without post-hoc target-cohort tuning?
 
-Each question and falsifier is specified in `RESEARCH_QUESTIONS.md` and linked to evidence in `CLAIM_EVIDENCE_MATRIX.md`.
+Each question and falsifier is specified in `RESEARCH_QUESTIONS.md`, tracked across Directions A–C in `RESEARCH_DIRECTION_CHECKLIST.md`, and linked to evidence in `CLAIM_EVIDENCE_MATRIX.md`. Storage and artifact inventories are maintained in `DATA_STORAGE_LEDGER.md`.
 
 ## Revised positioning and evidence boundary
 

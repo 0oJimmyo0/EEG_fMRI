@@ -1,0 +1,37 @@
+# ACM MM 2027 — Data & Artifact Storage Ledger (Public-Safe)
+
+**Last updated:** 2026-12-15  
+**Scope:** Public-safe inventory of ACM MM datasets, spatial assets, checkpoints, derived feature caches, and stage-private environments. Participant-level filenames, private storage paths, and participant IDs are kept in private receipts outside Git.
+
+---
+
+## 1. Storage Quota & Aggregate Measurement (2026-12-15)
+
+- **Shared cluster filesystem:** `/panfs/accrepfs.vampire/` — Size `5.8P`, Used `4.0P` (`69%`), Avail `1.9P` (`df -h`).
+- **User quota utility:** `lfs quota` / `quota` commands are unavailable on the inspected login node; no project-specific quota ceiling is directly queryable via CLI.
+- **Measured ACM MM storage footprint:**
+  - **Primary private data/artifact store** (outside Git worktree): `1,919,669,751` apparent bytes (`du -sb`); `3.0 GB` actual allocated disk usage (`du -sh`).
+  - **ACM MM Git worktree** (`.work/acmmm-mm11`): `3,291,384` apparent bytes; `18 MB` allocated.
+  - **Private metadata/receipt store** (`.work/acmmm-mm2r-private`): `36,405` apparent bytes; `296 KB` allocated.
+  - **CBraMod checkpoint store** (`.work/weights/cbramod`): `19,775,842` apparent bytes; `24 MB` allocated.
+  - **Combined ACM MM total:** `~1.94 GB` apparent (`~3.04 GB` allocated), within the provisional `30 GB` initial development target and `150 GB` full-project provisional target.
+
+---
+
+## 2. Artifact Family Ledger
+
+| Artifact family | Source & release revision | Scientific purpose | Approved scope | Counts (no IDs) | Expected / actual transfer bytes | Archive / extracted / temp / cache size | Actual allocated (`du -sh`) & apparent (`du -sb`) | Checksum / identity | Storage class | Retention policy & reuse status | Acq / verified date |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| **NATVIEW MM-2A.2 recording** | NKI/FCP-INDI NITRC/AWS S3 (`nat_view`); CC BY 4.0 | Technical-development EEG–fMRI pipeline & timing/spatial QA | MM-2A.2 (expired); reused in MM-2D/2B/2F/2G/2T/3A | 1 dev participant, 1 Inscapes run (17 files) | `129,120,194` B / `129,120,194` B | Uncompressed/gzipped NIfTI & EEGLAB `.set` stored directly (no tarball overhead) | Included in primary private store (`~155 MB` processed + `376 KB` raw) | 17/17 local SHA-256 verified in private receipt | Private persistent store (outside Git) | **Retain**; immutable source data; **Reused** as DEV-0 in MM-3A | Acq 2026-12-14 / Ver 2026-12-15 |
+| **MM-2F Spatial Assets (A1–A9)** | TemplateFlow / Schaefer / Tian / NATVIEW CCS pinned manifest (`MM_2F_spatial_assets.json`) | 3mm-to-2mm spatial alignment & 450-ROI extraction | MM-2F (expired); reused in MM-2G/3A | 9 public atlas/template files | `242,634,642` B / `242,634,642` B | No archive expansion; plus `~1.3 GB` MM-2F work/venvs/intermediate overlays | `290 MB` (`mm2f-spatial-assets`) + `1.3 GB` (`mm2f-work` incl. venvs) | 9/9 SHA-256 verified in `MM_2F_spatial_assets.json` & private receipt | Private persistent store (outside Git) | **Retain**; **Reused** in MM-2G & MM-3A | Acq 2026-12-14 / Ver 2026-12-15 |
+| **CBraMod checkpoint** | `wjq-learning/CBraMod` (`b9e961003214326972c567eff390e75b0287e32a`) | Primary independent EEG foundation encoder | Pre-existing authorized checkpoint; reused in MM-2B/3A | 1 checkpoint (`pretrained_weights.pth`) | `0` B new transfer (pre-existing) | `19,775,842` B file; no temp | `24 MB` allocated / `19,775,842` B apparent | SHA-256 `0792cb808c14e6b7a2bb2ce1dff379bc47bc54c49a779825bdfeb33bf8157178` | Shared project weights dir (outside Git) | **Retain**; read-only reuse; **Reused** in MM-3A | Ver 2026-12-14 / 2026-12-15 |
+| **SwiFT checkpoint & pinned wheels** | `Transconnectome/SwiFT` (`0b07cb156d77a7de33078c8f6fe3ddffa7b5ae9c`); PyPI `monai==1.2.0`, `einops==0.6.1` | Primary independent fMRI foundation encoder | MM-2G (expired); reused in MM-3A | 1 checkpoint + 2 wheels | `54,309,305` B (`52,998,337` ckpt + `1,310,968` wheels) | `pydeps` / `official-deps` overlays + prepared inputs/outputs | `373 MB` allocated (`mm2g-swift`) | Git blob `b7a2ef4021d61e07e7874a8c0e783b79459d5ee3`; local SHA-256 `5922c84b...940cce3e` | Private persistent store (outside Git) | **Retain**; **Reused** in MM-3A | Acq 2026-12-14 / Ver 2026-12-15 |
+| **MM-3A NATVIEW development cohort & derived caches** | NKI/FCP-INDI NITRC/AWS S3 (`nat_view`); manifest `b9a84567…58a68` | Multi-participant D0–D3 diagnostics (DEV-0..DEV-3) | MM-3A (expired; 34 reserved objects unacquired/sealed) | 3 new dev participants (51 dev objects; 34 reserved unacquired) | `382,041,187` B / `382,041,187` B | Raw/processed files + spatial/EEG feature caches (`302,469` B pooled features) + diagnostics JSON (`155,407` B) | `880 MB` allocated (`mm3a-development`) | 51/51 SHA-256 verified; 57 cache checks pass | Private persistent store (outside Git) | **Retain** raw & diagnostic caches; **Reuse** for MM-3B-N metadata audit | Acq 2026-12-15 / Ver 2026-12-15 |
+| **MM-2T timing receipts & QA** | Derived from MM-2A.2 + `NATVIEW_EEGFMRI` | Timing provenance & C0/C5 contract verification | MM-2T (expired) | Metadata/receipts only | `0` B | `15 MB` | `15 MB` allocated | Bound to git commit & private SHA-256 receipts | Private persistent store (outside Git) | **Retain**; historical provenance | 2026-12-14 |
+
+---
+
+## 3. Cleanup & Regeneration Notes
+
+- **No automatic deletion performed.** All raw NATVIEW files, verified checkpoints, spatial assets, and MM-3A failure/diagnostic artifacts are preserved.
+- **Potential future cleanup candidates (only with explicit approval):** `mm2f-work` intermediate overlay images/logs (`~1.3 GB` dominated by `venv`, `venv-ants`, `venv-nifti`) — note that `venv-nifti` is currently the active Python 3.11.4 test/verification environment (`97/97` tests pass) and must **not** be deleted.

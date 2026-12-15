@@ -1,6 +1,23 @@
 # ACM MM NeuroPlatonic handoff
 
-## Current checkpoint — MM-3A (2026-12-15, America/Chicago)
+## Current checkpoint — MM-3B root-cause audit & permanent records (2026-12-15, America/Chicago)
+
+Worktree `.work/acmmm-mm11`, branch `codex/acmmm-mm11`. Permanent records created/updated: `RESEARCH_DIRECTION_CHECKLIST.md` (Direction A primary; B/C conditional) and `DATA_STORAGE_LEDGER.md` (~1.94 GB apparent / ~3.04 GB allocated total ACM MM storage).
+
+**Environment & test verification:** All 97 repository unit tests pass in `mm2f-work/venv-nifti/bin/python -m unittest discover -s acmmm/tests` (Python 3.11.4, NumPy 2.4.2, SciPy 1.17.0, nibabel 5.3.2, MNE 1.12.1, PyTorch 2.12.1). Earlier `pytest` collection failures occurred only because the suite uses `unittest` and `pytest` is not installed.
+
+**MM-3B-N findings (NATVIEW):**
+1. **CBraMod readout audit:** `mm3a_extract_frozen_features_private.py` did not set `proj_out = nn.Identity()` (unlike official `model_for_isruc.py`), so MM-3A extracted pretraining reconstruction projection outputs rather than 12-layer encoder embeddings.
+2. **DEV-2/DEV-3 eligibility:** Existing `mm3a_per_run_timing_qualification_private.json` shows DEV-2 (`K=7`) and DEV-3 (`K=5`, plus 98-sample event/urevent residual) both fall below the frozen `K>=8` disjoint gallery floor; a reduced montage cannot rescue them, and MM-2T C0/C5 uncertainty remains.
+
+**MM-3B-C findings (CineBrain & reserves):**
+1. **CineBrain HF `fMRI_preprocessed_data.tar` is disqualified** for SwiFT/Brain-JEPA: `cifit2npy.py` extracts 1D masked `91k fsLR` CIFTI ROI vectors, applies `+4 s` shift, and z-normalizes across 20 concatenated runs.
+2. **Continuous raw CineBrain** (`CineBrain_EEG_Raw` `.mff` + `CineBrain_fMRI_Raw` BIDS) supports continuous TR=0.8 s / 1000 Hz signals, but smallest unit is 1 full subject TAR pair (~24.6–26.6 GB compressed; ~80–90 GB peak with extraction + fMRIPrep) and requires MR-EEG artifact removal + fMRIPrep.
+3. **OpenNeuro CC0 reserves:** `ds002725` (21 subjects, music, all 19 CBraMod 10-20 channels verified in `sub-01`, 3–4 pulse offset) and `ds003768` (33 subjects, rest/sleep, `R128` triggers, selective per-run download).
+
+**Next action:** Researcher selects and authorizes one bounded data-qualification target (either 1 subject of continuous raw CineBrain if ~90 GB peak + fMRIPrep/MR-EEG is approved, or 2–3 selective runs of `ds003768` / `ds002725` for Diagnostic A/B), and separately authorizes testing `proj_out = nn.Identity()` vs `proj_out` in Diagnostic C.
+
+## Historical checkpoint — MM-3A (2026-12-15, America/Chicago)
 
 Worktree `.work/acmmm-mm11`, branch `codex/acmmm-mm11`; diagnostic implementation is committed through `93baa6a723e0ee4cc9fb42b1d7a9784f4d58fd50`. The report update is being prepared as a scoped local documentation commit. No remote push or merge.
 
