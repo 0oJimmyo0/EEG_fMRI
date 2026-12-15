@@ -1,8 +1,14 @@
 # ACM MM NeuroPlatonic handoff
 
-## Current checkpoint — MM-3A (2026-12-14)
+## Current checkpoint — MM-3A (2026-12-14, America/Chicago)
 
-MM-3A is researcher-approved; initial signal transfer and all experiments are still pending fresh receipts. The private exact manifest is SHA-256 `b9a84567b8f4f621d7018b18ce938f3a79b7c223c65aa2837df5339dc3258a68` (85 objects/636,217,505 bytes). Acquire only the 51 development-role files first (382,041,187 bytes); the 34 reserved-role files remain unacquired until protocol/cache freeze and a progression gate. Worktree `.work/acmmm-mm11`, branch `codex/acmmm-mm11`, current scope-documentation changes are uncommitted. Caps: 2,000,000,000 transfer bytes, 5,000,000,000 working-storage bytes, 0.5 A6000 GPU-hours, <=8 cores, <=4 elapsed CPU-job hours, <=32 allocated CPU-core-hours. MM-2T remains PARTIAL / C0-C5 decision B. Never select timing convention by score; batch-two SwiFT remains unqualified. No new checkpoint/dataset, training, method implementation, locked data, ICME/ICML changes, or remote push.
+Worktree `.work/acmmm-mm11`, branch `codex/acmmm-mm11`; latest pre-documentation code commit `8980817b5e1b53fe566ed0dd6c4867c4f7982843`. The researcher-approved private manifest SHA-256 remains `b9a84567b8f4f621d7018b18ce938f3a79b7c223c65aa2837df5339dc3258a68`. Only the 51 development-role objects (382,041,187 bytes) were acquired and verified; reserved payloads are absent and denied.
+
+CPU-only per-run timing/montage checks found only two of four development roles eligible for paired CBraMod comparisons: DEV-0 and DEV-1. DEV-2 lacks required canonical CBraMod channels. DEV-3 lacks required channels and has a +98-sample retained-event/urevent residual. The exact common C0/C5 20-frame full-support candidate set and disjoint rule are frozen in `../audits/MM_3A_PRE_SCORE_PROTOCOL_FREEZE.md`; galleries are K=13 and K=8, descriptive only. A 74-second HRF-history support would leave K=6 and K=4, below the frozen K=8 floor, so that branch is not run. No feature extraction, inference, scientific score or GPU/Slurm job has occurred. Full ACM MM tests: 65 passed in the existing isolated `venv-nifti`; the default shell Python lacks `nibabel`.
+
+Fresh private CPU receipt ID `d3ae82a8-4fc8-401e-b6d2-83e41c83a3ad` binds commit `8980817b5e1b53fe566ed0dd6c4867c4f7982843`; it is invalidated by the documentation edits being made now and must be renewed before further signal reads. No GPU receipt exists. Resource ceilings remain 2 GB total transfer, 5 GB added working storage, 0.5 A6000 GPU-hours, <=8 CPU cores, <=4 aggregate CPU-job hours and <=32 allocated CPU-core-hours. MM-2T remains PARTIAL / Decision B; report C0 and C5 separately and never select from scores. Batch-two SwiFT remains unqualified. Do not access reserved roles, download assets/checkpoints, train, implement NeuroPlatonic, modify ICME/ICML, access locked data, or push remotely.
+
+**Next action:** finish per-run spatial/450-ROI and SwiFT input QA for DEV-1 using only the existing nine spatial assets and accepted source adaptation; reuse DEV-0 artifacts only after identity checks. Then issue a fresh exact feature-extraction/inference receipt. Keep all participant-level manifests, paths, candidate indices and arrays private. Stop if spatial identity or resource gates fail.
 
 ## Historical recovery checkpoint — MM-2T (2026-12-14)
 

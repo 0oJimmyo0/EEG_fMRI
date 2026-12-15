@@ -1,0 +1,68 @@
+# MM-3A pre-score technical qualification and protocol freeze
+
+**Date:** 2026-12-15  
+**Status:** per-run timing/montage screen complete; D0 synthetic guards pass; scientific scoring has not started.  
+**Scope:** approved MM-3A development roles only. Reserved confirmation payloads remain unacquired and inaccessible.
+
+## Authorization and integrity
+
+- Researcher-approved exact manifest SHA-256: `b9a84567b8f4f621d7018b18ce938f3a79b7c223c65aa2837df5339dc3258a68`.
+- Development transfer: 51 allowlisted objects, 382,041,187 bytes; identity receipt says all 51 verified. No reserved-role object was requested or acquired.
+- Fresh CPU-qualification receipt is private and binds the current repository revision and implementation hashes. It permits development-role CPU QA/candidate construction only; GPU inference and paired scoring require separate execution-specific receipts.
+- Existing CBraMod and SwiFT source/checkpoint identities remain those in the MM-2G verification record. No checkpoint was acquired in MM-3A.
+- No signal values from reserved participants, locked NeuroBOLT data, ICME or ICML artifacts were accessed.
+
+## Per-run technical qualification
+
+Roles are anonymized aliases. Channel eligibility uses the pinned CBraMod channel order and documented T7/T8/P7/P8-to-T3/T4/T5/T6 positional aliases from `acmmm/qa/cbramod_input.py`; no interpolation is permitted.
+
+| Development role | EEG metadata and event provenance | CBraMod montage | BOLD metadata | Paired-use decision |
+|---|---|---|---|---|
+| DEV-0 (existing technical-development recording) | 60 channels, 250 Hz, 159,867 samples; 10 known removed intervals totaling 18.12 s; 288 original R128 events, 286 retained sample-linked events; both missing markers fall inside known removed intervals; retained-event reconstruction residual 0 samples | All 19 required canonical sites available | 288 volumes, TR 2.1 s, 61×73×61 source grid, matching qform/sform codes | Timing/montage eligible; reuse prior accepted spatial and 450-ROI qualification, with its documented spatial adaptation |
+| DEV-1 | 60 channels, 250 Hz, 176,941 samples; 28 known removed intervals totaling 40.46 s plus one unknown-duration start marker; 293 original R128 events, 288 retained; all five missing markers fall inside known removed intervals; retained-event reconstruction residual 0 samples | All 19 required canonical sites available | 293 volumes, TR 2.1 s, same source-grid dimensions and affine as DEV-0 | Timing/montage eligible; per-run anatomical/atlas transformation and ROI QA still required |
+| DEV-2 | 56 channels, 250 Hz, 176,990 samples; 18 known intervals totaling 21.06 s plus one unknown-duration start marker; 293 original and 288 retained R128 events; five missing markers occur in known removed intervals; residual 0 samples | Required CBraMod sites are absent; no interpolation is authorized | 293 volumes, TR 2.1 s, same source-grid dimensions and affine | Exclude from paired CBraMod comparisons by frozen technical rule; do not replace it |
+| DEV-3 | 53 channels, 250 Hz, 171,515 samples; 26 known intervals totaling 30.204 s; 293 original and 288 retained R128 events; five missing markers occur in known removed intervals; retained event/urevent residuals include both 0 and +98 samples | Required CBraMod sites are absent; no interpolation is authorized | 293 volumes, TR 2.1 s, same source-grid dimensions and affine | Exclude from paired comparisons: channel incompatibility and unresolved 98-sample timing residual; do not repair from signal similarity or replace it |
+
+The metadata auditor uses EEGLAB `event`, one-based `urevent` pointers and boundary durations; MNE annotation duration alone can clip a terminal removed interval. EEGLAB describes these fields in its [data-structure guide](https://eeglab.org/tutorials/ConceptsGuide/Data_Structures.html). A first-sample NaN-duration boundary in DEV-1 and DEV-2 remains an unresolved start marker, not an assumed duration. `R128` regularity is checked at 2.1-second spacing; no trigger is synthesized.
+
+All four BOLD headers report the same 61×73×61, 3-mm source grid and qform/sform code 1. This header agreement does not itself prove anatomical registration. The source-defined spatial adaptation has already been qualified for DEV-0; DEV-1 still requires actual target-space overlay, mask/atlas occupancy, ordered ROI extraction and independent replay before its fMRI features can be accepted. DEV-2/DEV-3 fMRI assets are not needed for the paired CBraMod matrix after their frozen exclusions.
+
+## Frozen candidate protocol (before any model score)
+
+1. **Timing cases:** C0 maps retained BOLD volume `j` to observed original R128 ordinal `j`; C5 maps it to observed ordinal `j+5` only when observed. Each run uses its own event/volume counts. C0 and C5 remain separate sensitivity results; neither is selected, averaged into “verified synchronization,” nor interpreted as an isolated HRF effect.
+2. **Primary full support:** one SwiFT observation is the complete 20-frame input, 42 seconds of frame-bin acquisition support (39.9 seconds between first and last onsets). Its final representation is treated as globally dependent on that full input. The EEG counterpart uses two 30-second CBraMod inputs at offsets 0 and 12 seconds; their union covers the same 42 seconds. Both inputs must lie within a single reconstructed continuous EEG segment, with a 1-second boundary margin. No EEG filtering/resampling may cross a removed interval.
+3. **Common set and exclusion:** retain only BOLD starts whose full 20-frame support has observed triggers under both C0/C5 and whose mapped full EEG union is eligible under both cases. Choose the earliest maximum-cardinality set of nonoverlapping 20-frame windows. This fixes the same BOLD targets and gallery membership for C0/C5 and all compared features. Nonoverlap is an input-support safeguard, not statistical independence; upstream full-run preprocessing and the common Inscapes stimulus can still induce dependence.
+4. **Frozen gallery floor:** K≥8 is a descriptive feasibility floor, fixed before scoring. K<8 is reported as an ineligible retrieval gallery; K≥8 still does not justify a participant-population claim or inferential test with this cohort. Report actual K and random-ranking MRR chance `H_K/K` per role. The expected MRR chance is approximately 0.3397 at K=8 and 0.2446 at K=13.
+5. **Available primary galleries:** using the observed event timelines, 208 and 125 rolling starts survive the primary support checks for DEV-0 and DEV-1; deterministic nonoverlap selection leaves K=13 and K=8. These are private-manifest-derived support counts, not model results. DEV-2/DEV-3 are excluded from paired galleries by technical rules above.
+6. **Primary geometry:** per-role linear CKA on matched candidate rows, compared with all nonzero cyclic candidate-index shifts. Report each observed value and the finite null values descriptively; do not call them p-values. CKA compares representational geometry, not cross-modal coordinates. The implementation follows [Kornblith et al., ICML 2019](https://proceedings.mlr.press/v97/kornblith19a.html).
+7. **Retrieval:** for conventional paired-alignment baselines, use bidirectional same-run MRR as primary and report both directions, per-query reciprocal ranks, actual gallery size and `H_K/K`. C0/C5 candidate identifiers and order must match exactly. Fit transformations on one eligible development participant and evaluate on the other; reverse the roles for the second fold. No fit or selection may use the evaluation participant's pairs.
+8. **Feature readouts:** CBraMod `[1,19,30,200]` is mean-pooled over channel and temporal-token axes to a 200-D vector per context; the two context vectors are uniformly averaged. SwiFT `[1,288,2,2,2,20]` is globally pooled over spatial and temporal axes to 288-D. Preserve 450-ROI BOLD means as the conventional fMRI representation. Conventional EEG uses the same 19 canonical channels and boundary-contained 42-second source interval, one anti-aliased 250→200 Hz resampling, and µV units. Log band power uses Welch with a Hamming window, 2-second segments, 50% overlap, constant detrending and density scaling; bands are half-open `[1,4)`, `[4,8)`, `[8,13)`, `[13,30)`, `[30,45]` Hz and features are `log(max(power,1e-12))`. Log covariance uses sample covariance `C`, fixed shrinkage `C' = 0.9 C + 0.1 trace(C)/19 I`, symmetric matrix log by eigendecomposition, and upper-triangle vectorization. Power-plus-covariance concatenates those fixed outputs. Any nonfinite or nonpositive eigenvalue after shrinkage stops the affected arm.
+9. **Random controls:** instantiate the pinned CBraMod and SwiFT architectures with their matching preprocessing/readout and frozen random weights; use fixed initialization seed `20261215`. Do not substitute random feature vectors. Their separate source/configuration/cache identities must be recorded.
+10. **D2 support limit:** a fixed SPM canonical-HRF-inspired history would require 32 seconds preceding each 42-second target (74-second total support). The SPM reference code documents its default two-gamma kernel and 32-second length in [`spm_hrf.m`](https://github.com/spm/spm/blob/main/spm_hrf.m). Requiring the same support under both C0/C5 leaves at most 6 disjoint candidates in DEV-0 and 4 in DEV-1, below the frozen K=8 floor. Therefore HRF-weighted and matched-smoothing retrieval will be reported as not executable under this gallery; no latent HRF weighting will be invented or shortened. The 30-second centered-versus-42-second uniform multi-context comparison may proceed on the primary candidates, but any token is counted with its encoder's complete input support.
+11. **No physiology claim from mapping:** the primary candidate protocol applies no physiological lag. A fixed kernel remains an empirical latent-view weighting if later justified; applying an HRF to nonlinear encoder features is not assumed equivalent to applying it to the underlying neural process.
+
+## Frozen D3 fitting configuration
+
+- Feature pairs: `{log band power, log band power + log covariance, pretrained CBraMod}` × `{450-ROI BOLD, pretrained SwiFT}`.
+- Evaluation: two participant-grouped leave-one-development-role-out folds, C0 and C5 analyzed separately. The fit fold uses every eligible disjoint pair from the other eligible development role; the held-out role supplies only its frozen gallery and labels.
+- Standardization: feature-wise mean and standard deviation are fitted on the fit participant only; zero-variance dimensions are removed using that participant only. No held-out feature statistics or labels are used for fitting.
+- Ridge: multi-output ridge with fixed `alpha=1.0` in standardized spaces; no hyperparameter selection.
+- Reduced-rank regression: the same fixed ridge coefficient, truncated to rank 4 by SVD; rank is frozen, not selected from evaluation results.
+- Regularized CCA: four canonical dimensions (or `min(4, n_fit-1, d_x, d_y)` if rank-constrained), covariance ridge `0.1 × trace(C)/dimension`, all means/scales/covariances/projections fitted on the fit participant only.
+- Retrieval: ridge/RRR fit both directions; query predictions are cosine-ranked against the held-out participant's gallery after applying the fit-only feature transform. CCA ranks projected EEG versus projected fMRI in its fit-only shared space. Diagonal candidate identity is the only positive. The primary score is the average of the two directional MRRs; per-direction values and per-query reciprocal ranks are retained privately.
+- Paired exposure: exactly K_fit pairs per fold and timing convention, where K_fit is the fit participant's frozen candidate count. No pairs are used for validation or parameter selection. Because there are only two technically eligible development roles, the resulting fold scores are feasibility evidence only; the two-fold mean is not a population estimate.
+
+The exact selected volume indices and timestamps are retained only in the private candidate manifest. No candidate was selected from representation scores.
+
+## D0 verification and current boundary
+
+- The source-backed EEGLAB event auditor and synthetic cases cover removed intervals, missing triggers, unknown internal boundaries and nonzero event/urevent residuals.
+- Synthetic candidate checks cover full support, common C0/C5 eligibility, missing/irregular trigger timelines and nonoverlap.
+- Synthetic evaluation checks cover exact cache identity, participant-role leakage denial, C0/C5 candidate matching, minimum gallery size, linear CKA degeneracy, cyclic-shift enumeration, bidirectional MRR and tied scores.
+- Full ACM MM test suite: 65 tests passed in the existing `venv-nifti`; the default shell Python lacks `nibabel`, so the isolated existing environment is required. No packages were installed.
+- These tests and metadata checks do not verify feature caches, actual encoder outputs, model-score numerics, or scientific correspondence. D0 is not yet complete until extraction/cache checks and actual evaluation identity tests pass.
+- No feature extraction, new spatial transform, inference, alignment, retrieval score or GPU/Slurm job has occurred in MM-3A to date.
+
+## Immediate next gate
+
+Complete the spatial adaptation and 450-ROI/SwiFT input preparation for DEV-1, reuse the existing accepted DEV-0 ROI/spatial result where its identity matches, then issue a new exact CPU/GPU execution receipt for the frozen candidate inputs. Profile batch-one feature extraction before scaling. Do not access the two reserved confirmation participants until the full development protocol/cache freeze and progression gate pass.
