@@ -157,7 +157,35 @@ def main():
             with open('/dev/tty', encoding='utf-8') as tty: prompt = tty.read().strip()
             if not prompt or prompt in ('/exit','/quit'): break
             if prompt in ('/help','/model','/reasoning','/effort'):
-                out('/model flash|pro\n/reasoning off|low|high|max\n/status /id /list /exit'); status(); continue
+                out(
+                    "Available commands (submit each with Ctrl+D):\n"
+                    "  /help             Show this command reference\n"
+                    "  /model            List available models\n"
+                    "  /model flash      Select DeepSeek Flash\n"
+                    "  /model pro        Select DeepSeek Pro\n"
+                    "  /reasoning        List available reasoning levels\n"
+                    "  /reasoning off    Disable reasoning\n"
+                    "  /reasoning low    Select Low reasoning\n"
+                    "  /reasoning high   Select High reasoning\n"
+                    "  /reasoning max    Select Max reasoning\n"
+                    "  /effort [level]   Alias for /reasoning\n"
+                    "  /status           Show model, effort, permissions and elapsed time\n"
+                    "  /id               Show current session ID\n"
+                    "  /list             List indexed and discoverable sessions\n"
+                    "  /exit or /quit    Close the CLI and preserve the session\n"
+                    "\nKeyboard: Enter = newline; Ctrl+D = submit;\n"
+                    "  empty Ctrl+D = exit; Ctrl+C = interrupt.\n"
+                    "\nFrom Bash:\n"
+                    "  dsh-chat                          Start a new conversation\n"
+                    "  dsh-chat SESSION_ID               Resume from the original directory\n"
+                    "  dsh-chat --list                   List sessions\n"
+                    "  dsh-chat --model flash --reasoning max\n"
+                    "  dsh-chat --read-only              Start in read-only mode\n"
+                    "  dsh-chat --help                   Show startup options\n"
+                    "\nSlash commands are local and do not call the model."
+                )
+                status()
+                continue
             if prompt == '/status': status(); continue
             if prompt == '/id': out(sid or 'No session yet'); continue
             if prompt == '/list': list_sessions(); continue
