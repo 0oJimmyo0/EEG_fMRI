@@ -1,0 +1,7 @@
+S2D regression verification summary
+Date: 2026-12-14
+Interpreter: existing project Python 3.11.5 environment
+Command: python -m unittest -v pilot.icml_privileged.s2.test_s2d_isruc_anomaly pilot.icml_privileged.s2.test_s2d_erp_preprocessing pilot.icml_privileged.s2.test_s2d_preprocess_erp pilot.icml_privileged.s2.test_s2d_isruc_features pilot.icml_privileged.s2.test_s2d_isruc_extract pilot.icml_privileged.s2.test_s2d_reconcile_isruc_features pilot.icml_privileged.s2.test_s2d_isruc_fit pilot.icml_privileged.s2.test_s2d_isruc_classical pilot.icml_privileged.s2.test_s2d_run_isruc pilot.icml_privileged.s2.test_s2d_verify_isruc_results pilot.icml_privileged.s2.test_s2d_run_isruc_fit pilot.icml_privileged.s2.test_s2d_run_isruc_classical
+Result: 56 tests passed; exit status 0; runtime 1.290 seconds.
+The suite passed after correcting the `val`/`validation` participant-role mismatch and adding the required extraction-receipt argument to the launch contract. The role regression reproduced the metric defect before correction and passed after correction.
+The failed real-data classifier attempt is not counted as a verified result. No ISRUC classifier metrics were produced or accepted.

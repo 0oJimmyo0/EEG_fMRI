@@ -1,0 +1,58 @@
+{
+  "stage": "ICML-S2D",
+  "version": "s2d-exceptions-v1",
+  "status": "frozen_before_validation_metric_inspection",
+  "authorization": "user-approved in the S2D execution prompt",
+  "scope": {
+    "isruc": {
+      "allowed": true,
+      "data_source": "existing checksummed historical cache only",
+      "raw_source_reconstruction": false,
+      "interpretation": "exploratory cache-derived validation only; channel semantics, physical units and raw-to-label alignment remain unverified"
+    },
+    "erp_core_p3": {
+      "allowed": true,
+      "data_source": "pinned NEMAR v1.1.1 existing authorized smoke participant only",
+      "author_ica_pipeline_reproduction": false,
+      "project_specific_no_ica_pipeline": true,
+      "expansion_gate": "do not retrieve additional participants or fit models if the frozen smoke retention gate fails"
+    },
+    "training_roles": {
+      "isruc": 70,
+      "erp_core_p3": 24
+    },
+    "validation_roles": {
+      "isruc": 15,
+      "erp_core_p3": 8
+    },
+    "locked_test_roles": {
+      "isruc": 15,
+      "erp_core_p3": 8,
+      "access": false
+    }
+  },
+  "prohibited": [
+    "S3 adaptation",
+    "locked-test access",
+    "new foundation-model training",
+    "unapproved dataset acquisition",
+    "changing thresholds or preprocessing in response to validation metrics"
+  ],
+  "resource_caps": {
+    "maximum_cpu_cores": 8,
+    "aggregate_cpu_wall_hours": 2,
+    "aggregate_a6000_gpu_hours": 2,
+    "maximum_new_raw_data_per_dataset_bytes": 5368709120,
+    "maximum_additional_local_storage_bytes": 10737418240
+  },
+  "cbramod": {
+    "repository_revision": "b9e961003214326972c567eff390e75b0287e32a",
+    "checkpoint_sha256": "0792cb808c14e6b7a2bb2ce1dff379bc47bc54c49a779825bdfeb33bf8157178",
+    "initialization": "strict official checkpoint load; random model independent initialization; proj_out replaced with Identity; frozen eval encoder"
+  },
+  "decision_policy": {
+    "primary_metric": "participant-macro balanced accuracy",
+    "selection": "training-only fit; validation used only for sealed regularization selection",
+    "reporting": "all results exploratory; no arbitrary score threshold"
+  }
+}

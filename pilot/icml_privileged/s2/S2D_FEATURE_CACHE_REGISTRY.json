@@ -1,0 +1,61 @@
+{
+  "stage": "ICML-S2D",
+  "data_access": {
+    "isruc_roles": ["training", "validation"],
+    "isruc_locked_test_opened": false,
+    "erp_core_roles": ["one existing training smoke participant only"],
+    "erp_core_locked_test_opened": false
+  },
+  "isruc": {
+    "interpretation": "exploratory historical-cache features; raw source, physical units, channel semantics and EEG-label alignment remain unresolved",
+    "split": {"training_participants": 70, "validation_participants": 15, "locked_test_participants": 15},
+    "sample_counts": {"training_epochs": 60340, "validation_epochs": 14760},
+    "historical_loader_scaling": "seq/100 applied exactly once",
+    "caches": [
+      {
+        "name": "CBraMod frozen pretrained pooled tokens",
+        "status": "COMPLETE",
+        "source_revision": "b9e961003214326972c567eff390e75b0287e32a",
+        "checkpoint_sha256": "0792cb808c14e6b7a2bb2ce1dff379bc47bc54c49a779825bdfeb33bf8157178",
+        "feature_dimension": 1200,
+        "pooling": "six ordered five-second bins; average encoder tokens across channels and patches",
+        "actual_input_forward_parity_max_abs_difference": 0.0,
+        "roles": ["training", "validation"],
+        "private_array_hashes_published": false
+      },
+      {
+        "name": "CBraMod frozen random pooled tokens",
+        "status": "COMPLETE",
+        "initialization": "independent random encoder; fingerprint distinct from pretrained encoder",
+        "feature_dimension": 1200,
+        "pooling": "same as pretrained encoder",
+        "roles": ["training", "validation"],
+        "private_array_hashes_published": false
+      },
+      {
+        "name": "Log band power",
+        "status": "COMPLETE",
+        "feature_dimension": 30,
+        "transform": "log10(max(integrated_power, 1e-12))",
+        "roles": ["training", "validation"],
+        "private_array_hashes_published": false
+      },
+      {
+        "name": "Ledoit-Wolf log covariance",
+        "status": "COMPLETE",
+        "feature_dimension": 21,
+        "roles": ["training", "validation"],
+        "private_array_hashes_published": false
+      }
+    ],
+    "classifier_results": "incomplete; no accepted validation metrics"
+  },
+  "erp_core_p3": {
+    "smoke_preprocessing": "task-specific no-ICA pipeline",
+    "retained_fraction": 0.285,
+    "gate_status": "FAILED_FROZEN_RETENTION_CRITERION",
+    "feature_extraction": "not run",
+    "remaining_training_validation_acquisition": "not run",
+    "private_rejection_counts_and_file_hashes_published": false
+  }
+}

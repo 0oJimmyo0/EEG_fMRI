@@ -1,0 +1,72 @@
+{
+  "stage": "ICML-S2D-ISRUC-classification",
+  "version": "isruc-exploratory-v2",
+  "status": "sealed_before_validation_metric_inspection",
+  "parent_config": "S2D_CONFIG_V1.json",
+  "supersedes": "S2D_ISRUC_CLASSIFICATION_CONFIG_V1.json",
+  "supersession_reason": "Implementation self-audit found V1 specified raw linear band power, conflicting with the sealed S2D parent contract requiring log10(max(power, 1e-12)). V1 artifacts are preserved and invalidated; no validation metrics were inspected.",
+  "scope": {
+    "train_participants": 70,
+    "validation_participants": 15,
+    "locked_test_participants": 15,
+    "locked_test_access": false,
+    "result_label": "exploratory cache-derived validation result",
+    "physical_units_and_channel_semantics": "unverified"
+  },
+  "cache_input": {
+    "sequence_shape": [20, 6, 6000],
+    "epoch_shape": [6, 30, 200],
+    "historical_loader_scaling": "divide by 100 exactly once before all feature arms",
+    "sampling_rate_hz": 200,
+    "timebase": "historical cache convention, not raw-source verified"
+  },
+  "conventional_features": {
+    "bands_hz": {
+      "delta": [0.5, 4.0],
+      "theta": [4.0, 8.0],
+      "alpha": [8.0, 12.0],
+      "sigma": [12.0, 16.0],
+      "beta": [16.0, 30.0]
+    },
+    "welch": {
+      "nperseg": 1000,
+      "noverlap": 500,
+      "detrend": "constant",
+      "scaling": "density",
+      "band_grid_rule": "inclusive represented frequency bins at both fixed band endpoints; trapezoidal integration",
+      "band_feature_order": "delta/theta/alpha/sigma/beta; within each band, six cache-position channels",
+      "post_transform": "log10(max(integrated_power, 1e-12))"
+    },
+    "covariance": {
+      "estimator": "sklearn.covariance.LedoitWolf",
+      "observations": "time samples, 6000 x 6 per 30-second epoch",
+      "transformation": "symmetric matrix logarithm from positive eigendecomposition",
+      "vectorization": "upper-triangle including diagonal, row-major np.triu_indices(6), 21 values"
+    },
+    "arms": ["band_power", "covariance", "band_power_plus_covariance"]
+  },
+  "readout": {
+    "type": "sklearn LogisticRegression",
+    "solver": "saga",
+    "penalty": "l2",
+    "fit_intercept": true,
+    "class_weight": "balanced from training participants only",
+    "standardization": "StandardScaler fit on training participants only",
+    "C_grid": [0.01, 0.1, 1.0, 10.0],
+    "max_iter": 250,
+    "tol": 0.001,
+    "random_state": 20261214,
+    "selection": "participant-macro validation balanced accuracy; ties choose smaller C",
+    "same_grid_and_readout_for_all_arms": true
+  },
+  "validation": {
+    "primary": "participant-macro balanced accuracy",
+    "secondary": ["participant-macro macro-F1", "participant-macro Cohen kappa"],
+    "sleep_missing_class": "compute per-participant balanced accuracy/macro-F1 over true classes present; keep all participants; always report 5x5 confusion; kappa uses all epochs",
+    "confusion_matrix_labels": [0, 1, 2, 3, 4],
+    "participant_macro": "equal weight per authorized validation participant",
+    "training_targets_or_validation_selection": "validation labels used only for the prespecified C grid"
+  },
+  "feature_arms": ["pretrained_cbramod", "random_cbramod", "band_power", "covariance", "band_power_plus_covariance"],
+  "locked_test_access": false
+}
