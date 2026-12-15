@@ -1,6 +1,14 @@
 # ACM MM NeuroPlatonic handoff
 
-## Current checkpoint — MM-5A active-task qualification & token-preservation contract (2026-12-15, America/Chicago)
+## Current checkpoint — MM-5B ATR technical pilot BLOCKED on local access endpoint (2026-12-15, America/Chicago)
+
+Worktree `.work/acmmm-mm11`, branch `codex/acmmm-mm11`.
+
+- **Exact blocker (`BLOCKED`, not `NO-GO`):** Inspected ACCRE project storage, `acmmm-data/`, and user home; no ATR `atr-EfP-2025` download endpoint, provider file listing, pre-staged files, or local authenticated session exists yet. Per Section 4, credentials/tokens are not requested in ordinary prompts and the dataset is not automatically substituted.
+- **Resources & state:** `accre_storage` `/data/neurogroup` = `24.0 / 25.5 TiB` (`2026-12-15 15:43:06`). `0` B transferred, `0` CPUh, `0.0` GPUh. Full report: `../audits/MM_5B_EXECUTION_REPORT.md` and `DECISION_LOG.md` (D-069).
+- **Exact next action:** Researcher confirms DUA compliance for local ACCRE agent processing and establishes a local authenticated ATR session or pre-stages the authorized ATR file listing / 2-subject Prisma subset on ACCRE (without pasting credentials in prompts), then resume MM-5B Tasks A–J (`<= 6.0 GB` transfer, `<= 12.0 GB` peak, `<= 16` CPUh, `<= 0.5` A6000 GPUh).
+
+## Historical checkpoint — MM-5A active-task qualification & token-preservation contract (2026-12-15, America/Chicago)
 
 Worktree `.work/acmmm-mm11`, branch `codex/acmmm-mm11`.
 
