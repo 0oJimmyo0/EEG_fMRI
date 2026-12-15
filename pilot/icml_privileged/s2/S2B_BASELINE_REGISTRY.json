@@ -1,0 +1,39 @@
+{
+  "stage": "S2B downstream baselines",
+  "execution_status": "NOT RUN: dataset signal QA and explicit baseline-fitting approval are outstanding",
+  "locked_test_accessed": false,
+  "primary_metric": "participant-macro balanced accuracy",
+  "methods": [
+    {
+      "id": "cbramod_pretrained_frozen",
+      "sleep": "candidate; official pinned downstream token path verified synthetically, ISRUC signal/label semantics not qualified",
+      "erp_core_p3": "candidate; official pinned downstream token path verified synthetically, participant channels/events and rights not resolved"
+    },
+    {
+      "id": "cbramod_random_frozen",
+      "sleep": "not run; identical task readout and independently initialized encoder required",
+      "erp_core_p3": "not run; identical task readout and independently initialized encoder required"
+    },
+    {
+      "id": "sleep_bandpower",
+      "sleep": "not run; train-only fit and participant-level validation required",
+      "erp_core_p3": "not applicable"
+    },
+    {
+      "id": "sleep_covariance",
+      "sleep": "not run; train-only fit and participant-level validation required",
+      "erp_core_p3": "not applicable"
+    },
+    {
+      "id": "sleep_bandpower_covariance",
+      "sleep": "not run; train-only fit and participant-level validation required",
+      "erp_core_p3": "not applicable"
+    },
+    {
+      "id": "erp_core_xdawn_shrinkage_lda",
+      "erp_core_p3": "not run; exact P3 task labels, participant event intervals, rights, and train/validation signal QA required"
+    }
+  ],
+  "selection_and_evaluation": "Participant-disjoint roles; train-only normalization and fitted transforms; validation-only model selection; participant-macro metrics. Missing-class handling must be fixed before fitting.",
+  "prohibited": ["locked-test access", "using S1 BOLD-predictability results as downstream evidence", "S3 adaptation", "outcome-dependent dataset switching"]
+}

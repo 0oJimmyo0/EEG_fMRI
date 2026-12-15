@@ -1,0 +1,157 @@
+{
+  "status": "PASS_WITH_DATASET_LINEAGE_LIMITATIONS",
+  "scope": "S2 metadata/source qualification and synthetic implementation checks only",
+  "creation_utc_date": "2026-12-14",
+  "code_revision": "7ad965d0d79b4980752ee4ce42a8fd2524ddf654",
+  "upstream": {
+    "repository": "https://github.com/wjq-learning/CBraMod",
+    "revision": "b9e961003214326972c567eff390e75b0287e32a",
+    "tracked_worktree_clean": true,
+    "audited_commit_sources_included": true
+  },
+  "checkpoint": {
+    "relative_identity": ".work/weights/cbramod/pretrained_weights.pth",
+    "bytes": 19775842,
+    "sha256": "0792cb808c14e6b7a2bb2ce1dff379bc47bc54c49a779825bdfeb33bf8157178",
+    "production_path_strict_load": true,
+    "all_loaded_state_values_equal_checkpoint": true
+  },
+  "environment": {
+    "python": "3.11.4",
+    "torch": "2.12.1",
+    "numpy": "2.4.2",
+    "torch_module_origin": "project-local NeuroBOLT replication environment",
+    "device": "CPU",
+    "cuda_visible_devices": "empty"
+  },
+  "commands": [
+    "PYTHONNOUSERSITE=1 CUDA_VISIBLE_DEVICES='' <project-local-python> pilot/icml_privileged/s2/verify_cbramod.py --repo .work/upstream/CBraMod --checkpoint .work/weights/cbramod/pretrained_weights.pth --output .work/runs/s2-feasibility/cbramod-synthetic-verification.json",
+    "PYTHONNOUSERSITE=1 CUDA_VISIBLE_DEVICES='' PYTHONPATH=pilot/icml_privileged/s2 <project-local-python> -m unittest -v test_s2_adapter test_s2_registry"
+  ],
+  "synthetic_evidence": {
+    "verification_json_sha256": "581bcf7902d300731c5ae00e2bfd36761b4085d0f178b56b0fa55b50a7cdd081",
+    "official_parameter_tensors_loaded": 211,
+    "state_elements_loaded": 4924000,
+    "native_forward_cases": {
+      "isruc": {
+        "input_shape": [
+          1,
+          6,
+          30,
+          200
+        ],
+        "output_shape": [
+          1,
+          6,
+          30,
+          200
+        ],
+        "finite": true
+      },
+      "erp": {
+        "input_shape": [
+          1,
+          62,
+          1,
+          200
+        ],
+        "output_shape": [
+          1,
+          62,
+          1,
+          200
+        ],
+        "finite": true
+      }
+    },
+    "adapter_checks": {
+      "bottleneck": 64,
+      "trainable_parameters": 25864,
+      "expected_trainable_parameters": 25864,
+      "initial_exact_identity": true,
+      "finite_gradient_to_zero_init_output": true,
+      "adapter_updated": true,
+      "frozen_backbone_bitwise_unchanged": true,
+      "auxiliary_head_removable": true,
+      "eeg_only_inference_finite": true
+    },
+    "unittest_cases": 5,
+    "unittest_result": "5 passed"
+  },
+  "dataset_metadata_evidence": {
+    "isruc_derived_files": 8924,
+    "opaque_file_hash_manifest_sha256": "9c75b5b7009f25734e6f0a6899a44267536f8fc0e9be52ac35ebc67ec3e6b609",
+    "isruc_original_signal_or_label_values_read": false,
+    "neurobolt_locked_test_accessed": false,
+    "new_dataset_downloaded": false,
+    "downstream_baseline_trained": false,
+    "gpu_hours": 0
+  },
+  "audited_public_input_sha256_before_and_after": {
+    "before": {
+      "pilot/icml_privileged/s2/S2_CONFIG.json": "2c54019a65edf6727a6a754026b5d2db45948c8bbe50dc913a90c60a04bd4cb8",
+      "pilot/icml_privileged/s2/S2_DATASET_MANIFEST.json": "cf32de67cc4cf00b2c8a4a991bc6cd0db51f7b692a3c2cd975769f6f6fe3faa2",
+      "pilot/icml_privileged/s2/S2_BASELINE_REGISTRY.json": "d4517b5ddc949b65e537f02871298b78d08a2ceb5fa872168b953588ca1a8ab3",
+      "pilot/icml_privileged/s2/S3_MATCHED_PROTOCOL_CANDIDATE.json": "7e3c4ebd0fc149de1ddbd99ca8c7004583100a0d36a4d28cdd032ba337b9c667",
+      "pilot/icml_privileged/s2/verify_cbramod.py": "396027f75efef84b0d633d653ed5a25a2759a55c7058335965f3909bac407952",
+      "pilot/icml_privileged/s2/test_s2_adapter.py": "8486fe0958b34fa6fdc275a964f4aa33782566a2c9fa11894d7c5a8b5d228e87",
+      "pilot/icml_privileged/s2/test_s2_registry.py": "30ce6cc38679248e7f60b148871babc9dd6373cf5d9d8058d1b73bf9f1103f25",
+      "pilot/icml_privileged/s2/make_s2_receipt.py": "d0b26a53d0d423787f73ca660a45855e967918237f943855eff233777b45e82d",
+      "pilot/icml_privileged/SOURCE_REGISTRY.json": "eedcef5f3c61edd0ea05a2c67869bbc7e533f17757d0584dca3ee56787a7bed8",
+      "pilot/icml_privileged/PROPOSED_CONFIGURATION.json": "e780fba9aacf814fd9109eb472a8fd79323ac1513baa34c8725756368d2a3496",
+      "pilot/ICML_S1_CLOSEOUT_REVIEW.md": "98e54c1f401981cdad8ae104b674bc126f2e222db78168a45c1690ec83e8c428",
+      "pilot/ICML_PRIVILEGED_FMRI_EXECUTION_PLAN.md": "918481ec6d58bc5890cc9816ddfbf0639239f5e13cef75e385ee059b0d2a5779",
+      "pilot/SELF_AUDIT_PROTOCOL.md": "22dca37726423d48a1ae28d5fc0b7c96af0fc4ff9cc90e4b483e47504a0dfc4e",
+      "AGENTS.md": "d28eb17dd20a4154d615da0abd81310fad786e15549d16ecfaa40c59c017a7ce",
+      "skills-lock.json": "97374fb78905cabe6a557cc57301c70b9a5941db305cd10dd68cc7c20c476197",
+      ".agents/skills/source-driven-development/SKILL.md": "36d95022095067b424c533041132e03577be99d4eb8165d30d76f1bb719e04c8",
+      ".agents/skills/verification-before-completion/SKILL.md": "2befe7fc55bcadaa3d97dd9e8efeb633d2561c0ebe74c5a8b17c4d9e7e4520b3",
+      ".agents/skills/systematic-debugging/SKILL.md": "4dde5f76c1be1fa303299b7396dfe628ea91ed46e77287886894192647ef7ea8",
+      "pilot/S2_FEASIBILITY_REPORT.md": "f867ec33c980f98874bb2b7959a57f358e37efc4688eb03828e670a2ab9e6d06",
+      "pilot/icml_privileged/S2_REPAIR_LEDGER.md": "d0e3dc2764670e76b26c9b85e36bacca2a478ad26cfc7d1cf055d259c171ba1b",
+      "FAST_TRACK.md": "545e287fdc0fba528c314c03ad9cb88158286a188b116c92c2e9d9a4b16f36d1",
+      "pilot/EXPERIMENT_ARTIFACT_INDEX.md": "a243b59ca3651cc22eaf9270c1fdf91348b9064e37b248814f12f43d0b265392",
+      "upstream/README.md": "2b2d9472395550ddd20cefbacd0371294936c6555ba2fc1a8bd1b1992cee2709",
+      "upstream/requirements.txt": "f730fa3b0e526a70612e12da10d07fd7bac4bb7dbe26cc551a37fe64e4552afd",
+      "upstream/models/cbramod.py": "caa7c5a0e4acd488a6f625b56f7b54dc4e7190d6b68ef5b76dff2cef86874a14",
+      "upstream/models/criss_cross_transformer.py": "90e90b8c98ca7eb543c44e32afc29674d3f71cb090692ad9f82db3a43edf334c",
+      "upstream/preprocessing/ISRUC/prepare_ISRUC_1.py": "938f0228de8c222e3c860f546ad49e39acf6cecf8bbaad88c3488df34f8ec466",
+      "upstream/datasets/isruc_dataset.py": "0a0c6dee0825319df4e67f2be727af2b78d1bec515de869ab8e02bc1f5cae104"
+    },
+    "after": {
+      "pilot/icml_privileged/s2/S2_CONFIG.json": "2c54019a65edf6727a6a754026b5d2db45948c8bbe50dc913a90c60a04bd4cb8",
+      "pilot/icml_privileged/s2/S2_DATASET_MANIFEST.json": "cf32de67cc4cf00b2c8a4a991bc6cd0db51f7b692a3c2cd975769f6f6fe3faa2",
+      "pilot/icml_privileged/s2/S2_BASELINE_REGISTRY.json": "d4517b5ddc949b65e537f02871298b78d08a2ceb5fa872168b953588ca1a8ab3",
+      "pilot/icml_privileged/s2/S3_MATCHED_PROTOCOL_CANDIDATE.json": "7e3c4ebd0fc149de1ddbd99ca8c7004583100a0d36a4d28cdd032ba337b9c667",
+      "pilot/icml_privileged/s2/verify_cbramod.py": "396027f75efef84b0d633d653ed5a25a2759a55c7058335965f3909bac407952",
+      "pilot/icml_privileged/s2/test_s2_adapter.py": "8486fe0958b34fa6fdc275a964f4aa33782566a2c9fa11894d7c5a8b5d228e87",
+      "pilot/icml_privileged/s2/test_s2_registry.py": "30ce6cc38679248e7f60b148871babc9dd6373cf5d9d8058d1b73bf9f1103f25",
+      "pilot/icml_privileged/s2/make_s2_receipt.py": "d0b26a53d0d423787f73ca660a45855e967918237f943855eff233777b45e82d",
+      "pilot/icml_privileged/SOURCE_REGISTRY.json": "eedcef5f3c61edd0ea05a2c67869bbc7e533f17757d0584dca3ee56787a7bed8",
+      "pilot/icml_privileged/PROPOSED_CONFIGURATION.json": "e780fba9aacf814fd9109eb472a8fd79323ac1513baa34c8725756368d2a3496",
+      "pilot/ICML_S1_CLOSEOUT_REVIEW.md": "98e54c1f401981cdad8ae104b674bc126f2e222db78168a45c1690ec83e8c428",
+      "pilot/ICML_PRIVILEGED_FMRI_EXECUTION_PLAN.md": "918481ec6d58bc5890cc9816ddfbf0639239f5e13cef75e385ee059b0d2a5779",
+      "pilot/SELF_AUDIT_PROTOCOL.md": "22dca37726423d48a1ae28d5fc0b7c96af0fc4ff9cc90e4b483e47504a0dfc4e",
+      "AGENTS.md": "d28eb17dd20a4154d615da0abd81310fad786e15549d16ecfaa40c59c017a7ce",
+      "skills-lock.json": "97374fb78905cabe6a557cc57301c70b9a5941db305cd10dd68cc7c20c476197",
+      ".agents/skills/source-driven-development/SKILL.md": "36d95022095067b424c533041132e03577be99d4eb8165d30d76f1bb719e04c8",
+      ".agents/skills/verification-before-completion/SKILL.md": "2befe7fc55bcadaa3d97dd9e8efeb633d2561c0ebe74c5a8b17c4d9e7e4520b3",
+      ".agents/skills/systematic-debugging/SKILL.md": "4dde5f76c1be1fa303299b7396dfe628ea91ed46e77287886894192647ef7ea8",
+      "pilot/S2_FEASIBILITY_REPORT.md": "f867ec33c980f98874bb2b7959a57f358e37efc4688eb03828e670a2ab9e6d06",
+      "pilot/icml_privileged/S2_REPAIR_LEDGER.md": "d0e3dc2764670e76b26c9b85e36bacca2a478ad26cfc7d1cf055d259c171ba1b",
+      "FAST_TRACK.md": "545e287fdc0fba528c314c03ad9cb88158286a188b116c92c2e9d9a4b16f36d1",
+      "pilot/EXPERIMENT_ARTIFACT_INDEX.md": "a243b59ca3651cc22eaf9270c1fdf91348b9064e37b248814f12f43d0b265392",
+      "upstream/README.md": "2b2d9472395550ddd20cefbacd0371294936c6555ba2fc1a8bd1b1992cee2709",
+      "upstream/requirements.txt": "f730fa3b0e526a70612e12da10d07fd7bac4bb7dbe26cc551a37fe64e4552afd",
+      "upstream/models/cbramod.py": "caa7c5a0e4acd488a6f625b56f7b54dc4e7190d6b68ef5b76dff2cef86874a14",
+      "upstream/models/criss_cross_transformer.py": "90e90b8c98ca7eb543c44e32afc29674d3f71cb090692ad9f82db3a43edf334c",
+      "upstream/preprocessing/ISRUC/prepare_ISRUC_1.py": "938f0228de8c222e3c860f546ad49e39acf6cecf8bbaad88c3488df34f8ec466",
+      "upstream/datasets/isruc_dataset.py": "0a0c6dee0825319df4e67f2be727af2b78d1bec515de869ab8e02bc1f5cae104"
+    }
+  },
+  "limitations": [
+    "ISRUC raw source lineage, channel names/derivations, units, and EEG-label value alignment are unresolved.",
+    "Lee2019 original-source terms and selected-subject total payload remain unresolved.",
+    "Synthetic shape compatibility is not evidence of downstream model performance or scientific efficacy."
+  ]
+}

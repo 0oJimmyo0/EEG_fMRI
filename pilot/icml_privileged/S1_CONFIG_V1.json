@@ -1,0 +1,344 @@
+{
+  "stage": "S1_RQ1",
+  "config_version": "1.0.0",
+  "status": "sealed_approved_repair5_pre_execution",
+  "immutable_after_seal": true,
+  "research_question": "Do pretrained EEG representations add held-out release-direct BOLD predictive information beyond conventional EEG features, and is the increment sensitive to within-scan temporal correspondence?",
+  "interpretation_boundary": "Training-only EEG-to-BOLD predictability diagnostic; not evidence of improved EEG-only downstream transfer, unique neural information, or neural specificity.",
+  "dataset": {
+    "name": "NeuroBOLT",
+    "revision": "dcec0d2c7fb2e8902b54f5b0245e847667937ea4",
+    "role": "train_only",
+    "participants": 12,
+    "scans": 15,
+    "aligned_windows": 8505,
+    "expected_frames_per_scan": 567,
+    "target": "release_direct_DiFuMo64",
+    "roi_count": 64,
+    "channel_order_sha256": "0a805ee4bbaeece87d75d63e8726e03159737b29f4b09f6014849a0bd56da66d",
+    "roi_order_sha256": "4dfb892b76d3564ae72f39788dfc2d59d0952a3336ffc0089c94cd51664ea443",
+    "development_access": false,
+    "locked_test_access": false,
+    "role_manifest_sha256": "dc542c4fd490ddb9304e3060a8611cabe709d2770369dbe9fcfdd4e1dc9bc120"
+  },
+  "existing_feature_families": {
+    "reuse_without_regeneration": true,
+    "source_registry": "S0R_RESOURCE_INVENTORY.json",
+    "feature_verification_sha256": "d41ff07750647614d33b4ff23dc52283b9249cb6c1c8706f50e0be5673b5ec84",
+    "feature_identity_sha256": "11d2dd78e4385665be2ce82268573c7480c37f017678ec8d4a69df1bc91962c8",
+    "baseline_code_seal_sha256": "c42e3df3ab03e557ba7807052e6ffb3d60f2beb485f45ea21c44963b779a1817",
+    "families": {
+      "band_power": {
+        "dimension": 520,
+        "expected_scan_count": 15
+      },
+      "covariance_logeuclidean": {
+        "dimension": 1404,
+        "expected_scan_count": 15,
+        "new_namespace": ".work/runs/s1-rq1-v1/covariance-v1-repair5"
+      },
+      "band_power_plus_covariance": {
+        "dimension": 1924
+      },
+      "frozen_pretrained_CBraMod": {
+        "dimension": 800,
+        "expected_scan_count": 15,
+        "checkpoint_sha256": "0792cb808c14e6b7a2bb2ce1dff379bc47bc54c49a779825bdfeb33bf8157178"
+      },
+      "frozen_random_CBraMod": {
+        "dimension": 800,
+        "expected_scan_count": 15,
+        "encoder_identity_sha256": "ddac3057a53a76c4c0fb31b7c403967ce9c29100348a55f24613044ae6908918"
+      },
+      "frozen_pretrained_LaBraM": {
+        "dimension": 800,
+        "expected_scan_count": 15,
+        "checkpoint_sha256": "7c50583826afac76c4ab18f43d958df40496c8229accc09ed6a227c9bb57c37c"
+      }
+    },
+    "preload_checks": [
+      "Verify exact source, manifest, code-seal, feature, checkpoint, and target metadata hashes.",
+      "Enforce the training-scan allowlist before any signal or feature-array read.",
+      "Verify model identity and per-row cache provenance from the sealed P0 records.",
+      "Verify frame indices and trigger alignment and the ordered 64-ROI labels from metadata before array loading.",
+      "Abort if any source, role, frame, ROI, feature, or cache identity check fails."
+    ]
+  },
+  "preprocessing": {
+    "reference": "Official NeuroBOLT b51b966516a9b0c0a87e6ee6a7b997101a443394; P0 extractor hash recorded in S1 provenance receipt.",
+    "channels": 26,
+    "sampling_hz": 200,
+    "window_seconds": 16,
+    "window_samples": 3200,
+    "ordered_bins_seconds": [
+      4,
+      4,
+      4,
+      4
+    ],
+    "samples_per_bin": 800,
+    "units_for_conventional_covariance": "microvolts from MNE get_data(units='uV'); do not apply encoder-only division by 100",
+    "expected_operations": [
+      "0.5-Hz high-pass",
+      "full-window epoch centering",
+      "four chronological bins"
+    ],
+    "hard_preflight": "The shared raw reader is intentionally unfiltered. Verified feature consumers apply the pinned upstream operations before feature extraction: Stage D upstream filters the continuous 200-Hz signal at 0.5 Hz and centers each inclusive 16-second event epoch; the CBraMod extraction path calls the same audited preprocessing and epoch helpers. The official-loader comparison artifact covers all 15 training scans and reports maximum absolute EEG difference below 0.001 microvolts. P0 train-only cache loading additionally verified source hashes, model-specific family selection, frame/trigger alignment, expected dimensions, finite values, and 64-ROI target tensors. Raw MNE header high-pass is 0 Hz and source sampling is 250 Hz; these are expected because the project preprocessing is explicitly applied after event-preserving resampling."
+  },
+  "covariance_definition": {
+    "estimator": "sklearn.covariance.LedoitWolf",
+    "sklearn_version_expected": "1.8.0",
+    "assume_centered": false,
+    "estimation_input_per_bin": "(800 time points, 26 channels)",
+    "matrix_shape": [
+      26,
+      26
+    ],
+    "eigenvalue_floor_relative_to_max": 1e-12,
+    "matrix_log": "symmetric eigendecomposition; log(max(eigenvalue, lambda_max*1e-12))",
+    "vectorization": "upper triangle in row-major (i,j) order, i<=j; multiply off-diagonal values by sqrt(2)",
+    "bin_order": "chronological",
+    "flatten_order": "bin-major then vector index",
+    "output_shape_per_scan": [
+      567,
+      1404
+    ],
+    "cache_dtype": "float32",
+    "reference_checks": [
+      "independent NumPy Ledoit-Wolf formula comparison",
+      "scipy.linalg.logm comparison on synthetic SPD matrices",
+      "symmetry",
+      "positive definiteness",
+      "channel permutation equivariance",
+      "finite output",
+      "constant and near-constant channels",
+      "dimension and bin-order checks"
+    ]
+  },
+  "outer_validation": {
+    "fold_count": 4,
+    "grouping": "participant",
+    "source": "P0 sealed four-fold assignment in role manifest",
+    "role_manifest_sha256": "dc542c4fd490ddb9304e3060a8611cabe709d2770369dbe9fcfdd4e1dc9bc120",
+    "participants_fit_per_fold": 9,
+    "participants_held_out_per_fold": 3,
+    "each_training_participant_held_out_once": true,
+    "scan_rows_must_be_kept_together": true
+  },
+  "inner_selection": {
+    "method": "sklearn.model_selection.GroupKFold(n_splits=3, shuffle=false)",
+    "scope": "each outer training partition only",
+    "groups": "participant",
+    "input_group_order": "lexicographically sorted participant keys; no random shuffling",
+    "preprocessing_fit_scope": "inner fit participants only; refit on all outer fit participants after alpha selection",
+    "selection_metric": "participant-macro complete-scan MSE",
+    "ridge_grid_normalized": [
+      1e-07,
+      1e-06,
+      1e-05,
+      0.0001,
+      0.001,
+      0.01,
+      0.1,
+      1,
+      10,
+      100,
+      1000
+    ],
+    "sklearn_effective_alpha": "normalized_alpha * number_of_fit_windows, matching verified P0 RidgePath convention",
+    "feature_scaling": "StandardScaler fit on the corresponding inner/outer training windows only; targets centered by training-partition ROI mean and not variance-scaled",
+    "same_selection_budget_for_all_ridge_families": true
+  },
+  "models": [
+    "training_mean",
+    "band_power_ridge",
+    "covariance_ridge",
+    "band_power_plus_covariance_ridge",
+    "frozen_pretrained_CBraMod_ridge",
+    "frozen_random_CBraMod_ridge",
+    "frozen_pretrained_LaBraM_ridge",
+    "band_power_plus_covariance_plus_pretrained_CBraMod_ridge",
+    "band_power_plus_covariance_plus_random_CBraMod_ridge",
+    "band_power_plus_covariance_plus_pretrained_LaBraM_ridge"
+  ],
+  "primary_comparison": "band_power_plus_covariance_ridge versus band_power_plus_covariance_plus_pretrained_CBraMod_ridge",
+  "temporal_correspondence": {
+    "shifts_tr": [
+      -30,
+      30
+    ],
+    "tr_seconds": 2.1,
+    "shift_seconds": [
+      -63,
+      63
+    ],
+    "operation": "At evaluation, use the same outer-fold model and pair X[t+shift] with unchanged Y[t].",
+    "common_support": "For both shifts and aligned scoring, score target indices t=30 through T-31 inclusive; no wrap, cross-scan, or cross-partition indexing.",
+    "training_target_shuffling": false,
+    "interpretation_limit": "Within-scan evaluation shift is not equivalent to separately acquired condition-matched data and does not establish neural specificity."
+  },
+  "metrics": {
+    "primary": "participant-macro MSE from complete scan predictions",
+    "secondary": [
+      "Pearson correlation",
+      "RMSE",
+      "R2 relative to evaluation-scan mean",
+      "R2 relative to outer-training mean",
+      "prediction temporal variance",
+      "bias",
+      "participant-level paired differences",
+      "aligned-minus-shifted sensitivity"
+    ],
+    "participant_macro": "average scans within participant, then average participants equally",
+    "uncertainty": "10,000 paired participant bootstrap resamples; percentile 95% intervals; fixed seed 20261214; descriptive, not a significance test",
+    "outer_outcomes_used_for_selection": false
+  },
+  "independent_verification": {
+    "ridge_reference": "sklearn.linear_model.Ridge(solver=cholesky) with effective alpha = normalized_alpha * fit_window_count and independently fit StandardScaler",
+    "prediction_rtol": 1e-05,
+    "prediction_atol": 1e-06,
+    "metric_atol": 1e-05,
+    "metrics_recomputed_from_saved_predictions": [
+      "Pearson",
+      "MSE",
+      "RMSE",
+      "R2 evaluation mean",
+      "R2 outer-training mean",
+      "prediction variance",
+      "bias"
+    ]
+  },
+  "screening_criteria": {
+    "relative_mse_reduction_over_band_power_plus_covariance": 0.02,
+    "participants_with_improvement_minimum": 9,
+    "aligned_must_beat_both_prespecified_shifts": true,
+    "no_systematic_prediction_amplitude_collapse": true,
+    "interpretation": "Prespecified practical screening criteria, not significance thresholds. Report every method and uncertainty regardless of outcome."
+  },
+  "resources": {
+    "approval_status": "approved_cpu_only_8_cores_4_hours_2_gib_zero_gpu",
+    "cpu_only": true,
+    "maximum_cpu_cores": 8,
+    "maximum_wall_clock_hours": 4,
+    "maximum_additional_outputs_gib": 2,
+    "gpu_hours": 0,
+    "dataset_downloads": 0,
+    "model_checkpoint_loading": false,
+    "development_or_test_access": false
+  },
+  "execution": {
+    "working_directory": "project root",
+    "launch_command": "sbatch .work/icml-s0r/pilot/icml_privileged/s1_cpu.sbatch",
+    "stages": [
+      "synthetic_tests",
+      "audit_receipt",
+      "one_training_scan_covariance_smoke",
+      "15_training_scan_covariance_extraction",
+      "nested_grouped_evaluation",
+      "independent_verification"
+    ],
+    "slurm": {
+      "partition": "batch",
+      "cpus_per_task": 8,
+      "memory_gib": 32,
+      "time_limit": "03:35:00",
+      "gpu_request": "none"
+    },
+    "repair_history": [
+      {
+        "attempt": 1,
+        "job_id": "15354826",
+        "result": "blocked_before_signal_array_loading",
+        "root_cause": "flat import audit resolved to pilot/audit instead of the intended Stage C audit module",
+        "regression_test_added": "test_production_pipeline_resolves_stage_c_audit_module",
+        "allocated_elapsed_seconds": 113,
+        "failed_artifact_namespace_preserved": ".work/runs/s1-rq1-v1/covariance-v1/smoke",
+        "repair_output_namespace": ".work/runs/s1-rq1-v1/covariance-v1-repair1"
+      },
+      {
+        "attempt": 2,
+        "job_id": "15355155",
+        "result": "smoke_feature_validated_but_full_stage_blocked_before_processing_additional_scans",
+        "root_cause": "smoke validator expected config_sha256 while the manifest contract records configuration_sha256",
+        "regression_test_added": "test_smoke_manifest_requires_the_sealed_configuration_field",
+        "allocated_elapsed_seconds": 109,
+        "authorized_training_arrays_read": true,
+        "training_scans_processed": 1,
+        "training_windows_processed": 567,
+        "failed_artifact_namespace_preserved": ".work/runs/s1-rq1-v1/covariance-v1-repair1",
+        "repair_output_namespace": ".work/runs/s1-rq1-v1/covariance-v1-repair2"
+      },
+      {
+        "attempt": 3,
+        "job_id": "15355201",
+        "result": "one_scan_smoke_extracted_but_full_stage_blocked_by_second_smoke_manifest_field_mismatch",
+        "root_cause": "smoke validator expected feature_shape while the manifest contract records feature_shape_per_scan; this was the second and final repair of the smoke-manifest validator blocker",
+        "regression_test_added": "test_smoke_manifest_requires_the_sealed_configuration_field",
+        "allocated_elapsed_seconds": 165,
+        "authorized_training_arrays_read": true,
+        "training_scans_processed": 1,
+        "training_windows_processed": 567,
+        "failed_artifact_namespace_preserved": ".work/runs/s1-rq1-v1/covariance-v1-repair2",
+        "repair_output_namespace": ".work/runs/s1-rq1-v1/covariance-v1-repair3"
+      },
+      {
+        "attempt": 4,
+        "job_id": "15355227",
+        "result": "complete_nested_evaluation_saved_but_independent_verification_blocked_by_metric_record_key_mismatch",
+        "root_cause": "independent NumPy verifier omitted edge connectivity and constant-ROI fields included in the project complete_scan metric record",
+        "regression_test_added": "test_independent_metrics_match_the_complete_project_metric_contract",
+        "allocated_elapsed_seconds": 451,
+        "authorized_training_arrays_read": true,
+        "training_scans_processed": 15,
+        "training_windows_processed": 8505,
+        "failed_artifact_namespace_preserved": ".work/runs/s1-rq1-v1/covariance-v1-repair3",
+        "repair_output_namespace": ".work/runs/s1-rq1-v1/covariance-v1-repair4"
+      },
+      {
+        "attempt": 5,
+        "job_id": "15355554",
+        "result": "verified_metric_fix_rerun_stopped_before_fitting_because_preserved_evaluation-v1_output_exists",
+        "root_cause": "runner correctly refuses to overwrite earlier unverified evaluation artifacts; output namespace was hardcoded rather than versioned in config",
+        "regression_test_added": "test_evaluation_namespace_stays_under_versioned_private_root",
+        "allocated_elapsed_seconds": 224,
+        "authorized_training_arrays_read": true,
+        "training_scans_processed": 15,
+        "training_windows_processed": 8505,
+        "failed_artifact_namespace_preserved": ".work/runs/s1-rq1-v1/evaluation-v1 and .work/runs/s1-rq1-v1/covariance-v1-repair4",
+        "repair_output_namespace": ".work/runs/s1-rq1-v1/evaluation-v2 and .work/runs/s1-rq1-v1/covariance-v1-repair5"
+      }
+    ],
+    "repair_budget_note": "Prior failed or unverified allocations consumed 1,062 seconds total. Final rerun walltime is 03:35:00, keeping aggregate requested CPU allocation below four hours.",
+    "evaluation_output_namespace": ".work/runs/s1-rq1-v1/evaluation-v2"
+  },
+  "runtime_candidate": {
+    "environment": ".work/env/neurobolt-replication",
+    "python": "3.11.5",
+    "numpy": "2.4.2",
+    "scipy": "1.17.0",
+    "scikit_learn": "1.8.0",
+    "mne": "1.12.1",
+    "pandas": "2.3.3",
+    "provenance": "Existing project-local environment; package imports were checked with PYTHONNOUSERSITE=1 and resolved inside this environment. No install or environment modification was performed; the allocated job must reverify module origins and versions before reading arrays."
+  },
+  "preflight_blockers": [],
+  "preflight_resolution": {
+    "status": "resolved_by_tracing_and_verifying_production_feature_consumers",
+    "raw_loader": "pilot/extract.py::read_run returns event-aligned 200-Hz microvolt EEG; it does not itself filter or center windows.",
+    "band_power_and_labram": "pilot/stage_d/tokens.py mode=upstream filters the continuous EEG with MNE at 0.5 Hz before windowing and centers each event epoch using the inclusive scanner-trigger sample.",
+    "cbramod": "pilot/p0/extract_cbramod_missing.py and pilot/icme/extract_frozen.py use preprocess(eeg, upstream) and the shared upstream epoch helper before encoding.",
+    "official_parity": "The existing training-scan verification path compares the resulting EEG epochs to the pinned NeuroBOLT loader; the P0 training records all satisfy the preregistered 0.001 microvolt tolerance.",
+    "training_cache_check": "The current P0 loader was called only for the 15 allowed training scans; each of four intended feature families and release-direct target arrays passed its family-specific source hash, frame/trigger, shape, and finiteness checks.",
+    "development_and_test_arrays_read": false
+  },
+  "approval_and_exposure_record": "User approved CPU-only execution up to 8 cores, 4 wall-clock hours, and 2 GiB, including training-only covariance extraction if no verified cache exists; user reviewed the accidental display of historical P0 aggregate development metrics and approved resuming. Those historical metrics were not used for S1 configuration or selection. No outcome metrics were used to select or modify the S1 configuration; the displayed historical P0 metric exposure is documented for transparency only.",
+  "official_references": [
+    "https://github.com/soupeeli/NeuroBOLT/tree/b51b966516a9b0c0a87e6ee6a7b997101a443394",
+    "https://scikit-learn.org/1.8/modules/generated/sklearn.covariance.LedoitWolf.html",
+    "https://scikit-learn.org/1.8/modules/generated/sklearn.model_selection.GroupKFold.html",
+    "https://mne.tools/1.12/generated/mne.filter.filter_data.html",
+    "https://docs.scipy.org/doc/scipy-1.17.0/reference/generated/scipy.linalg.eigh.html",
+    "https://docs.scipy.org/doc/scipy-1.17.0/reference/generated/scipy.linalg.logm.html",
+    "https://github.com/scikit-learn/scikit-learn/blob/1.8.0/sklearn/covariance/_shrunk_covariance.py"
+  ]
+}

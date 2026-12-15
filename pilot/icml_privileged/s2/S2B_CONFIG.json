@@ -1,0 +1,37 @@
+{
+  "stage": "S2B",
+  "version": "s2b-v1",
+  "status": "metadata_and_synthetic_verification_only; no dataset signal access, download, baseline fitting, GPU, or S3 authorization",
+  "preserve": ["S0", "S1 negative result", "S2", "P0"],
+  "model": {
+    "repository": "https://github.com/wjq-learning/CBraMod",
+    "revision": "b9e961003214326972c567eff390e75b0287e32a",
+    "checkpoint_revision": "500543c7e30bda1b22bfd51a49301b238dee21fd",
+    "checkpoint_sha256": "0792cb808c14e6b7a2bb2ce1dff379bc47bc54c49a779825bdfeb33bf8157178",
+    "official_downstream_sequence": ["construct", "strict checkpoint load", "replace proj_out with nn.Identity", "eval", "freeze"],
+    "synthetic_inputs": {
+      "sleep_candidate": [2, 6, 30, 200],
+      "erp_core_p3_candidate": [2, 30, 1, 200]
+    },
+    "adapter_bottleneck": 64,
+    "adapter_trainable_parameters": 25864,
+    "auxiliary_prediction": "one independent 64-dimensional prediction per batch example"
+  },
+  "dataset_qualification": {
+    "isruc": {
+      "roles": {"train_participants": 70, "validation_participants": 15, "historical_test_participants": 15},
+      "authorized_operations_used": ["prior file metadata and opaque-byte hashes only"],
+      "signal_or_label_values_read": false,
+      "raw_retrieval": false
+    },
+    "erp_core_p3": {
+      "source_revision": "NEMAR v1.1.1",
+      "metadata_manifest_sha256": "0d8f05e49bef1c31f0103725a64c42fe38d664327fb449228a34fc5394e4e7",
+      "candidate_split": {"train": 24, "validation": 8, "locked_test": 8, "seed": 20261214},
+      "train_validation_raw_set_fdt_bytes": 1698377437,
+      "rights": "unresolved: author/ERP Info CC BY-SA 4.0 versus NEMAR CC-BY-4.0",
+      "participant_signals_downloaded_or_read": false
+    }
+  },
+  "execution": {"device": "cpu", "gpu_hours": 0, "participant_data_downloads": 0, "baseline_fits": 0, "paired_adaptation_updates": 0}
+}

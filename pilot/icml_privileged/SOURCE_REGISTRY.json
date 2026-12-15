@@ -1,0 +1,314 @@
+{
+  "stage": "S0",
+  "as_of": "2026-12-14",
+  "scope": "metadata and literature only; no signal loading, data download, installation, training, GPU, or locked-test access",
+  "sources": [
+    {
+      "id": "lupi",
+      "title": "Learning Using Privileged Information: Similarity Control and Knowledge Transfer",
+      "kind": "paper",
+      "url": "https://www.jmlr.org/papers/v16/vapnik15b.html",
+      "version": "JMLR 16 (2015)",
+      "contribution": "Formalizes training-time privileged information and teacher/student transfer",
+      "status": "primary-source abstract/full paper reviewed",
+      "relevance": "Broad paradigm is established; not a novelty claim"
+    },
+    {
+      "id": "generalized-distillation",
+      "title": "Unifying Distillation and Privileged Information",
+      "kind": "paper",
+      "url": "https://openreview.net/forum?id=ryp0d-WAb",
+      "version": "ICLR 2016",
+      "contribution": "Generalized distillation unifies distillation and LUPI",
+      "status": "primary source identified; exact protocol review bounded",
+      "relevance": "Broad teacher/student claim pre-existing"
+    },
+    {
+      "id": "cmd-ad",
+      "title": "Cross-Modal Distillation for Alzheimer's Disease Diagnosis (CMD-AD)",
+      "kind": "paper+code",
+      "url": "https://papers.miccai.org/miccai-2026/0175-Paper1174.html",
+      "code_url": "https://github.com/yizhixiaolinya/Code-TMI2026_fMRI-EEG",
+      "maintained_code_url": "https://github.com/yizhixiaolinya/Code-TMI2026_fMRI-EEG",
+      "version": "MICCAI 2026; code revision not pinned in S0",
+      "contribution": "Fused EEG/fMRI teacher distills into unimodal encoders; EEG-only inference for diagnosis",
+      "status": "paper and repository README reviewed; original URL archived/moved; full source audit not performed",
+      "relevance": "Very close precedent"
+    },
+    {
+      "id": "fc-translation",
+      "title": "Bridging EEG to fMRI: Semi-Supervised Functional Connectivity Translation via Latent Alignment",
+      "kind": "paper",
+      "url": "https://papers.miccai.org/miccai-2026/0130-Paper0924.html",
+      "version": "MICCAI 2026",
+      "contribution": "fMRI teacher and EEG student with paired latent alignment and downstream diagnosis",
+      "status": "paper page reviewed; no official code link listed",
+      "relevance": "Very close teacher/student precedent"
+    },
+    {
+      "id": "mcsp",
+      "title": "Multi-Modal, Cross-Domain Self-Supervised Learning for EEG and fMRI (MCSP)",
+      "kind": "paper",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11802293/",
+      "version": "Neural Networks 2025; DOI 10.1016/j.neunet.2024.107066",
+      "contribution": "Cross-modal, cross-domain self-supervision and distillation",
+      "status": "Primary full text reviewed via PMC; cross-modal/cross-domain SSL and distillation across EEG/fMRI domains with downstream tasks. Exact temporal pairing controls and time-locked correspondence ablation were not identified in reviewed methods.",
+      "relevance": "Broad cross-modal SSL/distillation overlap"
+    },
+    {
+      "id": "uniefs",
+      "title": "UniEFS",
+      "kind": "paper+project",
+      "url": "https://proceedings.mlr.press/v306/li26gp.html",
+      "project_url": "https://soupeeli.github.io/UniEFS/",
+      "version": "ICML 2026, PMLR 306",
+      "contribution": "Context-aware EEG-to-fMRI synthesis using pretrained fMRI decoder and transfer",
+      "status": "paper and project metadata reviewed; code/data availability not fully audited",
+      "relevance": "Related modality direction; objective differs from EEG-only downstream benefit"
+    },
+    {
+      "id": "neurosync",
+      "title": "NeuroSync-Bench: A Leakage-Aware Benchmark for Simultaneous EEG-fMRI Representation Learning",
+      "kind": "preprint+benchmark",
+      "url": "https://arxiv.org/abs/2612.10634",
+      "version": "arXiv:2612.10634v1, Dec 2026",
+      "contribution": "Source-aware paired data harmonization and same-run temporally offset retrieval with shortcut controls",
+      "status": "abstract and benchmark methods/results reviewed; independent source/code audit not performed",
+      "relevance": "Requires careful timing/nuisance controls; retrieval is outside this project's primary scope"
+    },
+    {
+      "id": "promises-perils",
+      "title": "Promises & Perils of EEG Foundation Models: On the Role of Pretraining",
+      "kind": "preprint",
+      "url": "https://arxiv.org/abs/2611.37346",
+      "version": "arXiv:2611.37346v1, Nov 2026",
+      "contribution": "Large multi-model/task evaluation and signal-statistic controls; task-dependent pretraining and temporal effects",
+      "status": "abstract/full-text claims reviewed from preprint; independent replication not conducted",
+      "relevance": "Motivates spectral/covariance and transient task controls; preliminary preprint evidence"
+    },
+    {
+      "id": "erp-fm",
+      "title": "ERP-FM",
+      "kind": "preprint",
+      "url": "https://arxiv.org/abs/2609.32796",
+      "version": "arXiv:2609.32796",
+      "contribution": "Fine-grained temporal tokenization and broad ERP evaluation",
+      "status": "reviewed via project literature map; primary methods audit incomplete",
+      "relevance": "Temporal preservation is not a novelty claim"
+    },
+    {
+      "id": "ubm",
+      "title": "Universal Brain Model",
+      "kind": "paper+code",
+      "url": "https://github.com/facebookresearch/universal-brain",
+      "version": "repository main as cited in plan; no pin in S0",
+      "contribution": "Unified modeling across multiple neural measurement modalities",
+      "status": "repository identified; full code audit not performed",
+      "relevance": "Combining neural modalities alone is not novel"
+    },
+    {
+      "id": "brain-of",
+      "title": "Brain-OF",
+      "kind": "paper",
+      "url": "https://arxiv.org/abs/2602.23410",
+      "version": "arXiv:2602.23410",
+      "contribution": "Joint foundation model for multiple neural recording modalities",
+      "status": "source identified in existing literature review; full audit not performed",
+      "relevance": "Multi-modal backbone novelty excluded"
+    },
+    {
+      "id": "neurobolt-dataset",
+      "title": "NeuroBOLT dataset",
+      "kind": "dataset",
+      "url": "https://huggingface.co/datasets/NeurdyLab/NeuroBOLT",
+      "revision": "dcec0d2c7fb2e8902b54f5b0245e847667937ea4",
+      "license": "Apache-2.0 per dataset card",
+      "local_evidence": "Existing verified P0 registry; 12 train participants/15 scans, 5 dev/6 scans, 5 locked/8 scans; 8,505 verified train windows",
+      "status": "Pinned public dataset metadata and sealed P0 split/alignment/feature manifests are available locally; S0R read metadata only, no arrays. Locked test remains inaccessible.",
+      "relevance": "Primary paired cohort; test remains locked"
+    },
+    {
+      "id": "natview",
+      "title": "NATVIEW_EEGFMRI",
+      "kind": "dataset+preprocessing",
+      "url": "https://fcon_1000.projects.nitrc.org/indi/retro/nat_view.html",
+      "preprocessing_url": "https://github.com/NathanKlineInstitute/NATVIEW_EEGFMRI",
+      "alternative_url": "https://nemar.org/dataset/nm000254",
+      "license": "CC BY 4.0 indicated on official source in prior audit; confirm exact derivative terms",
+      "local_evidence": "No eligible rest pair qualified; no local raw data confirmed",
+      "status": "metadata only; no download",
+      "relevance": "Candidate independent paired cohort"
+    },
+    {
+      "id": "isruc",
+      "title": "ISRUC-Sleep Subgroup I",
+      "kind": "dataset",
+      "url": "https://sleeptight.isr.uc.pt/",
+      "alternative_url": "https://nemar.org/dataset/nm000111",
+      "license": "Confirm official terms before any new download; no new retrieval performed.",
+      "local_evidence": "100 participant folders; 4,462 sequence and 4,462 label files; all derived files SHA-256 hashed as opaque bytes with a private-manifest digest recorded in S2_DATASET_MANIFEST.json. Upstream CBraMod preprocessing script matches the local copy exactly. The source raw files are absent at the path encoded in the script; channel names/derivations and signal-to-label values remain unverified. Historical metadata manifest records 70/15/15 participant groups with zero overlap; it was not used in S2.",
+      "status": "PARTIAL: derived-byte integrity and participant-disjoint historical split verified; source provenance and signal/label semantics unresolved. Previously exposed development benchmark only.",
+      "relevance": "Potential slow-state task, not untouched confirmation"
+    },
+    {
+      "id": "lee2019",
+      "title": "Lee2019 ERP / OpenBMI",
+      "kind": "dataset+loader",
+      "url": "https://gigadb.org/dataset/100542",
+      "loader_url": "https://moabb.neurotechx.com/docs/generated/moabb.datasets.Lee2019_ERP.html",
+      "alternative_url": "https://nemar.org/dataset/nm000323",
+      "license": "MOABB metadata labels the original dataset CC0 1.0; NEMAR v1.0.5 mirror labels GPL-3.0. Do not use the mirror pending rights review; confirm applicable original GigaDB terms before download.",
+      "local_evidence": "No local raw copy. MOABB documents subject-selective access; 54 participants, two sessions, 62 EEG plus 4 EMG, 1000 Hz, one-second Target/NonTarget trials. GigaDB lists an ERP file example at about 889.24 MB; NEMAR catalog reports 131.7 GB for its release. Exact selected-subject total was not computed from a complete official file inventory. No download.",
+      "status": "METADATA-QUALIFIED candidate only; selected retrieval is documented, but original-source rights and subset size need resolution before download.",
+      "relevance": "Candidate transient task; participant-level grouping required",
+      "nemar_url": "https://nemar.org/dataset/nm000323",
+      "nemar_version": "v1.0.5 (page inspected 2026-12-14)"
+    },
+    {
+      "id": "hmc",
+      "title": "HMC Sleep Staging",
+      "kind": "dataset",
+      "url": "https://physionet.org/content/hmc-sleep-staging/1.1/",
+      "license": "See PhysioNet dataset page; verify exact version terms before use",
+      "local_evidence": "No local raw data confirmed; native bipolar derivations require compatibility assessment",
+      "status": "metadata only; no download",
+      "relevance": "Conditional independent sleep confirmation"
+    },
+    {
+      "id": "erp-core",
+      "title": "ERP CORE",
+      "kind": "dataset+code",
+      "url": "https://github.com/lucklab/ERP_CORE",
+      "data_url": "https://osf.io/thsqg/",
+      "alternative_url": "https://www.nemar.org/dataset/nm000132",
+      "revision": "NEMAR v1.1.1; author code c18b43d70d791ca914d90410afe4ff06d6f7f429",
+      "license": "ERP Info and author repository state CC BY-SA 4.0; NEMAR v1.1.1 states CC-BY-4.0; distribution-specific rights are unresolved",
+      "local_evidence": "Metadata manifest SHA-256 0d8f05e49bef1c31f0103725a64c42fe38d664327fb449228a34fc5394e4e7; exactly 40 P3 participants have expected raw and sidecar entries. A deterministic 24/8/8 role assignment (seed 20261214) is frozen privately before signal access. Train+validation raw set/fdt payload estimated at 1,698,377,437 bytes. No participant signals/events downloaded or read. Official P3 task scripts inspected from pinned author repository.",
+      "status": "PROVISIONALLY SELECTED P3 TASK CANDIDATE; metadata/source and payload qualified, but no signal QA; rights conflict and explicit download approval block retrieval",
+      "relevance": "Bounded transient EEG-only downstream pilot; subject-disjoint roles; no locked test access"
+    },
+    {
+      "id": "cbramod",
+      "title": "CBraMod",
+      "kind": "model+code+checkpoint",
+      "url": "https://github.com/wjq-learning/CBraMod/tree/b9e961003214326972c567eff390e75b0287e32a",
+      "revision": "b9e961003214326972c567eff390e75b0287e32a",
+      "checkpoint_url": "https://huggingface.co/weighting666/CBraMod/tree/500543c7e30bda1b22bfd51a49301b238dee21fd",
+      "checkpoint_revision": "500543c7e30bda1b22bfd51a49301b238dee21fd",
+      "expected_sha256": "0792cb808c14e6b7a2bb2ce1dff379bc47bc54c49a779825bdfeb33bf8157178",
+      "local_evidence": "Official pinned checkpoint at project-local .work/weights/cbramod/pretrained_weights.pth; 19,775,842 bytes and expected SHA-256. Production-path strict loading verified all 211 tensors/4,924,000 elements. Additional downstream-path verification removed proj_out per the pinned README, found exact encoder-token parity, and passed synthetic sleep/ERP plus adapter/head gradient and freeze checks (evidence recorded in S2B report/receipt).",
+      "status": "Official source/checkpoint and production downstream feature path synthetically verified; real-data channel, unit, and task compatibility remain unverified.",
+      "relevance": "Primary backbone; blocks fresh official initialization/extraction",
+      "current_feasibility": "Checkpoint availability and official downstream feature extraction path verified; only synthetic input shapes tested, real signal qualification and baseline fitting remain separately gated."
+    },
+    {
+      "id": "labram",
+      "title": "LaBraM Base",
+      "kind": "model+code+checkpoint",
+      "url": "https://github.com/935963004/LaBraM/tree/c431221e6cfd23dbfa9950e0180682fb322b0548",
+      "revision": "c431221e6cfd23dbfa9950e0180682fb322b0548",
+      "checkpoint_url": "https://github.com/935963004/LaBraM/tree/main/checkpoints",
+      "expected_sha256": "7c50583826afac76c4ab18f43d958df40496c8229accc09ed6a227c9bb57c37c",
+      "local_evidence": "Generic checkpoint exists; recorded local SHA matches expected; checkpoint not loaded in S0",
+      "status": "available on disk by metadata/hash only",
+      "relevance": "Secondary backbone; not primary blocker"
+    },
+    {
+      "id": "acmmm",
+      "title": "Latest ACM MM worktree scope",
+      "kind": "internal-research-scope",
+      "url": "pilot/ACMMM_POSITIONING.md",
+      "revision": "codex/acmmm-mm11 at feabb11d94665df8903b36aebc08f31af36dd19a, local worktree; docs inspected read-only 2026-12-14",
+      "contribution": "Current worktree asks about temporal observability/effective support, predictive temporal views, independent neural representation geometry and retrieval/functional transfer; current handoff says MM-2A.1 partial and MM-2A.2 blocked/not run.",
+      "status": "public-safe local planning docs inspected; branch not merged/published",
+      "relevance": "Adjacent tools/data and limited-pair alignment, but a distinct estimand from ICML downstream utility of training-only synchronized fMRI. Re-review if ICML implementation shifts toward shared geometry or predictive views."
+    },
+    {
+      "id": "frist",
+      "title": "FRIST: fMRI Representation-Informed Shared-space Training Improves EEG-only Individual-Finger BCI Decoding",
+      "kind": "preprint",
+      "url": "https://arxiv.org/abs/2609.12298",
+      "version": "arXiv:2609.12298v1, submitted 2026-09-11",
+      "contribution": "Two-stage EEG finger movement/imagery decoding: simultaneous EEG-fMRI informs spectral projections; fMRI-derived class geometry guides EEG residual refinement; session-held-out EEG-only inference and transfer via shared labels without paired trials.",
+      "status": "Abstract reviewed; full methods/code-revision parity not audited; no official code repository identified in the paper page.",
+      "relevance": "Direct prior art for fMRI-informed EEG-only fast motor decoding and transfer without paired trials at deployment. Task/label-specific; does not test time-locked paired targets against matched unsynchronized fMRI and EEG-derived teachers across independent EEG-only downstream tasks."
+    },
+    {
+      "id": "band2net",
+      "title": "Band2Net: Frequency-to-Network Transport Distillation for fMRI-Privileged, EEG-Only Session-Condition Decoding",
+      "kind": "preprint",
+      "url": "https://arxiv.org/abs/2611.01548",
+      "html_url": "https://arxiv.org/html/2611.01548",
+      "version": "arXiv:2611.01548v1, 2026-11-01",
+      "contribution": "Uses separately acquired, same-participant, condition-matched PsiConnect EEG/fMRI. Five EEG frequency graphs receive transported targets from seven frozen canonical fMRI network tokens; EEG-only session-condition decoding is evaluated with subject-grouped CV. Reports condition-matched and unrestricted teacher shuffles, random frozen teacher, and KD/descriptor controls.",
+      "status": "Full arXiv HTML methods/results sections reviewed; paper reports +5.0 AUC points over EEG-only student. Condition-matched shuffle margin 2.6 points, CI [0.4,4.9] (nominal); text reports only selected contrasts survive Holm correction. Code/weights provenance not independently audited.",
+      "relevance": "Directly challenges any claim to first fMRI privileged EEG decoding, structured fMRI teacher targets, asynchronous controls, or correspondence shuffles. Its correspondence is subject/condition state-matching rather than trial/window time-locking and its endpoint is one session-condition task, not cross-task independent EEG-only transfer."
+    },
+    {
+      "id": "simultaneous-recording",
+      "title": "When Is Simultaneous Recording Necessary? A Guide for Researchers Considering Combined EEG-fMRI",
+      "kind": "methods-review",
+      "url": "https://doi.org/10.3389/fnins.2021.636424",
+      "version": "Frontiers in Neuroscience 15 (2021), 636424",
+      "contribution": "Explains when paired simultaneous acquisition is warranted versus separate sessions; state/trial variability and spontaneous activity can make temporal correspondence important, while stable condition-level effects can be studied separately.",
+      "status": "Full article read; no experiments by this project.",
+      "relevance": "The scientific rationale for simultaneity itself is prior work. The candidate claim must test incremental downstream learning value of within-recording correspondence, not assert simultaneity has never been studied."
+    },
+    {
+      "id": "s1-sklearn-ledoit-wolf",
+      "title": "LedoitWolf covariance estimator",
+      "kind": "official-api-documentation",
+      "url": "https://scikit-learn.org/stable/modules/generated/sklearn.covariance.LedoitWolf.html",
+      "version": "scikit-learn 1.8.0",
+      "contribution": "Defines the shrinkage covariance implementation used for four-bin EEG covariance features.",
+      "status": "API and runtime version recorded; synthetic covariance result independently checked against a NumPy reference.",
+      "relevance": "Conventional covariance comparator in the S1 training-only diagnostic."
+    },
+    {
+      "id": "s1-sklearn-group-k-fold",
+      "title": "GroupKFold cross-validation",
+      "kind": "official-api-documentation",
+      "url": "https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.GroupKFold.html",
+      "version": "scikit-learn 1.8.0",
+      "contribution": "Provides non-overlapping group folds for participant-grouped model selection.",
+      "status": "Used in the fixed nested participant-grouped S1 protocol; exact fold assignments recorded in private run artifacts and aggregate counts published.",
+      "relevance": "Prevents windows from the same participant crossing fit and evaluation groups."
+    },
+    {
+      "id": "s1-scipy-symmetric-eigen",
+      "title": "SciPy symmetric/Hermitian eigenvalue solver",
+      "kind": "official-api-documentation",
+      "url": "https://docs.scipy.org/doc/scipy/reference/generated/scipy.linalg.eigh.html",
+      "version": "SciPy 1.17.0",
+      "contribution": "Reference API for symmetric covariance eigendecomposition used in the log-Euclidean transform.",
+      "status": "Synthetic SPD outputs compared with scipy.linalg.logm; runtime version recorded.",
+      "relevance": "Numerical reference for the S1 covariance matrix logarithm."
+    },
+    {
+      "id": "s1-mne-filter",
+      "title": "MNE filtering and resampling APIs",
+      "kind": "official-api-documentation",
+      "url": "https://mne.tools/stable/auto_tutorials/preprocessing/30_filtering_resampling.html",
+      "version": "MNE 1.12.1 runtime; preprocessing behavior parity checked against the existing verified P0 path.",
+      "contribution": "Documents signal filtering and resampling behavior used by the existing upstream-compatible preprocessing pipeline.",
+      "status": "The S1 covariance extractor reused the verified P0 operations; it did not replace their preprocessing implementation.",
+      "relevance": "Preprocessing equivalence evidence for covariance feature extraction."
+    },
+    {
+      "id": "s1-sklearn-ridge",
+      "title": "Ridge regression",
+      "kind": "official-api-documentation",
+      "url": "https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.Ridge.html",
+      "version": "scikit-learn 1.8.0",
+      "contribution": "Reference regularized linear regression used for feature-to-BOLD readouts.",
+      "status": "The independent verifier compared saved predictions to Ridge(solver=cholesky) for the primary aligned and shifted arms.",
+      "relevance": "Numerical verification of S1 ridge prediction implementation."
+    }
+  ],
+  "resource_snapshot": {
+    "as_of": "2026-12-13 ACCRE quota report (latest returned)",
+    "group_data_usage": "24.0 TiB / 25.5 TiB quota",
+    "user_home_usage": "39.9 GiB / 186.3 GiB quota",
+    "interpretation": "Quota headroom is limited at group level; no bulk dataset downloads authorized or performed in S0R."
+  }
+}

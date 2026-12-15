@@ -1,0 +1,91 @@
+{
+  "receipt_version": 1,
+  "stage": "ICML-S2C",
+  "status": "partial_blocked_before_baseline_fitting",
+  "created_utc": "2026-12-14T21:57:02Z",
+  "skill_usage": {
+    "source-driven-development": "manually applied",
+    "verification-before-completion": "manually applied",
+    "systematic-debugging": "manually applied"
+  },
+  "worktree_head": "b9fb1acd380b1013eaec592badc1a1cc7b53c0bf",
+  "inputs_before_after_identical": true,
+  "test_command": "python -m unittest pilot.icml_privileged.s2.test_s2c_acquisition pilot.icml_privileged.s2.test_s2c_isruc_cache -v",
+  "test_count": 13,
+  "test_log": "pilot/icml_privileged/s2/S2C_TEST_LOG.txt",
+  "test_log_sha256": "55aacb386fef8a8d2dd78b8b79019ccf247fb7dc388c9fadab27d752a090a80e",
+  "static_checks": {
+    "python_compile": true,
+    "slurm_bash_syntax": true,
+    "public_json_parse": true,
+    "git_diff_check": true
+  },
+  "model_source": {
+    "repository": "https://github.com/wjq-learning/CBraMod",
+    "revision": "b9e961003214326972c567eff390e75b0287e32a",
+    "readme_sha256": "2b2d9472395550ddd20cefbacd0371294936c6555ba2fc1a8bd1b1992cee2709",
+    "model_sha256": "caa7c5a0e4acd488a6f625b56f7b54dc4e7190d6b68ef5b76dff2cef86874a14",
+    "checkpoint_sha256": "0792cb808c14e6b7a2bb2ce1dff379bc47bc54c49a779825bdfeb33bf8157178",
+    "checkpoint_bytes": 19775842,
+    "runtime": "Python 3.11.5 / PyTorch 2.12.1 as verified in S2B; no S2C real-signal forward"
+  },
+  "dataset_inputs_sha256": {
+    "NEMAR_v1.1.1_manifest": "0d8f05e49bef1c31f0103725a64c42fe38d664327fb44991228a34fc5394e4e7",
+    "frozen_role_manifest_private": "4fa05d4f80b47dfdd2e14de6fc31efaa0fdd6abe19216cf6293d9b27664f21f4",
+    "frozen_train_validation_allowlist_private": "2dfdc2dc6f3840d986ed75b2996373decf320e6c24f32a1288fb904149bb2e4e"
+  },
+  "isruc": {
+    "train_participants": 70,
+    "validation_participants": 15,
+    "locked_test_paths_opened": 0,
+    "result": "array_value_QA_passed_source_reconstruction_blocked"
+  },
+  "erp_core_p3": {
+    "only_train_smoke_files": "five files, all pinned size/checksum verified",
+    "retrieved_bytes": 49023342,
+    "validation_files_retrieved": false,
+    "locked_test_files_retrieved_or_opened": false,
+    "result": "metadata_smoke_passed_author_ICA_artifact_pipeline_unavailable"
+  },
+  "resources": {
+    "slurm_job_id": "15370637",
+    "cpu_allocated_cores": 8,
+    "elapsed_seconds": 61,
+    "aggregate_allocated_cpu_hours": 0.13555555555555557,
+    "recorded_total_cpu": "00:02:21.760",
+    "gpu_hours": 0,
+    "s2c_output_tree_bytes": 51683180,
+    "panfs_available_bytes": 2033733407014912,
+    "pan_quota_output": "No results for uid:948159",
+    "pan_quota_exit_code": 0,
+    "total_output_cap_bytes": 10737418240
+  },
+  "execution_commands": {
+    "isruc_qa": "sbatch pilot/icml_privileged/s2/s2c_isruc_qa.sbatch",
+    "erp_smoke_acquisition": "python pilot/icml_privileged/s2/s2c_acquisition.py --scope smoke --download",
+    "locked_test_access": false,
+    "baseline_fitting": false,
+    "feature_extraction": false,
+    "s3": false
+  },
+  "blockers": [
+    "ISRUC selective raw source endpoint timed out and official full archive exceeds per-dataset cap",
+    "ERP CORE author-specific manual ICA selections require original ICA weights unavailable in the retrieved raw set; author code warns recomputing invalidates selections",
+    "No baseline metrics or downstream feature caches were produced"
+  ],
+  "private_execution_receipt_sha256": "3837b3ed77ffd867a7eaca8f15c45288b48d61a4f4d0c572aa1d08ea122360d9",
+  "tracked_input_sha256": {
+    "FAST_TRACK.md": "24440c2a3317be4e8a884757f1816c713a341835bff8efd6eebd7b26f9f3d76a",
+    "pilot/EXPERIMENT_ARTIFACT_INDEX.md": "fc4fdeafeae75cd2443a5372ea9ab408df70a31d3216f08411d01b298c70dda4",
+    "pilot/S2C_DOWNSTREAM_BASELINE_REPORT.md": "6289c99edf1294ebd0f781dc1c62e98964e0d92f8ddfb08f9ade81c57f101d30",
+    "pilot/icml_privileged/s2/S2C_CONFIG.json": "84cf731686e9a80eadce83423974e8d0076f978cb0762a618bbbedd7f7a9b50c",
+    "pilot/icml_privileged/s2/S2C_SOURCE_RIGHTS_MANIFEST.json": "42aff718a0678b1396b9149bea4ea7383e53fb43b5b3d63b2c69d6b53072c84a",
+    "pilot/icml_privileged/s2/S2C_FEATURE_CACHE_REGISTRY.json": "ee3fcc3806ae4632c54c704fe1bf5156c8522b165d150cc14de29299c9b23183",
+    "pilot/icml_privileged/s2/S2C_REPAIR_LEDGER.md": "147bac9383a1611fc65a223878bb2e2c876354ace08912273be7980bdb5520d0",
+    "pilot/icml_privileged/s2/s2c_acquisition.py": "1c96e01c74d71692e0054a199ccd9431bc5ff7f4edc8980b0f8c8a4f418e8934",
+    "pilot/icml_privileged/s2/test_s2c_acquisition.py": "3daa56a8e87bcccde9d061d51dde8669463a0c4ebd6f28917c861c43bc6b0b58",
+    "pilot/icml_privileged/s2/audit_isruc_cache.py": "11481a18345ce970dddc6a1f5e8fd640058b201e4fd272522787d56c3cced70c",
+    "pilot/icml_privileged/s2/test_s2c_isruc_cache.py": "e1d5543b2555c763fc832b1fcfa11f48a996c6ea8a898b4164e883e247c69c58",
+    "pilot/icml_privileged/s2/s2c_isruc_qa.sbatch": "3c618236248e4e7ac244ab33acaf9518eb5441280f6e52cb251b00279011c01d"
+  }
+}

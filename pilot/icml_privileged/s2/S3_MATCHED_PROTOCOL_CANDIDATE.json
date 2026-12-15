@@ -1,0 +1,71 @@
+{
+  "status": "DRAFT FOR REVIEW; NOT AUTHORIZED FOR EXECUTION",
+  "purpose": "Test whether precise synchronized BOLD supervision changes independent EEG-only downstream utility beyond matched EEG-only, EEG-derived, static-BOLD and temporally shifted controls.",
+  "stage_scope": "S3 only after S2 review; no claim inferred from S1 predictability results",
+  "paired_supervision_cohort": {
+    "source": "NeuroBOLT pinned training cohort",
+    "participants": 12,
+    "scans": 15,
+    "windows": 8505,
+    "target": "release-direct DiFuMo-64",
+    "locked_roles": ["NeuroBOLT development", "NeuroBOLT test"],
+    "model_selection": "participant-grouped folds using training participants only"
+  },
+  "downstream_benchmarks": {
+    "slow_state": {
+      "dataset": "ISRUC-Sleep Subgroup I",
+      "role": "previously exposed development benchmark only",
+      "input": "official CBraMod-compatible 30-second EEG context, subject-disjoint partition",
+      "primary_metric": "participant-macro balanced accuracy"
+    },
+    "transient_event": {
+      "dataset": "ERP CORE P3b Active Visual Oddball, NEMAR v1.1.1 / DOI 10.18115/D5JW4R",
+      "role": "provisional candidate selected for task suitability and bounded selective payload; no signal files downloaded; license reconciliation and separate download authorization required",
+      "candidate_split": {"eligible_participants": 40, "train": 24, "validation": 8, "locked_test": 8, "deterministic_seed": 20261214, "split_frozen_before_signal_access": true},
+      "input": "one-second event-locked EEG epoch [-200,+800] ms; author pipeline shifts event codes +26 ms, resamples 1024 Hz to 256 Hz, uses 30 scalp EEG channels in 10-10 montage after average P9/P10 reference; task adaptation to 200 Hz requires documented anti-alias resampling and pinned channel order",
+      "participant_grouping": "one recording per participant; keep all trials from each participant within one role",
+      "primary_metric": "participant-macro balanced accuracy"
+    }
+  },
+  "paired_training_common_support": {
+    "scan_frame_indices": "[60,507), inclusive frames 60 through 506",
+    "frames_per_scan": 447,
+    "scans": 15,
+    "paired_windows_total": 6705,
+    "applies_identically_to": ["A1", "A2", "A3", "A4", "A5"],
+    "shift_control_offsets_tr": [-60, 60],
+    "shift_policy": "no wrapping across scan boundaries; shifted targets are read only where both source and shifted indices exist",
+    "target_scaling": "one shared convention for BOLD-derived A3/A4/A5 targets, fitted using the corresponding training fold only",
+    "status": "candidate only; not an S3 authorization"
+  },
+  "arms": {
+    "A0": "Untouched pretrained CBraMod; no paired adaptation.",
+    "A1": "Matched EEG-only adaptation; no BOLD values or BOLD-derived statistics may enter target construction or fitting. Its 64-dimensional auxiliary target is derived from train-only PCA/standardization of log band power and covariance features.",
+    "A2": "EEG-derived pseudo-BOLD adaptation from participant-grouped cross-fitted conventional teachers. Candidate teachers include band power alone, covariance, and combined band power plus covariance; choose within training folds only. Disclose the paired BOLD used to fit the proxy teacher.",
+    "A3": "Static training-run BOLD supervision using training-participant run means, repeated over aligned EEG windows.",
+    "A4": "Within-run temporally shifted BOLD supervision, with prespecified +/-60 TR shift, no cross-run wrapping.",
+    "A5": "Precisely synchronized EEG/BOLD supervision."
+  },
+  "matching_contract": [
+    "Same common-support paired EEG windows (6,705 total) and participant exposure for A1-A5.",
+    "Same official pinned CBraMod encoder, 25,864-parameter zero-output residual token adapter and auxiliary head dimensions in A1-A5.",
+    "Same common EEG feature-retention/denoising objective and target head across A1-A5; only the separate 64-dimensional privileged/proxy target differs by arm.",
+    "Same optimizer, learning-rate schedule, batch order, number of updates, initialization seed and loss budget across A1-A5; BOLD-derived A3/A4/A5 share training-fold-only target scaling.",
+    "Same downstream labeled participants, examples, label budgets, splits and readout architecture for all arms.",
+    "A0 uses the identical downstream readout and labeled budget but no adaptation.",
+    "Discard all auxiliary BOLD heads before downstream evaluation; inference accepts EEG only.",
+    "No downstream test participants or labels may be accessed before the protocol is frozen and final-test approval is granted."
+  ],
+  "candidate_training_settings_from_controlling_plan": {
+    "optimizer": "AdamW",
+    "learning_rate": 0.001,
+    "weight_decay": 0.01,
+    "batch_size": 64,
+    "updates": 1000,
+    "gradient_clip_norm": 1.0,
+    "auxiliary_common_loss_initial_weighting": "1:1 after train-only normalization",
+    "status": "proposed settings; require gradient-scale/profile review and a newly sealed S3 configuration before any run"
+  },
+  "early_stopping_or_selection": "calibration/train folds only; downstream validation can select readout settings but cannot choose an adaptation arm or paired-supervision target",
+  "S2_authorizations_do_not_cover": ["new dataset downloads", "GPU allocation", "downstream baseline training", "any S3 adaptation or paired supervision"]
+}

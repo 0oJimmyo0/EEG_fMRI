@@ -1,0 +1,116 @@
+{
+  "stage": "ICML-S2D",
+  "version": "s2d-v1.1",
+  "status": "sealed_before_S2D_validation_signal_inspection",
+  "created_date": "2026-12-14",
+  "research_question": "Bounded exploratory evaluation of frozen EEG representations and conventional classifiers on cache-derived ISRUC and task-adapted ERP CORE P3.",
+  "scope_exceptions": [
+    "ISRUC uses the existing QA-passed train/validation cache despite unresolved source provenance; results are exploratory only.",
+    "ERP CORE P3 uses task-specific no-ICA preprocessing and common project-defined artifact rejection; this is not the complete author artifact pipeline."
+  ],
+  "preserve": ["P0", "S0", "S1 negative result unchanged", "S2", "S2B", "S2C"],
+  "roles": {
+    "isruc": {"train_participants": 70, "validation_participants": 15, "locked_test_participants": 15, "locked_test_access": false, "split_manifest_sha256": "253008f042c7698b17e5e9110c62c776d97238ba09ad6ffe82d75ad7b5839c79"},
+    "erp_core_p3": {"train_participants": 24, "validation_participants": 8, "locked_test_participants": 8, "seed": 20261214, "locked_test_access": false, "role_manifest_sha256": "4fa05d4f80b47dfdd2e14de6fc31efaa0fdd6abe19216cf6293d9b27664f21f4", "file_allowlist_sha256": "2dfdc2dc6f3840d986ed75b2996373decf320e6c24f32a1288fb904149bb2e4e", "source_manifest_sha256": "0d8f05e49bef1c31f0103725a64c42fe38d664327fb44991228a34fc5394e4e7"}
+  },
+  "sources": {
+    "cbramod": {"repository": "https://github.com/wjq-learning/CBraMod", "revision": "b9e961003214326972c567eff390e75b0287e32a", "checkpoint_sha256": "0792cb808c14e6b7a2bb2ce1dff379bc47bc54c49a779825bdfeb33bf8157178"},
+    "erp_core_author": {"repository": "https://github.com/lucklab/ERP_CORE", "revision": "c18b43d70d791ca914d90410afe4ff06d6f7f429"},
+    "nemar": {"repository": "https://github.com/nemarDatasets/nm000132", "revision": "v1.1.1", "license_policy": "Local research under conservative CC BY-SA 4.0 terms; attribute and record changes; do not redistribute raw/adapted data or weights."}
+  },
+  "isruc": {
+    "data_root": "existing authorized derived cache only",
+    "loader_reference": "https://github.com/wjq-learning/CBraMod/blob/b9e961003214326972c567eff390e75b0287e32a/datasets/isruc_dataset.py",
+    "sequence_shape": [20, 6, 6000],
+    "epochs_per_sequence": 20,
+    "epoch_shape": [6, 30, 200],
+    "historical_cache_scaling": "divide source cache values by 100 exactly once, matching upstream seq/100; physical units and channel derivations remain unverified",
+    "train_only_anomaly_checks": {
+      "scope": "frozen train roles only, before classifier fitting or validation-array reads",
+      "sequence_sha256": "must match the private S2C train/validation byte manifest",
+      "finite": "all values finite",
+      "range_flag": "flag any absolute value after the single /100 scale above 1000 historical-scale units; this is a conservative cache anomaly screen, not a physical-unit claim",
+      "flat_channel_flag": "flag a 30 s channel with peak-to-peak below 1e-6 historical-scale units",
+      "saturation_proxy": "flag if an exact adjacent repeated-value run is at least 100 samples in a deterministic spectral sample",
+      "spectral_sample": "deterministic first, middle, and final epoch of every training sequence; Welch density integrated into the fixed bands below",
+      "label_association": "report counts and per-class amplitude/spectral summaries; no expected-stage pattern is a reason to relabel or tune; stop only for demonstrable data corruption/alignment concern",
+      "validation_data_read_before_freeze": false
+    },
+    "band_power_hz": {"delta": [0.5, 4.0], "theta": [4.0, 8.0], "alpha": [8.0, 12.0], "sigma": [12.0, 16.0], "beta": [16.0, 30.0]},
+    "band_power_estimator": "For each of six positional channels, Welch density integrated within each fixed band at the 200 Hz cache timebase, then log10(max(power, 1e-12)); 30 features per epoch. This is a cache convention, not verified physical band power.",
+    "covariance": "For each 30 s epoch, fit sklearn LedoitWolf to the six positional channels by 6000 samples; eigendecompose the positive-definite covariance, take the symmetric matrix logarithm, and vectorize the upper triangle including diagonal in row-major order (21 features).",
+    "feature_normalization": "All model and conventional feature scaling is fit on training participants only and then applied unchanged to validation participants.",
+    "cbramod_pooling": "For each sample, take six ordered 5 s bins (five consecutive 1 s patch tokens per bin); average encoder outputs over all six positional channels and the five time patches within each bin; concatenate 6 x 200 = 1200 features.",
+    "baseline_arms": ["pretrained CBraMod", "seeded random CBraMod", "band power", "covariance", "band power + covariance"],
+    "random_encoder_seed": 20261214,
+    "epoch_conversion": "reshape each stored [6,6000] container epoch to [6,30,200] in C order; input values divide by 100 once before every baseline."
+  },
+  "erp_core_p3": {
+    "dataset": "ERP CORE active visual oddball P3, NEMAR nm000132 v1.1.1",
+    "allowed_roles": ["train", "validation"],
+    "event_codes": {"stimulus": [11, 12, 13, 14, 15, 21, 22, 23, 24, 25, 31, 32, 33, 34, 35, 41, 42, 43, 44, 45, 51, 52, 53, 54, 55], "target": [11, 22, 33, 44, 55], "non_target": "remaining listed stimulus codes", "correct_response": 201, "correct_response_latency_ms_inclusive": [200, 1000]},
+    "preprocessing": {
+      "input_sfreq_hz": 1024,
+      "channel_metadata_units": "microvolts; verify MNE EEGLAB reader returns volts before converting once to microvolts",
+      "display_delay_correction_ms": 26,
+      "event_rounding": "floor to the earlier sample on the 200 Hz event grid after applying the 26 ms correction, matching the author script's earlier-rounding convention",
+      "reference_channels": ["P9", "P10"],
+      "reference": "subtract the average of P9 and P10 from scalp EEG channels",
+      "ordered_scalp_channels": ["FP1", "F3", "F7", "FC3", "C3", "C5", "P3", "P7", "PO7", "PO3", "O1", "OZ", "PZ", "CPZ", "FP2", "FZ", "F4", "F8", "FC4", "FCZ", "CZ", "C4", "C6", "P4", "P8", "PO8", "PO4", "O2"],
+      "eog_derivations": {"HEOG": "HEOG_left - HEOG_right", "VEOG": "VEOG_lower - FP2"},
+      "resampling": "scipy.signal.resample_poly, up=25, down=128, Kaiser window beta=5, line padding, continuous signal before epoching",
+      "highpass": "subtract continuous-channel mean, 2nd order Butterworth high-pass at 0.1 Hz, fs=200 Hz, SOS representation, forward-backward sosfiltfilt",
+      "epoch_interval_ms": [-200, 800],
+      "epoch_interval_convention": "half-open [-200 ms, +800 ms); exactly 200 samples at 200 Hz",
+      "baseline_interval_ms": [-200, 0],
+      "baseline_samples": [0, 40],
+      "subsequent_stimulus": "reject if another listed stimulus occurs inside the current corrected epoch interval",
+      "recording_boundary": "reject if the half-open epoch would extend outside the acquired recording"
+    },
+    "artifact_policy": {
+      "method": "deterministic project-specific no-ICA common artifact rejection; no interpolation",
+      "thresholds_frozen_before_validation_signal_inspection": true,
+      "reject_nonfinite_or_invalid": true,
+      "reject_any_scalp_channel_ptp_above_microvolt": 150.0,
+      "reject_any_scalp_channel_ptp_below_microvolt": 0.5,
+      "reject_bipolar_eog_ptp_above_microvolt": 100.0,
+      "eog_channels_are_model_inputs": false,
+      "shared_retained_trial_mask_across_arms": true,
+      "pause_if_retained_below_fraction": 0.5,
+      "pause_if_participant_class_count_below": 20,
+      "author_ICA_component_indices_reused": false
+    },
+    "feature_readouts": {
+      "cbramod": "official native 28 x 1 x 200 tokens with proj_out=Identity, averaged only over the singleton temporal patch, flatten ordered 28 x 200 = 5600 features",
+    "random_encoder_seed": 20261214,
+      "eog_nuisance": "per-epoch bipolar HEOG and VEOG peak-to-peak and RMS; never supplied to the EEG model",
+      "xdawn": {"n_components": 8, "reg": "ledoit_wolf", "classifier": "LinearDiscriminantAnalysis(solver=lsqr, shrinkage=auto)"}
+    },
+    "baseline_arms": ["pretrained CBraMod", "seeded random CBraMod", "xDAWN + shrinkage LDA", "EOG-only logistic nuisance control"]
+  },
+  "classification": {
+    "primary_metric": "participant-macro balanced accuracy; average all authorized validation participants equally",
+    "secondary_metrics": {"isruc": ["participant-macro macro-F1", "participant-macro Cohen kappa"], "erp_core_p3": ["participant-macro AUROC", "participant-macro AUPRC"]},
+    "logistic_readout": {"class_weight": "balanced, computed on training labels only", "standardization": "StandardScaler fit on training features only", "C_grid": [0.01, 0.1, 1.0, 10.0], "solver": "saga", "max_iter": 250, "tol": 0.001, "seed": 20261214, "selection": "select highest participant-macro validation balanced accuracy; ties choose smaller C", "one_common_search_budget": true},
+    "validation_only_for_prespecified_C_selection": true,
+    "sleep_missing_class": "Do not drop participants. Report each participant's observed true-class set; per-participant balanced accuracy and macro-F1 use only classes present in that participant's true labels; confusion matrix is always 5 x 5; Cohen kappa is computed on all epochs.",
+    "erp_missing_class": "If any retained participant lacks either class, do not silently exclude the participant; flag dataset-level metric as blocked and report class counts. Closeout also requires a pause if any participant has fewer than 20 retained examples in a class.",
+    "auc_policy": "Compute AUROC and average precision only when both classes are present; otherwise report undefined and do not omit the participant silently."
+  },
+  "resources": {
+    "s2c_cpu_core_hours_used": 0.13555555555555557,
+    "s2c_gpu_hours_used": 0.0,
+    "cumulative_cpu_core_hours_cap": 2.0,
+    "cumulative_a6000_gpu_hours_cap": 2.0,
+    "cpu_cores_max": 8,
+    "raw_bytes_per_dataset_cap": 5368709120,
+    "total_new_local_bytes_cap": 10737418240,
+    "isruc_raw_download": false,
+    "erp_core_train_val_planned_bytes": 1698910050,
+    "erp_core_existing_train_smoke_bytes": 49023342,
+    "s2c_output_bytes_before_s2d": 51688737,
+    "pan_quota": "No per-user quota record returned; enforce hard project-local byte caps."
+  },
+  "locked_test_access": false,
+  "s3_execution": false
+}
