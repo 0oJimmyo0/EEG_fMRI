@@ -35,6 +35,25 @@ Accordingly, the reconstructed map is suitable as a documented *candidate retain
 The original source reports the scanner trigger at each TR onset; the original preprocessing pipeline takes `R128` as its gradient-artifact trigger. Scanner-clock correspondence and hemodynamic delay are distinct. No HRF/physiological lag was estimated or applied, and no signal was shifted.
 
 Sources: [NATVIEW paper](https://www.nature.com/articles/s41597-023-02458-8); [pinned official preprocessing source](https://github.com/NathanKlineInstitute/NATVIEW_EEGFMRI/tree/a7ac63d526e13817e1031e8a910cc58b46a18ae7); [EEGLAB event and boundary semantics](https://eeglab.org/tutorials/ConceptsGuide/Data_Structures.html); [BIDS physiological-recording specification](https://bids-specification.readthedocs.io/en/stable/modality-specific-files/physiological-recordings.html).
+
+## MM-2T source reconciliation (2026-12-14)
+
+The permitted review of the existing 17-file recording and official source did not find a run-specific CCS invocation, raw BOLD volume count, or explicit discarded-volume sidecar. The public BOLD sidecar states TR=2.1 s and task=Inscapes but has no `NumberOfVolumesDiscardedByScanner` or `VolumeTiming`. The processed run has 288 BOLD volumes; the original EEGLAB provenance has 288 regular R128 triggers, including two whose EEG samples fall inside removed intervals. The source’s 2.1-s trigger definition supports a trigger-index correspondence, but the precise raw-to-derivative starting index is not proven for this run.
+
+The remaining uncertainty is finite and source-supported:
+
+| Convention | Proposed mapping for a future sensitivity analysis | Status |
+|---|---|---|
+| C0: no initial volume drop | retained BOLD volume `j` maps to observed R128 ordinal `j` | Consistent with the pinned wrapper default `numDropping=0`; run-specific invocation is unknown. |
+| C5: five initial volumes dropped | retained BOLD volume `j` maps to observed R128 ordinal `j+5`, only where that trigger exists | Consistent with the paper-level five-volume discard; the run-specific invocation and marker coverage are unknown. |
+
+These are not competing offsets to tune. Any future paired result must report both mappings, use each convention’s eligible pairs, and must not select the better result. For C5, do not extrapolate beyond observed triggers; trailing BOLD volumes without a mapped observed trigger are excluded. Under either mapping, retain the original EEG gaps: a 20-frame SwiFT input uses its full 42-s acquisition support, and any EEG input window touching a removed interval is ineligible. The private timeline arithmetic yields 226 C0 and 222 C5 rolling 20-frame starts before nonoverlap restriction, and at most 13 disjoint full-context candidates under each convention on this one run. This is support arithmetic only; no model output, cross-modal score, retrieval metric, or lag was computed.
+
+**MM-2T decision: B — bounded timing uncertainty.** Gate B is not declared fully qualified. A prespecified C0/C5 sensitivity protocol is the smallest defensible path forward; an author clarification could narrow the convention but is not required to proceed under the sensitivity set if that set is explicitly accepted in a later stage authorization. Do not use representation similarity to resolve it.
+
+### MM-3A candidate timing contract (proposal only)
+
+Use each participant/run’s scanner trigger events and BOLD volume sequence to form C0 and C5 mappings independently. Freeze the mapping rules before reading evaluation outcomes. Use only pairs whose complete EEG and fMRI encoder supports lie within one continuous interval and whose trigger correspondence is observed. Use identical windows, candidate galleries, participants and model outputs wherever both conventions permit. Report gallery size and excluded windows separately for C0 and C5. Treat the two event markers inside removed EEG intervals as unavailable EEG observations. Do not apply a physiological HRF correction in this synchronization step; physiological delay is a separate prespecified RQ2 factor. A future timing-pipeline receipt must bind each participant’s run-specific event map and all exclusions before inference or scoring.
 # MM-2B gate interpretation
 
 **Gate A (independent model qualification):** CBraMod's one-modality EEG input and frozen forward were verified in `../audits/MM_2B_EEG_VERIFICATION_REPORT.md`; this requires a valid EEG interval and does not rely on fMRI start-time correspondence.

@@ -29,3 +29,9 @@ Date: 2026-12-13. Recovery was performed in the nested repository `eeg-fmri`, no
 ## Uncertainty and boundaries
 
 Recovery establishes local file existence, not completeness of another agent's prior research. Some commit hashes and source details in the recovered source audits were inherited from that prior audit; fresh web verification in this session independently confirmed selected claims, not every row in every registry. The ACM MM files remain uncommitted. No private research data or checkpoints were inspected during recovery.
+
+## MM-2T continuation (2026-12-14)
+
+The nested `.work/acmmm-mm11` branch was rechecked at `3d401cad`; it was clean before the additive MM-2T scope commit `4875817`. The worktree contained the later MM-2G audit/results, so no stage was reconstructed or rerun. A fresh private receipt then matched the existing 17-file NATVIEW package and private timeline identities. The full audit and metadata-only cohort inventory are recorded in `../audits/MM_2T_VERIFICATION_REPORT.md`; the private acquisition inventory and exact future MM-3A manifest remain outside Git.
+
+The timing answer is decision B: the source-supported no-drop and five-volume-drop conventions remain unresolved for the exact run. The result is a frozen sensitivity protocol, not paired-time PASS. The proposed MM-3A allowlist has 85 objects/636,217,505 bytes and is not authorized. Public S3 metadata checks transferred no object bodies. The repository remains separate from ICML/ICME execution; no locked data, model jobs, or changes to those tracks occurred.

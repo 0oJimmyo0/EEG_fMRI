@@ -1,5 +1,15 @@
 # ACM MM NeuroPlatonic handoff
 
+## Current recovery checkpoint — MM-2T (2026-12-14)
+
+This block supersedes older “current stopping point” text below. Correct worktree is nested `eeg-fmri/.work/acmmm-mm11`, branch `codex/acmmm-mm11`, current pre-documentation commit `487581777609fbbf5e5c6dc2b96a9e64df45ecc0`. MM-2T is **PARTIAL / timing decision B**: two source-supported indexing conventions (C0/C5) remain. The exact run’s raw volume count and CCS drop invocation are unavailable. The existing 17-file package was re-identified (17/17, 129,120,194 bytes); no new signal/checkpoint payloads, inference, paired metrics, GPU jobs or Slurm jobs occurred.
+
+The paper reports dropping five initial volumes, while the pinned CCS entrypoint passes `numDropping=0`. Do not choose a convention using similarity or retrieval. The proposed later sensitivity contract reports C0 (`BOLD j ↔ observed R128 j`) and C5 (`BOLD j ↔ observed R128 j+5`, observed events only), excludes unmatched/gap-crossing supports, and keeps physical synchronization separate from physiological delay. Existing-run support arithmetic gives no more than 13 disjoint 42-second full-SwiFT contexts; this is a technical gallery estimate, not a scientific result. See `../audits/MM_2T_VERIFICATION_REPORT.md` and `RECORDING_TIMING_CONTRACT.md`.
+
+The public metadata-only cohort inventory supports a proposed six-person MM-3A feasibility package: existing inspected development participant + three new development participants + two reserved evaluation participants. The private exact allowlist holds 85 objects, 636,217,505 bytes, SHA-256 `b9a84567b8f4f621d7018b18ce938f3a79b7c223c65aa2837df5339dc3258a68`; do not expose participant IDs or private paths. No MM-3A authorization or transfer is active. The request is in `MM_3A_STAGE_REQUEST.md`: 2 GB transfer cap, 5 GB additional storage cap, 0.5 A6000 GPU-hours, and 8 CPU cores/4 elapsed hours. Obtain one consolidated approval and fresh receipts before transfer or signal access.
+
+Next action: review/approve or revise the exact MM-3A request. Until approval, do not transfer additional participant data, read reserved evaluation signals, extract features, calculate paired metrics, or run GPU jobs. Preserve all ICME/ICML permissions and locked NeuroBOLT protections. MM-2G CBraMod/SwiFT independent qualifications remain as accepted; no novel NeuroPlatonic method is approved. The publication-quality expansion principle remains active for later scientifically justified and separately authorized scope.
+
 **Updated:** 2026-12-14 after MM-2F CPU spatial work. **Repository:** nested `eeg-fmri` worktree, branch `codex/acmmm-mm11`; starting revision for this handoff update: `9b3bae137c33541838ffcf2f3250f22e16c3a7b3`. All commits described here are local and unpushed.
 
 ## Scientific objective and evidence standard

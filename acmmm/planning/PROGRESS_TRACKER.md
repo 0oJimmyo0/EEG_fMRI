@@ -1,5 +1,7 @@
 # ACM MM progress tracker
 
+**Latest recovery:** MM-2T completed as **PARTIAL / decision B** on 2026-12-14; see `../audits/MM_2T_VERIFICATION_REPORT.md`. A finite C0/C5 timing sensitivity set is available, but run-specific discarded-volume history remains unknown and no paired result has been run. Public metadata inventory prepared a deterministic six-person MM-3A proposal; it is not authorized. See `MM_3A_STAGE_REQUEST.md`. Current repository scope remains stopped at MM-2T.
+
 Updated 2026-12-14 after MM-2F CPU spatial qualification. **Scope:** CBraMod EEG smoke remains frozen; the nine approved fMRI spatial products are acquired and verified; NATVIEW ROI extraction is complete. Brain-JEPA inference remains blocked on use terms and original normalization. Gate B remains blocked.
 
 The public-safe MM-2B documentation checkpoint is locally committed as `c362f8fab06dc0010ca7f366ebb3a4a5817a98d5`; it has not been pushed remotely.
@@ -49,3 +51,9 @@ The inspected participant remains development-only. No additional data, model, p
 ### Current stopping point after MM-2G
 
 The current independent model pair is CBraMod EEG and SwiFT fMRI, each technically qualified only with its documented project-input adaptation. Freeze both implementations. Gate B is still **BLOCKED**. The next smallest research work package is MM-2T timing-provenance resolution for run-specific dummy-volume handling/time origin; do not run paired similarity, retrieval, alignment, lag selection, or training until this is resolved and separately authorized. Brain-JEPA remains deferred as a possible later fMRI cross-backbone validation model, not discarded.
+
+## Latest checkpoint — MM-2T (2026-12-14)
+
+MM-2T source reconciliation and metadata-only cohort inventory are complete. The private existing 17-file package identity matched exactly (129,120,194 bytes); there was no new signal transfer, checkpoint, GPU use, or Slurm job. Official paper and CCS source disagree on initial-volume dropping for this run; the precise convention is not identified. Decision B is recorded in the timing contract. The C0/C5 sensitivity arithmetic does not select by results. Existing one-run full-support arithmetic yields at most 13 disjoint 42-second candidates, a feasibility estimate only.
+
+The proposed MM-3A cohort is six people total: the existing inspected development participant, three new development participants, and two reserved evaluation participants. The five new participants’ private 85-object manifest totals 636,217,505 bytes (manifest SHA-256 `b9a84567b8f4f621d7018b18ce938f3a79b7c223c65aa2837df5339dc3258a68`). It is **not authorized** and no payloads were fetched. Proposed caps: 2 GB transfer (exact allowlist ~0.636 GB), 5 GB additional storage, 0.5 aggregate A6000 GPU-hours, 8 CPU cores/4 elapsed hours. Review `MM_3A_STAGE_REQUEST.md`; do not proceed until its exact scope is approved and fresh receipts are generated.
