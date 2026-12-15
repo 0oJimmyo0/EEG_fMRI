@@ -89,6 +89,30 @@ def _geometry_record(x: np.ndarray, y: np.ndarray) -> dict[str, object]:
     }
 
 
+def validate_scoring_preflight(
+    receipt: dict[str, object], *, supplied_receipt_sha256: str,
+    actual_receipt_sha256: str, cache_sha256: str, cache_receipt_sha256: str,
+    protocol_sha256: str, scope_sha256: str, repository_revision: str,
+    worktree_clean: bool,
+) -> None:
+    """Fail closed unless the CPU scoring run is bound to fresh frozen inputs."""
+    expected = {
+        "feature_cache_sha256": cache_sha256,
+        "feature_cache_receipt_sha256": cache_receipt_sha256,
+        "protocol_freeze_sha256": protocol_sha256,
+        "scope_receipt_sha256": scope_sha256,
+        "repository_revision": repository_revision,
+    }
+    if actual_receipt_sha256 != supplied_receipt_sha256 or receipt.get("status") != "PRELAUNCH_MM3A_D1_D3_AUTHORIZED":
+        raise ValueError("execution receipt is stale or not a fresh prelaunch authorization")
+    if any(receipt.get(key) != value for key, value in expected.items()):
+        raise ValueError("execution receipt input/source identity mismatch")
+    if not worktree_clean or receipt.get("reserved_roles_access") != "DENIED" or receipt.get("locked_data_access") != "DENIED":
+        raise ValueError("repository, reserved-role or locked-data guard failed")
+    if receipt.get("scientific_scoring_authorized") is not True or receipt.get("training_authorized") is not False:
+        raise ValueError("execution scope does not authorize only the frozen diagnostic scoring")
+
+
 def run_diagnostics(cache: dict[str, np.ndarray]) -> dict[str, object]:
     """Compute frozen descriptive geometry and grouped alignment diagnostics."""
     geometry: dict[str, object] = {}
@@ -194,6 +218,11 @@ def main() -> None:
     parser.add_argument("--feature-cache", required=True, type=Path)
     parser.add_argument("--cache-receipt", required=True, type=Path)
     parser.add_argument("--expected-cache-sha256", required=True)
+    parser.add_argument("--execution-receipt", required=True, type=Path)
+    parser.add_argument("--execution-receipt-sha256", required=True)
+    parser.add_argument("--scope-receipt", required=True, type=Path)
+    parser.add_argument("--scope-receipt-sha256", required=True)
+    parser.add_argument("--protocol-sha256", required=True)
     parser.add_argument("--output", required=True, type=Path)
     args = parser.parse_args()
     repo = Path(subprocess.check_output(["git", "-C", str(REPO), "rev-parse", "--show-toplevel"], text=True).strip())
@@ -203,6 +232,31 @@ def main() -> None:
     if file_sha256(args.feature_cache) != args.expected_cache_sha256:
         raise SystemExit("feature-cache digest differs from the independent cache audit")
     cache_receipt = json.loads(args.cache_receipt.read_text())
+    execution_receipt = json.loads(args.execution_receipt.read_text())
+    scope_receipt = json.loads(args.scope_receipt.read_text())
+    head = subprocess.check_output(["git", "-C", str(REPO), "rev-parse", "HEAD"], text=True).strip()
+    clean = not subprocess.check_output(["git", "-C", str(REPO), "status", "--porcelain"], text=True).strip()
+    validate_scoring_preflight(
+        execution_receipt,
+        supplied_receipt_sha256=args.execution_receipt_sha256,
+        actual_receipt_sha256=file_sha256(args.execution_receipt),
+        cache_sha256=args.expected_cache_sha256,
+        cache_receipt_sha256=file_sha256(args.cache_receipt),
+        protocol_sha256=args.protocol_sha256,
+        scope_sha256=file_sha256(args.scope_receipt),
+        repository_revision=head,
+        worktree_clean=clean,
+    )
+    if scope_receipt.get("status") != "FRESH_MM3A_D1_D3_CPU_DIAGNOSTICS_AUTHORIZED":
+        raise SystemExit("fresh exact MM-3A CPU diagnostic scope is missing")
+    if scope_receipt.get("roles_authorized") != list(ROLES) or scope_receipt.get("reserved_roles") != "DENIED":
+        raise SystemExit("scope includes an unauthorized participant role")
+    if scope_receipt.get("GPU_hours_authorized") != 0 or scope_receipt.get("training_authorized") is not False:
+        raise SystemExit("CPU diagnostic scope cannot allocate GPUs or train")
+    source_code_hashes = execution_receipt.get("analysis_source_sha256", {})
+    for relative, digest in source_code_hashes.items():
+        if file_sha256(REPO / relative) != digest:
+            raise SystemExit("analysis source changed after receipt: " + relative)
     if cache_receipt.get("status") != "PASS_FROZEN_FEATURES_NO_SCIENTIFIC_SCORING":
         raise SystemExit("frozen feature receipt is not an accepted no-score cache")
     if cache_receipt.get("scientific_scores") is not False or cache_receipt.get("reserved_signal_access") is not False:
@@ -214,6 +268,9 @@ def main() -> None:
         "analysis_source_revision": subprocess.check_output(["git", "-C", str(REPO), "rev-parse", "HEAD"], text=True).strip(),
         "feature_cache_sha256": file_sha256(args.feature_cache),
         "feature_cache_receipt_sha256": file_sha256(args.cache_receipt),
+        "execution_receipt_sha256": file_sha256(args.execution_receipt),
+        "scope_receipt_sha256": file_sha256(args.scope_receipt),
+        "protocol_freeze_sha256": args.protocol_sha256,
     })
     output.parent.mkdir(parents=True, exist_ok=True, mode=0o700)
     temp = output.with_suffix(output.suffix + ".tmp")

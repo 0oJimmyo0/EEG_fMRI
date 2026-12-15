@@ -10,7 +10,7 @@ from acmmm.qa.mm3a_alignment import (
     score_directions,
     transform_standardizer,
 )
-from acmmm.qa.run_mm3a_diagnostics import run_diagnostics
+from acmmm.qa.run_mm3a_diagnostics import run_diagnostics, validate_scoring_preflight
 
 
 class MM3AAlignmentTests(unittest.TestCase):
@@ -94,6 +94,55 @@ class MM3AAlignmentTests(unittest.TestCase):
         self.assertTrue(all(row["selection_on_evaluation_role"] is False for row in result["d3_conventional_alignment"]))
         self.assertFalse(result["reserved_roles_accessed"])
         self.assertFalse(result["population_inference"])
+
+    def test_scoring_preflight_binds_receipt_inputs_and_denials(self):
+        receipt = {
+            "status": "PRELAUNCH_MM3A_D1_D3_AUTHORIZED",
+            "feature_cache_sha256": "cache",
+            "feature_cache_receipt_sha256": "cache-receipt",
+            "protocol_freeze_sha256": "protocol",
+            "scope_receipt_sha256": "scope",
+            "repository_revision": "commit",
+            "reserved_roles_access": "DENIED",
+            "locked_data_access": "DENIED",
+            "scientific_scoring_authorized": True,
+            "training_authorized": False,
+        }
+        validate_scoring_preflight(
+            receipt,
+            supplied_receipt_sha256="receipt",
+            actual_receipt_sha256="receipt",
+            cache_sha256="cache",
+            cache_receipt_sha256="cache-receipt",
+            protocol_sha256="protocol",
+            scope_sha256="scope",
+            repository_revision="commit",
+            worktree_clean=True,
+        )
+        with self.assertRaisesRegex(ValueError, "identity mismatch"):
+            validate_scoring_preflight(
+                receipt,
+                supplied_receipt_sha256="receipt",
+                actual_receipt_sha256="receipt",
+                cache_sha256="wrong-cache",
+                cache_receipt_sha256="cache-receipt",
+                protocol_sha256="protocol",
+                scope_sha256="scope",
+                repository_revision="commit",
+                worktree_clean=True,
+            )
+        with self.assertRaisesRegex(ValueError, "locked-data guard"):
+            validate_scoring_preflight(
+                {**receipt, "reserved_roles_access": "ALLOWED"},
+                supplied_receipt_sha256="receipt",
+                actual_receipt_sha256="receipt",
+                cache_sha256="cache",
+                cache_receipt_sha256="cache-receipt",
+                protocol_sha256="protocol",
+                scope_sha256="scope",
+                repository_revision="commit",
+                worktree_clean=True,
+            )
 
 
 if __name__ == "__main__":
