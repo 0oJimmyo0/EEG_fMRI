@@ -1,0 +1,381 @@
+"""Pure-array T1 utilities. This module never opens data or authorizes a run."""
+
+from __future__ import annotations
+
+from dataclasses import dataclass
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+from typing import Mapping, Sequence
+
+import numpy as np
+from scipy.signal import butter, filtfilt, freqz
+from sklearn.linear_model import Ridge as SklearnRidge
+from sklearn.preprocessing import StandardScaler
+
+
+TR_SECONDS = 2.1
+FS_HZ = 1.0 / TR_SECONDS
+ROI_COUNT = 64
+EXPECTED_FRAMES = 567
+FILTER_ORDER = 5
+FILTER_EDGE_RELATIVE_TOLERANCE = 1e-3
+MAX_SHIFT_TR = 30
+ALPHAS_NORMALIZED = np.logspace(-7, 3, 11)
+
+
+@dataclass(frozen=True)
+class Scan:
+    """In-memory authorized scan record; ``role`` is checked before arrays."""
+
+    scan_id: str
+    participant: str
+    role: str
+    features: Mapping[str, np.ndarray]
+    target: np.ndarray
+
+
+def _require_finite_2d(array: np.ndarray, name: str) -> np.ndarray:
+    value = np.asarray(array)
+    if value.ndim != 2 or not np.issubdtype(value.dtype, np.number):
+        raise ValueError(f"{name} must be a numeric 2D array")
+    if not np.isfinite(value).all():
+        raise ValueError(f"{name} contains non-finite values")
+    return value
+
+
+def validate_scan_contract(scans: Sequence[Scan], expected_rois: int = ROI_COUNT) -> None:
+    """Fail closed on roles, duplicate scans, frame counts and feature identity."""
+    if not scans or len({s.scan_id for s in scans}) != len(scans):
+        raise ValueError("scan list is empty or contains duplicate scan IDs")
+    people = {}
+    for scan in scans:
+        if scan.role != "train":
+            raise PermissionError(f"T1 accepts training-role scans only: {scan.role}")
+        if not scan.scan_id or not scan.participant:
+            raise ValueError("scan and participant IDs must be non-empty")
+        people.setdefault(scan.participant, set()).add(scan.role)
+        target = _require_finite_2d(scan.target, f"target[{scan.scan_id}]")
+        if target.shape != (EXPECTED_FRAMES, expected_rois):
+            raise ValueError(f"unexpected target shape for {scan.scan_id}: {target.shape}")
+        if not scan.features:
+            raise ValueError(f"no feature families supplied for {scan.scan_id}")
+        lengths = set()
+        for family, x in scan.features.items():
+            value = _require_finite_2d(x, f"features[{family}][{scan.scan_id}]")
+            if value.shape[0] != EXPECTED_FRAMES or value.shape[1] == 0:
+                raise ValueError(f"invalid frame/feature dimension for {family}/{scan.scan_id}")
+            lengths.add(value.shape[0])
+        if lengths != {EXPECTED_FRAMES}:
+            raise ValueError(f"feature frame alignment mismatch for {scan.scan_id}")
+    if any(roles != {"train"} for roles in people.values()):
+        raise PermissionError("participant role collision")
+
+
+def butter_coefficients(cutoff_hz: float | None, fs_hz: float = FS_HZ,
+                        order: int = FILTER_ORDER) -> tuple[np.ndarray, np.ndarray]:
+    """Match NeuroBOLT's butter(N=5, normalized Wn, default output='ba')."""
+    if cutoff_hz is None:
+        raise ValueError("identity is represented by cutoff_hz=0, not None")
+    if cutoff_hz == 0:
+        return np.array([1.0]), np.array([1.0])
+    if not (0 < cutoff_hz < fs_hz / 2):
+        raise ValueError("cutoff must lie below Nyquist")
+    wn = cutoff_hz / (fs_hz / 2)
+    return butter(N=order, Wn=wn, btype="low", analog=False)
+
+
+def apply_target_operator(target: np.ndarray, cutoff_hz: float,
+                          fs_hz: float = FS_HZ) -> np.ndarray:
+    """Apply identity or exact upstream BA/filtfilt processing to one scan."""
+    y = _require_finite_2d(target, "target")
+    if cutoff_hz == 0:
+        return y.copy()
+    b, a = butter_coefficients(cutoff_hz, fs_hz)
+    # Deliberately use upstream BA coefficients and SciPy filtfilt defaults:
+    # axis=0, padtype='odd', padlen=None, method='pad'.
+    return filtfilt(b, a, y, axis=0)
+
+
+def impulse_guard(cutoffs_hz: Sequence[float], tolerance: float = FILTER_EDGE_RELATIVE_TOLERANCE,
+                  fs_hz: float = FS_HZ) -> tuple[int, dict[str, int]]:
+    """Derive a conservative common guard from synthetic centered impulses.
+
+    Guard is one sample beyond the largest distance whose forward-backward
+    impulse response exceeds ``tolerance * peak``. No recorded data are read.
+    """
+    if not 0 < tolerance < 1:
+        raise ValueError("impulse tolerance must be in (0, 1)")
+    n = 12001
+    center = n // 2
+    impulse = np.zeros((n, 1), dtype=np.float64)
+    impulse[center, 0] = 1.0
+    radii: dict[str, int] = {}
+    for cutoff in cutoffs_hz:
+        if cutoff == 0:
+            radii[str(cutoff)] = 0
+            continue
+        response = apply_target_operator(impulse, float(cutoff), fs_hz)[:, 0]
+        peak = abs(response[center])
+        if peak <= 0 or not np.isfinite(response).all():
+            raise FloatingPointError("invalid synthetic impulse response")
+        distances = np.abs(np.arange(n) - center)
+        active = np.flatnonzero(np.abs(response) > tolerance * peak)
+        radii[str(cutoff)] = int(distances[active].max()) if active.size else 0
+    return max(radii.values(), default=0) + 1, radii
+
+
+def common_support(frame_count: int, edge_guard: int,
+                   max_shift_tr: int = MAX_SHIFT_TR) -> np.ndarray:
+    """Common identity/filter/±shift target indices; returned indices are exact."""
+    if frame_count <= 0 or edge_guard < 0 or max_shift_tr < 0:
+        raise ValueError("invalid frame count or support guard")
+    lo = max(edge_guard, max_shift_tr)
+    hi = min(frame_count - 1 - edge_guard, frame_count - 1 - max_shift_tr)
+    if hi < lo:
+        raise ValueError("common valid support is empty")
+    return np.arange(lo, hi + 1, dtype=np.int64)
+
+
+def shift_source_without_wrap(source: np.ndarray, target_indices: np.ndarray,
+                              offset_tr: int) -> np.ndarray:
+    x = _require_finite_2d(source, "source")
+    indices = np.asarray(target_indices, dtype=np.int64) + int(offset_tr)
+    if np.any(indices < 0) or np.any(indices >= len(x)):
+        raise IndexError("temporal shift crosses a scan boundary")
+    return x[indices]
+
+
+def participant(scan_id: str) -> str:
+    match = re.match(r"^(sub[^-]+)-scan", scan_id)
+    if match is None:
+        raise ValueError(f"malformed NeuroBOLT scan key: {scan_id!r}")
+    return match.group(1)
+
+
+def outer_folds(scan_ids: Sequence[str], seed: int = 42) -> tuple[tuple[tuple[str, ...], tuple[str, ...]], ...]:
+    """Reproduce P0 guard.py: RNG(42) permutation, 4 groups of 3 participants."""
+    if len(scan_ids) != len(set(scan_ids)) or not scan_ids:
+        raise ValueError("scan IDs must be nonempty and unique")
+    people = sorted({participant(s) for s in scan_ids})
+    if len(people) != 12:
+        raise ValueError("T1 requires the existing 12-participant training role")
+    order = np.random.default_rng(seed).permutation(people).tolist()
+    folds = []
+    for i in range(4):
+        held_people = set(order[i * 3:(i + 1) * 3])
+        fit = tuple(s for s in scan_ids if participant(s) not in held_people)
+        held = tuple(s for s in scan_ids if participant(s) in held_people)
+        if {participant(s) for s in fit} & {participant(s) for s in held}:
+            raise AssertionError("outer fold participant leakage")
+        folds.append((fit, held))
+    return tuple(folds)
+
+
+def inner_leave_one_participant_out(scan_ids: Sequence[str]) -> tuple[tuple[tuple[str, ...], tuple[str, ...]], ...]:
+    people = sorted({participant(s) for s in scan_ids})
+    if len(people) < 2:
+        raise ValueError("inner grouped selection requires at least two participants")
+    return tuple((tuple(s for s in scan_ids if participant(s) != p),
+                  tuple(s for s in scan_ids if participant(s) == p)) for p in people)
+
+
+def training_scale(targets: Sequence[np.ndarray], support: np.ndarray,
+                   variance_floor: float = 1e-12) -> tuple[np.ndarray, np.ndarray]:
+    """Training-only per-ROI mean and variance; invalid near-constant ROI fails."""
+    if not targets:
+        raise ValueError("no training targets")
+    joined = np.concatenate([_require_finite_2d(y, "target")[support] for y in targets], axis=0)
+    mean = joined.mean(axis=0)
+    variance = joined.var(axis=0)
+    if np.any(~np.isfinite(variance)) or np.any(variance <= variance_floor):
+        raise ValueError("training target contains a near-zero-variance ROI")
+    return mean, variance
+
+
+def scan_metrics(prediction: np.ndarray, target: np.ndarray, train_mean: np.ndarray,
+                 train_variance: np.ndarray) -> dict[str, np.ndarray | float]:
+    pred = _require_finite_2d(prediction, "prediction")
+    y = _require_finite_2d(target, "target")
+    if pred.shape != y.shape or pred.shape[1] != len(train_mean):
+        raise ValueError("prediction/target dimensions disagree")
+    if np.any(train_variance <= 1e-12):
+        raise ValueError("invalid training normalization variance")
+    residual = y - pred
+    mse_roi = np.mean(residual ** 2, axis=0)
+    var_roi = np.var(y, axis=0)
+    denom_eval = np.sum((y - y.mean(axis=0)) ** 2, axis=0)
+    denom_train = np.sum((y - train_mean) ** 2, axis=0)
+    if np.any(denom_eval <= 1e-12) or np.any(denom_train <= 1e-12):
+        raise ValueError("evaluation target has an invalid R2 denominator")
+    centered_pred = pred - pred.mean(axis=0)
+    centered_y = y - y.mean(axis=0)
+    corr_denom = np.sqrt(np.sum(centered_pred ** 2, axis=0) * denom_eval)
+    corr = np.divide(np.sum(centered_pred * centered_y, axis=0), corr_denom,
+                     out=np.zeros_like(corr_denom), where=corr_denom > 1e-12)
+    frequencies = np.fft.rfftfreq(len(residual), d=TR_SECONDS)
+    power = np.abs(np.fft.rfft(residual, axis=0)) ** 2 / len(residual)
+    spectral = {}
+    bands = ((0.0, 0.05, "0_00_0_05"), (0.05, 0.10, "0_05_0_10"),
+             (0.10, 0.15, "0_10_0_15"), (0.15, FS_HZ / 2 + 1e-12, "0_15_nyquist"))
+    for low, high, name in bands:
+        mask = (frequencies >= low) & (frequencies < high)
+        spectral[f"residual_spectral_energy_{name}"] = float(power[mask].sum(axis=0).mean())
+    return {
+        "mse": float(mse_roi.mean()),
+        "normalized_mse": float(np.mean(mse_roi / train_variance)),
+        "rmse": float(np.sqrt(mse_roi.mean())),
+        "pearson_r": float(corr.mean()),
+        "r2_evaluation_mean": float(np.mean(1.0 - np.sum(residual ** 2, axis=0) / denom_eval)),
+        "r2_training_mean": float(np.mean(1.0 - np.sum(residual ** 2, axis=0) / denom_train)),
+        "target_variance": float(var_roi.mean()),
+        "residual_variance": float(np.var(residual, axis=0).mean()),
+        "prediction_variance": float(np.var(pred, axis=0).mean()),
+        "bias": float(np.mean(pred - y)),
+        "roi_mse": mse_roi,
+        **spectral,
+    }
+
+
+def participant_macro(scan_rows: Sequence[tuple[str, str, dict]]) -> dict[str, float]:
+    """Average scans within participant, then participants equally."""
+    if not scan_rows:
+        raise ValueError("no scan metric rows")
+    by_person: dict[str, list[dict]] = {}
+    for scan_id, person, metrics in scan_rows:
+        if participant(scan_id) != person:
+            raise ValueError("participant key does not match scan identifier")
+        by_person.setdefault(person, []).append(metrics)
+    keys = ("mse", "normalized_mse", "rmse", "pearson_r", "r2_evaluation_mean",
+            "r2_training_mean", "target_variance", "residual_variance",
+            "prediction_variance", "bias", "residual_spectral_energy_0_00_0_05",
+            "residual_spectral_energy_0_05_0_10", "residual_spectral_energy_0_10_0_15",
+            "residual_spectral_energy_0_15_nyquist")
+    person_values = {p: {k: float(np.mean([m[k] for m in rows])) for k in keys}
+                     for p, rows in by_person.items()}
+    return {k: float(np.mean([person_values[p][k] for p in sorted(person_values)])) for k in keys}
+
+
+def interaction_did(nmse_band_native: float, nmse_cbra_native: float,
+                    nmse_band_low: float, nmse_cbra_low: float) -> float:
+    """(band−CBra gain at low-pass) − (band−CBra gain at identity)."""
+    return (nmse_band_low - nmse_cbra_low) - (nmse_band_native - nmse_cbra_native)
+
+
+def relative_improvement(reference: float, candidate: float) -> float:
+    if not np.isfinite(reference) or reference <= 0 or not np.isfinite(candidate):
+        raise ValueError("relative improvement requires finite positive reference NMSE")
+    return (reference - candidate) / reference
+
+
+def fit_single_ridge(x_train: np.ndarray, y_train: np.ndarray,
+                     x_eval: np.ndarray, normalized_alpha: float) -> np.ndarray:
+    """Train-only scaling and P0/S1 normalized-alpha convention."""
+    x_train = _require_finite_2d(x_train, "x_train")
+    x_eval = _require_finite_2d(x_eval, "x_eval")
+    y_train = _require_finite_2d(y_train, "y_train")
+    if x_train.shape[0] != y_train.shape[0] or x_train.shape[1] != x_eval.shape[1]:
+        raise ValueError("ridge input dimensions disagree")
+    scaler = StandardScaler().fit(x_train)
+    alpha = float(normalized_alpha) * len(x_train)
+    model = SklearnRidge(alpha=alpha, fit_intercept=True, solver="svd")
+    model.fit(scaler.transform(x_train), y_train)
+    return model.predict(scaler.transform(x_eval))
+
+
+def _himalaya_source(source: str | Path | None = None):
+    """Load pinned official source without installing or modifying an environment."""
+    expected = "8d7a5218081c611ca56687f5d9e466845005744e"
+    path = Path(source or os.environ.get("T1_HIMALAYA_SOURCE", ".work/upstream/himalaya")).resolve()
+    if not (path / ".git").exists():
+        raise RuntimeError(f"official Himalaya source checkout missing: {path}")
+    import subprocess
+    revision = subprocess.check_output(["git", "-C", str(path), "rev-parse", "HEAD"], text=True).strip()
+    status = subprocess.check_output(["git", "-C", str(path), "status", "--porcelain"], text=True).strip()
+    if revision != expected or status:
+        raise RuntimeError("Himalaya source revision or working tree differs from pinned clean checkout")
+    import sys
+    if str(path) not in sys.path:
+        sys.path.insert(0, str(path))
+    from himalaya.ridge import solve_banded_ridge_random_search, Ridge as HimalayaRidge
+    import himalaya
+    if himalaya.__version__ != "0.4.11" or not Path(himalaya.__file__).resolve().is_relative_to(path):
+        raise RuntimeError("Himalaya import origin/version does not match pinned checkout")
+    return solve_banded_ridge_random_search, HimalayaRidge
+
+
+def _standardized_blocks(train_blocks: Sequence[np.ndarray], eval_blocks: Sequence[np.ndarray]):
+    train_out, eval_out = [], []
+    for xt, xe in zip(train_blocks, eval_blocks, strict=True):
+        scaler = StandardScaler().fit(xt)
+        train_out.append(scaler.transform(xt).astype(np.float64, copy=False))
+        eval_out.append(scaler.transform(xe).astype(np.float64, copy=False))
+    return train_out, eval_out
+
+
+def banded_candidate_scores(train_blocks: Sequence[np.ndarray], valid_blocks: Sequence[np.ndarray],
+                            y_train: np.ndarray, y_valid: np.ndarray,
+                            normalized_alphas: Sequence[float], gamma_candidates: np.ndarray,
+                            fit_target_variance: np.ndarray,
+                            source: str | Path | None = None) -> np.ndarray:
+    """Score official Himalaya simplex candidates on one held participant.
+
+    Scaling is fitted outside Himalaya on this inner-fit partition. A single
+    materialized split is passed to the official low-level solver, because its
+    checker calls ``cv.split(Y)`` without ``groups``. Returned shape is
+    (gamma, alpha, ROI); caller aggregates scan/participant and ROI metrics.
+    """
+    solver, _ = _himalaya_source(source)
+    xs_train, xs_valid = _standardized_blocks(train_blocks, valid_blocks)
+    n_train = len(y_train)
+    all_xs = [np.concatenate([a, b], axis=0) for a, b in zip(xs_train, xs_valid, strict=True)]
+    y = np.concatenate([np.asarray(y_train, dtype=np.float64),
+                        np.asarray(y_valid, dtype=np.float64)], axis=0)
+    split = [(np.arange(n_train), np.arange(n_train, len(y)))]
+    scores = np.empty((len(gamma_candidates), len(normalized_alphas), y.shape[1]), dtype=np.float64)
+    for ai, norm_alpha in enumerate(normalized_alphas):
+        # Official solver returns ``deltas, weights, scores, intercept`` when
+        # fit_intercept=True; only the validation scores are needed here.
+        _, _, fold_scores, _ = solver(
+            Xs=all_xs, Y=y, n_iter=np.asarray(gamma_candidates, dtype=np.float64),
+            alphas=float(norm_alpha) * n_train, fit_intercept=True,
+            cv=split, return_weights=False, local_alpha=False,
+            random_state=20261214, progress_bar=False, warn=False)
+        raw_mse = -np.asarray(fold_scores, dtype=np.float64)
+        scores[:, ai, :] = raw_mse / fit_target_variance[None, :]
+    return scores
+
+
+def fit_banded_ridge(train_blocks: Sequence[np.ndarray], eval_blocks: Sequence[np.ndarray],
+                     y_train: np.ndarray, gamma: np.ndarray, normalized_alpha: float,
+                     source: str | Path | None = None) -> np.ndarray:
+    """Refit the selected Himalaya group-ridge solution on training data only."""
+    _, Ridge = _himalaya_source(source)
+    xt, xe = _standardized_blocks(train_blocks, eval_blocks)
+    gamma = np.asarray(gamma, dtype=np.float64)
+    if gamma.shape != (len(xt),) or np.any(gamma <= 0) or not np.isclose(gamma.sum(), 1):
+        raise ValueError("gamma must be a positive simplex vector matching feature blocks")
+    x_train = np.concatenate([x * np.sqrt(g) for x, g in zip(xt, gamma, strict=True)], axis=1)
+    x_eval = np.concatenate([x * np.sqrt(g) for x, g in zip(xe, gamma, strict=True)], axis=1)
+    model = Ridge(alpha=float(normalized_alpha) * len(y_train), fit_intercept=True,
+                  solver="svd", force_cpu=True)
+    model.fit(x_train, np.asarray(y_train, dtype=np.float64))
+    return model.predict(x_eval)
+
+
+def select_global_grid(candidate_scores: np.ndarray, gamma_candidates: np.ndarray,
+                       normalized_alphas: Sequence[float]) -> tuple[np.ndarray, float, float]:
+    """Select one gamma/alpha by participant- and ROI-macro inner error."""
+    scores = np.asarray(candidate_scores, dtype=np.float64)
+    if scores.ndim != 4 or scores.shape[1:3] != (len(gamma_candidates), len(normalized_alphas)):
+        raise ValueError("scores must have shape (inner participant, gamma, alpha, ROI)")
+    aggregate = scores.mean(axis=(0, 3))
+    gi, ai = np.unravel_index(np.argmin(aggregate), aggregate.shape)
+    return np.asarray(gamma_candidates[gi]), float(normalized_alphas[ai]), float(aggregate[gi, ai])
+
+
+def array_manifest_hash(metadata: Mapping) -> str:
+    encoded = json.dumps(metadata, sort_keys=True, separators=(",", ":")).encode()
+    return hashlib.sha256(encoded).hexdigest()
