@@ -5,21 +5,22 @@
 
 ---
 
-## 1. Storage Quota & Aggregate Measurement (2026-12-15, post-MM-4A)
+## 1. Storage Quota & Aggregate Measurement (2026-12-15, post-MM-5B-O)
 
 - **Shared cluster filesystem:** `/panfs/accrepfs.vampire/` — Size `5.8P`, Used `4.0P` (`69%`), Avail `1.9P` (`df -h`).
-- **ACCRE group & user quota (`accre_storage`, 2026-12-15 15:43:06):**
+- **ACCRE group & user quota (`accre_storage`, 2026-12-15 16:43:07):**
   - **Group `/data/neurogroup`:** `24.0 TiB` used / `25.5 TiB` quota (`25.9 TiB` limit) — **`~1.5 TiB` remaining across the lab**.
-  - **User Home:** `40.7 GiB` used / `186.3 GiB` quota (`232.8 GiB` limit; `180,817` / `3,000,000` files).
+  - **User Home:** `44.2 GiB` used / `186.3 GiB` quota (`232.8 GiB` limit; `235,520` / `3,000,000` files).
   - **User Nobackup:** `32.0 KiB` used / `186.3 GiB` quota (`232.8 GiB` limit).
-- **MM-5B ATR `atr-EfP-2025` pilot (BLOCKED, 0 B acquired):** Approved ceiling `<= 6.0 GB` transfer, `<= 12.0 GB` peak working storage (`<= 0.5` A6000 GPUh, `<= 16` CPU-core-h, `0` new checkpoints); awaiting local ATR endpoint/session.
+- **MM-5B ATR `atr-EfP-2025` pilot (DEFERRED / ACCESS BLOCKED, 0 B acquired):** Substituted with `ds006040` v1.0.2 in MM-5B-O.
 - **Measured ACM MM storage footprint:**
   - **NATVIEW/MM-2F/2G/3A store** (outside Git worktree): `1,919,669,751` apparent bytes (`du -sb`); `3.0 GiB` allocated (`du -sh`).
-  - **MM-4A/4B/4C `ds002725` store** (outside Git worktree): `6,335,635,724` apparent bytes (`6.0 GiB` apparent, incl. `+34,653` B `mm4c_diagnostics_results_private.json`); `7.4 GiB` allocated (`raw=1.3 GiB` / `1,070,814,953` B, `derived=6.0 GiB`, `work=172 MiB`, `receipts=200 KiB`, `logs=344 KiB`). Zero new downloads or GPU artifacts in MM-4B/4C.
+  - **MM-4A/4B/4C `ds002725` store** (outside Git worktree): `6,335,635,724` apparent bytes (`6.0 GiB` apparent); `7.4 GiB` allocated (`raw=1.3 GiB`, `derived=6.0 GiB`, `work=172 MiB`).
+  - **MM-5B-O `ds006040` store** (outside Git worktree): `7,643,705,188` apparent bytes (`du -sb`); `9.0 GiB` allocated (`du -sh`: `raw=5.8G` / `4,915,980,672` B transferred, `derived=3.2G`, `receipts=452K`, `logs=200K`).
   - **ACM MM Git worktree** (`.work/acmmm-mm11`): `3,501,110` apparent bytes; `19 MiB` allocated.
   - **Private metadata/receipt store** (`.work/acmmm-mm2r-private`): `36,405` apparent bytes; `296 KiB` allocated.
   - **CBraMod checkpoint store** (`.work/weights/cbramod`): `19,775,842` apparent bytes; `24 MiB` allocated.
-  - **Combined ACM MM total:** `~8.28 GB` apparent (`~10.44 GiB` allocated), within the provisional `30 GB` initial development target and `150 GB` full-project provisional target.
+  - **Combined ACM MM total:** `~15.92 GB` apparent (`~19.44 GiB` allocated), within the provisional `30 GB` initial development target and `150 GB` full-project provisional target.
 
 ---
 
@@ -34,6 +35,7 @@
 | **MM-3A NATVIEW development cohort & derived caches** | NKI/FCP-INDI NITRC/AWS S3 (`nat_view`); manifest `b9a84567…58a68` | Multi-participant D0–D3 diagnostics (DEV-0..DEV-3) | MM-3A (expired; 34 reserved objects unacquired/sealed) | 3 new dev participants (51 dev objects; 34 reserved unacquired) | `382,041,187` B / `382,041,187` B | Raw/processed files + spatial/EEG feature caches (`302,469` B pooled features) + diagnostics JSON (`155,407` B) | `880 MB` allocated (`mm3a-development`) | 51/51 SHA-256 verified; 57 cache checks pass | Private persistent store (outside Git) | **Retain** raw & diagnostic caches; **Reuse** for MM-3B-N metadata audit | Acq 2026-12-15 / Ver 2026-12-15 |
 | **MM-2T timing receipts & QA** | Derived from MM-2A.2 + `NATVIEW_EEGFMRI` | Timing provenance & C0/C5 contract verification | MM-2T (expired) | Metadata/receipts only | `0` B | `15 MB` | `15 MB` allocated | Bound to git commit & private SHA-256 receipts | Private persistent store (outside Git) | **Retain**; historical provenance | 2026-12-14 |
 | **MM-4A `ds002725` v1.0.0 development subset & derived caches** | OpenNeuro `ds002725` v1.0.0 (`classicalMusic`); manifest `dd1809d9...95fac` | Gates 1–5 qualification, `fsl/6.0.7.20` MNI registration, 450-ROI & SwiFT/CBraMod caches, Diagnostics A–C | MM-4A (3 dev participants, 27 objects; 18 participants untouched) | 3 dev participants, 1 `classicalMusic` run each (27 objects) | `1,070,814,953` B / `1,070,814,953` B | Raw `1.3 GiB` (`1,070,814,953` B); derived `6.0 GiB` (`5,124,539,440` B, incl. 3× `1.65 GB` `swift_norm_crop96_f16.npy`, `180.9 MB` EEG/nuisance cache, `1.35 MB` GPU features); work `172 MiB` (`139,916,101` B after chunk cleanup) | `7.4 GiB` allocated / `6,335,298,495` B (`6.0 GiB`) apparent | 27/27 ETag/MD5 + SHA-256 verified; GPU & EEG caches SHA-256 receipted | Private persistent store (outside Git) | **Retain** raw + derived caches for zero-download MM-4B; `sub-*/bold_mni_2mm_chunk*` cleaned | Acq 2026-12-15 / Ver 2026-12-15 |
+| **MM-5B-O `ds006040` v1.0.2 pilot subset & native token caches** | OpenNeuro `ds006040` v1.0.2 (`GRAD` & `IMGRAD`); manifest `f56646f2...4e213` | Tasks A–O qualification, `desc-anc0qrsrm` EEG & fMRIPrep MNI BOLD QA, `449`-ROI common support, native unpooled CBraMod & SwiFT tokens | MM-5B-O (2 dev participants, 8 paired runs, 92 objects; 26 participants untouched) | 2 dev participants, 4 runs each (92 objects) | `4,915,980,672` B / `4,915,980,672` B | Raw `5.8 GiB` (`4,915,980,672` B); derived `3.2 GiB` (incl. `146,280,745` B `mm5bo_gpu_native_tokens_private.npz`, SwiFT float16 inputs, CPU features); receipts `452K`; logs `200K` | `9.0 GiB` allocated / `7,643,705,188` B apparent | Manifest `f56646f2...4e213`; GPU tokens `cb9e057c...19eb`; 92/92 verified | Private persistent store (outside Git) | **Retain** for conditional MM-5C (`N=6–8` dev expansion) | Acq 2026-12-15 / Ver 2026-12-15 |
 
 ---
 

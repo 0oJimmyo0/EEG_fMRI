@@ -1,7 +1,7 @@
 # ACM MM 2027 — Permanent Research-Direction Checklist
 
 **Last updated:** 2026-12-15  
-**Current priority:** MM-5B ATR `atr-EfP-2025` 2-subject Prisma technical pilot is **BLOCKED** pending local ATR download endpoint / authenticated session on ACCRE (`MM_5B_EXECUTION_REPORT.md`). Direction A remains primary; Directions B and C remain conditional.  
+**Current priority:** MM-5B-O (`ds006040` v1.0.2 `N=2` active-task pilot) is **EXECUTED & VERIFIED** (`acmmm/audits/MM_5BO_EXECUTION_REPORT.md`); ATR `atr-EfP-2025` is recorded as **DEFERRED / ACCESS BLOCKED**. Conditional `MM-5C` (`6–8` `ds006040` dev subjects) is proposed before any NeuroPlatonic training. Direction A remains primary; Directions B and C remain conditional.  
 **Standing rule:** Do not silently switch directions, mark items complete without verified evidence, or combine all three mechanisms into a large architecture without evidence and approval. An inconclusive experiment is not automatically a failed hypothesis; failed and inconclusive results remain visible here.
 
 ---
@@ -9,12 +9,12 @@
 ## Direction A — Observability-Aware Predictive Views (Provisional Refinement: Functionally Grounded Observability-Aware Predictive Views)
 
 - **Status:** IN PROGRESS (PRIMARY RESEARCH DIRECTION; NOT YET VALIDATED)
-- **Supporting experiment identifier:** MM-3A + MM-4A + MM-4B + **MM-4C (functional observability, affect mAP/P@5, N1 verification, ATR qualification)**
-- **Source or artifact reference:** `acmmm/audits/MM_4C_EXECUTION_REPORT.md`, `acmmm/planning/ALIGNMENT_EVALUATION_VALIDITY.md`, `acmmm/planning/DECISION_LOG.md` (D-061..D-067)
-- **Verification status:** MM-4C executed (CPU-only, zero transfer) and independently replayed (`2` checks, `max_abs_error=4.441e-16`). Progression to NeuroPlatonic training NOT triggered.
-- **Scientific interpretation:** MM-4C established that on `ds002725` (`sub-01`, `sub-02`, `sub-04`): (1) `Motor_cursor` (`ft_x, ft_y`) predicts continuous `valence`/`arousal` at `loso_r = 0.9435 / 0.9503`, while `ROI-450` LOSO `r = 0.6653 / 0.6061` (`within_r = 0.1079 / 0.1452`, `mse > 4.5`) reflects inter-subject/motor-scale shifts rather than strong within-run affective tracking, and `SwiFT_pretrained` drops to `-0.0089 / +0.2442` (`mse > 53`); (2) unsupervised `EEG->ROI-450` affect correspondence (`mAP = 0.3360`, `P@5 = 0.2654`) is weaker than `Motor_cursor` (`0.3726 / 0.2908`) and `TrialTiming` (`0.3624 / 0.3186`) shortcuts and drops to `P@5 = 0.2587` (vs `0.2500` chance) after `N1+Motor`; (3) MM-4B's `N1` LOSO `delta_r = +0.0310` worsened MSE (`+1.0986`) and shrank to `+0.0176` under `block_aware_10_300` (driven by 1/3 subjects).
-- **Known limitations:** Passive music lacks stimulus IDs and is confounded by joystick ratings; unpooled foundation temporal tokens remain untested.
-- **Exact next action:** **Decision T** — submit ATR `atr-EfP-2025` DUA (`https://bicr.atr.jp/dbi/download/dataset-of-eeg-fmri-with-cwl/`) for metadata + 2-subject pilot qualification (or fall back to public OpenNeuro `ds000116` oddball reserve if DUA is delayed).
+- **Supporting experiment identifier:** MM-3A + MM-4A + MM-4B + MM-4C + **MM-5B-O (`ds006040` v1.0.2 `N=2` active-task pilot)**
+- **Source or artifact reference:** `acmmm/audits/MM_4C_EXECUTION_REPORT.md`, `acmmm/audits/MM_5BO_EXECUTION_REPORT.md`, `acmmm/planning/ALIGNMENT_EVALUATION_VALIDITY.md`, `acmmm/planning/DECISION_LOG.md` (D-061..D-070)
+- **Verification status:** MM-4C & MM-5B-O executed and independently replayed (`MM5BO_INDEPENDENT_REPLAY_PASS: checks=2, max_abs_error=0.000e+00`). Progression to NeuroPlatonic training NOT triggered.
+- **Scientific interpretation:** MM-4C established passive-music `ds002725` motor/timing confounding. MM-5B-O (`ds006040` `sub-001`, `sub-002`, `GRAD` vs `IMGRAD`, `K=36`) passed derivative, sync (`190` `TR` = `190` vols), `449`-ROI common-support, and native unpooled token (`[36,19,30,200]`, `[36,288,2,2,2,20]`) verification (`within_run_disjoint_bacc`: `ROI_common_449=0.7639`, `N1_tech_25D=0.7361`, `CB_pre_proj_global=0.6667`, `WithinRunPos_1D=0.5000`); 2-subject LOSO is underpowered (`loso_bacc` `0.3889–0.5556`, retrieval near `0.1160` chance).
+- **Known limitations:** `N=2` LOSO has only `1` training participant; `N1_tech_25D`/`ECG_7D` (`0.7361`/`0.7222`) show strong physiological task modulation; `sub-002` run-2 EPI dropout excludes Schaefer parcel `317` (`449`-ROI common support).
+- **Exact next action:** **Conditional MM-5C** — expand `ds006040` development cohort to `6–8` subjects (preserving `>= 18` untouched) to test `N=8` LOSO, `N1` controls, and unpooled temporal readouts before `GO-A` / `NO-GO`.
 - **Date of last update:** 2026-12-15
 - **Reason for any status or priority change:** Remains PRIMARY direction; method development paused pending MM-3B data/diagnostic adequacy.
 

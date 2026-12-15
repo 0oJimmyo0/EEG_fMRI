@@ -1,6 +1,16 @@
 # ACM MM NeuroPlatonic handoff
 
-## Current checkpoint — MM-5B ATR technical pilot BLOCKED on local access endpoint (2026-12-15, America/Chicago)
+## Current checkpoint — MM-5B-O `ds006040` active-task pilot EXECUTED & VERIFIED (2026-12-15, America/Chicago)
+
+Worktree `.work/acmmm-mm11`, branch `codex/acmmm-mm11`.
+
+- **Dataset substitution:** ATR `atr-EfP-2025` recorded as **DEFERRED / ACCESS BLOCKED**; replaced with open-access `ds006040` v1.0.2 (`CC0`, `70db5b19189043462a46772e814d70d252e8844d`). Acquired `92` objects (`4,915,980,672` B; `sub-001`, `sub-002`; `GRAD`/`IMGRAD` run-1/2 = 8 runs); `26` `ds006040` subjects and `ds007216` untouched.
+- **Technical & Token Verification (`PASS`):** Exact `190` `TR` = `190` BOLD vols (`dt = 2.0 s`), `desc-anc0qrsrm` EEG (`5000 Hz` -> `200 Hz`), `449`-ROI common support (excluding Schaefer `317` due to `sub-002` run-2 EPI dropout), native unpooled CBraMod `[36,19,30,200]` & SwiFT `[36,288,2,2,2,20]` (`0.0` Identity/repeat diff), and `MM5BO_INDEPENDENT_REPLAY_PASS` (`2` checks, `0.000e+00` err).
+- **Results & Decision:** `within_run_disjoint_bacc` confirms active-task signal (`ROI_common_449=0.7639`, `CB_pre_proj_global=0.6667`, `CB_pre_enc_hrf=0.6111`, `WithinRunPos_1D=0.5000`) alongside physiological modulation (`N1_tech_25D=0.7361`, `ECG_7D=0.7222`), while 2-subject LOSO (`1` train subj) is underpowered (`0.3889–0.5556` `bAcc`, `0.1043–0.1274` MRR vs `0.1160` chance). Full report: [MM_5BO_EXECUTION_REPORT.md](file:///data/neurogroup/mingyangjiang/EEGxPlore/eeg-fmri/.work/acmmm-mm11/acmmm/audits/MM_5BO_EXECUTION_REPORT.md), `DECISION_LOG.md` (D-070).
+- **Resources (within all caps):** `4,915,980,672` B transfer (`<= 6 GB`); `9.0 GiB` allocated / `7,643,705,188` B apparent (`<= 12 GB`); `0.5122` CPU-core-h (`<= 16 h`); `0.0167` A6000 GPUh (`<= 0.5 h`); `0` new checkpoints. `accre_storage` `/data/neurogroup` = `24.0 / 25.5 TiB`.
+- **Exact next action:** Review conditional **MM-5C** proposal (`6–8` `ds006040` dev subjects, `>= 18` reserved) to evaluate `N=8` LOSO + `N1` controls + native unpooled temporal readouts before deciding `GO-A` / `NO-GO`.
+
+## Historical checkpoint — MM-5B ATR technical pilot BLOCKED on local access endpoint (2026-12-15, America/Chicago)
 
 Worktree `.work/acmmm-mm11`, branch `codex/acmmm-mm11`.
 
