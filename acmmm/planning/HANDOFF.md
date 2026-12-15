@@ -1,6 +1,15 @@
 # ACM MM NeuroPlatonic handoff
 
-## Current checkpoint — MM-4C functional observability & Decision T (2026-12-15, America/Chicago)
+## Current checkpoint — MM-5A active-task qualification & token-preservation contract (2026-12-15, America/Chicago)
+
+Worktree `.work/acmmm-mm11`, branch `codex/acmmm-mm11`.
+
+- **ATR (`atr-EfP-2025`) & `ds000116` qualification:** Verified ATR N-back (`0-back vs 2-back`, `2×60` trials × `1.5 s` = `90 s`/block) fits `3×30 s` CBraMod and `5×16 s` Prisma SwiFT (`TR = 0.8 s`) windows cleanly, with 4-ch CWLs for artifact control (`oddball` retained as secondary ERP/GLM positive control). Verified `ds000116` fallback lacks `eeg/` in modern OpenNeuro `sub-01`, `R1.0.0` tarball 404s, and legacy `R2.0.0` uses a monolithic tarball and custom 43-bipolar-pair cap. Researcher confirmed ATR permission obtained (2026-12-15).
+- **Mandatory unpooled token contract:** Implemented and unit-tested `acmmm/qa/mm5a_token_contract.py` preserving native CBraMod `[N, 19, 30, 200]` and SwiFT `[N, 288, 2, 2, 2, 20]` tensors alongside `global_avg`, `ordered_bins`, `hrf_or_task_weighted`, and `hamming_control` readouts.
+- **Consolidated MM-5B proposal:** [MM_5A_ACTIVE_TASK_QUALIFICATION_AND_REQUEST.md](file:///data/neurogroup/mingyangjiang/EEGxPlore/eeg-fmri/.work/acmmm-mm11/acmmm/planning/MM_5A_ACTIVE_TASK_QUALIFICATION_AND_REQUEST.md) proposes a bounded 2-subject Prisma pilot (`<= 6.0 GB` transfer, `<= 12.0 GB` peak, `<= 16` CPUh, `<= 0.5` A6000 GPUh) with conditional progression to `6–8` Prisma subjects (reserving `>= 10` untouched) and final `GO-A/B/C / NO-GO / BLOCKED` gate.
+- **Exact next action:** Supply local ATR download credentials/endpoint and approve MM-5B 2-subject Prisma pilot execution.
+
+## Historical checkpoint — MM-4C functional observability & Decision T (2026-12-15, America/Chicago)
 
 Worktree `.work/acmmm-mm11`, branch `codex/acmmm-mm11`.
 

@@ -1,7 +1,7 @@
 # ACM MM 2027 — Permanent Research-Direction Checklist
 
 **Last updated:** 2026-12-15  
-**Current priority:** Decision **T** (Active-Task Qualification via ATR `atr-EfP-2025` DUA / `ds000116` reserve), targeting Direction A (**Functionally grounded observability-aware predictive views**, provisional refinement; not yet validated).  
+**Current priority:** MM-5A active-task qualification complete (`MM_5A_ACTIVE_TASK_QUALIFICATION_AND_REQUEST.md`): ATR `atr-EfP-2025` Prisma N-back (`0-back vs 2-back`) selected as primary endpoint with `mm5a_token_contract.py` unpooled token preservation; awaiting local ATR download credentials/manifest for bounded MM-5B 2-subject pilot.  
 **Standing rule:** Do not silently switch directions, mark items complete without verified evidence, or combine all three mechanisms into a large architecture without evidence and approval. An inconclusive experiment is not automatically a failed hypothesis; failed and inconclusive results remain visible here.
 
 ---

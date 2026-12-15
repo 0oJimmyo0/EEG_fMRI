@@ -8,10 +8,11 @@
 ## 1. Storage Quota & Aggregate Measurement (2026-12-15, post-MM-4A)
 
 - **Shared cluster filesystem:** `/panfs/accrepfs.vampire/` — Size `5.8P`, Used `4.0P` (`69%`), Avail `1.9P` (`df -h`).
-- **ACCRE group & user quota (`accre_storage`, 2026-12-15 12:43:06):**
+- **ACCRE group & user quota (`accre_storage`, 2026-12-15 14:43:06):**
   - **Group `/data/neurogroup`:** `24.0 TiB` used / `25.5 TiB` quota (`25.9 TiB` limit) — **`~1.5 TiB` remaining across the lab**.
-  - **User Home:** `40.6 GiB` used / `186.3 GiB` quota (`232.8 GiB` limit; `180,486` / `3,000,000` files).
+  - **User Home:** `40.7 GiB` used / `186.3 GiB` quota (`232.8 GiB` limit; `180,782` / `3,000,000` files).
   - **User Nobackup:** `32.0 KiB` used / `186.3 GiB` quota (`232.8 GiB` limit).
+- **Proposed MM-5B ATR `atr-EfP-2025` pilot ceiling (not yet acquired):** `<= 6.0 GB` transfer, `<= 12.0 GB` peak working storage (`<= 0.5` A6000 GPUh, `<= 16` CPU-core-h, `0` new checkpoints); full 6–8 subject dev cohort estimated at `~15–20 GB` steady storage.
 - **Measured ACM MM storage footprint:**
   - **NATVIEW/MM-2F/2G/3A store** (outside Git worktree): `1,919,669,751` apparent bytes (`du -sb`); `3.0 GiB` allocated (`du -sh`).
   - **MM-4A/4B/4C `ds002725` store** (outside Git worktree): `6,335,635,724` apparent bytes (`6.0 GiB` apparent, incl. `+34,653` B `mm4c_diagnostics_results_private.json`); `7.4 GiB` allocated (`raw=1.3 GiB` / `1,070,814,953` B, `derived=6.0 GiB`, `work=172 MiB`, `receipts=200 KiB`, `logs=344 KiB`). Zero new downloads or GPU artifacts in MM-4B/4C.
