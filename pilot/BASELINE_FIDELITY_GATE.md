@@ -32,3 +32,5 @@ Status: BLOCK P1/P2/P3 and new data until audit review. Source review at 0acb1f5
 
 
 **ACM MM-only MM-3A scope (researcher-approved 2026-12-14):** the separate ACM Multimedia NeuroPlatonic diagnostic may process only the exact NATVIEW objects/roles, models, conventional controls, timing scenarios and budgets recorded in `AGENTS.md` and `acmmm/planning/DECISION_LOG.md`. This does not authorize or change any ICME work governed here, ICML work, the five locked NeuroBOLT participants, or any executable guard. Fresh pre-transfer and pre-execution receipts are mandatory. Keep reserved confirmation signal payloads unacquired until the development protocol/cache freeze and conditional progression gate.
+
+**ACM MM-only MM-4A scope (researcher-approved 2026-12-15):** the separate ACM Multimedia NeuroPlatonic MM-4A stage may acquire and process only the exact 27-object OpenNeuro `ds002725` v1.0.0 allowlist (`sub-01`, `sub-02`, `sub-04`) under the limits and gates recorded in `AGENTS.md` and `pilot/SELF_AUDIT_PROTOCOL.md`. ICME, ICML, reserved NATVIEW, and the five locked NeuroBOLT participants remain completely untouched and protected.

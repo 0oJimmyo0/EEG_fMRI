@@ -1,6 +1,15 @@
 # ACM MM NeuroPlatonic handoff
 
-## Current checkpoint — MM-4A.0 `ds002725` qualification & consolidated request (2026-12-15, America/Chicago)
+## Current checkpoint — MM-4A executed & verified on `ds002725` (2026-12-15, America/Chicago)
+
+Worktree `.work/acmmm-mm11`, branch `codex/acmmm-mm11`.
+
+- **Gates 1–5 (`PASS`):** Acquired exact 27-object `ds002725` v1.0.0 allowlist (`sub-01`, `sub-02`, `sub-04` `classicalMusic`; `1,070,814,953` B; 27/27 ETag/MD5 + SHA-256 verified). Reconciled `n=930` direct scanner `TTL` (`trial_type=10`, `2.000 s` exact spacing) with BOLD counts (`sub-01` `930` vols -> `dummy_offset=0`; `sub-02`/`sub-04` `934` vols -> verified 4-vol initial T1-saturation transient `dummy_offset=4`). Verified `1000 Hz` 19-channel EEG (`0.3–75 Hz` + `50 Hz` notch -> `200 Hz`, `/100.0` CBraMod scaling). Profiled `sub-01` then ran `sub-02`/`sub-04` through `fsl/6.0.7.20` + ANTsPy `A3` (`2009cAsym 2mm`), achieving `100%` 450-ROI (`Tian-S3 + Schaefer-400`) support (`0/450` parcels `< 99%`, Dice `0.903–0.925`). Froze `K=44` disjoint 40-s windows/subject (`MM_4A_PRE_SCORE_PROTOCOL_FREEZE.md`, macro chance `0.0994`).
+- **Diagnostics A–C & Independent Verification (`EXECUTED`):** Planted positive control passed (`1.0` MRR, `0.991` CKA). Across real signals, unresidualized `EEG->ROI-450` CKA (`0.443–0.455`) and LOSO MRR (`0.109–0.114`) are weaker than or matched by nuisance/stimulus baselines (`Motion->ROI` CKA `0.488–0.494`, `TrialTiming->ROI` Ridge `0.126`, `FEELTRACE->ROI` `0.119`, `EEG->ECG` `0.127`). Regressing out `AllNuisance` on training folds collapses `EEG->ROI-450` Ridge/RRR-4 MRR to `0.0978–0.1003` (`cca4` `0.1084` at `lag4s`). Setting CBraMod `proj_out=nn.Identity()` does not yield cross-subject retrieval above chance (`0.088–0.113`), and neither CBraMod nor SwiFT outperforms conventional features or `SwiFT_random`. Independent numerical replay passed **252/252 checks (`max_abs_error=0.000e+00`)**.
+- **Resources (within all approved caps):** `1,070,814,953` B new transfer (cap `5 GB`); `7.4 GiB` (`6.34 GB` apparent) steady `ds002725-mm4a` storage (cap `15 GB`); `9.54` allocated CPU-core-hours across 8 Slurm jobs including 4 failed/OOM attempts (cap `24 h`); `0.02056` A6000 GPU-hours (`74 s` alloc, `59.64 s` active; cap `1.0 h`); `0` new checkpoints; no NeuroPlatonic training; 18 `ds002725` subjects untouched. Full report: `../audits/MM_4A_EXECUTION_REPORT.md` and `DECISION_LOG.md` (D-065).
+- **Exact next action:** Before expanding cohort size or training Direction A models, execute a bounded zero-download analysis on the already-cached `ds002725` features testing **within-subject contiguous-block retrieval** vs cross-subject LOSO (and unpooled 2-s/temporal-token vs 40-s mean pooling) to pinpoint whether weak LOSO reflects `N=88` cross-subject transfer variance or weak passive music neural coupling after nuisance removal.
+
+## Historical checkpoint — MM-4A.0 `ds002725` qualification & consolidated request (2026-12-15, America/Chicago)
 
 Worktree `.work/acmmm-mm11`, branch `codex/acmmm-mm11`.
 
