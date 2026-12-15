@@ -183,6 +183,62 @@ def analyze_eeglab_events(
     }
 
 
+def retained_r128_sample_map(
+    event_rows: Sequence[Any],
+    urevent_rows: Sequence[Any],
+    *,
+    sampling_rate_hz: float,
+    sample_count: int,
+    tr_seconds: float = 2.1,
+    trigger_tolerance_seconds: float = 0.01,
+) -> tuple[int | None, ...]:
+    """Map each original R128 ordinal to its retained zero-based sample.
+
+    ``None`` marks an original trigger absent from the processed stream. The
+    caller must keep such physical gaps and may not synthesize a sample index.
+    This mapping is accepted only when the complete source timeline audit has
+    regular original triggers, known internal boundary durations, and zero
+    retained-event/urevent residual.
+    """
+    audit = analyze_eeglab_events(
+        event_rows,
+        urevent_rows,
+        sampling_rate_hz=sampling_rate_hz,
+        sample_count=sample_count,
+        tr_seconds=tr_seconds,
+        trigger_tolerance_seconds=trigger_tolerance_seconds,
+    )
+    if not audit["retained_event_mapping_consistent"]:
+        raise ValueError("retained R128 event/urevent mapping is not exact")
+
+    original_markers = [
+        (index + 1, row)
+        for index, row in enumerate(urevent_rows)
+        if _is_r128(row)
+    ]
+    original_markers.sort(key=lambda item: _number(_get(item[1], "latency")))
+    ordinal_by_pointer = {pointer: ordinal for ordinal, (pointer, _) in enumerate(original_markers)}
+    samples: list[int | None] = [None] * len(original_markers)
+    for row in event_rows:
+        if not _is_r128(row):
+            continue
+        pointer_value = _number(_get(row, "urevent"))
+        latency = _number(_get(row, "latency"))
+        if not math.isfinite(pointer_value) or pointer_value != round(pointer_value):
+            raise ValueError("retained R128 event has an invalid original-event pointer")
+        pointer = int(pointer_value)
+        if pointer not in ordinal_by_pointer:
+            raise ValueError("retained R128 event does not map to an original scanner marker")
+        sample = int(round(latency - 1.0))
+        if sample < 0 or sample >= sample_count:
+            raise ValueError("retained R128 event sample lies outside the processed signal")
+        ordinal = ordinal_by_pointer[pointer]
+        if samples[ordinal] is not None:
+            raise ValueError("original R128 marker has duplicate retained events")
+        samples[ordinal] = sample
+    return tuple(samples)
+
+
 def read_eeglab_timing_metadata(
     set_path: str | Path,
     *,
