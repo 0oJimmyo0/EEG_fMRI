@@ -1,6 +1,15 @@
 # ACM MM NeuroPlatonic handoff
 
-## Current checkpoint — MM-4A executed & verified on `ds002725` (2026-12-15, America/Chicago)
+## Current checkpoint — MM-4B zero-download root-cause diagnostics executed & verified (2026-12-15, America/Chicago)
+
+Worktree `.work/acmmm-mm11`, branch `codex/acmmm-mm11`.
+
+- **Nuisance audit & `xy_both` rejection (Tasks A–B):** Verified MM-4A `AllNuisance` (`40-D`) was fit strictly in-fold on `Y` only (`y_only`), with zero eval leakage. Tested symmetric `xy_both` residualization on pure independent Gaussian noise + real `N3` and rejected it because it injects a shared `Z_ev`-indexed deterministic term (`0.6558` LOSO / `0.9558` `within_22` MRR on pure noise), whereas `y_only` remains at chance (`0.1139` / `0.1635`). Under `N1` (`Motion+ECG`, `y_only`), `Conv_bp_cov` retains `0.1066` LOSO MRR (`lag0`) and `+0.0310` incremental `mean_roi_r` (`alpha=100.0`). Conditioning on `N2` (`TrialTiming+FEELTRACE`) or `N3` (`AllNuisance`) collapses retrieval (`0.0914–0.1003`) and incremental `delta_r` (`-0.0115` to `-0.0587`).
+- **Within-participant vs LOSO, Temporal Readouts, Low-Sample PCA (Tasks C–E):** On identical `K_eval = 22` half-galleries (2-window `80-s` purge, chance `0.1678`), `within_22` under `N0` reaches `0.2060` (`Conv->ROI lag0`) vs `0.1612` (`loso_matched_22`), but `N3_all (y_only)` drops `within_22` below chance (`0.1363–0.1455`). Cached `ROI-450` readouts (`roi_4bins_pca32`, `roi_hrf_weighted`, `roi_hamming_control`) and EEG readouts (`eeg_3x10s_bp_pca16`, `eeg_10s_center`), plus train-only PCA (`d=8/16/32`), do not yield reproducible `N3`-residualized gains (`max` `within_22 N3` `0.1825` for `3x10s`). Unpooled CBraMod `(44, 19, 30, 200)` and SwiFT `(44, 288, 2, 2, 2, 20)` tokens were not saved during MM-4A GPU extraction.
+- **Verification & Resources:** Independent replay passed (`3/3` checks, `max_abs_error=0.000e+00`); full `unittest` suite passed. Zero downloads, `0.0` GPUh, `+302,576` B JSON (`ds002725-mm4a` total `6,335,601,071` B / `7.4 GiB`), `~62 s` local CPU (`~0.017` CPUh vs `8 h` cap). Full report: `../audits/MM_4B_EXECUTION_REPORT.md` and `DECISION_LOG.md` (D-066).
+- **Exact next action:** Stop for scientific review. Decide whether to qualify an active/high-SNR simultaneous EEG–fMRI paradigm for Direction A or test `N1`-controlled stimulus-driven music alignment on a larger `ds002725` subset (18 subjects remain untouched).
+
+## Historical checkpoint — MM-4A executed & verified on `ds002725` (2026-12-15, America/Chicago)
 
 Worktree `.work/acmmm-mm11`, branch `codex/acmmm-mm11`.
 

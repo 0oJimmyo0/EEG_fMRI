@@ -1,7 +1,7 @@
 # ACM MM 2027 — Permanent Research-Direction Checklist
 
 **Last updated:** 2026-12-15  
-**Current priority:** Root-cause attribution after MM-4A (`ds002725` `sub-01`, `sub-02`, `sub-04`), testing within-subject vs cross-subject variance and residualized EEG spectral/temporal views before any Direction A predictive-view training.  
+**Current priority:** Scientific review after MM-4B zero-download root-cause diagnostics (`ds002725` `sub-01`, `sub-02`, `sub-04`); hold Direction A training until an adequate task/signal regime is selected.  
 **Standing rule:** Do not silently switch directions, mark items complete without verified evidence, or combine all three mechanisms into a large architecture without evidence and approval. An inconclusive experiment is not automatically a failed hypothesis; failed and inconclusive results remain visible here.
 
 ---
@@ -9,12 +9,12 @@
 ## Direction A — Observability-Aware Predictive Views
 
 - **Status:** IN PROGRESS (PRIMARY RESEARCH DIRECTION; NOT YET VALIDATED)
-- **Supporting experiment identifier:** MM-3A (NATVIEW D0–D3) + **MM-4A (`ds002725` Gates 1–5, Diagnostics A–C)**
-- **Source or artifact reference:** `acmmm/audits/MM_4A_EXECUTION_REPORT.md`, `acmmm/audits/MM_4A_PRE_SCORE_PROTOCOL_FREEZE.md`, `acmmm/audits/MM_3A_SCIENTIFIC_DIAGNOSTIC_REPORT.md`, `acmmm/planning/DECISION_LOG.md` (D-061..D-065)
-- **Verification status:** MM-4A Gates 1–5 verified; Diagnostic A (conventional + nuisance/null controls), Diagnostic B (CBraMod/SwiFT factorial + random controls), and Diagnostic C (`proj_out=nn.Identity()` vs `proj_out`) executed and independently replayed (252 checks, max error `0.000e+00`). Prespecified progression threshold to NeuroPlatonic training NOT met.
-- **Scientific interpretation:** Question remains open and sharpened: under verified synchronization (`n=930` direct TTL10, steady-state `dummy_offset`), complete 19-channel EEG, 100% 450-ROI coverage, and `K=44` disjoint 40-s windows per subject, leave-one-subject-out (LOSO) cross-modal MRR stays near chance (`0.088–0.121` vs `0.0994` chance; only `cca4` on residualized `lag4s` reaches `0.1084`) while unresidualized EEG–fMRI linear CKA (`0.443–0.455`, `+0.196..+0.199` over cyclic shifts) is comparable to or smaller than nuisance/stimulus confounds (`Motion->ROI` CKA `0.488–0.494`, `TrialTiming->ROI` Ridge `0.126`, `FEELTRACE->ROI` `0.119`, `EEG->ECG` `0.127`). Regressing out `AllNuisance` collapses Ridge/RRR-4 MRR to chance (`0.0978–0.1003`). Critically, setting CBraMod `proj_out=nn.Identity()` does not rescue cross-subject alignment, nor does SwiFT outperform `ROI-450` or `SwiFT_random`.
-- **Known limitations:** Small LOSO cohort (3 subjects, 88 training pairs -> high variance / overfitting in 285/450/768-D); cross-subject heterogeneity vs within-subject predictability not yet separated; weak passive music listening neural SNR relative to shared motion/timing/cardiac variance; global temporal/channel pooling over 40 s may wash out localized dynamics.
-- **Exact next action:** Run bounded **MM-4B** check separating **cross-subject alignment failure vs within-subject / stimulus-locked / passive vs active-task correspondence** (within-run blocked CV on `ds002725` + existing `AllNuisance` residualization) using existing cached features (zero new downloads) before expanding cohort size or training Direction A models.
+- **Supporting experiment identifier:** MM-3A + MM-4A + **MM-4B (nuisance decomposition, within-subject vs LOSO, temporal readouts, low-sample PCA)**
+- **Source or artifact reference:** `acmmm/audits/MM_4B_EXECUTION_REPORT.md`, `acmmm/audits/MM_4A_EXECUTION_REPORT.md`, `acmmm/planning/DECISION_LOG.md` (D-061..D-066)
+- **Verification status:** MM-4B executed (CPU-only, zero transfer) and independently replayed (`max_abs_error=0.000e+00`). Progression to NeuroPlatonic training NOT triggered.
+- **Scientific interpretation:** MM-4B sharpened the root-cause diagnosis: (1) symmetric `xy_both` residualization injects shared `Z_ev` noise (`0.6558` LOSO / `0.9558` `within_22` on pure Gaussian noise) and was rejected in favor of `y_only`; (2) under `N1` (`Motion+ECG` `y_only`), `EEG` retains weak correspondence (`0.1066` MRR, `+0.0310` incremental `mean_roi_r` in LOSO), whereas `N2` (`TrialTiming+FEELTRACE`) and `N3` (`AllNuisance`) collapse both LOSO (`0.0978–0.1003`) and `within_22` (`0.1363–0.1455` vs `0.1678` chance) retrieval to chance; (3) neither `within_22`, `roi_4bins`/`hrf_weighted`/`hamming_control`/`3x10s`/`10s` readouts, nor train-only PCA (`8/16/32`) yields strong `N3`-residualized correspondence.
+- **Known limitations:** Unpooled CBraMod `(44, 19, 30, 200)` and SwiFT `(44, 288, 2, 2, 2, 20)` token arrays were not saved in MM-4A; `ds002725` passive music listening may lack strong stimulus-independent spontaneous EEG–fMRI coupling at 40-s granularity.
+- **Exact next action:** Return for scientific review to decide between (a) qualifying a higher-SNR / active-task dataset for Direction A, or (b) testing `N1`-controlled stimulus-driven music alignment on a larger `ds002725` subset (keeping 18 subjects untouched until authorized).
 - **Date of last update:** 2026-12-15
 - **Reason for any status or priority change:** Remains PRIMARY direction; method development paused pending MM-3B data/diagnostic adequacy.
 
