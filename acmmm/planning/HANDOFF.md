@@ -1,6 +1,15 @@
 # ACM MM NeuroPlatonic handoff
 
-## Current checkpoint — MM-3B root-cause audit & permanent records (2026-12-15, America/Chicago)
+## Current checkpoint — MM-4A.0 `ds002725` qualification & consolidated request (2026-12-15, America/Chicago)
+
+Worktree `.work/acmmm-mm11`, branch `codex/acmmm-mm11`.
+
+- **`accre_storage` verified:** `/data/neurogroup` is at `24.0 TiB / 25.5 TiB` (`~1.5 TiB` lab headroom); User Home `40.6 / 186.3 GiB`; User Nobackup `32.0 KiB / 186.3 GiB`.
+- **`ds002725` v1.0.0 qualified (public metadata across all 21 subjects):** 21/21 have `1000 Hz` EEG, all 19 canonical CBraMod 10-20 channels, and `classicalMusic` BOLD/T1w; 20/21 have exact `n=930` direct scanner `TTL` (`trial_type=10`) pulses at `2.000 s` spacing (`1,860 s`, up to 46 disjoint 40-s windows).
+- **Consolidated proposal ready:** `MM_4A_STAGE_REQUEST.md` & `../audits/MM_4A_QUALIFICATION_AND_REQUEST.md` — 3 development subjects (`sub-01`, `sub-02`, `sub-04`), 27 objects (`1,070,814,953` B, private allowlist SHA-256 `dd1809d9eea1995a27da5d42b4d198ee007d33426b8c9f6fe1c976f026195fac`), cluster `fsl/6.0.7.20` MNI registration + `MM_2F` 450-ROI + Diagnostics A/B/C (`<= 5 GB` transfer, `<= 15 GB` peak, `<= 24` CPU-core-hours, `<= 1.0` A6000 GPU-hour).
+- **Next action:** Researcher approves `MM_4A_STAGE_REQUEST.md` (and establishes GitHub HTTPS credentials/SSH to push `codex/acmmm-mm11`), then execute MM-4A acquisition, FSL preprocessing, and Diagnostics A–C.
+
+## Historical checkpoint — MM-3B root-cause audit & permanent records (2026-12-15, America/Chicago)
 
 Worktree `.work/acmmm-mm11`, branch `codex/acmmm-mm11`. Permanent records created/updated: `RESEARCH_DIRECTION_CHECKLIST.md` (Direction A primary; B/C conditional) and `DATA_STORAGE_LEDGER.md` (~1.94 GB apparent / ~3.04 GB allocated total ACM MM storage).
 

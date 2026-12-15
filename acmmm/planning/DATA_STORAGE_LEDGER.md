@@ -8,7 +8,10 @@
 ## 1. Storage Quota & Aggregate Measurement (2026-12-15)
 
 - **Shared cluster filesystem:** `/panfs/accrepfs.vampire/` — Size `5.8P`, Used `4.0P` (`69%`), Avail `1.9P` (`df -h`).
-- **User quota utility:** `lfs quota` / `quota` commands are unavailable on the inspected login node; no project-specific quota ceiling is directly queryable via CLI.
+- **ACCRE group & user quota (`accre_storage`, 2026-12-15 09:43:06):**
+  - **Group `/data/neurogroup`:** `24.0 TiB` used / `25.5 TiB` quota (`25.9 TiB` limit) — **`~1.5 TiB` remaining across the lab**.
+  - **User Home:** `40.6 GiB` used / `186.3 GiB` quota (`232.8 GiB` limit; `180,009` / `3,000,000` files).
+  - **User Nobackup:** `32.0 KiB` used / `186.3 GiB` quota (`232.8 GiB` limit).
 - **Measured ACM MM storage footprint:**
   - **Primary private data/artifact store** (outside Git worktree): `1,919,669,751` apparent bytes (`du -sb`); `3.0 GB` actual allocated disk usage (`du -sh`).
   - **ACM MM Git worktree** (`.work/acmmm-mm11`): `3,291,384` apparent bytes; `18 MB` allocated.
