@@ -62,7 +62,7 @@ The low retention is a pipeline feasibility result, not a model performance resu
 
 ## Resource use
 
-Slurm accounting through the final failed classifier attempt gives approximately **5,128 allocated CPU-seconds for S2D**. S2C used one 8-CPU job for 61 seconds (488 allocated CPU-seconds). The cumulative total is **5,616 seconds (1.56 of 2.00 aggregate CPU-hours)**, leaving about 1,584 allocated CPU-seconds. The failed classifier attempt alone used 1,574 allocated CPU-seconds while reaching its first candidate; this is insufficient for the full matrix. Local test processes are not Slurm allocations.
+Slurm accounting through the final failed classifier attempt gives approximately **5,128 allocated CPU-seconds for S2D**. S2C used one 8-CPU job for 61 seconds (488 allocated CPU-seconds). The cumulative total is **5,616 allocated CPU-seconds (1.56 CPU-hours)** and **4,298 elapsed job-seconds (1.19 aggregate wall-hours)**. Against the two-hour caps, that leaves 1,584 allocated CPU-seconds and 2,902 elapsed wall-seconds. The failed classifier attempt alone used 1,574 allocated CPU-seconds while reaching its first candidate; this is insufficient for the full matrix under either accounting. Local test processes are not Slurm allocations.
 
 S2D Slurm records account for approximately **0.525 aggregate A6000 GPU-hours**, including failed and cancelled profile/extraction allocations. This is below the two-hour cap. No new raw data were acquired in S2D. The S2C/S2D local output trees total approximately 2.70 GB (about 2.52 GiB), below the 10-GiB additional-storage limit. Exact participant-derived cache hashes, file paths and logs remain private.
 
