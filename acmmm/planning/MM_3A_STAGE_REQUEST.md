@@ -1,6 +1,6 @@
 # MM-3A — Consolidated participant acquisition and initial diagnostic request
 
-**Status: proposal only; no MM-3A data or compute authorization is active.** This package requests one bounded development stage and binds it to the private exact-object allowlist described below.
+**Status: approved, bounded MM-3A stage.** Initial transfer is development-role objects only; fresh private preflight receipts remain mandatory.
 
 ## Question and stage boundary
 
@@ -60,6 +60,11 @@ The one-run development participant has only 13 maximum disjoint 42-second full-
 
 The initially small 4-development/2-reserved-evaluation design is only feasibility evidence. It cannot support a broad population-generalization claim. If the first diagnostics are verified and informative, a later expansion should add participants and, where the claim warrants it, a genuinely independent dataset/backbone and multimedia task. Name the claim/reviewer concern, estimate cost and obtain one bounded separate approval before that expansion.
 
-## Approval requested
+## Approval record
 
-Approve this single consolidated MM-3A contract: the exact private manifest (85 files, 636,217,505 bytes), 5 GB additional storage ceiling, 0.5 A6000 GPU-hour cap, 8 CPU cores/4 elapsed hours, frozen six-person role split, source-pinned independent encoders, and the C0/C5 sensitivity protocol. This approval would authorize only the listed five new participants plus the existing development participant for MM-3A; it would not authorize other datasets, checkpoints, locked evaluation data, training of NeuroPlatonic, or changes to ICME/ICML permissions. Until such approval is recorded, no MM-3A transfer, signal access, feature extraction, or paired score is authorized.
+Researcher approval was provided for this single consolidated MM-3A contract: the exact private five-person manifest, frozen six-person role split including the existing development participant, source-pinned encoders, and C0/C5 sensitivity protocol. The approval excludes other datasets/checkpoints, locked data and NeuroPlatonic training, and does not alter ICME/ICML permissions. Initial transfer is development-role only, after fresh receipts.
+
+
+## Authorization update (2026-12-14)
+
+The researcher approved this exact MM-3A scope. This supersedes the proposal-only status above. The private manifest is unchanged (85 objects/636,217,505 bytes; SHA-256 `b9a84567b8f4f621d7018b18ce938f3a79b7c223c65aa2837df5339dc3258a68`). To preserve the reserved confirmation role, the initial transfer is restricted to the 51 development-role objects (382,041,187 expected bytes); the 34 reserved-role objects (254,176,318 expected bytes) remain unacquired until the protocol/cache freeze and progression gate. All other approved caps and stage boundaries remain in force. Exact preflight and resource receipts must be fresh and precede payload GETs, signal/header reads, or jobs.

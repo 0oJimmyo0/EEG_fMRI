@@ -1,6 +1,12 @@
 # ACM MM NeuroPlatonic handoff
 
-## Current recovery checkpoint — MM-2T (2026-12-14)
+## Current checkpoint — MM-3A (2026-12-14)
+
+MM-3A is researcher-approved; initial signal transfer and all experiments are still pending fresh receipts. The private exact manifest is SHA-256 `b9a84567b8f4f621d7018b18ce938f3a79b7c223c65aa2837df5339dc3258a68` (85 objects/636,217,505 bytes). Acquire only the 51 development-role files first (382,041,187 bytes); the 34 reserved-role files remain unacquired until protocol/cache freeze and a progression gate. Worktree `.work/acmmm-mm11`, branch `codex/acmmm-mm11`, current scope-documentation changes are uncommitted. Caps: 2,000,000,000 transfer bytes, 5,000,000,000 working-storage bytes, 0.5 A6000 GPU-hours, <=8 cores, <=4 elapsed CPU-job hours, <=32 allocated CPU-core-hours. MM-2T remains PARTIAL / C0-C5 decision B. Never select timing convention by score; batch-two SwiFT remains unqualified. No new checkpoint/dataset, training, method implementation, locked data, ICME/ICML changes, or remote push.
+
+## Historical recovery checkpoint — MM-2T (2026-12-14)
+
+The checkpoint below is historical; the current MM-3A checkpoint is above.
 
 This block supersedes older “current stopping point” text below. Correct worktree is nested `eeg-fmri/.work/acmmm-mm11`, branch `codex/acmmm-mm11`, current pre-documentation commit `487581777609fbbf5e5c6dc2b96a9e64df45ecc0`. MM-2T is **PARTIAL / timing decision B**: two source-supported indexing conventions (C0/C5) remain. The exact run’s raw volume count and CCS drop invocation are unavailable. The existing 17-file package was re-identified (17/17, 129,120,194 bytes); no new signal/checkpoint payloads, inference, paired metrics, GPU jobs or Slurm jobs occurred.
 
@@ -63,3 +69,8 @@ The researcher authorized a separate bounded MM-2G SwiFT qualification; that sta
 Resource totals for MM-2G: 54,309,305 new bytes (one checkpoint and two minimal pinned dependency wheels), 279,333,758-byte private workspace, 218 aggregate CPU job seconds, 150 Slurm elapsed A6000 allocation seconds (0.0417 GPU-hours), conservative receipt cap accounting of 0.2764/0.5 GPU-hours, and zero new signal bytes. The single inspected participant is development-only, not independent confirmation.
 
 **Exact next proposed package:** MM-2T, a bounded timing-provenance resolution using existing private evidence and authoritative NATVIEW/CCS source or provider clarification. First establish a fresh scope/receipt before reading the existing signals or communicating externally. If timing is resolved, submit a separate paired-experiment proposal with frozen preprocessing and candidate construction. For publication-quality claims, expand participants, data, backbones and functional/multimedia outcomes only when verified findings identify the scientific/reviewer need; estimate cost and request bounded approval. Early resource budgets do not cap the final ACM MM evidence.
+
+
+## Current checkpoint — MM-3A authorization (2026-12-14)
+
+Researcher approved MM-3A. The exact manifest is unchanged: 85 objects, 636,217,505 bytes, SHA-256 `b9a84567b8f4f621d7018b18ce938f3a79b7c223c65aa2837df5339dc3258a68`. Initial operational subset: 51 development objects (382,041,187 bytes); do not acquire or inspect reserved evaluation payloads before development protocol/cache freeze and progression gate. Current worktree is `.work/acmmm-mm11`, branch `codex/acmmm-mm11`, pre-scope-commit HEAD `9a96da7373351009a148ff25f13dc2016183804c`. MM-2T remains PARTIAL / Decision B. Report C0 and C5 separately; do not call either verified synchronization. MM-3A limits: 2,000,000,000 transfer bytes, 5,000,000,000 working-storage bytes, 0.5 A6000 GPU-hours, 8 CPU cores/4 elapsed hours/32 CPU-core-hours. No new model/checkpoint, dataset, training, method implementation, locked data, or ICME/ICML changes. Generate fresh receipts before transfer or any signal access; check current resource account before jobs.

@@ -1,6 +1,6 @@
 # ACM MM progress tracker
 
-**Latest recovery:** MM-2T completed as **PARTIAL / decision B** on 2026-12-14; see `../audits/MM_2T_VERIFICATION_REPORT.md`. A finite C0/C5 timing sensitivity set is available, but run-specific discarded-volume history remains unknown and no paired result has been run. Public metadata inventory prepared a deterministic six-person MM-3A proposal; it is not authorized. See `MM_3A_STAGE_REQUEST.md`. Current repository scope remains stopped at MM-2T.
+**Latest recovery:** MM-2T is **PARTIAL / decision B**; MM-3A is **authorized and in progress**, with no signal transfer or experiment launched yet. The initial exact 51-object development-role transfer is 382,041,187 bytes; two reserved participant payloads remain unacquired until protocol/cache freeze and progression review. Fresh receipts are required before transfer, signal access, or job launch.
 
 Updated 2026-12-14 after MM-2F CPU spatial qualification. **Scope:** CBraMod EEG smoke remains frozen; the nine approved fMRI spatial products are acquired and verified; NATVIEW ROI extraction is complete. Brain-JEPA inference remains blocked on use terms and original normalization. Gate B remains blocked.
 
@@ -56,4 +56,7 @@ The current independent model pair is CBraMod EEG and SwiFT fMRI, each technical
 
 MM-2T source reconciliation and metadata-only cohort inventory are complete. The private existing 17-file package identity matched exactly (129,120,194 bytes); there was no new signal transfer, checkpoint, GPU use, or Slurm job. Official paper and CCS source disagree on initial-volume dropping for this run; the precise convention is not identified. Decision B is recorded in the timing contract. The C0/C5 sensitivity arithmetic does not select by results. Existing one-run full-support arithmetic yields at most 13 disjoint 42-second candidates, a feasibility estimate only.
 
-The proposed MM-3A cohort is six people total: the existing inspected development participant, three new development participants, and two reserved evaluation participants. The five new participants’ private 85-object manifest totals 636,217,505 bytes (manifest SHA-256 `b9a84567b8f4f621d7018b18ce938f3a79b7c223c65aa2837df5339dc3258a68`). It is **not authorized** and no payloads were fetched. Proposed caps: 2 GB transfer (exact allowlist ~0.636 GB), 5 GB additional storage, 0.5 aggregate A6000 GPU-hours, 8 CPU cores/4 elapsed hours. Review `MM_3A_STAGE_REQUEST.md`; do not proceed until its exact scope is approved and fresh receipts are generated.
+Historical pre-approval status: MM-3A was proposed for six people total and its 85-object manifest totaled 636,217,505 bytes (SHA-256 `b9a84567b8f4f621d7018b18ce938f3a79b7c223c65aa2837df5339dc3258a68`). Researcher approval was recorded in D-056. Initial transfer remains limited to the 51 development objects; the two reserved bundles remain unacquired. Fresh receipts are still required before data transfer or jobs.
+
+
+| MM-3A | Multi-participant qualification, D0, D1-D3, conditional reserved confirmation | MM-2T Decision B and researcher approval | Authorized; in progress after fresh receipts | Four-person development pool; initial 51 development objects only; two confirmation bundles sealed/unacquired | No transfer or job begins until receipt verification; then per-run QA and frozen candidate protocol before scores |
