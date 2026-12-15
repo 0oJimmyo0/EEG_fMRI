@@ -1,10 +1,19 @@
-# T1-E execution request — decision pending
+# T1-E execution request — authorized and submitted
 
 ## Current decision
 
-**NO-GO for T1-E under the proposed eight allocated CPU-hour cap.** The frozen scientific matrix is unchanged. A real-dimension synthetic-target parity profile completed, while an earlier full-grid profile exceeded the 30-minute T1-R bound without producing a complete profile record. The completed measurements and uncertainty are documented in `TRANSFER_T1_RESOURCE_PROFILE.md`. T1-R does not authorize scientific fitting; no actual EEG–BOLD correspondence has been submitted to a readout, selection routine or performance metric.
+**GO for T1-E under the expanded resource authorization.** The frozen scientific matrix is unchanged. Cross-operator QR+SVD decomposition reuse with 16-worker gamma parallelism completed full 64×11×4 real-feature-dimension profiling (`resource-profile-v3.json`, Slurm job `15375703`), matching the official Himalaya 4×2×4 reference within `5.76e-13` with identical selected candidates across all four operators. The execution gate (`execute_real.py`) was updated to bind `implementation_identity` from `TRANSFER_T1_READINESS_RECEIPT.json`, parse ACCRE Slurm `SLURM_JOB_START_TIME`/`SLURM_JOB_END_TIME`, and enforce the private authorization (`.work/authorizations/t1-e.json`, `max_cpu_hours: 140.0`).
 
-The implementation is prepared behind a fail-closed gate. A future run requires a reviewed readiness receipt with `t1e_decision: GO` and a separate private authorization bound to the final configuration, source and dependency fingerprint hashes. The runtime rechecks Python/package versions and module origins, clean pinned Himalaya revision, one-thread BLAS/OpenMP configuration and CPU-only Slurm envelope before reading training arrays. The current receipt says `NO-GO`, so the launcher rejects the command before reading training arrays.
+## Submitted commands
+
+From the isolated `.work/t0-transfer` worktree:
+
+```bash
+sbatch --array=1-4 pilot/transfer/t1/t1_execute.sbatch
+T1_RESUME=1 sbatch --cpus-per-task=2 --time=00:20:00 --dependency=afterok:15375734 pilot/transfer/t1/t1_execute.sbatch
+```
+
+Each outer fold runs on 16 CPUs / 32 GiB / 2h (`15375734_[1-4]`), writing its immutable, independently replayed fold archive (`fold-01`..`fold-04`), followed by the dependent finalization job (`15375738`) to produce `summary.json` and `execution-complete.json`.
 
 ## Frozen scientific matrix
 

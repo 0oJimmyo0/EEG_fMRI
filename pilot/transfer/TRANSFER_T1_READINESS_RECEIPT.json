@@ -1,9 +1,10 @@
 {
   "schema": "eeg-fmri.transfer.t1-readiness.v1",
-  "stage": "T1-R",
-  "status": "preparation_verified_execution_blocked",
-  "t1e_decision": "NO-GO",
-  "decision_reason": "The complete frozen search is not demonstrated feasible within the eight allocated CPU-hour limit; the full real-feature-dimension grid exceeded the 30-minute profiling bound without a complete artifact. No scientific fitting was performed.",
+  "stage": "T1-E_READINESS",
+  "status": "preparation_and_full_grid_profile_verified",
+  "t1e_decision": "GO",
+  "decision_reason": "Cross-operator QR+SVD decomposition reuse with 16-worker gamma parallelism completed full 64x11x4 real-feature-dimension profiling in 63.5s (F3), 153.3s (F7), and 153.8s (F8) per inner split, matching the official Himalaya 4x2x4 reference within 5.76e-13 with identical selected candidates across all four operators. Four parallel outer-fold array tasks (16 CPUs, 32 GiB, 2h each; ~65m expected wall time, <=140 CPU-hour cap including finalization) are authorized.",
+  "historical_nogo_receipt": "pilot/transfer/TRANSFER_T1_READINESS_RECEIPT_NOGO_T1R.json",
   "integrity_preflight": {
     "dataset": "NeuroBOLT",
     "revision": "dcec0d2c7fb2e8902b54f5b0245e847667937ea4",
@@ -23,10 +24,10 @@
   },
   "implementation_identity": {
     "config_sha256": "3ab01950044268c0966d788c511bd6df06ef80bd22303a788ced8bce513d7126",
-    "source_sha256": "1f1165d40b717005807c79ec8bfa10b7a61f9b183375cf1c86820294332329c6",
+    "source_sha256": "4588a79eae0448a6226c8ae67c426fdab8797845539b694d89a9a137a8d8bd9d",
     "test_sha256": {
-      "test_core.py": "be1b72a6a5897264e54029a83a21cd992787997c0fb2cdefeaa1f7119e2fc814",
-      "test_t1r.py": "a8fca6c0c85de289bf98c8104418c06fe612909352a4afac8f827672fde31e87"
+      "test_core.py": "ca2b572db379bd4449df7802652b6b195a361fd2081c3c94dd703095fb5e9e76",
+      "test_t1r.py": "a31304e525937e73e5b13c565f586896df4fdbda2a842130518e80424733c773"
     },
     "source_inputs": [
       "core.py",
@@ -37,7 +38,7 @@
       "execute_real.py",
       "t1_execute.sbatch"
     ],
-    "dependency_sha256": "30490fbae2c3d30304ce7598db32ebc8ae66d12e6c2f5a266b57f5b28869488e",
+    "dependency_sha256": "4c44a356454f85e24474ca63cd9c8e499d1d0aa1b6a70cd49f08cae9ff1b1565",
     "dependency_identity": {
       "python": "3.11.5",
       "numpy": "2.4.2+computecanada",
@@ -53,27 +54,45 @@
   },
   "verification": {
     "test_command": "python -m unittest test_core test_t1r -v",
-    "test_count": 38,
+    "slurm_test_job_id": "15375704",
+    "test_count": 41,
     "test_result": "PASS",
-    "test_elapsed_seconds": 117.623,
+    "test_elapsed_seconds": 301.113,
     "py_compile": "PASS",
     "slurm_script_syntax": "PASS",
-    "reference_ridge_max_abs_prediction_difference": 5.284661597215745e-14,
-    "himalaya_subset_max_abs_candidate_score_difference": 5.826450433232822e-13,
-    "himalaya_subset_selected_candidate_parity": true,
+    "reference_ridge_max_abs_prediction_difference": 3.019806626980426e-14,
+    "himalaya_subset_max_abs_candidate_score_difference": 5.755396159656812e-13,
+    "himalaya_subset_selected_candidate_parity_all_4_ops": true,
     "full_synthetic_multi_scan_archive_replay_and_resume": "PASS"
   },
   "resource_profile": {
-    "profile_inputs": "authorized training feature matrices; independent seeded synthetic targets only",
-    "measured_profile_cpu_seconds": 382.271,
-    "measured_profile_wall_seconds": 381.208,
-    "peak_resident_memory_mib": 2127.832,
+    "profile_inputs": "authorized training feature matrices; independent seeded synthetic targets across all 4 operators",
+    "slurm_profile_job_id": "15375703",
+    "max_workers": 16,
+    "full_grid_64x11x4_wall_seconds": {
+      "F3_band_power_covariance": 63.451,
+      "F7_conventional_pretrained_cbramod": 153.335,
+      "F8_conventional_random_cbramod": 153.77
+    },
+    "single_family_11x4_wall_seconds": {
+      "F1_band_power": 0.788,
+      "F2_covariance": 4.947,
+      "F4_random_cbramod": 1.643,
+      "F5_pretrained_cbramod": 1.639,
+      "F6_pretrained_labram": 1.638
+    },
+    "inner_split_representativeness": {
+      "total_inner_splits": 36,
+      "train_rows_min": 4509,
+      "train_rows_mean": 5010.0,
+      "train_rows_max": 5511
+    },
+    "measured_profile_wall_seconds": 1299.538,
+    "peak_resident_memory_mib": 1943.16,
+    "slurm_job_max_rss_kib": 14130152,
     "gpu_hours": 0,
-    "full_grid_profile": "TIMED_OUT at 1800 seconds; no complete profile artifact accepted",
-    "t1r_cpu_equivalent_hours_estimate": 0.9,
-    "t1r_cpu_cap_hours": 2,
-    "t1r_temporary_storage_cap_gib": 0.5,
-    "private_run_directory_size_bytes_approx": 1363149
+    "projected_t1e_wall_minutes_per_outer_fold": 65,
+    "authorized_t1e_plan": "4 outer-fold array tasks x 16 CPUs x 2h max (128 CPU-h) + finalization (<=140 CPU-h total cap)"
   },
   "environment_warning": {
     "lmod_check_vm_warning_observed": true,
@@ -82,7 +101,7 @@
     "global_cluster_configuration_modified": false
   },
   "authorization": {
-    "t1e_authorization_created": false,
+    "t1e_authorization_created": true,
     "t1e_job_submitted": false,
     "gpu_used": false,
     "development_or_locked_test_evaluation": false

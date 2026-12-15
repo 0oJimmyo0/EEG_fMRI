@@ -14,7 +14,8 @@ from data import (_safe_path, sha256_file, validate_frame_trigger_order,
                   validate_roi_order_digest, verify_sha256)
 from verify_archive import replay_fold
 from profile_resources import _json_safe, resolve_project_roots
-from execute_real import dependency_identity, register_allocation, validate_execution_gate
+from execute_real import (dependency_identity, main as execute_real_main,
+                          register_allocation, source_digest, validate_execution_gate)
 
 
 class ContractTests(unittest.TestCase):
@@ -142,44 +143,143 @@ class ContractTests(unittest.TestCase):
         self.assertEqual(len(identity["sha256"]), 64)
 
     def test_scientific_execution_fails_closed_without_t1e_go_and_authorization(self):
-        env = {"SLURM_CPUS_PER_TASK": "4", "CUDA_VISIBLE_DEVICES": "",
-               "SLURM_JOB_GPUS": "", "SLURM_TIMELIMIT": "02:00:00",
+        env = {"SLURM_CPUS_PER_TASK": "16", "CUDA_VISIBLE_DEVICES": "",
+               "SLURM_JOB_GPUS": "", "SLURM_JOB_START_TIME": "1000",
+               "SLURM_JOB_END_TIME": "8200",
                "SLURM_MEM_PER_NODE": "32768", "SLURM_JOB_ID": "1"}
-        receipt = {"t1e_decision": "NO-GO", "config_sha256": "c", "source_sha256": "s",
-                   "dependency_sha256": "d"}
-        authorization = {"scope": "T1-E", "status": "authorized",
-                         "config_sha256": "c", "source_sha256": "s", "dependency_sha256": "d"}
+        receipt = {
+            "schema": "eeg-fmri.transfer.t1-readiness.v1",
+            "t1e_decision": "NO-GO",
+            "implementation_identity": {
+                "config_sha256": "c", "source_sha256": "s", "dependency_sha256": "d",
+            },
+        }
+        authorization = {
+            "schema": "eeg-fmri.transfer.t1-authorization.v1",
+            "scope": "T1-E", "status": "authorized",
+            "dataset_role": "training only",
+            "output_namespace": ".work/runs/t1-transfer/t1e-output",
+            "config_sha256": "c", "source_sha256": "s", "dependency_sha256": "d",
+            "max_cpus_per_task": 16, "max_wall_seconds": 7200,
+            "min_memory_mib": 32768, "max_cpu_hours": 128.0, "gpu_allowed": False,
+        }
+        # 1. NO-GO receipt rejection
         with self.assertRaises(PermissionError):
             validate_execution_gate(receipt, authorization, config_sha256="c",
-                                     source_sha256="s", dependency_sha256="d", environment=env)
+                                    source_sha256="s", dependency_sha256="d", environment=env)
         receipt["t1e_decision"] = "GO"
+        # 2. Missing/unauthorized authorization rejection
         with self.assertRaises(PermissionError):
             validate_execution_gate(receipt, {**authorization, "status": "missing"},
                                     config_sha256="c", source_sha256="s", dependency_sha256="d",
                                     environment=env)
+        # 3. Stale config/source rejection
         with self.assertRaises(PermissionError):
             validate_execution_gate(receipt, authorization, config_sha256="stale",
                                     source_sha256="s", dependency_sha256="d", environment=env)
         with self.assertRaises(PermissionError):
             validate_execution_gate(receipt, authorization, config_sha256="c",
+                                    source_sha256="stale", dependency_sha256="d", environment=env)
+        # 4. Dependency mismatch rejection
+        with self.assertRaises(PermissionError):
+            validate_execution_gate(receipt, authorization, config_sha256="c",
                                     source_sha256="s", dependency_sha256="changed", environment=env)
+        # 5. Unauthorized role rejection
+        with self.assertRaises(PermissionError):
+            validate_execution_gate(receipt, authorization, config_sha256="c",
+                                    source_sha256="s", dependency_sha256="d", environment=env,
+                                    config_role="dev")
+        # 6. Incorrect output namespace rejection
+        with self.assertRaises(PermissionError):
+            validate_execution_gate(receipt, authorization, config_sha256="c",
+                                    source_sha256="s", dependency_sha256="d", environment=env,
+                                    output_namespace=".work/runs/t1-transfer/wrong")
+        # 7. Invalid resource allocation rejection (CPUs, wall time, memory, GPU)
+        with self.assertRaises(PermissionError):
+            validate_execution_gate(receipt, authorization, config_sha256="c",
+                                    source_sha256="s", dependency_sha256="d",
+                                    environment={**env, "SLURM_CPUS_PER_TASK": "32"})
+        with self.assertRaises(PermissionError):
+            validate_execution_gate(receipt, authorization, config_sha256="c",
+                                    source_sha256="s", dependency_sha256="d",
+                                    environment={**env, "SLURM_JOB_END_TIME": "20000"})
+        with self.assertRaises(PermissionError):
+            validate_execution_gate(receipt, authorization, config_sha256="c",
+                                    source_sha256="s", dependency_sha256="d",
+                                    environment={**env, "SLURM_MEM_PER_NODE": "4096"})
+        with self.assertRaises(PermissionError):
+            validate_execution_gate(receipt, authorization, config_sha256="c",
+                                    source_sha256="s", dependency_sha256="d",
+                                    environment={**env, "CUDA_VISIBLE_DEVICES": "0"})
+        # 8. Valid receipt + authorization passes
         validate_execution_gate(receipt, authorization, config_sha256="c",
                                 source_sha256="s", dependency_sha256="d", environment=env)
+
+    def test_execute_real_dry_run_with_published_receipt_structure(self):
+        t1_dir = Path(__file__).resolve().parent
+        root, worktree = resolve_project_roots(t1_dir / "profile_resources.py")
+        config_path = worktree / "pilot/transfer/TRANSFER_T1_CONFIG.json"
+        import hashlib
+        config_sha = hashlib.sha256(config_path.read_bytes()).hexdigest()
+        src_sha = source_digest(t1_dir)
+        dep = dependency_identity(root, {"T1_HIMALAYA_SOURCE": str(root / ".work/upstream/himalaya")})
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_path = Path(tmp)
+            readiness_path = tmp_path / "readiness.json"
+            auth_path = tmp_path / "auth.json"
+            readiness_path.write_text(json.dumps({
+                "schema": "eeg-fmri.transfer.t1-readiness.v1",
+                "t1e_decision": "GO",
+                "implementation_identity": {
+                    "config_sha256": config_sha,
+                    "source_sha256": src_sha,
+                    "dependency_sha256": dep["sha256"],
+                },
+            }))
+            auth_path.write_text(json.dumps({
+                "schema": "eeg-fmri.transfer.t1-authorization.v1",
+                "scope": "T1-E", "status": "authorized",
+                "dataset_role": "training only",
+                "output_namespace": ".work/runs/t1-transfer/t1e-output",
+                "config_sha256": config_sha,
+                "source_sha256": src_sha,
+                "dependency_sha256": dep["sha256"],
+                "max_cpus_per_task": 16, "max_wall_seconds": 7200,
+                "min_memory_mib": 32768, "max_cpu_hours": 128.0, "gpu_allowed": False,
+            }))
+            env_patch = {
+                "T1_HIMALAYA_SOURCE": str(root / ".work/upstream/himalaya"),
+                "SLURM_CPUS_PER_TASK": "16", "CUDA_VISIBLE_DEVICES": "",
+                "SLURM_JOB_GPUS": "", "SLURM_JOB_START_TIME": "1000",
+                "SLURM_JOB_END_TIME": "8200", "SLURM_MEM_PER_NODE": "32768",
+                "SLURM_JOB_ID": "999",
+            }
+            with mock.patch.dict(os.environ, env_patch, clear=False):
+                rc = execute_real_main([
+                    "--authorization", str(auth_path),
+                    "--readiness", str(readiness_path),
+                    "--config", str(config_path),
+                    "--root", str(root),
+                    "--worktree", str(worktree),
+                    "--output", str(root / ".work/runs/t1-transfer/t1e-output"),
+                    "--dry-run",
+                ])
+            self.assertEqual(rc, 0)
 
     def test_cumulative_slurm_allocation_cap_includes_failed_allocations(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
-            job = {"SLURM_CPUS_PER_TASK": "4", "SLURM_TIMELIMIT": "02:00:00",
-                   "SLURM_JOB_ID": "job-a"}
-            first = register_allocation(root, job)
+            job = {"SLURM_CPUS_PER_TASK": "16", "SLURM_JOB_START_TIME": "1000",
+                   "SLURM_JOB_END_TIME": "8200", "SLURM_JOB_ID": "job-a"}
+            first = register_allocation(root, job, limit_cpu_hours=40.0)
             allocation_id = "job-a:restart-0"
-            self.assertEqual(first["jobs"][allocation_id]["allocated_cpu_hours"], 8.0)
+            self.assertEqual(first["jobs"][allocation_id]["allocated_cpu_hours"], 32.0)
             # Re-entry within one attempt is idempotent; a requeued attempt is charged again.
-            self.assertEqual(register_allocation(root, job)["jobs"].keys(), {allocation_id})
+            self.assertEqual(register_allocation(root, job, limit_cpu_hours=40.0)["jobs"].keys(), {allocation_id})
             with self.assertRaises(PermissionError):
-                register_allocation(root, {**job, "SLURM_RESTART_COUNT": "1"})
+                register_allocation(root, {**job, "SLURM_RESTART_COUNT": "1"}, limit_cpu_hours=40.0)
             with self.assertRaises(PermissionError):
-                register_allocation(root, {**job, "SLURM_JOB_ID": "job-b"})
+                register_allocation(root, {**job, "SLURM_JOB_ID": "job-b"}, limit_cpu_hours=40.0)
 
 
 class ArchiveReplayTests(unittest.TestCase):

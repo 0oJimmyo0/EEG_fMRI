@@ -45,3 +45,16 @@ The startup warning is formally dispositioned as nonfatal for this tested projec
 ## Budget accounting
 
 The three principal profiling attempts used about 2,564 one-thread CPU-seconds: the serialization-failed run (382 s), corrected subset run (382 s), and full-grid profile stopped at its 1,800-second timeout. The final 38-test suite completed in 117.623 seconds; focused failed/repair test runs and an earlier 31-test suite are retained in the ledger. Including these recorded test runs, profiling and small focused checks, T1-R used approximately **0.9 CPU-hours** of CPU-equivalent work; the timed-out 30-minute process is conservatively counted as 1,800 CPU-seconds. Four one-core Slurm probes consumed 37 allocated CPU-seconds (0.010 CPU-hours). This remains below the two-CPU-hour T1-R cap. No GPU allocation or GPU time was used. The private run directory contains about 1.3 MiB after profiling; no output exceeded the 0.5-GiB T1-R temporary-storage cap. No new data or checkpoint was acquired.
+
+## T1-E full-grid optimization and profiling (Slurm job 15375703)
+
+After implementing cross-operator SVD reuse (`ridge_grid_predictions_cross_operator`, `banded_candidate_scores_cross_operator`), reduced `QR + SVD(R)` for tall matrices (`n_train > 1.2 * p`), and 16-worker gamma parallelism (each worker locked to 1 BLAS/OpenMP thread), a complete full-grid real-feature-dimension synthetic-target profile (`resource-profile-v3.json`) completed in **1,299.54 s wall time** (`21m 50s` Slurm elapsed, `1h 51m 44s` total CPU, peak Slurm RSS `14,130,152 KiB` / `13.5 GiB`):
+
+- **Inner-split representativeness (all 36 inner splits):** `train_rows` min `4,509`, mean `5,010.0`, max `5,511`; `val_rows` min `501`, mean `626.25`, max `1,002`. The profiled split (`5,010` train / `501` val) matches the exact cohort mean.
+- **Single-family 11-alpha × 4-operator wall times:** F1 `0.788 s`, F2 `4.947 s` (vs. 1-operator sklearn `46.078 s`, max abs diff `3.02e-14`), F4 `1.643 s`, F5 `1.639 s`, F6 `1.638 s`.
+- **Full 64-gamma × 11-alpha × 4-operator banded wall times (16 workers):**
+  - F3 (520 + 1,404 = 1,924 dims): `63.451 s`
+  - F7 (520 + 1,404 + 800 = 2,724 dims): `153.335 s`
+  - F8 (520 + 1,404 + 800 = 2,724 dims): `153.770 s`
+- **Official Himalaya 4-gamma × 2-alpha × 4-operator reference parity:** official `770.993 s` vs. cross-operator (1 worker) `82.797 s`, max abs score difference `5.755e-13`, identical selected `(gamma, alpha)` across all four operators.
+- **Projected T1-E cost:** ~65 minutes per outer fold on 16 CPUs / 32 GiB; 4 parallel outer-fold array tasks (`15375734_[1-4]`, 2h limit = 128 CPU-h max reservation) plus finalization (`15375738`, 2 CPUs × 20m = 0.67 CPU-h).

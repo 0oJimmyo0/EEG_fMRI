@@ -19,10 +19,10 @@ from sklearn.preprocessing import StandardScaler
 
 from core import (
     ALPHAS_NORMALIZED, ROI_COUNT, Scan, apply_target_operator, banded_candidate_scores,
-    banded_candidate_scores_reused_svd,
+    banded_candidate_scores_cross_operator, banded_candidate_scores_reused_svd,
     common_support, fit_banded_ridge, fit_single_ridge, inner_leave_one_participant_out,
     interaction_did, outer_folds, participant, participant_macro, scan_metrics, training_scale,
-    ridge_grid_predictions_reused_svd,
+    ridge_grid_predictions_cross_operator, ridge_grid_predictions_reused_svd,
     validate_scan_contract, require_exact_endpoint, screening_relative_improvement,
 )
 
@@ -158,6 +158,78 @@ def _select_hyperparameters(scans: Sequence[Scan], train_ids: Sequence[str],
     return float(alphas[ai]), np.asarray(gamma_candidates[gi]), curve
 
 
+def _select_hyperparameters_all_operators(
+        scans: Sequence[Scan], train_ids: Sequence[str], family: str,
+        targets_by_q: Mapping[float, Mapping[str, np.ndarray]],
+        cutoffs_hz: Sequence[float], support: np.ndarray,
+        alphas: Sequence[float], gamma_candidates: np.ndarray | None,
+        max_workers: int = 1) -> dict[float, tuple[float, np.ndarray | None, dict]]:
+    """Select independent hyperparameters for all target operators from one SVD per split/gamma."""
+    by_id = {s.scan_id: s for s in scans}
+    inner_folds = inner_leave_one_participant_out(train_ids)
+    block_names = FAMILY_BLOCKS[family]
+    q_list = [float(q) for q in cutoffs_hz]
+    if len(block_names) == 1:
+        scores: dict[float, dict[float, list[tuple[str, str, float]]]] = {
+            q: {float(a): [] for a in alphas} for q in q_list
+        }
+        for inner_fit_ids, inner_val_ids in inner_folds:
+            fit_scans = [by_id[s] for s in inner_fit_ids]
+            val_scans = [by_id[s] for s in inner_val_ids]
+            yfit_by_q = {q: _concat_targets(fit_scans, targets_by_q[q], support) for q in q_list}
+            scale_by_q = {q: training_scale([targets_by_q[q][s.scan_id] for s in fit_scans], support)
+                          for q in q_list}
+            xfit = np.concatenate([s.features[block_names[0]][support] for s in fit_scans])
+            eval_by_scan = {scan.scan_id: scan.features[block_names[0]][support]
+                            for scan in val_scans}
+            preds_by_q = ridge_grid_predictions_cross_operator(xfit, yfit_by_q, eval_by_scan, alphas)
+            for q in q_list:
+                mean_q, var_q = scale_by_q[q]
+                for alpha in alphas:
+                    for scan in val_scans:
+                        prediction = preds_by_q[q][float(alpha)][scan.scan_id]
+                        metric = scan_metrics(prediction, targets_by_q[q][scan.scan_id][support],
+                                              mean_q, var_q)
+                        scores[q][float(alpha)].append(
+                            (scan.scan_id, scan.participant, metric["normalized_mse"]))
+        out: dict[float, tuple[float, np.ndarray | None, dict]] = {}
+        for q in q_list:
+            curve = {str(a): _macro_validation_score(rows) for a, rows in scores[q].items()}
+            selected = min((float(a) for a in alphas), key=lambda a: (curve[str(a)], a))
+            curve["selected_inner_nmse"] = curve[str(selected)]
+            out[q] = (selected, None, curve)
+        return out
+
+    if gamma_candidates is None or gamma_candidates.shape[1] != len(block_names):
+        raise ValueError("missing/mismatched Himalaya gamma candidate matrix")
+    per_person_by_q: dict[float, list[np.ndarray]] = {q: [] for q in q_list}
+    for inner_fit_ids, inner_val_ids in inner_folds:
+        fit_scans = [by_id[s] for s in inner_fit_ids]
+        val_scans = [by_id[s] for s in inner_val_ids]
+        yfit_by_q = {q: _concat_targets(fit_scans, targets_by_q[q], support) for q in q_list}
+        yval_by_q = {q: _concat_targets(val_scans, targets_by_q[q], support) for q in q_list}
+        var_by_q = {q: training_scale([targets_by_q[q][s.scan_id] for s in fit_scans], support)[1]
+                    for q in q_list}
+        xfit = _concat_blocks(fit_scans, block_names, support)
+        xval = _concat_blocks(val_scans, block_names, support)
+        cubes_by_q = banded_candidate_scores_cross_operator(
+            xfit, xval, yfit_by_q, yval_by_q, alphas, gamma_candidates, var_by_q,
+            max_workers=max_workers)
+        for q in q_list:
+            per_person_by_q[q].append(cubes_by_q[q])
+    out = {}
+    for q in q_list:
+        cube = np.stack(per_person_by_q[q], axis=0)
+        aggregate = cube.mean(axis=(0, 3))
+        gi, ai = np.unravel_index(np.argmin(aggregate), aggregate.shape)
+        curve = {"gamma_candidates": gamma_candidates.tolist(),
+                 "normalized_alphas": [float(a) for a in alphas],
+                 "participant_macro_roi_macro_nmse": aggregate.tolist(),
+                 "selected_inner_nmse": float(aggregate[gi, ai])}
+        out[q] = (float(alphas[ai]), np.asarray(gamma_candidates[gi]), curve)
+    return out
+
+
 def _fit_readout(scans: Sequence[Scan], train_ids: Sequence[str], family: str,
                  targets: Mapping[str, np.ndarray], support: np.ndarray,
                  alpha: float, gamma: np.ndarray | None,
@@ -190,7 +262,9 @@ def run_experiment(scans: Sequence[Scan], *, cutoffs_hz: Sequence[float],
                    include_timing_controls: bool = True,
                    archive_dir=None, archive_identity: Mapping | None = None,
                    roi_order: Sequence[str] | None = None,
-                   cache_hashes: Mapping[str, str] | None = None) -> dict:
+                   cache_hashes: Mapping[str, str] | None = None,
+                   max_workers: int = 1,
+                   fold_indices: Sequence[int] | None = None) -> dict:
     """Run nested grouped OOF matrix over already-validated in-memory arrays."""
     validate_scan_contract(scans)
     scan_ids = [s.scan_id for s in scans]
@@ -201,11 +275,16 @@ def run_experiment(scans: Sequence[Scan], *, cutoffs_hz: Sequence[float],
     transformed = {float(q): {s.scan_id: apply_target_operator(s.target, float(q)) for s in scans}
                    for q in cutoffs_hz}
     folds = outer_folds(scan_ids, seed)
+    active_folds = None if fold_indices is None else {int(f) for f in fold_indices}
+    if active_folds is not None and (not active_folds or not active_folds <= set(range(1, len(folds) + 1))):
+        raise ValueError(f"invalid fold_indices: {fold_indices}")
     rows: dict[tuple[str, float, str, int], list[tuple[str, str, dict]]] = defaultdict(list)
     selected_inner: dict[tuple[str, float, int], float] = {}
     curves = []
     replay_rows = []
     for fold_i, (fit_ids, held_ids) in enumerate(folds, 1):
+        if active_folds is not None and fold_i not in active_folds:
+            continue
         if archive_dir is not None:
             from archive import verify_resume
             from verify_archive import replay_fold
@@ -268,9 +347,11 @@ def run_experiment(scans: Sequence[Scan], *, cutoffs_hz: Sequence[float],
             gamma_grid = None if block_count == 1 else (gamma_candidates or {}).get(block_count)
             if block_count > 1 and gamma_grid is None:
                 gamma_grid = deterministic_gamma_candidates(block_count)
-            # Native target selection/refit supplies pathway B and fixed-alpha control.
-            native_alpha, native_gamma, native_curve = _select_hyperparameters(
-                scans, fit_ids, family, transformed[0.0], support, alphas, gamma_grid, himalaya_source)
+            # Select hyperparameters across all target operators from one SVD per inner split/gamma.
+            selections_by_q = _select_hyperparameters_all_operators(
+                scans, fit_ids, family, transformed, cutoffs_hz, support,
+                alphas, gamma_grid, max_workers=max_workers)
+            native_alpha, native_gamma, native_curve = selections_by_q[0.0]
             native_model = _fit_readout(scans, fit_ids, family, transformed[0.0], support,
                                         native_alpha, native_gamma, himalaya_source)
             native_predictions = {sid: native_model.predict(by_id[sid], np.arange(len(by_id[sid].target)))
@@ -311,8 +392,7 @@ def run_experiment(scans: Sequence[Scan], *, cutoffs_hz: Sequence[float],
                     save_prediction(sid, family, q, "native_then_filter", pred_q,
                                     np.arange(len(pred_q)), q_mean, q_var, native_alpha, native_gamma)
 
-                direct_alpha, direct_gamma, direct_curve = _select_hyperparameters(
-                    scans, fit_ids, family, transformed[q], support, alphas, gamma_grid, himalaya_source)
+                direct_alpha, direct_gamma, direct_curve = selections_by_q[q]
                 direct_model = _fit_readout(scans, fit_ids, family, transformed[q], support,
                                             direct_alpha, direct_gamma, himalaya_source)
                 direct_fit_y = [transformed[q][s] for s in fit_ids]
@@ -407,6 +487,15 @@ def run_experiment(scans: Sequence[Scan], *, cutoffs_hz: Sequence[float],
             mark_fold_verified(archive_dir, fold_i, identity, held_ids, expected_eps,
                                replay_rows=fold_replay)
             replay_rows.extend(fold_replay)
+    if active_folds is not None and active_folds != set(range(1, len(folds) + 1)):
+        return {
+            "partial_folds": sorted(active_folds),
+            "fold_count": len(folds),
+            "families": list(families),
+            "cutoffs_hz": [float(q) for q in cutoffs_hz],
+            "locked_test_access": False,
+            "development_access": False,
+        }
     # The strongest eligible conventional reference is chosen within each outer
     # fold using only that fold's nested inner-CV scores, then its OOF rows copied.
     eligible = [f for f in ("F1_band_power", "F2_covariance", "F3_band_power_covariance")

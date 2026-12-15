@@ -1,9 +1,9 @@
 #!/bin/bash
-# T1-E only. Submission is blocked by the current NO-GO readiness receipt.
+# T1-E only. Submission requires a GO readiness receipt and private authorization.
 #SBATCH --job-name=t1-e-transfer
 #SBATCH --account=neurogroup
 #SBATCH --partition=batch
-#SBATCH --cpus-per-task=4
+#SBATCH --cpus-per-task=16
 #SBATCH --mem=32G
 #SBATCH --time=02:00:00
 #SBATCH --output=../runs/t1-transfer/t1e-%j.out
@@ -18,7 +18,10 @@ export CUDA_VISIBLE_DEVICES=''
 export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1
 export T1_HIMALAYA_SOURCE="$(cd ../upstream/himalaya && pwd)"
 
-extra_args=()
+extra_args=(--max-workers "${SLURM_CPUS_PER_TASK:-1}")
+if [[ -n "${SLURM_ARRAY_TASK_ID:-}" ]]; then
+  extra_args+=(--folds "${SLURM_ARRAY_TASK_ID}")
+fi
 case "${T1_RESUME:-0}" in
   0) ;;
   1) extra_args+=(--resume) ;;

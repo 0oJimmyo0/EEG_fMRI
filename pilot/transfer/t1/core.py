@@ -5,7 +5,9 @@ from __future__ import annotations
 from dataclasses import dataclass
 import hashlib
 import json
+import multiprocessing as mp
 import os
+from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 import re
 from typing import Mapping, Sequence
@@ -14,6 +16,7 @@ import numpy as np
 from scipy.signal import butter, filtfilt, freqz
 from sklearn.linear_model import Ridge as SklearnRidge
 from sklearn.preprocessing import StandardScaler
+from threadpoolctl import threadpool_limits
 
 
 TR_SECONDS = 2.1
@@ -351,6 +354,52 @@ def ridge_grid_predictions_reused_svd(
     return result
 
 
+def ridge_grid_predictions_cross_operator(
+        x_train: np.ndarray,
+        y_train_by_q: Mapping[float, np.ndarray],
+        x_eval_by_key: Mapping[str, np.ndarray],
+        normalized_alphas: Sequence[float]) -> dict[float, dict[float, dict[str, np.ndarray]]]:
+    """Compute the frozen Ridge alpha grid across multiple target operators from one SVD."""
+    if not y_train_by_q:
+        raise ValueError("y_train_by_q must be non-empty")
+    x_train = _require_finite_2d(x_train, "x_train").astype(np.float64, copy=False)
+    if not x_eval_by_key:
+        raise ValueError("Ridge SVD-grid evaluation inputs must be non-empty")
+    for key, value in x_eval_by_key.items():
+        x = _require_finite_2d(value, f"x_eval[{key}]")
+        if x.shape[1] != x_train.shape[1]:
+            raise ValueError("Ridge SVD-grid feature dimension mismatch")
+    alphas = np.asarray(normalized_alphas, dtype=np.float64)
+    if np.any(~np.isfinite(alphas)) or np.any(alphas <= 0):
+        raise ValueError("Ridge normalized-alpha grid must be finite and positive")
+    y_arrays: dict[float, np.ndarray] = {}
+    for q, y_val in y_train_by_q.items():
+        y_arr = _require_finite_2d(y_val, f"y_train[{q}]").astype(np.float64, copy=False)
+        if y_arr.shape[0] != x_train.shape[0]:
+            raise ValueError("Ridge SVD-grid dimensions disagree")
+        y_arrays[float(q)] = y_arr
+
+    scaler = StandardScaler().fit(x_train)
+    xs = scaler.transform(x_train)
+    u, singular, vt = np.linalg.svd(xs, full_matrices=False)
+    eval_scaled = {key: scaler.transform(np.asarray(x, dtype=np.float64))
+                   for key, x in x_eval_by_key.items()}
+    n_train = len(x_train)
+    out: dict[float, dict[float, dict[str, np.ndarray]]] = {}
+    for q, y_train in y_arrays.items():
+        y_mean = y_train.mean(axis=0)
+        yc = y_train - y_mean
+        projection = u.T @ yc
+        q_result: dict[float, dict[str, np.ndarray]] = {}
+        for norm_alpha in alphas:
+            factors = singular / (singular * singular + float(norm_alpha) * n_train)
+            coef = vt.T @ (factors[:, None] * projection)
+            q_result[float(norm_alpha)] = {key: x @ coef + y_mean
+                                           for key, x in eval_scaled.items()}
+        out[q] = q_result
+    return out
+
+
 def _himalaya_source(source: str | Path | None = None):
     """Load pinned official source without installing or modifying an environment."""
     expected = "8d7a5218081c611ca56687f5d9e466845005744e"
@@ -468,6 +517,129 @@ def banded_candidate_scores_reused_svd(
             raw_mse = np.mean((y_valid - prediction) ** 2, axis=0)
             result[gi, ai] = raw_mse / target_variance
     return result
+
+
+_CROSS_OP_STATE: dict = {}
+
+
+def _score_one_gamma_cross_operator(gi: int) -> tuple[int, dict[float, np.ndarray]]:
+    state = _CROSS_OP_STATE
+    xt = state["xt"]
+    xv = state["xv"]
+    gamma = state["gamma_candidates"][gi]
+    alphas = state["alphas"]
+    n_train = state["n_train"]
+    n_rois = state["n_rois"]
+    y_train_by_q = state["y_train_by_q"]
+    y_valid_by_q = state["y_valid_by_q"]
+    target_var_by_q = state["target_var_by_q"]
+
+    with threadpool_limits(limits=1):
+        x = np.concatenate([block * np.sqrt(weight)
+                            for block, weight in zip(xt, gamma, strict=True)], axis=1)
+        xe = np.concatenate([block * np.sqrt(weight)
+                             for block, weight in zip(xv, gamma, strict=True)], axis=1)
+        x_mean = x.mean(axis=0)
+        xc, xec = x - x_mean, xe - x_mean
+        # For tall matrices (n_train > 1.2 * p), reduced QR + SVD(R) is
+        # mathematically identical to SVD(xc) and avoids forming full U in O(n*p^2).
+        if xc.shape[0] > int(1.2 * xc.shape[1]):
+            q_mat, r_mat = np.linalg.qr(xc, mode="reduced")
+            u_r, singular, vt = np.linalg.svd(r_mat, full_matrices=False)
+            use_qr = True
+        else:
+            u, singular, vt = np.linalg.svd(xc, full_matrices=False)
+            use_qr = False
+
+        scores_by_q: dict[float, np.ndarray] = {}
+        for q, y_train in y_train_by_q.items():
+            y_mean = y_train.mean(axis=0)
+            yc = y_train - y_mean
+            projection = u_r.T @ (q_mat.T @ yc) if use_qr else u.T @ yc
+            y_valid = y_valid_by_q[q]
+            tvar = target_var_by_q[q]
+            q_scores = np.empty((len(alphas), n_rois), dtype=np.float64)
+            for ai, norm_alpha in enumerate(alphas):
+                alpha = float(norm_alpha) * n_train
+                factors = singular / (singular * singular + alpha)
+                coef = vt.T @ (factors[:, None] * projection)
+                prediction = xec @ coef + y_mean
+                raw_mse = np.mean((y_valid - prediction) ** 2, axis=0)
+                q_scores[ai] = raw_mse / tvar
+            scores_by_q[q] = q_scores
+        return gi, scores_by_q
+
+
+def banded_candidate_scores_cross_operator(
+        train_blocks: Sequence[np.ndarray],
+        valid_blocks: Sequence[np.ndarray],
+        y_train_by_q: Mapping[float, np.ndarray],
+        y_valid_by_q: Mapping[float, np.ndarray],
+        normalized_alphas: Sequence[float],
+        gamma_candidates: np.ndarray,
+        fit_target_variance_by_q: Mapping[float, np.ndarray],
+        max_workers: int = 1) -> dict[float, np.ndarray]:
+    """Compute banded candidate score tensors across all target operators from one SVD per gamma."""
+    if not y_train_by_q or set(y_train_by_q) != set(y_valid_by_q) or set(y_train_by_q) != set(fit_target_variance_by_q):
+        raise ValueError("cross-operator target dictionaries must share identical keys")
+    xt, xv = _standardized_blocks(train_blocks, valid_blocks)
+    gamma_candidates = np.asarray(gamma_candidates, dtype=np.float64)
+    alphas = np.asarray(normalized_alphas, dtype=np.float64)
+    if (len(xt) != len(xv) or gamma_candidates.ndim != 2
+            or gamma_candidates.shape[1] != len(xt)
+            or np.any(alphas <= 0) or np.any(~np.isfinite(alphas))):
+        raise ValueError("cross-operator banded scorer inputs are inconsistent")
+    for gi, gamma in enumerate(gamma_candidates):
+        if np.any(gamma <= 0) or not np.isclose(gamma.sum(), 1.0, rtol=0, atol=1e-12):
+            raise ValueError(f"gamma candidate {gi} must be a positive simplex row")
+
+    q_keys = sorted(float(q) for q in y_train_by_q)
+    y_tr = {}
+    y_va = {}
+    tvar = {}
+    n_train = len(xt[0])
+    n_valid = len(xv[0])
+    n_rois = None
+    for q in q_keys:
+        yt = _require_finite_2d(y_train_by_q[q], f"y_train[{q}]").astype(np.float64, copy=False)
+        yv = _require_finite_2d(y_valid_by_q[q], f"y_valid[{q}]").astype(np.float64, copy=False)
+        tv = np.asarray(fit_target_variance_by_q[q], dtype=np.float64)
+        if yt.shape[0] != n_train or yv.shape[0] != n_valid or yt.shape[1] != yv.shape[1]:
+            raise ValueError("cross-operator target row/ROI counts disagree")
+        if n_rois is None:
+            n_rois = yt.shape[1]
+        elif yt.shape[1] != n_rois:
+            raise ValueError("cross-operator target ROI counts disagree")
+        if tv.shape != (n_rois,) or np.any(tv <= 0) or np.any(~np.isfinite(tv)):
+            raise ValueError("cross-operator target variance is invalid")
+        y_tr[q], y_va[q], tvar[q] = yt, yv, tv
+
+    results = {q: np.empty((len(gamma_candidates), len(alphas), n_rois), dtype=np.float64)
+               for q in q_keys}
+    _CROSS_OP_STATE.clear()
+    _CROSS_OP_STATE.update({
+        "xt": xt, "xv": xv, "gamma_candidates": gamma_candidates,
+        "alphas": alphas, "n_train": n_train, "n_rois": n_rois,
+        "y_train_by_q": y_tr, "y_valid_by_q": y_va, "target_var_by_q": tvar,
+    })
+    try:
+        workers = max(1, int(max_workers))
+        if workers > 1 and len(gamma_candidates) >= 4:
+            ctx = mp.get_context("fork")
+            with ProcessPoolExecutor(max_workers=min(workers, len(gamma_candidates)),
+                                     mp_context=ctx) as pool:
+                for gi, scores_by_q in pool.map(_score_one_gamma_cross_operator,
+                                                range(len(gamma_candidates))):
+                    for q in q_keys:
+                        results[q][gi] = scores_by_q[q]
+        else:
+            for gi in range(len(gamma_candidates)):
+                _, scores_by_q = _score_one_gamma_cross_operator(gi)
+                for q in q_keys:
+                    results[q][gi] = scores_by_q[q]
+    finally:
+        _CROSS_OP_STATE.clear()
+    return results
 
 
 def fit_banded_ridge(train_blocks: Sequence[np.ndarray], eval_blocks: Sequence[np.ndarray],

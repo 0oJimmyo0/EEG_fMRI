@@ -11,13 +11,16 @@ from sklearn.preprocessing import StandardScaler
 
 from core import (
     ALPHAS_NORMALIZED, Scan, apply_target_operator, banded_candidate_scores,
-    banded_candidate_scores_reused_svd, common_support, fit_banded_ridge, fit_single_ridge, impulse_guard,
+    banded_candidate_scores_cross_operator, banded_candidate_scores_reused_svd,
+    common_support, fit_banded_ridge, fit_single_ridge, impulse_guard,
     interaction_did, outer_folds, participant_macro, relative_improvement,
-    ridge_grid_predictions_reused_svd, scan_metrics, shift_source_without_wrap,
+    ridge_grid_predictions_cross_operator, ridge_grid_predictions_reused_svd,
+    scan_metrics, shift_source_without_wrap,
     training_scale, validate_scan_contract,
 )
 from runner import (_macro_validation_score, _native_then_filter_score,
-                    enforce_serialized_result_cap, main, run_synthetic_smoke, synthetic_scans)
+                    enforce_serialized_result_cap, main, run_experiment,
+                    run_synthetic_smoke, synthetic_scans)
 from archive import verify_resume
 
 
@@ -346,6 +349,89 @@ class ScientificControlTests(unittest.TestCase):
         self.assertGreater(len(payload), 100)
         with self.assertRaises(ValueError):
             enforce_serialized_result_cap(result, 10)
+
+    def test_cross_operator_solvers_match_reference_and_parallel_workers(self):
+        rng = np.random.default_rng(20261216)
+        # Tall matrix (n_train > 1.2 * p) exercises QR+SVD path; rank-deficient column exercises conditioning.
+        x1 = rng.normal(size=(200, 12))
+        x1[:, -1] = x1[:, 0] * 2.0  # rank-deficient
+        x2 = rng.normal(size=(200, 15))
+        x3 = rng.normal(size=(200, 10))
+        y_base = x1[:, :3] @ rng.normal(size=(3, 8)) + 0.5 * x2[:, :2] @ rng.normal(size=(2, 8))
+        y_by_q = {
+            0.0: y_base + 0.1 * rng.normal(size=(200, 8)),
+            0.15: y_base * 0.8 + 0.2 * rng.normal(size=(200, 8)),
+            0.05: y_base * 0.5 + 0.3 * rng.normal(size=(200, 8)),
+        }
+        y_tr = {q: y[:160] for q, y in y_by_q.items()}
+        y_va = {q: y[160:] for q, y in y_by_q.items()}
+        tvar = {q: np.maximum(y.var(axis=0), 1e-6) for q, y in y_tr.items()}
+        alphas = ALPHAS_NORMALIZED[:5]
+
+        # Single-family cross-operator Ridge vs reused_svd reference
+        preds_cross = ridge_grid_predictions_cross_operator(
+            x1[:160], y_tr, {"val": x1[160:]}, alphas)
+        for q in y_tr:
+            preds_ref = ridge_grid_predictions_reused_svd(
+                x1[:160], y_tr[q], {"val": x1[160:]}, alphas)
+            for a in alphas:
+                np.testing.assert_allclose(
+                    preds_cross[q][float(a)]["val"], preds_ref[float(a)]["val"],
+                    rtol=1e-12, atol=1e-12)
+
+        # Banded cross-operator (1 worker and 2 workers) vs official Himalaya reference
+        gammas = np.array([[0.5, 0.3, 0.2], [0.9, 0.05, 0.05],
+                           [0.05, 0.9, 0.05], [0.05, 0.05, 0.9]])
+        scores_seq = banded_candidate_scores_cross_operator(
+            [x1[:160], x2[:160], x3[:160]], [x1[160:], x2[160:], x3[160:]],
+            y_tr, y_va, alphas, gammas, tvar, max_workers=1)
+        scores_par = banded_candidate_scores_cross_operator(
+            [x1[:160], x2[:160], x3[:160]], [x1[160:], x2[160:], x3[160:]],
+            y_tr, y_va, alphas, gammas, tvar, max_workers=2)
+        for q in y_tr:
+            ref = banded_candidate_scores(
+                [x1[:160], x2[:160], x3[:160]], [x1[160:], x2[160:], x3[160:]],
+                y_tr[q], y_va[q], alphas, gammas, tvar[q], source=HIMALAYA)
+            np.testing.assert_allclose(scores_seq[q], ref, rtol=1e-11, atol=1e-11)
+            np.testing.assert_allclose(scores_par[q], scores_seq[q], rtol=1e-14, atol=1e-14)
+
+    def test_partial_fold_execution_and_finalize_matches_single_run(self):
+        scans = synthetic_scans()
+        gammas = {2: np.array([[0.5, 0.5], [0.9, 0.1]]),
+                  3: np.array([[1/3, 1/3, 1/3], [0.8, 0.1, 0.1]])}
+        identity = {"code": "c", "config": "f", "cache": "a"}
+        rois = [f"roi_{i:02d}" for i in range(64)]
+        with TemporaryDirectory() as tmp1, TemporaryDirectory() as tmp2:
+            full = run_experiment(
+                scans, cutoffs_hz=(0.0, 0.05), edge_guard=33,
+                alphas=(1e-2, 1e-1), families=("F1_band_power", "F5_pretrained_cbramod", "F7_conventional_pretrained_cbramod"),
+                gamma_candidates=gammas, include_timing_controls=False,
+                archive_dir=Path(tmp1), archive_identity=identity, roi_order=rois)
+            p1 = run_experiment(
+                scans, cutoffs_hz=(0.0, 0.05), edge_guard=33,
+                alphas=(1e-2, 1e-1), families=("F1_band_power", "F5_pretrained_cbramod", "F7_conventional_pretrained_cbramod"),
+                gamma_candidates=gammas, include_timing_controls=False,
+                archive_dir=Path(tmp2), archive_identity=identity, roi_order=rois,
+                fold_indices=(1, 2))
+            self.assertEqual(p1["partial_folds"], [1, 2])
+            p2 = run_experiment(
+                scans, cutoffs_hz=(0.0, 0.05), edge_guard=33,
+                alphas=(1e-2, 1e-1), families=("F1_band_power", "F5_pretrained_cbramod", "F7_conventional_pretrained_cbramod"),
+                gamma_candidates=gammas, include_timing_controls=False,
+                archive_dir=Path(tmp2), archive_identity=identity, roi_order=rois,
+                fold_indices=(3, 4))
+            self.assertEqual(p2["partial_folds"], [3, 4])
+            resumed = run_experiment(
+                scans, cutoffs_hz=(0.0, 0.05), edge_guard=33,
+                alphas=(1e-2, 1e-1), families=("F1_band_power", "F5_pretrained_cbramod", "F7_conventional_pretrained_cbramod"),
+                gamma_candidates=gammas, include_timing_controls=False,
+                archive_dir=Path(tmp2), archive_identity=identity, roi_order=rois)
+            self.assertAlmostEqual(
+                full["primary_interaction"]["difference_in_differences"],
+                resumed["primary_interaction"]["difference_in_differences"], places=12)
+            self.assertEqual(
+                full["independent_archive_replay"]["aggregates"],
+                resumed["independent_archive_replay"]["aggregates"])
 
 
 if __name__ == "__main__":
