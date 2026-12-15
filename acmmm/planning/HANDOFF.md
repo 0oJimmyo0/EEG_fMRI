@@ -1,6 +1,17 @@
 # ACM MM NeuroPlatonic handoff
 
-## Current checkpoint — MM-4B zero-download root-cause diagnostics executed & verified (2026-12-15, America/Chicago)
+## Current checkpoint — MM-4C functional observability & Decision T (2026-12-15, America/Chicago)
+
+Worktree `.work/acmmm-mm11`, branch `codex/acmmm-mm11`.
+
+- **Residualization hazard recorded:** [ALIGNMENT_EVALUATION_VALIDITY.md](file:///data/neurogroup/mingyangjiang/EEGxPlore/eeg-fmri/.work/acmmm-mm11/acmmm/planning/ALIGNMENT_EVALUATION_VALIDITY.md) preserves the MM-4B `xy_both` failure case (`0.6558` LOSO / `0.9558` `within_22` MRR on pure noise vs `0.1139 / 0.1635` for `y_only`).
+- **Functional observability & affect correspondence (`ds002725`):** No musical stimulus IDs exist; `valence`/`arousal` are continuous joystick ratings (`Motor_cursor` `loso_r = 0.9435 / 0.9503`). `ROI-450` (`loso_r = 0.6653 / 0.6061`, `within_r = 0.1079 / 0.1452`) and `log_band_power` (`loso_r = 0.3630 / 0.3753`) show weak within-run tracking, while `SwiFT_pretrained` drops to `-0.0089 / +0.2442` (`mse > 53`). Unsupervised `EEG->ROI-450` affect `mAP/P@5` (`0.3360 / 0.2654`) is weaker than `Motor_cursor` (`0.3726 / 0.2908`) and `TrialTiming` (`0.3624 / 0.3186`) shortcuts and falls to `P@5 = 0.2587` (chance `0.2500`) after `N1+Motor`.
+- **`N1` verification:** MM-4B `uniform_a100` `delta_r = +0.0310` worsened MSE (`+1.0986`) and failed on `sub-04` (`-0.1107`); `block_aware_10_300` shrank `loso_delta_r` to `+0.0176`.
+- **Decision T (Active-Task Qualification):** ATR `atr-EfP-2025` (`10.1038/s41597-026-06734-1`, 39 subjects, visual oddball, n-back, 4-ch CWLs, `TR=0.8 s`) selected as primary active-task candidate (requires signed DUA to `dbi_db` before selective metadata/file-size inspection); `ds000116` retained as public oddball reserve.
+- **Verification & Resources:** Independent replay passed (`2` checks, `max_abs_error=4.441e-16`); full `unittest` suite passed. `0` B transfer, `0.0` GPUh, `+34,653` B JSON (`ds002725-mm4a` total `6,335,635,724` B / `7.4 GiB`), `~9.7 s` CPU (`~0.0027` CPUh vs `8 h` cap). Full report: `../audits/MM_4C_EXECUTION_REPORT.md`, `DECISION_LOG.md` (D-067).
+- **Exact next action:** Researcher submits ATR `atr-EfP-2025` DUA (`https://bicr.atr.jp/dbi/download/dataset-of-eeg-fmri-with-cwl/`) to unlock metadata + 2-subject pilot qualification, or authorizes OpenNeuro `ds000116` pilot qualification if DUA is delayed.
+
+## Historical checkpoint — MM-4B zero-download root-cause diagnostics executed & verified (2026-12-15, America/Chicago)
 
 Worktree `.work/acmmm-mm11`, branch `codex/acmmm-mm11`.
 

@@ -1,20 +1,20 @@
 # ACM MM 2027 — Permanent Research-Direction Checklist
 
 **Last updated:** 2026-12-15  
-**Current priority:** Scientific review after MM-4B zero-download root-cause diagnostics (`ds002725` `sub-01`, `sub-02`, `sub-04`); hold Direction A training until an adequate task/signal regime is selected.  
+**Current priority:** Decision **T** (Active-Task Qualification via ATR `atr-EfP-2025` DUA / `ds000116` reserve), targeting Direction A (**Functionally grounded observability-aware predictive views**, provisional refinement; not yet validated).  
 **Standing rule:** Do not silently switch directions, mark items complete without verified evidence, or combine all three mechanisms into a large architecture without evidence and approval. An inconclusive experiment is not automatically a failed hypothesis; failed and inconclusive results remain visible here.
 
 ---
 
-## Direction A — Observability-Aware Predictive Views
+## Direction A — Observability-Aware Predictive Views (Provisional Refinement: Functionally Grounded Observability-Aware Predictive Views)
 
 - **Status:** IN PROGRESS (PRIMARY RESEARCH DIRECTION; NOT YET VALIDATED)
-- **Supporting experiment identifier:** MM-3A + MM-4A + **MM-4B (nuisance decomposition, within-subject vs LOSO, temporal readouts, low-sample PCA)**
-- **Source or artifact reference:** `acmmm/audits/MM_4B_EXECUTION_REPORT.md`, `acmmm/audits/MM_4A_EXECUTION_REPORT.md`, `acmmm/planning/DECISION_LOG.md` (D-061..D-066)
-- **Verification status:** MM-4B executed (CPU-only, zero transfer) and independently replayed (`max_abs_error=0.000e+00`). Progression to NeuroPlatonic training NOT triggered.
-- **Scientific interpretation:** MM-4B sharpened the root-cause diagnosis: (1) symmetric `xy_both` residualization injects shared `Z_ev` noise (`0.6558` LOSO / `0.9558` `within_22` on pure Gaussian noise) and was rejected in favor of `y_only`; (2) under `N1` (`Motion+ECG` `y_only`), `EEG` retains weak correspondence (`0.1066` MRR, `+0.0310` incremental `mean_roi_r` in LOSO), whereas `N2` (`TrialTiming+FEELTRACE`) and `N3` (`AllNuisance`) collapse both LOSO (`0.0978–0.1003`) and `within_22` (`0.1363–0.1455` vs `0.1678` chance) retrieval to chance; (3) neither `within_22`, `roi_4bins`/`hrf_weighted`/`hamming_control`/`3x10s`/`10s` readouts, nor train-only PCA (`8/16/32`) yields strong `N3`-residualized correspondence.
-- **Known limitations:** Unpooled CBraMod `(44, 19, 30, 200)` and SwiFT `(44, 288, 2, 2, 2, 20)` token arrays were not saved in MM-4A; `ds002725` passive music listening may lack strong stimulus-independent spontaneous EEG–fMRI coupling at 40-s granularity.
-- **Exact next action:** Return for scientific review to decide between (a) qualifying a higher-SNR / active-task dataset for Direction A, or (b) testing `N1`-controlled stimulus-driven music alignment on a larger `ds002725` subset (keeping 18 subjects untouched until authorized).
+- **Supporting experiment identifier:** MM-3A + MM-4A + MM-4B + **MM-4C (functional observability, affect mAP/P@5, N1 verification, ATR qualification)**
+- **Source or artifact reference:** `acmmm/audits/MM_4C_EXECUTION_REPORT.md`, `acmmm/planning/ALIGNMENT_EVALUATION_VALIDITY.md`, `acmmm/planning/DECISION_LOG.md` (D-061..D-067)
+- **Verification status:** MM-4C executed (CPU-only, zero transfer) and independently replayed (`2` checks, `max_abs_error=4.441e-16`). Progression to NeuroPlatonic training NOT triggered.
+- **Scientific interpretation:** MM-4C established that on `ds002725` (`sub-01`, `sub-02`, `sub-04`): (1) `Motor_cursor` (`ft_x, ft_y`) predicts continuous `valence`/`arousal` at `loso_r = 0.9435 / 0.9503`, while `ROI-450` LOSO `r = 0.6653 / 0.6061` (`within_r = 0.1079 / 0.1452`, `mse > 4.5`) reflects inter-subject/motor-scale shifts rather than strong within-run affective tracking, and `SwiFT_pretrained` drops to `-0.0089 / +0.2442` (`mse > 53`); (2) unsupervised `EEG->ROI-450` affect correspondence (`mAP = 0.3360`, `P@5 = 0.2654`) is weaker than `Motor_cursor` (`0.3726 / 0.2908`) and `TrialTiming` (`0.3624 / 0.3186`) shortcuts and drops to `P@5 = 0.2587` (vs `0.2500` chance) after `N1+Motor`; (3) MM-4B's `N1` LOSO `delta_r = +0.0310` worsened MSE (`+1.0986`) and shrank to `+0.0176` under `block_aware_10_300` (driven by 1/3 subjects).
+- **Known limitations:** Passive music lacks stimulus IDs and is confounded by joystick ratings; unpooled foundation temporal tokens remain untested.
+- **Exact next action:** **Decision T** — submit ATR `atr-EfP-2025` DUA (`https://bicr.atr.jp/dbi/download/dataset-of-eeg-fmri-with-cwl/`) for metadata + 2-subject pilot qualification (or fall back to public OpenNeuro `ds000116` oddball reserve if DUA is delayed).
 - **Date of last update:** 2026-12-15
 - **Reason for any status or priority change:** Remains PRIMARY direction; method development paused pending MM-3B data/diagnostic adequacy.
 

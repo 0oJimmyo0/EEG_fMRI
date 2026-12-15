@@ -14,7 +14,7 @@
   - **User Nobackup:** `32.0 KiB` used / `186.3 GiB` quota (`232.8 GiB` limit).
 - **Measured ACM MM storage footprint:**
   - **NATVIEW/MM-2F/2G/3A store** (outside Git worktree): `1,919,669,751` apparent bytes (`du -sb`); `3.0 GiB` allocated (`du -sh`).
-  - **MM-4A/4B `ds002725` store** (outside Git worktree): `6,335,601,071` apparent bytes (`6.0 GiB` apparent, incl. `+302,576` B `mm4b_diagnostics_results_private.json`); `7.4 GiB` allocated (`raw=1.3 GiB` / `1,070,814,953` B, `derived=6.0 GiB`, `work=172 MiB`, `receipts=200 KiB`, `logs=344 KiB`). Zero new downloads or GPU artifacts in MM-4B.
+  - **MM-4A/4B/4C `ds002725` store** (outside Git worktree): `6,335,635,724` apparent bytes (`6.0 GiB` apparent, incl. `+34,653` B `mm4c_diagnostics_results_private.json`); `7.4 GiB` allocated (`raw=1.3 GiB` / `1,070,814,953` B, `derived=6.0 GiB`, `work=172 MiB`, `receipts=200 KiB`, `logs=344 KiB`). Zero new downloads or GPU artifacts in MM-4B/4C.
   - **ACM MM Git worktree** (`.work/acmmm-mm11`): `3,501,110` apparent bytes; `19 MiB` allocated.
   - **Private metadata/receipt store** (`.work/acmmm-mm2r-private`): `36,405` apparent bytes; `296 KiB` allocated.
   - **CBraMod checkpoint store** (`.work/weights/cbramod`): `19,775,842` apparent bytes; `24 MiB` allocated.
