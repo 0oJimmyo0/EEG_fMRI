@@ -56,6 +56,7 @@ The exact selected volume indices and timestamps are retained only in the privat
 
 ## D0 verification and current boundary
 
+- Added `acmmm/qa/mm3a_spatial.py` as a narrow, source-backed bridge for the already approved NATVIEW-to-target transform and ordered ROI extraction. It checks the BOLD grid against the pinned CCS reference; uses 4-D linear/`imagetype=3` BOLD resampling and `genericLabel` for Schaefer labels; validates the transformed time axis/TR and target geometry; and delegates ROI identity/order/empty-parcel checks to the existing extractor. Four synthetic tests pass, covering interpolation dispatch, ROI order, source-grid rejection, time-axis rejection and target-geometry rejection. No real transform or ROI extraction has yet been run by this utility.
 - The source-backed EEGLAB event auditor and synthetic cases cover removed intervals, missing triggers, unknown internal boundaries and nonzero event/urevent residuals.
 - Synthetic candidate checks cover full support, common C0/C5 eligibility, missing/irregular trigger timelines and nonoverlap.
 - Synthetic evaluation checks cover exact cache identity, participant-role leakage denial, C0/C5 candidate matching, minimum gallery size, linear CKA degeneracy, cyclic-shift enumeration, bidirectional MRR and tied scores.
