@@ -1,6 +1,6 @@
-# RQ1/RQ2 diagnostic experiment plan — post MM-2D
+# RQ1/RQ2 diagnostic experiment plan — MM-3A execution record
 
-**Status:** design refinement only; no representation, lag, retrieval, alignment or model experiment was run. The inspected NATVIEW recording is technical-development data and can never be described as untouched confirmation.
+**Status:** D0–D3 were executed under MM-3A for two technically eligible development roles. Results and limits are recorded in `../audits/MM_3A_SCIENTIFIC_DIAGNOSTIC_REPORT.md`. This original design remains preserved below as historical protocol input; it is superseded for execution by the frozen pre-score contract. The inspected NATVIEW participant is development data and cannot be described as untouched confirmation.
 
 ## Verified design inputs and limitations
 
