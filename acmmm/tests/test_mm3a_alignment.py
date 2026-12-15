@@ -10,6 +10,7 @@ from acmmm.qa.mm3a_alignment import (
     score_directions,
     transform_standardizer,
 )
+from acmmm.qa.run_mm3a_diagnostics import run_diagnostics
 
 
 class MM3AAlignmentTests(unittest.TestCase):
@@ -65,6 +66,34 @@ class MM3AAlignmentTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "zero-norm"):
             from acmmm.qa.mm3a_alignment import cosine_score_matrix
             cosine_score_matrix(np.zeros((2, 3)), np.ones((2, 3)))
+
+    def test_frozen_diagnostic_matrix_reports_c0_c5_and_both_lopo_folds(self):
+        rng = np.random.default_rng(22)
+        cache = {}
+        for role, count in (("dev0", 8), ("dev1", 9)):
+            cache[f"{role}_candidate_indices"] = np.arange(count)
+            for name, dim in (("ROI_450_mean20", 6), ("SwiFT_pretrained_global288", 5), ("SwiFT_random_global288", 5)):
+                cache[f"{role}_{name}"] = rng.normal(size=(count, dim))
+            for scenario in ("C0", "C5"):
+                for name, dim in (
+                    ("log_band_power", 5),
+                    ("log_covariance", 8),
+                    ("log_band_power_plus_covariance", 13),
+                    ("CBraMod_pretrained_centered", 7),
+                    ("CBraMod_pretrained_multi42", 7),
+                    ("CBraMod_random_centered", 7),
+                    ("CBraMod_random_multi42", 7),
+                ):
+                    cache[f"{role}_{scenario}_{name}"] = rng.normal(size=(count, dim))
+        result = run_diagnostics(cache)
+        self.assertEqual(result["roles"], {"DEV-0": 8, "DEV-1": 9})
+        self.assertEqual(len(result["d1_geometry"]), 2 * 2 * 7 * 3)
+        self.assertEqual(len(result["d2_temporal_geometry"]), 2 * 2 * 2)
+        self.assertEqual(len(result["d2_ridge_view_comparison"]), 2 * 2 * 2 * 2)
+        self.assertEqual(len(result["d3_conventional_alignment"]), 2 * 2 * 3 * 2 * 3)
+        self.assertTrue(all(row["selection_on_evaluation_role"] is False for row in result["d3_conventional_alignment"]))
+        self.assertFalse(result["reserved_roles_accessed"])
+        self.assertFalse(result["population_inference"])
 
 
 if __name__ == "__main__":
