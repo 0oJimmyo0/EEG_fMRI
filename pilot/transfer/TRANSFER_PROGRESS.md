@@ -1,15 +1,31 @@
 # Transfer Project Progress & Recovery Log
 
 ## Current Research Objective
-D0 systematic failure diagnosis and second-round literature review for the EEG–fMRI ICME/ICML track is **COMPLETE**. The recommended direction is **Direction A refined**: data- and adaptation-dependent cross-modal transfer (does EEG foundation-model pretraining provide BOLD-prediction benefit beyond conventional physiological features and architecture-matched scratch, under matched readout/adaptation and paired-supervision budgets, with justified noise-ceiling/confound controls). D1 is recommended **GO only** after separate authorization and mandatory fidelity gates; D0 authorizes no new experiment.
+**D1 — Supervised Training Capability and Cross-Modal Transfer Diagnosis** is
+authorized and in progress. D0 is **COMPLETE & ACCEPTED** (commit
+`da4ce3bb580f9d37e3c20f2e7b87acc5c1837cf9`), selecting Direction A refined:
+data- and adaptation-dependent cross-modal transfer. D1 implementation and
+training-fidelity gate is **COMPLETE (PASS)**; D1-B scientific execution is
+the current stage. D2–D4 are not authorized. T1/GCPRA remain retired;
+privileged-fMRI remains paused; ACM MM remains independent.
 
 ## Current Stage & Status
-- **Stage:** D0 **COMPLETE & VERIFIED** (literature review, historical evidence recovery, training-recipe audit, T1 retrospective regularization audit, research-gap assessment, proposed plan).
+- **Stage:** D1-A **COMPLETE (PASS)**; D1-B scientific execution about to launch / in progress. D1-A evidence: `pilot/transfer/d1/D1_FIDELITY_REPORT.md`, `D1_VERIFICATION_REPORT.md`, `D1_READINESS_RECEIPT.json`; 9 regression tests pass, `py_compile` pass, fidelity job `15401380` completed with 229+15+8 CUDA/data checks + CPU partials all passing, zero failures.
 - **Active Branch:** `codex/t0-transfer` (draft PR #3, https://github.com/0oJimmyo0/EEG_fMRI/pull/3).
 - **Active Worktree:** `.work/t0-transfer/`.
-- **T1-E base local commit:** `6b408602594933d9f7d6b317699827649b6b4d3a`; D0 commits were added on top of this base (run `git log --oneline -10` and `git log --oneline origin/codex/t0-transfer..HEAD`).
+- **T1-E base local commit:** `6b408602594933d9f7d6b317699827649b6b4d3a`; D0 commit `da4ce3bb580f9d37e3c20f2e7b87acc5c1837cf9` is current base for D1 (run `git log --oneline -10` and `git log --oneline origin/codex/t0-transfer..HEAD`). D1-A artifacts are uncommitted at progress-update time and must be committed/pushed incrementally.
 - **Remote tracking commit (last synchronized):** `afd7f44f6213c943e150f408f61b54a3bec7a429` (`origin/codex/t0-transfer`).
 - **Scientific decisions:** T1 target-processing sensitivity direction **RETIRED**; GCPRA **RETIRED**; privileged-fMRI direction **PAUSED** (direct downstream adaptation never run); **D0 recommendations:** primary project = Direction A refined; Direction C as mandatory controls/aim; Direction B as sub-aim/calibration condition; Direction D deferred; D1 recommendation **GO conditional on separate authorization/fidelity gates**.
+
+## D1 Current State (2026-12-15)
+- **Frozen protocol/config:** `pilot/transfer/d1/D1_FROZEN_PROTOCOL.md`, `D1_CONFIG.json`, `D1_SOURCE_MAP.md`, `D1_TRAINING_RECIPE_AUDIT.md`, `D1_REPAIR_LEDGER.md`, `D1_RESOURCE_PROFILE.md`.
+- **Arms:** B0 band power Ridge; B1 frozen pooled pretrained CBraMod Ridge; B2 frozen pooled random12345 CBraMod Ridge; U1 official-source UnEBOLT joint-64; C1/C2 frozen native-token pretrained/random CBraMod + matched linear head; C3/C4 full fine-tune / architecture-matched scratch CBraMod.
+- **Frozen folds/support:** training-only 12 participants/15 scans; 4 participant-grouped outer folds; deterministic 3 participant-grouped inner folds per outer fit; support frames 33–533 inclusive (501 frames × 64 ROIs); targets release-direct; no development/locked-test access. Seed policy: inner selection 12345; outer seeds 12345 and 23456; C2 uses `random12345` for seed12345 and `random23456` for seed23456; C1 always pretrained; C4 random init follows outer seed.
+- **Private namespace:** `.work/runs/d1-supervised-diagnosis/` (waveform cache, token caches for 3 models, fidelity partials, logs, results, future checkpoints).
+- **Classical B0/B1/B2:** complete and independently replayed (3/3 archive checks passed after R12 replay fix). OOF participant-macro NMSE: B0 `0.9297152687`, B1 `0.9296060585`, B2 `0.9578044251`; B1 vs B2 relative G `+0.02944` (10/12 participants, strong-positive screen true; historical T1-consistent).
+- **D1-A fidelity:** job `15401380` COMPLETED exit 0 (68 s, 8 CPU/32G/1 A6000, MaxRSS 2.78 GiB); all checks pass. Readiness receipt binds 16 code/config/sbatch files, cache manifests, checkpoint hashes, folds, and dependency versions. Code/config changes invalidate the receipt.
+- **Token extraction:** job `15401353` COMPLETED (197 s, 3 models × 15 scans × 501 × 26×16×200).
+- **Current queue/scientific status:** D1-B neural/U1 scientific jobs have **not** been launched at this update. GPU queue is constrained (~119 running / 78 pending GPU jobs across partition); account QOS `neurogroup_account_batch_gpu` allows max `gres/gpu:nvidia_rtx_a6000=2` (`DenyOnLimit`, `OverPartQOS`) and disallows L40S. Launch C3/C4 first on two A6000 slots via `run_neural_arm.sbatch`, then C1/C2 and U1 as slots allow. Do not cancel unrelated jobs `15399117`/`15400913`.
 
 ## Completed D0 Tasks & Deliverables
 All public-safe deliverables under `pilot/transfer/`:
@@ -61,17 +77,19 @@ Private D0 outputs (not committed): `.work/runs/t1-transfer/diagnosis-round2/t1_
   git log --oneline origin/codex/t0-transfer..HEAD
   git push origin codex/t0-transfer
   ```
-- **No next experiment authorized:** D1–D4 require user research-plan decision, explicit authorization, fresh fidelity/verification gates, and resource approvals. No D0 blocker in scientific data for D1 frozen/readout arms; supervised GPU arms need profiling/authorization.
+- **GPU queue contention:** D1-B jobs may wait pending for A6000 resources; account QOS allows at most two concurrent A6000 jobs, so C3/C4 launch first and remaining arms wait for released slots. No bypass attempted.
+- **D1-B not yet executed:** results/execution/scientific-decision reports and final verification are outstanding; do not infer efficacy from D1-A fidelity.
+- **Old D0 blocker resolved:** D1 is now authorized; D2–D4 remain unauthorized and must not be executed automatically.
 
 ## Exact Next Action
-1. Human review of D0 deliverables, especially `DIAGNOSIS_PROPOSED_RESEARCH_PLAN.md` D1 recommendation and outstanding uncertainties.
-2. Push local commits from an authenticated session (above command), verify remote `codex/t0-transfer` and draft PR #3; keep PR open/draft.
-3. If D1 is approved: write a separate frozen D1 protocol and fresh scoped verification/authorization receipt (source-grounded official reference, fidelity gates, fair tuning, no dev/test access); implement and verify mandatory synthetic/subset-overload checks before any performance interpretation.
-4. If D1 is not approved: stop the project at D0; do not automatically execute D1 or revive retired directions.
+1. Commit and push (from authenticated session if available) the verified D1-A public-safe artifacts: `pilot/transfer/d1/` docs/config/code, progress update; verify remote `codex/t0-transfer` and draft PR #3; keep PR open/draft.
+2. Submit D1-B jobs (`C3` and `C4` first, `C1`/`C2`/`U1` as A6000 slots free) with `sbatch --account=neurogroup_acc --partition=batch_gpu pilot/transfer/d1/run_neural_arm.sbatch <ARM>` / `run_u1.sbatch`, logging under `.work/runs/d1-supervised-diagnosis/logs/`. Verify exact fold/seed coverage, checkpoints, curves and resource usage.
+3. After all arms complete, run `pilot/transfer/d1/replay.py` for all arms with default (non-partial); require all archive checks pass, then write `D1_RESULTS.json` (public-safe), `D1_EXECUTION_REPORT.md`, `D1_EXECUTION_RECEIPT.json`, `D1_SCIENTIFIC_DECISION.md`, update `D1_VERIFICATION_REPORT.md` and this progress file. Stop after D1; do not execute D2–D4.
 
 ## Recovery Instructions for a Fresh Agent
-- Read `AGENTS.md`, `pilot/SELF_AUDIT_PROTOCOL.md`, `pilot/BASELINE_FIDELITY_GATE.md`, `FAST_TRACK.md`, the three installed skills under `.agents/skills/`, then this file and the `DIAGNOSIS_*` docs.
+- Read `AGENTS.md`, `pilot/SELF_AUDIT_PROTOCOL.md`, `pilot/BASELINE_FIDELITY_GATE.md`, `FAST_TRACK.md`, the three installed skills under `.agents/skills/`, then this file, `pilot/transfer/d1/` docs, and the `DIAGNOSIS_*` docs.
 - Inspect repository state with the commands in `DIAGNOSIS_VERIFICATION_REPORT.md` §1; do not reset/force-push/discard local commits.
+- Recover D1-A evidence from `.work/runs/d1-supervised-diagnosis/fidelity/partial-*.json` and `pilot/transfer/d1/D1_READINESS_RECEIPT.json`; recover D1-B status from `squeue -u "$USER"`, `.work/runs/d1-supervised-diagnosis/logs/`, and `.work/runs/d1-supervised-diagnosis/results/`.
 - Recover T1-E evidence from `.work/runs/t1-transfer/t1e-output/` (verified); D0 diagnostics can be regenerated read-only with `.work/env/neurobolt-replication/bin/python .work/t0-transfer/pilot/transfer/d0_diagnosis/t1_regularization_audit.py --root <repo> --worktree <repo>/.work/t0-transfer --outdir <repo>/.work/runs/t1-transfer/diagnosis-round2 --stages selection,prediction,features` (CPU; do not rerun T1 scientific fit). Then run `verify_d0_diagnostics.py` with the same paths.
-- Do **not** repeat T1 scientific runs; do **not** access development or locked-test signal arrays; do **not** regenerate encoder features or train models without a new approved plan; do **not** modify ACM MM worktree `.work/acmmm-mm11`; do **not** revive GCPRA/T1 hypotheses or auto-resume privileged-fMRI S3; keep private data/IDs/raw predictions/credentials out of commits.
+- Do **not** repeat T1 scientific runs; do **not** access development or locked-test signal arrays; do **not** revive retired/unauthorized methods (GCPRA/T1/privileged-fMRI S3); do **not** execute D2–D4 without new authorization; do **not** modify ACM MM worktree `.work/acmmm-mm11`; keep private data/IDs/raw predictions/credentials/checkpoints out of commits.
 - Current verified interpreter is the lexical path `.work/env/neurobolt-replication/bin/python` (do not realpath it).
