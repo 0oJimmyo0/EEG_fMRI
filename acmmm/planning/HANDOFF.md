@@ -1,6 +1,15 @@
 # ACM MM NeuroPlatonic handoff
 
-## Current checkpoint — MM-5B-O `ds006040` active-task pilot EXECUTED & VERIFIED (2026-12-15, America/Chicago)
+## Current checkpoint — MM-5C `ds006040` `N=8` diagnostics EXECUTED & VERIFIED: `NO-GO` on current NeuroPlatonic formulation (2026-12-16, America/Chicago)
+
+Worktree `.work/acmmm-mm11`, branch `codex/acmmm-mm11`.
+
+- **Cohort & Acquisition (`PASS`):** Expanded `ds006040` v1.0.2 to `8` development subjects (`sub-001, sub-002, sub-004..sub-009`, `252` new objects = `14,638,309,536` B; `20` subjects `sub-010..sub-029` untouched). All `32` runs passed `190` `TR` = `190` BOLD sync QA; contiguous-segment EEG filtering retained `269` zero-NaN windows; `445`-ROI common support excluded 5 EPI-dropout Schaefer parcels without zero-filling; native unpooled token cache (`546,511,931` B) passed `0.0` Identity/repeat diff.
+- **Results (`C1–C4`) & Decision (`NO-GO`):** `P1` run-disjoint `bAcc` confirms within-subject task retention (`ROI_common=0.7743`, `SwiFT_pre_bins16=0.7222`, `CB_pre_enc_global=0.6988` vs `N1_tech_25D=0.6567`), but `P2` LOSO cross-modal instance retrieval (`0.1136–0.1377` vs `0.1241` chance), continuous ROI prediction (`delta_r=-0.0512±0.1029`), native temporal readouts (`R1..R3` `0.110–0.128` vs `R0` `0.125/0.119`), and `C4` calibration curves (`B=1..7` flat at chance) are all null/near-chance. Independent replay passed (`16` checks, `max_abs_error=1.110e-16`). Full report: [MM_5C_EXECUTION_REPORT.md](file:///data/neurogroup/mingyangjiang/EEGxPlore/eeg-fmri/.work/acmmm-mm11/acmmm/audits/MM_5C_EXECUTION_REPORT.md), `DECISION_LOG.md` (D-071).
+- **Resources (within all caps):** `+14,638,309,536` B transfer (`<= 20 GB`); `+26 GiB` allocated storage (`35 GiB` total, `<= +40 GB`); `0.9872` CPU-core-h (`<= 12 h`); `0.0189` A6000 GPUh (`<= 0.5 h`); `0` new checkpoints. `accre_storage` `/data/neurogroup` = `24.0 / 25.5 TiB`.
+- **Mandatory stopping point:** Stop here; do not implement NeuroPlatonic or acquire additional datasets/subjects. Reframe future ACM MM research around within-participant/participant-adapted task observability or physiological-neural decoupling.
+
+## Historical checkpoint — MM-5B-O `ds006040` active-task pilot EXECUTED & VERIFIED (2026-12-15, America/Chicago)
 
 Worktree `.work/acmmm-mm11`, branch `codex/acmmm-mm11`.
 

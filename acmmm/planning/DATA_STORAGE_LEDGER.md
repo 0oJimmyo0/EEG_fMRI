@@ -5,22 +5,22 @@
 
 ---
 
-## 1. Storage Quota & Aggregate Measurement (2026-12-15, post-MM-5B-O)
+## 1. Storage Quota & Aggregate Measurement (2026-12-16, post-MM-5C)
 
 - **Shared cluster filesystem:** `/panfs/accrepfs.vampire/` — Size `5.8P`, Used `4.0P` (`69%`), Avail `1.9P` (`df -h`).
-- **ACCRE group & user quota (`accre_storage`, 2026-12-15 16:43:07):**
+- **ACCRE group & user quota (`accre_storage`, 2026-12-15 18:43:06):**
   - **Group `/data/neurogroup`:** `24.0 TiB` used / `25.5 TiB` quota (`25.9 TiB` limit) — **`~1.5 TiB` remaining across the lab**.
-  - **User Home:** `44.2 GiB` used / `186.3 GiB` quota (`232.8 GiB` limit; `235,520` / `3,000,000` files).
+  - **User Home:** `44.2 GiB` used / `186.3 GiB` quota (`232.8 GiB` limit; `235,727` / `3,000,000` files).
   - **User Nobackup:** `32.0 KiB` used / `186.3 GiB` quota (`232.8 GiB` limit).
-- **MM-5B ATR `atr-EfP-2025` pilot (DEFERRED / ACCESS BLOCKED, 0 B acquired):** Substituted with `ds006040` v1.0.2 in MM-5B-O.
+- **MM-5B ATR `atr-EfP-2025` pilot (DEFERRED / ACCESS BLOCKED, 0 B acquired):** Substituted with `ds006040` v1.0.2 in MM-5B-O/5C.
 - **Measured ACM MM storage footprint:**
   - **NATVIEW/MM-2F/2G/3A store** (outside Git worktree): `1,919,669,751` apparent bytes (`du -sb`); `3.0 GiB` allocated (`du -sh`).
   - **MM-4A/4B/4C `ds002725` store** (outside Git worktree): `6,335,635,724` apparent bytes (`6.0 GiB` apparent); `7.4 GiB` allocated (`raw=1.3 GiB`, `derived=6.0 GiB`, `work=172 MiB`).
-  - **MM-5B-O `ds006040` store** (outside Git worktree): `7,643,705,188` apparent bytes (`du -sb`); `9.0 GiB` allocated (`du -sh`: `raw=5.8G` / `4,915,980,672` B transferred, `derived=3.2G`, `receipts=452K`, `logs=200K`).
-  - **ACM MM Git worktree** (`.work/acmmm-mm11`): `3,501,110` apparent bytes; `19 MiB` allocated.
+  - **MM-5B-O / MM-5C `ds006040` store** (outside Git worktree): `29,924,864,309` apparent bytes (`du -sb`); `35 GiB` allocated (`du -sh`: `+14,638,309,536` B MM-5C transfer, `546,511,931` B `mm5c_gpu_native_tokens_private.npz`; `+26 GiB` over MM-5B-O `9.0 GiB`, within `+40 GB` cap).
+  - **ACM MM Git worktree** (`.work/acmmm-mm11`): `~3.5 MB` apparent; `~19 MiB` allocated.
   - **Private metadata/receipt store** (`.work/acmmm-mm2r-private`): `36,405` apparent bytes; `296 KiB` allocated.
   - **CBraMod checkpoint store** (`.work/weights/cbramod`): `19,775,842` apparent bytes; `24 MiB` allocated.
-  - **Combined ACM MM total:** `~15.92 GB` apparent (`~19.44 GiB` allocated), within the provisional `30 GB` initial development target and `150 GB` full-project provisional target.
+  - **Combined ACM MM total:** `~38.20 GB` apparent (`~45.44 GiB` allocated), within the `150 GB` full-project provisional target.
 
 ---
 

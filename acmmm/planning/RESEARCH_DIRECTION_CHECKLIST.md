@@ -1,20 +1,20 @@
 # ACM MM 2027 — Permanent Research-Direction Checklist
 
-**Last updated:** 2026-12-15  
-**Current priority:** MM-5B-O (`ds006040` v1.0.2 `N=2` active-task pilot) is **EXECUTED & VERIFIED** (`acmmm/audits/MM_5BO_EXECUTION_REPORT.md`); ATR `atr-EfP-2025` is recorded as **DEFERRED / ACCESS BLOCKED**. Conditional `MM-5C` (`6–8` `ds006040` dev subjects) is proposed before any NeuroPlatonic training. Direction A remains primary; Directions B and C remain conditional.  
+**Last updated:** 2026-12-16  
+**Current priority:** MM-5C (`ds006040` v1.0.2 `N=8` expanded active-task diagnostics) is **EXECUTED & VERIFIED** (`acmmm/audits/MM_5C_EXECUTION_REPORT.md`). **Primary Decision: `NO-GO — Current NeuroPlatonic Formulation`.** Mandatory stop after `N=8` diagnostics; substantive research reframing required before any new method work.  
 **Standing rule:** Do not silently switch directions, mark items complete without verified evidence, or combine all three mechanisms into a large architecture without evidence and approval. An inconclusive experiment is not automatically a failed hypothesis; failed and inconclusive results remain visible here.
 
 ---
 
 ## Direction A — Observability-Aware Predictive Views (Provisional Refinement: Functionally Grounded Observability-Aware Predictive Views)
 
-- **Status:** IN PROGRESS (PRIMARY RESEARCH DIRECTION; NOT YET VALIDATED)
-- **Supporting experiment identifier:** MM-3A + MM-4A + MM-4B + MM-4C + **MM-5B-O (`ds006040` v1.0.2 `N=2` active-task pilot)**
-- **Source or artifact reference:** `acmmm/audits/MM_4C_EXECUTION_REPORT.md`, `acmmm/audits/MM_5BO_EXECUTION_REPORT.md`, `acmmm/planning/ALIGNMENT_EVALUATION_VALIDITY.md`, `acmmm/planning/DECISION_LOG.md` (D-061..D-070)
-- **Verification status:** MM-4C & MM-5B-O executed and independently replayed (`MM5BO_INDEPENDENT_REPLAY_PASS: checks=2, max_abs_error=0.000e+00`). Progression to NeuroPlatonic training NOT triggered.
-- **Scientific interpretation:** MM-4C established passive-music `ds002725` motor/timing confounding. MM-5B-O (`ds006040` `sub-001`, `sub-002`, `GRAD` vs `IMGRAD`, `K=36`) passed derivative, sync (`190` `TR` = `190` vols), `449`-ROI common-support, and native unpooled token (`[36,19,30,200]`, `[36,288,2,2,2,20]`) verification (`within_run_disjoint_bacc`: `ROI_common_449=0.7639`, `N1_tech_25D=0.7361`, `CB_pre_proj_global=0.6667`, `WithinRunPos_1D=0.5000`); 2-subject LOSO is underpowered (`loso_bacc` `0.3889–0.5556`, retrieval near `0.1160` chance).
-- **Known limitations:** `N=2` LOSO has only `1` training participant; `N1_tech_25D`/`ECG_7D` (`0.7361`/`0.7222`) show strong physiological task modulation; `sub-002` run-2 EPI dropout excludes Schaefer parcel `317` (`449`-ROI common support).
-- **Exact next action:** **Conditional MM-5C** — expand `ds006040` development cohort to `6–8` subjects (preserving `>= 18` untouched) to test `N=8` LOSO, `N1` controls, and unpooled temporal readouts before `GO-A` / `NO-GO`.
+- **Status:** **NO-GO ON CURRENT FROZEN-BACKBONE FORMULATION** (MM-5C `N=8` gate completed; substantive reframing required)
+- **Supporting experiment identifier:** MM-3A + MM-4A + MM-4B + MM-4C + MM-5B-O + **MM-5C (`ds006040` v1.0.2 `N=8` `GRAD` vs `IMGRAD`, C1–C4)**
+- **Source or artifact reference:** `acmmm/audits/MM_5C_EXECUTION_REPORT.md`, `acmmm/audits/MM_5C_PRE_SCORE_PROTOCOL_FREEZE.md`, `acmmm/planning/ALIGNMENT_EVALUATION_VALIDITY.md`, `acmmm/planning/DECISION_LOG.md` (D-071)
+- **Verification status:** MM-5C executed and independently replayed (`MM5C_INDEPENDENT_REPLAY_PASS: checks=16, max_abs_error=1.110e-16`). Progression to NeuroPlatonic training **REJECTED (`NO-GO`)**.
+- **Scientific interpretation:** On `ds006040` (`N=8`, `269` zero-NaN windows across `32` runs, `445`-ROI common support): (1) within-participant complete-run-disjoint `P1` confirms task signal (`ROI_common=0.7743`, `SwiFT_pre_bins16=0.7222`, `CB_pre_enc_global=0.6988`, exceeding random backbones `0.6246/0.6155` and `N1_tech_25D=0.6567`); (2) yet participant-held-out `P2` LOSO cross-modal instance retrieval (`0.1136–0.1377` vs `0.1241` chance), continuous ROI prediction (`delta_r = -0.0512 ± 0.1029`), native temporal readouts (`R1..R3` `0.1097–0.1284` vs `R0` `0.1250/0.1191`), and calibration scaling (`B=1..7` flat at chance) are all null/near-chance.
+- **Known limitations:** EEG NaN artifact segments reduced `sub-006/007/008` to `34/22/33` windows (`269` total); `20` `ds006040` subjects (`sub-010..sub-029`) remain untouched.
+- **Exact next action:** **STOP** (`MM-5C` mandatory stop). Review `MM_5C_EXECUTION_REPORT.md` and reframe around within-participant/participant-adapted task observability or physiological-neural decoupling rather than cross-subject frozen-backbone instance retrieval.
 - **Date of last update:** 2026-12-15
 - **Reason for any status or priority change:** Remains PRIMARY direction; method development paused pending MM-3B data/diagnostic adequacy.
 
