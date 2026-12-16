@@ -1,6 +1,13 @@
 # ACM MM NeuroPlatonic handoff
 
-## Current checkpoint — Evaluation-Validity Synthetic Audit (`EV-0` through `Step 4B`) & `MM-5C` Closeout (2026-12-16, America/Chicago)
+## Current checkpoint — NC-0 Task A Initialized (`MEMORY.md`, Reconciled MM-5C Limitations) (2026-12-16, America/Chicago)
+
+Worktree `.work/acmmm-mm11`, branch `codex/acmmm-mm11`.
+
+- **Task A complete:** Created repository-root `MEMORY.md` and added permanent memory-maintenance rules to `AGENTS.md`. Reconciled the 7 previously identified MM-5C limitations in `MM_5C_EXECUTION_REPORT.md` (§R) without rescoring MM-5C. Preserved `D-071` (`NO-GO` NeuroPlatonic) and `D-072` (`NO-GO` practical EV correction; Step 5 `NOT RUN`).
+- **Next action:** Execute **NC-0 Task B** — qualify `ds006040` behavioral endpoint (RT variability) on existing `N=8` `beh/` files and official `MoonBrainLab` definitions before Task C scoring.
+
+## Historical checkpoint — Evaluation-Validity Synthetic Audit (`EV-0` through `Step 4B`) & `MM-5C` Closeout (2026-12-16, America/Chicago)
 
 Worktree `.work/acmmm-mm11`, branch `codex/acmmm-mm11`.
 

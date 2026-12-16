@@ -80,3 +80,12 @@
 - **Independent replay (`mm5c_independent_verify.py`):** **`MM5C_INDEPENDENT_REPLAY_PASS: checks=16, max_abs_error=1.110e-16`**.
 - **Unit tests (`venv-nifti/bin/python -m unittest discover -s acmmm/tests`):** Verified after final edit (recorded below).
 - **Git:** Committed locally on `codex/acmmm-mm11`; 20 `ds006040` subjects (`sub-010..sub-029`) and all reserve/locked datasets remain untouched.
+
+## R. Reconciled Methodological Limitations (Recorded in NC-0 Task A)
+1. Continuous ROI prediction showed mixed results: adding EEG reduced MSE (`2.8210 -> 2.6844`) while reducing correlation (`0.1222 -> 0.0710`).
+2. Acquisition order predicts task identity (`RunOrder_1D` `P2` LOSO `0.7562`) because the first and third recording positions have fixed conditions (`GRAD_run-1` first, `IMGRAD_run-1` third in 4/8 and second in 4/8).
+3. Gallery sizes and fitting counts vary across subjects after EEG NaN exclusions (`36/36` for 5 subjects; `34`, `33`, `22` for `sub-006`, `sub-008`, `sub-007`).
+4. Conventional 42-second EEG supports (`[-1.035 s, +40.965 s]`) overlap slightly at 40-second (`20`-TR) spacing.
+5. Retained-window ordinal position (`WithinRunPos_1D`) can differ from original acquisition position when NaN windows are dropped.
+6. The 16-check independent replay did not cover every experimental row in `mm5c_eval_results_private.json`.
+7. The one-seed pure-noise + real-`N1` audit is a sanity check, not a calibrated null distribution.

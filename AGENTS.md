@@ -12,6 +12,14 @@ Include these instructions explicitly in every future implementation and experim
 
 Before editing or running experiments, read [pilot/SELF_AUDIT_PROTOCOL.md](pilot/SELF_AUDIT_PROTOCOL.md), [pilot/BASELINE_FIDELITY_GATE.md](pilot/BASELINE_FIDELITY_GATE.md), and [FAST_TRACK.md](FAST_TRACK.md). These rules apply throughout this repository.
 
+## Persistent memory maintenance (`MEMORY.md`)
+
+- Maintain repository-root `MEMORY.md` alongside `AGENTS.md`.
+- Read `MEMORY.md` at session startup and after context compression.
+- Update `MEMORY.md` after each meaningful task, verification result, scientific decision, or blocker, and before planned context compression or session termination where supported.
+- Keep `MEMORY.md` concise (~1,500–2,500 tokens, soft max 3,000 tokens), covering current objectives, branch/checkpoint, authorization scope, completed tasks, key findings, negative results, artifact locations, blockers, exact next action, and prohibited actions, using references to detailed reports rather than duplicating tables or logs.
+- Never store credentials, raw participant data, private manifests, or private numerical caches in `MEMORY.md`.
+
 - Official README-first: pin original paper-linked code, follow original setup, preprocessing, weights, training and inference as closely as authorized. Preserve clean upstream; document each necessary deviation; never silently replace official code.
 - Every change requires fresh scoped self-audit. Code/config/dependency/checkpoint/data changes invalidate affected prior audit receipts and results until verified. No training or acceptance with stale/missing receipts. Implement and test enforceable gates as specified in SELF_AUDIT_PROTOCOL.md; until then block launches except authorized audit checks.
 - Verify actual loaded tensor values, feature model identity, source/target alignment, native parity, training steps, independent metrics and leakage controls. Regression-test each confirmed bug before fixing; preserve historical artifacts and failures.
