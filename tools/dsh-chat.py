@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Interactive wrapper for DSH headless. No third-party Python packages."""
 import argparse
+from collections import Counter
 import hashlib
 import json
 import os
@@ -62,13 +63,18 @@ def list_sessions():
     for sid, (stamp, cwd, sel) in sorted(found.items(), key=lambda x: x[1][0], reverse=True):
         out(time.strftime('%Y-%m-%d %H:%M', time.localtime(stamp)), sid, sel, cwd)
 
-def run_turn(prompt, sid, model, effort, opened, cwd, permission, heartbeat=5):
+def run_turn(prompt, sid, model, effort, opened, cwd, permission, heartbeat=5, verbose=False):
     started = time.monotonic(); latest = (started, 'Starting DSH'); stop = threading.Event()
     final = None; proc = None
+    step = '?'; calls = Counter(); results = Counter(); lock = threading.Lock()
+    def summary():
+        with lock:
+            tools = ', '.join(f'{name} x{n}' for name, n in calls.most_common()) or 'none yet'
+            return f'Step {step} | Tools: {tools} | Results: {sum(results.values())}/{sum(calls.values())}'
     def monitor():
         while not stop.wait(heartbeat):
             now = time.monotonic(); stamp, phase = latest
-            out(f'[Pending] Turn {clock(now-started)} | Session {clock(now-opened)} | Last event {clock(now-stamp)} ago | {model.upper()}/{effort.upper()} | {phase}')
+            out(f'[Pending] Turn {clock(now-started)} | Session {clock(now-opened)} | Last event {clock(now-stamp)} ago | {model.upper()}/{effort.upper()} | {phase}' if verbose else f'[Working] Turn {clock(now-started)} | Session {clock(now-opened)} | {summary()} | Last event {clock(now-stamp)} ago | {model.upper()}/{effort.upper()}')
     with tempfile.TemporaryDirectory(prefix='dsh-chat-') as tmp:
         patch = Path(tmp) / 'selection.yml'
         patch.write_text('- id: agent-default-model\n  config:\n    provider: deepseek-official\n    model: '+MODELS[model]+'\n    reasoningEffort: '+effort+'\n', encoding='utf-8')
@@ -95,11 +101,22 @@ def run_turn(prompt, sid, model, effort, opened, cwd, permission, heartbeat=5):
                         try: save(sid, model, effort, cwd)
                         except OSError as exc: out('[Index warning]', exc)
                     if kind == 'session': out('[Session]', sid)
-                    elif kind == 'status': out('[Status]', phase, 'step='+str(ev['step']) if 'step' in ev else '')
-                    elif kind == 'thinking': out('[Reasoning received]')
+                    elif kind == 'status':
+                        if 'step' in ev:
+                            with lock: step = ev['step']
+                        if verbose: out('[Status]', phase, 'step='+str(ev['step']) if 'step' in ev else '')
+                    elif kind == 'thinking':
+                        if verbose: out('[Reasoning received]')
                     elif kind == 'tool_call':
-                        phase = 'Tool: '+str(ev.get('tool', '?')); out('[Tool]', ev.get('tool', '?'))
-                    elif kind == 'tool_result': out('[Tool result]', ev.get('status', '?'))
+                        tool = str(ev.get('tool', '?'))
+                        with lock: calls[tool] += 1
+                        phase = 'Tool: '+tool
+                        if verbose: out('[Tool]', tool)
+                    elif kind == 'tool_result':
+                        result = str(ev.get('status', '?'))
+                        with lock: results[result] += 1
+                        if verbose or result not in ('completed', 'success'):
+                            out('[Tool result]', result)
                     elif kind == 'error': out('[Error]', ev.get('message', ev))
                     elif kind == 'final': final = ev
                     latest = (time.monotonic(), str(phase))
@@ -129,6 +146,7 @@ def run_turn(prompt, sid, model, effort, opened, cwd, permission, heartbeat=5):
     ok = rc == 0 and isinstance(reason, dict) and reason.get('kind') == 'completed' and bool(sid)
     now = time.monotonic()
     out(f'[{"Completed" if ok else "Failed/unverified"}] Turn {clock(now-started)} | Session {clock(now-opened)} | exit={rc}')
+    out('[Activity]', summary())
     if final and final.get('text'): out('\nDeepSeek >\n'+final['text'])
     if not ok: out('Final reason:', reason, '\nCheck errors before continuing. No automatic retry.')
     return sid, ok
@@ -140,8 +158,10 @@ def main():
     p.add_argument('--model', choices=MODELS)
     p.add_argument('--reasoning', choices=EFFORTS)
     p.add_argument('--read-only', action='store_true')
+    p.add_argument('--verbose', action='store_true', help='Show individual DSH events')
     a = p.parse_args()
     if a.list: list_sessions(); return
+    verbose = a.verbose
     sid = a.session; previous = load(sid)
     model = a.model or previous.get('model', 'flash'); effort = a.reasoning or previous.get('effort', 'high')
     if model not in MODELS: model = 'flash'
@@ -149,8 +169,8 @@ def main():
     cwd = os.getcwd(); opened = time.monotonic(); permission = 'read-only' if a.read_only else 'workspace-write'
     if previous.get('cwd') and os.path.realpath(previous['cwd']) != os.path.realpath(cwd):
         p.error('Resume from original directory: '+previous['cwd'])
-    def status(): out(f'Model: {MODELS[model]} | Reasoning: {effort.upper()} | Provider: deepseek-official\nSession: {sid or "New"} | Elapsed: {clock(time.monotonic()-opened)}\nDirectory: {cwd} | Permission: {permission} | Approval: never')
-    out('DSH Chat | Enter = newline | Ctrl+D = submit | empty Ctrl+D or /exit = quit\n/help /model /reasoning /status /id /list /exit'); status()
+    def status(): out(f'Model: {MODELS[model]} | Reasoning: {effort.upper()} | Provider: deepseek-official\nSession: {sid or "New"} | Elapsed: {clock(time.monotonic()-opened)}\nDirectory: {cwd} | Permission: {permission} | Approval: never | Display: {"verbose" if verbose else "compact"}')
+    out('DSH Chat | Enter = newline | Ctrl+D = submit | empty Ctrl+D or /exit = quit\n/help /model /reasoning /display /status /id /list /exit'); status()
     try:
         while True:
             out(f'\n[{model.upper()} | {effort.upper()} | {clock(time.monotonic()-opened)}] You >')
@@ -169,6 +189,9 @@ def main():
                     "  /reasoning high   Select High reasoning\n"
                     "  /reasoning max    Select Max reasoning\n"
                     "  /effort [level]   Alias for /reasoning\n"
+                    "  /display          Show current display mode\n"
+                    "  /display compact  Group activity, show final answer (default)\n"
+                    "  /display verbose  Show individual DSH events\n"
                     "  /status           Show model, effort, permissions and elapsed time\n"
                     "  /id               Show current session ID\n"
                     "  /list             List indexed and discoverable sessions\n"
@@ -181,11 +204,16 @@ def main():
                     "  dsh-chat --list                   List sessions\n"
                     "  dsh-chat --model flash --reasoning max\n"
                     "  dsh-chat --read-only              Start in read-only mode\n"
+                    "  dsh-chat --verbose                Show individual DSH events\n"
                     "  dsh-chat --help                   Show startup options\n"
                     "\nSlash commands are local and do not call the model."
                 )
                 status()
                 continue
+            if prompt == '/display':
+                out('Display:', 'verbose' if verbose else 'compact', '| /display compact or /display verbose'); continue
+            if prompt in ('/display compact', '/display verbose'):
+                verbose = prompt.endswith('verbose'); status(); continue
             if prompt == '/status': status(); continue
             if prompt == '/id': out(sid or 'No session yet'); continue
             if prompt == '/list': list_sessions(); continue
@@ -198,7 +226,7 @@ def main():
                     try: save(sid, model, effort, cwd)
                     except OSError as exc: out('[Index warning]', exc)
                 status(); continue
-            sid, ok = run_turn(prompt, sid, model, effort, opened, cwd, permission)
+            sid, ok = run_turn(prompt, sid, model, effort, opened, cwd, permission, heartbeat=5 if verbose else 15, verbose=verbose)
             if not ok and not sid: out('No confirmed Session ID. Next prompt would start a new session.')
     except KeyboardInterrupt: out('\nInterrupted.')
     finally: out('Session:', sid or 'None', '| CLI elapsed:', clock(time.monotonic()-opened))
