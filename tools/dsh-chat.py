@@ -3,6 +3,10 @@
 import argparse
 from collections import Counter
 import hashlib
+import difflib
+import re
+import shutil
+import sys
 import json
 import os
 from pathlib import Path
@@ -170,33 +174,197 @@ def list_sessions():
     for sid, (stamp, cwd, sel) in sorted(found.items(), key=lambda x: x[1][0], reverse=True):
         out(time.strftime('%Y-%m-%d %H:%M', time.localtime(stamp)), sid, sel, cwd)
 
+# Headless JSON events are committed messages, not token deltas:
+# https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/bundle/headless/src/json-stream.ts
+SENSITIVE = re.compile(r'(?i)(?:password|passwd|secret|token|api[_-]?key|authorization|credential|private[_-]?key|bearer\s+|\bsk-[a-z0-9])')
+EXPLORE = {'read', 'grep', 'glob', 'ops_inspect_local_file', 'ops_grep', 'ops_glob'}
+MODIFY = {'edit', 'write', 'apply_patch', 'ops_edit_file'}
+
+def safe_text(value, limit=300):
+    value = ''.join(c if c.isprintable() or c in '\n\t' else ' ' for c in str(value))
+    # Conservative: never echo any line likely to contain a credential.
+    lines = ['[redacted: possibly sensitive]' if SENSITIVE.search(line) else line for line in value.splitlines()]
+    text = '\n'.join(lines)
+    return text if len(text) <= limit else text[:limit] + ' … [truncated]'
+
+def file_snapshot(cwd, target):
+    if not isinstance(target, str) or not target: return None
+    try:
+        path = Path(target)
+        if not path.is_absolute(): path = Path(cwd) / path
+        if path.is_symlink() or not path.is_file() or path.stat().st_size > 128*1024: return None
+        data = path.read_bytes()
+        if b'\0' in data: return None
+        return data.decode('utf-8')
+    except (OSError, UnicodeError): return None
+
+class Terminal:
+    def __init__(self, stream=None, tty=None):
+        self.stream = stream or sys.stdout
+        self.tty = (self.stream.isatty() and os.environ.get('TERM') != 'dumb') if tty is None else tty
+        self.lock = threading.RLock(); self.active = False
+    def clear(self):
+        if self.active:
+            self.stream.write('\r\x1b[2K'); self.active = False
+    def say(self, message):
+        with self.lock:
+            self.clear(); self.stream.write(str(message)+'\n'); self.stream.flush()
+    def status(self, message):
+        with self.lock:
+            if self.tty:
+                self.clear()
+                width = max(1, shutil.get_terminal_size((80, 24)).columns - 1)
+                # ascii-safe truncation also avoids wrapping on narrow terminals.
+                message = ''.join(c if ord(c) < 127 else '?' for c in message)
+                self.stream.write('\r'+message[:width]); self.active = True
+            else:
+                self.stream.write(message+'\n')
+            self.stream.flush()
+    def close(self):
+        with self.lock: self.clear(); self.stream.flush()
+
+class Activity:
+    def __init__(self, terminal, cwd, verbose=False, clock_fn=time.monotonic):
+        self.term = terminal; self.cwd = cwd; self.verbose = verbose; self.now = clock_fn
+        self.started = self.last_event = self.now(); self.pending = {}; self.plan = []
+        self.group = []; self.buffer = ''; self.calls = Counter(); self.errors = 0
+        self.reads = set(); self.changed = set(); self.final = None; self.lines = []
+        self.lock = threading.RLock()
+    def emit(self, text):
+        self.term.say(text); self.lines.append(text)
+    def flush_group(self):
+        if self.group:
+            self.emit('• Explored\n'+'\n'.join('  '+x for x in self.group[:20]) +
+                      (f'\n  … {len(self.group)-20} more' if len(self.group)>20 else ''))
+            self.group.clear()
+    def flush_text(self):
+        if self.buffer.strip():
+            self.flush_group(); self.emit('• '+safe_text(self.buffer.strip(), 1200))
+        self.buffer = ''
+    def current(self):
+        with self.lock:
+            active = [safe_text(t['content'], 80) for t in self.plan if t['status']=='in_progress']
+            actions = [v['label'] for v in self.pending.values() if v['tool'] != 'todo_write']
+            return ' · '.join((active[:1] + actions[:1]) or ['Waiting for agent'])
+    def tick(self):
+        with self.lock:
+            self.term.status(f'Working ({clock(self.now()-self.started)} · {self.current()} · last event {clock(self.now()-self.last_event)} ago · Ctrl+C to interrupt)')
+    def event(self, ev):
+        with self.lock:
+            self.last_event = self.now(); kind = ev.get('type')
+            if kind == 'thinking': return
+            if kind == 'text':
+                text = ev.get('text')
+                if isinstance(text, str):
+                    if text.startswith(self.buffer): self.buffer = text
+                    elif not self.buffer.endswith(text): self.buffer += text
+                return
+            if kind == 'tool_call':
+                self.flush_text()
+                name = str(ev.get('tool', '?')); args = ev.get('input')
+                args = args if isinstance(args, dict) else {}
+                label = tool_label(name, args); call_id = ev.get('callId')
+                target = args.get('file_path') or args.get('path')
+                patch_targets = re.findall(r'^\*\*\* (?:Add File|Update File|Delete File|Move to): (.+)$', str(args.get('input','')), re.M)[:20] if name == 'apply_patch' else []
+                call = dict(tool=name, args=args, label=safe_text(label), start=self.now(), target=target,
+                            before=file_snapshot(self.cwd, target) if name in MODIFY else None,
+                            patch_before={p: file_snapshot(self.cwd, p) for p in patch_targets})
+                if isinstance(call_id, str): self.pending[call_id] = call
+                self.calls[name] += 1
+                if name not in EXPLORE: self.flush_group()
+                if name == 'bash':
+                    command = safe_text(args.get('command', '[command unavailable]'), 500)
+                    self.emit('• Running\n  $ '+command.replace('\n','\n  ') +
+                              ('\n  cwd: '+safe_text(args['workdir'], 200) if isinstance(args.get('workdir'), str) else ''))
+                elif self.verbose: self.emit('• '+safe_text(label))
+                return
+            if kind == 'tool_result':
+                call = self.pending.pop(ev.get('callId'), None)
+                if not call:
+                    if ev.get('status') != 'completed' or ev.get('error'): self.emit('• Tool error: '+safe_text(ev.get('error') or ev.get('result','unknown')))
+                    return
+                name, args = call['tool'], call['args']; result = str(ev.get('result',''))
+                success = ev.get('status') == 'completed' and not ev.get('error')
+                if not success:
+                    self.errors += 1; self.flush_group()
+                    self.emit('• Tool failed: '+safe_text(name)+'\n  '+safe_text(ev.get('error') or result or ev.get('status'), 600).replace('\n','\n  ')); return
+                if name == 'todo_write':
+                    plan = args.get('todos')
+                    if isinstance(plan, list) and all(isinstance(t,dict) and isinstance(t.get('content'),str) and t.get('status') in ('pending','in_progress','completed') for t in plan) and plan != self.plan:
+                        self.plan = plan; self.flush_group()
+                        self.emit('Plan · '+str(sum(t['status']=='completed' for t in plan))+'/'+str(len(plan))+' completed (agent reported)\n\n'+'\n'.join('  '+{'pending':'[ ]','in_progress':'[>]','completed':'[x]'}[t['status']]+' '+safe_text(t['content'],200) for t in plan))
+                elif name in EXPLORE:
+                    target = args.get('path') or args.get('file_path') or ''
+                    if name in ('read','ops_inspect_local_file'):
+                        self.reads.add(str(target)); label = 'Read '+safe_text(target or 'file',200)
+                    elif 'grep' in name: label = 'Searched for '+safe_text(args.get('pattern',''),150)
+                    else: label = 'Found paths matching '+safe_text(args.get('pattern',''),150)
+                    self.group.append(label)
+                    if self.verbose: self.emit('  '+label)
+                elif name == 'bash':
+                    self.flush_group(); command=safe_text(args.get('command','[unavailable]'),200).replace('\n',' ')
+                    marker = re.search(r'\[exit code: ([^\]]+)\]', result)
+                    bad = bool(marker or '[timed out after ' in result or '[killed by signal:' in result or '[stopped:' in result)
+                    if bad: self.errors += 1
+                    if ev.get('truncated'): status = 'result truncated; exit unknown'
+                    elif '[still running after ' in result or args.get('run_in_background'): status = 'background job submitted or promoted; completion not observed'
+                    elif bad: status = 'command failed or interrupted'
+                    elif re.search(r'(?m)^Submitted batch job \d+\s*$', result): status = 'Slurm job submitted; experiment completion not observed'
+                    else: status = 'tool completed; no failure marker reported'
+                    output = '\n'.join(result.splitlines()[-4:])
+                    self.emit('• Ran '+command+'\n  '+status+f' · {self.now()-call["start"]:.2f}s'+ ('\n  '+safe_text(output,600).replace('\n','\n  ') if output else ''))
+                elif name == 'apply_patch':
+                    labels = []
+                    for target, before in call['patch_before'].items():
+                        after = file_snapshot(self.cwd, target)
+                        if before != after:
+                            self.changed.add(str(target)); labels.append(safe_text(target, 160))
+                    self.emit('• Applied patch' + (': '+', '.join(labels) if labels else ' (file changes not independently confirmed)'))
+                elif name in MODIFY:
+                    target=call['target']; after=file_snapshot(self.cwd,target)
+                    label='Updated '+safe_text(target or name,200)
+                    if call['before'] is not None and after is not None and call['before'] != after:
+                        diff=list(difflib.unified_diff(call['before'].splitlines(),after.splitlines(),lineterm=''))
+                        plus=sum(x.startswith('+') and not x.startswith('+++') for x in diff); minus=sum(x.startswith('-') and not x.startswith('---') for x in diff)
+                        label+=f' (+{plus} -{minus})'; self.changed.add(str(target))
+                        snippet='\n'.join(diff[2:12]); label+=('\n  '+safe_text(snippet,600).replace('\n','\n  ') if snippet else '')
+                    elif target and call['before'] is None and after is not None:
+                        label='Wrote '+safe_text(target,200); self.changed.add(str(target))
+                    else: label+=' (tool reported completion; change not independently confirmed)'
+                    self.emit('• '+label)
+                elif name in ('job_list','job_output','job_kill'):
+                    self.emit('• '+name+'\n  '+safe_text(result,600).replace('\n','\n  '))
+                elif self.verbose: self.emit('• '+safe_text(name)+' completed\n  '+safe_text(result,400).replace('\n','\n  '))
+                return
+            if kind == 'error':
+                self.flush_text(); self.flush_group(); self.errors += 1; self.emit('• Error: '+safe_text(ev.get('message','unknown'),600)); return
+            if kind == 'final':
+                self.final = ev; self.flush_group()
+                text=ev.get('text') if isinstance(ev.get('text'),str) else ''
+                if self.buffer.strip() and self.buffer.strip() != text.strip(): self.flush_text()
+                self.buffer=''
+            elif self.verbose and kind == 'status':
+                pass
+    def finish(self, interrupted=False):
+        with self.lock:
+            if interrupted or self.final is None: self.flush_text()
+            self.flush_group(); self.term.close()
+            if self.final and self.final.get('text'): self.emit('\nDeepSeek >\n'+str(self.final['text']))
+            summary=f'Worked for {clock(self.now()-self.started)} · Commands: {self.calls["bash"]} · Files read: {len(self.reads)} · Confirmed file changes: {len(self.changed)} · Tool/command errors: {self.errors}'
+            if self.pending: summary+=f' · Unresolved calls: {len(self.pending)}'
+            if interrupted: summary+='\nInterrupted; partial file changes may remain. Detached Slurm jobs may continue.'
+            self.emit(summary)
+            return summary
+
+
 def run_turn(prompt, sid, model, effort, opened, cwd, permission, heartbeat=5, verbose=False, activity=None):
-    started = time.monotonic(); latest = (started, 'Starting DSH'); stop = threading.Event()
-    final = None; proc = None
-    step = '?'; calls = Counter(); results = Counter(); lock = threading.Lock()
-    pending = {}; todos = []; last_plan = None; last_text = ''
     if activity is None: activity = {}
-    activity['plan'] = []
-    before = git_snapshot(cwd)
-    def plan_lines():
-        icons = {'pending': '[ ]', 'in_progress': '[>]', 'completed': '[x]'}
-        return [icons[t['status']] + ' ' + brief(t['content'], 220) for t in todos]
-    def finish_changes():
-        activity['changes'] = change_report(before, cwd)
-        show_changes(activity['changes'])
-    def summary():
-        with lock:
-            active = [brief(t['content']) for t in todos if t['status'] == 'in_progress']
-            doing = [v[1] for v in pending.values() if v[0] != 'todo_write']
-            done = sum(t['status'] == 'completed' for t in todos)
-            plan = f'Plan {done}/{len(todos)} | ' if todos else ''
-            task = '; '.join(active[:2]) or 'No active plan item reported'
-            action = '; '.join(doing[:2]) or 'Awaiting next agent event'
-            return f'{plan}{task} | {action}'
+    activity['plan'] = []; before = git_snapshot(cwd)
+    display = Activity(Terminal(), cwd, verbose); stop = threading.Event()
+    proc = None; rc = None; interrupted = False; failure = None
     def monitor():
-        while not stop.wait(heartbeat):
-            now = time.monotonic(); stamp, phase = latest
-            out(f'[Pending] Turn {clock(now-started)} | Session {clock(now-opened)} | Last event {clock(now-stamp)} ago | {model.upper()}/{effort.upper()} | {phase}' if verbose else f'[Working] Turn {clock(now-started)} | Session {clock(now-opened)} | {summary()} | Last event {clock(now-stamp)} ago | {model.upper()}/{effort.upper()}')
+        interval = 1 if display.term.tty else max(15, heartbeat)
+        while not stop.wait(interval): display.tick()
     with tempfile.TemporaryDirectory(prefix='dsh-chat-') as tmp:
         patch = Path(tmp) / 'selection.yml'
         patch.write_text(selection_patch(model, effort), encoding='utf-8')
@@ -205,81 +373,31 @@ def run_turn(prompt, sid, model, effort, opened, cwd, permission, heartbeat=5, v
         cmd += ['-']
         with tempfile.TemporaryFile(mode='w+', encoding='utf-8') as task:
             task.write(prompt); task.seek(0)
-            out(f'[Starting] {MODELS[model]} | {effort.upper()}')
+            display.emit(f'[Starting] {MODELS[model]} | {effort.upper()}')
             th = threading.Thread(target=monitor, daemon=True); th.start()
             try:
                 proc = subprocess.Popen(cmd, stdin=task, stdout=subprocess.PIPE, text=True, encoding='utf-8', errors='replace', start_new_session=True)
                 for line in proc.stdout:
                     try: ev = json.loads(line)
-                    except ValueError: out(line.rstrip()); continue
+                    except ValueError:
+                        display.emit('• DSH output: '+safe_text(line,600)); continue
                     if not isinstance(ev, dict): continue
-                    kind = ev.get('type', 'unknown')
-                    phase = ev.get('phase') or kind
+                    kind = ev.get('type')
                     if kind in ('session', 'final') and ev.get('sessionId'):
                         returned = ev['sessionId']
-                        if sid and returned != sid:
-                            raise RuntimeError('DSH returned an unexpected session ID')
+                        if sid and returned != sid: raise RuntimeError('DSH returned an unexpected session ID')
                         sid = returned
                         try: save(sid, model, effort, cwd)
-                        except OSError as exc: out('[Index warning]', exc)
-                    if kind == 'session': out('[Session]', sid)
-                    elif kind == 'status':
-                        if 'step' in ev:
-                            with lock: step = ev['step']
-                        if verbose: out('[Status]', phase, 'step='+str(ev['step']) if 'step' in ev else '')
-                    elif kind == 'thinking':
-                        if verbose: out('[Reasoning received]')
-                    elif kind == 'text':
-                        message = ev.get('text')
-                        if isinstance(message, str) and message.strip() and message != last_text:
-                            last_text = message
-                            if not verbose: out('[Agent update]', brief(message, 300))
-                            else: out('[Agent text]', message)
-                    elif kind == 'tool_call':
-                        tool = str(ev.get('tool', '?'))
-                        args = ev.get('input')
-                        label = tool_label(tool, args)
-                        call_id = ev.get('callId')
-                        with lock:
-                            calls[tool] += 1
-                            if isinstance(call_id, str) and call_id:
-                                pending[call_id] = (tool, label, args)
-                        phase = 'Tool: '+tool
-                        if verbose: out('[Tool]', label)
-                    elif kind == 'tool_result':
-                        result = str(ev.get('status', '?'))
-                        with lock:
-                            results[result] += 1
-                            call = pending.pop(ev.get('callId'), None)
-                        success = result in ('completed', 'success') and not ev.get('error')
-                        if call and call[0] == 'todo_write' and success:
-                            args = call[2]
-                            proposed = args.get('todos') if isinstance(args, dict) else None
-                            if isinstance(proposed, list) and all(isinstance(t, dict) and
-                               isinstance(t.get('content'), str) and t.get('status') in
-                               ('pending', 'in_progress', 'completed') for t in proposed):
-                                with lock:
-                                    todos = proposed
-                                    activity['plan'] = plan_lines()
-                                if activity['plan'] != last_plan:
-                                    last_plan = list(activity['plan'])
-                                    out('[Plan] Agent-reported checklist')
-                                    for item in last_plan[:20]: out('  ' + item)
-                                    if len(last_plan) > 20: out('  ... use /plan')
-                        if verbose or not success:
-                            out('[Tool result]', call[1] if call else '', result)
-                    elif kind == 'error': out('[Error]', ev.get('message', ev))
-                    elif kind == 'final': final = ev
-                    latest = (time.monotonic(), str(phase))
+                        except OSError as exc: display.emit('[Index warning] '+safe_text(exc))
+                    if kind == 'session': display.emit('[Session] '+safe_text(sid))
+                    display.event(ev)
                 rc = proc.wait()
             except KeyboardInterrupt:
-                out('\n[Interrupted] Stopping current DSH invocation. Partial changes may remain.')
-                activity['interrupted'] = True
-                return sid, False
+                interrupted = True; activity['interrupted'] = True
             except (OSError, RuntimeError) as exc:
-                out('[Error]', exc); return sid, False
+                failure = str(exc); display.emit('• Error: '+safe_text(exc))
             finally:
-                stop.set(); th.join()
+                stop.set(); th.join(); display.term.close()
                 if proc is not None:
                     if proc.poll() is None:
                         try: os.killpg(proc.pid, signal.SIGINT)
@@ -294,14 +412,14 @@ def run_turn(prompt, sid, model, effort, opened, cwd, permission, heartbeat=5, v
                                 except ProcessLookupError: pass
                                 proc.wait()
                     if proc.stdout: proc.stdout.close()
-                finish_changes()
-    reason = (final or {}).get('reason') or {}
-    ok = rc == 0 and isinstance(reason, dict) and reason.get('kind') == 'completed' and bool(sid)
-    now = time.monotonic()
-    out(f'[{"Completed" if ok else "Failed/unverified"}] Turn {clock(now-started)} | Session {clock(now-opened)} | exit={rc}')
-    if verbose: out('[Activity]', summary())
-    if final and final.get('text'): out('\nDeepSeek >\n'+final['text'])
-    if not ok: out('Final reason:', reason, '\nCheck errors before continuing. No automatic retry.')
+                activity['changes'] = change_report(before, cwd)
+                activity['plan'] = [{'pending':'[ ]','in_progress':'[>]','completed':'[x]'}[t['status']]+' '+safe_text(t['content'],220) for t in display.plan]
+                show_changes(activity['changes'])
+                summary = display.finish(interrupted)
+                activity['summary'] = summary
+    reason = (display.final or {}).get('reason') or {}
+    ok = not interrupted and failure is None and rc == 0 and isinstance(reason, dict) and reason.get('kind') == 'completed' and bool(sid)
+    if not ok: out('[Failed/unverified] Final reason:', reason, '| exit:', rc, '\nCheck errors before continuing. No automatic retry.')
     return sid, ok
 
 def main():
@@ -324,7 +442,7 @@ def main():
     if previous.get('cwd') and os.path.realpath(previous['cwd']) != os.path.realpath(cwd):
         p.error('Resume from original directory: '+previous['cwd'])
     def status(): out(f'Model: {MODELS[model]} | Reasoning: {effort.upper()} | Provider: deepseek-official\nSession: {sid or "New"} | Elapsed: {clock(time.monotonic()-opened)}\nDirectory: {cwd} | Permission: {permission} | Approval: never | Display: {"verbose" if verbose else "compact"}\nSubagents: OFF | Remaining budget: 0 | Temporary authorization: unsupported')
-    out('DSH Chat | Enter = newline | Ctrl+D = submit | empty Ctrl+D or /exit = quit\n/help /model /reasoning /display /plan /changes /diff /subagents /status /id /list /exit'); status()
+    out('DSH Chat | Enter = newline | Ctrl+D = submit | empty Ctrl+D or /exit = quit\n/help /model /reasoning /display /activity /plan /changes /diff /subagents /status /id /list /exit'); status()
     try:
         while True:
             out(f'\n[{model.upper()} | {effort.upper()} | {clock(time.monotonic()-opened)}] You >')
@@ -346,6 +464,7 @@ def main():
                     "  /display          Show current display mode\n"
                     "  /display compact  Group activity, show final answer (default)\n"
                     "  /display verbose  Show individual DSH events\n"
+                    "  /activity         Show the last task activity summary\n"
                     "  /plan             Show the latest agent-reported task checklist\n"
                     "  /changes          Show last turn's net Git-visible changes\n"
                     "  /diff             Show all current tracked Git changes and untracked names\n"
@@ -372,6 +491,8 @@ def main():
                 out('Display:', 'verbose' if verbose else 'compact', '| /display compact or /display verbose'); continue
             if prompt in ('/display compact', '/display verbose'):
                 verbose = prompt.endswith('verbose'); status(); continue
+            if prompt == '/activity':
+                out(activity.get('summary', 'No task recorded in this CLI.')); continue
             if prompt == '/plan':
                 out('[Plan] Agent-reported checklist (not independent verification)')
                 for item in activity.get('plan') or ['No checklist reported in this CLI turn.']: out('  ' + item)
