@@ -1,0 +1,72 @@
+{
+  "study_id": "icml-m0-synthetic-v1",
+  "status": "prespecified-before-execution",
+  "implementation_version": "runner-v2; same scientific design, Pearson edge-case reporting fixed",
+  "random_seeds": [
+    11,
+    29,
+    47,
+    71,
+    101,
+    131,
+    163,
+    197,
+    227,
+    263
+  ],
+  "scenarios": [
+    "stable_shared",
+    "partial_private",
+    "group_rotation",
+    "nuisance_sign_reversal"
+  ],
+  "train_groups": 8,
+  "independent_test_groups": 4,
+  "samples_per_group": [
+    32,
+    128
+  ],
+  "source_dimensions": 8,
+  "target_dimensions": 8,
+  "shared_dimensions": {
+    "stable_shared": 4,
+    "partial_private": 2,
+    "group_rotation": 4,
+    "nuisance_sign_reversal": 4
+  },
+  "noise_std": 0.35,
+  "private_signal_std": 1.0,
+  "ridge_alpha": 1.0,
+  "source_pca_rank": 4,
+  "reduced_rank": 4,
+  "group_risk_lambda": 0.5,
+  "methods": [
+    "ridge",
+    "source_pca_ridge",
+    "reduced_rank_ridge",
+    "cca_linear",
+    "orthogonal_procrustes",
+    "pooled_oof_shrinkage",
+    "group_robust_ridge",
+    "gcpra_diagonal_gate",
+    "oracle_conditional_mean"
+  ],
+  "primary_metrics": [
+    "mean_group_mse",
+    "worst_group_mse",
+    "mean_group_rmse",
+    "worst_group_rmse"
+  ],
+  "secondary_metrics": [
+    "mean_group_r2",
+    "mean_group_pearson",
+    "mean_operator_seconds"
+  ],
+  "gcpra_basis": "fixed_native_target_coordinates; no learned basis",
+  "gate_range": [
+    0.0,
+    1.0
+  ],
+  "evaluation": "all observations in each independent held-out environment; no held-out fitting or selection",
+  "compute": "CPU only; NumPy and SciPy; no real-world data or GPU"
+}
