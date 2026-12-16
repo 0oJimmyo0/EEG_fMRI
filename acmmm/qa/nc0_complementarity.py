@@ -1,4 +1,4 @@
-"""NC-0 functional complementarity evaluation on ds006040 GRADON runs."""
+"""NC-0 / NC-0R functional complementarity utilities on ds006040 GRADON runs."""
 
 from __future__ import annotations
 
@@ -14,49 +14,105 @@ PRIMARY_SUBS: tuple[str, ...] = ("sub-001", "sub-002", "sub-004", "sub-005", "su
 ALL_SUBS: tuple[str, ...] = ("sub-001", "sub-002", "sub-004", "sub-005", "sub-006", "sub-007", "sub-008", "sub-009")
 
 
-def parse_gradcpt_beh_tsv(tsv_path: Path) -> tuple[np.ndarray, np.ndarray]:
-    """Parse a GRADON _beh.tsv into trial ImgType (450,) and assigned RT in ms (450,)."""
+def parse_gradcpt_beh_tsv(
+    tsv_path: Path,
+    cutoff_mode: str = "comment_320",
+) -> tuple[np.ndarray, np.ndarray]:
+    """Parse a GRADON _beh.tsv using MoonBrainLab CPT_withinSubject1_v2.m RT assignment.
+
+    cutoff_mode:
+      - 'comment_320': RTCutOff = [560.0, 320.0] (70% / 40% of 800 ms per MATLAB comments).
+      - 'literal_1120': RTCutOff = [560.0, 1120.0] (literal line 643 expression).
+    """
+    if cutoff_mode == "comment_320":
+        c_high, c_low = 560.0, 320.0
+    elif cutoff_mode == "literal_1120":
+        c_high, c_low = 560.0, 1120.0
+    else:
+        raise ValueError(f"Unknown cutoff_mode: {cutoff_mode}")
+
     with tsv_path.open() as fh:
         rows = list(csv.DictReader(fh, delimiter="\t"))
-    by_t: dict[int, list[dict[str, str]]] = {}
-    for row in rows:
-        by_t.setdefault(int(row["Trial"]), []).append(row)
 
-    presses: list[float] = []
-    for t in range(1, 451):
-        for row in by_t.get(t, []):
-            rt = float(row["RT"])
-            if rt > 0.0:
-                abs_ms = (t - 1) * 800.0 + rt
-                if not presses or (abs_ms - presses[-1]) >= 150.0:
-                    presses.append(abs_ms)
+    cur_rt = np.array([float(r["RT"]) for r in rows], dtype=np.float64)
+    trials = np.array([int(r["Trial"]) for r in rows], dtype=np.int64)
+    imgs = np.array([int(r["ImgType"]) for r in rows], dtype=np.int64)
+    press_cond = int(rows[0]["PressedTask"])
+    last_trial = int(trials[-1])
 
-    trial_img = np.array([int(by_t[t][0]["ImgType"]) for t in range(1, 451)], dtype=np.int64)
-    assigned_rt = np.full(450, np.nan, dtype=np.float64)
-    for p_ms in presses:
-        t = int(p_ms // 800.0) + 1
-        rt = p_ms - (t - 1) * 800.0
-        if t > 450:
-            continue
-        if rt < 150.0 and t > 1 and np.isnan(assigned_rt[t - 2]):
-            assigned_rt[t - 2] = 800.0 + rt
-        elif np.isnan(assigned_rt[t - 1]):
-            assigned_rt[t - 1] = rt
-    return trial_img, assigned_rt
+    fri = np.concatenate([[0], np.where(np.diff(trials) == 1)[0] + 1])
+    rri = np.where(np.diff(trials) == 0)[0] + 1
+    image_cat = imgs[fri]
+    new_rt = np.zeros(last_trial, dtype=np.float64)
+
+    if cur_rt[0] > 0.0:
+        new_rt[0] = cur_rt[0]
+    elif last_trial > 1 and 0.0 < cur_rt[fri[1]] < c_low:
+        new_rt[0] = 800.0 + cur_rt[fri[1]]
+    else:
+        new_rt[0] = 0.0
+
+    for i in range(1, last_trial):
+        ti = fri[i]
+        rt_val = cur_rt[ti]
+        if rt_val > c_high or (0.0 < rt_val < c_low):
+            if rt_val > c_high:
+                new_rt[i] = rt_val
+            elif new_rt[i - 1] <= 0.0:
+                new_rt[i - 1] = rt_val + 800.0
+
+    for i in range(1, last_trial):
+        ti = fri[i]
+        rt_val = cur_rt[ti]
+        if c_low <= rt_val <= c_high:
+            if new_rt[i] == 0.0 and new_rt[i - 1] != 0.0:
+                new_rt[i] = rt_val
+            if new_rt[i] != 0.0 and new_rt[i - 1] == 0.0:
+                new_rt[i - 1] = rt_val + 800.0
+            if new_rt[i] == 0.0 and new_rt[i - 1] == 0.0:
+                mid = 0.5 * (c_high + c_low)
+                if rt_val <= mid and image_cat[i - 1] == press_cond:
+                    new_rt[i - 1] = rt_val + 800.0
+                elif rt_val > mid and image_cat[i - 1] == press_cond:
+                    new_rt[i] = rt_val
+
+    for ti in rri:
+        t_idx = int(trials[ti]) - 1
+        if new_rt[t_idx] == 0.0 and cur_rt[ti] > 0.0:
+            new_rt[t_idx] = cur_rt[ti]
+
+    assigned_rt = np.where(new_rt > 0.0, new_rt, np.nan)
+    return image_cat, assigned_rt
 
 
-def compute_run_trial_vtc(trial_img: np.ndarray, assigned_rt: np.ndarray) -> np.ndarray:
+def compute_run_trial_vtc(
+    trial_img: np.ndarray,
+    assigned_rt: np.ndarray,
+    press_cond: int = 6,
+    smooth_fwhm_trials: float | None = None,
+) -> np.ndarray:
     """Compute Esterman et al. (2013) Variance Time Course (VTC) across 450 trials."""
-    go_valid = (trial_img == 6) & np.isfinite(assigned_rt)
+    go_valid = (trial_img == press_cond) & np.isfinite(assigned_rt)
     if int(np.sum(go_valid)) < 2:
         raise ValueError("Insufficient valid Go responses to compute VTC")
     mu_rt = float(np.mean(assigned_rt[go_valid]))
     sd_rt = float(np.std(assigned_rt[go_valid]))
     if sd_rt <= 0.0:
         raise ValueError("Zero Go RT standard deviation")
-    idx_all = np.arange(450, dtype=np.float64)
+    idx_all = np.arange(len(trial_img), dtype=np.float64)
     rt_interp = np.interp(idx_all, idx_all[go_valid], assigned_rt[go_valid])
-    return np.abs(rt_interp - mu_rt) / sd_rt
+    vtc = np.abs(rt_interp - mu_rt) / sd_rt
+    if smooth_fwhm_trials is not None and smooth_fwhm_trials > 0.0:
+        sigma = float(smooth_fwhm_trials) / (2.0 * np.sqrt(2.0 * np.log(2.0)))
+        half = int(np.ceil(3.0 * sigma))
+        kx = np.arange(-half, half + 1, dtype=np.float64)
+        ker = np.exp(-0.5 * (kx / sigma) ** 2)
+        ker /= np.sum(ker)
+        # Normalized edge-renormalized convolution (no zero-padding bias)
+        num = np.convolve(vtc, ker, mode="same")
+        den = np.convolve(np.ones_like(vtc), ker, mode="same")
+        vtc = num / den
+    return vtc
 
 
 def summarize_window_behavior(
@@ -66,13 +122,14 @@ def summarize_window_behavior(
     trial_img: np.ndarray,
     assigned_rt: np.ndarray,
     vtc_trials: np.ndarray,
+    press_cond: int = 6,
 ) -> dict[str, float]:
     """Compute window-level behavioral endpoints for trials in [t0, t1)."""
     in_win = (s245_onsets >= t0) & (s245_onsets < t1)
     n_trials = int(np.sum(in_win))
     if n_trials < 1:
         raise ValueError(f"Empty behavioral window [{t0}, {t1})")
-    go_mask = in_win & (trial_img == 6)
+    go_mask = in_win & (trial_img == press_cond)
     n_go = int(np.sum(go_mask))
     go_valid = go_mask & np.isfinite(assigned_rt)
     n_go_valid = int(np.sum(go_valid))
@@ -97,7 +154,7 @@ def standardize_train_test(
     x_train: np.ndarray,
     x_test: np.ndarray,
 ) -> tuple[np.ndarray, np.ndarray]:
-    """Train-only column standardization; zero out zero-variance columns."""
+    """Train-only column standardization; zero out near-zero-variance columns."""
     mu = np.mean(x_train, axis=0, keepdims=True)
     sd = np.std(x_train, axis=0, keepdims=True)
     valid = sd > 1e-12
@@ -135,17 +192,28 @@ def block_ridge_predict(
     return y_mu + k_te @ alpha
 
 
-def _contiguous_blocked_splits(n_obs: int, n_folds: int = 3) -> list[tuple[np.ndarray, np.ndarray]]:
+def _contiguous_blocked_splits(
+    n_obs: int,
+    n_folds: int = 3,
+    min_train_obs: int = 4,
+) -> list[tuple[np.ndarray, np.ndarray]]:
+    """Build contiguous blocked inner CV splits; refuse degenerate tiny-sample fits."""
+    if n_obs < min_train_obs + 1:
+        raise ValueError(
+            f"Insufficient observations ({n_obs}) for non-degenerate inner CV "
+            f"(requires >= {min_train_obs + 1} so every inner train fold has >= {min_train_obs} rows)"
+        )
+    eff_folds = min(n_folds, n_obs)
     idx = np.arange(n_obs)
-    if n_obs < n_folds:
-        # Leave-one-out fallback when a single run has < 3 windows (e.g. sub-007 run-1)
-        return [(np.delete(idx, i), np.array([i])) for i in range(n_obs)]
-    folds = np.array_split(idx, n_folds)
+    folds = np.array_split(idx, eff_folds)
     splits: list[tuple[np.ndarray, np.ndarray]] = []
     for f in folds:
         mask = np.ones(n_obs, dtype=bool)
         mask[f] = False
-        splits.append((idx[mask], f))
+        tr_idx = idx[mask]
+        if len(tr_idx) < min_train_obs:
+            raise ValueError(f"Inner train fold has {len(tr_idx)} < {min_train_obs} observations")
+        splits.append((tr_idx, f))
     return splits
 
 
@@ -155,20 +223,25 @@ def select_lambdas_inner_cv(
     group_train: np.ndarray,
     inner_mode: str,
     candidate_tuples: list[tuple[float, ...]],
+    min_train_obs: int = 4,
 ) -> tuple[float, ...]:
-    """Select block penalties strictly within the training fold."""
+    """Select block penalties strictly within the training fold; break ties conservatively (max penalty)."""
     if inner_mode == "loso":
         uniq = sorted(set(group_train.tolist()))
+        if len(uniq) < 2:
+            raise ValueError("Inner LOSO requires >= 2 groups")
         splits = [
             (np.where(group_train != g)[0], np.where(group_train == g)[0])
             for g in uniq
         ]
+        for tr_idx, _ in splits:
+            if len(tr_idx) < min_train_obs:
+                raise ValueError(f"Inner LOSO train fold has {len(tr_idx)} < {min_train_obs} observations")
     elif inner_mode == "contiguous":
-        splits = _contiguous_blocked_splits(len(y_train), n_folds=3)
+        splits = _contiguous_blocked_splits(len(y_train), n_folds=3, min_train_obs=min_train_obs)
     else:
         raise ValueError(f"Unknown inner_mode: {inner_mode}")
 
-    # Pre-standardize and precompute per-block Gram matrices per inner split
     split_grams: list[tuple[list[np.ndarray], list[np.ndarray], np.ndarray, np.ndarray]] = []
     for tr_idx, va_idx in splits:
         g_tr_list: list[np.ndarray] = []
@@ -198,8 +271,11 @@ def select_lambdas_inner_cv(
             pred_c = k_va @ alpha
             fold_mses.append(float(np.mean((y_va_c - pred_c) ** 2)))
         macro_mse = float(np.mean(fold_mses))
+        # Break ties conservatively toward larger regularization penalty sum
         if macro_mse < best_mse - 1e-12:
             best_mse = macro_mse
+            best_tuple = lam_tuple
+        elif abs(macro_mse - best_mse) <= 1e-12 and sum(lam_tuple) > sum(best_tuple):
             best_tuple = lam_tuple
     return best_tuple
 
@@ -216,6 +292,20 @@ def safe_pearson_r(y_true: np.ndarray, y_pred: np.ndarray) -> float:
     return float(np.sum(yt * yp) / denom)
 
 
+def _joint_candidate_tuples(n_blocks: int, lambda_grid: tuple[float, ...]) -> list[tuple[float, ...]]:
+    """Bounded train-only joint regularization grid (all blocks share or pair independently for 2-3 blocks)."""
+    if n_blocks == 1:
+        return [(lam,) for lam in lambda_grid]
+    if n_blocks == 2:
+        return [(l1, l2) for l1 in lambda_grid for l2 in lambda_grid]
+    # For >= 3 blocks, allow base blocks (0..n-3) to share one joint lambda_base while neural blocks vary
+    if n_blocks == 3:
+        return [(l0, l0, l1) for l0 in lambda_grid for l1 in lambda_grid]
+    if n_blocks == 4:
+        return [(l0, l0, l1, l2) for l0 in lambda_grid for l1 in lambda_grid for l2 in lambda_grid]
+    return [tuple([lam] * n_blocks) for lam in lambda_grid]
+
+
 def evaluate_loso_models(
     data_by_sub: dict[str, dict[str, np.ndarray]],
     subs: tuple[str, ...],
@@ -223,9 +313,8 @@ def evaluate_loso_models(
     model_blocks: dict[str, list[str]],
     lambda_grid: tuple[float, ...] = LAMBDA_GRID,
 ) -> dict[str, dict]:
-    """Run participant-held-out LOSO evaluation for nested models M0..Mk."""
+    """Run participant-held-out LOSO evaluation with train-only joint block regularization."""
     results: dict[str, dict] = {}
-    base_lam_by_fold: dict[str, float] = {}
 
     for model_name, block_names in model_blocks.items():
         per_sub: dict[str, dict[str, float]] = {}
@@ -241,26 +330,12 @@ def evaluate_loso_models(
 
             if not block_names:
                 y_pred = np.full(len(y_te), float(np.mean(y_tr)), dtype=np.float64)
-                chosen = ()
+                chosen: tuple[float, ...] = ()
             else:
                 b_tr = [np.concatenate([data_by_sub[s][b] for s in tr_subs], axis=0) for b in block_names]
                 b_te = [data_by_sub[te_sub][b] for b in block_names]
-                if len(block_names) == 1:
-                    cands = [(lam,) for lam in lambda_grid]
-                elif model_name == "M2":
-                    cands = [(lam, lam) for lam in lambda_grid]
-                elif len(block_names) == 3 and block_names[:2] == ["M1_hist", "M2_nuis"]:
-                    base_lam = base_lam_by_fold[te_sub]
-                    cands = [(base_lam, base_lam, lam) for lam in lambda_grid]
-                elif len(block_names) == 4 and block_names[:2] == ["M1_hist", "M2_nuis"]:
-                    base_lam = base_lam_by_fold[te_sub]
-                    cands = [(base_lam, base_lam, l1, l2) for l1 in lambda_grid for l2 in lambda_grid]
-                else:
-                    cands = [tuple([lam] * len(block_names)) for lam in lambda_grid]
-
+                cands = _joint_candidate_tuples(len(block_names), lambda_grid)
                 chosen = select_lambdas_inner_cv(b_tr, y_tr, g_tr, inner_mode="loso", candidate_tuples=cands)
-                if model_name == "M2":
-                    base_lam_by_fold[te_sub] = chosen[0]
                 y_pred = block_ridge_predict(b_tr, y_tr, b_te, chosen)
 
             mse = float(np.mean((y_te - y_pred) ** 2))
@@ -278,7 +353,7 @@ def evaluate_loso_models(
             "preds_by_sub": preds_by_sub,
         }
 
-    m0_mse = results["M0"]["macro_mse"]
+    m0_mse = results["M0"]["macro_mse"] if "M0" in results else results[next(iter(model_blocks))]["macro_mse"]
     for model_name in model_blocks:
         results[model_name]["macro_r2"] = 1.0 - (results[model_name]["macro_mse"] / m0_mse)
     return results
@@ -290,14 +365,21 @@ def evaluate_within_subject_run_disjoint(
     target_key: str,
     model_blocks: dict[str, list[str]],
     lambda_grid: tuple[float, ...] = LAMBDA_GRID,
+    min_run_windows: int = 5,
 ) -> dict[str, dict]:
     """Secondary complete-run-disjoint (run-1 <-> run-2) within-participant evaluation."""
-    results: dict[str, dict] = {}
-    base_lam_by_sub_run: dict[tuple[str, int], float] = {}
+    eligible_subs = [
+        s for s in subs
+        if int(np.sum(data_by_sub[s]["run_id"] == 0)) >= min_run_windows
+        and int(np.sum(data_by_sub[s]["run_id"] == 1)) >= min_run_windows
+    ]
+    if not eligible_subs:
+        raise ValueError(f"No subjects meet min_run_windows={min_run_windows} in both runs")
 
+    results: dict[str, dict] = {}
     for model_name, block_names in model_blocks.items():
         per_sub: dict[str, dict[str, float]] = {}
-        for sub in subs:
+        for sub in eligible_subs:
             rid = data_by_sub[sub]["run_id"]
             y_all = data_by_sub[sub][target_key]
             fold_mses: list[float] = []
@@ -312,23 +394,15 @@ def evaluate_within_subject_run_disjoint(
                 else:
                     b_tr = [data_by_sub[sub][b][tr_mask] for b in block_names]
                     b_te = [data_by_sub[sub][b][te_mask] for b in block_names]
-                    if len(block_names) == 1:
-                        cands = [(lam,) for lam in lambda_grid]
-                    elif model_name == "M2":
-                        cands = [(lam, lam) for lam in lambda_grid]
-                    elif len(block_names) == 3 and block_names[:2] == ["M1_hist", "M2_nuis"]:
-                        base_lam = base_lam_by_sub_run[(sub, te_run)]
-                        cands = [(base_lam, base_lam, lam) for lam in lambda_grid]
-                    elif len(block_names) == 4 and block_names[:2] == ["M1_hist", "M2_nuis"]:
-                        base_lam = base_lam_by_sub_run[(sub, te_run)]
-                        cands = [(base_lam, base_lam, l1, l2) for l1 in lambda_grid for l2 in lambda_grid]
-                    else:
-                        cands = [tuple([lam] * len(block_names)) for lam in lambda_grid]
+                    cands = _joint_candidate_tuples(len(block_names), lambda_grid)
                     chosen = select_lambdas_inner_cv(
-                        b_tr, y_tr, np.zeros(len(y_tr), dtype=np.int64), inner_mode="contiguous", candidate_tuples=cands
+                        b_tr,
+                        y_tr,
+                        np.zeros(len(y_tr), dtype=np.int64),
+                        inner_mode="contiguous",
+                        candidate_tuples=cands,
+                        min_train_obs=max(4, min_run_windows - 2),
                     )
-                    if model_name == "M2":
-                        base_lam_by_sub_run[(sub, te_run)] = chosen[0]
                     y_pred = block_ridge_predict(b_tr, y_tr, b_te, chosen)
                 fold_mses.append(float(np.mean((y_te - y_pred) ** 2)))
                 fold_rs.append(safe_pearson_r(y_te, y_pred))
@@ -337,12 +411,17 @@ def evaluate_within_subject_run_disjoint(
                 "mse": float(np.mean(fold_mses)),
                 "r": float(np.mean(sub_r_vals)) if sub_r_vals else float("nan"),
             }
-        macro_mse = float(np.mean([per_sub[s]["mse"] for s in subs]))
-        r_vals = [per_sub[s]["r"] for s in subs if np.isfinite(per_sub[s]["r"])]
+        macro_mse = float(np.mean([per_sub[s]["mse"] for s in eligible_subs]))
+        r_vals = [per_sub[s]["r"] for s in eligible_subs if np.isfinite(per_sub[s]["r"])]
         macro_r = float(np.mean(r_vals)) if r_vals else float("nan")
-        results[model_name] = {"macro_mse": macro_mse, "macro_r": macro_r, "per_sub": per_sub}
+        results[model_name] = {
+            "macro_mse": macro_mse,
+            "macro_r": macro_r,
+            "per_sub": per_sub,
+            "eligible_subs": eligible_subs,
+        }
 
-    m0_mse = results["M0"]["macro_mse"]
+    m0_mse = results["M0"]["macro_mse"] if "M0" in results else results[next(iter(model_blocks))]["macro_mse"]
     for model_name in model_blocks:
         results[model_name]["macro_r2"] = 1.0 - (results[model_name]["macro_mse"] / m0_mse)
     return results

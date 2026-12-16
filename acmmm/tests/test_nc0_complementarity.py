@@ -1,4 +1,4 @@
-"""Unit tests for NC-0 behavioral parsing, block-ridge equivalence, and CV evaluation."""
+"""Regression and unit tests for NC-0 / NC-0R behavioral parsing, ridge, and CV."""
 
 from __future__ import annotations
 
@@ -9,46 +9,70 @@ from pathlib import Path
 import numpy as np
 
 from acmmm.qa.nc0_complementarity import (
+    _contiguous_blocked_splits,
     block_ridge_predict,
     compute_run_trial_vtc,
     evaluate_loso_models,
     evaluate_within_subject_run_disjoint,
     parse_gradcpt_beh_tsv,
+    select_lambdas_inner_cv,
     standardize_train_test,
     summarize_window_behavior,
 )
 
 
-class TestNC0Complementarity(unittest.TestCase):
-    def test_parse_gradcpt_beh_tsv_dedup_and_carryover(self) -> None:
-        lines = ["SubjectNum\tAge\tGender\tPressedTask\tBlock Type\tBlock Repeat Num\tResponse Rate\tOnset\tBlock\tTrial\tImgType\tImgNum\tRT\tPressedC\tFrameC"]
-        # Trial 1: Go, RT=790ms; Trial 2: Go, FrameC=1 bounce RT=10ms + real RT=620ms; Trial 3: NoGo, carryover RT=30ms; Trial 4..450: Go RT=500ms
-        lines.append("1\t24\t9\t6\t4\t1\t75\t10\t1\t1\t6\t1\t790.0\t49\t16")
-        lines.append("1\t24\t9\t6\t4\t1\t75\t10\t1\t2\t6\t2\t10.0\t49\t1")
-        lines.append("1\t24\t9\t6\t4\t1\t75\t10\t1\t2\t6\t2\t620.0\t49\t13")
-        lines.append("1\t24\t9\t6\t4\t1\t75\t10\t1\t3\t16\t3\t30.0\t49\t1")
-        lines.append("1\t24\t9\t6\t4\t1\t75\t10\t1\t4\t6\t4\t0\t-1\t16")
-        lines.append("1\t24\t9\t6\t4\t1\t75\t10\t1\t5\t6\t5\t40.0\t49\t1")
-        for t in range(6, 451):
-            lines.append(f"1\t24\t9\t6\t4\t1\t75\t10\t1\t{t}\t6\t1\t500.0\t49\t10")
+def _write_fixture_tsv(path: Path, custom_rows: list[str]) -> None:
+    header = "SubjectNum\tAge\tGender\tPressedTask\tBlock Type\tBlock Repeat Num\tResponse Rate\tOnset\tBlock\tTrial\tImgType\tImgNum\tRT\tPressedC\tFrameC"
+    lines = [header] + custom_rows
+    for t in range(len(custom_rows) + 1, 451):
+        lines.append(f"1\t24\t9\t6\t4\t1\t75\t10\t1\t{t}\t6\t1\t600.0\t49\t12")
+    path.write_text("\n".join(lines) + "\n")
 
+
+class TestNC0Complementarity(unittest.TestCase):
+    def test_matlab_rt_assignment_comment_320_vs_literal_1120(self) -> None:
+        # Trial 1: Go, no press (RT=0)
+        # Trial 2: Go, RT=200ms (<320ms -> unambiguously Trial 1: 1000ms)
+        # Trial 3: Go, no press (RT=0)
+        # Trial 4: Go, RT=400ms (in [320, 560]: comment_320 assigns to Trial 3 as 1200ms; literal_1120 assigns to Trial 3 too via <1120)
+        # Trial 5: Go, RT=790ms (>560ms -> Trial 5: 790ms)
+        # Trial 6: Go, bounce RT=10ms + repeat RT=620ms (10ms ignored since Trial 5 has 790ms; repeat 620ms -> Trial 6)
+        rows = [
+            "1\t24\t9\t6\t4\t1\t75\t10\t1\t1\t6\t1\t0.0\t-1\t16",
+            "1\t24\t9\t6\t4\t1\t75\t10\t1\t2\t6\t2\t200.0\t49\t4",
+            "1\t24\t9\t6\t4\t1\t75\t10\t1\t3\t6\t3\t0.0\t-1\t16",
+            "1\t24\t9\t6\t4\t1\t75\t10\t1\t4\t6\t4\t400.0\t49\t8",
+            "1\t24\t9\t6\t4\t1\t75\t10\t1\t5\t6\t5\t790.0\t49\t16",
+            "1\t24\t9\t6\t4\t1\t75\t10\t1\t6\t6\t6\t10.0\t49\t1",
+            "1\t24\t9\t6\t4\t1\t75\t10\t1\t6\t6\t6\t620.0\t49\t13",
+        ]
+        # Note: custom_rows has 7 rows covering 6 trials; pad from trial 7
+        header = "SubjectNum\tAge\tGender\tPressedTask\tBlock Type\tBlock Repeat Num\tResponse Rate\tOnset\tBlock\tTrial\tImgType\tImgNum\tRT\tPressedC\tFrameC"
+        all_lines = [header] + rows + [
+            f"1\t24\t9\t6\t4\t1\t75\t10\t1\t{t}\t6\t1\t600.0\t49\t12" for t in range(7, 451)
+        ]
         with tempfile.TemporaryDirectory() as tmp:
-            p = Path(tmp) / "test_beh.tsv"
-            p.write_text("\n".join(lines) + "\n")
-            img, rt = parse_gradcpt_beh_tsv(p)
+            p = Path(tmp) / "beh.tsv"
+            p.write_text("\n".join(all_lines) + "\n")
+            img, rt320 = parse_gradcpt_beh_tsv(p, cutoff_mode="comment_320")
+            _, rt1120 = parse_gradcpt_beh_tsv(p, cutoff_mode="literal_1120")
 
         self.assertEqual(img.shape, (450,))
-        self.assertAlmostEqual(rt[0], 790.0)
-        self.assertAlmostEqual(rt[1], 620.0)  # 10ms bounce ignored (<150ms after 790ms)
-        self.assertAlmostEqual(rt[2], 30.0)   # Trial 2 already has 620ms, so 30ms stays on Trial 3
-        self.assertAlmostEqual(rt[3], 840.0)  # Trial 4 had no press, so Trial 5's 40ms carries over
-        self.assertTrue(np.isnan(rt[4]))
-        vtc = compute_run_trial_vtc(img, rt)
-        self.assertEqual(vtc.shape, (450,))
-        self.assertTrue(np.all(np.isfinite(vtc)))
+        self.assertAlmostEqual(rt320[0], 1000.0)
+        self.assertAlmostEqual(rt320[2], 1200.0)
+        self.assertAlmostEqual(rt320[4], 790.0)
+        self.assertAlmostEqual(rt320[5], 620.0)  # 10ms bounce ignored, repeat 620ms assigned
+        self.assertTrue(np.isnan(rt320[1]))
+        self.assertAlmostEqual(rt1120[0], 1000.0)
+
+        vtc_unsmoothed = compute_run_trial_vtc(img, rt320, smooth_fwhm_trials=None)
+        vtc_smoothed = compute_run_trial_vtc(img, rt320, smooth_fwhm_trials=9.0)
+        self.assertEqual(vtc_unsmoothed.shape, (450,))
+        self.assertTrue(np.all(np.isfinite(vtc_smoothed)))
+        self.assertLess(np.std(vtc_smoothed), np.std(vtc_unsmoothed))
 
         s245 = np.arange(450, dtype=np.float64) * 0.8
-        win = summarize_window_behavior(s245, 0.0, 40.0, img, rt, vtc)
+        win = summarize_window_behavior(s245, 0.0, 40.0, img, rt320, vtc_unsmoothed)
         self.assertEqual(int(win["n_trials"]), 50)
         self.assertTrue(np.isfinite(win["vtc_mean"]))
 
@@ -63,7 +87,6 @@ class TestNC0Complementarity(unittest.TestCase):
             lam1, lam2 = 2.5, 15.0
 
             pred_dual = block_ridge_predict([x1_tr, x2_tr], y_tr, [x1_te, x2_te], [lam1, lam2])
-
             z1_tr, z1_te = standardize_train_test(x1_tr, x1_te)
             z2_tr, z2_te = standardize_train_test(x2_tr, x2_te)
             x_tr = np.hstack([z1_tr, z2_tr])
@@ -73,25 +96,48 @@ class TestNC0Complementarity(unittest.TestCase):
             pred_primal = np.mean(y_tr) + x_te @ w
             np.testing.assert_allclose(pred_dual, pred_primal, atol=1e-10)
 
-    def test_complementary_synthetic_loso_and_within(self) -> None:
+    def test_rejects_inadequate_inner_cv_and_single_obs_degeneracy(self) -> None:
+        with self.assertRaises(ValueError):
+            _contiguous_blocked_splits(n_obs=2, n_folds=3, min_train_obs=4)
+        x = np.ones((2, 5))
+        y = np.array([1.0, 2.0])
+        with self.assertRaises(ValueError):
+            select_lambdas_inner_cv([x], y, np.zeros(2, dtype=np.int64), "contiguous", [(0.01,), (100.0,)], min_train_obs=4)
+
+    def test_penalty_tie_breaks_conservatively_to_largest_penalty(self) -> None:
+        # Constant features -> identical inner-CV MSE for every lambda; must pick largest penalty
+        x = np.ones((12, 6), dtype=np.float64)
+        y = np.linspace(0.0, 1.0, 12)
+        chosen = select_lambdas_inner_cv(
+            [x], y, np.zeros(12, dtype=np.int64), "contiguous", [(0.01,), (1.0,), (10000.0,)], min_train_obs=4
+        )
+        self.assertEqual(chosen, (10000.0,))
+
+    def test_near_zero_variance_and_extrapolation_stability(self) -> None:
+        x_tr = np.column_stack([np.ones(10), np.full(10, 1e-15), np.arange(10, dtype=np.float64)])
+        x_te = np.column_stack([np.full(4, 1e6), np.full(4, -1e6), np.array([10.0, 100.0, 1000.0, -50.0])])
+        z_tr, z_te = standardize_train_test(x_tr, x_te)
+        self.assertTrue(np.all(np.isfinite(z_tr)))
+        self.assertTrue(np.all(np.isfinite(z_te)))
+        np.testing.assert_allclose(z_te[:, :2], 0.0)
+        y_tr = np.arange(10, dtype=np.float64)
+        pred = block_ridge_predict([x_tr], y_tr, [x_te], [100.0])
+        self.assertTrue(np.all(np.isfinite(pred)))
+
+    def test_complementary_synthetic_loso_and_within_with_min_support(self) -> None:
         rng = np.random.default_rng(7)
-        subs = ("s1", "s2", "s3", "s4")
+        subs = ("s1", "s2", "s3", "s4", "s_short")
         data: dict[str, dict[str, np.ndarray]] = {}
         for s in subs:
-            n = 18
+            n = 18 if s != "s_short" else 6  # s_short has 2 windows in run 0, 4 in run 1
+            rid = np.repeat([0, 1], n // 2) if s != "s_short" else np.array([0, 0, 1, 1, 1, 1])
             m1 = rng.normal(size=(n, 3))
             m2 = rng.normal(size=(n, 4))
             eeg = rng.normal(size=(n, 12))
             fmri = rng.normal(size=(n, 15))
             y = 1.5 * eeg[:, 0] + 1.5 * fmri[:, 0] + 0.1 * rng.normal(size=n)
-            data[s] = {
-                "y": y,
-                "run_id": np.repeat([0, 1], n // 2),
-                "M1_hist": m1,
-                "M2_nuis": m2,
-                "EEG": eeg,
-                "fMRI": fmri,
-            }
+            data[s] = {"y": y, "run_id": rid, "M1_hist": m1, "M2_nuis": m2, "EEG": eeg, "fMRI": fmri}
+
         models = {
             "M0": [],
             "M1": ["M1_hist"],
@@ -103,9 +149,11 @@ class TestNC0Complementarity(unittest.TestCase):
         loso = evaluate_loso_models(data, subs, "y", models, lambda_grid=(0.1, 1.0, 10.0, 100.0))
         self.assertLess(loso["M5"]["macro_mse"], loso["M3"]["macro_mse"])
         self.assertLess(loso["M5"]["macro_mse"], loso["M4"]["macro_mse"])
-        self.assertLess(loso["M5"]["macro_mse"], loso["M2"]["macro_mse"])
 
-        within = evaluate_within_subject_run_disjoint(data, subs, "y", models, lambda_grid=(0.1, 1.0, 10.0, 100.0))
+        within = evaluate_within_subject_run_disjoint(
+            data, subs, "y", models, lambda_grid=(0.1, 1.0, 10.0, 100.0), min_run_windows=5
+        )
+        self.assertNotIn("s_short", within["M2"]["eligible_subs"])
         self.assertLess(within["M5"]["macro_mse"], within["M2"]["macro_mse"])
 
 

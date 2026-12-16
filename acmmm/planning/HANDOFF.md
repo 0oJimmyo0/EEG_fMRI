@@ -1,6 +1,13 @@
 # ACM MM NeuroPlatonic handoff
 
-## Current checkpoint — NC-0 Functional Complementarity Feasibility COMPLETE (`NEGATIVE`) (2026-12-16, America/Chicago)
+## Current checkpoint — NC-0A Implementation Fidelity Audit & Controlled Repair COMPLETE (`HOLD` pending `NC-0R` review) (2026-12-16, America/Chicago)
+
+Worktree `.work/acmmm-mm11`, branch `codex/acmmm-mm11`.
+
+- **Audit & Repairs complete (`0` new real-data scoring):** Audited `CPT_withinSubject1_v2.m` (`1f751e0d...`), `prepare_mm5bo_cpu.py`, `prepare_mm5c_cpu.py`, `mm5c_cpu_features_private.npz`, and `nc0_results_private.json`. Identified 4 defects: (1) historical `<150 ms` RT heuristic vs official MATLAB assignment (`r=-0.333..+0.226`) and MATLAB `RTCutOff=[560,1120]` vs comments `560/320 ms`; (2) misstated dimensions (`285/18/7/25/445` actual) and unversioned cache reuse; (3) raw unnormalized `roi_common_lag0` (`between-subject SD=31.77` vs `within-run SD=0.63–1.34`); (4) `sub-007` `n=2` single-observation inner-CV tie (`M2 MSE=62.02074`), inherited `M2` penalty, and missing neural-only baselines. Repaired `nc0_complementarity.py` and added 6 regression tests in `test_nc0_complementarity.py`. Preserved `D-074` and all historical caches untouched. Full audit: `../audits/NC_0_IMPLEMENTATION_FIDELITY_AUDIT.md`; proposed protocol: `../audits/NC0R_CORRECTED_PROTOCOL.md`; `DECISION_LOG.md` (`D-075`).
+- **Next action:** Stop and await researcher decision on the 4 unresolved scientific choices in `NC0R_CORRECTED_PROTOCOL.md`.
+
+## Historical checkpoint — NC-0 Functional Complementarity Feasibility COMPLETE (`NEGATIVE`) (2026-12-16, America/Chicago)
 
 Worktree `.work/acmmm-mm11`, branch `codex/acmmm-mm11`.
 
