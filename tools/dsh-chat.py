@@ -17,6 +17,17 @@ EFFORTS = ('off', 'low', 'high', 'max')
 HOME = Path(os.environ.get('DSH_HOME') or str(Path.home() / '.dsh'))
 INDEX = HOME / 'chat-selections'
 
+# DSH Headless overlay IDs from its composed profile; see DSH-SUBAGENTS.md.
+DELEGATION_PLUGINS = ('tool-subagent', 'tool-subagent-fork', 'tool-subagent-control',
+                      'tool-agent-team', 'tool-workflow', 'workflow-ptc',
+                      'subagent-spawn-in-process', 'subagent-fork-in-process')
+
+def selection_patch(model, effort):
+    model_patch = ('- id: agent-default-model\n  config:\n    provider: deepseek-official\n'
+                   '    model: '+MODELS[model]+'\n    reasoningEffort: '+effort+'\n')
+    return model_patch + ''.join('- id: '+name+'\n  disabled: true\n' for name in DELEGATION_PLUGINS)
+
+
 def clock(n):
     n = max(0, int(n)); h, n = divmod(n, 3600); m, s = divmod(n, 60)
     return f'{h:02d}:{m:02d}:{s:02d}'
@@ -188,7 +199,7 @@ def run_turn(prompt, sid, model, effort, opened, cwd, permission, heartbeat=5, v
             out(f'[Pending] Turn {clock(now-started)} | Session {clock(now-opened)} | Last event {clock(now-stamp)} ago | {model.upper()}/{effort.upper()} | {phase}' if verbose else f'[Working] Turn {clock(now-started)} | Session {clock(now-opened)} | {summary()} | Last event {clock(now-stamp)} ago | {model.upper()}/{effort.upper()}')
     with tempfile.TemporaryDirectory(prefix='dsh-chat-') as tmp:
         patch = Path(tmp) / 'selection.yml'
-        patch.write_text('- id: agent-default-model\n  config:\n    provider: deepseek-official\n    model: '+MODELS[model]+'\n    reasoningEffort: '+effort+'\n', encoding='utf-8')
+        patch.write_text(selection_patch(model, effort), encoding='utf-8')
         cmd = ['dsh', 'headless', '--patch', str(patch), '--json', '--permission-mode', permission, '--approval-policy', 'never']
         if sid: cmd += ['--session-id', sid]
         cmd += ['-']
@@ -312,8 +323,8 @@ def main():
     cwd = os.getcwd(); opened = time.monotonic(); permission = 'read-only' if a.read_only else 'workspace-write'
     if previous.get('cwd') and os.path.realpath(previous['cwd']) != os.path.realpath(cwd):
         p.error('Resume from original directory: '+previous['cwd'])
-    def status(): out(f'Model: {MODELS[model]} | Reasoning: {effort.upper()} | Provider: deepseek-official\nSession: {sid or "New"} | Elapsed: {clock(time.monotonic()-opened)}\nDirectory: {cwd} | Permission: {permission} | Approval: never | Display: {"verbose" if verbose else "compact"}')
-    out('DSH Chat | Enter = newline | Ctrl+D = submit | empty Ctrl+D or /exit = quit\n/help /model /reasoning /display /plan /changes /diff /status /id /list /exit'); status()
+    def status(): out(f'Model: {MODELS[model]} | Reasoning: {effort.upper()} | Provider: deepseek-official\nSession: {sid or "New"} | Elapsed: {clock(time.monotonic()-opened)}\nDirectory: {cwd} | Permission: {permission} | Approval: never | Display: {"verbose" if verbose else "compact"}\nSubagents: OFF | Remaining budget: 0 | Temporary authorization: unsupported')
+    out('DSH Chat | Enter = newline | Ctrl+D = submit | empty Ctrl+D or /exit = quit\n/help /model /reasoning /display /plan /changes /diff /subagents /status /id /list /exit'); status()
     try:
         while True:
             out(f'\n[{model.upper()} | {effort.upper()} | {clock(time.monotonic()-opened)}] You >')
@@ -338,6 +349,7 @@ def main():
                     "  /plan             Show the latest agent-reported task checklist\n"
                     "  /changes          Show last turn's net Git-visible changes\n"
                     "  /diff             Show all current tracked Git changes and untracked names\n"
+                    "  /subagents [off|1-3]  Show policy or disable; temporary authorization unsupported\n"
                     "  /status           Show model, effort, permissions and elapsed time\n"
                     "  /id               Show current session ID\n"
                     "  /list             List indexed and discoverable sessions\n"
@@ -369,6 +381,13 @@ def main():
                 for item in activity.get('changes') or ['No turn recorded in this CLI.']: out('  ' + item)
                 continue
             if prompt == '/diff': show_diff(cwd); continue
+            if prompt == '/subagents' or prompt == '/subagents off':
+                out('Subagents: OFF | Remaining budget: 0 | Temporary authorization: unsupported'); continue
+            if prompt.startswith('/subagents '):
+                if prompt.split()[1:] in ([str(n)] for n in range(1, 4)):
+                    out('Temporary delegation authorization is currently unsupported; delegation remains OFF.')
+                else: out('Usage: /subagents [off|1|2|3]')
+                continue
             if prompt == '/status': status(); continue
             if prompt == '/id': out(sid or 'No session yet'); continue
             if prompt == '/list': list_sessions(); continue
