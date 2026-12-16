@@ -10,11 +10,11 @@ the current stage. D2–D4 are not authorized. T1/GCPRA remain retired;
 privileged-fMRI remains paused; ACM MM remains independent.
 
 ## Current Stage & Status
-- **Stage:** D1-A **COMPLETE (PASS)**; D1-B scientific execution about to launch / in progress. D1-A evidence: `pilot/transfer/d1/D1_FIDELITY_REPORT.md`, `D1_VERIFICATION_REPORT.md`, `D1_READINESS_RECEIPT.json`; 9 regression tests pass, `py_compile` pass, fidelity job `15401380` completed with 229+15+8 CUDA/data checks + CPU partials all passing, zero failures.
+- **Stage:** D1-A **COMPLETE (PASS)**; D1-B scientific execution **submitted and pending GPU resources**. D1-A evidence: `pilot/transfer/d1/D1_FIDELITY_REPORT.md`, `D1_VERIFICATION_REPORT.md`, `D1_READINESS_RECEIPT.json`; 9 regression tests pass, `py_compile` pass, fidelity job `15401380` completed with 229+15+8 CUDA/data checks + CPU partials all passing, zero failures.
 - **Active Branch:** `codex/t0-transfer` (draft PR #3, https://github.com/0oJimmyo0/EEG_fMRI/pull/3).
 - **Active Worktree:** `.work/t0-transfer/`.
-- **T1-E base local commit:** `6b408602594933d9f7d6b317699827649b6b4d3a`; D0 commit `da4ce3bb580f9d37e3c20f2e7b87acc5c1837cf9` is current base for D1 (run `git log --oneline -10` and `git log --oneline origin/codex/t0-transfer..HEAD`). D1-A artifacts are uncommitted at progress-update time and must be committed/pushed incrementally.
-- **Remote tracking commit (last synchronized):** `afd7f44f6213c943e150f408f61b54a3bec7a429` (`origin/codex/t0-transfer`).
+- **T1-E base local commit:** `6b408602594933d9f7d6b317699827649b6b4d3a`; D0 commit `da4ce3bb580f9d37e3c20f2e7b87acc5c1837cf9` is the D1 base. Current local HEAD and synchronized `origin/codex/t0-transfer` is `0d8a91182896422710ca140522577ecb7fc294a6` (`D1: record D1-B GPU job submissions`), after `3ecbe20` (`D1-A: complete implementation and training fidelity gate`). Branch is synced with PR #3 head; `main` remains at `85cec5b`.
+- **Remote tracking commit (verified synchronized):** `0d8a91182896422710ca140522577ecb7fc294a6` (`origin/codex/t0-transfer`, PR #3 head `refs/pull/3/head`).
 - **Scientific decisions:** T1 target-processing sensitivity direction **RETIRED**; GCPRA **RETIRED**; privileged-fMRI direction **PAUSED** (direct downstream adaptation never run); **D0 recommendations:** primary project = Direction A refined; Direction C as mandatory controls/aim; Direction B as sub-aim/calibration condition; Direction D deferred; D1 recommendation **GO conditional on separate authorization/fidelity gates**.
 
 ## D1 Current State (2026-12-15)
@@ -25,7 +25,7 @@ privileged-fMRI remains paused; ACM MM remains independent.
 - **Classical B0/B1/B2:** complete and independently replayed (3/3 archive checks passed after R12 replay fix). OOF participant-macro NMSE: B0 `0.9297152687`, B1 `0.9296060585`, B2 `0.9578044251`; B1 vs B2 relative G `+0.02944` (10/12 participants, strong-positive screen true; historical T1-consistent).
 - **D1-A fidelity:** job `15401380` COMPLETED exit 0 (68 s, 8 CPU/32G/1 A6000, MaxRSS 2.78 GiB); all checks pass. Readiness receipt binds 16 code/config/sbatch files, cache manifests, checkpoint hashes, folds, and dependency versions. Code/config changes invalidate the receipt.
 - **Token extraction:** job `15401353` COMPLETED (197 s, 3 models × 15 scans × 501 × 26×16×200).
-- **Current queue/scientific status:** D1-B jobs submitted 2026-12-15T23:01:54 (cluster time) and pending on GPU `Resources`: `15401391` C3, `15401392` C4, `15401393` C1, `15401394` C2, `15401395` U1. Job order prioritizes C3/C4 first (two A6000 slots per account QOS `neurogroup_account_batch_gpu`, max `gres/gpu:nvidia_rtx_a6000=2`, `DenyOnLimit`, `OverPartQOS`, L40S disallowed); C1/C2/U1 wait for released slots. Logs are under `.work/runs/d1-supervised-diagnosis/logs/` with names `neural-<ARM>-<jobid>.log` / `u1-<jobid>.log`. Do not cancel unrelated jobs `15399117`/`15400913`.
+- **Current queue/scientific status:** D1-B jobs submitted 2026-12-15T23:01:54 (cluster time) and pending GPU priority: `15401391` C3, `15401392` C4, `15401393` C1, `15401394` C2, `15401395` U1. Cluster audit at ~23:50 showed 120 configured A6000 GPUs, 4 unavailable on drained `gpu0077`, 115/116 usable allocated, 1 nominal free on `gpu0063`, and 81 pending `batch_gpu` jobs with higher-priority jobs ahead of ours (priority 36348 vs 40991/36869). Our QOS allows max 2 A6000 and currently has 0 running; wait is resource/priority contention, not QOS rejection. Logs are under `.work/runs/d1-supervised-diagnosis/logs/` with names `neural-<ARM>-<jobid>.log` / `u1-<jobid>.log`. Do not cancel unrelated jobs `15399117`/`15400913`.
 
 ## Completed D0 Tasks & Deliverables
 All public-safe deliverables under `pilot/transfer/`:
@@ -71,20 +71,14 @@ Private D0 outputs (not committed): `.work/runs/t1-transfer/diagnosis-round2/t1_
 - Literature repository runtime executability and PDF-only hyperparameter details remain unverified; novelty landscape may change rapidly.
 
 ## Current Blockers
-- **GitHub push:** non-interactive HTTPS credentials unavailable (`git push --dry-run` fails with could not read Username; `git ls-remote` works and origin stays at `afd7f44...`). Local commits preserved. Authenticated command:
-  ```bash
-  cd /panfs/accrepfs.vampire/data/neurogroup/mingyangjiang/EEGxPlore/eeg-fmri/.work/t0-transfer
-  git log --oneline origin/codex/t0-transfer..HEAD
-  git push origin codex/t0-transfer
-  ```
-- **GPU queue contention:** D1-B jobs may wait pending for A6000 resources; account QOS allows at most two concurrent A6000 jobs, so C3/C4 launch first and remaining arms wait for released slots. No bypass attempted.
+- **GitHub push:** resolved; repository-local credential cache now works non-interactively. `git fetch origin`, `git ls-remote origin`, and non-interactive push succeeded; local HEAD equals `origin/codex/t0-transfer` and PR #3 head (`0d8a911...`). `main` is intentionally not advanced; all D0/D1-A artifacts are on PR #3's branch.
+- **GPU queue contention:** D1-B jobs wait pending for A6000 resources; account QOS allows at most two concurrent A6000 jobs, so C3/C4 launch first and remaining arms wait for released slots. Cluster is effectively full (115/116 usable A6000 allocated, long-running jobs plus higher-priority pending jobs); no bypass attempted.
 - **D1-B not yet executed:** results/execution/scientific-decision reports and final verification are outstanding; do not infer efficacy from D1-A fidelity.
 - **Old D0 blocker resolved:** D1 is now authorized; D2–D4 remain unauthorized and must not be executed automatically.
 
 ## Exact Next Action
-1. Commit and push (from authenticated session if available) the verified D1-A public-safe artifacts: `pilot/transfer/d1/` docs/config/code, progress update; verify remote `codex/t0-transfer` and draft PR #3; keep PR open/draft.
-2. Submit D1-B jobs (`C3` and `C4` first, `C1`/`C2`/`U1` as A6000 slots free) with `sbatch --account=neurogroup_acc --partition=batch_gpu pilot/transfer/d1/run_neural_arm.sbatch <ARM>` / `run_u1.sbatch`, logging under `.work/runs/d1-supervised-diagnosis/logs/`. Verify exact fold/seed coverage, checkpoints, curves and resource usage.
-3. After all arms complete, run `pilot/transfer/d1/replay.py` for all arms with default (non-partial); require all archive checks pass, then write `D1_RESULTS.json` (public-safe), `D1_EXECUTION_REPORT.md`, `D1_EXECUTION_RECEIPT.json`, `D1_SCIENTIFIC_DECISION.md`, update `D1_VERIFICATION_REPORT.md` and this progress file. Stop after D1; do not execute D2–D4.
+1. Monitor pending D1-B jobs `15401391–15401395` (C3, C4, C1, C2, U1) until A6000 slots release; then verify exact fold/seed coverage, checkpoints, curves and resource usage. Do not resubmit duplicates.
+2. After all arms complete, run `pilot/transfer/d1/replay.py` for all arms with default (non-partial); require all archive checks pass, then write `D1_RESULTS.json` (public-safe), `D1_EXECUTION_REPORT.md`, `D1_EXECUTION_RECEIPT.json`, `D1_SCIENTIFIC_DECISION.md`, update `D1_VERIFICATION_REPORT.md` and this progress file, commit and push to `origin/codex/t0-transfer`. Stop after D1; do not execute D2–D4.
 
 ## Recovery Instructions for a Fresh Agent
 - Read `AGENTS.md`, `pilot/SELF_AUDIT_PROTOCOL.md`, `pilot/BASELINE_FIDELITY_GATE.md`, `FAST_TRACK.md`, the three installed skills under `.agents/skills/`, then this file, `pilot/transfer/d1/` docs, and the `DIAGNOSIS_*` docs.
