@@ -17,6 +17,7 @@
   - **NATVIEW/MM-2F/2G/3A store** (outside Git worktree): `1,919,669,751` apparent bytes (`du -sb`); `3.0 GiB` allocated (`du -sh`).
   - **MM-4A/4B/4C `ds002725` store** (outside Git worktree): `6,335,635,724` apparent bytes (`6.0 GiB` apparent); `7.4 GiB` allocated (`raw=1.3 GiB`, `derived=6.0 GiB`, `work=172 MiB`).
   - **MM-5B-O / MM-5C `ds006040` store** (outside Git worktree): `29,924,864,309` apparent bytes (`du -sb`); `35 GiB` allocated (`du -sh`: `+14,638,309,536` B MM-5C transfer, `546,511,931` B `mm5c_gpu_native_tokens_private.npz`; `+26 GiB` over MM-5B-O `9.0 GiB`, within `+40 GB` cap).
+  - **Synthetic evaluation-validity stores (EV-1S, EV-2, Tranche 1, Step 4, Step 4B; outside Git worktree, `0` participant data):** `~50 MiB` allocated (`1.9 MiB` EV-1S + `19 MiB` EV-2 + `29 MiB` `ev-mm-synthetic` covering Tranche 1 `20 MiB`, Step 4 `5.6 MiB`, Step 4B `3.4 MiB`).
   - **ACM MM Git worktree** (`.work/acmmm-mm11`): `~3.5 MB` apparent; `~19 MiB` allocated.
   - **Private metadata/receipt store** (`.work/acmmm-mm2r-private`): `36,405` apparent bytes; `296 KiB` allocated.
   - **CBraMod checkpoint store** (`.work/weights/cbramod`): `19,775,842` apparent bytes; `24 MiB` allocated.

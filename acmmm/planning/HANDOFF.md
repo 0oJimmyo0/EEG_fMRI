@@ -1,6 +1,12 @@
 # ACM MM NeuroPlatonic handoff
 
-## Current checkpoint — MM-5C `ds006040` `N=8` diagnostics EXECUTED & VERIFIED: `NO-GO` on current NeuroPlatonic formulation (2026-12-16, America/Chicago)
+## Current checkpoint — Evaluation-Validity Synthetic Audit (`EV-0` through `Step 4B`) & `MM-5C` Closeout (2026-12-16, America/Chicago)
+
+Worktree `.work/acmmm-mm11`, branch `codex/acmmm-mm11`.
+
+- **Synthetic Evaluation-Validity Findings (`EV-1S`, `EV-2`, `Tranche 1`, `Step 4`, `Step 4B`):** Bilateral shared-design ridge residualization (`lambda = 1.0`) induces a training-linked `HM^T != 0` design fingerprint in low-$N_{\text{tr}}$ regimes (`EV-2`: `+0.37097 ± 0.00617`; `Tranche 1` decoupled-fit drop `-0.22283 ± 0.00626` with invariant row-Gram geometry), inflating null MRR to `~0.372`. Under grouped/serial $Z$, naive post-fit shuffles (`100%` FPR), pre-transform permutations (`78.5%` FPR), and a `6`-group calibration-fitted Gaussian AR(1) resampler (`18/200` = `9.0%` on matched null) fail nominal FPR control (`<= 15/200`), and even the exact oracle reaches only `35/200` (`17.5%`) power on `weak_planted` (`pw = 0.15`). Practical calibrated correction is **`NO-GO`**; Step 5 (`RAVDESS`) remains **`NOT RUN`**. Full audit: `../audits/EV_SYNTHETIC_CALIBRATION_AUDIT_REPORT.md`, `ALIGNMENT_EVALUATION_VALIDITY.md` (§5), `DECISION_LOG.md` (D-072).
+
+## Historical checkpoint — MM-5C `ds006040` `N=8` diagnostics EXECUTED & VERIFIED: `NO-GO` on current NeuroPlatonic formulation (2026-12-16, America/Chicago)
 
 Worktree `.work/acmmm-mm11`, branch `codex/acmmm-mm11`.
 
