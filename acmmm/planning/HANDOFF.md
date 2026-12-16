@@ -1,6 +1,13 @@
 # ACM MM NeuroPlatonic handoff
 
-## Current checkpoint — NC-0 Task A Initialized (`MEMORY.md`, Reconciled MM-5C Limitations) (2026-12-16, America/Chicago)
+## Current checkpoint — NC-0 Functional Complementarity Feasibility COMPLETE (`NEGATIVE`) (2026-12-16, America/Chicago)
+
+Worktree `.work/acmmm-mm11`, branch `codex/acmmm-mm11`.
+
+- **Task B–E complete:** Qualified `ds006040` `GRADON` behavioral endpoints (`16` runs, `127` zero-NaN windows; `IMGRADON` has no `_beh.tsv`; `sub-006` excluded in `primary_7` due to `35.1%/36.6%` Go response rate) and froze `NC0_PRE_SCORE_PROTOCOL_FREEZE.md`. Task C nested block-ridge LOSO (`vtc_mean__primary_7`: `M0=0.01578`, `M1=0.01634`, `M2=0.01727`, `M3=0.01578`, `M4=0.01797`, `M5=0.01611`) and secondary endpoints (`go_hit_rate`, `log_sd_rt`) + `sensitivity_8` all failed the progression gate (`Task D SKIPPED`). Independent primal replay matched dual predictions (`max_abs_diff = 1.735e-17`); `126` tests pass. Full report: `../audits/NC_0_EXECUTION_REPORT.md`, `DECISION_LOG.md` (`D-074`).
+- **Next action:** Stop after NC-0 closeout; await researcher direction. Preserve `D-071` (`NO-GO` NeuroPlatonic) and `D-072` (`NO-GO` practical EV correction).
+
+## Historical checkpoint — NC-0 Task A Initialized (`MEMORY.md`, Reconciled MM-5C Limitations) (2026-12-16, America/Chicago)
 
 Worktree `.work/acmmm-mm11`, branch `codex/acmmm-mm11`.
 
