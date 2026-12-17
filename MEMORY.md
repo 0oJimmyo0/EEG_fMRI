@@ -2,30 +2,23 @@
 
 ## 1. Current Objective & Status
 - **Active Branch / Worktree:** `codex/acmmm-mm11` at `/panfs/accrepfs.vampire/data/neurogroup/mingyangjiang/EEGxPlore/eeg-fmri/.work/acmmm-mm11`.
-- **Current Stage:** **NC-0R (`Corrected NeuroComplement Feasibility Evaluation`) COMPLETE — NEGATIVE.**
-- **Preserved Decisions:**
-  - `D-071`: Original NeuroPlatonic formulation (`MM-5C`) is **NO-GO**.
-  - `D-072`: Practical EV calibrated correction (`Step 4B`) is **NO-GO**; EV `Step 5` (`RAVDESS`) is **NOT RUN**.
-  - `D-074`: Historical `NC-0` result is **NEGATIVE** (preserved untouched).
-  - `D-075`: `NC-0A` implementation fidelity audit & controlled repairs.
-  - `D-076`: **NC-0R** corrected 12-model evaluation is **NEGATIVE** (`Task D` NOT executed; insufficient evidence of EEG+fMRI behavioral complementarity under `N=7`/`N=8` LOSO).
+- **Current Stage:** **RA-0 (`Retrospective Implementation Fidelity Audit`) COMPLETE.** Awaiting researcher approval on recommendation.
+- **Preserved Decisions:** `D-071` (`MM-5C` `NO-GO`), `D-072` (`EV Step 4B` `NO-GO`, `Step 5` `NOT RUN`), `D-074`/`D-076` (`NC-0`/`NC-0R` `NEGATIVE`), `D-075` (`NC-0A` repairs), `D-077` (`RA-0` retrospective audit).
 
-## 2. Key NC-0R Results & Verification
-- **Pre-Score Gate (`PASS`):** `133` tests in `acmmm/tests` passed (`49.859s`). Versioned caches `nc0r_beh_targets_v2_private.npz` (`51 KB`, `comment_320`, `literal_1120`, `fwhm9`, strictly causal `beh` 8-D) and `nc0r_roi_psc_detrended_v1_private.npz` (`445 KB`, per-run `%SC` + 6 DCT cosines + 6-DOF motion, `raw_parity_max_diff = 1.160e-04`) built and verified.
-- **Primary LOSO (`vtc_c320`, `primary_7`, `111` windows):**
-  - `B0=0.02226`, `B1_beh=0.02515 (-0.1301)`, `B2_nuis=0.02419 (-0.0869)`
-  - `N1_eeg=0.02166 (+0.0270)`, `N2_fmri=0.02284 (-0.0263)`, `N3_fusion=0.02204 (+0.0098)` — Criterion 1 **FAIL** (`-0.0172` R² vs `N1_eeg`, `3/7` wins, diff `+0.00038 ± 0.00053` SE).
-  - `F1_nuis_eeg=0.02028 (+0.0889)`, `F2_nuis_fmri=0.02497 (-0.1216)`, `F3_nuis_fusion=0.02099 (+0.0569)` — Criterion 2 **FAIL** (`-0.0320` R² vs `F1_nuis_eeg`, `4/7` wins, diff `+0.00071 ± 0.00077` SE).
-- **Sensitivities & Within-Subject:** `sensitivity_8` (`F1_nuis_eeg=0.02244`, `F3_nuis_fusion=0.02242`), `vtc_c320_fwhm9` (`F1=0.01902`, `F3=0.01968`), `vtc_c1120` (`B2_nuis=0.02014`, `F3=0.02034`), and `within` (`sub-007` excluded by `min_train_obs=4`; `B0=0.02387` beat all neural models) all failed to show complementarity.
-- **Replay:** Independent primal linear-solve replay across all `12` primary models matched dual predictions to `max_abs_diff = 2.005e-15`.
+## 2. Key RA-0 Findings & Recommendations
+- **Confirmed Critical/High Defects in Historical `MM-3A`/`MM-4A`/`MM-5C`:**
+  1. **D1 (`CRITICAL`):** `mm2f_roi.py`, `mm3a_readouts.py`, `prepare_mm5bo_cpu.py`, `prepare_mm5c_cpu.py`, `run_mm5c_eval.py` averaged **raw unnormalized fMRIPrep/FSL BOLD intensities** (`between-subject SD=31.77` vs `within-run SD=0.63–1.34`). Synthetic LOSO ROI test: `raw_unnorm R² = -0.0204` vs `demeaned_clean R² = +0.5509`. Directly invalidates `MM-5C` `C2` continuous ROI prediction (`delta_r = -0.0512`) and `ROI_common` LOSO retrieval.
+  2. **D2 (`HIGH`):** `mm3a_alignment.py` (`_truncate_rank`) truncated SVD of `B_ridge` instead of projecting $\hat{Y} = X B_{\text{ridge}}$ onto top-4 right singular vectors (`B_ridge @ V_4 @ V_4^T`). Synthetic rank-4 test: `hist_MRR = 0.3580` vs `true_RRR_MRR = 0.4782` (`+0.1202` loss).
+  3. **D4–D7 (`DESIGN LIMITATIONS / INSUFFICIENT VERIFICATION`):** `mm5a_token_contract.py` applied HRF weighting to fMRI SwiFT tokens instead of EEG; fixed `alpha=1.0` across `d=25..3,200`; `PCA-16` only on `bins16`; `mm5c_independent_verify.py` (`16` checks) omitted `c2_roi_pred`, `bins16`, `hrf`, `rrr4`.
+- **Clean Directions (`PASS`):** `EV-1S..Step 4B` and `NC-0R` have no coding defects.
+- **Recommendations:**
+  - **KEEP NO-GO:** `MM-3A` (`NATVIEW`), `MM-4A/B/C` (`ds002725`), `EV-1S..Step 4B`, `NC-0/0R`.
+  - **REOPEN FOR CONTROLLED VERIFICATION:** **`MM-5C` (`ds006040` `N=8`)** — bounded CPU-only re-evaluation on existing `N=8` caches using `%SC`+DCT+motion ROI (`nc0r_roi_psc_detrended_v1_private.npz`), true RRR (`B_ridge @ V_r @ V_r^T`), and EEG-side HRF delay (`0` new downloads, `0` GPUh).
 
 ## 3. Artifact & Storage Locations
-- **Code & Tests:** `acmmm/qa/nc0_complementarity.py`, `acmmm/qa/nc0r_preprocessing.py`, `acmmm/qa/nc0r_runner.py`, `acmmm/tests/test_nc0_complementarity.py`.
-- **Audits:** `acmmm/audits/NC0R_PRE_SCORE_PROTOCOL_FREEZE.md`, `acmmm/audits/NC_0R_EXECUTION_REPORT.md`, `acmmm/audits/NC_0_IMPLEMENTATION_FIDELITY_AUDIT.md`.
-- **Private Derived Store (`/panfs/accrepfs.vampire/data/neurogroup/mingyangjiang/EEGxPlore/acmmm-data/ds006040-mm5bo/derived/`):**
-  - Historical `nc0_*` untouched.
-  - New `NC-0R` caches (`618 KB`): `nc0r_beh_targets_v2_private.npz` (`51 KB`), `nc0r_roi_psc_detrended_v1_private.npz` (`445 KB`), `nc0r_results_private.json` (`122 KB`).
+- **RA-0 Audit:** `acmmm/audits/RA_0_RETROSPECTIVE_FIDELITY_AUDIT.md`.
+- **All `NC-0R` / `NC-0A` / `MM-5C` / `EV` artifacts** remain intact and untouched (`133` tests pass).
 
 ## 4. Exact Next Action & Prohibited Actions
-- **Next Action:** Stop after `NC-0R` closeout and await researcher direction (e.g., whether to close NeuroComplement or pivot).
-- **Prohibited:** Do not start Task D, foundation training, NeuroPlatonic, EV Step 5, or open untouched `ds006040` (`sub-010..sub-029`), reserved NATVIEW, `ds002725`, or NeuroBOLT; do not modify ICME/ICML/main/other worktrees.
+- **Next Action:** Stop and await researcher decision on whether to authorize the bounded CPU-only `MM-5C` controlled re-evaluation (`MM-5C-R`).
+- **Prohibited:** Do not run real-data scoring, open untouched `ds006040` (`sub-010..sub-029`), reserved NATVIEW, `ds002725`, or NeuroBOLT, or modify ICME/ICML/main/other worktrees.

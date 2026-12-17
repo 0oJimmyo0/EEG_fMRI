@@ -1,6 +1,14 @@
 # ACM MM NeuroPlatonic handoff
 
-## Current checkpoint — NC-0R Corrected NeuroComplement Feasibility Evaluation COMPLETE (`NEGATIVE`) (2026-12-16, America/Chicago)
+## Current checkpoint — RA-0 Retrospective Implementation Fidelity Audit COMPLETE (2026-12-16, America/Chicago)
+
+Worktree `.work/acmmm-mm11`, branch `codex/acmmm-mm11`.
+
+- **RA-0 complete (`0` new real-data scoring):** Audited `MM-3A` (`40a636b`), `MM-4A/B/C` (`03a5dae`..`e4387e1`), `MM-5B-O/5C` (`1a7e52e`..`e416469`), `EV-1S..Step 4B` (`9179f30`), and `NC-0/0R` (`7133ec1`..`799db9b`). Confirmed **D1 (CRITICAL)** raw unnormalized BOLD intensity (`SD=31.77` vs `0.85`; synthetic LOSO ROI `R²=-0.0204` vs `+0.5509`) and **D2 (HIGH)** `_truncate_rank(B_ridge, 4)` vs true RRR (`0.3580` vs `0.4782` MRR), plus **D4** inverted fMRI-side HRF weighting and **D5–D7** capacity/alpha/replay gaps. `EV-1S..Step 4B` and `NC-0R` passed.
+- **Recommendation:** `KEEP NO-GO` for `MM-3A`, `MM-4A/B/C`, `EV-1S..Step 4B`, and `NC-0/0R`; **`REOPEN FOR CONTROLLED VERIFICATION`** for **`MM-5C` (`ds006040` `N=8`)** using existing caches (`%SC`+DCT+motion ROI, true RRR, EEG-side HRF). Full audit: `../audits/RA_0_RETROSPECTIVE_FIDELITY_AUDIT.md`, `DECISION_LOG.md` (`D-077`).
+- **Next action:** Stop and await researcher decision.
+
+## Historical checkpoint — NC-0R Corrected NeuroComplement Feasibility Evaluation COMPLETE (`NEGATIVE`) (2026-12-16, America/Chicago)
 
 Worktree `.work/acmmm-mm11`, branch `codex/acmmm-mm11`.
 
