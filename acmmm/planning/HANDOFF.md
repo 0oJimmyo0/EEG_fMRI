@@ -1,6 +1,14 @@
 # ACM MM NeuroPlatonic handoff
 
-## Current checkpoint — MM-5C-Q Task-Conditioned Correspondence Qualification COMPLETE (`SUPPORTED FOR FURTHER QUALIFICATION`) (2026-12-16, America/Chicago)
+## Current checkpoint — MM-5D-P Prospective Qualification Preparation COMPLETE (2026-12-16, America/Chicago)
+
+Worktree `.work/acmmm-mm11`, branch `codex/acmmm-mm11`.
+
+- **Task A corrections on dev caches (`0` B transfer, `0` GPUh):** Fixed `MM-5C-Q` circular-shift null to joint `(Y, N1)` shifts (`FPR = 9/40 = 22.5%` under synthetic `AR(1)` shared nuisance -> retained strictly as descriptive reference `0.2328 ± 0.0192`); corrected `Timing_2D` to physical `[run_id, STARTS * 2.0]` (`N0=0.2257`, `N1=0.2298` at chance); computed matched-gallery `GRAD–IMGRAD` interaction (`K_match=[18..6..18]`, `interaction = +0.0515 ± 0.0269` SE, `6/8` wins).
+- **Task B & C prospective readiness:** Froze `MM_5D_PROSPECTIVE_PROTOCOL_FREEZE.md` (`8` dev fitting -> `8` qual `sub-010..017` zero-shot, `3` random seeds, `12` sealed), implemented `mm5d_prospective.py` + `test_mm5dp.py`, and completed metadata-only preflight `MM_5D_ACQUISITION_PREFLIGHT.md` (`352` objects, `~19.5 GB` transfer, `~36 GB` storage, `~0.15` A6000 GPUh, `1.3 TiB` free). `DECISION_LOG.md` (`D-080`).
+- **Next action:** Stop and await researcher approval to acquire `sub-010..sub-017` and execute `MM-5D`.
+
+## Historical checkpoint — MM-5C-Q Task-Conditioned Correspondence Qualification COMPLETE (`SUPPORTED FOR FURTHER QUALIFICATION`) (2026-12-16, America/Chicago)
 
 Worktree `.work/acmmm-mm11`, branch `codex/acmmm-mm11`.
 

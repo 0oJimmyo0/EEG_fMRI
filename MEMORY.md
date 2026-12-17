@@ -2,23 +2,22 @@
 
 ## 1. Current Objective & Status
 - **Active Branch / Worktree:** `codex/acmmm-mm11` at `/panfs/accrepfs.vampire/data/neurogroup/mingyangjiang/EEGxPlore/eeg-fmri/.work/acmmm-mm11`.
-- **Current Stage:** **MM-5C-Q (`Task-Conditioned Correspondence Qualification`) COMPLETE — `SUPPORTED FOR FURTHER QUALIFICATION` (`GRAD`-only development cohort).**
-- **Preserved Decisions:** `D-071`/`D-078` (pooled NeuroPlatonic `KEEP NO-GO`), `D-072` (`EV Step 4B` `NO-GO`), `D-074`/`D-076` (`NC-0`/`NC-0R` `NEGATIVE`), `D-079` (`MM-5C-Q` `SUPPORTED FOR FURTHER QUALIFICATION` on `GRAD`-only).
+- **Current Stage:** **MM-5D-P (`Prospective Task-Conditioned Qualification Preparation`) COMPLETE.** Awaiting researcher authorization to execute `MM-5D` acquisition & evaluation on `sub-010..sub-017`.
+- **Preserved Decisions:** `D-071`/`D-078` (pooled NeuroPlatonic `KEEP NO-GO`), `D-072` (`EV Step 4B` `NO-GO`), `D-074`/`D-076` (`NC-0`/`NC-0R` `NEGATIVE`), `D-079` (`MM-5C-Q` `SUPPORTED FOR FURTHER QUALIFICATION`), `D-080` (`MM-5D-P` preparation & preflight complete).
 
-## 2. Key MM-5C-Q Results & Verification
-- **Pre-Score Gate & Replay (`PASS`):** `143` tests passed (`41.652s`). Synthetic `AR(1)` (`rho=0.7`) circular-shift null: `0/40` rejections (`fpr=0.0`, conservative). Independent zero-shared-import replay (`mm5cq_independent_replay.py`) matched all `24` rows, alphas, and score matrices to `max_abs_diff = 3.600e-13`.
-- **`GRAD`-Only (`127` windows, `K=[18,18,18,18,16,6,15,18]`, chance `0.2265`):**
-  - `N0`: `CB_pre_enc = 0.2729` (`p=0.03`), `CB_pre_proj = 0.2711`, `EEG_bp_cov = 0.2556` (`p=0.05`), `CB_rand_enc = 0.2201`, `N1 = 0.2108`, `Timing = 0.2352`.
-  - `N1_y_only`: **`CB_pre_enc = 0.2934`** (`xy=0.2815, yx=0.3054`, circular-shift null `0.2322 ± 0.0172`, `p=0.01`), `CB_pre_proj = 0.2502`, `EEG_bp_cov = 0.2417` (`p=0.17`), `CB_rand_enc = 0.2303`, `N1 = 0.1142`, `Timing = 0.2309`.
-  - Paired diffs (`N1_y_only`): `CB_pre_enc - CB_rand_enc = +0.0631 ± 0.0189` (`8/8` wins); `- N1 = +0.1793` (`8/8`); `- Timing = +0.0626` (`7/8`); `- EEG = +0.0517` (`5/8`). Excluding `sub-007` (`K=6`, `0.6458`) still leaves `7/7` wins over `CB_rand_enc` and `6/7` over `Timing`.
-- **`IMGRAD`-Only (`142` windows, chance `0.1963`):** `CB_pre_enc` at chance (`N0=0.1841` `p=0.77`; `N1_y_only=0.1953` `p=0.57`).
+## 2. Key MM-5D-P Task A Findings & Prospective Readiness
+- **Circular-Shift Null (`mm5dp_dev_eval.py`):** Fixed `MM-5C-Q`'s independent `(Y, N1)` shifts to joint `(Y, N1)` circular shifts per run. Under synthetic shared `AR(1)` nuisance (`rho=0.7`) and unequal `GRAD` run lengths, joint circular shift had **`FPR = 9/40 = 22.5%`**, so it is retained strictly as a **descriptive null reference** (`0.2328 ± 0.0192` vs observed `0.2934`).
+- **Physical Timing (`Timing_phys`):** Corrected `Timing_2D` from ordinal `within_run_pos` to `[run_id, STARTS * 2.0]` physical seconds (`N0 = 0.2257`, `N1 = 0.2298`, at `0.2265` chance).
+- **Matched-Gallery `GRAD–IMGRAD` Interaction (`K_match = [18,18,18,18,16,6,15,18]`, `ch=0.2265`):** `GRAD` (`pre=0.2934`, `rand=0.2303`), `IMGRAD` (`pre=0.2204`, `rand=0.2088`), **`interaction = +0.0515 ± 0.0269` SE (`6/8` wins)**.
+- **Prospective Protocol & Preflight:**
+  - `8` dev (`sub-001..009` excl. `003`) exclusively for fitting/tuning; `8` untouched (`sub-010..017`, `352` objects verified in `70db5b19...` tree, `0` missing) for zero-shot qualification; `12` (`sub-018..029`) sealed.
+  - Primary: `CB_pre_enc` vs `3`-seed `CB_rand_enc` (`20261215, 20261216, 20261217`) on `GRAD`-only `ROI_clean`.
+  - Budget: `~19.5 GB` transfer (`<= 22 GB`), `~36 GB` storage (`<= 45 GB`, `/data/neurogroup` has `1.3 TiB` free), `~3.5` CPUh (`<= 8` CPUh), `~0.15` A6000 GPUh (`<= 0.5` GPUh), `0` new checkpoints.
 
 ## 3. Artifact & Storage Locations
-- **Code & Tests:** `acmmm/qa/mm5cq_eval.py`, `acmmm/qa/mm5cq_independent_replay.py`, `acmmm/tests/test_mm5cq.py`.
-- **Audits:** `acmmm/audits/MM_5CQ_PRE_SCORE_PROTOCOL_FREEZE.md`, `acmmm/audits/MM_5CQ_EXECUTION_REPORT.md`.
-- **Private Derived Store (`/panfs/accrepfs.vampire/data/neurogroup/mingyangjiang/EEGxPlore/acmmm-data/ds006040-mm5bo/derived/`):**
-  - New `MM-5C-Q` (`1.05 MB`): `mm5cq_results_private.json` (`59 KB`), `mm5cq_scores_private.npz` (`990 KB`).
+- **Code & Tests:** `acmmm/qa/mm5dp_dev_eval.py`, `acmmm/qa/mm5d_prospective.py`, `acmmm/tests/test_mm5dp.py`.
+- **Audits:** `acmmm/audits/MM_5D_PROSPECTIVE_PROTOCOL_FREEZE.md`, `acmmm/audits/MM_5D_ACQUISITION_PREFLIGHT.md`.
 
 ## 4. Exact Next Action & Prohibited Actions
-- **Next Action:** Stop and await researcher decision on bounded `GRAD`-only follow-up qualification (e.g., whether to test on a larger `ds006040` subset without opening sealed evaluation data prematurely).
-- **Prohibited:** Do not start method development/training or open untouched `ds006040` (`sub-010..sub-029`), reserved NATVIEW, `ds002725`, or NeuroBOLT without explicit authorization.
+- **Next Action:** Stop and await researcher approval to acquire `sub-010..sub-017` (`352` objects) and execute `MM-5D`.
+- **Prohibited:** Do not download `sub-010..sub-017`, run GPU inference, start training, or open sealed `sub-018..sub-029` without explicit authorization.
