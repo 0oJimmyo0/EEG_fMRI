@@ -50,6 +50,42 @@ remains independent.
   new features/cohorts, and locked evaluation remain unauthorized. P1 audit
   of D1 caveats is recorded in `P1_NOVELTY_AND_HISTORICAL_AUDIT.md`.
 
+## P2 Bounded Robustness Pilot (2026-12-17)
+
+- **Status:** P2 selection-controlled robustness of paired-supervision
+  allocation **COMPLETE & VERIFIED** on `codex/t0-transfer`. P1 unchanged.
+  Public-safe code/config/results/decision/verification/repair artifacts under
+  `pilot/transfer/p2/`; private outputs under
+  `.work/runs/p2-allocation-robustness/`.
+- **P2-A independent audit of P1 (`P2_AUDIT.json`): PASS.** 288/288 P1
+  archives hash/allocation verified; independent SVD refits max abs diff
+  `2.37e-7`, metrics diff `8.9e-16`; primary interactions reproduced
+  (B1440 `-0.024388`, B720 `-0.035036`, diff <= `9e-17`); coverage semantics
+  documented (`unique_eeg_frames` = target-frame budget; nominal waveform
+  coverage `16+(L-1)*2.1 s`; 2/15 scans have one 419-sample step); P1 fitting
+  source files all predate matrix log, only aggregate/verify_gates changed
+  later.
+- **P2-B matched 3-fold inner selection (288 configs):** screen PASS both
+  budgets. B1440 `I=-0.03449`, 10/12 negative, all folds/draws negative;
+  B720 `I=-0.03192`, 10/12 negative. Fixed-alpha sensitivity at 1/10/100:
+  B1440 none negative `|I|>=0.01` (alpha=10 `-0.00767`, 6/12); B720 alpha=10
+  `-0.02104`, 9/12.
+- **P2-C balanced full-support sampling + matched selection (864 configs):**
+  B720 `I=-0.02320`, 11/12 negative (screen PASS); **primary B1440
+  `I=-0.01749`, 8/12 negative (screen FAIL on consistency, one short of
+  9/12)**; all folds negative, draws `+0.0203..-0.0524`.
+- **Decision (`P2_SCIENTIFIC_DECISION.md`):** selection-robust but
+  sampling-sensitive; primary-budget screen not fully met. P1 finding narrows
+  to band-power vs pretrained feature families, with magnitude/consistency at
+  primary budget depending on sampling/placement and per-config alpha
+  selection. Recommended smallest P3: 2×2 temporal-placement ×
+  participant-allocation decomposition on existing training caches.
+- **Verification:** fresh readiness receipt PASS (10/10 tests, 9 compiled
+  files, 72 P2-B + 216 P2-C allocations, 36 nested draws, 2916 nesting checks,
+  replay self-test, synthetic profile 1.62 s wall / 598 MB RSS); 1440 configs
+  / 639.50 MB private archives; postverify 1440/1440 PASS (max abs
+  `5.44e-7`, selection replay 1152/1152 alpha match, curve diff `0.0`).
+
 ## D1 Current State (2026-12-15)
 - **Frozen protocol/config:** `pilot/transfer/d1/D1_FROZEN_PROTOCOL.md`, `D1_CONFIG.json`, `D1_SOURCE_MAP.md`, `D1_TRAINING_RECIPE_AUDIT.md`, `D1_REPAIR_LEDGER.md`, `D1_RESOURCE_PROFILE.md`.
 - **Arms:** B0 band power Ridge; B1 frozen pooled pretrained CBraMod Ridge; B2 frozen pooled random12345 CBraMod Ridge; U1 official-source UnEBOLT joint-64; C1/C2 frozen native-token pretrained/random CBraMod + matched linear head; C3/C4 full fine-tune / architecture-matched scratch CBraMod.
