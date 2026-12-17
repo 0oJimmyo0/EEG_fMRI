@@ -1,6 +1,13 @@
 # ACM MM NeuroPlatonic handoff
 
-## Current checkpoint — RA-0 Retrospective Implementation Fidelity Audit COMPLETE (2026-12-16, America/Chicago)
+## Current checkpoint — MM-5C-R Controlled NeuroPlatonic Re-evaluation COMPLETE (`KEEP NO-GO`) (2026-12-16, America/Chicago)
+
+Worktree `.work/acmmm-mm11`, branch `codex/acmmm-mm11`.
+
+- **MM-5C-R complete & verified (`0` B transfer, `0` GPUh, `1.03 MB` storage):** Pre-score gate passed (`140` tests). Built `mm5cr_roi_psc_detrended_v1_private.npz` (`943 KB`, `32` runs, `269` windows, `raw_parity_max_diff=1.160e-04`). Correcting `ROI_raw` (`P1=0.7743`) to `ROI_clean` (`%SC`+DCT+motion) collapsed `C1` `bAcc` to chance (`0.5065`/`0.5029`). Across `R0`–`R6`, combined `R6` retrieval (`EEG->ROI_clean=0.1236`, `CB->ROI_clean=0.1211`, `CB->SwiFT=0.1164` vs `Rand=0.1210`) remained below `perm_null_200` mean (`0.1265`, `p95=0.1397`); `C2` `delta_r=-0.0026`; `C4` `B=1..7` flat at chance; `replay_max_diff=0.000e+00`. Decision: **`KEEP NO-GO`** (`D-078`). Full report: `../audits/MM_5CR_EXECUTION_REPORT.md`.
+- **Next action:** Stop and await researcher decision on overall ACM MM 2027 research pivot.
+
+## Historical checkpoint — RA-0 Retrospective Implementation Fidelity Audit COMPLETE (2026-12-16, America/Chicago)
 
 Worktree `.work/acmmm-mm11`, branch `codex/acmmm-mm11`.
 
