@@ -245,3 +245,7 @@ MM-5D prospective qualification on `ds006040` `sub-010..sub-017` (`352/352` obje
 ## Latest checkpoint — GT-0 (2026-12-17)
 
 GT-0 synthetic granularity-aware cross-modal transfer qualification is complete (`D-082`, `../audits/GT0_SOURCE_MAPPING_AND_PROTOCOL.md`, `../audits/GT0_EXECUTION_REPORT.md`). Reused `MST-Distill/KD_methods/KD.py` (`053c9154...`) and adapted `multimodal_alignment` (`f71239e7...`) latent decomposition (`test_gt0.py` `4/4` pass; `0` GPUh, `0.0416` CPUh, `~109.3 MB` storage). Under `N_train=160` labeled student samples, `event_level_kd` (`0.5600`) avoided the `100%`-corruption collapse of `exact_pair_kd` (`0.5180`), though no KD method exceeded `unimodal` (`0.5615`) or `label_smoothing` (`0.5590`) when all student samples already carried clean labels. Stop and await researcher review.
+
+## Latest checkpoint — GT-1 (2026-12-17)
+
+GT-1 label-scarce cross-modal transfer qualification (`seeds 10..19`, `32` labeled / `128` unlabeled) is complete with decision **`SUPPORTED FOR REAL-DATA QUALIFICATION`** (`D-083`, `../audits/GT1_PRE_SCORE_PROTOCOL_FREEZE.md`, `../audits/GT1_EXECUTION_REPORT.md`). Passed all 4 Task E gates on `50%` `cross_event_mismatch`: `event_level_soft=0.5710±0.0267` vs strongest student baseline (`+0.1083±0.0150` SE, `10/10` wins), `exact_pair_soft=0.4647` (`+0.1063`, `10/10` wins), `shuffled_event=0.4320` (`+0.1390`, `10/10` wins), and clean `p=0.00` (`+0.0993..+0.1103`). `event_level_hard=0.5707` matched `event_level_soft`. `0` GPUh, `0.1672` CPUh, `676 KB`. Stop for researcher review.
