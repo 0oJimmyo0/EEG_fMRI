@@ -257,3 +257,7 @@ GT-2 real-data qualification on `CMU-MOSI` (`mosi_raw.pkl` `valid` split, `test`
 ## Latest checkpoint — GT-2-V (2026-12-17)
 
 GT-2-V implementation fidelity & transfer observability audit (`mosi_raw['train']`-only dev split; `valid` & `test` untouched) is complete (`D-085`, `../audits/GT2V_EXECUTION_REPORT.md`). Repaired 2 confirmed defects (`~lab_mask` mismatch, empty `conf_unlab` fallback), `wd=1e-4`, and full gate replay (`max_diff < 1e-12`). Dev observability (`inst_bacc=0.5381`, agreement `0.4029`) and corrected comparison (`strongest_student=0.5168` vs `event_level_soft=0.5053`) confirm weak cross-modal observability rather than implementation bugs. Recommendation: **`CLOSE CURRENT FORMULATION`**. Stop for researcher review.
+
+## Latest checkpoint — TIL-0 (2026-12-17)
+
+TIL-0 (`Transportable Interaction Learning: Benchmark and Implementation Qualification`, Gates A–G) is complete with status **`TIL-0 QUALIFIED FOR TIL-1`** (`D-086`, `../til/TIL_0_FINAL_REPORT.md`, `../til/TIL_0H_TIL1_EXECUTION_PLAN.md`). Pinned `MMDG_Benchmark`, `MRO`, `EMAP`, `LSMI`, `MultiBench`; passed all 5 synthetic fixtures (`test_til0.py` `3/3`); ran bounded 3-seed smoke tests on `MOSI` (`train`-only) & `ds006040` (`dev8`-only, replay `0.000e+00`); and prepared the 3-dataset `TIL-1` plan (`HUST Motor`, `MMSA MOSI+CH-SIMS`, `HAC`). `0` GPUh, `0.0166` CPUh, `~97.4 MB`. Stop for researcher review.

@@ -43,7 +43,7 @@ def load_ds006040_til_dev_only(derived_dir: Path = DEFAULT_DS006040_DERIVED) -> 
         eeg_cov = np.asarray(cpu_npz[f"{p}_log_covariance"], dtype=np.float32)
         eeg = np.concatenate([eeg_bp, eeg_cov], axis=1)
         roi = np.asarray(roi_npz[f"{p}_roi_psc_detrended"], dtype=np.float32)
-        grad_mask = np.asarray(cpu_npz[f"{p}_grad_mask"], dtype=np.int64)
+        grad_mask = np.asarray(cpu_npz[f"{p}_y_task"], dtype=np.int64)
         run_id = np.asarray(cpu_npz[f"{p}_run_id"], dtype=np.int64)
         starts = np.asarray(roi_npz[f"{p}_kept_start_idx"], dtype=np.int64)
 
