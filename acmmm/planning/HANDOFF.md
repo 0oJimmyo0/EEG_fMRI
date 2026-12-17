@@ -249,3 +249,7 @@ GT-0 synthetic granularity-aware cross-modal transfer qualification is complete 
 ## Latest checkpoint — GT-1 (2026-12-17)
 
 GT-1 label-scarce cross-modal transfer qualification (`seeds 10..19`, `32` labeled / `128` unlabeled) is complete with decision **`SUPPORTED FOR REAL-DATA QUALIFICATION`** (`D-083`, `../audits/GT1_PRE_SCORE_PROTOCOL_FREEZE.md`, `../audits/GT1_EXECUTION_REPORT.md`). Passed all 4 Task E gates on `50%` `cross_event_mismatch`: `event_level_soft=0.5710±0.0267` vs strongest student baseline (`+0.1083±0.0150` SE, `10/10` wins), `exact_pair_soft=0.4647` (`+0.1063`, `10/10` wins), `shuffled_event=0.4320` (`+0.1390`, `10/10` wins), and clean `p=0.00` (`+0.0993..+0.1103`). `event_level_hard=0.5707` matched `event_level_soft`. `0` GPUh, `0.1672` CPUh, `676 KB`. Stop for researcher review.
+
+## Latest checkpoint — GT-2 (2026-12-17)
+
+GT-2 real-data qualification on `CMU-MOSI` (`mosi_raw.pkl` `valid` split, `test` sealed) is complete with decision **`NEGATIVE`** (`D-084`, `../audits/GT2_PRE_SCORE_PROTOCOL_FREEZE.md`, `../audits/GT2_EXECUTION_REPORT.md`). Task C positive controls passed (`teacher_lr=0.7016`, `student_inst_lr=0.5833`), but on `scarce_20` `50%` `cross_segment_mismatch` (`5` seeds), student-only `supervised_event_agg` (`0.5499`) and `student_event_pseudo` (`0.5397`) outperformed all teacher transfer methods (`event_level_soft=0.5301`, `exact_pair_soft=0.5353`), failing Gates 1 & 2. Replay `max_diff=0.000e+00`. `0` GPUh, `0.571` CPUh, `341M` transfer, `428.3M` storage. Stop for researcher review.

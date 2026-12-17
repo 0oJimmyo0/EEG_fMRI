@@ -53,7 +53,7 @@
 ## 4. Verification & Actual Resources
 
 - **Task D Pre-Score Verification ([test_gt1.py](file:///panfs/accrepfs.vampire/data/neurogroup/mingyangjiang/EEGxPlore/eeg-fmri/.work/acmmm-mm11/acmmm/tests/test_gt1.py)):** `5/5` pass (`9.274s`).
-- **Full Unit Test Suite:** `Ran 153 tests — OK` (verified after final edit).
+- **Full Unit Test Suite:** `Ran 158 tests in 57.966s — OK` (verified after final edit; reconciled from typographical `153` without altering any experimental results).
 - **GPU-hours:** `0.0` (`0` limit).
 - **CPU-core-hours:** `592.53s` (`0.1646` CPUh) + `9.27s` (`0.0026` CPUh) = **`0.1672` CPUh** (`<= 2.0` CPUh limit).
 - **Additional Persistent Storage:** **`676 KB`** (`acmmm-data/gt1-results/gt1_results.json` `<= 200 MB` limit).
