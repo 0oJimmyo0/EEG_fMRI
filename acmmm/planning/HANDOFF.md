@@ -253,3 +253,7 @@ GT-1 label-scarce cross-modal transfer qualification (`seeds 10..19`, `32` label
 ## Latest checkpoint — GT-2 (2026-12-17)
 
 GT-2 real-data qualification on `CMU-MOSI` (`mosi_raw.pkl` `valid` split, `test` sealed) is complete with decision **`NEGATIVE`** (`D-084`, `../audits/GT2_PRE_SCORE_PROTOCOL_FREEZE.md`, `../audits/GT2_EXECUTION_REPORT.md`). Task C positive controls passed (`teacher_lr=0.7016`, `student_inst_lr=0.5833`), but on `scarce_20` `50%` `cross_segment_mismatch` (`5` seeds), student-only `supervised_event_agg` (`0.5499`) and `student_event_pseudo` (`0.5397`) outperformed all teacher transfer methods (`event_level_soft=0.5301`, `exact_pair_soft=0.5353`), failing Gates 1 & 2. Replay `max_diff=0.000e+00`. `0` GPUh, `0.571` CPUh, `341M` transfer, `428.3M` storage. Stop for researcher review.
+
+## Latest checkpoint — GT-2-V (2026-12-17)
+
+GT-2-V implementation fidelity & transfer observability audit (`mosi_raw['train']`-only dev split; `valid` & `test` untouched) is complete (`D-085`, `../audits/GT2V_EXECUTION_REPORT.md`). Repaired 2 confirmed defects (`~lab_mask` mismatch, empty `conf_unlab` fallback), `wd=1e-4`, and full gate replay (`max_diff < 1e-12`). Dev observability (`inst_bacc=0.5381`, agreement `0.4029`) and corrected comparison (`strongest_student=0.5168` vs `event_level_soft=0.5053`) confirm weak cross-modal observability rather than implementation bugs. Recommendation: **`CLOSE CURRENT FORMULATION`**. Stop for researcher review.
