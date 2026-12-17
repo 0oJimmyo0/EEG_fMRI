@@ -6,8 +6,10 @@ authorized and in progress. D0 is **COMPLETE & ACCEPTED** (commit
 `da4ce3bb580f9d37e3c20f2e7b87acc5c1837cf9`), selecting Direction A refined:
 data- and adaptation-dependent cross-modal transfer. D1 implementation and
 training-fidelity gate is **COMPLETE (PASS)**; D1-B scientific execution is
-the current stage. D2–D4 are not authorized. T1/GCPRA remain retired;
-privileged-fMRI remains paused; ACM MM remains independent.
+the current stage. A separately authorized **P1 paired-supervision allocation
+pilot is COMPLETE & VERIFIED** (see P1 section below). D2–D4 are not
+authorized. T1/GCPRA remain retired; privileged-fMRI remains paused; ACM MM
+remains independent.
 
 ## Current Stage & Status
 - **Stage:** D1-A **COMPLETE (PASS)**; D1-B scientific execution **submitted and pending GPU resources**. D1-A evidence: `pilot/transfer/d1/D1_FIDELITY_REPORT.md`, `D1_VERIFICATION_REPORT.md`, `D1_READINESS_RECEIPT.json`; 9 regression tests pass, `py_compile` pass, fidelity job `15401380` completed with 229+15+8 CUDA/data checks + CPU partials all passing, zero failures.
@@ -16,6 +18,37 @@ privileged-fMRI remains paused; ACM MM remains independent.
 - **T1-E base local commit:** `6b408602594933d9f7d6b317699827649b6b4d3a`; D0 commit `da4ce3bb580f9d37e3c20f2e7b87acc5c1837cf9` is the D1 base. Current local HEAD and synchronized `origin/codex/t0-transfer` is `0d8a91182896422710ca140522577ecb7fc294a6` (`D1: record D1-B GPU job submissions`), after `3ecbe20` (`D1-A: complete implementation and training fidelity gate`). Branch is synced with PR #3 head; `main` remains at `85cec5b`.
 - **Remote tracking commit (verified synchronized):** `0d8a91182896422710ca140522577ecb7fc294a6` (`origin/codex/t0-transfer`, PR #3 head `refs/pull/3/head`).
 - **Scientific decisions:** T1 target-processing sensitivity direction **RETIRED**; GCPRA **RETIRED**; privileged-fMRI direction **PAUSED** (direct downstream adaptation never run); **D0 recommendations:** primary project = Direction A refined; Direction C as mandatory controls/aim; Direction B as sub-aim/calibration condition; Direction D deferred; D1 recommendation **GO conditional on separate authorization/fidelity gates**.
+
+## P1 Bounded Pilot (2026-12-17)
+
+- **Status:** P1 publication-oriented paired-supervision allocation pilot
+  **COMPLETE & VERIFIED** on `codex/t0-transfer`. All 288 CPU configurations
+  executed; independent replay PASS; public-safe docs/results committed under
+  `pilot/transfer/p1/`; private outputs under
+  `.work/runs/p1-paired-allocation/`.
+- **Artifacts:** `pilot/transfer/p1/P1_FROZEN_PROTOCOL.md`, `P1_CONFIG.json`,
+  `P1_SOURCE_MAP.md`, `P1_NOVELTY_AND_HISTORICAL_AUDIT.md`,
+  `P1_READINESS_RECEIPT.json`, `P1_REPLAY_REPORT.json`, `P1_RESULTS.json`,
+  `P1_RESULTS.md`, `P1_SCIENTIFIC_DECISION.md`, `P1_VERIFICATION_REPORT.md`,
+  `P1_REPAIR_LEDGER.md`, implementation/tests/replay/aggregate scripts.
+- **Primary result:** pilot practical screen PASS at B=1440 (`I=-0.024388`,
+  negative interaction, 10/12 participants directionally consistent, 3/3
+  draws negative) and B=720 (`I=-0.035036`, 10/12 negative; 1/3 draws
+  positive). Direction: participant-diversity allocation (N=9 vs N=3 at fixed
+  total budget) reduced held-out NMSE more for band-power Ridge than frozen
+  pooled pretrained-CBraMod Ridge. Secondary: N=9 absolute effect negative for
+  all families/budgets; pretrained-vs-random CBraMod interaction positive but
+  did not meet 9/12 consistency; LaBraM interaction negative (8/12) did not
+  meet consistency.
+- **Verification:** readiness receipt fresh/PASS; 9/9 unit/synthetic tests;
+  72 allocation checks; 288 nested-segment checks; representative synthetic
+  profile 3.50 s wall / 13.18 s CPU / 442 MB RSS; full matrix 557.3 s wall /
+  2051.9 s CPU / 127.89 MB archives / peak RSS 442,276 KB; independent replay
+  288/288 PASS in 314.36 s (max metric diff 1.57e-7).
+- **Decision:** bounded pilot signal only; no significance, universal
+  scaling-law, observability-ceiling, or publication-readiness claim. D2–D4,
+  new features/cohorts, and locked evaluation remain unauthorized. P1 audit
+  of D1 caveats is recorded in `P1_NOVELTY_AND_HISTORICAL_AUDIT.md`.
 
 ## D1 Current State (2026-12-15)
 - **Frozen protocol/config:** `pilot/transfer/d1/D1_FROZEN_PROTOCOL.md`, `D1_CONFIG.json`, `D1_SOURCE_MAP.md`, `D1_TRAINING_RECIPE_AUDIT.md`, `D1_REPAIR_LEDGER.md`, `D1_RESOURCE_PROFILE.md`.
