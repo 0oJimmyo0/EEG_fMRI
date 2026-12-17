@@ -1,9 +1,14 @@
 # MM-5D Prospective Protocol Freeze (`ds006040` v1.0.2, `N=8` Dev -> `N=8` Qual)
 
 - **Date:** 2026-12-16
-- **Status:** **PROPOSED FROZEN PROTOCOL FOR RESEARCHER APPROVAL (NO NEW DATA ACQUIRED)**
-- **Implementation:** `acmmm/qa/mm5d_prospective.py`, `acmmm/qa/mm5dp_dev_eval.py`
+- **Status:** **FROZEN BEFORE ACQUISITION (Task A Amended)**
+- **Implementation:** `acmmm/qa/mm5d_manifest.py`, `acmmm/qa/mm5d_cpu_prep.py`, `acmmm/qa/mm5d_gpu_extract.py`, `acmmm/qa/mm5d_prospective.py`, `acmmm/qa/mm5d_runner.py`, `acmmm/qa/mm5d_independent_replay.py`
 - **Tests:** `acmmm/tests/test_mm5dp.py`
+
+## Task A Amendments (Frozen Before Opening `sub-010..sub-017`)
+1. **Matched-Gallery `GRAD–IMGRAD` Rule:** Match `GRAD` and `IMGRAD` windows by corresponding `(run_id % 2, kept_start_idx)` (`STARTS = (5, 25, 45, 65, 85, 105, 125, 145, 165)`), never equal-length prefixes.
+2. **3-Seed Random CBraMod Consistency:** Extract `CB_rand_enc` for seeds `20261215, 20261216, 20261217` with identical `state_digest` across dev and qual; verify `20261215` parity (`< 1e-4`) against `mm5c_gpu_native_tokens_private.npz`.
+3. **Frozen `445`-ROI Dev Support:** Apply `common_roi_mask` from `mm5c_cpu_features_private.npz` unchanged; fail closed (`BLOCKED/INCONCLUSIVE`) if any qualification run lacks parcel coverage or if fewer than `8` eligible qualification participants or `3` distinct random seeds are present.
 
 ## 1. Cohort Partition & Sealing
 - **Development (`8` participants, exclusively for fitting & hyperparameter selection):** `sub-001, sub-002, sub-004, sub-005, sub-006, sub-007, sub-008, sub-009`.

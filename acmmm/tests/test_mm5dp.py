@@ -6,8 +6,10 @@ import unittest
 
 import numpy as np
 
+from acmmm.qa.mm5d_manifest import build_qual_manifest_paths
 from acmmm.qa.mm5d_prospective import check_mm5d_progression_gate, evaluate_prospective_predictor
 from acmmm.qa.mm5dp_dev_eval import circular_shift_joint_by_run
+from acmmm.qa.mm5d_runner import match_grad_imgrad_indices, run_prospective_evaluation
 from acmmm.qa.run_mm5c_eval import ROLES
 
 
@@ -57,6 +59,53 @@ class TestMM5DP(unittest.TestCase):
         inter = {"mean": 0.05}
         g = check_mm5d_progression_gate(pre, rands, eeg, tim, nuis, inter)
         self.assertEqual(g["outcome"], "PROSPECTIVE_QUALIFIED")
+
+    def test_manifest_352_objects_and_sealing(self) -> None:
+        paths = build_qual_manifest_paths()
+        self.assertEqual(len(paths), 352)
+        for p in paths:
+            for sealed in range(18, 30):
+                self.assertNotIn(f"sub-{sealed:03d}", p)
+
+    def test_match_grad_imgrad_by_run_mod2_and_start_idx(self) -> None:
+        # GRAD: (0, 2), (1, 5); IMGRAD: (0, 1), (0, 2), (1, 5) -> matches (0, 2) and (1, 5)
+        yt = np.array([0, 0, 1, 1, 1])
+        rid = np.array([0, 1, 2, 2, 3])
+        sidx = np.array([2, 5, 1, 2, 5])
+        ig, ii = match_grad_imgrad_indices(yt, rid, sidx)
+        np.testing.assert_array_equal(ig, [0, 1])
+        np.testing.assert_array_equal(ii, [3, 4])
+
+    def test_end_to_end_prospective_runner_and_blocked_guard(self) -> None:
+        rng = np.random.default_rng(101)
+        dev_r = tuple(f"d{i}" for i in range(8))
+        qual_r = tuple(f"q{i}" for i in range(8))
+
+        def _mk(roles):
+            out = {}
+            for r in roles:
+                n = 16
+                out[r] = {
+                    "y_task": np.repeat([0, 1], 8),
+                    "run_id": np.repeat([0, 1, 2, 3], 4),
+                    "kept_start_idx": np.tile([0, 1, 2, 3], 4),
+                    "roi_clean": rng.normal(size=(n, 15)),
+                    "nuis": rng.normal(size=(n, 5)),
+                    "N1_tech_25D": rng.normal(size=(n, 5)),
+                    "Timing_2D": rng.normal(size=(n, 2)),
+                    "EEG_bp_cov": rng.normal(size=(n, 12)),
+                    "CB_pre_enc": rng.normal(size=(n, 12)),
+                    "CB_pre_proj": rng.normal(size=(n, 12)),
+                    "CB_rand_seed20261215": rng.normal(size=(n, 12)),
+                    "CB_rand_seed20261216": rng.normal(size=(n, 12)),
+                    "CB_rand_seed20261217": rng.normal(size=(n, 12)),
+                }
+            return out
+
+        res = run_prospective_evaluation(_mk(dev_r), _mk(qual_r), dev_roles=dev_r, qual_roles=qual_r)
+        self.assertIn(res["gate"]["outcome"], ("PROSPECTIVE_QUALIFIED", "NEGATIVE"))
+        blk = run_prospective_evaluation(_mk(dev_r), _mk(qual_r[:7]), dev_roles=dev_r, qual_roles=qual_r[:7])
+        self.assertEqual(blk["gate"]["outcome"], "BLOCKED/INCONCLUSIVE")
 
 
 if __name__ == "__main__":
