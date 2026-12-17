@@ -34,6 +34,16 @@ def _state_digest(state: dict[str, torch.Tensor]) -> str:
     return h.hexdigest()
 
 
+def _extract_tokens(model: torch.nn.Module, x_in: np.ndarray, device: torch.device) -> tuple[np.ndarray, np.ndarray]:
+    enc_rows, proj_rows = [], []
+    for row in x_in:
+        xt = torch.from_numpy(np.ascontiguousarray(row[None])).to(device=device, dtype=torch.float32)
+        enc, proj = extract_cbramod_both_readouts(model, xt, torch_module=torch)
+        enc_rows.append(enc.detach().float().cpu().numpy()[0])
+        proj_rows.append(proj.detach().float().cpu().numpy()[0])
+    return np.stack(enc_rows, axis=0), np.stack(proj_rows, axis=0)
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--data-root", type=Path, default=Path("/panfs/accrepfs.vampire/data/neurogroup/mingyangjiang/EEGxPlore/acmmm-data/ds006040-mm5bo"))
@@ -83,23 +93,23 @@ def main() -> int:
         p = sub.replace("-", "_")
         x_in = np.asarray(dev_cpu[f"{p}_cb_input_scaled"], dtype=np.float32)
         s0_saved = np.asarray(dev_gpu[f"{p}_cb_random_enc_tokens"], dtype=np.float32)
-        s0_fresh, _ = extract_cbramod_both_readouts(rand_models[RAND_SEEDS[0]], x_in, device=device)
+        s0_fresh, _ = _extract_tokens(rand_models[RAND_SEEDS[0]], x_in, device)
         max_s0_diff = float(np.max(np.abs(s0_fresh - s0_saved)))
         assert max_s0_diff < 1e-4, (sub, max_s0_diff)
         out_arrays[f"{p}_cb_rand_seed{RAND_SEEDS[0]}"] = s0_saved
         for seed in RAND_SEEDS[1:]:
-            enc_r, _ = extract_cbramod_both_readouts(rand_models[seed], x_in, device=device)
+            enc_r, _ = _extract_tokens(rand_models[seed], x_in, device)
             out_arrays[f"{p}_cb_rand_seed{seed}"] = enc_r
 
     # Qual: extract pretrained enc/proj + all 3 random seeds
     for sub in QUAL_ROLES:
         p = sub.replace("-", "_")
         x_in = np.asarray(qual_cpu[f"{p}_cb_input_scaled"], dtype=np.float32)
-        enc_p, proj_p = extract_cbramod_both_readouts(pretrained_cb, x_in, device=device)
+        enc_p, proj_p = _extract_tokens(pretrained_cb, x_in, device)
         out_arrays[f"{p}_cb_pre_enc"] = enc_p
         out_arrays[f"{p}_cb_pre_proj"] = proj_p
         for seed in RAND_SEEDS:
-            enc_r, _ = extract_cbramod_both_readouts(rand_models[seed], x_in, device=device)
+            enc_r, _ = _extract_tokens(rand_models[seed], x_in, device)
             out_arrays[f"{p}_cb_rand_seed{seed}"] = enc_r
 
     out_p = derived / "mm5d_cb_tokens_private.npz"

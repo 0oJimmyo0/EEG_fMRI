@@ -82,7 +82,10 @@ def main() -> int:
                 obs_mask = mask_2mm & bmask_2mm
                 src_4d = np.asarray(bold_img.get_fdata(), dtype=np.float32)
                 n_tp = src_4d.shape[3]
-                assert n_tp == 190, (sub, f_task, rn, n_tp)
+                if n_tp != 190:
+                    qa[sub][f"{f_task}_{rn}"] = {"excluded": True, "reason": f"n_tp={n_tp} != 190"}
+                    run_idx += 1
+                    continue
                 bdata = np.empty((*ref_shape, n_tp), dtype=np.float32)
                 for t in range(n_tp):
                     bdata[..., t] = resample_to_ref(src_4d[..., t], bold_img.affine, order=1)
