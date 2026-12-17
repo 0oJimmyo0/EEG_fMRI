@@ -2,25 +2,30 @@
 
 ## 1. Current Objective & Status
 - **Active Branch / Worktree:** `codex/acmmm-mm11` at `/panfs/accrepfs.vampire/data/neurogroup/mingyangjiang/EEGxPlore/eeg-fmri/.work/acmmm-mm11`.
-- **Current Stage:** **NC-0A (`Implementation Fidelity Audit & Controlled Repair`) COMPLETE.** Final NeuroComplement investment decision is **HOLD** pending researcher review of `NC-0R` protocol.
+- **Current Stage:** **NC-0R (`Corrected NeuroComplement Feasibility Evaluation`) COMPLETE — NEGATIVE.**
 - **Preserved Decisions:**
   - `D-071`: Original NeuroPlatonic formulation (`MM-5C`) is **NO-GO**.
   - `D-072`: Practical EV calibrated correction (`Step 4B`) is **NO-GO**; EV `Step 5` (`RAVDESS`) is **NOT RUN**.
-  - `D-074`: Historical `NC-0` result is **NEGATIVE** (preserved untouched; `Task D` skipped).
-  - `D-075`: `NC-0A` audit identified 4 critical/moderate implementation defects; controlled repairs + `NC-0R` protocol frozen for review (no new real-data scoring run).
+  - `D-074`: Historical `NC-0` result is **NEGATIVE** (preserved untouched).
+  - `D-075`: `NC-0A` implementation fidelity audit & controlled repairs.
+  - `D-076`: **NC-0R** corrected 12-model evaluation is **NEGATIVE** (`Task D` NOT executed; insufficient evidence of EEG+fMRI behavioral complementarity under `N=7`/`N=8` LOSO).
 
-## 2. Key NC-0A Audit Findings & Repairs
-- **Task 1 (Behavioral Source Fidelity):** Audited `MoonBrainLab` `CPT_withinSubject1_v2.m` (`1f751e0d...`). Historical `parse_gradcpt_beh_tsv` had an ad-hoc `<150 ms` bug causing `r = -0.333..+0.226` vs official `[560, 320]` VTC. Also uncovered official MATLAB bug: line 643 `RTCutOff = [560, 1120]` vs comments `560/320 ms` (`r=0.728..1.000`). Confirmed neither `run-1` nor `run-2` is practice and `sub-006` non-compliance (`~34%` Go hit). Repaired `parse_gradcpt_beh_tsv` (`comment_320` | `literal_1120`) + optional `smooth_fwhm_trials`.
-- **Task 2 (Feature & Observation Lineage):** Verified exact `mm5c_cpu_features_private.npz` dimensions: EEG `285`, motion `18`, ECG `7`, nuisance `25`, ROI `445` (`0.0` mask diff). Motion-based window matching verified (`max_match_dist=0.0`, unique & ordered across all 16 runs).
-- **Task 3 (fMRI Preprocessing):** `roi_common_lag0` is raw unnormalized fMRIPrep intensity (`between-subject SD=31.77` vs `within-run temporal SD=0.63–1.34`). Specified corrected offline (`% signal change` + detrending) vs causal (`TR[0:5]`) ROI contract.
-- **Task 4 (Evaluation Correctness):** Traced historical `M2` within-subject `MSE=62.02074` to `sub-007` (`434.0634`, `run-1` `n=2` -> `n_train=1` inner-CV tie -> `lam=0.01`). Enforced `min_train_obs >= 4`, conservative max-penalty tie-breaking, `min_run_windows >= 5`, joint block regularization, and 12-model `NC-0R` baseline spec.
-- **Task 5 (Verification):** `6` NC-0 regression tests pass; full `acmmm/tests` suite verified; wrote `NC_0_IMPLEMENTATION_FIDELITY_AUDIT.md` and `NC0R_CORRECTED_PROTOCOL.md`.
+## 2. Key NC-0R Results & Verification
+- **Pre-Score Gate (`PASS`):** `133` tests in `acmmm/tests` passed (`49.859s`). Versioned caches `nc0r_beh_targets_v2_private.npz` (`51 KB`, `comment_320`, `literal_1120`, `fwhm9`, strictly causal `beh` 8-D) and `nc0r_roi_psc_detrended_v1_private.npz` (`445 KB`, per-run `%SC` + 6 DCT cosines + 6-DOF motion, `raw_parity_max_diff = 1.160e-04`) built and verified.
+- **Primary LOSO (`vtc_c320`, `primary_7`, `111` windows):**
+  - `B0=0.02226`, `B1_beh=0.02515 (-0.1301)`, `B2_nuis=0.02419 (-0.0869)`
+  - `N1_eeg=0.02166 (+0.0270)`, `N2_fmri=0.02284 (-0.0263)`, `N3_fusion=0.02204 (+0.0098)` — Criterion 1 **FAIL** (`-0.0172` R² vs `N1_eeg`, `3/7` wins, diff `+0.00038 ± 0.00053` SE).
+  - `F1_nuis_eeg=0.02028 (+0.0889)`, `F2_nuis_fmri=0.02497 (-0.1216)`, `F3_nuis_fusion=0.02099 (+0.0569)` — Criterion 2 **FAIL** (`-0.0320` R² vs `F1_nuis_eeg`, `4/7` wins, diff `+0.00071 ± 0.00077` SE).
+- **Sensitivities & Within-Subject:** `sensitivity_8` (`F1_nuis_eeg=0.02244`, `F3_nuis_fusion=0.02242`), `vtc_c320_fwhm9` (`F1=0.01902`, `F3=0.01968`), `vtc_c1120` (`B2_nuis=0.02014`, `F3=0.02034`), and `within` (`sub-007` excluded by `min_train_obs=4`; `B0=0.02387` beat all neural models) all failed to show complementarity.
+- **Replay:** Independent primal linear-solve replay across all `12` primary models matched dual predictions to `max_abs_diff = 2.005e-15`.
 
 ## 3. Artifact & Storage Locations
-- **Code & Tests:** `acmmm/qa/nc0_complementarity.py`, `acmmm/qa/run_nc0_complementarity.py`, `acmmm/tests/test_nc0_complementarity.py`.
-- **Audits:** `acmmm/audits/NC_0_IMPLEMENTATION_FIDELITY_AUDIT.md`, `acmmm/audits/NC0R_CORRECTED_PROTOCOL.md`, `acmmm/audits/NC_0_EXECUTION_REPORT.md`, `acmmm/audits/NC0_PRE_SCORE_PROTOCOL_FREEZE.md`.
-- **Private Derived Store (`/panfs/accrepfs.vampire/data/neurogroup/mingyangjiang/EEGxPlore/acmmm-data/ds006040-mm5bo/derived/`):** Historical `nc0_beh_targets_private.npz`, `nc0_results_private.json`, `mm5c_cpu_features_private.npz` preserved untouched (`0` new private files written in `NC-0A`).
+- **Code & Tests:** `acmmm/qa/nc0_complementarity.py`, `acmmm/qa/nc0r_preprocessing.py`, `acmmm/qa/nc0r_runner.py`, `acmmm/tests/test_nc0_complementarity.py`.
+- **Audits:** `acmmm/audits/NC0R_PRE_SCORE_PROTOCOL_FREEZE.md`, `acmmm/audits/NC_0R_EXECUTION_REPORT.md`, `acmmm/audits/NC_0_IMPLEMENTATION_FIDELITY_AUDIT.md`.
+- **Private Derived Store (`/panfs/accrepfs.vampire/data/neurogroup/mingyangjiang/EEGxPlore/acmmm-data/ds006040-mm5bo/derived/`):**
+  - Historical `nc0_*` untouched.
+  - New `NC-0R` caches (`618 KB`): `nc0r_beh_targets_v2_private.npz` (`51 KB`), `nc0r_roi_psc_detrended_v1_private.npz` (`445 KB`), `nc0r_results_private.json` (`122 KB`).
 
 ## 4. Exact Next Action & Prohibited Actions
-- **Next Action:** Stop and await researcher approval of `NC0R_CORRECTED_PROTOCOL.md` (and the 4 unresolved scientific choices) before any `NC-0R` scoring.
-- **Prohibited:** Do not run real-data scoring/hyperparameter search without approval; do not open untouched `ds006040` (`sub-010..sub-029`), reserved NATVIEW, `ds002725`, or NeuroBOLT; do not modify ICME/ICML/main/other worktrees.
+- **Next Action:** Stop after `NC-0R` closeout and await researcher direction (e.g., whether to close NeuroComplement or pivot).
+- **Prohibited:** Do not start Task D, foundation training, NeuroPlatonic, EV Step 5, or open untouched `ds006040` (`sub-010..sub-029`), reserved NATVIEW, `ds002725`, or NeuroBOLT; do not modify ICME/ICML/main/other worktrees.

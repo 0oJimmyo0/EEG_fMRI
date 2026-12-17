@@ -1,6 +1,13 @@
 # ACM MM NeuroPlatonic handoff
 
-## Current checkpoint — NC-0A Implementation Fidelity Audit & Controlled Repair COMPLETE (`HOLD` pending `NC-0R` review) (2026-12-16, America/Chicago)
+## Current checkpoint — NC-0R Corrected NeuroComplement Feasibility Evaluation COMPLETE (`NEGATIVE`) (2026-12-16, America/Chicago)
+
+Worktree `.work/acmmm-mm11`, branch `codex/acmmm-mm11`.
+
+- **NC-0R complete & verified:** Built provenance-bound `nc0r_beh_targets_v2_private.npz` (`51 KB`, `comment_320`/`literal_1120`/`fwhm9` + strictly causal `beh` 8-D) and `nc0r_roi_psc_detrended_v1_private.npz` (`445 KB`, per-run `%SC` + 6 DCT cosines + 6-DOF motion, `raw_parity_max_diff=1.160e-04`). Pre-score gate passed (`133` tests). On primary `vtc_c320__primary_7` LOSO (`111` windows), `N1_eeg=0.02166 (+0.0270)` and `F1_nuis_eeg=0.02028 (+0.0889)` showed modest unimodal EEG signal, but `N3_fusion=0.02204 (+0.0098, 3/7 wins)` failed Criterion 1 and `F3_nuis_fusion=0.02099 (+0.0569, 4/7 wins)` failed Criterion 2. Independent primal replay `max_diff = 2.005e-15`. Outcome: **NEGATIVE** (insufficient evidence of EEG+fMRI complementarity on `N=7`/`N=8`); Task D not run. Full report: `../audits/NC_0R_EXECUTION_REPORT.md`, `DECISION_LOG.md` (`D-076`).
+- **Next action:** Stop and await researcher direction.
+
+## Historical checkpoint — NC-0A Implementation Fidelity Audit & Controlled Repair COMPLETE (`HOLD` pending `NC-0R` review) (2026-12-16, America/Chicago)
 
 Worktree `.work/acmmm-mm11`, branch `codex/acmmm-mm11`.
 

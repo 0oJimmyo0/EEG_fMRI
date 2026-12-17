@@ -151,10 +151,64 @@ class TestNC0Complementarity(unittest.TestCase):
         self.assertLess(loso["M5"]["macro_mse"], loso["M4"]["macro_mse"])
 
         within = evaluate_within_subject_run_disjoint(
-            data, subs, "y", models, lambda_grid=(0.1, 1.0, 10.0, 100.0), min_run_windows=5
+            data, subs, "y", models, lambda_grid=(0.1, 1.0, 10.0, 100.0), min_train_obs=4, n_inner_folds=3
         )
         self.assertNotIn("s_short", within["M2"]["eligible_subs"])
+        self.assertIn("s_short", within["M2"]["excluded_subs"])
         self.assertLess(within["M5"]["macro_mse"], within["M2"]["macro_mse"])
+
+    def test_n_obs_5_fails_3fold_min_train_4(self) -> None:
+        # With n_obs=5 and 3 folds, split sizes are [2, 2, 1] -> min inner train is 3 < 4 -> must raise
+        with self.assertRaises(ValueError):
+            _contiguous_blocked_splits(n_obs=5, n_folds=3, min_train_obs=4)
+        # With n_obs=6 and 3 folds, split sizes are [2, 2, 2] -> min inner train is 4 >= 4 -> valid
+        splits = _contiguous_blocked_splits(n_obs=6, n_folds=3, min_train_obs=4)
+        self.assertEqual(len(splits), 3)
+        for tr_idx, _ in splits:
+            self.assertGreaterEqual(len(tr_idx), 4)
+
+    def test_causal_beh_history_ignores_future_trials(self) -> None:
+        from acmmm.qa.nc0r_preprocessing import build_causal_beh_history_vector
+
+        s245 = np.arange(450, dtype=np.float64) * 0.8
+        img = np.full(450, 6, dtype=np.int64)
+        rt_a = np.full(450, 500.0, dtype=np.float64)
+        rt_b = rt_a.copy()
+        # Mutate ONLY future trials (t0 = 80.0 -> index >= 100)
+        rt_b[100:] = 900.0
+        h_a = build_causal_beh_history_vector(s245, img, rt_a, t0=80.0, sidx=2, run_id=0, n_trials_in_win=50)
+        h_b = build_causal_beh_history_vector(s245, img, rt_b, t0=80.0, sidx=2, run_id=0, n_trials_in_win=50)
+        np.testing.assert_allclose(h_a, h_b, atol=0.0)
+
+    def test_clean_roi_timeseries_removes_baseline_cosine_and_motion(self) -> None:
+        from acmmm.qa.nc0r_preprocessing import clean_roi_timeseries_psc_detrend, dct_highpass_basis
+
+        rng = np.random.default_rng(11)
+        n_tp = 190
+        cos = dct_highpass_basis(n_tp, tr_sec=2.0, cutoff_hz=0.008)
+        mot = rng.normal(size=(n_tp, 6))
+        # ROI = baseline 350 + linear/cosine drift + motion artifact
+        drift = cos @ np.array([4.0, -3.0, 2.0, 1.0, -1.0, 0.5]) + mot @ np.array([5.0, -2.0, 1.0, 0.5, -0.5, 1.0])
+        roi_ts = np.vstack([350.0 + drift, 280.0 + 0.5 * drift])
+        resid = clean_roi_timeseries_psc_detrend(roi_ts, mot, tr_sec=2.0, cutoff_hz=0.008)
+        np.testing.assert_allclose(resid, 0.0, atol=1e-10)
+
+    def test_nc0r_decision_gate_logic(self) -> None:
+        from acmmm.qa.nc0r_runner import evaluate_nc0r_decision_gate
+
+        subs = ("s1", "s2", "s3", "s4", "s5", "s6", "s7")
+        def mk(mse_val: float):
+            return {"macro_mse": mse_val, "per_sub": {s: {"mse": mse_val} for s in subs}}
+        loso = {
+            "B0": mk(1.00), "B2_nuis": mk(0.95),
+            "N1_eeg": mk(0.90), "N2_fmri": mk(0.92), "N3_fusion": mk(0.85),
+            "F1_nuis_eeg": mk(0.88), "F2_nuis_fmri": mk(0.89), "F3_nuis_fusion": mk(0.84),
+        }
+        g_pass = evaluate_nc0r_decision_gate(loso, subs)
+        self.assertEqual(g_pass["outcome"], "PASS")
+        loso_fail = dict(loso, F3_nuis_fusion=mk(0.90))
+        g_fail = evaluate_nc0r_decision_gate(loso_fail, subs)
+        self.assertEqual(g_fail["outcome"], "NEGATIVE")
 
 
 if __name__ == "__main__":

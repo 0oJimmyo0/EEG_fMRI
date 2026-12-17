@@ -293,17 +293,10 @@ def safe_pearson_r(y_true: np.ndarray, y_pred: np.ndarray) -> float:
 
 
 def _joint_candidate_tuples(n_blocks: int, lambda_grid: tuple[float, ...]) -> list[tuple[float, ...]]:
-    """Bounded train-only joint regularization grid (all blocks share or pair independently for 2-3 blocks)."""
-    if n_blocks == 1:
-        return [(lam,) for lam in lambda_grid]
-    if n_blocks == 2:
-        return [(l1, l2) for l1 in lambda_grid for l2 in lambda_grid]
-    # For >= 3 blocks, allow base blocks (0..n-3) to share one joint lambda_base while neural blocks vary
-    if n_blocks == 3:
-        return [(l0, l0, l1) for l0 in lambda_grid for l1 in lambda_grid]
-    if n_blocks == 4:
-        return [(l0, l0, l1, l2) for l0 in lambda_grid for l1 in lambda_grid for l2 in lambda_grid]
-    return [tuple([lam] * n_blocks) for lam in lambda_grid]
+    """Bounded train-only joint regularization grid by semantic block (independent penalty per block)."""
+    import itertools
+
+    return list(itertools.product(lambda_grid, repeat=n_blocks))
 
 
 def evaluate_loso_models(
@@ -353,7 +346,8 @@ def evaluate_loso_models(
             "preds_by_sub": preds_by_sub,
         }
 
-    m0_mse = results["M0"]["macro_mse"] if "M0" in results else results[next(iter(model_blocks))]["macro_mse"]
+    m0_key = "B0" if "B0" in results else ("M0" if "M0" in results else next(iter(model_blocks)))
+    m0_mse = results[m0_key]["macro_mse"]
     for model_name in model_blocks:
         results[model_name]["macro_r2"] = 1.0 - (results[model_name]["macro_mse"] / m0_mse)
     return results
@@ -365,16 +359,29 @@ def evaluate_within_subject_run_disjoint(
     target_key: str,
     model_blocks: dict[str, list[str]],
     lambda_grid: tuple[float, ...] = LAMBDA_GRID,
-    min_run_windows: int = 5,
+    min_train_obs: int = 4,
+    n_inner_folds: int = 3,
 ) -> dict[str, dict]:
-    """Secondary complete-run-disjoint (run-1 <-> run-2) within-participant evaluation."""
-    eligible_subs = [
-        s for s in subs
-        if int(np.sum(data_by_sub[s]["run_id"] == 0)) >= min_run_windows
-        and int(np.sum(data_by_sub[s]["run_id"] == 1)) >= min_run_windows
-    ]
+    """Secondary complete-run-disjoint (run-1 <-> run-2) within-participant evaluation.
+
+    Run eligibility is derived directly from actual valid inner folds: both run-1 and run-2
+    must produce valid contiguous blocked splits where every inner train fold has >= min_train_obs.
+    """
+    eligible_subs: list[str] = []
+    excluded_subs: dict[str, str] = {}
+    for s in subs:
+        rid = data_by_sub[s]["run_id"]
+        n0 = int(np.sum(rid == 0))
+        n1 = int(np.sum(rid == 1))
+        try:
+            _contiguous_blocked_splits(n0, n_folds=n_inner_folds, min_train_obs=min_train_obs)
+            _contiguous_blocked_splits(n1, n_folds=n_inner_folds, min_train_obs=min_train_obs)
+            eligible_subs.append(s)
+        except ValueError as exc:
+            excluded_subs[s] = f"run0={n0}, run1={n1}: {exc}"
+
     if not eligible_subs:
-        raise ValueError(f"No subjects meet min_run_windows={min_run_windows} in both runs")
+        raise ValueError(f"No subjects pass inner-CV feasibility (min_train_obs={min_train_obs})")
 
     results: dict[str, dict] = {}
     for model_name, block_names in model_blocks.items():
@@ -401,7 +408,7 @@ def evaluate_within_subject_run_disjoint(
                         np.zeros(len(y_tr), dtype=np.int64),
                         inner_mode="contiguous",
                         candidate_tuples=cands,
-                        min_train_obs=max(4, min_run_windows - 2),
+                        min_train_obs=min_train_obs,
                     )
                     y_pred = block_ridge_predict(b_tr, y_tr, b_te, chosen)
                 fold_mses.append(float(np.mean((y_te - y_pred) ** 2)))
@@ -419,9 +426,11 @@ def evaluate_within_subject_run_disjoint(
             "macro_r": macro_r,
             "per_sub": per_sub,
             "eligible_subs": eligible_subs,
+            "excluded_subs": excluded_subs,
         }
 
-    m0_mse = results["M0"]["macro_mse"] if "M0" in results else results[next(iter(model_blocks))]["macro_mse"]
+    m0_key = "B0" if "B0" in results else ("M0" if "M0" in results else next(iter(model_blocks)))
+    m0_mse = results[m0_key]["macro_mse"]
     for model_name in model_blocks:
         results[model_name]["macro_r2"] = 1.0 - (results[model_name]["macro_mse"] / m0_mse)
     return results
