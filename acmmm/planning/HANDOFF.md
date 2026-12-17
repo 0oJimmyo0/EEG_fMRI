@@ -1,6 +1,13 @@
 # ACM MM NeuroPlatonic handoff
 
-## Current checkpoint — MM-5C-R Controlled NeuroPlatonic Re-evaluation COMPLETE (`KEEP NO-GO`) (2026-12-16, America/Chicago)
+## Current checkpoint — MM-5C-Q Task-Conditioned Correspondence Qualification COMPLETE (`SUPPORTED FOR FURTHER QUALIFICATION`) (2026-12-16, America/Chicago)
+
+Worktree `.work/acmmm-mm11`, branch `codex/acmmm-mm11`.
+
+- **MM-5C-Q complete & verified (`0` B transfer, `0` GPUh, `1.05 MB` storage):** Pre-score gate passed (`143` tests); synthetic `AR(1)` circular-shift null conservative (`0/40` FPR); independent zero-shared-import replay `max_abs_diff = 3.600e-13`. Under corrected inner-CV nuisance residualization and nested alpha tuning (`N1_y_only`), `GRAD`-only `CB_pre_enc -> ROI_clean` achieved `MRR = 0.2934` (`xy=0.2815, yx=0.3054`, circular-shift null `0.2322 ± 0.0172`, `p=0.01`), outperforming `CB_rand_enc` (`0.2303`, `8/8` wins), `N1_tech_25D` (`0.1142`, `8/8` wins), `Timing_2D` (`0.2309`, `7/8` wins), and `EEG_bp_cov` (`0.2417`, `5/8` wins), whereas `IMGRAD`-only was at chance (`0.1953`, `p=0.57`). Pooled NeuroPlatonic remains `KEEP NO-GO` (`D-071`/`D-078`). Full report: `../audits/MM_5CQ_EXECUTION_REPORT.md`, `DECISION_LOG.md` (`D-079`).
+- **Next action:** Stop and await researcher decision on bounded `GRAD`-only follow-up qualification.
+
+## Historical checkpoint — MM-5C-R Controlled NeuroPlatonic Re-evaluation COMPLETE (`KEEP NO-GO`) (2026-12-16, America/Chicago)
 
 Worktree `.work/acmmm-mm11`, branch `codex/acmmm-mm11`.
 
