@@ -241,3 +241,7 @@ Researcher approved MM-3A. The exact manifest is unchanged: 85 objects, 636,217,
 ## Latest checkpoint — MM-5D (2026-12-17)
 
 MM-5D prospective qualification on `ds006040` `sub-010..sub-017` (`352/352` objects acquired, `sub-018..sub-029` kept sealed) is complete with decision **`NEGATIVE`** (`D-081`, `../audits/MM_5D_EXECUTION_REPORT.md`). Frozen zero-shot transfer failed all 4 gates on `GRAD` `N1_y_only` (`CB_pre_enc=0.2052` vs 3-seed `CB_rand_enc=0.2111`, `chance=0.2092`, `Timing_2D=0.2235`, `EEG_bp_cov=0.2074`, matched-gallery `GRAD–IMGRAD` interaction `+0.0065 ± 0.0245` SE). Independent replay passed (`max_abs_diff=0.000e+00`). Stop and await researcher direction.
+
+## Latest checkpoint — GT-0 (2026-12-17)
+
+GT-0 synthetic granularity-aware cross-modal transfer qualification is complete (`D-082`, `../audits/GT0_SOURCE_MAPPING_AND_PROTOCOL.md`, `../audits/GT0_EXECUTION_REPORT.md`). Reused `MST-Distill/KD_methods/KD.py` (`053c9154...`) and adapted `multimodal_alignment` (`f71239e7...`) latent decomposition (`test_gt0.py` `4/4` pass; `0` GPUh, `0.0416` CPUh, `~109.3 MB` storage). Under `N_train=160` labeled student samples, `event_level_kd` (`0.5600`) avoided the `100%`-corruption collapse of `exact_pair_kd` (`0.5180`), though no KD method exceeded `unimodal` (`0.5615`) or `label_smoothing` (`0.5590`) when all student samples already carried clean labels. Stop and await researcher review.
