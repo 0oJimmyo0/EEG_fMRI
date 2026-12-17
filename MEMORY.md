@@ -3,7 +3,8 @@
 ## 1. Current Objective & Status
 
 - **Active Branch / Worktree:** `codex/t0-transfer` at
-  `.work/t0-transfer/` (draft PR #3). `main` intentionally untouched.
+  `.work/t0-transfer/` (draft PR #3). `main` intentionally untouched. P1
+  closeout commit: `e01a058` (on top of `40b72e6`).
 - **Completed P1 Pilot (2026-12-17):** Publication-Oriented
   Paired-Supervision Allocation Pilot **COMPLETE & VERIFIED**. All 288 CPU
   configurations executed on existing verified training-role caches; 288

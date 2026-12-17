@@ -15,16 +15,16 @@ remains independent.
 - **Stage:** D1-A **COMPLETE (PASS)**; D1-B scientific execution **submitted and pending GPU resources**. D1-A evidence: `pilot/transfer/d1/D1_FIDELITY_REPORT.md`, `D1_VERIFICATION_REPORT.md`, `D1_READINESS_RECEIPT.json`; 9 regression tests pass, `py_compile` pass, fidelity job `15401380` completed with 229+15+8 CUDA/data checks + CPU partials all passing, zero failures.
 - **Active Branch:** `codex/t0-transfer` (draft PR #3, https://github.com/0oJimmyo0/EEG_fMRI/pull/3).
 - **Active Worktree:** `.work/t0-transfer/`.
-- **T1-E base local commit:** `6b408602594933d9f7d6b317699827649b6b4d3a`; D0 commit `da4ce3bb580f9d37e3c20f2e7b87acc5c1837cf9` is the D1 base. Current local HEAD and synchronized `origin/codex/t0-transfer` is `0d8a91182896422710ca140522577ecb7fc294a6` (`D1: record D1-B GPU job submissions`), after `3ecbe20` (`D1-A: complete implementation and training fidelity gate`). Branch is synced with PR #3 head; `main` remains at `85cec5b`.
-- **Remote tracking commit (verified synchronized):** `0d8a91182896422710ca140522577ecb7fc294a6` (`origin/codex/t0-transfer`, PR #3 head `refs/pull/3/head`).
+- **T1-E base local commit:** `6b408602594933d9f7d6b317699827649b6b4d3a`; D0 commit `da4ce3bb580f9d37e3c20f2e7b87acc5c1837cf9` is the D1 base. P1 closeout commit is `e01a058` (`P1: complete paired-supervision allocation pilot and verification`) on top of `40b72e6` (`D1: record A6000 queue audit and verified GitHub sync`); synchronized `origin/codex/t0-transfer` is updated with the P1 closeout push. Branch is synced with PR #3 head; `main` remains untouched.
+- **Remote tracking commit (verified synchronized):** updated in the P1 closeout push; verify local HEAD equals `origin/codex/t0-transfer` and PR #3 head after push. PR #3 remains draft.
 - **Scientific decisions:** T1 target-processing sensitivity direction **RETIRED**; GCPRA **RETIRED**; privileged-fMRI direction **PAUSED** (direct downstream adaptation never run); **D0 recommendations:** primary project = Direction A refined; Direction C as mandatory controls/aim; Direction B as sub-aim/calibration condition; Direction D deferred; D1 recommendation **GO conditional on separate authorization/fidelity gates**.
 
 ## P1 Bounded Pilot (2026-12-17)
 
 - **Status:** P1 publication-oriented paired-supervision allocation pilot
-  **COMPLETE & VERIFIED** on `codex/t0-transfer`. All 288 CPU configurations
-  executed; independent replay PASS; public-safe docs/results committed under
-  `pilot/transfer/p1/`; private outputs under
+  **COMPLETE & VERIFIED** on `codex/t0-transfer` (commit `e01a058`). All 288
+  CPU configurations executed; independent replay PASS; public-safe
+  docs/results committed under `pilot/transfer/p1/`; private outputs under
   `.work/runs/p1-paired-allocation/`.
 - **Artifacts:** `pilot/transfer/p1/P1_FROZEN_PROTOCOL.md`, `P1_CONFIG.json`,
   `P1_SOURCE_MAP.md`, `P1_NOVELTY_AND_HISTORICAL_AUDIT.md`,
