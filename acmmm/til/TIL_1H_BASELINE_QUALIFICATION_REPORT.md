@@ -3,7 +3,7 @@
 **Date:** 2026-12-18
 **Official Implementation:** `MMDG_Benchmark/Action recognition/train_ERM.py` + `dataloaders/dataloader_HAC.py` + `configs/recognition/slowfast/slowfast_r101_8x8x1_256e_kinetics400_rgb.py` + `VGGSound/model.py` + `VGGSound/models/resnet.py`; pinned revision `82180e88b18004c8a21de79c02d7044424b0cbb9`
 **Dataset:** `hdong51/Human-Animal-Cartoon` revision `799cccce4d335a6ff44654ee7d18220802edefb4`
-**Decision:** **STOP FOR RESEARCHER REVIEW — faithful official baseline not launched; estimated CPU data-loading requirement exceeds remaining/authorized CPU-core-hour budget.** Protocol freeze (`TIL_1H_PRE_SCORE_PROTOCOL_FREEZE.md`) and baseline observability are complete; H3/H4/H5 were **not started** because additional CPU resources or researcher approval of a bounded alternative is required by `D-091`/resource policy. No weaker official baseline was silently substituted.
+**Decision:** **GATE H2 PASS — faithful single-seed official-recipe RGB+Audio ERM reference baseline executed for all three LODO configurations after amended CPU authorization (`D-093`) and verified (`D-094`).** Original resource-stop pre-amendment sections below are preserved as historical evidence; final execution/results are in Section 4. H3 may proceed; TIL-2 remains blocked.
 
 ---
 
@@ -72,3 +72,46 @@ Do **not** present a weaker implementation as the official baseline. If the rese
 - **H2.1 protocol freeze:** COMPLETE — `acmmm/til/TIL_1H_PRE_SCORE_PROTOCOL_FREEZE.md` records dataset/feature hashes, manifests, splits, groups, revisions, checkpoint digests, 7 approved model families, 5 seeds, hyperparameters, comparator/metric/calibration/intervention definitions, H3/H4 gates, and ceilings before any assessment scoring.
 - **H2.2 baseline qualification observability:** COMPLETE audit/recipe verification/throughput estimate/reference performance; **full official baseline NOT launched** because estimated CPU budget is exceeded.
 - **Gate H2:** Protocol frozen and baseline observability established; **STOP FOR RESEARCHER REVIEW** under resource ceiling/additional-resources rule. H3, H4, H5 are **not started**; TIL-2 remains blocked; no HAC qualification decision is issued at this stopped milestone.
+
+
+---
+
+## 4. Post-Amendment Official Baseline Execution and Gate H2 Closure (`D-093`/`D-094`)
+
+**Status:** **COMPLETE — GATE H2 PASS.** The researcher amended the cumulative TIL-1H CPU ceiling from `8` to `48` CPU-core-hours (`D-093`), authorizing the faithful default single-seed official 20-epoch recipe for all three LODO configurations. No training hyperparameter, epoch count, optimizer, loss, modality, or data split semantics were shortened or replaced.
+
+### 4.1 Compatibility Adapter and Source Fidelity
+
+- Private working copy under `acmmm-data/til1h-hac/official_erm/code/` was copied unmodified from pinned `MMDG_Benchmark/Action recognition` (`82180e88...`); verified SHA-256 of copied files equals pinned reference (`train_ERM.py` `dd0fdb99...`, `dataloader_HAC.py` `dd844436...`). Official training loop was executed directly via `python train_ERM.py`; no training implementation rewrite.
+- Runtime compatibility only (`acmmm/til/adapters/hac_official_erm_compat.py` + private `compat_site/sitecustomize.py`): NumPy `np.int` alias compatibility; restored pinned vendored SlowFast `get_feature`/`get_predict` methods and tuple-returning `SlowFastHead.forward` on installed `mmaction==0.13.0`; replaced `HACDOMAIN` at runtime with `CompatHACDOMAIN` preserving official CSV split logic (including target `source=False` test+train concatenation), pyav decode, official transform pipelines, official `get_spectrogram_piece` timing/noise and return tuple. Added missing official script dependency `tqdm==4.70.2` local wheel (`+386,807` B in isolated env; within package cap).
+- Execution command template (per config): `python -u train_ERM.py --dataset hac --num_class 7 -s <src1> <src2> -t <target> --use_video --use_audio --datapath <HAC_ROOT> --num_workers 16 --save_checkpoint --seed 0 --lr 1e-4 --bsz 16 --nepochs 20 --run_name <run_name>`. `num_workers=16` (official CLI default 4) is the only runtime-parallelism deviation, changed solely to fit Slurm/GPU wall-time ceilings; `--save_checkpoint` overwrote the official final-epoch checkpoint each epoch and was used only for the predeclared final-epoch TIL-compatible diagnostic; no optimization/training/evaluation recipe change.
+
+### 4.2 Preflight Implementation Fidelity (Job `15436502`, A6000, `00:01:30`, PASS)
+
+Preflight receipt: `acmmm-data/til1h-results/hac_official_erm_preflight_v1.json` (`all_assertions_passed=true`).
+- SlowFast pretrained `1254/1254` keys loaded exact before replacing `cls_head.fc_cls` with random `nn.Linear(2304,7)`; AVENet `122/122` keys strict exact.
+- `AudioAttGenModule` state has `32` module entries: `27` missing from checkpoint (**all `25` layer4 parameter/BN-stat tensors + `fc.weight/bias`**) and `5` `num_batches_tracked` default counters not checkpoint-derived; `122` unexpected `audnet.*` keys; **zero checkpoint tensors loaded into `AudioAttGenModule`** — downstream `layer4` + `fc` are fully newly initialized (previous “partial” phrasing clarified).
+- Optimizer membership exactly `31,302,677` unique params (`mlp 1,445,895`, `slow layer4 21,125,120`, `fast layer4 318,208`, `cls_head 16,135`, `audio_attgen 8,397,319`); AVENet and non-layer4 SlowFast excluded.
+- Official train step on a real source_train batch (train mode applied as official loop): SlowFast slow/fast layer4 (`30/30` each) and `AudioAttGenModule.layer4` (`15/15`) and MLP (`4/4`) received finite nonzero gradients and changed after Adam step; **SlowFast `cls_head.fc_cls` (`2` params) and `AudioAttGenModule.fc` (`2` params) received no gradients/remained unchanged** because their auxiliary prediction outputs are unused in the official main loss (`mlp_cls(cat(v_emd,audio_emd))`); documented official-code behavior, not altered. Non-layer4 SlowFast params unchanged (`0` gradients) but `564` BatchNorm buffers changed because official loop calls `model.train(True)`; AVENet unchanged (`max_abs_diff=0.0`), eval/no-grad.
+- Dataset split semantics verified exact against official CSV logic: counts `(source_train/source_val_official_test/target_official_test_plus_train)` = `(1600/394/1387)`, `(1981/494/906)`, `(1841/452/1088)` for the three configs.
+
+### 4.3 Official Execution Results (Single-Seed Default 20-Epoch Recipe; Metric = Overall Top-1 Accuracy, Not Balanced Accuracy)
+
+All three jobs completed `20/20` epochs with exit `0:0`; checkpoints/logs verified by `til1h_hac_erm_eval.py` and `til1h_hac_erm_completion.py`: `checkpoint_loaded_states_exact=true`; final-epoch checkpoint combined evaluation exactly matches official log final epoch row (`abs_diff=0.0` accuracy and loss); all completion checks passed (`gate_h2_passed=true`). Completion receipt: `acmmm-data/til1h-results/hac_official_erm_baseline_completion_v1.json`.
+
+| Config | Official-protocol best source-val epoch / val acc | Official-protocol target combined (test+train) acc at best val epoch | TIL-compatible final-epoch target-test-only acc / balanced acc / CE loss | Final-epoch combined acc (matches official log) | Published Table 1 reference acc (%) |
+|---|---|---|---:|---:|---:|
+| `HAC_LODO_AC_TO_HUMAN` | `17` / `0.913706` | **`0.702235`** | **`0.677536`** / `0.677535` / `1.381434` (`N=276`) | `0.705840` | `75.91` |
+| `HAC_LODO_HC_TO_ANIMAL` | `13` / `0.904858` | **`0.771523`** | **`0.715909`** / `0.696981` / `1.274752` (`N=176`) | `0.708609` | `77.48` |
+| `HAC_LODO_HA_TO_CARTOON` | `16` / `0.929204` | **`0.494485`** | **`0.495413`** / `0.464878` / `1.931183` (`N=218`) | `0.465993` | `53.40` |
+| **Mean (3 configs)** | — | **`0.656081`** | **`0.629619`** | — | **`68.93`** |
+
+- Published reference ordering verified from official paper Table 1 (`A,C→H`, `H,C→A`, `H,A→C`) corresponds to our config order; official script metric is overall top-1 accuracy (`(argmax==label)/count`), **not** balanced accuracy. Published values are multi-trial/3-seed protocol means; our single-seed default-recipe execution is reported separately and is **not** claimed as exact reproduction; no post-hoc reproduction tolerance was invented.
+- Official-protocol targets combine official target test+train (`source=False`); TIL-compatible result uses predeclared final-epoch checkpoint and official target test only, avoiding target-selected checkpointing. Official script selects `BestEpoch/BestAcc` using source-domain validation accuracy; target accuracy does not select checkpoints (verified and documented). Logs record this selection semantics.
+- Evaluation fidelity checks: job `15437877` (config1 `3:35`), `15438006` (config2 `3:00`), `15438007` (config3 `1:38`); all state load exact, combined final accuracy/loss matches official log `abs_diff=0.0`; target-test-only and combined eval samples exact expected counts.
+- Remaining deviations/limitations explicitly documented: single seed/default recipe not multi-trial published protocol; `num_workers=16` runtime setting; runtime compatibility shims; official unused auxiliary heads (`cls_head.fc_cls`, `AudioAttGenModule.fc`) receive no gradients; official target combined evaluation includes target train (reference protocol distinct from frozen TIL); `AudioAttGenModule` downstream random initialization; official code hardcoded 24fps timing assumption unchanged.
+
+### 4.4 Gate H2 Decision and Resource Accounting
+
+- **Gate H2 PASS:** official baseline execution complete (`3/3` configs, 20 epochs, deterministic/correct checkpoints), implementation fidelity verified (preflight + eval exact log parity), baseline observability established and separated from frozen-feature TIL, remaining protocol differences documented, no target-informed model selection entered TIL experiment.
+- **Slurm jobs/resources (H2.3):** preflight failures `15436410` `11s` + `15436473` `18s`; preflight pass `15436502` `90s` (`2` CPUs each); train `15436569` `40:13`, `15437983` `40:02`, `15438005` `39:37` (`16` CPUs, `1` A6000, `128G`); eval `15437877` `3:35`, `15438006` `3:00`, `15438007` `1:38` (`4` CPUs, `1` A6000, `48G`). H2.3 GPU device-hours `2.1678` h; cumulative TIL-1H GPU `2.3128` h of `4` h cap (`1.6872` h remaining). H2.3 allocated Slurm CPU-core-hours `(2×119 + 16×(2413+2402+2377) + 4×(215+180+98)) / 3600 = 32.579` coreh; cumulative Slurm-allocated ~`33.098` coreh (plus ~0.6 interactive/analysis; ~`33.75` of `48` cap; ~`14.25` remaining). HAC payload unchanged exact; package addition total `19,925,524 + 386,807 = 20,312,331` B of `500 MB`; persistent storage added official_erm working checkpoints/code `1,754,990,925` B (~`1.63 GiB`); cumulative private storage ~`17.3 GiB` of `30 GiB`; no historical deletions.

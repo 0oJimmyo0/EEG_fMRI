@@ -1,5 +1,13 @@
 # ACM MM NeuroPlatonic handoff
 
+## Current checkpoint — TIL-1H H2.3 Official ERM Baseline COMPLETE (`GATE H2 PASS`); executing H3 (2026-12-18)
+
+Worktree `.work/acmmm-mm11`, branch `codex/acmmm-mm11`; H2 milestone commits `1ccb861` (recovered) and `8e389b1` (D-093 resource amendment) pushed.
+
+- **H2.3 COMPLETE / GATE H2 PASS (`D-094`):** Runtime compat adapter `hac_official_erm_compat.py` (official `train_ERM.py`/`dataloader_HAC.py` unmodified on disk; installed `mmaction 0.13.0`/NumPy>=1.24 runtime shims; `num_workers=16` runtime-only wall setting; added `tqdm==4.70.2` local wheel `+386,807` B). Preflight `15436502` PASS (`31,302,677` optimizer params; exact pretrained loads; AudioAttGenModule all `27` learned/BN entries newly initialized + `5` default counters, `122` unexpected; layer4/MLP grads nonzero; unused `cls_head.fc_cls`/`AudioAttGen.fc` grads zero; AVENet unchanged; BN buffers update under official `model.train`). Training jobs `15436569/15437983/15438005` each 20 epochs (~40min, 16 CPUs/1 A6000): official-protocol best target-combined (test+train) top-1 accuracy `70.2235/77.1523/49.4485%` (mean `65.608%`); TIL-compatible final-epoch target-test-only accuracy `67.7536/71.5909/49.5413%` (mean `62.962%`). Eval jobs `15437877/15438006/15438007` exact checkpoint/log parity `abs_diff=0.0`; completion receipt `hac_official_erm_baseline_completion_v1.json`, `gate_h2_passed=true`. Published Table 1 ref `75.91/77.48/53.40` mean `68.93%` (top-1, multi-trial paper protocol; not reproduction claim). Report `../til/TIL_1H_BASELINE_QUALIFICATION_REPORT.md`.
+- **Resources at H2 close:** cumulative GPU `2.3128/4` A6000 h (`1.6872` left); cumulative Slurm-allocated CPU `33.098/48` coreh (~`0.6` interactive analysis extra; ~`14.25` left); persistent storage `~17.3/30 GiB`; HAC payload exact unchanged; packages `20,312,331/500MB`.
+- **H3 in progress:** pre-score verification `hac_h3_pre_score_verification_v1.json` PASS `105` checks; H3/H4 runner `til1h_hac_runner.py` smoke-tested on synthetic; independent replay `til1h_hac_replay.py` + `test_til1h_hac_replay.py` written; next run H3/H4 full five-seed job then H5 replay/tests/reports/final decision. TIL-2 remains blocked.
+
 ## Current checkpoint — TIL-1H Continuation: H2 Milestone Recovered, Amended CPU Authorization (`D-093`), H2.3 Official ERM Baseline Executing (2026-12-18)
 
 Worktree `.work/acmmm-mm11`, branch `codex/acmmm-mm11`, recovered/pushed H2 milestone commit `1ccb861a976e63a76723043c86f18587c39e8c1b`.
