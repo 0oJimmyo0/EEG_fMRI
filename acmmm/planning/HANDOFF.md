@@ -1,6 +1,13 @@
 # ACM MM NeuroPlatonic handoff
 
-## Current checkpoint — TIL-1-V Interaction Validity & Transfer Observability Audit COMPLETE (`CURRENT TIL FORMULATION REQUIRES RESEARCHER REVISION`) (2026-12-18, America/Chicago)
+## Current checkpoint — TIL-1R Verification Closure & Revised Qualification COMPLETE (`READY FOR HAC QUALIFICATION`) (2026-12-18, America/Chicago)
+
+Worktree `.work/acmmm-mm11`, branch `codex/acmmm-mm11`.
+
+- **TIL-1R complete & verified (`0.0` GPUh, `~0.25` CPUh, `~2.75 GB` pkg+ckpt transfer, `0` B HAC videos, `~4.86 GiB` storage):** Closed TIL-1-V gaps (`19,480` checks `max_abs_diff=1.421e-14`, `10/10` fail-closed tests, group paired diffs, temp audit `max_obj_diff=6.880e-09`, reproducible MMSA audit); drafted revised contract `v2` (`M_e = U_e + I_e`, unclipped NLL primary, `ADD_POOL`); qualified `7/7` synthetic regimes (`276.4s`); built isolated `hac-mmdg-py310`, acquired SlowFast R101 (`0dd54025...`) & VGGSound `AVENet` (`6d89897c...`) checkpoints, verified deterministic `0.0` batch-one forwards, and froze `10.04 GiB` RGB+Audio HAC manifest (`sha: 799cccce...`). Reports: `../til/TIL_1R_FINAL_REPORT.md`, `DECISION_LOG.md` (`D-089`).
+- **Next action:** Stop for researcher review before `TIL-1-H` HAC acquisition or `TIL-2`.
+
+## Historical checkpoint — TIL-1-V Interaction Validity & Transfer Observability Audit COMPLETE (`CURRENT TIL FORMULATION REQUIRES RESEARCHER REVISION`) (2026-12-18, America/Chicago)
 
 Worktree `.work/acmmm-mm11`, branch `codex/acmmm-mm11`.
 

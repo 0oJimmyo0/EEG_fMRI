@@ -56,4 +56,7 @@
   - `/panfs/accrepfs.vampire/data/neurogroup/mingyangjiang/EEGxPlore/acmmm-data/til1-mmsa/` (`4,250,610,284` B = `3.96 GiB`, `casp_dataset.zip` + extracted `mosi.pkl` & `sims.pkl`).
   - `/panfs/accrepfs.vampire/data/neurogroup/mingyangjiang/EEGxPlore/acmmm-data/til1-results/` (`7,758,570` B = `7.40 MiB`, `til1c_gate_c.json`, `til1d_preds_private.npz`, `til1d_results.json`, `til1_replay_receipt.json`).
 - **TIL-1-V private audit results (`2026-12-18`, `4,208,984` B = `4.01 MiB`, `0` B new dataset transfer):**
-  - `/panfs/accrepfs.vampire/data/neurogroup/mingyangjiang/EEGxPlore/acmmm-data/til1v-results/` (`til1v_mmsa_audit.json`, `til1v_private.npz`, `til1v_results.json`, `til1v_replay_receipt.json`).
+  - `/panfs/accrepfs.vampire/data/neurogroup/mingyangjiang/EEGxPlore/acmmm-data/til1v-results/` (`til1v_mmsa_audit.json`, `til1v_private.npz`, `til1v_results.json`, `til1v_replay_receipt.json`, `til1r_group_paired_diffs.json`, `til1r_synthetic_qual.json`).
+- **TIL-1R isolated HAC preflight & checkpoints (`2026-12-18`, `~4.86 GiB` total, `0` B HAC recording payload):**
+  - `/panfs/accrepfs.vampire/data/neurogroup/mingyangjiang/EEGxPlore/acmmm-data/envs/hac-mmdg-py310/` (`4,824,117,233` B = `4.49 GiB`, isolated Py3.10.13 + `torch 2.0.1+cu118` + `mmcv 1.2.7` + `mmaction2 0.13.0` + `opencv-python-headless 4.10.0.84`).
+  - `/panfs/accrepfs.vampire/data/neurogroup/mingyangjiang/EEGxPlore/acmmm-data/til1r-hac-preflight/` (`388,379,341` B = `370.39 MiB`, `slowfast_r101_8x8x1_256e_kinetics400_rgb_20210218-0dd54025.pth`, `vggsound_avgpool.pth.tar`, `hac_encoder_smoke.json`).
