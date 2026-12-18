@@ -135,7 +135,7 @@ def count_params(model: nn.Module) -> int:
 def match_additive_hidden_dim(d_a: int, d_b: int, n_classes: int, target_params: int) -> int:
     """Find hidden_dim for JointAdditiveFusion closest to target_params."""
     best_h, best_diff = 16, 10**9
-    for h in range(8, 512, 2):
+    for h in range(4, 512, 1):
         n_p = count_params(JointAdditiveFusion(d_a, d_b, h, n_classes))
         diff = abs(n_p - target_params)
         if diff < best_diff:
