@@ -46,6 +46,24 @@
   and readout complexity (not causal proof; magnitude sensitive to placement/
   readout; same-cohort discovery). Public artifacts under `pilot/transfer/p3/`;
   private outputs under `.work/runs/p3-allocation-mechanism/`.
+- **Completed P4-A Independent Validation Qualification & Protocol Freeze
+  (2026-12-17):** preparation only, no acquisition/GPU/fitting. Read-only P3
+  closeout audit found no material implementation defect (seed contract,
+  960 units/1,536 labels/4 arms/32 cells/postverify PASS verified); five
+  reporting-only Markdown corrections recorded separately without altering P3
+  outcomes. NATVIEW (22 adults, 10-min eyes-open rest, TR 2.1 s, 60/61-ch
+  processed EEG, MNI152 3-mm BOLD) selected as sole independent cohort;
+  ds003768 and ds006040 screened and B1440/N3 (480 contiguous frames =1008 s)
+  is infeasible in all candidates without concatenation. Proposed frozen
+  duration-scaled external protocol `B_ext=360` (N3 120 frames/252 s, N9 40/84 s;
+  ratio 3:1, full-support within 120-frame support, 12-block AG(2,3) BIBD,
+  arm A selected alpha + C-fixed rho=0.01, 10 training-core/12 untouched
+  evaluation roles, 10 leave-one-core-out universes; secondary random CBraMod
+  and pretrained LaBraM; primary `I_ext` threshold unchanged `|I|≥0.01` plus
+  participant-level conditional bootstrap CI and 75% consistency; nominal
+  MDD80 ~0.030 at n=12). P4-B requires separate bounded authorization
+  (≤6.5 GB transfer, ≤25 GB storage, ≤24 CPU-core-h, ≤0.5 A6000 GPU-h,
+  0 new checkpoints). Artifacts under `pilot/transfer/p4/`.
 - **D1 Historical State:** D1 artifacts remain exploratory with audit caveats
   documented in `pilot/transfer/p1/P1_NOVELTY_AND_HISTORICAL_AUDIT.md`
   (preprocessing wording drift, token-scale asymmetry, flattened native head,
@@ -192,6 +210,63 @@
   is preserved in `P3_REPAIR_LEDGER.md`; fixed, regression-tested, invalidated
   and refit. P1/P2 untouched.
 
+## 2d. P4-A Independent Validation Qualification & Protocol Freeze (2026-12-17)
+
+- **Scope:** preparation only; zero downloads, zero GPU/CPU scientific jobs,
+  zero fitting, no ACM MM modification, no locked NeuroBOLT access.
+- **P3 closeout audit (`P4_P3_CLOSEOUT_AUDIT.md`):** read-only audit of
+  sampling/fitting/aggregation/receipt enforcement/postverify found **no
+  material implementation defect**, no P3 rerun. Verified repaired
+  `p3-inner3|20261219|` pipe-joined seed contract, 960 unique units, 4 arms,
+  1,536 labels, 32 cells, current readiness receipt binding, 960/960 PASS
+  postverify. Reporting-only corrections recorded separately: placement
+  effect per arm actual A `-0.01150`/B `+0.00324`/C `-0.00746`/Cf `+0.00195`;
+  B1440 allocation bound ≤0.00045 not ≤0.0001; C-selected ranges B1440
+  `-0.04388..-0.05144`, B720 `-0.03805..-0.05155`; fixed-alpha direction
+  depends on placement and B720 max selected-vs-fixed diff `+0.02562`; causal
+  phrase “tied to repeated triples” softened (P3 changed several design
+  elements at once; cannot attribute causally). Clarified arm C matched
+  selection grid vs C-fixed direct DF target, BP-vs-pretrained-CBraMod-only
+  scope, and non-independence of cells/folds/draws/ROIs. Original outcomes
+  preserved.
+- **Dataset qualification (`P4_DATASET_QUALIFICATION.md`):** NATVIEW selected
+  as sole independent cohort (22 adults, two scan sessions, 10-min eyes-open
+  rest, 3T Siemens Trio, TR 2.1 s, 64-ch raw/60-ch processed EEG at 250 Hz,
+  MNI152 3-mm BOLD, CC BY 4.0 data + NITRC noncommercial registration gate;
+  provider processed objects ~128 MB core/run). Read-only ACM timing audit:
+  inspected recording 288 R128 markers/286 retained, 18.12 s removed across
+  10 boundaries, longest continuous 358.168 s; per-run dummy-volume/rest
+  manifest remains P4-B qualification. Alternatives screened and rejected as
+  exact-replication candidates: ds003768 (33 participants, raw-only 32-ch,
+  10-min rest/15-min sleep at TR 2.1, no processed fMRI/ROI; <480 frames) and
+  ds006040 (28 participants, TR 2.0, 190 vols, 5000 Hz 63-ch FCz, processed
+  fMRIPrep BOLD; fallback only; <480 frames). B1440/N3 requires 480 contiguous
+  frames=1008 s and is infeasible in all candidates without concatenation.
+- **Frozen proposal (`P4_PROPOSED_PROTOCOL.md`, `P4_PROPOSED_CONFIG.json`,
+  `P4_STATISTICAL_ANALYSIS_PLAN.md`, `P4_SOURCE_MAP.md`,
+  `P4_RESOURCE_AND_ACQUISITION_PLAN.md`):** duration-scaled external estimand
+  `I_ext` at `B_ext=360` (quarter of B1440; TR 2.1 s; N3=120 frames/252 s,
+  N9=40 frames/84 s; ratio 3:1; centered 120-frame boundary-free support;
+  full-support temporal placement; 12-block AG(2,3) BIBD with 12 draws;
+  matched 3-fold participant-grouped arm A alpha selection; C-fixed rho=0.01
+  direct DF target; 10 training-core + 12 untouched evaluation roles from 22
+  eligible, min 20 eligible/10 eval; 10 leave-one-core-out training universes;
+  4 families = BP, pretrained CBraMod primary + random CBraMod, LaBraM
+  secondary; expected 960 unique units; no P3 32-cell sweep). Primary
+  criterion unchanged `I_ext<0`, `|I_ext|≥0.01`, ≥75% eval participants
+  negative plus two-sided 95% conditional eval bootstrap CI upper<0;
+  training-pool sensitivity via 10 leave-one-core-out universes/hierarchical
+  bootstrap; nominal MDD80 ~0.030 (n=12)/0.033 (n=10) using P3 median SD
+  0.03752 (threshold 0.01 power ~15%, so point estimate alone non-confirmatory);
+  frozen failure categories and no post-outcome protocol changes. Proposed
+  P4-B caps ≤6.5 GB transfer, ≤25 GB storage, ≤24 CPU-core-h, ≤0.5 A6000
+  GPU-h, 0 new checkpoints; nilearn missing from verified P3 interpreter
+  (target-extraction environment must be pinned/approved). P4-B not started.
+- **Verification:** `p4_verify_prep.py` synthetic-only compile + execution
+  PASS (config consistency, synthetic BIBD 12 blocks/4 appearances/36 pairs×1,
+  108 quantile checks, P3 closeout evidence, public-safety scan, no P1/P2/P3
+  modifications); evidence in `P4_PREPARATION_VERIFICATION.md`.
+
 ## 3. P1 Artifacts
 
 Public (`pilot/transfer/p1/`): `p1_config.py`, `p1_common.py`, `sampling.py`,
@@ -239,6 +314,19 @@ Private (not committed): `.work/runs/p3-allocation-mechanism/` containing
 `analysis/p3_aggregate_private.json`, `analysis/p3_postverify_private.json`,
 superseded failed-verification evidence, `logs/`, `execution_receipt.json`.
 
+## 3d. P4-A Artifacts
+
+Public (`pilot/transfer/p4/`): `P4_P3_CLOSEOUT_AUDIT.md`,
+`P4_DATASET_QUALIFICATION.md`, `P4_SOURCE_MAP.md`,
+`P4_PROPOSED_PROTOCOL.md`, `P4_PROPOSED_CONFIG.json`,
+`P4_STATISTICAL_ANALYSIS_PLAN.md`, `P4_RESOURCE_AND_ACQUISITION_PLAN.md`,
+`P4_PREPARATION_VERIFICATION.md`, `P4_SCIENTIFIC_DECISION.md`,
+`p4_verify_prep.py`.
+
+No P4 private data/cache/checkpoints exist (P4-B not started). Proposed future
+isolated private root: `.work/runs/p4-external-validation/` (raw, staging,
+cache, private_results, predictions, analysis, logs).
+
 ## 4. Constraints & Next Action
 
 - Keep verified interpreter lexical path
@@ -246,7 +334,8 @@ superseded failed-verification evidence, `logs/`, `execution_receipt.json`.
 - Preserve PR #3 as draft; no force-push/merge; keep participant/scan IDs,
   private manifests, raw arrays/predictions, checkpoints and credentials out
   of commits. Advanced D1/E/F and P1 follow-up work require new authorization.
-- **Next action:** researcher review of P3 verified results/decision; stop
-  after P3 commit/push and remote/PR verification. No automatic same-cohort
-  exploratory sweeps, independent-cohort acquisition, D2–D4, new feature
-  extraction, or locked evaluation.
+- **Next action:** researcher review of P4-A recommendation and separate
+  bounded P4-B authorization decision for NATVIEW duration-scaled external
+  validation. Do not start P4-B, download datasets, run GPU jobs, run
+  same-cohort exploratory sweeps, access locked NeuroBOLT test signals, or
+  modify ACM MM artifacts without approval.

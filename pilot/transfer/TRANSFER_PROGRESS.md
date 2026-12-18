@@ -11,7 +11,9 @@ pilot is COMPLETE & VERIFIED** (see P1 section below). D2–D4 are not
 authorized. T1/GCPRA remain retired; privileged-fMRI remains paused; ACM MM
 remains independent. A separately authorized **P2 robustness pilot** and **P3
 mechanism decomposition are COMPLETE & VERIFIED** (CPU, existing training-role
-caches; see sections below).
+caches; see sections below). **P4-A independent validation qualification and
+protocol freeze is COMPLETE (preparation only)**; P4-B is not authorized and
+not started.
 
 ## Current Stage & Status
 - **Stage:** D1-A **COMPLETE (PASS)**; D1-B scientific execution **submitted and pending GPU resources**. D1-A evidence: `pilot/transfer/d1/D1_FIDELITY_REPORT.md`, `D1_VERIFICATION_REPORT.md`, `D1_READINESS_RECEIPT.json`; 9 regression tests pass, `py_compile` pass, fidelity job `15401380` completed with 229+15+8 CUDA/data checks + CPU partials all passing, zero failures.
@@ -155,6 +157,66 @@ caches; see sections below).
   alpha-map diff `0.0`, target rel err `4.93e-16`). R1–R5 in
   `P3_REPAIR_LEDGER.md`. Stop after P3 commit/push and remote/PR verification.
 
+## P4-A Independent Validation Qualification and Protocol Freeze (2026-12-17)
+
+- **Status:** P4-A **COMPLETE (preparation only)** on `codex/t0-transfer` from
+  base `64ac489568fe40ee58287077c9ac0e78bfb64454`. No acquisition, downloads,
+  feature extraction, model execution or fitting; no ACM MM modifications or
+  locked NeuroBOLT access. Public-safe artifacts under `pilot/transfer/p4/`.
+- **P3 closeout audit (`P4_P3_CLOSEOUT_AUDIT.md`):** read-only audit of final
+  P3 fitting/sampling/aggregation/receipt enforcement/postverify: **no
+  material implementation defect**, no P3 rerun. Verified repaired
+  `p3-inner3|20261219|` pipe-joined inner seed, 960 unique units/1,536 labels/
+  4 arms/32 cells, current readiness receipt binding, 960/960 PASS postverify.
+  Reporting-only corrections recorded separately without changing P3
+  outcomes: per-arm placement endpoints (A `-0.01150`, B `+0.00324`,
+  C `-0.00746`, Cf `+0.00195`), B1440 allocation bound ≤0.00045 not ≤0.0001,
+  C-selected ranges B1440 `-0.04388..-0.05144`/B720 `-0.03805..-0.05155`,
+  placement-dependent fixed-alpha comparison and B720 max selected-vs-fixed
+  `+0.02562`, and softened non-causal P2-C wording. Clarified arm C matched
+  selection grid vs C-fixed direct DF matching, BP-vs-pretrained-CBraMod-only
+  scope, non-independent cells/folds/draws/ROIs.
+- **Dataset qualification (`P4_DATASET_QUALIFICATION.md`):** NATVIEW selected
+  as sole independent cohort: 22 adults, two sessions, 10-min eyes-open rest
+  per session, TR 2.1 s, 64-ch raw/60-ch processed EEG 250 Hz, MNI152 3-mm
+  BOLD, CC BY 4.0 data and NITRC noncommercial registration gate; core
+  provider objects ≈128 MB/run. Inspected provider example (read-only ACM MM
+  docs) has 288 R128 markers/286 retained, 10 boundaries removing 18.12 s,
+  longest continuous 358.168 s; per-run dummy-volume provenance remains a
+  P4-B gate. Screened alternatives: ds003768 (33 participants, raw-only
+  32-ch, 10-min rest/15-min sleep, TR 2.1, no processed fMRI/ROI) and
+  ds006040 (28 participants, TR 2.0, ~190 vols, 5000 Hz 63-ch FCz, processed
+  fMRIPrep BOLD; fallback only). B1440/N3 needs 480 contiguous frames=1008 s
+  and is infeasible in all three without concatenation.
+- **Frozen proposal (`P4_PROPOSED_PROTOCOL.md`, `P4_PROPOSED_CONFIG.json`,
+  `P4_STATISTICAL_ANALYSIS_PLAN.md`, `P4_SOURCE_MAP.md`,
+  `P4_RESOURCE_AND_ACQUISITION_PLAN.md`):** one primary test on NATVIEW with
+  duration-scaled `B_ext=360` (N3 120 frames/252 s, N9 40/84 s; ratio3:1;
+  centered 120-frame boundary-free support; full-support temporal placement;
+  12-block AG(2,3) BIBD over 12 draws; arm A matched 3-fold selected alpha +
+  C-fixed rho=0.01 direct DF target; 22 participants target →10 training-core
+  +12 untouched evaluation, min20 eligible/10 eval, 10 leave-one-core-out
+  training universes; 4 families=BP & pretrained CBraMod primary + random
+  CBraMod & pretrained LaBraM secondary; 960 unique units; no P3 32-cell
+  sweep). Single primary endpoint `I_ext` with unchanged `|I_ext|≥0.01`
+  threshold, negative direction, ≥75% negative evaluation participants and
+  95% conditional participant bootstrap CI upper<0; training-pool sensitivity
+  via leave-one-core-out universes/hierarchical bootstrap; nominal MDD80
+  ~0.030 (n12)/0.033 (n10) from P3 median SD 0.03752 (threshold 0.01 power
+  ~15%, point estimate alone not confirmatory); pre-registered failure
+  categories. Estimand changes to duration-scaled external transport; not
+  exact B1440 replication. Proposed P4-B caps: ≤6.5 GB transfer, ≤25 GB peak
+  storage, ≤24 CPU-core-h, ≤0.5 A6000 GPU-h, 0 new checkpoints; nilearn
+  absent in verified P3 env requires pinned separate approval; isolated
+  private root `.work/runs/p4-external-validation/`.
+- **Verification (`P4_PREPARATION_VERIFICATION.md`):** `p4_verify_prep.py`
+  synthetic-only compile + execution PASS (config consistency, synthetic BIBD
+  12 blocks/4 appearances/36 pairs×1, 108 quantile checks, P3 closeout
+  evidence, public-safety scan); P1/P2/P3 untouched.
+- **Decision:** recommend NATVIEW as sole independent cohort with bounded
+  P4-B authorization request; exact remaining blockers and design in
+  `P4_SCIENTIFIC_DECISION.md`. P4-B not started.
+
 ## D1 Current State (2026-12-15)
 - **Frozen protocol/config:** `pilot/transfer/d1/D1_FROZEN_PROTOCOL.md`, `D1_CONFIG.json`, `D1_SOURCE_MAP.md`, `D1_TRAINING_RECIPE_AUDIT.md`, `D1_REPAIR_LEDGER.md`, `D1_RESOURCE_PROFILE.md`.
 - **Arms:** B0 band power Ridge; B1 frozen pooled pretrained CBraMod Ridge; B2 frozen pooled random12345 CBraMod Ridge; U1 official-source UnEBOLT joint-64; C1/C2 frozen native-token pretrained/random CBraMod + matched linear head; C3/C4 full fine-tune / architecture-matched scratch CBraMod.
@@ -217,7 +279,7 @@ Private D0 outputs (not committed): `.work/runs/t1-transfer/diagnosis-round2/t1_
 ## Exact Next Action
 1. Monitor pending D1-B jobs `15401391–15401395` (C3, C4, C1, C2, U1) until A6000 slots release; then verify exact fold/seed coverage, checkpoints, curves and resource usage. Do not resubmit duplicates.
 2. After all arms complete, run `pilot/transfer/d1/replay.py` for all arms with default (non-partial); require all archive checks pass, then write `D1_RESULTS.json` (public-safe), `D1_EXECUTION_REPORT.md`, `D1_EXECUTION_RECEIPT.json`, `D1_SCIENTIFIC_DECISION.md`, update `D1_VERIFICATION_REPORT.md` and this progress file, commit and push to `origin/codex/t0-transfer`. Stop after D1; do not execute D2–D4.
-3. P3 is complete and verified; stop after P3 commit/push and remote/PR verification. Researcher review of `P3_SCIENTIFIC_DECISION.md` is required before any independent-cohort confirmation, additional same-cohort exploratory sweeps, D2–D4, new feature extraction, or locked evaluation. No automatic acquisition/model development.
+3. P3 is complete and verified. P4-A independent validation qualification and protocol freeze is complete (preparation only; no downloads/GPU/fits). Stop after P4-A commit/push and remote/PR verification; researcher review of `P4_SCIENTIFIC_DECISION.md` and separate bounded P4-B authorization are required before any NATVIEW download/acquisition, feature extraction, P4-B fitting, same-cohort exploratory sweeps, D2–D4, new feature extraction, locked evaluation or independent-cohort acquisition. Do not start P4-B automatically.
 
 ## Recovery Instructions for a Fresh Agent
 - Read `AGENTS.md`, `pilot/SELF_AUDIT_PROTOCOL.md`, `pilot/BASELINE_FIDELITY_GATE.md`, `FAST_TRACK.md`, the three installed skills under `.agents/skills/`, then this file, `pilot/transfer/d1/` docs, and the `DIAGNOSIS_*` docs.
