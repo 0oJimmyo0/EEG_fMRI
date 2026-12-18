@@ -217,6 +217,41 @@ not started.
   P4-B authorization request; exact remaining blockers and design in
   `P4_SCIENTIFIC_DECISION.md`. P4-B not started.
 
+## P4-B0 Protocol Amendment, Source Audit and B360 Bridge (2026-12-17)
+
+- **Status:** **COMPLETE & VERIFIED** before external outcome access. P4-A
+  docs preserved unchanged; additive `P4B_PROTOCOL_AMENDMENT_V1.md`,
+  `P4B_SOURCE_AUDIT.md`, `P4B_STATISTICAL_AMENDMENT.md`, `P4B_CONFIG.json`.
+- **Source audit:** verified exact P0/P3 band-power ordering (`[time_block,
+  channel, band]` 520), upstream centered waveform formula (3201-sample
+  inclusive extended mean), D1 waveform formula equivalence vs D1 token-cache
+  non-equivalence (autocast off/float16 unpooled; not reused), official
+  CBraMod/LaBraM pooling and checkpoint/source lineage, release-direct target
+  definition (`making_difumo.py` masker detrend/standardize/motion confounds;
+  no extra P0/P3 target normalization), three separate normalization layers,
+  signal access ledger and corrected power/uncertainty wording.
+- **B360 bridge (`P4B_BRIDGE_RESULTS.json`/`.md`):** frozen B=360 centered
+  120-frame support frames 223–342 (offset190), P3 BIBD/quantiles/inner seed,
+  arms A selected alpha + C-fixed rho=0.01, BP/pretrained CBraMod, common
+  reference from nine fit-participant 120-frame supports (evaluation-only).
+  192/192 unique units; readiness PASS 8 tests/parity/profile; execution
+  13.6 s / 0.0146 CPU core-h / 41.1 MB archives; postverify PASS 192/192
+  (max pred 2.10e-7, metric/curve/DF/alpha-map diff 0). Arm A
+  `I=-0.03875` (10/12 negative, descriptive screen pass; LOO [−0.0441,
+  −0.0290]; all folds/draws negative; absolute N benefit BP +0.0517/PT
+  +0.0130; mean ranking reversal BP worse N3, better N9); C-fixed
+  `I=-0.00516` (8/12 negative, screen magnitude/consistency fail; effective
+  df3.6). Selected alpha 10/100/1000 =49/107/36; arm A effective df mean8.54.
+  Result is same-cohort budget-transport control only; **external protocol,
+  primary endpoint and confirmation criterion unchanged**.
+- **Repair R1:** aggregate script missing `json` import after fit/postverify;
+  fixed, readiness receipt refreshed, idempotent resume 0 refits, postverify
+  rerun PASS; preserved superseded receipts privately.
+- **Resource ledger (`P4B_RESOURCE_LEDGER.json`):** cumulative transfer 0 B,
+  GPU 0 h, private storage 50.2 MB, CPU conservative ≈0.06 core-h of 24 cap.
+- **Next:** P4-B1 bounded NATVIEW acquisition/qualification after fresh
+  acquisition readiness receipt; no acquisition yet.
+
 ## D1 Current State (2026-12-15)
 - **Frozen protocol/config:** `pilot/transfer/d1/D1_FROZEN_PROTOCOL.md`, `D1_CONFIG.json`, `D1_SOURCE_MAP.md`, `D1_TRAINING_RECIPE_AUDIT.md`, `D1_REPAIR_LEDGER.md`, `D1_RESOURCE_PROFILE.md`.
 - **Arms:** B0 band power Ridge; B1 frozen pooled pretrained CBraMod Ridge; B2 frozen pooled random12345 CBraMod Ridge; U1 official-source UnEBOLT joint-64; C1/C2 frozen native-token pretrained/random CBraMod + matched linear head; C3/C4 full fine-tune / architecture-matched scratch CBraMod.

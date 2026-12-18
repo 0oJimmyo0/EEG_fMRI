@@ -64,6 +64,17 @@
   MDD80 ~0.030 at n=12). P4-B requires separate bounded authorization
   (≤6.5 GB transfer, ≤25 GB storage, ≤24 CPU-core-h, ≤0.5 A6000 GPU-h,
   0 new checkpoints). Artifacts under `pilot/transfer/p4/`.
+- **P4-B0 complete (2026-12-17):** versioned amendment preserved P4-A docs;
+  source audit resolved P0/P3 feature/target/normalization/signal-access/power
+  issues (`P4B_PROTOCOL_AMENDMENT_V1.md`, `P4B_SOURCE_AUDIT.md`,
+  `P4B_STATISTICAL_AMENDMENT.md`, `P4B_CONFIG.json`). B360 discovery bridge
+  on existing training caches: 192/192 unique units, readiness PASS (8 tests,
+  parity/profile), execution 13.6 s / 0.0146 CPU core-h / 41.1 MB archives,
+  independent postverify PASS 192/192 (max pred 2.10e-7, curve/DF/metric 0);
+  arm A `I=-0.03875` 10/12 negative screen pass; C-fixed `I=-0.00516` 8/12
+  screen fail; external NATVIEW protocol unchanged. Public bridge
+  results/receipts under `pilot/transfer/p4/`; no acquisition/GPU/transfer yet
+  (cumulative P4-B CPU ≈0.06 core-h conservative, storage 50.2 MB).
 - **D1 Historical State:** D1 artifacts remain exploratory with audit caveats
   documented in `pilot/transfer/p1/P1_NOVELTY_AND_HISTORICAL_AUDIT.md`
   (preprocessing wording drift, token-scale asymmetry, flattened native head,
