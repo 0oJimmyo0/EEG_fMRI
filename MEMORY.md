@@ -2,16 +2,18 @@
 
 ## 1. Current Objective & Status
 - **Active Branch / Worktree:** `codex/acmmm-mm11` at `/panfs/accrepfs.vampire/data/neurogroup/mingyangjiang/EEGxPlore/eeg-fmri/.work/acmmm-mm11`.
-- **Current Stage:** **TIL-1 (`Multi-Dataset Characterization of Multimodal Interaction Transportability`) COMPLETE — `PARTIAL SUPPORT — RESEARCHER REVIEW REQUIRED` (`D-087`).**
-- **Preserved Decisions:** `D-071`..`D-086` preserved (`NeuroPlatonic`, `NC-0R`, `GT-2` remain closed; `TIL-0` qualified); **`D-087` (`TIL-1` partial support; stop for researcher review before `TIL-2`)**.
+- **Current Stage:** **TIL-1-V (`Interaction Validity and Transfer Observability Audit`) COMPLETE — `CURRENT TIL FORMULATION REQUIRES RESEARCHER REVISION` (`D-088`).**
+- **Preserved Decisions:** `D-071`–`D-087` preserved; **`D-088` (`TIL-1-V` audit complete; neither `HUST` nor `MMSA` shows source interaction gain over `add_selected`, `MMSA` feature provenance unresolved)**.
 
-## 2. Key TIL-1 Deliverables & Verification
-- **TIL-1A (`5905346`, `test_til1a.py` `2/2`):** 4-way group-disjoint `TILDatasetBundleV2`, `fit_and_predict_til_v2` (9 baselines + `FrozenAdditivePlusResidual`, `capacity_tol<=0.05`, `<=300` EMAP), `evaluate_predictions_v2` (micro/group-macro/class-balanced NLL).
-- **TIL-1B/C (`3a2099f`, `04e83b7`, `test_til1bc.py` `2/2`, `til1c_gate_c.py`):** Qualified `HUST Motor` (chronological 1024-pt FFT-512 blocks with 1-window margins + `MMDG_Benchmark` 1D CNN control) and `MMSA (MOSI train -> CH-SIMS test)`. **`HAC` is `BLOCKED`** (`mmcv`, `soundfile`, `imageio` missing; `0` B downloaded).
-- **TIL-1D/E (`til1d_runner.py`, `til1_replay.py`):** 5-seed evaluation across 4 HUST LODO configs + MMSA (`408.1s`). Independent replay: `6,500` checks, `max_abs_diff=2.66e-15`, `unimodal_a` shift `0.0`.
-  - **Findings:** `HUST` shows `G_source >= 0.02` in `10HZ` (`+0.0809`), `20HZ` (`+0.0680`), `30HZ` (`+0.0201`), EMAP gap (`+0.0537..+0.2568`), stable control (`10HZ`/`20HZ` `G_tgt > 0`), and high-variance transport loss on `5HZ`/`30HZ` (`+0.2223`/`+0.1175`). `MMSA` shows weak `G_source` (`+0.0075`) and severe target audio scale shift (`ta=7.3562`). Criteria 4 & 5 MET; Criteria 1 (`2/3`), 2 (`1/2`), 3 (`1/2`) NOT MET.
-- **Resources:** `0.0` GPUh (`<= 16`), `~0.42` CPUh (`<= 40`), `2.89 GiB` transfer (`<= 50 GB`), `4.18 GiB` storage (`<= 100 GB`).
+## 2. Key TIL-1-V Findings & Verification
+- **Task A (`TIL_1V_A_IMPLEMENTATION_FIDELITY_AUDIT.md`):** Identified `eps=1e-7` NLL clipping distortion (`16.118` cap), `add_cap` (`h=60`) weakness vs `add_indep`, HUST same-18-recording chronological blocks + `[111,135)` vs `[136,160)` target mismatch, `TIL_1B` `30/11/11` vs `32/10/10` doc discrepancy, logical-only pickle isolation, and `til1_replay.py` config-vs-family counting.
+- **Task B (`til1v_runner.py`, `365.4s`, `refit_max_diff=0.00e+00`):** Against `add_selected` (`add_indep`/`add_joint`), `G_add_sel` on HUST is negative across all 4 LODO folds (`-0.0163`, `-0.0059`, `-0.0185`, `-0.0690`), while `G_uni_sel > 0` (`+0.0342`..`+0.0906`) — HUST fusion gain is additive, making HUST's `add_cap` gain **COMPARATOR-SENSITIVE**. `source_select` temperature scaling is unstable on near-ceiling splits.
+- **Task C (HUST `[111,135)` vs `[136,160)`):** Time-matched target evaluation confirms `add_indep` remains best/tied-best; `cc`/`gc` re-pairing changes NLL `<0.025` with `0.0` `unimodal_a` shift.
+- **Task D (`til1v_mmsa_audit.json`):** `MMSA (MOSI -> CH-SIMS)` is **`FEATURE PROVENANCE UNRESOLVED`** (English vs Mandarin text `z_ta_max=81.75`; unnormalized vs zero-centered audio with `38.64%` `|z|>10`, `z_ta_max=2522.55`; clipped vs unclipped `G_tgt`: `1.90` vs `14.12`).
+- **Task E (`til1v_replay.py`, `test_til1v.py` `5/5`):** `18,400` metric checks replayed (`max_abs_diff=1.42e-14`, `max_unimodal_a_shift=0.0`); negative tests fail closed on gain, comparator, split-leakage, and donor-bijection corruptions.
+- **Task F (`TIL_1H_HAC_EXECUTION_PROPOSAL.md`):** Preflight only (`0` B, `0` GPUh); requires isolated Py3.10 + `torch 2.0.1+cu118` + `mmcv-full 1.2.7` + `mmaction2 0.13.0` (`~19–26 GB` RGB+Audio, `~2–4` A6000 GPUh).
+- **Resources (TIL-1-V):** `0.0` GPUh (`<= 0`), `~0.22` CPUh (`<= 8`), `0` B transfer (`<= 0`), `4.01 MiB` storage (`<= 500 MB`).
 
 ## 3. Exact Next Action & Prohibited Actions
-- **Next Action:** Stop for researcher review (`TIL_1_FINAL_REPORT.md`); await decision on `HAC` environment dependencies / 3rd benchmark family before `TIL-2`.
-- **Prohibited:** Do not initiate `TIL-2`, acquire `HAC` without environment fix, or open sealed splits (`mosi.pkl['valid']`/`['test']`, `mosi_raw['test']`, `ds006040 sub-010..029`).
+- **Next Action:** Stop for researcher review (`TIL_1V_EXECUTION_REPORT.md`, `D-088`); await researcher revision of TIL formulation/comparators/benchmarks before `TIL-1-H` or `TIL-2`.
+- **Prohibited:** Do not start `TIL-2`, download HAC videos, or open sealed splits (`mosi.pkl['valid']`/`['test']`, `mosi_raw['test']`, `sims.pkl['train']`/`['valid']`, `ds006040 sub-010..029`).

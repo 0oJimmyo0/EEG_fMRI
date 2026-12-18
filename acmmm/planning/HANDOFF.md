@@ -1,6 +1,13 @@
 # ACM MM NeuroPlatonic handoff
 
-## Current checkpoint — TIL-1 Multi-Dataset Characterization COMPLETE (`PARTIAL SUPPORT — RESEARCHER REVIEW REQUIRED`) (2026-12-18, America/Chicago)
+## Current checkpoint — TIL-1-V Interaction Validity & Transfer Observability Audit COMPLETE (`CURRENT TIL FORMULATION REQUIRES RESEARCHER REVISION`) (2026-12-18, America/Chicago)
+
+Worktree `.work/acmmm-mm11`, branch `codex/acmmm-mm11`.
+
+- **TIL-1-V complete & verified (`0.0` GPUh, `~0.22` CPUh, `0` B transfer, `4.01 MiB` storage):** Refit parity `max_abs_diff = 0.00e+00`; independent replay `18,400` checks (`max_abs_diff = 1.42e-14`, `max_unimodal_a_shift = 0.0`); `5/5` fail-closed negative tests pass (`test_til1v.py`). HUST Motor's apparent `add_cap` gain is **COMPARATOR-SENSITIVE** (`G_add_sel` vs `add_selected` is `-0.0163`, `-0.0059`, `-0.0185`, `-0.0690` across all 4 LODO folds; fusion gain is additive); `MMSA (MOSI -> CH-SIMS)` is **`FEATURE PROVENANCE UNRESOLVED`** (English vs Mandarin text, `38.64%` `|z| > 10` audio shift, `1.90` clipped vs `14.12` unclipped `G_tgt`); HAC preflight prepared (`0` B). Reports: `../til/TIL_1V_A_IMPLEMENTATION_FIDELITY_AUDIT.md`, `../til/TIL_1V_EXECUTION_REPORT.md`, `../til/TIL_1H_HAC_EXECUTION_PROPOSAL.md`, `DECISION_LOG.md` (`D-088`).
+- **Next action:** Stop for researcher review; revise TIL comparator/benchmark formulation before `TIL-1-H` or `TIL-2`.
+
+## Historical checkpoint — TIL-1 Multi-Dataset Characterization COMPLETE (`PARTIAL SUPPORT — RESEARCHER REVIEW REQUIRED`) (2026-12-18, America/Chicago)
 
 Worktree `.work/acmmm-mm11`, branch `codex/acmmm-mm11`.
 

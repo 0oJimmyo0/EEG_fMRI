@@ -55,3 +55,5 @@
   - `/panfs/accrepfs.vampire/data/neurogroup/mingyangjiang/EEGxPlore/acmmm-data/til1-hust/` (`234,426,922` B = `223.6 MiB`, `24` HUST Motor raw `.txt` files + receipt).
   - `/panfs/accrepfs.vampire/data/neurogroup/mingyangjiang/EEGxPlore/acmmm-data/til1-mmsa/` (`4,250,610,284` B = `3.96 GiB`, `casp_dataset.zip` + extracted `mosi.pkl` & `sims.pkl`).
   - `/panfs/accrepfs.vampire/data/neurogroup/mingyangjiang/EEGxPlore/acmmm-data/til1-results/` (`7,758,570` B = `7.40 MiB`, `til1c_gate_c.json`, `til1d_preds_private.npz`, `til1d_results.json`, `til1_replay_receipt.json`).
+- **TIL-1-V private audit results (`2026-12-18`, `4,208,984` B = `4.01 MiB`, `0` B new dataset transfer):**
+  - `/panfs/accrepfs.vampire/data/neurogroup/mingyangjiang/EEGxPlore/acmmm-data/til1v-results/` (`til1v_mmsa_audit.json`, `til1v_private.npz`, `til1v_results.json`, `til1v_replay_receipt.json`).
