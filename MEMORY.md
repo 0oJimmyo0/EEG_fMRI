@@ -2,8 +2,8 @@
 
 ## 1. Current Objective & Status
 - **Active Branch / Worktree:** `codex/acmmm-mm11` at `/panfs/accrepfs.vampire/data/neurogroup/mingyangjiang/EEGxPlore/eeg-fmri/.work/acmmm-mm11`.
-- **Latest Pushed Commit (H1):** `0d1f221f220cf5793be6944e01fdd546a7f24398`; H2 docs/audit changes pending final milestone commit/push (remote HEAD verify after commit).
-- **Current Stage:** **TIL-1H H0 + H1 COMPLETE; H2.1 protocol freeze & H2.2 official ERM baseline audit COMPLETE; STOPPED FOR RESEARCHER REVIEW AT H2 RESOURCE GATE.** H3/H4/H5 NOT started; no HAC qualification decision issued; TIL-2 remains blocked.
+- **Latest Pushed Commit (H2 milestone recovered):** `1ccb861a976e63a76723043c86f18587c39e8c1b` (matches `origin/codex/acmmm-mm11`); clean worktree after D-093 docs commit.
+- **Current Stage:** **TIL-1H Continuation ACTIVE — amended CPU ceiling `48` core-hours authorized (`D-093`); H2 recovered; executing H2.3 official single-seed RGB+Audio ERM reference baseline for all 3 LODO configs, then Gate H2 -> H3 -> H4 -> H5.** TIL-2 remains blocked.
 
 ## 2. Completed Milestones & Evidence
 - **H0 (`TIL_1H_H0_CORRECTION_REPORT.md`, D-090):** corrected synthetic oracles/gates/replay (`15,342` value checks, `251` gate checks, `max_abs_diff=1.036e-08`, historical learned `0.0` diff); historical replay closure (`19,480` checks `1.421e-14`, `200/200` temps bounded, exact unimodal-A `0.0`, group IDs/stats, all 5 gate fields reconciled); A6000 smoke `15425394` (`33s`) SlowFast `1254/1254` keys `[1,2304]`/AVENet `122/122` `[1,256]` deterministic `0.0`; TIL tests `33/33` pass `124.798s`.
@@ -22,5 +22,5 @@
 - HAC limitations must persist in any future reporting: development qualification/rotating test splits, approximate recording independence (source-video/hash clusters; mixed-label animal groups), official 24fps hardcoded timing mismatch for 91.15% clips, archive flow transfer overhead, official ERM uses 512-D partially initialized AudioAttGenModule distinct from frozen 256-D audio.
 
 ## 5. Exact Next Action & Pointers
-- **Next Action:** Stop for researcher review. Await explicit decision on (a) CPU resource amendment for faithful official ERM (`>=17.17` additional core-hours estimated default 3-config run, much more for paper protocol) and/or (b) approval of a clearly labeled bounded alternative. Only after H2 gate/resource resolution proceed to H3 interaction observability qualification, then H4 transport, H5 independent replay/final decision; do not start TIL-2.
+- **Next Action:** Complete **H2.3** official single-seed 20-epoch RGB+Audio ERM reference baseline for `HAC_LODO_AC_TO_HUMAN`, `HAC_LODO_HC_TO_ANIMAL`, `HAC_LODO_HA_TO_CARTOON` using private patched-copy compatibility adapter (official `train_ERM.py` preserved) and bounded Slurm A6000 jobs; verify implementation fidelity/evaluation isolation/resources; then Gate H2 -> H3/H4/H5; do not start TIL-2.
 - **Pointers:** `acmmm/planning/TIL_1H_TASK_PLAN.md`, `acmmm/til/TIL_1H_{H0_CORRECTION_REPORT,ACQUISITION_RECEIPT,FEATURE_FIDELITY_REPORT,PRE_SCORE_PROTOCOL_FREEZE,BASELINE_QUALIFICATION_REPORT}.md`; private data `acmmm-data/til1h-hac/`, results `acmmm-data/til1h-results/`.

@@ -1,5 +1,13 @@
 # ACM MM NeuroPlatonic handoff
 
+## Current checkpoint — TIL-1H Continuation: H2 Milestone Recovered, Amended CPU Authorization (`D-093`), H2.3 Official ERM Baseline Executing (2026-12-18)
+
+Worktree `.work/acmmm-mm11`, branch `codex/acmmm-mm11`, recovered/pushed H2 milestone commit `1ccb861a976e63a76723043c86f18587c39e8c1b`.
+
+- **R0 recovery complete:** verified expected worktree/HEAD/remote; inspected uncommitted H2 changes; verified no H3/H4 assessment scoring; existing HAC feature/catalog SHA-256 exact matches; compiled throughput script; committed/pushed recovered H2 (`1ccb861`) and preserved `D-071`–`D-092`.
+- **Amended authorization (`D-093`):** cumulative CPU ceiling `8 -> 48` CPU-core-hours; all other ceilings unchanged (`4` A6000 GPUh, `30 GiB` storage, HAC payload exact `10,778,069,648` B, packages `500 MB`). Consumed before continuation: `~0.145` GPUh, `~1.11` CPUh, `~15.7 GiB` storage.
+- **Next action:** Execute H2.3 faithful single-seed official-recipe RGB+Audio ERM reference baseline for all 3 LODO configs, verify H2, then H3/H4/H5. Do not start TIL-2.
+
 ## Current checkpoint — TIL-1H H2 Protocol Freeze & Official ERM Baseline Audit COMPLETE (`STOP FOR RESEARCHER REVIEW — CPU RESOURCE CEILING`; H3–H5 NOT STARTED) (2026-12-18, America/Chicago)
 
 Worktree `.work/acmmm-mm11`, branch `codex/acmmm-mm11` (H1 commit `0d1f221f220cf5793be6944e01fdd546a7f24398` pushed; H2 docs pending commit).

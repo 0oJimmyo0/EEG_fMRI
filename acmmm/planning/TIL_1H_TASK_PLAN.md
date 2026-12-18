@@ -3,7 +3,7 @@
 **Date:** 2026-12-18
 **Branch / Worktree:** `codex/acmmm-mm11` / `.work/acmmm-mm11`
 **Starting Commit:** `7385ef55a0d906edb81b3931fd26b443a6eafcc6`
-**Authorization:** Researcher TIL-1H prompt; budgets: HAC acquisition `<=10,778,069,648` B, additional packages/checkpoints `<=500 MB`, additional persistent storage `<=30 GiB`, CPU `<=8` core-hours, aggregate A6000 GPU `<=4` hours.
+**Authorization:** Researcher TIL-1H prompt; budgets: HAC acquisition `<=10,778,069,648` B, additional packages/checkpoints `<=500 MB`, additional persistent storage `<=30 GiB`, aggregate A6000 GPU `<=4` hours. **Amended 2026-12-18 (`D-093`): cumulative CPU-core-hour ceiling `<=48` (was `8`).**
 
 ## Task Checklist
 
