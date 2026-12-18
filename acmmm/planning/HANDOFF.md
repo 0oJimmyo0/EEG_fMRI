@@ -1,6 +1,13 @@
 # ACM MM NeuroPlatonic handoff
 
-## Current checkpoint — MM-5D-P Prospective Qualification Preparation COMPLETE (2026-12-16, America/Chicago)
+## Current checkpoint — TIL-1 Multi-Dataset Characterization COMPLETE (`PARTIAL SUPPORT — RESEARCHER REVIEW REQUIRED`) (2026-12-18, America/Chicago)
+
+Worktree `.work/acmmm-mm11`, branch `codex/acmmm-mm11`.
+
+- **TIL-1 complete & verified (`0.0` GPUh, `~0.42` CPUh, `2.89 GiB` transfer, `4.18 GiB` storage):** Qualified `HUST Motor` (4 LODO configs, chronological 1024-pt FFT-512 blocks with 1-window margins + `MMDG_Benchmark` 1D CNN control) and `MMSA (MOSI train -> CH-SIMS test)`. `HAC` is `BLOCKED` (`mmcv`, `soundfile`, `imageio` missing; `0` B downloaded). 5-seed evaluation (`408.1s`) + independent zero-shared-import replay (`6,500` checks, `max_abs_diff=2.66e-15`, `unimodal_a` repairing shift `0.0`): Criteria 4 & 5 met on `HUST` (`10HZ` `G_src=+0.0809, G_tgt=+0.1336`; `20HZ` `G_src=+0.0680, G_tgt=+0.3985`; `EMAP_src=+0.0537..+0.2568`), while `MMSA` showed weak `G_src=+0.0075` and target audio scale shift (`ta=7.3562`). Criteria 1 (`2/3`), 2 (`1/2`), 3 (`1/2`) unmet. Full report: `../til/TIL_1_FINAL_REPORT.md`, `DECISION_LOG.md` (`D-087`).
+- **Next action:** Stop for researcher review; do not start `TIL-2` or acquire `HAC` without environment resolution.
+
+## Historical checkpoint — MM-5D-P Prospective Qualification Preparation COMPLETE (2026-12-16, America/Chicago)
 
 Worktree `.work/acmmm-mm11`, branch `codex/acmmm-mm11`.
 

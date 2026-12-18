@@ -90,6 +90,7 @@ def fit_and_predict_arrays_v2(
     weight_decay: float = 1e-3,
     capacity_tol: float = 0.05,
     run_emap: bool = True,
+    extra_eval: dict[str, tuple[np.ndarray, np.ndarray]] | None = None,
 ) -> dict[str, Any]:
     """Fit on source_train, select on source_select, predict source_assess & target_assess (NO target labels!)."""
     cfg = {
@@ -117,13 +118,22 @@ def fit_and_predict_arrays_v2(
     preds: dict[str, dict[str, np.ndarray]] = {}
     param_counts: dict[str, int] = {}
 
+    extra_tensors = (
+        {ek: (torch.from_numpy(norm_a(ea)), torch.from_numpy(norm_b(eb))) for ek, (ea, eb) in extra_eval.items()}
+        if extra_eval
+        else {}
+    )
+
     def _pred_all(fn_call: Any) -> dict[str, np.ndarray]:
         with torch.no_grad():
-            return {
+            out = {
                 "source_select": fn_call(as_, bs).numpy(),
                 "source_assess": fn_call(asa, bsa).numpy(),
                 "target_assess": fn_call(ata, bta).numpy(),
             }
+            for ek, (ea_t, eb_t) in extra_tensors.items():
+                out[ek] = fn_call(ea_t, eb_t).numpy()
+            return out
 
     # 1. Unimodal A & 2. Unimodal B
     torch.manual_seed(seed)

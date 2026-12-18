@@ -51,3 +51,7 @@
 
 - **No automatic deletion performed.** All raw NATVIEW files, verified checkpoints, spatial assets, and MM-3A failure/diagnostic artifacts are preserved.
 - **Potential future cleanup candidates (only with explicit approval):** `mm2f-work` intermediate overlay images/logs (`~1.3 GB` dominated by `venv`, `venv-ants`, `venv-nifti`) — note that `venv-nifti` is currently the active Python 3.11.4 test/verification environment (`97/97` tests pass) and must **not** be deleted.
+- **TIL-1 private datasets & results (`2026-12-18`, `4,492,795,776` B = `4.18 GiB` total):**
+  - `/panfs/accrepfs.vampire/data/neurogroup/mingyangjiang/EEGxPlore/acmmm-data/til1-hust/` (`234,426,922` B = `223.6 MiB`, `24` HUST Motor raw `.txt` files + receipt).
+  - `/panfs/accrepfs.vampire/data/neurogroup/mingyangjiang/EEGxPlore/acmmm-data/til1-mmsa/` (`4,250,610,284` B = `3.96 GiB`, `casp_dataset.zip` + extracted `mosi.pkl` & `sims.pkl`).
+  - `/panfs/accrepfs.vampire/data/neurogroup/mingyangjiang/EEGxPlore/acmmm-data/til1-results/` (`7,758,570` B = `7.40 MiB`, `til1c_gate_c.json`, `til1d_preds_private.npz`, `til1d_results.json`, `til1_replay_receipt.json`).
