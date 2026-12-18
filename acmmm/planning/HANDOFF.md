@@ -1,6 +1,13 @@
 # ACM MM NeuroPlatonic handoff
 
-## Current checkpoint — TIL-1R Verification Closure & Revised Qualification COMPLETE (`READY FOR HAC QUALIFICATION`) (2026-12-18, America/Chicago)
+## Current checkpoint — TIL-1H H0 Targeted Correctness Repairs COMPLETE (`GATE H0 PASS`; ready for H1) (2026-12-18, America/Chicago)
+
+Worktree `.work/acmmm-mm11`, branch `codex/acmmm-mm11`, starting commit `7385ef55a0d906edb81b3931fd26b443a6eafcc6`.
+
+- **H0 complete & verified (`0.00917` A6000 GPUh, `~0.30` CPUh, `0` B new transfer, `~5.6 MB` storage; Slurm `15425394` A6000 `00:00:33` exit `0:0`):** Corrected synthetic fixtures with explicit executable gates and independent replay (`15,342` value checks, `251` gate checks, `max_abs_diff=1.036e-08`, historical learned means preserved `max_abs_diff=0.0`; additive oracle corrected via Gauss–Hermite; transported reversal `L_I=+1.86978` separated from env-aware ref `-0.00923`; marginal target conditional-observed Bayes `I_tgt=+0.06427`, privileged clean `+0.30804`, transported fixed `-0.24885`; conditional intercept shift renamed + pure-label-shift analytic fixture; 180 calibration gates pass). Narrow historical replay closure (`19,480` checks `1.421e-14`, temperature bounds enforced `200/200`, exact unimodal-A logits `0.0`, group identities + separate group/seed descriptive stats, all 5 historical gate fields reconciled, versioned receipts, fail-closed tests `26/26`). Encoder fidelity smoke: installed `mmaction==0.13.0` site-packages (not vendored `0.12.0`), SlowFast `1254/1254` keys exact + pooled `[1,2304]` deterministic `0.0`, AVENet `122/122` keys exact + layer3 pooled `[1,256]` deterministic `0.0`, 512-D `AudioAttGenModule` excluded. Report: `../til/TIL_1H_H0_CORRECTION_REPORT.md`; plan: `TIL_1H_TASK_PLAN.md`; decision `D-090`.
+- **Next action:** Proceed to **H1.1** bounded HAC acquisition prechecks (pinned revision `799cccce4d335a6ff44654ee7d18220802edefb4`, exact 6 CSVs + 3 zips max `10,778,069,648` B, checksums/access/usage/remote inventory/quota) then resumable download; do not start TIL-2.
+
+## Historical checkpoint — TIL-1R Verification Closure & Revised Qualification COMPLETE (`READY FOR HAC QUALIFICATION`) (2026-12-18, America/Chicago)
 
 Worktree `.work/acmmm-mm11`, branch `codex/acmmm-mm11`.
 

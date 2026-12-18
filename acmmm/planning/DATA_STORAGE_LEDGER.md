@@ -60,3 +60,5 @@
 - **TIL-1R isolated HAC preflight & checkpoints (`2026-12-18`, `~4.86 GiB` total, `0` B HAC recording payload):**
   - `/panfs/accrepfs.vampire/data/neurogroup/mingyangjiang/EEGxPlore/acmmm-data/envs/hac-mmdg-py310/` (`4,824,117,233` B = `4.49 GiB`, isolated Py3.10.13 + `torch 2.0.1+cu118` + `mmcv 1.2.7` + `mmaction2 0.13.0` + `opencv-python-headless 4.10.0.84`).
   - `/panfs/accrepfs.vampire/data/neurogroup/mingyangjiang/EEGxPlore/acmmm-data/til1r-hac-preflight/` (`388,379,341` B = `370.39 MiB`, `slowfast_r101_8x8x1_256e_kinetics400_rgb_20210218-0dd54025.pth`, `vggsound_avgpool.pth.tar`, `hac_encoder_smoke.json`).
+- **TIL-1H H0 private audit results (`2026-12-18`, `~5.6 MB`, `0` B new dataset/checkpoint transfer):**
+  - `/panfs/accrepfs.vampire/data/neurogroup/mingyangjiang/EEGxPlore/acmmm-data/til1h-results/` (`til1h_synthetic_results_v1.json`, `til1h_synthetic_private_v1.npz`, `til1h_synthetic_replay_receipt_v1.json`, `til1h_til1v_replay_receipt_v1.json`, `til1h_group_paired_diffs_v1.json`, `hac_encoder_smoke_v1.json`, Slurm `15425394` logs/script; `0` B HAC recordings acquired yet).
