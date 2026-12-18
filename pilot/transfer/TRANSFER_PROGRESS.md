@@ -12,8 +12,10 @@ authorized. T1/GCPRA remain retired; privileged-fMRI remains paused; ACM MM
 remains independent. A separately authorized **P2 robustness pilot** and **P3
 mechanism decomposition are COMPLETE & VERIFIED** (CPU, existing training-role
 caches; see sections below). **P4-A independent validation qualification and
-protocol freeze is COMPLETE (preparation only)**; P4-B is not authorized and
-not started.
+protocol freeze is COMPLETE (preparation only)**. **P4-B0 bridge is COMPLETE &
+VERIFIED; P4-B1 bounded NATVIEW acquisition + pre-outcome qualification is
+BLOCKED_ELIGIBILITY_GATE — STOP REQUIRED** (0 eligible participants vs min 20;
+P4-B2/P4-B3 not started).
 
 ## Current Stage & Status
 - **Stage:** D1-A **COMPLETE (PASS)**; D1-B scientific execution **submitted and pending GPU resources**. D1-A evidence: `pilot/transfer/d1/D1_FIDELITY_REPORT.md`, `D1_VERIFICATION_REPORT.md`, `D1_READINESS_RECEIPT.json`; 9 regression tests pass, `py_compile` pass, fidelity job `15401380` completed with 229+15+8 CUDA/data checks + CPU partials all passing, zero failures.
@@ -284,9 +286,53 @@ not started.
   4,812,185,468 bytes ≤6.5GB; private pins/HEAD details under
   `.work/runs/p4-external-validation/acquisition/`; no NATVIEW body objects
   downloaded yet; code/config/allowlist/atlas/checkpoint/reused hashes bound.
-- **Next:** approved NATVIEW bounded acquisition/qualification under this
+- **Next (pre-acquisition):** approved NATVIEW bounded acquisition/qualification under this
   receipt (staged raw objects → verify sizes/local SHA-256 → timing/channel/
   atlas/feature qualification); no GPU job yet.
+
+## P4-B1 Bounded NATVIEW Acquisition and Qualification — BLOCKED (2026-12-18)
+
+- **Status:** acquisition complete; pre-outcome qualification
+  **BLOCKED_ELIGIBILITY_GATE — STOP REQUIRED**. No GPU job, target/feature
+  extraction, role assignment/fitting, prediction or external outcome score.
+- **Acquisition:** readiness receipt PASS (SHA `2ad9fbe…`) bound allowlist/
+  environment/atlas/checkpoints/scripts; fetched 436/436 allowlisted NATVIEW
+  objects (40 rest sessions/22 participants) = 4,808,204,848 decimal bytes in
+  33.3 s wall, 0 failed/extra/missing; private local SHA-256 manifest;
+  public-safe `P4B_ACQUISITION_RECEIPT.json`. Projected transfer incl. atlas
+  assets 4,812,185,468 bytes (<6.5 GB; remaining 1,687,814,532). Private root
+  4,868,410,807 bytes (<25 GB). No checkpoints/GPU.
+- **Qualification (`p4b_qualify.py`, `P4B_B1_QUALIFICATION_RECEIPT.json`):**
+  - 26-channel mapping: **0/40 sessions complete; 0/22 participants eligible**.
+    FT9/FT10 absent in all 40 preprocessed sessions (official BrainCap montage
+    has no FT9/FT10); additional bad-channel omissions in 25/40 sessions;
+    processed channels 45–61. Missing-required count histogram: 2 (15),
+    3 (10), 4 (7), 5 (3), 6 (2), 9 (1), 10 (2).
+  - Provider metadata: 40/40 channels.tsv units `uV` and 250 Hz,
+    `eeg.json` 250 Hz, `.set` srate 250.0; durations 414.7–860.4 s. 250→200
+    Hz resampling / feature extraction not executed due to stop.
+  - Timing/BOLD/motion: 40/40 BOLD `(61,73,61,288)`, zooms `(3,3,3,2.1)`,
+    identical expected MNI 3mm affine; 40/40 motion 288×6 finite; 39/40
+    sessions have trigger sidecars (paired identical hashes; 39/39 have 288
+    scanner-trigger clusters), 37/40 timing valid. Failures: 1 missing
+    sidecars, 1 session with 550 R128 urevent markers/288 unique latencies,
+    1 raw-trigger clock residual 0.488 s >0.05 s tolerance. C0 retained
+    (288 BOLD volumes = 288 triggers = 288 R128 where valid); C5 extra drop
+    not reconcilable and not applied; residual C0/C5 provenance ambiguity
+    recorded. Not selected by outcomes.
+  - Contiguous frames: max boundary-free 16-s-history run histogram 6–216;
+    only 3/40 sessions ≥120 frames (122,124,216), only 2/37 timing-valid
+    sessions ≥120 (122,124); 216-frame run is duplicate-marker timing-invalid.
+  - Atlas/masker/BOLD/motion: pinned DiFuMo-64 2mm labels/order digest match
+    release ROI order; synthetic `NiftiMapsMasker` smoke PASS; BOLD/motion
+    checks pass 40/40; target extraction not executed.
+  - **Gate:** 0 eligible participants < minimum 20 (≥10 eval) → stop without
+    channel substitution/imputation/threshold lowering/concatenation/cohort
+    fallback. Public report `P4B_TECHNICAL_QUALIFICATION_REPORT.md`; resource
+    ledger updated (CPU conservative 0.166 core-h of 24, GPU 0 h, transfer
+    remaining 1,687,814,532 B).
+- **Next:** stop and await reviewer decision on a separate protocol
+  amendment; do not start P4-B2/P4-B3 or substitute datasets.
 
 ## D1 Current State (2026-12-15)
 - **Frozen protocol/config:** `pilot/transfer/d1/D1_FROZEN_PROTOCOL.md`, `D1_CONFIG.json`, `D1_SOURCE_MAP.md`, `D1_TRAINING_RECIPE_AUDIT.md`, `D1_REPAIR_LEDGER.md`, `D1_RESOURCE_PROFILE.md`.
@@ -346,11 +392,12 @@ Private D0 outputs (not committed): `.work/runs/t1-transfer/diagnosis-round2/t1_
 - **GPU queue contention:** D1-B jobs wait pending for A6000 resources; account QOS allows at most two concurrent A6000 jobs, so C3/C4 launch first and remaining arms wait for released slots. Cluster is effectively full (115/116 usable A6000 allocated, long-running jobs plus higher-priority pending jobs); no bypass attempted.
 - **D1-B not yet executed:** results/execution/scientific-decision reports and final verification are outstanding; do not infer efficacy from D1-A fidelity.
 - **Old D0 blocker resolved:** D1 is now authorized; D2–D4 remain unauthorized and must not be executed automatically.
+- **P4-B1 eligibility gate BLOCKED (2026-12-18):** NATVIEW acquisition/qualification complete but 0 eligible participants (frozen 26-channel mapping missing FT9/FT10 in all 40 sessions; only 2/37 timing-valid sessions reach 120 contiguous frames) vs required 20 eligible/≥10 evaluation. Stop required; P4-B2/P4-B3 not authorized/started pending reviewer protocol decision.
 
 ## Exact Next Action
-1. Monitor pending D1-B jobs `15401391–15401395` (C3, C4, C1, C2, U1) until A6000 slots release; then verify exact fold/seed coverage, checkpoints, curves and resource usage. Do not resubmit duplicates.
-2. After all arms complete, run `pilot/transfer/d1/replay.py` for all arms with default (non-partial); require all archive checks pass, then write `D1_RESULTS.json` (public-safe), `D1_EXECUTION_REPORT.md`, `D1_EXECUTION_RECEIPT.json`, `D1_SCIENTIFIC_DECISION.md`, update `D1_VERIFICATION_REPORT.md` and this progress file, commit and push to `origin/codex/t0-transfer`. Stop after D1; do not execute D2–D4.
-3. P3 is complete and verified. P4-A independent validation qualification and protocol freeze is complete (preparation only; no downloads/GPU/fits). Stop after P4-A commit/push and remote/PR verification; researcher review of `P4_SCIENTIFIC_DECISION.md` and separate bounded P4-B authorization are required before any NATVIEW download/acquisition, feature extraction, P4-B fitting, same-cohort exploratory sweeps, D2–D4, new feature extraction, locked evaluation or independent-cohort acquisition. Do not start P4-B automatically.
+1. **P4-B1 stopped pending reviewer decision.** Do not run P4-B2/P4-B3, extract targets/features, freeze roles, fit models, launch GPU jobs, substitute cohorts/datasets, or alter frozen protocol without a separate approved amendment and fresh readiness receipt. Preserve blocked qualification evidence.
+2. Historical D1 queue items remain separate/not part of the current P4-B1 stop; do not start unrelated new work automatically.
+3. P3/P4-B0 remain complete and verified. P4-B1 acquisition/qualification receipts and public report are committed with remote/PR verification; next work requires researcher review of the blocked eligibility gate and explicit authorization for any protocol revision.
 
 ## Recovery Instructions for a Fresh Agent
 - Read `AGENTS.md`, `pilot/SELF_AUDIT_PROTOCOL.md`, `pilot/BASELINE_FIDELITY_GATE.md`, `FAST_TRACK.md`, the three installed skills under `.agents/skills/`, then this file, `pilot/transfer/d1/` docs, and the `DIAGNOSIS_*` docs.

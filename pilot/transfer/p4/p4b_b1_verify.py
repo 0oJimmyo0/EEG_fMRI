@@ -70,6 +70,7 @@ REUSED = [
 ]
 CODE_FILES = [
     "pilot/transfer/p4/p4b_b1_verify.py",
+    "pilot/transfer/p4/p4b_acquire.py",
 ]
 CONFIG_FILES = [
     "pilot/transfer/p4/P4B_CONFIG.json",

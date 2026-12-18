@@ -86,17 +86,35 @@
   atlas labels/digest match release ROI order, checkpoints/source revisions
   verified; fresh provider HEAD revalidation 436/436 unchanged; acquisition
   readiness PASS (`P4B_ACQUISITION_READINESS_RECEIPT.json`, projected transfer
-  4,812,185,468 bytes ≤6.5GB, no NATVIEW bodies downloaded yet).
+  4,812,185,468 bytes ≤6.5GB, no NATVIEW bodies downloaded yet at prep).
+- **P4-B1 acquisition + qualification BLOCKED (2026-12-18):** bounded NATVIEW
+  acquisition completed 436/436 objects / 4,808,204,848 bytes (33.3 s wall, 0
+  failed/extra/missing; projected transfer including atlas 4,812,185,468
+  bytes; private root ≈4.87 GB ≤25 GB cap; no GPU/checkpoint). Pre-outcome
+  qualification (`P4B_B1_QUALIFICATION_RECEIPT.json`) returned
+  **BLOCKED_ELIGIBILITY_GATE / stop_required=true**: 0/40 sessions complete
+  frozen 26-channel mapping (FT9/FT10 absent in all 40; additional bad-channel
+  omissions in 25/40; processed channels 45–61); 40/40 provider metadata
+  uV/250 Hz, BOLD `(61,73,61,288)` expected 3mm MNI affine, motion 288×6
+  finite, atlas labels/smoke OK; 39/40 trigger sidecars (288 clusters each),
+  37/40 timing-valid (1 missing sidecars, 1 session 550 R128/288 unique
+  latencies, 1 clock residual 0.488 s), only 3/40 reach ≥120 contiguous
+  frames (2/37 timing-valid: 122,124); 0 eligible participants vs min 20/≥10
+  eval. Target/feature extraction, role freeze, fitting and outcome scoring
+  not executed. Public report `P4B_TECHNICAL_QUALIFICATION_REPORT.md`;
+  resource ledger updated (CPU conservative 0.166 core-h of 24; GPU 0 h).
+  **Stop pending reviewer protocol decision; no automatic fallback/substitution.**
 - **D1 Historical State:** D1 artifacts remain exploratory with audit caveats
   documented in `pilot/transfer/p1/P1_NOVELTY_AND_HISTORICAL_AUDIT.md`
   (preprocessing wording drift, token-scale asymmetry, flattened native head,
   no runtime readiness enforcement, incomplete neural replay/decision). D1
   results are not used as P1 baseline. D1-B queue status is separate/historical;
   no D1 artifacts were modified during P1.
-- **Authorization Boundary:** D2–D4, new feature extraction, new cohorts,
-  development/locked-test access, and locked evaluation are **not
-  authorized**. P1 makes no universal scaling-law, observability-ceiling, or
-  publication-readiness claim.
+- **Authorization Boundary:** D2–D4, new feature extraction for P4-B2/B3,
+  new cohorts/substitution, development/locked-test access, and locked
+  evaluation are **not authorized**. P4-B1 is stopped at the eligibility gate
+  pending reviewer decision; P1 makes no universal scaling-law,
+  observability-ceiling, or publication-readiness claim.
 
 ## 2. P1 Key Results & Verification
 
@@ -346,19 +364,36 @@ Public (`pilot/transfer/p4/`): `P4_P3_CLOSEOUT_AUDIT.md`,
 `P4_PREPARATION_VERIFICATION.md`, `P4_SCIENTIFIC_DECISION.md`,
 `p4_verify_prep.py`.
 
-No P4 private data/cache/checkpoints exist (P4-B not started). Proposed future
-isolated private root: `.work/runs/p4-external-validation/` (raw, staging,
-cache, private_results, predictions, analysis, logs).
+At the P4-A stage no P4 private data/cache/checkpoints existed. P4-B artifacts
+now exist under isolated `.work/runs/p4-external-validation/` (see 3e).
+
+## 3e. P4-B Artifacts (2026-12-17/18)
+
+Public (`pilot/transfer/p4/`): P4-B0 amendment/source/statistical docs and
+`P4B_CONFIG.json`, bridge scripts/results/receipts/ledgers
+(`P4B_BRIDGE_*`, `P4B_VERIFICATION_REPORT.md`, `P4B_REPAIR_LEDGER.md`,
+`P4B_RESOURCE_LEDGER.json`); P4-B1 `P4B_B1_ENVIRONMENT_ATLAS_PIN.md`,
+`p4b_b1_verify.py`, `p4b_acquire.py`, `p4b_qualify.py`,
+`P4B_ACQUISITION_READINESS_RECEIPT.json`, `P4B_ACQUISITION_RECEIPT.json`,
+`P4B_B1_QUALIFICATION_RECEIPT.json`, `P4B_TECHNICAL_QUALIFICATION_REPORT.md`.
+
+Private (not committed): `.work/runs/p4-external-validation/` containing
+`assets/` (pinned DiFuMo-64 atlas/smoke), `acquisition/` (allowlist, HEAD
+revalidation, local raw SHA manifest, qualification private details),
+`raw/` (NATVIEW 436 provider objects, 4,808,204,848 bytes), `bridge/`,
+`logs/`.
 
 ## 4. Constraints & Next Action
 
 - Keep verified interpreter lexical path
-  `.work/env/neurobolt-replication/bin/python`; do not realpath it.
+  `.work/env/neurobolt-replication/bin/python`; do not realpath it. P4-B1
+  isolated overlay is `.work/env/p4-external/bin/python` (nilearn 0.12.1).
 - Preserve PR #3 as draft; no force-push/merge; keep participant/scan IDs,
   private manifests, raw arrays/predictions, checkpoints and credentials out
   of commits. Advanced D1/E/F and P1 follow-up work require new authorization.
-- **Next action:** researcher review of P4-A recommendation and separate
-  bounded P4-B authorization decision for NATVIEW duration-scaled external
-  validation. Do not start P4-B, download datasets, run GPU jobs, run
-  same-cohort exploratory sweeps, access locked NeuroBOLT test signals, or
-  modify ACM MM artifacts without approval.
+- **Next action:** P4-B1 is **BLOCKED_ELIGIBILITY_GATE — STOP** pending
+  researcher/reviewer decision on a separate protocol amendment (channel
+  montage/support/cohort feasibility). Do not execute P4-B2/P4-B3, extract
+  targets/features, freeze roles, fit models, launch GPU jobs, substitute
+  ds006040 or other cohorts, run same-cohort exploratory sweeps, access locked
+  NeuroBOLT test signals, or modify ACM MM artifacts without approval.

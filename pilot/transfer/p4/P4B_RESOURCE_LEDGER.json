@@ -18,26 +18,37 @@
     "transfer_bytes_decimal": 6500000000
   },
   "cumulative_measured_or_bounded": {
+    "b1_acquisition_cpu_core_hours_conservative_bound": 0.06,
+    "b1_prep_readiness_cpu_core_hours_conservative": 0.05,
+    "b1_qualification_cpu_core_hours_measured": 0.001036,
     "bridge_execution_cpu_core_hours": 0.014635171846388885,
     "bridge_readiness_postverify_estimated_cpu_core_hours": 0.04,
-    "datasets_acquired": 0,
-    "external_transfer_bytes": 0,
+    "datasets_acquired": 1,
+    "external_transfer_bytes": 4812185468,
     "gpu_hours_used": 0.0,
     "gpu_jobs": 0,
+    "natview_raw_transfer_bytes": 4808204848,
     "new_checkpoints": 0,
-    "private_storage_bytes_current": 50192951,
-    "total_cpu_core_hours_conservative_estimate": 0.06
+    "private_storage_bytes_current": 4868410807,
+    "total_cpu_core_hours_conservative_estimate": 0.165671
   },
   "notes": [
-    "No NATVIEW objects acquired yet; P4-B1 is next.",
-    "CPU estimates for short readiness/postverify subprocesses are conservative; actual cap accounting will be updated after each stage."
+    "P4-B1 bounded NATVIEW acquisition completed: 436/436 allowlisted objects, 4,808,204,848 decimal bytes; DiFuMo atlas archive assets 3,980,620 bytes.",
+    "P4-B1 pre-outcome qualification returned BLOCKED_ELIGIBILITY_GATE (0/40 sessions complete frozen 26-channel mapping; 2/37 timing-valid sessions reach 120 contiguous frames; 0 eligible participants vs minimum 20). Stop required; no feature/target extraction, role assignment, fitting, GPU job or outcome scoring occurred.",
+    "CPU estimates for short readiness/qualification/acquisition processes are conservative bounds; acquisition wall was 33.312 s with 6 network workers and qualification measured 3.73 CPU-s including compile. Actual cap accounting is well below 24 core-hours.",
+    "Storage current includes raw NATVIEW 4.81 GB, pinned atlas/smoke assets, acquisition manifests, verified B0 bridge artifacts and logs; no checkpoints created."
   ],
+  "p4b_receipts": {
+    "acquisition_readiness_receipt_sha256": "2ad9fbefa4c4a8a3af01abdce06ca62cea8ee7f79792cbf8d92b8679c767e3c8",
+    "acquisition_receipt_sha256": "520daa306b907d9b17fba7e155306ccca65483d3f05c25e81e32d327a84ea1dd",
+    "b1_qualification_receipt_sha256": "49177cc42e5f67425778639d3385c9f931ec20f845a8f6785df2bf0c45b4ad75"
+  },
   "remaining_budget": {
     "a6000_gpu_hours_remaining": 0.5,
-    "cpu_core_hours_conservative_remaining": 23.94,
-    "peak_storage_bytes_decimal": 24949807049,
-    "transfer_bytes_decimal": 6500000000
+    "cpu_core_hours_conservative_remaining": 23.834329,
+    "peak_storage_bytes_decimal": 20131589193,
+    "transfer_bytes_decimal": 1687814532
   },
   "schema": "p4b-resource-ledger-v1",
-  "status": "P4-B0_COMPLETE_BRIDGE_ONLY"
+  "status": "P4-B1_BLOCKED_ELIGIBILITY_GATE_STOP_REQUIRED"
 }
