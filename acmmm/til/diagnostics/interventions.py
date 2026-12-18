@@ -38,8 +38,11 @@ def _permute_within_strata(
     strata_keys: list[tuple[Any, ...]],
     mask: np.ndarray,
     rng: np.random.Generator,
-) -> tuple[np.ndarray, dict[str, Any]]:
+    *,
+    return_donor: bool = False,
+):
     new_vals = values.copy()
+    donor = np.arange(len(values), dtype=np.int64)
     idx_all = np.where(mask)[0]
     strata_map: dict[tuple[Any, ...], list[int]] = {}
     for i in idx_all:
@@ -56,12 +59,13 @@ def _permute_within_strata(
         perm = rng.permutation(idxs)
         for src, dst in zip(idxs, perm):
             new_vals[src] = values[dst]
+            donor[src] = int(dst)
             if src == dst:
                 fixed_points += 1
             else:
                 changed += 1
     eligible = int(len(idx_all) - singletons)
-    return new_vals, {
+    receipt = {
         "n_total": int(len(idx_all)),
         "n_strata": len(strata_map),
         "n_singleton_strata": singletons,
@@ -69,7 +73,11 @@ def _permute_within_strata(
         "n_fixed_points": fixed_points,
         "n_changed": changed,
         "changed_rate": float(changed / max(len(idx_all), 1)),
+        "effective_strata": int(sum(1 for v in strata_map.values() if len(v) > 1)),
     }
+    if return_donor:
+        return new_vals, receipt, donor
+    return new_vals, receipt
 
 
 def apply_class_conditional_repairing(
@@ -133,3 +141,38 @@ def apply_temporal_correspondence_perturbation(
         "n_runs": len(groups),
         "n_shifted": n_shifted,
     }
+
+
+def apply_class_conditional_repairing_with_donors(
+    bundle: TILDatasetBundle,
+    *,
+    seed: int,
+    roles: tuple[str, ...] = ("target_eval",),
+) -> tuple[TILDatasetBundle, dict[str, Any], np.ndarray]:
+    """Same as apply_class_conditional_repairing plus exact global donor index array."""
+    rng = np.random.default_rng(seed)
+    mask = np.isin(bundle.split_role, roles)
+    keys = [(str(bundle.environment_id[i]), int(bundle.target[i])) for i in range(len(bundle.target))]
+    new_b, receipt, donor = _permute_within_strata(bundle.modality_b, keys, mask, rng, return_donor=True)
+    receipt["intervention"] = "class_conditional_repairing"
+    receipt["donor_array_length"] = int(len(donor))
+    return replace(bundle, modality_b=new_b), receipt, donor
+
+
+def apply_group_conditioned_repairing_with_donors(
+    bundle: TILDatasetBundle,
+    *,
+    seed: int,
+    roles: tuple[str, ...] = ("target_eval",),
+) -> tuple[TILDatasetBundle, dict[str, Any], np.ndarray]:
+    """Same as apply_group_conditioned_repairing plus exact global donor index array."""
+    rng = np.random.default_rng(seed)
+    mask = np.isin(bundle.split_role, roles)
+    keys = [
+        (str(bundle.environment_id[i]), str(bundle.group_id[i]), int(bundle.target[i]))
+        for i in range(len(bundle.target))
+    ]
+    new_b, receipt, donor = _permute_within_strata(bundle.modality_b, keys, mask, rng, return_donor=True)
+    receipt["intervention"] = "group_conditioned_repairing"
+    receipt["donor_array_length"] = int(len(donor))
+    return replace(bundle, modality_b=new_b), receipt, donor

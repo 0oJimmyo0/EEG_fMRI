@@ -91,6 +91,7 @@ def fit_and_predict_arrays_v2(
     capacity_tol: float = 0.05,
     run_emap: bool = True,
     extra_eval: dict[str, tuple[np.ndarray, np.ndarray]] | None = None,
+    return_model_states: bool = False,
 ) -> dict[str, Any]:
     """Fit on source_train, select on source_select, predict source_assess & target_assess (NO target labels!)."""
     cfg = {
@@ -227,7 +228,7 @@ def fit_and_predict_arrays_v2(
     for p in m_int.parameters():
         h_w.update(p.detach().cpu().numpy().tobytes())
 
-    return {
+    out: dict[str, Any] = {
         "config": cfg,
         "config_hash": cfg_hash,
         "int_erm_state_sha256": h_w.hexdigest(),
@@ -235,6 +236,26 @@ def fit_and_predict_arrays_v2(
         "preds": preds,
         "emap": emap_out,
     }
+    if return_model_states:
+        approved_modules = {
+            "unimodal_a": m_a,
+            "unimodal_b": m_b,
+            "add_joint": m_add_j,
+            "add_cap": m_add_c,
+            "int_erm": m_int,
+            "frozen_add_plus_res": m_res,
+        }
+        out["model_states"] = {
+            name: {k: v.detach().cpu().clone() for k, v in mod.state_dict().items()}
+            for name, mod in approved_modules.items()
+        }
+        out["normalization_stats"] = {
+            "mean_a": ma.astype(np.float64).copy(),
+            "std_a": sa.astype(np.float64).copy(),
+            "mean_b": mb.astype(np.float64).copy(),
+            "std_b": sb.astype(np.float64).copy(),
+        }
+    return out
 
 
 def fit_and_predict_til_v2(bundle: TILDatasetBundleV2, **kwargs: Any) -> dict[str, Any]:
