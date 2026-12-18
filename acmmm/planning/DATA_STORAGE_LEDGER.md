@@ -65,3 +65,4 @@
 
 - **TIL-1H H1 private HAC namespace (`2026-12-18`, `16,838,901,430` B apparent = `~15.68 GiB`; `av` package `+19,925,524` B; `0` historical deletions):**
   - `/panfs/accrepfs.vampire/data/neurogroup/mingyangjiang/EEGxPlore/acmmm-data/til1h-hac/` (`zips/` exact `10,778,069,648` B + extracted non-flow `HAC_Splits/` `6,010,044,053` B + `derived/` features/receipts `~43.7 MB`; flow entries excluded; private manifests not committed).
+- **TIL-1H H2 private/public audit artifacts (`2026-12-18`, `<0.1 MB` additional):** `acmmm-data/til1h-hac/derived/official_erm_throughput_v1.json`, `acmmm-data/til1h-results/hac_official_erm_baseline_audit_v1.json`, freeze report and H2 baseline report; `0` B new dataset/checkpoint transfer; no full official ERM checkpoints created.

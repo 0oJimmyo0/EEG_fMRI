@@ -1,5 +1,14 @@
 # ACM MM NeuroPlatonic handoff
 
+## Current checkpoint — TIL-1H H2 Protocol Freeze & Official ERM Baseline Audit COMPLETE (`STOP FOR RESEARCHER REVIEW — CPU RESOURCE CEILING`; H3–H5 NOT STARTED) (2026-12-18, America/Chicago)
+
+Worktree `.work/acmmm-mm11`, branch `codex/acmmm-mm11` (H1 commit `0d1f221f220cf5793be6944e01fdd546a7f24398` pushed; H2 docs pending commit).
+
+- **H2.1 protocol freeze complete:** `../til/TIL_1H_PRE_SCORE_PROTOCOL_FREEZE.md` freezes exact HAC dataset/feature/manifest hashes, LODO splits/groups, revisions, checkpoint digests, 7 approved model families, 5 seeds, hyperparams, comparators, metrics/calibration, interventions, H3/H4 gates, ceilings **before any assessment scoring**.
+- **H2.2 official RGB+Audio ERM audit complete (Slurm `15426046`, A6000, `17s`, `0.00472` GPUh):** Exact pinned recipe audited (`mlp 2816->512->7`, SlowFast fc_cls replaced 2304->7, SlowFast fast/slow layer4 + cls_head + partially initialized `AudioAttGenModule` 512-D trainable, AVENet frozen; Adam lr1e-4 wd1e-4 no scheduler; CE; bsz16; nepochs20; seed0; official train/val/test loop where target test includes target train; `31,302,677` unique optimizer params). Measured throughput batch16: train `0.32996 s/step`, eval `0.26798 s/step`, CPU train preprocessing `0.30464 CPU-s/clip`. Extrapolated default 3-config 20-epoch run: GPU `1.06176 h` (within remaining `~3.86` h) but CPU data loading **`17.16656` core-hours** vs remaining `~6.9` of `8` cap (even one config `5.72` coreh; paper multi-trial/3-seed protocol far exceeds). Official paper Table 1 ERM Video+Audio HAC reference: `75.91 / 77.48 / 53.40`, mean `68.93%` (not reproduction claim). **Did not launch full official baseline; no weaker substitute.** Report: `../til/TIL_1H_BASELINE_QUALIFICATION_REPORT.md`; decision `D-092`.
+- **Stopped for researcher review:** Additional CPU resources / approval of a separately labeled bounded alternative (or optimized official-recipe-compatible loader) required before faithful official ERM. **H3, H4, H5 NOT started; no HAC qualification decision issued; TIL-2 remains blocked.**
+- **Cumulative TIL-1H resources at stop:** `~0.145` A6000 GPUh of `4`; `~1.11` CPU-core-hours of `8`; HAC payload `10,778,069,648` B exact (+`1,884,829` B metadata range) + package `19,925,524` B; private storage `~15.7 GiB` of `30 GiB`.
+
 ## Current checkpoint — TIL-1H H1 Bounded HAC Acquisition & Feature Extraction COMPLETE (`GATE H1 PASS`; ready for H2) (2026-12-18, America/Chicago)
 
 Worktree `.work/acmmm-mm11`, branch `codex/acmmm-mm11` (H0 commit `f34511c181b46a440a6983aa996c8ae486237caa` pushed).
