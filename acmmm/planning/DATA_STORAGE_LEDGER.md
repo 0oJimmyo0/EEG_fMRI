@@ -62,3 +62,6 @@
   - `/panfs/accrepfs.vampire/data/neurogroup/mingyangjiang/EEGxPlore/acmmm-data/til1r-hac-preflight/` (`388,379,341` B = `370.39 MiB`, `slowfast_r101_8x8x1_256e_kinetics400_rgb_20210218-0dd54025.pth`, `vggsound_avgpool.pth.tar`, `hac_encoder_smoke.json`).
 - **TIL-1H H0 private audit results (`2026-12-18`, `~5.6 MB`, `0` B new dataset/checkpoint transfer):**
   - `/panfs/accrepfs.vampire/data/neurogroup/mingyangjiang/EEGxPlore/acmmm-data/til1h-results/` (`til1h_synthetic_results_v1.json`, `til1h_synthetic_private_v1.npz`, `til1h_synthetic_replay_receipt_v1.json`, `til1h_til1v_replay_receipt_v1.json`, `til1h_group_paired_diffs_v1.json`, `hac_encoder_smoke_v1.json`, Slurm `15425394` logs/script; `0` B HAC recordings acquired yet).
+
+- **TIL-1H H1 private HAC namespace (`2026-12-18`, `16,838,901,430` B apparent = `~15.68 GiB`; `av` package `+19,925,524` B; `0` historical deletions):**
+  - `/panfs/accrepfs.vampire/data/neurogroup/mingyangjiang/EEGxPlore/acmmm-data/til1h-hac/` (`zips/` exact `10,778,069,648` B + extracted non-flow `HAC_Splits/` `6,010,044,053` B + `derived/` features/receipts `~43.7 MB`; flow entries excluded; private manifests not committed).

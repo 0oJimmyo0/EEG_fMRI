@@ -1,5 +1,12 @@
 # ACM MM NeuroPlatonic handoff
 
+## Current checkpoint — TIL-1H H1 Bounded HAC Acquisition & Feature Extraction COMPLETE (`GATE H1 PASS`; ready for H2) (2026-12-18, America/Chicago)
+
+Worktree `.work/acmmm-mm11`, branch `codex/acmmm-mm11` (H0 commit `f34511c181b46a440a6983aa996c8ae486237caa` pushed).
+
+- **H1 complete (`0.1311` GPUh, `0.485` Slurm CPU-coreh; Slurm `15425813` debug 12s, `15425819` smoke 47s, `15425871` extraction 413s):** Downloaded exact pinned HAC payload `10,778,069,648` B (`9/9` objects, all checksums verified, public Apache-2.0); remote Zip64 inventory `1,884,829` B; embedded optical flow `6,776` entries `4,977,986,002` compressed B (`46.20%` unavoidable transfer) excluded from extraction; extracted `7,796` non-flow files `6,010,044,053` B safely (`0` failures). Froze 3 group-disjoint LODO manifests (source test=`source_assess`, target test only=`target_assess`, target train unused; source-train overlap exclusions `23/26/47`; identity/duplicate audit revealed human 24 duplicate clip IDs, animal 3 overlapping source-video groups, cartoon exact video duplicate, animal 3 mixed-label groups; physical independence approximate; HAC development qualification). Documented official dataloader/runtime incompatibilities (`np.int`, `RawFrameDecode`, `Compose`, target train concat, vendored head) + installed `av 11.0.0` local wheel (`+19,925,524` B); minimal adapter `hac_adapter.py`; source_train smoke parity `0.0` preprocessing/encoder/determinism; full extraction all `3,357` unique official clips `0` failures (`RGB [3357,2304]` SHA `61f334ef...`; audio `[3357,256]` SHA `51c3a4d6...`; manifest links `0` errors; all audio `16000 Hz`; official 24fps timing limitation: only `297/3357` videos exactly 24fps, `95` end>duration). Reports: `../til/TIL_1H_ACQUISITION_RECEIPT.md`, `../til/TIL_1H_FEATURE_FIDELITY_REPORT.md`, `TIL_1H_TASK_PLAN.md`, `DECISION_LOG.md` (`D-091`).
+- **Next action:** Execute **H2** prospective protocol freeze before any assessment scoring, then H2.2 official RGB+Audio ERM positive-control recipe audit + runtime estimate; do not start TIL-2.
+
 ## Current checkpoint — TIL-1H H0 Targeted Correctness Repairs COMPLETE (`GATE H0 PASS`; ready for H1) (2026-12-18, America/Chicago)
 
 Worktree `.work/acmmm-mm11`, branch `codex/acmmm-mm11`, starting commit `7385ef55a0d906edb81b3931fd26b443a6eafcc6`.
