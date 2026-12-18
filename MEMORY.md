@@ -75,6 +75,18 @@
   screen fail; external NATVIEW protocol unchanged. Public bridge
   results/receipts under `pilot/transfer/p4/`; no acquisition/GPU/transfer yet
   (cumulative P4-B CPU ≈0.06 core-h conservative, storage 50.2 MB).
+- **P4-B1 prep ready (2026-12-18):** infrastructure verified on node-local ext4
+  active DB (`/tmp/opencode-safe-948159/...`, isolated oc-safe default lock +
+  periodic/exit snapshots + verified migration backup; snapshot counts at
+  launch 3 sessions/878 messages/1983 parts mirrored from verified original
+  backup, credential `opencode` active, model
+  `deepseek-v4.1-flash` provider `opencode-go`, context-mode connected, TPS
+  plugin loaded; Slurm 15424151 running). Isolated P4 overlay pinned
+  `nilearn==0.12.1` (+nibabel5.5.0/lxml6.1.1/requests2.34.2), DiFuMo-64 2mm
+  atlas labels/digest match release ROI order, checkpoints/source revisions
+  verified; fresh provider HEAD revalidation 436/436 unchanged; acquisition
+  readiness PASS (`P4B_ACQUISITION_READINESS_RECEIPT.json`, projected transfer
+  4,812,185,468 bytes ≤6.5GB, no NATVIEW bodies downloaded yet).
 - **D1 Historical State:** D1 artifacts remain exploratory with audit caveats
   documented in `pilot/transfer/p1/P1_NOVELTY_AND_HISTORICAL_AUDIT.md`
   (preprocessing wording drift, token-scale asymmetry, flattened native head,

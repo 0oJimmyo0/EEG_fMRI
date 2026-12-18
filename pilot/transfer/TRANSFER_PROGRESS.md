@@ -252,6 +252,42 @@ not started.
 - **Next:** P4-B1 bounded NATVIEW acquisition/qualification after fresh
   acquisition readiness receipt; no acquisition yet.
 
+## P4-B1 Isolated Environment, Atlas Pin and Acquisition Readiness (2026-12-18)
+
+- **Infrastructure verification PASS after manual migration:** active DB/WAL/
+  SHM on node-local ext4 `/tmp/opencode-safe-948159/instances/default/opencode.db`;
+  isolated standalone wrapper → `opencode --standalone` → `serve --stdio
+  --port 0` with isolated XDG dirs; instance lock PID1653300 alive; periodic
+  snapshot observed at 06:38:41 UTC (snapshot log + latest.json); persistent
+  snapshot/backup integrity ok; read-only local DB integrity ok/fk0; snapshot
+  launch counts 3 sessions/878 messages/1983 parts mirror original backup,
+  credential integration `opencode` active, current session model
+  `deepseek-v4.1-flash` provider `opencode-go`; context-mode MCP connected
+  (9 tools), TPS plugin loaded (`opencode-tps-meter` 0.4.3); Slurm 15424151
+  still RUNNING on cn1390. Root cause/fix for migrate `--stop-service`
+  failure: old regex matched context-mode child `--agent opencode`, making
+  `service_only` false so it aborted before `opencode service stop`; fixed
+  classification/descendant cleanup in `~/.local/bin/oc-safe-migrate`
+  (backup `.bak-20261218-0633`) and verified with synthetic process scenarios.
+- **Isolated P4 environment/atlas pins (`P4B_B1_ENVIRONMENT_ATLAS_PIN.md`):**
+  `.work/env/p4-external` overlay pinned nilearn==0.12.1 (0.14.1 rejected:
+  removed `nilearn.input_data` used by official making_difumo.py), nibabel5.5.0,
+  lxml6.1.1, requests2.34.2; P3 verified env untouched/no nilearn; synthetic
+  NiftiMapsMasker smoke PASS. DiFuMo-64 2mm maps/labels fetched via official
+  OSF pqu9r (same as NeuroBOLT fetcher), label digest matches release ROI
+  order `4dfb892...`, maps shape 104×123×104×64 2mm; assets hashes pinned.
+  CBraMod/LaBraM source revisions and checkpoint SHA-256 verified unchanged;
+  NeuroBOLT source revision verified. Atlas assets total 3,975,620 bytes.
+- **Acquisition readiness (`P4B_ACQUISITION_READINESS_RECEIPT.json`):** PASS;
+  fresh provider HEAD revalidation 436/436 objects unchanged,
+  4,808,204,848 bytes, 40 rest sessions/22 participants, projected transfer
+  4,812,185,468 bytes ≤6.5GB; private pins/HEAD details under
+  `.work/runs/p4-external-validation/acquisition/`; no NATVIEW body objects
+  downloaded yet; code/config/allowlist/atlas/checkpoint/reused hashes bound.
+- **Next:** approved NATVIEW bounded acquisition/qualification under this
+  receipt (staged raw objects → verify sizes/local SHA-256 → timing/channel/
+  atlas/feature qualification); no GPU job yet.
+
 ## D1 Current State (2026-12-15)
 - **Frozen protocol/config:** `pilot/transfer/d1/D1_FROZEN_PROTOCOL.md`, `D1_CONFIG.json`, `D1_SOURCE_MAP.md`, `D1_TRAINING_RECIPE_AUDIT.md`, `D1_REPAIR_LEDGER.md`, `D1_RESOURCE_PROFILE.md`.
 - **Arms:** B0 band power Ridge; B1 frozen pooled pretrained CBraMod Ridge; B2 frozen pooled random12345 CBraMod Ridge; U1 official-source UnEBOLT joint-64; C1/C2 frozen native-token pretrained/random CBraMod + matched linear head; C3/C4 full fine-tune / architecture-matched scratch CBraMod.
