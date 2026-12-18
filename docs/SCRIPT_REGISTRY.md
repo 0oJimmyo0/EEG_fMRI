@@ -1,0 +1,176 @@
+# Script, Config, Test and Experiment-Documentation Registry
+
+Status: R0 read-only inventory of tracked repository artifacts at starting
+verified HEAD `f68abd2242d7d19ff0915477fd9bcff1cf015cc1`. Nothing in this file
+authorizes executing any script. No tracked script/config/test/result/receipt
+was deleted, moved, or modified by R0; before/after SHA-256 evidence is in
+`docs/R0_PRESERVED_ARTIFACT_HASHES.json` and
+[R0_VERIFICATION_REPORT.md](R0_VERIFICATION_REPORT.md).
+
+## 1. Inventory scope and method
+
+- Tracked-file snapshot at R0 start: **463 files** total (`5984681` bytes),
+  including **196 `.py`**, **46 `.sbatch`**, **53 `.json`**, **8 `.txt`**,
+  **1 project-relevant `.sh`** (inside `.agents/skills/systematic-debugging/`,
+  a skill helper, not an experiment launcher), **150 `.md`**, no tracked
+  `.ipynb` notebooks, plus skill/license/source/image/patch files.
+- Inventory covers every tracked Python script, shell/Slurm launcher, config,
+  test, JSON result/receipt, experiment documentation file and skill
+  instruction. There are **no tracked notebooks**; historical visual outputs
+  (`pilot/neurobolt/*.png`) are static result images only.
+- Dependency tracing included Python imports (including dynamic `sys.path`
+  insertion and runtime `from ... import`), subprocess/shell invocations,
+  `.sbatch` body references, hardcoded/dynamic `.work/...` path prefixes,
+  config/receipt bindings, seal/contract lists and historical reproduction
+  commands in Markdown docs. No file is labelled unused merely because it has
+  no direct Python import.
+- Status terms used here: **ACTIVE** (current verified P1–P4-B0 implementation,
+  shared contract, or independent verification utility); **CONTRACT-CRITICAL
+  HISTORICAL** (historical script/quasi-config still sealed/referenced by
+  active caches/provenance; modify/relaunch only under new authorization);
+  **CLOSED TECH** (P4-B1/P4-R closed technical qualification; do not relaunch);
+  **RETIRED** (tested direction retired); **HISTORICAL** (exploratory evidence/
+  launcher; no current execution authorization); **INVALID** (known defective
+  historical output, preserved not-for-use as evidence); **PROPOSED** (not
+  authorized); **INSTRUCTION** (active or historical guidance).
+
+## 2. Active P1–P4 scripts and shared contracts
+
+| Area / status | Tracked files | Role and traced dependencies | Configs / receipts / results | Disposition |
+|---|---|---|---|---|
+| **P1 active primary** | `pilot/transfer/p1/{p1_config,p1_common,sampling,fitting,matrix_runner,verify_gates,test_p1,replay,aggregate}.py` | `p1_common` dynamically loads `pilot/transfer/t1/{core,data}.py`; `sampling`/`matrix_runner`/`replay`/`verify_gates` import local config/common; `aggregate` reads private prediction archives and `P1_RESULTS.json`; `test_p1` unittest/synthetic. No Slurm launcher (CPU). | `P1_CONFIG.json`, `P1_FROZEN_PROTOCOL.md`, `P1_SOURCE_MAP.md`, `P1_NOVELTY_AND_HISTORICAL_AUDIT.md`, `P1_READINESS_RECEIPT.json`, `P1_REPLAY_REPORT.json`, `P1_RESULTS.json/.md`, `P1_SCIENTIFIC_DECISION.md`, `P1_VERIFICATION_REPORT.md`, `P1_REPAIR_LEDGER.md` | Preserve unchanged; active primary evidence; any rerun/new fitting requires separate authorization; no modification without receipt invalidation. |
+| **P2 active primary** | `pilot/transfer/p2/{p2_config,p2_common,p2_sampling,p2_fitting,p2_runner,p2_audit,p2_aggregate,p2_verify,test_p2}.py` | `p2_common` loads T1 core/data and P1 modules dynamically; audit/verify import P1 config/sampling and local modules; `p2_runner` multiprocessing CPU; no `.sbatch`. | `P2_CONFIG.json`, `P2_FROZEN_PROTOCOL.md`, `P2_SOURCE_MAP.md`, `P2_READINESS_RECEIPT.json`, `P2_AUDIT.json`, `P2_POSTVERIFY.json`, `P2_RESULTS.json/.md`, `P2_SCIENTIFIC_DECISION.md`, `P2_VERIFICATION_REPORT.md`, `P2_REPAIR_LEDGER.md` | Preserve unchanged; active primary evidence with mixed screen result; separate authorization for rerun. |
+| **P3 active primary** | `pilot/transfer/p3/{p3_config,p3_common,p3_sampling,p3_fitting,p3_runner,p3_audit,p3_aggregate,p3_verify,test_p3}.py` | `p3_common` dynamically loads T1 core/data + P2 config/sampling; runner/audit CPU multiprocessing; verify compiles files with subprocess/py_compile; no `.sbatch`. | `P3_CONFIG.json`, `P3_FROZEN_PROTOCOL.md`, `P3_SOURCE_MAP.md`, `P3_P2_SAMPLING_AUDIT.md`, `P3_READINESS_RECEIPT.json`, `P3_AUDIT.json`, `P3_POSTVERIFY.json`, `P3_RESULTS.json/.md`, `P3_SCIENTIFIC_DECISION.md`, `P3_VERIFICATION_REPORT.md`, `P3_REPAIR_LEDGER.md` | Preserve unchanged; active primary evidence; no same-cohort sweep authorized. |
+| **P4-B0 active primary bridge** | `pilot/transfer/p4/{p4b_common,p4b_bridge_sampling,p4b_bridge_fitting,p4b_bridge_runner,p4b_bridge_verify,p4b_bridge_aggregate,test_p4b_bridge}.py` | `p4b_common` dynamically loads `p3_common`/`p3_config` (and through them T1/P0 contract); runner/verify import P3 sampling/fitting; `test_p4b_bridge` imports `pilot/protocol.py`; CPU only, no `.sbatch`. Readiness receipt binds code/config/reused hashes including `pilot/protocol.py`. | `P4B_CONFIG.json`, `P4B_PROTOCOL_AMENDMENT_V1.md`, `P4B_SOURCE_AUDIT.md`, `P4B_STATISTICAL_AMENDMENT.md`, `P4B_BRIDGE_READINESS_RECEIPT.json`, `P4B_BRIDGE_EXECUTION_RECEIPT.json`, `P4B_BRIDGE_POSTVERIFY.json`, `P4B_BRIDGE_RESULTS.json/.md`, `P4B_VERIFICATION_REPORT.md`, `P4B_REPAIR_LEDGER.md`, `P4B_RESOURCE_LEDGER.json` | Preserve unchanged; active primary bridge evidence; no new Ridge sweep/execution authorized. |
+| **P4-A proposed/historical prep** | `pilot/transfer/p4/p4_verify_prep.py` | Synthetic-only P4-A preparation verifier; reads P4-A proposed config/docs/closeout evidence; no active runtime dependency. | `P4_DATASET_QUALIFICATION.md`, `P4_SOURCE_MAP.md`, `P4_PROPOSED_PROTOCOL.md`, `P4_PROPOSED_CONFIG.json`, `P4_STATISTICAL_ANALYSIS_PLAN.md`, `P4_RESOURCE_AND_ACQUISITION_PLAN.md`, `P4_PREPARATION_VERIFICATION.md`, `P4_SCIENTIFIC_DECISION.md`, `P4_P3_CLOSEOUT_AUDIT.md` | Historical proposal verification; preserve; P4-A proposal docs not authority for new execution. |
+| **P4-B1 closed technical qualification** | `pilot/transfer/p4/{p4b_b1_verify,p4b_acquire,p4b_qualify}.py` | `p4b_b1_verify` reads private allowlist/HEAD revalidation/isolated env/atlas/checkpoints and writes readiness receipt; `p4b_acquire` network downloader (would transfer NATVIEW objects); `p4b_qualify` reads private raw metadata/events and writes receipt. None imported by active P1–P4-B0 runtime. | `P4B_B1_ENVIRONMENT_ATLAS_PIN.md`, `P4B_ACQUISITION_READINESS_RECEIPT.json`, `P4B_ACQUISITION_RECEIPT.json`, `P4B_B1_QUALIFICATION_RECEIPT.json`, `P4B_TECHNICAL_QUALIFICATION_REPORT.md` | **CLOSED TECH; do not relaunch**, especially `p4b_acquire.py`/`p4b_b1_verify.py`; preserve original receipts and private data. |
+| **P4-R closed independent audit** | `pilot/transfer/p4/recovery/{p4r_qualify,test_p4r_qualify}.py` | Independent CPU metadata/header/event/hash audit; reads private manifest/raw headers only, writes private diagnostics/public aggregate; 11 synthetic unittest fixtures; no network/GPU/feature extraction. | `P4R_IMPLEMENTATION_AUDIT.md`, `P4R_SOURCE_MAP.md`, `P4R_MONTAGE_FEASIBILITY.md`, `P4R_TEMPORAL_SUPPORT_FEASIBILITY.md`, `P4R_JOINT_ELIGIBILITY.json`, `P4R_VERIFICATION_REPORT.md`, `P4R_REPAIR_LEDGER.md`, `P4R_PROPOSED_PROTOCOL.md`, `P4R_SCIENTIFIC_DECISION.md` | **CLOSED TECH; preserve**; lightweight synthetic reference utility only; no revised execution. |
+| **P4-S0 proposed** | *(no script exists)* | Proposal only in `pilot/transfer/p4/recovery/P4R_PROPOSED_PROTOCOL.md` / `P4R_SCIENTIFIC_DECISION.md`. | none | **PROPOSED NOT AUTHORIZED**; stop after R0. |
+
+## 3. Shared contracts / historical scripts still required by active experiments
+
+| Tracked files | Status | Why still required / traced dependency | Disposition |
+|---|---|---|---|
+| `pilot/transfer/t1/core.py`, `pilot/transfer/t1/data.py`, `pilot/transfer/t1/archive.py` | **ACTIVE shared runtime dependency** (T1-E evidence itself RETIRED) | P1/P2/P3/P4-B0 dynamically load `t1/core.py` + `t1/data.py` via `p1_common`/`p2_common`/`p3_common`/`p4b_common` for common NMSE/Ridge/DF/role/cache contracts. `data.py` inserts `pilot/p0` on `sys.path`, dynamically imports `pilot/p0/feature_registry.py`, validates sealed P0 manifest/seal and feature hashes under private `.work/runs/`. | Preserve byte-identical; changes invalidate active receipts/results. T1-E execute scripts are retired. |
+| `pilot/protocol.py` | **ACTIVE shared contract** | Defines sealed allowed-scan windows/frame indices/`windows()`; imported by `test_p4b_bridge.py`, P0/F0 historical extractors and scale seals; `pilot/protocol.py` hash is bound in `P4B_BRIDGE_READINESS_RECEIPT.json`. | Preserve byte-identical; no edits without fresh receipt. |
+| `pilot/p0/config.json`, `guard.py`, `metrics.py`, `feature_registry.py`, `run_baselines.py`, `verify_results.py`, `seal_correction_v9.py`, `extract_cbramod_missing.py`, `dataset_qa.py`, `test_*.py` | **CONTRACT-CRITICAL HISTORICAL / partially active dynamic dependency** | `p0_contract.py` seals this closure; `t1/data.py` dynamically imports `feature_registry.resolve_cbramod_feature`; `data.py` validates baseline-code-seal-v9 and manifest/source/cache hashes; historical commands use these scripts but full P0 refit is not an active task. | Preserve byte-identical; do not modify/relaunch P0 fitting without separate authorization and fresh receipts. |
+| `pilot/extract.py`, `pilot/stage_c/audit.py`, `pilot/stage_c/features.py`, `pilot/stage_d/tokens.py`, `pilot/stage_d/*replay/test*`, `pilot/icme/extract_frozen.py`, `pilot/cbramod/model.py`, `pilot/transfer/d1/{common,cache,classical}.py` | **CONTRACT-CRITICAL HISTORICAL** | Define exact verified P0/P3 feature/target/resampling/centering/channel/pooling contracts referenced in `P4B_SOURCE_AUDIT.md`; `pilot/p0/feature_registry.py` and P0/F0 audit contracts/seals bind `pilot/extract.py`, `pilot/icme/extract_frozen.py`, `pilot/stage_d` and `pilot/cbramod/model.py`; P0 role manifest / cache loader requires matching contract semantics. Not imported by P1–P3 except `pilot/protocol.py` via test. | Preserve byte-identical; these are contract references, **not** launchable baselines without new authorization; historical orchestration scripts remain historical. |
+| `pilot/transfer/t1/{execute_real,runner,profile_resources,verify_archive,test_core,test_t1r}.py`, `pilot/transfer/t1/*.sbatch` | **RETIRED method / historical launcher** (shared core/data/archive remain active) | T1-E retired direction; `t1_execute.sbatch` references private authorization `.work/authorizations/t1-e.json`, config/readiness receipt and `execute_real.py`; `env_probe.sbatch` CPU environment probe. No active authorization to run T1-E. | Preserve; do not launch; T1-E artifacts retained as retired evidence. |
+
+## 4. Independent verification, replay and test utilities
+
+| Group | Tracked files | Status / dependency | Disposition |
+|---|---|---|---|
+| Active P1/P2/P3/P4-B0 verification | `pilot/transfer/p1/{replay,verify_gates,test_p1}.py`; `pilot/transfer/p2/{p2_audit,p2_verify,test_p2}.py`; `pilot/transfer/p3/{p3_audit,p3_verify,test_p3}.py`; `pilot/transfer/p4/{p4b_bridge_verify,test_p4b_bridge}.py` | Active independent replay/postverify/test utilities; depend on local config/sampling/fitting and verified caches; no new fitting beyond replay/refit verification. | Preserve unchanged; expensive suites not authorized during R0; future verification needs appropriate scope/receipts. |
+| P4-R synthetic regression | `pilot/transfer/p4/recovery/test_p4r_qualify.py` (+ `p4r_qualify.py`) | Closed technical audit; pure synthetic CPU fixtures plus audit implementation; public-safe; 11 tests verified in P4-R. | Preserve; lightweight static inspection allowed; no new experiment. |
+| Historical P0/F0 audit/replay | `pilot/audit/{core,inventory,execute_f0_audit,p0_contract,f02_contract,create_p0_receipt,prepare_f02_receipt,labram_parity,test_core,test_f02_contract,test_labram_parity}.py`, `pilot/audit/evidence/*`, `pilot/p0/{verify_*,replay_history,replay_cbramod_consistency,test_*}.py`, `pilot/stage_d/f02_labram_replay.py` + tests, `pilot/transfer/d0_diagnosis/{t1_regularization_audit,verify_d0_diagnostics}.py` | Historical verification/provenance utilities tied to F0/P0/D0 results and seals; `pilot/audit/` imported by contract scripts, not by active P1–P4-B0 fitting; `p4_verify_prep.py` reads P4-A evidence only. | Preserve; historical evidence only; do not launch GPU/refit/replay jobs without authorization. |
+
+## 5. Launchers (all 46 tracked `.sbatch` files)
+
+All tracked Slurm launchers are historical/closed; none belongs to active
+P1–P4-B0/P4-R execution (those stages were CPU-only or historical local runs).
+Each references private `.work/env/local.sh` or `.work/runs/...` paths and/or
+specific scripts/configs; per R0 they must not be launched without separate
+authorization.
+
+| Directory | Files | Traced references / status / disposition |
+|---|---|---|
+| `pilot/` (4) | `extract.sbatch`, `evaluate.sbatch`, `views.sbatch`, `round2.sbatch` | Early Stage C/D extraction/evaluation/views/round2 scripts via `.work/env/local.sh`; **HISTORICAL obsolete launchers**, preserve only. |
+| `pilot/icme/` (1) | `job.sbatch` | References `.work/env/local.sh`, `.work/runs/icme-pilot-v1/local.sh`, historical task; **HISTORICAL**, do not launch. |
+| `pilot/stage_c/` (1) | `job.sbatch` | References `.work/env/local.sh` and historical task; **HISTORICAL**, do not launch. |
+| `pilot/stage_d/` (2) | `job.sbatch`, `f02_labram_replay.sbatch` | Historical Stage D/replay via `.work/env/local.sh` / source root paths; **HISTORICAL**, preserve. |
+| `pilot/cbramod/` (10) | `extract_random.sbatch`, `extract_random_dev.sbatch`, `integration.sbatch`, `invariance.sbatch`, `preflight.sbatch`, `random_overfit.sbatch`, `score_random.sbatch`, `select_random.sbatch`, `supervised.sbatch`, `train.sbatch` | Historical CBraMod C0–C4/bridge scripts reference `.work/env/local.sh`, `.work/runs/icme-pilot-v1/local.sh`, local `pilot/cbramod/*.py`; **HISTORICAL**, do not launch. |
+| `pilot/neurobolt/` (10) | `evaluate.sbatch`, `evaluate_scaling.sbatch`, `preflight.sbatch`, `select.sbatch`, `select_scaling.sbatch`, `train.sbatch`, `train_scaling.sbatch`, `verify.sbatch`, `verify_scaling.sbatch`, `verify_scaling_features.sbatch` | Historical NeuroBOLT bridge/scaling F1/F0 scripts reference `.work/env/local.sh`, `.work/working/NeuroBOLT/main.py`, launch_gate, private manifests; **HISTORICAL/BLOCKED**, do not launch. |
+| `pilot/unebolt/` (9) | `batch_preflight.sbatch`, `calibration_overfit.sbatch`, `evaluate_native.sbatch`, `extract_cbramod.sbatch`, `preflight.sbatch`, `refit.sbatch`, `select.sbatch`, `train.sbatch`, `verify_data.sbatch` | Historical UnEBOLT bridge/scaling scripts reference `.work/env/local.sh`, `.work/working/UnEBOLT/main.py`, private manifests/checkpoints; **HISTORICAL**, do not launch. |
+| `pilot/p0/` (2) | `extract_cbramod_missing.sbatch`, `replay_cbramod_consistency.sbatch` | Historical P0 cache/replay scripts via `.work/env/local.sh`, `.work/runs/icme-pilot-v1/local.sh`; P0 outputs sealed/corrected; **CONTRACT-CRITICAL HISTORICAL**, do not launch absent new authorization. |
+| `pilot/audit/` (1) | `labram_parity_cuda.sbatch` | Historical F0.1 A6000 parity diagnostic referencing private root/split/extractor; **HISTORICAL**, preserve. |
+| `pilot/transfer/d1/` (4) | `run_fidelity.sbatch`, `run_neural_arm.sbatch`, `run_tokens.sbatch`, `run_u1.sbatch` | Historical D1 supervised diagnosis jobs referencing `ROOT/.work/env/local.sh`, `WT/pilot/transfer/d1/*.py`; D1 exploratory/incomplete; **HISTORICAL/DEFERRED**, do not launch. |
+| `pilot/transfer/t1/` (2) | `t1_execute.sbatch`, `env_probe.sbatch` | T1-E retired execution launcher references `.work/authorizations/t1-e.json`, `TRANSFER_T1_CONFIG.json`, `TRANSFER_T1_READINESS_RECEIPT.json`, `execute_real.py`; `env_probe.sbatch` environment probe. **RETIRED**, do not launch. |
+
+## 6. Configs, receipts, results and tests inventory
+
+| Registry group | Tracked paths | Status / role | Disposition |
+|---|---|---|---|
+| P1 active configs/receipts/results | `pilot/transfer/p1/{P1_CONFIG.json,P1_READINESS_RECEIPT.json,P1_REPLAY_REPORT.json,P1_RESULTS.json}` | Active primary evidence | Preserve byte-identical; verify/replay provenance. |
+| P2 active configs/receipts/results | `pilot/transfer/p2/{P2_CONFIG.json,P2_READINESS_RECEIPT.json,P2_AUDIT.json,P2_POSTVERIFY.json,P2_RESULTS.json}` | Active primary evidence (mixed result) | Preserve byte-identical. |
+| P3 active configs/receipts/results | `pilot/transfer/p3/{P3_CONFIG.json,P3_READINESS_RECEIPT.json,P3_AUDIT.json,P3_POSTVERIFY.json,P3_RESULTS.json}` | Active primary evidence | Preserve byte-identical. |
+| P4-B0 active bridge configs/receipts/results | `pilot/transfer/p4/{P4B_CONFIG.json,P4B_BRIDGE_READINESS_RECEIPT.json,P4B_BRIDGE_EXECUTION_RECEIPT.json,P4B_BRIDGE_POSTVERIFY.json,P4B_BRIDGE_RESULTS.json,P4B_RESOURCE_LEDGER.json}` | Active primary bridge evidence; ledger also records P4-B1/P4-R resources | Preserve historical fields; any future update additive/verified. |
+| P4-A/P4-B1/P4-R closed receipts/configs | `pilot/transfer/p4/{P4_PROPOSED_CONFIG.json,P4B_ACQUISITION_READINESS_RECEIPT.json,P4B_ACQUISITION_RECEIPT.json,P4B_B1_QUALIFICATION_RECEIPT.json}`, `pilot/transfer/p4/recovery/P4R_JOINT_ELIGIBILITY.json` | P4-A proposed; P4-B1 blocked; P4-R audit aggregate | Preserve byte-identical; public aggregate only; no relaunch. |
+| T1-E retired configs/receipts | `pilot/transfer/{TRANSFER_T1_CONFIG.json,TRANSFER_T1_READINESS_RECEIPT.json,TRANSFER_T1_READINESS_RECEIPT_NOGO_T1R.json,TRANSFER_T1_SYNTHETIC_RECEIPT.json,TRANSFER_T1_EXECUTION_RECEIPT.json}`, `pilot/transfer/TRANSFER_SOURCE_MANIFEST.json` | Retired tested method evidence | Preserve; historical scripts/reproduction commands must not execute. |
+| D1/D0 historical configs/manifests | `pilot/transfer/d1/{D1_CONFIG.json,D1_READINESS_RECEIPT.json,D1_*md}`, `pilot/transfer/DIAGNOSIS_SOURCE_MANIFEST.json` | Historical exploratory/inconclusive | Preserve; no D1/D2 continuation. |
+| P0/F0/F1a historical configs/results | `pilot/p0/config.json`, `pilot/p0/results/*.json`, `pilot/audit/model_contracts.json`, `pilot/audit/evidence/*`, `pilot/cbramod/results/*.json`, `pilot/f1a/*`, `skills-lock.json`, `.agents/licenses/*`, `.agents/README.md` | P0/F0 supporting provenance; historical bridge/blocked outputs; skills licenses | Preserve; `pilot/p0/results/primary-cohort.json` is invalidated v1 (not evidence); corrected v2 active dependency. |
+| Test suite files | All `test_*.py` under `pilot/audit`, `pilot/cbramod`, `pilot/icme`, `pilot/neurobolt`, `pilot/p0`, `pilot/stage_c`, `pilot/stage_d`, `pilot/unebolt`, `pilot/transfer/{d1,p1,p2,p3,p4,t1}`, `pilot/transfer/p4/recovery`, `pilot/transfer/d0_diagnosis/verify_*` | Mixed: P1/P2/P3/P4-B0 active verification; P4-R closed audit fixtures; others historical; no pytest config/unittest discovery file tracked; tests import local modules via sys.path | Preserve; no expensive suite authorized during R0; individual tests are not launchers. |
+| Historical data/requirements text | `pilot/neurobolt/environment-freeze.txt`, `pilot/f1a/environment-recovery-constraints.txt`, `pilot/f1a/environment-prefix-provenance.json`, `pilot/icme/supervised-requirements.txt`, `pilot/unebolt/requirements*.txt`, `pilot/audit/F0_TEST_LOG.txt` | Historical dependency/evidence records | Preserve as provenance; not current environment instructions. |
+
+## 7. Experiment documentation and conflicting/obsolete instructions
+
+- **Active authoritative navigation (R0):** `README.md`, `PROJECT_SCOPE.md`,
+  `CURRENT_STAGE.md`, `AGENTS.md`, `MEMORY.md`, `docs/CROSS_PROJECT_BOUNDARY.md`,
+  `docs/RESEARCH_HISTORY.md`, `docs/EVIDENCE_REGISTRY.md`,
+  `docs/SCRIPT_REGISTRY.md`, `docs/LEGACY_INDEX.md`,
+  `docs/R0_VERIFICATION_REPORT.md`, `pilot/SELF_AUDIT_PROTOCOL.md` (mandatory
+  audit/skill contract), `pilot/BASELINE_FIDELITY_GATE.md` (mandatory
+  source-fidelity/evaluation-isolation gate; historical stage status lines in
+  it must be read together with `CURRENT_STAGE.md`), `pilot/transfer/
+  TRANSFER_PROGRESS.md` (chronological recovery log), and active P1–P4
+  verified reports/receipts linked in EVIDENCE_REGISTRY.
+- **Historical instruction documents labelled/superseded:** `FAST_TRACK.md`
+  (old Platonic pilot checklist; historical banner added, original preserved
+  in `docs/history/FAST_TRACK_PRE_R0.md`), `PROJECT_PLAN.md` (old ACM MM main-
+  track roadmap), `pilot/BASELINE_FIRST_WORKFLOW.md` (earlier "NeuroBOLT only
+  next batch" agenda), `pilot/ICME_POSITIONING.md`,
+  `pilot/ICME_EXPERIMENT_PLAN.md`, `pilot/ICME_EXECUTION_SPEC.md`,
+  `pilot/ICME_PILOT_PROMPT.md`, `pilot/ICME_VERIFIED_EXECUTION_PROMPT.md`,
+  `pilot/ICME_POST_PILOT_PLAN.md`, `pilot/PUBLICATION_ROADMAP.md`,
+  `pilot/README.md` (NeuroBOLT Gate 1 pilot), `pilot/ACMMM_POSITIONING.md`
+  (superseded ACM MM description; actual scope in CROSS_PROJECT_BOUNDARY),
+  `pilot/BASELINE_REPLICATION_PROMPT.md`, `pilot/F1_*`,
+  `pilot/NEUROBOLT_SCALING_PLAN.md`, `pilot/CBRAMOD_BASELINE_PLAN.md`,
+  `pilot/STAGE_E_PLAN.md`, `pilot/HANDOFF` equivalents, etc. They retain
+  original scientific evidence but do not authorize execution.
+- **Original pre-R0 snapshots:** `docs/history/README_PRE_R0.md`,
+  `docs/history/MEMORY_PRE_R0.md`, `docs/history/AGENTS_PRE_R0.md`,
+  `docs/history/FAST_TRACK_PRE_R0.md` preserve exact text before R0 cleanup.
+- **Duplicated/conflicting instruction findings:** (i) root README/AGENTS
+  claimed active baseline-first/NeuroBOLT-only/F0-P0 stage after P1–P4 existed;
+  corrected by R0 rewrite and CURRENT_STAGE; (ii) root README/ACMMM_POSITIONING
+  described ACM MM as deferred Platonic alignment while actual ACM MM branch is
+  TIL multimodal-interaction; corrected by CROSS_PROJECT_BOUNDARY; (iii)
+  FAST_TRACK/PROJECT_PLAN/BASELINE_FIRST_WORKFLOW present old download/launch
+  checklists; labelled historical and indexed; (iv) `pilot/SELF_AUDIT_PROTOCOL`
+  line 13 and `BASELINE_FIDELITY_GATE` historical stage statements ("F0 only",
+  "P1/P2/P3 blocked") remain as historical protocol text—current
+  CURRENT_STAGE.md governs authorization and explicitly prevents conflict;
+  (v) MEMORY contained 450 lines of mixed current/chronological state; moved
+  full snapshot to docs/history and rewritten concisely.
+
+## 8. Script/config dependency-graph summary
+
+- **Dynamic Python path chains:** active P1/P2/P3/P4-B0 expand `sys.path` to
+  `pilot/transfer/{p1,p2,p3,t1}` and import local modules; `p1_common`,
+  `p2_common`, `p3_common`, `p4b_common` import `T1_DIR` core/data; `t1/data`
+  dynamically inserts `pilot/p0` and imports `feature_registry`; verifier
+  scripts compile with `subprocess`/`py_compile` and hash code/configs into
+  receipts.
+- **Config/receipt chains:** P1/P2/P3/P4-B0 configs define dimensions,
+  budgets, folds/seed payloads, arms, paths; readiness receipts bind code/
+  config/reused hashes; execution receipts bind readiness; postverify
+  independently replays predictions/metrics. Do not hand-edit receipts/configs.
+- **Shell/Slurm chains:** all `.sbatch` files reference obsolete private
+  `.work/env/local.sh` or `.work/runs/...` paths and historical script entry
+  points; none is an active R0/P4-S0 launch path. `pilot/transfer/t1/
+  execute_real.py` additionally checks `/.work/authorizations/t1-e.json`.
+- **Non-imported historical files:** many baseline reports/images/configs/
+  evidence JSONs are not imported by Python but are part of preserved evidence/
+  receipts (`pilot/audit/evidence`, `pilot/cbramod/results`, `pilot/p0/results`,
+  `pilot/f1a`, `pilot/neurobolt/*.png`, historical docs); they are retained
+  and indexed, not treated as unused or launchable.
+
+## 9. Completeness note
+
+The full tracked-file list at R0 start (463 files) was hashed and compared
+before/after in `docs/R0_PRESERVED_ARTIFACT_HASHES.json`. Only the R0
+authorized documentation/instruction files were changed or added; all
+executable scripts, configs, tests, launchers, JSON results/receipts, images,
+patches and historical evidence listed above remain byte-identical. For the
+per-path legacy disposition table see [LEGACY_INDEX.md](LEGACY_INDEX.md).

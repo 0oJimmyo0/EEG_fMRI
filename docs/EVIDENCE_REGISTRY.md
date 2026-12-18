@@ -1,0 +1,447 @@
+# Evidence Registry
+
+Status: R0 index of hypotheses, experiments and findings for the
+ICME/ICML working track (`codex/t0-transfer`). Labels follow the nine
+categories specified by R0: `ACTIVE_PRIMARY_EVIDENCE`,
+`ACTIVE_SUPPORTING_EVIDENCE`, `ACTIVE_UPSTREAM_DEPENDENCY`,
+`HISTORICAL_EXPLORATORY`, `RETIRED_TESTED_METHOD`,
+`INCONCLUSIVE_OR_DEFERRED`, `INVALIDATED_IMPLEMENTATION`,
+`CLOSED_TECHNICAL_QUALIFICATION`, `PROPOSED_NOT_AUTHORIZED`.
+Current authorization is in [CURRENT_STAGE.md](../CURRENT_STAGE.md); full
+chronology is in [RESEARCH_HISTORY.md](RESEARCH_HISTORY.md). No entry below
+authorizes execution. Untested central hypotheses are not labelled
+scientifically rejected.
+
+## Active primary evidence
+
+### E1 — P1 paired-supervision allocation pilot
+- **Label:** `ACTIVE_PRIMARY_EVIDENCE` (primary discovery pilot; same-cohort,
+  not independent confirmation).
+- **Original research question:** At fixed total paired-supervision budget,
+  does allocating N=3 long vs N=9 short participant observations change
+  band-power vs pretrained CBraMod EEG-to-fMRI prediction differently?
+- **Experiment/implementation:** frozen 4 outer participant-grouped folds,
+  3 draws, budgets B=720/1440, N=3/6/9, four Ridge families; 288 CPU
+  configurations, learned selection/train-only scaling/common-reference NMSE;
+  `pilot/transfer/p1/`.
+- **Source/commit references:** `P1_FROZEN_PROTOCOL.md`, `P1_CONFIG.json`,
+  `sampling.py`, `fitting.py`, `matrix_runner.py`, `replay.py`,
+  `aggregate.py`, `P1_READINESS_RECEIPT.json`, `P1_REPLAY_REPORT.json`,
+  `P1_RESULTS.json/.md`, `P1_SCIENTIFIC_DECISION.md`; commit `e01a058`.
+- **Verification status:** verified; all 288 configurations complete,
+  independent replay PASS, fresh readiness receipt, public/private boundaries
+  preserved.
+- **Scientific outcome:** primary B=1440 `I=-0.024388`, 10/12 negative,
+  3/3 draws negative (pilot practical screen PASS); B=720 `I=-0.035036`,
+  10/12 negative, one draw positive. Negative interaction means N=9 improves
+  band-power Ridge more than frozen pooled pretrained CBraMod Ridge.
+- **Supports / does not support:** supports bounded representation-dependent
+  supervision-allocation signal; does not support significance, universality,
+  causal mechanism, pretraining causality or external generalization.
+- **Current relevance/dependency:** active primary discovery evidence for the
+  current working title; source of the frozen interaction estimand; its caches
+  and contracts are reused by P2/P3/P4-B0; no further same-cohort sweep
+  authorized.
+
+### E2 — P2 selection-controlled robustness
+- **Label:** `ACTIVE_PRIMARY_EVIDENCE` (verification/robustness arm of P1–P3;
+  mixed screen result preserved).
+- **Original research question:** Is P1's interaction an artifact of
+  leave-one-participant-out alpha selection or a particular allocation sample?
+- **Experiment/implementation:** P2-A independent refit/audit of all 288 P1
+  configs; P2-B matched 3-fold inner selection on frozen P1 allocations;
+  P2-C 9 balanced full-support draws + fixed-alpha sensitivity; CPU only;
+  `pilot/transfer/p2/`.
+- **Source/commit references:** `P2_FROZEN_PROTOCOL.md`, `P2_CONFIG.json`,
+  `p2_audit.py`, `p2_runner.py`, `p2_sampling.py`, `p2_fitting.py`,
+  `P2_AUDIT.json`, `P2_READINESS_RECEIPT.json`, `P2_POSTVERIFY.json`,
+  `P2_RESULTS.json/.md`, `P2_SCIENTIFIC_DECISION.md`; commit `5448f1d`.
+- **Verification status:** P2-A PASS (288 refits, max prediction diff
+  2.37e-7, metric diff 8.9e-16); P2-B PASS both budgets; P2-C PASS B=720,
+  FAIL primary B=1440 consistency (8/12 vs 9/12); independent postverify.
+- **Scientific outcome:** selection-robust but sampling-sensitive. B1440
+  P2-C `I=-0.01749` (8/12); fixed-alpha controls do not reproduce a screened
+  B1440 interaction; narrower claim is band power vs pretrained feature
+  families.
+- **Supports / does not support:** supports selection robustness but limits
+  effect-size/consistency claims and motivates P3; does not establish a
+  universal or sample-invariant effect.
+- **Current relevance/dependency:** active primary evidence and limit on the
+  headline claim; P3 uses its frozen design/audit artifacts.
+
+### E3 — P3 allocation, sampling and readout-complexity decomposition
+- **Label:** `ACTIVE_PRIMARY_EVIDENCE` (strongest current same-cohort
+  decomposition).
+- **Original research question:** Which of participant-allocation policy,
+  temporal placement, or readout regularization/effective complexity explains
+  the P1/P2 interaction?
+- **Experiment/implementation:** frozen 32-cell decomposition
+  (2 budgets × 2 placements × 2 allocation policies × 4 readout arms),
+  960 unique fit units / 1,536 labeled configs; BIBD vs random triples,
+  full-support quantiles, matched 3-fold selection, alpha/effective-DF
+  controls; CPU on verified training caches; `pilot/transfer/p3/`.
+- **Source/commit references:** `P3_FROZEN_PROTOCOL.md`, `P3_CONFIG.json`,
+  `p3_sampling.py`, `p3_fitting.py`, `p3_runner.py`, `p3_audit.py`,
+  `p3_aggregate.py`, `p3_verify.py`, `P3_READINESS_RECEIPT.json`,
+  `P3_AUDIT.json`, `P3_POSTVERIFY.json`, `P3_RESULTS.json/.md`,
+  `P3_SCIENTIFIC_DECISION.md`, `P3_REPAIR_LEDGER.md`; commit `64ac489`.
+- **Verification status:** readiness PASS; independent postverify PASS
+  960/960; repair R5 preserved/receipt refreshed; five reporting-only markdown
+  corrections recorded in `pilot/transfer/p4/P4_P3_CLOSEOUT_AUDIT.md` without
+  changing results.
+- **Scientific outcome:** negative interaction in all 32 cells (`I` range
+  `-0.07283..-0.02664`), 9–12/12 negative participants, all 128 cell-folds
+  negative, 98.96% negative cell-draws; allocation policy effect ≤0.0038 at
+  B1440; placement magnitude changes without sign reversal; effective-DF/
+  fixed-complexity arms remain negative; absolute N=9 benefit positive for
+  both representations at B1440.
+- **Supports / does not support:** supports robustness of direction to
+  sampling policy and readout complexity in the training-role Ridge setting;
+  does not prove causality, universality, external generalization, or replace
+  P1/P2 primary endpoint.
+- **Current relevance/dependency:** active primary evidence; same-cohort
+  discovery basis; no new P3-like sweep authorized; core P3/T1 contracts are
+  reused by P4-B0.
+
+### E4 — P4-B0 B360 discovery-cohort budget-transport bridge
+- **Label:** `ACTIVE_PRIMARY_EVIDENCE` (primary-evidence bridge control as
+  specified by the current scope; descriptive same-cohort only).
+- **Original research question:** Does the discovery-cohort allocation contrast
+  transport to a frozen shorter `B=360` budget before external data access?
+- **Experiment/implementation:** amended frozen protocol; centered 120-frame
+  support, N=3=120 / N=9=40 frames, P3 BIBD/quantiles/inner selection, arms A
+  selected alpha and C-fixed rho=0.01, BP vs pretrained CBraMod; 192 unique
+  units; existing training caches only; `pilot/transfer/p4/`.
+- **Source/commit references:** `P4B_CONFIG.json`,
+  `P4B_PROTOCOL_AMENDMENT_V1.md`, `P4B_SOURCE_AUDIT.md`,
+  `P4B_STATISTICAL_AMENDMENT.md`, `p4b_bridge_*.py`, `test_p4b_bridge.py`,
+  `P4B_BRIDGE_READINESS_RECEIPT.json`,
+  `P4B_BRIDGE_EXECUTION_RECEIPT.json`, `P4B_BRIDGE_POSTVERIFY.json`,
+  `P4B_BRIDGE_RESULTS.json/.md`; commit `ea47437`.
+- **Verification status:** readiness PASS (8 tests/parity/profile), execution
+  192 units 13.6 s/0.0146 CPU-h/41.1 MB archives, independent postverify PASS
+  192/192; no external outcome access.
+- **Scientific outcome:** arm A `I=-0.03875` (10/12 negative; screen pass);
+  C-fixed `I=-0.00516` (8/12 negative; screen fail); mean ranking reversal
+  only in selected-alpha; 36/192 upper-boundary alpha selections; C-fixed
+  absolute effective df 14.4 at B1440 vs 3.6 at B360.
+- **Supports / does not support:** descriptive budget-transport control on same
+  discovery cohort; does **not** isolate causal supervision-budget effect,
+  confirm external transport, or change external protocol after bridge result.
+- **Current relevance/dependency:** active primary evidence with explicit
+  fixed-complexity-failure limitation; bridge artifacts remain frozen; no new
+  Ridge sweep authorized.
+
+## Active upstream dependencies and supporting provenance
+
+### E5 — Verified P0 correction-v2 baseline, role manifest and feature registry
+- **Label:** `ACTIVE_UPSTREAM_DEPENDENCY`.
+- **Original research question:** Establish faithful, leakage-safe P0
+  pretrained/random/conventional EEG baselines and frozen data/role contracts
+  for continuous EEG-to-BOLD ROI prediction.
+- **Experiment/implementation:** P0 correction-v2 preparation/baselines,
+  feature registry and guard; `pilot/p0/`; corrected baseline report
+  `pilot/PRIMARY_COHORT_BASELINE_REPORT.md`.
+- **Source/commit references:** `pilot/p0/config.json`,
+  `feature_registry.py`, `metrics.py`, `guard.py`, `prepare.py`,
+  `run_baselines.py`, `pilot/p0/results/primary-cohort-corrected-v2.json`,
+  `verified-baseline-registry.json`, `pilot/P0_CODE_REVIEW.md`; historical
+  F0.1/P0 repair commits documented in `pilot/audit/`.
+- **Verification status:** F0/F0.1 corrected audit accepted; independent
+  sklearn replay and fail-closed guards; P0 role manifest hash
+  `dc542c4f…` and verified baseline registry are consumed by active
+  P1–P4 scripts.
+- **Scientific outcome:** corrected P0 train/development participant
+  correlation baselines (pretrained CBraMod .2991, band power .2816, frozen
+  LaBraM .2763, random CBraMod .2599) under permitted scans; v1 random-CBraMod
+  invalidation preserved separately (E15).
+- **Supports / does not support:** supports provenance/feasibility of frozen
+  feature/target/role caches used by P1–P3; does not support external
+  validation or independent replication.
+- **Current relevance/dependency:** active upstream dependency; do not rerun
+  P0/training; frozen role/feature contract must remain intact.
+
+### E6 — F0/F0.1/F0.2 baseline-fidelity audit and LaBraM cache replay
+- **Label:** `ACTIVE_SUPPORTING_EVIDENCE`.
+- **Original research question:** Audit official-source fidelity, checkpoint/
+  feature identity, caches and leakage controls before relying on baselines.
+- **Experiment/implementation:** F0 script/audit inventory, model contracts,
+  A6000 replay diagnostics, F0.2 exact LaBraM cache verification; `pilot/audit/`,
+  `pilot/stage_d/f02_labram_replay.py`, `pilot/F0_2_LABRAM_CACHE_REPORT.md`.
+- **Source/commit references:** `pilot/BASELINE_FIDELITY_AUDIT_REPORT.md`,
+  `pilot/F0_2_LABRAM_CACHE_REPORT.md`, `pilot/audit/SCRIPT_AUDIT_INVENTORY.md`,
+  `pilot/audit/model_contracts.json`, `pilot/audit/evidence/*`,
+  `pilot/p0/results/verified-baseline-registry.json`.
+- **Verification status:** F0/F0.1 audit suite passed (25 tests at closeout),
+  F0.2 21-scan frozen LaBraM replay max feature error 0, independent P0 scorer
+  diff ≤1.67e-16, sklearn random-ridge diff ≤3.55e-15; documented paper/code
+  fidelity gaps remain partial/blocked (exact paper split, environment,
+  checkpoint membership).
+- **Scientific outcome:** supports cache/checkpoint identity of the verified
+  P0/P1–P3 features; does not establish exact published-paper reproduction.
+- **Current relevance/dependency:** active supporting provenance for P1–P3;
+  historical audit scripts remain preserved, not to be rerun without separate
+  authorization.
+
+### E7 — Shared P0/P3/T1 feature, target and role contracts
+- **Label:** `ACTIVE_UPSTREAM_DEPENDENCY`.
+- **Original research question:** Define exact, reproducible EEG feature/target
+  and participant-role contracts reused across D1/T1/P1–P4-B0.
+- **Experiment/implementation:** verified `pilot/protocol.py`,
+  `pilot/transfer/t1/{core,data,archive}.py`, and P1/P2/P3 common/config/
+  sampling modules; verified private caches and P0 role manifest; exact
+  200 Hz/0.5 Hz high-pass/centered 3200-sample upstream epoch, DiFuMo-64
+  release-direct targets, common-reference NMSE/effective-DF definitions.
+- **Source/commit references:** `pilot/transfer/t1/core.py`,
+  `pilot/transfer/t1/data.py`, `pilot/transfer/t1/archive.py`,
+  `pilot/transfer/p1/p1_common.py`, `pilot/transfer/p2/p2_common.py`,
+  `pilot/transfer/p3/p3_common.py`, `pilot/transfer/p4/p4b_common.py`,
+  `pilot/transfer/p1/P1_SOURCE_MAP.md` and P2/P3 source maps;
+  commits `64ac489`/`ea47437` lineage.
+- **Verification status:** used by verified P1–P4-B0 readiness/postverify
+  receipts; P4-B0 source audit reconciled exact contracts and document
+  normalization/signal-access layers.
+- **Scientific outcome:** infrastructure/contract evidence, not a separate
+  scientific result.
+- **Current relevance/dependency:** active runtime dependency of P1–P3/P4-B0
+  verifiers and any future approved analysis; changing these invalidates
+  affected receipts/results.
+
+## Closed technical qualification (P4 external-validation attempt)
+
+### E8 — P4-A independent validation qualification and proposed protocol
+- **Label:** `PROPOSED_NOT_AUTHORIZED` (frozen proposal; no execution).
+- **Original research question:** Is any independent cohort protocol feasible
+  for duration-scaled external validation of the P1–P3 allocation effect?
+- **Experiment/implementation:** read-only P3 closeout audit, dataset
+  qualification of NATVIEW/ds003768/ds006040, proposed B_ext=360 protocol and
+  statistical analysis plan; no acquisition/fitting.
+- **Source/commit references:** `pilot/transfer/p4/P4_DATASET_QUALIFICATION.md`,
+  `P4_PROPOSED_PROTOCOL.md`, `P4_PROPOSED_CONFIG.json`,
+  `P4_STATISTICAL_ANALYSIS_PLAN.md`, `P4_RESOURCE_AND_ACQUISITION_PLAN.md`,
+  `P4_SCIENTIFIC_DECISION.md`, `P4_P3_CLOSEOUT_AUDIT.md`,
+  `P4_PREPARATION_VERIFICATION.md`; commit `a0a75f5`.
+- **Verification status:** P4-A preparation verification passed (synthetic/
+  config/closeout/public-safety checks); later additive P4-B0 amendment
+  reconciled feature/target/normalization/statistical wording without editing
+  P4-A docs.
+- **Scientific outcome:** established B1440/N3 infeasibility in candidates
+  without concatenation; proposed duration-scaled B_ext=360; no external
+  result.
+- **Supports / does not support:** motivates later P4-B0/P4-B1; does not
+  support external confirmation; original proposal is superseded only in
+  status by later technical qualification/stop, historical docs preserved.
+- **Current relevance/dependency:** proposal/historical planning; current
+  viable next protocol is P4-S0 proposal (E12), not automatic execution.
+
+### E9 — P4-B1 NATVIEW acquisition and pre-outcome qualification
+- **Label:** `CLOSED_TECHNICAL_QUALIFICATION` (original
+  `BLOCKED_ELIGIBILITY_GATE` preserved).
+- **Original research question:** Can acquired NATVIEW rest runs satisfy the
+  frozen eligibility/feature/target/timing gates for external validation?
+- **Experiment/implementation:** isolated nilearn/atlas/checkpoint pinning,
+  strict allowlist/HEAD readiness, bounded 436-object acquisition, pre-outcome
+  channel/event/boundary/trigger/BOLD/motion/atlas qualification; no feature/
+  target extraction/roles/fitting/outcomes.
+- **Source/commit references:** `P4B_B1_ENVIRONMENT_ATLAS_PIN.md`,
+  `p4b_b1_verify.py`, `p4b_acquire.py`, `p4b_qualify.py`,
+  `P4B_ACQUISITION_READINESS_RECEIPT.json`, `P4B_ACQUISITION_RECEIPT.json`,
+  `P4B_B1_QUALIFICATION_RECEIPT.json`,
+  `P4B_TECHNICAL_QUALIFICATION_REPORT.md`, `P4B_VERIFICATION_REPORT.md`,
+  `P4B_RESOURCE_LEDGER.json`, `P4B_REPAIR_LEDGER.md`; commit `9006631`.
+- **Verification status:** readiness PASS; 436/436 objects acquired
+  4,808,204,848 bytes; qualification fresh run returned exit 2 by design
+  `BLOCKED_ELIGIBILITY_GATE`, `stop_required=true`; original receipts/hashes
+  preserved in P4-R audit.
+- **Scientific outcome:** frozen 26-channel contract failed 0/40 sessions
+  (FT9/FT10 absent from physical cap; additional bad-channel omissions); only
+  3/40 reached ≥120 contiguous frames under original logic; 0 eligible
+  participants vs min 20/10. Technical qualification failure, not scientific
+  falsification; no external outcome.
+- **Supports / does not support:** supports stopping external test; does not
+  support claims about the scientific effect being true/false externally.
+- **Current relevance/dependency:** closed technical qualification; its P4-R
+  audit found defects (E10); private acquired tree preserved; do not rerun
+  acquisition/qualify scripts without new authorization.
+
+### E10 — P4-R independent qualification audit and feasibility recovery
+- **Label:** `CLOSED_TECHNICAL_QUALIFICATION` (audit complete; stop required).
+- **Original research question:** Was P4-B1 qualification scientifically
+  correct, and can acquired NATVIEW support a defensible harmonized fixed-
+  montage/fragmented protocol?
+- **Experiment/implementation:** CPU-only independent audit code + 11 synthetic
+  regression tests; full raw SHA-256 verification, official EEGLAB/NATVIEW/MNE
+  semantics, CBraMod/LaBraM channel semantics, standard 19/20/+Oz montage
+  feasibility, exact 16-s inclusive endpoint/preprocessing-edge support, Design
+  B deterministic fragmented-support rule and autocorrelation/effective-info
+  structural audit; no feature/target/roles/fits/outcomes/GPU.
+- **Source/commit references:** `pilot/transfer/p4/recovery/p4r_qualify.py`,
+  `test_p4r_qualify.py`, `P4R_IMPLEMENTATION_AUDIT.md`, `P4R_SOURCE_MAP.md`,
+  `P4R_MONTAGE_FEASIBILITY.md`, `P4R_TEMPORAL_SUPPORT_FEASIBILITY.md`,
+  `P4R_JOINT_ELIGIBILITY.json`, `P4R_VERIFICATION_REPORT.md`,
+  `P4R_REPAIR_LEDGER.md`, `P4R_SCIENTIFIC_DECISION.md`,
+  `P4R_PROPOSED_PROTOCOL.md`; commit `f68abd2`.
+- **Verification status:** 11/11 synthetic tests PASS; production audit exit 0,
+  436/436 SHA-256 matches, 40/40 chanlocs/TSV/unit/BOLD/motion; original P4-B1
+  verdict/code/receipt unchanged; public-safe cross-checks pass.
+- **Scientific outcome:** material P4-B1 defects (residual unenforced/ordering;
+  C0 only count-consistent; fail-open duration; endpoint/preproc edges missing;
+  no content SHA; TSV-only channel check; session/participant label);
+  corrected strict timing 3/40 sessions, standard19 12/22 any-run participants,
+  joint 1/22 (fragmented≥120 1/22; contiguous≥120 0/22); verdict
+  `INFEASIBLE_UNDER_FROZEN_ELIGIBILITY`.
+- **Supports / does not support:** supports technical stop/limitations and
+  corrected eligibility evidence; does not support scientific falsification,
+  external validation failure or cohort substitution.
+- **Current relevance/dependency:** closed qualification/audit evidence; its
+  Design B rule and border/margin definitions are proposal inputs only; no
+  revised experiment authorized.
+
+## Proposed not authorized
+
+### E11 — P4-S0 alternative-cohort pre-outcome qualification proposal
+- **Label:** `PROPOSED_NOT_AUTHORIZED` (recommended next protocol, not begun).
+- **Original research question:** Can a separately authorized independent
+  cohort (candidate ds006040) pass fresh pre-outcome fixed-montage/timing/
+  support qualification for the central representation-by-allocation question
+  with ≥20 eligible / ≥10 untouched evaluation participants?
+- **Experiment/implementation:** proposal only in `P4R_PROPOSED_PROTOCOL.md` and
+  `P4R_SCIENTIFIC_DECISION.md`; no access, acquisition, extraction, roles,
+  fitting or scoring; fresh exposure/overlap audit required (see
+  `docs/CROSS_PROJECT_BOUNDARY.md`).
+- **Source/commit references:** `pilot/transfer/p4/recovery/P4R_PROPOSED_PROTOCOL.md`,
+  `P4R_SCIENTIFIC_DECISION.md`; commit `f68abd2`.
+- **Verification status:** N/A — untested proposal; P4-R exact NATVIEW
+  eligibility evidence motivates it.
+- **Scientific outcome:** none yet.
+- **Supports / does not support:** motivates reviewer decision; does not
+  establish feasibility, external transport, or permission.
+- **Current relevance/dependency:** explicit next decision point after R0; stop
+  until separately authorized.
+
+### E12 — ICML partial-alignment / privileged-fMRI exploratory direction
+- **Label:** `INCONCLUSIVE_OR_DEFERRED` (paused; proposal not validated;
+  downstream hypothesis not disproved).
+- **Original research question:** Can group-cross-fitted predictive reliability
+  or privileged fMRI alignment improve transfer under partial observability?
+- **Experiment/implementation:** ICML research positioning/proposals and
+  S0/S1/S2/S2D-FIT exploratory feasibility runs; no validated neural method;
+  S2D-FIT convergence limitations and direction PAUSED
+  (`pilot/ICML_S2D_FINAL_DECISION.md`).
+- **Source/commit references:** `pilot/ICML_*`, `pilot/transfer/d1/` (D1-B
+  supervised diagnosis incomplete/historical; not P1 baseline); historical
+  branches/commits in docs.
+- **Verification status:** accepted as exploratory validation evidence with
+  convergence/coverage limitations; no S3/new remediation authorized.
+- **Scientific outcome:** no compelling basis to invest further now; no claim
+  downstream supervision hypothesis disproved; no primary ICME/ICML claim.
+- **Supports / does not support:** historical context only; does not support
+  active primary evidence or new D2–D4/privileged experiments.
+- **Current relevance/dependency:** preserved historical/deferred; do not
+  revive without separate authorization.
+
+## Historical exploratory / retired / invalidated
+
+### E13 — Stage C/D, historical bridges, D0 diagnosis and early pilots
+- **Label:** `HISTORICAL_EXPLORATORY`.
+- **Original research question:** Early preprocessing/readout/view-learning and
+  task-specific EEG–fMRI baseline questions (`pilot/ICME_*`, `pilot/ROUND*`,
+  `pilot/STAGE_E_PLAN`, CBraMod/NeuroBOLT/UnEBOLT bridges, `pilot/transfer/d0_diagnosis`).
+- **Experiment/implementation:** four-participant Stage C/D/ICME pilot and
+  historical baseline bridges, D0 regularization audit/evidence matrices;
+  artifacts under `pilot/` and `pilot/transfer/DIAGNOSIS_*`.
+- **Source/commit references:** `pilot/ICME_PILOT_REPORT.md`,
+  `pilot/ICME_POSITIONING.md`, `pilot/BASELINE_*_REPORT.md`,
+  `pilot/transfer/DIAGNOSIS_*`, `pilot/transfer/d0_diagnosis/*`; historical
+  commits in `git log`.
+- **Verification status:** exploratory, partial fidelity; not primary
+  evidence; exact paper baseline/split blockers documented. F0/F0.2 verified
+  supporting replay (E6) distinct.
+- **Scientific outcome:** exploratory signals/negative or inconclusive views,
+  no faithful paper reproduction or independent confirmation; Platonic/
+  modality-complementarity/fusion/domain-generalization ideas excluded from
+  primary ICME scope and **not** classified as scientifically rejected central
+  hypotheses.
+- **Supports / does not support:** historical motivation/context only; does not
+  support current primary claim; scripts are historical, not active launch
+  candidates.
+- **Current relevance/dependency:** preserve reports/scripts/configs; see
+  `docs/LEGACY_INDEX.md`; no auto-execution.
+
+### E14 — T1-E target-processing sensitivity / banded-ridge fusion
+- **Label:** `RETIRED_TESTED_METHOD`.
+- **Original research question:** Does target low-pass preprocessing or
+  primitive banded-ridge fusion improve pretrained/random EEG-to-BOLD
+  prediction?
+- **Experiment/implementation:** frozen T1-E grid, four outer folds,
+  12 participants/15 scans, eight families/four operators, 501 common frames;
+  `pilot/transfer/t1/`, `pilot/transfer/TRANSFER_T1_*`.
+- **Source/commit references:** `TRANSFER_T1_FROZEN_PROTOCOL.md`,
+  `TRANSFER_T1_CONFIG.json`, `TRANSFER_T1_READINESS_RECEIPT.json`,
+  `TRANSFER_T1_READINESS_RECEIPT_NOGO_T1R.json`,
+  `TRANSFER_T1_EXECUTION_RECEIPT.json`, `TRANSFER_T1_EXECUTION_REPORT.md`,
+  `TRANSFER_T1_INDEPENDENT_REPLAY_REPORT.md`,
+  `TRANSFER_T1_SCIENTIFIC_DECISION.md`, `pilot/transfer/t1/*`; commit
+  `6b40860` and predecessors.
+- **Verification status:** independent archive replay PASS; 41-test suite/
+  gates passed; full frozen matrix executed under prior authorization
+  (CPU ≈60.15 core-h); exact baseline coverage audit preserved.
+- **Scientific outcome:** all three primary screens FAIL (DID +0.012329 below
+  .02; F7 fusion -0.94% Q0 / -1.94% Q3; direct target-specific fit -1.87% to
+  -3.97%). Direction remains retired; no T2/development/locked test.
+- **Supports / does not support:** supports retiring that target-processing/
+  banded-fusion direction; does not test or reject current supervision-
+  allocation central hypothesis.
+- **Current relevance/dependency:** retired tested method; `t1/core.py`,
+  `t1/data.py`, `t1/archive.py` remain active upstream dependencies for
+  P1–P4-B0 contracts; all T1-E launchers are historical and must not be
+  relaunched without separate authorization.
+
+### E15 — Original P0 v1 mixed pretrained/random cache dispatch
+- **Label:** `INVALIDATED_IMPLEMENTATION`.
+- **Original research question:** Original P0 baseline dispatch/feature
+  identity check for random vs pretrained CBraMod features.
+- **Experiment/implementation:** v1 P0 result/script path later found to
+  dispatch mixed pretrained/random CBraMod features; retained historical v1
+  result file and `pilot/P0_CODE_REVIEW.md`.
+- **Source/commit references:** `pilot/P0_CODE_REVIEW.md`,
+  `pilot/p0/results/primary-cohort.json` (historical v1 artifact),
+  `pilot/p0/REPAIR_LEDGER.md`; corrected v2 in E5.
+- **Verification status:** invalidated defect confirmed and fixed in
+  correction-v2 with independent replay; v1 result not accepted.
+- **Scientific outcome:** original random-CBraMod r=-.0300/alpha/predictions/FC
+  ranking invalid; corrected random-CBraMod .2599; nonrandom P0 results
+  reproduce. Preserve failure history, never reuse v1 as evidence.
+- **Supports / does not support:** supports audit history and corrected
+  upstream contract only; does not support any current scientific result.
+- **Current relevance/dependency:** historical invalidated artifact marked
+  not-for-use; corrected v2 is active upstream dependency (E5).
+
+### E16 — F1a NeuroBOLT anchor README environment gate
+- **Label:** `INCONCLUSIVE_OR_DEFERRED` (blocked technical/anchor reproduction).
+- **Original research question:** Can an official NeuroBOLT README-faithful
+  anchor be established as a faithful supervised baseline?
+- **Experiment/implementation:** F1a environment recovery checks; blocked at
+  README environment gate (ACCRE `_manylinux.py` rejects required Matplotlib
+  3.7.5 wheel; no wheelhouse/MNE 1.4.2); no signal load/GPU/training;
+  `pilot/F1_NEUROBOLT_ANCHOR_REPORT.md`, `pilot/F1_ENVIRONMENT_RECOVERY_PLAN.md`.
+- **Source/commit references:** `pilot/F1_NEUROBOLT_ANCHOR_REPORT.md`,
+  `pilot/BASELINE_NEUROBOLT_REPORT.md`, `pilot/BASELINE_FIDELITY_AUDIT_REPORT.md`,
+  `pilot/f1a/*`.
+- **Verification status:** BLOCKED; environment/deviation documented, no
+  fabricated reproduction claim.
+- **Scientific outcome:** no anchor result; existing NeuroBOLT/UnEBOLT bridges
+  are historical exploratory, not exact reproductions.
+- **Supports / does not support:** supports fidelity limitations and why
+  baseline reproduction is partial; does not reject current supervision-
+  allocation question.
+- **Current relevance/dependency:** deferred/historical; no continuation
+  authorized.
+
+## Cross-branch ACM MM note
+
+ACM MM experiments/results (NeuroPlatonic/MM studies, TIL-1/TIL-1H, HAC/
+ds006040 etc.) live on `codex/acmmm-mm11` and are **not** ICME/ICML evidence.
+See [CROSS_PROJECT_BOUNDARY.md](CROSS_PROJECT_BOUNDARY.md). Historical ACM MM
+planning text in this branch (`pilot/ACMMM_POSITIONING.md`) is superseded for
+navigation and is not an active ICME scope authority.

@@ -1,32 +1,41 @@
 # Transfer Project Progress & Recovery Log
 
-## Current Research Objective
-**D1 — Supervised Training Capability and Cross-Modal Transfer Diagnosis** is
-authorized and in progress. D0 is **COMPLETE & ACCEPTED** (commit
-`da4ce3bb580f9d37e3c20f2e7b87acc5c1837cf9`), selecting Direction A refined:
-data- and adaptation-dependent cross-modal transfer. D1 implementation and
-training-fidelity gate is **COMPLETE (PASS)**; D1-B scientific execution is
-the current stage. A separately authorized **P1 paired-supervision allocation
-pilot is COMPLETE & VERIFIED** (see P1 section below). D2–D4 are not
-authorized. T1/GCPRA remain retired; privileged-fMRI remains paused; ACM MM
-remains independent. A separately authorized **P2 robustness pilot** and **P3
-mechanism decomposition are COMPLETE & VERIFIED** (CPU, existing training-role
-caches; see sections below). **P4-A independent validation qualification and
-protocol freeze is COMPLETE (preparation only)**. **P4-B0 bridge is COMPLETE &
-VERIFIED; P4-B1 bounded NATVIEW acquisition + pre-outcome qualification is
-BLOCKED_ELIGIBILITY_GATE — STOP REQUIRED** (0 eligible participants vs min 20;
-P4-B2/P4-B3 not started). **P4-R independent qualification audit is COMPLETE
-(CPU-only; verdict INFEASIBLE_UNDER_FROZEN_ELIGIBILITY; stop required)**,
-preserving P4-B1 original verdict; recommended next protocol is separately
-authorized alternative-cohort P4-S0 qualification only (not started).
+> **Authoritative current stage/authorization is `CURRENT_STAGE.md`; current
+> scope is `PROJECT_SCOPE.md`; cross-project boundary is
+> `docs/CROSS_PROJECT_BOUNDARY.md`.** This file is the chronological recovery
+> log; historical entries below are preserved evidence/context, not current
+> authorization.
 
-## Current Stage & Status
-- **Stage:** D1-A **COMPLETE (PASS)**; D1-B scientific execution **submitted and pending GPU resources**. D1-A evidence: `pilot/transfer/d1/D1_FIDELITY_REPORT.md`, `D1_VERIFICATION_REPORT.md`, `D1_READINESS_RECEIPT.json`; 9 regression tests pass, `py_compile` pass, fidelity job `15401380` completed with 229+15+8 CUDA/data checks + CPU partials all passing, zero failures.
-- **Active Branch:** `codex/t0-transfer` (draft PR #3, https://github.com/0oJimmyo0/EEG_fMRI/pull/3).
-- **Active Worktree:** `.work/t0-transfer/`.
-- **T1-E base local commit:** `6b408602594933d9f7d6b317699827649b6b4d3a`; D0 commit `da4ce3bb580f9d37e3c20f2e7b87acc5c1837cf9` is the D1 base. P1 closeout commit is `e01a058` (`P1: complete paired-supervision allocation pilot and verification`) on top of `40b72e6` (`D1: record A6000 queue audit and verified GitHub sync`); synchronized `origin/codex/t0-transfer` is updated with the P1 closeout push. Branch is synced with PR #3 head; `main` remains untouched.
-- **Remote tracking commit (verified synchronized):** updated in the P1 closeout push; verify local HEAD equals `origin/codex/t0-transfer` and PR #3 head after push. PR #3 remains draft.
-- **Scientific decisions:** T1 target-processing sensitivity direction **RETIRED**; GCPRA **RETIRED**; privileged-fMRI direction **PAUSED** (direct downstream adaptation never run); **D0 recommendations:** primary project = Direction A refined; Direction C as mandatory controls/aim; Direction B as sub-aim/calibration condition; Direction D deferred; D1 recommendation **GO conditional on separate authorization/fidelity gates**.
+## Current Research Objective (R0 consolidated, 2026-12-18)
+
+**More Subjects or More Samples? Representation-Dependent Supervision
+Allocation for EEG-to-fMRI Prediction** — at fixed total paired-supervision
+budget, how does distributing supervision across more participants vs more
+observations per participant change relative predictive utility of
+conventional EEG features and pretrained EEG foundation-model representations?
+Primary evidence: verified P1, P2, P3 and P4-B0 same-cohort discovery results
+(common-reference NMSE and representation-by-allocation interaction). See
+`PROJECT_SCOPE.md` and `docs/EVIDENCE_REGISTRY.md`.
+
+## Current Stage & Status (R0)
+
+- **P1–P3 COMPLETE; P4-B0 COMPLETE; P4-B1 BLOCKED; P4-R COMPLETE
+  (NATVIEW infeasible under tested gates); P4-S0 PROPOSED, NOT AUTHORIZED.**
+- **No independent external validation result exists.** No locked/development
+  NeuroBOLT data access is authorized. ACM MM (`codex/acmmm-mm11`) is a separate
+  read-only scope.
+- **R0 documentation/indexing/instruction cleanup complete:** root
+  `PROJECT_SCOPE.md`, `CURRENT_STAGE.md`, updated `README.md`, `AGENTS.md`,
+  concise `MEMORY.md`, and `docs/{CROSS_PROJECT_BOUNDARY,RESEARCH_HISTORY,
+  EVIDENCE_REGISTRY,SCRIPT_REGISTRY,LEGACY_INDEX,R0_VERIFICATION_REPORT,
+  R0_PRESERVED_ARTIFACT_HASHES,R0_PHYSICAL_CLEANUP_PROPOSAL}.md/json`; pre-R0
+  snapshots under `docs/history/`. No historical script/config/test/result/
+  receipt deleted, relocated or modified. Stop after R0; do not begin P4-S0.
+- **Historical note:** earlier entries below (D0/D1/T1/P1/P2/P3/P4-A/P4-B0/
+  P4-B1/P4-R) preserve the chronological recovery record; D1-B queue lines
+  below are historical, not current authorized work. Detailed history has also
+  been consolidated in `docs/RESEARCH_HISTORY.md`; full pre-R0 `MEMORY.md` is
+  preserved at `docs/history/MEMORY_PRE_R0.md`.
 
 ## P1 Bounded Pilot (2026-12-17)
 
@@ -462,14 +471,12 @@ Private D0 outputs (not committed): `.work/runs/t1-transfer/diagnosis-round2/t1_
 - **P4-R audit complete (2026-12-18):** independent CPU-only audit preserved B1 original verdict; strict timing3/40 sessions, montage19 12/22 participants, joint≤1; verdict INFEASIBLE_UNDER_FROZEN_ELIGIBILITY; recommended next protocol is separately authorized alternative-cohort P4-S0 qualification only. Stop after P4-R.
 
 ## Exact Next Action
-1. **P4-R complete — STOP.** P4-B1 original blocked verdict preserved; independent audit verdict `INFEASIBLE_UNDER_FROZEN_ELIGIBILITY` (montage19 12/22, strict timing3/22, joint1/22 vs min20/10). Do not run P4-B2/P4-B3 or any revised external experiment, extract targets/features, freeze roles, fit models, launch GPU jobs, substitute cohorts/datasets, or alter frozen protocol without a separate approved amendment and fresh readiness receipt.
-2. Recommended next protocol (not started, needs separate authorization): P4-S0 pre-outcome qualification of an alternative independent cohort (candidate ds006040; new access/version/manifest/resource approvals); do not auto-substitute or reuse NATVIEW caps/results. If reviewer chooses another protocol, specify and authorize it separately.
-3. Historical D1 queue items remain separate/not part of the current P4 stop; do not start unrelated new work automatically. P3/P4-B0/P4-R remain complete/verified with public/private artifacts preserved.
+1. **R0 complete — STOP.** Read `CURRENT_STAGE.md`, `PROJECT_SCOPE.md` and `docs/CROSS_PROJECT_BOUNDARY.md` before any future task. P4-B1 original blocked verdict and P4-R `INFEASIBLE_UNDER_FROZEN_ELIGIBILITY` remain preserved; no P4-B2/P4-B3 or revised external execution is authorized.
+2. **P4-S0 is proposed only, not authorized:** await explicit reviewer decision and separate protocol/resource/access approval before any alternative-cohort qualification, acquisition, extraction, roles, fitting or scoring; do not substitute cohorts or reuse NATVIEW caps/results automatically.
+3. Historical D1/D0/T1/ICME/ICML entries below are preserved context only; do not start unrelated historical work automatically. Pass P1–P4-B0/R artifacts and verification receipts remain intact.
 
 ## Recovery Instructions for a Fresh Agent
-- Read `AGENTS.md`, `pilot/SELF_AUDIT_PROTOCOL.md`, `pilot/BASELINE_FIDELITY_GATE.md`, `FAST_TRACK.md`, the three installed skills under `.agents/skills/`, then this file, `pilot/transfer/d1/` docs, and the `DIAGNOSIS_*` docs.
-- Inspect repository state with the commands in `DIAGNOSIS_VERIFICATION_REPORT.md` §1; do not reset/force-push/discard local commits.
-- Recover D1-A evidence from `.work/runs/d1-supervised-diagnosis/fidelity/partial-*.json` and `pilot/transfer/d1/D1_READINESS_RECEIPT.json`; recover D1-B status from `squeue -u "$USER"`, `.work/runs/d1-supervised-diagnosis/logs/`, and `.work/runs/d1-supervised-diagnosis/results/`.
-- Recover T1-E evidence from `.work/runs/t1-transfer/t1e-output/` (verified); D0 diagnostics can be regenerated read-only with `.work/env/neurobolt-replication/bin/python .work/t0-transfer/pilot/transfer/d0_diagnosis/t1_regularization_audit.py --root <repo> --worktree <repo>/.work/t0-transfer --outdir <repo>/.work/runs/t1-transfer/diagnosis-round2 --stages selection,prediction,features` (CPU; do not rerun T1 scientific fit). Then run `verify_d0_diagnostics.py` with the same paths.
-- Do **not** repeat T1 scientific runs; do **not** access development or locked-test signal arrays; do **not** revive retired/unauthorized methods (GCPRA/T1/privileged-fMRI S3); do **not** execute D2–D4 without new authorization; do **not** modify ACM MM worktree `.work/acmmm-mm11`; keep private data/IDs/raw predictions/credentials/checkpoints out of commits.
-- Current verified interpreter is the lexical path `.work/env/neurobolt-replication/bin/python` (do not realpath it).
+- Read `CURRENT_STAGE.md`, `PROJECT_SCOPE.md`, `docs/CROSS_PROJECT_BOUNDARY.md`, `AGENTS.md`, `pilot/SELF_AUDIT_PROTOCOL.md`, `pilot/BASELINE_FIDELITY_GATE.md`, the three installed skills under `.agents/skills/`, `docs/EVIDENCE_REGISTRY.md`, `docs/RESEARCH_HISTORY.md`, `docs/SCRIPT_REGISTRY.md`, `docs/LEGACY_INDEX.md`, `README.md`, `MEMORY.md`, then this file. Treat `FAST_TRACK.md`, `PROJECT_PLAN.md`, `pilot/ICME_*`, `pilot/ICML_*` and old plans as historical instructions, not authority.
+- Verify current state with read-only Git commands; do not reset/force-push/discard local commits or modify ACM MM worktree `.work/acmmm-mm11`. No experiment/GPU/data/feature/fit/outcome execution is authorized by R0.
+- Historical evidence/private roots referenced below are preserved; do not modify, rerun or delete them. P4-S0 proposal is in `pilot/transfer/p4/recovery/P4R_PROPOSED_PROTOCOL.md` and `P4R_SCIENTIFIC_DECISION.md`; wait for separate authorization.
+- Keep private data/IDs/raw predictions/credentials/checkpoints out of commits; stop on authorization conflicts.

@@ -1,0 +1,178 @@
+# Research History — Chronological Record
+
+Status: historical context and failure-preserving record, not current
+authorization. For current scope read [PROJECT_SCOPE.md](../PROJECT_SCOPE.md)
+and [CURRENT_STAGE.md](../CURRENT_STAGE.md); for status labels and per-entry
+evidence fields see [EVIDENCE_REGISTRY.md](EVIDENCE_REGISTRY.md). Historical
+negative results, failed gates, repaired implementation histories and original
+receipts are preserved; nothing here should be read as authorizing execution.
+
+## 1. Early paired EEG–fMRI work and initial ICME/ICML exploration
+
+- **Audit/plans (`audit_paired_npz.py`, `PROJECT_PLAN.md`, `FAST_TRACK.md`,
+  `pilot/ROUND2.md`, `pilot/ROUND3.md`, `pilot/ROUND4.md`)** established
+  leakage-aware simultaneous EEG–fMRI loading, the DiFuMo-64 ROI target
+  convention, grouped 12-train/5-development/5-locked-test participant
+  partition, and timing/orientation controls. Five NeuroBOLT test participants
+  / eight scans remain locked. These early plans and checklists are historical;
+  several pre-date the final verified datasets and are preserved in
+  `docs/history/FAST_TRACK_PRE_R0.md` and root history.
+- **Stage C / Stage D / ICME pilot (Dec 11–12):** exploratory four-calibration-
+  participant comparisons of LaBraM temporal pooling, view/masking ideas and
+  preprocessing/representation variants. The Stage C/D/ICME pilot reported
+  exploratory ROI correlations (e.g. frozen CBraMod ~0.275 vs band power ~0.249
+  under centered 1–45 Hz) and no consistent cross-backbone
+  preprocessing-by-pretraining interaction. These results are historical
+  exploratory evidence, not faithful supervised-baseline reproductions, not
+  independent confirmation, and their Platonic/view-learning hypotheses are
+  **not** current primary ICME contributions and were not exhaustively tested
+  as a central scientific rejection. Excluded directions: Platonic
+  representation alignment, modality complementarity, cross-modal dependence
+  intervention, multimodal fusion architecture, and multimodal domain
+  generalization (see `PROJECT_SCOPE.md`).
+- **ICML partial-alignment/privileged-fMRI exploration:** proposed
+  group-cross-fitted predictive reliability alignment under partial
+  observability (`pilot/ICML_RESEARCH_POSITIONING.md`,
+  `pilot/ICML_RESEARCH_QUESTIONS.md`) remained a proposal without a validated
+  neural method; later S0/S1/S2 resources and privileged-fMRI feasibility
+  (S2D-FIT, `pilot/ICML_S2D_FINAL_DECISION.md`) were exploratory, showed
+  convergence/feasibility limitations, and the direction was **PAUSED** without
+  disproving the downstream supervision hypothesis. It is not active primary
+  evidence and receives no new authorization.
+
+## 2. Data/feature/cache provenance and historical baseline bridges
+
+- **P0 cohort baseline and F0/F0.1/F0.2 baseline-fidelity audit:** correction-v2
+  fixed a real implementation defect in the original P0 v1 mixed
+  pretrained/random CBraMod cache dispatch; the v1 random-CBraMod result is
+  preserved only as `INVALIDATED_IMPLEMENTATION` (its random metrics, alpha,
+  predictions and FC ranking are invalid). Corrected P0 verified participant
+  correlations (on permitted training/development scans only: pretrained
+  CBraMod .2991, band power .2816, frozen LaBraM .2763, corrected random
+  CBraMod .2599), feature/encoder provenance, the role manifest, and F0.2
+  LaBraM replay. This is an active upstream verification dependency for P1–P3,
+  not external validation.
+- **Historical NeuroBOLT/UnEBOLT/CBraMod/LaBraM bridges and F1a:** four-person
+  calibration bridges (NeuroBOLT/UnEBOLT scalar/joint tasks, CBraMod C0–C4
+  bridge, frozen LaBraM/ridge checks) are historical exploratory comparisons
+  under partial fidelity; exact paper splits/training recipes and environments
+  had documented blockers (e.g. F1a README environment gate blocked; LaBraM
+  fork source divergence; generic vs task-trained checkpoint provenance). They
+  are not primary evidence for the current supervision-allocation question and
+  must not be relaunched without separate authorization.
+- **T1-E target-processing sensitivity / banded-ridge fusion direction:** tested
+  on complete 12-participant/15-scan training caches with verified archive
+  replay; all three prespecified screens failed (primary F1-vs-F5 `DID=+0.012329`
+  below .02; pretrained fusion `F7` failed at Q0/Q3; target-specific fit failed
+  all 8 families). Direction **RETIRED**; no T2 or locked/development test was
+  run. Original artifacts remain under `pilot/transfer/TRANSFER_T1_*` and
+  `pilot/transfer/t1/` (shared core/data modules remain active dependencies
+  for P1–P4).
+
+## 3. D0 diagnosis and D1 supervised diagnosis
+
+- **D0 (Dec 15):** recoverable retrospective regularization diagnostics,
+  historical evidence/training-recipe audit, novelty/gap matrix and proposed
+  plan (`pilot/transfer/DIAGNOSIS_*`, `pilot/transfer/d0_diagnosis/`). D0 was
+  accepted as exploratory diagnosis and motivated D1/P1; it is historical
+  exploratory evidence, not a primary result.
+- **D1 (Dec 15–17):** supervised diagnosis infrastructure, fidelity gate and
+  arm submissions; D1-A fidelity passed, while D1-B scientific execution was
+  incomplete/historical and artifacts carry documented audit caveats (not used
+  as P1 baseline; preprocessing/token-scale asymmetry, incomplete neural replay/
+  decision). The broad supervised-training direction is **INCONCLUSIVE/DEFERRED**
+  and is not authorized for continuation.
+
+## 4. P1–P3 current discovery evidence (active primary)
+
+- **P1 paired-supervision allocation pilot (`pilot/transfer/p1/`, commit
+  `e01a058`):** first frozen test of the fixed-budget participant-diversity
+  interaction on existing verified NeuroBOLT training caches (12 participants,
+  15 scans, four grouped outer folds, 288 CPU configurations; band power,
+  pretrained/random CBraMod, pretrained LaBraM Ridge families). Primary B=1440
+  interaction `I=-0.024388`, 10/12 negative, 3/3 draws negative (practical
+  pilot screen PASS; not significance/universal claims); supporting B=720
+  `I=-0.035036`, 10/12 negative, one draw positive. P1 independent replay
+  passed. It supports the bounded representation-dependent allocation signal;
+  it does not support external generalization, causal mechanism or
+  pretraining-specific causality.
+- **P2 selection-controlled robustness (`pilot/transfer/p2/`, commit
+  `5448f1d`):** P2-A independently refit all 288 P1 configurations (PASS:
+  max abs prediction diff 2.37e-7, metrics 8.9e-16); P2-B matched three-fold
+  selection on P1 allocations passed both budgets; P2-C balanced full-support
+  sampling passed B=720 (`I=-0.02320`, 11/12) but **failed** the primary B=1440
+  consistency screen (`I=-0.01749`, 8/12 vs 9/12 required), and fixed-alpha
+  controls did not reproduce a screened B1440 interaction. Net conclusion:
+  selection-robust but sampling-sensitive; narrowed to band-power vs
+  pretrained feature families and motivated the P3 mechanism decomposition.
+- **P3 allocation/sampling/readout-complexity decomposition
+  (`pilot/transfer/p3/`, commit `64ac489`):** 32 prespecified cells
+  (budgets × temporal placement × allocation policy × four readout arms),
+  960 unique fit units / 1,536 labeled configurations, independent postverify
+  PASS 960/960 after repair R5. All 32 cells showed negative `I` (range
+  `-0.07283` to `-0.02664`), 9–12/12 negative participants, 128/128 negative
+  cell-folds, 98.96% negative cell-draws. Allocation-policy effect ≤0.0038 at
+  B1440; temporal placement modulates magnitude without sign reversal;
+  effective-DF-matched/fixed-complexity arms remain negative; absolute N=9
+  benefit positive for both representations at B1440. Claim is same-cohort
+  discovery robustness, not causal proof; draws/participants overlap and are
+  not independent replicates. Five reporting-only P3 markdown corrections were
+  recorded separately in `pilot/transfer/p4/P4_P3_CLOSEOUT_AUDIT.md` without
+  changing outcomes/artifacts.
+
+## 5. P4 external-validation attempt and technical stop
+
+- **P4-A (`pilot/transfer/p4/`, commit `a0a75f5`):** read-only P3 closeout and
+  independent-cohort qualification; NATVIEW selected as sole candidate while
+  exact B1440/N3 (480 contiguous frames) was shown infeasible without
+  concatenation in NATVIEW/ds003768/ds006040; proposed duration-scaled
+  `B_ext=360` external protocol. Proposal only; no acquisition/execution.
+- **P4-B0 (`P4B_BRIDGE_*`, commit `ea47437`):** additive frozen amendment and
+  source/statistical audit; B360 discovery-cohort bridge on existing verified
+  training caches. 192/192 unique units, independent postverify PASS 192/192;
+  arm A `I=-0.03875` (10/12 negative; screen pass), C-fixed `I=-0.00516`
+  (8/12 negative; magnitude/consistency fail), mean ranking reversal only in
+  arm A, 36/192 upper-boundary alpha selections. C-fixed absolute effective df
+  changes 14.4 at B1440 → 3.6 at B360, so the bridge is descriptive
+  budget-transport only, **not** causal supervision-budget isolation; no
+  protocol change from bridge outcome.
+- **P4-B1 (`P4B_ACQUISITION_*`, `P4B_B1_*`, commit `9006631`):** isolated
+  nilearn/atlas/checkpoint pinning and acquisition readiness PASS; bounded
+  NATVIEW acquisition 436/436 objects, 4,808,204,848 decimal bytes, 33.3 s,
+  0 failed/extra/missing; pre-outcome qualification returned
+  **`BLOCKED_ELIGIBILITY_GATE`**: 0/40 sessions complete the frozen 26-channel
+  mapping (FT9/FT10 physically absent from the 61-EEG cap; extra bad-channel
+  omissions), original timing logic reported 37/40 valid, only 3/40 sessions
+  reached ≥120 contiguous frames, 0 eligible participants vs minimum 20/10.
+  Target/feature extraction, roles, fitting and outcome scoring were not run.
+  This is a **CLOSED_TECHNICAL_QUALIFICATION** and is not scientific
+  falsification of P1–P3.
+- **P4-R (`pilot/transfer/p4/recovery/`, commit `f68abd2`):** independent
+  CPU-only audit preserved P4-B1 code/receipt/verdict, reverified 436/436 raw
+  SHA-256 and 40/40 chanlocs/TSV/units/BOLD/motion metadata, and found
+  material P4-B1 defects: boundary-restored residual not enforced/official
+  ordering mismatch (old logic reproduces 37/40; corrected strict timing
+  **3/40 sessions / 3/22 participants**), C0 count-consistent only (not
+  established), fail-open boundary-duration skip, endpoint/resampling/preproc
+  edge omission, no raw content-SHA check, TSV-only channel check, and
+  session-vs-participant label. Official CBraMod/LaBraM channel semantics
+  verified; reduced montage requires fresh feature extraction (no pooling
+  conversion). Standard 10–20 19-channel single-run participants **12/22**
+  (15/22 session-union only); strict timing 3/22; joint **1/22**; fragmented
+  ≥120 joint 1/22; contiguous ≥120 joint **0/22** vs min 20/10. Fragmented
+  Design B deterministic rule and temporal-autocorrelation/effective-info
+  audit recorded; verdict **`INFEASIBLE_UNDER_FROZEN_ELIGIBILITY`**, stop.
+- **P4-S0 proposal:** separate-authorization alternative-cohort pre-outcome
+  qualification (candidate OpenNeuro ds006040, no automatic substitution) is
+  **PROPOSED_NOT_AUTHORIZED**; stop after R0 and await reviewer decision.
+
+## 6. ACM MM (separate track)
+
+Documents in this branch under `pilot/ACMMM_POSITIONING.md` and old root
+README text describe an earlier deferred alignment idea and are historical/
+superseded for cross-project navigation. The actual current ACM MM scope is on
+`codex/acmmm-mm11`, evolving through NeuroPlatonic/MM studies to the current
+TIL (Transportable Interaction Learning) multimodal-interaction/dependence
+observability and transport direction (TIL-1H active per D-093); see
+[CROSS_PROJECT_BOUNDARY.md](CROSS_PROJECT_BOUNDARY.md). No ICME/ICML results or
+data access are transferred to ACM MM or vice versa.
