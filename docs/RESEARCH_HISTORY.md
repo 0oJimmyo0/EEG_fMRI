@@ -162,9 +162,30 @@ receipts are preserved; nothing here should be read as authorizing execution.
   ≥120 joint 1/22; contiguous ≥120 joint **0/22** vs min 20/10. Fragmented
   Design B deterministic rule and temporal-autocorrelation/effective-info
   audit recorded; verdict **`INFEASIBLE_UNDER_FROZEN_ELIGIBILITY`**, stop.
-- **P4-S0 proposal:** separate-authorization alternative-cohort pre-outcome
-  qualification (candidate OpenNeuro ds006040, no automatic substitution) is
-  **PROPOSED_NOT_AUTHORIZED**; stop after R0 and await reviewer decision.
+- **P4-S0 metadata/source qualification (2026-12-18, after R0):** separately
+  authorized CPU-only, metadata/source-only pre-outcome qualification of
+  candidate OpenNeuro ds006040 v1.0.2 (bounded metadata comparison vs ds003768)
+  completed under `pilot/transfer/p4/alternative/`; **decision `NO-GO`** and
+  stop. No dataset payloads acquired, no GPU/features/fits/roles/outcomes/new
+  checkpoints. Nominal ds006040 release has 28 participants with paired EO/EC
+  rest and fMRIPrep BOLD, but actual technical eligibility is `UNKNOWN` from
+  metadata alone (rest common-montage availability, rest trigger/volume parity,
+  dummy-volume provenance, strict timing/edges, ≥120 contiguous support, target
+  geometry unverified); exact B1440/N3 is `FAILED` arithmetically. Read-only
+  committed ACM MM documentation at `8e389b1…` establishes prior exposure of
+  16/28 participants (8 development + 8 prospective qualification) and records
+  12 sealed/unavailable participants, so the ≥20 eligible / ≥10 untouched
+  evaluation gate fails under current authorization. Source inconsistencies
+  recorded (61 vs 63 cortical channels; "4 s" trigger text vs TR 2.0 s; 360 s
+  vs 190 TR=380 s; provider manifest sum 729,766,797,903 B vs snapshot-declared
+  185,217,929,633 B; ds003768 sidecar 250 Hz vs README 5000 Hz and no
+  derivatives). Conditional minimal-acquisition proposal Q0 644 objects /
+  466,843,377 B, Q1 224 objects / 16,190,249,905 B, optional ECON
+  +16,201,233,574 B; no acquisition/execution authorized. P4-B1/P4-R NATVIEW
+  verdicts/receipts remain preserved; P4-R reviewer qualifications recorded in
+  P4-S0 documents without modifying original receipts. Original P4-S0 proposal
+  is superseded historical context; stop after P4-S0 and await explicit
+  reviewer authorization.
 
 ## 6. ACM MM (separate track)
 

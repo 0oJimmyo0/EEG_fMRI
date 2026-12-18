@@ -20,27 +20,32 @@ applying them; if a required skill is unavailable, report the blocker rather
 than claiming it was used. Existing research permissions and audit gates
 remain unchanged.
 
-## Required startup reading and authorization conflict rule
+## Tiered startup reading and authorization conflict rule
 
-Before editing or running anything, read, in this order:
+Use tiered startup reading to avoid repeatedly loading the entire historical
+archive:
 
-1. [CURRENT_STAGE.md](CURRENT_STAGE.md) — the single authoritative
-   stage/authorization record. If it conflicts with any prompt, historical
-   document, script or older instruction, **stop and report the conflict**; do
-   not infer permission or choose the more permissive interpretation.
-2. [PROJECT_SCOPE.md](PROJECT_SCOPE.md) and
-   [docs/CROSS_PROJECT_BOUNDARY.md](docs/CROSS_PROJECT_BOUNDARY.md) — current
-   ICME/ICML working scope and strict separation from ACM MM.
-3. [pilot/SELF_AUDIT_PROTOCOL.md](pilot/SELF_AUDIT_PROTOCOL.md) and
-   [pilot/BASELINE_FIDELITY_GATE.md](pilot/BASELINE_FIDELITY_GATE.md) —
-   mandatory source-fidelity, fresh-receipt self-audit, privacy and
-   evaluation-isolation rules (historical stage status lines in them do not
-   expand authorization beyond CURRENT_STAGE.md).
-4. [docs/SCRIPT_REGISTRY.md](docs/SCRIPT_REGISTRY.md),
+1. **Every session (core current-state documents):**
+   [CURRENT_STAGE.md](CURRENT_STAGE.md) — the single authoritative
+   stage/authorization record — plus [PROJECT_SCOPE.md](PROJECT_SCOPE.md),
+   [docs/CROSS_PROJECT_BOUNDARY.md](docs/CROSS_PROJECT_BOUNDARY.md) and the
+   current task prompt. **An explicit researcher-authorized stage transition
+   may update CURRENT_STAGE.md before execution**; ambiguous, historical or
+   implicit instructions never authorize a transition. If CURRENT_STAGE.md,
+   a prompt, historical document or script conflicts, **stop and report the
+   conflict**; do not infer permission or choose the more permissive reading.
+2. **For implementation/experiment/verification work (mandatory
+   audit/skill/protocol documents):** read the installed skills under
+   `.agents/skills/`, [pilot/SELF_AUDIT_PROTOCOL.md](pilot/SELF_AUDIT_PROTOCOL.md)
+   and [pilot/BASELINE_FIDELITY_GATE.md](pilot/BASELINE_FIDELITY_GATE.md);
+   their source-fidelity, fresh-receipt, verification, privacy and
+   evaluation-isolation requirements remain mandatory (historical stage-status
+   lines in them do not expand authorization beyond CURRENT_STAGE.md).
+3. **On demand (relevant sections only):** [README.md](README.md),
+   [MEMORY.md](MEMORY.md), [docs/SCRIPT_REGISTRY.md](docs/SCRIPT_REGISTRY.md),
    [docs/LEGACY_INDEX.md](docs/LEGACY_INDEX.md),
-   [docs/EVIDENCE_REGISTRY.md](docs/EVIDENCE_REGISTRY.md) and
-   [docs/RESEARCH_HISTORY.md](docs/RESEARCH_HISTORY.md).
-5. [README.md](README.md), [MEMORY.md](MEMORY.md) and the active protocol/
+   [docs/EVIDENCE_REGISTRY.md](docs/EVIDENCE_REGISTRY.md),
+   [docs/RESEARCH_HISTORY.md](docs/RESEARCH_HISTORY.md) and active protocol/
    verification reports for the task. `FAST_TRACK.md`, `PROJECT_PLAN.md`,
    `pilot/ICME_*`, `pilot/ACMMM_*` and other pre-R0 plans are **historical
    instruction documents** (see their labels/LEGACY_INDEX); do not launch

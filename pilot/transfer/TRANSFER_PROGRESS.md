@@ -17,25 +17,86 @@ Primary evidence: verified P1, P2, P3 and P4-B0 same-cohort discovery results
 (common-reference NMSE and representation-by-allocation interaction). See
 `PROJECT_SCOPE.md` and `docs/EVIDENCE_REGISTRY.md`.
 
-## Current Stage & Status (R0)
+## Current Stage & Status (P4-S0 complete, 2026-12-18)
 
 - **P1–P3 COMPLETE; P4-B0 COMPLETE; P4-B1 BLOCKED; P4-R COMPLETE
-  (NATVIEW infeasible under tested gates); P4-S0 PROPOSED, NOT AUTHORIZED.**
+  (NATVIEW infeasible under tested gates); P4-S0 COMPLETE — metadata/source
+  qualification only, decision `NO-GO`, stop.**
+- **P4-S0 summary:** OpenNeuro ds006040 v1.0.2 (commit `70db5b1…`, CC0, 28
+  released participants; bounded metadata-only comparison vs ds003768 v1.0.13)
+  inspected from official publication/source/provider manifests and read-only
+  committed ACM MM docs. Technical eligibility from metadata alone is `UNKNOWN`
+  (rest standard-19 montage, rest trigger/volume parity, dummy provenance,
+  strict timing/edges, ≥120 contiguous support, BOLD/target geometry
+  unverified); exact B1440/N3 is `FAILED` arithmetically. Committed ACM MM docs
+  show **16/28 participants previously exposed** (8 development + 8 prospective
+  qualification) and **12 sealed/unavailable**, so ≥20 eligible / ≥10 untouched
+  evaluation gate fails under current authorization. Conditional minimal
+  acquisition Q0 (644 objects, 466,843,377 B) / Q1 (224 objects,
+  16,190,249,905 B) and proposed 19-channel protocol with mandatory matched
+  NeuroBOLT discovery bridge are proposals only. No dataset payload acquired, no
+  GPU/Slurm/features/targets/roles/fits/outcomes/new checkpoints; P4-B1/P4-R
+  receipts/verdicts and P4-R reviewer qualifications preserved.
 - **No independent external validation result exists.** No locked/development
   NeuroBOLT data access is authorized. ACM MM (`codex/acmmm-mm11`) is a separate
-  read-only scope.
+  read-only scope. Stop after P4-S0 and await separate reviewer authorization;
+  do not begin acquisition or any revised experiment.
 - **R0 documentation/indexing/instruction cleanup complete:** root
   `PROJECT_SCOPE.md`, `CURRENT_STAGE.md`, updated `README.md`, `AGENTS.md`,
   concise `MEMORY.md`, and `docs/{CROSS_PROJECT_BOUNDARY,RESEARCH_HISTORY,
   EVIDENCE_REGISTRY,SCRIPT_REGISTRY,LEGACY_INDEX,R0_VERIFICATION_REPORT,
   R0_PRESERVED_ARTIFACT_HASHES,R0_PHYSICAL_CLEANUP_PROPOSAL}.md/json`; pre-R0
   snapshots under `docs/history/`. No historical script/config/test/result/
-  receipt deleted, relocated or modified. Stop after R0; do not begin P4-S0.
+  receipt deleted, relocated or modified.
 - **Historical note:** earlier entries below (D0/D1/T1/P1/P2/P3/P4-A/P4-B0/
   P4-B1/P4-R) preserve the chronological recovery record; D1-B queue lines
   below are historical, not current authorized work. Detailed history has also
   been consolidated in `docs/RESEARCH_HISTORY.md`; full pre-R0 `MEMORY.md` is
   preserved at `docs/history/MEMORY_PRE_R0.md`.
+
+## P4-S0 Alternative-Cohort Metadata/Source Qualification (2026-12-18)
+
+- **Status:** COMPLETE — metadata/source only; decision **`NO-GO`** under current
+  authorization/exposure; stop. No dataset payload/raw signal/BOLD/derivative
+  TSV downloaded or opened; no feature/target extraction, roles, fits, outcome
+  scoring, GPU/Slurm job or new checkpoints.
+- **Deliverables (public-safe):**
+  `pilot/transfer/p4/alternative/{P4S0_DATASET_QUALIFICATION,P4S0_SOURCE_MAP,
+  P4S0_INDEPENDENCE_AUDIT,P4S0_MINIMAL_ACQUISITION_PLAN,P4S0_PROPOSED_PROTOCOL,
+  P4S0_RESOURCE_PLAN,P4S0_VERIFICATION_REPORT,P4S0_SCIENTIFIC_DECISION}.md` and
+  static verifier `p4s0_verify.py`. Updated `CURRENT_STAGE.md`, `MEMORY.md`,
+  `AGENTS.md` (tiered reading/explicit authorized transition), this file,
+  `docs/EVIDENCE_REGISTRY.md`, `docs/SCRIPT_REGISTRY.md`,
+  `docs/RESEARCH_HISTORY.md`; preserved R0/P4 historical artifacts,
+  `PROJECT_SCOPE.md`, `docs/CROSS_PROJECT_BOUNDARY.md`.
+- **Qualification findings:** ds006040 v1.0.2 is pinned/CC0 with 28 released
+  participants and paired EO/EC rest + fMRIPrep BOLD derivatives (sidecars
+  5000 Hz, 63 EEG+1 ECG, FCz, TR 2.0 s; no rest channels/events/scans TSVs).
+  Actual technical eligibility is `UNKNOWN`; exact B1440/N3 `FAILED`
+  arithmetically (nominal 360–380 s vs 960 s needed for 480 frames). Source
+  inconsistencies recorded (paper 61 vs 63 cortical electrodes; "every 4 s"
+  trigger text vs TR 2.0 s; 360 s vs 190 TR=380 s; provider manifest per-file
+  sum 729,766,797,903 B vs snapshot-declared 185,217,929,633 B; 13 duplicate
+  manifest names; ds003768 README 5000 Hz vs sidecar 250 Hz, no derivatives).
+- **Exposure/independence audit:** read-only committed ACM MM docs at HEAD
+  `8e389b1…` establish 16/28 participants previously exposed on active-task
+  GRAD/IMGRAD studies (8 development + 8 prospective qualification; one run
+  excluded `n_tp=188 != 190`) and 12 sealed/unavailable; no private ACM data/
+  caches/outcomes/sealed manifests opened; rest exposure beyond committed docs
+  `UNKNOWN`; exposed participants not claimed untouched; clean authorized pool
+  cannot meet ≥20 eligible / ≥10 untouched evaluation.
+- **Conditional proposals only:** Q0 metadata/header screen 644 objects
+  466,843,377 B; Q1 minimal eligibility payload 224 objects 16,190,249,905 B
+  (28 primary EOON runs ×8 derivative objects; ≤40 GB peak, ≤4 CPUh, zero GPU);
+  optional ECON +224/+16,201,233,574 B; proposed 19-channel protocol with fresh
+  features and mandatory matched NeuroBOLT discovery bridge before external
+  outcome scoring; thresholds unchanged; no acquisition/execution authorized.
+  P4-R reviewer qualifications recorded without changing P4-R/P4-B1 receipts or
+  NATVIEW NO-GO; no NATVIEW rerun.
+- **Next:** stop after P4-S0; await separate explicit reviewer authorization
+  addressing cross-project independence/exposure, bounded Q0/Q1 resources and
+  fresh qualification/bridge gates. Do not acquire ds006040/ds003768 files,
+  open sealed ACM MM participants or begin any experiment automatically.
 
 ## P1 Bounded Pilot (2026-12-17)
 
@@ -471,12 +532,12 @@ Private D0 outputs (not committed): `.work/runs/t1-transfer/diagnosis-round2/t1_
 - **P4-R audit complete (2026-12-18):** independent CPU-only audit preserved B1 original verdict; strict timing3/40 sessions, montage19 12/22 participants, joint≤1; verdict INFEASIBLE_UNDER_FROZEN_ELIGIBILITY; recommended next protocol is separately authorized alternative-cohort P4-S0 qualification only. Stop after P4-R.
 
 ## Exact Next Action
-1. **R0 complete — STOP.** Read `CURRENT_STAGE.md`, `PROJECT_SCOPE.md` and `docs/CROSS_PROJECT_BOUNDARY.md` before any future task. P4-B1 original blocked verdict and P4-R `INFEASIBLE_UNDER_FROZEN_ELIGIBILITY` remain preserved; no P4-B2/P4-B3 or revised external execution is authorized.
-2. **P4-S0 is proposed only, not authorized:** await explicit reviewer decision and separate protocol/resource/access approval before any alternative-cohort qualification, acquisition, extraction, roles, fitting or scoring; do not substitute cohorts or reuse NATVIEW caps/results automatically.
+1. **P4-S0 complete — STOP.** Read `CURRENT_STAGE.md`, `PROJECT_SCOPE.md` and `docs/CROSS_PROJECT_BOUNDARY.md` before any future task. P4-B1 original blocked verdict and P4-R `INFEASIBLE_UNDER_FROZEN_ELIGIBILITY` remain preserved; no P4-B2/P4-B3 or revised external execution is authorized.
+2. **P4-S0 decision `NO-GO`:** ds006040 metadata/source qualification is complete under `pilot/transfer/p4/alternative/`; no acquisition or experiment is authorized. Await separate explicit reviewer decision addressing cross-project exposure/independence (16/28 exposed, 12 sealed), bounded Q0/Q1 resources, fresh eligibility gates and mandatory matched 19-channel discovery bridge before any external scoring; do not substitute cohorts or reuse NATVIEW caps/results automatically.
 3. Historical D1/D0/T1/ICME/ICML entries below are preserved context only; do not start unrelated historical work automatically. Pass P1–P4-B0/R artifacts and verification receipts remain intact.
 
 ## Recovery Instructions for a Fresh Agent
 - Read `CURRENT_STAGE.md`, `PROJECT_SCOPE.md`, `docs/CROSS_PROJECT_BOUNDARY.md`, `AGENTS.md`, `pilot/SELF_AUDIT_PROTOCOL.md`, `pilot/BASELINE_FIDELITY_GATE.md`, the three installed skills under `.agents/skills/`, `docs/EVIDENCE_REGISTRY.md`, `docs/RESEARCH_HISTORY.md`, `docs/SCRIPT_REGISTRY.md`, `docs/LEGACY_INDEX.md`, `README.md`, `MEMORY.md`, then this file. Treat `FAST_TRACK.md`, `PROJECT_PLAN.md`, `pilot/ICME_*`, `pilot/ICML_*` and old plans as historical instructions, not authority.
 - Verify current state with read-only Git commands; do not reset/force-push/discard local commits or modify ACM MM worktree `.work/acmmm-mm11`. No experiment/GPU/data/feature/fit/outcome execution is authorized by R0.
-- Historical evidence/private roots referenced below are preserved; do not modify, rerun or delete them. P4-S0 proposal is in `pilot/transfer/p4/recovery/P4R_PROPOSED_PROTOCOL.md` and `P4R_SCIENTIFIC_DECISION.md`; wait for separate authorization.
+- Historical evidence/private roots referenced below are preserved; do not modify, rerun or delete them. P4-S0 completed metadata/source qualification with **NO-GO** in `pilot/transfer/p4/alternative/` (`P4S0_SCIENTIFIC_DECISION.md`); stop and await separate authorization.
 - Keep private data/IDs/raw predictions/credentials/checkpoints out of commits; stop on authorization conflicts.

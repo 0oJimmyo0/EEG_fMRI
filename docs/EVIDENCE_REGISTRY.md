@@ -316,8 +316,59 @@ scientifically rejected.
 - **Scientific outcome:** none yet.
 - **Supports / does not support:** motivates reviewer decision; does not
   establish feasibility, external transport, or permission.
-- **Current relevance/dependency:** explicit next decision point after R0; stop
-  until separately authorized.
+- **Current relevance/dependency:** historical proposal now superseded by
+  completed P4-S0 metadata/source qualification (E14); still no execution or
+  acquisition authorized; stop until separately authorized.
+
+### E14 — P4-S0 alternative-cohort metadata/source qualification (closed; NO-GO)
+- **Label:** `CLOSED_TECHNICAL_QUALIFICATION` — metadata/source inspection only;
+  no dataset payload acquired; scientific decision **NO-GO** under current
+  authorization/exposure.
+- **Original research question:** Could OpenNeuro ds006040 v1.0.2 (bounded
+  metadata comparison vs ds003768) meet fresh pre-outcome fixed-montage/timing/
+  support qualification for the central representation-by-allocation question
+  with ≥20 eligible / ≥10 untouched evaluation participants?
+- **Experiment/implementation:** P4-S0 metadata/source qualification only under
+  `pilot/transfer/p4/alternative/`: `P4S0_DATASET_QUALIFICATION.md`,
+  `P4S0_SOURCE_MAP.md`, `P4S0_INDEPENDENCE_AUDIT.md`,
+  `P4S0_MINIMAL_ACQUISITION_PLAN.md`, `P4S0_PROPOSED_PROTOCOL.md`,
+  `P4S0_RESOURCE_PLAN.md`, `P4S0_VERIFICATION_REPORT.md`,
+  `P4S0_SCIENTIFIC_DECISION.md`, plus public-safe static verifier
+  `p4s0_verify.py`. No acquisition, features/targets, roles, fitting or
+  outcomes.
+- **Source/commit references:** pinned ds006040 snapshot v1.0.2 commit
+  `70db5b19189043462a46772e814d70d252e8844d` / DOI
+  `10.18112/openneuro.ds006040.v1.0.2`; official paper DOI
+  `10.1038/s41597-026-06616-6` (PMC13066628); preprocessing repo commit
+  `1f751e0d1a0154bf64a5951156a49a78453028d6`; bounded ds003768 v1.0.13 commit
+  `a3b1ccbc491ab764618bda8611311eb710ebbe38`; read-only ACM MM committed HEAD
+  `8e389b131a54d1b996174d75cfb52b0702a81b1f`; started from R0 commit
+  `a0faa51a2303009bf512be8d457e079b0d68ecbd`.
+- **Verification status:** static/public-safe verification PASS (links,
+  allowlist/manifest arithmetic, source hashes, privacy, authorization stop);
+  no dataset acquisition or experiment. Exact provider manifest accounting:
+  24,942 records / 24,929 unique names, per-file sum 729,766,797,903 B vs
+  snapshot-declared 185,217,929,633 B (unreconciled); Q0 proposal 644 objects /
+  466,843,377 B; Q1 proposal 224 objects / 16,190,249,905 B; optional ECON
+  +224/+16,201,233,574 B.
+- **Scientific outcome:** no external outcome/result. Metadata/source
+  qualification found nominal 28-participant ds006040 v1.0.2 with paired EO/EC
+  rest but actual technical eligibility `UNKNOWN` (common 19-channel rest
+  montage, rest triggers/volume parity, dummy provenance, strict timing/edges,
+  contiguous ≥120 support, BOLD/target geometry all unverified); exact B1440/N3
+  `FAILED` arithmetically; committed ACM MM documentation establishes 16/28
+  participants prior exposed (8 development + 8 prospective qualification) and
+  12 sealed/unavailable, so ≥20 eligible / ≥10 untouched evaluation gate fails
+  under current authorization. Source inconsistencies recorded (61 vs 63
+  cortical channels; "4 s" trigger text vs TR 2.0 s; 360 s vs 190 TR=380 s;
+  ds003768 250 vs 5000 Hz sidecar/README conflict, no derivatives).
+- **Supports / does not support:** supports a justified NO-GO/stop under
+  current authorization and a conditional minimal-acquisition/protocol proposal;
+  does not establish ds006040 feasibility, external transport, scientific
+  falsification, or permission to open ACM MM sealed/private data.
+- **Current relevance/dependency:** closed technical qualification immediately
+  after R0; preserve P4-B1/P4-R NATVIEW verdicts/receipts and P4-R reviewer
+  qualifications; stop and await separate reviewer authorization.
 
 ### E12 — ICML partial-alignment / privileged-fMRI exploratory direction
 - **Label:** `INCONCLUSIVE_OR_DEFERRED` (paused; proposal not validated;

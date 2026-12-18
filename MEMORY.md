@@ -24,7 +24,8 @@
   is a separate branch/scope; see `docs/CROSS_PROJECT_BOUNDARY.md`.
 - **CURRENT_STAGE.md is the single authoritative authorization record.** If a
   prompt, historical doc or script conflicts, stop and report; do not infer
-  permission. R0 is documentation-only; no experiment is currently authorized.
+  permission. R0 is accepted; P4-S0 metadata/source qualification is complete
+  with a **NO-GO** decision and no implementation/experiment is authorized.
 
 ## 2. Current Stage
 
@@ -33,13 +34,24 @@
 - **P4-B1 BLOCKED** (`BLOCKED_ELIGIBILITY_GATE`, original receipt preserved).
 - **P4-R COMPLETE**: independent audit confirmed NATVIEW
   `INFEASIBLE_UNDER_FROZEN_ELIGIBILITY`; stop required.
-- **P4-S0 PROPOSED, NOT AUTHORIZED** (separately authorized alternative-cohort
-  pre-outcome qualification candidate ds006040; not begun).
+- **P4-S0 COMPLETE — metadata/source qualification only; decision `NO-GO`.**
+  Examined pinned OpenNeuro ds006040 v1.0.2 (commit `70db5b1…`, CC0, 28
+  released participants; bounded ds003768 metadata only), provider manifest,
+  official paper/repo docs and read-only committed ACM MM documentation; wrote
+  eight public-safe deliverables under `pilot/transfer/p4/alternative/` plus
+  lightweight static verifier `p4s0_verify.py`. Findings: technical eligibility
+  is `UNKNOWN` from metadata alone (rest montage/triggers/dummy/edges/support/
+  target all unverified); exact B1440/N3 `FAILED` arithmetically; committed
+  ACM MM docs show 16/28 participants previously exposed (8 dev + 8 prospective
+  qualification) and 12 sealed/unavailable, so ≥20 eligible / ≥10 untouched
+  evaluation gate fails under current authorization. Q0/Q1 minimal acquisition
+  allowlist is proposal-only (Q1 224 objects, 16,190,249,905 B); no dataset
+  payloads acquired, no GPU/Slurm/features/fits/roles/outcomes/checkpoints.
 - **No independent external validation result exists.**
 - **No locked/development NeuroBOLT data access is authorized.** Five test
   participants/eight scans stay locked; ACM MM sealed/reserved data closed.
-- R0 status: repository scope/navigation/instruction cleanup only; stop after
-  R0 and await explicit reviewer decision.
+- R0 accepted; stop after P4-S0 and await explicit reviewer decision. Preserve
+  P4-B1/P4-R NATVIEW verdicts, receipts and P4-R reviewer qualifications.
 
 ## 3. Accepted Results (Never Overclaim)
 
@@ -78,6 +90,16 @@
   montage19+strict timing 1/22; fragmented≥120 joint 1/22; contiguous≥120 joint
   0/22 vs min 20/10. Technical incompatibility, **not** scientific
   falsification; no external outcome.
+- **P4-S0 source/exposure qualification (2026-12-18):** ds006040 v1.0.2 source
+  discrepancies recorded (paper 61 vs sidecar/README 63 cortical channels;
+  paper "every 4 s" trigger vs TR 2.0 s; 360 s vs 190 TR=380 s; provider
+  manifest sum 729,766,797,903 B vs snapshot declared 185,217,929,633 B;
+  ds003768 sidecar 250 Hz vs README 5000 Hz, no derivatives). P4-R reviewer
+  qualifications recorded in P4-S0 docs (boundary residual ≠ physical
+  misalignment; 3.358 s not universal edge proof; whole-recording vs block-local
+  grids may differ; montage infeasibility only three tested candidates; changed
+  montage requires matched discovery bridge even with contiguous support).
+  Minimal Q0/Q1 acquisition and protocol are conditional proposals only; stop.
 
 ## 4. Active Dependencies / Evidence & Priorities
 
@@ -111,13 +133,17 @@
 
 ## 5. Exact Next Action & Pointers
 
-- **R0:** finish verified documentation/indexing/instruction cleanup, commit and
-  push public-safe docs to `codex/t0-transfer`, verify remote HEAD and draft
-  PR #3, then **stop**.
-- **After R0:** await explicit reviewer authorization for proposed P4-S0
-  alternative-cohort pre-outcome qualification or another specified protocol.
-  Do not begin P4-S0, acquire data, run GPU/features/fits/outcomes, or modify
-  ACM MM/other branches automatically.
+- **P4-S0 COMPLETE — STOP.** Commit/push verified public-safe P4-S0 artifacts on
+  `codex/t0-transfer` (draft PR #3), verify live remote HEAD and PR head, then
+  await explicit reviewer decision. Do not acquire ds006040/ds003768 data, open
+  ACM MM sealed/private files, execute features/targets/roles/fits/outcomes,
+  run a matched bridge or modify ACM MM/NATVIEW artifacts automatically.
+- **If reviewer reopens:** first resolve cross-project independence/exposure
+  (16/28 exposed, 12 sealed) and authorize exact bounded Q0/Q1 resources; any
+  future external scoring additionally requires fresh qualification proving
+  ≥20 eligible / ≥10 untouched evaluation participants and a matched 19-channel
+  NeuroBOLT discovery bridge before outcomes. See
+  `pilot/transfer/p4/alternative/P4S0_SCIENTIFIC_DECISION.md`.
 - **Authoritative pointers:** `CURRENT_STAGE.md`, `PROJECT_SCOPE.md`,
   `docs/CROSS_PROJECT_BOUNDARY.md`, `docs/EVIDENCE_REGISTRY.md`,
   `docs/RESEARCH_HISTORY.md`, `docs/SCRIPT_REGISTRY.md`,
