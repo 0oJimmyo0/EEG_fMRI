@@ -9,7 +9,9 @@ training-fidelity gate is **COMPLETE (PASS)**; D1-B scientific execution is
 the current stage. A separately authorized **P1 paired-supervision allocation
 pilot is COMPLETE & VERIFIED** (see P1 section below). D2–D4 are not
 authorized. T1/GCPRA remain retired; privileged-fMRI remains paused; ACM MM
-remains independent.
+remains independent. A separately authorized **P2 robustness pilot** and **P3
+mechanism decomposition are COMPLETE & VERIFIED** (CPU, existing training-role
+caches; see sections below).
 
 ## Current Stage & Status
 - **Stage:** D1-A **COMPLETE (PASS)**; D1-B scientific execution **submitted and pending GPU resources**. D1-A evidence: `pilot/transfer/d1/D1_FIDELITY_REPORT.md`, `D1_VERIFICATION_REPORT.md`, `D1_READINESS_RECEIPT.json`; 9 regression tests pass, `py_compile` pass, fidelity job `15401380` completed with 229+15+8 CUDA/data checks + CPU partials all passing, zero failures.
@@ -86,6 +88,73 @@ remains independent.
   / 639.50 MB private archives; postverify 1440/1440 PASS (max abs
   `5.44e-7`, selection replay 1152/1152 alpha match, curve diff `0.0`).
 
+## P3 Allocation, Sampling and Readout-Complexity Decomposition (2026-12-17)
+
+- **Status:** P3 explanatory decomposition **COMPLETE & VERIFIED** on
+  `codex/t0-transfer`; P1/P2 and active D1 jobs untouched. Public-safe
+  code/config/audit/protocol/results/decision/verification/repair/receipts
+  under `pilot/transfer/p3/`; private outputs under
+  `.work/runs/p3-allocation-mechanism/`.
+- **Pre-fit audit (`P3_AUDIT.json`, `P3_P2_SAMPLING_AUDIT.md`):** 864/864
+  P2-C allocations replayed and archive hashes verified. P2-C N=3 had only
+  **3 unique unordered triples repeated 3×/fold** (each participant 3× but only
+  9/36 pairs co-occur, 27 never); N=6 3 subsets repeated 3×; N=9 all 9 each
+  draw. P2-C temporal starts never reached final valid slot (per-fold union
+  coverage 96.7–99.7%). Selected alpha 10/100/1000 = 249/562/53 (53 upper
+  boundary); effective df mean 14.15, median 6.73; 53 boundary selections
+  effective df mean 0.65 (near-mean readout, not interior optimum; same
+  normalized alpha imposes different actual penalty by budget/family).
+  Preserved P1/P2 finding as design limitation, not automatic invalidation.
+- **Frozen design:** seed `20261219`; 4 outer folds; B=720/1440; N=3/9;
+  primary families band power and pretrained pooled CBraMod; 2×2 temporal
+  placement (`anchor` centered vs `fullsup` uniform over all valid starts,
+  common quantile, temporally nested, identical at L=480) × allocation policy
+  (12 distinct seeded random triples vs 12-block affine-plane BIBD `AG(2,3)`:
+  each participant 4×, every unordered pair exactly 1×); 12 draws/fold/policy;
+  N=9 includes all 9 outer-fit participants; 1,536 labels deduplicate to
+  **960 unique fit units** (240/fold; N=9 policy pairs share 384 units; B1440
+  N3 anchor/fullsup share 192 units). Arms: A matched 3-fold selected alpha
+  (11-point grid), B fixed alpha=10, C matched 3-fold effective-DF-selected
+  complexity (rho grid `0.001..0.05`, target `kappa=rho*n_fit`, train-only SVD
+  bisection), Cf fixed rho=0.01. Inner partitions depend only on sorted
+  allocated participant set (`p3-inner3|20261219|` + pipe-joined sorted IDs).
+- **Results (`P3_RESULTS.json`/`P3_RESULTS.md`):** negative `I` in **32/32
+  cells** (`-0.07283..-0.02664`), 9–12/12 negative participants, all 128
+  cell-folds negative, 98.96% of cell-draws negative. B1440 selected alpha A:
+  anchor random `-0.04431` / bibd `-0.04386`, fullsup random `-0.05581` /
+  bibd `-0.05535`; B fixed alpha `-0.0514..-0.0573`; C selected complexity
+  `-0.0439..-0.0514`; Cf fixed complexity `-0.0618..-0.0675`; B720 all
+  negative `-0.0266..-0.0728`. Allocation policy effect at B1440 ≤0.0038
+  (≤0.0001 for A/C); placement effect `-0.01150..+0.00324` (magnitude mod,
+  no sign reversal); B1440 placement×allocation on I structurally 0. Absolute
+  N=9 benefit B1440 positive all cells: BP mean +0.07266, PT +0.01854; B720
+  BP +0.05951 all positive, PT +0.01227 with four C-fixed cells marginally
+  negative. Arm A alpha 10/100/1000 = 365/470/125 (125 upper boundary); arm C
+  rho counts 54/80/96/264/380/86; achieved df mean A 12.52, B 27.44, C 17.00,
+  Cf 10.08; max target rel err `4.93e-16`.
+- **Decision (`P3_SCIENTIFIC_DECISION.md`):** supported claim =
+  **representation-dependent allocation robust to sampling policy and readout
+  complexity** (same-cohort, not causal proof; magnitude sensitive to
+  placement/readout; no cell promoted into replacement primary result).
+  Absolute N=9 benefit exists for both representations at B1440; negative
+  interaction is a relative difference in returns to participant coverage.
+  Proposed title/claim, remaining evidence requirements and smallest
+  independent validation design (new independent cohort, ≥12 participants
+  matching 4×9-fit/3-held geometry, one preregistered primary test with B1440
+  arm A + C-fixed control, participant-level uncertainty) are in the decision
+  file. No extra same-cohort sweeps.
+- **Verification:** fresh readiness receipt PASS (12/12 tests, 9 compiled,
+  1,536 labels/960 units design checks, BIBD 12 blocks/4 appearances/36
+  pairs×1, 5,184 nesting checks, 2,880 inner-budget checks, parity Ridge diff
+  `1.95e-14`, target rel err `2.96e-16`, synthetic profile 1.246 s / 545 MB
+  RSS); full refit after repair R5 (tuple-stringified inner seed payload
+  caught by postverify 384 N=9 failures; fixed to pipe-joined seed, regression
+  test added, fresh receipt, stale private units deleted/refit): 960 units,
+  0 resumed, 1,703.6 MB private archives, 332.4 s wall; independent postverify
+  **960/960 PASS** (max abs pred `2.38e-7`, rel `5.90e-8`, metric/curve/DF/
+  alpha-map diff `0.0`, target rel err `4.93e-16`). R1–R5 in
+  `P3_REPAIR_LEDGER.md`. Stop after P3 commit/push and remote/PR verification.
+
 ## D1 Current State (2026-12-15)
 - **Frozen protocol/config:** `pilot/transfer/d1/D1_FROZEN_PROTOCOL.md`, `D1_CONFIG.json`, `D1_SOURCE_MAP.md`, `D1_TRAINING_RECIPE_AUDIT.md`, `D1_REPAIR_LEDGER.md`, `D1_RESOURCE_PROFILE.md`.
 - **Arms:** B0 band power Ridge; B1 frozen pooled pretrained CBraMod Ridge; B2 frozen pooled random12345 CBraMod Ridge; U1 official-source UnEBOLT joint-64; C1/C2 frozen native-token pretrained/random CBraMod + matched linear head; C3/C4 full fine-tune / architecture-matched scratch CBraMod.
@@ -148,6 +217,7 @@ Private D0 outputs (not committed): `.work/runs/t1-transfer/diagnosis-round2/t1_
 ## Exact Next Action
 1. Monitor pending D1-B jobs `15401391–15401395` (C3, C4, C1, C2, U1) until A6000 slots release; then verify exact fold/seed coverage, checkpoints, curves and resource usage. Do not resubmit duplicates.
 2. After all arms complete, run `pilot/transfer/d1/replay.py` for all arms with default (non-partial); require all archive checks pass, then write `D1_RESULTS.json` (public-safe), `D1_EXECUTION_REPORT.md`, `D1_EXECUTION_RECEIPT.json`, `D1_SCIENTIFIC_DECISION.md`, update `D1_VERIFICATION_REPORT.md` and this progress file, commit and push to `origin/codex/t0-transfer`. Stop after D1; do not execute D2–D4.
+3. P3 is complete and verified; stop after P3 commit/push and remote/PR verification. Researcher review of `P3_SCIENTIFIC_DECISION.md` is required before any independent-cohort confirmation, additional same-cohort exploratory sweeps, D2–D4, new feature extraction, or locked evaluation. No automatic acquisition/model development.
 
 ## Recovery Instructions for a Fresh Agent
 - Read `AGENTS.md`, `pilot/SELF_AUDIT_PROTOCOL.md`, `pilot/BASELINE_FIDELITY_GATE.md`, `FAST_TRACK.md`, the three installed skills under `.agents/skills/`, then this file, `pilot/transfer/d1/` docs, and the `DIAGNOSIS_*` docs.

@@ -29,6 +29,23 @@
   `.work/runs/p2-allocation-robustness/`; recommended smallest P3 is a 2×2
   temporal-placement × participant-allocation decomposition on existing
   training caches.
+- **Completed P3 Mechanism Decomposition (2026-12-17):** Allocation, Sampling
+  and Readout-Complexity Decomposition **COMPLETE & VERIFIED** (fresh
+  readiness `PASS`, 960 unique units / 1,536 labels refit after repair R5,
+  independent postverify `960/960 PASS`). Pre-fit audit of P2-C confirmed only
+  3 unique N=3 triples repeated 3×/fold, 9/36 pairs co-occurring, final
+  temporal boundary unreachable, 53 alpha=1000 boundary selections with
+  near-mean effective df (~0.65); P1/P2 preserved as design-limited findings.
+  P3 result: negative `I` in **32/32 cells** (`-0.07283..-0.02664`), negative
+  per-fold interactions, negative in 98.96% cell-draws; allocation policy
+  effect ≤0.0038 at B1440, placement effect `-0.0115..+0.0032` at B1440 (no
+  sign reversal), effective-DF-matched arms still negative (`C` B1440
+  `-0.0439..-0.0514`, `C-fixed` `-0.0618..-0.0675`), absolute N=9 benefit
+  positive for both representations at B1440 (BP mean +0.0727, PT +0.0185).
+  **Decision:** representation-dependent allocation robust to sampling policy
+  and readout complexity (not causal proof; magnitude sensitive to placement/
+  readout; same-cohort discovery). Public artifacts under `pilot/transfer/p3/`;
+  private outputs under `.work/runs/p3-allocation-mechanism/`.
 - **D1 Historical State:** D1 artifacts remain exploratory with audit caveats
   documented in `pilot/transfer/p1/P1_NOVELTY_AND_HISTORICAL_AUDIT.md`
   (preprocessing wording drift, token-scale asymmetry, flattened native head,
@@ -116,6 +133,65 @@
   postverify 1440/1440 PASS (max abs `5.44e-7`, rel `5.92e-8`, metric
   `4.0e-15`; 1152/1152 selection replay alpha match, max curve diff `0.0`).
 
+## 2c. P3 Mechanism Decomposition Results & Verification (2026-12-17)
+
+- **Question/decision:** explain P2 representation-dependent allocation
+  effect, not recover a positive screen. Supported claim:
+  **representation-dependent allocation robust to sampling policy and readout
+  complexity** within same-cohort CPU Ridge setting; not causal proof. See
+  `pilot/transfer/p3/P3_SCIENTIFIC_DECISION.md`.
+- **Pre-fit P2-C audit (`P3_AUDIT.json`):** 864/864 allocations replayed, 864
+  archive hashes verified; N=3 only 3 unique triples repeated 3× per fold
+  (each participant 3×; 9/36 pairs co-occur, 27 never), N=6 3 subsets repeated
+  3×, N=9 all 9 each draw; P2-C `floor(q*(501-L))` never reaches final valid
+  start (coverage 96.7–99.7% per fold); selected alpha 10/100/1000 =
+  249/562/53 (53 upper boundary), effective df mean 14.15 median 6.73, 53
+  boundary selections effective df mean 0.65 (near-mean readout). P1/P2
+  preserved; sampling-design limitation documented.
+- **Frozen P3 design:** seed `20261219`; 4 outer folds; B=720/1440; N=3/9;
+  primary families band power + pretrained pooled CBraMod; 2×2 `anchor` vs
+  `fullsup` temporally nested common quantile × 12 distinct random triples vs
+  12-block affine-plane BIBD (`AG(2,3)`: each participant 4×, every pair 1×);
+  12 draws/fold/policy; N=9 all fit participants under both policies; 1,536
+  labeled configs → **960 unique fit units** (240/fold; N=9 policy pairs share
+  384 units; B1440 N3 anchor/fullsup share 192 units); arms A matched 3-fold
+  selected alpha (11-point grid), B fixed normalized alpha=10, C matched
+  3-fold effective-DF complexity selection (rho grid 0.001..0.05, target
+  kappa=rho·n_fit, 300-step train-only SVD bisection), C-fixed rho=0.01;
+  inner partitions depend only on sorted allocated participant set (payload
+  `p3-inner3|20261219|` + pipe-joined sorted participants).
+- **Primary results (all 32 cells):** `I` negative in 32/32 (`-0.07283` to
+  `-0.02664`), negative participants 9–12/12, all 128 cell-folds negative,
+  98.96% of 384 cell-draws negative. B1440 selected alpha A: anchor random
+  `-0.04431` / bibd `-0.04386`, fullsup random `-0.05581` / bibd `-0.05535`;
+  fixed alpha B `-0.0514..-0.0573`; selected complexity C
+  `-0.0439..-0.0514`; fixed complexity Cf `-0.0618..-0.0675`. B720 range
+  `-0.0266..-0.0728`. Allocation-policy effect at B1440 ≤0.0038 (≤0.0001 for
+  A/C); placement effect B1440 `-0.01150..+0.00324` (modifies magnitude, no
+  sign reversal; B1440 placement×allocation on I structurally 0 because L=480
+  N3 placement coincides and N9 policy includes all participants). Absolute
+  N improvement B1440 all cells positive: BP mean +0.07266 (range
+  +0.06565..+0.08718), PT mean +0.01854 (+0.00487..+0.03048); B720 BP +0.05951
+  all positive, PT +0.01227 with four fixed-complexity cells marginally
+  negative (`-0.00295..-0.00039`).
+- **Diagnostics (960 units):** arm A selected alpha 10/100/1000 =
+  365/470/125 (125 upper boundary, no lower; inner agreement 65.0%); arm C
+  selected rho counts 54/80/96/264/380/86 for 0.001..0.05, boundary 54/86;
+  achieved effective df mean: A 12.52, B 27.44, C-selected 17.00, C-fixed
+  10.08; max target rel error `4.93e-16`.
+- **Gates/verification:** 12/12 synthetic tests; 9/9 compiled; design checks
+  1,536 labels/960 units, BIBD 12 blocks/4 appearances/36 pairs×1, 5,184
+  nesting checks, 2,880 inner budget checks, parity Ridge diff `1.95e-14`,
+  target rel err `2.96e-16`; synthetic profile 1.246 s wall / 545 MB RSS;
+  fresh readiness receipt PASS bound all code/config/audit/reused sources;
+  full refit after repair R5: 960 units, 0 resumed, 1,703.6 MB private
+  archives, 332.4 s wall; independent postverify **960/960 PASS** (max abs
+  pred `2.38e-7`, rel `5.90e-8`, metric diff `0.0`, curve diff `0.0`, DF diff
+  `0.0`, alpha-map diff `0.0`, target rel err `4.93e-16`). R5 failure (first
+  postverify FAIL 384 N=9 units due to tuple-stringified inner seed payload)
+  is preserved in `P3_REPAIR_LEDGER.md`; fixed, regression-tested, invalidated
+  and refit. P1/P2 untouched.
+
 ## 3. P1 Artifacts
 
 Public (`pilot/transfer/p1/`): `p1_config.py`, `p1_common.py`, `sampling.py`,
@@ -147,6 +223,22 @@ Private (not committed): `.work/runs/p2-allocation-robustness/` containing
 `analysis/p2_aggregate_private.json`, `analysis/p2_postverify_private.json`,
 `logs/`, and `execution_receipt.json`.
 
+## 3c. P3 Artifacts
+
+Public (`pilot/transfer/p3/`): `p3_config.py`, `p3_common.py`, `p3_sampling.py`,
+`p3_fitting.py`, `p3_runner.py`, `p3_audit.py`, `p3_aggregate.py`,
+`p3_verify.py`, `test_p3.py`, `P3_CONFIG.json`, `P3_FROZEN_PROTOCOL.md`,
+`P3_SOURCE_MAP.md`, `P3_AUDIT.json`, `P3_P2_SAMPLING_AUDIT.md`,
+`P3_READINESS_RECEIPT.json`, `P3_POSTVERIFY.json`, `P3_RESULTS.json`,
+`P3_RESULTS.md`, `P3_SCIENTIFIC_DECISION.md`, `P3_VERIFICATION_REPORT.md`,
+`P3_REPAIR_LEDGER.md`.
+
+Private (not committed): `.work/runs/p3-allocation-mechanism/` containing
+`predictions/*.npz` (960 mode-0400 archives, 1,703.61 MB),
+`results_private/*.json`, `analysis/p2c_sampling_audit_private.json`,
+`analysis/p3_aggregate_private.json`, `analysis/p3_postverify_private.json`,
+superseded failed-verification evidence, `logs/`, `execution_receipt.json`.
+
 ## 4. Constraints & Next Action
 
 - Keep verified interpreter lexical path
@@ -154,7 +246,7 @@ Private (not committed): `.work/runs/p2-allocation-robustness/` containing
 - Preserve PR #3 as draft; no force-push/merge; keep participant/scan IDs,
   private manifests, raw arrays/predictions, checkpoints and credentials out
   of commits. Advanced D1/E/F and P1 follow-up work require new authorization.
-- **Next action:** researcher review of P2 verified results/decision; no
-  automatic launch of P3 mechanism decomposition, D2–D4, new feature
-  extraction, or locked evaluation. P3 requires fresh authorization and
-  readiness receipt.
+- **Next action:** researcher review of P3 verified results/decision; stop
+  after P3 commit/push and remote/PR verification. No automatic same-cohort
+  exploratory sweeps, independent-cohort acquisition, D2–D4, new feature
+  extraction, or locked evaluation.
