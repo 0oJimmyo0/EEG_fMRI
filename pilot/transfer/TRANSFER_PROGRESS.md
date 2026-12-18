@@ -17,11 +17,41 @@ Primary evidence: verified P1, P2, P3 and P4-B0 same-cohort discovery results
 (common-reference NMSE and representation-by-allocation interaction). See
 `PROJECT_SCOPE.md` and `docs/EVIDENCE_REGISTRY.md`.
 
-## Current Stage & Status (P4-S0 complete, 2026-12-18)
+## Current Stage & Status (P5-A complete, 2026-12-18)
 
 - **P1–P3 COMPLETE; P4-B0 COMPLETE; P4-B1 BLOCKED; P4-R COMPLETE
-  (NATVIEW infeasible under tested gates); P4-S0 COMPLETE — metadata/source
-  qualification only, decision `NO-GO`, stop.**
+  (NATVIEW infeasible under tested gates); P4-S0 COMPLETE — accepted `NO-GO`
+  under current authorization; P5-A COMPLETE — confirmatory validation strategy
+  and protocol audit only, STOP after P5-A awaiting separate P5-B authorization.**
+- **P5-A summary:** read-only role/exposure/contract/strategy audit completed
+  under `pilot/transfer/p5/` (`P5A_VALIDATION_STRATEGY.md`,
+  `P5A_LOCKED_TEST_EXPOSURE_AUDIT.md`, `P5A_PROPOSED_INTERNAL_PROTOCOL.md`,
+  `P5A_STATISTICAL_ANALYSIS_PLAN.md`, `P5A_EXTERNAL_ROLE_FEASIBILITY.md`,
+  `P5A_RESOURCE_PLAN.md`, `P5A_VERIFICATION_REPORT.md`,
+  `P5A_SCIENTIFIC_DECISION.md`, `p5a_verify.py`). Findings: immutable
+  NeuroBOLT roles 12 training/15 scans, 5 exposed development/6 scans, 5
+  locked-test/8 scans; no authorized/recorded prior experiment accessed
+  locked-test outcomes (documentation-only negative limitation recorded);
+  P0/P3 feature/target contracts reproducible with pinned official sources/
+  checkpoints and fresh receipts. Proposed P5-B bounded one-shot locked-test
+  internal confirmation: B=1440 primary/B=720 supporting, Arm A selected-alpha
+  primary/Arm C-fixed rho=.01 control, 4 discovery universes (9 fit each from
+  12 participants), 768 outer fits/1,152 Arm-A inner partitions, training-only
+  common-reference NMSE; n=5 exact sign-flip min one-sided p=.03125/two-sided
+  p=.0625, 126 bootstrap resamples, low power, no external-cohort/adequate-
+  power claim. Strategy A recommended as next executable stage with exact
+  caps (≤1 GB transfer, ≤5 GiB storage, ≤8 CPU-core-h, ≤0.5 A6000 GPU-h,
+  0 new checkpoints/training); Strategy B ds006040 conditional only (16/28
+  exposed vs 12 sealed; deterministic/nonrandom selection; no committed
+  continuing ACM MM scientific need established but no release/authorization;
+  P4-S0 NO-GO preserved); Strategy C discovery-only fallback. No data access,
+  acquisition, extraction, roles, fits, outcomes, GPU/Slurm or new checkpoints
+  in P5-A.
+- **P4-S0 summary (preserved):** OpenNeuro ds006040 v1.0.2 metadata/source
+  qualification only, decision `NO-GO`; no dataset payload acquired; Q0/Q1
+  proposal only; P4-S0 verifier checks documentation consistency/links/hardcoded
+  arithmetic/stop records, not independent manifest truth or technical
+  eligibility.
 - **P4-S0 summary:** OpenNeuro ds006040 v1.0.2 (commit `70db5b1…`, CC0, 28
   released participants; bounded metadata-only comparison vs ds003768 v1.0.13)
   inspected from official publication/source/provider manifests and read-only
@@ -53,6 +83,53 @@ Primary evidence: verified P1, P2, P3 and P4-B0 same-cohort discovery results
   below are historical, not current authorized work. Detailed history has also
   been consolidated in `docs/RESEARCH_HISTORY.md`; full pre-R0 `MEMORY.md` is
   preserved at `docs/history/MEMORY_PRE_R0.md`.
+
+## P5-A Confirmatory Validation Strategy and Protocol Audit (2026-12-18)
+
+- **Status:** COMPLETE — preparation and read-only audit only; STOP after P5-A,
+  await separate explicit P5-B authorization. No locked/development NeuroBOLT
+  data, ds006040/ds003768 payload, ACM MM private/sealed data, feature/target
+  extraction, role release, fitting, outcome scoring, GPU/Slurm job or new
+  checkpoint occurred. Starting verified commit `6caa52f7842ea94cab95b9e2896034e0ed773e93`.
+- **Role/exposure audit:** immutable participant-disjoint NeuroBOLT roles
+  12 training/15 scans, 5 exposed development/6 scans, 5 locked-test/8 scans;
+  P0 role manifest SHA-256 `dc542c4f…9bc120`; development repeatedly exposed in
+  committed P0/F0/CBraMod/UnEBOLT/NeuroBOLT/pilot reports; no committed/
+  authorized prior experiment accessed locked-test outcomes (residual
+  unlogged-private-access limitation stated); feature/target contract
+  reproducible with pinned code/checkpoints/sources and fresh readiness.
+- **Proposed internal protocol/SAP:** four discovery universes (12 participants,
+  9 fit/universe), BIBD N=3 vs N=9, full-support placement, B=1440 primary/B=720
+  supporting, Arm A selected-alpha primary/Arm C-fixed rho=.01 controls,
+  768 outer/1,152 Arm-A inner fits, training-only common-reference NMSE,
+  one-shot evaluation on 5 locked-test participants/8 scans only. n=5 exact
+  sign-flip min one-sided p=.03125/two-sided p=.0625; bootstrap 126 distinct
+  resamples/coarse; planning-proxy MDD80 ≈.0631 two-sided/.0510 one-sided;
+  no independent-cohort or adequate-power claim. Discovery-informed condition
+  selection explicitly documented.
+- **ds006040 conditional external role audit:** 16/28 exposed (8 dev + 8
+  prospective qual) vs 12 sealed; conditional design 10 training-core
+  (deterministic metadata-only from exposed 16; attrition tolerance≤6) and ≥10
+  untouched evaluation (from 12 sealed; attrition tolerance≤2), evaluation
+  isolation; deterministic ID-order/nonrandom selection implies selection-bias
+  caveats. Committed ACM MM current TIL-1H scope uses HAC; no committed active
+  protocol establishes continuing need for 12 sealed; absence of need is not
+  release and sealed policy remains. P4-S0 NO-GO preserved; no release/access.
+- **P4-S0 verifier limitation:** `p4s0_verify.py` checks documentation
+  consistency/links/hardcoded arithmetic/stop records only—not independent
+  provider-manifest truth or actual eligibility; additional source-level/
+  empirical verification required before future acquisition (recorded in
+  `P5A_VERIFICATION_REPORT.md`).
+- **Strategy decision:** recommend **P5-B bounded one-shot NeuroBOLT locked-test
+  internal confirmation** as next executable stage for separate explicit
+  authorization (5 locked-test participants/8 scans only; transfer ≤1 GB if
+  needed estimated 354,483,104 B; storage ≤5 GiB; CPU ≤8 core-h; GPU ≤0.5
+  A6000 GPU-h; 0 new checkpoints/training; no development access/external
+  dataset/ACM changes; frozen protocol/readiness/evaluation-isolation/one-shot/
+  independent replay/stop rules). Strategy B ds006040 conditional only not
+  executable now; Strategy C discovery-only transparent fallback.
+- **Next:** stop after P5-A; await separate explicit reviewer authorization for
+  P5-B or another specified protocol; do not execute automatically.
 
 ## P4-S0 Alternative-Cohort Metadata/Source Qualification (2026-12-18)
 
@@ -532,12 +609,12 @@ Private D0 outputs (not committed): `.work/runs/t1-transfer/diagnosis-round2/t1_
 - **P4-R audit complete (2026-12-18):** independent CPU-only audit preserved B1 original verdict; strict timing3/40 sessions, montage19 12/22 participants, joint≤1; verdict INFEASIBLE_UNDER_FROZEN_ELIGIBILITY; recommended next protocol is separately authorized alternative-cohort P4-S0 qualification only. Stop after P4-R.
 
 ## Exact Next Action
-1. **P4-S0 complete — STOP.** Read `CURRENT_STAGE.md`, `PROJECT_SCOPE.md` and `docs/CROSS_PROJECT_BOUNDARY.md` before any future task. P4-B1 original blocked verdict and P4-R `INFEASIBLE_UNDER_FROZEN_ELIGIBILITY` remain preserved; no P4-B2/P4-B3 or revised external execution is authorized.
-2. **P4-S0 decision `NO-GO`:** ds006040 metadata/source qualification is complete under `pilot/transfer/p4/alternative/`; no acquisition or experiment is authorized. Await separate explicit reviewer decision addressing cross-project exposure/independence (16/28 exposed, 12 sealed), bounded Q0/Q1 resources, fresh eligibility gates and mandatory matched 19-channel discovery bridge before any external scoring; do not substitute cohorts or reuse NATVIEW caps/results automatically.
-3. Historical D1/D0/T1/ICME/ICML entries below are preserved context only; do not start unrelated historical work automatically. Pass P1–P4-B0/R artifacts and verification receipts remain intact.
+1. **P5-A complete — STOP.** Read `CURRENT_STAGE.md`, `PROJECT_SCOPE.md` and `docs/CROSS_PROJECT_BOUNDARY.md` before any future task. P4-S0 accepted NO-GO, P4-B1 original blocked verdict and P4-R `INFEASIBLE_UNDER_FROZEN_ELIGIBILITY` remain preserved; no external/revised execution is authorized.
+2. **P5-A recommendation:** await separate explicit reviewer authorization for proposed P5-B bounded one-shot locked-test internal confirmation (5 locked-test participants/8 scans only; exact caps/conditions in `pilot/transfer/p5/`), or another specified protocol. Do not acquire ds006040/ds003768 data, open sealed ACM participants, access locked/development NeuroBOLT data, execute features/roles/fits/outcomes, run GPU/Slurm or modify ACM MM/NATVIEW artifacts automatically.
+3. Historical D1/D0/T1/ICME/ICML entries below are preserved context only; do not start unrelated historical work automatically. Pass P1–P4-B0/R/P5-A artifacts and verification receipts remain intact.
 
 ## Recovery Instructions for a Fresh Agent
 - Read `CURRENT_STAGE.md`, `PROJECT_SCOPE.md`, `docs/CROSS_PROJECT_BOUNDARY.md`, `AGENTS.md`, `pilot/SELF_AUDIT_PROTOCOL.md`, `pilot/BASELINE_FIDELITY_GATE.md`, the three installed skills under `.agents/skills/`, `docs/EVIDENCE_REGISTRY.md`, `docs/RESEARCH_HISTORY.md`, `docs/SCRIPT_REGISTRY.md`, `docs/LEGACY_INDEX.md`, `README.md`, `MEMORY.md`, then this file. Treat `FAST_TRACK.md`, `PROJECT_PLAN.md`, `pilot/ICME_*`, `pilot/ICML_*` and old plans as historical instructions, not authority.
 - Verify current state with read-only Git commands; do not reset/force-push/discard local commits or modify ACM MM worktree `.work/acmmm-mm11`. No experiment/GPU/data/feature/fit/outcome execution is authorized by R0.
-- Historical evidence/private roots referenced below are preserved; do not modify, rerun or delete them. P4-S0 completed metadata/source qualification with **NO-GO** in `pilot/transfer/p4/alternative/` (`P4S0_SCIENTIFIC_DECISION.md`); stop and await separate authorization.
+- Historical evidence/private roots referenced below are preserved; do not modify, rerun or delete them. P5-A preparation/read-only audit completed under `pilot/transfer/p5/` (`P5A_SCIENTIFIC_DECISION.md`) with P4-S0 **NO-GO** preserved; stop and await separate P5-B authorization.
 - Keep private data/IDs/raw predictions/credentials/checkpoints out of commits; stop on authorization conflicts.

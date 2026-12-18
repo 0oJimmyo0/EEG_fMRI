@@ -186,6 +186,34 @@ receipts are preserved; nothing here should be read as authorizing execution.
   P4-S0 documents without modifying original receipts. Original P4-S0 proposal
   is superseded historical context; stop after P4-S0 and await explicit
   reviewer authorization.
+- **P5-A confirmatory validation strategy and protocol audit (2026-12-18,
+  after P4-S0 acceptance):** read-only preparation/audit only; STOP after P5-A
+  awaiting separate P5-B authorization. Public-safe deliverables under
+  `pilot/transfer/p5/` plus `p5a_verify.py`. Findings: NeuroBOLT roles
+  immutable/disjoint (12 training/15 scans; 5 exposed development/6 scans; 5
+  locked-test/8 scans; P0 role manifest `dc542c4f…9bc120`); development
+  historically exposed; no authorized/recorded prior experiment accessed
+  locked-test outcomes (documentation-only residual limitation recorded);
+  P0/P3 feature/target contracts reproducible with pinned sources/checkpoints/
+  fresh receipts. Proposed P5-B bounded one-shot internal locked-test
+  confirmation: B=1440 primary/B=720 supporting, full-support/BIBD over four
+  discovery training universes (9 fit each from 12 participants), Arm A
+  selected-alpha primary/Arm C-fixed rho=.01 controls, 768 outer/1,152 Arm-A
+  inner fits, training-only common-reference NMSE; n=5 exact sign-flip min
+  one-sided p=.03125/two-sided p=.0625, bootstrap only 126 distinct resamples,
+  planning-proxy MDD80 ≈.0631 two-sided/.0510 one-sided, no external-cohort/
+  adequate-power claim. Strategy comparison: A recommended next executable
+  P5-B (caps ≤1 GB transfer/est. 354,483,104 B, ≤5 GiB storage, ≤8 CPU-core-h,
+  ≤0.5 A6000 GPU-h, 0 new checkpoints/training); B conditional ds006040
+  external validation (16/28 exposed training-core candidate pool vs 12 sealed
+  evaluation; deterministic ascending-ID/nonrandom selection; sealed
+  attrition tolerance≤2; no committed continuing ACM MM scientific need
+  established but no release/authorization; P4-S0 NO-GO preserved); C
+  discovery-only fallback. P4-S0 verifier limitation recorded: only
+  documentation consistency/links/hardcoded arithmetic/stop records, not
+  independent provider-manifest truth or actual technical eligibility; no
+  locked/development/ds006040/ACM data access, extraction, roles, fits,
+  scoring, GPU/Slurm or new checkpoints in P5-A.
 
 ## 6. ACM MM (separate track)
 

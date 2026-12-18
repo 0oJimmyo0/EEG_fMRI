@@ -24,8 +24,9 @@
   is a separate branch/scope; see `docs/CROSS_PROJECT_BOUNDARY.md`.
 - **CURRENT_STAGE.md is the single authoritative authorization record.** If a
   prompt, historical doc or script conflicts, stop and report; do not infer
-  permission. R0 is accepted; P4-S0 metadata/source qualification is complete
-  with a **NO-GO** decision and no implementation/experiment is authorized.
+  permission. R0 is accepted; P4-S0 acceptance is **NO-GO**; P5-A preparation/
+  read-only audit is complete and stops awaiting separate P5-B authorization.
+  No implementation/experiment is authorized now.
 
 ## 2. Current Stage
 
@@ -34,24 +35,40 @@
 - **P4-B1 BLOCKED** (`BLOCKED_ELIGIBILITY_GATE`, original receipt preserved).
 - **P4-R COMPLETE**: independent audit confirmed NATVIEW
   `INFEASIBLE_UNDER_FROZEN_ELIGIBILITY`; stop required.
-- **P4-S0 COMPLETE — metadata/source qualification only; decision `NO-GO`.**
-  Examined pinned OpenNeuro ds006040 v1.0.2 (commit `70db5b1…`, CC0, 28
-  released participants; bounded ds003768 metadata only), provider manifest,
-  official paper/repo docs and read-only committed ACM MM documentation; wrote
-  eight public-safe deliverables under `pilot/transfer/p4/alternative/` plus
-  lightweight static verifier `p4s0_verify.py`. Findings: technical eligibility
-  is `UNKNOWN` from metadata alone (rest montage/triggers/dummy/edges/support/
-  target all unverified); exact B1440/N3 `FAILED` arithmetically; committed
-  ACM MM docs show 16/28 participants previously exposed (8 dev + 8 prospective
-  qualification) and 12 sealed/unavailable, so ≥20 eligible / ≥10 untouched
-  evaluation gate fails under current authorization. Q0/Q1 minimal acquisition
-  allowlist is proposal-only (Q1 224 objects, 16,190,249,905 B); no dataset
-  payloads acquired, no GPU/Slurm/features/fits/roles/outcomes/checkpoints.
+- **P4-S0 COMPLETE — metadata/source qualification only; accepted `NO-GO` under
+  current authorization.** Public-safe deliverables under
+  `pilot/transfer/p4/alternative/` and `p4s0_verify.py`. Findings: ds006040
+  v1.0.2 technical eligibility `UNKNOWN` from metadata alone; exact B1440/N3
+  `FAILED` arithmetically; committed ACM MM docs show 16/28 exposed (8 dev + 8
+  prospective qualification) and 12 sealed/unavailable, so ≥20 eligible / ≥10
+  untouched evaluation gate fails under current authorization. Q0/Q1 minimal
+  acquisition proposal (Q1 224 objects/16,190,249,905 B) remains proposal-only;
+  no payloads acquired. P4-S0 verifier checks documentation consistency/hardcoded
+  arithmetic/stop records only, not independent manifest truth/eligibility.
+- **P5-A COMPLETE — preparation and read-only audit only; STOP, await P5-B
+  authorization.** Public-safe deliverables under `pilot/transfer/p5/` plus
+  `p5a_verify.py`. Findings: NeuroBOLT role split immutable/disjoint (12 train/
+  15 scans; 5 exposed development/6 scans; 5 locked-test/8 scans); no
+  authorized/recorded prior experiment accessed locked-test outcomes;
+  feature/target contracts reproducible with pinned official sources/checkpoints
+  and fresh receipts; proposed internal locked-test protocol (B=1440 primary,
+  B=720 supporting; Arm A selected-alpha, Arm C-fixed rho=.01; 768 outer/1,152
+  Arm-A inner fits) is bounded but n=5 exact sign-flip min one-sided p=.03125/
+  two-sided p=.0625, 126 bootstrap resamples, low power, no external-cohort/
+  adequate-power claim. Strategy A recommended as next executable P5-B
+  (transfer ≤1 GB, storage ≤5 GiB, CPU ≤8 core-h, GPU ≤0.5 A6000-h, 0 new
+  checkpoints/training); Strategy B ds006040 conditional only (16 exposed
+  training-core from 16, ≥10 eval from 12 sealed, deterministic/nonrandom
+  selection; no committed continuing ACM MM need established but no release/
+  policy authorization; P4-S0 NO-GO remains); Strategy C fallback. No data
+  access/extraction/roles/fits/scoring/GPU/new checkpoints in P5-A.
 - **No independent external validation result exists.**
-- **No locked/development NeuroBOLT data access is authorized.** Five test
-  participants/eight scans stay locked; ACM MM sealed/reserved data closed.
-- R0 accepted; stop after P4-S0 and await explicit reviewer decision. Preserve
-  P4-B1/P4-R NATVIEW verdicts, receipts and P4-R reviewer qualifications.
+- **No locked/development NeuroBOLT data access is authorized.** Five
+  development participants and five locked-test participants/eight scans stay
+  protected; ACM MM sealed/reserved data closed.
+- R0 accepted; P4-S0 NO-GO preserved; stop after P5-A and await separate
+  explicit P5-B authorization. Preserve P4-B1/P4-R NATVIEW verdicts, receipts
+  and P4-R reviewer qualifications.
 
 ## 3. Accepted Results (Never Overclaim)
 
@@ -100,6 +117,13 @@
   grids may differ; montage infeasibility only three tested candidates; changed
   montage requires matched discovery bridge even with contiguous support).
   Minimal Q0/Q1 acquisition and protocol are conditional proposals only; stop.
+- **P5-A validation audit (2026-12-18):** development participants repeatedly
+  exposed in P0/F0/CBraMod/UnEBOLT/NeuroBOLT/pilot reports; locked test never
+  accessed in authorized/recorded history; n=5 exact/power/bootstrap limits
+  computed; ds006040 conditional role feasibility (10 exposed training-core +
+  ≥10 sealed eval; sealed attrition tolerance ≤2; deterministic ID-order
+  nonrandom selection; no committed continuing ACM need but sealed policy/release
+  needed) and strategy comparison recorded. No P5-B execution authorized.
 
 ## 4. Active Dependencies / Evidence & Priorities
 
@@ -133,17 +157,21 @@
 
 ## 5. Exact Next Action & Pointers
 
-- **P4-S0 COMPLETE — STOP.** Commit/push verified public-safe P4-S0 artifacts on
+- **P5-A COMPLETE — STOP.** Commit/push verified public-safe P5-A artifacts on
   `codex/t0-transfer` (draft PR #3), verify live remote HEAD and PR head, then
-  await explicit reviewer decision. Do not acquire ds006040/ds003768 data, open
-  ACM MM sealed/private files, execute features/targets/roles/fits/outcomes,
-  run a matched bridge or modify ACM MM/NATVIEW artifacts automatically.
-- **If reviewer reopens:** first resolve cross-project independence/exposure
-  (16/28 exposed, 12 sealed) and authorize exact bounded Q0/Q1 resources; any
-  future external scoring additionally requires fresh qualification proving
-  ≥20 eligible / ≥10 untouched evaluation participants and a matched 19-channel
-  NeuroBOLT discovery bridge before outcomes. See
-  `pilot/transfer/p4/alternative/P4S0_SCIENTIFIC_DECISION.md`.
+  await explicit reviewer decision on proposed P5-B bounded one-shot locked-test
+  internal confirmation (5 locked-test participants/8 scans only; caps in
+  `pilot/transfer/p5/P5A_VALIDATION_STRATEGY.md` / `P5A_RESOURCE_PLAN.md`) or
+  another specified protocol.
+- **Do not automatically:** access locked/development NeuroBOLT data, acquire/
+  open ds006040/ds003768 payloads or sealed participants, execute confirmation/
+  extraction/roles/fits/outcomes/GPU/new checkpoints, modify ACM MM/NATVIEW or
+  shared environments. Preserve P4-S0 NO-GO and all historical receipts.
+- **If P5-B is separately authorized:** freeze protocol/SAP/code/config/seeds
+  and readiness receipt before any test access; use fail-closed role guards;
+  evaluate one-shot with independent replay; report bounded internal wording
+  only (n=5, exact tests, no external-cohort/adequate-power claim) and stop.
+  See `pilot/transfer/p5/P5A_SCIENTIFIC_DECISION.md`.
 - **Authoritative pointers:** `CURRENT_STAGE.md`, `PROJECT_SCOPE.md`,
   `docs/CROSS_PROJECT_BOUNDARY.md`, `docs/EVIDENCE_REGISTRY.md`,
   `docs/RESEARCH_HISTORY.md`, `docs/SCRIPT_REGISTRY.md`,

@@ -317,10 +317,10 @@ scientifically rejected.
 - **Supports / does not support:** motivates reviewer decision; does not
   establish feasibility, external transport, or permission.
 - **Current relevance/dependency:** historical proposal now superseded by
-  completed P4-S0 metadata/source qualification (E14); still no execution or
+  completed P4-S0 metadata/source qualification (E17); still no execution or
   acquisition authorized; stop until separately authorized.
 
-### E14 — P4-S0 alternative-cohort metadata/source qualification (closed; NO-GO)
+### E17 — P4-S0 alternative-cohort metadata/source qualification (closed; NO-GO)
 - **Label:** `CLOSED_TECHNICAL_QUALIFICATION` — metadata/source inspection only;
   no dataset payload acquired; scientific decision **NO-GO** under current
   authorization/exposure.
@@ -368,7 +368,60 @@ scientifically rejected.
   falsification, or permission to open ACM MM sealed/private data.
 - **Current relevance/dependency:** closed technical qualification immediately
   after R0; preserve P4-B1/P4-R NATVIEW verdicts/receipts and P4-R reviewer
-  qualifications; stop and await separate reviewer authorization.
+  qualifications; stop and await separate reviewer authorization. **P5-A
+  clarification:** `p4s0_verify.py` only checks documentation consistency/links/
+  hardcoded arithmetic/stop records, not independent provider-manifest truth or
+  actual technical eligibility; additional source-level/empirical verification
+  required before any future acquisition (see E18 / `P5A_VERIFICATION_REPORT.md`).
+
+### E18 — P5-A confirmatory validation strategy and protocol audit (complete; P5-B proposed)
+- **Label:** `CLOSED_TECHNICAL_QUALIFICATION` — P5-A preparation/read-only audit
+  complete; no locked/development/external data access or execution; proposed
+  P5-B internal locked-test confirmation is `PROPOSED_NOT_AUTHORIZED`.
+- **Original research question:** Can the central representation-by-allocation
+  interaction be prospectively confirmed on held-out participants using
+  existing NeuroBOLT roles/contracts, or via a conditional ds006040 external
+  design, or should submission remain discovery-only with transparent limits?
+- **Experiment/implementation:** P5-A read-only audit only under
+  `pilot/transfer/p5/`: `P5A_VALIDATION_STRATEGY.md`,
+  `P5A_LOCKED_TEST_EXPOSURE_AUDIT.md`, `P5A_PROPOSED_INTERNAL_PROTOCOL.md`,
+  `P5A_STATISTICAL_ANALYSIS_PLAN.md`, `P5A_EXTERNAL_ROLE_FEASIBILITY.md`,
+  `P5A_RESOURCE_PLAN.md`, `P5A_VERIFICATION_REPORT.md`,
+  `P5A_SCIENTIFIC_DECISION.md`, plus static verifier `p5a_verify.py`. No
+  locked/development data, ds006040 payload, extraction, roles, fitting or
+  scoring; P4-S0 NO-GO preserved.
+- **Source/commit references:** started at commit
+  `6caa52f7842ea94cab95b9e2896034e0ed773e93`; NeuroBOLT release
+  `dcec0d2c7fb2e8902b54f5b0245e847667937ea4`, official code
+  `b51b966516a9b0c0a87e6ee6a7b997101a443394`, P0 role manifest
+  `dc542c4fd490ddb9304e3060a8611cabe709d2770369dbe9fcfdd4e1dc9bc120`;
+  read-only ACM MM committed HEAD `8e389b131a54d1b996174d75cfb52b0702a81b1f`.
+- **Verification status:** static/public-safe verification PASS (deliverables,
+  links, exact-test/resource arithmetic, privacy, stop record); no dataset
+  access/execution. Exact-test resolution: n=5 sign patterns32, one-sided min
+  p=.03125, two-sided min p=.0625, bootstrap 126 distinct resamples; planning
+  proxy MDD80≈.0631 two-sided/.0510 one-sided; no adequate-power claim.
+- **Scientific outcome:** no external outcome/result. Role audit: 12 training/
+  15 scans, 5 exposed development/6 scans, 5 locked-test/8 scans; no
+  authorized/recorded prior locked-test access (documentation-only limitation);
+  feature/target contracts reproducible with pinned sources/checkpoints/fresh
+  receipts. Proposed P5-B internal condition: B=1440 primary/B=720 supporting,
+  fullsup/BIBD/4 discovery universes, Arm A selected-alpha/Arm C-fixed rho=.01,
+  768 outer/1,152 Arm-A inner fits, training-only common-reference NMSE, n=5
+  exact-test/SAP bounds; caps ≤1 GB transfer (est. 354,483,104 B), ≤5 GiB
+  storage, ≤8 CPU-core-h, ≤0.5 A6000 GPU-h, 0 new checkpoints/training.
+  ds006040 conditional design: 16/28 exposed training pool (deterministic
+  metadata selection of 10; attrition tolerance≤6) vs 12 sealed evaluation
+  (≥10 required; attrition tolerance≤2), nonrandom deterministic ID-order
+  selection bias, no committed continuing ACM MM need established but sealed
+  policy/release authorization needed; P4-S0 NO-GO preserved.
+- **Supports / does not support:** supports Strategy A (bounded internal
+  locked-test P5-B) as next executable stage with exact authorization; does not
+  authorize execution, release locked/development data or sealed ds006040
+  participants, establish external validation or adequate statistical power;
+  Strategy C discovery-only fallback; Strategy B conditional only.
+- **Current relevance/dependency:** P5-A closed preparation/audit immediately
+  before P5-B decision; stop and await separate explicit reviewer authorization.
 
 ### E12 — ICML partial-alignment / privileged-fMRI exploratory direction
 - **Label:** `INCONCLUSIVE_OR_DEFERRED` (paused; proposal not validated;

@@ -8,9 +8,12 @@ interpretation. **An explicit researcher-authorized stage transition may update
 this file before execution** (as recorded below for P4-S0); ambiguous,
 historical or implicit instructions never authorize a transition.
 
-Last updated after **P4-S0 metadata/source qualification only** on verified
-starting commit `a0faa51a2303009bf512be8d457e079b0d68ecbd` (R0 accepted).
-R0 documentation safeguards and all historical artifacts remain preserved.
+Last updated after **P5-A confirmatory validation strategy and protocol audit
+only** starting from verified commit
+`6caa52f7842ea94cab95b9e2896034e0ed773e93` on `codex/t0-transfer` (draft PR
+#3). P4-S0 is accepted as a NO-GO under current authorization; all previous
+qualification decisions, receipts, R0 documentation safeguards and historical
+artifacts remain preserved.
 
 ## Current verified state
 
@@ -45,10 +48,37 @@ R0 documentation safeguards and all historical artifacts remain preserved.
   no GPU/features/fits/roles/outcomes executed and no new checkpoints made.**
   `P4S0_SCIENTIFIC_DECISION.md` recommends NO-GO and stop. P4-R reviewer
   qualifications are recorded without changing P4-R/P4-B1 receipts or NATVIEW
-  verdict.
+  verdict. **P4-S0 NO-GO is accepted under current authorization.**
+- **P5-A COMPLETE — CONFIRMATORY VALIDATION STRATEGY AND PROTOCOL AUDIT ONLY;
+  PREPARATION/READ-ONLY AUDIT.** Public-safe deliverables under
+  `pilot/transfer/p5/`:
+  `P5A_VALIDATION_STRATEGY.md`, `P5A_LOCKED_TEST_EXPOSURE_AUDIT.md`,
+  `P5A_PROPOSED_INTERNAL_PROTOCOL.md`, `P5A_STATISTICAL_ANALYSIS_PLAN.md`,
+  `P5A_EXTERNAL_ROLE_FEASIBILITY.md`, `P5A_RESOURCE_PLAN.md`,
+  `P5A_VERIFICATION_REPORT.md`, `P5A_SCIENTIFIC_DECISION.md`, plus static
+  verifier `p5a_verify.py`. Findings: NeuroBOLT roles are immutable/disjoint
+  (12 training/15 scans; 5 exposed development/6 scans; 5 locked-test/8 scans);
+  no authorized/recorded prior experiment accessed locked-test outcomes
+  (documentation-only negative limitation recorded); feature/target contracts
+  reproducible with pinned official sources/checkpoints and fresh receipts;
+  five-participant internal protocol proposed (B=1440 primary, B=720 supporting,
+  Arm A selected-alpha, Arm C-fixed rho=.01, 768 outer/1,152 Arm-A inner fits)
+  but n=5 exact sign-flip min one-sided p=.03125/two-sided p=.0625, bootstrap
+  only 126 distinct resamples, low power, no external-cohort/adequate-power
+  claim. ds006040 conditional role audit: 16/28 exposed vs 12 sealed,
+  deterministic/nonrandom selection, no committed continuing ACM MM scientific
+  need established but release/policy authorization not granted; P4-S0 verifier
+  limitation documented. Recommendation: separate authorization for bounded
+  one-shot P5-B locked-test internal confirmation (caps ≤1 GB transfer, ≤5 GiB
+  storage, ≤8 CPU-core-h, ≤0.5 A6000 GPU-h, 0 new checkpoints/training), or
+  discovery-only fallback; no P5-B execution authorized. P5-A used zero dataset
+  payload/access, GPU/Slurm, extraction, role release, fitting/scoring/new
+  checkpoints; P4-S0 NO-GO and all prior receipts preserved.
 - **No independent external validation result exists.**
 - **No locked/development NeuroBOLT data access is authorized.** Five
-  NeuroBOLT test participants/eight scans remain locked.
+  development participants and five locked NeuroBOLT test participants/eight
+  scans remain protected; do not open their signals, features, targets,
+  predictions, outcomes or private manifests.
 - **ACM MM is a separate branch/worktree/research scope** (`codex/acmmm-mm11`,
   `.work/acmmm-mm11`, read-only from this branch); do not modify ACM MM files,
   branches, shared environments, active jobs, private caches/outcomes or
@@ -56,37 +86,29 @@ R0 documentation safeguards and all historical artifacts remain preserved.
 
 ## What is authorized now
 
-**P4-S0 is complete and stops here. No acquisition or experiment is authorized
+**P5-A is complete and stops here. No acquisition or experiment is authorized
 now.** Only reviewed public-safe documentation/commit maintenance and explicit
-response to a new reviewer authorization are permitted. Do not acquire ds006040
-or ds003768 files, open sealed/exposed ACM MM participants as an ICME pool,
-execute features/targets/roles/fits/outcomes, or begin a matched bridge/revised
-external test without a new explicit scoped authorization. The P4-S0 Stage
-authorized only the metadata/source inspection already completed:
+response to a new reviewer authorization are permitted. Do not execute P5-B
+internal locked-test confirmation, release locked/development roles, access
+ds006040/ds003768 payloads or sealed participants, run extraction/fitting/
+scoring/GPU/Slurm jobs, or modify ACM MM/main/shared environments/private runs
+without a new explicit scoped authorization. The P5-A stage authorized only the
+completed read-only preparation/audit summarized above.
 
-- Read official publication/source documentation, pinned BIDS metadata and
-  provider file manifests/object HEAD-style availability, source/preprocessing
-  code, derivative documentation; bounded metadata-only comparison against
-  ds003768.
-- Inspect ACM MM **public-safe committed documentation only** read-only for
-  prior ds006040 exposure/reserved roles; do not open private ACM MM data,
-  caches, outcomes or sealed manifests.
-- Write public-safe P4-S0 deliverables, update scoped documentation/registries,
-  run lightweight CPU-only static verification, and commit/push on
-  `codex/t0-transfer` only.
+## Not authorized (unchanged; includes P5-A/P5-B prohibitions)
 
-## Not authorized (unchanged; includes P4-S0 prohibitions)
-
-- Any dataset acquisition/transfer, raw/signal/BOLD/derivative file download,
-  or opening actual participant data; acquisition plan is proposal-only.
-- GPU/Slurm jobs, feature or target extraction, model training/fine-tuning,
-  new checkpoints, role assignment, fitting, outcome scoring or expensive
-  regression suites; no new cohort execution.
-- Rerunning NATVIEW or any P4-B2/P4-B3/revised external experiment.
-- Accessing NeuroBOLT development/locked signals or private ACM MM data/
-  caches/outcomes/sealed manifests; modifying ACM MM artifacts, `main`, other
-  branches, shared environments, active jobs, existing private run
-  directories, caches, checkpoints or raw data.
+- Any locked or development NeuroBOLT signal/feature/target/prediction/outcome/
+  private-manifest access; no role release, test-set access or outcome scoring.
+- Any ds006040 or ds003768 acquisition/transfer, release/access/inspection of
+  the 12 sealed ds006040 participants or private ACM MM data/caches/outcomes/
+  sealed manifests; no provider payload acquisition.
+- Feature/target extraction, model training/fine-tuning, new checkpoints,
+  fitting, outcome scoring, GPU/Slurm jobs, role assignment or expensive
+  regression suites; no execution of internal confirmation, external
+  validation or matched bridge.
+- Rerunning NATVIEW or any P4-B2/P4-B3/revised external experiment; modifying
+  ACM MM artifacts, `main`, other branches, shared environments, active jobs,
+  existing private run directories, caches, checkpoints or raw data.
 - Deleting/relocating historical executable scripts/configs/tests/results/
   receipts, rewriting history, force-pushing, destructive cleanup or branch
   deletion.
@@ -109,11 +131,12 @@ evaluation-isolation rules remain in [AGENTS.md](AGENTS.md),
 
 ## Exact next action
 
-P4-S0 is complete and its verified public-safe artifacts are committed/pushed
-on `codex/t0-transfer`; **STOP after P4-S0**. Do not begin ds006040/ds003768
-acquisition, feature/target extraction, role assignment, fitting, outcome
-scoring, a matched NeuroBOLT bridge or any revised external experiment. Await
-separate explicit reviewer authorization addressing cross-project
-exposure/independence, bounded Q0/Q1 qualification resources, and all fresh
-gates described in
-`pilot/transfer/p4/alternative/P4S0_SCIENTIFIC_DECISION.md`.
+P5-A is complete and its verified public-safe artifacts are committed/pushed
+on `codex/t0-transfer`; **STOP after P5-A**. Await separate explicit reviewer
+authorization for the proposed bounded one-shot P5-B locked-test internal
+confirmation (5 locked-test participants/8 scans only; caps in
+`pilot/transfer/p5/P5A_VALIDATION_STRATEGY.md` / `P5A_RESOURCE_PLAN.md`;
+no development access, no ds006040/ds003768 payloads/sealed participants, no
+ACM MM changes, no new checkpoints/training) or another specified protocol.
+Do not execute internal confirmation, external validation or any experiment
+automatically.
