@@ -15,7 +15,10 @@ caches; see sections below). **P4-A independent validation qualification and
 protocol freeze is COMPLETE (preparation only)**. **P4-B0 bridge is COMPLETE &
 VERIFIED; P4-B1 bounded NATVIEW acquisition + pre-outcome qualification is
 BLOCKED_ELIGIBILITY_GATE — STOP REQUIRED** (0 eligible participants vs min 20;
-P4-B2/P4-B3 not started).
+P4-B2/P4-B3 not started). **P4-R independent qualification audit is COMPLETE
+(CPU-only; verdict INFEASIBLE_UNDER_FROZEN_ELIGIBILITY; stop required)**,
+preserving P4-B1 original verdict; recommended next protocol is separately
+authorized alternative-cohort P4-S0 qualification only (not started).
 
 ## Current Stage & Status
 - **Stage:** D1-A **COMPLETE (PASS)**; D1-B scientific execution **submitted and pending GPU resources**. D1-A evidence: `pilot/transfer/d1/D1_FIDELITY_REPORT.md`, `D1_VERIFICATION_REPORT.md`, `D1_READINESS_RECEIPT.json`; 9 regression tests pass, `py_compile` pass, fidelity job `15401380` completed with 229+15+8 CUDA/data checks + CPU partials all passing, zero failures.
@@ -334,6 +337,69 @@ P4-B2/P4-B3 not started).
 - **Next:** stop and await reviewer decision on a separate protocol
   amendment; do not start P4-B2/P4-B3 or substitute datasets.
 
+## P4-R Independent Qualification Audit and External Feasibility Recovery (2026-12-18)
+
+- **Status:** COMPLETE (CPU-only metadata/header/event/boundary/trigger/hash
+  audit; no new transfer, GPU, target/feature extraction, role assignment,
+  fitting or outcome scoring). Original P4-B1 `BLOCKED_ELIGIBILITY_GATE`
+  code/receipt preserved unchanged. Public artifacts under
+  `pilot/transfer/p4/recovery/`; private diagnostics/source copies/logs under
+  `.work/runs/p4-external-validation/recovery/`.
+- **Independent verification:** 11/11 synthetic regression tests PASS
+  (boundary restoration/crop, inconsistent duration, half-sample geometry,
+  missing/duplicate trigger, invalid boundary durations, trigger offset/
+  tolerance/clusters, inclusive endpoint/edges, fragmented allocation/nesting/
+  AR(1), channel order fixture, manifest tamper). Production audit exit 0,
+  wall 16.37 s, CPU 15.97 s, RSS 747,896 KB; final production log/time private;
+  public JSON script SHA `462d4991…`. Independent raw SHA-256 436/436 match,
+  total 4,808,204,848 B; `.set`/TSV order 40/40, units uV/250 Hz 40/40; BOLD/
+  motion metadata 40/40.
+- **Material P4-B1 findings:** boundary residual recorded only/not enforced
+  and official EEGLAB shift condition differs from `b<t` -> old-logic
+  reproduced37/40 but corrected strict timing **3/40 sessions (3/22
+  participants)**; residual range median1,345.5 samples/max20,055. C0
+  count-consistent38/40 all-count sessions but **not established**; fail-open
+  boundary duration skip (actual only 18 New Segment NaN at start; 0 other
+  invalid; 1,377 removal boundaries); endpoint/resampling/preprocessing-edge
+  omission; no raw content SHA check; TSV-only channel check; session-vs-
+  participant check label. Original B1 verdict unaffected/still blocked.
+- **Montage feasibility:** official cap61 EEG positions has no FT9/FT10;
+  frozen26 0/40 sessions/0/22 participants. Standard10–20 19-channel: 15/40
+  sessions, **12/22 participants any complete single run** (15/22 union-only
+  across sessions; lex-first ses1=10,ses2=2); 19+Oz same 12/22; missing session
+  counts Cz10,T8 9,Fz6,O2 5,... Official CBraMod no channel-identity embedding
+  (CrissCross + channel-axis positional conv(200,1,19,7)), variable channel
+  count mechanically accepted; LaBraM pos_embed(1,129,200), standard_1020
+  len136, candidate indices max83≤128, input_chans identity/order semantics;
+  reduced montage requires fresh feature extraction, cannot convert pooled
+  26ch features.
+- **Temporal support (exact16s inclusive3201@200Hz via MNE mapping):**
+  required preprocessing-edge margin=3.3s FIR half-length+0.05s timing+
+  0.008s rounding=3.358s. All40 conditioned on boundary cuts: base total≥120
+  30/40, longest≥120 3/40; preproc total≥120 20/40, longest≥120 2/40. Strict
+  timing3: base valid_total [186,205,254], longest [37,59,122] (1/3≥120);
+  preproc valid_total [159,174,243], longest [34,55,118] (**0/3 contiguous
+  ≥120**). Design B deterministic outcome-blind Hamilton/centered support120
+  + nested40 quantile slice specified/tested; diagnostic fragmentation support
+  spans mean9.43 blocks/base(7.45 preproc), adjacent fraction0.929/0.946,
+  max gap mean32.5/38.3, illustrative AR(1) n_eff mean68.1/34.7 vs120 at
+  ρ0.3/0.6 (not empirical; no target read); equal frames not equal independent
+  information. Joint: montage19+strict timing1/22; +fragmented120 1/22 all
+  margins; +contiguous120 0/22; verdict **INFEASIBLE_UNDER_FROZEN_ELIGIBILITY**;
+  min20 eligible/10 eval not met.
+- **B360 bridge preserved:** armA I=-0.03875 10/12 neg; C-fixed I=-0.00516
+  8/12 neg; mean ranking reversal selected-alpha only; 36/192 upper-boundary
+  alpha; no new Ridge sweep. C-fixed absolute df 14.4@B1440 vs3.6@B360, so
+  bridge does not isolate causal supervision-budget effect. Recommendation:
+  no revised NATVIEW execution; only separately authorized alternative-cohort
+  P4-S0 pre-outcome qualification (candidate ds006040; new caps/access/version
+  pin; not started; no automatic substitution). P4-R CPU conservative <0.05
+  core-h of 2 additional (cumulative P4 conservative≈0.216/24); GPU0/
+  transfer0/checkpoints0.
+- **Next:** stop after P4-R; await reviewer decision on P4-S0 or other
+  separately specified protocol; do not execute revised experiments or data
+  substitution.
+
 ## D1 Current State (2026-12-15)
 - **Frozen protocol/config:** `pilot/transfer/d1/D1_FROZEN_PROTOCOL.md`, `D1_CONFIG.json`, `D1_SOURCE_MAP.md`, `D1_TRAINING_RECIPE_AUDIT.md`, `D1_REPAIR_LEDGER.md`, `D1_RESOURCE_PROFILE.md`.
 - **Arms:** B0 band power Ridge; B1 frozen pooled pretrained CBraMod Ridge; B2 frozen pooled random12345 CBraMod Ridge; U1 official-source UnEBOLT joint-64; C1/C2 frozen native-token pretrained/random CBraMod + matched linear head; C3/C4 full fine-tune / architecture-matched scratch CBraMod.
@@ -393,11 +459,12 @@ Private D0 outputs (not committed): `.work/runs/t1-transfer/diagnosis-round2/t1_
 - **D1-B not yet executed:** results/execution/scientific-decision reports and final verification are outstanding; do not infer efficacy from D1-A fidelity.
 - **Old D0 blocker resolved:** D1 is now authorized; D2–D4 remain unauthorized and must not be executed automatically.
 - **P4-B1 eligibility gate BLOCKED (2026-12-18):** NATVIEW acquisition/qualification complete but 0 eligible participants (frozen 26-channel mapping missing FT9/FT10 in all 40 sessions; only 2/37 timing-valid sessions reach 120 contiguous frames) vs required 20 eligible/≥10 evaluation. Stop required; P4-B2/P4-B3 not authorized/started pending reviewer protocol decision.
+- **P4-R audit complete (2026-12-18):** independent CPU-only audit preserved B1 original verdict; strict timing3/40 sessions, montage19 12/22 participants, joint≤1; verdict INFEASIBLE_UNDER_FROZEN_ELIGIBILITY; recommended next protocol is separately authorized alternative-cohort P4-S0 qualification only. Stop after P4-R.
 
 ## Exact Next Action
-1. **P4-B1 stopped pending reviewer decision.** Do not run P4-B2/P4-B3, extract targets/features, freeze roles, fit models, launch GPU jobs, substitute cohorts/datasets, or alter frozen protocol without a separate approved amendment and fresh readiness receipt. Preserve blocked qualification evidence.
-2. Historical D1 queue items remain separate/not part of the current P4-B1 stop; do not start unrelated new work automatically.
-3. P3/P4-B0 remain complete and verified. P4-B1 acquisition/qualification receipts and public report are committed with remote/PR verification; next work requires researcher review of the blocked eligibility gate and explicit authorization for any protocol revision.
+1. **P4-R complete — STOP.** P4-B1 original blocked verdict preserved; independent audit verdict `INFEASIBLE_UNDER_FROZEN_ELIGIBILITY` (montage19 12/22, strict timing3/22, joint1/22 vs min20/10). Do not run P4-B2/P4-B3 or any revised external experiment, extract targets/features, freeze roles, fit models, launch GPU jobs, substitute cohorts/datasets, or alter frozen protocol without a separate approved amendment and fresh readiness receipt.
+2. Recommended next protocol (not started, needs separate authorization): P4-S0 pre-outcome qualification of an alternative independent cohort (candidate ds006040; new access/version/manifest/resource approvals); do not auto-substitute or reuse NATVIEW caps/results. If reviewer chooses another protocol, specify and authorize it separately.
+3. Historical D1 queue items remain separate/not part of the current P4 stop; do not start unrelated new work automatically. P3/P4-B0/P4-R remain complete/verified with public/private artifacts preserved.
 
 ## Recovery Instructions for a Fresh Agent
 - Read `AGENTS.md`, `pilot/SELF_AUDIT_PROTOCOL.md`, `pilot/BASELINE_FIDELITY_GATE.md`, `FAST_TRACK.md`, the three installed skills under `.agents/skills/`, then this file, `pilot/transfer/d1/` docs, and the `DIAGNOSIS_*` docs.

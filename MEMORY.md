@@ -104,6 +104,39 @@
   not executed. Public report `P4B_TECHNICAL_QUALIFICATION_REPORT.md`;
   resource ledger updated (CPU conservative 0.166 core-h of 24; GPU 0 h).
   **Stop pending reviewer protocol decision; no automatic fallback/substitution.**
+- **P4-R independent qualification audit complete (2026-12-18):** CPU-only
+  audit preserved P4-B1 original verdict/code/receipt unchanged; independent
+  436/436 raw SHA-256 verification, 40/40 `.set`/TSV channel/unit parity, BOLD/
+  motion metadata, 11/11 synthetic regression fixtures PASS. Found material
+  P4-B1 defects: boundary residual recorded only/not enforced (official
+  EEGLAB shift convention vs `b<t`), C0 count-consistent only/not established
+  (38/40 all-count sessions), fail-open boundary duration skip, endpoint/
+  preprocessing-edge omission, no content-SHA check, TSV-only channel check,
+  session-vs-participant check label. Corrected strict timing 3/40 sessions
+  (3/22 participants) vs old-logic-reproduced 37/40; residual range median
+  1,345.5 samples/max20,055. Montage feasibility: FT9/FT10 absent from official
+  61-EEG cap (frozen26 0/22 participants); standard 10–20 19 complete 15/40
+  sessions, 12/22 participants any single run (15/22 union-only), 19+Oz same;
+  official CBraMod/LaBraM semantics verified (no channel identity embedding vs
+  `pos_embed`/`input_chans` identity; reduced montage requires fresh
+  extraction). Temporal support with exact 16-s inclusive endpoint and
+  required 3.358 s preprocessing edge margin: all-run sessions total≥120 falls
+  30→20, longest block≥120 3→2; strict-timing sessions base longest
+  [37,59,122]→preproc [34,55,118] (0/3 contiguous≥120). Fragmented design B
+  deterministic Hamilton/centered support120 + nested40 rule specified/tested;
+  diagnostic support spans mean9.4 blocks, adjacent fraction0.929, illustrative
+  AR(1) n_eff mean68.1 (ρ0.3)/34.7(ρ0.6) vs120 (not empirical; no targets
+  read). Joint: montage19+strict timing1/22; +fragmented120 1/22; +contiguous
+  120 0/22; verdict **INFEASIBLE_UNDER_FROZEN_ELIGIBILITY**, stop required.
+  B360 bridge preserved (arm A -0.03875 10/12; C-fixed -0.00516 8/12; ranking
+  reversal selected-alpha only;36/192 upper-boundary); C-fixed absolute df
+  14.4@B1440→3.6@B360 so bridge does not isolate causal budget effect; existing
+  26ch pooled encoder features cannot convert to reduced montage. Recommended
+  next protocol: separately authorized alternative-cohort P4-S0 pre-outcome
+  qualification (candidate ds006040) only; no NATVIEW execution; no automatic
+  substitution. Public artifacts `pilot/transfer/p4/recovery/`; P4-R CPU
+  conservative <0.05 core-h of 2 additional cap (cumulative P4 conservative
+  0.216/24 core-h); GPU0/transfer0/checkpoints0; stop after P4-R.
 - **D1 Historical State:** D1 artifacts remain exploratory with audit caveats
   documented in `pilot/transfer/p1/P1_NOVELTY_AND_HISTORICAL_AUDIT.md`
   (preprocessing wording drift, token-scale asymmetry, flattened native head,
@@ -111,10 +144,11 @@
   results are not used as P1 baseline. D1-B queue status is separate/historical;
   no D1 artifacts were modified during P1.
 - **Authorization Boundary:** D2–D4, new feature extraction for P4-B2/B3,
-  new cohorts/substitution, development/locked-test access, and locked
-  evaluation are **not authorized**. P4-B1 is stopped at the eligibility gate
-  pending reviewer decision; P1 makes no universal scaling-law,
-  observability-ceiling, or publication-readiness claim.
+  revised external execution, new cohorts/substitution, development/locked-test
+  access, and locked evaluation are **not authorized**. P4-B1 remains blocked
+  at the eligibility gate and P4-R is complete with stop required; any next
+  protocol needs separate reviewer authorization. P1 makes no universal
+  scaling-law, observability-ceiling, or publication-readiness claim.
 
 ## 2. P1 Key Results & Verification
 
@@ -383,6 +417,19 @@ revalidation, local raw SHA manifest, qualification private details),
 `raw/` (NATVIEW 436 provider objects, 4,808,204,848 bytes), `bridge/`,
 `logs/`.
 
+## 3f. P4-R Artifacts (2026-12-18)
+
+Public (`pilot/transfer/p4/recovery/`): `P4R_IMPLEMENTATION_AUDIT.md`,
+`P4R_SOURCE_MAP.md`, `P4R_MONTAGE_FEASIBILITY.md`,
+`P4R_TEMPORAL_SUPPORT_FEASIBILITY.md`, `P4R_JOINT_ELIGIBILITY.json`,
+`P4R_VERIFICATION_REPORT.md`, `P4R_REPAIR_LEDGER.md`,
+`P4R_PROPOSED_PROTOCOL.md`, `P4R_SCIENTIFIC_DECISION.md`,
+`p4r_qualify.py`, `test_p4r_qualify.py`.
+
+Private (not committed): `.work/runs/p4-external-validation/recovery/`
+containing `p4r_diagnostics_private.json`, `official_sources/` (pinned
+NATVIEW/EEGLAB source copies + hashes), and `logs/` (final audit/test logs).
+
 ## 4. Constraints & Next Action
 
 - Keep verified interpreter lexical path
@@ -391,9 +438,13 @@ revalidation, local raw SHA manifest, qualification private details),
 - Preserve PR #3 as draft; no force-push/merge; keep participant/scan IDs,
   private manifests, raw arrays/predictions, checkpoints and credentials out
   of commits. Advanced D1/E/F and P1 follow-up work require new authorization.
-- **Next action:** P4-B1 is **BLOCKED_ELIGIBILITY_GATE — STOP** pending
-  researcher/reviewer decision on a separate protocol amendment (channel
-  montage/support/cohort feasibility). Do not execute P4-B2/P4-B3, extract
-  targets/features, freeze roles, fit models, launch GPU jobs, substitute
-  ds006040 or other cohorts, run same-cohort exploratory sweeps, access locked
-  NeuroBOLT test signals, or modify ACM MM artifacts without approval.
+- **Next action:** **P4-R COMPLETE — STOP.** P4-B1 original
+  `BLOCKED_ELIGIBILITY_GATE` preserved; independent audit verdict
+  `INFEASIBLE_UNDER_FROZEN_ELIGIBILITY` (NATVIEW montage19 12/22, strict
+  timing3/22, joint1/22; min20/10 required). Recommended next protocol is
+  separately authorized alternative-cohort P4-S0 pre-outcome qualification
+  (candidate ds006040; NOT started; no automatic substitution). Do not execute
+  P4-B2/P4-B3 or any revised external experiment, acquire/substitute another
+  cohort, extract targets/features, freeze roles, fit models, launch GPU jobs,
+  run same-cohort exploratory sweeps, access locked NeuroBOLT test signals, or
+  modify ACM MM artifacts without approval.
