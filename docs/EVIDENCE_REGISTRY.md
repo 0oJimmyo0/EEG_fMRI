@@ -423,6 +423,71 @@ scientifically rejected.
 - **Current relevance/dependency:** P5-A closed preparation/audit immediately
   before P5-B decision; stop and await separate explicit reviewer authorization.
 
+### E20 — P5-B0-R evaluation implementation audit/repair (complete; production P5-B1 not authorized)
+- **Label:** `CLOSED_TECHNICAL_QUALIFICATION` — bounded evaluation
+  implementation audit/repair complete; synthetic/adversarial verification PASS;
+  no locked-test/development access, no real scientific scoring; production
+  P5-B1 remains `PROPOSED_NOT_AUTHORIZED`.
+- **Original research question:** Do the frozen P5-B0 future stages C/D/E
+  enforce prediction-before-target isolation, implement the complete production
+  source/extraction path, resolve accepted `run_04` provenance and one-shot
+  controls, and implement the full P5-A SAP without changing scientific
+  methodology?
+- **Experiment/implementation:** under `pilot/transfer/p5/`: new
+  `P5B0R_EVALUATION_CONFIG.json` (SHA-256 `055adc75…c7698`),
+  `p5b0r_provenance.py`, `p5b1_production_loader.py`, updated
+  `p5b0_guard.py`, `p5b0_statistics.py`, `p5b0_stage_c_test_qualification.py`,
+  `p5b0_stage_d_prediction.py`, `p5b0_stage_e_scoring.py`, `test_p5b0.py`, new
+  `test_p5b0r.py`, six `P5B0R_*.md` deliverables and
+  `P5B0R_EVALUATION_CODE_HASHES.json`. All four reviewer findings confirmed
+  (old Stage C target decode/archive before freeze; incomplete external
+  `data_loader`; stale Stage D `run_01` default; weak guard provenance) and
+  repaired: Stage C EEG-only production extraction (pinned source/release
+  metadata/object checksums, 26-channel order, units/resampling/R149,
+  high-pass/inclusive centering, band-power, official CBraMod CPU
+  checkpoint/eval/inference/scaling/pooling, 567/501 contract); Stage D
+  verifies accepted run_04 receipt/fit-manifest/independent-report/ref-variance/
+  all 768 artifact hashes and exact target-free feature schema; guard enforces
+  actual provenance, v2 code/config/source/checkpoint/immutable-split allowlist
+  membership/private containment; Stage E verifies complete prediction freeze
+  before tokenized target source checksum-before-decode target QA and one-shot
+  exclusive private state blocking repeated scoring across output dirs;
+  trace-derived exposure flags replace hardcoded claims; all SAP secondary
+  metrics/descriptives/rankings/per-universe/per-draw/t-CI outputs implemented
+  without changing primary endpoint/classification.
+- **Source/commit references:** started at P5-B0 commit
+  `af16587e8f70dc742478d01e3abf821f17e0bfba`; original P5-B0 eval config
+  preserved at `P5B0_EVALUATION_CONFIG.json` SHA-256 `400edf6f…d08ee3`;
+  superseding evaluation code/config hashes in
+  `P5B0R_EVALUATION_CODE_HASHES.json`; original accepted P5-B0 receipts/
+  artifacts/failed attempts preserved.
+- **Verification status:** PASS — 9 compile checks; **23/23 synthetic/
+  adversarial tests PASS** (8 preserved P5-B0 training + 15 new P5-B0-R tests;
+  59.718 s wall, measured user+sys CPU 25.15 s); read-only real `run_04`
+  provenance PASS verifying 768/768 artifact hashes/sizes and accepted hashes
+  (public training receipt `8ffde696…da0b9b0`, fit manifest
+  `ec83c7dc…667e6d`, independent report `450cc92a…a74acbf7`, reference
+  variances `41c7d4b3…2991`, allocations `abde39d6…a89`, original readiness
+  `67a88193…03c57d`). CPU-only repair conservatively <0.15 additional
+  allocated CPU-core-h (cap ≤2), private tree unchanged `829,421,413` B
+  (cap 5,000,000,000 B); zero GPU/transfer/new checkpoints/neural training.
+- **Scientific outcome:** no real locked-test/development data access and no
+  scientific outcome scored. Synthetic fixture C/D/E sequence, independent
+  metric/exact-test reference comparisons and adversarial fail-closed cases
+  pass; technical/implementation readiness improved only, not scientific
+  confirmation.
+- **Supports / does not support:** supports the repaired evaluation implementation
+  and provenance/isolation controls for separate review; does not authorize
+  P5-B1, access locked/development data, create production P5-B1 auth/allowlist,
+  establish external-cohort/adequate-power claims or alter P4-S0 NO-GO.
+- **Current relevance/dependency:** P5-B0-R complete/closed immediately before
+  stop; remaining production-readiness blockers (v2 P5-B1 authorization/
+  readiness/allowlist, authorized real source/release metadata paths, proposed
+  separate GPU/autocast parity verification if required, production budget-
+  local training-role reference read review, one-shot governance) recorded in
+  `P5B0R_READINESS_DECISION.md`. Preserve original P5-B0 receipts and
+  superseding code-hash ledger; do not execute P5-B1 automatically.
+
 ### E19 — P5-B0 confirmatory implementation and training-only freeze (complete; P5-B1 proposed not authorized)
 - **Label:** `ACTIVE_SUPPORTING_EVIDENCE` (completed training-only
   implementation/freeze and independent refit verification; no locked-test or

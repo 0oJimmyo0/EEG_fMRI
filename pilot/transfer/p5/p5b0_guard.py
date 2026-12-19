@@ -1,9 +1,10 @@
-"""P5-B0 stage-specific role guard, hashing helpers and fail-closed future guard.
+"""P5-B0-R stage-specific role guard and fail-closed future evaluation guard.
 
-This module does not modify any historical guard.  Stage A/B are training-only
-and reject non-train roles.  Future stages C/D/E require a valid P5-B1
-authorization, readiness receipt and exact private locked-test allowlist; all
-are absent during P5-B0 so production calls fail closed.
+Training-only Stage A/B helpers are preserved.  The future evaluation guard now
+uses P5B0R_EVALUATION_CONFIG.json, verifies actual accepted P5-B0 provenance
+files/artifacts through p5b0r_provenance, binds current superseding evaluation
+code hashes, checks private-root containment, reconciles allowlist derivation
+with the immutable split metadata, and fails closed without authorization.
 """
 from __future__ import annotations
 
@@ -11,28 +12,59 @@ import hashlib
 import importlib.util
 import json
 import os
+from pathlib import Path
 import re
 import sys
-from pathlib import Path
 from typing import Any, Mapping, Sequence
+
+from p5b0r_provenance import (
+    ALLOWLIST_DERIVATION_SCHEMA,
+    DEFAULT_EVALUATION_CONFIG_PATH,
+    derive_future_locked_test_allowlist,
+    evaluation_code_freeze_digest,
+    read_json as _prov_read_json,
+    safe_child,
+    sha256_file as _prov_sha256_file,
+    validate_allowlist_payload,
+    verify_training_provenance,
+)
 
 P5_DIR = Path(__file__).resolve().parent
 WORKTREE = P5_DIR.parents[2]
 ROOT = P5_DIR.parents[4]
 T1_DIR = WORKTREE / "pilot" / "transfer" / "t1"
 PRIVATE_ROOT = ROOT / ".work/runs/p5b0-confirmatory"
+DEFAULT_EVALUATION_CONFIG_PATH = P5_DIR / "P5B0R_EVALUATION_CONFIG.json"
 
-P5B1_AUTH_SCHEMA = "p5b1-authorization-v1"
-P5B1_READINESS_SCHEMA = "p5b1-readiness-receipt-v1"
-P5B1_ALLOWLIST_SCHEMA = "p5b1-locked-test-allowlist-v1"
+P5B1_AUTH_SCHEMA = "p5b1-authorization-v2"
+P5B1_READINESS_SCHEMA = "p5b1-readiness-receipt-v2"
+P5B1_ALLOWLIST_SCHEMA = "p5b1-locked-test-allowlist-v2"
+SYNTHETIC_FIXTURE_STATUS = "SYNTHETIC_FIXTURE_NOT_AUTHORIZATION"
 FUTURE_STAGE_CODE_FILES = (
     "p5b0_guard.py",
+    "p5b0r_provenance.py",
+    "p5b1_production_loader.py",
     "p5b0_stage_c_test_qualification.py",
     "p5b0_stage_d_prediction.py",
     "p5b0_stage_e_scoring.py",
     "p5b0_statistics.py",
 )
 ALLOWED_STAGES = ("C", "D", "E")
+REQUIRED_FUTURE_FIELDS = (
+    "protocol_config_sha256",
+    "evaluation_code_freeze_digest",
+    "training_execution_receipt_sha256",
+    "private_execution_receipt_sha256",
+    "frozen_fit_manifest_sha256",
+    "independent_refit_report_sha256",
+    "frozen_reference_variances_sha256",
+    "release_metadata_sha256",
+    "source_revision",
+    "official_neurobolt_revision",
+    "cbramod_revision",
+    "cbramod_checkpoint_sha256",
+    "allowlist_sha256",
+)
 
 
 def sha256_file(path: Path) -> str:
@@ -70,7 +102,6 @@ def write_json(path: Path, payload: Any, mode: int = 0o644) -> None:
 
 
 def assert_private_path(path: Path, allowed_root: Path = PRIVATE_ROOT) -> Path:
-    """Resolve a path and require containment under the dedicated private root."""
     allowed = Path(allowed_root).resolve()
     candidate = Path(path).resolve()
     if not candidate.is_relative_to(allowed):
@@ -81,14 +112,9 @@ def assert_private_path(path: Path, allowed_root: Path = PRIVATE_ROOT) -> Path:
 def make_private_dir(path: Path, allowed_root: Path = PRIVATE_ROOT) -> Path:
     path = Path(path)
     allowed = Path(allowed_root).resolve()
-    path_resolved_parent = path.resolve()
-    if not (path_resolved_parent == allowed or path_resolved_parent.is_relative_to(allowed)):
-        # Directory may not exist yet; resolve its intended absolute form relative to allowed root
-        if path.is_absolute():
-            if not path_resolved_parent.is_relative_to(allowed):
-                raise PermissionError("private directory outside allowed root")
-        else:
-            raise PermissionError("private directory must be absolute under allowed root")
+    resolved = path.resolve()
+    if not resolved.is_relative_to(allowed):
+        raise PermissionError("private directory outside allowed root")
     path.mkdir(parents=True, exist_ok=True)
     os.chmod(path, 0o700)
     assert_private_path(path, allowed_root)
@@ -100,6 +126,31 @@ def resolve_attempt_dir(run_id: str, allowed_root: Path = PRIVATE_ROOT) -> Path:
         raise ValueError("invalid run_id")
     root = Path(allowed_root)
     return assert_private_path(root / str(run_id), root)
+
+
+def _contained_path(path: Path, root: Path, label: str, *, must_exist: bool = True) -> Path:
+    root_resolved = Path(root).resolve()
+    candidate = Path(path)
+    if candidate.is_symlink():
+        raise PermissionError(f"{label} path is symlinked")
+    if not candidate.is_absolute():
+        candidate = root_resolved / candidate
+    # Reject symlink components inside the candidate path.
+    try:
+        rel = candidate.resolve(strict=False).relative_to(root_resolved)
+    except ValueError as exc:
+        raise PermissionError(f"{label} path outside allowed private root") from exc
+    cursor = root_resolved
+    for part in rel.parts:
+        cursor = cursor / part
+        if cursor.is_symlink():
+            raise PermissionError(f"{label} symlinked path component rejected")
+    resolved = candidate.resolve()
+    if not resolved.is_relative_to(root_resolved):
+        raise PermissionError(f"{label} path outside allowed private root")
+    if must_exist and not resolved.is_file():
+        raise PermissionError(f"{label} file missing")
+    return resolved
 
 
 def _t1_data_module():
@@ -118,7 +169,7 @@ def _t1_data_module():
 
 
 def assert_training_only_scans(scans: Sequence[Any], manifest: Mapping[str, Any]) -> dict[str, Any]:
-    """Dedicated P5 stage guard: only 12 participants/15 training-role scans."""
+    """Dedicated P5 training guard: only 12 participants/15 training-role scans."""
     if len(scans) != 15 or len({s.scan_id for s in scans}) != 15:
         raise PermissionError("P5-B0 requires exactly 15 distinct training scans")
     people = {s.participant for s in scans}
@@ -151,12 +202,6 @@ def load_training_scans_guarded(
     manifest_output: Path,
     allowed_root: Path = PRIVATE_ROOT,
 ) -> tuple[list[Any], dict[str, Any]]:
-    """Load the existing verified training role through the verified T1 loader.
-
-    The manifest output is written only under the dedicated P5 private root.
-    The verified loader validates the P0 role manifest/source/cache/feature/
-    target hashes and only materializes the 15 training scans/12 participants.
-    """
     output = Path(manifest_output)
     if not output.is_absolute():
         output = (ROOT / output).resolve()
@@ -171,27 +216,68 @@ def load_training_scans_guarded(
     return scans, {"manifest": manifest, "guard": guard_info}
 
 
-def _read_future_allowlist(allowlist_path: Path, expected_sha: str) -> dict[str, Any]:
-    if not allowlist_path.is_file():
-        raise PermissionError("P5-B1 private locked-test allowlist missing; fail closed")
-    if sha256_file(allowlist_path) != expected_sha:
-        raise PermissionError("P5-B1 locked-test allowlist hash mismatch")
-    data = json_read(allowlist_path)
-    if not isinstance(data, dict) or data.get("schema") != P5B1_ALLOWLIST_SCHEMA:
-        raise PermissionError("unexpected P5-B1 locked-test allowlist schema")
-    if data.get("role") != "locked_test" or data.get("scope") != "locked-test-only":
-        raise PermissionError("allowlist is not locked-test-only")
-    scan_ids = data.get("scan_ids")
-    if not isinstance(scan_ids, list) or len(scan_ids) != 8 or len(set(scan_ids)) != 8:
-        raise PermissionError("P5-B1 allowlist must contain exactly 8 unique scans")
-    if any(not isinstance(s, str) or "-scan" not in s for s in scan_ids):
-        raise ValueError("malformed locked-test scan identity in allowlist")
-    people = {s.split("-", 1)[0] for s in scan_ids}
-    if len(people) != 5:
-        raise PermissionError("P5-B1 allowlist must contain exactly 5 locked-test participants")
-    if data.get("scan_count") != 8 or data.get("participant_count") != 5:
-        raise PermissionError("P5-B1 allowlist counts mismatch")
-    return data
+def _validate_config_envelope(cfg: Mapping[str, Any], *, is_synthetic: bool) -> None:
+    if cfg.get("stage") != "P5-B1":
+        raise PermissionError("evaluation config stage mismatch")
+    if cfg.get("schema") not in ("p5b1-evaluation-freeze-v2",):
+        raise PermissionError("evaluation config schema mismatch")
+    if cfg.get("status") != (SYNTHETIC_FIXTURE_STATUS if is_synthetic else "PROPOSED_NOT_AUTHORIZED_LOCKED_TEST_ACCESS_PROHIBITED"):
+        raise PermissionError("evaluation config status mismatch")
+    if is_synthetic:
+        return
+    if cfg.get("schema") != "p5b1-evaluation-freeze-v2":
+        raise PermissionError("production evaluation config schema mismatch")
+    # Production frozen values must match approved P5-A/P5-B0 contract.
+    if int(cfg.get("participant_count", -1)) != 5 or int(cfg.get("scan_count", -1)) != 8:
+        raise PermissionError("production evaluation participant/scan count mismatch")
+    if int(cfg.get("frame_count_per_scan", -1)) != 567 or int(cfg.get("roi_count", -1)) != 64:
+        raise PermissionError("production evaluation frame/ROI count mismatch")
+    if cfg.get("support_frames_inclusive") != [33, 533] or int(cfg.get("support_frame_count", -1)) != 501:
+        raise PermissionError("production evaluation support contract mismatch")
+    if cfg.get("feature_dimensions") != {"band_power": 520, "pretrained_cbramod": 800}:
+        raise PermissionError("production evaluation feature dimensions mismatch")
+    if cfg.get("budgets") != [720, 1440] or cfg.get("n_participants") != [3, 9]:
+        raise PermissionError("production evaluation budgets/N mismatch")
+    if cfg.get("families") != ["band_power", "pretrained_cbramod"] or cfg.get("arms") != ["A_selected_alpha", "C_fixed_complexity"]:
+        raise PermissionError("production evaluation family/arm mismatch")
+    if int(cfg.get("expected_frozen_fit_artifact_count", -1)) != 768 or int(cfg.get("expected_outer_configurations", -1)) != 768:
+        raise PermissionError("production evaluation expected fit count mismatch")
+    if int(cfg.get("expected_universes", -1)) != 4 or int(cfg.get("expected_draws", -1)) != 12:
+        raise PermissionError("production evaluation universe/draw count mismatch")
+    accepted = cfg.get("accepted_training", {})
+    expected_hashes = {
+        "training_config_sha256": "21cb2b42eea3189db97af3ccf2d8428e220ce9965d9d3863fe4f86e3afd1063d",
+    }
+    for key, val in expected_hashes.items():
+        if accepted.get(key) != val:
+            raise PermissionError(f"production accepted training binding mismatch: {key}")
+    # Actual accepted P5-B0 hashes are also pinned here to prevent a fabricated production config.
+    pinned = {
+        ("training_execution_receipt", "sha256"): "8ffde69661f037847a7682d70a887d0eced4909e77bcf86e6847500cdda0b9b0",
+        ("private_execution_receipt", "sha256"): "67d1b3686438aa0cb2c63f9181f2150bd974e12fff1d6e2f088be9c42abf7bb2",
+        ("fit_manifest", "sha256"): "ec83c7dca039f23ce0a3fae14d330f1a45274574b013e347d1016809ec667e6d",
+        ("independent_refit_report", "sha256"): "450cc92a6fd506a3888bcdb5c5ff317b9dc95526482d85dd1bbbfcd4a74acbf7",
+        ("reference_variances", "sha256"): "41c7d4b3709061f55ade131a86a574b61710fdb034988ac03bd57961ab772991",
+        ("allocations", "sha256"): "abde39d6f78d2b73fbb3a46c952b8246de13709d5c98bb555caf0a7fbdfaaa89",
+        ("original_readiness_receipt", "sha256"): "67a8819347d710eb31ff5e635f742301e5abff05d960b6b13f87a7481b03c57d",
+    }
+    for (block, key), expected in pinned.items():
+        if accepted.get(block, {}).get(key) != expected:
+            raise PermissionError(f"production accepted provenance binding mismatch: {block}.{key}")
+    source = cfg.get("source_contract", {})
+    if (
+        source.get("dataset_revision") != "dcec0d2c7fb2e8902b54f5b0245e847667937ea4"
+        or source.get("official_neurobolt_revision") != "b51b966516a9b0c0a87e6ee6a7b997101a443394"
+        or source.get("p0_role_manifest_sha256") != "dc542c4fd490ddb9304e3060a8611cabe709d2770369dbe9fcfdd4e1dc9bc120"
+        or source.get("immutable_split_sha256") != "be6d8f1f6a51ea6dc1b5c65ec081ddd1750fc490f9a73b78c086ed24efe9f359"
+        or source.get("immutable_split_fingerprint") != "606675d33a92936de7dad8a3d37747253e075b1b434314e66be706337ae1e33d"
+        or source.get("channel_order_sha256") != "0a805ee4bbaeece87d75d63e8726e03159737b29f4b09f6014849a0bd56da66d"
+        or source.get("roi_order_sha256") != "4dfb892b76d3564ae72f39788dfc2d59d0952a3336ffc0089c94cd51664ea443"
+        or source.get("source_object_format") != "neurobolt_eeglab_release_v1"
+        or source.get("cbramod", {}).get("official_revision") != "b9e961003214326972c567eff390e75b0287e32a"
+        or source.get("cbramod", {}).get("checkpoint_sha256") != "0792cb808c14e6b7a2bb2ce1dff379bc47bc54c49a779825bdfeb33bf8157178"
+    ):
+        raise PermissionError("production source contract invariant mismatch")
 
 
 def require_future_authorization(
@@ -202,35 +288,39 @@ def require_future_authorization(
     allowlist_path: Path | None = None,
     private_root: Path | None = None,
 ) -> dict[str, Any]:
-    """Fail-closed guard for synthetic-tested Stages C/D/E.
-
-    Production defaults require three private files under PRIVATE_ROOT that do
-    not exist in P5-B0.  Synthetic tests pass explicit temporary fixture paths.
-    """
+    """Fail-closed guard for Stages C/D/E with actual accepted provenance."""
     if stage not in ALLOWED_STAGES:
         raise ValueError("future stage must be C, D or E")
-    if config_path is None:
-        config_path = P5_DIR / "P5B0_EVALUATION_CONFIG.json"
-    config_path = Path(config_path)
-    if not config_path.is_file():
-        raise PermissionError("P5-B1 evaluation config missing; fail closed")
-    config_hash = sha256_file(config_path)
     root = Path(private_root) if private_root is not None else PRIVATE_ROOT
-    if auth_path is None:
-        auth_path = root / "p5b1_authorization_private.json"
-    if readiness_path is None:
-        readiness_path = root / "p5b1_readiness_receipt_private.json"
-    if allowlist_path is None:
-        allowlist_path = root / "p5b1_locked_test_allowlist_private.json"
-    auth_path, readiness_path, allowlist_path = Path(auth_path), Path(readiness_path), Path(allowlist_path)
     root_resolved = Path(root).resolve()
-    for label, candidate in (
-        ("authorization", auth_path),
-        ("readiness receipt", readiness_path),
-        ("locked-test allowlist", allowlist_path),
-    ):
-        if not Path(candidate).resolve().is_relative_to(root_resolved):
-            raise PermissionError(f"P5-B1 {label} path is outside allowed private root")
+    config_candidate = Path(config_path) if config_path is not None else DEFAULT_EVALUATION_CONFIG_PATH
+    if not config_candidate.is_file() or config_candidate.is_symlink():
+        raise PermissionError("P5-B1 evaluation config missing; fail closed")
+    config_resolved = config_candidate.resolve()
+    is_default_config = config_resolved == DEFAULT_EVALUATION_CONFIG_PATH.resolve()
+    if not is_default_config:
+        config_resolved = _contained_path(config_resolved, root_resolved, "evaluation config")
+    cfg = json_read(config_resolved)
+    is_synthetic = cfg.get("status") == SYNTHETIC_FIXTURE_STATUS
+    if is_synthetic:
+        if root_resolved == PRIVATE_ROOT.resolve():
+            raise PermissionError("synthetic fixture evaluation config not allowed under production P5 private root")
+        if not is_default_config and not config_resolved.is_relative_to(root_resolved):
+            raise PermissionError("synthetic fixture config outside temp private root")
+    else:
+        if not is_default_config:
+            raise PermissionError("production evaluation config must be the frozen public P5B0R_EVALUATION_CONFIG.json")
+    _validate_config_envelope(cfg, is_synthetic=is_synthetic)
+    config_hash = sha256_file(config_resolved)
+    if auth_path is None:
+        auth_path = root_resolved / "p5b1_authorization_private.json"
+    if readiness_path is None:
+        readiness_path = root_resolved / "p5b1_readiness_receipt_private.json"
+    if allowlist_path is None:
+        allowlist_path = root_resolved / "p5b1_locked_test_allowlist_private.json"
+    auth_path = _contained_path(Path(auth_path), root_resolved, "authorization", must_exist=False)
+    readiness_path = _contained_path(Path(readiness_path), root_resolved, "readiness receipt", must_exist=False)
+    allowlist_path = _contained_path(Path(allowlist_path), root_resolved, "locked-test allowlist", must_exist=False)
     if not auth_path.is_file():
         raise PermissionError("P5-B1 authorization missing; locked-test stages fail closed")
     if not readiness_path.is_file():
@@ -239,58 +329,121 @@ def require_future_authorization(
         raise PermissionError("P5-B1 locked-test allowlist missing; locked-test stages fail closed")
     auth = json_read(auth_path)
     readiness = json_read(readiness_path)
+
     if not isinstance(auth, dict) or auth.get("schema") != P5B1_AUTH_SCHEMA:
         raise PermissionError("unexpected P5-B1 authorization schema")
     if auth.get("stage") != "P5-B1" or auth.get("locked_test_access_authorized") is not True:
         raise PermissionError("P5-B1 authorization does not permit locked-test access")
     if not isinstance(auth.get("authorization_id"), str) or not auth["authorization_id"]:
         raise PermissionError("P5-B1 authorization_id missing")
-    if not isinstance(auth.get("approved_stages"), list) or stage not in auth["approved_stages"]:
+    if not isinstance(auth.get("approved_stages"), list) or stage not in auth["approved_stages"] or not set(auth["approved_stages"]) <= set(ALLOWED_STAGES):
         raise PermissionError(f"stage {stage} not in P5-B1 authorization scope")
     if auth.get("role_scope") != "locked_test_only":
         raise PermissionError("P5-B1 authorization role scope is not locked-test-only")
-    if auth.get("protocol_config_sha256") != config_hash:
-        raise PermissionError("P5-B1 authorization evaluation config hash mismatch")
-    if not isinstance(auth.get("training_execution_receipt_sha256"), str) or len(auth["training_execution_receipt_sha256"]) != 64:
-        raise PermissionError("P5-B1 authorization missing training receipt binding")
-    if not isinstance(auth.get("frozen_fit_manifest_sha256"), str) or len(auth["frozen_fit_manifest_sha256"]) != 64:
-        raise PermissionError("P5-B1 authorization missing frozen fit manifest binding")
-    allowlist_sha = sha256_file(allowlist_path)
-    if auth.get("allowlist_sha256") != allowlist_sha:
-        raise PermissionError("P5-B1 authorization allowlist hash mismatch")
-
     if not isinstance(readiness, dict) or readiness.get("schema") != P5B1_READINESS_SCHEMA:
         raise PermissionError("unexpected P5-B1 readiness receipt schema")
     if readiness.get("stage") != "P5-B1" or readiness.get("readiness_verdict") != "PASS":
         raise PermissionError("P5-B1 readiness receipt is not PASS")
     if readiness.get("locked_test_access_authorized") is not True:
         raise PermissionError("P5-B1 readiness does not permit locked-test access")
-    if readiness.get("protocol_config_sha256") != config_hash:
-        raise PermissionError("P5-B1 readiness evaluation config hash mismatch")
-    if readiness.get("training_execution_receipt_sha256") != auth["training_execution_receipt_sha256"]:
-        raise PermissionError("P5-B1 readiness training receipt hash mismatch")
-    if readiness.get("frozen_fit_manifest_sha256") != auth["frozen_fit_manifest_sha256"]:
-        raise PermissionError("P5-B1 readiness frozen fit manifest hash mismatch")
-    if readiness.get("allowlist_sha256") != allowlist_sha:
-        raise PermissionError("P5-B1 readiness allowlist hash mismatch")
     if readiness.get("independent_verification_verdict") != "PASS":
         raise PermissionError("P5-B1 readiness lacks PASS independent verification")
-    code_hashes = readiness.get("code_sha256")
-    if not isinstance(code_hashes, dict):
-        raise PermissionError("P5-B1 readiness missing future code hashes")
+
+    for field in REQUIRED_FUTURE_FIELDS:
+        if field not in auth or field not in readiness:
+            raise PermissionError(f"P5-B1 authorization/readiness missing required field: {field}")
+        if auth[field] != readiness[field]:
+            raise PermissionError(f"P5-B1 authorization/readiness disagreement on field: {field}")
+    if auth["protocol_config_sha256"] != config_hash:
+        raise PermissionError("P5-B1 evaluation config hash mismatch")
+    if auth["source_revision"] != cfg["source_contract"]["dataset_revision"]:
+        raise PermissionError("P5-B1 authorization source_revision mismatch")
+    if auth["official_neurobolt_revision"] != cfg["source_contract"]["official_neurobolt_revision"]:
+        raise PermissionError("P5-B1 authorization official NeuroBOLT revision mismatch")
+    if auth["cbramod_revision"] != cfg["source_contract"]["cbramod"]["official_revision"]:
+        raise PermissionError("P5-B1 authorization CBraMod revision mismatch")
+    if auth["cbramod_checkpoint_sha256"] != cfg["source_contract"]["cbramod"]["checkpoint_sha256"]:
+        raise PermissionError("P5-B1 authorization CBraMod checkpoint hash mismatch")
+    for hash_field in ("release_metadata_sha256",):
+        value = auth[hash_field]
+        if not isinstance(value, str) or not re.fullmatch(r"[0-9a-f]{64}", value):
+            raise PermissionError(f"P5-B1 {hash_field} malformed")
+    if stage == "E":
+        for field in ("prediction_manifest_sha256",):
+            pval = auth.get(field)
+            if not isinstance(pval, str) or not re.fullmatch(r"[0-9a-f]{64}", pval) or readiness.get(field) != pval:
+                raise PermissionError("Stage E requires prediction_manifest_sha256 bound in authorization and readiness")
+
+    code_hashes = {name: sha256_file(P5_DIR / name) for name in FUTURE_STAGE_CODE_FILES}
+    readiness_codes = readiness.get("code_sha256")
+    if not isinstance(readiness_codes, dict) or set(readiness_codes) != set(FUTURE_STAGE_CODE_FILES):
+        raise PermissionError("readiness code_sha256 coverage invalid")
     for name in FUTURE_STAGE_CODE_FILES:
-        file_path = P5_DIR / name
-        if not file_path.is_file() or code_hashes.get(name) != sha256_file(file_path):
-            raise PermissionError(f"P5-B1 readiness stale/altered future-stage code: {name}")
-    allowlist = _read_future_allowlist(allowlist_path, allowlist_sha)
+        if readiness_codes.get(name) != code_hashes[name]:
+            raise PermissionError(f"stale/altered superseding evaluation code hash: {name}")
+    code_freeze = evaluation_code_freeze_digest(code_hashes)
+    if auth["evaluation_code_freeze_digest"] != code_freeze:
+        raise PermissionError("superseding evaluation code freeze digest mismatch")
+
+    allowlist_sha = sha256_file(allowlist_path)
+    allowlist = json_read(allowlist_path)
+    validate_allowlist_payload(allowlist, expected_sha256=allowlist_sha, source_contract=cfg["source_contract"])
+
+    # Reconcile exact allowlist membership with the immutable original split
+    # bytes (future authorized execution); synthetic fixtures use their own
+    # synthetic split file under the temporary private root.
+    split_contract = cfg["source_contract"]
+    split_root_mode = split_contract.get("immutable_split_source_root", "repo")
+    split_rel = split_contract.get("immutable_split_source_path")
+    if not isinstance(split_rel, str) or split_root_mode not in ("repo", "private_root"):
+        raise PermissionError("immutable split source binding missing/malformed in source contract")
+    if split_root_mode == "repo":
+        split_path = safe_child(ROOT, split_rel, "immutable original NeuroBOLT split")
+    else:
+        split_path = safe_child(root_resolved, split_rel, "immutable synthetic split fixture")
+    if split_path.is_symlink():
+        raise PermissionError("immutable split source path must not be symlink")
+    split_bytes = split_path.read_bytes()
+    derived_allowlist = derive_future_locked_test_allowlist(
+        split_bytes,
+        expected_split_sha256=split_contract["immutable_split_sha256"],
+        expected_split_fingerprint=split_contract["immutable_split_fingerprint"],
+    )
+    for key in ("schema", "role", "scope", "split_role", "derivation_schema",
+                "split_source_sha256", "split_fingerprint", "scan_ids",
+                "scan_count", "participant_count"):
+        if allowlist.get(key) != derived_allowlist.get(key):
+            raise PermissionError(f"allowlist does not reconcile exactly with immutable split: {key}")
+
+    # Resolve and verify the actual accepted P5-B0 run_04 provenance chain.
+    provenance = verify_training_provenance(root_resolved, cfg)
+    actual_hashes = {
+        "training_execution_receipt_sha256": provenance["training_receipt_sha256"],
+        "private_execution_receipt_sha256": provenance["private_execution_receipt_sha256"],
+        "frozen_fit_manifest_sha256": provenance["fit_manifest_sha256"],
+        "independent_refit_report_sha256": provenance["independent_refit_report_sha256"],
+        "frozen_reference_variances_sha256": provenance["reference_variances_sha256"],
+        "allowlist_sha256": allowlist_sha,
+    }
+    for field, expected in actual_hashes.items():
+        if auth[field] != expected:
+            raise PermissionError(f"P5-B1 {field} differs from actual bound artifact/config")
     return {
-        "config_path": config_path,
+        "config_path": config_resolved,
         "config_hash": config_hash,
+        "config": cfg,
+        "private_root": root_resolved,
         "authorization": auth,
         "readiness": readiness,
         "allowlist": allowlist,
         "allowlist_scan_ids": tuple(str(x) for x in allowlist["scan_ids"]),
+        "allowlist_sha256": allowlist_sha,
         "authorization_path": auth_path,
         "readiness_path": readiness_path,
         "allowlist_path": allowlist_path,
+        "evaluation_code_sha256": code_hashes,
+        "evaluation_code_freeze_digest": code_freeze,
+        "provenance": provenance,
+        "release_metadata_sha256": auth["release_metadata_sha256"],
+        "is_synthetic_fixture": bool(is_synthetic),
     }

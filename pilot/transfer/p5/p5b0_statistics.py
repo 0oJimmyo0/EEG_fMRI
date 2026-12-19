@@ -100,6 +100,8 @@ def bootstrap_participant_statistic(
         "percentile_97p5": float(np.percentile(draws, 97.5)),
         "min": float(np.min(draws)),
         "max": float(np.max(draws)),
+        "resampling_unit": "participant clusters with replacement; all histories/scans/draws for a participant remain attached",
+        "weighting": "uniform participant-cluster resampling; multiplicities retained in each resample",
         "descriptive_only": True,
     }
 
@@ -124,6 +126,115 @@ def participant_macro_scores(rows: Sequence[tuple[str, float]]) -> dict[str, flo
     if not grouped:
         raise ValueError("empty scan score rows")
     return {person: float(np.mean(grouped[person])) for person in sorted(grouped)}
+
+
+T_CRITICAL_95_DF4 = 2.7764451051977987
+
+
+def summary_descriptives(values: Sequence[float]) -> dict[str, Any]:
+    """Prespecified participant-level descriptive summary for n=5; CIs are
+    explicitly non-confirmatory."""
+    vals = [float(v) for v in values]
+    if len(vals) != 5 or any(not math.isfinite(v) for v in vals):
+        raise ValueError("descriptive summary requires five finite participant values")
+    arr = np.asarray(vals, dtype=np.float64)
+    mean = float(arr.mean())
+    sd = float(arr.std(ddof=1))
+    se = float(sd / math.sqrt(5.0))
+    loo = [float(np.mean([vals[j] for j in range(5) if j != i])) for i in range(5)]
+    return {
+        "n": 5,
+        "mean": mean,
+        "median": float(np.median(arr)),
+        "sample_sd_df1": sd,
+        "min": float(arr.min()),
+        "max": float(arr.max()),
+        "range": float(arr.max() - arr.min()),
+        "negative_count": int(np.sum(arr < 0.0)),
+        "positive_count": int(np.sum(arr > 0.0)),
+        "leave_one_participant_out_means": loo,
+        "leave_one_participant_out_mean_range": float(max(loo) - min(loo)),
+        "t_ci95_df4_nonconfirmatory": {
+            "mean": mean,
+            "sample_sd_df1": sd,
+            "standard_error": se,
+            "df": 4,
+            "t_critical": T_CRITICAL_95_DF4,
+            "lower": float(mean - T_CRITICAL_95_DF4 * se),
+            "upper": float(mean + T_CRITICAL_95_DF4 * se),
+            "assumption": "paired normal/independent-training-universe approximation only; non-confirmatory",
+            "confirmatory": False,
+        },
+        "exact_two_sided_alpha_0_05_attainable": False,
+    }
+
+
+def secondary_scan_metrics(
+    prediction: np.ndarray,
+    target: np.ndarray,
+    reference_mean: np.ndarray,
+    reference_variance: np.ndarray,
+    local_variance: np.ndarray | None = None,
+) -> dict[str, float]:
+    """Independent P5-A/T1-consistent scan metrics on support frames.
+
+    Primary normalization uses the universe training-only common-reference
+    variance; budget_local_nmse separately uses allocated-fit-segment training
+    variance and never enters fitting or the primary decision.
+    """
+    pred = np.asarray(prediction, dtype=np.float64)
+    y = np.asarray(target, dtype=np.float64)
+    ref_mean = np.asarray(reference_mean, dtype=np.float64)
+    ref_var = np.asarray(reference_variance, dtype=np.float64)
+    if pred.ndim != 2 or y.ndim != 2 or pred.shape != y.shape or pred.shape[1] != 64:
+        raise ValueError("prediction/target support shape invalid")
+    if ref_mean.shape != (64,) or ref_var.shape != (64,) or not np.isfinite(ref_mean).all() or not np.isfinite(ref_var).all():
+        raise ValueError("common reference mean/variance invalid")
+    if np.any(ref_var <= 1e-12):
+        raise ValueError("invalid common reference variance")
+    if not (np.isfinite(pred).all() and np.isfinite(y).all()):
+        raise ValueError("non-finite prediction/target values")
+    if local_variance is not None:
+        local_var = np.asarray(local_variance, dtype=np.float64)
+        if local_var.shape != (64,) or not np.isfinite(local_var).all() or np.any(local_var <= 1e-12):
+            raise ValueError("invalid budget-local reference variance")
+    else:
+        local_var = None
+    residual = y - pred
+    mse_roi = np.mean(residual * residual, axis=0)
+    mse = float(np.mean(mse_roi))
+    common_nmse = float(np.mean(mse_roi / ref_var))
+    local_nmse = None if local_var is None else float(np.mean(mse_roi / local_var))
+    y_mean = y.mean(axis=0)
+    denom_eval = np.sum((y - y_mean) ** 2, axis=0)
+    denom_train = np.sum((y - ref_mean) ** 2, axis=0)
+    if np.any(denom_eval <= 1e-12) or np.any(denom_train <= 1e-12):
+        raise ValueError("evaluation/training R2 denominator invalid")
+    pred_centered = pred - pred.mean(axis=0)
+    y_centered = y - y_mean
+    corr_denom = np.sqrt(np.sum(pred_centered ** 2, axis=0) * denom_eval)
+    corr = np.divide(
+        np.sum(pred_centered * y_centered, axis=0),
+        corr_denom,
+        out=np.zeros_like(corr_denom),
+        where=corr_denom > 1e-12,
+    )
+    out = {
+        "mse": mse,
+        "rmse": float(math.sqrt(mse)),
+        "normalized_mse": common_nmse,
+        "budget_local_nmse": local_nmse,
+        "pearson_r": float(np.mean(corr)),
+        "prediction_variance": float(np.var(pred, axis=0).mean()),
+        "bias": float(np.mean(pred - y)),
+        "r2_evaluation_mean": float(np.mean(1.0 - np.sum(residual ** 2, axis=0) / denom_eval)),
+        "r2_training_mean": float(np.mean(1.0 - np.sum(residual ** 2, axis=0) / denom_train)),
+        "target_variance": float(np.var(y, axis=0).mean()),
+        "residual_variance": float(np.var(residual, axis=0).mean()),
+    }
+    if any(v is not None and not math.isfinite(v) for v in out.values()):
+        raise ValueError("non-finite secondary metric")
+    return out
 
 
 def classify_internal_result(
@@ -170,7 +281,9 @@ def classify_internal_result(
         "negative_participant_count": int(negative_count),
         "participant_interactions": vals,
         "exact_sign_flip": sign,
+        "descriptives": summary_descriptives(vals),
         "bootstrap_limitation": "n=5 nonparametric bootstrap has only 126 distinct multisets; descriptive only",
+        "symmetry_null_caveat": "exact sign-flip assumes symmetric participant interaction distribution around zero; not guaranteed by design",
         "external_cohort_claim": False,
         "adequate_power_claim": False,
     }

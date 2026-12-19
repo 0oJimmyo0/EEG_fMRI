@@ -25,10 +25,12 @@
 - **CURRENT_STAGE.md is the single authoritative authorization record.** If a
   prompt, historical doc or script conflicts, stop and report; do not infer
   permission. R0 is accepted; P4-S0 acceptance is **NO-GO**; P5-A is accepted
-  in principle; **P5-B0 training-only implementation/freeze is complete and
-  STOP after P5-B0**. No new experiment or locked-test/P5-B1 execution is
-  authorized now; any future P5-B1 requires separate explicit reviewer
-  authorization and fresh readiness/allowlist chain.
+  in principle; P5-B0 training-only implementation/freeze is provisionally
+  accepted and preserved; **P5-B0-R evaluation implementation audit/repair is
+  complete and STOP after P5-B0-R**. No new experiment, locked-test/P5-B1
+  execution, production P5-B1 authorization/allowlist creation or scientific
+  outcome scoring is authorized now; any future P5-B1 requires separate
+  explicit reviewer authorization and the fresh v2 readiness/allowlist chain.
 
 ## 2. Current Stage
 
@@ -91,11 +93,46 @@
   synthetic-tested and fail closed without P5-B1 authorization/readiness/
   private allowlist; no production P5-B1 authorization installed. P5-B1 not
   authorized/executed; P4-S0 NO-GO preserved.
+- **P5-B0-R COMPLETE — bounded evaluation implementation audit/repair and
+  adversarial synthetic verification; STOP after P5-B0-R.** Deliverables under
+  `pilot/transfer/p5/`: `P5B0R_IMPLEMENTATION_AUDIT.md`,
+  `P5B0R_REPAIR_LEDGER.md`, `P5B0R_PRODUCTION_SOURCE_MAP.md`,
+  `P5B0R_ISOLATION_VERIFICATION.md`, `P5B0R_REGRESSION_REPORT.md`,
+  `P5B0R_READINESS_DECISION.md`, `P5B0R_EVALUATION_CONFIG.json`,
+  `P5B0R_EVALUATION_CODE_HASHES.json`, `p5b0r_provenance.py`,
+  `p5b1_production_loader.py`, updated `p5b0_guard.py`, `p5b0_statistics.py`,
+  `p5b0_stage_c_test_qualification.py`, `p5b0_stage_d_prediction.py`,
+  `p5b0_stage_e_scoring.py`, `test_p5b0.py`, new `test_p5b0r.py`. All four
+  reviewer findings confirmed: Stage C now EEG-only with dedicated production
+  loader and never decodes/archives targets; Stage D resolves accepted `run_04`
+  only via actual verified receipt/fit-manifest/independent-report/ref-variance/
+  artifact hashes and exact target-free feature schema; guard verifies actual
+  provenance/code/config/source/checkpoint/split membership with private
+  containment; Stage E enforces complete prediction-freeze verification and
+  extraction-order token before target source checksum/decode/QA, implements
+  one-shot state blocking repeated scoring across output dirs, trace-derived
+  actual exposure flags, and all SAP secondary/descriptive metrics. Final
+  verification: 9 compile PASS; 23/23 synthetic/adversarial tests PASS;
+  read-only real `run_04` provenance PASS 768/768 artifact hashes/sizes exact
+  (accepted receipt `8ffde696…da0b9b0`, fit manifest `ec83c7dc…667e6d`,
+  independent report `450cc92a…a74acbf7`, reference variances `41c7d4b3…2991`,
+  allocations `abde39d6…a89`, original readiness `67a88193…03c57d` preserved).
+  Original P5-B0 eval config unchanged `400edf6f…d08ee3`; superseding eval code/
+  config hashes separately recorded (`055adc75…c7698`). CPU-only <0.15
+  additional allocated core-h; private storage unchanged `829,421,413` B; zero
+  GPU/transfer/new checkpoints/neural training; no locked-test/development
+  source/private manifest opened; no scientific outcome scoring; no production
+  P5-B1 authorization/allowlist created. Production readiness remaining items:
+  separate P5-B1 v2 authorization/readiness/allowlist, authorized real source/
+  release metadata paths, real EEGLAB/GPU-autocast parity proposal if required
+  (no GPU executed), explicit production budget-local training-role reference
+  review, one-shot governance. P5-B1 not authorized/executed; P4-S0 NO-GO
+  preserved.
 - **No independent external validation result exists.**
 - **No locked/development NeuroBOLT data access is authorized.** Five
   development participants and five locked-test participants/eight scans stay
   protected; ACM MM sealed/reserved data closed. P5-B1 is proposed only.
-- R0 accepted; P4-S0 NO-GO preserved; stop after P5-B0 and await separate
+- R0 accepted; P4-S0 NO-GO preserved; stop after P5-B0-R and await separate
   explicit P5-B1 authorization. Preserve P4-B1/P4-R NATVIEW verdicts, receipts
   and P4-R reviewer qualifications.
 
@@ -155,6 +192,19 @@
   access, no outcome scoring; future P5-B1 evaluation requirements frozen;
   P5-B1 not authorized/executed. Earlier Stage B precision failure preserved
   and repaired without tolerance/protocol change. Stop after P5-B0.
+- **P5-B0-R evaluation implementation repair (2026-12-18):** all four
+  reviewer findings confirmed and repaired (EEG-only Stage C/production loader;
+  accepted run_04 provenance resolution/mandatory artifact hashes; actual
+  receipt/fit-report/readiness/split provenance guard; Stage E target QA after
+  complete prediction freeze with prediction-freeze token, private one-shot
+  state, source-checksum-before-decode distinction and trace-derived flags; all
+  SAP secondary metrics/descriptive CIs/rankings/per-universe/draw values).
+  23/23 synthetic/adversarial tests PASS in ~60 s wall (25.15 s measured
+  user+sys CPU), all 768 accepted run_04 artifact hashes/sizes re-verified
+  read-only, no 768-fit rerun, original P5-B0 receipts/eval config preserved,
+  superseding evaluation code/config hashes recorded separately. No real
+  locked/dev access, GPU, transfer, new checkpoints, outcome scoring or
+  production P5-B1 authorization/allowlist. Stop after P5-B0-R.
 - **P5-A validation audit (2026-12-18):** development participants repeatedly
   exposed in P0/F0/CBraMod/UnEBOLT/NeuroBOLT/pilot reports; locked test never
   accessed in authorized/recorded history; n=5 exact/power/bootstrap limits
@@ -181,15 +231,20 @@
 - Active verification/replay utilities: P1 `replay/verify_gates/test_p1`, P2
   `p2_audit/p2_verify/test_p2`, P3 `p3_audit/p3_verify/test_p3`, P4-B0
   `p4b_bridge_verify/test_p4b_bridge`, P4-R `test_p4r_qualify`; P5-B0
-  completed `p5b0_verify.py`, `test_p5b0.py`, Stage A/B training-only receipts
-  under `pilot/transfer/p5/` (future C/D/E synthetic-only fail-closed; do not
-  run production without future authorization).
+  completed `p5b0_verify.py`, Stage A/B training-only receipts; P5-B0-R
+  updated evaluation implementation `p5b0r_provenance.py`,
+  `p5b1_production_loader.py`, `p5b0_guard.py`, `p5b0_statistics.py`,
+  `p5b0_stage_c/d/e...py`, tests `test_p5b0.py`/`test_p5b0r.py` under
+  `pilot/transfer/p5/` (production C/D/E fail closed without fresh v2 P5-B1
+  authorization/readiness/allowlist; synthetic only currently; do not run
+  production without future authorization).
 - Private roots (not committed): `.work/runs/p1-paired-allocation/`,
   `p2-allocation-robustness/`, `p3-allocation-mechanism/`,
   `p4-external-validation/` (raw/atlas/bridge/recovery),
   `.work/runs/p5b0-confirmatory/` (P5-B0 readiness/run_02/run_03/run_04
-  artifacts/receipts preserved), plus historical D1/T1/P0 caches/checkpoints.
-  Never modify/delete them or commit IDs/manifests.
+  artifacts/receipts preserved; no production P5-B1 auth/allowlist), plus
+  historical D1/T1/P0 caches/checkpoints. Never modify/delete them or commit
+  IDs/manifests.
 - Preserved invalidated/historical: P0 v1 mixed pretrained/random dispatch
   result invalid; corrected v2 valid upstream. T1-E target-processing/banded
   fusion retired. D1/PRIV-fMRI/ICML exploratory or deferred; Platonic/modality
@@ -200,26 +255,33 @@
 
 ## 5. Exact Next Action & Pointers
 
-- **P5-B0 COMPLETE — STOP.** Commit/push verified public-safe P5-B0
+- **P5-B0-R COMPLETE — STOP.** Commit/push verified public-safe P5-B0-R
   deliverables on `codex/t0-transfer` (draft PR #3), verify live remote HEAD
   and PR head, then await separate explicit reviewer authorization for any
-  future locked-test access or P5-B1. P5-B0 training-only implementation,
-  Stage A fitting (`run_04`), independent Stage B verification (`run_04` PASS),
-  evaluation freeze and resource accounting are complete. See
-  `pilot/transfer/p5/P5B0_SCIENTIFIC_DECISION.md`.
-- **Do not automatically:** access locked/development NeuroBOLT data, acquire/
-  open ds006040/ds003768 payloads or sealed participants, execute P5-B1/
-  confirmation/extraction/roles/outcomes/GPU/new checkpoints, modify ACM MM/
-  NATVIEW or shared environments. Preserve P4-S0 NO-GO and all historical
-  receipts including preserved failed/superseded P5-B0 attempts.
-- **If P5-B1 is separately authorized:** require fresh authorization/readiness/
-  private-allowlist hash chain binding the frozen P5-B0 fit artifacts; run
-  separated Stage C technical QA, Stage D target-free frozen predictions, and
-  Stage E one-shot unchanged SAP scoring with fail-closed guards and no
-  retuning/rescue/silent rerun; report bounded internal wording only (n=5,
-  exact tests, no external-cohort/adequate-power claim) and stop. See
-  `pilot/transfer/p5/P5B0_EVALUATION_FREEZE.md` and
-  `P5B0_EVALUATION_CONFIG.json`.
+  future locked-test access or P5-B1. P5-B0 training artifacts/fit manifest/
+  independent verification are preserved provisionally accepted; P5-B0-R
+  evaluation audit/repair, 23/23 synthetic/adversarial tests, real run_04
+  provenance verification 768/768 and code-hash supersession freeze are
+  complete. See `pilot/transfer/p5/P5B0R_READINESS_DECISION.md` and
+  `P5B0R_EVALUATION_CODE_HASHES.json`.
+- **Do not automatically:** access locked/development NeuroBOLT data or
+  private test manifests, acquire/open ds006040/ds003768 payloads or sealed
+  participants, execute P5-B1/confirmation/extraction/roles/outcomes/GPU/new
+  checkpoints, create production P5-B1 authorization/readiness/allowlist files,
+  modify ACM MM/NATVIEW or shared environments. Preserve P4-S0 NO-GO and all
+  historical receipts including preserved failed/superseded P5-B0 attempts.
+- **If P5-B1 is separately authorized:** require fresh v2 authorization/
+  readiness/private-allowlist chain binding `P5B0R_EVALUATION_CONFIG.json`,
+  current evaluation code freeze, immutable split derivation, accepted run_04
+  provenance and release metadata/source paths; run separated Stage C EEG-only
+  production extraction, Stage D target-free frozen predictions, and Stage E
+  prediction-freeze-verified target-source checksum/decode/QA + one-shot
+  unchanged SAP scoring with fail-closed guards and no retuning/rescue/silent
+  rerun; report bounded internal wording only (n=5, exact tests, no external-
+  cohort/adequate-power claim) and stop. See
+  `pilot/transfer/p5/P5B0R_READINESS_DECISION.md`,
+  `P5B0R_PRODUCTION_SOURCE_MAP.md`, `P5B0R_ISOLATION_VERIFICATION.md` and
+  `P5B0R_EVALUATION_CONFIG.json`.
 - **Authoritative pointers:** `CURRENT_STAGE.md`, `PROJECT_SCOPE.md`,
   `docs/CROSS_PROJECT_BOUNDARY.md`, `docs/EVIDENCE_REGISTRY.md`,
   `docs/RESEARCH_HISTORY.md`, `docs/SCRIPT_REGISTRY.md`,

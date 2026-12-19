@@ -17,14 +17,50 @@ Primary evidence: verified P1, P2, P3 and P4-B0 same-cohort discovery results
 (common-reference NMSE and representation-by-allocation interaction). See
 `PROJECT_SCOPE.md` and `docs/EVIDENCE_REGISTRY.md`.
 
-## Current Stage & Status (P5-B0 complete, 2026-12-18)
+## Current Stage & Status (P5-B0-R complete, 2026-12-18)
 
 - **P1–P3 COMPLETE; P4-B0 COMPLETE; P4-B1 BLOCKED; P4-R COMPLETE
   (NATVIEW infeasible under tested gates); P4-S0 COMPLETE — accepted `NO-GO`
   under current authorization; P5-A COMPLETE/ACCEPTED IN PRINCIPLE; P5-B0
-  COMPLETE — confirmatory implementation, synthetic/regression verification,
-  training-only fitting and independent refitting verification, STOP after
-  P5-B0; P5-B1 NOT AUTHORIZED/NOT EXECUTED.**
+  COMPLETE/PROVISIONALLY ACCEPTED (training artifacts/receipts preserved);
+  P5-B0-R COMPLETE — bounded evaluation implementation fidelity audit/repair
+  and adversarial synthetic verification, STOP after P5-B0-R; P5-B1 NOT
+  AUTHORIZED/NOT EXECUTED.**
+- **P5-B0-R summary:** bounded evaluation audit/repair completed under
+  `pilot/transfer/p5/` with six deliverables
+  (`P5B0R_IMPLEMENTATION_AUDIT.md`, `P5B0R_REPAIR_LEDGER.md`,
+  `P5B0R_PRODUCTION_SOURCE_MAP.md`, `P5B0R_ISOLATION_VERIFICATION.md`,
+  `P5B0R_REGRESSION_REPORT.md`, `P5B0R_READINESS_DECISION.md`),
+  `P5B0R_EVALUATION_CONFIG.json` (SHA-256 `055adc75…c7698`),
+  `P5B0R_EVALUATION_CODE_HASHES.json`, new `p5b0r_provenance.py`,
+  `p5b1_production_loader.py`, updated evaluation modules/tests and new
+  `test_p5b0r.py`. All four reviewer findings confirmed and repaired: Stage C
+  is EEG-only with dedicated production loader and never reads/decodes/archives
+  targets; Stage D resolves accepted `run_04` only via actual verified
+  accepted receipt/fit-manifest/independent-report/reference-variance/artifact
+  hashes and exact target-free feature schema; guard verifies actual underlying
+  provenance, v2 code/config/source/checkpoint/immutable-split allowlist
+  membership and private containment; Stage E verifies complete prediction
+  freeze before prediction-freeze token/target source checksum/decode/QA and
+  implements exclusive private one-shot state blocking repeated scoring across
+  output directories with trace-derived order/exposure flags. All P5-A SAP
+  secondary metrics/descriptives/rankings/per-universe/draw fields added
+  without changing primary endpoint/classification. Verification: 9 compile
+  PASS; 23/23 synthetic/adversarial tests PASS (8 preserved P5-B0 training +
+  15 new; 59.718 s, measured user+sys CPU 25.15 s); read-only real run_04
+  provenance PASS 768/768 artifact hashes/sizes exact with all accepted hashes
+  preserved; original P5-B0 eval config unchanged `400edf6f…d08ee3`;
+  superseding code/config hashes separately recorded. CPU-only repair <0.15
+  additional allocated CPU-core-h (≤2 cap); private tree unchanged
+  `829,421,413` B (≤5,000,000,000 B); zero GPU/transfer/new checkpoints/neural
+  training; no real locked-test/development source/private manifest opened;
+  no scientific outcome scored; no production P5-B1 authorization/allowlist
+  created. Remaining production-readiness blockers recorded in
+  `P5B0R_READINESS_DECISION.md`: separate v2 P5-B1 auth/readiness/allowlist,
+  authorized real release metadata/source paths, real EEGLAB parser/GPU-
+  autocast parity proposal if required, explicit production budget-local
+  training-role reference read review, one-shot governance. P4-S0 NO-GO
+  preserved.
 - **P5-B0 summary:** public-safe deliverables under `pilot/transfer/p5/`
   (`P5B0_CONFIG.json`, `P5B0_EVALUATION_CONFIG.json`,
   `P5B0_SOURCE_AUDIT.md`, `P5B0_FROZEN_PROTOCOL.md`, separated Stage A/B/C/D/E
@@ -114,6 +150,64 @@ Primary evidence: verified P1, P2, P3 and P4-B0 same-cohort discovery results
   below are historical, not current authorized work. Detailed history has also
   been consolidated in `docs/RESEARCH_HISTORY.md`; full pre-R0 `MEMORY.md` is
   preserved at `docs/history/MEMORY_PRE_R0.md`.
+
+## P5-B0-R Evaluation Implementation Fidelity Audit and Repair (2026-12-18)
+
+- **Status:** COMPLETE — bounded evaluation implementation audit/repair only;
+  all reviewer findings confirmed and repaired; synthetic/adversarial
+  verification PASS; **STOP after P5-B0-R**. Starting commit
+  `af16587e8f70dc742478d01e3abf821f17e0bfba`; P5-B0 training artifacts/receipts
+  and frozen scientific design preserved; no 768-fit rerun; no locked-test or
+  development source files/private test manifests opened; no GPU jobs, new
+  data transfer, new checkpoints, neural training, production P5-B1
+  authorization/allowlist creation or real scientific scoring.
+- **Audit findings confirmed:** (1) old Stage C decoded target arrays and wrote
+  target archive before prediction freeze; (2) old Stage C required external
+  `data_loader` with incomplete production extraction; (3) old Stage D
+  defaulted to stale `run_01` instead of accepted verified `run_04` and allowed
+  missing artifact hash; (4) old guard trusted declaration agreement/PASS flags
+  without verifying actual accepted training receipt/fit manifest/independent
+  report/reference variances/artifacts/split provenance. Additional defects
+  repaired: old Stage E assumed missing fit-manifest reference-variance path
+  field; missing SAP secondary/descriptive/ranking/per-universe/draw/t-CI
+  metrics; no explicit one-shot scoring state; hardcoded target-read claim
+  without execution order/token; memory-unbounded prediction loading; weak
+  private/config containment.
+- **Repairs:** new `P5B0R_EVALUATION_CONFIG.json` freezes accepted run_04
+  hashes/counts, source revisions/channel/ROI contract, evaluation-code
+  binding fields, immutable-split derivation fields, one-shot state and
+  secondary metric definitions. `p5b0r_provenance.py` verifies actual accepted
+  provenance chain and all 768 artifact hashes/sizes, accepted original
+  readiness internal digest, immutable split hash/fingerprint/roles and one-shot
+  state; `p5b1_production_loader.py` implements complete dedicated production
+  EEG extraction path (pinned release revision/metadata/object checksums, exact
+  26 channels, units, R149 event-preserving 250→200 Hz resampling, 0.5-Hz
+  high-pass, inclusive 3201-sample centering, Welch bands/flattening, official
+  CBraMod source/checkpoint/CPU-eval/inference/`/100` scaling/800-d pooling,
+  frame/support, release-direct target QA) plus synthetic raw fixture adapter
+  restricted to synthetic temp configs and production EEGLAB format path;
+  updated guard/Stage C/D/E/statistics implement EEG-only C, provenance-resolved
+  target-free frozen D, freeze-verified tokenized target-source checksum-before-
+  decode QA + one-shot scoring E, full SAP secondary/descriptive metrics and
+  trace-derived exposure flags. Updated tests `test_p5b0.py` and new
+  `test_p5b0r.py` cover complete synthetic production-oriented C/D/E sequence
+  and all required adversarial cases.
+- **Verification:** 9 `py_compile` PASS; final `unittest discover -p
+  'test_p5b0*.py'` 23/23 tests PASS in 59.718 s (`/usr/bin/time`: wall 61.95 s,
+  user 22.05 s, sys 3.10 s); read-only `verify_training_provenance` PASS in
+  1.009 s verifying 768/768 accepted run_04 artifact hashes/sizes and preserved
+  accepted hashes (public training receipt `8ffde696…da0b9b0`, fit manifest
+  `ec83c7dc…667e6d`, independent report `450cc92a…a74acbf7`, reference
+  variances `41c7d4b3…2991`, allocations `abde39d6…a89`, original readiness
+  `67a88193…03c57d`); original P5-B0 eval config/protocol/receipts/training
+  code unchanged; superseding evaluation code/config hashes recorded in
+  `P5B0R_EVALUATION_CODE_HASHES.json`. CPU-only repair <0.15 additional
+  allocated CPU-core-h; private tree unchanged `829,421,413` B.
+- **Next:** stop after P5-B0-R; await separate explicit reviewer authorization
+  for future P5-B1 addressing v2 auth/readiness/allowlist, real source/release
+  metadata paths, proposed separate GPU/autocast parity verification if
+  required, production budget-local training-role reference read review and
+  one-shot governance. No automatic P5-B1/authorization/test access/scoring.
 
 ## P5-B0 Confirmatory Implementation and Training-Only Freeze (2026-12-18)
 

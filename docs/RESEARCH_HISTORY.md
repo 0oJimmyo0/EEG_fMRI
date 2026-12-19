@@ -247,6 +247,37 @@ receipts are preserved; nothing here should be read as authorizing execution.
   evaluation requirements frozen in `P5B0_EVALUATION_CONFIG.json`/doc but P5-B1
   remains **not authorized and not executed**. Stop after P5-B0; P4-S0 NO-GO
   preserved.
+- **P5-B0-R evaluation implementation fidelity audit and repair (2026-12-18,
+  after provisionally accepted P5-B0; starting commit `af16587…`):** bounded
+  CPU-only evaluation audit/repair only; STOP after P5-B0-R; all four reviewer
+  findings independently confirmed and repaired (old Stage C decoded/archived
+  targets before freeze; old Stage C external `data_loader`/missing production
+  extraction; old Stage D stale `run_01` default/missing mandatory artifact
+  hash; old guard trusted declaration agreement/PASS flags without actual
+  provenance). Added `P5B0R_EVALUATION_CONFIG.json` (`055adc75…c7698`),
+  `p5b0r_provenance.py`, `p5b1_production_loader.py`, updated
+  guard/statistics/Stage C/D/E/tests and new `test_p5b0r.py`; Stage C is
+  EEG-only production extraction, Stage D resolves accepted `run_04` with
+  mandatory artifact hashes and target-free feature schema, Stage E verifies
+  complete prediction freeze before prediction-freeze token/target source
+  checksum-before-decode target QA + exclusive private one-shot state + full
+  P5-A SAP secondary/descriptive metrics, with trace-derived exposure flags and
+  no participant substitution/outcome exclusions. New six `P5B0R_*.md`
+  deliverables plus `P5B0R_EVALUATION_CODE_HASHES.json`; original P5-B0 eval
+  config `400edf6f…d08ee3`, training code, artifacts and all receipts/attempts
+  preserved. Verification: 9 compile PASS; 23/23 synthetic/adversarial tests
+  PASS (8 preserved P5-B0 + 15 new; ~59.7 s wall, 25.15 s user+sys CPU);
+  read-only accepted `run_04` provenance verification PASS 768/768 artifact
+  hashes/sizes exact with accepted hashes preserved; CPU-only <0.15 additional
+  allocated core-h; private storage unchanged `829,421,413` B; zero
+  GPU/transfer/new checkpoints/neural training; no real locked-test/development
+  payload/private test manifest opened; no scientific outcome scoring; no
+  production P5-B1 authorization/readiness/allowlist created. Remaining
+  production-readiness blockers (separate v2 P5-B1 auth/readiness/allowlist,
+  authorized real source/release metadata paths, proposed separate GPU/autocast
+  parity verification if required, production budget-local training-role
+  reference read review, one-shot governance) recorded in
+  `P5B0R_READINESS_DECISION.md`; P4-S0 NO-GO preserved.
 
 ## 6. ACM MM (separate track)
 

@@ -1,0 +1,327 @@
+{
+  "schema": "p5b1-evaluation-freeze-v2",
+  "stage": "P5-B1",
+  "status": "PROPOSED_NOT_AUTHORIZED_LOCKED_TEST_ACCESS_PROHIBITED",
+  "supersedes_evaluation_config": {
+    "path": "pilot/transfer/p5/P5B0_EVALUATION_CONFIG.json",
+    "sha256": "400edf6f6e5d9775a34bebf787560433b1837a35ddd241ed533ee45539d08ee3"
+  },
+  "source_protocol": "P5A_PROPOSED_INTERNAL_PROTOCOL.md",
+  "source_sap": "P5A_STATISTICAL_ANALYSIS_PLAN.md",
+  "locked_test_access": "PROHIBITED_UNTIL_SEPARATE_EXPLICIT_P5B1_AUTHORIZATION",
+  "participant_count": 5,
+  "scan_count": 8,
+  "frame_count_per_scan": 567,
+  "roi_count": 64,
+  "support_frames_inclusive": [33, 533],
+  "support_frame_count": 501,
+  "feature_dimensions": {"band_power": 520, "pretrained_cbramod": 800},
+  "expected_frozen_fit_artifact_count": 768,
+  "expected_outer_configurations": 768,
+  "expected_universes": 4,
+  "expected_draws": 12,
+  "budgets": [720, 1440],
+  "primary_budget": 1440,
+  "supporting_budget": 720,
+  "n_participants": [3, 9],
+  "families": ["band_power", "pretrained_cbramod"],
+  "arms": ["A_selected_alpha", "C_fixed_complexity"],
+  "primary_condition": "B=1440, N=3 vs N=9, band_power vs pretrained_cbramod, full-support BIBD, Arm A selected-alpha, common-reference NMSE interaction",
+  "stage_sequence": [
+    "C_locked_test_eeg_technical_qualification_and_frozen_eeg_feature_extraction",
+    "D_frozen_prediction_generation_and_hash_freeze_before_target_access",
+    "E_one_shot_target_source_checksum_technical_qa_scoring_and_frozen_statistics"
+  ],
+  "accepted_training": {
+    "starting_commit": "cd5684a846a9b398dfa64b26b62e82c152bb8228",
+    "training_config_path": "pilot/transfer/p5/P5B0_CONFIG.json",
+    "training_config_sha256": "21cb2b42eea3189db97af3ccf2d8428e220ce9965d9d3863fe4f86e3afd1063d",
+    "training_execution_receipt": {
+      "root": "repo",
+      "path": "pilot/transfer/p5/P5B0_TRAINING_EXECUTION_RECEIPT.json",
+      "sha256": "8ffde69661f037847a7682d70a887d0eced4909e77bcf86e6847500cdda0b9b0"
+    },
+    "private_run_id": "run_04",
+    "private_execution_receipt": {
+      "relative_path": "run_04/training_execution_private.json",
+      "sha256": "67d1b3686438aa0cb2c63f9181f2150bd974e12fff1d6e2f088be9c42abf7bb2"
+    },
+    "fit_manifest": {
+      "relative_path": "run_04/fit_manifest_private.json",
+      "sha256": "ec83c7dca039f23ce0a3fae14d330f1a45274574b013e347d1016809ec667e6d"
+    },
+    "independent_refit_report": {
+      "relative_path": "run_04/independent_refit_private.json",
+      "sha256": "450cc92a6fd506a3888bcdb5c5ff317b9dc95526482d85dd1bbbfcd4a74acbf7"
+    },
+    "original_readiness_receipt": {
+      "relative_path": "readiness/readiness_dc68260a1690.json",
+      "sha256": "67a8819347d710eb31ff5e635f742301e5abff05d960b6b13f87a7481b03c57d",
+      "freeze_digest": "dc68260a1690c27e76d486a4e9f28d2ab1317acaddb510281def0eb6c7785050"
+    },
+    "reference_variances": {
+      "relative_path": "run_04/reference_variances_private.npz",
+      "sha256": "41c7d4b3709061f55ade131a86a574b61710fdb034988ac03bd57961ab772991"
+    },
+    "allocations": {
+      "relative_path": "run_04/allocations_private.json",
+      "sha256": "abde39d6f78d2b73fbb3a46c952b8246de13709d5c98bb555caf0a7fbdfaaa89"
+    },
+    "expected_counts": {
+      "training_participants": 12,
+      "training_scans": 15,
+      "universes": 4,
+      "draws": 12,
+      "canonical_allocations": 192,
+      "dataset_family_combinations": 384,
+      "outer_fit_configurations": 768,
+      "arm_a_configurations": 384,
+      "arm_c_fixed_configurations": 384,
+      "arm_a_inner_fold_partitions": 1152,
+      "fit_artifact_count": 768,
+      "fit_artifact_bytes_total": 272956416
+    }
+  },
+  "source_contract": {
+    "dataset_revision": "dcec0d2c7fb2e8902b54f5b0245e847667937ea4",
+    "official_neurobolt_revision": "b51b966516a9b0c0a87e6ee6a7b997101a443394",
+    "p0_role_manifest_sha256": "dc542c4fd490ddb9304e3060a8611cabe709d2770369dbe9fcfdd4e1dc9bc120",
+    "immutable_split_sha256": "be6d8f1f6a51ea6dc1b5c65ec081ddd1750fc490f9a73b78c086ed24efe9f359",
+    "immutable_split_fingerprint": "606675d33a92936de7dad8a3d37747253e075b1b434314e66be706337ae1e33d",
+    "immutable_split_source_root": "repo",
+    "immutable_split_source_path": ".work/runs/neurobolt-round2/split.json",
+    "production_source_object_format": "neurobolt_eeglab_release_v1",
+    "source_object_format": "neurobolt_eeglab_release_v1",
+    "source_object_keys": {
+      "eeg_set": "EEG_set/{scan}_eeg.set",
+      "eeg_fdt": "EEG_set/{scan}_eeg.fdt",
+      "target_pickle": "fMRI_difumo64/{scan}_difumo64_roi.pkl"
+    },
+    "local_paths": {
+      "eeg_set": "EEG/{scan}_eeg.set",
+      "eeg_fdt": "EEG/{scan}_eeg.fdt",
+      "target_pickle": "fMRI_difumo/{scan}_difumo64_roi.pkl"
+    },
+    "source_target_paths": {
+      "fixture_raw_eeg_npz": "EEG_fixture/{scan}_eeg.npz"
+    },
+    "release_metadata": {
+      "revision_field": "sha",
+      "checksum_rule": "file bytes SHA-256 equals authorization/readiness release_metadata_sha256 before parsing; metadata.sha equals dataset_revision; every opened source object SHA-256 equals sibling lfs.sha256 before decoding",
+      "checksum_verified_before_decode_required": true
+    },
+    "eeg_contract": {
+      "source_fs_hz": 250,
+      "fs_hz": 200,
+      "channels": 26,
+      "window_seconds": 16.0,
+      "window_samples": 3200,
+      "extended_window_samples": 3201,
+      "trigger_label": "R149",
+      "trigger_step_samples": 420,
+      "trigger_step_atol": 2,
+      "tr_seconds": 2.1,
+      "highpass_hz": 0.5,
+      "highpass_zero_phase_fir": true,
+      "centering": "centered inclusive 16-s window: extended 3201 samples [end-3200..end] inclusive; retain extended[..., :-1] (3200 samples); subtract mean over 3201-sample extended window",
+      "resampling": "MNE event-preserving 250-to-200 Hz resample with R149 events remapped",
+      "units": "MNE get_data(units='uV') once; encoder input additionally divided by 100 once",
+      "welch_nperseg": 400,
+      "welch_blocks": 4,
+      "welch_block_samples": 800,
+      "bands_hz": [[0.5, 4], [4, 8], [8, 13], [13, 30], [30, 45]],
+      "band_power_ordering": "raw (n,26,4,5) -> transpose(0,2,1,3).reshape(n,520) = [time_block, channel, band]; log(max(sum density,1e-12))",
+      "frame_indices": "local frame_indices(triggers, samples, history=3200, interval=420): require regular triggers spacing 420 +/- 2; valid = flatnonzero((triggers>=3200)&(triggers<=samples)); require 567 selected frames; inclusive window requires max(ends)+1 <= samples",
+      "common_support_frames_inclusive": [33, 533],
+      "common_support_frame_count": 501
+    },
+    "channels": [
+      "FP1", "FP2", "F3", "F4", "C3", "C4", "P3", "P4", "O1", "O2",
+      "F7", "F8", "T7", "T8", "P7", "P8", "FPZ", "FZ", "CZ", "PZ",
+      "POZ", "OZ", "FT9", "FT10", "TP9", "TP10"
+    ],
+    "channel_order_sha256": "0a805ee4bbaeece87d75d63e8726e03159737b29f4b09f6014849a0bd56da66d",
+    "roi_order_sha256": "4dfb892b76d3564ae72f39788dfc2d59d0952a3336ffc0089c94cd51664ea443",
+    "target_global_columns": ["global signal clean", "global signal raw"],
+    "target_contract": {
+      "source": "release-direct ordered DiFuMo-64 BOLD pickle columns; drop exactly the two global-signal columns; retain 64 ordered ROI columns; no extra filter or normalization",
+      "roi_count": 64,
+      "roi_order_sha256": "4dfb892b76d3564ae72f39788dfc2d59d0952a3336ffc0089c94cd51664ea443",
+      "identity_check": "sha256 compact json list of 64 unique ROI column names UTF-8 ensure_ascii=False equals roi_order_sha256",
+      "release_row_alignment": "pickle row count must equal Stage C source_trigger_count; Stage E selects rows at Stage C frames indices; selected targets shape (567,64) finite"
+    },
+    "cbramod": {
+      "official_revision": "b9e961003214326972c567eff390e75b0287e32a",
+      "checkpoint_sha256": "0792cb808c14e6b7a2bb2ce1dff379bc47bc54c49a779825bdfeb33bf8157178",
+      "official_source_allowed_root": ".work/working/CBraMod",
+      "official_checkpoint_allowed_path": ".work/weights/cbramod/pretrained_weights.pth",
+      "source_git_revision_check": true,
+      "models_tree_clean_check": true,
+      "proj_out": "Identity",
+      "load_weights_only": true,
+      "strict_state_dict": true,
+      "eval_mode": true,
+      "requires_grad": false,
+      "inference_mode": true,
+      "inference_device": "cpu",
+      "input_scaling": "microvolts divided by 100 once",
+      "pooling": "channel mean then four ordered 4-s time-bin mean flatten 800-dimensional",
+      "feature_dimension": 800
+    }
+  },
+  "technical_qa_freeze": {
+    "allowlist_exact": "8 unique locked-test scans / 5 participants; role locked_test, scope locked-test-only; derivation fields must reconcile with immutable original NeuroBOLT split hash/fingerprint in source_contract",
+    "required_scans": "all 8 allowed scans must pass technical QA; no partial pass",
+    "stage_c_checks": [
+      "guard provenance and authorization/readiness/allowlist/source-contract bindings",
+      "release metadata file bytes checksum bound before parsing and metadata.sha equals dataset_revision",
+      "EEG source object checksums (.set and .fdt) verified before decoding",
+      "26-channel vocabulary/order exact locked order",
+      "source sampling 250 Hz and event-preserving resample to 200 Hz with R149 events remapped",
+      "R149 trigger mapping, regular spacing 420 +/- 2, exact frame indices 567 selected frames and support 33-533",
+      "0.5-Hz zero-phase FIR high-pass and inclusive-endpoint centered 3201-sample mean over retained 3200 samples",
+      "band_power shape (567,520) finite [time_block,channel,band] and pretrained_cbramod shape (567,800) finite",
+      "Stage C never opens/decodes target source files or creates target archives"
+    ],
+    "stage_d_checks": [
+      "only frozen fitted run_04 artifacts resolved through verified accepted receipt/fit-manifest/independent-report chain",
+      "all 768 artifact hashes/sizes mandatory and exact artifact coverage",
+      "Stage C feature-only archive schema exact; any target/outcome/unknown key rejected",
+      "all prediction files generated and hashed before target decoding; complete coverage/coverage hashes mandatory",
+      "Stage D never opens target source objects or scores outcomes"
+    ],
+    "stage_e_target_checks": [
+      "complete prediction manifest hash binding in authorization/readiness and all prediction file hashes/coverage verified before first target source access",
+      "target source object SHA-256 verified against bound release metadata before decoding target pickle values",
+      "target pickle columns: exactly two global columns plus 64 unique ordered ROI columns matching target roi_order_sha256",
+      "pickle row count equals Stage C source_trigger_count; selected rows at Stage C frames indices form (567,64) finite targets",
+      "frames contiguous length 567; triggers strictly increasing step 420 +/- 2; support 33-533 inside bounds",
+      "all 8 allowed scans/5 participants required; no substitution or outcome-dependent exclusions",
+      "target QA failure stops evaluation, records exact exposure/failure status and consumes one-shot scoring state"
+    ],
+    "outcome_dependent_exclusions": false,
+    "technical_failure_policy": "fail closed, record exact exposure status, stop for reviewer; never rerun silently or replace participants/scans; repeated scientific scoring blocked by one-shot state"
+  },
+  "statistical_analysis_freeze": {
+    "primary_endpoint": "participant-macro ROI-macro common-reference NMSE interaction averaged over four universes and twelve draws on five locked-test participants",
+    "interaction_formula": "I_confirm = [NMSE_BP(9)-NMSE_PT(9)] - [NMSE_BP(3)-NMSE_PT(3)]",
+    "exact_sign_flip": "enumerate all 2^5 = 32 sign patterns using exact rational comparison; one-sided p = count(flipped mean <= observed mean)/32; two-sided p = count(|flipped mean| >= |observed mean|)/32; minimum one-sided 0.03125; minimum two-sided 0.0625",
+    "bootstrap": "participant-level cluster resampling of 5 participants with whole participant histories kept together; 10000 deterministic resamples seed 20261221; descriptive only; 126 distinct multisets maximum",
+    "classification": {
+      "INTERNAL_HELD_OUT_DIRECTIONAL_CONFIRMATION_BOUNDED": "I_confirm < 0 and |I_confirm| >= 0.01 and all 5/5 participant interactions negative and exact one-sided sign-flip p = 0.03125",
+      "DIRECTIONAL_UNDERPOWERED_OR_DESCRIPTIVE": "I_confirm < 0 and |I_confirm| >= 0.01 and 4/5 participant interactions negative but bounded confirmation not met",
+      "NON_REPLICATION_OR_FAILURE": "I_confirm >= 0 or |I_confirm| < 0.01 or participant negative count <= 3/5",
+      "TECHNICAL_INVALID_OR_BLOCKED": "predeclared technical QA/readiness/evaluation-isolation/replay failure"
+    },
+    "primary_decision_descriptives": [
+      "mean", "median", "sample_sd_df1", "min", "max", "range",
+      "leave_one_participant_out_means", "t_ci95_df4_nonconfirmatory"
+    ],
+    "secondary_metrics": [
+      "raw_mse", "budget_local_nmse", "pearson_r", "prediction_variance", "bias",
+      "r2_evaluation_mean", "r2_training_mean", "target_variance", "residual_variance",
+      "absolute_ALLOCATION_BENEFIT_N3_minus_N9_BP", "absolute_ALLOCATION_BENEFIT_N3_minus_N9_PT",
+      "representation_ranking_N3_N9", "ranking_reversal_counts",
+      "achieved_alpha_effective_df", "per_universe_descriptive", "per_draw_descriptive"
+    ],
+    "secondary_definitions": {
+      "raw_mse": "ROI-macro mean squared error averaged equally within participant scans, then participant-macro across 5",
+      "budget_local_nmse": "ROI-macro MSE divided by variance of allocated fit-segment training targets for that frozen artifact (training-only secondary denominator; never changes fitting or primary classification)",
+      "pearson_r": "ROI mean Pearson correlation between prediction and target on support frames",
+      "prediction_variance": "ROI-mean prediction variance on support frames",
+      "bias": "mean(prediction - target) across ROIs/support frames",
+      "r2_evaluation_mean": "ROI mean of 1 - SSE / sum((target - evaluation_target_mean)^2)",
+      "r2_training_mean": "ROI mean of 1 - SSE / sum((target - universe_training_target_mean)^2)",
+      "representation_ranking_N3_N9": "For each arm/budget and N, lower common-reference NMSE ranks BP vs PT; ties labelled tie; participant-level and universe-draw-unit rankings reported",
+      "ranking_reversal_counts": "Counts of strict ranking reversals between N=3 and N=9 at participant level and universe-draw-unit level; descriptive only",
+      "achieved_alpha_effective_df": "Condition means/ranges of frozen artifact alpha_normalized, alpha_actual, achieved_df and C-fixed target_df from fit manifest, never retuned",
+      "per_universe_descriptive": "Per-universe condition/interaction NMSE and secondary metric means/ranges",
+      "per_draw_descriptive": "Per-draw condition/interaction NMSE and secondary metric means/ranges"
+    },
+    "supporting_controls": "B=720 and Arm C-fixed rho=0.01 at both budgets are reported separately with same metrics/exact p values; they cannot replace or rescue the primary condition",
+    "no_retuning_or_alternate_endpoints": true,
+    "no_additional_conditions_or_rescue": true,
+    "one_shot_only": true,
+    "external_cohort_claim": false,
+    "adequate_power_claim": false
+  },
+  "bootstrap_seed": 20261221,
+  "bootstrap_resamples": 10000,
+  "prediction_archive_dtype": "float64",
+  "budget_local_reference": {
+    "mode": "verified_training_role_from_allocations",
+    "description": "Training-only secondary denominator only: per allocated fit artifact, mean/variance across the allocated fit-segment training targets from the frozen allocations and verified training-role caches; never changes fitting, predictions, primary endpoint or classification. Frozen archive mode may be used only by synthetic fixture tests.",
+    "allocations_relative_path": "run_04/allocations_private.json",
+    "allocations_sha256": "abde39d6f78d2b73fbb3a46c952b8246de13709d5c98bb555caf0a7fbdfaaa89",
+    "support_frames_inclusive": [33, 533]
+  },
+  "one_shot_evaluation_state": {
+    "schema": "p5b1-one-shot-evaluation-state-v1",
+    "relative_path": "stage_e_one_shot_state_private.json",
+    "exclusive_creation": true,
+    "states": ["TARGET_DECODE_STARTED", "SCORING_COMPLETE", "TECHNICAL_FAILURE_AFTER_TARGET_EXPOSURE"],
+    "different_output_directory_blocked": true,
+    "independent_verification_permitted": "Read-only independent replay of frozen predictions/metrics under future approved verification protocol does not invoke scientific scoring or create a second scoring summary."
+  },
+  "authorization_requirements": {
+    "authorization_schema": "p5b1-authorization-v2",
+    "readiness_schema": "p5b1-readiness-receipt-v2",
+    "allowlist_schema": "p5b1-locked-test-allowlist-v2",
+    "reviewer_schema": "p5b1-reviewer-readiness-v2",
+    "private_root": ".work/runs/p5b0-confirmatory",
+    "default_private_paths": [
+      "p5b1_authorization_private.json",
+      "p5b1_readiness_receipt_private.json",
+      "p5b1_locked_test_allowlist_private.json"
+    ],
+    "allowlist_derivation": {
+      "schema": "p5b0r-locked-test-allowlist-derivation-v1",
+      "required_fields": [
+        "split_role=test", "split_source_sha256", "split_fingerprint",
+        "derivation_schema", "scan_ids", "scan_count", "participant_count"
+      ],
+      "procedure": "Future authorized preparation only: verify immutable original NeuroBOLT split file bytes SHA-256 equals source_contract.immutable_split_sha256, parse split with exact train/dev/test role keys, verify protocol fingerprint equals source_contract.immutable_split_fingerprint, verify participant-disjoint roles and immutable counts train15/12, dev6/5, test8/5, take sorted split['test'] scan IDs; write private allowlist with derivation_schema='p5b0r-locked-test-allowlist-derivation-v1', split_role='test', split_source_sha256, split_fingerprint, scan_ids sorted, scan_count=8, participant_count=5, role='locked_test', scope='locked-test-only'. Do not derive or open real allowlist/split during P5-B0-R."
+    },
+    "required_authorization_fields": [
+      "schema=p5b1-authorization-v2", "stage=P5-B1", "locked_test_access_authorized=true",
+      "authorization_id non-empty", "approved_stages exact authorized C/D/E subset",
+      "role_scope=locked_test_only", "protocol_config_sha256 matching P5B0R_EVALUATION_CONFIG.json",
+      "evaluation_code_freeze_digest matching readiness code hashes / canonical digest",
+      "training_execution_receipt_sha256 matching accepted P5-B0 public receipt / config",
+      "private_execution_receipt_sha256 matching accepted private execution receipt / config",
+      "frozen_fit_manifest_sha256 matching accepted run_04 fit manifest / config",
+      "independent_refit_report_sha256 matching accepted Stage B PASS report / config",
+      "frozen_reference_variances_sha256 matching accepted run_04 reference variances / config",
+      "release_metadata_sha256 64-hex bound to actual release metadata bytes used by Stage C/E",
+      "source_revision equals source_contract.dataset_revision",
+      "official_neurobolt_revision equals source_contract.official_neurobolt_revision",
+      "cbramod_revision equals source_contract.cbramod.official_revision",
+      "cbramod_checkpoint_sha256 equals source_contract.cbramod.checkpoint_sha256",
+      "allowlist_sha256 matching exact private allowlist bytes"
+    ],
+    "required_readiness_fields": [
+      "schema=p5b1-readiness-receipt-v2", "stage=P5-B1", "readiness_verdict=PASS",
+      "locked_test_access_authorized=true", "independent_verification_verdict=PASS",
+      "protocol_config_sha256", "evaluation_code_freeze_digest",
+      "code_sha256 exact current superseding evaluation-code file hash map",
+      "training_execution_receipt_sha256", "private_execution_receipt_sha256",
+      "frozen_fit_manifest_sha256", "independent_refit_report_sha256",
+      "frozen_reference_variances_sha256", "release_metadata_sha256",
+      "source_revision", "official_neurobolt_revision", "cbramod_revision",
+      "cbramod_checkpoint_sha256", "allowlist_sha256"
+    ],
+    "stage_e_additional_field": "prediction_manifest_sha256 in both authorization and readiness binding the frozen Stage D prediction manifest before Stage E target source checksum/decoding",
+    "private_allowlist": "schema p5b1-locked-test-allowlist-v2; 8 unique scan_ids sorted from immutable split['test']; 5 unique participants; role=locked_test; scope=locked-test-only; scan_count=8; participant_count=5; split_role=test; derivation_schema, split_source_sha256 and split_fingerprint exact source_contract values",
+    "fresh_authorization_required_for_each_stage_scope": true,
+    "no_production_default_authorization_files_installed_in_p5b0r": true
+  },
+  "prohibitions": [
+    "no development-role signal/feature/target/prediction/outcome/private-manifest access",
+    "no production P5-B1 authorization creation or locked-test source/feature/target access during P5-B0-R",
+    "no GPU jobs or real GPU parity execution during P5-B0-R; propose separately if needed",
+    "no retuning, alternate primary endpoint, additional conditions, or rescue experiment after test outcomes",
+    "no silent rerun or replacement after technical failure following test exposure; different output directory cannot bypass one-shot scoring state",
+    "no publication of test participant identifiers, predictions, targets, coefficients, or private manifests",
+    "no execution of scientific scoring in P5-B0-R"
+  ]
+}
