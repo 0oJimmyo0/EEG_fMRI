@@ -34,7 +34,7 @@ WORKTREE = P5_DIR.parents[2]
 ROOT = P5_DIR.parents[4]
 T1_DIR = WORKTREE / "pilot" / "transfer" / "t1"
 PRIVATE_ROOT = ROOT / ".work/runs/p5b0-confirmatory"
-DEFAULT_EVALUATION_CONFIG_PATH = P5_DIR / "P5B0R_EVALUATION_CONFIG.json"
+DEFAULT_EVALUATION_CONFIG_PATH = P5_DIR / "P5B0Q_EVALUATION_CONFIG.json"
 
 P5B1_AUTH_SCHEMA = "p5b1-authorization-v2"
 P5B1_READINESS_SCHEMA = "p5b1-readiness-receipt-v2"
@@ -278,6 +278,100 @@ def _validate_config_envelope(cfg: Mapping[str, Any], *, is_synthetic: bool) -> 
         or source.get("cbramod", {}).get("checkpoint_sha256") != "0792cb808c14e6b7a2bb2ce1dff379bc47bc54c49a779825bdfeb33bf8157178"
     ):
         raise PermissionError("production source contract invariant mismatch")
+    cb = source.get("cbramod", {})
+    if (
+        cb.get("official_revision") != "b9e961003214326972c567eff390e75b0287e32a"
+        or cb.get("checkpoint_sha256") != "0792cb808c14e6b7a2bb2ce1dff379bc47bc54c49a779825bdfeb33bf8157178"
+        or cb.get("expected_loaded_state_sha256") != "077f9978a7d372ca912221925a84956eacbdea6c9336af5fa6f250901aefe438"
+        or cb.get("inference_device") != "cuda"
+        or cb.get("inference_backend") != "torch.cuda"
+        or int(cb.get("inference_device_count_required", -1)) != 1
+        or cb.get("inference_device_name_contains") != "A6000"
+        or cb.get("autocast") != {"call": 'torch.autocast("cuda")', "device_type": "cuda", "dtype": "float16", "default_dtype": True, "enabled": True}
+        or int(cb.get("batch_size", -1)) != 16
+        or cb.get("python_version") != "3.11.5"
+        or cb.get("torch_version") != "2.12.1"
+        or cb.get("torch_distribution_version") != "2.12.1+computecanada"
+        or cb.get("cuda_runtime") != "13.2"
+        or cb.get("numpy_module_version") != "2.4.2"
+        or cb.get("numpy_distribution_version") != "2.4.2+computecanada"
+        or cb.get("scipy_module_version") != "1.17.0"
+        or cb.get("scipy_distribution_version") != "1.17.0+computecanada"
+        or cb.get("pandas_module_version") != "2.3.3"
+        or cb.get("pandas_distribution_version") != "2.3.3+computecanada"
+        or cb.get("mne_version") != "1.12.1"
+        or cb.get("proj_out") != "Identity"
+        or cb.get("load_weights_only") is not True
+        or cb.get("strict_state_dict") is not True
+        or cb.get("eval_mode") is not True
+        or cb.get("requires_grad") is not False
+        or cb.get("inference_mode") is not True
+    ):
+        raise PermissionError("production historical CUDA-autocast inference contract mismatch")
+    budget = cfg.get("budget_local_reference", {})
+    if (
+        budget.get("mode") != "frozen_archive"
+        or budget.get("schema") != "p5b0q-budget-local-reference-archive-v1"
+        or not isinstance(budget.get("relative_path"), str)
+        or not re.fullmatch(r"[0-9a-f]{64}", str(budget.get("sha256", "")))
+        or not isinstance(budget.get("bytes"), int) or isinstance(budget.get("bytes"), bool) or budget.get("bytes", 0) <= 0
+        or not isinstance(budget.get("metadata_relative_path"), str)
+        or not re.fullmatch(r"[0-9a-f]{64}", str(budget.get("metadata_sha256", "")))
+        or not isinstance(budget.get("metadata_bytes"), int) or isinstance(budget.get("metadata_bytes"), bool) or budget.get("metadata_bytes", 0) <= 0
+        or budget.get("allocations_sha256") != "abde39d6f78d2b73fbb3a46c952b8246de13709d5c98bb555caf0a7fbdfaaa89"
+        or budget.get("support_frames_inclusive") != [33, 533]
+        or int(budget.get("allocation_count", -1)) != 192
+        or int(budget.get("roi_count", -1)) != 64
+    ):
+        raise PermissionError("production frozen budget-local reference archive binding mismatch")
+    if not isinstance(budget.get("relative_path"), str) or not isinstance(budget.get("metadata_relative_path"), str):
+        raise PermissionError("production frozen budget-local reference path binding mismatch")
+    for label, rel_key, sha_key, bytes_key in (
+        ("archive", "relative_path", "sha256", "bytes"),
+        ("metadata", "metadata_relative_path", "metadata_sha256", "metadata_bytes"),
+    ):
+        try:
+            path = safe_child(PRIVATE_ROOT, budget[rel_key], f"production frozen budget-local reference {label}")
+        except PermissionError as exc:
+            raise PermissionError(f"production frozen budget-local reference {label} missing/unsafe") from exc
+        if path.is_symlink() or sha256_file(path) != budget[sha_key] or path.stat().st_size != int(budget[bytes_key]):
+            raise PermissionError(f"production frozen budget-local reference {label} file hash/size mismatch")
+    isolation = cfg.get("evaluation_isolation_contract", {})
+    if not isinstance(isolation, dict):
+        raise PermissionError("production evaluation isolation contract missing")
+    isolation_truths = {
+        "stage_c_never_opens_or_decodes_targets": True,
+        "stage_d_prediction_freeze_before_target_access": True,
+        "prediction_freeze_token_required_for_target_decode": True,
+        "target_source_checksum_verified_before_decode": True,
+        "exclusive_private_one_shot_scoring_state": True,
+        "repeated_scoring_blocked_across_output_directories": True,
+        "independent_replay_read_only": True,
+        "production_p5b1_authorization_files_absent_at_freeze": True,
+    }
+    for key, expected_value in isolation_truths.items():
+        if isolation.get(key) is not expected_value:
+            raise PermissionError(f"production evaluation isolation contract mismatch: {key}")
+    historical = cfg.get("verified_historical_extraction", {})
+    if not isinstance(historical, dict):
+        raise PermissionError("production verified historical extraction binding missing")
+    audit_config_path = P5_DIR / "P5B0Q_CONFIG.json"
+    if (
+        not audit_config_path.is_file()
+        or historical.get("audit_config_path") != "pilot/transfer/p5/P5B0Q_CONFIG.json"
+        or historical.get("audit_config_sha256") != sha256_file(audit_config_path)
+        or historical.get("feature_parity_all_pass") is not True
+        or historical.get("prediction_parity_all_pass") is not True
+        or historical.get("parser_target_reference_pass") is not True
+        or str(historical.get("fresh_features_sha256", "")) != "43d6bc9a49dd173a4f4f6344109a03313e979f5b65d38ec953fa41f74e946140"
+    ):
+        raise PermissionError("production verified historical extraction evidence binding mismatch")
+    code_contract = cfg.get("evaluation_code_contract", {})
+    if (
+        code_contract.get("code_files") != list(FUTURE_STAGE_CODE_FILES)
+        or code_contract.get("code_sha256") != {name: sha256_file(P5_DIR / name) for name in FUTURE_STAGE_CODE_FILES}
+    ):
+        raise PermissionError("production superseding evaluation code hash contract mismatch")
 
 
 def require_future_authorization(
@@ -381,6 +475,10 @@ def require_future_authorization(
     for name in FUTURE_STAGE_CODE_FILES:
         if readiness_codes.get(name) != code_hashes[name]:
             raise PermissionError(f"stale/altered superseding evaluation code hash: {name}")
+    if not is_synthetic:
+        code_contract = cfg.get("evaluation_code_contract", {})
+        if code_contract.get("code_files") != list(FUTURE_STAGE_CODE_FILES) or code_contract.get("code_sha256") != code_hashes:
+            raise PermissionError("production superseding evaluation code hash contract mismatch")
     code_freeze = evaluation_code_freeze_digest(code_hashes)
     if auth["evaluation_code_freeze_digest"] != code_freeze:
         raise PermissionError("superseding evaluation code freeze digest mismatch")

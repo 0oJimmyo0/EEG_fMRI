@@ -53,6 +53,7 @@ from p5b1_production_loader import (
     compute_budget_local_variances,
     issue_prediction_freeze_token,
     load_and_decode_targets,
+    verify_budget_local_reference_archive,
 )
 
 
@@ -110,32 +111,50 @@ def _load_reference_variance_arrays(provenance: Mapping[str, Any], cfg: Mapping[
 def _load_budget_local_reference(guard: Mapping[str, Any]) -> dict[str, dict[str, np.ndarray]]:
     cfg = guard["config"]
     root = Path(guard["private_root"])
+    provenance = guard["provenance"]
     local_cfg = cfg.get("budget_local_reference", {})
     mode = local_cfg.get("mode")
     if mode == "frozen_archive":
-        if not guard.get("is_synthetic_fixture"):
-            raise PermissionError("frozen budget-local archive mode is allowed only for synthetic fixtures")
         rel = local_cfg.get("relative_path")
         expected = local_cfg.get("sha256")
+        expected_bytes = local_cfg.get("bytes")
+        metadata_rel = local_cfg.get("metadata_relative_path")
+        metadata_sha = local_cfg.get("metadata_sha256")
         if not isinstance(rel, str) or not isinstance(expected, str):
-            raise PermissionError("fixture budget-local reference archive binding missing")
-        path = safe_private_file(root, rel, "fixture budget-local reference archive")
+            raise PermissionError("budget-local reference archive binding missing")
+        if not isinstance(metadata_rel, str) or not isinstance(metadata_sha, str):
+            raise PermissionError("budget-local reference metadata binding missing")
+        if local_cfg.get("schema") != "p5b0q-budget-local-reference-archive-v1":
+            raise PermissionError("budget-local reference archive schema binding mismatch")
+        if not guard.get("is_synthetic_fixture"):
+            if not isinstance(expected_bytes, int) or isinstance(expected_bytes, bool):
+                raise PermissionError("production budget-local reference archive byte size binding missing")
+        elif expected_bytes is not None and (not isinstance(expected_bytes, int) or isinstance(expected_bytes, bool)):
+            raise PermissionError("fixture budget-local reference archive byte size malformed")
+        path = safe_private_file(root, rel, "budget-local reference archive")
+        metadata_path = safe_private_file(root, metadata_rel, "budget-local reference metadata")
         if sha256_file(path) != expected:
-            raise PermissionError("fixture budget-local reference archive hash mismatch")
-        with np.load(path, allow_pickle=False) as z:
-            if not {"dataset_ids", "mean", "variance"} <= set(z.files):
-                raise PermissionError("fixture budget-local reference keys incomplete")
-            ids = [str(x) for x in z["dataset_ids"].tolist()]
-            means = np.asarray(z["mean"], dtype=np.float64)
-            variances = np.asarray(z["variance"], dtype=np.float64)
-        if means.shape != (len(ids), 64) or variances.shape != (len(ids), 64) or len(ids) != len(set(ids)):
-            raise PermissionError("fixture budget-local reference shapes invalid")
-        if not (np.isfinite(means).all() and np.isfinite(variances).all() and np.all(variances > 1e-12)):
-            raise PermissionError("fixture budget-local reference values invalid")
-        return {
-            ds: {"mean": means[i], "variance": variances[i]}
-            for i, ds in enumerate(ids)
-        }
+            raise PermissionError("budget-local reference archive hash mismatch")
+        alloc_path = Path(provenance["allocations_path"])
+        if sha256_file(alloc_path) != provenance["allocations_sha256"]:
+            raise PermissionError("accepted allocations hash mismatch for frozen budget-local archive")
+        alloc_doc = json_read(alloc_path)
+        expected_count = int(provenance.get("expected_counts", {}).get("canonical_allocations", len(alloc_doc.get("allocations", {}))))
+        support = local_cfg.get("support_frames_inclusive", cfg["support_frames_inclusive"])
+        try:
+            return verify_budget_local_reference_archive(
+                path,
+                expected_archive_sha256=expected,
+                expected_archive_bytes=expected_bytes if expected_bytes is not None else None,
+                metadata_path=metadata_path,
+                expected_metadata_sha256=metadata_sha,
+                allocations_document=alloc_doc,
+                expected_allocations_sha256=provenance["allocations_sha256"],
+                support_frames_inclusive=support,
+                expected_allocation_count=expected_count,
+            )
+        except ProductionLoaderError as exc:
+            raise PermissionError(str(exc)) from exc
     if mode == "verified_training_role_from_allocations":
         if guard.get("is_synthetic_fixture"):
             raise PermissionError("synthetic fixture must not fall back to real training role cache")

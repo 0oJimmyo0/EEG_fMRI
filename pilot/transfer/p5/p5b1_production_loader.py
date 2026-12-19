@@ -52,6 +52,20 @@ SYNTHETIC_SOURCE_FORMAT = "synthetic_raw_fixture_v1"
 SYNTHETIC_CONFIG_STATUS = "SYNTHETIC_FIXTURE_NOT_AUTHORIZATION"
 SCAN_RE = re.compile(r"^(sub[^-]+)-scan\d+$")
 GLOBAL_COLUMNS = ("global signal clean", "global signal raw")
+HISTORICAL_TORCH_VERSION = "2.12.1"
+HISTORICAL_TORCH_DISTRIBUTION_VERSION = "2.12.1+computecanada"
+HISTORICAL_CUDA_RUNTIME = "13.2"
+HISTORICAL_NUMPY_MODULE_VERSION = "2.4.2"
+HISTORICAL_NUMPY_DISTRIBUTION_VERSION = "2.4.2+computecanada"
+HISTORICAL_SCIPY_MODULE_VERSION = "1.17.0"
+HISTORICAL_SCIPY_DISTRIBUTION_VERSION = "1.17.0+computecanada"
+HISTORICAL_PANDAS_MODULE_VERSION = "2.3.3"
+HISTORICAL_PANDAS_DISTRIBUTION_VERSION = "2.3.3+computecanada"
+HISTORICAL_MNE_VERSION = "1.12.1"
+HISTORICAL_PYTHON_VERSION = "3.11.5"
+HISTORICAL_BATCH_SIZE = 16
+HISTORICAL_GPU_NAME_CONTAINS = "A6000"
+HISTORICAL_CUDA_AUTOCAST_CALL = 'torch.autocast("cuda")'
 
 
 class ProductionLoaderError(RuntimeError):
@@ -348,16 +362,154 @@ def _extract_raw_eeg(raw: Any, scan_id: str, cfg: Mapping[str, Any]) -> dict[str
     }
 
 
+def _cbramod_inference_mode(cfg: Mapping[str, Any]) -> str:
+    """Resolve and fail closed on CBraMod inference mode.
+
+    Production configs (including the frozen P5-B0-Q training qualification
+    contract) must bind the verified historical CUDA-autocast fp16 batch-16
+    path.  Only explicitly-marked synthetic fixture configs may select the
+    legacy CPU float32 path preserved from P5-B0-R.
+    """
+    cb = cfg.get("source_contract", {}).get("cbramod", {})
+    is_synthetic = cfg.get("status") == SYNTHETIC_CONFIG_STATUS
+    device = cb.get("inference_device")
+    if device == "cuda":
+        if cb.get("inference_backend") != "torch.cuda":
+            raise ProductionLoaderError("historical CBraMod backend must be torch.cuda", phase="cbramod")
+        if int(cb.get("inference_device_count_required", -1)) != 1:
+            raise ProductionLoaderError("historical CBraMod requires exactly one CUDA device", phase="cbramod")
+        if cb.get("inference_device_name_contains") != HISTORICAL_GPU_NAME_CONTAINS:
+            raise ProductionLoaderError("historical CBraMod requires A6000 device name", phase="cbramod")
+        if cb.get("inference_mode") is not True or cb.get("eval_mode") is not True or cb.get("requires_grad") is not False:
+            raise ProductionLoaderError("historical CBraMod eval/inference/requires_grad flags invalid", phase="cbramod")
+        if cb.get("proj_out") != "Identity" or cb.get("load_weights_only") is not True or cb.get("strict_state_dict") is not True:
+            raise ProductionLoaderError("historical CBraMod official model contract flags invalid", phase="cbramod")
+        autocast = cb.get("autocast")
+        expected = {
+            "call": HISTORICAL_CUDA_AUTOCAST_CALL,
+            "device_type": "cuda",
+            "dtype": "float16",
+            "default_dtype": True,
+            "enabled": True,
+        }
+        if not isinstance(autocast, Mapping) or {k: autocast.get(k) for k in expected} != expected:
+            raise ProductionLoaderError("historical CUDA autocast fp16 settings mismatch", phase="cbramod")
+        if int(cb.get("batch_size", -1)) != HISTORICAL_BATCH_SIZE:
+            raise ProductionLoaderError("historical CBraMod batch size must be 16", phase="cbramod")
+        pinned = {
+            "torch_version": HISTORICAL_TORCH_VERSION,
+            "torch_distribution_version": HISTORICAL_TORCH_DISTRIBUTION_VERSION,
+            "cuda_runtime": HISTORICAL_CUDA_RUNTIME,
+            "numpy_module_version": HISTORICAL_NUMPY_MODULE_VERSION,
+            "numpy_distribution_version": HISTORICAL_NUMPY_DISTRIBUTION_VERSION,
+            "scipy_module_version": HISTORICAL_SCIPY_MODULE_VERSION,
+            "scipy_distribution_version": HISTORICAL_SCIPY_DISTRIBUTION_VERSION,
+            "pandas_module_version": HISTORICAL_PANDAS_MODULE_VERSION,
+            "pandas_distribution_version": HISTORICAL_PANDAS_DISTRIBUTION_VERSION,
+            "mne_version": HISTORICAL_MNE_VERSION,
+            "python_version": HISTORICAL_PYTHON_VERSION,
+        }
+        for key, expected_value in pinned.items():
+            if str(cb.get(key)) != expected_value:
+                raise ProductionLoaderError(f"historical inference environment binding mismatch: {key}", phase="cbramod")
+        return "historical_cuda"
+    if device == "cpu" and is_synthetic:
+        autocast = cb.get("autocast", {})
+        if not isinstance(autocast, Mapping) or autocast.get("enabled") is not False:
+            raise ProductionLoaderError("synthetic legacy CPU path must explicitly disable autocast", phase="cbramod")
+        return "legacy_cpu"
+    raise ProductionLoaderError(
+        "production CBraMod inference must bind verified historical CUDA-autocast config; CPU fallback refused",
+        phase="cbramod",
+    )
+
+
+def _verify_historical_cuda_runtime(cb_cfg: Mapping[str, Any]) -> dict[str, Any]:
+    """Verify actual runtime matches frozen historical environment; use CUDA only."""
+    import importlib.metadata as importlib_metadata
+    import platform
+
+    import mne
+    import numpy as np
+    import pandas as pd
+    import scipy
+    import torch
+
+    checks = {
+        "python_version": (platform.python_version(), HISTORICAL_PYTHON_VERSION),
+        "torch_version": (str(torch.__version__), HISTORICAL_TORCH_VERSION),
+        "torch_distribution_version": (importlib_metadata.version("torch"), HISTORICAL_TORCH_DISTRIBUTION_VERSION),
+        "cuda_runtime": (str(torch.version.cuda), HISTORICAL_CUDA_RUNTIME),
+        "numpy_module_version": (str(np.__version__), HISTORICAL_NUMPY_MODULE_VERSION),
+        "numpy_distribution_version": (importlib_metadata.version("numpy"), HISTORICAL_NUMPY_DISTRIBUTION_VERSION),
+        "scipy_module_version": (str(scipy.__version__), HISTORICAL_SCIPY_MODULE_VERSION),
+        "scipy_distribution_version": (importlib_metadata.version("scipy"), HISTORICAL_SCIPY_DISTRIBUTION_VERSION),
+        "pandas_module_version": (str(pd.__version__), HISTORICAL_PANDAS_MODULE_VERSION),
+        "pandas_distribution_version": (importlib_metadata.version("pandas"), HISTORICAL_PANDAS_DISTRIBUTION_VERSION),
+        "mne_version": (str(mne.__version__), HISTORICAL_MNE_VERSION),
+    }
+    for key, (actual, expected) in checks.items():
+        if str(actual) != expected:
+            raise ProductionLoaderError(
+                f"historical runtime mismatch for {key}: actual={actual!r} expected={expected!r}; CPU fallback refused",
+                phase="cbramod",
+            )
+        if str(cb_cfg.get(key)) != expected:
+            raise ProductionLoaderError(f"historical config binding mismatch: {key}", phase="cbramod")
+    if not torch.cuda.is_available():
+        raise ProductionLoaderError("CUDA unavailable for historical CBraMod; CPU fallback refused", phase="cbramod")
+    count = int(torch.cuda.device_count())
+    if count != int(cb_cfg.get("inference_device_count_required", 1)) or count != 1:
+        raise ProductionLoaderError("historical CBraMod requires exactly one CUDA device", phase="cbramod")
+    device_name = str(torch.cuda.get_device_name(0))
+    if HISTORICAL_GPU_NAME_CONTAINS not in device_name:
+        raise ProductionLoaderError("CUDA device is not the required A6000", phase="cbramod")
+    autocast_dtype = None
+    if hasattr(torch, "get_autocast_dtype"):
+        autocast_dtype = str(torch.get_autocast_dtype("cuda"))
+        if torch.get_autocast_dtype("cuda") != torch.float16:
+            raise ProductionLoaderError("CUDA autocast default dtype is not float16", phase="cbramod")
+    return {
+        "python_version": platform.python_version(),
+        "torch_version": str(torch.__version__),
+        "torch_distribution_version": importlib_metadata.version("torch"),
+        "cuda_runtime": str(torch.version.cuda),
+        "torch_cuda_available": bool(torch.cuda.is_available()),
+        "cuda_device_count": count,
+        "cuda_device_name": device_name,
+        "cuda_autocast_default_dtype": autocast_dtype,
+        "torch_autocast_cuda_dtype": str(torch.get_autocast_dtype("cuda")) if hasattr(torch, "get_autocast_dtype") else None,
+        "numpy_module_version": str(np.__version__),
+        "numpy_distribution_version": importlib_metadata.version("numpy"),
+        "scipy_module_version": str(scipy.__version__),
+        "scipy_distribution_version": importlib_metadata.version("scipy"),
+        "pandas_module_version": str(pd.__version__),
+        "pandas_distribution_version": importlib_metadata.version("pandas"),
+        "mne_version": str(mne.__version__),
+        "matmul_allow_tf32": bool(torch.backends.cuda.matmul.allow_tf32),
+        "cudnn_allow_tf32": bool(torch.backends.cudnn.allow_tf32),
+        "cudnn_benchmark": bool(torch.backends.cudnn.benchmark),
+        "cudnn_deterministic": bool(torch.backends.cudnn.deterministic),
+    }
+
+
 def load_official_cbramod(
     cbramod_source_root: Path,
     checkpoint_path: Path,
     cfg: Mapping[str, Any],
 ) -> tuple[Any, dict[str, Any]]:
-    """Load pinned official CBraMod on CPU in eval/inference mode after source
-    git revision, clean models tree, and checkpoint SHA-256 verification."""
+    """Load pinned official CBraMod after source/checkpoint verification.
+
+    Historical/production mode moves the official encoder to a single CUDA
+    A6000 and records exact environment/state provenance.  The legacy CPU
+    float32 path remains only for explicitly-marked synthetic fixtures; it is
+    never a silent production fallback.
+    """
     import torch
 
     cb_cfg = cfg["source_contract"]["cbramod"]
+    mode = _cbramod_inference_mode(cfg)
+    runtime_info = _verify_historical_cuda_runtime(cb_cfg) if mode == "historical_cuda" else None
     expected_rev = str(cb_cfg["official_revision"])
     expected_ckpt = str(cb_cfg["checkpoint_sha256"])
     if expected_rev != CBRAMOD_OFFICIAL_REVISION or expected_ckpt != CBRAMOD_CHECKPOINT_SHA256:
@@ -401,9 +553,14 @@ def load_official_cbramod(
     if loaded.missing_keys or loaded.unexpected_keys:
         raise ProductionLoaderError("official CBraMod checkpoint state_dict mismatch", phase="cbramod")
     model.proj_out = torch.nn.Identity()
-    model = model.to("cpu")
-    model.eval()
-    model.requires_grad_(False)
+    if mode == "historical_cuda":
+        torch.manual_seed(12345)
+        torch.cuda.manual_seed_all(12345)
+        model = model.cuda().eval().requires_grad_(False)
+    else:
+        model = model.to("cpu")
+        model.eval()
+        model.requires_grad_(False)
     if not isinstance(model.proj_out, torch.nn.Identity):
         raise ProductionLoaderError("CBraMod proj_out is not Identity", phase="cbramod")
     # Record loaded state fingerprint without changing state.
@@ -411,15 +568,39 @@ def load_official_cbramod(
     for name, tensor in model.state_dict().items():
         digest.update(name.encode("utf-8"))
         digest.update(tensor.detach().cpu().contiguous().numpy().tobytes())
+    state_sha = digest.hexdigest()
+    expected_state_sha = cb_cfg.get("expected_loaded_state_sha256")
+    if expected_state_sha is not None and state_sha != str(expected_state_sha):
+        raise ProductionLoaderError("official CBraMod loaded state fingerprint mismatch", phase="cbramod")
     provenance = {
         "official_revision": rev,
         "checkpoint_sha256": expected_ckpt,
-        "loaded_state_sha256": digest.hexdigest(),
-        "inference_device": "cpu",
+        "loaded_state_sha256": state_sha,
+        "inference_mode": mode,
+        "inference_device": "cuda" if mode == "historical_cuda" else "cpu",
         "eval_mode": True,
         "requires_grad": False,
         "proj_out": "Identity",
         "checkpoint_path_relative": str(ckpt),
+        "autocast": (
+            {
+                "call": HISTORICAL_CUDA_AUTOCAST_CALL,
+                "device_type": "cuda",
+                "dtype": "float16",
+                "default_dtype": True,
+                "enabled": True,
+            }
+            if mode == "historical_cuda"
+            else {
+                "call": None,
+                "device_type": None,
+                "dtype": "none",
+                "default_dtype": False,
+                "enabled": False,
+            }
+        ),
+        "batch_size": int(cb_cfg.get("batch_size", HISTORICAL_BATCH_SIZE)),
+        "historical_execution_environment": runtime_info,
     }
     return model, provenance
 
@@ -430,7 +611,12 @@ def encode_cbramod_features(
     *,
     batch_size: int = 16,
 ) -> np.ndarray:
-    """Official CBraMod CPU inference and 800-d pooling contract."""
+    """Legacy P5-B0-R official CBraMod CPU float32 inference/pooling contract.
+
+    Preserved unchanged for historical receipts and explicitly-marked synthetic
+    fixtures.  Production P5-B0-Q/historical extraction dispatches to
+    ``encode_cbramod_features_historical_cuda`` and refuses CPU fallback.
+    """
     import torch
 
     waves = np.asarray(waves)
@@ -451,6 +637,64 @@ def encode_cbramod_features(
             pooled = tokens.float().mean(1).reshape(stop - start, 4, 4, 200).mean(2).reshape(stop - start, 800)
             outputs.append(pooled.detach().cpu().numpy().astype(np.float32))
     features = np.concatenate(outputs, axis=0)
+    if features.shape != (n, 800) or not np.isfinite(features).all():
+        raise ProductionLoaderError("pretrained CBraMod feature shape/finiteness invalid", phase="cbramod")
+    return features
+
+
+def encode_cbramod_features_historical_cuda(
+    waves: np.ndarray,
+    model: Any,
+    *,
+    batch_size: int = 16,
+) -> np.ndarray:
+    """Exact historical P0 CBraMod CUDA-autocast FP16 batch-16 inference path.
+
+    Matches `pilot/icme/extract_frozen.py::encode` / historical
+    `pilot/p0/extract_cbramod_missing.py`: contiguous batches of 16 centered
+    waveforms numpy float32 `(b,26,3200)` -> reshape `(b,26,16,200)` ->
+    `torch.from_numpy(...).cuda() / 100` (float32 CUDA division) ->
+    `with torch.inference_mode(), torch.autocast("cuda")` (default CUDA dtype
+    float16) -> token shape `(b,26,16,200)` -> `tokens.float().mean(1)`
+    reshape `(b,4,4,200)` `.mean(2)` flatten 800 -> CPU numpy float32.
+    Refuses CPU/no-A6000/unexpected-batch fallback.
+    """
+    import torch
+
+    waves = np.asarray(waves)
+    if waves.ndim != 3 or waves.shape[1:] != (26, WINDOW_SAMPLES) or not np.isfinite(waves).all():
+        raise ProductionLoaderError("invalid centered waveforms for CBraMod", phase="cbramod")
+    if int(batch_size) != HISTORICAL_BATCH_SIZE:
+        raise ProductionLoaderError("historical CBraMod batch size must be 16", phase="cbramod")
+    if not torch.cuda.is_available() or int(torch.cuda.device_count()) != 1:
+        raise ProductionLoaderError("historical CBraMod CUDA device unavailable; CPU fallback refused", phase="cbramod")
+    if HISTORICAL_GPU_NAME_CONTAINS not in str(torch.cuda.get_device_name(0)):
+        raise ProductionLoaderError("historical CBraMod requires an A6000 device", phase="cbramod")
+    if hasattr(torch, "get_autocast_dtype") and torch.get_autocast_dtype("cuda") != torch.float16:
+        raise ProductionLoaderError("historical CUDA autocast default dtype is not float16", phase="cbramod")
+    try:
+        first_param = next(model.parameters())
+    except StopIteration as exc:
+        raise ProductionLoaderError("CBraMod model has no parameters", phase="cbramod") from exc
+    if first_param.device.type != "cuda":
+        raise ProductionLoaderError("historical CBraMod model is not on CUDA", phase="cbramod")
+    n = waves.shape[0]
+    outputs = []
+    for start in range(0, n, HISTORICAL_BATCH_SIZE):
+        stop = min(n, start + HISTORICAL_BATCH_SIZE)
+        batch = np.ascontiguousarray(
+            waves[start:stop].reshape(stop - start, 26, 16, 200), dtype=np.float32
+        )
+        x = torch.from_numpy(batch).cuda() / 100
+        with torch.inference_mode(), torch.autocast("cuda"):
+            tokens = model(x)
+            if tuple(tokens.shape) != (stop - start, 26, 16, 200):
+                raise ProductionLoaderError("unexpected CBraMod token shape", phase="cbramod")
+            pooled = (
+                tokens.float().mean(1).reshape(stop - start, 4, 4, 200).mean(2).flatten(1)
+            )
+            outputs.append(pooled.cpu().numpy())
+    features = np.concatenate(outputs, axis=0).astype(np.float32, copy=False)
     if features.shape != (n, 800) or not np.isfinite(features).all():
         raise ProductionLoaderError("pretrained CBraMod feature shape/finiteness invalid", phase="cbramod")
     return features
@@ -480,9 +724,11 @@ def extract_eeg_records(
         trace_callback("release_metadata_verified")
     if cfg["frame_count_per_scan"] <= 0 or int(cfg["support_frame_count"]) != int(cfg["support_frames_inclusive"][1]) - int(cfg["support_frames_inclusive"][0]) + 1:
         raise ProductionLoaderError("invalid frozen support/frame contract", phase="support_qa")
+    inference_mode = _cbramod_inference_mode(cfg)
     model, cbramod_provenance = load_official_cbramod(
         cbramod_source_root, cbramod_checkpoint_path, cfg
     )
+    cb_batch_size = int(cfg["source_contract"]["cbramod"].get("batch_size", HISTORICAL_BATCH_SIZE))
     records: list[dict[str, Any]] = []
     seen: set[str] = set()
     for scan_id in scan_ids:
@@ -509,7 +755,12 @@ def extract_eeg_records(
             trace_callback("eeg_source_checksum_verified")
         extracted = _extract_raw_eeg(raw, scan_id, cfg)
         band_power = band_power_features(extracted["waves"])
-        cbramod = encode_cbramod_features(extracted["waves"], model)
+        if inference_mode == "historical_cuda":
+            cbramod = encode_cbramod_features_historical_cuda(
+                extracted["waves"], model, batch_size=cb_batch_size
+            )
+        else:
+            cbramod = encode_cbramod_features(extracted["waves"], model, batch_size=cb_batch_size)
         if band_power.shape != (int(cfg["frame_count_per_scan"]), 520):
             raise ProductionLoaderError("unexpected band-power shape", phase="band_power")
         if cbramod.shape != (int(cfg["frame_count_per_scan"]), 800):
@@ -549,6 +800,7 @@ def extract_eeg_records(
         "source_revision": metadata["sha"],
         "official_neurobolt_revision": cfg["source_contract"]["official_neurobolt_revision"],
         "channel_order_sha256": cfg["source_contract"]["channel_order_sha256"],
+        "cbramod_inference_mode": inference_mode,
         "cbramod": cbramod_provenance,
         "target_source_opened": False,
         "target_values_decoded": False,
@@ -618,6 +870,99 @@ def verify_prediction_freeze_token(
     return binding
 
 
+def decode_verified_target_source(
+    scan_id: str,
+    timing: Mapping[str, Any],
+    *,
+    source_root: Path,
+    files: Mapping[str, Mapping[str, Any]],
+    cfg: Mapping[str, Any],
+    trace_callback: Callable[[str], None] | None = None,
+) -> tuple[np.ndarray, str, dict[str, Any], str]:
+    """Shared post-checksum target source decode/QA primitive.
+
+    Verifies target source-object SHA-256 before opening/decoding the pickle,
+    validates DataFrame structure/ROI ordering/row/frame/trigger alignment and
+    returns float64 selected targets.  Production `load_and_decode_targets`
+    calls this only after a valid PredictionFreezeToken; training-only
+    qualification calls it only through an explicit training-role entry point.
+    """
+    import pandas as pd
+
+    source_contract = cfg["source_contract"]
+    eeg_contract = source_contract["eeg_contract"]
+    frame_count = int(cfg["frame_count_per_scan"])
+    support_lo, support_hi = (int(x) for x in cfg["support_frames_inclusive"])
+    if support_lo < 0 or support_lo > support_hi or support_hi >= frame_count:
+        raise ProductionLoaderError("support indices outside target frame count", phase="target_support_qa")
+    expected_roi_digest = str(source_contract["roi_order_sha256"])
+    if source_contract.get("target_contract", {}).get("roi_order_sha256", expected_roi_digest) != expected_roi_digest:
+        raise ProductionLoaderError("target ROI order digest contract mismatch", phase="target_roi_qa")
+    if int(cfg["roi_count"]) != 64:
+        raise ProductionLoaderError("unexpected ROI count constant", phase="target_roi_qa")
+    global_columns = tuple(source_contract.get("target_global_columns", GLOBAL_COLUMNS))
+    if set(global_columns) != set(GLOBAL_COLUMNS):
+        raise ProductionLoaderError("unexpected target global-signal column contract", phase="target_columns_qa")
+    paths = resolve_source_paths(scan_id, Path(source_root), files, cfg)
+    if "target_pickle" not in paths:
+        raise ProductionLoaderError("target source path not resolved", phase="target_source")
+    info = paths["target_pickle"]
+    if trace_callback:
+        trace_callback("target_source_read_started")
+    # Source-object checksum verification BEFORE opening/decoding target values.
+    checksum = _verify_source_checksum(
+        info["path"], info["expected_sha256"], "target_pickle", phase="target_source_checksum"
+    )
+    if trace_callback:
+        trace_callback("target_source_checksum_verified")
+        trace_callback("target_values_decode_started")
+    frame = pd.read_pickle(info["path"])
+    if trace_callback:
+        trace_callback("target_values_decode_completed")
+    if not isinstance(frame, pd.DataFrame):
+        raise ProductionLoaderError("target source did not decode to a DataFrame", phase="target_decode_qa")
+    columns = list(frame.columns)
+    if any(col not in columns for col in GLOBAL_COLUMNS) or len(columns) != 64 + len(GLOBAL_COLUMNS):
+        raise ProductionLoaderError("target source columns must be two global columns plus 64 ROIs", phase="target_roi_qa")
+    roi = frame.drop(columns=list(GLOBAL_COLUMNS))
+    roi_cols = [str(c) for c in roi.columns]
+    if len(roi_cols) != 64 or len(set(roi_cols)) != 64:
+        raise ProductionLoaderError("target ROI identity/order count invalid", phase="target_roi_qa")
+    digest = hashlib.sha256(
+        json.dumps(roi_cols, separators=(",", ":"), ensure_ascii=False).encode("utf-8")
+    ).hexdigest()
+    if digest != expected_roi_digest:
+        raise ProductionLoaderError("target ROI identity/ordering digest mismatch", phase="target_roi_qa")
+    frames = np.asarray(timing["frames"])
+    triggers = np.asarray(timing["triggers"])
+    source_trigger_count = int(timing["source_trigger_count"])
+    if len(frame) != source_trigger_count:
+        raise ProductionLoaderError(
+            "target source row count differs from Stage C source_trigger_count",
+            phase="target_alignment_qa",
+        )
+    if frames.shape != (frame_count,) or triggers.shape != (frame_count,):
+        raise ProductionLoaderError("Stage C timing length mismatch", phase="target_frame_qa")
+    if not np.issubdtype(frames.dtype, np.integer) or np.any(np.diff(frames) != 1) or int(frames.min()) < 0 or int(frames.max()) >= len(frame):
+        raise ProductionLoaderError("Stage C frame indices contiguous/bounds check failed", phase="target_frame_qa")
+    if not np.issubdtype(triggers.dtype, np.integer) or not np.all(np.diff(triggers) > 0):
+        raise ProductionLoaderError("target trigger order invalid", phase="target_trigger_qa")
+    if not np.allclose(np.diff(triggers), int(eeg_contract.get("trigger_step_samples", TR_SAMPLES)),
+                       atol=int(eeg_contract.get("trigger_step_atol", 2)), rtol=0):
+        raise ProductionLoaderError("target trigger spacing invalid", phase="target_trigger_qa")
+    selected = roi.iloc[frames].to_numpy(dtype=np.float64)
+    if selected.shape != (frame_count, 64) or not np.isfinite(selected).all():
+        raise ProductionLoaderError("decoded selected target shape/finiteness invalid", phase="target_values_qa")
+    qa = {
+        "source_checksum_sha256": checksum,
+        "row_count": int(len(frame)),
+        "selected_frames": int(len(frames)),
+        "roi_count": 64,
+        "target_values_finite": True,
+    }
+    return selected, checksum, qa, str(info["virtual_key"])
+
+
 def load_and_decode_targets(
     scan_ids: Sequence[str],
     *,
@@ -638,8 +983,6 @@ def load_and_decode_targets(
     Stage D prediction manifest/files were verified.  Source-object checksums
     are verified before any target pickle bytes are decoded.
     """
-    import pandas as pd
-
     scan_list = [str(x) for x in scan_ids]
     verify_prediction_freeze_token(
         freeze_token,
@@ -657,7 +1000,6 @@ def load_and_decode_targets(
         cfg=cfg,
     )
     source_contract = cfg["source_contract"]
-    eeg_contract = source_contract["eeg_contract"]
     frame_count = int(cfg["frame_count_per_scan"])
     support_lo, support_hi = (int(x) for x in cfg["support_frames_inclusive"])
     if support_lo < 0 or support_lo > support_hi or support_hi >= frame_count:
@@ -676,66 +1018,13 @@ def load_and_decode_targets(
     for scan_id in scan_list:
         if scan_id not in timing_records:
             raise ProductionLoaderError("missing Stage C timing metadata for target scan", phase="target_alignment_qa")
-        timing = timing_records[scan_id]
-        paths = resolve_source_paths(scan_id, Path(source_root), files, cfg)
-        if "target_pickle" not in paths:
-            raise ProductionLoaderError("target source path not resolved", phase="target_source")
-        info = paths["target_pickle"]
-        if trace_callback:
-            trace_callback("target_source_read_started")
-        # Source-object checksum verification BEFORE opening/decoding target values.
-        checksum = _verify_source_checksum(
-            info["path"], info["expected_sha256"], "target_pickle", phase="target_source_checksum"
+        selected, checksum, qa, virtual_key = decode_verified_target_source(
+            scan_id, timing_records[scan_id], source_root=source_root, files=files, cfg=cfg,
+            trace_callback=trace_callback,
         )
-        source_checksums[info["virtual_key"]] = checksum
-        if trace_callback:
-            trace_callback("target_source_checksum_verified")
-            trace_callback("target_values_decode_started")
-        frame = pd.read_pickle(info["path"])
-        if trace_callback:
-            trace_callback("target_values_decode_completed")
-        if not isinstance(frame, pd.DataFrame):
-            raise ProductionLoaderError("target source did not decode to a DataFrame", phase="target_decode_qa")
-        columns = list(frame.columns)
-        if any(col not in columns for col in GLOBAL_COLUMNS) or len(columns) != 64 + len(GLOBAL_COLUMNS):
-            raise ProductionLoaderError("target source columns must be two global columns plus 64 ROIs", phase="target_roi_qa")
-        roi = frame.drop(columns=list(GLOBAL_COLUMNS))
-        roi_cols = [str(c) for c in roi.columns]
-        if len(roi_cols) != 64 or len(set(roi_cols)) != 64:
-            raise ProductionLoaderError("target ROI identity/order count invalid", phase="target_roi_qa")
-        digest = hashlib.sha256(
-            json.dumps(roi_cols, separators=(",", ":"), ensure_ascii=False).encode("utf-8")
-        ).hexdigest()
-        if digest != expected_roi_digest:
-            raise ProductionLoaderError("target ROI identity/ordering digest mismatch", phase="target_roi_qa")
-        frames = np.asarray(timing["frames"])
-        triggers = np.asarray(timing["triggers"])
-        source_trigger_count = int(timing["source_trigger_count"])
-        if len(frame) != source_trigger_count:
-            raise ProductionLoaderError(
-                "target source row count differs from Stage C source_trigger_count",
-                phase="target_alignment_qa",
-            )
-        if frames.shape != (frame_count,) or triggers.shape != (frame_count,):
-            raise ProductionLoaderError("Stage C timing length mismatch", phase="target_frame_qa")
-        if not np.issubdtype(frames.dtype, np.integer) or np.any(np.diff(frames) != 1) or int(frames.min()) < 0 or int(frames.max()) >= len(frame):
-            raise ProductionLoaderError("Stage C frame indices contiguous/bounds check failed", phase="target_frame_qa")
-        if not np.issubdtype(triggers.dtype, np.integer) or not np.all(np.diff(triggers) > 0):
-            raise ProductionLoaderError("target trigger order invalid", phase="target_trigger_qa")
-        if not np.allclose(np.diff(triggers), int(eeg_contract.get("trigger_step_samples", TR_SAMPLES)),
-                           atol=int(eeg_contract.get("trigger_step_atol", 2)), rtol=0):
-            raise ProductionLoaderError("target trigger spacing invalid", phase="target_trigger_qa")
-        selected = roi.iloc[frames].to_numpy(dtype=np.float64)
-        if selected.shape != (frame_count, 64) or not np.isfinite(selected).all():
-            raise ProductionLoaderError("decoded selected target shape/finiteness invalid", phase="target_values_qa")
         targets[scan_id] = selected
-        qa_scans[scan_id] = {
-            "source_checksum_sha256": checksum,
-            "row_count": int(len(frame)),
-            "selected_frames": int(len(frames)),
-            "roi_count": 64,
-            "target_values_finite": True,
-        }
+        source_checksums[virtual_key] = checksum
+        qa_scans[scan_id] = qa
     if len(targets) != len(scan_list) or len(set(scan_list)) != len(scan_list):
         raise ProductionLoaderError("incomplete target scan coverage", phase="coverage")
     provenance = {
@@ -797,3 +1086,81 @@ def compute_budget_local_variances(
             raise ProductionLoaderError("budget-local reference variance invalid", phase="budget_local_reference")
         out[str(dataset_id)] = {"mean": mean, "variance": variance}
     return out
+
+
+def verify_budget_local_reference_archive(
+    archive_path: Path,
+    *,
+    expected_archive_sha256: str,
+    expected_archive_bytes: int | None,
+    metadata_path: Path | None,
+    expected_metadata_sha256: str | None,
+    allocations_document: Mapping[str, Any],
+    expected_allocations_sha256: str,
+    support_frames_inclusive: Sequence[int],
+    expected_allocation_count: int,
+) -> dict[str, dict[str, np.ndarray]]:
+    """Verify the frozen auxiliary budget-local reference archive and exact
+    accepted-allocation correspondence.
+
+    This archive is only a secondary scoring denominator (budget-local NMSE)
+    and is never used for fitting, selection or the primary common-reference
+    endpoint.  Both production frozen archives and synthetic fixture archives
+    must satisfy exact dataset-ID/shape/hash/allocation coverage here; no
+    training cache is reconstructed after target exposure.
+    """
+    archive_path = Path(archive_path)
+    if not archive_path.is_file() or archive_path.is_symlink():
+        raise ProductionLoaderError("budget-local reference archive missing/symlinked", phase="budget_local_reference")
+    actual_archive_sha = _sha256(archive_path)
+    if actual_archive_sha != str(expected_archive_sha256):
+        raise ProductionLoaderError("budget-local reference archive SHA-256 mismatch", phase="budget_local_reference")
+    actual_bytes = int(archive_path.stat().st_size)
+    if expected_archive_bytes is not None and actual_bytes != int(expected_archive_bytes):
+        raise ProductionLoaderError("budget-local reference archive byte size mismatch", phase="budget_local_reference")
+    allocations = allocations_document.get("allocations")
+    if not isinstance(allocations, Mapping) or len(allocations) != int(expected_allocation_count):
+        raise ProductionLoaderError("accepted allocation coverage mismatch for frozen archive", phase="budget_local_reference")
+    if metadata_path is None:
+        raise ProductionLoaderError("budget-local reference metadata path required", phase="budget_local_reference")
+    metadata_path = Path(metadata_path)
+    if not metadata_path.is_file() or metadata_path.is_symlink():
+        raise ProductionLoaderError("budget-local reference metadata missing/symlinked", phase="budget_local_reference")
+    if expected_metadata_sha256 is None or _sha256(metadata_path) != str(expected_metadata_sha256):
+        raise ProductionLoaderError("budget-local reference metadata SHA-256 mismatch", phase="budget_local_reference")
+    metadata = json.loads(metadata_path.read_text(encoding="utf-8"))
+    if metadata.get("schema") != "p5b0q-budget-local-reference-archive-v1":
+        raise ProductionLoaderError("budget-local reference metadata schema mismatch", phase="budget_local_reference")
+    if metadata.get("archive_sha256") != actual_archive_sha or int(metadata.get("archive_bytes", -1)) != actual_bytes:
+        raise ProductionLoaderError("budget-local reference metadata archive binding mismatch", phase="budget_local_reference")
+    if metadata.get("source_allocations_sha256") != str(expected_allocations_sha256):
+        raise ProductionLoaderError("budget-local reference metadata accepted-allocation binding mismatch", phase="budget_local_reference")
+    if list(metadata.get("support_frames_inclusive", [])) != [int(x) for x in support_frames_inclusive]:
+        raise ProductionLoaderError("budget-local reference metadata support mismatch", phase="budget_local_reference")
+    if int(metadata.get("allocation_count", -1)) != int(expected_allocation_count) or int(metadata.get("roi_count", -1)) != 64:
+        raise ProductionLoaderError("budget-local reference metadata counts mismatch", phase="budget_local_reference")
+    if metadata.get("training_role_only") is not True or metadata.get("locked_test_access") is not False or metadata.get("development_access") is not False:
+        raise ProductionLoaderError("budget-local reference metadata role/scope flags invalid", phase="budget_local_reference")
+    with np.load(archive_path, allow_pickle=False) as z:
+        if set(z.files) != {"dataset_ids", "mean", "variance"}:
+            raise ProductionLoaderError("budget-local reference archive keys invalid", phase="budget_local_reference")
+        ids = [str(x) for x in np.asarray(z["dataset_ids"]).tolist()]
+        means = np.asarray(z["mean"], dtype=np.float64)
+        variances = np.asarray(z["variance"], dtype=np.float64)
+    expected_ids = sorted(str(k) for k in allocations)
+    if ids != expected_ids or len(ids) != len(set(ids)):
+        raise ProductionLoaderError("budget-local reference dataset_id coverage/order differs from accepted allocations", phase="budget_local_reference")
+    if means.shape != (len(expected_ids), 64) or variances.shape != (len(expected_ids), 64):
+        raise ProductionLoaderError("budget-local reference shapes invalid", phase="budget_local_reference")
+    if not (np.isfinite(means).all() and np.isfinite(variances).all()) or np.any(variances <= 1e-12):
+        raise ProductionLoaderError("budget-local reference values nonfinite or near-zero variance", phase="budget_local_reference")
+    ids_sha = hashlib.sha256(
+        json.dumps(ids, separators=(",", ":"), ensure_ascii=False).encode("utf-8")
+    ).hexdigest()
+    if metadata.get("dataset_ids_sha256") not in (None, ids_sha):
+        raise ProductionLoaderError("budget-local reference metadata dataset-ID digest mismatch", phase="budget_local_reference")
+    if not isinstance(metadata.get("uses"), list) or "secondary_budget_local_nmse_only" not in metadata["uses"]:
+        raise ProductionLoaderError("budget-local reference metadata uses declaration missing", phase="budget_local_reference")
+    if metadata.get("forbidden_uses") != ["fitting", "model_selection", "primary_common_reference_endpoint"]:
+        raise ProductionLoaderError("budget-local reference metadata forbidden uses declaration mismatch", phase="budget_local_reference")
+    return {ds: {"mean": means[i], "variance": variances[i]} for i, ds in enumerate(ids)}

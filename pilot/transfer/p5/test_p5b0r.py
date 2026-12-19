@@ -38,7 +38,7 @@ if str(P5_DIR) not in sys.path:
     sys.path.insert(0, str(P5_DIR))
 
 ROOT = P5_DIR.parents[4]
-PROD_CONFIG_PATH = P5_DIR / "P5B0R_EVALUATION_CONFIG.json"
+PROD_CONFIG_PATH = P5_DIR / "P5B0Q_EVALUATION_CONFIG.json"
 P5B0_CONFIG_PATH = P5_DIR / "P5B0_CONFIG.json"
 OFFICIAL_SOURCE = ROOT / ".work/working/CBraMod"
 OFFICIAL_CKPT = ROOT / ".work/weights/cbramod/pretrained_weights.pth"
@@ -314,13 +314,32 @@ class P5B0RAdversarialTests(unittest.TestCase):
         _write_json(alloc_path, alloc_doc, mode=0o600)
         alloc_sha = _sha256_file(alloc_path)
         local_ref_path = root / "fixture_budget_local_variances_private.npz"
-        dataset_ids = [f"p5b0-u0-d00-b{budget}-n{n}" for budget in budgets for n in n_values]
-        _write_npz(local_ref_path, {
+        dataset_ids = sorted(f"p5b0-u0-d00-b{budget}-n{n}" for budget in budgets for n in n_values)
+        local_ref_sha, local_ref_bytes = _write_npz(local_ref_path, {
             "dataset_ids": np.asarray(dataset_ids),
             "mean": np.stack([np.zeros(64) for _ in dataset_ids]).astype(np.float64),
             "variance": np.stack([np.linspace(1.0, 3.0, 64) + i * 0.1 for i in range(len(dataset_ids))]).astype(np.float64),
         })
-        local_ref_sha = _sha256_file(local_ref_path)
+        local_ref_metadata_path = root / "fixture_budget_local_variances_private.json"
+        _write_json(local_ref_metadata_path, {
+            "schema": "p5b0q-budget-local-reference-archive-v1",
+            "archive_sha256": local_ref_sha,
+            "archive_bytes": local_ref_bytes,
+            "source_allocations_sha256": alloc_sha,
+            "support_frames_inclusive": [0, 1],
+            "allocation_count": len(dataset_ids),
+            "roi_count": 64,
+            "dataset_ids_sha256": hashlib.sha256(
+                json.dumps(dataset_ids, separators=(",", ":"), ensure_ascii=False).encode("utf-8")
+            ).hexdigest(),
+            "uses": ["secondary_budget_local_nmse_only"],
+            "forbidden_uses": ["fitting", "model_selection", "primary_common_reference_endpoint"],
+            "training_role_only": True,
+            "locked_test_access": False,
+            "development_access": False,
+        }, mode=0o600)
+        local_ref_metadata_sha = _sha256_file(local_ref_metadata_path)
+        local_ref_metadata_bytes = int(local_ref_metadata_path.stat().st_size)
 
         # Original readiness fixture.
         old_code_hashes = {"p5b0_config.py": "a" * 64, "p5b0_guard.py": "b" * 64}
@@ -516,9 +535,32 @@ class P5B0RAdversarialTests(unittest.TestCase):
         src["target_contract"]["roi_order_sha256"] = roi_digest
         fixture_cfg["budget_local_reference"] = {
             "mode": "frozen_archive",
+            "schema": "p5b0q-budget-local-reference-archive-v1",
             "relative_path": "fixture_budget_local_variances_private.npz",
             "sha256": local_ref_sha,
+            "bytes": local_ref_bytes,
+            "metadata_relative_path": "fixture_budget_local_variances_private.json",
+            "metadata_sha256": local_ref_metadata_sha,
+            "metadata_bytes": local_ref_metadata_bytes,
+            "support_frames_inclusive": [0, 1],
+            "allocation_count": 4,
+            "roi_count": 64,
         }
+        # Synthetic fixtures explicitly select the preserved legacy CPU CBraMod
+        # path; production config binds historical CUDA-autocast inference.
+        src["cbramod"].update({
+            "inference_device": "cpu",
+            "inference_backend": "torch.cpu",
+            "inference_device_count_required": 0,
+            "inference_device_name_contains": "cpu",
+            "autocast": {
+                "call": None,
+                "device_type": None,
+                "dtype": "none",
+                "default_dtype": False,
+                "enabled": False,
+            },
+        })
         cfg_path = root / "fixture_eval_config.json"
         _write_json(cfg_path, fixture_cfg, mode=0o600)
         config_sha = _sha256_file(cfg_path)
@@ -754,6 +796,20 @@ class P5B0RAdversarialTests(unittest.TestCase):
         self.assertEqual(cfg["frame_count_per_scan"], 567)
         self.assertEqual(cfg["source_contract"]["channels"], list(loader.CHANNELS_26))
         self.assertEqual(cfg["source_contract"]["cbramod"]["checkpoint_sha256"], loader.CBRAMOD_CHECKPOINT_SHA256)
+        self.assertEqual(guard.DEFAULT_EVALUATION_CONFIG_PATH, PROD_CONFIG_PATH)
+        self.assertEqual(cfg["supersedes_evaluation_config"]["sha256"], "055adc75dabf7f5ece58106a8c030530feaaaaa46f217e12b65c9985fa4c7698")
+        self.assertEqual(cfg["source_contract"]["cbramod"]["inference_device"], "cuda")
+        self.assertEqual(cfg["source_contract"]["cbramod"]["inference_device_name_contains"], "A6000")
+        self.assertEqual(cfg["source_contract"]["cbramod"]["batch_size"], 16)
+        self.assertEqual(cfg["source_contract"]["cbramod"]["autocast"]["dtype"], "float16")
+        self.assertEqual(cfg["budget_local_reference"]["mode"], "frozen_archive")
+        self.assertEqual(cfg["budget_local_reference"]["allocation_count"], 192)
+        self.assertEqual(loader._cbramod_inference_mode(cfg), "historical_cuda")
+        bad_prod = copy.deepcopy(cfg)
+        bad_prod["source_contract"]["cbramod"]["inference_device"] = "cpu"
+        bad_prod["source_contract"]["cbramod"]["autocast"]["enabled"] = False
+        with self.assertRaises(loader.ProductionLoaderError):
+            loader._cbramod_inference_mode(bad_prod)
         # Exact 567 frame indices / 501 common support.
         triggers_567 = np.arange(567, dtype=np.int64) * 420 + 4000
         valid = loader._frame_indices(triggers_567, int(triggers_567[-1]) + 1)
@@ -781,11 +837,29 @@ class P5B0RAdversarialTests(unittest.TestCase):
             for lo, hi in loader.BANDS_HZ
         ], axis=-1).transpose(0, 2, 1, 3).reshape(4, 520)
         self.assertLess(float(np.max(np.abs(bp - ref))), 1e-12)
-        # Official CBraMod source/checkpoint/inference/pooling verification.
-        model, cb_prov = loader.load_official_cbramod(OFFICIAL_SOURCE, OFFICIAL_CKPT, cfg)
+        # Official CBraMod source/checkpoint/legacy CPU path preservation verification.
+        # The synthetic-only override below explicitly selects legacy CPU; production
+        # config above requires historical CUDA-autocast fp16 and refuses CPU fallback.
+        cpu_cfg = copy.deepcopy(cfg)
+        cpu_cfg["status"] = guard.SYNTHETIC_FIXTURE_STATUS
+        cpu_cfg["source_contract"]["cbramod"].update({
+            "inference_device": "cpu",
+            "inference_backend": "torch.cpu",
+            "inference_device_count_required": 0,
+            "inference_device_name_contains": "cpu",
+            "autocast": {
+                "call": None,
+                "device_type": None,
+                "dtype": "none",
+                "default_dtype": False,
+                "enabled": False,
+            },
+        })
+        model, cb_prov = loader.load_official_cbramod(OFFICIAL_SOURCE, OFFICIAL_CKPT, cpu_cfg)
         self.assertEqual(cb_prov["official_revision"], loader.CBRAMOD_OFFICIAL_REVISION)
         self.assertEqual(cb_prov["checkpoint_sha256"], loader.CBRAMOD_CHECKPOINT_SHA256)
         self.assertEqual(cb_prov["inference_device"], "cpu")
+        self.assertEqual(cb_prov["inference_mode"], "legacy_cpu")
         self.assertFalse(bool(model.training))
         self.assertTrue(all(not p.requires_grad for p in model.parameters()))
         self.assertIsInstance(model.proj_out, __import__("torch").nn.Identity)

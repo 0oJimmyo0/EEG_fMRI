@@ -25,12 +25,14 @@
 - **CURRENT_STAGE.md is the single authoritative authorization record.** If a
   prompt, historical doc or script conflicts, stop and report; do not infer
   permission. R0 is accepted; P4-S0 acceptance is **NO-GO**; P5-A is accepted
-  in principle; P5-B0 training-only implementation/freeze is provisionally
-  accepted and preserved; **P5-B0-R evaluation implementation audit/repair is
-  complete and STOP after P5-B0-R**. No new experiment, locked-test/P5-B1
-  execution, production P5-B1 authorization/allowlist creation or scientific
-  outcome scoring is authorized now; any future P5-B1 requires separate
-  explicit reviewer authorization and the fresh v2 readiness/allowlist chain.
+  in principle; P5-B0 training-only implementation/freeze and P5-B0-R evaluation
+  repair are provisionally accepted and preserved; **P5-B0-Q bounded real-data
+  production fidelity qualification is complete — PASS, GO recommendation for
+  separate P5-B1 authorization review, STOP after P5-B0-Q**. No new experiment,
+  locked-test/P5-B1 execution, production P5-B1 authorization/allowlist creation
+  or scientific outcome scoring is authorized now; any future P5-B1 requires
+  separate explicit reviewer authorization and the fresh v2 readiness/allowlist
+  chain binding superseding `P5B0Q_EVALUATION_CONFIG.json`.
 
 ## 2. Current Stage
 
@@ -128,6 +130,64 @@
   (no GPU executed), explicit production budget-local training-role reference
   review, one-shot governance. P5-B1 not authorized/executed; P4-S0 NO-GO
   preserved.
+- **P5-B0-Q COMPLETE — bounded real training-only production fidelity
+  qualification PASS; GO recommendation for separate P5-B1 authorization
+  review; STOP after P5-B0-Q.** Deliverables under `pilot/transfer/p5/`:
+  `P5B0Q_HISTORICAL_FEATURE_AUDIT.md/.json`,
+  `P5B0Q_PRE_EXECUTION_FREEZE.md`, `P5B0Q_REAL_PARSER_VERIFICATION.md`,
+  `P5B0Q_FEATURE_PARITY_REPORT.md`, `P5B0Q_PREDICTION_PARITY_REPORT.md`,
+  `P5B0Q_TARGET_AND_REFERENCE_VERIFICATION.md`, `P5B0Q_RESOURCE_LEDGER.md`,
+  `P5B0Q_FINAL_READINESS_DECISION.md`, `P5B0Q_CONFIG.json` (supersession
+  freeze SHA-256 `1ada13fa…56afa8`), `P5B0Q_EVALUATION_CONFIG.json`
+  (superseding production config SHA-256 `20a6c884…0010b8`),
+  `P5B0Q_VERIFICATION_RECEIPT.json`,
+  `P5B0Q_FEATURE_PARITY_PER_DIMENSION.json`,
+  `P5B0Q_EVALUATION_CODE_HASHES.json`, new training-only
+  `p5b0q_qualification.py`, `p5b0q_parity.py`,
+  `p5b0q_gpu_extract.sbatch`, updated loader/guard/stage-E/provenance and
+  tests. Real MNE EEGLAB `.set/.fdt` parser/reference comparison on 3 frozen
+  metadata-only selected training scans matched exactly (locked 26 channels,
+  250→200 Hz event-preserving resampling, R149 575 triggers/567 frames/support
+  33–533, filtered centered waves/band-power max abs `0.0`). Fresh band-power
+  and pretrained CBraMod features regenerated on one isolated NVIDIA RTX A6000
+  job (`15449326`, 66 s; Python 3.11.5, torch 2.12.1+computecanada/CUDA 13.2,
+  NumPy 2.4.2, SciPy 1.17.0, pandas 2.3.3, MNE 1.12.1, `torch.autocast("cuda")`
+  default fp16, batch 16, checkpoint `0792cb80…157178`, state
+  `077f9978…aefe438` unchanged) achieved exact parity vs accepted historical
+  caches over all 567 frames and 501 support frames: shapes/dtypes float32
+  exact, max abs/mean abs/RMSE/relative RMSE/training-standardized
+  discrepancies all `0.0`, all 520+800 per-dimension checks pass, cosine
+  `≈0.9999999999999` (floating rounding), 0 tolerance failures; fresh features
+  SHA-256 `43d6bc9a…946140`. All 768 accepted `run_04` frozen configurations
+  prediction-parity PASS with max abs/RMSE/relative RMSE/relative elementwise
+  diffs all `0.0` and 0/768 failures (numerical parity only; no targets/
+  outcomes/accuracy/NMSE comparisons/refit; 768 artifacts byte-identical).
+  Real release-direct target parser/QA verified on all 15 training targets
+  (checksum-before-decode, two global + ordered 64-ROI digest, row count 575/
+  selected 567×64 finite, float64 cast float32 bitwise equal historical targets,
+  max abs `0.0`; no production prediction token created). Frozen 192-allocation
+  budget-local reference archive (64-ROI population means/variances, support
+  33–533) computed from accepted allocations + verified training targets with
+  independent reconstruction max abs/rel `0.0`/`0.0`; private archive SHA-256
+  `14ce89d5…283f3` (`212,732` B) + metadata SHA-256 `ff14423e…bfb7f` (`1,396`
+  B) bound into superseding config as secondary budget-local NMSE denominator
+  only (never fitting/selection/primary common-reference endpoint); Stage E
+  consumes verified frozen archive without training-cache reconstruction.
+  Superseding loader binds historical CUDA-autocast inference (refuses CPU
+  fallback in production), preserves legacy CPU `encode_cbramod_features` and
+  original P5-B0/P5-B0-R configs/receipts, and guard verifies code hashes,
+  frozen archive/metadata files, isolation contract and historical evidence.
+  Final verification: 9 compile PASS; **27/27 synthetic/adversarial tests PASS
+  in 61.829 s** (8 P5-B0 + 15 P5-B0-R + 4 new P5-B0-Q) plus read-only real
+  768-artifact/archive checks PASS. Resource caps: 3 fresh training scans;
+  GPU actual `0.01861` / requested upper bound `0.16694` GPU-hours including
+  transparent failed launcher attempt (≤0.25); known CPU process ≈`0.032`
+  core-h, conservative bound ≤0.25 core-h (≤2.0); private storage
+  `839,722,454` B (≤5,000,000,000 B); zero transfer/checkpoints/neural
+  training/refits/scientific scoring/locked-test or development access; no
+  production P5-B1 authorization/readiness/allowlist created. P5-B1 remains
+  NOT AUTHORIZED/NOT EXECUTED; P5-A accepted in principle and P4-S0 NO-GO
+  preserved.
 - **No independent external validation result exists.**
 - **No locked/development NeuroBOLT data access is authorized.** Five
   development participants and five locked-test participants/eight scans stay
@@ -205,6 +265,22 @@
   superseding evaluation code/config hashes recorded separately. No real
   locked/dev access, GPU, transfer, new checkpoints, outcome scoring or
   production P5-B1 authorization/allowlist. Stop after P5-B0-R.
+- **P5-B0-Q bounded real training-only production fidelity qualification
+  (2026-12-19):** historical audit/freeze, real EEGLAB parser/reference exact
+  parity on 3 training scans, single isolated A6000 historical CUDA-autocast
+  fp16 batch-16 fresh band-power/CBraMod extraction exact feature parity (all
+  metrics 0.0, all 520+800 per-dimension checks pass, 0 failures), all-768
+  frozen `run_04` prediction parity exact (max abs/RMSE/relative RMSE 0.0,
+  0/768 failures; no targets/outcomes/accuracy/NMSE/refit), all-15 training
+  release-direct target parser/QA exact parity without token creation, and
+  frozen 192-allocation budget-local reference archive independent verification
+  (max abs/rel 0.0/0.0). Superseding `P5B0Q_EVALUATION_CONFIG.json`
+  (`20a6c884…0010b8`) binds historical CUDA inference, frozen archive/metadata
+  hashes, accepted provenance, code hashes and isolation/one-shot contract;
+  legacy CPU path preserved. 27/27 synthetic/adversarial tests PASS in 61.829 s;
+  accepted 768 artifacts byte-identical; resource caps satisfied; no locked/
+  development access, scientific scoring or production P5-B1 files. GO
+  recommendation for separate P5-B1 authorization review; STOP after P5-B0-Q.
 - **P5-A validation audit (2026-12-18):** development participants repeatedly
   exposed in P0/F0/CBraMod/UnEBOLT/NeuroBOLT/pilot reports; locked test never
   accessed in authorized/recorded history; n=5 exact/power/bootstrap limits
@@ -234,15 +310,21 @@
   completed `p5b0_verify.py`, Stage A/B training-only receipts; P5-B0-R
   updated evaluation implementation `p5b0r_provenance.py`,
   `p5b1_production_loader.py`, `p5b0_guard.py`, `p5b0_statistics.py`,
-  `p5b0_stage_c/d/e...py`, tests `test_p5b0.py`/`test_p5b0r.py` under
-  `pilot/transfer/p5/` (production C/D/E fail closed without fresh v2 P5-B1
-  authorization/readiness/allowlist; synthetic only currently; do not run
+  `p5b0_stage_c/d/e...py`, tests `test_p5b0.py`/`test_p5b0r.py`/
+  `test_p5b0q.py`, and P5-B0-Q qualifying production config/loader/guard/
+  provenance (`P5B0Q_EVALUATION_CONFIG.json`, `p5b0q_qualification.py`,
+  `p5b0q_parity.py`, `p5b0q_gpu_extract.sbatch`) under `pilot/transfer/p5/`
+  (production C/D/E bind verified historical CUDA-autocast inference, frozen
+  budget-local archive and superseding code hashes, but stay fail-closed
+  without fresh v2 P5-B1 authorization/readiness/allowlist; do not run
   production without future authorization).
 - Private roots (not committed): `.work/runs/p1-paired-allocation/`,
   `p2-allocation-robustness/`, `p3-allocation-mechanism/`,
   `p4-external-validation/` (raw/atlas/bridge/recovery),
   `.work/runs/p5b0-confirmatory/` (P5-B0 readiness/run_02/run_03/run_04
-  artifacts/receipts preserved; no production P5-B1 auth/allowlist), plus
+  artifacts/receipts preserved; P5-B0-Q private qualification receipts/fresh
+  features/frozen archive preserved under `p5b0q/`; no production P5-B1
+  auth/allowlist), plus
   historical D1/T1/P0 caches/checkpoints. Never modify/delete them or commit
   IDs/manifests.
 - Preserved invalidated/historical: P0 v1 mixed pretrained/random dispatch
@@ -255,15 +337,23 @@
 
 ## 5. Exact Next Action & Pointers
 
-- **P5-B0-R COMPLETE — STOP.** Commit/push verified public-safe P5-B0-R
-  deliverables on `codex/t0-transfer` (draft PR #3), verify live remote HEAD
-  and PR head, then await separate explicit reviewer authorization for any
-  future locked-test access or P5-B1. P5-B0 training artifacts/fit manifest/
-  independent verification are preserved provisionally accepted; P5-B0-R
-  evaluation audit/repair, 23/23 synthetic/adversarial tests, real run_04
-  provenance verification 768/768 and code-hash supersession freeze are
-  complete. See `pilot/transfer/p5/P5B0R_READINESS_DECISION.md` and
-  `P5B0R_EVALUATION_CODE_HASHES.json`.
+- **P5-B0-Q COMPLETE — STOP after P5-B0-Q.** Commit/push verified public-safe
+  P5-B0-Q deliverables on `codex/t0-transfer` (draft PR #3), verify live remote
+  HEAD and PR head, then await separate explicit reviewer authorization for any
+  future locked-test access or P5-B1. All P5-B0/P5-B0-R training/repair
+  artifacts and receipts are preserved; P5-B0-Q historical audit/freeze, real
+  parser/reference verification, fresh 3-scan CUDA-autocast feature parity,
+  all-768 frozen prediction parity, training-only target parser/QA, frozen
+  192-allocation budget-local reference archive, superseding config/code hashes
+  and 27/27 synthetic/adversarial tests (including read-only 768-artifact/
+  archive checks) are complete. Recommendation: **GO for separate P5-B1
+  authorization review**, subject to remaining conditions in
+  `pilot/transfer/p5/P5B0Q_FINAL_READINESS_DECISION.md` (fresh explicit
+  authorization/readiness/allowlist chain binding `P5B0Q_EVALUATION_CONFIG.json`,
+  production locked-test source/release-metadata paths/hash, one-shot/no-
+  retuning governance and no scientific claim drift). See
+  `P5B0Q_FINAL_READINESS_DECISION.md`, `P5B0Q_RESOURCE_LEDGER.md`,
+  `P5B0Q_EVALUATION_CONFIG.json` and `P5B0Q_EVALUATION_CODE_HASHES.json`.
 - **Do not automatically:** access locked/development NeuroBOLT data or
   private test manifests, acquire/open ds006040/ds003768 payloads or sealed
   participants, execute P5-B1/confirmation/extraction/roles/outcomes/GPU/new
@@ -271,17 +361,18 @@
   modify ACM MM/NATVIEW or shared environments. Preserve P4-S0 NO-GO and all
   historical receipts including preserved failed/superseded P5-B0 attempts.
 - **If P5-B1 is separately authorized:** require fresh v2 authorization/
-  readiness/private-allowlist chain binding `P5B0R_EVALUATION_CONFIG.json`,
+  readiness/private-allowlist chain binding `P5B0Q_EVALUATION_CONFIG.json`,
   current evaluation code freeze, immutable split derivation, accepted run_04
-  provenance and release metadata/source paths; run separated Stage C EEG-only
-  production extraction, Stage D target-free frozen predictions, and Stage E
-  prediction-freeze-verified target-source checksum/decode/QA + one-shot
+  provenance, frozen budget-local archive and release metadata/source paths;
+  run separated Stage C EEG-only production extraction with historical
+  CUDA-autocast CBraMod inference, Stage D target-free frozen predictions, and
+  Stage E prediction-freeze-verified target-source checksum/decode/QA + one-shot
   unchanged SAP scoring with fail-closed guards and no retuning/rescue/silent
   rerun; report bounded internal wording only (n=5, exact tests, no external-
   cohort/adequate-power claim) and stop. See
-  `pilot/transfer/p5/P5B0R_READINESS_DECISION.md`,
-  `P5B0R_PRODUCTION_SOURCE_MAP.md`, `P5B0R_ISOLATION_VERIFICATION.md` and
-  `P5B0R_EVALUATION_CONFIG.json`.
+  `pilot/transfer/p5/P5B0Q_FINAL_READINESS_DECISION.md`,
+  `P5B0Q_EVALUATION_CONFIG.json`, `P5B0Q_VERIFICATION_RECEIPT.json` and
+  `P5B0Q_EVALUATION_CODE_HASHES.json`.
 - **Authoritative pointers:** `CURRENT_STAGE.md`, `PROJECT_SCOPE.md`,
   `docs/CROSS_PROJECT_BOUNDARY.md`, `docs/EVIDENCE_REGISTRY.md`,
   `docs/RESEARCH_HISTORY.md`, `docs/SCRIPT_REGISTRY.md`,

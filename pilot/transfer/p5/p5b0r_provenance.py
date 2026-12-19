@@ -23,7 +23,7 @@ P5_DIR = Path(__file__).resolve().parent
 WORKTREE = P5_DIR.parents[2]
 ROOT = P5_DIR.parents[4]
 PRIVATE_ROOT = ROOT / ".work/runs/p5b0-confirmatory"
-DEFAULT_EVALUATION_CONFIG_PATH = P5_DIR / "P5B0R_EVALUATION_CONFIG.json"
+DEFAULT_EVALUATION_CONFIG_PATH = P5_DIR / "P5B0Q_EVALUATION_CONFIG.json"
 
 ALLOWLIST_DERIVATION_SCHEMA = "p5b0r-locked-test-allowlist-derivation-v1"
 ONE_SHOT_STATE_SCHEMA = "p5b1-one-shot-evaluation-state-v1"
