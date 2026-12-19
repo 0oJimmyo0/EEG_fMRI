@@ -10,6 +10,8 @@ from pathlib import Path
 import numpy as np
 import torch
 
+torch.set_num_threads(1)
+
 from acmmm.til.baselines.models_v3p import (
     APPROVED_MODELS,
     ADD_POOL,

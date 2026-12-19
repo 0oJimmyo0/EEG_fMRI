@@ -153,8 +153,9 @@ class TestTIL1PSyntheticReplayFailClosed(unittest.TestCase):
     def test_11_missing_prediction_key_fails_closed(self) -> None:
         bad_npz = copy.deepcopy(self.npz)
         del bad_npz["full_information__s0__pred__source_assess__int_erm"]
+        bad_res = self._fixed(self.res, bad_npz)
         with self.assertRaisesRegex(ValueError, "Missing required NPZ keys"):
-            self._verify(self.res, bad_npz)
+            self._verify(bad_res, bad_npz)
 
     def test_12_corrupted_artifact_manifest_hash_fails_closed(self) -> None:
         bad = copy.deepcopy(self.res)
