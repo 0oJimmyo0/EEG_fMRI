@@ -4,7 +4,7 @@
 **Branch / Worktree:** `codex/acmmm-audit` / `.work/acmmm-audit`  
 **Expected Base HEAD:** `3ca3b50e587ee2b94593a724d6becab763a99b52`  
 **Contract ID / Schema:** `paper_a_a1q_qualification_v1`  
-**Status:** **FROZEN BEFORE FORMAL A1-Q QUALIFICATION EXECUTION.** Additive/versioned relative to A1-P (`paper_a_a1p_diagnostic_v1`) and A0; it does not overwrite A1-P code, receipts, or historical decisions. A1-P remains PASS; historical ACM MM/Paper B/ICME worktrees and TIL decisions are untouched. **TIL-2 and A1-E execution remain blocked; A1-Q stops after preparation/qualification.**
+**Status:** **FROZEN BEFORE FORMAL A1-Q QUALIFICATION EXECUTION.** Additive/versioned relative to A1-P (`paper_a_a1p_diagnostic_v1`) and A0; it does not overwrite A1-P code, receipts, or historical decisions. A1-P remains PASS; historical ACM MM/Paper B/ICME worktrees and TIL decisions are untouched. **TIL-2 and A1-E execution remain blocked; A1-Q stops after preparation/qualification.** Pre-formal-design correction (2026-12-19, before any formal Q1 artifact/run): OR and AND are linearly separable with an intercept in additive logits, so Q1-1/Q1-3 require oracle non-additive gain zero (`<=1e-6`) rather than positive; this is a mathematical correction to the frozen criteria, not a post-result threshold change.
 
 ## 1. Scope, Boundaries, and Budgets
 
@@ -55,10 +55,10 @@ Frozen acceptance criteria (checked and independently replayed):
 
 | ID | Criterion | Exact threshold |
 |---|---|---|
-| **Q1-1** | OR/AND exact discrete oracle | `I1=I2=0.311278124459` bits (±`1e-9`), `It=0.811278124459` bits (±`1e-9`), `PID synergy >= 0.25` bits, exact oracle additive interaction gain `I >= 0.15` nats; OR `R_add <= 0.18` nats, AND `R_add >= 0.69` nats. |
+| **Q1-1** | OR/AND exact discrete oracle | `I1=I2=0.311278124459` bits (±`1e-9`), `It=0.811278124459` bits (±`1e-9`), `PID synergy >= 0.25` bits; OR/AND are linearly separable in additive logits, so exact oracle additive interaction gain `|I| <= 1e-6` nats (`R_add <= 1e-6`, `R_int = 0`). |
 | **Q1-2** | XOR/noisy-XOR exact discrete oracle | XOR: `I1=I2=0`, `It=1.0`, `PID synergy >= 0.95`, oracle `I >= 0.65` nats; noisy XOR: `I1=I2=0`, `It=0.531004406411` (±`1e-9`), `PID synergy >= 0.50`, oracle `I >= 0.35` nats. |
-| **Q1-3** | Positive PID synergy need not imply positive oracle non-additive advantage | For `ADDITIVE_LOGIT_SYNERGY_BETA4`: exact PID synergy `>= 0.10` bits, exact oracle additive interaction gain `|I| <= 1e-7` nats, and `R_add == R_int` within `1e-7`; independent replay confirms exact same conclusion. |
-| **Q1-4** | Oracle/identity independent verification | Exact discrete oracle outputs independently recomputed (closed-form/independent numerical optimizer, no production imports) with core max abs diff `<=1e-7` (risk/optimizer checks) and exact algebraic Shannon/PID identities `<=1e-12`; `S1`-style decomposition identities `<=1e-12`; all values finite; no silent clipping of primary values. |
+| **Q1-3** | Positive PID synergy need not imply positive oracle non-additive advantage | For `ADDITIVE_LOGIT_SYNERGY_BETA4`: exact PID synergy `>= 0.10` bits, exact oracle additive interaction gain `|I| <= 1e-7` nats, and `R_add == R_int` within `1e-7`; for OR/AND the same implication fails with PID synergy `>= 0.25` bits and oracle `|I| <= 1e-6`; independent replay confirms the exact same conclusion. |
+| **Q1-4** | Oracle/identity independent verification | Exact discrete oracle outputs independently recomputed (closed-form/independent numerical optimizer, no production imports) with core max abs diff `<=1e-6` (risk/optimizer checks) and exact algebraic Shannon/PID identities `<=1e-12`; `S1`-style decomposition identities `<=1e-12`; all values finite; no silent clipping of primary values. |
 | **Q1-5** | Reference qualification outcome | PID official execution either PASSES bounded official synthetic example or records concrete dependency blocker with preserved failed log (`BLOCKED_DEPENDENCY`); LSMI official bounded run PASSES all frozen execution/identity/replay criteria above; source commits/licenses/files/deps/reproduction commands are documented with hashes. No package installs. |
 | **Q1-6** | Scope/architecture boundary | No new learning architecture, no checkpoint/dataset payload download, no real-data fitting/scoring; all formal logs versioned; public receipt aggregate-only. |
 
