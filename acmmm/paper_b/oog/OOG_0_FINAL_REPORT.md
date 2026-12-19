@@ -88,7 +88,7 @@ No raw/private data, predictions, checkpoints, credentials, or private caches co
 - **OOG-0B implementation/tests + pre-score errata:** `7986e7219098b80fc2445a978ea344deb4a27075` (pushed; remote verified).
 - **Solver/control verification fix:** `91170f20476305036a8e0107caf60a45a69ef446` (pushed; remote verified).
 - **Full-rank nullspace metric/replay selection fix:** `c1dd5594c81e07b5cbfedb61c431cb0e83061d80` (pushed; remote verified; final clean OOG-0C artifacts run at this commit).
-- **OOG-0 results/verification/final-report closeout milestone:** committed and pushed to `origin/codex/acmmm-robust-fusion`; remote HEAD verified equal to local HEAD after each push. See `HANDOFF.md`/`PROGRESS_TRACKER.md`/`DECISION_LOG.md` for the exact content-milestone hash and closeout HEAD verification state; the final closeout documentation commit sits on top and is verified against remote.
+- **OOG-0 results/verification/final-report closeout milestone:** content milestone `1b26bcc672ad14d9a6f988b066392930c3586f7b` committed and pushed to `origin/codex/acmmm-robust-fusion`; remote HEAD verified equal to local HEAD after each push. The final closeout documentation commit sits on top and is verified against remote (`HANDOFF.md`/`PROGRESS_TRACKER.md`/`DECISION_LOG.md` PB-D-022).
 
 All changes are public-safe code/tests/docs/planning/memory; no raw/private artifacts staged. Worktree clean at closeout; historical worktrees/main/ICME/Paper A untouched.
 

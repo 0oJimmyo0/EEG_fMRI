@@ -20,7 +20,7 @@
 | `acmmm/oog/__init__.py`, `oog0_core.py`, `oog0_runner.py`, `oog0_replay.py`; `acmmm/tests/test_oog0.py` | Public-safe analytical baseline implementation, runner, independent replay, fail-closed tests (no raw/private data) | `__init__` 77; core 47,660; runner 33,927; replay 39,909; tests 17,252 |
 | Root `MEMORY.md`; branch `HANDOFF.md`, `DECISION_LOG.md` (PB-D-001..021+), `PROGRESS_TRACKER.md`, `DATA_STORAGE_LEDGER.md` | Persistent state/decisions/progress/resource ledger | Updated at all milestones |
 
-No raw recordings, private predictions, model states, checkpoints, credentials, or private numerical caches committed. B1A historical docs remain in Git history/reports (content `f9460910...`, closeout `e0888eb...`).
+No raw recordings, private predictions, model states, checkpoints, credentials, or private numerical caches committed. OOG-0 content milestone `1b26bcc672ad14d9a6f988b066392930c3586f7b` pushed/verified remote; closeout documentation commit is HEAD on top verified after push. B1A historical docs remain in Git history/reports (content `f9460910...`, closeout `e0888eb...`).
 
 ---
 
