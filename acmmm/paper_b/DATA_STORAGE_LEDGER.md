@@ -17,12 +17,12 @@ B1A content milestone `f9460910ad6ec065085d2d9da8108d272635a438` and closeout `e
 
 | Path | Purpose | Status / approximate size |
 |---|---|---|
-| `acmmm/paper_b/oog/OOG_0_PROTOCOL_FREEZE.md` | Frozen OOG-0 synthetic protocol (operators, noise, splits, seeds, grids, metrics, gates) | Committed OOG-0A; `33,120 B` |
-| `acmmm/paper_b/oog/OOG_0_IMPLEMENTATION_FIDELITY.md` | Baseline/objective derivations, solver verification, reference provenance | Pending OOG-0B |
+| `acmmm/paper_b/oog/OOG_0_PROTOCOL_FREEZE.md` | Frozen OOG-0 synthetic protocol incl. pre-score errata 1–2 (operators, noise, splits, seeds, grids, metrics, gates) | Committed OOG-0A/pre-score errata; `35,831 B` |
+| `acmmm/paper_b/oog/OOG_0_IMPLEMENTATION_FIDELITY.md` | Baseline/objective derivations, solver verification, reference provenance, fail-closed tests | OOG-0B complete; `12,828 B` |
 | `acmmm/paper_b/oog/OOG_0_SYNTHETIC_RESULTS.md` | Frozen synthetic results, controls, equivalence, gate outcomes | Pending OOG-0C |
 | `acmmm/paper_b/oog/OOG_0_INDEPENDENT_VERIFICATION.md` | Independent replay, fail-closed tests, historical regression tests | Pending OOG-0D |
 | `acmmm/paper_b/oog/OOG_0_FINAL_REPORT.md` | Final decision, numerical evidence, receipts, resources, limitations | Pending closeout |
-| `acmmm/oog/` (production/replay/tests) and `acmmm/tests/test_oog0.py` | Public-safe analytical implementation, independent replay, fail-closed tests (no raw/private data) | Pending OOG-0B/0D |
+| `acmmm/oog/__init__.py`, `oog0_core.py`, `oog0_runner.py`, `oog0_replay.py`; `acmmm/tests/test_oog0.py` | Public-safe analytical implementation, independent replay, fail-closed tests (no raw/private data) | OOG-0B committed; `core 45,865 B`; `runner 33,238 B`; `replay 39,189 B`; `test 17,252 B` |
 | Root `MEMORY.md`; branch `HANDOFF.md`, `DECISION_LOG.md`, `PROGRESS_TRACKER.md`, `DATA_STORAGE_LEDGER.md` | Persistent state/decisions/resource ledger | Updated per milestone |
 
 No raw data, private predictions, model states, checkpoints, credentials, or private caches committed. Exact final OOG-0 public-safe sizes and commits recorded after verified pushes.

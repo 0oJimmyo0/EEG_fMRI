@@ -3,14 +3,14 @@
 **Branch:** `codex/acmmm-robust-fusion`
 **Worktree:** `.work/acmmm-robust-fusion`
 **Verified B1A Closeout / OOG-0 Start HEAD:** `e0888ebd3b183e2124159753059134249cc3cfe4`
-**Current Stage:** **OOG-0A PROTOCOL FREEZE COMMITTED; OOG-0B/0C/0D PENDING.**
+**Current Stage:** **OOG-0A PROTOCOL FREEZE + OOG-0B IMPLEMENTATION/TESTS COMMITTED; OOG-0C/0D PENDING.**
 **Researcher-approved redirection:** robust complementary fusion retired; B0/B1A preserved; Paper B now OOG; novelty provisional; `TIL-2` remains blocked.
 
 | OOG-0 task | Status | Deliverable / evidence |
 |---|---|---|
 | 0. Verify worktree/branch/HEAD; read rules/skills/B1A/historical reports; record redirection | **COMPLETE** | Isolated worktree/branch verified at `e0888eb...`; AGENTS/MEMORY/FAST_TRACK/SELF_AUDIT/BASELINE_FIDELITY_GATE read; `$source-driven-development`, `$verification-before-completion`, `$systematic-debugging` activated/read; B1A final report and relevant GT/TIL reports read; redirection recorded in `DECISION_LOG.md` PB-D-014 |
 | OOG-0A. Protocol freeze (operators, noise, splits, seeds, grids, metrics, gates) | **COMPLETE** | `acmmm/paper_b/oog/OOG_0_PROTOCOL_FREEZE.md` (frozen before assessment scoring); reference formulation provenance inspected; freeze + redirection milestone committed/pushed with remote HEAD verified |
-| OOG-0B. Baseline implementation and fidelity verification | **PENDING** | Implement frozen baselines/objectives (direct coarse ridge, operator-conditioned, per-operator+pinv, joint aggregate LS/ridge, observation-consistent shared linear, privileged fine ridge oracle); derive objectives and verify vs independent NumPy/SciPy; `OOG_0_IMPLEMENTATION_FIDELITY.md` |
+| OOG-0B. Baseline implementation and fidelity verification | **COMPLETE** | Public-safe `acmmm/oog/oog0_core.py`, `oog0_runner.py`, `oog0_replay.py`, `acmmm/tests/test_oog0.py`; analytical objectives derived incl. exact aggregate `H` normal operator; independent NumPy/SciPy parity and fail-closed tests **13/13 PASS** (pre-score errata 1–2 recorded); `acmmm/paper_b/oog/OOG_0_IMPLEMENTATION_FIDELITY.md`; no assessment scoring yet |
 | OOG-0C. Synthetic execution | **PENDING** | Run frozen 6 regimes × repeated/independent × noiseless/noisy × N 128/512/2048 × seeds 0–4 + metadata mismatch/nullspace controls; private artifacts under `acmmm-data/paper-b/oog0/`; `OOG_0_SYNTHETIC_RESULTS.md`; explicit equivalence determination for observation-consistent vs joint aggregate |
 | OOG-0D. Independent verification | **PENDING** | Independent replay without production imports; fail-closed tests (incorrect operators, target leakage, rank misclassification, unequal budgets); relevant historical regression tests; `OOG_0_INDEPENDENT_VERIFICATION.md` |
 | Final report / closeout | **PENDING** | `OOG_0_FINAL_REPORT.md` with exact final decision (`OOG PHENOMENON QUALIFIED — METHODOLOGICAL GAP UNRESOLVED`, `OOG PHENOMENON NOT QUALIFIED`, or `IMPLEMENTATION OR PROTOCOL BLOCKED`), numerical evidence, receipts, equivalence, resources, commits, limitations; stop for researcher review; no OOG-1 |
