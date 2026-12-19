@@ -1,5 +1,10 @@
 # ACM MM 2027 — distinct research direction (deferred until ICME decision)
 
+> **R0 historical label (2026-12-18):** Superseded historical ACM MM planning
+> text. Actual read-only ACM MM scope is on `codex/acmmm-mm11` and summarized in
+> `../docs/CROSS_PROJECT_BOUNDARY.md`; current ICME scope is
+> `../PROJECT_SCOPE.md`; authorization is `../CURRENT_STAGE.md`.
+
 **Priority:** ICME first. No implementation or new datasets on the ACM MM track until the December ICME gate, unless explicitly approved. April 2027 is a planning window, not a verified submission deadline; official 2027 dates and policies must be rechecked.
 
 **Baseline-first requirement:** [BASELINE_FIRST_WORKFLOW.md](BASELINE_FIRST_WORKFLOW.md) defines the deferred comparator registry and sequential reproduction gates. Establish the native retrieval/anchor/reference method before proposing physiological view learning or a new alignment architecture. Freeze the matched protocol and introduce one change at a time.

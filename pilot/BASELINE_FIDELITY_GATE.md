@@ -1,4 +1,10 @@
 # Baseline-fidelity freeze — mandatory before any innovation (Dec 12)
+> **R0 historical-stage label (2026-12-18):** The original "BLOCK P1/P2/P3"
+> status below records the Dec 12 historical gate; current stage and
+> authorization are defined solely by `CURRENT_STAGE.md` (see also
+> `docs/LEGACY_INDEX.md`). All source-fidelity, reproducibility, audit, privacy
+> and locked/evaluation-isolation requirements in this document remain
+> mandatory and are not weakened by this historical label.
 Status: BLOCK P1/P2/P3 and new data until audit review. Source review at 0acb1f5 inspected active checkpoint/load/preflight paths, original NeuroBOLT paper and released source, P0 dispatch, supervised launch/config and scoring paths. This is not exhaustive runtime verification: private ACCRE signals, checkpoints, job logs and local working checkouts must be audited on the host. Preserve all historical artifacts and locked five participants/eight scans. No new compute or dataset access authorized by this document.
 
 ## A. Evidence and outstanding discrepancies

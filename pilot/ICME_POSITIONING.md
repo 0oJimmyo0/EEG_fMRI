@@ -1,5 +1,10 @@
 # ICME 2027 — positioning and scientific contribution (active decision gate)
 
+> **R0 historical label (2026-12-18):** Early exploratory pilot positioning,
+> not current ICME/ICML working scope. Current scope is `../PROJECT_SCOPE.md`;
+> current authorization is `../CURRENT_STAGE.md`; see
+> `../docs/LEGACY_INDEX.md`. Do not execute commands from this historical file.
+
 **Updated December 11, 2026.** Read this before allocating experiments. This document defines the question, intended audience, novelty and evidence required. [ICME_EXPERIMENT_PLAN.md](ICME_EXPERIMENT_PLAN.md) is the execution specification; [BASELINE_FIDELITY.md](BASELINE_FIDELITY.md) defines comparator fidelity; [PUBLICATION_ROADMAP.md](PUBLICATION_ROADMAP.md) defines dates and separation from ACM MM. All results remain exploratory; no test access or expanded calibration is authorized here.
 
 ## Paper in one sentence

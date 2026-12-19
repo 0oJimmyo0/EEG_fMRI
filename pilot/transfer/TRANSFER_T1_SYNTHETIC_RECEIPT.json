@@ -1,0 +1,48 @@
+{
+  "receipt_schema": "eeg-fmri.synthetic-verification.v1",
+  "status": "synthetic_checks_passed; not a real-data launch receipt",
+  "branch": "codex/t0-transfer",
+  "base_commit": "f3783c05a87c9f1af3c088acae2eb2874fef11a2",
+  "scope": {
+    "real_signal_arrays_opened": false,
+    "feature_caches_opened": false,
+    "checkpoints_loaded": false,
+    "development_data_accessed": false,
+    "locked_test_accessed": false,
+    "cluster_jobs_submitted": false,
+    "gpu_hours": 0
+  },
+  "source_pins": {
+    "neurobolt": "b51b966516a9b0c0a87e6ee6a7b997101a443394",
+    "himalaya": "8d7a5218081c611ca56687f5d9e466845005744e",
+    "neurobolt_dataset": "dcec0d2c7fb2e8902b54f5b0245e847667937ea4"
+  },
+  "environment": {
+    "python": "3.11.4",
+    "numpy": "2.4.2",
+    "scipy": "1.17.0",
+    "scikit_learn": "1.8.0",
+    "himalaya": "0.4.11 imported from pinned clean source checkout"
+  },
+  "verification": {
+    "command": "T1_HIMALAYA_SOURCE=.work/upstream/himalaya PYTHONPATH=pilot/transfer/t1:.work/upstream/himalaya python -m unittest discover -s pilot/transfer/t1 -p 'test_*.py' -v",
+    "tests_passed": 19,
+    "tests_failed": 0,
+    "elapsed_seconds": 204.217,
+    "py_compile": "passed for core.py, runner.py, test_core.py after test suite",
+    "test_log_sha256": "fa09915811d0f55cdb1f4689566673e81c065c82902b774a1e1ddd404027c465",
+    "synthetic_runner_coverage": "F1-F8; identity, 0.15, 0.10 and 0.05 Hz; reduced two-alpha and small-gamma test grid",
+    "lmod_warning": "Observed ACCRE StdEnvACCRE/2023 check_vm initialization warning; no environment changes made"
+  },
+  "sha256": {
+    "pilot/transfer/t1/core.py": "5d561bf0c6c412a4a30a8b241983cd08f91a62da021def456373ad7f1f702880",
+    "pilot/transfer/t1/runner.py": "c87df39450b9c868d0912584247f2583c65e14a1c6593c3dd0cd0026548290a5",
+    "pilot/transfer/t1/test_core.py": "8e99af1d3592609f4be246e551abfee6717ec19c94db57097f64a018130a462c",
+    "pilot/transfer/TRANSFER_T1_CONFIG.json": "c00e3ccd6b7b7a1d1d05df77c8fcd5f426b8b59e4b4814ec2914de6abc3bab2a"
+  },
+  "limitations": [
+    "The real-data cache loader and real prediction archive/replay workflow are not implemented or audited.",
+    "The real feature-dimension full-grid runtime has not been measured.",
+    "Synthetic verification does not support a scientific conclusion."
+  ]
+}

@@ -1,0 +1,155 @@
+{
+  "schema": "p3-allocation-mechanism-v1",
+  "protocol_schema": "p3-allocation-mechanism-v1",
+  "p2_protocol_schema": "p2-allocation-robustness-v1",
+  "p1_protocol_schema": "p1-paired-allocation-v1",
+  "seed": 20261219,
+  "p2_seed": 20261218,
+  "p1_seed": 20261217,
+  "fold_seed": 42,
+  "dataset_revision": "dcec0d2c7fb2e8902b54f5b0245e847667937ea4",
+  "p0_role_manifest_sha256": "dc542c4fd490ddb9304e3060a8611cabe709d2770369dbe9fcfdd4e1dc9bc120",
+  "support_frames_inclusive": [33, 533],
+  "support_frame_count": 501,
+  "tr_seconds": 2.1,
+  "roi_count": 64,
+  "eeg_preprocessing_contract": {
+    "fs_hz": 200,
+    "tmin_seconds": -16,
+    "tmax_seconds": 0,
+    "window_samples": 3200,
+    "trigger_step_samples": 420,
+    "notes": "Official NeuroBOLT loader contract; consecutive triggers advance 420 samples (2.1 s TR), 15 training scans with 567 frames each; 2 of 15 scans have one 419-sample step; support frame labels 41..541"
+  },
+  "alpha_grid_normalized": [1e-07, 1e-06, 1e-05, 0.0001, 0.001, 0.01, 0.1, 1.0, 10.0, 100.0, 1000.0],
+  "fixed_alpha_normalized": 10.0,
+  "alpha_convention": "sklearn Ridge penalty alpha_actual = alpha_normalized * n_fit",
+  "complexity_fractions": [0.001, 0.0025, 0.005, 0.01, 0.025, 0.05],
+  "fixed_complexity_fraction": 0.01,
+  "complexity_definition": {
+    "target_df": "kappa = rho * n_fit (identical absolute target across families for a shared fitting partition)",
+    "effective_df_formula": "df(alpha_actual) = sum_i s_i^2 / (s_i^2 + alpha_actual)",
+    "singular_values": "singular values of train-only standardized features (unit population std, zero-variance columns scale 1)",
+    "intercept": "unpenalized intercept excluded from df",
+    "mapping": "monotone bisection inversion on the fitting partition's singular values only; no validation or outer-held-out information",
+    "solver_iterations": 300,
+    "target_feasibility": "every target is strictly below training rank"
+  },
+  "families": ["band_power", "pretrained_cbramod"],
+  "primary_families": ["band_power", "pretrained_cbramod"],
+  "family_dimensions": {
+    "band_power": 520,
+    "pretrained_cbramod": 800
+  },
+  "budgets": [720, 1440],
+  "primary_budget": 1440,
+  "supporting_budget": 720,
+  "n_participants": [3, 9],
+  "frames_per_participant": {
+    "720": {"3": 240, "9": 80},
+    "1440": {"3": 480, "9": 160}
+  },
+  "outer_folds": 4,
+  "outer_fit_participants": 9,
+  "outer_held_participants": 3,
+  "training_participants": 12,
+  "training_scans": 15,
+  "placements": ["anchor", "fullsup"],
+  "allocation_policies": ["random", "bibd"],
+  "draws": 12,
+  "placement_rules": {
+    "common_quantile": "uint64(sha256('p3-start|20261219|fold|draw|participant')[:8]) / 2^64",
+    "anchor": "floor(q * 22) + (480 - L) // 2",
+    "fullsup": "floor(q * (501 - L + 1))",
+    "notes": "Anchor centers the segment inside a 480-frame anchor window; full-support mapping is uniform over all 501-L+1 valid starts (including the final start). Both use the same frozen quantile per fold/draw/participant, so segments are temporally nested across lengths and identical at L=480."
+  },
+  "allocation_rules": {
+    "random": "12 distinct unordered triples sampled without replacement from the 84 3-subsets of the nine sorted outer-fit participants: numpy.random.default_rng(uint64(sha256('p3-random-triples|20261219|fold')[:8])).choice(84, 12, replace=False)",
+    "bibd": "affine plane AG(2,3) 2-(9,3,1) design: nine lines y=m*x+b plus three vertical lines x=c (12 blocks of size 3); points mapped to sorted participants via numpy.random.default_rng(uint64(sha256('p3-fold-order|20261219|fold')[:8])).permutation(sorted_outer_fit_participants); each participant appears in 4 blocks and every unordered pair in exactly 1 block",
+    "n9": "N=9 selects all nine outer-fit participants under every policy and draw, making allocation policies identical data configurations for the same fold/draw/budget/placement"
+  },
+  "scan_choice": "lexicographically first outer-fit scan per selected participant; metadata only; identical across families",
+  "outer_folds_contract": "4 participant-grouped P0 folds (seed 42), 9 outer-fit / 3 outer-held participants; 15 training scans",
+  "inner_selection": {
+    "folds": 3,
+    "partition_seed": "uint64(sha256('p3-inner3|20261219|' + '|'.join(sorted_allocated_participants))[:8])",
+    "partition_sizes": "validation N/3 participants, fitting 2N/3 participants",
+    "frame_budgets": "inner fit 2B/3 frames, inner validation B/3 frames per split",
+    "identity_rule": "identical inner participant partitions whenever allocated participants match across placement, budget, allocation policy or family",
+    "scale": "feature/target scaling fitted only on inner-training allocated segments; inner validation uses inner-training target mean and variance",
+    "tie_break": "lowest normalized alpha (arm A) or lowest complexity fraction (arm C), i.e. stronger regularization"
+  },
+  "arms": ["A_selected_alpha", "B_fixed_alpha_10", "C_selected_complexity", "C_fixed_complexity"],
+  "arm_definitions": {
+    "A_selected_alpha": "matched 3-fold inner selection of normalized alpha on the frozen 11-point grid; refit on all B allocated frames at selected alpha",
+    "B_fixed_alpha_10": "fixed normalized alpha=10 with no outer-alpha choice",
+    "C_selected_complexity": "matched 3-fold inner selection over the 6-point effective-DF fraction grid; outer alpha from training-only df inversion on the full B-frame fit partition",
+    "C_fixed_complexity": "prespecified fixed complexity fraction rho=0.01 (no inner selection); outer alpha from training-only df inversion",
+    "note": "All four arms are reported for every cell; no outer-scored setting is selected."
+  },
+  "endpoints": {
+    "primary_metric": "participant-macro ROI-macro common-reference normalized MSE",
+    "interaction_formula": "I = [NMSE_BP(N=9)-NMSE_PT(N=9)] - [NMSE_BP(N=3)-NMSE_PT(N=3)]",
+    "absolute_N_formula": "NMSE(N=3) - NMSE(N=9) per representation; positive means N=9 improves NMSE",
+    "placement_effect": "I_fullsup - I_anchor",
+    "allocation_effect": "I_bibd - I_random",
+    "placement_x_allocation_interaction": "(I_fullsup_bibd - I_anchor_bibd) - (I_fullsup_random - I_anchor_random)",
+    "primary_budget": 1440,
+    "supporting_budget": 720,
+    "descriptive_practical_screen": {
+      "negative_interaction": true,
+      "abs_interaction_min": 0.01,
+      "min_negative_participants": 9,
+      "status": "descriptive only; no P3 arm is promoted into a replacement primary result"
+    }
+  },
+  "matrix": {
+    "labeled_config_count": 1536,
+    "unique_unit_count": 960,
+    "unique_units_by_fold": {"0": 240, "1": 240, "2": 240, "3": 240},
+    "unique_units_by_budget_n_family": {
+      "B1440_N3_band_power": 96,
+      "B1440_N3_pretrained_cbramod": 96,
+      "B720_N3_band_power": 192,
+      "B720_N3_pretrained_cbramod": 192,
+      "B1440_N9_band_power": 96,
+      "B1440_N9_pretrained_cbramod": 96,
+      "B720_N9_band_power": 96,
+      "B720_N9_pretrained_cbramod": 96
+    },
+    "dedup_rule": "canonical SHA-256 of fold, budget, N, frames per participant and sorted (participant, scan_id, length, segment_start, segment_end); identical canonical data configurations reuse one fit unit, inner partitions and prediction archive",
+    "shared_label_sources": {
+      "n9_policy_shared_units": 384,
+      "n9_policy_shared_labels": 768,
+      "B1440_N3_anchor_fullsup_shared_units": 192,
+      "B1440_N3_anchor_fullsup_shared_labels": 384
+    },
+    "expected_label_multiplicities": {"1": 384, "2": 576}
+  },
+  "verification_tolerances": {
+    "prediction_abs": 1e-05,
+    "prediction_rel": 1e-05,
+    "metric_abs": 1e-06,
+    "curve_abs": 1e-06,
+    "df_target_rel": 1e-06,
+    "df_achieved_rel": 1e-06,
+    "alpha_rel": 1e-09
+  },
+  "public_private_boundary": {
+    "private_root": ".work/runs/p3-allocation-mechanism",
+    "public_artifacts_exclude": [
+      "participant identifiers",
+      "scan identifiers",
+      "raw arrays",
+      "predictions",
+      "checkpoints",
+      "credentials"
+    ],
+    "training_role_only": true,
+    "development_read": false,
+    "locked_test_read": false,
+    "no_new_neural_training": true,
+    "no_encoder_extraction": true,
+    "no_dataset_download": true
+  }
+}

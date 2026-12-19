@@ -1,0 +1,286 @@
+{
+  "schema": "eeg-fmri-transfer-t0-source-manifest-v1",
+  "review_date": "2026-12-14",
+  "project": "ICME/ICML target-processing-conditioned representation utility review",
+  "repository_state": {
+    "remote_main": {
+      "revision": "85cec5b2b77a33c682c8f6bb3d4de833e271431b",
+      "description": "Fetched origin/main; contains final S2D research PAUSE"
+    },
+    "draft_pr_2": {
+      "revision": "a6db786bd81c854b03a350ee5a65cdf8f5ed8800",
+      "state": "open-draft-unmerged",
+      "description": "S1 and S2D-FIT evidence reviewed from local S0R branch; no merge"
+    },
+    "acmmm_worktree": {
+      "branch": "codex/acmmm-mm11",
+      "revision": "487581777609fbbf5e5c6dc2b96a9e64df45ecc0",
+      "scope": "latent geometry, view selection, alignment, retrieval"
+    },
+    "review_worktree": {
+      "branch": "codex/t0-transfer",
+      "base_revision": "85cec5b2b77a33c682c8f6bb3d4de833e271431b"
+    }
+  },
+  "execution_boundary": {
+    "experiments_launched": false,
+    "signals_loaded": false,
+    "checkpoints_loaded": false,
+    "new_datasets_downloaded": false,
+    "dependencies_installed": false,
+    "locked_test_access": false,
+    "historical_results_modified": false,
+    "experiment_branches_merged": false
+  },
+  "official_local_model_sources": [
+    {
+      "name": "NeuroBOLT",
+      "paper": "https://arxiv.org/abs/2410.05341",
+      "venue": "NeurIPS 2024",
+      "repository": "https://github.com/soupeeli/NeuroBOLT",
+      "local_revision": "b51b966516a9b0c0a87e6ee6a7b997101a443394",
+      "local_tree": "clean",
+      "role": "official EEG-to-fMRI baseline; target-processing source"
+    },
+    {
+      "name": "UnEBOLT",
+      "paper": "https://arxiv.org/abs/2506.05038",
+      "venue": "MIDL 2026",
+      "repository": "https://github.com/neurdylab/UnEBOLT",
+      "local_revision": "09a382897b85820854ddd4e47a1f851fa43d32d9",
+      "local_tree": "clean",
+      "role": "official EEG-to-fMRI baseline context"
+    },
+    {
+      "name": "LaBraM",
+      "paper": "https://openreview.net/forum?id=QzTpTRVtrP",
+      "venue": "ICLR 2024",
+      "repository": "https://github.com/935963004/LaBraM",
+      "local_revision": "c431221e6cfd23dbfa9950e0180682fb322b0548",
+      "local_tree": "clean",
+      "role": "verified pretrained EEG feature family"
+    },
+    {
+      "name": "CBraMod",
+      "paper": "https://openreview.net/forum?id=VxbL7SeiXH",
+      "venue": "ICLR 2025",
+      "repository": "https://github.com/wjq-learning/CBraMod",
+      "local_revision": "b9e961003214326972c567eff390e75b0287e32a",
+      "local_tree": "modified",
+      "role": "verified pretrained and corrected random feature family; current local checkout has uncommitted modifications, which were not used or edited"
+    },
+    {
+      "name": "MARBLE",
+      "paper": "https://papers.miccai.org/miccai-2026/0612-Paper4437.html",
+      "venue": "MICCAI 2026",
+      "repository": "https://github.com/emeelkaa/marble",
+      "local_revision": "28ae2ab16585f7a0cd57fcc961952661cce3e1d6",
+      "local_tree": "clean",
+      "role": "direct whole-brain EEG-to-fMRI baseline and architectural novelty threat"
+    }
+  ],
+  "literature": [
+    {
+      "id": "neurobolt",
+      "title": "NeuroBOLT: Resting-state EEG-to-fMRI synthesis with multi-dimensional feature mapping",
+      "paper": "https://arxiv.org/abs/2410.05341",
+      "venue_status": "peer-reviewed NeurIPS 2024",
+      "official_code": "https://github.com/soupeeli/NeuroBOLT",
+      "method_task": "Temporal/spatial/spectral EEG-to-fMRI ROI regression",
+      "datasets_metrics": "NeuroBOLT simultaneous data; complete-scene/scan ROI prediction metrics",
+      "overlap": "Direct application; published 0.15 Hz BOLD processing motivates one target sensitivity condition, but no controlled representation-by-target-operator ranking found in reviewed report."
+    },
+    {
+      "id": "marble",
+      "title": "MARBLE: Lightweight EEG-to-fMRI Translation via Mamba-Attention and ROI-Conditioned Decoding",
+      "paper": "https://papers.miccai.org/miccai-2026/0612-Paper4437.html",
+      "venue_status": "peer-reviewed MICCAI 2026",
+      "official_code": "https://github.com/emeelkaa/marble",
+      "method_task": "Hybrid state-space/Transformer whole-brain EEG-to-fMRI with ROI-conditioned decoding",
+      "datasets_metrics": "NeuroBOLT; temporal reconstruction, connectivity, efficiency",
+      "overlap": "Strong same-task threat to architecture and metrics; not operator-conditioned frozen encoder ranking."
+    },
+    {
+      "id": "uniefs",
+      "title": "Mind the State: Towards Unified, Context-Aware EEG-to-fMRI Synthesis",
+      "paper": "https://proceedings.mlr.press/v306/li26gp.html",
+      "venue_status": "peer-reviewed ICML 2026, PMLR 306",
+      "official_code": "https://github.com/soupeeli/UniEFS",
+      "method_task": "Unified full-brain fMRI synthesis with fMRI pretraining, context prompts and cross-modal mapping",
+      "datasets_metrics": "Rest, task and clinical transfer reported; temporal correlation and connectivity metrics",
+      "overlap": "Direct same application and context-dependent transfer; current official GitHub snapshot contains project website assets rather than verified executable training implementation."
+    },
+    {
+      "id": "nvcode",
+      "title": "Learning Neurovascular Codes for EEG-to-fMRI Synthesis",
+      "paper": "https://arxiv.org/abs/2611.31194",
+      "venue_status": "arXiv preprint, Nov 2026; not peer-reviewed as of review date",
+      "official_code": "https://github.com/Y-Research-SBU/NVCode",
+      "code_status": "paper links repository; availability, revision, license and executable contents not verified",
+      "method_task": "Seven target-specific temporal/spectral EEG encoders; frozen representations condition joint stochastic fMRI synthesis",
+      "datasets_metrics": "Eight simultaneous datasets; within/held-out-subject Pearson, connectivity and probabilistic metrics",
+      "overlap": "Very strong direct-task/target-specific representation threat; not a target-filter ranking study."
+    },
+    {
+      "id": "neurosync",
+      "title": "NeuroSync-Bench: A Leakage-Aware Benchmark for Simultaneous EEG-fMRI Representation Learning",
+      "paper": "https://arxiv.org/abs/2612.10634",
+      "venue_status": "arXiv preprint, Dec 2026; not peer-reviewed as of review date",
+      "official_code": null,
+      "code_status": "paper says code will be released; no official executable repository verified",
+      "method_task": "Same-run bidirectional EEG-fMRI segment retrieval, lag and window length controls, source-aware preprocessing",
+      "datasets_metrics": "Eight simultaneous datasets in benchmark; AUROC, recall, downstream checks",
+      "overlap": "Direct temporal correspondence and resolution/window-length sensitivity; task differs from continuous target regression."
+    },
+    {
+      "id": "nest",
+      "title": "NEST: A Large-Scale Benchmark for Predicting fMRI in Native Anatomy from EEG and Structural MRI",
+      "paper": "https://arxiv.org/abs/2612.18127",
+      "venue_status": "arXiv preprint submitted 2026-12-11; not peer-reviewed as of review date",
+      "official_code": "https://jd730.github.io/projects/NEST/",
+      "code_status": "project page marks paper/code forthcoming",
+      "method_task": "EEG plus static subject-specific structural MRI predicts native-anatomy fMRI; alignment via shared film timeline",
+      "datasets_metrics": "Healthy Brain Network, 904/963 subjects; voxel/ROI temporal correlation/connectivity and unseen-movie transfer",
+      "overlap": "Strong same application and generalization challenge; additional sMRI input, not frozen EEG representation ranking."
+    },
+    {
+      "id": "brainpec",
+      "title": "What Do EEG Foundation Models Capture from Human Brain Signals?",
+      "paper": "https://arxiv.org/abs/2605.11410",
+      "venue_status": "NeurIPS 2026 (listed in official NeurIPS downloads); paper itself is also indexed as arXiv",
+      "official_code": "https://github.com/Kian-Chen/BrainPEC",
+      "method_task": "EEG foundation-model feature probe, erasure and transparent classifier closure",
+      "datasets_metrics": "Five clinical EEG tasks, 63 hand-engineered feature lexicon; ridge and classifier metrics",
+      "overlap": "Direct threat to claims that pretrained EEG utility is not explained by conventional spectral features; no BOLD outputs."
+    },
+    {
+      "id": "banded_ridge",
+      "title": "Feature-space selection with banded ridge regression",
+      "paper": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9807218/",
+      "venue_status": "peer-reviewed NeuroImage 2022",
+      "official_code": "https://github.com/gallantlab/himalaya",
+      "method_task": "Block-specific regularization for multi-space neural prediction",
+      "datasets_metrics": "Neural encoding; predictive scores and feature-space weights",
+      "overlap": "Mandatory control for conventional plus contextual feature fusion; bars naive common-alpha feature comparison claims."
+    },
+    {
+      "id": "time_mixer",
+      "title": "TimeMixer: Decomposable Multiscale Mixing for Time Series Forecasting",
+      "paper": "https://proceedings.iclr.cc/paper_files/paper/2024/file/a7ac8a21e5a27e7ab31a5f42a0117bdb-Paper-Conference.pdf",
+      "venue_status": "peer-reviewed ICLR 2024",
+      "official_code": "https://github.com/kwuking/TimeMixer",
+      "method_task": "Multiscale time-series forecast using downsampled scales and cross-scale mixing",
+      "datasets_metrics": "Long/short-term forecasting metrics",
+      "overlap": "Resolution-conditioned temporal behavior is established forecasting practice; not neural measurement or representation ranking."
+    },
+    {
+      "id": "fits",
+      "title": "FITS: Modeling Time Series with 10k Parameters",
+      "paper": "https://proceedings.iclr.cc/paper_files/paper/2024/file/701251e1db4a2e4dd2ef23f5265d5936-Paper-Conference.pdf",
+      "venue_status": "peer-reviewed ICLR 2024",
+      "official_code": "https://github.com/VEWOXIC/FITS",
+      "method_task": "Frequency-domain interpolation/low-pass complex linear mapping for forecasting",
+      "datasets_metrics": "Time-series forecast error",
+      "overlap": "Frequency target handling is a standard readout choice; not EEG-fMRI operator generalization."
+    },
+    {
+      "id": "tf_dan",
+      "title": "Beyond UDA: Examining Temporal and Frequency Representations in Time Series Transfer",
+      "paper": "https://proceedings.mlr.press/v304/tsao26a.html",
+      "venue_status": "peer-reviewed ACML 2025, PMLR 304",
+      "official_code": null,
+      "code_status": "paper says supplementary code; public official repository not verified",
+      "method_task": "Temporal/frequency representation comparison and domain adaptation",
+      "datasets_metrics": "Five time-series transfer datasets; transfer/discrimination metrics",
+      "overlap": "Strong conceptual prior: utility of time/frequency representation differs with transfer condition."
+    },
+    {
+      "id": "rshrf",
+      "title": "rsHRF: A toolbox for resting-state HRF estimation and deconvolution",
+      "paper": "https://pubmed.ncbi.nlm.nih.gov/34560269/",
+      "venue_status": "peer-reviewed NeuroImage 2021",
+      "official_code": "https://github.com/compneuro-da/rsHRF",
+      "method_task": "Resting-state hemodynamic response estimation and BOLD deconvolution",
+      "datasets_metrics": "Resting-state fMRI validation; HRF estimation/deconvolution",
+      "overlap": "Physiological constraint: arbitrary low-pass target filters must not be named HRF or neurovascular operators."
+    },
+    {
+      "id": "simultaneous_recording",
+      "title": "When Is Simultaneous Recording Necessary? A Guide for Researchers Considering Combined EEG-fMRI",
+      "paper": "https://doi.org/10.3389/fnins.2021.636424",
+      "venue_status": "peer-reviewed Frontiers in Neuroscience 2021 review",
+      "official_code": null,
+      "method_task": "Decision framework for simultaneous versus separate EEG-fMRI acquisition",
+      "datasets_metrics": "Methodological review; no benchmark metrics",
+      "overlap": "Restricts interpretation of temporal shifts; shifts are not equivalent to separate condition-matched acquisition."
+    },
+    {
+      "id": "mcr",
+      "title": "Balancing Multimodal Training Through Game-Theoretic Regularization",
+      "paper": "https://proceedings.neurips.cc/paper_files/paper/2025/hash/f5784de266e45bd09333721b0a602b61-Abstract-Conference.html",
+      "venue_status": "peer-reviewed NeurIPS 2025",
+      "official_code": "https://github.com/kkontras/MCR",
+      "method_task": "Shared/private information and modality competition in multimodal supervision",
+      "datasets_metrics": "Six multimodal benchmarks; task performance and modality contribution analyses",
+      "overlap": "Threat to generic modality utility/competition/retention novelty, not target-operator sensitivity."
+    },
+    {
+      "id": "align_predict_phase_diagram",
+      "title": "When to Align, When to Predict: A Phase Diagram for Multimodal Learning",
+      "paper": "https://arxiv.org/abs/2606.11190",
+      "venue_status": "NeurIPS 2026 listing/preprint; not relied upon as peer-reviewed implementation reference",
+      "official_code": "https://github.com/IlayMalinyak/mm_align_vs_pred",
+      "method_task": "Linear signal-plus-noise theory of cross-modal prediction vs alignment under structured nuisance",
+      "datasets_metrics": "Synthetic, visual, astrophysical and multiomic settings; objective recovery/performance",
+      "overlap": "Threat to broad predictive-utility principle; narrower output-operator interaction remains unaddressed in inspected sources."
+    },
+    {
+      "id": "frist",
+      "title": "FRIST: fMRI Representation Informed Shared-space Training Improves EEG-only Individual-Finger BCI Decoding",
+      "paper": "https://arxiv.org/abs/2609.12298",
+      "venue_status": "arXiv preprint as of 2026-12-14",
+      "official_code": null,
+      "code_status": "no paper-linked official implementation verified",
+      "method_task": "fMRI-informed spectral projection and class-geometry transfer to EEG-only finger decoding",
+      "datasets_metrics": "12 participants, chronological session-held-out motor execution/imagery accuracy",
+      "overlap": "Threat to claims about paired EEG-fMRI supervision or EEG-only downstream utility; not the present prediction-only endpoint."
+    },
+    {
+      "id": "band2net",
+      "title": "Band2Net: Frequency-to-Network Transport Distillation for fMRI-Privileged, EEG-Only Session-Condition Decoding",
+      "paper": "https://arxiv.org/abs/2611.01548",
+      "venue_status": "arXiv preprint as of 2026-12-14",
+      "official_code": null,
+      "code_status": "no official implementation verified",
+      "method_task": "Frequency-specific EEG graph to fMRI-network teacher transport; EEG-only session classification at inference",
+      "datasets_metrics": "PsiConnect; grouped cross-validation AUC and balanced accuracy",
+      "overlap": "Threat to fMRI-privileged frequency-specific EEG claims, not target-filter effects in continuous BOLD prediction."
+    },
+    {
+      "id": "platonic_reasoning",
+      "title": "Platonic Reasoning: Open-World Multimodal Reasoning Without Training on Paired Data",
+      "paper": "https://arxiv.org/abs/2611.41696",
+      "venue_status": "arXiv preprint as of 2026-12-14",
+      "official_code": null,
+      "method_task": "View search and representation alignment for cross-modal reasoning",
+      "datasets_metrics": "Image/text representation alignment and reasoning",
+      "overlap": "Only conceptual caution about representation geometry; not direct EEG-fMRI target prediction."
+    }
+  ],
+  "dataset_artifact_sources": [
+    {
+      "name": "NeuroBOLT",
+      "url": "https://huggingface.co/datasets/NeurdyLab/NeuroBOLT",
+      "revision": "dcec0d2c7fb2e8902b54f5b0245e847667937ea4",
+      "license": "Apache-2.0 per existing dataset QA report",
+      "partition_summary": "12 train participants/15 scans, 5 dev/6 scans, 5 locked test/8 scans",
+      "access_in_t0": "metadata/public-registry review only; no dataset arrays opened"
+    }
+  ],
+  "source_review_limits": [
+    "Novelty search is targeted rather than exhaustive.",
+    "Some 2026 sources are new preprints; peer review and revision status must be rechecked before submission.",
+    "Official code repository presence does not imply method reproduction, license compatibility, or compatibility with this project.",
+    "The local CBraMod clone is modified; this T0 review did not inspect or use its uncommitted diff."
+  ]
+}

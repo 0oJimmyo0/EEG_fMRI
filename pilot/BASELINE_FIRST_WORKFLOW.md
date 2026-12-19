@@ -1,5 +1,10 @@
 # Baseline-first research workflow — ICME and ACM MM
 
+> **R0 historical label (2026-12-18):** Earlier "NeuroBOLT only next batch"
+> baseline workflow, not current authorization/scope. See `../CURRENT_STAGE.md`,
+> `../PROJECT_SCOPE.md`, `../docs/CROSS_PROJECT_BOUNDARY.md`,
+> `../docs/LEGACY_INDEX.md`; do not launch jobs from this historical file.
+
 **Active policy, December 11, 2026.** This is the execution order for both papers and supersedes earlier instructions that interleave baseline verification, new architecture, preprocessing sweeps, and scale-up. Scientific positioning remains first. Existing pilots are exploratory evidence and are preserved; their results are not certified reproductions. ICME is active; ACM MM is deferred. No new training budget, external signal access, or locked-test access is authorized by this document.
 
 ## Official-code-first rule

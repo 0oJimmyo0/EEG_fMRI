@@ -1,0 +1,906 @@
+# Transfer Project Progress & Recovery Log
+
+> **Authoritative current stage/authorization is `CURRENT_STAGE.md`; current
+> scope is `PROJECT_SCOPE.md`; cross-project boundary is
+> `docs/CROSS_PROJECT_BOUNDARY.md`.** This file is the chronological recovery
+> log; historical entries below are preserved evidence/context, not current
+> authorization.
+
+## Current Research Objective (R0 consolidated, 2026-12-18)
+
+**More Subjects or More Samples? Representation-Dependent Supervision
+Allocation for EEG-to-fMRI Prediction** — at fixed total paired-supervision
+budget, how does distributing supervision across more participants vs more
+observations per participant change relative predictive utility of
+conventional EEG features and pretrained EEG foundation-model representations?
+Primary evidence: verified P1, P2, P3 and P4-B0 same-cohort discovery results
+(common-reference NMSE and representation-by-allocation interaction). See
+`PROJECT_SCOPE.md` and `docs/EVIDENCE_REGISTRY.md`.
+
+## Current Stage & Status (P5-B0-Q complete, 2026-12-19)
+
+- **P1–P3 COMPLETE; P4-B0 COMPLETE; P4-B1 BLOCKED; P4-R COMPLETE
+  (NATVIEW infeasible under tested gates); P4-S0 COMPLETE — accepted `NO-GO`
+  under current authorization; P5-A COMPLETE/ACCEPTED IN PRINCIPLE; P5-B0
+  COMPLETE/PROVISIONALLY ACCEPTED (training artifacts/receipts preserved);
+  P5-B0-R COMPLETE — bounded evaluation implementation fidelity audit/repair
+  and adversarial synthetic verification; P5-B0-Q COMPLETE — bounded real
+  training-only production fidelity qualification PASS (GO recommendation for
+  separate P5-B1 authorization review), STOP after P5-B0-Q; P5-B1 NOT
+  AUTHORIZED/NOT EXECUTED.**
+- **P5-B0-R summary:** bounded evaluation audit/repair completed under
+  `pilot/transfer/p5/` with six deliverables
+  (`P5B0R_IMPLEMENTATION_AUDIT.md`, `P5B0R_REPAIR_LEDGER.md`,
+  `P5B0R_PRODUCTION_SOURCE_MAP.md`, `P5B0R_ISOLATION_VERIFICATION.md`,
+  `P5B0R_REGRESSION_REPORT.md`, `P5B0R_READINESS_DECISION.md`),
+  `P5B0R_EVALUATION_CONFIG.json` (SHA-256 `055adc75…c7698`),
+  `P5B0R_EVALUATION_CODE_HASHES.json`, new `p5b0r_provenance.py`,
+  `p5b1_production_loader.py`, updated evaluation modules/tests and new
+  `test_p5b0r.py`. All four reviewer findings confirmed and repaired: Stage C
+  is EEG-only with dedicated production loader and never reads/decodes/archives
+  targets; Stage D resolves accepted `run_04` only via actual verified
+  accepted receipt/fit-manifest/independent-report/reference-variance/artifact
+  hashes and exact target-free feature schema; guard verifies actual underlying
+  provenance, v2 code/config/source/checkpoint/immutable-split allowlist
+  membership and private containment; Stage E verifies complete prediction
+  freeze before prediction-freeze token/target source checksum/decode/QA and
+  implements exclusive private one-shot state blocking repeated scoring across
+  output directories with trace-derived order/exposure flags. All P5-A SAP
+  secondary metrics/descriptives/rankings/per-universe/draw fields added
+  without changing primary endpoint/classification. Verification: 9 compile
+  PASS; 23/23 synthetic/adversarial tests PASS (8 preserved P5-B0 training +
+  15 new; 59.718 s, measured user+sys CPU 25.15 s); read-only real run_04
+  provenance PASS 768/768 artifact hashes/sizes exact with all accepted hashes
+  preserved; original P5-B0 eval config unchanged `400edf6f…d08ee3`;
+  superseding code/config hashes separately recorded. CPU-only repair <0.15
+  additional allocated CPU-core-h (≤2 cap); private tree unchanged
+  `829,421,413` B (≤5,000,000,000 B); zero GPU/transfer/new checkpoints/neural
+  training; no real locked-test/development source/private manifest opened;
+  no scientific outcome scored; no production P5-B1 authorization/allowlist
+  created. Remaining production-readiness blockers recorded in
+  `P5B0R_READINESS_DECISION.md`: separate v2 P5-B1 auth/readiness/allowlist,
+  authorized real release metadata/source paths, real EEGLAB parser/GPU-
+  autocast parity proposal if required, explicit production budget-local
+  training-role reference read review, one-shot governance. P4-S0 NO-GO
+  preserved.
+- **P5-B0 summary:** public-safe deliverables under `pilot/transfer/p5/`
+  (`P5B0_CONFIG.json`, `P5B0_EVALUATION_CONFIG.json`,
+  `P5B0_SOURCE_AUDIT.md`, `P5B0_FROZEN_PROTOCOL.md`, separated Stage A/B/C/D/E
+  and shared modules, `p5b0_verify.py`, `test_p5b0.py`,
+  `P5B0_TRAINING_EXECUTION_RECEIPT.json`,
+  `P5B0_IMPLEMENTATION_VERIFICATION.md`,
+  `P5B0_INDEPENDENT_REFIT_REPORT.md`, `P5B0_RESOURCE_LEDGER.md`,
+  `P5B0_EVALUATION_FREEZE.md`, `P5B0_SCIENTIFIC_DECISION.md`). 9/9
+  synthetic/regression tests, 13/13 compile checks, frozen design 192
+  allocations/768 outer configs/1,152 Arm-A inner partitions. Fresh readiness
+  receipt `67a88193…03c57d`; Stage A training-only fit `run_04` completed all
+  768 outer configs / 1,152 inner partitions on only verified
+  12-participant/15-scan caches and archived 768 private artifacts
+  (`272,956,416` artifact bytes) with public aggregate execution receipt
+  `8ffde696…da0b9b0`; independent Stage B `run_04` PASS 0 failures over 768
+  sklearn Ridge outer refits / 1,152 inner partitions / 384 curves within
+  predeclared tolerances. Earlier failed Stage B precision attempt `run_03`
+  (covariance-eigen inner solver vs low-rank band-power tiny-alpha precision)
+  and superseded fit attempts preserved in private root/repair ledger; repair
+  to standalone stable SVD inner solver with no protocol/tolerance change.
+  CPU-only caps satisfied (conservative ≤1.45 allocated-equivalent core-h;
+  retained private storage `829,421,413` B ≤5,000,000,000 B across preserved
+  attempts); zero GPU/transfer/new checkpoints/neural training. Future Stage
+  C/D/E synthetic-fixture-tested and fail-closed without valid P5-B1
+  authorization/readiness/private allowlist; no production P5-B1 authorization
+  installed; no locked-test/development payload or private test manifest
+  accessed and no scientific test outcome exists. P5-B1 remains not authorized;
+  P4-S0 NO-GO preserved.
+- **P5-A summary:** read-only role/exposure/contract/strategy audit completed
+  under `pilot/transfer/p5/` (`P5A_VALIDATION_STRATEGY.md`,
+  `P5A_LOCKED_TEST_EXPOSURE_AUDIT.md`, `P5A_PROPOSED_INTERNAL_PROTOCOL.md`,
+  `P5A_STATISTICAL_ANALYSIS_PLAN.md`, `P5A_EXTERNAL_ROLE_FEASIBILITY.md`,
+  `P5A_RESOURCE_PLAN.md`, `P5A_VERIFICATION_REPORT.md`,
+  `P5A_SCIENTIFIC_DECISION.md`, `p5a_verify.py`). Findings: immutable
+  NeuroBOLT roles 12 training/15 scans, 5 exposed development/6 scans, 5
+  locked-test/8 scans; no authorized/recorded prior experiment accessed
+  locked-test outcomes (documentation-only negative limitation recorded);
+  P0/P3 feature/target contracts reproducible with pinned official sources/
+  checkpoints and fresh receipts. Proposed P5-B bounded one-shot locked-test
+  internal confirmation: B=1440 primary/B=720 supporting, Arm A selected-alpha
+  primary/Arm C-fixed rho=.01 control, 4 discovery universes (9 fit each from
+  12 participants), 768 outer fits/1,152 Arm-A inner partitions, training-only
+  common-reference NMSE; n=5 exact sign-flip min one-sided p=.03125/two-sided
+  p=.0625, 126 bootstrap resamples, low power, no external-cohort/adequate-
+  power claim. Strategy A recommended as next executable stage with exact
+  caps (≤1 GB transfer, ≤5 GiB storage, ≤8 CPU-core-h, ≤0.5 A6000 GPU-h,
+  0 new checkpoints/training); Strategy B ds006040 conditional only (16/28
+  exposed vs 12 sealed; deterministic/nonrandom selection; no committed
+  continuing ACM MM scientific need established but no release/authorization;
+  P4-S0 NO-GO preserved); Strategy C discovery-only fallback. No data access,
+  acquisition, extraction, roles, fits, outcomes, GPU/Slurm or new checkpoints
+  in P5-A.
+- **P4-S0 summary (preserved):** OpenNeuro ds006040 v1.0.2 metadata/source
+  qualification only, decision `NO-GO`; no dataset payload acquired; Q0/Q1
+  proposal only; P4-S0 verifier checks documentation consistency/links/hardcoded
+  arithmetic/stop records, not independent manifest truth or technical
+  eligibility.
+- **P4-S0 summary:** OpenNeuro ds006040 v1.0.2 (commit `70db5b1…`, CC0, 28
+  released participants; bounded metadata-only comparison vs ds003768 v1.0.13)
+  inspected from official publication/source/provider manifests and read-only
+  committed ACM MM docs. Technical eligibility from metadata alone is `UNKNOWN`
+  (rest standard-19 montage, rest trigger/volume parity, dummy provenance,
+  strict timing/edges, ≥120 contiguous support, BOLD/target geometry
+  unverified); exact B1440/N3 is `FAILED` arithmetically. Committed ACM MM docs
+  show **16/28 participants previously exposed** (8 development + 8 prospective
+  qualification) and **12 sealed/unavailable**, so ≥20 eligible / ≥10 untouched
+  evaluation gate fails under current authorization. Conditional minimal
+  acquisition Q0 (644 objects, 466,843,377 B) / Q1 (224 objects,
+  16,190,249,905 B) and proposed 19-channel protocol with mandatory matched
+  NeuroBOLT discovery bridge are proposals only. No dataset payload acquired, no
+  GPU/Slurm/features/targets/roles/fits/outcomes/new checkpoints; P4-B1/P4-R
+  receipts/verdicts and P4-R reviewer qualifications preserved.
+- **No independent external validation result exists.** No locked/development
+  NeuroBOLT data access is authorized. ACM MM (`codex/acmmm-mm11`) is a separate
+  read-only scope. Stop after P5-B0 and await separate explicit reviewer
+  authorization for any future locked-test access or P5-B1; do not begin
+  P5-B1, acquisition or any revised experiment automatically.
+- **R0 documentation/indexing/instruction cleanup complete:** root
+  `PROJECT_SCOPE.md`, `CURRENT_STAGE.md`, updated `README.md`, `AGENTS.md`,
+  concise `MEMORY.md`, and `docs/{CROSS_PROJECT_BOUNDARY,RESEARCH_HISTORY,
+  EVIDENCE_REGISTRY,SCRIPT_REGISTRY,LEGACY_INDEX,R0_VERIFICATION_REPORT,
+  R0_PRESERVED_ARTIFACT_HASHES,R0_PHYSICAL_CLEANUP_PROPOSAL}.md/json`; pre-R0
+  snapshots under `docs/history/`. No historical script/config/test/result/
+  receipt deleted, relocated or modified.
+- **Historical note:** earlier entries below (D0/D1/T1/P1/P2/P3/P4-A/P4-B0/
+  P4-B1/P4-R) preserve the chronological recovery record; D1-B queue lines
+  below are historical, not current authorized work. Detailed history has also
+  been consolidated in `docs/RESEARCH_HISTORY.md`; full pre-R0 `MEMORY.md` is
+  preserved at `docs/history/MEMORY_PRE_R0.md`.
+
+## P5-B0-Q Bounded Real Training-Only Production Fidelity Qualification (2026-12-19)
+
+- **Status:** COMPLETE — qualification PASS; **GO recommendation for separate
+  P5-B1 authorization review; STOP after P5-B0-Q**. Locked-test/development
+  access, scientific outcome scoring, training refits, new checkpoints/data
+  transfer/neural training and production P5-B1 authorization/allowlist creation
+  did not occur. Starting commit
+  `e52686d8b0469f519d9de9591957ea0d7d777f35`; all historical receipts, accepted
+  `run_04` artifacts and frozen scientific protocol preserved.
+- **Public-safe deliverables under `pilot/transfer/p5/`:**
+  `P5B0Q_HISTORICAL_FEATURE_AUDIT.md/.json`,
+  `P5B0Q_PRE_EXECUTION_FREEZE.md`, `P5B0Q_REAL_PARSER_VERIFICATION.md`,
+  `P5B0Q_FEATURE_PARITY_REPORT.md`, `P5B0Q_PREDICTION_PARITY_REPORT.md`,
+  `P5B0Q_TARGET_AND_REFERENCE_VERIFICATION.md`, `P5B0Q_RESOURCE_LEDGER.md`,
+  `P5B0Q_FINAL_READINESS_DECISION.md`, `P5B0Q_CONFIG.json`,
+  `P5B0Q_EVALUATION_CONFIG.json`, `P5B0Q_VERIFICATION_RECEIPT.json`,
+  `P5B0Q_FEATURE_PARITY_PER_DIMENSION.json`,
+  `P5B0Q_EVALUATION_CODE_HASHES.json`, public-safe
+  `p5b0q_qualification.py`, `p5b0q_parity.py`,
+  `p5b0q_gpu_extract.sbatch`, updated loader/guard/stage-E/provenance and
+  tests `test_p5b0q.py` (plus updated `test_p5b0r.py`).
+- **Audit/freeze:** independently audited sealed historical P0/Stage-D
+  extraction code, cache provenance and environments (Python 3.11.5,
+  torch 2.12.1/`2.12.1+computecanada` CUDA 13.2, NumPy 2.4.2, SciPy 1.17.0,
+  pandas 2.3.3, MNE 1.12.1), official CBraMod revision/checkpoint
+  (`b9e96100…e32a`, `0792cb80…157178`) and current production loader; identified
+  prior CPU-vs-historical-CUDA-autocast gap and missing real parser/GPU/frozen
+  archive execution. Froze deterministic metadata-only selection of 3 training
+  scans from 3 distinct participants covering both available recording lengths
+  (`301874/301875` samples; private selection SHA-256 `35fb66f9…3171f2`),
+  historical CUDA-autocast fp16 batch-16 inference settings, tolerances and
+  resource caps before fresh extraction (`P5B0Q_CONFIG.json` SHA-256
+  `1ada13fa…56afa8`).
+- **Real parser/reference extraction:** real MNE EEGLAB `.set/.fdt` parse after
+  source-object checksum verification on the 3 selected training-role scans;
+  locked 26-channel order, 250→200 Hz event-preserving resampling, R149 triggers
+  (575 source events; 567 selected frames 420±2; support 33–533) and discrete
+  metadata matched historical reference exactly; centered waves and band-power
+  from waves matched historical sealed code with max abs diff `0.0` (exact).
+- **Feature parity:** one scheduler-compliant isolated NVIDIA RTX A6000 GPU job
+  (`15449326`, elapsed 66 s; 1 CPU/1 GPU, requested walltime upper bound
+  `0.16667` GPU-h) verified actual historical package/device/autocast defaults
+  (`torch.get_autocast_dtype("cuda") == torch.float16`), official CBraMod
+  checkpoint/state (`077f9978…aefe438` before/after) and reproduced exact
+  historical inference on the 3 frozen training scans. Fresh features SHA-256
+  `43d6bc9a49dd173a4f4f6344109a03313e979f5b65d38ec953fa41f74e946140`
+  (`9,013,176` B). Against accepted historical caches over all 567 frames and
+  501 support frames, both `band_power` (520-d, float32) and
+  `pretrained_cbramod` (800-d, float32) had max abs diff `0.0`, mean abs `0.0`,
+  RMSE `0.0`, relative RMSE `0.0`, training-standardized max/mean/RMSE `0.0`
+  (standardization across all 15 training scans ×501 support = 8,505 rows,
+  ddof=0), cosine `≈0.9999999999999` (floating dot/norm rounding on identical
+  arrays), all 520+800 per-dimension checks pass, **0 tolerance failures**
+  (`P5B0Q_FEATURE_PARITY_PER_DIMENSION.json` SHA-256 `63ec16cd…496ec`).
+- **All-768 prediction parity:** verified all 768 accepted `run_04` frozen
+  artifacts hashes/sizes exact (384 each family/budget/arm; bytes unchanged
+  `272,956,416`), computed predictions from accepted historical vs fresh
+  features on the 3 selected training scans over all 567 frames and 501 support
+  frames using the identical Stage D float64 formula; max abs diff `0.0`,
+  max RMSE `0.0`, max relative RMSE `0.0`, max relative elementwise `0.0`,
+  **0/768 tolerance failures** on both frame sets. Numerical parity only; no
+  targets/outcomes/accuracy/NMSE interactions/scientific comparisons or refit.
+- **Target/reference verification:** real release-direct target parser/QA on all
+  15 training-role targets; target source checksum verified before decode,
+  trace order exact; DataFrame exactly two global columns + ordered 64-ROI
+  digest `4dfb892b…ea443`; row count 575, selected `(567,64)` finite; production
+  decoded float64 cast float32 bitwise equal historical accepted targets with
+  direct max abs diff `0.0`; no production `PredictionFreezeToken` created.
+  Computed all 192 allocation budget-local reference means/variances (64 ROI,
+  ddof=0 population, support 33–533) from accepted allocations + verified
+  training targets and independently reconstructed with max abs/rel diff
+  `0.0`/`0.0` (cap 1e-10); coverage/dimensions/finiteness/allocation
+  correspondence/variance-floor all PASS; stored private immutable archive
+  SHA-256 `14ce89d546e03e9561c8b2f50010de9b817acdd72282f0d431d41db97ce283f3`
+  (`212,732` B) + metadata SHA-256
+  `ff14423e3051df9da79cc73167f88d9518122ce0baf04906fe1c278e914bfb7f`
+  (`1,396` B), auxiliary secondary budget-local NMSE denominator only.
+- **Superseding production config/loader/verification:** new
+  `P5B0Q_EVALUATION_CONFIG.json` SHA-256
+  `20a6c884b87fbdcc78f96d84eb754d17021dd5f5291456a81377ac20110010b8`
+  supersedes P5-B0-R config while preserving original P5-B0/P5-B0-R configs and
+  code hashes; binds historical CUDA-autocast environment/settings, frozen
+  budget-local archive/metadata/allocation correspondence, accepted training
+  receipts/fit artifacts/reference variances, superseding evaluation code
+  hashes, immutable split provenance, prediction-before-target isolation and
+  exclusive one-shot scoring. Loader dispatches historical CUDA-autocast
+  pretrained CBraMod, preserves original CPU implementation
+  (`encode_cbramod_features`) for historical/synthetic compatibility, refuses
+  CPU fallback in production; guard verifies config/code/archive/isolation
+  bindings; Stage E consumes verified frozen archive without training-cache
+  reconstruction. Final verification: 9 compile PASS; **27/27
+  synthetic/adversarial tests PASS in 61.829 s** (8 P5-B0 + 15 P5-B0-R + 4 new
+  P5-B0-Q) including complete C/D/E and read-only real 768-artifact/archive
+  checks; all accepted 768 artifacts byte-identical; no production P5-B1
+  authorization/readiness/allowlist created.
+- **Resources:** 3 fresh training scans (cap 3); GPU actual `0.01861` /
+  requested upper bound `0.16694` GPU-hours including transparent failed
+  launcher attempt `15449321` (1 s, exit 127, no Python/source access; script
+  path relative to worktree corrected, successful job `15449326` 66 s)
+  ≤0.25 cap; known CPU process time ≈`0.032` core-h, conservative bound ≤0.25
+  core-h ≤2.0 cap; final private storage `839,722,454` B ≤5,000,000,000 B;
+  zero dataset transfer/new checkpoints/neural training/refits/scientific
+  scoring. All historical receipts/private artifacts preserved; no locked-test/
+  development data or private test manifest opened.
+- **Next:** STOP after P5-B0-Q. Commit/push public-safe changes on
+  `codex/t0-transfer`; verify live remote HEAD and PR #3. Await separate
+  explicit reviewer authorization for any future P5-B1 locked-test access/
+  execution; GO recommendation for separate authorization review is qualified
+  by remaining conditions in `P5B0Q_FINAL_READINESS_DECISION.md` (fresh v2
+  authorization/readiness/allowlist chain binding superseding config,
+  production source/release-metadata path/hash, one-shot/no-retuning governance
+  and unchanged P5-A n=5 limitations). P4-S0 NO-GO remains preserved.
+
+## P5-B0-R Evaluation Implementation Fidelity Audit and Repair (2026-12-18)
+
+- **Status:** COMPLETE — bounded evaluation implementation audit/repair only;
+  all reviewer findings confirmed and repaired; synthetic/adversarial
+  verification PASS; **STOP after P5-B0-R**. Starting commit
+  `af16587e8f70dc742478d01e3abf821f17e0bfba`; P5-B0 training artifacts/receipts
+  and frozen scientific design preserved; no 768-fit rerun; no locked-test or
+  development source files/private test manifests opened; no GPU jobs, new
+  data transfer, new checkpoints, neural training, production P5-B1
+  authorization/allowlist creation or real scientific scoring.
+- **Audit findings confirmed:** (1) old Stage C decoded target arrays and wrote
+  target archive before prediction freeze; (2) old Stage C required external
+  `data_loader` with incomplete production extraction; (3) old Stage D
+  defaulted to stale `run_01` instead of accepted verified `run_04` and allowed
+  missing artifact hash; (4) old guard trusted declaration agreement/PASS flags
+  without verifying actual accepted training receipt/fit manifest/independent
+  report/reference variances/artifacts/split provenance. Additional defects
+  repaired: old Stage E assumed missing fit-manifest reference-variance path
+  field; missing SAP secondary/descriptive/ranking/per-universe/draw/t-CI
+  metrics; no explicit one-shot scoring state; hardcoded target-read claim
+  without execution order/token; memory-unbounded prediction loading; weak
+  private/config containment.
+- **Repairs:** new `P5B0R_EVALUATION_CONFIG.json` freezes accepted run_04
+  hashes/counts, source revisions/channel/ROI contract, evaluation-code
+  binding fields, immutable-split derivation fields, one-shot state and
+  secondary metric definitions. `p5b0r_provenance.py` verifies actual accepted
+  provenance chain and all 768 artifact hashes/sizes, accepted original
+  readiness internal digest, immutable split hash/fingerprint/roles and one-shot
+  state; `p5b1_production_loader.py` implements complete dedicated production
+  EEG extraction path (pinned release revision/metadata/object checksums, exact
+  26 channels, units, R149 event-preserving 250→200 Hz resampling, 0.5-Hz
+  high-pass, inclusive 3201-sample centering, Welch bands/flattening, official
+  CBraMod source/checkpoint/CPU-eval/inference/`/100` scaling/800-d pooling,
+  frame/support, release-direct target QA) plus synthetic raw fixture adapter
+  restricted to synthetic temp configs and production EEGLAB format path;
+  updated guard/Stage C/D/E/statistics implement EEG-only C, provenance-resolved
+  target-free frozen D, freeze-verified tokenized target-source checksum-before-
+  decode QA + one-shot scoring E, full SAP secondary/descriptive metrics and
+  trace-derived exposure flags. Updated tests `test_p5b0.py` and new
+  `test_p5b0r.py` cover complete synthetic production-oriented C/D/E sequence
+  and all required adversarial cases.
+- **Verification:** 9 `py_compile` PASS; final `unittest discover -p
+  'test_p5b0*.py'` 23/23 tests PASS in 59.718 s (`/usr/bin/time`: wall 61.95 s,
+  user 22.05 s, sys 3.10 s); read-only `verify_training_provenance` PASS in
+  1.009 s verifying 768/768 accepted run_04 artifact hashes/sizes and preserved
+  accepted hashes (public training receipt `8ffde696…da0b9b0`, fit manifest
+  `ec83c7dc…667e6d`, independent report `450cc92a…a74acbf7`, reference
+  variances `41c7d4b3…2991`, allocations `abde39d6…a89`, original readiness
+  `67a88193…03c57d`); original P5-B0 eval config/protocol/receipts/training
+  code unchanged; superseding evaluation code/config hashes recorded in
+  `P5B0R_EVALUATION_CODE_HASHES.json`. CPU-only repair <0.15 additional
+  allocated CPU-core-h; private tree unchanged `829,421,413` B.
+- **Next:** stop after P5-B0-R; await separate explicit reviewer authorization
+  for future P5-B1 addressing v2 auth/readiness/allowlist, real source/release
+  metadata paths, proposed separate GPU/autocast parity verification if
+  required, production budget-local training-role reference read review and
+  one-shot governance. No automatic P5-B1/authorization/test access/scoring.
+
+## P5-B0 Confirmatory Implementation and Training-Only Freeze (2026-12-18)
+
+- **Status:** COMPLETE — training-only implementation, synthetic/regression
+  verification, training-only fitting, independent refitting verification and
+  future evaluation freeze; **STOP after P5-B0**. Starting verified commit
+  `cd5684a846a9b398dfa64b26b62e82c152bb8228`. No locked-test/development
+  NeuroBOLT data or private test manifest accessed; no P5-B1 execution, P5-B1
+  authorization/allowlist installed, GPU/Slurm job, new data transfer, new
+  checkpoint or neural training. P5-A accepted protocol/SAP implemented
+  unchanged; P4-S0 NO-GO preserved.
+- **Implementation and tests:** dedicated P5 stage guard/loader wrapping
+  existing verified training-only caches; separated `pilot/transfer/p5/`
+  modules Stage A training/readiness, Stage B independent training-only
+  verification, future Stage C technical qualification, Stage D frozen
+  prediction generation, Stage E one-shot scoring/statistics (future stages
+  synthetic-fixture-tested only and fail-closed without valid future P5-B1
+  authorization/readiness/private allowlist). Synthetic/regression suite
+  `test_p5b0.py` 9/9 PASS; compile 13/13 PASS; config/tolerance/design/training
+  role preflight/storage checks PASS; planned storage upper bound
+  `308,880,617` B <5 GB. Public-safe docs: `P5B0_SOURCE_AUDIT.md`,
+  `P5B0_FROZEN_PROTOCOL.md`, `P5B0_CONFIG.json`,
+  `P5B0_EVALUATION_CONFIG.json`, `P5B0_IMPLEMENTATION_VERIFICATION.md`,
+  `P5B0_INDEPENDENT_REFIT_REPORT.md`, `P5B0_RESOURCE_LEDGER.md`,
+  `P5B0_EVALUATION_FREEZE.md`, `P5B0_SCIENTIFIC_DECISION.md`.
+- **Execution/verification outcome:** fresh readiness receipt
+  `67a88193…03c57d`; Stage A `run_04` fitted exact 768 outer configurations and
+  1,152 Arm-A inner partitions across 192 allocations/384 dataset-family tasks,
+  archived private allocations/selection curves/alphas/scalers/coefs/intercepts/
+  achieved df/reference variances/artifact hashes (`272,956,416` artifact
+  bytes), emitted public aggregate receipt `8ffde696…da0b9b0` and private fit
+  manifest `ec83c7dc…667e6d`. Independent Stage B `run_04` standalone
+  loader/allocation/inner/df reconstruction plus sklearn Ridge outer refits
+  PASS 0 failures (max coef diff `1.119e-16`, prediction abs `9.770e-15`, curve
+  `0.0`, selected alpha exact 384/384, reference variance `0.0`; report
+  `450cc92a…a74acbf7`). Failed Stage B precision attempt `run_03` and all
+  superseded fit attempts preserved in private root/repair ledger; no
+  tolerance/protocol change. Resource ledger: conservative ≤1.45
+  allocated-equivalent CPU-core-h ≤8; final retained private storage
+  `829,421,413` B ≤5,000,000,000 B; zero GPU/transfer/new checkpoints/neural
+  training.
+- **Next:** stop after P5-B0; await separate explicit reviewer authorization
+  for any future locked-test access or P5-B1. Future P5-B1 requires fresh
+  authorization/readiness/private-allowlist hash chain as frozen in
+  `P5B0_EVALUATION_FREEZE.md`/`P5B0_EVALUATION_CONFIG.json`; locked-test access
+  remains prohibited; no automatic execution.
+
+## P5-A Confirmatory Validation Strategy and Protocol Audit (2026-12-18)
+
+- **Status:** COMPLETE — preparation and read-only audit only; STOP after P5-A,
+  await separate explicit P5-B authorization. No locked/development NeuroBOLT
+  data, ds006040/ds003768 payload, ACM MM private/sealed data, feature/target
+  extraction, role release, fitting, outcome scoring, GPU/Slurm job or new
+  checkpoint occurred. Starting verified commit `6caa52f7842ea94cab95b9e2896034e0ed773e93`.
+- **Role/exposure audit:** immutable participant-disjoint NeuroBOLT roles
+  12 training/15 scans, 5 exposed development/6 scans, 5 locked-test/8 scans;
+  P0 role manifest SHA-256 `dc542c4f…9bc120`; development repeatedly exposed in
+  committed P0/F0/CBraMod/UnEBOLT/NeuroBOLT/pilot reports; no committed/
+  authorized prior experiment accessed locked-test outcomes (residual
+  unlogged-private-access limitation stated); feature/target contract
+  reproducible with pinned code/checkpoints/sources and fresh readiness.
+- **Proposed internal protocol/SAP:** four discovery universes (12 participants,
+  9 fit/universe), BIBD N=3 vs N=9, full-support placement, B=1440 primary/B=720
+  supporting, Arm A selected-alpha primary/Arm C-fixed rho=.01 controls,
+  768 outer/1,152 Arm-A inner fits, training-only common-reference NMSE,
+  one-shot evaluation on 5 locked-test participants/8 scans only. n=5 exact
+  sign-flip min one-sided p=.03125/two-sided p=.0625; bootstrap 126 distinct
+  resamples/coarse; planning-proxy MDD80 ≈.0631 two-sided/.0510 one-sided;
+  no independent-cohort or adequate-power claim. Discovery-informed condition
+  selection explicitly documented.
+- **ds006040 conditional external role audit:** 16/28 exposed (8 dev + 8
+  prospective qual) vs 12 sealed; conditional design 10 training-core
+  (deterministic metadata-only from exposed 16; attrition tolerance≤6) and ≥10
+  untouched evaluation (from 12 sealed; attrition tolerance≤2), evaluation
+  isolation; deterministic ID-order/nonrandom selection implies selection-bias
+  caveats. Committed ACM MM current TIL-1H scope uses HAC; no committed active
+  protocol establishes continuing need for 12 sealed; absence of need is not
+  release and sealed policy remains. P4-S0 NO-GO preserved; no release/access.
+- **P4-S0 verifier limitation:** `p4s0_verify.py` checks documentation
+  consistency/links/hardcoded arithmetic/stop records only—not independent
+  provider-manifest truth or actual eligibility; additional source-level/
+  empirical verification required before future acquisition (recorded in
+  `P5A_VERIFICATION_REPORT.md`).
+- **Strategy decision:** recommend **P5-B bounded one-shot NeuroBOLT locked-test
+  internal confirmation** as next executable stage for separate explicit
+  authorization (5 locked-test participants/8 scans only; transfer ≤1 GB if
+  needed estimated 354,483,104 B; storage ≤5 GiB; CPU ≤8 core-h; GPU ≤0.5
+  A6000 GPU-h; 0 new checkpoints/training; no development access/external
+  dataset/ACM changes; frozen protocol/readiness/evaluation-isolation/one-shot/
+  independent replay/stop rules). Strategy B ds006040 conditional only not
+  executable now; Strategy C discovery-only transparent fallback.
+- **Next:** stop after P5-A; await separate explicit reviewer authorization for
+  P5-B or another specified protocol; do not execute automatically.
+
+## P4-S0 Alternative-Cohort Metadata/Source Qualification (2026-12-18)
+
+- **Status:** COMPLETE — metadata/source only; decision **`NO-GO`** under current
+  authorization/exposure; stop. No dataset payload/raw signal/BOLD/derivative
+  TSV downloaded or opened; no feature/target extraction, roles, fits, outcome
+  scoring, GPU/Slurm job or new checkpoints.
+- **Deliverables (public-safe):**
+  `pilot/transfer/p4/alternative/{P4S0_DATASET_QUALIFICATION,P4S0_SOURCE_MAP,
+  P4S0_INDEPENDENCE_AUDIT,P4S0_MINIMAL_ACQUISITION_PLAN,P4S0_PROPOSED_PROTOCOL,
+  P4S0_RESOURCE_PLAN,P4S0_VERIFICATION_REPORT,P4S0_SCIENTIFIC_DECISION}.md` and
+  static verifier `p4s0_verify.py`. Updated `CURRENT_STAGE.md`, `MEMORY.md`,
+  `AGENTS.md` (tiered reading/explicit authorized transition), this file,
+  `docs/EVIDENCE_REGISTRY.md`, `docs/SCRIPT_REGISTRY.md`,
+  `docs/RESEARCH_HISTORY.md`; preserved R0/P4 historical artifacts,
+  `PROJECT_SCOPE.md`, `docs/CROSS_PROJECT_BOUNDARY.md`.
+- **Qualification findings:** ds006040 v1.0.2 is pinned/CC0 with 28 released
+  participants and paired EO/EC rest + fMRIPrep BOLD derivatives (sidecars
+  5000 Hz, 63 EEG+1 ECG, FCz, TR 2.0 s; no rest channels/events/scans TSVs).
+  Actual technical eligibility is `UNKNOWN`; exact B1440/N3 `FAILED`
+  arithmetically (nominal 360–380 s vs 960 s needed for 480 frames). Source
+  inconsistencies recorded (paper 61 vs 63 cortical electrodes; "every 4 s"
+  trigger text vs TR 2.0 s; 360 s vs 190 TR=380 s; provider manifest per-file
+  sum 729,766,797,903 B vs snapshot-declared 185,217,929,633 B; 13 duplicate
+  manifest names; ds003768 README 5000 Hz vs sidecar 250 Hz, no derivatives).
+- **Exposure/independence audit:** read-only committed ACM MM docs at HEAD
+  `8e389b1…` establish 16/28 participants previously exposed on active-task
+  GRAD/IMGRAD studies (8 development + 8 prospective qualification; one run
+  excluded `n_tp=188 != 190`) and 12 sealed/unavailable; no private ACM data/
+  caches/outcomes/sealed manifests opened; rest exposure beyond committed docs
+  `UNKNOWN`; exposed participants not claimed untouched; clean authorized pool
+  cannot meet ≥20 eligible / ≥10 untouched evaluation.
+- **Conditional proposals only:** Q0 metadata/header screen 644 objects
+  466,843,377 B; Q1 minimal eligibility payload 224 objects 16,190,249,905 B
+  (28 primary EOON runs ×8 derivative objects; ≤40 GB peak, ≤4 CPUh, zero GPU);
+  optional ECON +224/+16,201,233,574 B; proposed 19-channel protocol with fresh
+  features and mandatory matched NeuroBOLT discovery bridge before external
+  outcome scoring; thresholds unchanged; no acquisition/execution authorized.
+  P4-R reviewer qualifications recorded without changing P4-R/P4-B1 receipts or
+  NATVIEW NO-GO; no NATVIEW rerun.
+- **Next:** stop after P4-S0; await separate explicit reviewer authorization
+  addressing cross-project independence/exposure, bounded Q0/Q1 resources and
+  fresh qualification/bridge gates. Do not acquire ds006040/ds003768 files,
+  open sealed ACM MM participants or begin any experiment automatically.
+
+## P1 Bounded Pilot (2026-12-17)
+
+- **Status:** P1 publication-oriented paired-supervision allocation pilot
+  **COMPLETE & VERIFIED** on `codex/t0-transfer` (commit `e01a058`). All 288
+  CPU configurations executed; independent replay PASS; public-safe
+  docs/results committed under `pilot/transfer/p1/`; private outputs under
+  `.work/runs/p1-paired-allocation/`.
+- **Artifacts:** `pilot/transfer/p1/P1_FROZEN_PROTOCOL.md`, `P1_CONFIG.json`,
+  `P1_SOURCE_MAP.md`, `P1_NOVELTY_AND_HISTORICAL_AUDIT.md`,
+  `P1_READINESS_RECEIPT.json`, `P1_REPLAY_REPORT.json`, `P1_RESULTS.json`,
+  `P1_RESULTS.md`, `P1_SCIENTIFIC_DECISION.md`, `P1_VERIFICATION_REPORT.md`,
+  `P1_REPAIR_LEDGER.md`, implementation/tests/replay/aggregate scripts.
+- **Primary result:** pilot practical screen PASS at B=1440 (`I=-0.024388`,
+  negative interaction, 10/12 participants directionally consistent, 3/3
+  draws negative) and B=720 (`I=-0.035036`, 10/12 negative; 1/3 draws
+  positive). Direction: participant-diversity allocation (N=9 vs N=3 at fixed
+  total budget) reduced held-out NMSE more for band-power Ridge than frozen
+  pooled pretrained-CBraMod Ridge. Secondary: N=9 absolute effect negative for
+  all families/budgets; pretrained-vs-random CBraMod interaction positive but
+  did not meet 9/12 consistency; LaBraM interaction negative (8/12) did not
+  meet consistency.
+- **Verification:** readiness receipt fresh/PASS; 9/9 unit/synthetic tests;
+  72 allocation checks; 288 nested-segment checks; representative synthetic
+  profile 3.50 s wall / 13.18 s CPU / 442 MB RSS; full matrix 557.3 s wall /
+  2051.9 s CPU / 127.89 MB archives / peak RSS 442,276 KB; independent replay
+  288/288 PASS in 314.36 s (max metric diff 1.57e-7).
+- **Decision:** bounded pilot signal only; no significance, universal
+  scaling-law, observability-ceiling, or publication-readiness claim. D2–D4,
+  new features/cohorts, and locked evaluation remain unauthorized. P1 audit
+  of D1 caveats is recorded in `P1_NOVELTY_AND_HISTORICAL_AUDIT.md`.
+
+## P2 Bounded Robustness Pilot (2026-12-17)
+
+- **Status:** P2 selection-controlled robustness of paired-supervision
+  allocation **COMPLETE & VERIFIED** on `codex/t0-transfer`. P1 unchanged.
+  Public-safe code/config/results/decision/verification/repair artifacts under
+  `pilot/transfer/p2/`; private outputs under
+  `.work/runs/p2-allocation-robustness/`.
+- **P2-A independent audit of P1 (`P2_AUDIT.json`): PASS.** 288/288 P1
+  archives hash/allocation verified; independent SVD refits max abs diff
+  `2.37e-7`, metrics diff `8.9e-16`; primary interactions reproduced
+  (B1440 `-0.024388`, B720 `-0.035036`, diff <= `9e-17`); coverage semantics
+  documented (`unique_eeg_frames` = target-frame budget; nominal waveform
+  coverage `16+(L-1)*2.1 s`; 2/15 scans have one 419-sample step); P1 fitting
+  source files all predate matrix log, only aggregate/verify_gates changed
+  later.
+- **P2-B matched 3-fold inner selection (288 configs):** screen PASS both
+  budgets. B1440 `I=-0.03449`, 10/12 negative, all folds/draws negative;
+  B720 `I=-0.03192`, 10/12 negative. Fixed-alpha sensitivity at 1/10/100:
+  B1440 none negative `|I|>=0.01` (alpha=10 `-0.00767`, 6/12); B720 alpha=10
+  `-0.02104`, 9/12.
+- **P2-C balanced full-support sampling + matched selection (864 configs):**
+  B720 `I=-0.02320`, 11/12 negative (screen PASS); **primary B1440
+  `I=-0.01749`, 8/12 negative (screen FAIL on consistency, one short of
+  9/12)**; all folds negative, draws `+0.0203..-0.0524`.
+- **Decision (`P2_SCIENTIFIC_DECISION.md`):** selection-robust but
+  sampling-sensitive; primary-budget screen not fully met. P1 finding narrows
+  to band-power vs pretrained feature families, with magnitude/consistency at
+  primary budget depending on sampling/placement and per-config alpha
+  selection. Recommended smallest P3: 2×2 temporal-placement ×
+  participant-allocation decomposition on existing training caches.
+- **Verification:** fresh readiness receipt PASS (10/10 tests, 9 compiled
+  files, 72 P2-B + 216 P2-C allocations, 36 nested draws, 2916 nesting checks,
+  replay self-test, synthetic profile 1.62 s wall / 598 MB RSS); 1440 configs
+  / 639.50 MB private archives; postverify 1440/1440 PASS (max abs
+  `5.44e-7`, selection replay 1152/1152 alpha match, curve diff `0.0`).
+
+## P3 Allocation, Sampling and Readout-Complexity Decomposition (2026-12-17)
+
+- **Status:** P3 explanatory decomposition **COMPLETE & VERIFIED** on
+  `codex/t0-transfer`; P1/P2 and active D1 jobs untouched. Public-safe
+  code/config/audit/protocol/results/decision/verification/repair/receipts
+  under `pilot/transfer/p3/`; private outputs under
+  `.work/runs/p3-allocation-mechanism/`.
+- **Pre-fit audit (`P3_AUDIT.json`, `P3_P2_SAMPLING_AUDIT.md`):** 864/864
+  P2-C allocations replayed and archive hashes verified. P2-C N=3 had only
+  **3 unique unordered triples repeated 3×/fold** (each participant 3× but only
+  9/36 pairs co-occur, 27 never); N=6 3 subsets repeated 3×; N=9 all 9 each
+  draw. P2-C temporal starts never reached final valid slot (per-fold union
+  coverage 96.7–99.7%). Selected alpha 10/100/1000 = 249/562/53 (53 upper
+  boundary); effective df mean 14.15, median 6.73; 53 boundary selections
+  effective df mean 0.65 (near-mean readout, not interior optimum; same
+  normalized alpha imposes different actual penalty by budget/family).
+  Preserved P1/P2 finding as design limitation, not automatic invalidation.
+- **Frozen design:** seed `20261219`; 4 outer folds; B=720/1440; N=3/9;
+  primary families band power and pretrained pooled CBraMod; 2×2 temporal
+  placement (`anchor` centered vs `fullsup` uniform over all valid starts,
+  common quantile, temporally nested, identical at L=480) × allocation policy
+  (12 distinct seeded random triples vs 12-block affine-plane BIBD `AG(2,3)`:
+  each participant 4×, every unordered pair exactly 1×); 12 draws/fold/policy;
+  N=9 includes all 9 outer-fit participants; 1,536 labels deduplicate to
+  **960 unique fit units** (240/fold; N=9 policy pairs share 384 units; B1440
+  N3 anchor/fullsup share 192 units). Arms: A matched 3-fold selected alpha
+  (11-point grid), B fixed alpha=10, C matched 3-fold effective-DF-selected
+  complexity (rho grid `0.001..0.05`, target `kappa=rho*n_fit`, train-only SVD
+  bisection), Cf fixed rho=0.01. Inner partitions depend only on sorted
+  allocated participant set (`p3-inner3|20261219|` + pipe-joined sorted IDs).
+- **Results (`P3_RESULTS.json`/`P3_RESULTS.md`):** negative `I` in **32/32
+  cells** (`-0.07283..-0.02664`), 9–12/12 negative participants, all 128
+  cell-folds negative, 98.96% of cell-draws negative. B1440 selected alpha A:
+  anchor random `-0.04431` / bibd `-0.04386`, fullsup random `-0.05581` /
+  bibd `-0.05535`; B fixed alpha `-0.0514..-0.0573`; C selected complexity
+  `-0.0439..-0.0514`; Cf fixed complexity `-0.0618..-0.0675`; B720 all
+  negative `-0.0266..-0.0728`. Allocation policy effect at B1440 ≤0.0038
+  (≤0.0001 for A/C); placement effect `-0.01150..+0.00324` (magnitude mod,
+  no sign reversal); B1440 placement×allocation on I structurally 0. Absolute
+  N=9 benefit B1440 positive all cells: BP mean +0.07266, PT +0.01854; B720
+  BP +0.05951 all positive, PT +0.01227 with four C-fixed cells marginally
+  negative. Arm A alpha 10/100/1000 = 365/470/125 (125 upper boundary); arm C
+  rho counts 54/80/96/264/380/86; achieved df mean A 12.52, B 27.44, C 17.00,
+  Cf 10.08; max target rel err `4.93e-16`.
+- **Decision (`P3_SCIENTIFIC_DECISION.md`):** supported claim =
+  **representation-dependent allocation robust to sampling policy and readout
+  complexity** (same-cohort, not causal proof; magnitude sensitive to
+  placement/readout; no cell promoted into replacement primary result).
+  Absolute N=9 benefit exists for both representations at B1440; negative
+  interaction is a relative difference in returns to participant coverage.
+  Proposed title/claim, remaining evidence requirements and smallest
+  independent validation design (new independent cohort, ≥12 participants
+  matching 4×9-fit/3-held geometry, one preregistered primary test with B1440
+  arm A + C-fixed control, participant-level uncertainty) are in the decision
+  file. No extra same-cohort sweeps.
+- **Verification:** fresh readiness receipt PASS (12/12 tests, 9 compiled,
+  1,536 labels/960 units design checks, BIBD 12 blocks/4 appearances/36
+  pairs×1, 5,184 nesting checks, 2,880 inner-budget checks, parity Ridge diff
+  `1.95e-14`, target rel err `2.96e-16`, synthetic profile 1.246 s / 545 MB
+  RSS); full refit after repair R5 (tuple-stringified inner seed payload
+  caught by postverify 384 N=9 failures; fixed to pipe-joined seed, regression
+  test added, fresh receipt, stale private units deleted/refit): 960 units,
+  0 resumed, 1,703.6 MB private archives, 332.4 s wall; independent postverify
+  **960/960 PASS** (max abs pred `2.38e-7`, rel `5.90e-8`, metric/curve/DF/
+  alpha-map diff `0.0`, target rel err `4.93e-16`). R1–R5 in
+  `P3_REPAIR_LEDGER.md`. Stop after P3 commit/push and remote/PR verification.
+
+## P4-A Independent Validation Qualification and Protocol Freeze (2026-12-17)
+
+- **Status:** P4-A **COMPLETE (preparation only)** on `codex/t0-transfer` from
+  base `64ac489568fe40ee58287077c9ac0e78bfb64454`. No acquisition, downloads,
+  feature extraction, model execution or fitting; no ACM MM modifications or
+  locked NeuroBOLT access. Public-safe artifacts under `pilot/transfer/p4/`.
+- **P3 closeout audit (`P4_P3_CLOSEOUT_AUDIT.md`):** read-only audit of final
+  P3 fitting/sampling/aggregation/receipt enforcement/postverify: **no
+  material implementation defect**, no P3 rerun. Verified repaired
+  `p3-inner3|20261219|` pipe-joined inner seed, 960 unique units/1,536 labels/
+  4 arms/32 cells, current readiness receipt binding, 960/960 PASS postverify.
+  Reporting-only corrections recorded separately without changing P3
+  outcomes: per-arm placement endpoints (A `-0.01150`, B `+0.00324`,
+  C `-0.00746`, Cf `+0.00195`), B1440 allocation bound ≤0.00045 not ≤0.0001,
+  C-selected ranges B1440 `-0.04388..-0.05144`/B720 `-0.03805..-0.05155`,
+  placement-dependent fixed-alpha comparison and B720 max selected-vs-fixed
+  `+0.02562`, and softened non-causal P2-C wording. Clarified arm C matched
+  selection grid vs C-fixed direct DF matching, BP-vs-pretrained-CBraMod-only
+  scope, non-independent cells/folds/draws/ROIs.
+- **Dataset qualification (`P4_DATASET_QUALIFICATION.md`):** NATVIEW selected
+  as sole independent cohort: 22 adults, two sessions, 10-min eyes-open rest
+  per session, TR 2.1 s, 64-ch raw/60-ch processed EEG 250 Hz, MNI152 3-mm
+  BOLD, CC BY 4.0 data and NITRC noncommercial registration gate; core
+  provider objects ≈128 MB/run. Inspected provider example (read-only ACM MM
+  docs) has 288 R128 markers/286 retained, 10 boundaries removing 18.12 s,
+  longest continuous 358.168 s; per-run dummy-volume provenance remains a
+  P4-B gate. Screened alternatives: ds003768 (33 participants, raw-only
+  32-ch, 10-min rest/15-min sleep, TR 2.1, no processed fMRI/ROI) and
+  ds006040 (28 participants, TR 2.0, ~190 vols, 5000 Hz 63-ch FCz, processed
+  fMRIPrep BOLD; fallback only). B1440/N3 needs 480 contiguous frames=1008 s
+  and is infeasible in all three without concatenation.
+- **Frozen proposal (`P4_PROPOSED_PROTOCOL.md`, `P4_PROPOSED_CONFIG.json`,
+  `P4_STATISTICAL_ANALYSIS_PLAN.md`, `P4_SOURCE_MAP.md`,
+  `P4_RESOURCE_AND_ACQUISITION_PLAN.md`):** one primary test on NATVIEW with
+  duration-scaled `B_ext=360` (N3 120 frames/252 s, N9 40/84 s; ratio3:1;
+  centered 120-frame boundary-free support; full-support temporal placement;
+  12-block AG(2,3) BIBD over 12 draws; arm A matched 3-fold selected alpha +
+  C-fixed rho=0.01 direct DF target; 22 participants target →10 training-core
+  +12 untouched evaluation, min20 eligible/10 eval, 10 leave-one-core-out
+  training universes; 4 families=BP & pretrained CBraMod primary + random
+  CBraMod & pretrained LaBraM secondary; 960 unique units; no P3 32-cell
+  sweep). Single primary endpoint `I_ext` with unchanged `|I_ext|≥0.01`
+  threshold, negative direction, ≥75% negative evaluation participants and
+  95% conditional participant bootstrap CI upper<0; training-pool sensitivity
+  via leave-one-core-out universes/hierarchical bootstrap; nominal MDD80
+  ~0.030 (n12)/0.033 (n10) from P3 median SD 0.03752 (threshold 0.01 power
+  ~15%, point estimate alone not confirmatory); pre-registered failure
+  categories. Estimand changes to duration-scaled external transport; not
+  exact B1440 replication. Proposed P4-B caps: ≤6.5 GB transfer, ≤25 GB peak
+  storage, ≤24 CPU-core-h, ≤0.5 A6000 GPU-h, 0 new checkpoints; nilearn
+  absent in verified P3 env requires pinned separate approval; isolated
+  private root `.work/runs/p4-external-validation/`.
+- **Verification (`P4_PREPARATION_VERIFICATION.md`):** `p4_verify_prep.py`
+  synthetic-only compile + execution PASS (config consistency, synthetic BIBD
+  12 blocks/4 appearances/36 pairs×1, 108 quantile checks, P3 closeout
+  evidence, public-safety scan); P1/P2/P3 untouched.
+- **Decision:** recommend NATVIEW as sole independent cohort with bounded
+  P4-B authorization request; exact remaining blockers and design in
+  `P4_SCIENTIFIC_DECISION.md`. P4-B not started.
+
+## P4-B0 Protocol Amendment, Source Audit and B360 Bridge (2026-12-17)
+
+- **Status:** **COMPLETE & VERIFIED** before external outcome access. P4-A
+  docs preserved unchanged; additive `P4B_PROTOCOL_AMENDMENT_V1.md`,
+  `P4B_SOURCE_AUDIT.md`, `P4B_STATISTICAL_AMENDMENT.md`, `P4B_CONFIG.json`.
+- **Source audit:** verified exact P0/P3 band-power ordering (`[time_block,
+  channel, band]` 520), upstream centered waveform formula (3201-sample
+  inclusive extended mean), D1 waveform formula equivalence vs D1 token-cache
+  non-equivalence (autocast off/float16 unpooled; not reused), official
+  CBraMod/LaBraM pooling and checkpoint/source lineage, release-direct target
+  definition (`making_difumo.py` masker detrend/standardize/motion confounds;
+  no extra P0/P3 target normalization), three separate normalization layers,
+  signal access ledger and corrected power/uncertainty wording.
+- **B360 bridge (`P4B_BRIDGE_RESULTS.json`/`.md`):** frozen B=360 centered
+  120-frame support frames 223–342 (offset190), P3 BIBD/quantiles/inner seed,
+  arms A selected alpha + C-fixed rho=0.01, BP/pretrained CBraMod, common
+  reference from nine fit-participant 120-frame supports (evaluation-only).
+  192/192 unique units; readiness PASS 8 tests/parity/profile; execution
+  13.6 s / 0.0146 CPU core-h / 41.1 MB archives; postverify PASS 192/192
+  (max pred 2.10e-7, metric/curve/DF/alpha-map diff 0). Arm A
+  `I=-0.03875` (10/12 negative, descriptive screen pass; LOO [−0.0441,
+  −0.0290]; all folds/draws negative; absolute N benefit BP +0.0517/PT
+  +0.0130; mean ranking reversal BP worse N3, better N9); C-fixed
+  `I=-0.00516` (8/12 negative, screen magnitude/consistency fail; effective
+  df3.6). Selected alpha 10/100/1000 =49/107/36; arm A effective df mean8.54.
+  Result is same-cohort budget-transport control only; **external protocol,
+  primary endpoint and confirmation criterion unchanged**.
+- **Repair R1:** aggregate script missing `json` import after fit/postverify;
+  fixed, readiness receipt refreshed, idempotent resume 0 refits, postverify
+  rerun PASS; preserved superseded receipts privately.
+- **Resource ledger (`P4B_RESOURCE_LEDGER.json`):** cumulative transfer 0 B,
+  GPU 0 h, private storage 50.2 MB, CPU conservative ≈0.06 core-h of 24 cap.
+- **Next:** P4-B1 bounded NATVIEW acquisition/qualification after fresh
+  acquisition readiness receipt; no acquisition yet.
+
+## P4-B1 Isolated Environment, Atlas Pin and Acquisition Readiness (2026-12-18)
+
+- **Infrastructure verification PASS after manual migration:** active DB/WAL/
+  SHM on node-local ext4 `/tmp/opencode-safe-948159/instances/default/opencode.db`;
+  isolated standalone wrapper → `opencode --standalone` → `serve --stdio
+  --port 0` with isolated XDG dirs; instance lock PID1653300 alive; periodic
+  snapshot observed at 06:38:41 UTC (snapshot log + latest.json); persistent
+  snapshot/backup integrity ok; read-only local DB integrity ok/fk0; snapshot
+  launch counts 3 sessions/878 messages/1983 parts mirror original backup,
+  credential integration `opencode` active, current session model
+  `deepseek-v4.1-flash` provider `opencode-go`; context-mode MCP connected
+  (9 tools), TPS plugin loaded (`opencode-tps-meter` 0.4.3); Slurm 15424151
+  still RUNNING on cn1390. Root cause/fix for migrate `--stop-service`
+  failure: old regex matched context-mode child `--agent opencode`, making
+  `service_only` false so it aborted before `opencode service stop`; fixed
+  classification/descendant cleanup in `~/.local/bin/oc-safe-migrate`
+  (backup `.bak-20261218-0633`) and verified with synthetic process scenarios.
+- **Isolated P4 environment/atlas pins (`P4B_B1_ENVIRONMENT_ATLAS_PIN.md`):**
+  `.work/env/p4-external` overlay pinned nilearn==0.12.1 (0.14.1 rejected:
+  removed `nilearn.input_data` used by official making_difumo.py), nibabel5.5.0,
+  lxml6.1.1, requests2.34.2; P3 verified env untouched/no nilearn; synthetic
+  NiftiMapsMasker smoke PASS. DiFuMo-64 2mm maps/labels fetched via official
+  OSF pqu9r (same as NeuroBOLT fetcher), label digest matches release ROI
+  order `4dfb892...`, maps shape 104×123×104×64 2mm; assets hashes pinned.
+  CBraMod/LaBraM source revisions and checkpoint SHA-256 verified unchanged;
+  NeuroBOLT source revision verified. Atlas assets total 3,975,620 bytes.
+- **Acquisition readiness (`P4B_ACQUISITION_READINESS_RECEIPT.json`):** PASS;
+  fresh provider HEAD revalidation 436/436 objects unchanged,
+  4,808,204,848 bytes, 40 rest sessions/22 participants, projected transfer
+  4,812,185,468 bytes ≤6.5GB; private pins/HEAD details under
+  `.work/runs/p4-external-validation/acquisition/`; no NATVIEW body objects
+  downloaded yet; code/config/allowlist/atlas/checkpoint/reused hashes bound.
+- **Next (pre-acquisition):** approved NATVIEW bounded acquisition/qualification under this
+  receipt (staged raw objects → verify sizes/local SHA-256 → timing/channel/
+  atlas/feature qualification); no GPU job yet.
+
+## P4-B1 Bounded NATVIEW Acquisition and Qualification — BLOCKED (2026-12-18)
+
+- **Status:** acquisition complete; pre-outcome qualification
+  **BLOCKED_ELIGIBILITY_GATE — STOP REQUIRED**. No GPU job, target/feature
+  extraction, role assignment/fitting, prediction or external outcome score.
+- **Acquisition:** readiness receipt PASS (SHA `2ad9fbe…`) bound allowlist/
+  environment/atlas/checkpoints/scripts; fetched 436/436 allowlisted NATVIEW
+  objects (40 rest sessions/22 participants) = 4,808,204,848 decimal bytes in
+  33.3 s wall, 0 failed/extra/missing; private local SHA-256 manifest;
+  public-safe `P4B_ACQUISITION_RECEIPT.json`. Projected transfer incl. atlas
+  assets 4,812,185,468 bytes (<6.5 GB; remaining 1,687,814,532). Private root
+  4,868,410,807 bytes (<25 GB). No checkpoints/GPU.
+- **Qualification (`p4b_qualify.py`, `P4B_B1_QUALIFICATION_RECEIPT.json`):**
+  - 26-channel mapping: **0/40 sessions complete; 0/22 participants eligible**.
+    FT9/FT10 absent in all 40 preprocessed sessions (official BrainCap montage
+    has no FT9/FT10); additional bad-channel omissions in 25/40 sessions;
+    processed channels 45–61. Missing-required count histogram: 2 (15),
+    3 (10), 4 (7), 5 (3), 6 (2), 9 (1), 10 (2).
+  - Provider metadata: 40/40 channels.tsv units `uV` and 250 Hz,
+    `eeg.json` 250 Hz, `.set` srate 250.0; durations 414.7–860.4 s. 250→200
+    Hz resampling / feature extraction not executed due to stop.
+  - Timing/BOLD/motion: 40/40 BOLD `(61,73,61,288)`, zooms `(3,3,3,2.1)`,
+    identical expected MNI 3mm affine; 40/40 motion 288×6 finite; 39/40
+    sessions have trigger sidecars (paired identical hashes; 39/39 have 288
+    scanner-trigger clusters), 37/40 timing valid. Failures: 1 missing
+    sidecars, 1 session with 550 R128 urevent markers/288 unique latencies,
+    1 raw-trigger clock residual 0.488 s >0.05 s tolerance. C0 retained
+    (288 BOLD volumes = 288 triggers = 288 R128 where valid); C5 extra drop
+    not reconcilable and not applied; residual C0/C5 provenance ambiguity
+    recorded. Not selected by outcomes.
+  - Contiguous frames: max boundary-free 16-s-history run histogram 6–216;
+    only 3/40 sessions ≥120 frames (122,124,216), only 2/37 timing-valid
+    sessions ≥120 (122,124); 216-frame run is duplicate-marker timing-invalid.
+  - Atlas/masker/BOLD/motion: pinned DiFuMo-64 2mm labels/order digest match
+    release ROI order; synthetic `NiftiMapsMasker` smoke PASS; BOLD/motion
+    checks pass 40/40; target extraction not executed.
+  - **Gate:** 0 eligible participants < minimum 20 (≥10 eval) → stop without
+    channel substitution/imputation/threshold lowering/concatenation/cohort
+    fallback. Public report `P4B_TECHNICAL_QUALIFICATION_REPORT.md`; resource
+    ledger updated (CPU conservative 0.166 core-h of 24, GPU 0 h, transfer
+    remaining 1,687,814,532 B).
+- **Next:** stop and await reviewer decision on a separate protocol
+  amendment; do not start P4-B2/P4-B3 or substitute datasets.
+
+## P4-R Independent Qualification Audit and External Feasibility Recovery (2026-12-18)
+
+- **Status:** COMPLETE (CPU-only metadata/header/event/boundary/trigger/hash
+  audit; no new transfer, GPU, target/feature extraction, role assignment,
+  fitting or outcome scoring). Original P4-B1 `BLOCKED_ELIGIBILITY_GATE`
+  code/receipt preserved unchanged. Public artifacts under
+  `pilot/transfer/p4/recovery/`; private diagnostics/source copies/logs under
+  `.work/runs/p4-external-validation/recovery/`.
+- **Independent verification:** 11/11 synthetic regression tests PASS
+  (boundary restoration/crop, inconsistent duration, half-sample geometry,
+  missing/duplicate trigger, invalid boundary durations, trigger offset/
+  tolerance/clusters, inclusive endpoint/edges, fragmented allocation/nesting/
+  AR(1), channel order fixture, manifest tamper). Production audit exit 0,
+  wall 16.37 s, CPU 15.97 s, RSS 747,896 KB; final production log/time private;
+  public JSON script SHA `462d4991…`. Independent raw SHA-256 436/436 match,
+  total 4,808,204,848 B; `.set`/TSV order 40/40, units uV/250 Hz 40/40; BOLD/
+  motion metadata 40/40.
+- **Material P4-B1 findings:** boundary residual recorded only/not enforced
+  and official EEGLAB shift condition differs from `b<t` -> old-logic
+  reproduced37/40 but corrected strict timing **3/40 sessions (3/22
+  participants)**; residual range median1,345.5 samples/max20,055. C0
+  count-consistent38/40 all-count sessions but **not established**; fail-open
+  boundary duration skip (actual only 18 New Segment NaN at start; 0 other
+  invalid; 1,377 removal boundaries); endpoint/resampling/preprocessing-edge
+  omission; no raw content SHA check; TSV-only channel check; session-vs-
+  participant check label. Original B1 verdict unaffected/still blocked.
+- **Montage feasibility:** official cap61 EEG positions has no FT9/FT10;
+  frozen26 0/40 sessions/0/22 participants. Standard10–20 19-channel: 15/40
+  sessions, **12/22 participants any complete single run** (15/22 union-only
+  across sessions; lex-first ses1=10,ses2=2); 19+Oz same 12/22; missing session
+  counts Cz10,T8 9,Fz6,O2 5,... Official CBraMod no channel-identity embedding
+  (CrissCross + channel-axis positional conv(200,1,19,7)), variable channel
+  count mechanically accepted; LaBraM pos_embed(1,129,200), standard_1020
+  len136, candidate indices max83≤128, input_chans identity/order semantics;
+  reduced montage requires fresh feature extraction, cannot convert pooled
+  26ch features.
+- **Temporal support (exact16s inclusive3201@200Hz via MNE mapping):**
+  required preprocessing-edge margin=3.3s FIR half-length+0.05s timing+
+  0.008s rounding=3.358s. All40 conditioned on boundary cuts: base total≥120
+  30/40, longest≥120 3/40; preproc total≥120 20/40, longest≥120 2/40. Strict
+  timing3: base valid_total [186,205,254], longest [37,59,122] (1/3≥120);
+  preproc valid_total [159,174,243], longest [34,55,118] (**0/3 contiguous
+  ≥120**). Design B deterministic outcome-blind Hamilton/centered support120
+  + nested40 quantile slice specified/tested; diagnostic fragmentation support
+  spans mean9.43 blocks/base(7.45 preproc), adjacent fraction0.929/0.946,
+  max gap mean32.5/38.3, illustrative AR(1) n_eff mean68.1/34.7 vs120 at
+  ρ0.3/0.6 (not empirical; no target read); equal frames not equal independent
+  information. Joint: montage19+strict timing1/22; +fragmented120 1/22 all
+  margins; +contiguous120 0/22; verdict **INFEASIBLE_UNDER_FROZEN_ELIGIBILITY**;
+  min20 eligible/10 eval not met.
+- **B360 bridge preserved:** armA I=-0.03875 10/12 neg; C-fixed I=-0.00516
+  8/12 neg; mean ranking reversal selected-alpha only; 36/192 upper-boundary
+  alpha; no new Ridge sweep. C-fixed absolute df 14.4@B1440 vs3.6@B360, so
+  bridge does not isolate causal supervision-budget effect. Recommendation:
+  no revised NATVIEW execution; only separately authorized alternative-cohort
+  P4-S0 pre-outcome qualification (candidate ds006040; new caps/access/version
+  pin; not started; no automatic substitution). P4-R CPU conservative <0.05
+  core-h of 2 additional (cumulative P4 conservative≈0.216/24); GPU0/
+  transfer0/checkpoints0.
+- **Next:** stop after P4-R; await reviewer decision on P4-S0 or other
+  separately specified protocol; do not execute revised experiments or data
+  substitution.
+
+## D1 Current State (2026-12-15)
+- **Frozen protocol/config:** `pilot/transfer/d1/D1_FROZEN_PROTOCOL.md`, `D1_CONFIG.json`, `D1_SOURCE_MAP.md`, `D1_TRAINING_RECIPE_AUDIT.md`, `D1_REPAIR_LEDGER.md`, `D1_RESOURCE_PROFILE.md`.
+- **Arms:** B0 band power Ridge; B1 frozen pooled pretrained CBraMod Ridge; B2 frozen pooled random12345 CBraMod Ridge; U1 official-source UnEBOLT joint-64; C1/C2 frozen native-token pretrained/random CBraMod + matched linear head; C3/C4 full fine-tune / architecture-matched scratch CBraMod.
+- **Frozen folds/support:** training-only 12 participants/15 scans; 4 participant-grouped outer folds; deterministic 3 participant-grouped inner folds per outer fit; support frames 33–533 inclusive (501 frames × 64 ROIs); targets release-direct; no development/locked-test access. Seed policy: inner selection 12345; outer seeds 12345 and 23456; C2 uses `random12345` for seed12345 and `random23456` for seed23456; C1 always pretrained; C4 random init follows outer seed.
+- **Private namespace:** `.work/runs/d1-supervised-diagnosis/` (waveform cache, token caches for 3 models, fidelity partials, logs, results, future checkpoints).
+- **Classical B0/B1/B2:** complete and independently replayed (3/3 archive checks passed after R12 replay fix). OOF participant-macro NMSE: B0 `0.9297152687`, B1 `0.9296060585`, B2 `0.9578044251`; B1 vs B2 relative G `+0.02944` (10/12 participants, strong-positive screen true; historical T1-consistent).
+- **D1-A fidelity:** job `15401380` COMPLETED exit 0 (68 s, 8 CPU/32G/1 A6000, MaxRSS 2.78 GiB); all checks pass. Readiness receipt binds 16 code/config/sbatch files, cache manifests, checkpoint hashes, folds, and dependency versions. Code/config changes invalidate the receipt.
+- **Token extraction:** job `15401353` COMPLETED (197 s, 3 models × 15 scans × 501 × 26×16×200).
+- **Current queue/scientific status:** D1-B jobs submitted 2026-12-15T23:01:54 (cluster time) and pending GPU priority: `15401391` C3, `15401392` C4, `15401393` C1, `15401394` C2, `15401395` U1. Cluster audit at ~23:50 showed 120 configured A6000 GPUs, 4 unavailable on drained `gpu0077`, 115/116 usable allocated, 1 nominal free on `gpu0063`, and 81 pending `batch_gpu` jobs with higher-priority jobs ahead of ours (priority 36348 vs 40991/36869). Our QOS allows max 2 A6000 and currently has 0 running; wait is resource/priority contention, not QOS rejection. Logs are under `.work/runs/d1-supervised-diagnosis/logs/` with names `neural-<ARM>-<jobid>.log` / `u1-<jobid>.log`. Do not cancel unrelated jobs `15399117`/`15400913`.
+
+## Completed D0 Tasks & Deliverables
+All public-safe deliverables under `pilot/transfer/`:
+
+1. `DIAGNOSIS_ROUND2_LITERATURE_REVIEW.md` — 14/14 candidate references verified as peer-reviewed + official public code (with caveats), 9 additional approved peer-reviewed+code papers, 12 context/novelty-threat entries, themes A–F, novelty implications, verification gaps.
+2. `DIAGNOSIS_HISTORICAL_EVIDENCE_MATRIX.md` — chronological experiment matrix, competing failure explanations A–H with 8 required fields each, underfit/overfit/domain-shift distinctions, corrections/invalidations, provenance summary.
+3. `DIAGNOSIS_TRAINING_RECIPE_AUDIT.md` — recovered recipes for NeuroBOLT/UnEBOLT/CBraMod/LaBraM, official-vs-actual deviation table, smoke-vs-scientific determination, convergence/gradient evidence, full-12 joint-64 gate = **ABSENT/unstarted**, proposed diagnostic controls.
+4. `DIAGNOSIS_T1_REGULARIZATION_AUDIT.md` — exploratory retrospective audit: alpha/gamma selection, feature-space structure, prediction quality, exact F1 vs F5 NMSE-vs-r decomposition.
+5. `DIAGNOSIS_RESEARCH_GAP_MATRIX.md` — gap map G1–G9 and assessment/ranking of Directions A–D.
+6. `DIAGNOSIS_PROPOSED_RESEARCH_PLAN.md` — refined D1–D4 roadmap, minimal experimental matrix, controls, data/compute, verification gates/stopping criteria, explicit D1 GO recommendation.
+7. `DIAGNOSIS_SOURCE_MANIFEST.json` — verified literature metadata/revisions/URLs, repository state, artifact references, D0 implementation/runtime, verification status.
+8. `DIAGNOSIS_VERIFICATION_REPORT.md` — fresh verification commands/results, synchronization blocker, limitations.
+9. `pilot/transfer/d0_diagnosis/t1_regularization_audit.py`, `verify_d0_diagnostics.py` — standalone diagnostic and invariant-verification code (does not modify `pilot/transfer/t1/`).
+10. `TRANSFER_PROGRESS.md` — this recovery log.
+
+Private D0 outputs (not committed): `.work/runs/t1-transfer/diagnosis-round2/t1_{selection,prediction,feature}_diagnostics.json`, `feature_diag.log`, `d0_verification_log.txt`; scratch recovery reports under `.work/runs/t1-transfer/diagnosis-round2/scratch/`.
+
+## T1-E Prior Completed Work (preserved, not rerun)
+- T1-E training-partition target-processing sensitivity experiment complete/verified: 4 outer folds, 12 participants, 15 scans, 8 families, 4 operators, 501 common frames × 64 ROIs; independent archive replay PASS (2e-10); 41-test suite and gates passed; `128.67/140.0` CPU-h reserved ledger, actual consumed ~60.15 CPU-h, 0 GPU-h, ~584 MiB private output.
+- T1 results: primary DID `+0.012329` (bootstrap `[+0.000659,+0.026101]`) FAIL `.02`; F7 vs F1 Q0 `G=-0.94%` (5/12) and Q0.05 `-1.94%` (3/12) FAIL; direct vs native-then-filter `G=-1.87%` to `-3.97%` all FAIL; timing controls collapse NMSE to `1.03–1.14`. Direction RETIRED.
+
+## Main D0 Findings
+- **T1 archives/arithmetic verified:** D0 recomputation matches published `summary.json` NMSE within `4.44e-16` and Pearson r within `1.67e-16`; all 128 selection curves replay exactly; all four fold SHA-256 match.
+- **T1 regularization:** selected alphas are interior (`1/10/100`; never `1e-7/1e3`), single-family curves moderately sharp; banded-ridge global `(gamma, alpha)` selection is very flat/unstable (`5–44/704` candidates within 1%; best-to-second gap `≤0.090%`); F3 selected `gamma≈[1,0]` in every fold/operator and reproduces F1 predictions to `1.7e-14`; F7/F8 band power dominates, covariance near zero, pretrained/random block weights unstable across folds; gamma grid has no exact zeros.
+- **T1 prediction quality:** heavy shrinkage (prediction variance 2–7% of target; sd ratio .13–.26; calibration slopes >1; held-out R² .0085–.0721); F1/F5 near-identical NMSE but r difference explained exactly by shrinkage/covariance/bias² compensation (`ΔMSE = ΔVar(p) − 2ΔCov + ΔBias²`, identity verified `<1e-16`; F5 lower r in 63/64 ROIs at Q0 but lower per-ROI bias²).
+- **Feature structure:** band power extremely low-rank (PR ~7.3 of 520 dims); all blocks far below nominal rank; pretrained CBraMod raw feature amplitude tiny (~0.183 total variance vs 310 band power), standardized to unit variance; ~18% of pretrained CBraMod feature variance linearly predictable OOF from conventional features; band power/covariance share a strong low-rank subspace.
+- **Historical training audit:** full-12 joint-64 supervised reference **never run**; NeuroBOLT/LaBraM ICME supervised runs are 4-epoch/568-update smokes with custom wrappers; NeuroBOLT 4-person bridge (30 ep), UnEBOLT 4-person bridge (20 ep), CBraMod C2–C4 (50 ep) are scientifically trained partial 4-person bridges with documented deviations; NeuroBOLT 12-person scaling is scalar Thalamus only (`.277→.334`, confounded/single-seed); CBraMod C3/C4 overfit after epochs 5/3; historical per-run tensor fingerprints/ctx16 cache/ISRUC raw provenance remain gaps.
+- **Literature:** frozen linear EEG-FM probing is widely weak; adaptation/head design/subject calibration/privileged distillation are active but generic claims preempted; no verified peer-reviewed+code study settles EEG→BOLD native-token vs pooled readout, adaptation×paired-data regime, or shared/private BOLD variance decomposition; 2026 preprints/benchmarks (UniEFS, NVCode, NeuroSync-Bench, NEST, Band2Net, FRIST) are moving-fast novelty threats.
+- **Recommendation:** Direction A refined primary; ICME 2027 target; ICML 2027 only if a generalizable quantitative regime principle is established and independently validated; D1 GO only after authorization/fidelity gates.
+
+## Verification Evidence
+- `py_compile` passed on both D0 scripts.
+- `verify_d0_diagnostics.py` fresh run: `D0 verification checks: 174`, `Failures: 0`; `banded best-to-second gap max: 0.0009033399891554903`; replay diffs `normalized_mse 4.44e-16`, `pearson_r 1.67e-16`.
+- Manifest JSON valid: 14 primary approved literature entries, 9 additional approved, 12 novelty-threat entries.
+- Full details in `DIAGNOSIS_VERIFICATION_REPORT.md`.
+
+## Remaining Uncertainties
+- Whether the fixed 12-participant joint-64 task is learnable to materially higher skill by a properly trained supervised model (full reference absent).
+- How much of the low R² is irreducible BOLD uncertainty vs readout/training/representation limitation vs preprocessing/scale; justified noise-ceiling/confound analysis not yet possible from existing artifacts alone.
+- Whether native-token/nonlinear/limited/LP-FT adaptation beats matched band power/scratch under fair tuning.
+- Whether harmonization/scale changes alter full-12 conclusions; whether 4→12 scalar improvement reflects sample size or confound.
+- Independent-cohort (e.g., NATVIEW) availability/governance/overlap; exact supervised model priority and environment compatibility approvals.
+- Literature repository runtime executability and PDF-only hyperparameter details remain unverified; novelty landscape may change rapidly.
+
+## Current Blockers
+- **GitHub push:** resolved; repository-local credential cache now works non-interactively. `git fetch origin`, `git ls-remote origin`, and non-interactive push succeeded; local HEAD equals `origin/codex/t0-transfer` and PR #3 head (`0d8a911...`). `main` is intentionally not advanced; all D0/D1-A artifacts are on PR #3's branch.
+- **GPU queue contention:** D1-B jobs wait pending for A6000 resources; account QOS allows at most two concurrent A6000 jobs, so C3/C4 launch first and remaining arms wait for released slots. Cluster is effectively full (115/116 usable A6000 allocated, long-running jobs plus higher-priority pending jobs); no bypass attempted.
+- **D1-B not yet executed:** results/execution/scientific-decision reports and final verification are outstanding; do not infer efficacy from D1-A fidelity.
+- **Old D0 blocker resolved:** D1 is now authorized; D2–D4 remain unauthorized and must not be executed automatically.
+- **P4-B1 eligibility gate BLOCKED (2026-12-18):** NATVIEW acquisition/qualification complete but 0 eligible participants (frozen 26-channel mapping missing FT9/FT10 in all 40 sessions; only 2/37 timing-valid sessions reach 120 contiguous frames) vs required 20 eligible/≥10 evaluation. Stop required; P4-B2/P4-B3 not authorized/started pending reviewer protocol decision.
+- **P4-R audit complete (2026-12-18):** independent CPU-only audit preserved B1 original verdict; strict timing3/40 sessions, montage19 12/22 participants, joint≤1; verdict INFEASIBLE_UNDER_FROZEN_ELIGIBILITY; recommended next protocol is separately authorized alternative-cohort P4-S0 qualification only. Stop after P4-R.
+
+## Exact Next Action
+1. **P5-B0-Q complete — STOP after P5-B0-Q.** Read `CURRENT_STAGE.md`, `PROJECT_SCOPE.md` and `docs/CROSS_PROJECT_BOUNDARY.md` before any future task. P4-S0 accepted NO-GO, P4-B1 original blocked verdict, P4-R `INFEASIBLE_UNDER_FROZEN_ELIGIBILITY`, P5-B0/P5-B0-R completed phases and P5-B0-Q qualification PASS (superseding `P5B0Q_EVALUATION_CONFIG.json` SHA-256 `20a6c884…0010b8`) remain preserved; no external/revised execution or P5-B1 access is authorized without separate explicit reviewer authorization and fresh v2 readiness/allowlist chain.
+2. **P5-A recommendation:** await separate explicit reviewer authorization for proposed P5-B bounded one-shot locked-test internal confirmation (5 locked-test participants/8 scans only; exact caps/conditions in `pilot/transfer/p5/`), or another specified protocol. Do not acquire ds006040/ds003768 data, open sealed ACM participants, access locked/development NeuroBOLT data, execute features/roles/fits/outcomes, run GPU/Slurm or modify ACM MM/NATVIEW artifacts automatically.
+3. Historical D1/D0/T1/ICME/ICML entries below are preserved context only; do not start unrelated historical work automatically. Pass P1–P4-B0/R/P5-A artifacts and verification receipts remain intact.
+
+## Recovery Instructions for a Fresh Agent
+- Read `CURRENT_STAGE.md`, `PROJECT_SCOPE.md`, `docs/CROSS_PROJECT_BOUNDARY.md`, `AGENTS.md`, `pilot/SELF_AUDIT_PROTOCOL.md`, `pilot/BASELINE_FIDELITY_GATE.md`, the three installed skills under `.agents/skills/`, `docs/EVIDENCE_REGISTRY.md`, `docs/RESEARCH_HISTORY.md`, `docs/SCRIPT_REGISTRY.md`, `docs/LEGACY_INDEX.md`, `README.md`, `MEMORY.md`, then this file. Treat `FAST_TRACK.md`, `PROJECT_PLAN.md`, `pilot/ICME_*`, `pilot/ICML_*` and old plans as historical instructions, not authority.
+- Verify current state with read-only Git commands; do not reset/force-push/discard local commits or modify ACM MM worktree `.work/acmmm-mm11`. No experiment/GPU/data/feature/fit/outcome execution is authorized by R0.
+- Historical evidence/private roots referenced below are preserved; do not modify, rerun or delete them. P5-A preparation/read-only audit completed under `pilot/transfer/p5/` (`P5A_SCIENTIFIC_DECISION.md`) with P4-S0 **NO-GO** preserved; stop and await separate P5-B authorization.
+- Keep private data/IDs/raw predictions/credentials/checkpoints out of commits; stop on authorization conflicts.

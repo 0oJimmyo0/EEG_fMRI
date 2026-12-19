@@ -1,0 +1,124 @@
+{
+  "schema": "p1-paired-allocation-config-v1",
+  "protocol_version": "1.0-frozen-2026-12-17",
+  "status": "frozen_before_scientific_execution",
+  "random_seed": 20261217,
+  "fold_seed": 42,
+  "draws": 3,
+  "data_contract": {
+    "dataset": "NeuroBOLT",
+    "dataset_revision": "dcec0d2c7fb2e8902b54f5b0245e847667937ea4",
+    "p0_role_manifest_sha256": "dc542c4fd490ddb9304e3060a8611cabe709d2770369dbe9fcfdd4e1dc9bc120",
+    "training_role_only": true,
+    "training_participants": 12,
+    "training_scans": 15,
+    "outer_folds": 4,
+    "outer_fold_seed": 42,
+    "outer_fit_participants_per_fold": 9,
+    "outer_held_out_participants_per_fold": 3,
+    "support_frames_inclusive": [33, 533],
+    "support_frame_count": 501,
+    "tr_frames_per_second": 2.1,
+    "target": "release-direct DiFuMo-64 BOLD",
+    "new_target_filtering": false,
+    "new_feature_extraction": false,
+    "development_or_locked_test_access": false
+  },
+  "feature_families": {
+    "band_power": {"dimension": 520, "readout": "Ridge"},
+    "pretrained_cbramod": {"dimension": 800, "readout": "Ridge", "pooling": "frozen_pooled"},
+    "random_cbramod": {"dimension": 800, "readout": "Ridge", "pooling": "frozen_pooled"},
+    "pretrained_labram": {"dimension": 800, "readout": "Ridge", "pooling": "frozen_pooled"}
+  },
+  "second_random_cbramod_seed": {
+    "included": false,
+    "reason": "verified pooled random23456 cache is not available and feature regeneration is forbidden"
+  },
+  "alpha_grid_normalized": [
+    1e-07, 1e-06, 1e-05, 0.0001, 0.001, 0.01, 0.1, 1.0, 10.0, 100.0, 1000.0
+  ],
+  "ridge_convention": "sklearn Ridge(alpha=normalized_alpha * n_fit_rows, fit_intercept=True, solver='svd') on StandardScaler fitted on training rows only",
+  "allocation": {
+    "total_budgets_frames": [720, 1440],
+    "participant_counts": [3, 6, 9],
+    "frames_per_participant": {
+      "720": {"3": 240, "6": 120, "9": 80},
+      "1440": {"3": 480, "6": 240, "9": 160}
+    },
+    "max_window_frames": 480,
+    "anchor_range_inclusive": [0, 21],
+    "anchor_rule": "sha256('p1-anchor|20261217|fold|draw|participant') first 8 bytes big-endian mod 22",
+    "participant_permutation_rule": "numpy.random.default_rng([20261217, fold, draw]).permutation(sorted(outer_fit_participants)); nested subsets are first 3/6/9",
+    "scan_rule": "lexicographically first scan_id among outer-fit scans for that participant (metadata-only)",
+    "segment_rule": "start = anchor + (480 - length)//2; end = start + length; local support positions 0..500",
+    "nested_requirements": [
+      "first 3 subset of first 6 subset of first 9",
+      "same anchor per fold/draw/participant across budgets and N",
+      "shorter segments centered inside longer segments",
+      "exact total fitted target frames equal budget"
+    ]
+  },
+  "model_selection": {
+    "inner_scheme": "participant-grouped leave-one-participant-out within allocated N participants",
+    "inner_validation_scope": "allocated segment only",
+    "selection_metric": "mean inner validation participant-macro ROI-macro NMSE using inner-fit allocated-segment variance",
+    "selection_tie_break": "lowest alpha value",
+    "scaler_fit_scope": "inner-fitting or outer allocated segments only",
+    "mean_variance_fit_scope": "inner-fitting or outer allocated segments only",
+    "primary_evaluation_normalization": "common outer-training reference variance computed once per outer fold from all outer-training scans support frames (evaluator-only, never fitting/selection)",
+    "budget_local_metric": "reported separately using variance of allocated fit segments only",
+    "raw_mse": "reported separately",
+    "evaluation_scope": "all outer-held-out scans on full 501-frame support",
+    "evaluation_participant_self_normalization": false
+  },
+  "endpoints": {
+    "primary_metric": "participant-macro ROI-macro NMSE with common outer-training reference variance",
+    "primary_interaction_budget": 1440,
+    "supporting_interaction_budget": 720,
+    "primary_families_for_interaction": ["band_power", "pretrained_cbramod"],
+    "interaction_formula": "[NMSE_BP(N=9)-NMSE_PT(N=9)] - [NMSE_BP(N=3)-NMSE_PT(N=3)]",
+    "practical_screen": {
+      "abs_interaction_min": 0.01,
+      "min_directionally_consistent_participants": 9,
+      "participant_count": 12,
+      "note": "pilot practical screen only; not a significance threshold"
+    },
+    "secondary_endpoints": [
+      "absolute allocation effect N=9 vs N=3 per family and budget",
+      "pretrained-vs-random CBraMod interaction",
+      "recording-budget effect at fixed N",
+      "LaBraM sensitivity",
+      "Pearson r, R2, bias, prediction variance",
+      "raw MSE and budget-local normalized metric",
+      "per-draw outcomes and participant-level averages"
+    ],
+    "draw_averaging": "three prespecified draws per fold averaged for primary aggregate and participant-level summaries"
+  },
+  "verification_gates": [
+    "synthetic_known_mapping_recovery",
+    "exact_budget_and_coverage_equality",
+    "deterministic_sampling_and_nested_subsets",
+    "participant_disjoint_inner_outer_folds",
+    "no_fitting_or_selection_outside_allocated_budget",
+    "ridge_scaling_and_alpha_parity_with_verified_t1_code",
+    "common_evaluation_normalization_correctness",
+    "independent_metric_and_selected_alpha_replay",
+    "endpoint_completeness_and_finite_outputs",
+    "training_role_access_enforcement",
+    "invalid_participant_scan_frame_sampler_rejection",
+    "representative_config_resource_profile"
+  ],
+  "resource_policy": {
+    "device": "cpu",
+    "gpu_training": false,
+    "new_data": false,
+    "slurm_jobs": 0,
+    "track": ["wall_seconds", "cpu_seconds", "max_rss_kb", "archive_bytes"]
+  },
+  "publication_safety": {
+    "public_results_contain_participant_ids": false,
+    "public_results_contain_scan_ids": false,
+    "public_results_contain_private_manifest_paths": false,
+    "private_outputs_root": ".work/runs/p1-paired-allocation"
+  }
+}
