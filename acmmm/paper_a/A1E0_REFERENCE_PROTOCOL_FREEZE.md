@@ -1,0 +1,30 @@
+# A1-E0 Reference Qualification Protocol Freeze
+
+**Date:** 2026-12-19  
+**Branch / Worktree:** `codex/acmmm-audit` / `.work/acmmm-audit`  
+**Base HEAD:** `8981754cdfe719736b86c6d1b825b838fc69da88`  
+**Status:** **FROZEN BEFORE FORMAL E0a RUNS.** This protocol is additive to A1-P/A1-Q; it does not modify historical artifacts or authorize A1-E1/real-data scoring. All formal runs use versioned logs under external `paper_a-a1e0/logs_v1/`.
+
+## 1. Official PID Solver Qualification (isolated CVXPY environment)
+
+- Pinned official reference: `pliang279/PID` commit `a4d9eef88a389da8ac75bd6376c76404988332d0`; official `synthetic/rus.py` SHA-256 `03dc67829c8bca496370143d59459dc5cca9df1f5c7ee0e5b1e5d173e2d622d9`.
+- Isolated environment `paper_a-a1e0/envs/pid_cvxpy` from local downloaded wheels: `cvxpy==1.4.1`, `numpy==1.26.4`, `scipy==1.11.4`, `scs==3.2.7.post2` (compat fallback test `3.2.2` recorded), dependencies as resolved; system/other research environments unchanged. Official solver is invoked unchanged via `synthetic.rus.solve_Q_new(P)` and `get_measure(P)` on all five A1-Q discrete fixtures (`OR`, `AND`, `XOR`, `NOISY_XOR_0P1`, `ADDITIVE_LOGIT_SYNERGY_BETA4`).
+- Qualification checks:
+  1. Source hashes and package versions recorded; solver status/convergence recorded via reconstructing the exact official CVXPY problem with explicit solver settings (ECOS default; CLARABEL cross-check) and checking `status == optimal`, objective value, and nonnegative/sum-to-one/marginal constraints residual `<=1e-6`.
+  2. Objective equivalence: evaluate the official implemented objective `J(Q) = sum_y rel_entr(Q_y, mean_y Q)` directly from returned Q and match reconstructed problem objective/independent optimizer within `<=1e-5`; verify no silent repair.
+  3. Component identities: verify `R+U1+U2+S == I_P(X1X2;Y)` within `<=1e-5` in bits; record official bit/nat definitions and compare with A1-Q independent oracle. **Expected/required transparent reporting:** if official implemented PID values disagree with the A1-Q product-conditional independent oracle, preserve both and document the definition discrepancy; do not overwrite A1-Q artifacts or silently change one to match the other.
+  4. Record solver crashes/dependency failures under versioned logs; if SCS crashes on host while official default solver works, record exact solver setting used and why, without claiming SCS execution. Do not accept a non-optimal/high-residual solution as qualified.
+
+## 2. Official LSMI Bounded Synthetic Qualification Protocol (isolated Hydra environment)
+
+- Pinned official reference `GeWu-Lab/LSMI_Estimator` commit `13e4db2e033a3721d5ea7c0e31c540b3445a5532`; official file hashes same as A1-Q provenance. Isolated environment `paper_a-a1e0/envs/lsmi_hydra` reuses pre-existing system Python 3.11.4/PyTorch 2.12.1/NumPy/SciPy via `--system-site-packages` (no shared-env modification) and installs compatible `hydra-core==1.3.2`, `omegaconf==2.3.1`, `antlr4-python3-runtime==4.9.3` from local wheels. This replaces the A1-Q import-only Hydra stub with the real installed dependency; no import stub is used in formal E0a LSMI runs.
+- Regimes: the five A1-Q population fixtures (`OR`, `AND`, `XOR`, `NOISY_XOR_0P1`, `ADDITIVE_LOGIT_SYNERGY_BETA4`) sampled with fixed RNG seeds into paired 2-D one-hot binary features `[1-x, x]`, labels sampled from `p_1[x1,x2]`.
+- Grid: sample sizes `N_train in {64, 256}`, model seeds `seed in {0,1,2}`; fixed validation `N_val=256` (sample RNG seed `1000+seed` for train; `2000+seed` for validation; independent per N so train/validation draws not confused). Total `5 regimes × 2 sizes × 3 seeds = 30` bounded CPU runs.
+- Official functions used unchanged on CPU single-thread: `utils.setup_seed`, `utils.feature_dataset`, `utils.cls_network`, `main_lsmi.obtain_discriminator`, `main_lsmi.obtain_entropy_estimator`, `main_lsmi.LSMI_estimation`, `main_lsmi.get_mutual_info`, `main_lsmi.get_entropy`, `main_lsmi.RUS_adjustment`, `entropy_estimation.MargKernel`. Deterministic DataLoader uses `batch_size=32`, `shuffle=False`, `num_workers=0` (documented deviation from randomized loader order for deterministic qualification); `embed_size=64`, `num_epochs_discriminator=30`, `num_epochs_entropy_estimator=30` matching official `cfgs/train.yaml` defaults except CPU/input dims/sample size. No clipping or post-hoc adjustment of returned estimates.
+- Frozen qualification criteria:
+  1. **Execution/finiteness:** all 30 runs complete; every returned `(R,U1,U2,S)` finite on train and validation; official component arrays finite; source hashes verified; real Hydra import used.
+  2. **Determinism:** repeat run on `OR`, `N=64`, `seed=0` with identical seed/data reproduces all estimates within `<=1e-6`.
+  3. **Component identity/algebra:** independent recomputation from saved pointwise official arrays via official RUS rule matches returned means within `<=1e-5`; `R+U1+U2+S == mean(I_X12Y)` within `<=1e-5`; negative components retained and counted (no requirement they are nonnegative).
+  4. **Training convergence:** for every run, initial (0-epoch official models initialized with same seed) vs final official discriminator training CE on train data: final joint CE `<= initial joint CE - 0.01` (nats) and final unimodal mean CE `<= initial unimodal mean CE + 0.05`; record initial/final CE and accuracy. Final entropy-estimator training loss finite and decreased from first to last recorded epoch (official prints/logged or initial-vs-final entropy loss recorded via official MargKernel forward).
+  5. **Estimator-observation reporting (not accuracy gate):** report seed-mean/sd per regime and sample size, sign pattern, negative counts, and descriptive comparison to exact discrete PID/oracle risk; deterministic execution is not treated as estimator accuracy and no claim equating continuous LSMI with discrete PID is made. No threshold tuning based on observed estimates after this freeze.
+- All formal logs versioned; private arrays/results under external `paper_a-a1e0/reference_v1/`; public aggregate receipt `A1E0_REFERENCE_RECEIPT.json`.
