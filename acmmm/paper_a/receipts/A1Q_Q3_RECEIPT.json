@@ -1,0 +1,209 @@
+{
+  "schema_version": "paper_a_a1q_q3_receipt_v1",
+  "contract_sha256": "0f5cb04416af2b34a1c07b4c70fd3cc958e3f984978897e85bd994c0636bf2cf",
+  "all_q3_criteria_passed": true,
+  "negative_checks": {
+    "passed": true,
+    "checks": {
+      "crema_duplicate_sample_id": true,
+      "crema_group_leakage": true,
+      "crema_donor_cross_role": true,
+      "crema_row_identity_drift": true,
+      "crema_nonfinite_feature": true,
+      "crema_missing_modality": true,
+      "crema_missing_class": true,
+      "hm_duplicate_id": true,
+      "hm_img_ocr_leak_rejected": true,
+      "hm_group_leakage": true,
+      "hm_test_unseen_unlabelled_rejected": true,
+      "hm_row_identity_drift": true,
+      "hm_nonfinite_feature": true,
+      "hm_missing_class": true
+    }
+  },
+  "adapter_checks": {
+    "crema_deterministic_hashes": true,
+    "crema_group_families_disjoint": true,
+    "crema_donor_role_closed": true,
+    "crema_contradiction_map_verified": true,
+    "crema_all_roles_class_complete": true,
+    "hm_deterministic_hashes": true,
+    "hm_group_families_disjoint": true,
+    "hm_img_clean_frozen": true,
+    "hm_all_roles_class_complete": true,
+    "crema_dev_artifact_no_confirmation": true,
+    "hm_dev_artifact_no_confirmation": true
+  },
+  "confirmation_exclusion_checks": {
+    "crema_confirmation_absent_from_dev": true,
+    "hm_confirmation_absent_from_dev": true,
+    "crema_mutation_invariance": true,
+    "hm_mutation_invariance": true
+  },
+  "crema_adapter_summary": {
+    "n_rows": 70,
+    "n_classes": 7,
+    "n_ironic": 10,
+    "n_donors": 10,
+    "manifest_sha256": "f9034d7dc7cf361d0573827c4cc318cc425fc03ad3ad7dbd8dd098a89e29b73e",
+    "feature_sha256": "ce339c8468934a26d7ca654d9e6401173a833ecb9a2f6835b00106d9801f41dc",
+    "coverage": {
+      "source_train": {
+        "n_rows": 14,
+        "n_groups": 2,
+        "n_classes_present": 7
+      },
+      "source_select": {
+        "n_rows": 14,
+        "n_groups": 2,
+        "n_classes_present": 7
+      },
+      "source_assess": {
+        "n_rows": 14,
+        "n_groups": 2,
+        "n_classes_present": 7
+      },
+      "development_assess": {
+        "n_rows": 14,
+        "n_groups": 2,
+        "n_classes_present": 7
+      },
+      "confirmation_assess": {
+        "n_rows": 14,
+        "n_groups": 2,
+        "n_classes_present": 7
+      }
+    },
+    "role_family_summary": {
+      "video_speaker_id": {
+        "n_roles": 5,
+        "n_groups_total": 10,
+        "pairwise_disjoint": true
+      },
+      "audio_speaker_id": {
+        "n_roles": 5,
+        "n_groups_total": 10,
+        "pairwise_disjoint": true
+      },
+      "video_clip_id": {
+        "n_roles": 5,
+        "n_groups_total": 70,
+        "pairwise_disjoint": true
+      },
+      "audio_source_clip_id": {
+        "n_roles": 5,
+        "n_groups_total": 60,
+        "pairwise_disjoint": true
+      }
+    }
+  },
+  "hm_adapter_summary": {
+    "n_rows": 40,
+    "n_classes": 2,
+    "manifest_sha256": "b76657ad8911e4750db2b92e507e1d35c4d2c70219fba6a9b79e6fdb5995c11b",
+    "feature_sha256": "d754cc1a584b184580e75a599a68b8fa02d215d2c3b61d0bbd4e8296749e9b74",
+    "coverage": {
+      "source_train": {
+        "n_rows": 8,
+        "n_groups": 8,
+        "n_classes_present": 2
+      },
+      "source_select": {
+        "n_rows": 8,
+        "n_groups": 8,
+        "n_classes_present": 2
+      },
+      "source_assess": {
+        "n_rows": 8,
+        "n_groups": 8,
+        "n_classes_present": 2
+      },
+      "development_assess": {
+        "n_rows": 8,
+        "n_groups": 8,
+        "n_classes_present": 2
+      },
+      "confirmation_assess": {
+        "n_rows": 8,
+        "n_groups": 8,
+        "n_classes_present": 2
+      }
+    },
+    "role_family_summary": {
+      "group_id": {
+        "n_roles": 5,
+        "n_groups_total": 40,
+        "pairwise_disjoint": true
+      },
+      "template_group_id": {
+        "n_roles": 5,
+        "n_groups_total": 40,
+        "pairwise_disjoint": true
+      },
+      "phrase_group_id": {
+        "n_roles": 5,
+        "n_groups_total": 40,
+        "pairwise_disjoint": true
+      },
+      "source_group_id": {
+        "n_roles": 5,
+        "n_groups_total": 40,
+        "pairwise_disjoint": true
+      },
+      "image_sha256": {
+        "n_roles": 5,
+        "n_groups_total": 40,
+        "pairwise_disjoint": true
+      },
+      "normalized_text": {
+        "n_roles": 5,
+        "n_groups_total": 40,
+        "pairwise_disjoint": true
+      }
+    }
+  },
+  "replay_results": {
+    "crema": {
+      "returncode": 0,
+      "log_path": "/panfs/accrepfs.vampire/data/neurogroup/mingyangjiang/EEGxPlore/acmmm-data/paper_a-a1q/logs_v1/q3_crema_independent_replay__v0001.log",
+      "receipt_path": "/panfs/accrepfs.vampire/data/neurogroup/mingyangjiang/EEGxPlore/acmmm-data/paper_a-a1q/q3_v1/crema_replay_v1/A1Q_REPLAY_RECEIPT.json",
+      "status": "VERIFIED",
+      "n_value_checks_core": 772,
+      "max_abs_diff_core": 0.0,
+      "n_value_checks_provenance": 46,
+      "max_abs_diff_provenance": 2.384185791015625e-07,
+      "n_gate_checks": 24,
+      "all_gates_passed": true,
+      "receipt_sha256": "63156c3b86b0580fa502f7eacfde33b6860f90c090cc705a4d6861ec40e6bba2"
+    },
+    "hm": {
+      "returncode": 0,
+      "log_path": "/panfs/accrepfs.vampire/data/neurogroup/mingyangjiang/EEGxPlore/acmmm-data/paper_a-a1q/logs_v1/q3_hm_independent_replay__v0001.log",
+      "receipt_path": "/panfs/accrepfs.vampire/data/neurogroup/mingyangjiang/EEGxPlore/acmmm-data/paper_a-a1q/q3_v1/hm_replay_v1/A1Q_REPLAY_RECEIPT.json",
+      "status": "VERIFIED",
+      "n_value_checks_core": 832,
+      "max_abs_diff_core": 0.0,
+      "n_value_checks_provenance": 46,
+      "max_abs_diff_provenance": 1.1920928955078125e-07,
+      "n_gate_checks": 24,
+      "all_gates_passed": true,
+      "receipt_sha256": "7dcc926c51c4fa95021302152961d8d0726a3c8f77de049f2da92ce767bd7e67"
+    }
+  },
+  "private_roots": {
+    "crema": {
+      "root": "/panfs/accrepfs.vampire/data/neurogroup/mingyangjiang/EEGxPlore/acmmm-data/paper_a-a1q/q3_v1/crema_replay_v1",
+      "results_sha256": "96a7b691ba4cb4bad857982a1de163fc6567a546960067ebb3cea507b32423a0",
+      "npz_sha256": "e8d6294be5055b6b220c1ce7f25c300d5b4779a7d1a34bd125e51c58891ea317"
+    },
+    "hm": {
+      "root": "/panfs/accrepfs.vampire/data/neurogroup/mingyangjiang/EEGxPlore/acmmm-data/paper_a-a1q/q3_v1/hm_replay_v1",
+      "results_sha256": "f408ac45e281103bee54f060258e2c595d446624d64900a39e88127bc55bf354",
+      "npz_sha256": "800ca0c297c981398dff7cbcc747664d881f365aa63152f6ec3c65d8c5a81d6f"
+    }
+  },
+  "private_artifact_namespace": "acmmm-data/paper_a-a1q/q3_v1",
+  "elapsed_seconds": 4.999881029129028,
+  "cpu_seconds_self": 3.480806,
+  "gpu_hours": 0.0
+}

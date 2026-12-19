@@ -1,0 +1,116 @@
+{
+  "schema_version": "paper_a_a1q_q0_receipt_v1",
+  "q0_schema_version": "paper_a_a1q_q0_safeguards_v1",
+  "contract_sha256": "0f5cb04416af2b34a1c07b4c70fd3cc958e3f984978897e85bd994c0636bf2cf",
+  "all_q0_criteria_passed": true,
+  "criteria": {
+    "Q0_1_integer_labels_pre_conversion": {
+      "valid_int_ok": true,
+      "float_rejected": true,
+      "silent_truncation_rejected": true,
+      "bool_rejected": true,
+      "object_rejected": true,
+      "range_rejected": true,
+      "passed": true
+    },
+    "Q0_2_required_per_role_class_coverage": {
+      "passed": true,
+      "roles": {
+        "source_train": true,
+        "source_select": true,
+        "source_assess": true,
+        "development_assess": true,
+        "confirmation_assess": true
+      }
+    },
+    "Q0_3_actual_changed_feature_fraction": {
+      "passed": true,
+      "checks": {
+        "source_assess__cc": {
+          "independent_changed_feature_count": 10,
+          "independent_changed_feature_fraction": 0.8333333333333334,
+          "matches_stored": true
+        },
+        "development_assess__cc": {
+          "independent_changed_feature_count": 10,
+          "independent_changed_feature_fraction": 0.8333333333333334,
+          "matches_stored": true
+        }
+      }
+    },
+    "Q0_4_explicit_micro_group_macro_temperature_objectives": {
+      "passed": true,
+      "max_temperature_abs_diff": 0.0,
+      "max_objective_abs_diff": 0.0,
+      "checks": {
+        "add_cap": {
+          "micro": true,
+          "group_macro": true
+        },
+        "add_indep": {
+          "micro": true,
+          "group_macro": true
+        },
+        "add_joint": {
+          "micro": true,
+          "group_macro": true
+        },
+        "frozen_selected_add_plus_res": {
+          "micro": true,
+          "group_macro": true
+        },
+        "int_erm": {
+          "micro": true,
+          "group_macro": true
+        },
+        "lowrank_bilinear": {
+          "micro": true,
+          "group_macro": true
+        },
+        "unimodal_a": {
+          "micro": true,
+          "group_macro": true
+        },
+        "unimodal_b": {
+          "micro": true,
+          "group_macro": true
+        }
+      }
+    },
+    "Q0_5_physical_confirmation_exclusion": {
+      "passed": true,
+      "confirmation_absent_from_dev_artifacts": true,
+      "mutation_max_abs_diff": 0.0
+    },
+    "Q0_6_emap_subset_identity_and_variability": {
+      "passed": true,
+      "checks": {
+        "source_assess": {
+          "role_ok": true,
+          "jaccard_ok": true
+        },
+        "development_assess": {
+          "role_ok": true,
+          "jaccard_ok": true
+        }
+      }
+    },
+    "Q0_7_versioned_failed_log_preservation": {
+      "passed": true,
+      "first_name": "q0_versioned_log_selftest__v0001.log",
+      "second_name": "q0_versioned_log_selftest__v0002.log",
+      "first_preserved": true
+    }
+  },
+  "source_hashes": {
+    "acmmm/paper_a/q0_safeguards.py": "557c6a2a28f1266df85d2156a5ea3641c5f18496445b657dc4ab79d9ea57571f",
+    "acmmm/paper_a/a1q_q0_verification.py": "74fbc9055fc71e1a70415b8235b643da3cb8c39b623989f7cfd7868050588070",
+    "acmmm/paper_a/A1Q_REVISED_RESEARCH_CONTRACT.md": "0f5cb04416af2b34a1c07b4c70fd3cc958e3f984978897e85bd994c0636bf2cf"
+  },
+  "private_results_sha256": "2c359710160acb71cae378946930fa9a38f4aac76ef6545655d014a67cc9b50a",
+  "private_arrays_sha256": "f7cce5432acb22c6f3cb8c70c57dd53092a506148a3b18d9fd15f500a6d81992",
+  "private_artifact_namespace": "acmmm-data/paper_a-a1q/q0_v1",
+  "elapsed_seconds": 1.8362674713134766,
+  "cpu_seconds_self": 3.421328,
+  "gpu_hours": 0.0
+}

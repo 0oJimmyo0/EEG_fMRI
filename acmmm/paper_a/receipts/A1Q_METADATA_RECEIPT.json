@@ -1,0 +1,626 @@
+{
+  "schema_version": "paper_a_a1q_metadata_receipt_v1",
+  "contract_sha256": "0f5cb04416af2b34a1c07b4c70fd3cc958e3f984978897e85bd994c0636bf2cf",
+  "crema_synib_metadata": {
+    "dataset": "CREMA-D-Irony local SynIB metadata",
+    "metadata_source": "SynIB pinned clone metadata files only (no media payload)",
+    "train_rows": 6698,
+    "test_rows": 744,
+    "total_rows": 7442,
+    "unique_ids": 7442,
+    "speaker_count": 91,
+    "label_counts": {
+      "ANG": 1271,
+      "DIS": 1271,
+      "FEA": 1271,
+      "HAP": 1271,
+      "NEU": 1087,
+      "SAD": 1271
+    },
+    "train_speaker_count": 91,
+    "test_speaker_count": 91,
+    "train_test_speaker_overlap_count": 91,
+    "official_train_test_speaker_overlap_warning": "Local SynIB train.csv/test.csv share all 91 speakers; strict group-disjoint role assignment must use official 5-fold speaker-disjoint splits rather than raw train/test.",
+    "metadata_file_sha256": {
+      "train.csv": "7b95d291b847eac9c1447bb9fb63b47176d182987ac74fe041e4dd493c6d0abd",
+      "test.csv": "959a667af66a01dc439b12d6ec9dc57b36a88e947f48ad63531a4b91f769394f",
+      "data_splits_val.pkl": "02c360a960a90c9b92a40123cde0dc338e63a6670b8280c20d3e908dbee725a0"
+    },
+    "source_file_sha256": {
+      "src/synib/mydatasets/Irony_Cremad/dataloader.py": "1f36527467b80897b28dad307e08e85ca65cc71be363d47d40e4a57c442e3d16",
+      "run/configs/cremad/default.json": "2d012e7f11ea1aca74b1f4554925fc6194f89e32b650fd326c7d2c698ea8d890",
+      "run/configs/cremad/synib_u.json": "6f6d83b7d5e175c28a1a897b01d99ac7c5deadc6bc248b48d3f037a1b0317884",
+      "scripts/compute_synergy_subset.py": "d0ec065015cd6ed2cd5ce210bd7ec31de89abef243e20d68f8e7501d03b472f0",
+      "docs/REPRODUCE.md": "9ce02186d2f954b62d2079f0d3f14ec89a05d5b8b5b0a3563b15023077cee136"
+    },
+    "code_facts": {
+      "base_class_dict_present": true,
+      "ironic_label_id_6": true,
+      "contradiction_map_present": true,
+      "ironic_rate_knob_present": true,
+      "ironic_modes_present": true,
+      "default_ironic_modes": [
+        "train",
+        "val",
+        "test"
+      ],
+      "default_ironic_rate": 1.0,
+      "default_data_split_method": "non_inclusive",
+      "default_data_split_fold": 0,
+      "default_num_classes": 7,
+      "default_return_data": {
+        "video": true,
+        "spectrogram": true,
+        "audio": false,
+        "face": false
+      },
+      "default_sampling_rate": 22050,
+      "default_num_frame": 3,
+      "synergy_subset_strict_definition_present": true,
+      "synergy_subset_majority_definition_present": true,
+      "synergy_subset_masks_script_hash": "d0ec065015cd6ed2cd5ce210bd7ec31de89abef243e20d68f8e7501d03b472f0"
+    }
+  },
+  "crema_synib_fold_summary": {
+    "1": {
+      "role_counts": {
+        "train": 4043,
+        "val": 878,
+        "test": 899
+      },
+      "role_speaker_counts": {
+        "train": 63,
+        "val": 14,
+        "test": 14
+      },
+      "speaker_disjoint_across_roles": true,
+      "all_six_base_classes_each_role": true
+    },
+    "2": {
+      "role_counts": {
+        "train": 4024,
+        "val": 881,
+        "test": 915
+      },
+      "role_speaker_counts": {
+        "train": 63,
+        "val": 14,
+        "test": 14
+      },
+      "speaker_disjoint_across_roles": true,
+      "all_six_base_classes_each_role": true
+    },
+    "3": {
+      "role_counts": {
+        "train": 4017,
+        "val": 869,
+        "test": 934
+      },
+      "role_speaker_counts": {
+        "train": 63,
+        "val": 14,
+        "test": 14
+      },
+      "speaker_disjoint_across_roles": true,
+      "all_six_base_classes_each_role": true
+    },
+    "4": {
+      "role_counts": {
+        "train": 4046,
+        "val": 896,
+        "test": 878
+      },
+      "role_speaker_counts": {
+        "train": 63,
+        "val": 14,
+        "test": 14
+      },
+      "speaker_disjoint_across_roles": true,
+      "all_six_base_classes_each_role": true
+    },
+    "5": {
+      "role_counts": {
+        "train": 4068,
+        "val": 844,
+        "test": 908
+      },
+      "role_speaker_counts": {
+        "train": 63,
+        "val": 14,
+        "test": 14
+      },
+      "speaker_disjoint_across_roles": true,
+      "all_six_base_classes_each_role": true
+    }
+  },
+  "crema_hf_metadata": {
+    "repo_id": "kkontras/crema-d-irony",
+    "repo_sha": "1d4499518665cca57f93483d33f288614e040fdd",
+    "last_modified": "2026-06-22T14:16:09.000Z",
+    "license_tag": "odbl",
+    "license_readme_odbl_mentioned": true,
+    "gated": false,
+    "private": false,
+    "tree_entries": 26,
+    "configs": {
+      "alpha_0": {
+        "n_files": 3,
+        "total_bytes": 287739,
+        "files": [
+          {
+            "path": "alpha_0/test-00000-of-00001.parquet",
+            "size": 44074,
+            "git_oid": "31b93378aad42e49326eabd565b18b54320d2087",
+            "lfs_sha256": "132e15fdf151d738f371b62ac49e5dea41a4422b1f7c86d99d4952871e0b4de9",
+            "lfs_pointer_size": 130
+          },
+          {
+            "path": "alpha_0/train-00000-of-00001.parquet",
+            "size": 200995,
+            "git_oid": "819687a43b4d04b3d0d2da0590e9fd0a907ca02c",
+            "lfs_sha256": "1c0d41fdd28081d75f2782efd15cbee4bb31a263d679a1c46221783511da75db",
+            "lfs_pointer_size": 131
+          },
+          {
+            "path": "alpha_0/validation-00000-of-00001.parquet",
+            "size": 42670,
+            "git_oid": "144523e5630126d70fa3799163e91433752739f4",
+            "lfs_sha256": "64c4e68227f391fe2822c60b70b01de73b0cae331b1b75490da46d3e96e0ccb8",
+            "lfs_pointer_size": 130
+          }
+        ],
+        "all_files_have_lfs_sha256": true
+      },
+      "alpha_0.1": {
+        "n_files": 4,
+        "total_bytes": 1048430257,
+        "files": [
+          {
+            "path": "alpha_0.1/test-00000-of-00001.parquet",
+            "size": 161196360,
+            "git_oid": "5e7051430bdb78f9e0320e524882b990bc75ae1a",
+            "lfs_sha256": "66971713af34899a7ace76c1a01863063d94521f953af254e193f2168fd0dea4",
+            "lfs_pointer_size": 134
+          },
+          {
+            "path": "alpha_0.1/train-00000-of-00002.parquet",
+            "size": 361913462,
+            "git_oid": "ded688892687ffc2be7f39d99d0c13d2aa02cb20",
+            "lfs_sha256": "0fae1b6b316deb76b04476bfe110685d9da1f454b5094e9c650f3966a520b82d",
+            "lfs_pointer_size": 134
+          },
+          {
+            "path": "alpha_0.1/train-00001-of-00002.parquet",
+            "size": 361490717,
+            "git_oid": "60b7c6d945c46c3afbdd4225f7ecbebd149b96a9",
+            "lfs_sha256": "94e0c7f12928c12bb5d44ba53dba4a2e0c6faee39c3b7e2f78513b9e5d766bc4",
+            "lfs_pointer_size": 134
+          },
+          {
+            "path": "alpha_0.1/validation-00000-of-00001.parquet",
+            "size": 163829718,
+            "git_oid": "8d05400da92a535200283f91c5304d69dcc70788",
+            "lfs_sha256": "e373efe9a077b971234b6c6704b6a2b17799d8a99b5a3b1b9a63687e4f43ffc3",
+            "lfs_pointer_size": 134
+          }
+        ],
+        "all_files_have_lfs_sha256": true
+      },
+      "alpha_0.5": {
+        "n_files": 4,
+        "total_bytes": 1046441975,
+        "files": [
+          {
+            "path": "alpha_0.5/test-00000-of-00001.parquet",
+            "size": 160782227,
+            "git_oid": "5ed1f41f0f2f5d07fadb9858993f84157d660df7",
+            "lfs_sha256": "16204f71b1b8fe8c0b4e0bc9766eb2f48158baf8441915e5c8c9790dd2d964d7",
+            "lfs_pointer_size": 134
+          },
+          {
+            "path": "alpha_0.5/train-00000-of-00002.parquet",
+            "size": 361238314,
+            "git_oid": "51d7c8bedcae1b2fb0fd75330ed94b5e6a0e5425",
+            "lfs_sha256": "58731c1e67264db40ee58215f4540676ad4c48e251e384d593883de163692478",
+            "lfs_pointer_size": 134
+          },
+          {
+            "path": "alpha_0.5/train-00001-of-00002.parquet",
+            "size": 361225497,
+            "git_oid": "ba9d74cb36891dc1594f261ff297096971d943b2",
+            "lfs_sha256": "4424d7ebb76bf71147845ee8f61d721e7f67a6556f131aa990de483139aebe29",
+            "lfs_pointer_size": 134
+          },
+          {
+            "path": "alpha_0.5/validation-00000-of-00001.parquet",
+            "size": 163195937,
+            "git_oid": "d5cef1478a095f4e6b1f21c385c3983b0d714e73",
+            "lfs_sha256": "9aca6f1c81aba70495f52ace38c07550a8666a66fbb6e43a1cc4c81d04928212",
+            "lfs_pointer_size": 134
+          }
+        ],
+        "all_files_have_lfs_sha256": true
+      },
+      "alpha_1.0": {
+        "n_files": 4,
+        "total_bytes": 1044002283,
+        "files": [
+          {
+            "path": "alpha_1.0/test-00000-of-00001.parquet",
+            "size": 160084087,
+            "git_oid": "cc0fec9b81c65dc1f4e142e11495823c7d102902",
+            "lfs_sha256": "ad1ff0b8af9e3cf1a29bad3c880b2d6fa93769a122ec069f9d49081381ac75ac",
+            "lfs_pointer_size": 134
+          },
+          {
+            "path": "alpha_1.0/train-00000-of-00002.parquet",
+            "size": 360843140,
+            "git_oid": "a5f8e62874d60817d9230973fb140da78ff5df06",
+            "lfs_sha256": "bceadde2685db85ae7207c0ce2b8dda3633ead1a866001630f4a2487e986e332",
+            "lfs_pointer_size": 134
+          },
+          {
+            "path": "alpha_1.0/train-00001-of-00002.parquet",
+            "size": 360528608,
+            "git_oid": "8ab1f95c8ec63646542aa7311e6fdde46ed91069",
+            "lfs_sha256": "325e605a6967b1d7a1557d73a944875b9fdf9dcd57d866ecc7026a8c4d8bc53e",
+            "lfs_pointer_size": 134
+          },
+          {
+            "path": "alpha_1.0/validation-00000-of-00001.parquet",
+            "size": 162546448,
+            "git_oid": "57197996517756f9f3eae145f19597836754ed5d",
+            "lfs_sha256": "ee698b35aabc65647fb8d98201435b03e8cd41a0fd901e235e1a9d5a30a41c0f",
+            "lfs_pointer_size": 134
+          }
+        ],
+        "all_files_have_lfs_sha256": true
+      },
+      "alpha_2.0": {
+        "n_files": 4,
+        "total_bytes": 1036484099,
+        "files": [
+          {
+            "path": "alpha_2.0/test-00000-of-00001.parquet",
+            "size": 157627515,
+            "git_oid": "7ef709bcd3079f686a06e4d26a85a75ffc3b5f4a",
+            "lfs_sha256": "81c8caced32f5c1c3e33cc71f14178bcefedf22b8dbc1fbfd4f62a4ace7a9ba5",
+            "lfs_pointer_size": 134
+          },
+          {
+            "path": "alpha_2.0/train-00000-of-00002.parquet",
+            "size": 359364820,
+            "git_oid": "d58cd6e17880aa6aff7cdfc42a1d9e70a9a6d303",
+            "lfs_sha256": "90e5e0056699ea275742606058891653fdf61d09f9104e2e40f226654843cc90",
+            "lfs_pointer_size": 134
+          },
+          {
+            "path": "alpha_2.0/train-00001-of-00002.parquet",
+            "size": 358373467,
+            "git_oid": "b75b71a44ee358139f5029d136655438afc52baf",
+            "lfs_sha256": "60fa13c26ad95b668e8836ef211595babcd34f665dc32944a50843656d32b6e9",
+            "lfs_pointer_size": 134
+          },
+          {
+            "path": "alpha_2.0/validation-00000-of-00001.parquet",
+            "size": 161118297,
+            "git_oid": "3f6087a3e0792afd22a39b69b51308d79c855cd0",
+            "lfs_sha256": "8d2675fe6fcd55c64bb50d9c360f902f3acf17dec7e416106e89193d8386291d",
+            "lfs_pointer_size": 134
+          }
+        ],
+        "all_files_have_lfs_sha256": true
+      }
+    },
+    "requested_primary_configs": [
+      "alpha_0.1",
+      "alpha_0.5",
+      "alpha_1.0"
+    ],
+    "requested_primary_config_allowlist": {
+      "alpha_0.1": {
+        "n_files": 4,
+        "total_bytes": 1048430257,
+        "files": [
+          {
+            "path": "alpha_0.1/test-00000-of-00001.parquet",
+            "size": 161196360,
+            "git_oid": "5e7051430bdb78f9e0320e524882b990bc75ae1a",
+            "lfs_sha256": "66971713af34899a7ace76c1a01863063d94521f953af254e193f2168fd0dea4",
+            "lfs_pointer_size": 134
+          },
+          {
+            "path": "alpha_0.1/train-00000-of-00002.parquet",
+            "size": 361913462,
+            "git_oid": "ded688892687ffc2be7f39d99d0c13d2aa02cb20",
+            "lfs_sha256": "0fae1b6b316deb76b04476bfe110685d9da1f454b5094e9c650f3966a520b82d",
+            "lfs_pointer_size": 134
+          },
+          {
+            "path": "alpha_0.1/train-00001-of-00002.parquet",
+            "size": 361490717,
+            "git_oid": "60b7c6d945c46c3afbdd4225f7ecbebd149b96a9",
+            "lfs_sha256": "94e0c7f12928c12bb5d44ba53dba4a2e0c6faee39c3b7e2f78513b9e5d766bc4",
+            "lfs_pointer_size": 134
+          },
+          {
+            "path": "alpha_0.1/validation-00000-of-00001.parquet",
+            "size": 163829718,
+            "git_oid": "8d05400da92a535200283f91c5304d69dcc70788",
+            "lfs_sha256": "e373efe9a077b971234b6c6704b6a2b17799d8a99b5a3b1b9a63687e4f43ffc3",
+            "lfs_pointer_size": 134
+          }
+        ],
+        "all_files_have_lfs_sha256": true
+      },
+      "alpha_0.5": {
+        "n_files": 4,
+        "total_bytes": 1046441975,
+        "files": [
+          {
+            "path": "alpha_0.5/test-00000-of-00001.parquet",
+            "size": 160782227,
+            "git_oid": "5ed1f41f0f2f5d07fadb9858993f84157d660df7",
+            "lfs_sha256": "16204f71b1b8fe8c0b4e0bc9766eb2f48158baf8441915e5c8c9790dd2d964d7",
+            "lfs_pointer_size": 134
+          },
+          {
+            "path": "alpha_0.5/train-00000-of-00002.parquet",
+            "size": 361238314,
+            "git_oid": "51d7c8bedcae1b2fb0fd75330ed94b5e6a0e5425",
+            "lfs_sha256": "58731c1e67264db40ee58215f4540676ad4c48e251e384d593883de163692478",
+            "lfs_pointer_size": 134
+          },
+          {
+            "path": "alpha_0.5/train-00001-of-00002.parquet",
+            "size": 361225497,
+            "git_oid": "ba9d74cb36891dc1594f261ff297096971d943b2",
+            "lfs_sha256": "4424d7ebb76bf71147845ee8f61d721e7f67a6556f131aa990de483139aebe29",
+            "lfs_pointer_size": 134
+          },
+          {
+            "path": "alpha_0.5/validation-00000-of-00001.parquet",
+            "size": 163195937,
+            "git_oid": "d5cef1478a095f4e6b1f21c385c3983b0d714e73",
+            "lfs_sha256": "9aca6f1c81aba70495f52ace38c07550a8666a66fbb6e43a1cc4c81d04928212",
+            "lfs_pointer_size": 134
+          }
+        ],
+        "all_files_have_lfs_sha256": true
+      },
+      "alpha_1.0": {
+        "n_files": 4,
+        "total_bytes": 1044002283,
+        "files": [
+          {
+            "path": "alpha_1.0/test-00000-of-00001.parquet",
+            "size": 160084087,
+            "git_oid": "cc0fec9b81c65dc1f4e142e11495823c7d102902",
+            "lfs_sha256": "ad1ff0b8af9e3cf1a29bad3c880b2d6fa93769a122ec069f9d49081381ac75ac",
+            "lfs_pointer_size": 134
+          },
+          {
+            "path": "alpha_1.0/train-00000-of-00002.parquet",
+            "size": 360843140,
+            "git_oid": "a5f8e62874d60817d9230973fb140da78ff5df06",
+            "lfs_sha256": "bceadde2685db85ae7207c0ce2b8dda3633ead1a866001630f4a2487e986e332",
+            "lfs_pointer_size": 134
+          },
+          {
+            "path": "alpha_1.0/train-00001-of-00002.parquet",
+            "size": 360528608,
+            "git_oid": "8ab1f95c8ec63646542aa7311e6fdde46ed91069",
+            "lfs_sha256": "325e605a6967b1d7a1557d73a944875b9fdf9dcd57d866ecc7026a8c4d8bc53e",
+            "lfs_pointer_size": 134
+          },
+          {
+            "path": "alpha_1.0/validation-00000-of-00001.parquet",
+            "size": 162546448,
+            "git_oid": "57197996517756f9f3eae145f19597836754ed5d",
+            "lfs_sha256": "ee698b35aabc65647fb8d98201435b03e8cd41a0fd901e235e1a9d5a30a41c0f",
+            "lfs_pointer_size": 134
+          }
+        ],
+        "all_files_have_lfs_sha256": true
+      }
+    },
+    "alpha_0_separate_splits_only": {
+      "n_files": 3,
+      "total_bytes": 287739,
+      "files": [
+        {
+          "path": "alpha_0/test-00000-of-00001.parquet",
+          "size": 44074,
+          "git_oid": "31b93378aad42e49326eabd565b18b54320d2087",
+          "lfs_sha256": "132e15fdf151d738f371b62ac49e5dea41a4422b1f7c86d99d4952871e0b4de9",
+          "lfs_pointer_size": 130
+        },
+        {
+          "path": "alpha_0/train-00000-of-00001.parquet",
+          "size": 200995,
+          "git_oid": "819687a43b4d04b3d0d2da0590e9fd0a907ca02c",
+          "lfs_sha256": "1c0d41fdd28081d75f2782efd15cbee4bb31a263d679a1c46221783511da75db",
+          "lfs_pointer_size": 131
+        },
+        {
+          "path": "alpha_0/validation-00000-of-00001.parquet",
+          "size": 42670,
+          "git_oid": "144523e5630126d70fa3799163e91433752739f4",
+          "lfs_sha256": "64c4e68227f391fe2822c60b70b01de73b0cae331b1b75490da46d3e96e0ccb8",
+          "lfs_pointer_size": 130
+        }
+      ],
+      "all_files_have_lfs_sha256": true
+    },
+    "alpha_0_is_splits_only": true,
+    "alpha_2_0_out_of_requested_scope": {
+      "n_files": 4,
+      "total_bytes": 1036484099,
+      "files": [
+        {
+          "path": "alpha_2.0/test-00000-of-00001.parquet",
+          "size": 157627515,
+          "git_oid": "7ef709bcd3079f686a06e4d26a85a75ffc3b5f4a",
+          "lfs_sha256": "81c8caced32f5c1c3e33cc71f14178bcefedf22b8dbc1fbfd4f62a4ace7a9ba5",
+          "lfs_pointer_size": 134
+        },
+        {
+          "path": "alpha_2.0/train-00000-of-00002.parquet",
+          "size": 359364820,
+          "git_oid": "d58cd6e17880aa6aff7cdfc42a1d9e70a9a6d303",
+          "lfs_sha256": "90e5e0056699ea275742606058891653fdf61d09f9104e2e40f226654843cc90",
+          "lfs_pointer_size": 134
+        },
+        {
+          "path": "alpha_2.0/train-00001-of-00002.parquet",
+          "size": 358373467,
+          "git_oid": "b75b71a44ee358139f5029d136655438afc52baf",
+          "lfs_sha256": "60fa13c26ad95b668e8836ef211595babcd34f665dc32944a50843656d32b6e9",
+          "lfs_pointer_size": 134
+        },
+        {
+          "path": "alpha_2.0/validation-00000-of-00001.parquet",
+          "size": 161118297,
+          "git_oid": "3f6087a3e0792afd22a39b69b51308d79c855cd0",
+          "lfs_sha256": "8d2675fe6fcd55c64bb50d9c360f902f3acf17dec7e416106e89193d8386291d",
+          "lfs_pointer_size": 134
+        }
+      ],
+      "all_files_have_lfs_sha256": true
+    },
+    "readme_sha256": "95fa4b88edb1a81c13f7c7a4babe62e09fb3b69b5490d95456af1e62d6e4692d",
+    "readme_status": 200,
+    "notes": [
+      "HF API metadata/tree only; zero parquet payload bytes downloaded by this audit.",
+      "alpha_0.1/0.5/1.0/2.0 are self-contained media parquet configs (paper fold 0 seed 109); alpha_0 contains splits-only metadata and requires bringing CREMA-D media separately.",
+      "License is ODbL v1.0; CREMA-D attribution and share-alike/attribution review remain required before any acquisition."
+    ]
+  },
+  "primary_config_bytes": {
+    "alpha_0.1": 1048430257,
+    "alpha_0.5": 1046441975,
+    "alpha_1.0": 1044002283
+  },
+  "requested_primary_configs_total_bytes": 3138874515,
+  "alpha_0_separate_splits_bytes": 287739,
+  "hm_reference_metadata": {
+    "dataset": "Hateful Memes metadata/reference audit",
+    "source_file_sha256": {
+      "src/synib/mydatasets/HatefulMemes/HM_CodeBook.py": "4bfb61f03e7ede712f0476e093d47dfe9d1a29d62ffbf27ca09e14c302abceb5",
+      "src/synib/mydatasets/HatefulMemes/HM_CB.py": "13a77bf4fe4cd050f3eaa84758b808ce2fb4076cdd6500903093cf35e2d46c3b",
+      "src/synib/mydatasets/HatefulMemes/HMDataset.py": "f3889737bda92fbea943495c61549d32a20f1979850bdeb7c1de4b5174c13c01",
+      "src/synib/mydatasets/HatefulMemes/hm_utils.py": "0c37e4891ec63531bfa28689b6d23eae7b38bc581a41994b9e96784070a1834c",
+      "run/configs/hateful_memes/default_config_hm.json": "b5c417ba669a0cd5987e0c0ac6ca1c7c524ebb6313ab45e7e34ed6fc44aa0635",
+      "run/configs/hateful_memes/tiers/small_tf_deberta.json": "2d30c9e45ed3c3fb87f5b676c2636971493988526d5d96a4a26987e13e34426c",
+      "run/hateful_memes/build_cache.sh": "a2937ccd061f039873e58b83bb6d33775ea12a4ca34d23a5214b34c6f1ec4ace",
+      "run/hateful_memes/phase_a_small_tf_deberta.sh": "1c16e4e7ae208509680bfaec3c0263ecc8b9d9117b69f22d8b38c969c81ad616",
+      "run/hateful_memes/pipeline_smoke.sh": "3cb8d16179287c5dc73197d3d1a2e9f997f2cf84a19860f57732540bbce08c3a",
+      "docs/REPRODUCE.md": "9ce02186d2f954b62d2079f0d3f14ec89a05d5b8b5b0a3563b15023077cee136"
+    },
+    "code_facts": {
+      "codebook_vision_ckpt": "openai/clip-vit-base-patch16",
+      "codebook_text_ckpt": "microsoft/deberta-v3-base",
+      "codebook_default_image_subdir": "img_clean",
+      "codebook_supports_encoder_pooling_cls": true,
+      "hm_utils_recommends_img_clean": true,
+      "hm_utils_warns_img_leaks_text_ocr": true,
+      "default_config_image_subdir": "img",
+      "default_config_valid_split": "dev_unseen",
+      "default_config_test_split": "test_seen",
+      "default_config_dataloader": "HM_MemmapDataloader",
+      "default_config_cache_root": "./data/HatefulMemes/cache_clip_b16_deberta_base",
+      "tier_encoders": [
+        {
+          "model": "HFTextEncoder",
+          "ckpt": "microsoft/deberta-v3-base",
+          "native_dim": 768
+        },
+        {
+          "model": "CLIPVisionEncoder",
+          "ckpt": "openai/clip-vit-base-patch16",
+          "native_dim": 768
+        }
+      ],
+      "tier_d_model": 512,
+      "splits_declared": [
+        "train",
+        "dev_seen",
+        "dev_unseen",
+        "test_seen",
+        "test_unseen"
+      ],
+      "labelled_splits": [
+        "train",
+        "dev_seen",
+        "dev_unseen",
+        "test_seen"
+      ],
+      "test_unseen_unlabelled": true,
+      "default_valid_split_dev_unseen": true,
+      "default_test_split_test_seen": true,
+      "discrepancy_img_vs_img_clean": "default_config_hm.json sets dataset.image_subdir='img' and phase_a/pipeline_smoke scripts pass --image_subdir img, whereas HM_CodeBook/hm_utils/build_cache default recommend img_clean and hm_utils warns img bakes text into pixels and leaks OCR. Paper A must freeze img_clean or explicitly document a separate OCR-sensitivity arm; no silent use of img is permitted."
+    },
+    "official_pages": {
+      "meta_hateful_memes_page": {
+        "url": "https://ai.meta.com/tools/hatefulmemes/",
+        "status_code": 200,
+        "content_length": 170190,
+        "content_sha256": "b11ef7a915b240553585faf7dfe5a953492c96fd4f3228531ad8f20ff562a1e8",
+        "mentions_drivendata": true,
+        "mentions_terms_or_agreement": true,
+        "mentions_hateful": true,
+        "bt_hits_checked": false
+      },
+      "drivendata_phase2_rules_page": {
+        "url": "https://www.drivendata.org/competitions/70/hateful-memes-phase-2/",
+        "status_code": 200,
+        "content_length": 86942,
+        "content_sha256": "b5475959c2b18586e590abe041f39d4fc21c386d3dcd57ed361838622cfeb628",
+        "mentions_drivendata": true,
+        "mentions_terms_or_agreement": true,
+        "mentions_hateful": true,
+        "bt_hits_checked": false
+      },
+      "drivendata_phase1_competition_page": {
+        "url": "https://www.drivendata.org/competitions/64/hateful-memes/",
+        "status_code": 200,
+        "content_length": 86793,
+        "content_sha256": "494e22ea1290d83aa07de5584d7ce3d4262aca3009a83678fed2420586329e25",
+        "mentions_drivendata": true,
+        "mentions_terms_or_agreement": true,
+        "mentions_hateful": true,
+        "bt_hits_checked": false
+      }
+    },
+    "github_metadata": {
+      "facebookresearch/mmf": {
+        "status_code": 200,
+        "html_url": "https://github.com/facebookresearch/mmf",
+        "default_branch": "main",
+        "default_branch_head_sha": null,
+        "license": "NOASSERTION",
+        "description": "A modular framework for vision & language multimodal research from Facebook AI Research (FAIR)"
+      },
+      "facebookresearch/fine_grained_hateful_memes": {
+        "status_code": 200,
+        "html_url": "https://github.com/facebookresearch/fine_grained_hateful_memes",
+        "default_branch": "main",
+        "default_branch_head_sha": null,
+        "license": "Apache-2.0",
+        "description": "Fine grained annotations extending hateful memes dataset with additional labels for identifying protected categories and attack types."
+      }
+    },
+    "access_status": "BLOCKED_ACCESS_ROUTE_METADATA_ONLY",
+    "access_notes": [
+      "Meta page states Hateful Memes is in partnership with Getty Images and available for researchers to download through DrivenData competition.",
+      "DrivenData phase-2 rules require registration and agreement to the Dataset License Agreement before access; no registration/license acceptance was performed by this audit.",
+      "SynIB hm_utils lists DrivenData challenge release and Facebook fine_grained_hateful_memes (img_clean) as sources; exact gated file manifest/checksums and model checkpoint weights remain unacquired/blocked pending researcher registration, license acceptance, and explicit acquisition approval.",
+      "No payload/checkpoint bytes downloaded; no checksums fabricated."
+    ]
+  },
+  "private_metadata_sha256": "8058625aa44daf003a33d9acfa8128a53d93ad3837310cbe7816479ee514a234",
+  "payload_download_bytes": 0,
+  "gpu_hours": 0.0,
+  "elapsed_seconds": 2.538815498352051,
+  "cpu_seconds_self": 1.942711
+}
