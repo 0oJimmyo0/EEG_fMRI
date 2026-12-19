@@ -563,6 +563,124 @@ scientifically rejected.
   configs/artifacts and P5-B0-Q private archive; do not execute P5-B1
   automatically.
 
+### E22 — P5-B1 bounded one-shot locked-test internal confirmation and independent verification (complete; locked-test partition EXPOSED)
+- **Label:** `CONFIRMATORY_INTERNAL_HELD_OUT_BOUNDED` — bounded one-shot
+  internal confirmation executed exactly once and independently verified;
+  frozen classification `INTERNAL_HELD_OUT_DIRECTIONAL_CONFIRMATION_BOUNDED`;
+  locked-test partition (5 participants/8 scans) **EXPOSED** by target access;
+  not an independent external cohort or adequate-power/causal-pretraining claim.
+- **Original research question:** Under the approved P5-A protocol/SAP, does the
+  B1440 N=3 vs N=9 supervision-allocation interaction differ between band-power
+  Ridge and frozen pretrained CBraMod Ridge (Arm A selected-alpha,
+  participant-macro ROI-macro common-reference NMSE, four training universes ×
+  twelve BIBD draws/full-support), while preserving B720 and fixed-complexity
+  controls and all frozen thresholds/statistics/secondary reporting?
+- **Experiment/implementation:** pre-access readiness and both reviewer
+  observations passed before protected access without changing frozen
+  `P5B0Q_EVALUATION_CONFIG.json` (SHA-256 `20a6c884…0010b8`) or evaluation
+  code hashes; executable guard binds P5B0Q config despite residual stale
+  textual P5B0R mentions; training-role target precision check over 15
+  training scans/544,320 elements confirmed publisher ROI columns float32 and
+  fresh production float64 decode exact historical float32 promoted to float64
+  (max abs `0.0`, cast-back bitwise equal). Immutable split verified (SHA-256
+  `be6d8f1f…f359`, fingerprint `606675d3…e33d`; train 12p/15s, dev 5p/6s,
+  locked test 5p/8s, disjoint); exact sorted locked-test allowlist derived
+  only after pre-access PASS (allowlist SHA-256 `56e32f14…c7bf54f`).
+  Authorized private v2 authorization/readiness/allowlist chain installed and
+  superseded with prior copies preserved; authorized locked-test release
+  metadata derived as exact 24-row source-object subset copied verbatim from
+  unmodified original metadata (parent SHA-256 `ae3a83c3…b14b`, subset
+  `782b58d0…543d0`). Preserved failed pre-payload Stage C attempts SLURM
+  `15452683` (12 s, failure receipt `048d919e…3d7`) and `15452690` (6 s,
+  failure receipt `cdb1cdcb…c72`) opened no source/target payload; successful
+  Stage C attempt 3 SLURM `15452693` (COMPLETED 58 s, one NVIDIA RTX A6000,
+  historical CUDA-autocast fp16 batch-16) produced EEG-only features for
+  exactly 8 scans/5 participants (567 frames/scan, support 33–533/501, locked
+  26-channel digest `0a805ee4…66d`, real EEGLAB parser, checksums before
+  decode; feature archive SHA-256
+  `064db743afd33b7ea4985585c41b16bd9224e84bf17843240582ddf711ae6f27`,
+  33,469,982 B; receipt `172987d4…c8c8a`; no target access). Stage D
+  generated/froze all 768 accepted `run_04` configurations ×8 scans predictions
+  target-free (manifest SHA-256
+  `1f6d48f838bbc2ef8229c273a38d46015f91c0b80e1fc0368b3a029eddbbaacf`,
+  493,130 B; 768 files/`1,578,146,304` B; 384 each family/budget/arm);
+  independent memory-bounded pre-E verifier recomputed all 6,144 scan arrays
+  with max abs/rel diff `0.0`; manifest SHA bound into private
+  authorization/readiness before Stage E. Stage E executed exactly once under
+  exclusive one-shot state consumed `SCORING_COMPLETE` (no rerun/reset/second
+  scoring run): complete prediction freeze verified before token, target
+  source checksums verified before decode, exact target QA (two global columns
+  drop, ordered DiFuMo-64 digest `4dfb892b…ea443`, row/trigger/frame alignment,
+  finite `(567,64)`→support 501, 8-scan/5-participant coverage, no target
+  archive), frozen accepted common-reference variances `41c7d4b3…772991` and
+  frozen budget-local archive `14ce89d5…7f283f3`/metadata
+  `ff14423e…bfb7f` consumed unchanged, unchanged P5-A SAP. Primary Arm A
+  B1440 interaction **-0.02318298013940363**, all 5/5 anonymized participant
+  interactions negative, exact sign-flip one-sided `1/32=0.03125` (minimum
+  attainable)/two-sided `2/32=0.0625`, bootstrap 95% interval
+  `[-0.0340825722, -0.0119041190]` (descriptive; seed 20261221/10000/126
+  multisets), frozen classification
+  **INTERNAL_HELD_OUT_DIRECTIONAL_CONFIRMATION_BOUNDED**. Controls: Arm A
+  B720 `-0.0501193702` (4/5 negative, one-sided p=.0625, classification
+  `DIRECTIONAL_UNDERPOWERED_OR_DESCRIPTIVE`); C-fixed B1440
+  `-0.1288772172` (5/5, p=.03125); C-fixed B720 `-0.0801692915` (5/5,
+  p=.03125); controls cannot replace/rescue primary. Absolute N3→N9 benefits
+  primary: BP `0.0316311397`, PT `0.0084481596`; all secondary/descriptive/
+  per-universe/per-draw/ranking/achieved-alpha-df results in
+  `P5B1_RESULTS.md/.json`. Separate read-only independent final verification
+  (no Stage E call/second scoring run/state change) reconstructed coverage,
+  metrics, aggregations, interactions, exact 32-pattern rational sign-flip,
+  bootstrap/descriptives and classification with **0 errors** within
+  pre-outcome-frozen 1e-12 tolerance and exact counts/labels. Deliverables
+  under `pilot/transfer/p5/`: `P5B1_PRE_ACCESS_READINESS.md`,
+  `P5B1_EXECUTION_REPORT.md`, `P5B1_TECHNICAL_QA_REPORT.md`,
+  `P5B1_PREDICTION_FREEZE_RECEIPT.json`, `P5B1_RESULTS.md`,
+  `P5B1_RESULTS.json`, `P5B1_INDEPENDENT_VERIFICATION_REPORT.md`,
+  `P5B1_RESOURCE_LEDGER.md`, `P5B1_SCIENTIFIC_DECISION.md`,
+  `P5B1_EXPOSURE_AND_CLOSEOUT_RECORD.md`, `P5B1_VERIFICATION_RECEIPT.json`.
+- **Source/commit references:** base commit
+  `90dcb833b2994491475ef156a80fc87e8d169219`; authorization record commit
+  `88fc683c7e2fb99465034731421334e1ee0f8d41`; preserved P5-B0/P5-B0-R/P5-B0-Q
+  configs/code hashes/receipts; public results SHA-256 `84de14a5…497488`;
+  prediction freeze receipt `9edf1135…a51202`; verification receipt
+  `c6b2be4f…767e7`; public-safe verifier private hashes recorded in execution/
+  verification reports (private receipts/history preserved owner-only).
+- **Verification status:** PASS — pre-access checks & 27-test regression suite
+  PASS before production execution; Stage C EEG-only QA PASS; Stage D
+  target-free prediction freeze + independent pre-E recomputation PASS (max
+  diff 0.0); Stage E exactly-once one-shot scoring PASS with order/checksum/
+  target-QA flags true and no target archive; independent final read-only
+  verification PASS 0 errors within pre-frozen 1e-12 tolerance/exact counts/
+  classification. Resource caps satisfied: exactly 5 locked-test participants/
+  8 scans; new dataset transfer 0 B (all 24 authorized release objects local,
+  374,440,632 B); final private storage `2,452,556,252` B ≤5,000,000,000 B;
+  known process CPU ≈`0.053` core-h/conservative allocated bound ≤0.25 ≤8;
+  one A6000 actual `0.02111` GPU-hours including failed pre-payload attempts
+  ≤0.5; zero new checkpoints/neural training/Ridge refits; one Stage E
+  invocation. Preserved failed attempts 1/2 with receipts; no development-
+  role payload/outcome, external dataset or ACM MM access; P4-S0 NO-GO
+  preserved.
+- **Scientific outcome:** bounded internal held-out directional confirmation
+  of the frozen primary representation-by-allocation interaction (negative in
+  5/5 held-out participants; exact one-sided p=.03125 minimum attainable;
+  two-sided p=.0625; bootstrap interval wholly negative), with supporting B720
+  Arm A directional/underpowered (4/5, one-sided p=.0625) and C-fixed controls
+  also negative. Five held-out participants/eight scans are from the same
+  NeuroBOLT release and are now **EXPOSED**, not an independent external cohort;
+  no adequate-power, external-generalization or causal pretraining-specific-
+  advantage claim. No rescue/alternate endpoint/additional analysis.
+- **Supports / does not support:** supports bounded internal confirmation
+  wording and a technical/statistical result for the ICME paper subject to
+  explicit limitations; does not support external generalization, adequate
+  power, causal pretraining-specific advantage, treating the locked-test
+  partition as untouched/reusable, P4-S0 NO-GO reversal or ACM MM modification.
+- **Current relevance/dependency:** P5-B1 complete/closed immediately before
+  stop; one-shot state consumed `SCORING_COMPLETE`; preserve private receipts,
+  failed pre-payload attempts, predictions, targets-in-memory prohibition,
+  historical artifacts and accepted `run_04`; do not rerun/Stage E or extend
+  automatically; any future work requires separate explicit reviewer
+  authorization and fresh governance/protocol chain.
+
 ### E19 — P5-B0 confirmatory implementation and training-only freeze (complete; P5-B1 proposed not authorized)
 - **Label:** `ACTIVE_SUPPORTING_EVIDENCE` (completed training-only
   implementation/freeze and independent refit verification; no locked-test or

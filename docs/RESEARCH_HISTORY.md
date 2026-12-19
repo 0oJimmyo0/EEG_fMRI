@@ -279,6 +279,57 @@ receipts are preserved; nothing here should be read as authorizing execution.
   reference read review, one-shot governance) recorded in
   `P5B0R_READINESS_DECISION.md`; P4-S0 NO-GO preserved.
 
+## P5-B1 locked-test internal confirmation (2026-12-19)
+
+- **Pre-access/allowlist/authorization:** all pre-access readiness checks passed
+  before any locked-test payload was opened; executable guard binds
+  `P5B0Q_EVALUATION_CONFIG.json` SHA-256 `20a6c884…0010b8` (residual stale
+  textual P5B0R mentions non-executable; code/config hashes unchanged); training
+  target precision observation confirmed publisher float32 ROI columns and
+  exact float64 promotion (max abs diff `0.0`, cast-back bitwise equal), no
+  precision/method change. Immutable split hash/fingerprint/roles verified
+  (train 12p/15s, dev 5p/6s, locked test 5p/8s disjoint) and exact locked-test
+  allowlist derived only after pre-access PASS. Private v2 authorization/
+  readiness/allowlist chain installed and superseded with prior copies/hashes
+  preserved; authorized locked-test release metadata subset copied verbatim
+  from unmodified original metadata (parent SHA-256 `ae3a83c3…b14b`) after two
+  preserved pre-payload Stage C failures (SLURM `15452683`, 12 s, original
+  metadata non-LFS non-source doc rows; `15452690`, 6 s, private driver
+  metadata-path mismatch; no payload read; regression 27/27 PASS rerun before
+  retry). All 24 authorized release objects were already local
+  (`374,440,632` B; new transfer 0 B).
+- **Stage C/D/E:** successful Stage C SLURM `15452693` (58 s, one NVIDIA RTX
+  A6000 historical CUDA-autocast fp16 batch-16) produced EEG-only features for
+  8 locked-test scans/5 participants (locked 26-channel order, real EEGLAB
+  parser/checksums before decode, 567 frames/support 33–533; feature archive
+  SHA-256 `064db743…6f27`, 33,469,982 B; target never opened). Stage D froze
+  all 768 accepted `run_04` configurations ×8 scans predictions target-free
+  (manifest SHA-256 `1f6d48f8…bbacf`, 768 files/`1,578,146,304` B; independent
+  pre-E recomputation max abs/rel diff 0.0; manifest SHA bound into private
+  authorization/readiness before Stage E). Stage E executed exactly once under
+  one-shot state consumed `SCORING_COMPLETE` with prediction-freeze-before-
+  target, checksum-before-decode, exact target QA, frozen common-reference/
+  budget-local archives and unchanged P5-A SAP.
+- **Results/verification:** primary Arm A B1440 interaction
+  `-0.02318298013940363`, 5/5 anonymized participant interactions negative,
+  exact sign-flip one-sided `1/32=0.03125`/two-sided `2/32=0.0625`, bootstrap
+  95% interval `[-0.0340825722, -0.0119041190]`, classification
+  `INTERNAL_HELD_OUT_DIRECTIONAL_CONFIRMATION_BOUNDED`; controls Arm A B720
+  `-0.0501193702` (4/5, p=.0625, underpowered/descriptive), C-fixed B1440
+  `-0.1288772172` and B720 `-0.0801692915` (both 5/5, one-sided p=.03125).
+  Read-only independent final verification (no Stage E re-invocation/second
+  scoring run/state change) returned 0 errors within pre-outcome-frozen 1e-12
+  tolerance with exact counts/sign-flip/classification. Public deliverables
+  under `pilot/transfer/p5/P5B1_*`; private receipts/failed attempts/consumed
+  state preserved. Resource caps satisfied (5p/8s; transfer 0 B; final private
+  storage `2,452,556,252` B; known process CPU ≈`0.053` core-h/conservative
+  allocated ≤0.25 of 8; GPU actual `0.02111` of 0.5 including failed attempts;
+  0 refits/checkpoints/neural training). **Locked-test partition EXPOSED** by
+  target access; development untouched; bounded internal held-out confirmation
+  only (n=5, exact tests minimum p=.03125/.0625, ≤126 bootstrap multisets; no
+  external-cohort/adequate-power/causal-pretraining-specific-advantage claim).
+  P4-S0 NO-GO and ACM MM isolation preserved; STOP after P5-B1.
+
 ## 6. ACM MM (separate track)
 
 Documents in this branch under `pilot/ACMMM_POSITIONING.md` and old root
