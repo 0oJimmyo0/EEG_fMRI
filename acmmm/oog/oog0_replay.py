@@ -550,8 +550,8 @@ def verify_and_replay() -> dict[str, Any]:
                 W_re = best_o["W"]
                 lam_re = best_o["lambda"]
             else:
-                W_re = best[m]["W"]
-                lam_re = best[m]["lambda"]
+                W_re = best[method]["W"]
+                lam_re = best[method]["lambda"]
             W_methods[method] = W_re
             stored = cfg["methods"][method]
             if stored["lambda"] != float(lam_re):

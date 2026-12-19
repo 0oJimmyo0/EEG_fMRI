@@ -1025,7 +1025,9 @@ def assessment_metrics(
         "oracle_nullspace_recovery_fraction": oracle_null_recovery_fraction,
         "nullspace_excess_pop": null_pop_excess,
         "nullspace_mse_pop": null_pop_risk,
-        "nullspace_nmse_pop": null_pop_risk / null_energy_pop if null_energy_pop > 0 else 0.0,
+        "nullspace_nmse_pop": (
+            null_pop_risk / null_energy_pop if info["null_dim"] > 0 and null_energy_pop > 0 else 0.0
+        ),
         "heldout_inside_mse": heldout_metrics["A_held_in"]["mse"],
         "heldout_inside_nmse": heldout_metrics["A_held_in"]["nmse"],
         "heldout_outside_mse": heldout_metrics["A_held_out"]["mse"],
