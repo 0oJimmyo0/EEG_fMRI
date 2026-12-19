@@ -1,0 +1,143 @@
+{
+  "schema_version": "paper_a_a1p_final_verification_receipt_v1",
+  "status": "PASS",
+  "contract_sha256": "0db41d36939380b22bb1e24fa319d3ba95436ab9d062873fdaa57156b9e7edc4",
+  "official_emap_sha256": "7596430f0e66883bde53310c8c85ca15809abfdaa5e2f99db638248ebc82014e",
+  "source_files_sha256": {
+    "acmmm/paper_a/adapter.py": "125dcfd521b78ad55911dbb465aaa34b1c4a2b8c75d26ba4e1412882584c3b35",
+    "acmmm/paper_a/independent_replay.py": "18d3cf474752018977fe107f378adfd36e9919368a84df0b6194f05b950ea859",
+    "acmmm/paper_a/synthetic_verification.py": "e966f7ecc55b26b4a226ff423daa757867d71f2fc2ce3b3b14846328bb498e23",
+    "acmmm/til/baselines/models_v3p.py": "54a01e47f2f184785db0fc80ebe557f2f5238ceb9d395100dac7e5e34e0df1aa",
+    "acmmm/til/baselines/models_v2.py": "976d1f852ac203dff5f59b8ec5be129709e97695adb04782f3c4f2452f52a346",
+    "acmmm/til/baselines/models.py": "00cb74021c9d02844553f35ad201204d174c4fd1741a5113d14a7fe810a78494",
+    "acmmm/til/diagnostics/interventions.py": "e436e84104c22e59150e91316c1f57786309deec33d8028c231d87c37ac8a786",
+    "acmmm/til/diagnostics/til1h_hac_runner.py": "c46e7742e7951b39714fde2ce479761ddea464d0efa515c07764c5aa629bd5a3",
+    "acmmm/til/diagnostics/til1h_synthetic_qual.py": "50766d0aa0181dfee3f4c3aa31075ea7cf86b3d42bfffe2148d99386457d2496",
+    "acmmm/til/diagnostics/til1p_synthetic_qual.py": "f48b7c3ac7c6e2369097ffa4973c692e521ff31a8cd3ce5ce6088b4c11c9bd3e"
+  },
+  "controls_S1_S8": {
+    "S1_structural_metrics_capacity_integrity": true,
+    "S2_additive_only_control": true,
+    "S3_til1h_additive_fixture": true,
+    "S4_interaction_positive_control": true,
+    "S5_interaction_destroying_compression": true,
+    "S6_readout_underfit_control": true,
+    "S7_calibration_sensitivity": true,
+    "S8_ineffective_re_pairing_control": true
+  },
+  "all_controls_S1_S8_passed": true,
+  "control_values_summary": {
+    "S2_additive_only": {
+      "mean_U_dev": 0.08153680846329675,
+      "mean_U_conf": 0.07683516852642563,
+      "mean_abs_I_dev": 0.01402967886270523,
+      "mean_abs_I_conf": 0.008403819950665026
+    },
+    "S3_til1h_additive": {
+      "U_dev": 0.2584812787271192,
+      "abs_I_dev": 0.005109057373018588,
+      "calibration_all_passed": true
+    },
+    "S4_interaction_positive": {
+      "mean_I_dev": 0.28841473151642816,
+      "mean_I_conf": 0.246584127334185,
+      "I_dev_per_seed": [
+        0.2447175496477899,
+        0.3321119133850664
+      ],
+      "I_conf_per_seed": [
+        0.23106167138632167,
+        0.26210658328204833
+      ]
+    },
+    "S5_compression": {
+      "oracle_max_abs_I": 1.1102230246251565e-16,
+      "oracle_max_U_diff_vs_full": 1.1473044736476368e-12,
+      "mean_abs_I_dev": 0.010444099712315302,
+      "mean_abs_I_conf": 0.010518735737626683,
+      "mean_U_dev": 0.05821961899448025,
+      "mean_U_conf": 0.05316509865453534
+    },
+    "S6_underfit": {
+      "oracle_full_I_dev": 0.11932782059882491,
+      "underfit_mean_abs_I_dev": 0.011621030337571059,
+      "underfit_mean_abs_I_conf": 0.018194405835621263,
+      "standard_mean_I_dev": 0.15135427811188748,
+      "standard_minus_underfit_mean_I_dev": 0.14749055461803853
+    },
+    "S7_calibration": {
+      "pure_label_shift_all_passed": true,
+      "n_adapter_calibration_gates": 32,
+      "all_adapter_calibration_gates_passed": true
+    },
+    "S8_ineffective_control": {
+      "changed_pair_count": 0,
+      "changed_pair_fraction": 0.0,
+      "n_total": 8,
+      "n_strata": 8,
+      "n_singleton_strata": 8,
+      "effective_strata": 0,
+      "n_eligible_samples": 0,
+      "effective": false,
+      "status": "ineffective_control",
+      "reason": "no_eligible_strata",
+      "modality_b_max_abs_diff": 0.0
+    }
+  },
+  "S9_independent_replay_and_tests": {
+    "replay_receipt_sha256": "2f54869186d9f37ab6da85c34e4aa84b9b8968b61a8bcb4bbf5215df13607f57",
+    "replay_status": "VERIFIED",
+    "n_value_checks_core": 14398,
+    "max_abs_diff_core": 0.0,
+    "max_abs_diff_provenance": 9.5367431640625e-07,
+    "n_gate_checks": 208,
+    "all_gates_passed": true,
+    "tests_suite": "acmmm/paper_a/tests",
+    "tests_total": 16,
+    "tests_passed": 16,
+    "tests_failed": 0,
+    "tests_errors": 0,
+    "tests_elapsed_seconds": 9.734,
+    "tests_log_sha256": "617d585809397e13c27b78b834361a4f5f03ed31439379ba13158e09b2b46724",
+    "fail_closed_categories": [
+      "incorrect NLL metric",
+      "role/group leakage",
+      "assessment-informed fitting/selection",
+      "invalid donor permutations",
+      "identity-only interventions",
+      "nonfinite logits",
+      "incorrect EMAP subset identity",
+      "incorrect comparator selection",
+      "corrupted replay receipts",
+      "clean replay",
+      "no production imports in replay"
+    ],
+    "n_value_checks_provenance": 693
+  },
+  "S10_resources_and_scope": {
+    "cpu_core_hours_measured": 0.01567,
+    "cpu_core_hours_conservative_upper": 0.03,
+    "cpu_core_hours_ceiling": 2.0,
+    "gpu_hours": 0.0,
+    "private_synthetic_storage_bytes": 16540432,
+    "private_synthetic_files": 17,
+    "worktree_paper_a_bytes": 326256,
+    "additional_storage_megabytes_approx": 16.867,
+    "additional_storage_ceiling_mb": 200,
+    "downloads_bytes": 0,
+    "checkpoint_downloads": 0,
+    "package_downloads": 0,
+    "real_data_training": 0,
+    "real_data_rescoring": 0,
+    "gpu_sessions": 0,
+    "private_logs": {
+      "synthetic_run_log_sha256": "6954aca9b599502bcc0a87153a279f34048b8f1a050ae7083440d036d8e7f339",
+      "replay_run_log_sha256": "ba051a3cf8a0cdcbf72541ad4e785772e248d9298797e01f941a1e94e890b9bf",
+      "tests_run_log_sha256": "617d585809397e13c27b78b834361a4f5f03ed31439379ba13158e09b2b46724"
+    }
+  },
+  "public_receipts_sha256": {
+    "A1P_SYNTHETIC_RECEIPT.json": "dc5dcd7713bd9354a695cb453d0a4e5946c3ba8926c24b5ed12f48ec9c202a13",
+    "A1P_REPLAY_RECEIPT.json": "2f54869186d9f37ab6da85c34e4aa84b9b8968b61a8bcb4bbf5215df13607f57"
+  }
+}
