@@ -3,7 +3,7 @@
 **Branch:** `codex/acmmm-robust-fusion`
 **Worktree:** `.work/acmmm-robust-fusion`
 **Verified Base Commit:** `bcc0ae0ac1db98952f973b640fbc15230576ea3e`
-**Scope:** B0 research preparation only. This file is branch-specific and does not modify historical `acmmm/planning/DECISION_LOG.md` decisions. Historical decisions remain preserved.
+**Scope:** B0 research preparation (PB-D-001..006) and B1A literature/novelty/problem qualification audit (PB-D-007 onward). This file is branch-specific and does not modify historical `acmmm/planning/DECISION_LOG.md` decisions. Historical decisions remain preserved.
 
 ---
 
@@ -50,3 +50,35 @@
 - **Decision:** Create `acmmm/paper_b/B0_REUSABLE_BASELINES.md` inventorying existing publicly tracked modules and read-only private artifacts with paths/sizes/hashes/status/access boundaries; create `acmmm/paper_b/B0_PROBLEM_QUALIFICATION_SPEC.md` as a proposed future protocol (natural shifts, controlled modality degradation, unimodal references, strong source-selected additive pool, calibration controls, evidence matrix for reliability vs calibration/prior/representation/finite-sample). Neither file authorizes execution or new architecture.
 - **Protocol defaults:** provisional material effect threshold `0.02` NLL from existing TIL contract and proposed gates are for researcher review/freeze only; no methodology changes were made or implied for historical experiments.
 - **B0 stop:** B0 deliverables complete after verification/commit/push; stop and await explicit researcher review/approval. TIL-2 remains blocked; no method development, experimental qualification, downloads, training, rescoring, or sealed access authorized.
+
+---
+
+## PB-D-007 — B1A scope freeze and source-integrity discipline
+
+- **Decision:** Treat B1A as a read-only literature/metadata/evidence audit within caps **0 GPU-hours, ≤4 CPU-core-hours, ≤500 MB additional storage, ≤500 MB source/literature transfer**. No datasets/checkpoints downloaded, no training, no assessment scoring/rescoring, no sealed-partition access, no new architecture implementation, no B1B/B2 launch. Work only in `.work/acmmm-robust-fusion` from verified B0 closeout `f71792d4c15945aea1bb48150238cf63c884e189`; preserve all B0/historical artifacts, decisions, and worktrees.
+- **Source discipline:** Use official proceedings/journal/OpenReview/PMLR/CVF/arXiv/journal pages and official repositories; classify every source by integrity (peer-reviewed main/journal, workshop, under review, preprint, metadata-only/uncertain) and code status (official repo SHA snapshot, located/no frozen revision, none located). Record repository HEAD SHAs as access-date snapshots, not archived clones/audits; explicitly state targeted-review non-exhaustiveness, full-text limitations, preprint instability, and OR “multimodal DRO” terminology collision.
+
+## PB-D-008 — Literature and novelty screening outcome
+
+- **Decision:** Record that broad MMDG problem/benchmark space and adaptive/reliability/uncertainty/risk-constrained/calibration/DRO method space are heavily preempted by 2023–2026 work (including CRMT, CML, QMF, CoRiM, HAF, CPSC, SimMLM, ACR, GMF, AdaPCL, AdaPGC, CaRot, READ, MMDG-Bench, ModalBed, imbalance methods, DRO records, etc.). **No defensible conceptual method novelty survives the targeted search**; search is not exhaustive and full-text audit remains required before formal related-work claims. Do not manufacture a gap from terminology absence. Generic “risk-constrained complementary learning” or reliability/uncertainty/DRO fusion cannot be claimed as novel.
+- **Deliverables:** `B1A_LITERATURE_REVIEW.md`, `B1A_NOVELTY_MATRIX.md`.
+
+## PB-D-009 — B0 failure-mode audit outcome (no rescoring)
+
+- **Decision:** Audit B0 evidence read-only without rescoring; preserve all values/receipts. Verified 19 config/interface rows span **two development families (HAC, HUST)**; seeds, HAC interfaces R00/R10/R01/R11, HAC LODO configs, and HUST speed folds are not independent families (0 untouched independent confirmation families). SAB 19/19 means; TAD 7/19 means (specific development cells; HC R11 `-0.0019` marginal below provisional `0.02`); TMD 8/19 means; TAD/TMD are non-equivalent (HC R10 TMD without TAD; AC/HUST 5HZ positive interaction offset; HUST time-matched 5HZ keeps TAD `-0.6380` but removes mean TMD to `+0.0373`). Absolute degradation is common for unimodal and fusion models and not fusion-specific. Calibration (HAC TIL-1H ECE/temps; TIL-1P ECE absent; HUST 30/160 temps at lower bound `T≈0.049787`/unstable), representation/interface, missing prior diagnostics, finite-sample/group variability, historical implementation/fidelity issues, and benchmark limitations remain explicit.
+- **Causal/generalization boundary:** Modality reliability change is **not established as cause**; no universal negative transfer, additive-only optimality, or method-contribution claim. Historical TIL decisions preserved. Deliverable: `B1A_FAILURE_MODE_AUDIT.md`.
+
+## PB-D-010 — Benchmark feasibility and conditional panel
+
+- **Decision:** Recommend for researcher consideration only a conditional five-family primary panel: **HAC, HUST, CREMA-D, AVE, FakeAVCeleb** — HAC/HUST as existing development/sensitivity anchors (not independent confirmation; HUST official baseline partial/architecture-only; HAC official ERM single-seed/shims/protocol-distinct), and **CREMA-D, AVE, FakeAVCeleb** as three new candidate independent families. **EPIC-KITCHENS-100** deferred as secondary scale-up (~741.2 GiB full, noncommercial, official-vs-MMDG adaptation split/leakage audit needed). All new-family gates (license/DUA, provider manifest size, natural-shift definition, leakage-resistant role/identity/actor/source splits, feature provenance, official fidelity, power/resource freeze) must pass before future scoring; **no new acquisition is authorized**.
+- **Unresolved risks:** CREMA-D no single official split/actor leakage/natural-shift weakness; AVE license unconfirmed/YouTube-AudioSet overlap/third-party size unverified; FakeAVCeleb exact payload unverified, DUA/noncommercial terms, 500 identities require identity-disjoint roles; HAC/HUST structural/fidelity limits. Deliverable: `B1A_BENCHMARK_FEASIBILITY.md`.
+
+## PB-D-011 — Prospective B1B protocol proposed (not authorized)
+
+- **Decision:** Document a proposed, freeze-ready but **not authorized** B1B problem-qualification protocol refining B0 spec: target-information taxonomy (source-only DG vs UDA vs TTA vs non-deployable oracle), strong unimodal/additive pools, fixed interaction comparator, source-only selection/calibration, metric set/group-seed uncertainty, natural shifts + paired controlled modality degradation, calibration/prior/representation/finite-sample controls, existing remedy tiers (analysis-only; simple controls; published references only if separately approved; no new architecture in B1B), provisional materiality `δ_U=0.02` NLL from prior TIL contract with non-retroactive threshold/decision rules, dataset-family gates, verification/persistence/stop conditions. No execution, publication of historical ECE gaps filled, or rescoring implied.
+- **Boundary:** Protocol is conditional documentation pending researcher novelty/benchmark revision; `TIL-2` remains blocked. Deliverable: `B1A_B1B_PROSPECTIVE_PROTOCOL.md`.
+
+## PB-D-012 — Candidate directions and final B1A decision
+
+- **Decision:** Assess three distinct candidates: **A** prospective multi-family diagnostic qualification of `U/I/M`/additive-vs-total harm (only narrow residual; conditional/not launch without researcher-led benchmark/novelty revision; low method novelty, crowded benchmark space); **B** risk-constrained/certifiable complementary learning (strongly preempted; not recommended; retire/radically reformulate only with genuinely new formal problem); **C** reliability/uncertainty/calibration/DRO-conditioned fusion (strongly preempted and empirically under-supported reliability cause; not recommended; retire unless radically distinct formalization). **Final B1A recommendation (exactly one): `NOVELTY OR BENCHMARK REVISION REQUIRED`.** No direction is justified for immediate B1B/B2.
+- **Stop state:** Stop after B1A for researcher review. Exact next task is researcher-led novelty/benchmark revision or retirement decision; no computational work authorized; do not launch B1B/B2 or alter `TIL-2` without explicit written authorization and fresh scoped protocol/receipt. Deliverables: `B1A_CANDIDATE_RESEARCH_DIRECTIONS.md`, `B1A_RESOURCE_PROPOSAL.md`, `B1A_FINAL_REPORT.md`.

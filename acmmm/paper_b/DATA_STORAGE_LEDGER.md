@@ -1,45 +1,52 @@
-# DATA_STORAGE_LEDGER.md — ACM MM Paper B B0 (`codex/acmmm-robust-fusion`)
+# DATA_STORAGE_LEDGER.md — ACM MM Paper B B1A (`codex/acmmm-robust-fusion`)
 
 **Branch:** `codex/acmmm-robust-fusion`
 **Worktree:** `.work/acmmm-robust-fusion`
-**Verified Base Commit:** `bcc0ae0ac1db98952f973b640fbc15230576ea3e`
-**B0 scope:** Documentation/recovery only. No new dataset downloads, checkpoint downloads, training, assessment rescoring, sealed-partition access, or new private caches. Existing private caches reused read-only.
+**Verified Base Commit (B0 start):** `bcc0ae0ac1db98952f973b640fbc15230576ea3e`
+**Verified B0 Closeout / B1A Start HEAD:** `f71792d4c15945aea1bb48150238cf63c884e189`
+**B1A scope:** read-only literature/metadata/evidence audit and public-safe documentation only. **No dataset or checkpoint downloads, no source-repository clones, no training, no assessment scoring/rescoring, no sealed-partition access, no new private caches.** Existing private caches reused read-only where inspected; all B0 historical artifacts/decisions preserved.
 
 ---
 
-## 1. B0 New/Updated Public-Safe Files (Committed to Branch)
+## 1. B1A New/Updated Public-Safe Files (Committed to Branch)
 
-| Path | Purpose | Approx. size (bytes) |
+| Path | Purpose | Size (bytes; measured at content milestone) |
 |---|---|---:|
-| `acmmm/paper_b/B0_FAILURE_MODE_EVIDENCE.md` | Recovered HAC/HUST results, failure-mode matrix, calibration consolidation | ~30,000 |
-| `acmmm/paper_b/B0_IMPLEMENTATION_AUDIT.md` | Additive/selection/normalization/optimization/calibration/official-baseline audit | ~19,000 |
-| `acmmm/paper_b/B0_REUSABLE_BASELINES.md` | Public/private reusable baseline, state, prediction, manifest, verification inventory | ~18,000 |
-| `acmmm/paper_b/B0_PROBLEM_QUALIFICATION_SPEC.md` | Proposed future multi-dataset qualification protocol + evidence matrix | ~16,000 |
-| `acmmm/paper_b/B0_FINAL_HANDOFF.md` | B0 closeout/handoff, verification and resource accounting | ~8,000 |
-| `acmmm/paper_b/HANDOFF.md` | Branch-specific handoff | ~4,000 |
-| `acmmm/paper_b/DECISION_LOG.md` | Branch-specific decisions PB-D-001..006 | ~6,000 |
-| `acmmm/paper_b/PROGRESS_TRACKER.md` | Branch-specific B0 progress tracker | ~5,000 |
-| `acmmm/paper_b/DATA_STORAGE_LEDGER.md` | This ledger | ~3,000 |
-| `MEMORY.md` (root) | Updated persistent branch memory (~1,500–2,500 tokens) | ~10,000–14,000 |
-| **Total B0 incremental storage (approx.)** | **Public-safe documentation only** | **< 0.15 MB**, well under `100 MB` cap |
+| `acmmm/paper_b/B1A_LITERATURE_REVIEW.md` | Source-integrity-classified literature/code/benchmark review and priority competitor profiles | 40,019 |
+| `acmmm/paper_b/B1A_NOVELTY_MATRIX.md` | Claim-to-prior-work preemption matrix, threats, non-novel components, residual space | 24,008 |
+| `acmmm/paper_b/B1A_FAILURE_MODE_AUDIT.md` | B0 HAC/HUST failure-mode/evidence audit, independent-unit/comparator/calibration limitations, claim classifications | 27,520 |
+| `acmmm/paper_b/B1A_BENCHMARK_FEASIBILITY.md` | HAC/HUST/EPIC/CREMA-D/AVE/FakeAVCeleb feasibility, gates, conditional panel | 23,820 |
+| `acmmm/paper_b/B1A_B1B_PROSPECTIVE_PROTOCOL.md` | Proposed not-authorized B1B protocol: target-info taxonomy, comparators, metrics, degradation, remedies, thresholds, verification | 39,473 |
+| `acmmm/paper_b/B1A_CANDIDATE_RESEARCH_DIRECTIONS.md` | Three candidate directions with competitors, novelty, falsifiability, cost, ACM MM assessment, recommendations | 25,001 |
+| `acmmm/paper_b/B1A_RESOURCE_PROPOSAL.md` | B1A actual accounting + inactive conditional future B1B/B2 envelopes | 12,145 |
+| `acmmm/paper_b/B1A_FINAL_REPORT.md` | B1A closeout, exact final decision, blockers, resources, exact next authorized task | 18,951 |
+| `acmmm/paper_b/HANDOFF.md` | Branch-specific B1A handoff (updated) | Updated public-safe Markdown (see current file) |
+| `acmmm/paper_b/DECISION_LOG.md` | Branch-specific decisions PB-D-001..013 (updated; B0 decisions preserved) | Updated public-safe Markdown (see current file) |
+| `acmmm/paper_b/PROGRESS_TRACKER.md` | Branch-specific B1A progress/closeout tracker | Updated public-safe Markdown (see current file) |
+| `acmmm/paper_b/DATA_STORAGE_LEDGER.md` | This ledger (updated) | Updated public-safe Markdown (see current file) |
+| `MEMORY.md` (root) | Persistent branch memory (~1,500–2,500 tokens; public-safe) | Public-safe Markdown |
+| **Measured B1A report total (eight B1A docs)** | Public-safe literature/diagnostic/report documentation only | **210,937 B (~0.20 MiB)** |
+| **Incremental branch storage including planning/memory updates** | Public-safe Markdown only | **~0.25 MB, far below 500 MB cap** |
 
-No raw recordings, private manifests, sample IDs, predictions, model states, checkpoints, credentials, or private numerical caches are staged for commit. Exact actual sizes are re-checked before final commit/push in `B0_FINAL_HANDOFF.md`.
+No raw recordings, private manifests, sample IDs, predictions, model states, checkpoints, credentials, or private numerical caches are staged or committed. Exact B1A closeout commit/remote verification state is recorded in `HANDOFF.md` / `PROGRESS_TRACKER.md` / `DECISION_LOG.md`.
 
-## 2. Existing Private Read-Only Caches (Not Modified by B0)
+---
 
-All private roots live outside Git worktree under existing project storage. Paths under `/panfs/accrepfs.vampire/data/neurogroup/mingyangjiang/EEGxPlore/acmmm-data/` resolve to the same filesystem as `/data/neurogroup/mingyangjiang/EEGxPlore/acmmm-data/`. B0 read only selected existing aggregate/result/metric files and inspected directory/size metadata; no private file was written, copied, deleted, or staged.
+## 2. Existing Private Read-Only Caches (Not Modified by B1A)
 
-| Existing private root / artifact group | Measured/recorded size (existing; informational) | B0 access / transfer |
-|---|---|---|
-| `acmmm-data/til1h-hac/` (HAC payload/extracted/derived features/official ERM workdir/results/model states) | TIL-1H report: `til1h-hac` + `til1h-results` = `18,670,991,449` B apparent (~`17.39 GiB`) of historical `30 GiB` cap; components measured: `official_erm/code` `2,143,367,317` B, `results/model_states_v1` `54,508,410` B (15 files), raw zips/extracted/derived features existing | Read-only metadata/selected aggregate fields; 0 B new transfer/writes |
-| `acmmm-data/til1h-hac/derived/features_v1/` (HAC R00 features/catalog/receipt) | `40,447,834` B directory (5 files) | Read-only metadata/hash verification |
-| `acmmm-data/til1h-results/` (HAC public-safe aggregates/receipts/synthetic/logs) | `8,915,120` B directory (64 files) | Read-only JSON receipt/aggregate checks |
-| `acmmm-data/til1p-results/` (HAC P1/P2/P3/P4 features, assessment, states, synthetic, logs) | TIL-1P report total `3,353,237,080` B (~`3.123 GiB`); `assessment_v1` `2,516,553,978` B (incl. `model_states_v1` 60 files `2,450,208,749` B; `pre_sd_fix` `18,856,672` B); features `~769 MB` | Read-only aggregate/private JSON metadata; 0 B writes/transfer |
-| `acmmm-data/til1-hust/` (HUST raw TXT + receipt) | `234,426,922` B (24 raw files `234,422,288` B + receipt `4,634` B) | Read-only receipt/metadata; no raw data reads beyond prior verified extraction; 0 B writes |
-| `acmmm-data/til1-results/` (HUST/MMSA TIL-1D results/preds/Gate C/replay) | `7,758,570` B (4 files) | Read-only JSON receipt/Gate C metadata; 0 B writes |
-| `acmmm-data/til1v-results/` (HUST/MMSA TIL-1V results/preds/receipts/audits) | `4,251,863` B (5 files + receipts) | Read-only JSON result/receipt metadata; 0 B writes |
-| `acmmm-data/til-refs/` (pinned official references MMDG/EMAP/MRO/LSMI etc.) | Existing private reference cache, unchanged | Read-only source inspection/hash verification; 0 B transfer |
-| `acmmm-data/envs/hac-mmdg-py310/`, `acmmm-data/natview-mm2a2/.../venv-nifti/` | Existing isolated environments, unchanged | Not executed/modified in B0; 0 B installs |
-| Other `acmmm-data/` roots (`natview-mm2a2`, `ds002725-mm4a`, `ds006040-mm5bo`, `gt*`, `ev*`, etc.) | Not accessed by B0 | Untouched; sealed/reserved partitions not accessed |
+All historical private roots live outside the Git worktree under existing project storage (`/panfs/accrepfs.vampire/data/neurogroup/mingyangjiang/EEGxPlore/acmmm-data/`, resolving to the same filesystem as `/data/neurogroup/mingyangjiang/EEGxPlore/acmmm-data/`). B1A read only selected already-persisted public-safe/aggregate/receipt metadata for evidence binding; **no private file was written, copied, deleted, or staged.** Full B0 inventory/hashes remain in `B0_REUSABLE_BASELINES.md` and B0 ledger history at commit `f71792d4c15945aea1bb48150238cf63c884e189`.
 
-**B0 budget check:** additional storage well below `100 MB` (only public-safe Markdown docs); 0 GPU-hours of 0 cap; 0 bytes new download/transfer; 0 new checkpoints; 0 training/scoring jobs; read-only CPU parsing/source inspection/documentation only, far below `2 CPU-core-hours`. Historical private caches and all prior artifacts/failures remain untouched.
+| Existing private root / artifact group | B1A access / transfer |
+|---|---|
+| `acmmm-data/til1h-hac/`, `til1h-results/`, `til1p-results/`, `til1-hust/`, `til1-results/`, `til1v-results/` (B0 HAC/HUST private safe reads/results) | Read-only existing metadata/aggregate/receipts for B0 binding; **0 B new transfer/writes**; no raw media/private predictions copied into Git |
+| `acmmm-data/til-refs/MMDG_Benchmark/` (pinned local commit `82180e88...`) | Existing local pinned reference; read-only source/hash binding via B0 reports; no new clone/checkout in B1A |
+| `acmmm-data/envs/` and other existing roots (`natview-*`, `ds*`, `gt*`, `ev*`, etc.) | Untouched; no environments installed/modified; no sealed/reserved partitions accessed |
+| Literature/source retrieval | Official publisher/proceedings/OpenReview/arXiv pages, search metadata, and `git ls-remote` ref metadata queried; **no repositories cloned, no archives/media/models downloaded, no dataset/checkpoint downloads**; exact network bytes not metered, conservatively negligible vs 500 MB B1A cap |
+
+**B1A budget check:** additional storage ~0.25 MB (cap ≤500 MB; public-safe Markdown only); source/literature transfer metadata-only/no bulk downloads (cap ≤500 MB; conservatively negligible); GPU-hours `0` of `0`; CPU read-only interactive work far below `4 CPU-core-hours`; `0` new dataset/checkpoint bytes; `0` training; `0` assessment scoring/rescoring; `0` sealed accesses; `0` active jobs. Existing private caches and historical failures/artifacts remain untouched.
+
+---
+
+## 3. Conditional Future B1B/B2 Storage/Transfer Note (Inactive)
+
+No future acquisition is authorized. For researcher planning only: `B1A_BENCHMARK_FEASIBILITY.md` and `B1A_RESOURCE_PROPOSAL.md` describe conditional panel gates and inactive envelopes—CREMA-D reported ~7.55 GB clone, AVE ~7.7 GB feature release reported, FakeAVCeleb exact size unverified/DUA-gated, EPIC ~741.2 GiB full deferred; HAC/HUST existing caches need 0 new transfer. Any future acquisition/feature generation must occur outside Git worktrees in approved project storage under a fresh scoped manifest/license/receipt and resource contract; no raw/private data or IDs may be committed. **No future cap is active and no transfer/compute is requested by B1A closeout.**
