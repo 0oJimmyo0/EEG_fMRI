@@ -52,4 +52,4 @@ Repository-root `MEMORY.md` and branch planning records (`acmmm/planning/{HANDOF
 ## 6. Branch / Remote
 
 - Worktree `.work/acmmm-audit`, branch `codex/acmmm-audit`, verified base `bcc0ae0ac1db98952f973b640fbc15230576ea3e`.
-- A0 docs/planning committed and pushed to `origin/codex/acmmm-audit` after verification; exact final remote HEAD recorded in `MEMORY.md`/session report.
+- A0 milestone commit `27105e5b2c03e0b91fa05c80f710cc34e0a05bc5` committed and pushed to `origin/codex/acmmm-audit` after verification; documentation closeout commit follows and exact final remote HEAD is reported in `MEMORY.md`/session report (verify `git rev-parse origin/codex/acmmm-audit`).

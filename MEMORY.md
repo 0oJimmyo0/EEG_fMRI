@@ -3,6 +3,7 @@
 ## 1. Current Objective & Status
 - **Branch / Worktree:** `codex/acmmm-audit` at `/panfs/accrepfs.vampire/data/neurogroup/mingyangjiang/EEGxPlore/eeg-fmri/.work/acmmm-audit` (isolated from historical `.work/acmmm-mm11`).
 - **Verified Base Commit:** `bcc0ae0ac1db98952f973b640fbc15230576ea3e` (branch created cleanly from this base; historical TIL-1P final decision `MIXED OR INCONCLUSIVE EVIDENCE` preserved).
+- **A0 Milestone Commit:** `27105e5b2c03e0b91fa05c80f710cc34e0a05bc5` pushed and verified on `origin/codex/acmmm-audit` (documentation closeout commit follows; verify `git rev-parse origin/codex/acmmm-audit`).
 - **Current Stage:** **A0 COMPLETE — Paper A diagnostic research preparation (documentation/read-only audit only).** No dataset acquisition, checkpoint download, training, rescoring, or sealed access. **TIL-2 remains blocked; stop after A0 pending researcher review.**
 - **Scope:** Consolidate verified ACM MM evidence, audit TIL-1P against frozen protocol, inventory reusable diagnostic infrastructure, specify reusable `U/I/M`/EMAP/sample-size/calibration/complexity/intervention interface, and prepare qualification checklist for candidate Hateful Memes, FakeAVCeleb, MUStARD. A0 ceilings: `<=2` CPU-core-hours, `0` GPU-hours, `<=100 MB` additional storage. No literature review (researcher supplies literature/repos/protocols).
 
