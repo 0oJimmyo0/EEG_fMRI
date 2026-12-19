@@ -24,9 +24,11 @@
   is a separate branch/scope; see `docs/CROSS_PROJECT_BOUNDARY.md`.
 - **CURRENT_STAGE.md is the single authoritative authorization record.** If a
   prompt, historical doc or script conflicts, stop and report; do not infer
-  permission. R0 is accepted; P4-S0 acceptance is **NO-GO**; P5-A preparation/
-  read-only audit is complete and stops awaiting separate P5-B authorization.
-  No implementation/experiment is authorized now.
+  permission. R0 is accepted; P4-S0 acceptance is **NO-GO**; P5-A is accepted
+  in principle; **P5-B0 training-only implementation/freeze is complete and
+  STOP after P5-B0**. No new experiment or locked-test/P5-B1 execution is
+  authorized now; any future P5-B1 requires separate explicit reviewer
+  authorization and fresh readiness/allowlist chain.
 
 ## 2. Current Stage
 
@@ -62,12 +64,39 @@
   selection; no committed continuing ACM MM need established but no release/
   policy authorization; P4-S0 NO-GO remains); Strategy C fallback. No data
   access/extraction/roles/fits/scoring/GPU/new checkpoints in P5-A.
+- **P5-B0 COMPLETE — confirmatory implementation, synthetic/regression
+  verification, training-only fitting and independent refitting verification;
+  STOP after P5-B0, no locked-test scientific outcome.** Public-safe
+  deliverables under `pilot/transfer/p5/`: `P5B0_CONFIG.json`,
+  `P5B0_EVALUATION_CONFIG.json`, `P5B0_SOURCE_AUDIT.md`,
+  `P5B0_FROZEN_PROTOCOL.md`, `p5b0_{config,guard,common,sampling,fitting,
+  statistics,verify}.py`, separated `p5b0_stage_{a_training,
+  b_independent_verify,c_test_qualification,d_prediction,e_scoring}.py`,
+  `test_p5b0.py`, `P5B0_TRAINING_EXECUTION_RECEIPT.json`,
+  `P5B0_IMPLEMENTATION_VERIFICATION.md`, `P5B0_INDEPENDENT_REFIT_REPORT.md`,
+  `P5B0_RESOURCE_LEDGER.md`, `P5B0_EVALUATION_FREEZE.md`,
+  `P5B0_SCIENTIFIC_DECISION.md`. Fresh readiness receipt
+  `67a88193…03c57d`; Stage A training-only fit `run_04` completed exact 768
+  outer configurations/1,152 Arm-A inner partitions on only verified
+  12-participant/15-scan training-role caches and archived private artifacts
+  (768 artifacts, `272,956,416` artifact bytes; public aggregate receipt
+  `8ffde696…da0b9b0`). Independent Stage B `run_04` PASS with 0 failures across
+  768 sklearn Ridge outer refits/1,152 inner partitions/384 curves within all
+  predeclared tolerances; earlier failed eigen-solver precision attempt
+  `run_03` and superseded fits preserved with repair ledger (standalone inner
+  solver changed to stable SVD; no protocol/tolerance change). CPU-only caps
+  satisfied (conservative ≤1.45 allocated-equivalent core-h; retained private
+  storage `829,421,413` B across preserved attempts ≤5,000,000,000 B); zero
+  GPU/transfer/new checkpoints/neural training. Future Stage C/D/E are
+  synthetic-tested and fail closed without P5-B1 authorization/readiness/
+  private allowlist; no production P5-B1 authorization installed. P5-B1 not
+  authorized/executed; P4-S0 NO-GO preserved.
 - **No independent external validation result exists.**
 - **No locked/development NeuroBOLT data access is authorized.** Five
   development participants and five locked-test participants/eight scans stay
-  protected; ACM MM sealed/reserved data closed.
-- R0 accepted; P4-S0 NO-GO preserved; stop after P5-A and await separate
-  explicit P5-B authorization. Preserve P4-B1/P4-R NATVIEW verdicts, receipts
+  protected; ACM MM sealed/reserved data closed. P5-B1 is proposed only.
+- R0 accepted; P4-S0 NO-GO preserved; stop after P5-B0 and await separate
+  explicit P5-B1 authorization. Preserve P4-B1/P4-R NATVIEW verdicts, receipts
   and P4-R reviewer qualifications.
 
 ## 3. Accepted Results (Never Overclaim)
@@ -117,6 +146,15 @@
   grids may differ; montage infeasibility only three tested candidates; changed
   montage requires matched discovery bridge even with contiguous support).
   Minimal Q0/Q1 acquisition and protocol are conditional proposals only; stop.
+- **P5-B0 training-only freeze (2026-12-18):** 9/9 synthetic/regression tests,
+  13/13 compile checks, frozen design 192 allocations/768 outer/1,152 Arm-A
+  inner partitions, exact training-only fit `run_04` and independent Stage B
+  `run_04` PASS 0 failures all within predeclared tolerances (max coefficient
+  diff `1.119e-16`, prediction abs diff `9.770e-15`, curve diff `0.0`, selected
+  alpha exact 384/384, reference variance diff `0.0`). No locked/development
+  access, no outcome scoring; future P5-B1 evaluation requirements frozen;
+  P5-B1 not authorized/executed. Earlier Stage B precision failure preserved
+  and repaired without tolerance/protocol change. Stop after P5-B0.
 - **P5-A validation audit (2026-12-18):** development participants repeatedly
   exposed in P0/F0/CBraMod/UnEBOLT/NeuroBOLT/pilot reports; locked test never
   accessed in authorized/recorded history; n=5 exact/power/bootstrap limits
@@ -142,11 +180,16 @@
   source audit. Preserve byte-identical; do not launch historical `.sbatch`.
 - Active verification/replay utilities: P1 `replay/verify_gates/test_p1`, P2
   `p2_audit/p2_verify/test_p2`, P3 `p3_audit/p3_verify/test_p3`, P4-B0
-  `p4b_bridge_verify/test_p4b_bridge`, P4-R `test_p4r_qualify`.
+  `p4b_bridge_verify/test_p4b_bridge`, P4-R `test_p4r_qualify`; P5-B0
+  completed `p5b0_verify.py`, `test_p5b0.py`, Stage A/B training-only receipts
+  under `pilot/transfer/p5/` (future C/D/E synthetic-only fail-closed; do not
+  run production without future authorization).
 - Private roots (not committed): `.work/runs/p1-paired-allocation/`,
   `p2-allocation-robustness/`, `p3-allocation-mechanism/`,
-  `p4-external-validation/` (raw/atlas/bridge/recovery), plus historical D1/T1/
-  P0 caches/checkpoints. Never modify/delete them or commit IDs/manifests.
+  `p4-external-validation/` (raw/atlas/bridge/recovery),
+  `.work/runs/p5b0-confirmatory/` (P5-B0 readiness/run_02/run_03/run_04
+  artifacts/receipts preserved), plus historical D1/T1/P0 caches/checkpoints.
+  Never modify/delete them or commit IDs/manifests.
 - Preserved invalidated/historical: P0 v1 mixed pretrained/random dispatch
   result invalid; corrected v2 valid upstream. T1-E target-processing/banded
   fusion retired. D1/PRIV-fMRI/ICML exploratory or deferred; Platonic/modality
@@ -157,21 +200,26 @@
 
 ## 5. Exact Next Action & Pointers
 
-- **P5-A COMPLETE — STOP.** Commit/push verified public-safe P5-A artifacts on
-  `codex/t0-transfer` (draft PR #3), verify live remote HEAD and PR head, then
-  await explicit reviewer decision on proposed P5-B bounded one-shot locked-test
-  internal confirmation (5 locked-test participants/8 scans only; caps in
-  `pilot/transfer/p5/P5A_VALIDATION_STRATEGY.md` / `P5A_RESOURCE_PLAN.md`) or
-  another specified protocol.
+- **P5-B0 COMPLETE — STOP.** Commit/push verified public-safe P5-B0
+  deliverables on `codex/t0-transfer` (draft PR #3), verify live remote HEAD
+  and PR head, then await separate explicit reviewer authorization for any
+  future locked-test access or P5-B1. P5-B0 training-only implementation,
+  Stage A fitting (`run_04`), independent Stage B verification (`run_04` PASS),
+  evaluation freeze and resource accounting are complete. See
+  `pilot/transfer/p5/P5B0_SCIENTIFIC_DECISION.md`.
 - **Do not automatically:** access locked/development NeuroBOLT data, acquire/
-  open ds006040/ds003768 payloads or sealed participants, execute confirmation/
-  extraction/roles/fits/outcomes/GPU/new checkpoints, modify ACM MM/NATVIEW or
-  shared environments. Preserve P4-S0 NO-GO and all historical receipts.
-- **If P5-B is separately authorized:** freeze protocol/SAP/code/config/seeds
-  and readiness receipt before any test access; use fail-closed role guards;
-  evaluate one-shot with independent replay; report bounded internal wording
-  only (n=5, exact tests, no external-cohort/adequate-power claim) and stop.
-  See `pilot/transfer/p5/P5A_SCIENTIFIC_DECISION.md`.
+  open ds006040/ds003768 payloads or sealed participants, execute P5-B1/
+  confirmation/extraction/roles/outcomes/GPU/new checkpoints, modify ACM MM/
+  NATVIEW or shared environments. Preserve P4-S0 NO-GO and all historical
+  receipts including preserved failed/superseded P5-B0 attempts.
+- **If P5-B1 is separately authorized:** require fresh authorization/readiness/
+  private-allowlist hash chain binding the frozen P5-B0 fit artifacts; run
+  separated Stage C technical QA, Stage D target-free frozen predictions, and
+  Stage E one-shot unchanged SAP scoring with fail-closed guards and no
+  retuning/rescue/silent rerun; report bounded internal wording only (n=5,
+  exact tests, no external-cohort/adequate-power claim) and stop. See
+  `pilot/transfer/p5/P5B0_EVALUATION_FREEZE.md` and
+  `P5B0_EVALUATION_CONFIG.json`.
 - **Authoritative pointers:** `CURRENT_STAGE.md`, `PROJECT_SCOPE.md`,
   `docs/CROSS_PROJECT_BOUNDARY.md`, `docs/EVIDENCE_REGISTRY.md`,
   `docs/RESEARCH_HISTORY.md`, `docs/SCRIPT_REGISTRY.md`,

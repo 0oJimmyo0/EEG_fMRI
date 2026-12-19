@@ -214,6 +214,39 @@ receipts are preserved; nothing here should be read as authorizing execution.
   independent provider-manifest truth or actual technical eligibility; no
   locked/development/ds006040/ACM data access, extraction, roles, fits,
   scoring, GPU/Slurm or new checkpoints in P5-A.
+- **P5-B0 confirmatory implementation and training-only freeze (2026-12-18,
+  after P5-A acceptance in principle; starting commit `cd5684a…`):**
+  training-only implementation/freeze under `pilot/transfer/p5/` completed and
+  stopped; no locked-test or development payload/private test manifest access,
+  no P5-B1 execution, no GPU/Slurm/transfer/new checkpoints/neural training.
+  Public-safe deliverables: `P5B0_CONFIG.json`,
+  `P5B0_EVALUATION_CONFIG.json`, `P5B0_SOURCE_AUDIT.md`,
+  `P5B0_FROZEN_PROTOCOL.md`, separated Stage A/B/C/D/E and shared modules,
+  `p5b0_verify.py`, `test_p5b0.py`, `P5B0_TRAINING_EXECUTION_RECEIPT.json`,
+  `P5B0_IMPLEMENTATION_VERIFICATION.md`,
+  `P5B0_INDEPENDENT_REFIT_REPORT.md`, `P5B0_RESOURCE_LEDGER.md`,
+  `P5B0_EVALUATION_FREEZE.md`, `P5B0_SCIENTIFIC_DECISION.md`. 9/9
+  synthetic/regression tests and 13/13 compile checks passed; config/design
+  verification 192 allocations/768 outer configs/1,152 Arm-A inner partitions;
+  fresh readiness receipt `67a88193…03c57d`. Stage A `run_04` fit exactly 768
+  outer configs/1,152 inner partitions on only the verified 12-participant/
+  15-scan training role and archived 768 private artifacts (`272,956,416`
+  artifact bytes; public aggregate receipt `8ffde696…da0b9b0`; private fit
+  manifest `ec83c7dc…667e6d`). Independent Stage B `run_04` PASS with 0
+  failures over 768 sklearn Ridge outer refits/1,152 inner partitions/384
+  curves within predeclared tolerances (max coef `1.119e-16`, prediction abs
+  `9.770e-15`, curve `0.0`, selected alpha exact 384/384, reference variance
+  `0.0`; report `450cc92a…a74acbf7`). Earlier independent precision attempt
+  `run_03` failed 53 checks (normal-equations/eigen inner solver precision on
+  low-rank band-power at tiny alpha; max curve diff `1.273e-5` > `1e-6`), was
+  preserved, and was repaired by a standalone stable SVD inner solver with no
+  tolerance/protocol change; superseded fit attempts preserved. Conservative
+  resource ≤1.45 allocated-equivalent CPU-core-h ≤8, retained private storage
+  `829,421,413` B ≤5,000,000,000 B; zero GPU/transfer/new checkpoints/neural
+  training. Future Stage C/D/E synthetic-tested and fail-closed; P5-B1
+  evaluation requirements frozen in `P5B0_EVALUATION_CONFIG.json`/doc but P5-B1
+  remains **not authorized and not executed**. Stop after P5-B0; P4-S0 NO-GO
+  preserved.
 
 ## 6. ACM MM (separate track)
 

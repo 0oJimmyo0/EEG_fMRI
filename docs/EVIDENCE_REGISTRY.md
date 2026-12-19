@@ -423,6 +423,71 @@ scientifically rejected.
 - **Current relevance/dependency:** P5-A closed preparation/audit immediately
   before P5-B decision; stop and await separate explicit reviewer authorization.
 
+### E19 — P5-B0 confirmatory implementation and training-only freeze (complete; P5-B1 proposed not authorized)
+- **Label:** `ACTIVE_SUPPORTING_EVIDENCE` (completed training-only
+  implementation/freeze and independent refit verification; no locked-test or
+  development access; no scientific confirmatory outcome; P5-B1 proposed
+  `PROPOSED_NOT_AUTHORIZED`).
+- **Original research question:** Implement and freeze the approved P5-A
+  internal protocol/SAP for a future bounded one-shot P5-B1 locked-test
+  confirmation without accessing locked-test/development outcomes, and verify
+  exact training-only artifacts under predeclared tolerances and resource caps.
+- **Experiment/implementation:** separated CPU-only stages under
+  `pilot/transfer/p5/`: Stage A training-only readiness/fitting; Stage B
+  independent training-only refit verification; future Stage C locked-test
+  technical qualification, Stage D target-free frozen prediction generation and
+  Stage E one-shot scoring/statistics (synthetic-fixture-tested only,
+  fail-closed without valid future P5-B1 authorization/readiness/private
+  allowlist). Frozen config/evaluation proposal:
+  `P5B0_CONFIG.json` (SHA-256 `21cb2b42…f1063d`) and
+  `P5B0_EVALUATION_CONFIG.json` (SHA-256 `400edf6f…d08ee3`, status
+  `PROPOSED_NOT_AUTHORIZED_LOCKED_TEST_ACCESS_PROHIBITED`); protocol-bound
+  docs `P5B0_FROZEN_PROTOCOL.md`, `P5B0_SOURCE_AUDIT.md`; shared modules
+  `p5b0_{config,guard,common,sampling,fitting,statistics,verify}.py`; tests
+  `test_p5b0.py`; private root `.work/runs/p5b0-confirmatory/` (not
+  committed).
+- **Source/commit references:** started at verified commit
+  `cd5684a846a9b398dfa64b26b62e82c152bb8228`; public-safe deliverables and
+  verification reports in `pilot/transfer/p5/`:
+  `P5B0_TRAINING_EXECUTION_RECEIPT.json`, `P5B0_IMPLEMENTATION_VERIFICATION.md`,
+  `P5B0_INDEPENDENT_REFIT_REPORT.md`, `P5B0_RESOURCE_LEDGER.md`,
+  `P5B0_EVALUATION_FREEZE.md`, `P5B0_SCIENTIFIC_DECISION.md`; public execution
+  receipt SHA-256 `8ffde696…da0b9b0`; independent refit PASS report SHA-256
+  `450cc92a…a74acbf7`. P4-S0 NO-GO/P5-A preserved.
+- **Verification status:** PASS — 9/9 synthetic/regression tests; 13/13 code
+  compile checks; config/tolerance/design checks (192 allocations, 768 outer
+  configurations, 1,152 Arm-A inner partitions); training-role preflight
+  rechecked only 12 training participants/15 scans with source/cache/feature/
+  target/role hashes; fresh readiness receipt SHA-256
+  `67a8819347d710eb31ff5e635f742301e5abff05d960b6b13f87a7481b03c57d`;
+  Stage A `run_04` archived 768 hash-verified artifacts (`272,956,416` bytes;
+  private fit manifest `ec83c7dc…667e6d`); independent Stage B `run_04` PASS
+  0 failures over 768 sklearn Ridge outer refits/1,152 inner partitions/384
+  curves with all differences far below predeclared tolerances (max coef
+  `1.119e-16`, prediction abs `9.770e-15`, curve `0.0`, selected alpha exact
+  384/384, reference variance `0.0`). Earlier failed Stage B precision attempt
+  `run_03` (eigen-solver low-rank band-power precision; 53 failures; curve
+  diff `1.273e-5` > `1e-6`) and superseded fits preserved and repaired via
+  standalone stable SVD inner solver with no protocol/tolerance change.
+  Resource caps satisfied: conservative ≤1.45 allocated-equivalent CPU-core-h
+  ≤8; retained private storage `829,421,413` B ≤5,000,000,000 B across all
+  preserved attempts; zero GPU/transfer/new checkpoints/neural training.
+- **Scientific outcome:** no locked-test or independent-cohort scientific
+  outcome; central confirmatory hypothesis remains untested on held-out roles
+  and is not claimed confirmed/rejected. Deterministic frozen design,
+  predeclared tolerances, training-only reference variances and independent
+  numerical parity establish computational/provenance readiness only.
+- **Supports / does not support:** supports technical readiness for separately
+  authorized bounded one-shot P5-B1 internal confirmation as frozen in
+  `P5B0_EVALUATION_FREEZE.md`; does not authorize P5-B1, locked-test/
+  development access, external-cohort/generalization claims, adequate-power
+  claims or release of P4-S0 NO-GO restrictions.
+- **Current relevance/dependency:** completed P5-B0 training-only freeze
+  immediately before stop; all future C/D/E production calls fail closed
+  without separate explicit P5-B1 authorization/readiness/private allowlist.
+  Preserve `run_02`/`run_03`/`run_04` private receipts and public repair
+  evidence; do not execute P5-B1 automatically.
+
 ### E12 — ICML partial-alignment / privileged-fMRI exploratory direction
 - **Label:** `INCONCLUSIVE_OR_DEFERRED` (paused; proposal not validated;
   downstream hypothesis not disproved).

@@ -8,12 +8,14 @@ interpretation. **An explicit researcher-authorized stage transition may update
 this file before execution** (as recorded below for P4-S0); ambiguous,
 historical or implicit instructions never authorize a transition.
 
-Last updated after **P5-A confirmatory validation strategy and protocol audit
-only** starting from verified commit
-`6caa52f7842ea94cab95b9e2896034e0ed773e93` on `codex/t0-transfer` (draft PR
-#3). P4-S0 is accepted as a NO-GO under current authorization; all previous
-qualification decisions, receipts, R0 documentation safeguards and historical
-artifacts remain preserved.
+Last updated for **P5-B0 confirmatory implementation and training-only freeze
+COMPLETE — STOP after P5-B0** starting from verified commit
+`cd5684a846a9b398dfa64b26b62e82c152bb8228` on `codex/t0-transfer` (draft PR
+#3). P5-A is accepted in principle; P4-S0 remains accepted NO-GO under current
+authorization; all previous qualification decisions, receipts, R0
+documentation safeguards and historical artifacts remain preserved. **Locked-
+test access remains prohibited: P5-B0 completed without locked-test or
+development access, and P5-B1 is not authorized or executed.**
 
 ## Current verified state
 
@@ -74,41 +76,109 @@ artifacts remain preserved.
   discovery-only fallback; no P5-B execution authorized. P5-A used zero dataset
   payload/access, GPU/Slurm, extraction, role release, fitting/scoring/new
   checkpoints; P4-S0 NO-GO and all prior receipts preserved.
+- **P5-B0 COMPLETE — CONFIRMATORY IMPLEMENTATION, SYNTHETIC/REGRESSION
+  VERIFICATION, TRAINING-ONLY FITTING AND INDEPENDENT REFITTING VERIFICATION;
+  STOP AFTER P5-B0.** Public-safe deliverables under `pilot/transfer/p5/`:
+  `P5B0_CONFIG.json`, `P5B0_EVALUATION_CONFIG.json`,
+  `P5B0_SOURCE_AUDIT.md`, `P5B0_FROZEN_PROTOCOL.md`, `p5b0_config.py`,
+  `p5b0_guard.py`, `p5b0_common.py`, `p5b0_sampling.py`, `p5b0_fitting.py`,
+  `p5b0_statistics.py`, separated stage modules
+  `p5b0_stage_a_training.py`, `p5b0_stage_b_independent_verify.py`,
+  `p5b0_stage_c_test_qualification.py`, `p5b0_stage_d_prediction.py`,
+  `p5b0_stage_e_scoring.py`, `p5b0_verify.py`, `test_p5b0.py`,
+  `P5B0_TRAINING_EXECUTION_RECEIPT.json`,
+  `P5B0_IMPLEMENTATION_VERIFICATION.md`, `P5B0_INDEPENDENT_REFIT_REPORT.md`,
+  `P5B0_RESOURCE_LEDGER.md`, `P5B0_EVALUATION_FREEZE.md`,
+  `P5B0_SCIENTIFIC_DECISION.md`. Verified P5-A protocol/SAP unchanged:
+  primary B1440 N=3/9 band-power vs frozen pretrained CBraMod, four discovery
+  training universes, 12 BIBD draws, full-support placement, Arm A matched
+  participant-grouped selected alpha, common-reference NMSE; supporting B720
+  and Arm C-fixed rho=0.01 controls preserved. Fresh final readiness receipt
+  `67a88193…03c57d`; Stage A training-only fit `run_04` completed exact 768
+  outer configurations / 1,152 Arm-A inner partitions on only the verified
+  12-participant/15-scan training role, archived private artifacts and emitted
+  public aggregate receipt (SHA-256 `8ffde696…da0b9b0`, 768 artifacts,
+  `272,956,416` artifact bytes, private fit manifest SHA-256
+  `ec83c7dc…667e6d`). Independent Stage B `run_04` PASS with 0 failures across
+  768 outer sklearn Ridge refits/1,152 inner partitions/384 curves (all
+  differences far below predeclared tolerances; report SHA-256
+  `450cc92a…a74acbf7`); earlier failed precision attempt `run_03` and all
+  superseded fit attempts preserved in private root and repair ledger; no
+  tolerance/protocol change. CPU-only caps satisfied (conservative ≤1.45
+  allocated-equivalent core-h ≤8; final retained private storage
+  `829,421,413` B ≤5,000,000,000 B across preserved attempts); zero GPU,
+  transfer, new checkpoints or neural training. Future Stage C/D/E implemented
+  and synthetic-fixture-tested only, failing closed without valid future
+  P5-B1 authorization/readiness/private allowlist; no production P5-B1
+  authorization files installed. No locked-test/development NeuroBOLT payload
+  or private test manifest accessed; no scientific test outcome exists;
+  P5-B1 remains NOT AUTHORIZED/NOT EXECUTED. P5-A accepted in principle and
+  P4-S0 NO-GO remain preserved.
+- **P5-A COMPLETE & ACCEPTED IN PRINCIPLE** — confirmatory validation strategy
+  and protocol audit only; deliverables under `pilot/transfer/p5/`; no
+  execution was authorized by P5-A itself.
 - **No independent external validation result exists.**
 - **No locked/development NeuroBOLT data access is authorized.** Five
   development participants and five locked NeuroBOLT test participants/eight
   scans remain protected; do not open their signals, features, targets,
-  predictions, outcomes or private manifests.
+  predictions, outcomes or private manifests. Locked-test access remains
+  prohibited; P5-B1 is not authorized or executed and requires a separate
+  explicit reviewer authorization and fresh P5-B1 readiness/allowlist chain.
 - **ACM MM is a separate branch/worktree/research scope** (`codex/acmmm-mm11`,
   `.work/acmmm-mm11`, read-only from this branch); do not modify ACM MM files,
   branches, shared environments, active jobs, private caches/outcomes or
   sealed manifests.
 
-## What is authorized now
+## P5-B0 authorization completed (no new experiment authorized now)
 
-**P5-A is complete and stops here. No acquisition or experiment is authorized
-now.** Only reviewed public-safe documentation/commit maintenance and explicit
-response to a new reviewer authorization are permitted. Do not execute P5-B
-internal locked-test confirmation, release locked/development roles, access
-ds006040/ds003768 payloads or sealed participants, run extraction/fitting/
-scoring/GPU/Slurm jobs, or modify ACM MM/main/shared environments/private runs
-without a new explicit scoped authorization. The P5-A stage authorized only the
-completed read-only preparation/audit summarized above.
+The bounded P5-B0 training-only scope below was completed and is now closed;
+it is preserved as the scope record, not an active authorization for further
+experiment execution. The final authorized P5-B0 action was verification,
+public-safe documentation and commit/push of deliverables. No locked-test or
+development access, P5-B1 execution or further experiment is authorized now.
 
-## Not authorized (unchanged; includes P5-A/P5-B prohibitions)
+- Read-only source-level implementation audit of actual P0/P3 source paths,
+  feature/target contracts, Ridge primitives, allocation algorithms, seed
+  serialization, scoring and independent replay code; record discrepancies
+  and stop if resolution would change the scientific protocol.
+- Implement dedicated P5-B0 code/config/tests/docs under `pilot/transfer/p5/`
+  with separated stages: A training-only readiness/fitting; B independent
+  training-only verification; C future locked-test technical qualification/
+  feature extraction (synthetic-only, fail-closed); D future prediction
+  generation using frozen fitted artifacts (synthetic-only, fail-closed);
+  E future one-shot target decoding/scoring/statistics (synthetic-only,
+  fail-closed); dedicated stage-specific role guard and private run directory.
+- Synthetic/regression verification including deliberately invalid fail-closed
+  fixtures; independently refit all 768 outer configurations using a separate
+  reference implementation; reconstruct allocations/inner partitions/selection
+  curves/scalers/coefficients/effective df/predictions with predeclared
+  tolerances; training-only execution using only existing verified training-
+  role caches (12 participants/15 scans) after cache/feature/target/role/
+  source hash checks; archive required private artifacts and hashes.
+- Prepare exact future P5-B1 evaluation protocol/config/authorization
+  requirements; update MEMORY/CURRENT_STAGE/TRANSFER_PROGRESS and registries;
+  public-safe aggregate receipts/docs only; commit/push on `codex/t0-transfer`
+  only. CPU-only ≤8 allocated CPU-core-hours, peak private storage
+  ≤5,000,000,000 B.
+
+## Not authorized now (and unchanged historical prohibitions)
 
 - Any locked or development NeuroBOLT signal/feature/target/prediction/outcome/
-  private-manifest access; no role release, test-set access or outcome scoring.
-- Any ds006040 or ds003768 acquisition/transfer, release/access/inspection of
+  private-manifest access; no role release, locked-test access, P5-B1 execution
+  or locked-test outcome scoring/extraction/publication without a separate
+  explicit reviewer authorization and fresh readiness/allowlist chain; no
+  unlocking existing historical guards.
+- Any ds006040 or ds003768 acquisition/transfer/access, release/inspection of
   the 12 sealed ds006040 participants or private ACM MM data/caches/outcomes/
   sealed manifests; no provider payload acquisition.
-- Feature/target extraction, model training/fine-tuning, new checkpoints,
-  fitting, outcome scoring, GPU/Slurm jobs, role assignment or expensive
-  regression suites; no execution of internal confirmation, external
-  validation or matched bridge.
-- Rerunning NATVIEW or any P4-B2/P4-B3/revised external experiment; modifying
-  ACM MM artifacts, `main`, other branches, shared environments, active jobs,
-  existing private run directories, caches, checkpoints or raw data.
+- GPU/Slurm jobs, new data transfer, new checkpoints, neural training/
+  fine-tuning, additional representations/architectures/budgets/hypotheses or
+  adaptive analyses; no modification to historical guards to globally permit
+  test access; no modification to existing private run directories/caches/
+  checkpoints/raw data.
+- Rerunning NATVIEW or any P4-B2/P4-B3/revised external experiment or matched
+  bridge; modifying ACM MM artifacts, `main`, other branches, shared
+  environments, active jobs or historical experiment artifacts.
 - Deleting/relocating historical executable scripts/configs/tests/results/
   receipts, rewriting history, force-pushing, destructive cleanup or branch
   deletion.
@@ -119,7 +189,9 @@ completed read-only preparation/audit summarized above.
 
 Use [docs/SCRIPT_REGISTRY.md](docs/SCRIPT_REGISTRY.md) and
 [docs/EVIDENCE_REGISTRY.md](docs/EVIDENCE_REGISTRY.md). Active primary
-evidence is P1–P3 and P4-B0; shared verified dependencies are the P0/P3/T1
+evidence is P1–P3 and P4-B0; P5-B0 is a completed training-only
+implementation/freeze with no locked-test outcome and P5-B1 remains proposed/
+not authorized. Shared verified dependencies are the P0/P3/T1
 common feature/target/role contracts and existing verified caches/checkpoints
 documented there. Historical scripts/launchers are indexed in
 [docs/LEGACY_INDEX.md](docs/LEGACY_INDEX.md) and must not be launched without
@@ -131,12 +203,14 @@ evaluation-isolation rules remain in [AGENTS.md](AGENTS.md),
 
 ## Exact next action
 
-P5-A is complete and its verified public-safe artifacts are committed/pushed
-on `codex/t0-transfer`; **STOP after P5-A**. Await separate explicit reviewer
-authorization for the proposed bounded one-shot P5-B locked-test internal
-confirmation (5 locked-test participants/8 scans only; caps in
-`pilot/transfer/p5/P5A_VALIDATION_STRATEGY.md` / `P5A_RESOURCE_PLAN.md`;
-no development access, no ds006040/ds003768 payloads/sealed participants, no
-ACM MM changes, no new checkpoints/training) or another specified protocol.
-Do not execute internal confirmation, external validation or any experiment
-automatically.
+**STOP after P5-B0.** P5-B0 implementation, synthetic/regression verification,
+training-only fitting, independent refitting verification, evaluation freeze
+and public-safe deliverable finalization are complete; read
+[`pilot/transfer/p5/P5B0_SCIENTIFIC_DECISION.md`](pilot/transfer/p5/P5B0_SCIENTIFIC_DECISION.md)
+and the linked P5-B0 reports/receipts. Locked-test access remains prohibited;
+do not execute P5-B1, release locked/development roles, acquire
+ds006040/ds003768 payloads or run any GPU/neural training/external experiment
+automatically. Await separate explicit reviewer authorization for any future
+locked-test access or P5-B1, which requires fresh P5-B1 authorization/readiness/
+private-allowlist chain as frozen in
+[`pilot/transfer/p5/P5B0_EVALUATION_FREEZE.md`](pilot/transfer/p5/P5B0_EVALUATION_FREEZE.md).

@@ -17,12 +17,42 @@ Primary evidence: verified P1, P2, P3 and P4-B0 same-cohort discovery results
 (common-reference NMSE and representation-by-allocation interaction). See
 `PROJECT_SCOPE.md` and `docs/EVIDENCE_REGISTRY.md`.
 
-## Current Stage & Status (P5-A complete, 2026-12-18)
+## Current Stage & Status (P5-B0 complete, 2026-12-18)
 
 - **P1–P3 COMPLETE; P4-B0 COMPLETE; P4-B1 BLOCKED; P4-R COMPLETE
   (NATVIEW infeasible under tested gates); P4-S0 COMPLETE — accepted `NO-GO`
-  under current authorization; P5-A COMPLETE — confirmatory validation strategy
-  and protocol audit only, STOP after P5-A awaiting separate P5-B authorization.**
+  under current authorization; P5-A COMPLETE/ACCEPTED IN PRINCIPLE; P5-B0
+  COMPLETE — confirmatory implementation, synthetic/regression verification,
+  training-only fitting and independent refitting verification, STOP after
+  P5-B0; P5-B1 NOT AUTHORIZED/NOT EXECUTED.**
+- **P5-B0 summary:** public-safe deliverables under `pilot/transfer/p5/`
+  (`P5B0_CONFIG.json`, `P5B0_EVALUATION_CONFIG.json`,
+  `P5B0_SOURCE_AUDIT.md`, `P5B0_FROZEN_PROTOCOL.md`, separated Stage A/B/C/D/E
+  and shared modules, `p5b0_verify.py`, `test_p5b0.py`,
+  `P5B0_TRAINING_EXECUTION_RECEIPT.json`,
+  `P5B0_IMPLEMENTATION_VERIFICATION.md`,
+  `P5B0_INDEPENDENT_REFIT_REPORT.md`, `P5B0_RESOURCE_LEDGER.md`,
+  `P5B0_EVALUATION_FREEZE.md`, `P5B0_SCIENTIFIC_DECISION.md`). 9/9
+  synthetic/regression tests, 13/13 compile checks, frozen design 192
+  allocations/768 outer configs/1,152 Arm-A inner partitions. Fresh readiness
+  receipt `67a88193…03c57d`; Stage A training-only fit `run_04` completed all
+  768 outer configs / 1,152 inner partitions on only verified
+  12-participant/15-scan caches and archived 768 private artifacts
+  (`272,956,416` artifact bytes) with public aggregate execution receipt
+  `8ffde696…da0b9b0`; independent Stage B `run_04` PASS 0 failures over 768
+  sklearn Ridge outer refits / 1,152 inner partitions / 384 curves within
+  predeclared tolerances. Earlier failed Stage B precision attempt `run_03`
+  (covariance-eigen inner solver vs low-rank band-power tiny-alpha precision)
+  and superseded fit attempts preserved in private root/repair ledger; repair
+  to standalone stable SVD inner solver with no protocol/tolerance change.
+  CPU-only caps satisfied (conservative ≤1.45 allocated-equivalent core-h;
+  retained private storage `829,421,413` B ≤5,000,000,000 B across preserved
+  attempts); zero GPU/transfer/new checkpoints/neural training. Future Stage
+  C/D/E synthetic-fixture-tested and fail-closed without valid P5-B1
+  authorization/readiness/private allowlist; no production P5-B1 authorization
+  installed; no locked-test/development payload or private test manifest
+  accessed and no scientific test outcome exists. P5-B1 remains not authorized;
+  P4-S0 NO-GO preserved.
 - **P5-A summary:** read-only role/exposure/contract/strategy audit completed
   under `pilot/transfer/p5/` (`P5A_VALIDATION_STRATEGY.md`,
   `P5A_LOCKED_TEST_EXPOSURE_AUDIT.md`, `P5A_PROPOSED_INTERNAL_PROTOCOL.md`,
@@ -69,8 +99,9 @@ Primary evidence: verified P1, P2, P3 and P4-B0 same-cohort discovery results
   receipts/verdicts and P4-R reviewer qualifications preserved.
 - **No independent external validation result exists.** No locked/development
   NeuroBOLT data access is authorized. ACM MM (`codex/acmmm-mm11`) is a separate
-  read-only scope. Stop after P4-S0 and await separate reviewer authorization;
-  do not begin acquisition or any revised experiment.
+  read-only scope. Stop after P5-B0 and await separate explicit reviewer
+  authorization for any future locked-test access or P5-B1; do not begin
+  P5-B1, acquisition or any revised experiment automatically.
 - **R0 documentation/indexing/instruction cleanup complete:** root
   `PROJECT_SCOPE.md`, `CURRENT_STAGE.md`, updated `README.md`, `AGENTS.md`,
   concise `MEMORY.md`, and `docs/{CROSS_PROJECT_BOUNDARY,RESEARCH_HISTORY,
@@ -83,6 +114,52 @@ Primary evidence: verified P1, P2, P3 and P4-B0 same-cohort discovery results
   below are historical, not current authorized work. Detailed history has also
   been consolidated in `docs/RESEARCH_HISTORY.md`; full pre-R0 `MEMORY.md` is
   preserved at `docs/history/MEMORY_PRE_R0.md`.
+
+## P5-B0 Confirmatory Implementation and Training-Only Freeze (2026-12-18)
+
+- **Status:** COMPLETE — training-only implementation, synthetic/regression
+  verification, training-only fitting, independent refitting verification and
+  future evaluation freeze; **STOP after P5-B0**. Starting verified commit
+  `cd5684a846a9b398dfa64b26b62e82c152bb8228`. No locked-test/development
+  NeuroBOLT data or private test manifest accessed; no P5-B1 execution, P5-B1
+  authorization/allowlist installed, GPU/Slurm job, new data transfer, new
+  checkpoint or neural training. P5-A accepted protocol/SAP implemented
+  unchanged; P4-S0 NO-GO preserved.
+- **Implementation and tests:** dedicated P5 stage guard/loader wrapping
+  existing verified training-only caches; separated `pilot/transfer/p5/`
+  modules Stage A training/readiness, Stage B independent training-only
+  verification, future Stage C technical qualification, Stage D frozen
+  prediction generation, Stage E one-shot scoring/statistics (future stages
+  synthetic-fixture-tested only and fail-closed without valid future P5-B1
+  authorization/readiness/private allowlist). Synthetic/regression suite
+  `test_p5b0.py` 9/9 PASS; compile 13/13 PASS; config/tolerance/design/training
+  role preflight/storage checks PASS; planned storage upper bound
+  `308,880,617` B <5 GB. Public-safe docs: `P5B0_SOURCE_AUDIT.md`,
+  `P5B0_FROZEN_PROTOCOL.md`, `P5B0_CONFIG.json`,
+  `P5B0_EVALUATION_CONFIG.json`, `P5B0_IMPLEMENTATION_VERIFICATION.md`,
+  `P5B0_INDEPENDENT_REFIT_REPORT.md`, `P5B0_RESOURCE_LEDGER.md`,
+  `P5B0_EVALUATION_FREEZE.md`, `P5B0_SCIENTIFIC_DECISION.md`.
+- **Execution/verification outcome:** fresh readiness receipt
+  `67a88193…03c57d`; Stage A `run_04` fitted exact 768 outer configurations and
+  1,152 Arm-A inner partitions across 192 allocations/384 dataset-family tasks,
+  archived private allocations/selection curves/alphas/scalers/coefs/intercepts/
+  achieved df/reference variances/artifact hashes (`272,956,416` artifact
+  bytes), emitted public aggregate receipt `8ffde696…da0b9b0` and private fit
+  manifest `ec83c7dc…667e6d`. Independent Stage B `run_04` standalone
+  loader/allocation/inner/df reconstruction plus sklearn Ridge outer refits
+  PASS 0 failures (max coef diff `1.119e-16`, prediction abs `9.770e-15`, curve
+  `0.0`, selected alpha exact 384/384, reference variance `0.0`; report
+  `450cc92a…a74acbf7`). Failed Stage B precision attempt `run_03` and all
+  superseded fit attempts preserved in private root/repair ledger; no
+  tolerance/protocol change. Resource ledger: conservative ≤1.45
+  allocated-equivalent CPU-core-h ≤8; final retained private storage
+  `829,421,413` B ≤5,000,000,000 B; zero GPU/transfer/new checkpoints/neural
+  training.
+- **Next:** stop after P5-B0; await separate explicit reviewer authorization
+  for any future locked-test access or P5-B1. Future P5-B1 requires fresh
+  authorization/readiness/private-allowlist hash chain as frozen in
+  `P5B0_EVALUATION_FREEZE.md`/`P5B0_EVALUATION_CONFIG.json`; locked-test access
+  remains prohibited; no automatic execution.
 
 ## P5-A Confirmatory Validation Strategy and Protocol Audit (2026-12-18)
 
