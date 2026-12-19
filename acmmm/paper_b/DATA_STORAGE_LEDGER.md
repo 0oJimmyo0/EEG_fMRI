@@ -12,23 +12,23 @@
 
 | Path | Purpose | Size (bytes; measured at content milestone) |
 |---|---|---:|
-| `acmmm/paper_b/B1A_LITERATURE_REVIEW.md` | Source-integrity-classified literature/code/benchmark review and priority competitor profiles | 40,019 |
-| `acmmm/paper_b/B1A_NOVELTY_MATRIX.md` | Claim-to-prior-work preemption matrix, threats, non-novel components, residual space | 24,008 |
-| `acmmm/paper_b/B1A_FAILURE_MODE_AUDIT.md` | B0 HAC/HUST failure-mode/evidence audit, independent-unit/comparator/calibration limitations, claim classifications | 27,520 |
-| `acmmm/paper_b/B1A_BENCHMARK_FEASIBILITY.md` | HAC/HUST/EPIC/CREMA-D/AVE/FakeAVCeleb feasibility, gates, conditional panel | 23,820 |
-| `acmmm/paper_b/B1A_B1B_PROSPECTIVE_PROTOCOL.md` | Proposed not-authorized B1B protocol: target-info taxonomy, comparators, metrics, degradation, remedies, thresholds, verification | 39,473 |
-| `acmmm/paper_b/B1A_CANDIDATE_RESEARCH_DIRECTIONS.md` | Three candidate directions with competitors, novelty, falsifiability, cost, ACM MM assessment, recommendations | 25,001 |
-| `acmmm/paper_b/B1A_RESOURCE_PROPOSAL.md` | B1A actual accounting + inactive conditional future B1B/B2 envelopes | 12,145 |
-| `acmmm/paper_b/B1A_FINAL_REPORT.md` | B1A closeout, exact final decision, blockers, resources, exact next authorized task | 18,951 |
+| `acmmm/paper_b/B1A_LITERATURE_REVIEW.md` | Source-integrity-classified literature/code/benchmark review and priority competitor profiles | 40,013 |
+| `acmmm/paper_b/B1A_NOVELTY_MATRIX.md` | Claim-to-prior-work preemption matrix, threats, non-novel components, residual space | 24,002 |
+| `acmmm/paper_b/B1A_FAILURE_MODE_AUDIT.md` | B0 HAC/HUST failure-mode/evidence audit, independent-unit/comparator/calibration limitations, claim classifications | 27,514 |
+| `acmmm/paper_b/B1A_BENCHMARK_FEASIBILITY.md` | HAC/HUST/EPIC/CREMA-D/AVE/FakeAVCeleb feasibility, gates, conditional panel | 23,814 |
+| `acmmm/paper_b/B1A_B1B_PROSPECTIVE_PROTOCOL.md` | Proposed not-authorized B1B protocol: target-info taxonomy, comparators, metrics, degradation, remedies, thresholds, verification | 39,467 |
+| `acmmm/paper_b/B1A_CANDIDATE_RESEARCH_DIRECTIONS.md` | Three candidate directions with competitors, novelty, falsifiability, cost, ACM MM assessment, recommendations | 24,995 |
+| `acmmm/paper_b/B1A_RESOURCE_PROPOSAL.md` | B1A actual accounting + inactive conditional future B1B/B2 envelopes | 12,139 |
+| `acmmm/paper_b/B1A_FINAL_REPORT.md` | B1A closeout, exact final decision, blockers, resources, exact next authorized task | 18,945 |
 | `acmmm/paper_b/HANDOFF.md` | Branch-specific B1A handoff (updated) | Updated public-safe Markdown (see current file) |
 | `acmmm/paper_b/DECISION_LOG.md` | Branch-specific decisions PB-D-001..013 (updated; B0 decisions preserved) | Updated public-safe Markdown (see current file) |
 | `acmmm/paper_b/PROGRESS_TRACKER.md` | Branch-specific B1A progress/closeout tracker | Updated public-safe Markdown (see current file) |
 | `acmmm/paper_b/DATA_STORAGE_LEDGER.md` | This ledger (updated) | Updated public-safe Markdown (see current file) |
 | `MEMORY.md` (root) | Persistent branch memory (~1,500–2,500 tokens; public-safe) | Public-safe Markdown |
-| **Measured B1A report total (eight B1A docs)** | Public-safe literature/diagnostic/report documentation only | **210,937 B (~0.20 MiB)** |
+| **Measured B1A report total (eight B1A docs)** | Public-safe literature/diagnostic/report documentation only | **210,889 B (~0.20 MiB)** |
 | **Incremental branch storage including planning/memory updates** | Public-safe Markdown only | **~0.25 MB, far below 500 MB cap** |
 
-No raw recordings, private manifests, sample IDs, predictions, model states, checkpoints, credentials, or private numerical caches are staged or committed. Exact B1A closeout commit/remote verification state is recorded in `HANDOFF.md` / `PROGRESS_TRACKER.md` / `DECISION_LOG.md`.
+No raw recordings, private manifests, sample IDs, predictions, model states, checkpoints, credentials, or private numerical caches are staged or committed. B1A content milestone `f9460910ad6ec065085d2d9da8108d272635a438` was committed/pushed to `origin/codex/acmmm-robust-fusion` with remote HEAD verified; closeout documentation commit is HEAD on top and verified against remote after push (details in `HANDOFF.md` / `PROGRESS_TRACKER.md` / `DECISION_LOG.md`).
 
 ---
 

@@ -15,7 +15,7 @@
 
 ## 3. Resources, Artifacts, and Git State
 - **B1A actuals:** 0 GPU-hours; read-only CPU far below 4 CPU-core-hours (no Slurm/training/scoring jobs); public-safe docs/planning well below 500 MB (exact sizes in `DATA_STORAGE_LEDGER.md`; B1A docs ~211 KB); no source clones/bulk transfers/dataset/checkpoint downloads; zero training/scoring/sealed access; existing private caches read-only/untouched; no raw/private data committed.
-- **Git sync:** B1A content milestone was committed/pushed to `origin/codex/acmmm-robust-fusion` and remote HEAD verified equal to local HEAD; closeout documentation update is HEAD on top and verified against `git ls-remote origin refs/heads/codex/acmmm-robust-fusion` (exact milestone hash/verification in `HANDOFF.md` / `PROGRESS_TRACKER.md`).
+- **Git sync:** B1A content milestone commit `f9460910ad6ec065085d2d9da8108d272635a438` was pushed to `origin/codex/acmmm-robust-fusion` and remote HEAD verified equal; closeout documentation update is HEAD on top and verified against `git ls-remote origin refs/heads/codex/acmmm-robust-fusion` (details in `HANDOFF.md` / `PROGRESS_TRACKER.md`).
 - **Pointers:** B1A detail in eight `acmmm/paper_b/B1A_*.md` reports; B0 history in `B0_FAILURE_MODE_EVIDENCE.md`, `B0_IMPLEMENTATION_AUDIT.md`, `B0_REUSABLE_BASELINES.md`, `B0_PROBLEM_QUALIFICATION_SPEC.md`, `B0_FINAL_HANDOFF.md`; branch decisions in `DECISION_LOG.md`.
 
 ## 4. Preserved Historical State
