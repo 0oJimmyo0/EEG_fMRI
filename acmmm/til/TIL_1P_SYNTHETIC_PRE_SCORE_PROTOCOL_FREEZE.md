@@ -80,7 +80,7 @@ All criteria below are computed from the 5-seed runs. `mean` denotes arithmetic 
 - **G7 — Stable interaction positive control:** oracle `mean I_src_oracle >=0.10`, `mean I_tgt_oracle >=0.10`; learned `mean I_src_learned >=0.05`, `mean I_tgt_learned >=0.05`; positive learned `I_src` in `>=4/5` seeds and positive learned `I_tgt` in `>=4/5` seeds.
 - **G8 — Unimodal-information-loss control:** oracle `U/I/M` all `<=1e-8` absolute for every seed/role; learned `|mean U_src_learned|<=0.03`, `|mean I_src_learned|<=0.03`, `|mean M_src_learned|<=0.05` and same target magnitudes (`U<=0.03`, `I<=0.03`, `M<=0.05`).
 - **G9 — Readout-underfit control:** full-information oracle `mean I_src_oracle >=0.10`; underfit learned `|mean I_src_learned|<=0.03`; standard full-information learned `mean I_src_learned >=0.05`; standard minus underfit learned `mean I_src_learned >=0.05`. (The standard full-information learned result may reuse the G3 full-information fit; underfit run uses same data/features and frozen underfit fitter setting.)
-- **G10 — General learned/oracle diagnostic agreement:** for every regime and role (`source_assess` and `target_assess`), `|mean I_learned - mean I_oracle| <= 0.12` (all 10 regimes including controls; no regime excluded).
+- **G10 — General learned/oracle diagnostic agreement:** for every non-underfit regime (`full_information`, `unimodal_sufficient_interaction_destroying_compression`, `interaction_preserving_compression`, `matched_dimensionality_random_compression`, `temporal_full_resolution_control`, `temporal_averaging_removes_interaction`, `additive_only_control`, `stable_interaction_positive_control`, `unimodal_information_loss_control`) and both roles (`source_assess`, `target_assess`), `|mean I_learned - mean I_oracle| <= 0.12`. `readout_underfit_control` is intentionally underfit and is governed by G9, not G10. No non-underfit regime is excluded.
 
 ## 6. Independent Replay and Fail-Closed Requirements
 
@@ -92,3 +92,6 @@ All criteria below are computed from the 5-seed runs. `mean` denotes arithmetic 
 ## 7. Resource Accounting Plan
 
 P1 runs are CPU-only synthetic (no Slurm GPU allocation expected; small approved readout fits). Track wall/CPU usage and private artifact bytes under TIL-1P ceilings (`4` A6000 GPUh, `16` CPU-core-hours, `10 GiB` storage); no new dataset/checkpoint/package downloads. All outputs remain isolated under `acmmm-data/til1p-results/`.
+
+
+**Pre-execution clarification (before any P1 final scoring run):** G10 excludes only `readout_underfit_control` because G9 deliberately requires the learned readout to be far below the oracle; this resolves an internal contradiction in the first wording (the underfit control is evaluated by G9). Settings, regimes, seeds, and thresholds are otherwise unchanged.
