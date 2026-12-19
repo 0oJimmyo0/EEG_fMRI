@@ -16,7 +16,7 @@
 ## 3. Resources, Artifacts, and Git State
 - **Deliverables:** `acmmm/paper_b/B0_FAILURE_MODE_EVIDENCE.md`, `B0_IMPLEMENTATION_AUDIT.md`, `B0_REUSABLE_BASELINES.md`, `B0_PROBLEM_QUALIFICATION_SPEC.md`, `B0_FINAL_HANDOFF.md`; branch-specific `HANDOFF.md`, `DECISION_LOG.md`, `PROGRESS_TRACKER.md`, `DATA_STORAGE_LEDGER.md`; root `MEMORY.md` updated.
 - **Resource actuals:** 0 GPU-hours; 0 B downloads/checkpoint transfers; no training/rescoring/sealed access; documentation/planning storage `<0.15 MB` of 100 MB cap; read-only CPU parsing/source inspection/documentation far below 2 CPU-core-hour cap; no Slurm jobs; existing private caches read-only and untouched.
-- **Git sync:** B0 docs committed/pushed to `origin/codex/acmmm-robust-fusion`; **verified remote HEAD and closeout commit recorded in `acmmm/paper_b/HANDOFF.md`/git history** (verify `git rev-parse HEAD == git ls-remote origin refs/heads/codex/acmmm-robust-fusion`). No private/raw data staged or committed.
+- **Git sync:** B0 content milestone commit `c23820621d97839c4ec80cc4a97dd9583f4dc73a` pushed to `origin/codex/acmmm-robust-fusion` and remote HEAD verified equal to that commit; documentation closeout commit is HEAD on top of it (verify `git rev-parse HEAD == git ls-remote origin refs/heads/codex/acmmm-robust-fusion`). No private/raw data staged or committed.
 - **Historical state preserved:** TIL-1H `HAC INTERACTION NOT ESTABLISHED`; TIL-1P `MIXED OR INCONCLUSIVE EVIDENCE`; TIL-1V `CURRENT TIL FORMULATION REQUIRES RESEARCHER REVISION`; TIL-1 `PARTIAL SUPPORT — RESEARCHER REVIEW REQUIRED`; MMSA feature provenance unresolved; historical worktrees/artifacts untouched.
 
 ## 4. Active Constraints & Prohibited Actions

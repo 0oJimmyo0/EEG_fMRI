@@ -17,7 +17,7 @@
 | 7. Document evidence to distinguish modality reliability changes vs calibration errors, class-prior shifts, representation incompatibility, finite-sample estimation error | **COMPLETE** | `B0_PROBLEM_QUALIFICATION_SPEC.md` §6 evidence matrix with observable signatures, controls, diagnostics, discriminating interpretation |
 | Deliverables under `acmmm/paper_b/` | **COMPLETE** | `B0_FAILURE_MODE_EVIDENCE.md`, `B0_IMPLEMENTATION_AUDIT.md`, `B0_REUSABLE_BASELINES.md`, `B0_PROBLEM_QUALIFICATION_SPEC.md`, `B0_FINAL_HANDOFF.md`; branch-specific `HANDOFF.md`, `DECISION_LOG.md`, `PROGRESS_TRACKER.md`, `DATA_STORAGE_LEDGER.md` |
 | Persistent memory | **COMPLETE** | Root `MEMORY.md` updated to B0 state with detailed-report pointers; public-safe only |
-| Verification / commit / push | **PENDING / TO VERIFY AT CLOSEOUT** | Check doc links/content, `git status`, no private/raw artifacts staged, commit/push `origin/codex/acmmm-robust-fusion`, verify remote HEAD; fresh evidence recorded in `B0_FINAL_HANDOFF.md` and `HANDOFF.md` at closeout |
+| Verification / commit / push | **COMPLETE** | Doc links/whitespace/status checked; no private/raw artifacts staged; B0 content milestone `c23820621d97839c4ec80cc4a97dd9583f4dc73a` pushed to `origin/codex/acmmm-robust-fusion` with remote HEAD verified; closeout update committed/pushed on top with remote HEAD verified; evidence in `B0_FINAL_HANDOFF.md`/`HANDOFF.md` |
 
 ## Historical decisions / preserved state
 
