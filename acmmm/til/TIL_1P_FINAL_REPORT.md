@@ -37,7 +37,7 @@ TIL-1P tested whether weak HAC interaction utility could be explained by (a) rep
 - `acmmm/til/TIL_1P_FINAL_REPORT.md` (this report)
 - Code: `acmmm/til/baselines/models_v3p.py`, `acmmm/til/diagnostics/til1p_p0_audit.py`, `til1p_synthetic_qual.py`, `til1p_hac_assessment.py`, `acmmm/til/adapters/hac_timing_adapter.py`, `acmmm/til/diagnostics/til1p_hac_representation_extract.py`, `acmmm/til/verification/til1p_synthetic_replay.py`, `til1p_hac_replay.py`, and tests under `acmmm/til/tests/`.
 - Private artifacts (all outside Git under `acmmm-data/til1p-results/`): synthetic clean/failed-run artifacts, P2 feature arrays/interface manifest/smoke/full receipts, P3 private/public assessment JSONs (`38707de2...`/`2b93c827...`), private prediction NPZ (`09491429...`), `60` per-fold model state files (`2,450,208,749` B), preserved pre-`sd`-fix JSONs, P4 replay receipt (`5ff8cfa9...`), and all Slurm logs.
-- Public-safe repo commits: P0 `649998b8...`, P1 `895c9951...`, P2 `797607a6...`, P3 freeze `1b374f058697208e1dae99666d022a1884fbc4fd`; P4 final public milestone committed on `origin/codex/acmmm-mm11` after this report (final HEAD verified in session and `MEMORY.md`/`HANDOFF.md`).
+- Public-safe repo commits: P0 `649998b8...`, P1 `895c9951...`, P2 `797607a6...`, P3 freeze `1b374f058697208e1dae99666d022a1884fbc4fd`; **P4 final public milestone commit `294c330accfd4cb04d8bff8e4d7f41574e0272c1` pushed and verified on `origin/codex/acmmm-mm11`** (documentation closeout commit follows this report; verify `git rev-parse origin/codex/acmmm-mm11`).
 
 ## 4. Resources and Compliance
 
