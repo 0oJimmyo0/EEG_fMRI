@@ -2,7 +2,7 @@
 
 ## 1. Current Objective & Status
 - **Branch / Worktree:** `codex/acmmm-audit` at `/panfs/accrepfs.vampire/data/neurogroup/mingyangjiang/EEGxPlore/eeg-fmri/.work/acmmm-audit`.
-- **Base / Milestones:** base `b49317d9fe384911a5b49afcc2709d398ed4f705`; A0 milestone `27105e5b...`; A1-P contract freeze `46fc8e9870b732efedc121ba70085e090b0e2fde` (pushed/verified on `origin/codex/acmmm-audit`); A1-P implementation/verification milestone committed/pushed after this update.
+- **Base / Milestones:** base `b49317d9fe384911a5b49afcc2709d398ed4f705`; A0 milestone `27105e5b...`; A1-P contract freeze `46fc8e9870b732efedc121ba70085e090b0e2fde`; **A1-P implementation/verification milestone `f9b1471f257d5fbe9e05e80ce9ed1d525e08bb69` pushed and verified on `origin/codex/acmmm-audit`** (documentation closeout commit follows; verify `git rev-parse origin/codex/acmmm-audit`).
 - **Current Stage:** **A1-P COMPLETE — PASS** (reusable Paper A diagnostic adapter + synthetic verification + independent replay). **Stop after A1-P; no A1-Q, A1-E, TIL-2, acquisition, training, rescoring, or sealed access without explicit researcher approval.**
 - **Scope:** Paper A benchmark-independent diagnostic implementation; A1-P ceilings `<=2` CPU-core-hours, `0` GPU-hours, `<=200 MB` additional storage, zero dataset/checkpoint/package downloads, no real-data training/rescoring. Historical TIL decisions preserved (`TIL-1P` `MIXED OR INCONCLUSIVE EVIDENCE`, TIL-1H `HAC INTERACTION NOT ESTABLISHED`, TIL-2 blocked).
 
@@ -33,4 +33,4 @@
 - Commit/push public-safe verified milestones to `origin/codex/acmmm-audit`; verify remote HEAD; never commit raw data, private manifests, predictions, states, checkpoints, caches, or credentials.
 
 ## 5. Next Action
-- **Stop after A1-P.** Await researcher review and supplied official repositories/versions/task definitions/licenses/protocols and explicit approval before A1-Q/A1-E, candidate acquisition, or real-data evaluation. Exact final remote HEAD is verified after docs closeout and reported in session handoff.
+- **Stop after A1-P.** Await researcher review and supplied official repositories/versions/task definitions/licenses/protocols and explicit approval before A1-Q/A1-E, candidate acquisition, or real-data evaluation. Documentation closeout commit follows; exact final remote HEAD is verified after docs closeout and reported in session handoff.

@@ -59,4 +59,4 @@ Reusable code/tests/receipts:
 ## 5. Branch / Remote
 
 - Worktree `.work/acmmm-audit`, branch `codex/acmmm-audit`, base `b49317d9fe384911a5b49afcc2709d398ed4f705`; contract freeze commit `46fc8e9870b732efedc121ba70085e090b0e2fde` pushed to `origin/codex/acmmm-audit`.
-- A1-P implementation/verification milestone commit and final documentation closeout commit recorded in `MEMORY.md`/planning and verified against `origin/codex/acmmm-audit` (verify `git rev-parse HEAD`/`origin/codex/acmmm-audit`).
+- A1-P implementation/verification milestone commit: `f9b1471f257d5fbe9e05e80ce9ed1d525e08bb69` pushed and verified on `origin/codex/acmmm-audit`; documentation closeout commit follows and exact final remote HEAD is reported in `MEMORY.md`/session handoff (verify `git rev-parse HEAD`/`origin/codex/acmmm-audit`).
