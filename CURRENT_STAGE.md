@@ -8,18 +8,96 @@ interpretation. **An explicit researcher-authorized stage transition may update
 this file before execution** (as recorded below for P4-S0); ambiguous,
 historical or implicit instructions never authorize a transition.
 
-Last updated for **P5-B0-Q bounded real-data production fidelity qualification
-COMPLETE — qualification PASS; STOP after P5-B0-Q.** Completed from verified
-starting commit `e52686d8b0469f519d9de9591957ea0d7d777f35` on
-`codex/t0-transfer` (draft PR #3), after provisionally accepted P5-B0-R. P5-A
-is accepted in principle; P5-B0/P5-B0-R results, accepted `run_04` artifacts,
-historical receipts and frozen scientific protocol remain preserved; P4-S0
-remains accepted NO-GO under current authorization. **Locked-test and
-development access remain strictly prohibited; P5-B1 is not authorized or
-executed, no production P5-B1 authorization/allowlist files may be created,
-and no scientific outcome scoring is authorized. The P5-B0-Q bounded 3-scan
-training-only qualification and its single scheduler-compliant A6000 extraction
-job are closed; no further GPU/feature extraction is authorized now.**
+Last updated for **P5-B1 bounded one-shot locked-test internal confirmation
+AUTHORIZED conditional on all pre-access readiness checks passing**, starting
+from verified commit
+`90dcb833b2994491475ef156a80fc87e8d169219` on `codex/t0-transfer` (draft PR
+#3), after accepted P5-B0-Q. P5-A is accepted in principle; P5-B0/P5-B0-R/
+P5-B0-Q results, accepted `run_04` artifacts, historical receipts and frozen
+scientific protocol remain preserved; P4-S0 remains accepted NO-GO under
+current authorization. **P5-B1 authorization is bounded and conditional: no
+locked-test payload may be opened until all pre-access readiness checks pass;
+only the exact 5 locked-test participants/8 scans from the immutable split may
+be accessed; development-role payloads/outcomes remain strictly prohibited;
+no production P5-B1 material may be fabricated and no scientific methodology,
+targets, endpoints or decision rules may be changed after outcomes. Resource
+limits: ≤1,000,000,000 bytes new dataset transfer (only exact authorized
+release objects if not local), ≤5,000,000,000 bytes total peak private storage,
+≤8 allocated CPU-core-hours, one A6000 ≤0.5 allocated GPU-hours, zero new
+checkpoints/neural training/Ridge refits. STOP after P5-B1 and its independent
+verification.**
+
+- **P5-B1 AUTHORIZED — BOUNDED ONE-SHOT LOCKED-TEST INTERNAL CONFIRMATION
+  (conditional on pre-access readiness; NOT YET EXECUTED when this record was
+  updated).** Starting commit
+  `90dcb833b2994491475ef156a80fc87e8d169219` on `codex/t0-transfer` (PR #3).
+  Execute approved P5-A protocol/SAP using superseding
+  `pilot/transfer/p5/P5B0Q_EVALUATION_CONFIG.json` (SHA-256
+  `20a6c884b87fbdcc78f96d84eb754d17021dd5f5291456a81377ac20110010b8`) and
+  all 768 accepted `run_04` fitted artifacts without refitting: primary B1440
+  N=3 vs N=9 band-power vs pretrained-CBraMod Arm A selected-alpha
+  participant-macro ROI-macro common-reference NMSE interaction over four
+  training universes × twelve BIBD draws/full-support; preserve B720 supporting
+  and Arm C-fixed rho=0.01 controls, primary endpoint/decision thresholds/exact
+  sign-flip/bootstrap/secondary reporting unchanged; no extra families/
+  architectures/budgets/hypotheses/endpoints/adaptive analyses. Mandatory
+  pre-access gate before any locked-test payload: verify clean worktree/branch/
+  live remote; evaluation code hashes against
+  `P5B0Q_EVALUATION_CODE_HASHES.json`; config SHA-256 exact; accepted run_04
+  receipts/independent report/allocations/reference variances/all 768 artifact
+  hashes/sizes; frozen budget-local archive/metadata; official NeuroBOLT/
+  CBraMod revisions/checkpoint/environment; absence of prior production one-shot
+  state/unauthorized outputs; complete production authorization/readiness
+  chain; exact peak storage/transfer/scheduler allocations. Resolve reviewer
+  observations before protected access: (1) confirm executable authorization
+  guard binds P5B0Q config despite residual textual P5B0R references; (2)
+  training-role-only freshly decoded float64 target vs historical float32 cache
+  promoted to float64 precision check and document cast sequence (no silent
+  precision/methodology/tolerance change). Only after pre-access readiness
+  passes: verify immutable split hash/fingerprint/roles/counts (train 12p/15s,
+  dev 5p/6s, locked test 5p/8s; dev payloads prohibited), derive exact sorted
+  locked-test allowlist, create private v2 authorization/readiness/allowlist
+  binding source root, release metadata path/hash, accepted training artifacts,
+  superseding config/code hashes and allowlist. Execute Stage C EEG-only
+  production extraction on exactly eight locked-test scans with historical
+  CUDA-autocast fp16 batch-16 on one A6000 (checksums, real EEGLAB parser, locked
+  order/units/triggers/567 frames/support 33–533, 520/800-d finite features,
+  complete eight-scan/five-participant coverage; no target access; freeze
+  receipts; technical failure stops). Stage D frozen predictions all 768
+  configurations × eight scans from accepted artifacts + verified Stage C
+  features, exact coverage, freeze prediction manifest/file hashes, independent
+  memory-bounded prediction verification without target access, bind manifest
+  SHA-256 into Stage E authorization/readiness before target access. Stage E
+  exactly once under exclusive private one-shot state: complete prediction
+  freeze verified before production `PredictionFreezeToken`, target source
+  checksum verified before decode, exact target QA/eight-scan coverage, consume
+  frozen common-reference + budget-local auxiliary archives, unchanged P5-A
+  SAP; report primary interaction, all five anonymized participant interactions,
+  gates, exact one/two-sided sign-flip, frozen bootstrap interval, B720 support,
+  both C-fixed controls, absolute N3−N9 benefits, rankings/reversals, all
+  secondary/descriptive metrics; preserve exact exposure/failure receipts and
+  stop without rerun/substitution/state reset. Independent final verification:
+  separate read-only replay of frozen predictions, targets and reference
+  statistics without invoking Stage E or creating a second scientific scoring
+  run; freeze numerical tolerances before outcome access; independently
+  reconstruct coverage, scan/participant metrics, ROI-macro common-reference
+  NMSE, universe/draw aggregation, all interactions, exact sign-flip, bootstrap/
+  descriptives, frozen classification; verify against SAP; preserve
+  discrepancies; post-exposure defects require reviewer adjudication. Deliver
+  under `pilot/transfer/p5/`: `P5B1_PRE_ACCESS_READINESS.md`,
+  `P5B1_EXECUTION_REPORT.md`, `P5B1_TECHNICAL_QA_REPORT.md`,
+  `P5B1_PREDICTION_FREEZE_RECEIPT.json`, `P5B1_RESULTS.md`,
+  `P5B1_RESULTS.json`, `P5B1_INDEPENDENT_VERIFICATION_REPORT.md`,
+  `P5B1_RESOURCE_LEDGER.md`, `P5B1_SCIENTIFIC_DECISION.md`,
+  `P5B1_EXPOSURE_AND_CLOSEOUT_RECORD.md`; publish only aggregate/anonymized
+  results/counts/hashes/public-safe evidence; update MEMORY/CURRENT_STAGE/
+  TRANSFER_PROGRESS/registries; record locked-test partition as exposed once
+  target access occurs; commit/push public-safe deliverables and verify live
+  remote HEAD/PR #3; STOP after P5-B1. Distinguish technical failure, negative
+  result, partial support, confirmatory support; five held-out participants are
+  not independent external cohort; no adequate-power/external-generalization/
+  causal-pretraining-specific-advantage claims; preserve P4-S0 NO-GO and ACM MM
+  isolation.
 
 ## Current verified state
 
@@ -345,17 +423,24 @@ evaluation-isolation rules remain in [AGENTS.md](AGENTS.md),
 
 ## Exact next action
 
-**P5-B0-Q COMPLETE — STOP after P5-B0-Q.** Public-safe deliverables, machine-
-readable receipts and superseding config/code hashes are recorded; commit/push
-verified public-safe changes on `codex/t0-transfer`, verify live remote HEAD
-and PR #3, and await separate explicit reviewer authorization before any
-future P5-B1 locked-test access or execution. `P5B0Q_FINAL_READINESS_DECISION.md`
-recommends **GO for separate P5-B1 authorization review** because all
-post-extraction/real-data qualification parity checks passed numerically with
-zero failures, subject to the explicit remaining conditions (fresh
-authorization/readiness/allowlist chain binding `P5B0Q_EVALUATION_CONFIG.json`,
-production locked-test source/release-metadata paths/hash, one-shot/no-
-retuning governance, no claim drift and P5-A n=5 limitations). Locked-test/
-development access, scientific outcome scoring, production P5-B1
-authorization/allowlist creation, new hypotheses, training refits, external
-dataset acquisition and ACM MM modification remain strictly prohibited.
+Execute **P5-B1 bounded one-shot locked-test internal confirmation** under the
+explicit authority recorded above, starting from commit
+`90dcb833b2994491475ef156a80fc87e8d169219`: first complete and document all
+pre-access readiness checks including both reviewer observations; only after
+they pass, derive the exact locked-test allowlist from the immutable split and
+create the private v2 authorization/readiness/allowlist chain; then execute
+Stage C EEG-only production extraction on exactly eight locked-test scans/one
+A6000 historical CUDA-autocast job, Stage D frozen prediction generation and
+freeze over all 768 accepted configurations/eight scans, Stage E exactly once
+under one-shot state with frozen common-reference/budget-local archives and
+unchanged P5-A SAP; perform separate read-only independent final verification
+of predictions/targets/reference statistics/classification with pre-frozen
+tolerances; produce the ten `P5B1_*` deliverables, public-safe aggregate
+results/receipts and resource ledger; record locked-test exposure status and
+stop-state; update MEMORY/CURRENT_STAGE/TRANSFER_PROGRESS/registries; commit/push
+public-safe changes on `codex/t0-transfer`; verify live remote HEAD and PR #3;
+then **STOP after P5-B1**. Do not launch external validation, rescue
+experiments, additional locked-test analyses, manuscript-driven model changes,
+new checkpoints/training/refits, development-role payload access or ACM MM
+modification. Return exact results, verification evidence, exposure status,
+resource usage, limitations and ICME-paper implications.
