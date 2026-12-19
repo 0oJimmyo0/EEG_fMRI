@@ -2,8 +2,8 @@
 
 ## 1. Current Objective & Status
 - **Active Branch / Worktree:** `codex/acmmm-mm11` at `/panfs/accrepfs.vampire/data/neurogroup/mingyangjiang/EEGxPlore/eeg-fmri/.work/acmmm-mm11`.
-- **Latest Pushed Commit:** TIL-1P P0 milestone `<will record after push>` (starting commit `2ec82d094ef5ae63c6116189831d97370a3bdbbf`; TIL-1H final commit).
-- **Current Stage:** **TIL-1P ACTIVE — P0 COMPLETE (`GATE P0 PASS`, D-097); next P1 synthetic representation qualification.** Historical TIL-1H decision **`HAC INTERACTION NOT ESTABLISHED`** preserved. **TIL-2 remains blocked.**
+- **Latest Verified Milestone Commit:** `649998b8fee44eb387d1e02b2e58b1e72044066a` (TIL-1P P0); pre-score synthetic freeze committed immediately before P1 execution (starting commit `2ec82d094ef5ae63c6116189831d97370a3bdbbf`).
+- **Current Stage:** **TIL-1P ACTIVE — P0 COMPLETE (`GATE P0 PASS`, D-097); P1 synthetic settings/acceptance criteria frozen in `TIL_1P_SYNTHETIC_PRE_SCORE_PROTOCOL_FREEZE.md`; executing P1 synthetic qualification.** Historical TIL-1H decision **`HAC INTERACTION NOT ESTABLISHED`** preserved. **TIL-2 remains blocked.**
 - **TIL-1P Scope/Authorization:** Retrospective development diagnostic of weak HAC interaction utility (pooling/compression, timing, readout expressivity, accessible info); no literature review/new method architecture, no encoder fine-tuning, no new datasets/sealed data, no TIL-2/MIP method development. New ceilings: **4 aggregate A6000 GPUh, 16 CPU-core-hours, 10 GiB additional persistent storage, max 2 concurrent A6000 GPUs, zero new dataset downloads, zero new checkpoint downloads**. All new private artifacts isolated under `acmmm-data/til1p-results/`.
 
 ## 2. TIL-1P P0 Completed (`D-097`)
