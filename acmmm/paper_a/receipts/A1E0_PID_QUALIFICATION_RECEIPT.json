@@ -1,0 +1,503 @@
+{
+  "schema_version": "paper_a_a1e0_pid_qualification_receipt_v1",
+  "environment": {
+    "python": "3.11.4 (main, Nov  4 2023, 03:43:13) [GCC 12.3.1 20230526]",
+    "numpy": "1.26.4",
+    "scipy": "1.11.4",
+    "cvxpy": "1.4.1",
+    "scs": "3.2.2",
+    "installed_solvers": [
+      "CLARABEL",
+      "ECOS",
+      "ECOS_BB",
+      "OSQP",
+      "SCIPY",
+      "SCS"
+    ],
+    "official_default_solver_note": "CVXPY 1.4.1 defaults to ECOS for this cone problem; official solve_Q_new called unchanged.",
+    "scs_note": "SCS 3.2.7.post2/3.2.2 installed but crashed with illegal instruction on this host in exploratory solve; formal qualification does not invoke SCS; failures logged separately."
+  },
+  "source_hashes": {
+    "LICENSE": "f0c79bdaac2da9c99bb64c8662fb4b7f3e12aacc8e840f735a0a44e45a0357da",
+    "README.md": "6974abecfe0ae4aa2b67a6a1ebf2195ca3185b0da7e86b1af855d7866988944d",
+    "synthetic/rus.py": "03dc67829c8bca496370143d59459dc5cca9df1f5c7ee0e5b1e5d173e2d622d9",
+    "bounds/bounds.py": "8b1865bb9915f77e10d69a07ea4979fef53507aa59c98dd50cf99e8b82418e82",
+    "estimators/ce_alignment_information.py": "5b66e55dc4d1dea0f27144034afeef51b9217f2e1ebf74f9241130d6d84f7d36"
+  },
+  "max_abs_diff_official_vs_a1q_oracle_bits": 0.22957396145818965,
+  "definition_discrepancy_detected": true,
+  "gates": {
+    "source_hashes_verified": true,
+    "official_solver_executed_all_fixtures": true,
+    "constraints_ok_all": true,
+    "component_identities_ok_all": true,
+    "explicit_solver_status_and_objective_match": true,
+    "independent_scipy_objective_matches_official_Q_within_1e-4": true,
+    "a1q_oracle_agreement_within_1e-5": false,
+    "discrepancy_reported_not_repaired": true
+  },
+  "core_qualification_passed": true,
+  "fixture_summary": {
+    "OR": {
+      "official_Q": [
+        [
+          [
+            0.24999999999630346,
+            0.24999999873014686
+          ],
+          [
+            0.0,
+            1.196288070634328e-09
+          ]
+        ],
+        [
+          [
+            0.0,
+            1.1962880707163582e-09
+          ],
+          [
+            1.0352067275168007e-10,
+            0.49999999905055054
+          ]
+        ]
+      ],
+      "official_objective": 0.3465735889401916,
+      "constraints": {
+        "sum_error": 2.7309754457860436e-10,
+        "min_entry": 0.0,
+        "x1_y_marginal_max_abs_error": 2.468386606224726e-10,
+        "x2_y_marginal_max_abs_error": 2.468386606224726e-10
+      },
+      "constraints_ok": true,
+      "component_identity": {
+        "R_nats": 0.21576155106648598,
+        "U_cond0_nats": 8.292037055584799e-10,
+        "U_cond1_nats": 8.292037056153389e-10,
+        "S_nats": 0.3465735918939149,
+        "I_P_X1X2_Y_nats": 0.5623351446188083,
+        "identity_error_nats": 0.0,
+        "identity_error_bits": 0.0,
+        "identity_ok": true,
+        "official_bits": {
+          "R_bits": 0.3112781197381302,
+          "U_cond0_bits": 1.1962880738959712e-09,
+          "U_cond1_bits": 1.1962880739780014e-09,
+          "S_bits": 0.5000000023284265
+        }
+      },
+      "explicit_solver_cross_check": {
+        "ECOS": {
+          "status": "optimal",
+          "optimal": true,
+          "objective": 0.3465735957686295,
+          "solve_time": 0.00061241,
+          "num_iters": 59,
+          "max_abs_Q_diff_vs_official": 6.721532774811578e-10,
+          "objective_abs_diff_vs_official": 6.828437926209574e-09
+        },
+        "CLARABEL": {
+          "status": "optimal",
+          "optimal": true,
+          "objective": 0.3465735936678017,
+          "solve_time": 0.000390655,
+          "num_iters": 17,
+          "max_abs_Q_diff_vs_official": 2.746078642257288e-08,
+          "objective_abs_diff_vs_official": 4.727610136701088e-09
+        }
+      },
+      "independent_scipy_objective": {
+        "objective": 0.3465735902799719,
+        "success": true,
+        "message": "Optimization terminated successfully",
+        "max_constraint_violation": 2.220446049250313e-16,
+        "objective_abs_diff_vs_official_Q": 1.3397803422243726e-09,
+        "objective_ok": true
+      },
+      "a1q_oracle_comparison": {
+        "a1q_oracle_pid_bits": {
+          "R_bits": 0.08170416594551055,
+          "U_cond0_bits": 0.2295739585136224,
+          "U_cond1_bits": 0.2295739585136224,
+          "S_bits": 0.27042604148637783
+        },
+        "abs_diffs_official_minus_a1q_bits": {
+          "R_bits": 0.22957395379261963,
+          "U_cond0_bits": 0.22957395731733432,
+          "U_cond1_bits": 0.22957395731733432,
+          "S_bits": 0.22957396084204862
+        },
+        "agreement_within_1e-5": false
+      }
+    },
+    "AND": {
+      "official_Q": [
+        [
+          [
+            0.49999999813479185,
+            1.5264561577710743e-10
+          ],
+          [
+            2.1169693416770375e-09,
+            0.0
+          ]
+        ],
+        [
+          [
+            2.116969341885091e-09,
+            0.0
+          ],
+          [
+            0.2499999978012771,
+            0.2500000000190649
+          ]
+        ]
+      ],
+      "official_objective": 0.34657358853058384,
+      "constraints": {
+        "sum_error": 3.4171820928463603e-10,
+        "min_entry": 0.0,
+        "x1_y_marginal_max_abs_error": 2.5176116746905564e-10,
+        "x2_y_marginal_max_abs_error": 2.5176116746905564e-10
+      },
+      "constraints_ok": true,
+      "component_identity": {
+        "R_nats": 0.2157615493630748,
+        "U_cond0_nats": 1.4673714760652336e-09,
+        "U_cond1_nats": 1.4673714759210217e-09,
+        "S_nats": 0.3465735923209912,
+        "I_P_X1X2_Y_nats": 0.5623351446188083,
+        "identity_error_nats": 6.661338147750939e-16,
+        "identity_error_bits": 9.610279511444754e-16,
+        "identity_ok": true,
+        "official_bits": {
+          "R_bits": 0.31127811728062726,
+          "U_cond0_bits": 2.116969551661231e-09,
+          "U_cond1_bits": 2.116969551453177e-09,
+          "S_bits": 0.5000000029445674
+        }
+      },
+      "explicit_solver_cross_check": {
+        "ECOS": {
+          "status": "optimal",
+          "optimal": true,
+          "objective": 0.34657359497520185,
+          "solve_time": 0.00064168,
+          "num_iters": 62,
+          "max_abs_Q_diff_vs_official": 8.57556063910617e-10,
+          "objective_abs_diff_vs_official": 6.4446180059185565e-09
+        },
+        "CLARABEL": {
+          "status": "optimal",
+          "optimal": true,
+          "objective": 0.34657359393888687,
+          "solve_time": 0.000343518,
+          "num_iters": 17,
+          "max_abs_Q_diff_vs_official": 2.6603813652048558e-08,
+          "objective_abs_diff_vs_official": 5.408303027643058e-09
+        }
+      },
+      "independent_scipy_objective": {
+        "objective": 0.34657359027997275,
+        "success": true,
+        "message": "Optimization terminated successfully",
+        "max_constraint_violation": 1.1102230246251565e-16,
+        "objective_abs_diff_vs_official_Q": 1.7493889115094419e-09,
+        "objective_ok": true
+      },
+      "a1q_oracle_comparison": {
+        "a1q_oracle_pid_bits": {
+          "R_bits": 0.08170416594551055,
+          "U_cond0_bits": 0.2295739585136224,
+          "U_cond1_bits": 0.2295739585136224,
+          "S_bits": 0.2704260414863777
+        },
+        "abs_diffs_official_minus_a1q_bits": {
+          "R_bits": 0.2295739513351167,
+          "U_cond0_bits": 0.22957395639665285,
+          "U_cond1_bits": 0.22957395639665285,
+          "S_bits": 0.22957396145818965
+        },
+        "agreement_within_1e-5": false
+      }
+    },
+    "XOR": {
+      "official_Q": [
+        [
+          [
+            0.12499999975960102,
+            0.1249999997596803
+          ],
+          [
+            0.1250000000590357,
+            0.1250000000589564
+          ]
+        ],
+        [
+          [
+            0.1250000000590357,
+            0.1250000000589564
+          ],
+          [
+            0.12499999975960102,
+            0.1249999997596803
+          ]
+        ]
+      ],
+      "official_objective": 1.1102230243226126e-16,
+      "constraints": {
+        "sum_error": 7.25453253025421e-10,
+        "min_entry": 0.12499999975960102,
+        "x1_y_marginal_max_abs_error": 1.8136331325635524e-10,
+        "x2_y_marginal_max_abs_error": 1.8136331325635524e-10
+      },
+      "constraints_ok": true,
+      "component_identity": {
+        "R_nats": 7.254531412136951e-10,
+        "U_cond0_nats": -8.264737925823815e-26,
+        "U_cond1_nats": -8.264737925823815e-26,
+        "S_nats": 0.6931471798344919,
+        "I_P_X1X2_Y_nats": 0.6931471805599453,
+        "identity_error_nats": 2.220446049250313e-16,
+        "identity_error_bits": 3.2034265038149176e-16,
+        "identity_ok": true,
+        "official_bits": {
+          "R_bits": 1.0466076492263188e-09,
+          "U_cond0_bits": -1.1923496419832955e-25,
+          "U_cond1_bits": -1.1923496419832955e-25,
+          "S_bits": 0.999999998953392
+        }
+      },
+      "explicit_solver_cross_check": {
+        "ECOS": {
+          "status": "optimal",
+          "optimal": true,
+          "objective": 1.2819104101428655e-10,
+          "solve_time": 0.000167173,
+          "num_iters": 15,
+          "max_abs_Q_diff_vs_official": 1.2517382963483925e-10,
+          "objective_abs_diff_vs_official": 1.281909299919841e-10
+        },
+        "CLARABEL": {
+          "status": "optimal",
+          "optimal": true,
+          "objective": 2.716309418494169e-12,
+          "solve_time": 0.00017839,
+          "num_iters": 9,
+          "max_abs_Q_diff_vs_official": 0.00104241213885288,
+          "objective_abs_diff_vs_official": 2.7161983961917368e-12
+        }
+      },
+      "independent_scipy_objective": {
+        "objective": 0.0,
+        "success": true,
+        "message": "Optimization terminated successfully",
+        "max_constraint_violation": 0.0,
+        "objective_abs_diff_vs_official_Q": 1.1102230243226126e-16,
+        "objective_ok": true
+      },
+      "a1q_oracle_comparison": {
+        "a1q_oracle_pid_bits": {
+          "R_bits": 0.0,
+          "U_cond0_bits": 0.0,
+          "U_cond1_bits": 0.0,
+          "S_bits": 1.0
+        },
+        "abs_diffs_official_minus_a1q_bits": {
+          "R_bits": 1.0466076492263188e-09,
+          "U_cond0_bits": 1.1923496419832955e-25,
+          "U_cond1_bits": 1.1923496419832955e-25,
+          "S_bits": 1.0466080224702523e-09
+        },
+        "agreement_within_1e-5": true
+      }
+    },
+    "NOISY_XOR_0P1": {
+      "official_Q": [
+        [
+          [
+            0.12499999975960102,
+            0.1249999997596803
+          ],
+          [
+            0.1250000000590357,
+            0.1250000000589564
+          ]
+        ],
+        [
+          [
+            0.1250000000590357,
+            0.1250000000589564
+          ],
+          [
+            0.12499999975960102,
+            0.1249999997596803
+          ]
+        ]
+      ],
+      "official_objective": 1.1102230243226126e-16,
+      "constraints": {
+        "sum_error": 7.25453253025421e-10,
+        "min_entry": 0.12499999975960102,
+        "x1_y_marginal_max_abs_error": 1.8136331325635524e-10,
+        "x2_y_marginal_max_abs_error": 1.8136331325635524e-10
+      },
+      "constraints_ok": true,
+      "component_identity": {
+        "R_nats": 7.254531412136951e-10,
+        "U_cond0_nats": -8.264737925823815e-26,
+        "U_cond1_nats": -8.264737925823815e-26,
+        "S_nats": 0.3680642064430437,
+        "I_P_X1X2_Y_nats": 0.3680642071684971,
+        "identity_error_nats": 2.220446049250313e-16,
+        "identity_error_bits": 3.2034265038149176e-16,
+        "identity_ok": true,
+        "official_bits": {
+          "R_bits": 1.0466076492263188e-09,
+          "U_cond0_bits": -1.1923496419832955e-25,
+          "U_cond1_bits": -1.1923496419832955e-25,
+          "S_bits": 0.5310044053641109
+        }
+      },
+      "explicit_solver_cross_check": {
+        "ECOS": {
+          "status": "optimal",
+          "optimal": true,
+          "objective": 1.2819104101428655e-10,
+          "solve_time": 0.000165393,
+          "num_iters": 15,
+          "max_abs_Q_diff_vs_official": 1.2517382963483925e-10,
+          "objective_abs_diff_vs_official": 1.281909299919841e-10
+        },
+        "CLARABEL": {
+          "status": "optimal",
+          "optimal": true,
+          "objective": 2.716309418494169e-12,
+          "solve_time": 0.000193815,
+          "num_iters": 9,
+          "max_abs_Q_diff_vs_official": 0.00104241213885288,
+          "objective_abs_diff_vs_official": 2.7161983961917368e-12
+        }
+      },
+      "independent_scipy_objective": {
+        "objective": 0.0,
+        "success": true,
+        "message": "Optimization terminated successfully",
+        "max_constraint_violation": 0.0,
+        "objective_abs_diff_vs_official_Q": 1.1102230243226126e-16,
+        "objective_ok": true
+      },
+      "a1q_oracle_comparison": {
+        "a1q_oracle_pid_bits": {
+          "R_bits": 0.0,
+          "U_cond0_bits": 0.0,
+          "U_cond1_bits": 0.0,
+          "S_bits": 0.5310044064107189
+        },
+        "abs_diffs_official_minus_a1q_bits": {
+          "R_bits": 1.0466076492263188e-09,
+          "U_cond0_bits": 1.1923496419832955e-25,
+          "U_cond1_bits": 1.1923496419832955e-25,
+          "S_bits": 1.0466080224702523e-09
+        },
+        "agreement_within_1e-5": true
+      }
+    },
+    "ADDITIVE_LOGIT_SYNERGY_BETA4": {
+      "official_Q": [
+        [
+          [
+            1.5016133131257836e-08,
+            1.5016133121052453e-08
+          ],
+          [
+            0.12949653739919964,
+            0.37050343227282945
+          ]
+        ],
+        [
+          [
+            0.37050343227282945,
+            0.12949653739919964
+          ],
+          [
+            1.5016133131248582e-08,
+            1.501613312116105e-08
+          ]
+        ]
+      ],
+      "official_objective": 0.12114608874709368,
+      "constraints": {
+        "sum_error": 5.914093659242781e-10,
+        "min_entry": 1.5016133121052453e-08,
+        "x1_y_marginal_max_abs_error": 2.2051455106364415e-10,
+        "x2_y_marginal_max_abs_error": 2.2051455106364415e-10
+      },
+      "constraints_ok": true,
+      "component_identity": {
+        "R_nats": 0.1211460734571498,
+        "U_cond0_nats": 7.940676559216863e-09,
+        "U_cond1_nats": 7.940676559092975e-09,
+        "S_nats": 0.18038011705838164,
+        "I_P_X1X2_Y_nats": 0.30152620639688466,
+        "identity_error_nats": 1.1102230246251565e-16,
+        "identity_error_bits": 1.6017132519074588e-16,
+        "identity_ok": true,
+        "official_bits": {
+          "R_bits": 0.1747768393998001,
+          "U_cond0_bits": 1.1455974693285406e-08,
+          "U_cond1_bits": 1.1455974693106673e-08,
+          "S_bits": 0.2602335003550979
+        }
+      },
+      "explicit_solver_cross_check": {
+        "ECOS": {
+          "status": "optimal",
+          "optimal": true,
+          "objective": 0.12114608860547169,
+          "solve_time": 0.000250454,
+          "num_iters": 18,
+          "max_abs_Q_diff_vs_official": 3.5349501104064984e-13,
+          "objective_abs_diff_vs_official": 1.4162199191147806e-10
+        },
+        "CLARABEL": {
+          "status": "optimal",
+          "optimal": true,
+          "objective": 0.12114610094200798,
+          "solve_time": 0.000190312,
+          "num_iters": 10,
+          "max_abs_Q_diff_vs_official": 2.485424410725301e-08,
+          "objective_abs_diff_vs_official": 1.2194914300600601e-08
+        }
+      },
+      "independent_scipy_objective": {
+        "objective": 0.1211460808809975,
+        "success": true,
+        "message": "Optimization terminated successfully",
+        "max_constraint_violation": 8.326672684688674e-17,
+        "objective_abs_diff_vs_official_Q": 7.866096177200355e-09,
+        "objective_ok": true
+      },
+      "a1q_oracle_comparison": {
+        "a1q_oracle_pid_bits": {
+          "R_bits": 0.039296898927820845,
+          "U_cond0_bits": 0.13547995118232747,
+          "U_cond1_bits": 0.13547995118232747,
+          "S_bits": 0.12475356137437177
+        },
+        "abs_diffs_official_minus_a1q_bits": {
+          "R_bits": 0.13547994047197925,
+          "U_cond0_bits": 0.13547993972635278,
+          "U_cond1_bits": 0.13547993972635278,
+          "S_bits": 0.13547993898072613
+        },
+        "agreement_within_1e-5": false
+      }
+    }
+  },
+  "definition_note": "Official synthetic/rus.py builds Q_x1x2[i] = cp.sum(Q)/|Y| where cp.sum(Q) sums the list of per-y 2x2 Q variables elementwise, so the objective is sum_y rel_entr(Q_y, mean_y Q_y) under P(X1,Y)/P(X2,Y) marginal constraints. The A1-Q independent oracle used a product-conditional maximum-entropy coupling interpretation; official execution produces different PID components. Both are preserved; official solver output is authoritative for the implemented official definition; discrepancy is not silently repaired.",
+  "private_results_sha256": "d01a415adc44350fd1217af78a6977db4724807cc25fbd138d4000b74c37425b",
+  "private_artifact_namespace": "acmmm-data/paper_a-a1e0/reference_v1",
+  "cpu_seconds_self": 0.619444,
+  "elapsed_seconds": 0.24720001220703125,
+  "gpu_hours": 0.0
+}

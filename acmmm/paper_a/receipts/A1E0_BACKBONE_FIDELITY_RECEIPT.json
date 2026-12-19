@@ -1,0 +1,562 @@
+{
+  "schema_version": "paper_a_a1e0_backbone_fidelity_receipt_v1",
+  "status": "BOUNDED_SMOKE_PARTIAL_SOURCE_PARITY__CHECKPOINTS_BLOCKED",
+  "source_hashes": {
+    "src/synib/models/crema_d/crema_backbone_fusion_models.py": "077bad63289011118c8e937bf24eea3d65d131316ae67e1e0c4be3a0b89aea99",
+    "src/synib/models/model_utils/backbone.py": "27416fffc1e0a9bca8e1e9b5ea2c8fd3ffe0919980d4d386816a1555ab4eb322",
+    "src/synib/models/model_utils/fusion_gates.py": "a39f8942e240fce7869cc1b8fe11310d85bdbc29c8c31cc0751d213e9fb955e1",
+    "src/synib/models/vlm/synib_mask_model.py": "5d40c11f8440ba0426440a77c7792b24cb2d70440f8c82e426f40821a6efee49",
+    "src/synib/training/pipeline/helpers/Loader.py": "afb09a9298390f3b7e8289936ae7f7bfadc55db2c33a93ef5d83135ea8344758",
+    "src/synib/mydatasets/Irony_Cremad/dataloader.py": "1f36527467b80897b28dad307e08e85ca65cc71be363d47d40e4a57c442e3d16",
+    "run/configs/cremad/default.json": "2d012e7f11ea1aca74b1f4554925fc6194f89e32b650fd326c7d2c698ea8d890",
+    "run/configs/cremad/synib.json": "ea78252e22cc3023f9f8b7c4dba8a043adf8ccb94970174beb8313de138d7ca2",
+    "run/configs/cremad/synib_u.json": "6f6d83b7d5e175c28a1a897b01d99ac7c5deadc6bc248b48d3f037a1b0317884",
+    "run/configs/cremad/uni_audio.json": "ea23d3e3a89da7b83a5d3652138ca011ad994842e18cbcf4fafae5853093515a",
+    "run/configs/cremad/uni_video.json": "89f683daa5f8b9b3a446afc9e2b816c1cca002c5dab785961cabdd8e4a78d0ad",
+    "docs/REPRODUCE.md": "9ce02186d2f954b62d2079f0d3f14ec89a05d5b8b5b0a3563b15023077cee136",
+    "run/configs/cremad/mcr.json": "1018f80e0948fe52a51fc65a3e815bf49b8eb7cda7631fab05ff3c8d12ec7036"
+  },
+  "module_files": {
+    "backbone": "/panfs/accrepfs.vampire/data/neurogroup/mingyangjiang/EEGxPlore/acmmm-data/paper_a-a1q/refs/SynIB/src/synib/models/model_utils/backbone.py",
+    "fusion_gates": "/panfs/accrepfs.vampire/data/neurogroup/mingyangjiang/EEGxPlore/acmmm-data/paper_a-a1q/refs/SynIB/src/synib/models/model_utils/fusion_gates.py",
+    "synib_mask_model": "/panfs/accrepfs.vampire/data/neurogroup/mingyangjiang/EEGxPlore/acmmm-data/paper_a-a1q/refs/SynIB/src/synib/models/vlm/synib_mask_model.py",
+    "crema_backbone_fusion_models": "/panfs/accrepfs.vampire/data/neurogroup/mingyangjiang/EEGxPlore/acmmm-data/paper_a-a1q/refs/SynIB/src/synib/models/crema_d/crema_backbone_fusion_models.py"
+  },
+  "optional_import_stubs": {
+    "wandb": "import-only optional logging no-op stub (not used in eval smoke)",
+    "peft": "import-only optional LoRA dependency stub (not used in linear ResNet smoke)"
+  },
+  "smoke_config": {
+    "n_rows": 4,
+    "split": "official validation (development_assess) only; no test/confirmation rows",
+    "row_identity_public_hash": "e7ce2867c190019276bb7d05cfb5a6b73c7fef57e2787d84bba164cc7dfde599",
+    "audio_sampling_rate_actual": [
+      16000
+    ],
+    "target_sampling_rate_config": 22050,
+    "num_frame_config": 3,
+    "gpu_hours": 0.0
+  },
+  "weight_stats": {
+    "Audio_ResNet": {
+      "class_module": "synib.models.crema_d.crema_backbone_fusion_models",
+      "class_file": "/panfs/accrepfs.vampire/data/neurogroup/mingyangjiang/EEGxPlore/acmmm-data/paper_a-a1q/refs/SynIB/src/synib/models/crema_d/crema_backbone_fusion_models.py",
+      "total_params": 11173831,
+      "trainable_params": 11173831,
+      "state_dict_key_count": 122,
+      "state_dict_key_shapes_summary": {
+        "classifier_keys": {
+          "aclassifier.bias": [
+            7
+          ],
+          "aclassifier.weight": [
+            7,
+            512
+          ]
+        },
+        "backbone_first_last_keys": {
+          "audio_net.conv1.weight": [
+            64,
+            1,
+            7,
+            7
+          ],
+          "audio_net.layer1.0.conv1.weight": [
+            64,
+            64,
+            3,
+            3
+          ],
+          "audio_net.layer1.1.conv1.weight": [
+            64,
+            64,
+            3,
+            3
+          ],
+          "audio_net.layer2.0.conv1.weight": [
+            128,
+            64,
+            3,
+            3
+          ],
+          "audio_net.layer2.1.conv1.weight": [
+            128,
+            128,
+            3,
+            3
+          ],
+          "audio_net.layer3.0.conv1.weight": [
+            256,
+            128,
+            3,
+            3
+          ],
+          "audio_net.layer3.1.conv1.weight": [
+            256,
+            256,
+            3,
+            3
+          ],
+          "audio_net.layer4.0.bn1.bias": [
+            512
+          ],
+          "audio_net.layer4.0.bn1.num_batches_tracked": [],
+          "audio_net.layer4.0.bn1.running_mean": [
+            512
+          ],
+          "audio_net.layer4.0.bn1.running_var": [
+            512
+          ],
+          "audio_net.layer4.0.bn1.weight": [
+            512
+          ],
+          "audio_net.layer4.0.bn2.bias": [
+            512
+          ],
+          "audio_net.layer4.0.bn2.num_batches_tracked": [],
+          "audio_net.layer4.0.bn2.running_mean": [
+            512
+          ],
+          "audio_net.layer4.0.bn2.running_var": [
+            512
+          ],
+          "audio_net.layer4.0.bn2.weight": [
+            512
+          ],
+          "audio_net.layer4.0.conv1.weight": [
+            512,
+            256,
+            3,
+            3
+          ],
+          "audio_net.layer4.0.conv2.weight": [
+            512,
+            512,
+            3,
+            3
+          ],
+          "audio_net.layer4.0.downsample.0.weight": [
+            512,
+            256,
+            1,
+            1
+          ],
+          "audio_net.layer4.0.downsample.1.bias": [
+            512
+          ],
+          "audio_net.layer4.0.downsample.1.num_batches_tracked": [],
+          "audio_net.layer4.0.downsample.1.running_mean": [
+            512
+          ],
+          "audio_net.layer4.0.downsample.1.running_var": [
+            512
+          ],
+          "audio_net.layer4.0.downsample.1.weight": [
+            512
+          ],
+          "audio_net.layer4.1.bn1.bias": [
+            512
+          ],
+          "audio_net.layer4.1.bn1.num_batches_tracked": [],
+          "audio_net.layer4.1.bn1.running_mean": [
+            512
+          ],
+          "audio_net.layer4.1.bn1.running_var": [
+            512
+          ],
+          "audio_net.layer4.1.bn1.weight": [
+            512
+          ],
+          "audio_net.layer4.1.bn2.bias": [
+            512
+          ],
+          "audio_net.layer4.1.bn2.num_batches_tracked": [],
+          "audio_net.layer4.1.bn2.running_mean": [
+            512
+          ],
+          "audio_net.layer4.1.bn2.running_var": [
+            512
+          ],
+          "audio_net.layer4.1.bn2.weight": [
+            512
+          ],
+          "audio_net.layer4.1.conv1.weight": [
+            512,
+            512,
+            3,
+            3
+          ],
+          "audio_net.layer4.1.conv2.weight": [
+            512,
+            512,
+            3,
+            3
+          ]
+        }
+      },
+      "pretrained_weights_loaded": false,
+      "weight_source": "random kaiming/normal initialization from official model constructor (untrained smoke only; not a pretrained representation)"
+    },
+    "Video_ResNet": {
+      "class_module": "synib.models.crema_d.crema_backbone_fusion_models",
+      "class_file": "/panfs/accrepfs.vampire/data/neurogroup/mingyangjiang/EEGxPlore/acmmm-data/paper_a-a1q/refs/SynIB/src/synib/models/crema_d/crema_backbone_fusion_models.py",
+      "total_params": 11180103,
+      "trainable_params": 11180103,
+      "state_dict_key_count": 122,
+      "state_dict_key_shapes_summary": {
+        "classifier_keys": {
+          "vclassifier.0.bias": [
+            7
+          ],
+          "vclassifier.0.weight": [
+            7,
+            512
+          ]
+        },
+        "backbone_first_last_keys": {
+          "visual_net.conv1.weight": [
+            64,
+            3,
+            7,
+            7
+          ],
+          "visual_net.layer1.0.conv1.weight": [
+            64,
+            64,
+            3,
+            3
+          ],
+          "visual_net.layer1.1.conv1.weight": [
+            64,
+            64,
+            3,
+            3
+          ],
+          "visual_net.layer2.0.conv1.weight": [
+            128,
+            64,
+            3,
+            3
+          ],
+          "visual_net.layer2.1.conv1.weight": [
+            128,
+            128,
+            3,
+            3
+          ],
+          "visual_net.layer3.0.conv1.weight": [
+            256,
+            128,
+            3,
+            3
+          ],
+          "visual_net.layer3.1.conv1.weight": [
+            256,
+            256,
+            3,
+            3
+          ],
+          "visual_net.layer4.0.bn1.bias": [
+            512
+          ],
+          "visual_net.layer4.0.bn1.num_batches_tracked": [],
+          "visual_net.layer4.0.bn1.running_mean": [
+            512
+          ],
+          "visual_net.layer4.0.bn1.running_var": [
+            512
+          ],
+          "visual_net.layer4.0.bn1.weight": [
+            512
+          ],
+          "visual_net.layer4.0.bn2.bias": [
+            512
+          ],
+          "visual_net.layer4.0.bn2.num_batches_tracked": [],
+          "visual_net.layer4.0.bn2.running_mean": [
+            512
+          ],
+          "visual_net.layer4.0.bn2.running_var": [
+            512
+          ],
+          "visual_net.layer4.0.bn2.weight": [
+            512
+          ],
+          "visual_net.layer4.0.conv1.weight": [
+            512,
+            256,
+            3,
+            3
+          ],
+          "visual_net.layer4.0.conv2.weight": [
+            512,
+            512,
+            3,
+            3
+          ],
+          "visual_net.layer4.0.downsample.0.weight": [
+            512,
+            256,
+            1,
+            1
+          ],
+          "visual_net.layer4.0.downsample.1.bias": [
+            512
+          ],
+          "visual_net.layer4.0.downsample.1.num_batches_tracked": [],
+          "visual_net.layer4.0.downsample.1.running_mean": [
+            512
+          ],
+          "visual_net.layer4.0.downsample.1.running_var": [
+            512
+          ],
+          "visual_net.layer4.0.downsample.1.weight": [
+            512
+          ],
+          "visual_net.layer4.1.bn1.bias": [
+            512
+          ],
+          "visual_net.layer4.1.bn1.num_batches_tracked": [],
+          "visual_net.layer4.1.bn1.running_mean": [
+            512
+          ],
+          "visual_net.layer4.1.bn1.running_var": [
+            512
+          ],
+          "visual_net.layer4.1.bn1.weight": [
+            512
+          ],
+          "visual_net.layer4.1.bn2.bias": [
+            512
+          ],
+          "visual_net.layer4.1.bn2.num_batches_tracked": [],
+          "visual_net.layer4.1.bn2.running_mean": [
+            512
+          ],
+          "visual_net.layer4.1.bn2.running_var": [
+            512
+          ],
+          "visual_net.layer4.1.bn2.weight": [
+            512
+          ],
+          "visual_net.layer4.1.conv1.weight": [
+            512,
+            512,
+            3,
+            3
+          ],
+          "visual_net.layer4.1.conv2.weight": [
+            512,
+            512,
+            3,
+            3
+          ]
+        }
+      },
+      "pretrained_weights_loaded": false,
+      "weight_source": "random kaiming/normal initialization from official model constructor (untrained smoke only; not a pretrained representation)"
+    }
+  },
+  "init_state_hashes": {
+    "audio_initial_sha256": "c280b7451fc198acfff6403c37f43021a2b04099e5649b02a73dd0317397e1ba",
+    "audio_reinit_sha256": "c280b7451fc198acfff6403c37f43021a2b04099e5649b02a73dd0317397e1ba",
+    "video_initial_sha256": "cf33ed60f9618ef32195a556e8125584e7f691ef0bb4c8f10d5309fc61415ab3",
+    "video_reinit_sha256": "cf33ed60f9618ef32195a556e8125584e7f691ef0bb4c8f10d5309fc61415ab3"
+  },
+  "expected_shapes": {
+    "audio_preds": [
+      4,
+      7
+    ],
+    "audio_features": [
+      4,
+      512
+    ],
+    "audio_nonaggr_features": [
+      4,
+      54,
+      512
+    ],
+    "video_preds": [
+      4,
+      7
+    ],
+    "video_features": [
+      4,
+      512
+    ],
+    "video_nonaggr_features": [
+      4,
+      147,
+      512
+    ]
+  },
+  "finite_checks": {
+    "audio_all_finite": true,
+    "video_all_finite": true,
+    "audio_features_nonconstant": true,
+    "video_features_nonconstant": true
+  },
+  "determinism": {
+    "audio_repeat_max_abs_diff": 0.0,
+    "video_repeat_max_abs_diff": 0.0
+  },
+  "row_identity": {
+    "audio_perm_max_abs_diff": 0.0,
+    "video_perm_max_abs_diff": 0.0,
+    "row_identity_hashes": {
+      "input_spec_sha256_list": [
+        "399fd0ca4690f6188a18912d80695fa5ceefece8f5ad7db9271d53082a701afd",
+        "b4a873b449a124ce784c45d953cc638df14d575058862730c694fc6d464ab208",
+        "e67f7f620f1ee869d9bde7308d44712a92d74768974e7af15ac205002528cbaf",
+        "540aaeb6b1f8d1dba58d5cc25f7ad06c3857d50c3cf9119853d7760dc80a0e36"
+      ],
+      "input_video_sha256_list": [
+        "1285e2dacfcc9e8e68ff8069cacf2fd235778246fe6d3b8b82ccf5c550cba3a9",
+        "476397735dc7da9fa610e3226bed5f64d70fa260d75ba2651dfd1acdef86318a",
+        "fc3cc68bc07b6873b255487c45b23303e1406498ff61d7138d84d8a0f0bfbe38",
+        "a4ef110e71303736a8d4eaa2a1afa2acf63a514fc12b81d6672fb1ac5756d078"
+      ]
+    }
+  },
+  "output_hashes": {
+    "audio": {
+      "preds": "df1cee08fa7df40d679dccf84f3c649408eec6971990e8f896d2c80a139f49a4",
+      "features": "90cbfe805e8b488f5639ffdbaabfbaf4ed41ea126761c999208a46b6f6314fff",
+      "nonaggr_features": "8c9e2ff650ce3ba6d3f3b4343df2bc7b7cd8a947006d13d9daa1cab29c88263d"
+    },
+    "audio_repeat": {
+      "preds": "df1cee08fa7df40d679dccf84f3c649408eec6971990e8f896d2c80a139f49a4",
+      "features": "90cbfe805e8b488f5639ffdbaabfbaf4ed41ea126761c999208a46b6f6314fff",
+      "nonaggr_features": "8c9e2ff650ce3ba6d3f3b4343df2bc7b7cd8a947006d13d9daa1cab29c88263d"
+    },
+    "video": {
+      "preds": "09bd6ecc384add58ca1403a626ac10b05c1bd74f4e9b2ee9bdaa5a1c98112a71",
+      "features": "cbba749361a65f98a5b56494e42d3e4b4edd8c528e457b084e3d3975c160eb7c",
+      "nonaggr_features": "43d13325326490d87311c68b77480a5123317dce07965d8ccfa290e22a0cc04c"
+    },
+    "video_repeat": {
+      "preds": "09bd6ecc384add58ca1403a626ac10b05c1bd74f4e9b2ee9bdaa5a1c98112a71",
+      "features": "cbba749361a65f98a5b56494e42d3e4b4edd8c528e457b084e3d3975c160eb7c",
+      "nonaggr_features": "43d13325326490d87311c68b77480a5123317dce07965d8ccfa290e22a0cc04c"
+    }
+  },
+  "preprocessing": {
+    "official_loader_file": "/panfs/accrepfs.vampire/data/neurogroup/mingyangjiang/EEGxPlore/acmmm-data/paper_a-a1q/refs/SynIB/src/synib/mydatasets/Irony_Cremad/dataloader.py",
+    "official_stft_executed": true,
+    "librosa_version": "0.10.2.post1",
+    "stft_params_n_fft": 512,
+    "stft_params_hop_length": 353,
+    "tile_semantics": "np.tile(audio,3)[:sampling_rate*3]; np.clip(-1,1); log(abs(stft)+1e-7)",
+    "video_transform": "torchvision.transforms.Resize((224,224))+ToTensor for validation mode (official transforms['val'])",
+    "num_frame_config": 3,
+    "target_sampling_rate_config": 22050,
+    "actual_wav_sample_rate_set": [
+      16000
+    ],
+    "audio_resample_status": "SUBSTITUTE_scipy_resample_poly_16k_to_22050_due_to_unavailable_torchaudio_not_native_parity",
+    "audio_decode_status": "PCM16 WAV decoded to float32 /32768 (equivalent semantics to standard PCM16 load); torchaudio library unavailable on host",
+    "official_loader_dependency_blockers": [
+      "torchaudio missing; probe torchaudio==2.6.0 wheel import failed OSError loading libtorchaudio.so against existing torch 2.12.1 (preserved logs)",
+      "no shared/research environment modification permitted; no package installed into system env"
+    ],
+    "source_parity_classification": "PARTIAL: exact official STFT/video transforms/pooling/model source executed; audio resample uses documented substitute; official loader filesystem layout not materialized because parquet embeds media"
+  },
+  "gates": {
+    "source_hashes_verified": true,
+    "official_model_classes_loaded_from_pinned_files": true,
+    "initialization_deterministic": true,
+    "row_identity_verified": true,
+    "deterministic_eval_forward": true,
+    "all_outputs_finite": true,
+    "expected_shapes": true,
+    "checkpoint_requirements_audited_no_pretrained_loaded": true,
+    "no_checkpoint_download_or_training": true
+  },
+  "all_smoke_gates_passed": true,
+  "pretrained_checkpoint_status": {
+    "status": "BLOCKED_MISSING_PRETRAINED_CHECKPOINTS",
+    "existing_compatible_weights_found": [],
+    "checkpoint_requirements_from_configs": [
+      {
+        "config": "run/configs/cremad/synib.json",
+        "encoder_name": "enc_0_modality1_encoder",
+        "encoder_model_class": "Audio_ResNet",
+        "checkpoint_template": "unimodal_audio_fold{}_lr0.001_wd0.0001_clsmlp_bs64.pth.tar",
+        "formatting_note": "train.py substitutes fold index into {} and injects ir<ironic_rate> if --ironic_rate supplied; Loader._safe_torch_load requires file at save_base_dir/template or absolute path",
+        "present_in_repo": false
+      },
+      {
+        "config": "run/configs/cremad/synib.json",
+        "encoder_name": "enc_1_modality2_encoder",
+        "encoder_model_class": "Video_ResNet",
+        "checkpoint_template": "unimodal_video_fold{}_lr0.0001_wd0.0001_clsmlp_bs64.pth.tar",
+        "formatting_note": "train.py substitutes fold index into {} and injects ir<ironic_rate> if --ironic_rate supplied; Loader._safe_torch_load requires file at save_base_dir/template or absolute path",
+        "present_in_repo": false
+      },
+      {
+        "config": "run/configs/cremad/synib_u.json",
+        "encoder_name": "enc_0_modality1_encoder",
+        "encoder_model_class": "Audio_ResNet",
+        "checkpoint_template": "unimodal_audio_fold{}_ir1.0_lr0.001_wd0.0001_clsmlp_bs64.pth.tar",
+        "formatting_note": "train.py substitutes fold index into {} and injects ir<ironic_rate> if --ironic_rate supplied; Loader._safe_torch_load requires file at save_base_dir/template or absolute path",
+        "present_in_repo": false
+      },
+      {
+        "config": "run/configs/cremad/synib_u.json",
+        "encoder_name": "enc_1_modality2_encoder",
+        "encoder_model_class": "Video_ResNet",
+        "checkpoint_template": "unimodal_video_fold{}_ir1.0_lr0.0001_wd0.0001_clsmlp_bs64.pth.tar",
+        "formatting_note": "train.py substitutes fold index into {} and injects ir<ironic_rate> if --ironic_rate supplied; Loader._safe_torch_load requires file at save_base_dir/template or absolute path",
+        "present_in_repo": false
+      },
+      {
+        "config": "run/configs/cremad/ensemble.json",
+        "encoder_name": "Audio_ResNet",
+        "encoder_model_class": "Audio_ResNet",
+        "checkpoint_template": "unimodal_audio_fold{}_lr0.001_wd0.0001_clsmlp_bs64.pth.tar",
+        "formatting_note": "train.py substitutes fold index into {} and injects ir<ironic_rate> if --ironic_rate supplied; Loader._safe_torch_load requires file at save_base_dir/template or absolute path",
+        "present_in_repo": false
+      },
+      {
+        "config": "run/configs/cremad/ensemble.json",
+        "encoder_name": "Video_ResNet",
+        "encoder_model_class": "Video_ResNet",
+        "checkpoint_template": "unimodal_video_fold{}_lr0.0001_wd0.0001_clsmlp_bs64.pth.tar",
+        "formatting_note": "train.py substitutes fold index into {} and injects ir<ironic_rate> if --ironic_rate supplied; Loader._safe_torch_load requires file at save_base_dir/template or absolute path",
+        "present_in_repo": false
+      }
+    ],
+    "expected_fold0_ir1_filenames": {
+      "synib_u_audio": "unimodal_audio_fold0_ir1.0_lr0.001_wd0.0001_clsmlp_bs64.pth.tar",
+      "synib_u_video": "unimodal_video_fold0_ir1.0_lr0.0001_wd0.0001_clsmlp_bs64.pth.tar",
+      "synib_audio": "unimodal_audio_fold0_lr0.001_wd0.0001_clsmlp_bs64.pth.tar",
+      "synib_video": "unimodal_video_fold0_lr0.0001_wd0.0001_clsmlp_bs64.pth.tar",
+      "ensemble_audio": "unimodal_audio_fold0_lr0.001_wd0.0001_clsmlp_bs64.pth.tar",
+      "ensemble_video": "unimodal_video_fold0_lr0.0001_wd0.0001_clsmlp_bs64.pth.tar"
+    },
+    "expected_checkpoint_payload_contract": "Audio_ResNet/Video_ResNet state dict saved as {'encoder_state_dict': ...} or {'best_model_state_dict': ...}; Loader.load_encoder uses strict=False and logs missing/unexpected keys; exact expected keys/shapes derived from instantiated official untrained classes (see private results)",
+    "required_state_dict_key_count_audio": 122,
+    "required_state_dict_key_count_video": 122,
+    "source_only_training_protocol_proposal_not_executed": {
+      "official_unimodal_commands_from_REPRODUCE": [
+        "PYTHONPATH=src python -m synib.entrypoints.train --config run/configs/cremad/uni_audio.json --default_config run/configs/cremad/default.json --fold 0 --ironic_rate 1.0",
+        "PYTHONPATH=src python -m synib.entrypoints.train --config run/configs/cremad/uni_video.json --default_config run/configs/cremad/default.json --fold 0 --ironic_rate 1.0"
+      ],
+      "official_synib_reference_commands_from_REPRODUCE": [
+        "PYTHONPATH=src python -m synib.entrypoints.train --config run/configs/cremad/synib_u.json --default_config run/configs/cremad/default.json --fold 0 --ironic_rate 1.0 --rmask random --l 1.0 --perturb_pmin 0.20 --perturb_fill ema",
+        "PYTHONPATH=src python -m synib.entrypoints.train --config run/configs/cremad/synib.json --default_config run/configs/cremad/default.json --fold 0 --ironic_rate 1.0 --rmask random --l 1.0 --perturb_pmin 0.20 --perturb_fill ema (vanilla reference config also available by disabling KL per REPRODUCE; exact REPRODUCE baseline set includes ensemble/dnr/mmpareto/reconboost/mcr/uni_audio/uni_video)"
+      ],
+      "source_only_constraint": "Official configs use whole fold train split; E1 source-only protocol must freeze speaker-disjoint role manifests first (blocked by donor-graph obstruction unless role-local reconstruction is approved) and modify only data-loading manifest/selection, not model architecture, to fit on source_train speakers and select on source_select speakers only.",
+      "estimated_resources_not_measured": "Provisional order-of-magnitude 1-5 A6000 GPU-hours per supervised unimodal backbone training run (ResNet18 on 3x224x224 frames or 257x188 spectrogram, batch32, early stopping config validate_every=185/n_steps_stop=100) plus fusion training; require separate profiling/approval; zero training performed in E0.",
+      "requires_separate_approval": true,
+      "executed": false
+    },
+    "do_not_call_untrained_pretrained": true
+  },
+  "private_results_sha256": "cc8138b2f79f48f82cbe643ac6444093b20fd3ccf17790138c62fd72eec144b0",
+  "private_artifact_namespace": "acmmm-data/paper_a-a1e0/reference_v1",
+  "cpu_seconds_self": 5.855016,
+  "elapsed_seconds": 4.337218523025513,
+  "gpu_hours": 0.0
+}

@@ -1,0 +1,1045 @@
+{
+  "schema_version": "paper_a_a1e0_lsmi_qualification_receipt_v1",
+  "protocol": {
+    "regimes": [
+      "OR",
+      "AND",
+      "XOR",
+      "NOISY_XOR_0P1",
+      "ADDITIVE_LOGIT_SYNERGY_BETA4"
+    ],
+    "sizes": [
+      64,
+      256
+    ],
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "val_size": 256,
+    "embed_size": 64,
+    "batch_size": 32,
+    "discriminator_epochs": 30,
+    "entropy_epochs": 30,
+    "shuffle": false,
+    "device": "cpu",
+    "threads": 1,
+    "val_seed_base": 2000
+  },
+  "environment": {
+    "python": "3.11.4 (main, Nov  4 2023, 03:43:13) [GCC 12.3.1 20230526]",
+    "torch": "2.12.1",
+    "numpy": "2.4.2",
+    "hydra": "1.3.2",
+    "hydra_file": "/panfs/accrepfs.vampire/data/neurogroup/mingyangjiang/EEGxPlore/acmmm-data/paper_a-a1e0/envs/lsmi_hydra/lib/python3.11/site-packages/hydra/__init__.py",
+    "no_import_stub": true
+  },
+  "source_hashes": {
+    "README.md": "abe6acd718ffc048673b9bb6a519caf01b019c1ab751c2fa58241cb2717a2f9b",
+    "requirements.txt": "9d0a4137e02fb61c5f240c8c62e6e4efafd8a6ba72b7590285f5cbfc7f69093c",
+    "main_lsmi.py": "74218e5dffc6d1978ba1d267e7eb748da94e8f11e41cc05f9a22be3a20549431",
+    "entropy_estimation.py": "c82de686a2d75a5546f1b92032edb7dbf61afe255a676252a6e6f0a8c2a3576b",
+    "utils.py": "6dd7065cce443f325637b1419e5d03d92c646c650d0ec76b72ffd13328392ad4",
+    "gaussian_data.py": "3431a08807a0d755fc9b65c26e493485a275b0c86e5e5f421aad509cbf0d3f5e"
+  },
+  "n_runs": 30,
+  "gates": {
+    "source_hashes_verified": true,
+    "real_hydra_dependency_used": true,
+    "all_30_runs_completed": true,
+    "all_estimates_and_arrays_finite": true,
+    "deterministic_repeat_within_1e-6": true,
+    "component_identity_and_independent_recompute_ok": true,
+    "training_convergence_gate_all_runs": true,
+    "entropy_training_loss_decreased_all_runs": true,
+    "negative_components_preserved": true
+  },
+  "all_gates_passed": true,
+  "max_identity_diff": 0.0,
+  "max_sum_identity_error": 0.0,
+  "negative_component_count": 17,
+  "determinism": {
+    "repeat_key": "OR__n64__s0",
+    "abs_diffs": {
+      "train.R": 0.0,
+      "train.U1": 0.0,
+      "train.U2": 0.0,
+      "train.S": 0.0,
+      "val.R": 0.0,
+      "val.U1": 0.0,
+      "val.U2": 0.0,
+      "val.S": 0.0
+    },
+    "max_abs_diff": 0.0,
+    "ok": true
+  },
+  "run_summaries": {
+    "OR__n64__s0": {
+      "regime": "OR",
+      "n_train": 64,
+      "seed": 0,
+      "estimates": {
+        "train": {
+          "R": 0.2273665862157941,
+          "U1": 0.055494001135230064,
+          "U2": 0.0016601085662841797,
+          "S": 0.15452885255217552
+        },
+        "val": {
+          "R": 0.24739431496709585,
+          "U1": 0.03620828175917268,
+          "U2": 0.0017379261553287506,
+          "S": 0.16368739469908178
+        }
+      },
+      "initial_joint_ce": 0.6194955408573151,
+      "final_joint_ce": 0.2540976107120514,
+      "initial_unimodal_mean_ce": 0.7297942936420441,
+      "final_unimodal_mean_ce": 0.4372035562992096,
+      "entropy_losses": [
+        5.1271,
+        5.0357,
+        4.939,
+        4.84,
+        4.8165,
+        4.8062
+      ],
+      "identity_ok": true
+    },
+    "OR__n64__s1": {
+      "regime": "OR",
+      "n_train": 64,
+      "seed": 1,
+      "estimates": {
+        "train": {
+          "R": 0.2219149712473154,
+          "U1": 0.0,
+          "U2": 0.05703659914433956,
+          "S": 0.07793559320271015
+        },
+        "val": {
+          "R": 0.27383911330252886,
+          "U1": 0.012785242404788733,
+          "U2": 0.022446864284574986,
+          "S": 0.06979533028788865
+        }
+      },
+      "initial_joint_ce": 0.7561509311199188,
+      "final_joint_ce": 0.33626000583171844,
+      "initial_unimodal_mean_ce": 0.6645555049180984,
+      "final_unimodal_mean_ce": 0.4427139386534691,
+      "entropy_losses": [
+        7.2903,
+        7.2168,
+        7.1361,
+        7.0497,
+        7.0287,
+        7.0192
+      ],
+      "identity_ok": true
+    },
+    "OR__n64__s2": {
+      "regime": "OR",
+      "n_train": 64,
+      "seed": 2,
+      "estimates": {
+        "train": {
+          "R": 0.2373178992420435,
+          "U1": 0.0,
+          "U2": 0.019715487957000732,
+          "S": 0.10111877601593733
+        },
+        "val": {
+          "R": 0.267503444571048,
+          "U1": 0.0,
+          "U2": 0.02710396097972989,
+          "S": 0.08978345221839845
+        }
+      },
+      "initial_joint_ce": 0.6851565539836884,
+      "final_joint_ce": 0.33499501645565033,
+      "initial_unimodal_mean_ce": 0.6654707044363022,
+      "final_unimodal_mean_ce": 0.4459715336561203,
+      "entropy_losses": [
+        6.2148,
+        6.1239,
+        6.0271,
+        5.9268,
+        5.9028,
+        5.8922
+      ],
+      "identity_ok": true
+    },
+    "OR__n256__s0": {
+      "regime": "OR",
+      "n_train": 256,
+      "seed": 0,
+      "estimates": {
+        "train": {
+          "R": 0.3132217775564641,
+          "U1": 0.0,
+          "U2": 0.09181387652643025,
+          "S": 0.28211947763338685
+        },
+        "val": {
+          "R": 0.3270113447215408,
+          "U1": 0.0,
+          "U2": 0.04625459271483123,
+          "S": 0.3135465085506439
+        }
+      },
+      "initial_joint_ce": 0.6115419864654541,
+      "final_joint_ce": 0.005992055521346629,
+      "initial_unimodal_mean_ce": 0.7413512691855431,
+      "final_unimodal_mean_ce": 0.3340184660628438,
+      "entropy_losses": [
+        4.8978,
+        4.5067,
+        4.2015,
+        3.9479,
+        3.8903,
+        3.8553
+      ],
+      "identity_ok": true
+    },
+    "OR__n256__s1": {
+      "regime": "OR",
+      "n_train": 256,
+      "seed": 1,
+      "estimates": {
+        "train": {
+          "R": 0.3172110882587731,
+          "U1": 0.0,
+          "U2": 0.021788429003208876,
+          "S": 0.3466527611017227
+        },
+        "val": {
+          "R": 0.34521478693932295,
+          "U1": 0.0,
+          "U2": 0.0021075382828712463,
+          "S": 0.33865419402718544
+        }
+      },
+      "initial_joint_ce": 0.7594689950346947,
+      "final_joint_ce": 0.007494906720239669,
+      "initial_unimodal_mean_ce": 0.6552105061709881,
+      "final_unimodal_mean_ce": 0.3650419134646654,
+      "entropy_losses": [
+        7.1136,
+        6.7441,
+        6.355,
+        5.9636,
+        5.8851,
+        5.8457
+      ],
+      "identity_ok": true
+    },
+    "OR__n256__s2": {
+      "regime": "OR",
+      "n_train": 256,
+      "seed": 2,
+      "estimates": {
+        "train": {
+          "R": 0.33115414320491254,
+          "U1": 0.0,
+          "U2": 0.05991235910914838,
+          "S": 0.29348582890816033
+        },
+        "val": {
+          "R": 0.3454862511716783,
+          "U1": 0.0,
+          "U2": 0.005106168799102306,
+          "S": 0.33394509088248014
+        }
+      },
+      "initial_joint_ce": 0.6856212019920349,
+      "final_joint_ce": 0.008594860264565796,
+      "initial_unimodal_mean_ce": 0.6575512513518333,
+      "final_unimodal_mean_ce": 0.33203688357025385,
+      "entropy_losses": [
+        5.7279,
+        5.338,
+        4.9958,
+        4.7015,
+        4.644,
+        4.6125
+      ],
+      "identity_ok": true
+    },
+    "AND__n64__s0": {
+      "regime": "AND",
+      "n_train": 64,
+      "seed": 0,
+      "estimates": {
+        "train": {
+          "R": 0.2550625642761588,
+          "U1": 0.0,
+          "U2": 0.02032456360757351,
+          "S": 0.024229858070611954
+        },
+        "val": {
+          "R": 0.23474669875577092,
+          "U1": 0.009473323123529553,
+          "U2": 0.0,
+          "S": 0.0300638914341107
+        }
+      },
+      "initial_joint_ce": 0.7568045854568481,
+      "final_joint_ce": 0.39353014528751373,
+      "initial_unimodal_mean_ce": 0.6639435589313507,
+      "final_unimodal_mean_ce": 0.4279223382472992,
+      "entropy_losses": [
+        5.1271,
+        5.0357,
+        4.939,
+        4.84,
+        4.8165,
+        4.8062
+      ],
+      "identity_ok": true
+    },
+    "AND__n64__s1": {
+      "regime": "AND",
+      "n_train": 64,
+      "seed": 1,
+      "estimates": {
+        "train": {
+          "R": 0.2981253769248724,
+          "U1": 0.045879798009991646,
+          "U2": 0.0,
+          "S": 0.07465940993279219
+        },
+        "val": {
+          "R": 0.1895324622746557,
+          "U1": 0.03973497427068651,
+          "U2": 0.0,
+          "S": 0.10845502209849656
+        }
+      },
+      "initial_joint_ce": 0.6974405646324158,
+      "final_joint_ce": 0.2744825929403305,
+      "initial_unimodal_mean_ce": 0.7571675926446915,
+      "final_unimodal_mean_ce": 0.372081883251667,
+      "entropy_losses": [
+        7.2903,
+        7.2168,
+        7.1361,
+        7.0497,
+        7.0287,
+        7.0192
+      ],
+      "identity_ok": true
+    },
+    "AND__n64__s2": {
+      "regime": "AND",
+      "n_train": 64,
+      "seed": 2,
+      "estimates": {
+        "train": {
+          "R": 0.2379956291988492,
+          "U1": 0.028453274630010128,
+          "U2": 0.0757198091596365,
+          "S": 0.0
+        },
+        "val": {
+          "R": 0.1480904461350292,
+          "U1": 0.04850516957230866,
+          "U2": 0.08509156201034784,
+          "S": 0.0
+        }
+      },
+      "initial_joint_ce": 0.6883634030818939,
+      "final_joint_ce": 0.3509784936904907,
+      "initial_unimodal_mean_ce": 0.6951093822717667,
+      "final_unimodal_mean_ce": 0.4030650407075882,
+      "entropy_losses": [
+        6.2148,
+        6.1239,
+        6.0271,
+        5.9268,
+        5.9028,
+        5.8922
+      ],
+      "identity_ok": true
+    },
+    "AND__n256__s0": {
+      "regime": "AND",
+      "n_train": 256,
+      "seed": 0,
+      "estimates": {
+        "train": {
+          "R": 0.28811083850450814,
+          "U1": 0.09970686468295753,
+          "U2": 0.0,
+          "S": 0.29766521882265806
+        },
+        "val": {
+          "R": 0.3143607936799526,
+          "U1": 0.04636115743778646,
+          "U2": 0.0,
+          "S": 0.3247296914923936
+        }
+      },
+      "initial_joint_ce": 0.7507482767105103,
+      "final_joint_ce": 0.007664279895834625,
+      "initial_unimodal_mean_ce": 0.6620779111981392,
+      "final_unimodal_mean_ce": 0.3551829494535923,
+      "entropy_losses": [
+        4.8978,
+        4.5067,
+        4.2015,
+        3.9479,
+        3.8903,
+        3.8553
+      ],
+      "identity_ok": true
+    },
+    "AND__n256__s1": {
+      "regime": "AND",
+      "n_train": 256,
+      "seed": 1,
+      "estimates": {
+        "train": {
+          "R": 0.35609113704413176,
+          "U1": 0.01705395057797432,
+          "U2": 0.0,
+          "S": 0.3134389240294695
+        },
+        "val": {
+          "R": 0.33404870773665607,
+          "U1": 0.0035330092068761587,
+          "U2": 0.0,
+          "S": 0.3481955307070166
+        }
+      },
+      "initial_joint_ce": 0.7018951252102852,
+      "final_joint_ce": 0.006563182454556227,
+      "initial_unimodal_mean_ce": 0.7501253001391888,
+      "final_unimodal_mean_ce": 0.32852905709296465,
+      "entropy_losses": [
+        7.1136,
+        6.7441,
+        6.355,
+        5.9636,
+        5.8851,
+        5.8457
+      ],
+      "identity_ok": true
+    },
+    "AND__n256__s2": {
+      "regime": "AND",
+      "n_train": 256,
+      "seed": 2,
+      "estimates": {
+        "train": {
+          "R": 0.17301625898107886,
+          "U1": 0.19439165946096182,
+          "U2": 0.12789027485996485,
+          "S": 0.1898405661340803
+        },
+        "val": {
+          "R": 0.16176354978233576,
+          "U1": 0.17495249351486564,
+          "U2": 0.1741469984408468,
+          "S": 0.17464321153238416
+        }
+      },
+      "initial_joint_ce": 0.6901494786143303,
+      "final_joint_ce": 0.00800839945441112,
+      "initial_unimodal_mean_ce": 0.6904954463243484,
+      "final_unimodal_mean_ce": 0.35898994375020266,
+      "entropy_losses": [
+        5.7279,
+        5.338,
+        4.9958,
+        4.7015,
+        4.644,
+        4.6125
+      ],
+      "identity_ok": true
+    },
+    "XOR__n64__s0": {
+      "regime": "XOR",
+      "n_train": 64,
+      "seed": 0,
+      "estimates": {
+        "train": {
+          "R": 0.0,
+          "U1": 0.0004882505163550377,
+          "U2": 0.0004210676997900009,
+          "S": 0.1840439848601818
+        },
+        "val": {
+          "R": 0.0,
+          "U1": -0.0031007102224975824,
+          "U2": 0.0010034255683422089,
+          "S": 0.1864283800823614
+        }
+      },
+      "initial_joint_ce": 0.6884412467479706,
+      "final_joint_ce": 0.5081939101219177,
+      "initial_unimodal_mean_ce": 0.6998222023248672,
+      "final_unimodal_mean_ce": 0.6926924735307693,
+      "entropy_losses": [
+        5.1271,
+        5.0357,
+        4.939,
+        4.84,
+        4.8165,
+        4.8062
+      ],
+      "identity_ok": true
+    },
+    "XOR__n64__s1": {
+      "regime": "XOR",
+      "n_train": 64,
+      "seed": 1,
+      "estimates": {
+        "train": {
+          "R": 0.0,
+          "U1": 0.008057127706706524,
+          "U2": 0.02997573558241129,
+          "S": 0.1650410946458578
+        },
+        "val": {
+          "R": 0.0,
+          "U1": -0.0081878078635782,
+          "U2": -0.03723482019267976,
+          "S": 0.2113624094054103
+        }
+      },
+      "initial_joint_ce": 0.7186557054519653,
+      "final_joint_ce": 0.4900732934474945,
+      "initial_unimodal_mean_ce": 0.6912491321563721,
+      "final_unimodal_mean_ce": 0.6741307526826859,
+      "entropy_losses": [
+        7.2903,
+        7.2168,
+        7.1361,
+        7.0497,
+        7.0287,
+        7.0192
+      ],
+      "identity_ok": true
+    },
+    "XOR__n64__s2": {
+      "regime": "XOR",
+      "n_train": 64,
+      "seed": 2,
+      "estimates": {
+        "train": {
+          "R": 0.01298133097589016,
+          "U1": 0.0,
+          "U2": 3.2910145819187164e-05,
+          "S": 0.18647364899516106
+        },
+        "val": {
+          "R": -0.013963175937533379,
+          "U1": 0.0,
+          "U2": 0.0018317901995033026,
+          "S": 0.18886694381944835
+        }
+      },
+      "initial_joint_ce": 0.686847597360611,
+      "final_joint_ce": 0.4936593174934387,
+      "initial_unimodal_mean_ce": 0.6908582597970963,
+      "final_unimodal_mean_ce": 0.6801493465900421,
+      "entropy_losses": [
+        6.2148,
+        6.1239,
+        6.0271,
+        5.9268,
+        5.9028,
+        5.8922
+      ],
+      "identity_ok": true
+    },
+    "XOR__n256__s0": {
+      "regime": "XOR",
+      "n_train": 256,
+      "seed": 0,
+      "estimates": {
+        "train": {
+          "R": 0.006360044004395604,
+          "U1": 0.00835292530246079,
+          "U2": 0.0,
+          "S": 0.6569890710525215
+        },
+        "val": {
+          "R": 0.0009323603007942438,
+          "U1": 0.0005115217063575983,
+          "U2": 0.0,
+          "S": 0.6695808325894177
+        }
+      },
+      "initial_joint_ce": 0.6919786632061005,
+      "final_joint_ce": 0.021445153048262,
+      "initial_unimodal_mean_ce": 0.7063838317990303,
+      "final_unimodal_mean_ce": 0.6826106943190098,
+      "entropy_losses": [
+        4.8978,
+        4.5067,
+        4.2015,
+        3.9479,
+        3.8903,
+        3.8553
+      ],
+      "identity_ok": true
+    },
+    "XOR__n256__s1": {
+      "regime": "XOR",
+      "n_train": 256,
+      "seed": 1,
+      "estimates": {
+        "train": {
+          "R": 0.0,
+          "U1": 0.004668346140533686,
+          "U2": 0.00760059617459774,
+          "S": 0.6577328625135124
+        },
+        "val": {
+          "R": 0.0,
+          "U1": -0.0020618520211428404,
+          "U2": -0.005391388665884733,
+          "S": 0.6770705040544271
+        }
+      },
+      "initial_joint_ce": 0.7107251659035683,
+      "final_joint_ce": 0.023145389975979924,
+      "initial_unimodal_mean_ce": 0.6899122297763824,
+      "final_unimodal_mean_ce": 0.6870126947760582,
+      "entropy_losses": [
+        7.1136,
+        6.7441,
+        6.355,
+        5.9636,
+        5.8851,
+        5.8457
+      ],
+      "identity_ok": true
+    },
+    "XOR__n256__s2": {
+      "regime": "XOR",
+      "n_train": 256,
+      "seed": 2,
+      "estimates": {
+        "train": {
+          "R": 0.0,
+          "U1": 0.010713742347434163,
+          "U2": 0.003643590724095702,
+          "S": 0.6582280828151852
+        },
+        "val": {
+          "R": 0.0,
+          "U1": -0.005847761640325189,
+          "U2": -0.0019646487198770046,
+          "S": 0.6801242113579065
+        }
+      },
+      "initial_joint_ce": 0.6882282048463821,
+      "final_joint_ce": 0.020561765879392624,
+      "initial_unimodal_mean_ce": 0.6966904141008854,
+      "final_unimodal_mean_ce": 0.6859685629606247,
+      "entropy_losses": [
+        5.7279,
+        5.338,
+        4.9958,
+        4.7015,
+        4.644,
+        4.6125
+      ],
+      "identity_ok": true
+    },
+    "NOISY_XOR_0P1__n64__s0": {
+      "regime": "NOISY_XOR_0P1",
+      "n_train": 64,
+      "seed": 0,
+      "estimates": {
+        "train": {
+          "R": 0.0044031282886862755,
+          "U1": 0.0,
+          "U2": 7.245689630508423e-07,
+          "S": 0.13559484900906682
+        },
+        "val": {
+          "R": 0.0,
+          "U1": -0.0016030368860810995,
+          "U2": -0.0023665651679039,
+          "S": 0.11817570112179965
+        }
+      },
+      "initial_joint_ce": 0.7031027972698212,
+      "final_joint_ce": 0.553148478269577,
+      "initial_unimodal_mean_ce": 0.6937084197998047,
+      "final_unimodal_mean_ce": 0.6887436807155609,
+      "entropy_losses": [
+        5.1271,
+        5.0357,
+        4.939,
+        4.84,
+        4.8165,
+        4.8062
+      ],
+      "identity_ok": true
+    },
+    "NOISY_XOR_0P1__n64__s1": {
+      "regime": "NOISY_XOR_0P1",
+      "n_train": 64,
+      "seed": 1,
+      "estimates": {
+        "train": {
+          "R": 0.013699562288820744,
+          "U1": 0.013929117005318403,
+          "U2": 0.016276191920042038,
+          "S": 0.14692436112090945
+        },
+        "val": {
+          "R": 0.0,
+          "U1": -0.03271031298208982,
+          "U2": -0.04013572714757174,
+          "S": 0.18957100587431341
+        }
+      },
+      "initial_joint_ce": 0.7221504747867584,
+      "final_joint_ce": 0.5023179352283478,
+      "initial_unimodal_mean_ce": 0.6898867040872574,
+      "final_unimodal_mean_ce": 0.6643450111150742,
+      "entropy_losses": [
+        7.2903,
+        7.2168,
+        7.1361,
+        7.0497,
+        7.0287,
+        7.0192
+      ],
+      "identity_ok": true
+    },
+    "NOISY_XOR_0P1__n64__s2": {
+      "regime": "NOISY_XOR_0P1",
+      "n_train": 64,
+      "seed": 2,
+      "estimates": {
+        "train": {
+          "R": 0.007782625965774059,
+          "U1": 0.0,
+          "U2": 0.00011354964226484299,
+          "S": 0.13762570917606354
+        },
+        "val": {
+          "R": -0.013532719342038035,
+          "U1": 0.006887790281325579,
+          "U2": 0.0,
+          "S": 0.13391100557055324
+        }
+      },
+      "initial_joint_ce": 0.6879400610923767,
+      "final_joint_ce": 0.5476252734661102,
+      "initial_unimodal_mean_ce": 0.690997987985611,
+      "final_unimodal_mean_ce": 0.6853077858686447,
+      "entropy_losses": [
+        6.2148,
+        6.1239,
+        6.0271,
+        5.9268,
+        5.9028,
+        5.8922
+      ],
+      "identity_ok": true
+    },
+    "NOISY_XOR_0P1__n256__s0": {
+      "regime": "NOISY_XOR_0P1",
+      "n_train": 256,
+      "seed": 0,
+      "estimates": {
+        "train": {
+          "R": 0.008212042041122913,
+          "U1": 0.003955575404688716,
+          "U2": 0.0,
+          "S": 0.30723757727537304
+        },
+        "val": {
+          "R": -0.00465930555947125,
+          "U1": 0.012370479060336947,
+          "U2": 0.0,
+          "S": 0.2932033424731344
+        }
+      },
+      "initial_joint_ce": 0.6944218575954437,
+      "final_joint_ce": 0.37374200858175755,
+      "initial_unimodal_mean_ce": 0.7063539773225784,
+      "final_unimodal_mean_ce": 0.6829573810100555,
+      "entropy_losses": [
+        4.8978,
+        4.5067,
+        4.2015,
+        3.9479,
+        3.8903,
+        3.8553
+      ],
+      "identity_ok": true
+    },
+    "NOISY_XOR_0P1__n256__s1": {
+      "regime": "NOISY_XOR_0P1",
+      "n_train": 256,
+      "seed": 1,
+      "estimates": {
+        "train": {
+          "R": 0.0,
+          "U1": 0.0004912945441901684,
+          "U2": 0.003054968547075987,
+          "S": 0.36999312764965
+        },
+        "val": {
+          "R": 0.0,
+          "U1": 4.846579395234585e-05,
+          "U2": -0.004150285851210356,
+          "S": 0.387415332486853
+        }
+      },
+      "initial_joint_ce": 0.7056680470705032,
+      "final_joint_ce": 0.31960778683423996,
+      "initial_unimodal_mean_ce": 0.6980090700089931,
+      "final_unimodal_mean_ce": 0.6913740523159504,
+      "entropy_losses": [
+        7.1136,
+        6.7441,
+        6.355,
+        5.9636,
+        5.8851,
+        5.8457
+      ],
+      "identity_ok": true
+    },
+    "NOISY_XOR_0P1__n256__s2": {
+      "regime": "NOISY_XOR_0P1",
+      "n_train": 256,
+      "seed": 2,
+      "estimates": {
+        "train": {
+          "R": 0.0,
+          "U1": 0.007051476277410984,
+          "U2": 0.004294850863516331,
+          "S": 0.4300142058636993
+        },
+        "val": {
+          "R": 0.0,
+          "U1": -0.005342657444998622,
+          "U2": -0.005011674016714096,
+          "S": 0.40818044007755816
+        }
+      },
+      "initial_joint_ce": 0.6889584511518478,
+      "final_joint_ce": 0.2517866790294647,
+      "initial_unimodal_mean_ce": 0.697297241538763,
+      "final_unimodal_mean_ce": 0.6874739713966846,
+      "entropy_losses": [
+        5.7279,
+        5.338,
+        4.9958,
+        4.7015,
+        4.644,
+        4.6125
+      ],
+      "identity_ok": true
+    },
+    "ADDITIVE_LOGIT_SYNERGY_BETA4__n64__s0": {
+      "regime": "ADDITIVE_LOGIT_SYNERGY_BETA4",
+      "n_train": 64,
+      "seed": 0,
+      "estimates": {
+        "train": {
+          "R": 0.07168413139879704,
+          "U1": 0.09747887728735805,
+          "U2": 0.0,
+          "S": 0.047369896434247494
+        },
+        "val": {
+          "R": 0.09469243814237416,
+          "U1": 0.0,
+          "U2": 0.016591797582805157,
+          "S": 0.07293512439355254
+        }
+      },
+      "initial_joint_ce": 0.690346747636795,
+      "final_joint_ce": 0.4766142815351486,
+      "initial_unimodal_mean_ce": 0.7313182353973389,
+      "final_unimodal_mean_ce": 0.5727235823869705,
+      "entropy_losses": [
+        5.1271,
+        5.0357,
+        4.939,
+        4.84,
+        4.8165,
+        4.8062
+      ],
+      "identity_ok": true
+    },
+    "ADDITIVE_LOGIT_SYNERGY_BETA4__n64__s1": {
+      "regime": "ADDITIVE_LOGIT_SYNERGY_BETA4",
+      "n_train": 64,
+      "seed": 1,
+      "estimates": {
+        "train": {
+          "R": 0.1210881071165204,
+          "U1": 0.0,
+          "U2": 0.04937988240271807,
+          "S": 0.047526861540973186
+        },
+        "val": {
+          "R": 0.06884895823895931,
+          "U1": 0.0,
+          "U2": 0.09181269118562341,
+          "S": 0.028531044838018715
+        }
+      },
+      "initial_joint_ce": 0.7091363370418549,
+      "final_joint_ce": 0.4751523286104202,
+      "initial_unimodal_mean_ce": 0.699661448597908,
+      "final_unimodal_mean_ce": 0.5473690927028656,
+      "entropy_losses": [
+        7.2903,
+        7.2168,
+        7.1361,
+        7.0497,
+        7.0287,
+        7.0192
+      ],
+      "identity_ok": true
+    },
+    "ADDITIVE_LOGIT_SYNERGY_BETA4__n64__s2": {
+      "regime": "ADDITIVE_LOGIT_SYNERGY_BETA4",
+      "n_train": 64,
+      "seed": 2,
+      "estimates": {
+        "train": {
+          "R": 0.10423305863514543,
+          "U1": 0.007722804322838783,
+          "U2": 0.0,
+          "S": 0.07884517824277282
+        },
+        "val": {
+          "R": 0.10171804809942842,
+          "U1": 0.0020559042459353805,
+          "U2": 0.0,
+          "S": 0.08233338466379791
+        }
+      },
+      "initial_joint_ce": 0.6898714005947113,
+      "final_joint_ce": 0.5023461282253265,
+      "initial_unimodal_mean_ce": 0.684510350227356,
+      "final_unimodal_mean_ce": 0.5850527286529541,
+      "entropy_losses": [
+        6.2148,
+        6.1239,
+        6.0271,
+        5.9268,
+        5.9028,
+        5.8922
+      ],
+      "identity_ok": true
+    },
+    "ADDITIVE_LOGIT_SYNERGY_BETA4__n256__s0": {
+      "regime": "ADDITIVE_LOGIT_SYNERGY_BETA4",
+      "n_train": 256,
+      "seed": 0,
+      "estimates": {
+        "train": {
+          "R": 0.11842966731637716,
+          "U1": 0.0,
+          "U2": 0.008357896120287478,
+          "S": 0.20756189560052007
+        },
+        "val": {
+          "R": 0.09590933611616492,
+          "U1": 0.0,
+          "U2": 0.024024583166465163,
+          "S": 0.1677261560689658
+        }
+      },
+      "initial_joint_ce": 0.6801759526133537,
+      "final_joint_ce": 0.35879774019122124,
+      "initial_unimodal_mean_ce": 0.7329716123640537,
+      "final_unimodal_mean_ce": 0.5705385450273752,
+      "entropy_losses": [
+        4.8978,
+        4.5067,
+        4.2015,
+        3.9479,
+        3.8903,
+        3.8553
+      ],
+      "identity_ok": true
+    },
+    "ADDITIVE_LOGIT_SYNERGY_BETA4__n256__s1": {
+      "regime": "ADDITIVE_LOGIT_SYNERGY_BETA4",
+      "n_train": 256,
+      "seed": 1,
+      "estimates": {
+        "train": {
+          "R": 0.12723094900138676,
+          "U1": 0.0,
+          "U2": 0.03046644921414554,
+          "S": 0.15283947088755667
+        },
+        "val": {
+          "R": 0.07904694741591811,
+          "U1": 0.0,
+          "U2": 0.10967245837673545,
+          "S": 0.14042470208369195
+        }
+      },
+      "initial_joint_ce": 0.7069206163287163,
+      "final_joint_ce": 0.3826103247702122,
+      "initial_unimodal_mean_ce": 0.7038115113973618,
+      "final_unimodal_mean_ce": 0.5506830047816038,
+      "entropy_losses": [
+        7.1136,
+        6.7441,
+        6.355,
+        5.9636,
+        5.8851,
+        5.8457
+      ],
+      "identity_ok": true
+    },
+    "ADDITIVE_LOGIT_SYNERGY_BETA4__n256__s2": {
+      "regime": "ADDITIVE_LOGIT_SYNERGY_BETA4",
+      "n_train": 256,
+      "seed": 2,
+      "estimates": {
+        "train": {
+          "R": 0.0936016971245408,
+          "U1": 0.0,
+          "U2": 0.03301110246684402,
+          "S": 0.17387989966664463
+        },
+        "val": {
+          "R": 0.10940033581573516,
+          "U1": 0.00440992449875921,
+          "U2": 0.0,
+          "S": 0.17655307170934975
+        }
+      },
+      "initial_joint_ce": 0.6888050884008408,
+      "final_joint_ce": 0.3926544785499573,
+      "initial_unimodal_mean_ce": 0.6813053116202354,
+      "final_unimodal_mean_ce": 0.5830398984253407,
+      "entropy_losses": [
+        5.7279,
+        5.338,
+        4.9958,
+        4.7015,
+        4.644,
+        4.6125
+      ],
+      "identity_ok": true
+    }
+  },
+  "private_results_sha256": "5b8575630f6891342b81c9224b037ce3eee9b0b78a516505385762de476a09b3",
+  "private_npz_sha256": "702686642e73b517972b821d6a34e30782919c81cc40794e01a0361c6b744d67",
+  "private_artifact_namespace": "acmmm-data/paper_a-a1e0/reference_v1",
+  "cpu_seconds_self": 14.577143000000001,
+  "elapsed_seconds": 13.82840085029602,
+  "gpu_hours": 0.0
+}

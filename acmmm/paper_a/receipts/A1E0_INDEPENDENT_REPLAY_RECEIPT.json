@@ -1,0 +1,86 @@
+{
+  "schema_version": "paper_a_a1e0_independent_replay_receipt_v1",
+  "status": "VERIFIED",
+  "stages": {
+    "acquisition": {
+      "passed": true,
+      "n_files": 3,
+      "total_bytes": 883918196,
+      "cap_bytes": 883918196,
+      "test_excluded": true,
+      "provider_revision": "1d4499518665cca57f93483d33f288614e040fdd",
+      "license_basis": "ODbL v1.0 public non-gated dataset; no new legal agreement accepted by agent",
+      "preflight_git_head": "7d40dd40c051d6340877fceed8a8f54533bffa8d"
+    },
+    "pid_qualification": {
+      "passed": true,
+      "max_objective_abs_diff": 5.551115123125783e-17,
+      "max_component_abs_diff_bits": 1.1102230246251565e-16,
+      "max_constraint_violation": 7.25453253025421e-10,
+      "max_abs_diff_vs_a1q_oracle_bits": 0.22957396145818965,
+      "definition_discrepancy_detected": true
+    },
+    "lsmi_qualification": {
+      "passed": true,
+      "n_runs": 30,
+      "max_component_abs_diff": 0.0,
+      "max_sum_identity_error": 0.0,
+      "negative_component_count": 17,
+      "determinism_max_abs_diff": 0.0,
+      "representative_reexecution": "OR__n64__s0 exact within 1e-5"
+    },
+    "donor_graph_audit": {
+      "passed": true,
+      "rows": 4921,
+      "split_counts": {
+        "train": 4043,
+        "validation": 878
+      },
+      "sample_rate_set": [
+        16000
+      ],
+      "metadata_declared_sampling_rate": 22050,
+      "empty_frames_rows": 1,
+      "speaker_graph": {
+        "train": {
+          "n_speakers": 63,
+          "n_components": 1,
+          "component_sizes": [
+            63
+          ]
+        },
+        "validation": {
+          "n_speakers": 14,
+          "n_components": 1,
+          "component_sizes": [
+            14
+          ]
+        }
+      },
+      "partition_feasible": false,
+      "obstruction_single_component_63_speakers": true,
+      "role_local_reconstruction_executed": false
+    },
+    "backbone_qualification": {
+      "passed": true,
+      "checkpoint_blocked": true,
+      "untrained_smoke_only": true,
+      "source_parity_classification": "PARTIAL: exact official STFT/video transforms/pooling/model source executed; audio resample uses documented substitute; official loader filesystem layout not materialized because parquet embeds media",
+      "output_hash_reexecution_match": true,
+      "initial_state_hash_match": true
+    }
+  },
+  "n_value_checks": 341,
+  "max_abs_diff": 1.1102230246251565e-16,
+  "all_stages_passed": true,
+  "contract_sha256": "0f5cb04416af2b34a1c07b4c70fd3cc958e3f984978897e85bd994c0636bf2cf",
+  "elapsed_seconds": 5.950006008148193,
+  "gpu_hours": 0.0,
+  "source_hashes": {
+    "a1e0_acquisition_receipt": "aab91181cb3f4eb8c97e7c18bc537654b00b4df316d521752385c7cc2d28e321",
+    "a1e0_pid_receipt": "cf0a14ed48bf712ce9f894f77c3fc13f1f5554ac1a2ca1803618dafdccabaf73",
+    "a1e0_lsmi_receipt": "2d88ec1ddef0377b9196c80eda5d0ee724bf6445a32ef43e38e0c09f8e1952da",
+    "a1e0_donor_graph_receipt": "012faf4725a5988be6fe3ef3eb597ee2b9ccff9e73c1cdd7a2504e2204b71057",
+    "a1e0_backbone_receipt": "6c4bc80ce4ac61fa621b2c80e770718633872af9dc89b21b44d2e000a3dabf20"
+  }
+}
