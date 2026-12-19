@@ -761,8 +761,10 @@ def verify_and_replay() -> dict[str, Any]:
             for N in (512, 2048):
                 for s in SEEDS:
                     val = rm("correct", "noisy", regime, mode, N, s, "aggregate_ridge", "nullspace_recovery_fraction")
-                    oracle_val = rm("correct", "noisy", regime, mode, N, s, "oracle_fine_ridge_privileged", "nullspace_recovery_fraction")
+                    oracle_val = rm("correct", "noisy", regime, mode, N, s, ORACLE_METHOD, "nullspace_recovery_fraction")
                     if val is None or abs(float(val)) > 0.05:
+                        expected_failure_checks["partial_heldout_nullspace_not_recovered"] = False
+                    if oracle_val is None:
                         expected_failure_checks["partial_heldout_nullspace_not_recovered"] = False
     if not all(v is True for k, v in expected_failure_checks.items() if k in ("single_redundant_nullspace_not_recovered", "partial_heldout_nullspace_not_recovered", "metadata_mismatch_means_worse")):
         raise RuntimeError(f"expected failure check failed: {expected_failure_checks}")
