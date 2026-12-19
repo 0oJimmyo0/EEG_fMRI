@@ -17,7 +17,7 @@ Primary evidence: verified P1, P2, P3 and P4-B0 same-cohort discovery results
 (common-reference NMSE and representation-by-allocation interaction). See
 `PROJECT_SCOPE.md` and `docs/EVIDENCE_REGISTRY.md`.
 
-## Current Stage & Status (P5-B1 complete; locked-test partition EXPOSED, 2026-12-19)
+## Current Stage & Status (P6-A0 complete; STOP after P6-A0; P6-A1 not authorized; locked-test partition EXPOSED, 2026-12-19)
 
 - **P1–P3 COMPLETE; P4-B0 COMPLETE; P4-B1 BLOCKED; P4-R COMPLETE
   (NATVIEW infeasible under tested gates); P4-S0 COMPLETE — accepted `NO-GO`
@@ -34,6 +34,36 @@ Primary evidence: verified P1, P2, P3 and P4-B0 same-cohort discovery results
   rescue, new checkpoints/refits or manuscript-driven model change is authorized
   now; the five locked-test participants/eight scans are EXPOSED, not
   untouched/pristine or independent external data.**
+- **P6-A0 COMPLETE — foundation model source qualification and research
+  expansion planning; source/metadata/planning only; STOP after P6-A0.**
+  Verified starting commit `c225517189b3901b3d6e78391f6ccfcc714c32ad`, branch
+  `codex/t0-transfer`, draft PR #3; live remote branch/PR head matched at
+  audit start and historical P5/P4/P3/P2/P1 files were preserved unchanged.
+  Public-safe deliverables under `pilot/transfer/p6/` (12 `P6A0_*.md reports,
+  `P6A0_SOURCE_MANIFEST.json`, `P6A0_MODEL_QUALIFICATION_MATRIX.json`,
+  `p6a0_verify.py`, `P6A0_VERIFICATION_RECEIPT.json`). All ten external
+  observations independently reconciled; historical Ridge tie-break wording
+  correction recorded prospectively with 0 exact ties in accepted 384 outer/
+  1,152 inner curves and no numerical consequence. Fresh source-driven
+  literature/model audit separates peer-reviewed primary sources from
+  preprints with URLs/revisions/license/status; no universal novelty claim.
+  Recommended inventory: essential minimum = band power, band power +
+  log-covariance, CBraMod, LaBraM Base; conditional expanded = REVE Base,
+  EEGPT, Brain-OF Base, Universal Brain Model Base pending P6-A1
+  license/checkpoint/environment/coordinate/preprocessing/runtime gates. No
+  `CONFIRMED_OVERLAP`; CBraMod/LaBraM/EEGPT/REVE/Brain-OF targets
+  `NO_DOCUMENTED_OVERLAP` (not proof of absence), UBM
+  `UNKNOWN_INSUFFICIENT_DISCLOSURE`. 19-channel harmonization, conventional
+  log-Euclidean covariance specification, fully random control design (seeds
+  `[11,23,47,89,137]`), extended Ridge grid/readout proposal (`1e-7…1e5`
+  13-point), mechanistic P6-D plan, ACCRE read-only audit/resource estimates
+  and P6-A1/P6-B0/P6-B1/P6-C/P6-D/P7 roadmap all recorded under
+  `pilot/transfer/p6/`. P6-A0 executed zero dataset payload acquisition,
+  checkpoint downloads, GPU/Slurm jobs, scientific fitting/scoring,
+  development/exposed-test access, shared-environment changes or ACM MM
+  changes; P6-A1 proposed scope/caps remain **not authorized**. Verification
+  `p6a0_verify.py` PASS (`checks=609, failures=0`); P4-S0 NO-GO, ACM MM
+  isolation and exposed locked-test status preserved. **STOP after P6-A0.**
 - **P5-B0-R summary:** bounded evaluation audit/repair completed under
   `pilot/transfer/p5/` with six deliverables
   (`P5B0R_IMPLEMENTATION_AUDIT.md`, `P5B0R_REPAIR_LEDGER.md`,
@@ -158,6 +188,94 @@ Primary evidence: verified P1, P2, P3 and P4-B0 same-cohort discovery results
   below are historical, not current authorized work. Detailed history has also
   been consolidated in `docs/RESEARCH_HISTORY.md`; full pre-R0 `MEMORY.md` is
   preserved at `docs/history/MEMORY_PRE_R0.md`.
+
+## P6-A0 Foundation Model Source Qualification and Research Expansion Planning (2026-12-19)
+
+- **Status:** COMPLETE — source inspection, metadata retrieval, lightweight
+  local verification and planning only; **STOP after P6-A0; P6-A1 and later
+  stages NOT AUTHORIZED.** Starting verified HEAD
+  `c225517189b3901b3d6e78391f6ccfcc714c32ad` on `codex/t0-transfer`; remote
+  branch and PR #3 head verified; worktree clean at audit start.
+- **Public-safe deliverables under `pilot/transfer/p6/`:**
+  `P6A0_EXTERNAL_FEEDBACK_AUDIT.md`, `P6A0_LITERATURE_REVIEW.md`,
+  `P6A0_MODEL_SOURCE_MATRIX.md`, `P6A0_PRETRAINING_OVERLAP_AUDIT.md`,
+  `P6A0_HARMONIZATION_SPEC.md`, `P6A0_CONVENTIONAL_BASELINE_SPEC.md`,
+  `P6A0_RANDOM_CONTROL_SPEC.md`, `P6A0_READOUT_PROTOCOL_PROPOSAL.md`,
+  `P6A0_MECHANISTIC_ANALYSIS_PLAN.md`, `P6A0_RESOURCE_PLAN.md`,
+  `P6A0_NEXT_STAGE_PROPOSAL.md`, `P6A0_VERIFICATION_REPORT.md`,
+  `P6A0_SOURCE_MANIFEST.json`, `P6A0_MODEL_QUALIFICATION_MATRIX.json`,
+  `p6a0_verify.py`, `P6A0_VERIFICATION_RECEIPT.json`.
+- **External feedback audit:** primary interaction `-0.02318298013940363`,
+  5/5 participant interactions negative, exact sign-flip one-sided
+  `1/32=0.03125`/two-sided `2/32=0.0625`; primary aggregate ranking reversal
+  absent (C-fixed B720 has one aggregate reversal; participant strict
+  reversals `1/5`, universe-draw `20/48`); BP higher Pearson r with worse
+  common-reference NMSE in all four primary cells; per-universe interactions
+  `-0.041815480632820874`, `-0.0014162343697038818`,
+  `-0.0498125689365885`, `+0.00031236338149850387`; BP_N3 upper-alpha
+  boundary hits `16/48` B1440 and `22/48` B720 (0 lower hits); C-fixed vs Arm
+  A interaction magnitudes 5.559× B1440, 1.600× B720; P4-B0 B360 C-fixed
+  attenuation `-0.005155327536705047` vs Arm A `-0.03874953708458547`
+  verified with fixed-df 3.6 vs 14.4 caveat; historical tie-break wording
+  error (`lower alpha = stronger regularization`) documented prospectively,
+  exact ties `0/384` outer and `0/1,152` inner curves, zero numerical
+  consequence, historical files untouched.
+- **Source/model/literature audit:** fresh primary-source verification of
+  Scaling laws for decoding images from brain activity (arXiv 2501.15322
+  preprint, no verified official code), NeuroSync-Bench (arXiv 2612.10634
+  preprint, code promised/not released), REVE (NeurIPS 2025; code
+  `06a7059a…`, HF base revision `33841986…` custom responsible-use weight
+  license), EEGPT (NeurIPS 2024; code `ea7282f6…`; official Figshare
+  checkpoint checksum/license unresolved, third-party mirror not accepted),
+  Brain-OF (NeurIPS 2026; code `4b6f4e11…`, Base checkpoint 204,450,919 B,
+  CC BY-NC 4.0 weights; README 37 vs arXiv ~40 vs YAML 51 dataset entries),
+  UBM (technical report 2026-12-09; code `8bb91c7d…`, Base checkpoint
+  521,567,528 B/130,386,368 params, CC BY-NC 4.0 weights, Python≥3.12
+  neuroai stack), and recent NeuroBOLT/UnEBOLT extensions (MARBLE MICCAI 2026
+  code `28ae2ab1…`; UniEFS ICML 2026 project-page-only; NVCode/NEST/MEL
+  preprints no verified code). No universal novelty claim.
+- **Model/overlap decisions:** essential minimum package = band power, band
+  power + log-covariance (log-Euclidean LedoitWolf with fold-local rules; not
+  Riemannian tangent), CBraMod, LaBraM Base; conditional expanded = REVE
+  Base, EEGPT, Brain-OF Base, UBM Base pending P6-A1 gates. No
+  `CONFIRMED_OVERLAP`; CBraMod/LaBraM/EEGPT/REVE/Brain-OF
+  `NO_DOCUMENTED_OVERLAP` (not proof of absence); UBM all three
+  `UNKNOWN_INSUFFICIENT_DISCLOSURE`.
+- **Protocol proposals:** 19-channel harmonization preserves historical 16-s
+  pre-trigger centered support/26ch P5-B1; UBM two contiguous 8-s halves,
+  EEGPT 256Hz resample with source-supported 16-s path/predeclared fallback,
+  REVE 4D positions, LaBraM standard_1020 mapping, CBraMod 16×1s, Brain-OF
+  19×3200→950 tokens; conventional baseline clarifies log-Euclidean covariance
+  and block/local-reference rules; random controls seeds
+  `[11,23,47,89,137]`, fully random matched architecture/preprocessing with
+  LaBraM VQ-NSP caveat and participant-level seed aggregation; readout extends
+  one-decade grid to 13 points `1e-7…1e5`, corrects tie wording, boundary
+  reporting, grouped inner validation, training-only scaling, numerical
+  checks and fold-local train-only PCA; mechanistic plan defines exact
+  common-reference MSE decomposition, spectra/effective rank/condition,
+  achieved df/boundary, covariance/subspace diagnostics (no unmatched CKA),
+  autocorrelation/ESS, universe variability, three normalization-access
+  intervention arms (training-only/EEG-only calibration/transductive labeled),
+  zero-variance handling, no arbitrary 70% threshold/causal claims.
+- **Resource/environment audit:** read-only ACCRE refresh: home `49.0/186.3
+  GiB`, project group `24.2/25.5 TiB` quota (~`1.3 TiB` headroom at report
+  time), existing verified Python 3.11.5/torch 2.12.1+computecanada/CUDA 13.2
+  envs, no active jobs/login GPU, `batch_gpu` TRES 120 A6000 GPUs; isolated
+  envs required/recommended for UBM/Brain-OF/REVE/EEGPT, no shared env
+  changes. Planning estimates: minimum extraction 0.2–0.5 GPU-h, preferred
+  single-seed expanded 2–4 GPU-h plus qualification margin, two-arch random
+  controls 1–2 GPU-h/240.5 MB pooled cache, four-arch 3–8 GPU-h/625.3 MB,
+  19ch all-8 pooled caches ~190 MB; checkpoint transfer cap proposed ≤2.0 GB;
+  all new models remain source-level/pending P6-A1 runtime qualification.
+- **Verification/stop:** `python3 pilot/transfer/p6/p6a0_verify.py` static
+  checks PASS (`checks=609, failures=0`), fresh decomposition/arithmetic/
+  public-safety/scope checks PASS; only P6-A0 files and permitted state/
+  registry docs changed; no P5/P4/P3/P2/P1 modifications. Proposed exact
+  P6-A1 scope/caps recorded in `P6A0_NEXT_STAGE_PROPOSAL.md` (not
+  authorized): bounded qualification of essential+conditional candidates,
+  ≤2.0 GB new checkpoint transfer, ≤3 training-role scans smoke, zero
+  dev/exposed-test/new dataset payload, ≤12 CPU-core-h, ≤6 A6000 GPU-h,
+  ≤30 GB new storage, zero training/fitting/scoring, stop after P6-A1.
 
 ## P5-B0-Q Bounded Real Training-Only Production Fidelity Qualification (2026-12-19)
 

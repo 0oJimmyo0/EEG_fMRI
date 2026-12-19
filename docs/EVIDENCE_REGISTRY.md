@@ -12,6 +12,61 @@ chronology is in [RESEARCH_HISTORY.md](RESEARCH_HISTORY.md). No entry below
 authorizes execution. Untested central hypotheses are not labelled
 scientifically rejected.
 
+## Closed technical qualification (P6-A0 source/metadata/planning)
+
+### E17 — P6-A0 foundation-model source qualification and research expansion planning
+- **Label:** `CLOSED_TECHNICAL_QUALIFICATION` (source/metadata/planning only;
+  no new model runtime qualification, no new scientific result; P6-A1
+  `PROPOSED_NOT_AUTHORIZED`).
+- **Original research question:** Which conventional and EEG/multimodal
+  brain-foundation representation candidates can be source-qualified for a
+  future bounded 19-channel multi-representation supervision-allocation study,
+  what literature/overlap/readout/mechanistic/resource evidence and gates are
+  needed, and what exact next-stage scope should be proposed?
+- **Experiment/implementation:** read-only source/literature/Hub/GitHub/ACCRE
+  metadata and lightweight local verification; no feature extraction,
+  inference, training, Ridge fitting/scoring, dataset payload acquisition,
+  checkpoint download, GPU/Slurm job, development/exposed-test access,
+  shared-environment change or ACM MM change; deliverables under
+  `pilot/transfer/p6/` (12 `P6A0_*.md` reports, source manifest, model
+  qualification matrix, static verifier, verification receipt).
+- **Source/commit references:** starting commit
+  `c225517189b3901b3d6e78391f6ccfcc714c32ad`; deliverables in
+  `P6A0_EXTERNAL_FEEDBACK_AUDIT.md`, `P6A0_LITERATURE_REVIEW.md`,
+  `P6A0_MODEL_SOURCE_MATRIX.md`, `P6A0_PRETRAINING_OVERLAP_AUDIT.md`,
+  `P6A0_HARMONIZATION_SPEC.md`, `P6A0_CONVENTIONAL_BASELINE_SPEC.md`,
+  `P6A0_RANDOM_CONTROL_SPEC.md`, `P6A0_READOUT_PROTOCOL_PROPOSAL.md`,
+  `P6A0_MECHANISTIC_ANALYSIS_PLAN.md`, `P6A0_RESOURCE_PLAN.md`,
+  `P6A0_NEXT_STAGE_PROPOSAL.md`, `P6A0_VERIFICATION_REPORT.md`,
+  `P6A0_SOURCE_MANIFEST.json`, `P6A0_MODEL_QUALIFICATION_MATRIX.json`,
+  `p6a0_verify.py`, `P6A0_VERIFICATION_RECEIPT.json`.
+- **Verification status:** static/public-safe consistency verifier PASS
+  (`checks=609, failures=0`); fresh external-feedback/P5-B1/P4-B0 arithmetic,
+  decomposition identity, model/cache/resource arithmetic, overlap label and
+  scope/privacy checks PASS; historical P5/P4/P3/P2/P1 files preserved
+  unchanged. Verifier is documentation consistency checker, not runtime/source
+  truth oracle; source status metadata time-sensitive as of 2026-12-19.
+- **Scientific/planning outcome:** all ten external observations reconciled
+  (including P5-B1 primary interaction/5-of-5 negative/exact sign-flip/no
+  primary aggregate reversal/BP r-vs-NMSE/per-universe/BP_N3 boundary/
+  fixed-complexity magnitude/P4-B0 attenuation verified; historical tie-break
+  wording correction with 0 exact ties in accepted curves and no numerical
+  consequence). Essential minimum package: band power, band power +
+  log-covariance (log-Euclidean LedoitWolf, not Riemannian tangent), CBraMod,
+  LaBraM Base; conditional expanded: REVE Base, EEGPT, Brain-OF Base, UBM
+  Base pending P6-A1 gates. No `CONFIRMED_OVERLAP`; UBM
+  `UNKNOWN_INSUFFICIENT_DISCLOSURE` for three target cohorts; others
+  `NO_DOCUMENTED_OVERLAP` (not proof of absence). Proposed P6-A1 scope/caps
+  recorded but not authorized.
+- **Supports / does not support:** supports source-level/published-metadata
+  planning and exact reconciliation of historical observations; does not
+  establish runtime qualification of new models, new empirical results,
+  universal novelty/sealing laws, external replication or causal mechanism.
+- **Current relevance/dependency:** closed P6-A0 planning evidence; P6-A1 is
+  proposed only and requires separate explicit authorization. P4-S0 NO-GO,
+  P5-B1 exposed locked-test status/closed development partition and ACM MM
+  isolation preserved.
+
 ## Active primary evidence
 
 ### E1 — P1 paired-supervision allocation pilot

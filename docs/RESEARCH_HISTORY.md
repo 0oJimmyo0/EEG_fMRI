@@ -330,6 +330,70 @@ receipts are preserved; nothing here should be read as authorizing execution.
   external-cohort/adequate-power/causal-pretraining-specific-advantage claim).
   P4-S0 NO-GO and ACM MM isolation preserved; STOP after P5-B1.
 
+## P6-A0 foundation-model source qualification and expansion planning (2026-12-19)
+
+- **Status:** COMPLETE — source inspection, metadata retrieval, lightweight
+  local verification and planning only; **STOP after P6-A0; P6-A1 NOT
+  AUTHORIZED.** Starting verified commit
+  `c225517189b3901b3d6e78391f6ccfcc714c32ad` on `codex/t0-transfer` (PR #3);
+  historical P5/P4/P3/P2/P1 artifacts preserved unchanged; locked-test
+  partition EXPOSED and unavailable for new model selection/feature
+  extraction/evaluation; development partition closed; P4-S0 NO-GO and ACM MM
+  isolation preserved.
+- **Deliverables/verification:** public-safe 12 `P6A0_*.md` reports,
+  machine-readable `P6A0_SOURCE_MANIFEST.json` and
+  `P6A0_MODEL_QUALIFICATION_MATRIX.json`, static verifier `p6a0_verify.py`
+  and `P6A0_VERIFICATION_RECEIPT.json` under `pilot/transfer/p6/`. Static
+  verifier PASS (`checks=609, failures=0`); fresh P5-B1/P4-B0 feedback,
+  decomposition identity, arithmetic, source-metadata, overlap-label,
+  protocol-consistency, public-safety and scope checks passed. No dataset
+  payload acquisition, checkpoint downloads, GPU/Slurm jobs, scientific
+  fitting/scoring, development/exposed-test access, shared-environment
+  modification or ACM MM modification occurred.
+- **External feedback audit:** all ten observations verified with exact values
+  and source references: primary interaction `-0.02318298013940363`; 5/5
+  negative participant interactions; exact sign-flip one-sided
+  `1/32=0.03125`/two-sided `2/32=0.0625`; no primary aggregate ranking reversal
+  (C-fixed B720 control nuance; participant strict reversal `1/5`, universe-
+  draw `20/48`); BP higher Pearson r yet worse common-reference NMSE in all
+  four primary cells; per-universe interactions `-0.041815480632820874`,
+  `-0.0014162343697038818`, `-0.0498125689365885`,
+  `+0.00031236338149850387`; `BP_N3` upper-alpha boundary `16/48` B1440,
+  `22/48` B720 (0 lower); C-fixed/A interaction magnitudes `5.559×`/`1.600×`;
+  P4-B0 B360 fixed-complexity attenuation `-0.005155327536705047` vs Arm A
+  `-0.03874953708458547` with fixed-df caveat; historical tie-break wording
+  error documented prospectively with 0 exact ties in accepted `384` outer/
+  `1,152` inner curves and no numerical consequence.
+- **Source/literature/model decisions:** fresh source verification confirms
+  core primary sources and separates preprints; no universal novelty claim.
+  Essential minimum package = band power, band power + log-covariance
+  (log-Euclidean LedoitWolf; not Riemannian tangent), CBraMod, LaBraM Base.
+  Conditional expanded = REVE Base, EEGPT, Brain-OF Base, UBM Base pending
+  P6-A1 license/checkpoint/isolated-env/coordinates/preprocessing/runtime
+  gates. No `CONFIRMED_OVERLAP`; CBraMod/LaBraM/EEGPT/REVE/Brain-OF
+  `NO_DOCUMENTED_OVERLAP` (not proof of absence); UBM
+  `UNKNOWN_INSUFFICIENT_DISCLOSURE`. EEGPT official checkpoint checksum/
+  license unresolved; REVE custom responsible-use weight license; UBM/Brain-OF
+  CC BY-NC 4.0 weights and isolated Python≥3.12/Python3.14 environments.
+- **Proposals/resource estimates:** 19-channel harmonization preserves
+  historical 16-s pre-trigger centered support/26ch P5-B1; UBM two contiguous
+  8-s halves, EEGPT 256Hz/16-s path/fallback, REVE 4D coordinates, LaBraM
+  standard_1020 mapping, CBraMod 16×1s, Brain-OF 19×3200→950 tokens.
+  Random-control seeds `[11,23,47,89,137]` fully random matched with LaBraM
+  VQ-NSP caveat and participant-level seed aggregation; readout extended grid
+  `1e-7…1e5` (13 points), corrected tie wording, boundary reporting, grouped
+  inner validation, training-only standardization, numerical checks and
+  fold-local PCA; mechanistic plan defines exact common-reference MSE
+  decomposition, geometry/df/autocorrelation/subspace diagnostics, three
+  normalization-access intervention arms, zero-variance handling and no
+  arbitrary 70%/causal/unmatched-CKA claims. ACCRE read-only refresh home
+  `49.0/186.3 GiB`, project group `24.2/25.5 TiB` quota (~`1.3 TiB` headroom
+  at report time), existing Python3.11.5/torch2.12.1/CUDA13.2 envs, no active
+  jobs/login GPU, `batch_gpu` 120 A6000 TRES; planning extraction/RAM/cache
+  estimates and staged P6-A1/P6-B0/P6-B1/P6-C/P6-D/P7 roadmap recorded.
+  Exact proposed P6-A1 scope/caps in `P6A0_NEXT_STAGE_PROPOSAL.md` remain
+  **not authorized**; STOP after P6-A0.
+
 ## 6. ACM MM (separate track)
 
 Documents in this branch under `pilot/ACMMM_POSITIONING.md` and old root

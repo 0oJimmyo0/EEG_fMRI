@@ -1,0 +1,427 @@
+{
+  "schema": "eeg-fmri.p6a0.source-manifest.v1",
+  "created_utc": "2026-12-19",
+  "task": "P6-A0 Foundation Model Source Qualification and Research Expansion Planning",
+  "scope": "source inspection, metadata retrieval, lightweight local verification, planning only; zero dataset payload acquisition, zero checkpoint downloads, zero GPU jobs, zero scientific fitting/scoring, zero development or exposed-test access, zero shared-environment modification, zero ACM MM modification",
+  "starting_state": {
+    "branch": "codex/t0-transfer",
+    "pull_request": "https://github.com/0oJimmyo0/EEG_FMRI/pull/3",
+    "starting_commit": "c225517189b3901b3d6e78391f6ccfcc714c32ad",
+    "worktree": ".work/t0-transfer",
+    "p5_b1_status": "COMPLETE; INTERNAL_HELD_OUT_DIRECTIONAL_CONFIRMATION_BOUNDED; locked-test partition EXPOSED; development closed; P4-S0 NO-GO preserved"
+  },
+  "target_cohorts": [
+    {
+      "id": "NeuroBOLT",
+      "name": "NeuroBOLT VU resting simultaneous EEG-fMRI release",
+      "dataset_url": "https://huggingface.co/datasets/NeurdyLab/NeuroBOLT",
+      "dataset_revision": "dcec0d2c7fb2e8902b54f5b0245e847667937ea4",
+      "license": "Apache-2.0 dataset card (preserve source release cards)",
+      "facts": "22 participants/29 scans; 26 chosen EEG channels; 200 Hz; 16-s release windows; TR 2.1 s; DiFuMo-64 targets; project roles train 12p/15s, dev 5p/6s (closed), test 5p/8s (EXPOSED, unavailable for new model work)",
+      "source_url": "https://github.com/soupeeli/NeuroBOLT/tree/b51b966516a9b0c0a87e6ee6a7b997101a443394"
+    },
+    {
+      "id": "ds003768",
+      "name": "Simultaneous EEG and fMRI signals during sleep from humans",
+      "dataset_url": "https://openneuro.org/datasets/ds003768",
+      "description_source": "https://raw.githubusercontent.com/OpenNeuroDatasets/ds003768/master/dataset_description.json",
+      "license": "CC0",
+      "facts": "33 participants per P4-S0 metadata; raw BrainVision/BOLD; no payload accessed; not acquired/selected"
+    },
+    {
+      "id": "ds007216",
+      "name": "A multi-session simultaneous EEG-fMRI dataset with online experience sampling",
+      "dataset_url": "https://openneuro.org/datasets/ds007216",
+      "description_source": "https://raw.githubusercontent.com/OpenNeuroDatasets/ds007216/master/dataset_description.json",
+      "license": "see dataset_description/provider terms (not acquired)",
+      "facts": "24 healthy adults; simultaneous EEG+fMRI; sustained attention and resting-state tasks with experience sampling; no payload accessed; listed in NeuroSync-Bench"
+    }
+  ],
+  "sources": [
+    {
+      "id": "CBraMod",
+      "type": "model_source",
+      "title": "CBraMod: A Criss-Cross Brain Foundation Model for EEG Decoding",
+      "paper_url": "https://openreview.net/forum?id=NPNUHgHF2w",
+      "arxiv_url": "https://arxiv.org/abs/2412.07236",
+      "publication_status": "ICLR 2025; proceedings/OpenReview verified",
+      "repo_url": "https://github.com/wjq-learning/CBraMod",
+      "repo_revision": "b9e961003214326972c567eff390e75b0287e32a",
+      "code_license": "MIT",
+      "checkpoint_url": "https://huggingface.co/weighting666/CBraMod",
+      "checkpoint_revision": "500543c7e30bda1b22bfd51a49301b238dee21fd",
+      "checkpoint_file": "pretrained_weights.pth",
+      "checkpoint_bytes": 19775842,
+      "checkpoint_sha256": "0792cb808c14e6b7a2bb2ce1dff379bc47bc54c49a779825bdfeb33bf8157178",
+      "checkpoint_license": "Apache-2.0 (Hub card)",
+      "notes": "official source tree inspected read-only; local existing checkpoint SHA-256/size matched"
+    },
+    {
+      "id": "LaBraM",
+      "type": "model_source",
+      "title": "Large Brain Model for Learning Generic Representations with Tremendous EEG Data in BCI",
+      "paper_url": "https://openreview.net/forum?id=QzTpTRVtrP",
+      "arxiv_url": "https://arxiv.org/abs/2405.18765",
+      "publication_status": "ICLR 2024 Spotlight; OpenReview/proceedings verified",
+      "repo_url": "https://github.com/935963004/LaBraM",
+      "repo_revision": "c431221e6cfd23dbfa9950e0180682fb322b0548",
+      "code_license": "MIT",
+      "checkpoint_url": "https://github.com/935963004/LaBraM/tree/c431221e6cfd23dbfa9950e0180682fb322b0548/checkpoints",
+      "checkpoint_file": "checkpoints/labram-base.pth",
+      "checkpoint_bytes": 96612769,
+      "checkpoint_git_blob_sha1": "221148b5af403e9178629bb61e94b2e7d89ef172",
+      "historical_local_sha256": "7c50583826afac76c4ab18f43d958df40496c8229accc09ed6a227c9bb57c37c",
+      "checkpoint_license": "repo MIT (no separate weight license found)",
+      "notes": "vqnsp.pth 94805201 B also in repo tree; source README/paper listed ~20 pretraining datasets; local checkpoint not downloaded in P6-A0"
+    },
+    {
+      "id": "EEGPT",
+      "type": "model_source",
+      "title": "EEGPT: Pretrained Transformer for Universal and Reliable Representation of EEG Signals",
+      "paper_url": "https://proceedings.neurips.cc/paper_files/paper/2024/hash/4540d267eeec4e5dbd9dae9448f0b739-Abstract-Conference.html",
+      "doi": "10.52202/079017-1239",
+      "publication_status": "NeurIPS 2024 Main Conference; proceedings/poster verified",
+      "repo_url": "https://github.com/BINE022/EEGPT",
+      "repo_revision": "ea7282f698c406cd423ccbedbe9960853761144c",
+      "code_license": "Apache-2.0",
+      "checkpoint_url": "https://figshare.com/s/e37df4f8a907a866df4b",
+      "checkpoint_file": "checkpoint/eegpt_mcae_58chs_4s_large4E.ckpt",
+      "checkpoint_bytes": null,
+      "checkpoint_sha256": null,
+      "checkpoint_license": "not separately stated in repo README; UNVERIFIED",
+      "notes": "exact bytes/SHA-256/license unresolved; third-party HF mirror eeg-telecom-paris/eegpt-large-official revision 11e0075c388e282a2762496f7f3775652c9e3db9 weights.safetensors 407524160 B LFS OID c45c31cb42f68f8b9c630a7739a8084ae5dd6a6608a0d732a5165f180c755a96 exists but provenance not verified and is not accepted as official; exact official artifact bytes/SHA-256/license are UNVERIFIED"
+    },
+    {
+      "id": "REVE",
+      "type": "model_source",
+      "title": "REVE: A Foundation Model for EEG - Adapting to Any Setup with Large-Scale Pretraining on 25,000 Subjects",
+      "paper_url": "https://proceedings.neurips.cc/paper_files/paper/2025/hash/20a917f77773ac0fa8bea2bdd6606b66-Abstract-Conference.html",
+      "doi": "10.52202/085713-0760",
+      "arxiv_url": "https://arxiv.org/abs/2510.21585",
+      "publication_status": "NeurIPS 2025 Main Conference; proceedings verified; arXiv 2510.21585 v1",
+      "repo_url": "https://github.com/elouayas/reve_eeg",
+      "repo_revision": "06a7059a07c3dabd80aee60c3dbc1eca4bdbe1c7",
+      "code_license": "MIT",
+      "checkpoint_url": "https://huggingface.co/brain-bzh/reve-base",
+      "checkpoint_revision": "33841986f6cc1438d9dcdbca5a2137d60f6007d9",
+      "checkpoint_file": "model.safetensors",
+      "checkpoint_bytes": 276773456,
+      "checkpoint_sha256_lfs_oid": "8ecc650619598748286c2457f81f5c6bd12e8bb59db44f7b02af1955c44de8fe",
+      "checkpoint_parameters": 69189632,
+      "checkpoint_license": "reve-responsible-use-license-v1.0 (custom; code MIT)",
+      "positions_url": "https://huggingface.co/brain-bzh/reve-positions",
+      "positions_revision": "befa5b57a455b77cf302daf610c2e9ed8140bace",
+      "notes": "HF model-card has gating/agreement fields while API reported gated false at audit; license review required"
+    },
+    {
+      "id": "BrainOF",
+      "type": "model_source",
+      "title": "Brain-OF: An Omnifunctional Foundation Model for fMRI, EEG and MEG",
+      "paper_url": "https://openreview.net/forum?id=54rAPNnSej",
+      "neurips_url": "https://neurips.cc/virtual/2026/loc/sydney/poster/155505",
+      "arxiv_url": "https://arxiv.org/abs/2602.23410",
+      "arxiv_version": "v4 (2026-10-18)",
+      "doi": "10.48550/arXiv.2602.23410",
+      "publication_status": "NeurIPS 2026; poster/OpenReview/arXiv accepted comment verified",
+      "repo_url": "https://github.com/HanningGuo/BrainOF",
+      "repo_revision": "4b6f4e11f928ea9659c66d0b77871d8c2f0e624c",
+      "code_license": "Apache-2.0",
+      "checkpoint_url": "https://huggingface.co/han-ning/Brain-OF-Base",
+      "checkpoint_revision": "4ad20e7259e80e01bb921a1d4bc3ed035fa17e5e",
+      "checkpoint_file": "brainof_base_50M_A22M.pth",
+      "checkpoint_bytes": 204450919,
+      "checkpoint_sha256_lfs_oid": "2d04b79581b8285f22813ea85389af72cee4085dbd42734f684152245a5f067a",
+      "checkpoint_parameters_total": 47500000,
+      "checkpoint_parameters_active": 21500000,
+      "checkpoint_license": "CC BY-NC 4.0 (weights); code Apache-2.0",
+      "notes": "Base is smallest officially supplied pretrained EEG-capable variant; Large has 1376837101 B checkpoint; Huge/Giant Hub repos contain no weight files at audit; pretraining count inconsistent: README/card 37 public datasets, arXiv/project ~40, Base_Pretraining.yaml 51 entries"
+    },
+    {
+      "id": "UBM",
+      "type": "model_source",
+      "title": "Universal Brain Model: a unified architecture to scale with human brain activity",
+      "paper_url": "https://raw.githubusercontent.com/facebookresearch/universal-brain/main/paper/universal_brain_model.pdf",
+      "publication_status": "technical report/preprint on GitHub released 2026-12-09; no peer-reviewed venue or arXiv DOI verified",
+      "repo_url": "https://github.com/facebookresearch/universal-brain",
+      "repo_revision": "8bb91c7dfe6336eb3839436aee4568d4b9bad0ed",
+      "code_license": "MIT",
+      "checkpoint_url": "https://huggingface.co/facebook/universal-brain-base",
+      "checkpoint_revision": "821039809dcd3560e2524cf76dc14017cc3c4e32",
+      "checkpoint_file": "model.safetensors",
+      "checkpoint_bytes": 521567528,
+      "checkpoint_sha256_lfs_oid": "43ff00ec3aa96ea2756def8be94512de01d24df99c53ed02903253e7ef3aad83",
+      "checkpoint_parameters": 130386368,
+      "checkpoint_license": "CC BY-NC 4.0 (weights); code MIT",
+      "notes": "README Python>=3.12 + neuroai 0.5.0; released v0.1 checkpoint trained on subset (61k h per card vs 113k full); independent eval preprint arXiv:2612.20103 is not official qualification"
+    }
+  ],
+  "literature": [
+    {
+      "id": "scaling_laws_images_2025",
+      "title": "Scaling laws for decoding images from brain activity",
+      "authors": [
+        "Hubert Banville",
+        "Yohann Benchetrit",
+        "Stephane d'Ascoli",
+        "Jeremy Rapin",
+        "Jean-Remi King"
+      ],
+      "url": "https://arxiv.org/abs/2501.15322",
+      "arxiv": "2501.15322v2",
+      "doi": "10.48550/arXiv.2501.15322",
+      "status": "preprint; no peer-reviewed venue verified",
+      "official_code": "none located"
+    },
+    {
+      "id": "neurosync_bench_2026",
+      "title": "NeuroSync-Bench: A Leakage-Aware Benchmark for Simultaneous EEG-fMRI Representation Learning",
+      "authors": [
+        "Dongwook Kim",
+        "Gyutaek Oh",
+        "Hyungjin Chung",
+        "Byung-Hoon Kim"
+      ],
+      "url": "https://arxiv.org/abs/2612.10634",
+      "arxiv": "2612.10634v1",
+      "doi": "10.48550/arXiv.2612.10634",
+      "status": "preprint; code promised, not released as of audit",
+      "official_code": "not released"
+    },
+    {
+      "id": "MARBLE_2026",
+      "title": "MARBLE: Lightweight EEG-to-fMRI Translation via Mamba-Attention and ROI-Conditioned Decoding",
+      "doi": "10.1007/978-3-032-38239-9_33",
+      "status": "MICCAI 2026 (LNCS); DOI verified",
+      "repo_url": "https://github.com/emeelkaa/marble",
+      "repo_revision": "28ae2ab16585f7a0cd57fcc961952661cce3e1d6",
+      "code_license": "MIT"
+    },
+    {
+      "id": "UniEFS_2026",
+      "title": "Mind the State: Towards Unified, Context-Aware EEG-to-fMRI Synthesis",
+      "venue": "ICML 2026 (PMLR 306:70744-70768)",
+      "status": "ICML 2026; OpenAlex conference-paper verified",
+      "repo_url": "https://github.com/soupeeli/UniEFS",
+      "repo_revision": "ec0d95faed6cad9aa71adc09ebbd0379adfee9b7",
+      "code_status": "repo contains static project website only; no training code/checkpoint at audit"
+    },
+    {
+      "id": "NVCode_2026",
+      "title": "Learning Neurovascular Codes for EEG-to-fMRI Synthesis",
+      "url": "https://arxiv.org/abs/2611.31194",
+      "doi": "10.48550/arXiv.2611.31194",
+      "status": "preprint",
+      "official_code": "no verified code"
+    },
+    {
+      "id": "NEST_2026",
+      "title": "NEST: A Large-Scale Benchmark for Predicting fMRI in Native Anatomy from EEG and Structural MRI",
+      "url": "https://arxiv.org/abs/2612.18127",
+      "doi": "10.48550/arXiv.2612.18127",
+      "status": "preprint",
+      "official_code": "no verified code"
+    },
+    {
+      "id": "MEL_2026",
+      "title": "MEL: Coordinate-Preserving EEG Tokenization for fMRI Translation",
+      "url": "https://arxiv.org/abs/2608.29304",
+      "doi": "10.48550/arXiv.2608.29304",
+      "status": "preprint",
+      "official_code": "no verified code"
+    },
+    {
+      "id": "NeuroBOLT_2024",
+      "title": "NeuroBOLT: Resting-state EEG-to-fMRI Synthesis with Multi-dimensional Feature Mapping",
+      "doi": "10.52202/079017-0736",
+      "status": "NeurIPS 2024",
+      "repo_url": "https://github.com/soupeeli/NeuroBOLT",
+      "repo_revision": "b51b966516a9b0c0a87e6ee6a7b997101a443394"
+    },
+    {
+      "id": "UnEBOLT_2026",
+      "title": "UnEBOLT: A Unified Model for EEG-to-BOLD Translation and Functional Connectivity Reconstruction",
+      "venue": "MIDL 2026 Spotlight, PMLR 315:2338-2351",
+      "status": "MIDL 2026",
+      "repo_url": "https://github.com/neurdylab/UnEBOLT",
+      "repo_revision": "09a382897b85820854ddd4e47a1f851fa43d32d9"
+    },
+    {
+      "id": "Ooi_2025",
+      "title": "Longer scans boost prediction and cut costs in brain-wide association studies",
+      "doi": "10.1038/s41586-025-09250-1",
+      "venue": "Nature 644:731-740 (2025)",
+      "code_url": "https://github.com/ThomasYeoLab/CBIG/tree/master/stable_projects/predict_phenotypes/Ooi2024_ME"
+    },
+    {
+      "id": "Bomatter_Gouk_2025",
+      "title": "Is Limited Participant Diversity Impeding EEG-based Machine Learning?",
+      "doi": "10.52202/085713-3916",
+      "arxiv": "2503.13497",
+      "venue": "NeurIPS 2025"
+    },
+    {
+      "id": "Dani_Liebe_2026",
+      "title": "Parameter-Efficient Self-Supervised Adaptation for EEG-FM under Fixed Computational Budgets",
+      "venue": "MICCAI 2026, LNCS 16894:449-459",
+      "repo_url": "https://github.com/c3n-group/efficient-eeg-adapt",
+      "repo_revision": "d056cdf94a6a680917218deae1f7815143ded27c"
+    },
+    {
+      "id": "STEEGFormer_2026",
+      "title": "Are EEG Foundation Models Worth It? Comparative Evaluation with Traditional Decoders in Diverse BCI Tasks",
+      "venue": "ICLR 2026",
+      "repo_url": "https://github.com/LiuyinYang1101/STEEGFormer",
+      "repo_revision": "542ee17918c3c2c36ba1d4ea02bedff5eb149370"
+    },
+    {
+      "id": "EEGFMCompass_2026",
+      "title": "EEG-FM-Compass: progress, benchmarking and future directions for EEG foundation models",
+      "doi": "10.1093/nsr/nwag466",
+      "venue": "National Science Review 13 (2026)",
+      "repo_url": "https://github.com/Dingkun0817/EEG-FM-Benchmark",
+      "repo_revision": "f962bba68f51f6c3a8c3e43536c0a8c18c8a0137"
+    },
+    {
+      "id": "EEGFMBench_2026",
+      "title": "EEG-FM-Bench: A Comprehensive Benchmark for the Systematic Evaluation and Diagnostic Analyses of EEG Foundation Models",
+      "venue": "ICML 2026, PMLR 306:140324-140359",
+      "repo_url": "https://github.com/xw1216/EEG-FM-Bench",
+      "repo_revision": "325398d7d057ecc1216fb3510d70c16eb60337cc"
+    },
+    {
+      "id": "BrainPEC_2026",
+      "title": "What Do EEG Foundation Models Capture from Human Brain Signals? (BrainPEC)",
+      "venue": "NeurIPS 2026 Spotlight",
+      "arxiv": "2605.11410",
+      "repo_url": "https://github.com/Kian-Chen/BrainPEC",
+      "repo_revision": "982b1df393a846e6418cee715bdfaa57d041cee3"
+    },
+    {
+      "id": "Antonello_2023",
+      "title": "Scaling laws for language encoding models in fMRI",
+      "venue": "NeurIPS 2023",
+      "paper_url": "https://proceedings.neurips.cc/paper_files/paper/2023/hash/4533e4a352440a32558c1c227602c323-Abstract.html",
+      "repo_url": "https://github.com/HuthLab/encoding-model-scaling-laws",
+      "repo_revision": "8dd1126a90693787ff6d68f4c4013cf5a144c55f"
+    },
+    {
+      "id": "BandedRidge_2022",
+      "title": "Feature-space selection with banded ridge regression",
+      "doi": "10.1016/j.neuroimage.2022.119728",
+      "venue": "NeuroImage 264:119728 (2022)",
+      "repo_url": "https://github.com/gallantlab/himalaya"
+    },
+    {
+      "id": "LPFT_2022",
+      "title": "Fine-Tuning Can Distort Pretrained Features and Underperform Out-of-Distribution",
+      "venue": "ICLR 2022 Oral",
+      "arxiv": "2202.10054",
+      "repo_url": "https://github.com/AnanyaKumar/transfer_learning",
+      "repo_revision": "13c3e2bbb8a34bbb781e28cee96ddf20bed5f76f"
+    },
+    {
+      "id": "RestTuning_2026",
+      "title": "Rest-Tuning: Data-Efficient Adaptation of EEG Foundation Models to Individuals via Resting-State Signals",
+      "venue": "NeurIPS 2026",
+      "repo_url": "https://github.com/ncclab-sustech/Rest-Tuning",
+      "repo_revision": "84bd34c4bcaa0c7ec11ea4c88c642b69c9b196ec"
+    },
+    {
+      "id": "SATTC_2026",
+      "title": "SATTC: Structure-Aware Label-Free Test-Time Calibration for Cross-Subject EEG-to-Image Retrieval",
+      "venue": "CVPR 2026",
+      "repo_url": "https://github.com/QunjieHuang/SATTC-CVPR2026",
+      "repo_revision": "617cba60db52fa2e51e52f05b8f75bc13259f8ef"
+    },
+    {
+      "id": "Duala_2026",
+      "title": "Duala: Dual-Level Alignment of Subjects and Stimuli for Cross-Subject fMRI Decoding",
+      "venue": "CVPR 2026",
+      "repo_url": "https://github.com/ShumengLI/Duala"
+    },
+    {
+      "id": "NoiseCeiling_2026",
+      "title": "Accuracy of Noise Ceiling Estimators for Brain Scores",
+      "venue": "NeurIPS 2026",
+      "repo_url": "https://github.com/AudeMaier/noise-ceiling",
+      "repo_revision": "55969313023c2ed7119796f455664de809d48343"
+    },
+    {
+      "id": "NoveltyStrategy_2026",
+      "title": "A New Strategy for Artificial Intelligence: Training Foundation Models Directly on Human Brain Data",
+      "url": "https://arxiv.org/abs/2601.12053",
+      "status": "preprint",
+      "doi": "10.48550/arXiv.2601.12053"
+    }
+  ],
+  "local_verification_sources": [
+    {
+      "path": "pilot/transfer/p5/P5B1_RESULTS.json",
+      "use": "read-only observation audit; exact P5-B1 primary/control/secondary values and sign-flip/ranking"
+    },
+    {
+      "path": "pilot/transfer/p5/P5B1_RESULTS.md",
+      "use": "public aggregate results cross-check"
+    },
+    {
+      "path": "pilot/transfer/p5/p5b0_stage_e_scoring.py",
+      "use": "implementation of interaction/ranking/secondary aggregation"
+    },
+    {
+      "path": "pilot/transfer/p5/p5b0_statistics.py",
+      "use": "exact_sign_flip, participant_macro_scores, secondary_scan_metrics implementations"
+    },
+    {
+      "path": "pilot/transfer/p5/P5B0_CONFIG.json",
+      "use": "alpha grid, tie rule wording, EEG contract, arm definitions"
+    },
+    {
+      "path": "pilot/transfer/p5/p5b0_fitting.py",
+      "use": "selected-alpha min/tie rule and erroneous historical parenthetical metadata"
+    },
+    {
+      "path": "pilot/transfer/p3/p3_fitting.py",
+      "use": "historical tie-break wording cross-check"
+    },
+    {
+      "path": "pilot/transfer/p4/p4b_bridge_fitting.py",
+      "use": "historical tie-break wording cross-check"
+    },
+    {
+      "path": "pilot/transfer/p4/P4B_BRIDGE_RESULTS.json",
+      "use": "P4-B0 selected-alpha/fixed-complexity interactions and diagnostics"
+    },
+    {
+      "path": "pilot/transfer/p4/P4B_BRIDGE_RESULTS.md",
+      "use": "P4-B0 B360 attenuation/effective-df interpretation"
+    },
+    {
+      "path": "pilot/transfer/p5/P5B0Q_EVALUATION_CONFIG.json",
+      "use": "accepted run_04 fit manifest/artifact provenance and evaluation freeze"
+    },
+    {
+      "path": "pilot/transfer/d1/classical.py",
+      "use": "historical D1 classical baseline implementation context"
+    },
+    {
+      "path": "pilot/transfer/t1/core.py",
+      "use": "historical alpha grid / Ridge / metric primitives"
+    },
+    {
+      "path": "pilot/transfer/t1/data.py",
+      "use": "historical feature family dimensions (band_power 520, covariance 1404)"
+    },
+    {
+      "path": "pilot/stage_d/tokens.py",
+      "use": "historical band_power implementation"
+    },
+    {
+      "path": "pilot/extract.py",
+      "use": "historical pre-trigger windows/R149 trigger resampling/encoder scaling context"
+    },
+    {
+      "path": "pilot/protocol.py",
+      "use": "historical frame indices/common support/windows"
+    }
+  ]
+}

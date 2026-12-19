@@ -1,0 +1,458 @@
+{
+  "schema": "eeg-fmri.p6a0.model-qualification-matrix.v1",
+  "created_utc": "2026-12-19",
+  "starting_commit": "c225517189b3901b3d6e78391f6ccfcc714c32ad",
+  "qualification_scope": "SOURCE_LEVEL_FEASIBILITY_ONLY_FOR_NEW_MODELS; historical_26ch_verified_only_where_noted; no_runtime_qualification_new; no_checkpoint_download_no_inference",
+  "definitions": {
+    "historical_26ch_verified": "Verified in accepted prior P0-P5-B1 artifacts only for historical 26-channel field; does not qualify 19-channel adapter/new pooling/environment.",
+    "source_level_feasible": "Official README/source/model card supports explicit implementation path; runtime qualification required in P6-A1.",
+    "conditional_source_level": "Source-level feasible only after resolving named checkpoint/license/environment/coordinate/overlap/runtime gate.",
+    "overlap_labels": [
+      "CONFIRMED_OVERLAP",
+      "NO_DOCUMENTED_OVERLAP",
+      "UNKNOWN_INSUFFICIENT_DISCLOSURE"
+    ],
+    "no_documented_overlap_caveat": "Does not prove absence of subject- or record-level overlap."
+  },
+  "proposed_seeds": [
+    11,
+    23,
+    47,
+    89,
+    137
+  ],
+  "harmonized_channels": [
+    "Fp1",
+    "Fp2",
+    "F7",
+    "F3",
+    "Fz",
+    "F4",
+    "F8",
+    "T7",
+    "C3",
+    "Cz",
+    "C4",
+    "T8",
+    "P7",
+    "P3",
+    "Pz",
+    "P4",
+    "P8",
+    "O1",
+    "O2"
+  ],
+  "historical_support": {
+    "frames_inclusive": [
+      33,
+      533
+    ],
+    "count": 501,
+    "frames_per_scan": 567,
+    "tr_seconds": 2.1,
+    "fs_hz": 200,
+    "historical_channels": 26,
+    "historical_window": "16-s pre-trigger with 3201-sample extended epoch-centering"
+  },
+  "models": [
+    {
+      "id": "C1",
+      "name": "historical_band_power",
+      "category": "conventional",
+      "qualification_decision": "historical_26ch_verified_only; 19ch source-level feasible",
+      "publication_status": "project-matched convention; no novel architecture paper",
+      "canonical_source": "pilot/stage_d/tokens.py; pilot/transfer/t1/data.py; P5B0_CONFIG.json",
+      "source_revision": "starting_commit c225517...",
+      "checkpoint": {
+        "variants": "none (CPU features)",
+        "bytes": null,
+        "sha256": null,
+        "license": "not applicable"
+      },
+      "parameters": null,
+      "native_channels": "channel-name subset; historical 26; proposed 19 subset; no coordinates",
+      "sampling_hz": 200,
+      "input_units_scaling": "release microvolts; Welch power log; no encoder scaling beyond feature definition",
+      "filtering_normalization": "release 0.5Hz high-pass + epoch-centering historical; Welch nperseg=400; log(max(sum,1e-12)); no extra filter",
+      "native_context": "16-s pre-trigger; 4 chronological 4-s blocks",
+      "positional_encoding": "none (block/channel/band fixed order)",
+      "frozen_api_pooling": "none; block features; 520d 26ch / 380d 19ch",
+      "eeg_only": true,
+      "cross_modal_dependence": "none",
+      "python_torch_cuda": "existing Python 3.11.5 env; CPU-only",
+      "estimated_gpu_memory": "CPU",
+      "estimated_feature_cache_bytes_support_7515": {
+        "26ch": 15631200,
+        "19ch": 11422800
+      },
+      "pretraining_datasets": [],
+      "harmonization_19ch": "all 19 names in historical 26; no coords; source-level feasible; fresh extraction needed",
+      "blockers": [
+        "fresh 19ch extraction/authorization"
+      ],
+      "overlap": {
+        "NeuroBOLT": "NO_DOCUMENTED_OVERLAP",
+        "ds003768": "NO_DOCUMENTED_OVERLAP",
+        "ds007216": "NO_DOCUMENTED_OVERLAP",
+        "note": "conventional feature computed from the target cohort itself; overlap concept applies only to pretrained models"
+      },
+      "random_control_feasibility": "not applicable: no learned parameters; no random encoder control; optional reference covariance/transform is a separate deterministic baseline"
+    },
+    {
+      "id": "C2",
+      "name": "band_power_plus_logcovariance",
+      "category": "conventional",
+      "qualification_decision": "source-level feasible; historical covariance verified in S1 cache (26ch) not P5-B1",
+      "publication_status": "project-matched band+cov baseline; log-Euclidean covariance definition",
+      "canonical_source": "pilot/icml_privileged/covariance.py (preserved S1 source); P6A0_CONVENTIONAL_BASELINE_SPEC.md",
+      "source_revision": "S1 preserved provenance; starting_commit c225517...",
+      "checkpoint": {
+        "variants": "none (CPU features)",
+        "bytes": null,
+        "sha256": null,
+        "license": "not applicable"
+      },
+      "parameters": null,
+      "native_channels": "26ch historical; proposed 19ch strict subset; no coords",
+      "sampling_hz": 200,
+      "input_units_scaling": "microvolts; LedoitWolf covariance; log-Euclidean vectorization sqrt2 off-diag; no trace normalization primary",
+      "filtering_normalization": "per 4-s block LedoitWolf(assume_centered=False), symmetric eig log floor 1e-12*lambda_max, upper triangle row-major sqrt2 off-diagonal",
+      "native_context": "16-s pre-trigger; 4 chronological 4-s blocks",
+      "positional_encoding": "none",
+      "frozen_api_pooling": "none; band 520+logcov1404=1924d 26ch; 380+760=1140d 19ch",
+      "eeg_only": true,
+      "cross_modal_dependence": "none",
+      "python_torch_cuda": "existing CPU env; sklearn 1.8.0 expected",
+      "estimated_gpu_memory": "CPU",
+      "estimated_feature_cache_bytes_support_7515": {
+        "26ch_band_plus_cov": 57836400,
+        "19ch_band_plus_cov": 34268400
+      },
+      "pretraining_datasets": [],
+      "harmonization_19ch": "all 19 names subset; no coords; log-Euclidean not Riemannian tangent; fresh extraction needed",
+      "blockers": [
+        "freeze covariance/log/vectorization/block-weight protocol; fresh 19ch extraction/authorization"
+      ],
+      "overlap": {
+        "NeuroBOLT": "NO_DOCUMENTED_OVERLAP",
+        "ds003768": "NO_DOCUMENTED_OVERLAP",
+        "ds007216": "NO_DOCUMENTED_OVERLAP",
+        "note": "computed from target cohort signals; overlap concept applies to pretrained encoders"
+      },
+      "random_control_feasibility": "not applicable: no learned parameters; no random encoder control; optional reference covariance/transform is a separate deterministic baseline"
+    },
+    {
+      "id": "F1",
+      "name": "CBraMod",
+      "category": "EEG foundation model",
+      "qualification_decision": "historical 26ch cache/checkpoint verified; 19ch source-level feasible; runtime qualification pending",
+      "publication_status": "ICLR 2025 (OpenReview NPNUHgHF2w; arXiv 2412.07236)",
+      "canonical_source": "https://github.com/wjq-learning/CBraMod",
+      "source_revision": "b9e961003214326972c567eff390e75b0287e32a",
+      "checkpoint": {
+        "variants": "pretrained_weights.pth base",
+        "url": "https://huggingface.co/weighting666/CBraMod",
+        "hub_revision": "500543c7e30bda1b22bfd51a49301b238dee21fd",
+        "file": "pretrained_weights.pth",
+        "bytes": 19775842,
+        "sha256": "0792cb808c14e6b7a2bb2ce1dff379bc47bc54c49a779825bdfeb33bf8157178",
+        "license": "Apache-2.0 Hub card; code MIT"
+      },
+      "parameters": "~4.92M state tensor elements (211 tensors; includes 200 non-trainable mask_encoding and proj_out linear removed in pooled extraction)",
+      "native_channels": "channel-positional/no channel names; native pretraining 19 channels x30s; accepts variable C,S; 19ch source-level feasible",
+      "sampling_hz": 200,
+      "input_units_scaling": "historical project µV/100 once; source patch embedding conv1x49 etc; verify source scaling in P6-A1",
+      "filtering_normalization": "historical release 0.5Hz high-pass + epoch-centering; official TUEG preprocessing 0.3-75Hz + 60Hz notch +200Hz; no separate tokenizer quantizer",
+      "native_context": "pretraining 30s 30 patches (1s=200 samples); code supports variable patch count; historical 16s=16 patches verified",
+      "positional_encoding": "learned asymmetric conditional/depthwise 2D conv positional encoding kernel (19,7); learned patch/spectral projection; no absolute learned channel table",
+      "frozen_api_pooling": "CBraMod(); load state; proj_out=Identity; eval/requires_grad false; output (B,C,S,200); project pooled 800d (channel mean then 4x4s bin mean)",
+      "eeg_only": true,
+      "cross_modal_dependence": "none; masked EEG reconstruction pretraining",
+      "python_torch_cuda": "existing env Python3.11.5, torch2.12.1+CUDA13.2, numpy2.4.2, timm0.4.12; historical parity verified",
+      "estimated_gpu_memory": "<=1-2 GB planning; historical peak CUDA allocated 81,406,464 B at batch16 fp16 26ch",
+      "estimated_feature_cache_bytes_support_7515": {
+        "19ch_800d": 24048000,
+        "26ch_800d": 24048000,
+        "raw_native_token_cache_if_full_19x16x200": 1827648000
+      },
+      "random_control_feasibility": "fully random architecture-matched feasible (all learned weights reinit; fixed zero mask buffer same; no quantizer/tokenizer; 5 seeds proposed)",
+      "pretraining_datasets": [
+        "Temple University Hospital EEG Corpus (TUEG): 69,652 recordings, 14,987 subjects, 27,062 h, >40 channel configs"
+      ],
+      "overlap": {
+        "NeuroBOLT": "NO_DOCUMENTED_OVERLAP",
+        "ds003768": "NO_DOCUMENTED_OVERLAP",
+        "ds007216": "NO_DOCUMENTED_OVERLAP",
+        "note": "TUEG only disclosed; not proof of absence"
+      },
+      "harmonization_19ch": "native pretraining 19ch; no names/coords; 16s=16x1s patches; pooled 800d; source-level feasible",
+      "blockers": [
+        "19ch fresh feature/parity qualification/authorization"
+      ]
+    },
+    {
+      "id": "F2",
+      "name": "LaBraM_Base",
+      "category": "EEG foundation model",
+      "qualification_decision": "historical 26ch cache/checkpoint verified; 19ch source-level feasible; runtime qualification pending",
+      "publication_status": "ICLR 2024 Spotlight (OpenReview QzTpTRVtrP; arXiv 2405.18765)",
+      "canonical_source": "https://github.com/935963004/LaBraM",
+      "source_revision": "c431221e6cfd23dbfa9950e0180682fb322b0548",
+      "checkpoint": {
+        "variants": "labram-base.pth (official repo); vqnsp.pth separate pretraining tokenizer",
+        "url": "https://github.com/935963004/LaBraM/tree/c431221e6cfd23dbfa9950e0180682fb322b0548/checkpoints",
+        "file": "checkpoints/labram-base.pth",
+        "bytes": 96612769,
+        "git_blob_sha1": "221148b5af403e9178629bb61e94b2e7d89ef172",
+        "historical_local_sha256": "7c50583826afac76c4ab18f43d958df40496c8229accc09ed6a227c9bb57c37c",
+        "license": "MIT repo (no separate weight license found)"
+      },
+      "parameters": "~5.82M backbone (~5.8M paper); checkpoint model section 9,153,521 tensor values incl auxiliary heads; file includes optimizer/scaler state",
+      "native_channels": "requires standard_1020 channel names via input_chans; all 19 harmonized names at vocabulary indices [1,3,16,18,20,22,24,38,40,42,44,46,63,65,67,69,71,82,84]; no 3D coords",
+      "sampling_hz": 200,
+      "input_units_scaling": "official README/paper 0.1-75Hz bandpass, 50Hz notch, 200Hz, unit µV→0.1mV (µV/100); historical project µV/100",
+      "filtering_normalization": "native preprocessing per README; temporal conv patch encoder + GroupNorm; no VQ quantizer in released finetune forward",
+      "native_context": "patch 200 samples=1s; max time_embed 16 patches=16s; historical 16s supported",
+      "positional_encoding": "learned pos_embed 129 channel positions + learned time_embed 16 temporal positions + learned cls_token; channel names map to pos_embed indices",
+      "frozen_api_pooling": "labram_base_patch200_200(num_classes=0,use_mean_pooling=False,init_values=.1); load student state; forward_features(..., input_chans=..., return_patch_tokens=True) -> (B,C*T,200); project pooled 800d (channel mean +4x4s bins)",
+      "eeg_only": true,
+      "cross_modal_dependence": "none; VQ-NSP self-supervised EEG pretraining",
+      "python_torch_cuda": "official Python3.11/torch2.0.1/CUDA11.8/timm0.4.12; existing local env Python3.11.5/torch2.12.1+CUDA13.2/timm0.4.12 historically parity-verified",
+      "estimated_gpu_memory": "<=1-2 GB planning",
+      "estimated_feature_cache_bytes_support_7515": {
+        "19ch_800d": 24048000,
+        "26ch_800d": 24048000,
+        "raw_native_token_cache_if_full_19x16x200": 1827648000
+      },
+      "random_control_feasibility": "fully random architecture-matched feasible for released downstream forward; learnable patch TemporalConv/pos/time/transformer randomized; separate vqnsp VQ tokenizer not in forward; partial tokenizer-frozen variant would be partially pretrained and not primary",
+      "pretraining_datasets": [
+        "~20 public/self-collected EEG datasets (~2,534.78 h per paper Appendix D): BCI Comp IV-1, Emobrain, Grasp/Lift, Inria BCI, PhysioNet EEGMMIDB, Trujillo raw/resting, SEED series, Siena, etc; requested downstream datasets excluded"
+      ],
+      "overlap": {
+        "NeuroBOLT": "NO_DOCUMENTED_OVERLAP",
+        "ds003768": "NO_DOCUMENTED_OVERLAP",
+        "ds007216": "NO_DOCUMENTED_OVERLAP",
+        "note": "no target in Appendix D; self-collected records not itemized; not proof of absence"
+      },
+      "harmonization_19ch": "all 19 uppercase names present in standard_1020; 200Hz 16 patches; pooled 800d; source-level feasible",
+      "blockers": [
+        "fresh 19ch/channel-order/checkpoint parity qualification/authorization"
+      ]
+    },
+    {
+      "id": "F3",
+      "name": "EEGPT",
+      "category": "EEG foundation model",
+      "qualification_decision": "conditional source-level feasible; official checkpoint bytes/SHA/license unresolved; isolated env/runtime qualification pending",
+      "publication_status": "NeurIPS 2024 Main Conference (DOI 10.52202/079017-1239; proceedings/poster verified)",
+      "canonical_source": "https://github.com/BINE022/EEGPT",
+      "source_revision": "ea7282f698c406cd423ccbedbe9960853761144c",
+      "checkpoint": {
+        "variants": "eegpt_mcae_58chs_4s_large4E.ckpt official README Figshare link",
+        "url": "https://figshare.com/s/e37df4f8a907a866df4b",
+        "file": "checkpoint/eegpt_mcae_58chs_4s_large4E.ckpt",
+        "bytes": null,
+        "sha256": null,
+        "license": "UNVERIFIED/not separately stated in repo README",
+        "unverified_mirror": "eeg-telecom-paris/eegpt-large-official rev 11e0075c... weights.safetensors 407524160 B LFS OID c45c31cb...; not accepted official"
+      },
+      "parameters": "~10M (paper/README)",
+      "native_channels": "requires channel names uppercase CHANNEL_DICT; all 19 harmonized names present; no 3D coords; official 19ch LP script exists; 58ch pretraining checkpoint target_encoder loaded into 19ch model",
+      "sampling_hz": 256,
+      "input_units_scaling": "pretraining 256Hz/4s/1024 samples/64-sample patches; scaling mV / downstream preprocessing to qualify; exact unit factor freeze P6-A1",
+      "filtering_normalization": "paper 256Hz, average ref, channel selection, scaling mV; MI downstream 0-38Hz; p6a1 freeze native vs common preprocessing",
+      "native_context": "pretraining 4s=16 patches (0.25s each); source supports configurable time length incl 30s downstream script; 16s=64 patches primary path or 4x4s frozen fallback",
+      "positional_encoding": "learned chan_embed channel table (64 names), learned summary tokens (4x512), RoPE temporal rotary freqs frozen parameter requires_grad=False; PatchEmbed conv stride/kernel64",
+      "frozen_api_pooling": "EEGTransformer(img_size=[19,4096] or predeclared fallback, patch_size64, embed_dim512, embed_num4, depth8, num_heads8) target_encoder only; forward(x,chan_ids) -> (B,N,4,512); proposed mean over patches for each summary slot concat ->2048d",
+      "eeg_only": true,
+      "cross_modal_dependence": "none; masked dual self-supervised EEG pretraining",
+      "python_torch_cuda": "official requirements torch2.0.0/numpy1.26.4/scipy1.10.1/pytorch-lightning2.1.2/braindecode0.8.1/timm0.9.16; isolated env recommended/required",
+      "estimated_gpu_memory": "~2-6 GB planning; request 16-24 GB",
+      "estimated_feature_cache_bytes_support_7515": {
+        "19ch_2048d": 61562880,
+        "raw_summary_token_cache_64x4x512_if_full": 3940024320
+      },
+      "random_control_feasibility": "fully random architecture-matched feasible for target_encoder forward once official checkpoint/config parity resolved; patch conv/chan_embed/summary tokens/transformer/norm randomized; frozen RoPE freqs identical; reconstructor/predictor excluded in both arms",
+      "pretraining_datasets": [
+        "PhysioMI",
+        "HGD",
+        "TSU",
+        "SEED",
+        "M3CV",
+        "BCIC-2A",
+        "BCIC-2B",
+        "Sleep-EDFx"
+      ],
+      "overlap": {
+        "NeuroBOLT": "NO_DOCUMENTED_OVERLAP",
+        "ds003768": "NO_DOCUMENTED_OVERLAP",
+        "ds007216": "NO_DOCUMENTED_OVERLAP",
+        "note": "explicit 8-dataset table; not proof of absence"
+      },
+      "harmonization_19ch": "all 19 names in CHANNEL_DICT; resample exact 16s to 256Hz; primary 19x4096 64 patches; pooled 2048d; conditional on checkpoint resolution",
+      "blockers": [
+        "official checkpoint Figshare bytes/SHA-256/license resolution",
+        "isolated environment and 16s/19ch memory/runtime qualification"
+      ]
+    },
+    {
+      "id": "F4",
+      "name": "REVE_Base",
+      "category": "EEG foundation model",
+      "qualification_decision": "conditional source-level feasible; custom weight license/env/position/runtime gates pending",
+      "publication_status": "NeurIPS 2025 Main Conference (DOI 10.52202/085713-0760; arXiv 2510.21585v1)",
+      "canonical_source": "https://github.com/elouayas/reve_eeg",
+      "source_revision": "06a7059a07c3dabd80aee60c3dbc1eca4bdbe1c7",
+      "checkpoint": {
+        "variants": "reve-base HF custom transformers model; positions bank separate",
+        "url": "https://huggingface.co/brain-bzh/reve-base",
+        "hub_revision": "33841986f6cc1438d9dcdbca5a2137d60f6007d9",
+        "file": "model.safetensors",
+        "bytes": 276773456,
+        "sha256_lfs_oid": "8ecc650619598748286c2457f81f5c6bd12e8bb59db44f7b02af1955c44de8fe",
+        "parameters": 69189632,
+        "license": "code MIT; weights reve-responsible-use-license-v1.0 custom"
+      },
+      "parameters": 69189632,
+      "native_channels": "arbitrary C with 3D coordinates (B,C,3) from position bank (543 names); all 19 exact harmonized names present; position_names config at HF reve-positions revision befa5b57...",
+      "sampling_hz": 200,
+      "input_units_scaling": "200Hz; patch 200 samples overlap20 step180; HF LMDBDataset scale_factor100; pretraining recording-level zscore/clip15 per paper; freeze all scaling in P6-A1",
+      "filtering_normalization": "paper 0.5-99.5Hz bandpass, recording-level zscore, clip15; no learned quantizer; RMSNorm/LayerNorm affines",
+      "native_context": "arbitrary length >=200 samples (1s multiples recommended); 16s at 200Hz -> 3200 samples -> 17 patches (last 120 samples not covered by patch starts per unfold)",
+      "positional_encoding": "fixed 4D Fourier features from (x,y,z,t) + learned MLP/LayerNorm position branch; learned linear patch embedding; learned cls_query_token for attention_pooling",
+      "frozen_api_pooling": "AutoModel.from_pretrained('brain-bzh/reve-base',trust_remote_code=True); model(eeg_data,positions)->(B,C,17,512); proposed mean over CxH tokens ->512d; official attention_pooling secondary/qualification",
+      "eeg_only": true,
+      "cross_modal_dependence": "none; masked EEG autoencoding pretraining",
+      "python_torch_cuda": "Python>=3.11; official pyproject transformers==4.56.2, torch>=2.6, timm>=1.0.19, safetensors>=0.5.3, accelerate/hydra/lmdb/mne etc; isolated env recommended/required",
+      "estimated_gpu_memory": "~2-4 GB planning",
+      "estimated_feature_cache_bytes_support_7515": {
+        "19ch_512d": 15390720,
+        "raw_token_cache_19x17x512_if_full": 4971202560
+      },
+      "random_control_feasibility": "fully random architecture-matched feasible (all learned weights including linear patch embed/mlp4d/ln/transformer/cls_query_token randomized; Fourier/position coordinates fixed identical; no quantizer/learned tokenizer; no pretrained norm buffers)",
+      "pretraining_datasets": [
+        "92 datasets total 61,415 h/24,274 subjects: TUH 26,847h; Physionet 22,707h; 56 OpenNeuro datasets 10,194h with explicit ds IDs; MOABB; other named sources; inspected list lacks ds003768/ds007216/NeuroBOLT"
+      ],
+      "overlap": {
+        "NeuroBOLT": "NO_DOCUMENTED_OVERLAP",
+        "ds003768": "NO_DOCUMENTED_OVERLAP",
+        "ds007216": "NO_DOCUMENTED_OVERLAP",
+        "note": "explicit 92-dataset/OpenNeuro list; no target ID; not proof of absence"
+      },
+      "harmonization_19ch": "all 19 exact position names available; 200Hz 16s ->17 patches; pooled512d; conditional license/env/parity",
+      "blockers": [
+        "responsible-use weight license/no-redistribution review",
+        "isolated transformers==4.56.2 env",
+        "exact 19-name coordinate lookup and runtime parity"
+      ]
+    },
+    {
+      "id": "M1",
+      "name": "Universal_Brain_Model_Base",
+      "category": "multimodal brain foundation model",
+      "qualification_decision": "conditional source-level feasible; isolated Python>=3.12 env, coordinates, two-8s rule, license, overlap disclosure gates pending",
+      "publication_status": "technical report/preprint on GitHub released 2026-12-09; no peer-reviewed venue/arXiv DOI verified",
+      "canonical_source": "https://github.com/facebookresearch/universal-brain",
+      "source_revision": "8bb91c7dfe6336eb3839436aee4568d4b9bad0ed",
+      "checkpoint": {
+        "variants": "family xtiny/tiny/small/base; released Base v0.1 checkpoint subset",
+        "url": "https://huggingface.co/facebook/universal-brain-base",
+        "hub_revision": "821039809dcd3560e2524cf76dc14017cc3c4e32",
+        "file": "model.safetensors",
+        "bytes": 521567528,
+        "sha256_lfs_oid": "43ff00ec3aa96ea2756def8be94512de01d24df99c53ed02903253e7ef3aad83",
+        "parameters": 130386368,
+        "license": "weights CC BY-NC 4.0; code MIT"
+      },
+      "parameters": 130386368,
+      "native_channels": "arbitrary C with explicit 3D MNI305 channel_positions (windows,C,3) metres; no hardcoded 19-channel table; unknown_position learned code exists but not spatial equivalent; coordinate source to qualify",
+      "sampling_hz": 200,
+      "input_units_scaling": "native EEG robust scaling per channel clipped +/-20; flexible model card concept native 8s; pretraining config 0.1-75Hz bandpass + 50/60Hz notch",
+      "filtering_normalization": "native processor bandpass0.1-75, notch50/60, robust scaling clip+/-20; model_card/README table",
+      "native_context": "native 8s window; two tokens per channel? token=0.5s ->16 patches/channel; proposed two contiguous 8s halves within historical 16s [t-16,t-8),[t-8,t)",
+      "positional_encoding": "device-specific tokenizer conv input + 3D Fourier space/position embeddings + time clock embedding; shared transformer; 4 register tokens optional",
+      "frozen_api_pooling": "load_processor('base',device='eeg'); load_encoder('base',device='eeg',revision=...); inputs=processor(...duration=8); tokens=encoder(**inputs) shape (windows,C*16,768); README example tokens.mean(dim=1) ->768d per 8s; project average two 8s half means ->768d/frame",
+      "eeg_only": true,
+      "cross_modal_dependence": "joint multi-device pretraining shared encoder/device tokenizers; no paired cross-modal alignment required for EEG-only inference; EEG-only supported",
+      "python_torch_cuda": "Python>=3.12 + neuroai==0.5.0 packages; isolated environment required; existing envs Python3.11.5 lack packages",
+      "estimated_gpu_memory": "~4-12 GB planning; request 24 GB",
+      "estimated_feature_cache_bytes_support_7515": {
+        "19ch_768d": 23086080,
+        "raw_tokens_two_8s_halves_if_full": 14036336640
+      },
+      "random_control_feasibility": "not in primary P6-C four-architecture list; multi-device tokenizer/quantizer/stimulus-prediction components would require explicit further design; deferred/optional not assumed feasible by default",
+      "pretraining_datasets": [
+        "Full paper corpus 113k h, 526 studies, >35k individuals across 5 devices; released Base v0.1 checkpoint trained on subset (61k h per model card); eeg.yaml lists named studies, no target literal; exact released subset/record manifest not public"
+      ],
+      "overlap": {
+        "NeuroBOLT": "UNKNOWN_INSUFFICIENT_DISCLOSURE",
+        "ds003768": "UNKNOWN_INSUFFICIENT_DISCLOSURE",
+        "ds007216": "UNKNOWN_INSUFFICIENT_DISCLOSURE",
+        "note": "526-study corpus/released subset not fully itemized; no literal hit in inspected config not dispositive"
+      },
+      "harmonization_19ch": "needs explicit 3D MNI305 coordinate source; native 8s -> two contiguous 8s halves within 16s; pooled768d; conditional on isolated env/license/runtime",
+      "blockers": [
+        "Python3.12+/neuroai isolated environment",
+        "CC BY-NC 4.0 weight license acceptance",
+        "19-channel MNI305 coordinate source and two-8s runtime parity",
+        "overlap disclosure remains unknown"
+      ]
+    },
+    {
+      "id": "M2",
+      "name": "Brain_OF_Base",
+      "category": "multimodal brain foundation model",
+      "qualification_decision": "conditional source-level feasible; CC BY-NC weights, isolated official env, preprocessing, runtime gates pending",
+      "publication_status": "NeurIPS 2026 (OpenReview 54rAPNnSej; NeurIPS poster verified; arXiv 2602.23410v4)",
+      "canonical_source": "https://github.com/HanningGuo/BrainOF",
+      "source_revision": "4b6f4e11f928ea9659c66d0b77871d8c2f0e624c",
+      "checkpoint": {
+        "variants": "Base 47.5M total/21.5M active official; Large 331M exists 1.376GB; Huge/Giant Hub repos no weights at audit; Base smallest supplied EEG-capable",
+        "url": "https://huggingface.co/han-ning/Brain-OF-Base",
+        "hub_revision": "4ad20e7259e80e01bb921a1d4bc3ed035fa17e5e",
+        "file": "brainof_base_50M_A22M.pth",
+        "bytes": 204450919,
+        "sha256_lfs_oid": "2d04b79581b8285f22813ea85389af72cee4085dbd42734f684152245a5f067a",
+        "parameters_total": 47500000,
+        "parameters_active": 21500000,
+        "license": "weights CC BY-NC 4.0; code Apache-2.0"
+      },
+      "parameters": {
+        "total": 47500000,
+        "active": 21500000
+      },
+      "native_channels": "arbitrary channel count (channels_or_ROIs,time_points); official model-card example uses 19ch x2000; no channel names/coords required",
+      "sampling_hz": 200,
+      "input_units_scaling": "native DataTransform per-channel within-sample zscore (mean/std along time eps1e-8); 64-sample patches; dataset preprocessing examples resample200/average ref/uV; TUAB example 1-80Hz+60notch",
+      "filtering_normalization": "dataset-specific native preprocessing; DataTransform per-window channel zscore/pad; ARNESS latents + DINT + SparseMoE + RMSNorm roles; freeze preprocessing track P6-A1",
+      "native_context": "arbitrary time points within max_seq_length 2048; 16s at200Hz=3200 samples ->19*50=950 tokens valid; no mandatory 8s native window; patch64 samples=0.32s",
+      "positional_encoding": "ARNESS 128 shared latent tokens; DINT attention RoPE positions; no channel name/coordinate table",
+      "frozen_api_pooling": "brainof_base_50M_A22M(num_classes=0,layer_scale_type='per_channel'); load encoder. prefix from checkpoint model; DataTransform(signal_size=(19,3200),patch_size=64,max_seq_length=2048); model(x,attn_mask)->(B,256) avgpool over latents; official enable_lp head 2-layer MLP not single linear",
+      "eeg_only": true,
+      "cross_modal_dependence": "joint fMRI/EEG/MEG multimodal pretraining; unimodal EEG-only inference/probing supported; no paired cross-modal alignment required at inference",
+      "python_torch_cuda": "official Python3.14, torch2.10.0 CUDA13.0, timm1.0.12, transformers5.6.2 etc; isolated official env recommended/required; existing envs Python3.11.5/torch2.12.1/timm0.4.12 mismatch",
+      "estimated_gpu_memory": "~2-5 GB planning; request 16 GB",
+      "estimated_feature_cache_bytes_support_7515": {
+        "19ch_256d": 7695360,
+        "internal_128x256_latent_tokens_if_full": 985006080
+      },
+      "random_control_feasibility": "not in primary P6-C four-architecture list; ARNESS latents/sparse MoE/router/position design would require explicit all-weight scheme; deferred/optional not assumed feasible by default",
+      "pretraining_datasets": [
+        "README/card: 37 public datasets/5.87M samples/32,278 participants; arXiv/project ~40 datasets; Base_Pretraining.yaml lists 51 dataset-name entries; none of NeuroBOLT/ds003768/ds007216 named; exact released manifest not public"
+      ],
+      "overlap": {
+        "NeuroBOLT": "NO_DOCUMENTED_OVERLAP",
+        "ds003768": "NO_DOCUMENTED_OVERLAP",
+        "ds007216": "NO_DOCUMENTED_OVERLAP",
+        "note": "no inspected config/name hit; count inconsistency; not proof of absence"
+      },
+      "harmonization_19ch": "official 19ch example; accepts full16s950 tokens; pooled256d; conditional on license/env/runtime",
+      "blockers": [
+        "CC BY-NC 4.0 weight license acceptance",
+        "isolated official Python3.14/PyTorch2.10 env or documented compatibility parity",
+        "preprocessing decision (native dataset-specific filter vs common release support)",
+        "runtime parity and dataset-count discrepancy"
+      ]
+    }
+  ]
+}

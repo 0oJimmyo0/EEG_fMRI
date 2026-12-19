@@ -8,27 +8,98 @@ interpretation. **An explicit researcher-authorized stage transition may update
 this file before execution** (as recorded below for P4-S0); ambiguous,
 historical or implicit instructions never authorize a transition.
 
-Last updated for **P5-B1 bounded one-shot locked-test internal confirmation
-COMPLETE — executed exactly once and independently verified; frozen
-classification `INTERNAL_HELD_OUT_DIRECTIONAL_CONFIRMATION_BOUNDED`; STOP after
-P5-B1.** Executed from base commit
-`90dcb833b2994491475ef156a80fc87e8d169219` (authorization record
-`88fc683c7e2fb99465034731421334e1ee0f8d41`) on `codex/t0-transfer` (draft PR
-#3), after accepted P5-B0-Q. P5-A is accepted in principle; P5-B0/P5-B0-R/
-P5-B0-Q results, accepted `run_04` artifacts, historical receipts and frozen
-scientific protocol remain preserved; P4-S0 remains accepted NO-GO under
-current authorization. **The five locked-test participants/eight scans are now
-EXPOSED by P5-B1 target access and must not be described as untouched/pristine
-or independent external data; development-role payloads/outcomes remain
-strictly prohibited and were not accessed. P5-B1 used exactly 5 locked-test
-participants/8 scans, 0 B new dataset transfer (all 24 authorized release
-objects were already local; 374,440,632 B local), private storage
-2,452,556,252 B ≤5,000,000,000 B, known process CPU ≈0.053 core-h with
-conservative allocated CPU bound ≤0.25 core-h ≤8, one A6000 actual
-0.02111 ≤0.5 GPU-hours including preserved failed pre-payload attempts 1/2,
-zero new checkpoints/neural training/Ridge refits, one-shot Stage E executed
-exactly once and state consumed `SCORING_COMPLETE`. STOP after P5-B1 and its
-independent verification.**
+Last updated for **P6-A0 foundation-model source qualification and research
+expansion planning COMPLETE — source inspection, metadata retrieval,
+lightweight local verification and planning only; STOP after P6-A0; P6-A1 and
+all later stages NOT AUTHORIZED.** Starting from the verified P5-B1 commit
+`c225517189b3901b3d6e78391f6ccfcc714c32ad` on `codex/t0-transfer` (draft PR
+#3). P5-B1 remains COMPLETE — bounded one-shot locked-test internal
+confirmation executed exactly once and independently verified; frozen
+classification `INTERNAL_HELD_OUT_DIRECTIONAL_CONFIRMATION_BOUNDED`; P5-B1
+configs, code hashes, results, private artifacts and frozen classifications
+are preserved; P4-S0 remains accepted NO-GO. **The five locked-test
+participants/eight scans are EXPOSED by prior P5-B1 target access and remain
+unavailable for new model selection, feature extraction, random controls or
+scientific evaluation; development payloads/outcomes remain strictly
+prohibited and were not accessed. P6-A0 executed zero dataset payload
+acquisition, zero checkpoint downloads, zero GPU/Slurm jobs, zero neural
+training/fitting/scoring, zero development/exposed-test access, zero
+shared-environment modification and zero ACM MM modification. P6-A0
+deliverables are under `pilot/transfer/p6/`; source-level feasibility is not
+runtime qualification; P6-A1 proposed scope/caps are recorded in
+`pilot/transfer/p6/P6A0_NEXT_STAGE_PROPOSAL.md` and are NOT authorized.
+STOP after P6-A0.**
+
+- **P6-A0 COMPLETE — FOUNDATION MODEL SOURCE QUALIFICATION AND RESEARCH
+  EXPANSION PLANNING; SOURCE/METADATA/PLANNING ONLY; STOP AFTER P6-A0.**
+  Starting verified HEAD `c225517189b3901b3d6e78391f6ccfcc714c32ad` and live
+  remote/PR #3 head matched at audit start; historical P5/P4/P3/P2/P1 files
+  preserved unchanged. Public-safe deliverables under `pilot/transfer/p6/`:
+  `P6A0_EXTERNAL_FEEDBACK_AUDIT.md`, `P6A0_LITERATURE_REVIEW.md`,
+  `P6A0_MODEL_SOURCE_MATRIX.md`, `P6A0_PRETRAINING_OVERLAP_AUDIT.md`,
+  `P6A0_HARMONIZATION_SPEC.md`, `P6A0_CONVENTIONAL_BASELINE_SPEC.md`,
+  `P6A0_RANDOM_CONTROL_SPEC.md`, `P6A0_READOUT_PROTOCOL_PROPOSAL.md`,
+  `P6A0_MECHANISTIC_ANALYSIS_PLAN.md`, `P6A0_RESOURCE_PLAN.md`,
+  `P6A0_NEXT_STAGE_PROPOSAL.md`, `P6A0_VERIFICATION_REPORT.md`,
+  machine-readable `P6A0_SOURCE_MANIFEST.json`,
+  `P6A0_MODEL_QUALIFICATION_MATRIX.json`, static verifier
+  `p6a0_verify.py` and verification receipt
+  `P6A0_VERIFICATION_RECEIPT.json`. All ten external observations were
+  independently reconciled against committed source/results: primary
+  interaction `-0.02318298013940363` (5/5 negative; exact sign-flip one-sided
+  `1/32=0.03125`/two-sided `2/32=0.0625`), no primary aggregate ranking
+  reversal (nuance: C-fixed B720 control shows one), BP higher Pearson r with
+  worse common-reference NMSE, exact per-universe values, `BP_N3` upper-alpha
+  boundary hits `16/48` B1440 and `22/48` B720 (no lower hits), C-fixed
+  interactions larger than Arm A (5.559×/1.600×), P4-B0 B360 C-fixed
+  attenuation verified with fixed-df caveat, and historical Ridge tie-break
+  wording error documented prospectively with 0 exact ties in accepted 384
+  outer/1,152 inner curves (no numerical consequence; historical files
+  untouched). Fresh literature/source audit verifies core primary sources and
+  separates preprints (arXiv 2501.15322, arXiv 2612.10634, unrefreshed
+  NeuroBOLT/UnEBOLT extensions etc.); no universal novelty claim. Source-level
+  model matrix: essential minimum package = band power, band power +
+  log-covariance (log-Euclidean LedoitWolf with fold-local rules; not
+  Riemannian tangent), CBraMod, LaBraM Base; conditional expanded candidates =
+  REVE Base, EEGPT, Brain-OF Base (smallest supplied EEG-capable variant),
+  Universal Brain Model Base; all new models require P6-A1 runtime
+  qualification. No `CONFIRMED_OVERLAP` found; CBraMod/LaBraM/EEGPT/REVE/
+  Brain-OF have `NO_DOCUMENTED_OVERLAP` (not proof of absence) and UBM is
+  `UNKNOWN_INSUFFICIENT_DISCLOSURE` pending released-subset/study resolution.
+  EEGPT official checkpoint bytes/SHA-256/license unresolved (third-party
+  mirror not accepted); REVE custom responsible-use license; UBM/Brain-OF
+  CC BY-NC 4.0 weights and isolated Python ≥3.12 / Python 3.14 environments;
+  UBM coordinate/two-8-s rule and Brain-OF dataset-count discrepancy recorded.
+  19-channel harmonization proposal preserves historical 16-s pre-trigger
+  centered-support contract, specifies UBM two contiguous 8-s halves, EEGPT
+  256 Hz/16-s path and predeclared fallback, REVE 4D coordinates, LaBraM
+  standard_1020 mapping, CBraMod 16×1-s, Brain-OF 19×3200→950 tokens; no
+  development/exposed-test extraction; historical 26-ch P5-B1 preserved.
+  Random controls: seeds `[11,23,47,89,137]`, fully random matched
+  architecture/preprocessing/pooling/readout with learned-component and
+  LaBraM VQ-NSP caveats; two-architecture 1–2 A6000 GPU-h planning / 240.5 MB
+  pooled cache and four-architecture 3–8 GPU-h / 625.3 MB planning estimates.
+  Readout proposal extends one-decade grid to `1e-7…1e5` (13 points), preserves
+  historical points, corrects tie wording, specifies boundary reporting,
+  grouped inner validation, training-only standardization, numerical checks
+  and fold-local train-only PCA controls; P5-B1 not retrospectively modified.
+  Mechanistic plan defines exact common-reference-normalized MSE
+  decomposition, spectra/effective rank/condition diagnostics, achieved df/
+  boundary rates, covariance/subspace similarity (no unmatched CKA),
+  autocorrelation/ESS assumptions, universe variability, three normalization
+  intervention access regimes (training-only, EEG-only calibration,
+  transductive full-record labeled), zero-variance handling and no arbitrary
+  70% threshold/causal claims. ACCRE read-only refresh recorded home
+  `49.0/186.3 GiB`, project group `24.2/25.5 TiB` quota (~`1.3 TiB` headroom at
+  report time), existing Python 3.11.5/torch 2.12.1/CUDA 13.2 envs, no active
+  jobs/login GPU, `batch_gpu` TRES 120 A6000; no env/checkpoint/GPU/data
+  changes. Verification: `p6a0_verify.py` static checks PASS (`checks=609,
+  failures=0`), arithmetic/decomposition/source/scope/privacy checks PASS;
+  P6-A1 proposed authorization scope/caps in `P6A0_NEXT_STAGE_PROPOSAL.md`
+  remain **proposed, not authorized**. **STOP after P6-A0; P4-S0 NO-GO, ACM
+  MM isolation, exposed locked-test status and development closure remain
+  preserved.**
+
 
 - **P5-B1 COMPLETE — BOUNDED ONE-SHOT LOCKED-TEST INTERNAL CONFIRMATION;
   EXECUTED ONCE, INDEPENDENTLY VERIFIED; LOCKED-TEST PARTITION EXPOSED; STOP
@@ -199,9 +270,10 @@ independent verification.**
   and synthetic-fixture-tested only, failing closed without valid future
   P5-B1 authorization/readiness/private allowlist; no production P5-B1
   authorization files installed. No locked-test/development NeuroBOLT payload
-  or private test manifest accessed; no scientific test outcome exists;
-  P5-B1 remains NOT AUTHORIZED/NOT EXECUTED. P5-A accepted in principle and
-  P4-S0 NO-GO remain preserved.
+  or private test manifest accessed; no scientific test outcome exists.
+  (At that stage's close P5-B1 was not yet authorized/executed; historical
+  status superseded by completed P5-B1 and P6-A0 — see current status at top.)
+  P5-A accepted in principle and P4-S0 NO-GO remain preserved.
 - **P5-B0-R COMPLETE — BOUNDED EVALUATION IMPLEMENTATION FIDELITY AUDIT,
   REPAIR AND SYNTHETIC/ADVERSARIAL VERIFICATION; STOP AFTER P5-B0-R.** Starting
   from P5-B0 commit `af16587…`; provisionally accepted P5-B0 training-only
@@ -331,18 +403,29 @@ independent verification.**
   zero transfer/checkpoints/neural training/refits/scientific scoring. All
   historical receipts/original configs preserved; no locked-test/development
   access; no production P5-B1 authorization/readiness/allowlist or token
-  created; P5-B1 remains NOT AUTHORIZED/NOT EXECUTED. P5-A accepted in
-  principle and P4-S0 NO-GO remain preserved.
+  created. (At that stage's close P5-B1 was not yet authorized/executed;
+  historical status superseded by completed P5-B1 and P6-A0 — see top current
+  status.) P5-A accepted in principle and P4-S0 NO-GO remain preserved.
 - **P5-A COMPLETE & ACCEPTED IN PRINCIPLE** — confirmatory validation strategy
   and protocol audit only; deliverables under `pilot/transfer/p5/`; no
   execution was authorized by P5-A itself.
 - **No independent external validation result exists.**
-- **No locked/development NeuroBOLT data access is authorized.** Five
-  development participants and five locked NeuroBOLT test participants/eight
-  scans remain protected; do not open their signals, features, targets,
-  predictions, outcomes or private manifests. Locked-test access remains
-  prohibited; P5-B1 is not authorized or executed and requires a separate
-  explicit reviewer authorization and fresh P5-B1 readiness/allowlist chain.
+- **No new locked-test or development NeuroBOLT data access is authorized.**
+  The five development participants/six scans remain closed; the five
+  locked-test participants/eight scans are **EXPOSED** by completed P5-B1 and
+  unavailable for new model selection, feature extraction, random controls or
+  scientific evaluation. Do not open signals, features, targets, predictions,
+  outcomes or private manifests for new work. P5-B1 was authorized/executed
+  exactly once and is complete; do not rerun/extend it or reset its consumed
+  one-shot state. Any future work requires separate explicit reviewer
+  authorization and a fresh governance/protocol chain.
+- **P6-A0 COMPLETE — STOP after P6-A0.** Source inspection, metadata
+  retrieval, lightweight local verification and planning only; no dataset
+  payload acquisition, checkpoint download, GPU job, scientific fitting/
+  scoring, development/exposed-test access, shared-env change or ACM MM change.
+  P6-A1 is proposed only (scope/caps in
+  `pilot/transfer/p6/P6A0_NEXT_STAGE_PROPOSAL.md`) and is **NOT AUTHORIZED**;
+  do not automatically proceed to P6-A1 or later stages.
 - **ACM MM is a separate branch/worktree/research scope** (`codex/acmmm-mm11`,
   `.work/acmmm-mm11`, read-only from this branch); do not modify ACM MM files,
   branches, shared environments, active jobs, private caches/outcomes or
@@ -434,14 +517,21 @@ evaluation-isolation rules remain in [AGENTS.md](AGENTS.md),
 
 ## Exact next action
 
-**P5-B1 COMPLETE — STOP after P5-B1 and its independent verification.**
-Commit/push verified public-safe P5-B1 deliverables and updates to
-`codex/t0-transfer`; verify live remote HEAD and PR #3; preserve all private
-receipts, failed-attempt artifacts, frozen prediction/manifest, one-shot state
-(`SCORING_COMPLETE`), historical receipts and accepted `run_04` artifacts.
-Record locked-test partition as **EXPOSED** once target access occurred: do not
-describe the five locked-test participants/eight scans as untouched/pristine
-or independent external data, and do not launch external validation, rescue
+**P6-A0 COMPLETE — STOP after P6-A0. P6-A1 and all later stages are NOT
+AUTHORIZED.** Commit/push verified public-safe P6-A0 deliverables and
+state/registry updates to `codex/t0-transfer`; verify live remote HEAD and PR
+#3. Preserve all P5-B1 configurations/results/code hashes/private artifacts/
+frozen classifications, exposed locked-test status, consumed one-shot state
+(`SCORING_COMPLETE`), accepted `run_04` artifacts and historical receipts.
+P6-A0 performed source inspection, metadata retrieval, lightweight local
+verification and planning only; it acquired no dataset payload, downloaded no
+checkpoint, launched no GPU/Slurm job, executed no scientific fitting/scoring,
+accessed no development or exposed-test payload, modified no shared
+environment and modified no ACM MM file. Source-level feasibility is not
+runtime qualification; essential/conditional/optional/excluded model
+recommendations, blockers and exact proposed P6-A1 scope/caps are recorded in
+`pilot/transfer/p6/P6A0_*` (not authorized). Do not automatically proceed to
+P6-A1/P6-B0/P6-B1/P6-C/P6-D/P7 or launch external validation, rescue
 experiments, additional locked-test analyses, new checkpoints/training/refits,
 development-role payload access, additional data acquisition or ACM MM
 modification. Any future work requires separate explicit reviewer
