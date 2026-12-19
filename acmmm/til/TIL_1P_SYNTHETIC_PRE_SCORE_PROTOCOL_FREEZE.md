@@ -95,3 +95,10 @@ P1 runs are CPU-only synthetic (no Slurm GPU allocation expected; small approved
 
 
 **Pre-execution clarification (before any P1 final scoring run):** G10 excludes only `readout_underfit_control` because G9 deliberately requires the learned readout to be far below the oracle; this resolves an internal contradiction in the first wording (the underfit control is evaluated by G9). Settings, regimes, seeds, and thresholds are otherwise unchanged.
+
+
+## 8. Post-First-Run Implementation Erratum (pre-rerun; criteria unchanged)
+
+The first P1 execution (Slurm job `15447949`, elapsed `00:03:16`, exit `1` due Gate P1 failure) completed all 50 fits and passed G1, G2, G3, G5, G7, G8, G9, G10, but failed G4 and G6 solely because the **oracle additive-risk implementation** optimized additive logits using empirical finite-role-sample weights rather than the exact uniform latent-state population distribution. On the same finite test samples this finite-design additive projection varied across nuisance/feature-category sampling by about `0.001–0.007` U, violating the frozen `1e-8` analytic-equality clauses despite the true DGP preserving unimodal information exactly. The failed run artifacts/logs are preserved read-only under `acmmm-data/til1p-results/synthetic_v1_failed_run1/` (with SHA-256 list; old freeze SHA `75e3d61a4f3288ad13beee4e8b4b43c417dcd1d485f21a6064cc6e0081cdfd6b`, NPZ SHA `8fc9fe13...`, results SHA `659ba460...`).
+
+**Root-cause classification:** confirmed implementation bug in oracle risk evaluation (not a learned-model failure, data change, or criterion failure). **Correction:** oracle additive logits are now the exact population-optimal additive functions on the uniform finite latent-state distribution, evaluated on the same sampled role labels/groups; independent replay implements the same population oracle independently. **Unchanged:** regimes, RNG, seeds, splits, fitter/readout settings, learned metrics/selection, all thresholds, all gate criteria G1–G10, and decision rules. P1 is rerun cleanly after this correction; the failed first run is retained as historical evidence. This erratum was appended before the clean rerun.
