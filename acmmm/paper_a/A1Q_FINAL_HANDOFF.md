@@ -52,4 +52,4 @@ Additive code/tests/receipts (all preserved; A1-P files unchanged):
 
 ## 5. Branch / Remote
 
-Worktree `.work/acmmm-audit`, branch `codex/acmmm-audit`; contract freeze commits `e0f00c9` and `2805189`; implementation/qualification milestone commit and documentation closeout commit are recorded in `MEMORY.md` and verified on `origin/codex/acmmm-audit`. **Stop after A1-Q.**
+Worktree `.work/acmmm-audit`, branch `codex/acmmm-audit`; contract freeze commits `e0f00c9` and `2805189`; **implementation/qualification milestone `4d416484b9649c8caed915ee8abb6e4564cf56ca` pushed and verified on `origin/codex/acmmm-audit`**; documentation closeout commit follows and exact final remote HEAD is verified after closeout (reported in session handoff/MEMORY). **Stop after A1-Q.**

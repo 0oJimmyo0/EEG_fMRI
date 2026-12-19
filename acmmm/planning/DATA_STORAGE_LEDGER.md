@@ -1,6 +1,6 @@
 # ACM MM 2027 — Data & Artifact Storage Ledger (Public-Safe)
 
-**Last updated:** 2026-12-15  
+**Last updated:** 2026-12-19  
 **Scope:** Public-safe inventory of ACM MM datasets, spatial assets, checkpoints, derived feature caches, and stage-private environments. Participant-level filenames, private storage paths, and participant IDs are kept in private receipts outside Git.
 
 ---
@@ -81,3 +81,7 @@
 - **Paper A A1-P private synthetic artifacts and public deliverables (`2026-12-19`, branch `codex/acmmm-audit`, base `b49317d`):**
   - Private isolated namespace `acmmm-data/paper_a-a1p/synthetic_v1/` = `16,540,432` B (`15.774 MiB`, `17` files): `11` per-record model state `.pt` files (`~0.23 MB` each), `predictions_private_v1.npz` (`12,743,986` B, SHA-256 `f17791bd...`), `results_private_v1.json` (`1,210,263` B, SHA-256 `d3f8556d...`), `replay_receipt_private_v1.json`, and run logs. No real/private participant data; synthetic only; never committed.
   - Public `acmmm/paper_a/` reusable code/tests/docs/receipts (A1-P additions well under `1 MB` plus earlier A0 docs; public receipts `A1P_SYNTHETIC_RECEIPT.json` `88,155` B, `A1P_REPLAY_RECEIPT.json` `1,888` B, `A1P_FINAL_VERIFICATION_RECEIPT.json` `5,880` B; no raw arrays/predictions/states/credentials committed). Total A1-P additional storage `~16.9 MB` (`<200 MB` ceiling); zero downloads/checkpoints/packages; historical artifacts untouched.
+
+- **Paper A A1-Q public/private artifacts (`2026-12-19`, branch `codex/acmmm-audit`, base `3ca3b50`):**
+  - External `acmmm-data/paper_a-a1q/` total apparent `20,773,467 B` (`~20.8 MB`; `du -sh` ~49 MB allocated), including new reference source clones `refs/PID` (`3,521,817` apparent source bytes) and `refs/SynIB` (`16,268,785` apparent source bytes; total reference transfer `<100 MB` ceiling), plus private synthetic/state/log artifacts under `q0_v1/`, `oracle_v1/` (including preserved `failed_run_v0001/`), `metadata_v1/`, `q3_v1/`, `logs_v1/` (~`967,421 B` excluding reference clones; `<500 MB` storage ceiling). No benchmark payload/media/checkpoint bytes; no package installs; no real-data fitting/scoring; historical artifacts untouched.
+  - Public `acmmm/paper_a/` A1-Q additions code/tests/docs/receipts (all committed; aggregate receipts `A1Q_{Q0,ORACLE,ORACLE_REPLAY,METADATA,Q3,FINAL_VERIFICATION}_RECEIPT.json`; public tree additions ~`731 KB` including prior A1-P/A0 files; no raw arrays/states/logs/credentials committed). Versioned failed/pass logs preserved externally under `logs_v1/`.
