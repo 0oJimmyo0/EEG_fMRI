@@ -462,15 +462,28 @@ def verify_and_replay() -> dict[str, Any]:
         va_obs = build_obs(base_va, "validation", regime, mode, noise, meta, len(base_va["x"]), true_slots, fit_slots)
         tr = slot_sums(tr_obs)
         H, rhs, X = tr["H"], tr["rhs"], tr["X"]
-        hvals, U_h = np.linalg.eigh(0.5 * (H + H.T))
+        Hsym = 0.5 * (H + H.T)
+        hvals_full, U_h_full = np.linalg.eigh(Hsym)
+        htol = 1e-10 * max(1.0, float(np.max(np.abs(hvals_full))))
+        hmask = hvals_full > htol
+        hvals = hvals_full[hmask]
+        U_h = U_h_full[:, hmask]
+        # Separate range-reduced SPD setup for observation-consistent solver
+        hsc, Usc = scipy.linalg.eigh(Hsym)
+        sc_tol = 1e-10 * max(1.0, float(np.max(np.abs(hsc))))
+        U_obs_r = Usc[:, hsc > sc_tol]
+        H_obs_red = 0.5 * (U_obs_r.T @ Hsym @ U_obs_r + (U_obs_r.T @ Hsym @ U_obs_r).T)
         # Re-solve closed-form candidates for all lambda and independently select
         best = {m: {"loss": float("inf"), "lambda": None, "W": None} for m in NON_ORACLE_METHODS}
         eq_abs_this = 0.0
         eq_rel_this = 0.0
         for lam in LAMBDA_GRID:
             W_direct = solve_right_ridge(tr["direct_TX"], X, lam)
-            W_agg = (U_h @ ((U_h.T @ rhs) / (np.maximum(hvals, 0.0) + lam))).reshape((Q, P), order="F")
-            W_obs = scipy.linalg.solve(0.5 * (H + H.T) + lam * np.eye(Q * P), rhs, assume_a="pos").reshape((Q, P), order="F")
+            W_agg = (U_h @ ((U_h.T @ rhs) / (hvals + lam))).reshape((Q, P), order="F")
+            coeff_obs = scipy.linalg.solve(
+                H_obs_red + lam * np.eye(H_obs_red.shape[0]), U_obs_r.T @ rhs, assume_a="pos"
+            )
+            W_obs = (U_obs_r @ coeff_obs).reshape((Q, P), order="F")
             eq_abs_this = max(eq_abs_this, float(np.max(np.abs(W_agg - W_obs))))
             eq_rel_this = max(eq_rel_this, float(np.linalg.norm(W_agg - W_obs) / max(1.0, float(np.linalg.norm(W_agg)))))
             W_cond_parts = []

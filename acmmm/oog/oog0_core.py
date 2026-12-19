@@ -621,16 +621,35 @@ def _slot_training_sums(obs: NonOracleObservations) -> dict[str, Any]:
     }
 
 
+def _range_eig_np(H: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+    """Restrict symmetric PSD normal matrix to its numerical range (drop zero modes).
+
+    For our objective rhs lies in range(H); nullspace modes have exact solution zero under
+    the ridge penalty, but a 1/lambda amplification of floating-point nullspace leakage at
+    tiny lambda (1e-8) would otherwise dominate numerical solutions. Thresholding numerical
+    zero modes is an implementation-stability correction, not an objective change.
+    """
+    H_sym = 0.5 * (H + H.T)
+    h_vals, U_h = np.linalg.eigh(H_sym)
+    tol = 1e-10 * max(1.0, float(np.max(np.abs(h_vals))))
+    mask = h_vals > tol
+    if not np.any(mask):
+        raise ValueError("normal matrix has empty numerical range")
+    return np.asarray(h_vals[mask], dtype=np.float64), np.asarray(U_h[:, mask], dtype=np.float64)
+
+
 def _solve_aggregate_from_eig(
     h_vals: np.ndarray,
     U_h: np.ndarray,
     rhs: np.ndarray,
     lam: float,
 ) -> np.ndarray:
+    rhsv = np.asarray(rhs, dtype=np.float64)
     denom = np.maximum(h_vals, 0.0) + float(lam)
     if np.any(denom <= 0):
         raise ValueError("non-positive ridge denominator")
-    w = U_h @ ((U_h.T @ rhs) / denom)
+    coeff = (U_h.T @ rhsv) / denom
+    w = U_h @ coeff
     return w.reshape((Q, P), order="F").astype(np.float64)
 
 
@@ -640,9 +659,35 @@ def solve_aggregate_ridge_eig(
     lam: float,
 ) -> np.ndarray:
     """Analytical eigen-solver for exact aggregate normal system (H + lam I) vec(W) = rhs."""
-    H_sym = 0.5 * (H + H.T)
-    h_vals, U_h = np.linalg.eigh(H_sym)
+    h_vals, U_h = _range_eig_np(H)
     return _solve_aggregate_from_eig(h_vals, U_h, np.asarray(rhs, dtype=np.float64), lam)
+
+
+def _obs_consistent_range_setup(H: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+    """Precompute range basis/reduced system for separate obs-consistent SPD solver."""
+    H_sym = 0.5 * (H + H.T)
+    h_vals, U_h = scipy.linalg.eigh(H_sym)
+    tol = 1e-10 * max(1.0, float(np.max(np.abs(h_vals))))
+    U_r = np.asarray(U_h[:, h_vals > tol], dtype=np.float64)
+    if U_r.shape[1] == 0:
+        raise ValueError("normal matrix has empty numerical range")
+    H_red = U_r.T @ H_sym @ U_r
+    return U_r, 0.5 * (H_red + H_red.T)
+
+
+def _solve_obs_consistent_from_setup(
+    U_r: np.ndarray,
+    H_red: np.ndarray,
+    rhs: np.ndarray,
+    lam: float,
+) -> np.ndarray:
+    coeff = scipy.linalg.solve(
+        H_red + float(lam) * np.eye(H_red.shape[0], dtype=np.float64),
+        U_r.T @ np.asarray(rhs, dtype=np.float64),
+        assume_a="pos",
+        check_finite=False,
+    )
+    return (U_r @ coeff).reshape((Q, P), order="F").astype(np.float64)
 
 
 def solve_obs_consistent_ridge_kron(
@@ -650,21 +695,19 @@ def solve_obs_consistent_ridge_kron(
     rhs: np.ndarray,
     lam: float,
 ) -> np.ndarray:
-    """Separate solver route for the same objective: solve exact normal system with SciPy SPD solve."""
-    Kmat = 0.5 * (H + H.T) + float(lam) * np.eye(Q * P, dtype=np.float64)
-    w = scipy.linalg.solve(Kmat, np.asarray(rhs, dtype=np.float64), assume_a="pos", check_finite=False)
-    return w.reshape((Q, P), order="F").astype(np.float64)
+    """Separate solver route for same objective: SciPy eigen range + dense SPD solve."""
+    U_r, H_red = _obs_consistent_range_setup(H)
+    return _solve_obs_consistent_from_setup(U_r, H_red, rhs, lam)
 
 
 def solve_aggregate_ls_pinv_reference(H: np.ndarray, rhs: np.ndarray) -> np.ndarray:
-    """Minimum-norm unpenalized LS reference (lambda=0) via eigen truncation."""
+    """Minimum-norm unpenalized LS reference (lambda=0) via range eigen truncation."""
     H_sym = 0.5 * (H + H.T)
     h_vals, U_h = np.linalg.eigh(H_sym)
-    tol = 1e-10 * max(1.0, float(np.max(h_vals)))
-    coeff = np.zeros_like(h_vals)
+    tol = 1e-10 * max(1.0, float(np.max(np.abs(h_vals))))
     mask = h_vals > tol
-    coeff[mask] = (U_h.T @ np.asarray(rhs, dtype=np.float64))[mask] / h_vals[mask]
-    w = U_h @ coeff
+    coeff = (U_h[:, mask].T @ np.asarray(rhs, dtype=np.float64)) / h_vals[mask]
+    w = U_h[:, mask] @ coeff
     return w.reshape((Q, P), order="F").astype(np.float64)
 
 
@@ -739,7 +782,8 @@ def fit_selected_non_oracle_methods(
     val_slots = val_obs.slots
     # Validate validation slot matrices/order too
     validate_fit_slots(val_obs.regime, val_obs.mode, val_obs.metadata_mode, val_slots)
-    h_vals, U_h = np.linalg.eigh(0.5 * (H + H.T))
+    h_vals, U_h = _range_eig_np(H)
+    U_obs_r, H_obs_red = _obs_consistent_range_setup(H)
 
     best: dict[str, dict[str, Any]] = {
         m: {"loss": float("inf"), "lambda": None, "W": None} for m in NON_ORACLE_METHODS
@@ -751,7 +795,7 @@ def fit_selected_non_oracle_methods(
     for lam in lambda_grid:
         W_direct = _solve_right_ridge(tr["direct_TX"], X, lam)
         W_agg = _solve_aggregate_from_eig(h_vals, U_h, rhs, lam)
-        W_obs = solve_obs_consistent_ridge_kron(H, rhs, lam)
+        W_obs = _solve_obs_consistent_from_setup(U_obs_r, H_obs_red, rhs, lam)
         diff = float(np.max(np.abs(W_agg - W_obs)))
         rel_frob = float(np.linalg.norm(W_agg - W_obs) / max(1.0, float(np.linalg.norm(W_agg))))
         all_obs_equiv_max_abs = max(all_obs_equiv_max_abs, diff)

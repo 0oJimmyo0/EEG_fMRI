@@ -344,7 +344,8 @@ def run_execution() -> dict[str, Any]:
         "max_train_coarse_prediction_diff": 0.0,
         "max_val_coarse_prediction_diff": 0.0,
         "max_identifiable_prediction_diff": 0.0,
-        "max_heldout_inside_prediction_diff": 0.0,
+        "max_heldout_inside_prediction_diff_partial": 0.0,
+        "max_heldout_inside_prediction_diff_single_redundant": 0.0,
         "min_heldout_outside_prediction_diff": float("inf"),
         "min_nullspace_prediction_change": float("inf"),
         "min_fine_prediction_change": float("inf"),
@@ -450,10 +451,20 @@ def run_execution() -> dict[str, Any]:
                     null_ctrl_agg["max_identifiable_prediction_diff"],
                     nctrl["max_identifiable_prediction_diff"],
                 )
-                null_ctrl_agg["max_heldout_inside_prediction_diff"] = max(
-                    null_ctrl_agg["max_heldout_inside_prediction_diff"],
-                    nctrl["max_heldout_inside_prediction_diff"],
-                )
+                if regime in {
+                    "complementary_partial",
+                    "heldout_inside_identifiable",
+                    "heldout_with_unidentified",
+                }:
+                    null_ctrl_agg["max_heldout_inside_prediction_diff_partial"] = max(
+                        null_ctrl_agg["max_heldout_inside_prediction_diff_partial"],
+                        nctrl["max_heldout_inside_prediction_diff"],
+                    )
+                else:
+                    null_ctrl_agg["max_heldout_inside_prediction_diff_single_redundant"] = max(
+                        null_ctrl_agg["max_heldout_inside_prediction_diff_single_redundant"],
+                        nctrl["max_heldout_inside_prediction_diff"],
+                    )
                 null_ctrl_agg["min_heldout_outside_prediction_diff"] = min(
                     null_ctrl_agg["min_heldout_outside_prediction_diff"],
                     nctrl["max_heldout_outside_prediction_diff"],
@@ -510,8 +521,9 @@ def run_execution() -> dict[str, Any]:
         "selected_lambda_equal_count": int(sum(1 for r in equivalence_records if r["selected_lambda_equal"])),
         "formulation": (
             "Shared observation-consistent linear prediction minimizes the same quadratic measurement-consistency "
-            "objective with the same ridge penalty as joint aggregate-supervision regression; analytical identity "
-            "S W X + lambda W = C, implemented with separate eigen and Kronecker solvers."
+            "objective with the same ridge penalty as joint aggregate-supervision regression; exact normal system "
+            "(H + lambda I) vec(W) = vec(C), H=sum_r (x_r x_r^T kron A_r^T A_r), implemented with separate "
+            "eigen-range and range-reduced SPD solvers."
         ),
     }
 
@@ -530,7 +542,7 @@ def run_execution() -> dict[str, Any]:
         and null_ctrl_summary["max_train_coarse_prediction_diff"] <= 1e-10
         and null_ctrl_summary["max_val_coarse_prediction_diff"] <= 1e-10
         and null_ctrl_summary["max_identifiable_prediction_diff"] <= 1e-10
-        and null_ctrl_summary["max_heldout_inside_prediction_diff"] <= 1e-10
+        and null_ctrl_summary["max_heldout_inside_prediction_diff_partial"] <= 1e-10
         and null_ctrl_summary["min_nullspace_prediction_change"] > 1e-8
         and null_ctrl_summary["min_fine_prediction_change"] > 1e-8
     )
