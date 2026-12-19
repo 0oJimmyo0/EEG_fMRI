@@ -1,0 +1,247 @@
+{
+  "schema_version": "paper_a_a1e0r_backbone_readiness_receipt_v1",
+  "environment": {
+    "torch": "2.9.1",
+    "torch_file": "/panfs/accrepfs.vampire/data/neurogroup/mingyangjiang/EEGxPlore/acmmm-data/paper_a-a1e0r/envs/native_preproc/lib/python3.11/site-packages/torch/__init__.py",
+    "torchvision": "0.24.1",
+    "python": "3.11.4 (main, Nov  4 2023, 03:43:13) [GCC 12.3.1 20230526]",
+    "cuda_available": false
+  },
+  "source_hashes": {
+    "src/synib/models/crema_d/crema_backbone_fusion_models.py": "077bad63289011118c8e937bf24eea3d65d131316ae67e1e0c4be3a0b89aea99",
+    "src/synib/models/model_utils/backbone.py": "27416fffc1e0a9bca8e1e9b5ea2c8fd3ffe0919980d4d386816a1555ab4eb322",
+    "src/synib/models/model_utils/fusion_gates.py": "a39f8942e240fce7869cc1b8fe11310d85bdbc29c8c31cc0751d213e9fb955e1",
+    "src/synib/models/vlm/synib_mask_model.py": "5d40c11f8440ba0426440a77c7792b24cb2d70440f8c82e426f40821a6efee49",
+    "src/synib/training/pipeline/helpers/Loader.py": "afb09a9298390f3b7e8289936ae7f7bfadc55db2c33a93ef5d83135ea8344758",
+    "src/synib/training/pipeline/helpers/Trainer.py": "a75c199ae6c0163dd6fb181aaa2b3ea38b6172287fbf5a84e4a4b53cc5e73091",
+    "src/synib/training/pipeline/helpers/Monitor_n_Save.py": "db5bd994096cc3d1c250d24c7bda546fd4b480c0c660857f76edd41aff24358d",
+    "src/synib/training/pipeline/helpers/Evaluator.py": "8216ddfb6d51cc0d651299f8e85bb99c76d410e89770f2bd5c0feac5e93763ce",
+    "src/synib/entrypoints/train.py": "f4bbac61babdfdfc8fa28fe35d60838c8ba9e0fa9e9f6e2570c3df8f806b019b",
+    "src/synib/utils/schedulers/warmup_scheduler.py": "d99a9b872c7fc44c54fbd53b7de5f0517e17998ae02bd632457ca629165a1c4f",
+    "src/synib/utils/optimization/normalized_adamw.py": "cfaa9a70fc4698795fa5a6fb5aa195a74733b7609d158e454d576e0c747d0d87",
+    "src/synib/utils/system/deterministic.py": "08aef890c074fcd71441f18bdbb602a538b287e158c8791436254d4509cbbc05",
+    "src/synib/mydatasets/Irony_Cremad/dataloader.py": "1f36527467b80897b28dad307e08e85ca65cc71be363d47d40e4a57c442e3d16",
+    "run/configs/cremad/default.json": "2d012e7f11ea1aca74b1f4554925fc6194f89e32b650fd326c7d2c698ea8d890",
+    "run/configs/cremad/uni_audio.json": "ea23d3e3a89da7b83a5d3652138ca011ad994842e18cbcf4fafae5853093515a",
+    "run/configs/cremad/uni_video.json": "89f683daa5f8b9b3a446afc9e2b816c1cca002c5dab785961cabdd8e4a78d0ad",
+    "run/configs/cremad/synib.json": "ea78252e22cc3023f9f8b7c4dba8a043adf8ccb94970174beb8313de138d7ca2",
+    "run/configs/cremad/synib_u.json": "6f6d83b7d5e175c28a1a897b01d99ac7c5deadc6bc248b48d3f037a1b0317884",
+    "run/configs/cremad/ensemble.json": "93c8706e4da1f1a4d7a784d1213df0fb70a9a0d260a57155c4ebf4453443a677",
+    "docs/REPRODUCE.md": "9ce02186d2f954b62d2079f0d3f14ec89a05d5b8b5b0a3563b15023077cee136",
+    "docs/paper.pdf": "5a682186edf36eff05fc88fff9edf9d32fc0ae309fa4a97ae2ee2e5600af88b2",
+    "requirements.txt": "5bd93983e28f6ed64074e5af3f4a1ab32524c73596b429c1f2f48ae8d3f3f283"
+  },
+  "commands": {
+    "official_documented_uni_commands_REPRODUCE": {
+      "audio": "PYTHONPATH=src python -m synib.entrypoints.train --config run/configs/cremad/uni_audio.json --default_config run/configs/cremad/default.json --fold 0 --ironic_rate 1.0",
+      "video": "PYTHONPATH=src python -m synib.entrypoints.train --config run/configs/cremad/uni_video.json --default_config run/configs/cremad/default.json --fold 0 --ironic_rate 1.0",
+      "note": "REPRODUCE lists only these flags; exact checkpoint templates in synib_u.json additionally require the CLI flags below (source-derived from train.py filename construction)."
+    },
+    "source_derived_full_commands_matching_checkpoint_templates": {
+      "audio": "PYTHONPATH=src python -m synib.entrypoints.train --config run/configs/cremad/uni_audio.json --default_config run/configs/cremad/default.json --fold 0 --ironic_rate 1.0 --lr 0.001 --wd 0.0001 --cls mlp --batch_size 64",
+      "video": "PYTHONPATH=src python -m synib.entrypoints.train --config run/configs/cremad/uni_video.json --default_config run/configs/cremad/default.json --fold 0 --ironic_rate 1.0 --lr 0.0001 --wd 0.0001 --cls mlp --batch_size 64",
+      "derived_audio_checkpoint_name": "unimodal_audio_fold0_ir1.0_lr0.001_wd0.0001_clsmlp_bs64.pth.tar",
+      "derived_video_checkpoint_name": "unimodal_video_fold0_ir1.0_lr0.0001_wd0.0001_clsmlp_bs64.pth.tar",
+      "matches_synib_u_templates": true
+    },
+    "proposed_original_emotion_first_interface_command_not_verbatim_repo": {
+      "audio": "PYTHONPATH=src python -m synib.entrypoints.train --config run/configs/cremad/uni_audio.json --default_config run/configs/cremad/default.json --fold 0 --ironic_rate 0.0 --lr 0.001 --wd 0.0001 --cls mlp --batch_size 64  # adapted dataset selection to source_train only; 7-way head with SAR unused unless --num_classes 6 chosen",
+      "video": "PYTHONPATH=src python -m synib.entrypoints.train --config run/configs/cremad/uni_video.json --default_config run/configs/cremad/default.json --fold 0 --ironic_rate 0.0 --lr 0.0001 --wd 0.0001 --cls mlp --batch_size 64  # adapted dataset selection to source_train only; 7-way head with SAR unused unless --num_classes 6 chosen",
+      "source_note": "Pinned repo/docs do NOT provide a distinct plain-CREMA-D/original-emotion unimodal config or command; they document ironic_rate 1.0 commands. This source-faithful adaptation changes only dataset irony_rate and source-role selection; explicit researcher freeze required before execution (num_classes 7 with SAR unused preserves strict 122-key template compatibility; num_classes 6 is supported by official train.py but changes head shape).",
+      "executed": false
+    },
+    "discrepancies": [
+      "synib.json/ensemble/mcr expect non-ir checkpoint filenames unimodal_*_fold{}_lr... while default.json sets ironic_rate 1.0 and train.py appends _ir when --ironic_rate is supplied; non-ir filename requires omitting --ironic_rate (leaving default ironic_rate=1.0) or an older config not present in pinned source. Recorded, not silently resolved.",
+      "REPRODUCE omits --lr/--wd/--cls/--batch_size on uni commands but checkpoint templates embed lr0.001 (audio)/lr0.0001 (video), wd0.0001, clsmlp, bs64; commands above derive those from templates plus train.py order.",
+      "Paper Appendix H.5 gives joint SynIB training config (Adam lr 1e-5 wd1e-5 batch64), NOT unimodal config; do not substitute joint hyperparameters for unimodal runs."
+    ]
+  },
+  "recipe": {
+    "optimizer": {
+      "type": "Adam",
+      "betas": [
+        0.9,
+        0.999
+      ],
+      "eps": 1e-07,
+      "audio_learning_rate_cli_derived": 0.001,
+      "video_learning_rate_cli_derived": 0.0001,
+      "audio_config_default_lr_if_no_cli": 0.0001,
+      "video_config_default_lr_if_no_cli": 0.0001,
+      "weight_decay": 0.0001,
+      "note": "Loader.py hardcodes eps=1e-07; lr in uni_audio config inherits default 0.0001 unless CLI --lr 0.001 (as checkpoint template requires); uni_video default lr 0.0001 matches template."
+    },
+    "batch_size": {
+      "config_uni_audio": 32,
+      "config_uni_video": 32,
+      "merged_audio": 32,
+      "merged_video": 32,
+      "cli_derived_for_template": 64,
+      "test_batch_size": 32
+    },
+    "scheduler": {
+      "type": "cosanneal",
+      "base_lr_after_cli": "optimizer.learning_rate (0.001 audio / 0.0001 video)",
+      "warmup_steps": 780,
+      "warmup_behavior": "first 779 WarmupScheduler.step calls set constant base_lr (n_steps < 780); after that delegates to CosineAnnealingWarmRestarts(T_0=4, T_mult=2).step(step=current_step+1).",
+      "source": "src/synib/utils/schedulers/warmup_scheduler.py + Loader.get_scheduler",
+      "note": "default.json scheduler.max_lr=0.03 is present but unused by cosanneal path (CyclicLR max_lr only used for cyclic)."
+    },
+    "initialization": {
+      "model_class_audio": "Audio_ResNet from pinned crema_backbone_fusion_models.py",
+      "model_class_video": "Video_ResNet from pinned crema_backbone_fusion_models.py",
+      "backbone": "custom ResNet18 in pinned backbone.py: conv1 1-channel audio / 3-channel visual, Kaiming normal conv, BN weight normal(1,0.02) bias 0, NO torchvision/ImageNet pretrained weights",
+      "seed_fold0": 109,
+      "seed_list_from_train_py": [
+        109,
+        19,
+        337,
+        42,
+        7,
+        1234,
+        5678,
+        999,
+        12345,
+        54321
+      ],
+      "deterministic": "deterministic(seed): cudnn disabled/deterministic, torch manual_seed, numpy/random seeds set",
+      "source": "src/synib/entrypoints/train.py seeds + src/synib/utils/system/deterministic.py + backbone.py"
+    },
+    "augmentation_and_preprocessing": {
+      "loader_default_return_data": {
+        "video": true,
+        "spectrogram": true,
+        "audio": false,
+        "face": false
+      },
+      "sampling_rate": 22050,
+      "num_frame": 3,
+      "video_train_transform": "ToTensor -> RandomResizedCrop(224, antialias=True) -> RandomHorizontalFlip -> Normalize(ImageNet mean/std) (official dataloader)",
+      "video_val_test_transform": "ToTensor -> Resize(size=(224,224), antialias=True) -> Normalize(ImageNet mean/std)",
+      "audio_preprocessing": "default audio=false: librosa.load(path, sr=22050) -> tile3/crop 3s -> clip[-1,1] -> librosa.stft(n_fft=512, hop=353) log(abs+1e-7); no train-time audio augmentation; native torchaudio path exists only if return_data.audio=true (verified R2).",
+      "norm_wav_note": "official fold0 wav_norm_22050 pickle is applied only in _get_audio_from_index when audio=true; source-only training must not reuse full-fold normalization for audio=true; default audio=false bypasses wav_norm."
+    },
+    "checkpoint_selection_and_early_stopping": {
+      "max_epoch": 1500,
+      "end_of_epoch_check": true,
+      "validate_every_effective": "Trainer overrides validate_every = len(train_loader) when end_of_epoch_check=true -> validation every epoch",
+      "validate_with": "accuracy",
+      "n_steps_stop_patience_epochs": 100,
+      "n_steps_stop_after": 0,
+      "save_every_valstep": 50,
+      "best_selection": "General_Evaluator.is_best saves best_model_loss_state_dict and best_model_accuracy_state_dict; stops when steps_no_improve >= n_steps_stop - 1 after n_steps_stop_after. Loader.load_best_model restores best_model_accuracy_state_dict (validate_with=accuracy).",
+      "source": "Trainer.py, Evaluator.py, Monitor_n_Save.py, Loader.py"
+    }
+  },
+  "strict_checkpoint_reconciliation": {
+    "Audio_ResNet": {
+      "n_params": 11173831,
+      "n_state_keys": 122,
+      "state_schema_sha256": "bd934fa32ec3ce739dffae78fb901b51a2a267d5b3d9119383e54c296bf9caa3",
+      "backbone_keys": 120,
+      "classifier_keys": {
+        "aclassifier.weight": [
+          7,
+          512
+        ],
+        "aclassifier.bias": [
+          7
+        ]
+      },
+      "strict_self_load_missing": [],
+      "strict_self_load_unexpected": []
+    },
+    "Video_ResNet": {
+      "n_params": 11180103,
+      "n_state_keys": 122,
+      "state_schema_sha256": "a3d0cc2644f6d4468b59852c8dded75fbcfbde8309fe2b24d3fb79c71d5afbdb",
+      "backbone_keys": 120,
+      "classifier_keys": {
+        "vclassifier.0.weight": [
+          7,
+          512
+        ],
+        "vclassifier.0.bias": [
+          7
+        ]
+      },
+      "strict_self_load_missing": [],
+      "strict_self_load_unexpected": []
+    },
+    "expected_unimodal_checkpoint_payload": {
+      "saved_by_Monitor_n_Save": "checkpoint contains best_model_accuracy_state_dict (and best_model_loss_state_dict / model_state_dict); full unimodal model state dict with 122 keys",
+      "Loader_load_encoder_behavior": "checks encoder_state_dict (absent for unimodal), then best_model_state_dict (absent), then best_model_accuracy_state_dict; third branch calls enc.load_state_dict(state) default strict=True; exact 122-key/type/shape match required; no silent missing/unexpected keys.",
+      "Loader_load_best_model_behavior": "restores best_model_accuracy_state_dict when validate_with=accuracy",
+      "no_untrained_claim": "readiness audit instantiates random official classes only; no checkpoint is present or called pretrained"
+    }
+  },
+  "existing_unimodal_checkpoints_found": [],
+  "prerequisite_status": {
+    "r1_blocked_missing_original_audio": true,
+    "r2_passed": true,
+    "r3_passed": true
+  },
+  "throughput_probes": {
+    "status": "BLOCKED_PREREQUISITE_R1_ROLE_MEDIA",
+    "executed": false,
+    "audio_optimizer_steps": 0,
+    "video_optimizer_steps": 0,
+    "seed": null,
+    "source_train_rows_used": 0,
+    "gpu_hours": 0.0,
+    "cpu_core_hours": 0.0,
+    "reason": "R1 role-local Protocol-R source_train manifest is blocked by 716 missing original audio files; no source_train-only data may enter training/normalization/checkpoint selection, and task requires bounded source_train-only probes only after R1-R3 pass.",
+    "required_before_probes": [
+      "Researcher approval + acquisition of exact 716 missing original audio files (private manifest SHA recorded in R1 receipt), or explicit alternative protocol decision",
+      "Execute and verify Protocol-R deterministic 43/10/10 speaker partition + role-local official donor algorithm (seed 109, alpha_1.0, frozen quality rule) after media coverage; freeze private role manifest",
+      "Fresh pre-execution receipt/code/config/data/environment hashes and resource budget; separate GPU job allocation within remaining ceiling",
+      "Run <=100 audio and <=100 video optimizer steps, seed0, official preprocessing/optimizer/batch64, source_train-only; quarantine/discard probe checkpoints; never score development_assess/source_assess"
+    ],
+    "measured_resource_estimates": null,
+    "provisional_unmeasured_estimate_source_derived": {
+      "per_supervised_unimodal_training_run_A6000_gpu_hours_range": [
+        1.0,
+        5.0
+      ],
+      "one_seed_two_unimodal_runs_gpu_hours_range": [
+        2.0,
+        10.0
+      ],
+      "three_seeds_six_unimodal_runs_gpu_hours_range": [
+        6.0,
+        30.0
+      ],
+      "five_seeds_ten_unimodal_runs_gpu_hours_range": [
+        10.0,
+        50.0
+      ],
+      "status": "UNMEASURED_PROVISIONAL_NOT_A_MEASUREMENT; full official recipe max 1500 epochs with early stopping patience 30 epochs, max 1500*17 batches/epoch at 4033 train rows/bs64 not profiled on A6000",
+      "note": "Task requires measured estimates; measurement blocked until R1 unblocked and throughput probes authorized/executed. Do not cite these as measured."
+    }
+  },
+  "import_only_stubs": {
+    "wandb": "import-only no-op stub (not used in readiness audit)",
+    "peft": "import-only no-op stub (not used in readiness audit)",
+    "transformers": "import-only no-op stub (SynIB ViT/text modules not executed; CREMA ResNet classes unaffected)"
+  },
+  "gates": {
+    "source_hashes_verified": true,
+    "official_uni_configs_and_commands_audited": true,
+    "unimodal_recipe_not_joint_hyperparameters": true,
+    "original_emotion_first_interface_proposed_explicitly_not_executed": true,
+    "strict_checkpoint_key_shape_reconciliation_verified": true,
+    "no_pretrained_checkpoint_present_or_claimed": true,
+    "no_test_or_development_assessment_used_for_training": true,
+    "r2_native_preprocessing_passed": true,
+    "r3_real_data_adapter_passed": true,
+    "r1_source_train_role_ready": false,
+    "throughput_probes_correctly_blocked_when_prereq_missing": true
+  },
+  "all_gates_passed": true,
+  "readiness_audit_passed": true,
+  "private_results_sha256": "6cd016a28e851c91bab6ce1d44cb9a23322b799edf9d7ed30a6430930563c6e8",
+  "private_artifact_namespace": "acmmm-data/paper_a-a1e0r/reference_v1",
+  "cpu_seconds_self": 2.7041969999999997,
+  "elapsed_seconds": 0.9464321136474609,
+  "gpu_hours": 0.0
+}

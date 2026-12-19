@@ -1,0 +1,603 @@
+{
+  "schema_version": "paper_a_a1e0r_real_data_adapter_receipt_v1",
+  "interface_hashes": {
+    "adapter.py": "125dcfd521b78ad55911dbb465aaa34b1c4a2b8c75d26ba4e1412882584c3b35",
+    "benchmark_adapters.py": "cffa5459d960feb0b37e6cae817fa8d956002cb9e57ffd14e4456f66217f9251",
+    "q0_safeguards.py": "557c6a2a28f1266df85d2156a5ea3641c5f18496445b657dc4ab79d9ea57571f",
+    "independent_replay.py": "18d3cf474752018977fe107f378adfd36e9919368a84df0b6194f05b950ea859"
+  },
+  "metadata_csv_sha256": "8192d5faaeabf1bda31871a673b27ab71ad58e4da30c0628e61b8b3527ce9bef",
+  "adapter_validation_summary": {
+    "n_rows": 4921,
+    "roles_present": [
+      "development_assess",
+      "source_train"
+    ],
+    "role_placeholder_note": "source_train/development_assess are audit placeholders (official split), not frozen Protocol-R roles.",
+    "role_family_summary": {
+      "video_speaker_id": {
+        "n_roles": 2,
+        "n_groups_total": 77,
+        "pairwise_disjoint": true
+      },
+      "audio_speaker_id": {
+        "n_roles": 2,
+        "n_groups_total": 77,
+        "pairwise_disjoint": true
+      },
+      "video_clip_id": {
+        "n_roles": 2,
+        "n_groups_total": 4921,
+        "pairwise_disjoint": true
+      },
+      "audio_source_clip_id": {
+        "n_roles": 2,
+        "n_groups_total": 4205,
+        "pairwise_disjoint": true
+      }
+    },
+    "n_ironic": 820,
+    "n_donors": 820,
+    "all_donor_role_closed": true,
+    "contradiction_map_verified": true
+  },
+  "role_overlap_counts": {
+    "video_speakers": 0,
+    "audio_speakers": 0,
+    "video_clips": 0,
+    "audio_clips": 0
+  },
+  "missing_media_rows_count": 1,
+  "missing_media_categories": {
+    "zero_frame_rows": 1,
+    "invalid_wav_rows": 0
+  },
+  "duplicate_clip_ids": 0,
+  "feature_provenance": {
+    "observable_nuisance_predictors": [
+      "wav_duration_seconds",
+      "frame_count",
+      "wav_rms",
+      "wav_zero_crossing_rate",
+      "wav_bytes",
+      "frames_total_bytes",
+      "wav_sample_rate",
+      "wav_channels",
+      "wav_bits_per_sample"
+    ],
+    "forbidden_ordinary_features": [
+      "label",
+      "is_ironic",
+      "donor_clip",
+      "audio_clip",
+      "original_emotion",
+      "donor_original_emotion",
+      "video_speaker",
+      "audio_speaker"
+    ],
+    "forbidden_intersection_with_observable": [],
+    "max_abs_diff_csv_vs_parquet_recompute": {
+      "wav_duration_seconds": 0.0,
+      "frame_count": 0.0,
+      "wav_rms": 0.0,
+      "wav_zero_crossing_rate": 0.0,
+      "wav_bytes": 0.0,
+      "frames_total_bytes": 0.0,
+      "wav_sample_rate": 0.0,
+      "wav_channels": 0.0,
+      "wav_bits_per_sample": 0.0
+    },
+    "provenance_match_tolerance_1e-6": true,
+    "privileged_construction_metadata": [
+      "label",
+      "is_ironic",
+      "original_emotion",
+      "donor_clip",
+      "audio_clip",
+      "donor_original_emotion",
+      "video_speaker",
+      "audio_speaker"
+    ],
+    "privileged_oracle_controls_only": [
+      "original_emotion",
+      "donor_original_emotion",
+      "is_ironic",
+      "label"
+    ],
+    "rule": "label, is_ironic, donor_clip/audio_clip swap indicators, speaker IDs and original/donor emotion are never ordinary predictive features; original/donor emotion are explicit privileged oracle controls only."
+  },
+  "nuisance_shortcut_summary_descriptive_only": {
+    "train": {
+      "wav_duration_seconds": {
+        "n": 4043,
+        "mean": 2.4973141386346773,
+        "std": 0.4872251884013208,
+        "min": 1.2679375,
+        "max": 4.8715625
+      },
+      "frame_count": {
+        "n": 4043,
+        "mean": 5.104625278258719,
+        "std": 2.1295387580674463,
+        "min": 0.0,
+        "max": 124.0
+      },
+      "wav_rms": {
+        "n": 4043,
+        "mean": 0.0423886423801297,
+        "std": 0.04375827954887741,
+        "min": 0.0,
+        "max": 0.30351492762565613
+      },
+      "wav_zero_crossing_rate": {
+        "n": 4043,
+        "mean": 0.08622635666927038,
+        "std": 0.03142542806262744,
+        "min": 0.0,
+        "max": 0.3168564114304743
+      },
+      "wav_bytes": {
+        "n": 4043,
+        "mean": 79958.05243630968,
+        "std": 15591.206028842267,
+        "min": 40618.0,
+        "max": 155934.0
+      },
+      "frames_total_bytes": {
+        "n": 4043,
+        "mean": 98727.97749196141,
+        "std": 43256.53045068976,
+        "min": 0.0,
+        "max": 2470115.0
+      },
+      "wav_sample_rate": {
+        "n": 4043,
+        "mean": 16000.0,
+        "std": 0.0,
+        "min": 16000.0,
+        "max": 16000.0
+      },
+      "wav_channels": {
+        "n": 4043,
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "wav_bits_per_sample": {
+        "n": 4043,
+        "mean": 16.0,
+        "std": 0.0,
+        "min": 16.0,
+        "max": 16.0
+      },
+      "by_irony": {
+        "nonironic": {
+          "wav_duration_seconds": {
+            "n": 3369,
+            "mean": 2.509449558474325,
+            "std": 0.4898243947059989,
+            "min": 1.2679375,
+            "max": 4.8715625
+          },
+          "frame_count": {
+            "n": 3369,
+            "mean": 5.12051053725141,
+            "std": 2.292053504480552,
+            "min": 1.0,
+            "max": 124.0
+          },
+          "wav_rms": {
+            "n": 3369,
+            "mean": 0.04241918822328603,
+            "std": 0.045241561207387745,
+            "min": 0.0,
+            "max": 0.30351492762565613
+          },
+          "wav_zero_crossing_rate": {
+            "n": 3369,
+            "mean": 0.08629084848980237,
+            "std": 0.031849440341487324,
+            "min": 0.0,
+            "max": 0.3168564114304743
+          },
+          "wav_bytes": {
+            "n": 3369,
+            "mean": 80346.3858711784,
+            "std": 15674.380630591966,
+            "min": 40618.0,
+            "max": 155934.0
+          },
+          "frames_total_bytes": {
+            "n": 3369,
+            "mean": 99014.99376669635,
+            "std": 46481.62242341965,
+            "min": 20599.0,
+            "max": 2470115.0
+          },
+          "wav_sample_rate": {
+            "n": 3369,
+            "mean": 16000.0,
+            "std": 0.0,
+            "min": 16000.0,
+            "max": 16000.0
+          },
+          "wav_channels": {
+            "n": 3369,
+            "mean": 1.0,
+            "std": 0.0,
+            "min": 1.0,
+            "max": 1.0
+          },
+          "wav_bits_per_sample": {
+            "n": 3369,
+            "mean": 16.0,
+            "std": 0.0,
+            "min": 16.0,
+            "max": 16.0
+          }
+        },
+        "ironic": {
+          "wav_duration_seconds": {
+            "n": 674,
+            "mean": 2.4366550445103856,
+            "std": 0.46933861511694347,
+            "min": 1.3346875,
+            "max": 3.970625
+          },
+          "frame_count": {
+            "n": 674,
+            "mean": 5.025222551928783,
+            "std": 0.9672464025725969,
+            "min": 0.0,
+            "max": 8.0
+          },
+          "wav_rms": {
+            "n": 674,
+            "mean": 0.0422359584845901,
+            "std": 0.0354245078875941,
+            "min": 0.005461377557367086,
+            "max": 0.25440990924835205
+          },
+          "wav_zero_crossing_rate": {
+            "n": 674,
+            "mean": 0.08590399325180413,
+            "std": 0.02921174457858189,
+            "min": 0.039635139537409055,
+            "max": 0.2146685878962536
+          },
+          "wav_bytes": {
+            "n": 674,
+            "mean": 78016.96142433234,
+            "std": 15018.835683742192,
+            "min": 42754.0,
+            "max": 127104.0
+          },
+          "frames_total_bytes": {
+            "n": 674,
+            "mean": 97293.32195845697,
+            "std": 20543.07269031455,
+            "min": 0.0,
+            "max": 171394.0
+          },
+          "wav_sample_rate": {
+            "n": 674,
+            "mean": 16000.0,
+            "std": 0.0,
+            "min": 16000.0,
+            "max": 16000.0
+          },
+          "wav_channels": {
+            "n": 674,
+            "mean": 1.0,
+            "std": 0.0,
+            "min": 1.0,
+            "max": 1.0
+          },
+          "wav_bits_per_sample": {
+            "n": 674,
+            "mean": 16.0,
+            "std": 0.0,
+            "min": 16.0,
+            "max": 16.0
+          }
+        }
+      }
+    },
+    "validation": {
+      "wav_duration_seconds": {
+        "n": 878,
+        "mean": 2.5908053815489747,
+        "std": 0.5261413666634567,
+        "min": 1.3346875,
+        "max": 4.7714375
+      },
+      "frame_count": {
+        "n": 878,
+        "mean": 5.287015945330296,
+        "std": 1.1252294029720982,
+        "min": 3.0,
+        "max": 11.0
+      },
+      "wav_rms": {
+        "n": 878,
+        "mean": 0.038010776955697996,
+        "std": 0.03583046768504522,
+        "min": 0.005390168633311987,
+        "max": 0.2341305911540985
+      },
+      "wav_zero_crossing_rate": {
+        "n": 878,
+        "mean": 0.08372685631687833,
+        "std": 0.031038073858665534,
+        "min": 0.041314358560761766,
+        "max": 0.21425578586744878
+      },
+      "wav_bytes": {
+        "n": 878,
+        "mean": 82949.77220956719,
+        "std": 16836.523733230613,
+        "min": 42754.0,
+        "max": 152730.0
+      },
+      "frames_total_bytes": {
+        "n": 878,
+        "mean": 103603.78929384965,
+        "std": 25712.6737440135,
+        "min": 47767.0,
+        "max": 209936.0
+      },
+      "wav_sample_rate": {
+        "n": 878,
+        "mean": 16000.0,
+        "std": 0.0,
+        "min": 16000.0,
+        "max": 16000.0
+      },
+      "wav_channels": {
+        "n": 878,
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "wav_bits_per_sample": {
+        "n": 878,
+        "mean": 16.0,
+        "std": 0.0,
+        "min": 16.0,
+        "max": 16.0
+      },
+      "by_irony": {
+        "nonironic": {
+          "wav_duration_seconds": {
+            "n": 732,
+            "mean": 2.602666922814208,
+            "std": 0.5277283369866306,
+            "min": 1.3346875,
+            "max": 4.7714375
+          },
+          "frame_count": {
+            "n": 732,
+            "mean": 5.311475409836065,
+            "std": 1.1433961053663375,
+            "min": 3.0,
+            "max": 11.0
+          },
+          "wav_rms": {
+            "n": 732,
+            "mean": 0.038749635760937026,
+            "std": 0.037747892626180744,
+            "min": 0.005390168633311987,
+            "max": 0.2341305911540985
+          },
+          "wav_zero_crossing_rate": {
+            "n": 732,
+            "mean": 0.08370194892760634,
+            "std": 0.03089247828289895,
+            "min": 0.041314358560761766,
+            "max": 0.21425578586744878
+          },
+          "wav_bytes": {
+            "n": 732,
+            "mean": 83329.34153005465,
+            "std": 16887.306783572178,
+            "min": 42754.0,
+            "max": 152730.0
+          },
+          "frames_total_bytes": {
+            "n": 732,
+            "mean": 104098.63797814208,
+            "std": 26089.267669041965,
+            "min": 47767.0,
+            "max": 209936.0
+          },
+          "wav_sample_rate": {
+            "n": 732,
+            "mean": 16000.0,
+            "std": 0.0,
+            "min": 16000.0,
+            "max": 16000.0
+          },
+          "wav_channels": {
+            "n": 732,
+            "mean": 1.0,
+            "std": 0.0,
+            "min": 1.0,
+            "max": 1.0
+          },
+          "wav_bits_per_sample": {
+            "n": 732,
+            "mean": 16.0,
+            "std": 0.0,
+            "min": 16.0,
+            "max": 16.0
+          }
+        },
+        "ironic": {
+          "wav_duration_seconds": {
+            "n": 146,
+            "mean": 2.5313351883561643,
+            "std": 0.5140013769965736,
+            "min": 1.5015,
+            "max": 4.5045
+          },
+          "frame_count": {
+            "n": 146,
+            "mean": 5.164383561643835,
+            "std": 1.0205249606678999,
+            "min": 3.0,
+            "max": 8.0
+          },
+          "wav_rms": {
+            "n": 146,
+            "mean": 0.03430636157600643,
+            "std": 0.023664850499235387,
+            "min": 0.006120564416050911,
+            "max": 0.1387287974357605
+          },
+          "wav_zero_crossing_rate": {
+            "n": 146,
+            "mean": 0.08385173446035149,
+            "std": 0.03175769062613227,
+            "min": 0.04575141729934025,
+            "max": 0.21425578586744878
+          },
+          "wav_bytes": {
+            "n": 146,
+            "mean": 81046.72602739726,
+            "std": 16448.044063890353,
+            "min": 48092.0,
+            "max": 144188.0
+          },
+          "frames_total_bytes": {
+            "n": 146,
+            "mean": 101122.76712328767,
+            "std": 23578.58499479405,
+            "min": 53649.0,
+            "max": 165198.0
+          },
+          "wav_sample_rate": {
+            "n": 146,
+            "mean": 16000.0,
+            "std": 0.0,
+            "min": 16000.0,
+            "max": 16000.0
+          },
+          "wav_channels": {
+            "n": 146,
+            "mean": 1.0,
+            "std": 0.0,
+            "min": 1.0,
+            "max": 1.0
+          },
+          "wav_bits_per_sample": {
+            "n": 146,
+            "mean": 16.0,
+            "std": 0.0,
+            "min": 16.0,
+            "max": 16.0
+          }
+        }
+      }
+    }
+  },
+  "privileged_controls_summary": {
+    "original_emotion_counts_train": {
+      "0": 705,
+      "1": 838,
+      "2": 571,
+      "3": 623,
+      "4": 623,
+      "5": 683
+    },
+    "original_emotion_counts_validation": {
+      "0": 150,
+      "1": 188,
+      "2": 112,
+      "3": 138,
+      "4": 152,
+      "5": 138
+    },
+    "label_counts_train": {
+      "0": 571,
+      "1": 689,
+      "2": 484,
+      "3": 521,
+      "4": 527,
+      "5": 577,
+      "6": 674
+    },
+    "label_counts_validation": {
+      "0": 127,
+      "1": 155,
+      "2": 95,
+      "3": 119,
+      "4": 116,
+      "5": 120,
+      "6": 146
+    },
+    "is_ironic_counts_train": {
+      "0": 3369,
+      "1": 674
+    },
+    "is_ironic_counts_validation": {
+      "0": 732,
+      "1": 146
+    },
+    "donor_edges_train": 674,
+    "donor_edges_validation": 146
+  },
+  "expected_fail_closed_missing_source_roles": true,
+  "group_dependence_uncertainty": {
+    "observed_protocol_o_speaker_graph": {
+      "train": {
+        "n_speakers": 63,
+        "n_components": 1,
+        "component_sizes": [
+          63
+        ],
+        "donor_edges": 572
+      },
+      "validation": {
+        "n_speakers": 14,
+        "n_components": 1,
+        "component_sizes": [
+          14
+        ],
+        "donor_edges": 74
+      }
+    },
+    "independent_video_speaker_bootstrap_valid": false,
+    "reason": "Official Protocol-O train (63 speakers) and validation (14 speakers) speaker-level donor graphs each form one connected component; donor audio dependence connects nominal speaker clusters, so treating video speakers as independent bootstrap units is invalid.",
+    "required_approach": [
+      "Primary: dependence-aware conditional inference given frozen role-local donor graph, e.g. cluster/block bootstrap or paired permutation at the donor-connected component/role level (or two-way speaker-and-donor cross-classified uncertainty), with explicit donor-link conditioning; never call row-level or naive per-video-speaker bootstrap independent.",
+      "Alternative: repeat inference over independently reconstructed role-local donor realizations (multiple frozen seeds) as a donor-realization sensitivity, reporting variability across donor realizations separately from sampling uncertainty.",
+      "After Protocol-R role-local donor reconstruction is unblocked, re-verify within-role speaker/donor graph components and choose predeclared component-unit resampling only if donor dependence allows; otherwise retain conditional/realization sensitivity."
+    ],
+    "proposed_predeclared_group_units": [
+      "donor-connected component within role (conditional inference)",
+      "video speaker reported descriptively",
+      "donor-realization seed (sensitivity)"
+    ]
+  },
+  "gates": {
+    "metadata_rows_verified_4921": true,
+    "adapter_row_identity_donor_closure_class_metadata_verified": true,
+    "provisional_role_isolation_clip_speaker_audio_donor_disjoint": true,
+    "missing_media_count_recorded": true,
+    "duplicate_clip_ids_zero": true,
+    "adapter_fails_closed_missing_required_protocol_roles": true,
+    "observable_feature_provenance_recomputed_exactly": true,
+    "no_forbidden_privileged_columns_in_ordinary_predictors": true,
+    "privileged_oracle_controls_separated": true,
+    "group_dependence_uncertainty_not_naive_speaker_bootstrap": true,
+    "verified_interface_files_present": true
+  },
+  "all_gates_passed": true,
+  "private_results_sha256": "8527b226d28f7594d88fb50feab2e925c17595077e3c862428f44c75ebd557b6",
+  "private_artifact_namespace": "acmmm-data/paper_a-a1e0r/reference_v1",
+  "cpu_seconds_self": 4.640288,
+  "elapsed_seconds": 4.586166858673096,
+  "gpu_hours": 0.0
+}

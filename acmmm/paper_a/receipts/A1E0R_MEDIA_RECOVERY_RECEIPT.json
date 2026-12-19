@@ -1,0 +1,254 @@
+{
+  "schema_version": "paper_a_a1e0r_media_recovery_receipt_v1",
+  "acquired_files": {
+    "alpha_1.0/train-00000-of-00002.parquet": {
+      "bytes": 360843140,
+      "sha256": "bceadde2685db85ae7207c0ce2b8dda3633ead1a866001630f4a2487e986e332"
+    },
+    "alpha_1.0/train-00001-of-00002.parquet": {
+      "bytes": 360528608,
+      "sha256": "325e605a6967b1d7a1557d73a944875b9fdf9dcd57d866ecc7026a8c4d8bc53e"
+    },
+    "alpha_1.0/validation-00000-of-00001.parquet": {
+      "bytes": 162546448,
+      "sha256": "ee698b35aabc65647fb8d98201435b03e8cd41a0fd901e235e1a9d5a30a41c0f"
+    }
+  },
+  "totals": {
+    "rows": 4921,
+    "unique_clips": 4921,
+    "train_rows": 4043,
+    "validation_rows": 878,
+    "wav_headers_valid": 4921,
+    "wav_sample_rate_set": [
+      16000
+    ],
+    "recoverable_original_audio_clip_ids": 4205,
+    "missing_original_audio_clip_ids": 716,
+    "missing_original_audio_by_split": {
+      "train": 590,
+      "validation": 126
+    },
+    "missing_original_audio_fraction_all": 0.1454988823409876,
+    "duplicate_payload_relations": [
+      {
+        "split": "train",
+        "n_distinct_audio_identities": 2,
+        "rows_sharing_sha": 2,
+        "same_speaker": true,
+        "same_original_emotion": false
+      },
+      {
+        "split": "validation",
+        "n_distinct_audio_identities": 2,
+        "rows_sharing_sha": 3,
+        "same_speaker": true,
+        "same_original_emotion": false
+      }
+    ]
+  },
+  "split_summary": {
+    "train": {
+      "rows": 4043,
+      "unique_clips": 4043,
+      "unique_audio_identity_ids": 3453,
+      "recoverable_original_audio_clip_ids": 3453,
+      "recoverable_nonironic_own_audio": 3369,
+      "recoverable_ironic_target_original_audio_via_donor_use": 84,
+      "missing_original_audio_clip_ids": 590,
+      "missing_rows_all_ironic": true,
+      "missing_speakers_count": 63,
+      "missing_original_emotion_counts": {
+        "0": 134,
+        "1": 88,
+        "2": 81,
+        "3": 96,
+        "4": 90,
+        "5": 101
+      },
+      "missing_label_counts": {
+        "6": 590
+      },
+      "missing_intensity_counts": {
+        "HI": 50,
+        "LO": 26,
+        "MD": 36,
+        "XX": 478
+      },
+      "missing_original_audio_used_as_donor_count": 0,
+      "all_wav_valid": true,
+      "wav_sample_rate_set": [
+        16000
+      ],
+      "unique_payload_hashes": 3452,
+      "max_rows_sharing_payload_hash": 4,
+      "rows_sharing_payload_hash_with_other_row": 1096,
+      "payload_hashes_shared_across_distinct_audio_identities": 1,
+      "same_audio_identity_payload_conflicts": 0,
+      "zero_frame_rows": 1,
+      "zero_frame_rows_ironic": 1,
+      "one_frame_rows": 1,
+      "frame_124_outlier_rows": 1,
+      "invalid_jpeg_frame_rows": 0,
+      "frame_count_distribution": {
+        "0": 1,
+        "1": 1,
+        "3": 96,
+        "4": 1102,
+        "5": 1650,
+        "6": 877,
+        "7": 237,
+        "8": 61,
+        "9": 12,
+        "10": 5,
+        "124": 1
+      },
+      "audio_bytes_sum": 323270406
+    },
+    "validation": {
+      "rows": 878,
+      "unique_clips": 878,
+      "unique_audio_identity_ids": 752,
+      "recoverable_original_audio_clip_ids": 752,
+      "recoverable_nonironic_own_audio": 732,
+      "recoverable_ironic_target_original_audio_via_donor_use": 20,
+      "missing_original_audio_clip_ids": 126,
+      "missing_rows_all_ironic": true,
+      "missing_speakers_count": 14,
+      "missing_original_emotion_counts": {
+        "0": 23,
+        "1": 23,
+        "2": 14,
+        "3": 16,
+        "4": 33,
+        "5": 17
+      },
+      "missing_label_counts": {
+        "6": 126
+      },
+      "missing_intensity_counts": {
+        "HI": 9,
+        "LO": 8,
+        "MD": 6,
+        "XX": 103
+      },
+      "missing_original_audio_used_as_donor_count": 0,
+      "all_wav_valid": true,
+      "wav_sample_rate_set": [
+        16000
+      ],
+      "unique_payload_hashes": 751,
+      "max_rows_sharing_payload_hash": 4,
+      "rows_sharing_payload_hash_with_other_row": 234,
+      "payload_hashes_shared_across_distinct_audio_identities": 1,
+      "same_audio_identity_payload_conflicts": 0,
+      "zero_frame_rows": 0,
+      "zero_frame_rows_ironic": 0,
+      "one_frame_rows": 0,
+      "frame_124_outlier_rows": 0,
+      "invalid_jpeg_frame_rows": 0,
+      "frame_count_distribution": {
+        "3": 19,
+        "4": 180,
+        "5": 369,
+        "6": 201,
+        "7": 72,
+        "8": 26,
+        "9": 9,
+        "10": 1,
+        "11": 1
+      },
+      "audio_bytes_sum": 72829900
+    }
+  },
+  "provider_metadata": {
+    "provider_repo": "CheyneyComputerScience/CREMA-D",
+    "provider_url": "https://github.com/CheyneyComputerScience/CREMA-D",
+    "provider_commit_pinned": "1658cd342dff90010aa843eaeebd53610a08b1dc",
+    "provider_master_sha_live": "1658cd342dff90010aa843eaeebd53610a08b1dc",
+    "provider_commit_matches_live_master": true,
+    "provider_tree_truncated": false,
+    "provider_tree_entries": 22347,
+    "provider_audio_wav_entries": 7442,
+    "provider_tree_metadata_path_private": "/panfs/accrepfs.vampire/data/neurogroup/mingyangjiang/EEGxPlore/acmmm-data/paper_a-a1e0r/derived/provider_tree_metadata_v1.json",
+    "provider_tree_metadata_sha256": "a635b58000ec592fdc4114ce20b3087d8ddd76db436c8bf2d2f3c9d1d5a9b52c",
+    "provider_tree_ok": true,
+    "acquired_clip_provider_paths_found": 4921,
+    "acquired_clip_provider_paths_total": 4921,
+    "missing_clip_provider_paths_found": 716,
+    "missing_clip_provider_paths_total": 716,
+    "all_acquired_paths_verified_in_provider_tree": true,
+    "all_missing_paths_verified_in_provider_tree": true
+  },
+  "missing_manifest": {
+    "private_json_path": "/panfs/accrepfs.vampire/data/neurogroup/mingyangjiang/EEGxPlore/acmmm-data/paper_a-a1e0r/derived/missing_original_audio_manifest_private_v1.json",
+    "private_csv_path": "/panfs/accrepfs.vampire/data/neurogroup/mingyangjiang/EEGxPlore/acmmm-data/paper_a-a1e0r/derived/missing_original_audio_manifest_private_v1.csv",
+    "private_json_sha256": "9fea8cffbf0804fc67f3bc7501e92891f21e7607e3caa0284a570c5dfdd3f35d",
+    "private_csv_sha256": "eff6d8d018be34590a63368722053e5dd7b44f5a0aec022fbf73928f383892b5",
+    "total_rows": 716,
+    "expected_bytes": null,
+    "provider_commit": "1658cd342dff90010aa843eaeebd53610a08b1dc",
+    "provider_repo": "CheyneyComputerScience/CREMA-D",
+    "all_provider_paths_verified": true
+  },
+  "media_quality_rule_frozen": {
+    "rule_id": "protocol_r_video_usability_v1",
+    "description": "Before Protocol-R donor generation, exclude only genuinely unusable video rows where frame_count == 0 or any present frame lacks JPEG SOI magic; rows with >=1 valid JPEG frames are retained and official sorted-frames[:num_frame=3] with zero-padding semantics apply; 1-frame rows retained; 124-frame outlier retained but flagged and documented (sensitivity replication recommended after Protocol-R execution is unblocked). No label-dependent exclusion.",
+    "lint_checks": {
+      "all_acquired_frame_lists_are_valid_jpeg_count": true,
+      "zero_frame_rows_total": 1,
+      "zero_frame_by_split": {
+        "train": 1,
+        "validation": 0
+      },
+      "one_frame_rows_total": 1,
+      "frame_124_outlier_rows_total": 1,
+      "zero_frame_rows_are_ironic": true,
+      "zero_frame_row_original_emotion_counts": {
+        "0": 1
+      },
+      "zero_frame_row_label_counts": {
+        "6": 1
+      },
+      "frame_124_outlier_rows_are_nonironic": true,
+      "frame_124_outlier_original_emotion": [
+        4
+      ]
+    },
+    "protocol_r_support_change_if_applied": {
+      "train_rows_before": 4043,
+      "train_rows_after_excluding_zero_frame": 4042,
+      "validation_rows_before": 878,
+      "validation_rows_after": 878,
+      "total_rows_before": 4921,
+      "total_rows_after": 4920,
+      "removed_rows": 1,
+      "removed_row_is_ironic_target_not_donor_identity": true,
+      "donor_closure_verification_protocol_r": "BLOCKED_NOT_EXECUTED_MISSING_ORIGINAL_AUDIO"
+    },
+    "protocol_o_official_loader_behavior": "Official IronyCremadDataset._get_images returns an all-zero [3,3,224,224] tensor for the zero-frame row (empty sorted os.listdir) and does not drop it; official sorted first num_frame=3 frame truncation governs 124-frame outlier; documented discrepancy vs Protocol-R exclusion. Protocol-O not used for A1-E1 diagnostic without explicit comparison only."
+  },
+  "gates": {
+    "source_parquet_identity_verified": true,
+    "all_wav_headers_valid_16k_mono_pcm16": true,
+    "clip_filename_speaker_emotion_level_verified": true,
+    "audio_identity_hash_consistency_verified": true,
+    "payload_duplicate_relationships_audited": true,
+    "original_audio_coverage_complete": false,
+    "missing_original_audio_count_exactly_recorded": true,
+    "missing_files_all_ironic_targets_never_used_as_donor": true,
+    "missing_manifest_private_created": true,
+    "provider_metadata_tree_verified": true,
+    "no_substituted_donor_audio_used_for_missing_original_audio": true,
+    "protocol_r_role_reconstruction_not_executed_blocked": true,
+    "media_quality_rule_frozen": true
+  },
+  "role_local_reconstruction_status": "BLOCKED_MISSING_ORIGINAL_AUDIO",
+  "role_local_reconstruction_executed": false,
+  "mandatory_next_requirement": "Researcher approval and acquisition of the exact 716 missing original CREMA-D AudioWAV files (590 train, 126 validation) from the pinned official provider, or explicit alternative protocol decision; no donor-audio substitution.",
+  "private_results_sha256": "12821793c6a359669cd0343fdba69af7f7556d36ecd0406c243cffa4db18b4a5",
+  "private_artifact_namespace": "acmmm-data/paper_a-a1e0r/derived",
+  "cpu_seconds_self": 3.580823,
+  "elapsed_seconds": 4.189263343811035,
+  "gpu_hours": 0.0
+}

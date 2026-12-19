@@ -1,0 +1,170 @@
+{
+  "schema_version": "paper_a_a1e0r_final_verification_receipt_v1",
+  "generated_utc": "2026-12-19",
+  "base_head_expected": "902803179904fe2a42446e7a2dc7f4576f86479e",
+  "overall_status": "PARTIAL_R0_PASS_R1_MEDIA_INCOMPLETE_ROLE_BLOCKED_R2_PASS_R3_PASS_R4_READINESS_PASS_PROBES_BLOCKED",
+  "component_status": {
+    "R0_pid_estimand_resolution": "PASS",
+    "R1_1_original_media_recovery": "COMPLETED_ORIGINAL_AUDIO_INCOMPLETE_716_MISSING_MANIFEST_PREPARED",
+    "R1_2_role_local_reconstruction": "BLOCKED_MISSING_ORIGINAL_AUDIO_NOT_EXECUTED",
+    "R1_3_media_quality_rule": "FROZEN_PROTOCOL_R_NOT_EXECUTED",
+    "R2_native_preprocessing": "PASS_ISOLATED_ENV_EXACT_PARITY",
+    "R3_real_data_adapter_safeguards": "PASS_PLACEHOLDER_ROLES_FAIL_CLOSED",
+    "R4_backbone_readiness": "READINESS_AUDIT_PASS_THROUGHPUT_PROBES_BLOCKED_PREREQUISITE_R1",
+    "R5_proposed_E1_freeze": "PROPOSED_NOT_EXECUTED",
+    "independent_replay": "VERIFIED"
+  },
+  "gates": {
+    "pid_official_mi_minimization_resolved": true,
+    "pid_official_and_lsmi_log_bases_nats_verified": true,
+    "historical_a1q_a1e0_receipts_preserved": true,
+    "original_audio_missing_716_total": {
+      "train": 590,
+      "validation": 126
+    },
+    "missing_manifest_private_sha256_json": "9fea8cffbf0804fc67f3bc7501e92891f21e7607e3caa0284a570c5dfdd3f35d",
+    "missing_manifest_private_sha256_csv": "eff6d8d018be34590a63368722053e5dd7b44f5a0aec022fbf73928f383892b5",
+    "provider_commit": "1658cd342dff90010aa843eaeebd53610a08b1dc",
+    "all_missing_provider_paths_verified": true,
+    "no_donor_audio_substitution": true,
+    "protocol_r_role_construction_executed": false,
+    "new_native_env_versions": {
+      "torch": "2.9.1",
+      "torchvision": "0.24.1",
+      "torchaudio": "2.9.1",
+      "numpy": "1.26.4",
+      "librosa": "0.11.0",
+      "torchcodec": "0.8.1"
+    },
+    "native_preprocessing_max_spec_diff": 0.0,
+    "native_preprocessing_max_video_diff": 0.0,
+    "native_torchaudio_resample_length_abs_diff_max": 1,
+    "real_data_adapter_rows": 4921,
+    "observable_feature_provenance_max_diff": 0.0,
+    "forbidden_ordinary_feature_intersection_count": 0,
+    "naive_video_speaker_bootstrap_declared_valid": false,
+    "throughput_probes_executed": false,
+    "throughput_probe_steps": 0,
+    "measured_training_estimate_status": "BLOCKED_UNMEASURED",
+    "gpu_hours": 0.0,
+    "new_dataset_payload_bytes": 0,
+    "new_checkpoint_bytes": 0,
+    "confirmation_payload_bytes": 0,
+    "tests": {
+      "paper_a": "41/41",
+      "acmmm_legacy": "164/164",
+      "til_legacy": "99/99"
+    }
+  },
+  "independent_replay": {
+    "status": "VERIFIED",
+    "receipt_sha256": "7029689f38cdd6e0fccb4bd67a675a22f7422e8274a564c5d7cbd8e90b9311d0",
+    "stages": 5
+  },
+  "resources": {
+    "external_stage_apparent_bytes": 2352299766,
+    "isolated_env_bytes": 1702610473,
+    "new_wheel_artifacts_bytes": 632502891,
+    "conservative_cpu_core_hours_lt": 0.5,
+    "gpu_hours": 0.0
+  },
+  "receipts": {
+    "A1E0R_BACKBONE_READINESS_RECEIPT.json": {
+      "sha256": "8048bb914fbaac9a5cbe4b7914953e763f9d57ecf30381f78712b9fac9aa47e6",
+      "bytes": 15704
+    },
+    "A1E0R_INDEPENDENT_REPLAY_RECEIPT.json": {
+      "sha256": "7029689f38cdd6e0fccb4bd67a675a22f7422e8274a564c5d7cbd8e90b9311d0",
+      "bytes": 1691
+    },
+    "A1E0R_MEDIA_RECOVERY_RECEIPT.json": {
+      "sha256": "0040866075727731ee55a8fd50b6cc64eb64ec914f91e9d3d27f0be66dd082b1",
+      "bytes": 9731
+    },
+    "A1E0R_PID_RESOLUTION_RECEIPT.json": {
+      "sha256": "cf1a21485757465d803387ba2af2f7dc108797756fede5d949abd5dd31d1a681",
+      "bytes": 21974
+    },
+    "A1E0R_PREPROCESSING_FIDELITY_RECEIPT.json": {
+      "sha256": "722c767264d637dbec199ea9def26feb9cc4031a46a95977180860127faf26f2",
+      "bytes": 11258
+    },
+    "A1E0R_REAL_DATA_ADAPTER_RECEIPT.json": {
+      "sha256": "c13956fdcd153430f3e3106a91f8c864364e3cda64610710157af3acd08d8776",
+      "bytes": 17152
+    }
+  },
+  "scripts": {
+    "a1e0r_backbone_readiness.py": {
+      "sha256": "ff00076d6423e8321d4ce255f389d360bbd2ec64f246bbc1d2b70a2e010e4b46",
+      "bytes": 31345
+    },
+    "a1e0r_independent_replay.py": {
+      "sha256": "0434b65722c9a6d27a7eec1502ec0ba57e67985283cb775d36b6dc0a5cac0fb0",
+      "bytes": 25616
+    },
+    "a1e0r_media_recovery.py": {
+      "sha256": "697a156b9934ad041b95ed3a9ecdccd039e398263dcdfc2f28fcb994e02447c9",
+      "bytes": 32680
+    },
+    "a1e0r_pid_estimand_resolution.py": {
+      "sha256": "e1feacb7a05b932ab03a53609554d341fd868c8f093317e8471d86ae68911d0d",
+      "bytes": 31579
+    },
+    "a1e0r_preprocessing_fidelity.py": {
+      "sha256": "6244352f9dbc254b5bb238c2085b6ce71d3fb87b1aa3b9486b4ab32654a23a55",
+      "bytes": 32503
+    },
+    "a1e0r_real_data_adapter_audit.py": {
+      "sha256": "0b374b0e01df4be80f3a88aebfcd3cf66f3f6d5e9429744a7be5554de783da74",
+      "bytes": 24685
+    }
+  },
+  "reports": {
+    "A1E0R_BACKBONE_THROUGHPUT_REPORT.md": {
+      "sha256": "b0cc6200c2a8433d29f967e51a0c9d6ae9ed34b6e32e3d1abee5c7d36dd5884d",
+      "bytes": 10636
+    },
+    "A1E0R_FINAL_HANDOFF.md": {
+      "sha256": "98b189952a4c6a0fe381cb5a3bd8eb4ce806eef54f1c29f45abccfb7755f04db",
+      "bytes": 12652
+    },
+    "A1E0R_INDEPENDENT_VERIFICATION_REPORT.md": {
+      "sha256": "76a1a6532ebab524849dec32fbf6712b1ca9e44edd28af009eaa11e727ca05da",
+      "bytes": 6626
+    },
+    "A1E0R_ORIGINAL_MEDIA_RECOVERY_REPORT.md": {
+      "sha256": "79b91202e3fecc5b8365715d5e2e08d35b709245b4a1c80712e67bf803c4d230",
+      "bytes": 6276
+    },
+    "A1E0R_PID_ESTIMAND_RESOLUTION.md": {
+      "sha256": "f8e8fa4ddd19a7a2f1fcd832714733aa146099935ad49a2d34668ff10cf9890a",
+      "bytes": 6776
+    },
+    "A1E0R_PREPROCESSING_FIDELITY_REPORT.md": {
+      "sha256": "25eedda35ae4349f24d68d3c8a05d4095fdac0a59eb4d5cb5f2f1f1a15e267bc",
+      "bytes": 9024
+    },
+    "A1E0R_PROPOSED_E1_FREEZE.md": {
+      "sha256": "736113c680f516616fcf6061593a9ba2e26256e8fb8d67c8dce368eaba598ed6",
+      "bytes": 16590
+    },
+    "A1E0R_ROLE_LOCAL_PROTOCOL_REPORT.md": {
+      "sha256": "1d635a95753552e95d39763c4f9fe73e60dc8df7abd67638b25cb9671fe6cae5",
+      "bytes": 10359
+    }
+  },
+  "tests_file": {
+    "test_a1e0r_qualification.py": {
+      "sha256": "96afae2a84ced5f0a367309cae2db0997044530d48de1ef8102cc89b382f2044",
+      "bytes": 9107
+    }
+  },
+  "blockers": [
+    "R1.2 Protocol-R role construction and role-local donor reconstruction blocked: 716 original AudioWAV files (590 train/126 validation) missing from acquired alpha_1.0 parquet; exact private manifest prepared; no download without approval; no donor substitution.",
+    "R4 throughput probes and measured 1/3/5-seed training estimates blocked until R1-R3 prerequisites pass plus separate approval; 0 probe steps/0 GPU-hours; provisional ranges unmeasured not claims.",
+    "Official unimodal checkpoints absent; source-only original-emotion pretraining requires separate approval, frozen role manifest, head/num_classes decision and resource budget; no training performed.",
+    "Full A1-E1 scoring and confirmation unsealing not authorized; proposed freeze delivered only."
+  ],
+  "stop_rule": "Stop after A1-E0R; no full backbone training, A1-E1 scoring, confirmation access/unsealing, additional payload/checkpoint acquisition, or TIL-2."
+}

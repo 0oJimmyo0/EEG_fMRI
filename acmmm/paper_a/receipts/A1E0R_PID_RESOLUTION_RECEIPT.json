@@ -1,0 +1,507 @@
+{
+  "schema_version": "paper_a_a1e0r_pid_resolution_receipt_v1",
+  "environment": {
+    "python": "3.11.4 (main, Nov  4 2023, 03:43:13) [GCC 12.3.1 20230526]",
+    "numpy": "1.26.4",
+    "scipy": "1.11.4",
+    "cvxpy": "1.4.1",
+    "scs": "3.2.2",
+    "installed_solvers": [
+      "CLARABEL",
+      "ECOS",
+      "ECOS_BB",
+      "OSQP",
+      "SCIPY",
+      "SCS"
+    ]
+  },
+  "source_hashes": {
+    "pid": {
+      "LICENSE": "f0c79bdaac2da9c99bb64c8662fb4b7f3e12aacc8e840f735a0a44e45a0357da",
+      "README.md": "6974abecfe0ae4aa2b67a6a1ebf2195ca3185b0da7e86b1af855d7866988944d",
+      "synthetic/rus.py": "03dc67829c8bca496370143d59459dc5cca9df1f5c7ee0e5b1e5d173e2d622d9",
+      "bounds/bounds.py": "8b1865bb9915f77e10d69a07ea4979fef53507aa59c98dd50cf99e8b82418e82",
+      "estimators/ce_alignment_information.py": "5b66e55dc4d1dea0f27144034afeef51b9217f2e1ebf74f9241130d6d84f7d36"
+    },
+    "lsmi": {
+      "README.md": "abe6acd718ffc048673b9bb6a519caf01b019c1ab751c2fa58241cb2717a2f9b",
+      "requirements.txt": "9d0a4137e02fb61c5f240c8c62e6e4efafd8a6ba72b7590285f5cbfc7f69093c",
+      "main_lsmi.py": "74218e5dffc6d1978ba1d267e7eb748da94e8f11e41cc05f9a22be3a20549431",
+      "entropy_estimation.py": "c82de686a2d75a5546f1b92032edb7dbf61afe255a676252a6e6f0a8c2a3576b",
+      "utils.py": "6dd7065cce443f325637b1419e5d03d92c646c650d0ec76b72ffd13328392ad4",
+      "gaussian_data.py": "3431a08807a0d755fc9b65c26e493485a275b0c86e5e5f421aad509cbf0d3f5e"
+    }
+  },
+  "log_base_verification": {
+    "official_pid_probe": {
+      "square_mi_value": 0.6931471805599453,
+      "expected_ln2": 0.6931471805599453,
+      "abs_diff_vs_ln2": 0.0,
+      "not_one_bit": true,
+      "log_base": "natural_log_nats",
+      "source_evidence": "synthetic/rus.py MI uses scipy.special.rel_entr(P, outer) (natural log); get_measure returns nats without log2 conversion",
+      "ok": true
+    },
+    "official_lsmi_probe": {
+      "ok": true,
+      "values": [
+        0.6931471824645996,
+        0.6931471824645996
+      ],
+      "expected_ln2": 0.6931471805599453,
+      "max_abs_diff_vs_ln2": 1.904654323148236e-09,
+      "not_one_bit": true,
+      "log_base": "natural_log_nats",
+      "source_evidence": "main_lsmi.get_mutual_info uses np.log(n_classes)+torch Softmax(...).log(); entropy_estimation.MargKernel uses np.log(2*pi) and exp/softmax; natural log => nats"
+    }
+  },
+  "objective_derivation": {
+    "official_definition": "min_Q sum_{y,x1,x2} Q(y,x1,x2) log[Q(y,x1,x2)/((1/|Y|) sum_{y'} Q(y',x1,x2))] subject to Q(X1,Y)=P(X1,Y), Q(X2,Y)=P(X2,Y), Q>=0, sum=1; equivalently min_Q I_Q(X1,X2;Y) up to fixed constant log|Y|-H_P(Y), because objective=log|Y|-H_Q(Y|X1,X2)=I_Q(X1,X2;Y)+log|Y|-H_P(Y), and minimizing maximizes H_Q(Y|X1,X2) given P(Y) fixed. Official code constructs Q_x1x2[i]=cp.sum(Q)/|Y| (elementwise mean over y), so objective matches sum_y rel_entr(Q_y, mean_y Q_y).",
+    "a1q_definition": "A1-Q independent oracle Q_a1q(x1,x2|y)=P(x1|y)P(x2|y) (conditional independent maximum joint entropy H(X1,X2,Y) coupling preserving P(X1,Y),P(X2,Y)); different coupling, not minimizing official objective.",
+    "distinction_verified": "Q_a1q preserves marginals but has strictly higher official objective (gap >0). XOR/noisy-XOR objectives coincide at Q_a1q; OR/AND/ADDITIVE differ."
+  },
+  "fixture_summary": {
+    "OR": {
+      "official_objective": 0.3465735889401916,
+      "constraints": {
+        "sum_error": 2.7309754457860436e-10,
+        "min_entry": 0.0,
+        "x1_y_marginal_max_abs_error": 2.468386606224726e-10,
+        "x2_y_marginal_max_abs_error": 2.468386606224726e-10
+      },
+      "constraints_ok": true,
+      "official_measure_returned_nats": {
+        "redundancy": 0.21576155106648598,
+        "unique1": 8.292037056153389e-10,
+        "unique2": 8.292037055584799e-10,
+        "synergy": 0.3465735918939149
+      },
+      "official_measure_matches_independent_nats": true,
+      "official_components": {
+        "R_nats": 0.21576155106648598,
+        "U_cond0_nats": 8.292037055584799e-10,
+        "U_cond1_nats": 8.292037056153389e-10,
+        "S_nats": 0.3465735918939149,
+        "I_P_X1X2_Y_nats": 0.5623351446188083,
+        "I_Q_X1X2_Y_nats": 0.2157615527248934,
+        "identity_error_nats": 0.0
+      },
+      "official_components_bits": {
+        "R_bits": 0.3112781197381302,
+        "U_cond0_bits": 1.1962880738959712e-09,
+        "U_cond1_bits": 1.1962880739780014e-09,
+        "S_bits": 0.5000000023284265
+      },
+      "objective_derivation": {
+        "final_entropy_log2": 0.6931471805599453,
+        "H_Q_Y_nats": 0.562335144533944,
+        "H_P_Y_nats": 0.5623351446188083,
+        "H_Q_Y_given_X1X2_nats": 0.3465735918090505,
+        "I_Q_X1X2_Y_nats": 0.21576155272489345,
+        "objective_logY_minus_H_Q_Y_given_X_nats": 0.3465735887508948,
+        "objective_I_Q_plus_logY_minus_H_P_Y_nats": 0.3465735886660304,
+        "abs_diff_identity_1": 1.8929680045687292e-10,
+        "abs_diff_identity_2": 2.741611937473465e-10,
+        "H_Q_Y_equals_H_P_Y_abs_diff": 8.486433777932234e-11,
+        "public_interpretation": "official code minimizes sum_y rel_entr(Q_y, mean_y Q_y) = log|Y| - H_Q(Y|X1,X2) = I_Q(X1,X2;Y) + (log|Y| - H_P(Y)); equivalent to mutual-information minimization over Q preserving P(X1,Y), P(X2,Y)"
+      },
+      "objective_derivation_ok": true,
+      "independent_scipy": {
+        "objective": 0.3465735902799719,
+        "objective_abs_diff_vs_official_Q": 1.3397803422243726e-09,
+        "success": true,
+        "message": "Optimization terminated successfully",
+        "max_constraint_violation": 2.220446049250313e-16,
+        "component_max_abs_diff_nats": 3.2723409537638304e-09,
+        "objective_ok": true
+      },
+      "a1q_product_conditional_oracle": {
+        "official_objective_value_of_Q_a1q": 0.5057021323536759,
+        "official_objective_gap_official_Q_minus_Q_a1q": -0.1591285434134843,
+        "receipt_bits": {
+          "R_bits": 0.08170416594551055,
+          "U_cond0_bits": 0.2295739585136224,
+          "U_cond1_bits": 0.2295739585136224,
+          "S_bits": 0.27042604148637783
+        },
+        "recomputed_bits": {
+          "R_nats": 0.08170416594551043,
+          "U_cond0_nats": 0.22957395851362236,
+          "U_cond1_nats": 0.22957395851362236,
+          "S_nats": 0.2704260414863776
+        },
+        "preserved_ok": true
+      },
+      "difference_official_minus_a1q_bits": {
+        "R_bits": 0.22957395379261963,
+        "U_cond0_bits": -0.22957395731733432,
+        "U_cond1_bits": -0.22957395731733432,
+        "S_bits": 0.22957396084204862
+      },
+      "max_abs_diff_official_minus_a1q_bits": 0.22957396084204862,
+      "e0_official_bits_max_abs_diff": 0.0,
+      "e0_preserved_ok": true
+    },
+    "AND": {
+      "official_objective": 0.34657358853058384,
+      "constraints": {
+        "sum_error": 3.4171820928463603e-10,
+        "min_entry": 0.0,
+        "x1_y_marginal_max_abs_error": 2.5176116746905564e-10,
+        "x2_y_marginal_max_abs_error": 2.5176116746905564e-10
+      },
+      "constraints_ok": true,
+      "official_measure_returned_nats": {
+        "redundancy": 0.2157615493630748,
+        "unique1": 1.4673714759210217e-09,
+        "unique2": 1.4673714760652336e-09,
+        "synergy": 0.3465735923209912
+      },
+      "official_measure_matches_independent_nats": true,
+      "official_components": {
+        "R_nats": 0.2157615493630748,
+        "U_cond0_nats": 1.4673714760652336e-09,
+        "U_cond1_nats": 1.4673714759210217e-09,
+        "S_nats": 0.3465735923209912,
+        "I_P_X1X2_Y_nats": 0.5623351446188083,
+        "I_Q_X1X2_Y_nats": 0.21576155229781707,
+        "identity_error_nats": 6.661338147750939e-16
+      },
+      "official_components_bits": {
+        "R_bits": 0.31127811728062726,
+        "U_cond0_bits": 2.116969551661231e-09,
+        "U_cond1_bits": 2.116969551453177e-09,
+        "S_bits": 0.5000000029445674
+      },
+      "objective_derivation": {
+        "final_entropy_log2": 0.6931471805599453,
+        "H_Q_Y_nats": 0.5623351445640397,
+        "H_P_Y_nats": 0.5623351446188083,
+        "H_Q_Y_given_X1X2_nats": 0.3465735922662225,
+        "I_Q_X1X2_Y_nats": 0.21576155229781718,
+        "objective_logY_minus_H_Q_Y_given_X_nats": 0.3465735882937228,
+        "objective_I_Q_plus_logY_minus_H_P_Y_nats": 0.34657358823895423,
+        "abs_diff_identity_1": 2.368610307890151e-10,
+        "abs_diff_identity_2": 2.916296093502524e-10,
+        "H_Q_Y_equals_H_P_Y_abs_diff": 5.476863407238852e-11,
+        "public_interpretation": "official code minimizes sum_y rel_entr(Q_y, mean_y Q_y) = log|Y| - H_Q(Y|X1,X2) = I_Q(X1,X2;Y) + (log|Y| - H_P(Y)); equivalent to mutual-information minimization over Q preserving P(X1,Y), P(X2,Y)"
+      },
+      "objective_derivation_ok": true,
+      "independent_scipy": {
+        "objective": 0.34657359027997275,
+        "objective_abs_diff_vs_official_Q": 1.7493889115094419e-09,
+        "success": true,
+        "message": "Optimization terminated successfully",
+        "max_constraint_violation": 1.1102230246251565e-16,
+        "component_max_abs_diff_nats": 4.975760858894063e-09,
+        "objective_ok": true
+      },
+      "a1q_product_conditional_oracle": {
+        "official_objective_value_of_Q_a1q": 0.5057021323536759,
+        "official_objective_gap_official_Q_minus_Q_a1q": -0.15912854382309205,
+        "receipt_bits": {
+          "R_bits": 0.08170416594551055,
+          "U_cond0_bits": 0.2295739585136224,
+          "U_cond1_bits": 0.2295739585136224,
+          "S_bits": 0.2704260414863777
+        },
+        "recomputed_bits": {
+          "R_nats": 0.08170416594551036,
+          "U_cond0_nats": 0.22957395851362236,
+          "U_cond1_nats": 0.22957395851362236,
+          "S_nats": 0.27042604148637756
+        },
+        "preserved_ok": true
+      },
+      "difference_official_minus_a1q_bits": {
+        "R_bits": 0.2295739513351167,
+        "U_cond0_bits": -0.22957395639665285,
+        "U_cond1_bits": -0.22957395639665285,
+        "S_bits": 0.22957396145818965
+      },
+      "max_abs_diff_official_minus_a1q_bits": 0.22957396145818965,
+      "e0_official_bits_max_abs_diff": 0.0,
+      "e0_preserved_ok": true
+    },
+    "XOR": {
+      "official_objective": 1.1102230243226126e-16,
+      "constraints": {
+        "sum_error": 7.25453253025421e-10,
+        "min_entry": 0.12499999975960102,
+        "x1_y_marginal_max_abs_error": 1.8136331325635524e-10,
+        "x2_y_marginal_max_abs_error": 1.8136331325635524e-10
+      },
+      "constraints_ok": true,
+      "official_measure_returned_nats": {
+        "redundancy": 7.254531412136951e-10,
+        "unique1": -8.264737925823815e-26,
+        "unique2": -8.264737925823815e-26,
+        "synergy": 0.6931471798344919
+      },
+      "official_measure_matches_independent_nats": true,
+      "official_components": {
+        "R_nats": 7.254531412136952e-10,
+        "U_cond0_nats": -8.264737925823815e-26,
+        "U_cond1_nats": -8.264737925823815e-26,
+        "S_nats": 0.6931471798344919,
+        "I_P_X1X2_Y_nats": 0.6931471805599453,
+        "I_Q_X1X2_Y_nats": 7.254533632582997e-10,
+        "identity_error_nats": 2.220446049250313e-16
+      },
+      "official_components_bits": {
+        "R_bits": 1.046607649226319e-09,
+        "U_cond0_bits": -1.1923496419832955e-25,
+        "U_cond1_bits": -1.1923496419832955e-25,
+        "S_bits": 0.999999998953392
+      },
+      "objective_derivation": {
+        "final_entropy_log2": 0.6931471805599453,
+        "H_Q_Y_nats": 0.6931471807825527,
+        "H_P_Y_nats": 0.6931471805599453,
+        "H_Q_Y_given_X1X2_nats": 0.6931471800570993,
+        "I_Q_X1X2_Y_nats": 7.254533640477234e-10,
+        "objective_logY_minus_H_Q_Y_given_X_nats": 5.028459870715096e-10,
+        "objective_I_Q_plus_logY_minus_H_P_Y_nats": 7.254533640477234e-10,
+        "abs_diff_identity_1": 5.028458760492072e-10,
+        "abs_diff_identity_2": 7.25453253025421e-10,
+        "H_Q_Y_equals_H_P_Y_abs_diff": 2.226073769762138e-10,
+        "public_interpretation": "official code minimizes sum_y rel_entr(Q_y, mean_y Q_y) = log|Y| - H_Q(Y|X1,X2) = I_Q(X1,X2;Y) + (log|Y| - H_P(Y)); equivalent to mutual-information minimization over Q preserving P(X1,Y), P(X2,Y)"
+      },
+      "objective_derivation_ok": true,
+      "independent_scipy": {
+        "objective": 0.0,
+        "objective_abs_diff_vs_official_Q": 1.1102230243226126e-16,
+        "success": true,
+        "message": "Optimization terminated successfully",
+        "max_constraint_violation": 0.0,
+        "component_max_abs_diff_nats": 7.254533640477234e-10,
+        "objective_ok": true
+      },
+      "a1q_product_conditional_oracle": {
+        "official_objective_value_of_Q_a1q": 0.0,
+        "official_objective_gap_official_Q_minus_Q_a1q": 1.1102230243226126e-16,
+        "receipt_bits": {
+          "R_bits": 0.0,
+          "U_cond0_bits": 0.0,
+          "U_cond1_bits": 0.0,
+          "S_bits": 1.0
+        },
+        "recomputed_bits": {
+          "R_nats": 0.0,
+          "U_cond0_nats": 0.0,
+          "U_cond1_nats": 0.0,
+          "S_nats": 1.0
+        },
+        "preserved_ok": true
+      },
+      "difference_official_minus_a1q_bits": {
+        "R_bits": 1.046607649226319e-09,
+        "U_cond0_bits": -1.1923496419832955e-25,
+        "U_cond1_bits": -1.1923496419832955e-25,
+        "S_bits": -1.0466080224702523e-09
+      },
+      "max_abs_diff_official_minus_a1q_bits": 1.0466080224702523e-09,
+      "e0_official_bits_max_abs_diff": 2.0679515313825692e-25,
+      "e0_preserved_ok": true
+    },
+    "NOISY_XOR_0P1": {
+      "official_objective": 1.1102230243226126e-16,
+      "constraints": {
+        "sum_error": 7.25453253025421e-10,
+        "min_entry": 0.12499999975960102,
+        "x1_y_marginal_max_abs_error": 1.8136331325635524e-10,
+        "x2_y_marginal_max_abs_error": 1.8136331325635524e-10
+      },
+      "constraints_ok": true,
+      "official_measure_returned_nats": {
+        "redundancy": 7.254531412136951e-10,
+        "unique1": -8.264737925823815e-26,
+        "unique2": -8.264737925823815e-26,
+        "synergy": 0.3680642064430437
+      },
+      "official_measure_matches_independent_nats": true,
+      "official_components": {
+        "R_nats": 7.254531412136952e-10,
+        "U_cond0_nats": -8.264737925823815e-26,
+        "U_cond1_nats": -8.264737925823815e-26,
+        "S_nats": 0.3680642064430438,
+        "I_P_X1X2_Y_nats": 0.36806420716849714,
+        "I_Q_X1X2_Y_nats": 7.254533632582997e-10,
+        "identity_error_nats": 2.220446049250313e-16
+      },
+      "official_components_bits": {
+        "R_bits": 1.046607649226319e-09,
+        "U_cond0_bits": -1.1923496419832955e-25,
+        "U_cond1_bits": -1.1923496419832955e-25,
+        "S_bits": 0.531004405364111
+      },
+      "objective_derivation": {
+        "final_entropy_log2": 0.6931471805599453,
+        "H_Q_Y_nats": 0.6931471807825527,
+        "H_P_Y_nats": 0.6931471805599453,
+        "H_Q_Y_given_X1X2_nats": 0.6931471800570993,
+        "I_Q_X1X2_Y_nats": 7.254533640477234e-10,
+        "objective_logY_minus_H_Q_Y_given_X_nats": 5.028459870715096e-10,
+        "objective_I_Q_plus_logY_minus_H_P_Y_nats": 7.254533640477234e-10,
+        "abs_diff_identity_1": 5.028458760492072e-10,
+        "abs_diff_identity_2": 7.25453253025421e-10,
+        "H_Q_Y_equals_H_P_Y_abs_diff": 2.226073769762138e-10,
+        "public_interpretation": "official code minimizes sum_y rel_entr(Q_y, mean_y Q_y) = log|Y| - H_Q(Y|X1,X2) = I_Q(X1,X2;Y) + (log|Y| - H_P(Y)); equivalent to mutual-information minimization over Q preserving P(X1,Y), P(X2,Y)"
+      },
+      "objective_derivation_ok": true,
+      "independent_scipy": {
+        "objective": 0.0,
+        "objective_abs_diff_vs_official_Q": 1.1102230243226126e-16,
+        "success": true,
+        "message": "Optimization terminated successfully",
+        "max_constraint_violation": 0.0,
+        "component_max_abs_diff_nats": 7.254533640477234e-10,
+        "objective_ok": true
+      },
+      "a1q_product_conditional_oracle": {
+        "official_objective_value_of_Q_a1q": 0.0,
+        "official_objective_gap_official_Q_minus_Q_a1q": 1.1102230243226126e-16,
+        "receipt_bits": {
+          "R_bits": 0.0,
+          "U_cond0_bits": 0.0,
+          "U_cond1_bits": 0.0,
+          "S_bits": 0.5310044064107189
+        },
+        "recomputed_bits": {
+          "R_nats": 0.0,
+          "U_cond0_nats": 0.0,
+          "U_cond1_nats": 0.0,
+          "S_nats": 0.5310044064107189
+        },
+        "preserved_ok": true
+      },
+      "difference_official_minus_a1q_bits": {
+        "R_bits": 1.046607649226319e-09,
+        "U_cond0_bits": -1.1923496419832955e-25,
+        "U_cond1_bits": -1.1923496419832955e-25,
+        "S_bits": -1.0466079114479498e-09
+      },
+      "max_abs_diff_official_minus_a1q_bits": 1.0466079114479498e-09,
+      "e0_official_bits_max_abs_diff": 1.1102230246251565e-16,
+      "e0_preserved_ok": true
+    },
+    "ADDITIVE_LOGIT_SYNERGY_BETA4": {
+      "official_objective": 0.12114608874709368,
+      "constraints": {
+        "sum_error": 5.914093659242781e-10,
+        "min_entry": 1.5016133121052453e-08,
+        "x1_y_marginal_max_abs_error": 2.2051455106364415e-10,
+        "x2_y_marginal_max_abs_error": 2.2051455106364415e-10
+      },
+      "constraints_ok": true,
+      "official_measure_returned_nats": {
+        "redundancy": 0.1211460734571498,
+        "unique1": 7.940676559092975e-09,
+        "unique2": 7.940676559216863e-09,
+        "synergy": 0.18038011705838164
+      },
+      "official_measure_matches_independent_nats": true,
+      "official_components": {
+        "R_nats": 0.1211460734571498,
+        "U_cond0_nats": 7.940676559216863e-09,
+        "U_cond1_nats": 7.940676559092975e-09,
+        "S_nats": 0.18038011705838164,
+        "I_P_X1X2_Y_nats": 0.30152620639688466,
+        "I_Q_X1X2_Y_nats": 0.12114608933850303,
+        "identity_error_nats": 1.1102230246251565e-16
+      },
+      "official_components_bits": {
+        "R_bits": 0.1747768393998001,
+        "U_cond0_bits": 1.1455974693285406e-08,
+        "U_cond1_bits": 1.1455974693106673e-08,
+        "S_bits": 0.2602335003550979
+      },
+      "objective_derivation": {
+        "final_entropy_log2": 0.6931471805599453,
+        "H_Q_Y_nats": 0.6931471807414209,
+        "H_P_Y_nats": 0.6931471805599453,
+        "H_Q_Y_given_X1X2_nats": 0.5720010914029181,
+        "I_Q_X1X2_Y_nats": 0.1211460893385028,
+        "objective_logY_minus_H_Q_Y_given_X_nats": 0.12114608915702718,
+        "objective_I_Q_plus_logY_minus_H_P_Y_nats": 0.1211460893385028,
+        "abs_diff_identity_1": 4.0993350380880145e-10,
+        "abs_diff_identity_2": 5.914091161240975e-10,
+        "H_Q_Y_equals_H_P_Y_abs_diff": 1.8147561231529608e-10,
+        "public_interpretation": "official code minimizes sum_y rel_entr(Q_y, mean_y Q_y) = log|Y| - H_Q(Y|X1,X2) = I_Q(X1,X2;Y) + (log|Y| - H_P(Y)); equivalent to mutual-information minimization over Q preserving P(X1,Y), P(X2,Y)"
+      },
+      "objective_derivation_ok": true,
+      "independent_scipy": {
+        "objective": 0.1211460808809975,
+        "objective_abs_diff_vs_official_Q": 7.866096177200355e-09,
+        "success": true,
+        "message": "Optimization terminated successfully",
+        "max_constraint_violation": 8.326672684688674e-17,
+        "component_max_abs_diff_nats": 8.457505584757996e-09,
+        "objective_ok": true
+      },
+      "a1q_product_conditional_oracle": {
+        "official_objective_value_of_Q_a1q": 0.21505362706542683,
+        "official_objective_gap_official_Q_minus_Q_a1q": -0.09390753831833315,
+        "receipt_bits": {
+          "R_bits": 0.039296898927820845,
+          "U_cond0_bits": 0.13547995118232747,
+          "U_cond1_bits": 0.13547995118232747,
+          "S_bits": 0.12475356137437177
+        },
+        "recomputed_bits": {
+          "R_nats": 0.03929689892782071,
+          "U_cond0_nats": 0.13547995118232745,
+          "U_cond1_nats": 0.13547995118232745,
+          "S_nats": 0.12475356137437164
+        },
+        "preserved_ok": true
+      },
+      "difference_official_minus_a1q_bits": {
+        "R_bits": 0.13547994047197925,
+        "U_cond0_bits": -0.13547993972635278,
+        "U_cond1_bits": -0.13547993972635278,
+        "S_bits": 0.13547993898072613
+      },
+      "max_abs_diff_official_minus_a1q_bits": 0.13547994047197925,
+      "e0_official_bits_max_abs_diff": 0.0,
+      "e0_preserved_ok": true
+    }
+  },
+  "positive_pid_synergy_zero_oracle_advantage": {
+    "OR": {
+      "official_S_bits": 0.5000000023284265,
+      "oracle_I_nats": 2.2350964399344556e-12,
+      "pid_synergy_positive_and_oracle_advantage_zero": true
+    },
+    "AND": {
+      "official_S_bits": 0.5000000029445674,
+      "oracle_I_nats": 2.3746643631231554e-12,
+      "pid_synergy_positive_and_oracle_advantage_zero": true
+    },
+    "ADDITIVE_LOGIT_SYNERGY_BETA4": {
+      "official_S_bits": 0.2602335003550979,
+      "oracle_I_nats": -1.1102230246251565e-16,
+      "pid_synergy_positive_and_oracle_advantage_zero": true
+    }
+  },
+  "positive_pid_synergy_zero_oracle_advantage_supported": true,
+  "gates": {
+    "source_hashes_verified": true,
+    "official_pid_executed_all_fixtures": true,
+    "official_outputs_match_independent_components": true,
+    "objective_algebraic_derivation_verified": true,
+    "independent_scipy_verifies_official_results": true,
+    "a1q_conditional_independent_solution_preserved_and_nonoptimal_under_official_objective": true,
+    "e0_official_receipt_values_preserved": true,
+    "official_objective_explicitly_distinguished_from_a1q": true,
+    "official_pid_log_base_verified_nats": true,
+    "official_lsmi_log_base_verified_nats": true,
+    "positive_official_pid_synergy_with_zero_oracle_nonadditive_advantage_remains_supported": true
+  },
+  "all_gates_passed": true,
+  "private_results_sha256": "bee085c3177a9f67a185a29781f465d56518465c0f6bab665825ad33fda81ebe",
+  "private_artifact_namespace": "acmmm-data/paper_a-a1e0r/reference_v1",
+  "cpu_seconds_self": 0.488259,
+  "elapsed_seconds": 1.4602503776550293,
+  "gpu_hours": 0.0
+}
