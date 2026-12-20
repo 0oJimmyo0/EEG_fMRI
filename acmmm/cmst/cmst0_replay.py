@@ -862,6 +862,7 @@ def _aggregate_replay(
     cells: dict[str, dict[str, Any]] = {}
     for key, rows in sorted(cell_data.items()):
         scenario, condition, bstr = key.split("|")
+        block_size_int = int(bstr[1:]) if bstr.startswith("b") else int(bstr)
         n = len(rows)
         methods_out: dict[str, Any] = {}
         for method in METHOD_KEYS:
@@ -915,7 +916,7 @@ def _aggregate_replay(
         width_sep = methods_out["separate_individual_energy_ball_bounds"]["width_mean_all"]
         width_joint = methods_out["lowrank_joint_trust_region"]["width_mean_all"]
         cells[key] = {
-            "scenario": scenario, "condition": condition, "block_size": int(bstr), "n_seeds": n,
+            "scenario": scenario, "condition": condition, "block_size": block_size_int, "n_seeds": n,
             "methods": methods_out,
             "dense_lowrank_max_abs_diff_min": max(r["dense_lowrank_parity"][0] for r in rows),
             "dense_lowrank_max_abs_diff_max": max(r["dense_lowrank_parity"][1] for r in rows),
@@ -1337,12 +1338,12 @@ def run_replay(write_receipt: bool = True) -> dict[str, Any]:
                             cn = rec["methods"][meth_name].get("coeff_norms", {})
                             if cn:
                                 db = abs(orig_sol["coeff_norms"][coeff_key]["b_norm"] - float(cn["b_norm"]))
-                                dm = abs(orig_sol["coeff_norms"][coeff_key]["M_fro"] - float(cn["M_fro"]))
+                                dm = abs(orig_sol["coeff_norms"][coeff_key]["M_fro"] - float(cn["M_fro_norm"]))
                                 dc = abs(orig_sol["coeff_norms"][coeff_key]["c0_abs"] - float(cn["c0_abs"]))
                                 max_diffs["coeff_b_norm_abs"] = max(max_diffs["coeff_b_norm_abs"], db)
                                 max_diffs["coeff_M_fro_abs"] = max(max_diffs["coeff_M_fro_abs"], dm)
                                 max_diffs["coeff_c0_abs"] = max(max_diffs["coeff_c0_abs"], dc)
-                                check(db <= PARITY_TOL * max(1.0, abs(float(cn["b_norm"]))) and dm <= PARITY_TOL * max(1.0, abs(float(cn["M_fro"]))) and dc <= PARITY_TOL * max(1.0, abs(float(cn["c0_abs"]))),
+                                check(db <= PARITY_TOL * max(1.0, abs(float(cn["b_norm"]))) and dm <= PARITY_TOL * max(1.0, abs(float(cn["M_fro_norm"]))) and dc <= PARITY_TOL * max(1.0, abs(float(cn["c0_abs"]))),
                                       f"coeff norm mismatch {key_tuple} {meth_name}")
                         prod_par_min = float(rec["dense_lowrank_abs_diff_min"])
                         prod_par_max = float(rec["dense_lowrank_abs_diff_max"])
