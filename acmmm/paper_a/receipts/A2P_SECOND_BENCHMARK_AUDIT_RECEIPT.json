@@ -1,0 +1,411 @@
+{
+  "schema_version": "paper_a_a2p_second_benchmark_audit_receipt_v1",
+  "status": "A2P_SECOND_BENCHMARK_METADATA_PROPOSAL_COMPLETED_BLOCKED_ACCESS_ROUTE",
+  "date": "2026-12-20",
+  "base_head": "29d0e02725df66b408259e4cc9354e5265787c4c",
+  "freeze_receipt_sha256": "6084949e56f6468c38bc94e97d52852fc7bc355a5bd93ede2a57ee9a0d2f019c",
+  "freeze_contract_sha256": "7e010e0f30495217a8b4b5186bc42f9de7485d575d5b58509f0d14a72d891571",
+  "a1q_metadata_public_receipt_sha256": "ce25c5dbf28228eb4e44efa177550c641732eb6d4b4ca9899ef8612e834753c0",
+  "a1q_metadata_private_json_sha256": "8058625aa44daf003a33d9acfa8128a53d93ad3837310cbe7816479ee514a234",
+  "hm_reference_metadata_from_a1q": {
+    "dataset": "Hateful Memes metadata/reference audit",
+    "source_file_sha256": {
+      "src/synib/mydatasets/HatefulMemes/HM_CodeBook.py": "4bfb61f03e7ede712f0476e093d47dfe9d1a29d62ffbf27ca09e14c302abceb5",
+      "src/synib/mydatasets/HatefulMemes/HM_CB.py": "13a77bf4fe4cd050f3eaa84758b808ce2fb4076cdd6500903093cf35e2d46c3b",
+      "src/synib/mydatasets/HatefulMemes/HMDataset.py": "f3889737bda92fbea943495c61549d32a20f1979850bdeb7c1de4b5174c13c01",
+      "src/synib/mydatasets/HatefulMemes/hm_utils.py": "0c37e4891ec63531bfa28689b6d23eae7b38bc581a41994b9e96784070a1834c",
+      "run/configs/hateful_memes/default_config_hm.json": "b5c417ba669a0cd5987e0c0ac6ca1c7c524ebb6313ab45e7e34ed6fc44aa0635",
+      "run/configs/hateful_memes/tiers/small_tf_deberta.json": "2d30c9e45ed3c3fb87f5b676c2636971493988526d5d96a4a26987e13e34426c",
+      "run/hateful_memes/build_cache.sh": "a2937ccd061f039873e58b83bb6d33775ea12a4ca34d23a5214b34c6f1ec4ace",
+      "run/hateful_memes/phase_a_small_tf_deberta.sh": "1c16e4e7ae208509680bfaec3c0263ecc8b9d9117b69f22d8b38c969c81ad616",
+      "run/hateful_memes/pipeline_smoke.sh": "3cb8d16179287c5dc73197d3d1a2e9f997f2cf84a19860f57732540bbce08c3a",
+      "docs/REPRODUCE.md": "9ce02186d2f954b62d2079f0d3f14ec89a05d5b8b5b0a3563b15023077cee136"
+    },
+    "code_facts": {
+      "codebook_vision_ckpt": "openai/clip-vit-base-patch16",
+      "codebook_text_ckpt": "microsoft/deberta-v3-base",
+      "codebook_default_image_subdir": "img_clean",
+      "codebook_supports_encoder_pooling_cls": true,
+      "hm_utils_recommends_img_clean": true,
+      "hm_utils_warns_img_leaks_text_ocr": true,
+      "default_config_image_subdir": "img",
+      "default_config_valid_split": "dev_unseen",
+      "default_config_test_split": "test_seen",
+      "default_config_dataloader": "HM_MemmapDataloader",
+      "default_config_cache_root": "./data/HatefulMemes/cache_clip_b16_deberta_base",
+      "tier_encoders": [
+        {
+          "model": "HFTextEncoder",
+          "ckpt": "microsoft/deberta-v3-base",
+          "native_dim": 768
+        },
+        {
+          "model": "CLIPVisionEncoder",
+          "ckpt": "openai/clip-vit-base-patch16",
+          "native_dim": 768
+        }
+      ],
+      "tier_d_model": 512,
+      "splits_declared": [
+        "train",
+        "dev_seen",
+        "dev_unseen",
+        "test_seen",
+        "test_unseen"
+      ],
+      "labelled_splits": [
+        "train",
+        "dev_seen",
+        "dev_unseen",
+        "test_seen"
+      ],
+      "test_unseen_unlabelled": true,
+      "default_valid_split_dev_unseen": true,
+      "default_test_split_test_seen": true,
+      "discrepancy_img_vs_img_clean": "default_config_hm.json sets dataset.image_subdir='img' and phase_a/pipeline_smoke scripts pass --image_subdir img, whereas HM_CodeBook/hm_utils/build_cache default recommend img_clean and hm_utils warns img bakes text into pixels and leaks OCR. Paper A must freeze img_clean or explicitly document a separate OCR-sensitivity arm; no silent use of img is permitted."
+    },
+    "official_pages": {
+      "meta_hateful_memes_page": {
+        "url": "https://ai.meta.com/tools/hatefulmemes/",
+        "status_code": 200,
+        "content_length": 170190,
+        "content_sha256": "b11ef7a915b240553585faf7dfe5a953492c96fd4f3228531ad8f20ff562a1e8",
+        "mentions_drivendata": true,
+        "mentions_terms_or_agreement": true,
+        "mentions_hateful": true,
+        "bt_hits_checked": false
+      },
+      "drivendata_phase2_rules_page": {
+        "url": "https://www.drivendata.org/competitions/70/hateful-memes-phase-2/",
+        "status_code": 200,
+        "content_length": 86942,
+        "content_sha256": "b5475959c2b18586e590abe041f39d4fc21c386d3dcd57ed361838622cfeb628",
+        "mentions_drivendata": true,
+        "mentions_terms_or_agreement": true,
+        "mentions_hateful": true,
+        "bt_hits_checked": false
+      },
+      "drivendata_phase1_competition_page": {
+        "url": "https://www.drivendata.org/competitions/64/hateful-memes/",
+        "status_code": 200,
+        "content_length": 86793,
+        "content_sha256": "494e22ea1290d83aa07de5584d7ce3d4262aca3009a83678fed2420586329e25",
+        "mentions_drivendata": true,
+        "mentions_terms_or_agreement": true,
+        "mentions_hateful": true,
+        "bt_hits_checked": false
+      }
+    },
+    "github_metadata": {
+      "facebookresearch/mmf": {
+        "status_code": 200,
+        "html_url": "https://github.com/facebookresearch/mmf",
+        "default_branch": "main",
+        "default_branch_head_sha": null,
+        "license": "NOASSERTION",
+        "description": "A modular framework for vision & language multimodal research from Facebook AI Research (FAIR)"
+      },
+      "facebookresearch/fine_grained_hateful_memes": {
+        "status_code": 200,
+        "html_url": "https://github.com/facebookresearch/fine_grained_hateful_memes",
+        "default_branch": "main",
+        "default_branch_head_sha": null,
+        "license": "Apache-2.0",
+        "description": "Fine grained annotations extending hateful memes dataset with additional labels for identifying protected categories and attack types."
+      }
+    },
+    "access_status": "BLOCKED_ACCESS_ROUTE_METADATA_ONLY",
+    "access_notes": [
+      "Meta page states Hateful Memes is in partnership with Getty Images and available for researchers to download through DrivenData competition.",
+      "DrivenData phase-2 rules require registration and agreement to the Dataset License Agreement before access; no registration/license acceptance was performed by this audit.",
+      "SynIB hm_utils lists DrivenData challenge release and Facebook fine_grained_hateful_memes (img_clean) as sources; exact gated file manifest/checksums and model checkpoint weights remain unacquired/blocked pending researcher registration, license acceptance, and explicit acquisition approval.",
+      "No payload/checkpoint bytes downloaded; no checksums fabricated."
+    ]
+  },
+  "pinned_synib_source_hashes_verified": {
+    "src/synib/mydatasets/HatefulMemes/HM_CodeBook.py": "4bfb61f03e7ede712f0476e093d47dfe9d1a29d62ffbf27ca09e14c302abceb5",
+    "src/synib/mydatasets/HatefulMemes/HM_CB.py": "13a77bf4fe4cd050f3eaa84758b808ce2fb4076cdd6500903093cf35e2d46c3b",
+    "src/synib/mydatasets/HatefulMemes/HMDataset.py": "f3889737bda92fbea943495c61549d32a20f1979850bdeb7c1de4b5174c13c01",
+    "src/synib/mydatasets/HatefulMemes/hm_utils.py": "0c37e4891ec63531bfa28689b6d23eae7b38bc581a41994b9e96784070a1834c",
+    "run/configs/hateful_memes/default_config_hm.json": "b5c417ba669a0cd5987e0c0ac6ca1c7c524ebb6313ab45e7e34ed6fc44aa0635",
+    "run/configs/hateful_memes/tiers/small_tf_deberta.json": "2d30c9e45ed3c3fb87f5b676c2636971493988526d5d96a4a26987e13e34426c",
+    "run/hateful_memes/build_cache.sh": "a2937ccd061f039873e58b83bb6d33775ea12a4ca34d23a5214b34c6f1ec4ace",
+    "run/hateful_memes/phase_a_small_tf_deberta.sh": "1c16e4e7ae208509680bfaec3c0263ecc8b9d9117b69f22d8b38c969c81ad616",
+    "run/hateful_memes/pipeline_smoke.sh": "3cb8d16179287c5dc73197d3d1a2e9f997f2cf84a19860f57732540bbce08c3a",
+    "docs/REPRODUCE.md": "9ce02186d2f954b62d2079f0d3f14ec89a05d5b8b5b0a3563b15023077cee136"
+  },
+  "pinned_emap_reference_hashes": {
+    "README.md": "e2553723062ac0c3e5ff64e5bb2dacd66d54f29183ddae2686c3c8fc3862f0a6",
+    "emap.py": "7596430f0e66883bde53310c8c85ca15809abfdaa5e2f99db638248ebc82014e"
+  },
+  "official_hm_source_static_checks": {
+    "official_codebook_default_image_subdir_img_clean": true,
+    "official_codebook_vision_clip_b16": true,
+    "official_codebook_text_deberta_auto_encoder_cls": true,
+    "official_codebook_vision_clip_pooler_or_cls": true,
+    "official_codebook_frozen_encoders_fp16_schema": true,
+    "official_codebook_batch_shard_maxlen_defaults": true,
+    "official_hm_utils_splits_five_and_label_splits": true,
+    "official_hm_utils_warns_img_ocr_leak": true,
+    "official_hm_utils_manual_mmf_layout_sources": true,
+    "official_hm_utils_test_unseen_unlabelled": true,
+    "official_hm_cb_default_dev_unseen_early_stop_test_seen": true,
+    "official_default_config_image_subdir_img": true,
+    "official_default_config_valid_test_cache": true,
+    "official_build_cache_default_env_img_clean": true,
+    "official_phase_a_script_passes_img_discrepancy": true,
+    "official_tier_small_tf_deberta_encoders_and_fusion": true,
+    "official_tier_encoder_ckpts_native_dims_768": true
+  },
+  "hm_adapter_static_checks": {
+    "hm_adapter_requires_img_clean_fails_on_img": true,
+    "hm_adapter_rejects_test_unseen_role": true,
+    "hm_adapter_requires_all_group_families": true,
+    "hm_adapter_duplicate_checks_ids_text_image": true,
+    "hm_adapter_role_family_disjointness_check": true,
+    "hm_adapter_requires_provenance_source_version": true,
+    "hm_adapter_feature_id_alignment": true
+  },
+  "proposal": {
+    "schema_version": "paper_a_a2p_second_benchmark_hateful_memes_proposal_v1",
+    "status": "PROPOSAL_ONLY_BLOCKED_ACCESS_ROUTE_METADATA_ONLY",
+    "date": "2026-12-20",
+    "base_head": "29d0e02725df66b408259e4cc9354e5265787c4c",
+    "dataset": {
+      "name": "Hateful Memes (Meta/DrivenData challenge release; Fine-Grained Hateful Memes img_clean variant)",
+      "access_route": "Official Meta Hateful Memes page -> DrivenData phase-2 registration and Dataset License Agreement (no registration/license acceptance performed by agent or in A2-P)",
+      "official_pages_verified_in_a1q": {
+        "meta_hateful_memes_page": {
+          "url": "https://ai.meta.com/tools/hatefulmemes/",
+          "status_code": 200,
+          "content_length": 170190,
+          "content_sha256": "b11ef7a915b240553585faf7dfe5a953492c96fd4f3228531ad8f20ff562a1e8",
+          "mentions_drivendata": true,
+          "mentions_terms_or_agreement": true,
+          "mentions_hateful": true,
+          "bt_hits_checked": false
+        },
+        "drivendata_phase2_rules_page": {
+          "url": "https://www.drivendata.org/competitions/70/hateful-memes-phase-2/",
+          "status_code": 200,
+          "content_length": 86942,
+          "content_sha256": "b5475959c2b18586e590abe041f39d4fc21c386d3dcd57ed361838622cfeb628",
+          "mentions_drivendata": true,
+          "mentions_terms_or_agreement": true,
+          "mentions_hateful": true,
+          "bt_hits_checked": false
+        },
+        "drivendata_phase1_competition_page": {
+          "url": "https://www.drivendata.org/competitions/64/hateful-memes/",
+          "status_code": 200,
+          "content_length": 86793,
+          "content_sha256": "494e22ea1290d83aa07de5584d7ce3d4262aca3009a83678fed2420586329e25",
+          "mentions_drivendata": true,
+          "mentions_terms_or_agreement": true,
+          "mentions_hateful": true,
+          "bt_hits_checked": false
+        }
+      },
+      "github_metadata_verified_in_a1q": {
+        "facebookresearch/mmf": {
+          "status_code": 200,
+          "html_url": "https://github.com/facebookresearch/mmf",
+          "default_branch": "main",
+          "default_branch_head_sha": null,
+          "license": "NOASSERTION",
+          "description": "A modular framework for vision & language multimodal research from Facebook AI Research (FAIR)"
+        },
+        "facebookresearch/fine_grained_hateful_memes": {
+          "status_code": 200,
+          "html_url": "https://github.com/facebookresearch/fine_grained_hateful_memes",
+          "default_branch": "main",
+          "default_branch_head_sha": null,
+          "license": "Apache-2.0",
+          "description": "Fine grained annotations extending hateful memes dataset with additional labels for identifying protected categories and attack types."
+        }
+      },
+      "access_status": "BLOCKED_ACCESS_ROUTE_METADATA_ONLY",
+      "provider_revision_required_before_acquisition": "exact DrivenData release identifier/checksums and fine_grained_hateful_memes release commit/file manifest must be recorded; current A1Q metadata has unresolved MMF/fine-grained head SHA and no gated file checksums (must not fabricate)",
+      "license_terms": "DrivenData Dataset License Agreement governs challenge data; fine_grained_hateful_memes repository declared Apache-2.0 by GitHub metadata; confirm data redistribution/use terms and institutional/IRB requirements before acquisition; no acceptance performed",
+      "zero_payload_or_checkpoint_download_in_a2p": true
+    },
+    "provenance_and_img_clean": {
+      "original_hm_img": "original memes with text baked into pixels; OCR shortcut/leak risk; SynIB hm_utils explicitly warns 'this leaks text via OCR'; default_config_hm.json sets image_subdir='img' and phase_a script passes --image_subdir img",
+      "primary_required_image_subdir": "img_clean",
+      "img_clean_source": "facebookresearch/fine_grained_hateful_memes inpainted variant (Apache-2.0 per A1Q GitHub metadata; exact release/checksums pending authorized access)",
+      "official_discrepancy": "default_config_hm.json sets dataset.image_subdir='img' and phase_a/pipeline_smoke scripts pass --image_subdir img, whereas HM_CodeBook/hm_utils/build_cache default recommend img_clean and hm_utils warns img bakes text into pixels and leaks OCR. Paper A must freeze img_clean or explicitly document a separate OCR-sensitivity arm; no silent use of img is permitted.",
+      "resolution": "Primary Hateful Memes benchmark must use img_clean; official config/phase_a script img setting is overridden via documented wrapper/CLI override without modifying upstream source; img may only be evaluated as a separately preregistered OCR-sensitivity arm if explicitly approved, never primary and never silently substituted",
+      "split_files_required": [
+        "train.jsonl",
+        "dev_seen.jsonl",
+        "dev_unseen.jsonl",
+        "test_seen.jsonl",
+        "test_unseen.jsonl"
+      ],
+      "labelled_splits": [
+        "train",
+        "dev_seen",
+        "dev_unseen",
+        "test_seen"
+      ],
+      "test_unseen_rule": "test_unseen has no public labels and can never enter a Paper A target/confirmation role; adapter fails closed"
+    },
+    "confounder_grouping_duplicate_template_leakage_audit_plan": {
+      "required_manifest_fields_by_adapter": [
+        "id",
+        "text",
+        "label",
+        "role",
+        "split",
+        "group_id",
+        "template_group_id",
+        "phrase_group_id",
+        "source_group_id",
+        "image_sha256",
+        "image_subdir"
+      ],
+      "pre_scoring_audit_steps": [
+        "verify exact provider metadata/file checksums and row-to-image layout under authorized acquisition receipt",
+        "compute duplicate checks across full candidate pool: exact IDs, normalized whitespace/case text, image SHA-256, text-template/prefix patterns, shared source/image provenance; report counts including cross-split overlaps",
+        "derive deterministic confounder families from official metadata/text/image hashes/fine-grained annotations (no label-informed hand curation); if required fields group_id/template_group_id/phrase_group_id/source_group_id cannot be honestly constructed from available metadata, block and request provider metadata rather than fabricate group IDs",
+        "validate all six families (group_id, template_group_id, phrase_group_id, source_group_id, image_sha256, normalized_text) are role-disjoint across development roles and any prospective confirmation role; adapter already fails closed on duplicates and cross-role family leakage",
+        "if strict group-disjoint role assignment is impossible without outcome-informed replacement, report limitation and block confirmation/proceed only with explicitly approved restricted scope; do not weaken group definitions or reuse exposed roles"
+      ],
+      "proposed_role_policy": "use labelled splits train for source_train and predeclared disjoint subsets of dev_seen/dev_unseen for source_select/source_assess/development_assess pending group audit; reserve a labelled split (test_seen only if group-disjoint across all families and sealed) or an unexposed group-disjoint subset for prospective confirmation_assess; freeze role-group manifest hash before any scoring; never use test_unseen as target; no confirmation access in A2-P",
+      "no_exposed_role_reuse": "any role inspected during development is excluded from prospective confirmation"
+    },
+    "official_encoder_and_model_requirements": {
+      "official_tier": "small_tf_deberta (FusionIBModel_Mask, d_model=512, cls_type='tf', fusion_layers=2, dropout=0.1, num_classes=2, feature-cache live_encode=false, bias_infusion disabled/multi_loss combined=1)",
+      "vision_encoder": {
+        "official_model": "CLIPVisionModel",
+        "checkpoint": "openai/clip-vit-base-patch16",
+        "native_dim": 768,
+        "preprocessing": "CLIPImageProcessor + Resize((224,224)); fp16 cached tokens/pool",
+        "frozen": true
+      },
+      "text_encoder": {
+        "official_model": "AutoModel",
+        "checkpoint": "microsoft/deberta-v3-base",
+        "native_dim": 768,
+        "tokenizer_max_length": 64,
+        "pooling": "encoder CLS token position 0",
+        "frozen": true
+      },
+      "feature_cache": {
+        "official_builder": "src/synib/mydatasets/HatefulMemes/HM_CodeBook.py via run/hateful_memes/build_cache.sh",
+        "record_schema": [
+          "id",
+          "label",
+          "text",
+          "img_tokens (N_img,D_v) fp16",
+          "img_pool (D_v,) fp16",
+          "txt_tokens (N_txt,D_t) fp16",
+          "txt_pool (D_t,) fp16",
+          "txt_mask"
+        ],
+        "defaults": {
+          "batch_size": 16,
+          "shard_size": 2000,
+          "max_text_length": 64,
+          "image_size": 224,
+          "fp_dtype": "float16"
+        },
+        "encoder_checkpoint_gate": "exact Hugging Face commit revision, license/use terms, config/tokenizer/weight hashes and size must be frozen before any encoder weight download; no encoder checkpoint download in A2-P; model source/encoder implementation must be recorded in fresh private acquisition receipt"
+      },
+      "official_reference_scripts": [
+        "run/hateful_memes/build_cache.sh",
+        "run/hateful_memes/phase_a_small_tf_deberta.sh",
+        "run/configs/hateful_memes/default_config_hm.json",
+        "run/configs/hateful_memes/tiers/small_tf_deberta.json",
+        "src/synib/mydatasets/HatefulMemes/HM_CodeBook.py"
+      ],
+      "documented_deviation_from_phase_a": "official phase_a script builds cache with --image_subdir img; Paper A primary execution wrapper must pass img_clean (matching build_cache.sh default and HM_CodeBook/hm_utils recommendation) and record the deviation; do not modify pinned upstream source"
+    },
+    "exact_acquisition_proposal_sequence": [
+      "1. Researcher confirms access route: complete DrivenData registration/Dataset License Agreement directly if appropriate; record provider revision/terms evidence; agent does not accept licenses or register accounts.",
+      "2. Freeze exact private acquisition manifest: every provider file path, size, checksum, release/revision, destination under approved persistent project storage outside Git worktree, quota/free-space check, institutional/IRB determination, and separate fresh scope/resource receipt before any transfer.",
+      "3. Verify exact fine_grained_hateful_memes img_clean source revision/files/checksums and license terms; verify all five split JSONLs and img_clean image mapping; if any checksum/manifest unavailable, stop before transfer.",
+      "4. Acquire only approved allowlisted files within approved transfer ceiling; recompute local checksums and record count/bytes; zero unapproved payloads; preserve receipt of failures/retries counted.",
+      "5. Run metadata-only duplicate/template/phrase/source/image-hash leakage audit and construct frozen role-group manifest; freeze candidate protocol and adapter qualification tests before any model training/scoring.",
+      "6. Freeze exact HF encoder checkpoint commits/license terms/checksums and build feature cache with official HM_CodeBook unchanged using img_clean (documented wrapper), recording per-example counts/dims/provenance/alignment; verify frozen features by independent replay.",
+      "7. Only after explicit separate approval and frozen protocol: execute bounded Paper A candidate training/evaluation on development roles with source_train/source_select-only fitting/selection; keep prospective confirmation role sealed until protocol candidates/selection rules frozen, then single authorized pass; no A2-P execution now."
+    ],
+    "resource_estimates_and_proposed_future_caps": {
+      "basis": "Exact dataset row counts and provider file sizes are unresolved under blocked access metadata; estimates below are conditional planning figures, not measured payload sizes. Official HM_CodeBook record schema provides deterministic per-example feature-size formula: img_tokens ~197x768 fp16 + img_pool 768 fp16 + txt_tokens <=64x768 fp16 + txt_pool 768 fp16 + small metadata/overhead ~= 0.40 MB/sample (e.g., ~4 GB per 10k examples) before shard/FS overhead; JSONL/image storage additionally equals provider manifest sizes.",
+      "estimated_feature_cache_bytes_per_example_approx": 404000,
+      "estimated_feature_cache_bytes_for_10k_examples_approx": 4040000000,
+      "estimated_cache_build_compute": "one frozen-encoder forward pass over all approved labelled+unlabelled images/text; sequential official batch_size=16/shard_size=2000 script; CPU/GPU-hours scale linearly with row count and must be measured/frozen in acquisition receipt; no training in cache build",
+      "estimated_future_execution": "Paper A fusion-family training/evaluation over predeclared bounded seeds/folds/models, each trained on source_train, checkpointed on source_select; requires separate protocol and resource ceiling; not executed or authorized here",
+      "proposed_future_caps_pending_separate_approval": {
+        "cpu_core_hours": 200.0,
+        "a6000_gpu_hours": 30.0,
+        "transfer_bytes": 15000000000,
+        "additional_storage_bytes": 30000000000,
+        "new_paper_a_large_pretrained_backbones": 0,
+        "approved_frozen_HF_encoders_only_after_license_gate": [
+          "openai/clip-vit-base-patch16",
+          "microsoft/deberta-v3-base"
+        ],
+        "new_packages": 0,
+        "confirmation_access_before_frozen_protocol": 0
+      },
+      "a2p_actual_payload_checkpoint_download_bytes": 0,
+      "a2p_actual_gpu_hours": 0.0,
+      "over_cap_rule": "stop before acquisition/execution and request separate approval if any manifest/checksum/license/quota/row-count/cost differs or cap would be exceeded"
+    },
+    "risks_and_blockers": [
+      "Access blocked: DrivenData registration + Dataset License Agreement not accepted; no registration/license acceptance performed.",
+      "Exact gated HM file manifest/checksums and provider revision unresolved; MMF/fine-grained GitHub head SHA unresolved in A1Q metadata; no checksums fabricated.",
+      "Encoder checkpoint commits/licenses/terms unresolved; no weight download; HF terms/identity must be frozen before cache build.",
+      "img vs img_clean discrepancy: official default config/phase_a script use img; primary requires img_clean with documented wrapper override.",
+      "Confounder/duplicate/template leakage risk: official HM JSONLs may not supply all required group families; if honest deterministic grouping cannot be built, block or explicitly restrict scope rather than weaken groups.",
+      "Group-disjoint external confirmation may be impossible if templates/phrases/source images are shared across labelled splits; prospective confirmation requires sealed unexposed group-disjoint role or must report limitation.",
+      "test_unseen is unlabelled and cannot be used as target/confirmation evaluated role.",
+      "Feature-cache compute/storage estimates depend on unresolved row counts; exact measurement required in fresh acquisition receipt before transfer."
+    ],
+    "decision": "SECOND_BENCHMARK_PROPOSAL_PREPARED_BUT_BLOCKED_PENDING_RESEARCHER_LICENSE_REGISTRATION_MANIFEST_AND_APPROVAL"
+  },
+  "proposal_canonical_sha256": "a03eb3706c26a2d5e0b8f7b3ec67fb1329c38eee6c3b250158617d86d1546fb8",
+  "validation_checks": {
+    "a1q_metadata_public_hash_verified": true,
+    "a1q_metadata_private_hash_verified": true,
+    "a1q_public_private_hm_section_equal": true,
+    "all_pinned_synib_hm_reference_hashes_verified": true,
+    "all_pinned_emap_reference_hashes_verified": true,
+    "official_hm_static_source_checks_passed": true,
+    "paper_a_hm_adapter_fail_closed_checks_passed": true,
+    "access_status_blocked_metadata_only_preserved": true,
+    "img_clean_primary_with_documented_override": true,
+    "test_unseen_excluded_from_target_roles": true,
+    "zero_payload_checkpoint_download_declared": true,
+    "proposal_requires_license_registration_manifest_freeze": true,
+    "proposal_requires_group_disjoint_confirmation_or_block": true
+  },
+  "all_validation_checks_passed": true,
+  "historical_e1c_e1b_preserved_hashes": {
+    "A1E1B_FINAL_VERIFICATION_RECEIPT.json": "e5e5859d306fc003dcea938f78a98c8096bc2c9cb8422875d98444dd80c7ca28",
+    "A1E1B_PREDICTIVE_DIAGNOSTICS_RECEIPT.json": "24ba4c0e8998eb046d71d1a4ac86c94cb17b93ae94fcda643078b7034a2a116e",
+    "A1E1B_PRE_SCORE_FREEZE_RECEIPT.json": "7d5f8e1a99c1ff8c966d45dd69105d70bd57e8f24b202b4e18734dcc377c3b39",
+    "A1E1C_FINAL_VERIFICATION_RECEIPT.json": "a66f164d1682b6cbabe36c2a2a02f5b245d1f15bd1eb43ff01faf19654e0872c",
+    "A1E1C_PRE_SCORE_FREEZE_RECEIPT.json": "be73ff22deb09ade11197739426a08aa031ddf6c1d9823820aee1a49307bbd47",
+    "A1E1C_IMPLEMENTATION_AUDIT_RECEIPT.json": "3ab7d40e6cda68f0ed08b807b04f2d1999b1c69eb34b528055b21fb31b405d0d",
+    "A1E1C_CONSTRUCTION_ORACLE_RECEIPT.json": "55ea6613224183792d909c96670fe294c6aa538b8cbe508a71989596bbfaa673",
+    "A1E1C_PID_INFORMATION_RECEIPT.json": "006964f730a024be51163859085bb94cee1195ece26f0922d0bfe088969ca162",
+    "A1E1C_LSMI_INFORMATION_RECEIPT.json": "8b9d7b989b91a45e05ff9f46b8feca488c4270cd2e167bdc5a74f774b913778e",
+    "A1E1C_GATE_D_RECEIPT.json": "1901d9c2fdce622e1e8c9fe79a465a66732de4f3b157fcd6e6663bc061de2210",
+    "A1E1C_INDEPENDENT_REPLAY_RECEIPT.json": "a3a6ae3c99ef591e9e7a7d60d3cb9a7b772490e17c16b35cc09adc3244211fdd",
+    "A1E1C_RESOURCE_ACCOUNTING_RECEIPT.json": "f3ab8ea57899680c01a1520331d66af1d59cea6dc089f2a2b7a3c409951675d9",
+    "acmmm/paper_a/a1e1c_common.py": "2baa09ce2d4800e1f21e9c69f004f6133b929d5968d560552fd070ff6786abe6",
+    "acmmm/paper_a/a1e1c_construction_oracle.py": "d32e38a9aeced1968e40e923347dc360b65502c28e002cf29bcfcdf2170550e8",
+    "acmmm/paper_a/a1e1c_pid_information.py": "e867157d1e4991a35731672530aa5ecf313c79a95f850a445475fef161af1077",
+    "acmmm/paper_a/a1e1c_lsmi_information.py": "72e909eccee822d3ef72e98bdc24e748c3640e0bf2b814305d300f6ac3228906"
+  },
+  "no_payload_or_checkpoint_downloaded": true,
+  "no_confirmation_access": true,
+  "cpu_seconds_self": 0.104299,
+  "cpu_seconds_children": 0.020898,
+  "wall_seconds": 0.015697956085205078,
+  "gpu_hours": 0.0,
+  "private_results_sha256": "4a5124afc7b951d5dad5bb75383b0b9a05861cc8afd236a5852dd1583f504900",
+  "private_artifact_namespace": "acmmm-data/paper_a-a2p/second_benchmark_v1"
+}

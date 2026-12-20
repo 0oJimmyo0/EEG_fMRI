@@ -1,0 +1,180 @@
+{
+  "schema_version": "paper_a_a2p_pre_score_freeze_receipt_v1",
+  "status": "A2P_PRE_SCORE_PROTOCOL_FROZEN_VERIFIED",
+  "date": "2026-12-20",
+  "base_head": "29d0e02725df66b408259e4cc9354e5265787c4c",
+  "scope_preflight_receipt_sha256": "ab068d6f5a50c6611717b46c45a3c4ffc197114d50c3ba173aaaca7005357c27",
+  "frozen_contract_sha256": "7e010e0f30495217a8b4b5186bc42f9de7485d575d5b58509f0d14a72d891571",
+  "frozen_contract": {
+    "schema_version": "paper_a_a2p_pre_score_frozen_contract_v1",
+    "stage": "A2-P",
+    "status": "FROZEN_BEFORE_SYNTHETIC_AND_CERTIFICATE_EXECUTION",
+    "date": "2026-12-20",
+    "base_head": "29d0e02725df66b408259e4cc9354e5265787c4c",
+    "authorization_scope_receipt_sha256": "ab068d6f5a50c6611717b46c45a3c4ffc197114d50c3ba173aaaca7005357c27",
+    "authorization_scope_receipt_namespace": "acmmm-data/paper_a-a2p/receipts",
+    "prohibitions_confirmed": [
+      "no A2 real-data execution/scoring",
+      "no new benchmark acquisition/downloads/checkpoints/packages/backbone training",
+      "no real-data LSMI refit; no tuning of real-data discretizations against predictive interaction results",
+      "no confirmation unsealing/access; no TIL-2; stop after A2-P",
+      "preserve historical A1-E1B/A1-E1C receipts and Gate I NOT_MET / Gate D not-scientifically-established"
+    ],
+    "P1_additive_certificate_protocol": {
+      "metadata_source": "authorized Protocol R manifest private metadata; cross-check against public A1E1C C2 receipt cell counts",
+      "deterministic_map_requirement": "label == original_emotion when original==donor emotion, else SAR(6); is_ironic == (original != donor); zero violations required in all roles; verify map independently on all 4,920 rows",
+      "support_separation": "observed support = occupied (x1,x2,y) triples per role/union; unoccupied cells = 36-observed xy cells, reported separately and never assigned empirical probabilities; full nominal 36-cell construction map may be tested only as explicitly labeled nominal extension",
+      "additive_multiclass_logit": "f_y(x1,x2)=b_y+U[x1,y]+V[x2,y], y=0..6; variables ordered b[7]+U[6,7]+V[6,7]",
+      "unit_margin_feasibility": "for every observed labeled cell (x1,x2,y*) and every k!=y*: f_{y*}(x1,x2)-f_k(x1,x2) >= 1; linear program A z >= 1",
+      "certificate_types": "primal: feasible z with all constraints >=1 (tolerance 1e-8); infeasibility: Farkas lambda>=0, A^T lambda=0, sum lambda=1, residual <=1e-9; attempt exact rational verification with denominator <=10^6",
+      "synthetic_fixtures": {
+        "OR": "deterministic p1 in {0,1}; expected FEASIBLE_PRIMAL",
+        "AND": "deterministic p1 in {0,1}; expected FEASIBLE_PRIMAL",
+        "XOR": "deterministic p1 in {0,1}; expected INFEASIBLE_FARKAS",
+        "NOISY_XOR_0P1": "all p1 in (0,1); expected NOT_APPLICABLE_STOCHASTIC (no deterministic hard-label support; no label creation from stochastic probabilities)",
+        "ADDITIVE_LOGIT_SYNERGY_BETA4": "stochastic p1 in (0,1); expected ADDITIVE_LOG_ODDS_IDENTITY_CERTIFIED via exact linear identity eta=b+u*x1+v*x2; hard-label unit-margin not applicable",
+        "ADDITIVE_MULTICLASS_SLOPE4": "synthetic 3-class additive fixture cells (0,0)->0,(0,1)->1,(1,0)->1,(1,1)->2 with frozen witness b=[8,5,0], U/V row1=[-4,0,4]; expected FEASIBLE_PRIMAL"
+      },
+      "no_population_probability_inference": true,
+      "output": "independently verified primal/Farkas certificates, residual/margin/map/support summaries; public aggregate receipt plus private certificate arrays"
+    },
+    "P2_pid_sensitivity_protocol": {
+      "official_solver_reuse": "import frozen E1C a1e1c_pid_information.py (SHA verified) and use its official ECOS/CLARABEL measure function; official pliang279/PID source hashes verified; SCS never invoked",
+      "solver_acceptance": "ECOS primary max_iters=10000, CLARABEL crosscheck/fallback; at least one optimal and constraints <=1e-5; both optimal agreement objective/components <=1e-4; component identity <=1e-5; negative components preserved; solver error quantified by cross-solver max differences and constraints/identity residuals",
+      "synthetic_latent_population": {
+        "A_B": "iid uniform Bernoulli(0.5)",
+        "E1_E2": "iid Bernoulli(epsilon=0.125)",
+        "Aprime_Bprime": "A'=A xor E1; B'=B xor E2",
+        "Y": "Y=A xor B",
+        "fine_states": "z1=2*A+A', z2=2*B+B'",
+        "maps": "coarse_mapA=floor(z/2); coarse_mapAprime=z mod 2; exact fine 4x4x2 and coarse 2x2x2 distributions computed analytically; no population probability inferred from empirical frequencies"
+      },
+      "exact_population_runs": "official PID on exact fine_4x4, coarse_mapA_2x2, coarse_mapAprime_2x2 distributions; quantify discretization/map-induced component/S changes",
+      "finite_sample_study": {
+        "sample_sizes": [
+          64,
+          256,
+          1024
+        ],
+        "seeds": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "sampling": "one iid fine latent draw per (N,seed) with np.random.default_rng(seed).choice(32,size=N,p=P_fine.flatten()); derive empirical counts at all three resolutions from same draw; official PID on empirical distributions; quantify bias/MAE/RMSE/SD/signs relative to exact population"
+      },
+      "clustering_variability_study": {
+        "sizes": [
+          256,
+          1024
+        ],
+        "sample_seeds": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "init_seeds": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "features": "square-corner centers [-1,-1],[-1,1],[1,-1],[1,1] corresponding to fine states; Gaussian noise sigma=0.5; draw latent fine indices then X1 normal then X2 normal with RNG seed 30000+sample_seed",
+        "kmeans": "pure-numpy kmeans++/Lloyd K=2, max_iter=100, tol=1e-8, seed 50000+2*init_seed+modality_index, deterministic empty-cluster repair, centers canonicalized lexicographically; no sklearn dependency",
+        "controls_baselines": "known latent coarse_mapA and coarse_mapAprime empirical PID on same sample; compare cluster PID to exact/known-state PIDs and decompose within-sample-init variability vs between-sample variability; record clustering accuracy vs latent bits"
+      },
+      "existing_controls": "five A1Q synthetic fixtures via reused official solver compared to stored E0R official components/objective <=1e-5 nats; A1Q product-conditional differences preserved separately",
+      "historical_preservation_no_real_data": "historical E1C PID/LSMI/E1B receipts and code hashes unchanged; no real-data reads; no discretization tuning on predictive outcomes; synthetic study bounded to 123 official PID runs including 5 controls, 3 exact, 45 finite-sample, and 70 clustering/known-state runs",
+      "quantitative_reporting": "exact population components nats/bits, discretization change matrix, finite-sample error statistics by resolution/N/component, clustering variability/variance decomposition/accuracy, solver error/status/residual/negative-component summary, controls; no significance claims from synthetic replicates"
+    },
+    "resource_caps": {
+      "cpu_core_hours": 8.0,
+      "gpu_a6000_hours": 0.0,
+      "additional_storage_bytes": 1073741824,
+      "zero_downloads": true,
+      "zero_packages": true,
+      "zero_backbone_training": true,
+      "zero_confirmation_access": true,
+      "zero_real_data_a2": true
+    },
+    "verification_requirements": [
+      "independent zero-production-import replay of P1 certificates/map/supports and P2 exact/empirical/clustering/control PID outputs/solver/convergence/provenance",
+      "P3 official/E1C LSMI source/objective/decomposition/checkpoint-selection audit and evidence classification; bounded future protocol; no real-data LSMI refit",
+      "P4 prospective protocol with predeclared candidate/threshold/regret/cost/control/confirmation requirements and no exposed CREMA-D assessment confirmation reuse",
+      "P5 second-benchmark access/provenance/grouping/duplication/encoder/resource audit and exact proposal with no payload/checkpoint download",
+      "all historical E1C/E1B receipts and Gate I NOT_MET/Gate D false unchanged",
+      "complete Paper A and relevant legacy tests; resource accounting <=8 CPUh, 0 GPUh, <=1 GiB, zero downloads/packages/training/confirmation"
+    ],
+    "commands": {
+      "scope_and_freeze": "NATIVE_PY -m acmmm.paper_a.a2p_scope_and_freeze --stage-root STAGE",
+      "P1_additive_certificate": "NATIVE_PY -m acmmm.paper_a.a2p_additive_certificate --stage-root STAGE",
+      "P2_pid_sensitivity": "OMP/MKL/OPENBLAS_NUM_THREADS=1 PID_PY -m acmmm.paper_a.a2p_pid_sensitivity --stage-root STAGE",
+      "P3_lsmi_audit_and_protocols": "NATIVE_PY -m acmmm.paper_a.a2p_lsmi_audit --stage-root STAGE",
+      "P4_prospective_protocol": "NATIVE_PY -m acmmm.paper_a.a2p_prospective_protocol --stage-root STAGE",
+      "P5_second_benchmark_audit": "NATIVE_PY -m acmmm.paper_a.a2p_second_benchmark_audit --stage-root STAGE",
+      "independent_replay": "NATIVE_PY -m acmmm.paper_a.a2p_independent_replay --stage-root STAGE",
+      "resource_accounting": "NATIVE_PY -m acmmm.paper_a.a2p_resource_accounting --stage-root STAGE"
+    },
+    "code_hashes_at_freeze": {
+      "acmmm/paper_a/a2p_common.py": "d6e1e6d1e1c0864a956c88191bbe189adb96f3e5df1695fa0cc2bf64cc96f8af",
+      "acmmm/paper_a/a2p_scope_and_freeze.py": "673a516bf06018b259ead3c6ac486f7bb66791dbb291ce2a1fa33f0039d4f638",
+      "acmmm/paper_a/a2p_additive_certificate.py": "de7577891ddeaa9e4ea34bbe7593c28061eebefb5c983e134a723dd1e7f8a958",
+      "acmmm/paper_a/a2p_pid_sensitivity.py": "726d731634106e406e5d8f1d5ca9cd5be75886fbf165abfdfbb0c77e71981362"
+    }
+  },
+  "historical_baseline_hashes_preserved": {
+    "A1E1B_FINAL_VERIFICATION_RECEIPT.json": "e5e5859d306fc003dcea938f78a98c8096bc2c9cb8422875d98444dd80c7ca28",
+    "A1E1B_PREDICTIVE_DIAGNOSTICS_RECEIPT.json": "24ba4c0e8998eb046d71d1a4ac86c94cb17b93ae94fcda643078b7034a2a116e",
+    "A1E1B_PRE_SCORE_FREEZE_RECEIPT.json": "7d5f8e1a99c1ff8c966d45dd69105d70bd57e8f24b202b4e18734dcc377c3b39",
+    "A1E1C_FINAL_VERIFICATION_RECEIPT.json": "a66f164d1682b6cbabe36c2a2a02f5b245d1f15bd1eb43ff01faf19654e0872c",
+    "A1E1C_PRE_SCORE_FREEZE_RECEIPT.json": "be73ff22deb09ade11197739426a08aa031ddf6c1d9823820aee1a49307bbd47",
+    "A1E1C_IMPLEMENTATION_AUDIT_RECEIPT.json": "3ab7d40e6cda68f0ed08b807b04f2d1999b1c69eb34b528055b21fb31b405d0d",
+    "A1E1C_CONSTRUCTION_ORACLE_RECEIPT.json": "55ea6613224183792d909c96670fe294c6aa538b8cbe508a71989596bbfaa673",
+    "A1E1C_PID_INFORMATION_RECEIPT.json": "006964f730a024be51163859085bb94cee1195ece26f0922d0bfe088969ca162",
+    "A1E1C_LSMI_INFORMATION_RECEIPT.json": "8b9d7b989b91a45e05ff9f46b8feca488c4270cd2e167bdc5a74f774b913778e",
+    "A1E1C_GATE_D_RECEIPT.json": "1901d9c2fdce622e1e8c9fe79a465a66732de4f3b157fcd6e6663bc061de2210",
+    "A1E1C_INDEPENDENT_REPLAY_RECEIPT.json": "a3a6ae3c99ef591e9e7a7d60d3cb9a7b772490e17c16b35cc09adc3244211fdd",
+    "A1E1C_RESOURCE_ACCOUNTING_RECEIPT.json": "f3ab8ea57899680c01a1520331d66af1d59cea6dc089f2a2b7a3c409951675d9",
+    "acmmm/paper_a/a1e1c_common.py": "2baa09ce2d4800e1f21e9c69f004f6133b929d5968d560552fd070ff6786abe6",
+    "acmmm/paper_a/a1e1c_construction_oracle.py": "d32e38a9aeced1968e40e923347dc360b65502c28e002cf29bcfcdf2170550e8",
+    "acmmm/paper_a/a1e1c_pid_information.py": "e867157d1e4991a35731672530aa5ecf313c79a95f850a445475fef161af1077",
+    "acmmm/paper_a/a1e1c_lsmi_information.py": "72e909eccee822d3ef72e98bdc24e748c3640e0bf2b814305d300f6ac3228906"
+  },
+  "input_hashes_summary": {
+    "protocol_manifest_sha256": "27e12281b075d543ea33557ae9fd1b128cbc5b0ad122747809884b52632adb55",
+    "a1q_metadata_public_sha256": "ce25c5dbf28228eb4e44efa177550c641732eb6d4b4ca9899ef8612e834753c0",
+    "a1q_metadata_private_sha256": "8058625aa44daf003a33d9acfa8128a53d93ad3837310cbe7816479ee514a234",
+    "a1q_oracle_sha256": "c37f69f9682d5e1813e288d89d6f77fb3b81746f739e965661fbe946d4c515cd",
+    "synib_reference_hashes": {
+      "LICENSE": "ba0e9cae79facc8854909e98760950df88962163fc94a517ff47446028c83e34",
+      "docs/REPRODUCE.md": "9ce02186d2f954b62d2079f0d3f14ec89a05d5b8b5b0a3563b15023077cee136",
+      "src/synib/mydatasets/HatefulMemes/HM_CodeBook.py": "4bfb61f03e7ede712f0476e093d47dfe9d1a29d62ffbf27ca09e14c302abceb5",
+      "src/synib/mydatasets/HatefulMemes/HM_CB.py": "13a77bf4fe4cd050f3eaa84758b808ce2fb4076cdd6500903093cf35e2d46c3b",
+      "src/synib/mydatasets/HatefulMemes/HMDataset.py": "f3889737bda92fbea943495c61549d32a20f1979850bdeb7c1de4b5174c13c01",
+      "src/synib/mydatasets/HatefulMemes/hm_utils.py": "0c37e4891ec63531bfa28689b6d23eae7b38bc581a41994b9e96784070a1834c",
+      "run/configs/hateful_memes/default_config_hm.json": "b5c417ba669a0cd5987e0c0ac6ca1c7c524ebb6313ab45e7e34ed6fc44aa0635",
+      "run/configs/hateful_memes/tiers/small_tf_deberta.json": "2d30c9e45ed3c3fb87f5b676c2636971493988526d5d96a4a26987e13e34426c",
+      "run/configs/hateful_memes/methods/synib_u.json": "a9f441d00e174dcb230798e0e052a9fbf663ea43cf6f4ba17a693fc8361b3aa8",
+      "run/configs/hateful_memes/methods/vanilla.json": "64a693102944754cf37ecc5212da5d39a93a814c43ee17d4aba360619a7c1773",
+      "run/hateful_memes/build_cache.sh": "a2937ccd061f039873e58b83bb6d33775ea12a4ca34d23a5214b34c6f1ec4ace",
+      "run/hateful_memes/phase_a_small_tf_deberta.sh": "1c16e4e7ae208509680bfaec3c0263ecc8b9d9117b69f22d8b38c969c81ad616"
+    },
+    "emap_reference_hashes": {
+      "README.md": "e2553723062ac0c3e5ff64e5bb2dacd66d54f29183ddae2686c3c8fc3862f0a6",
+      "emap.py": "7596430f0e66883bde53310c8c85ca15809abfdaa5e2f99db638248ebc82014e"
+    }
+  },
+  "all_pre_score_checks_passed": true,
+  "no_synthetic_or_certificate_execution_before_freeze": true,
+  "private_results_sha256": "2a5d58511643f17da6451f141efc2feec1aa37aea07c25d9a47cafc3e7159c1e",
+  "private_artifact_namespace": "acmmm-data/paper_a-a2p/freeze_v1",
+  "cpu_seconds_self": 0.118061,
+  "cpu_seconds_children": 0.019052999999999997,
+  "wall_seconds": 0.08078503608703613,
+  "gpu_hours": 0.0
+}

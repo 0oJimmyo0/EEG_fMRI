@@ -1,0 +1,238 @@
+{
+  "schema_version": "paper_a_a2p_prospective_decision_protocol_receipt_v1",
+  "status": "PROSPECTIVE_DECISION_PROTOCOL_PROPOSAL_FROZEN_NOT_EXECUTED",
+  "date": "2026-12-20",
+  "base_head": "29d0e02725df66b408259e4cc9354e5265787c4c",
+  "freeze_receipt_sha256": "6084949e56f6468c38bc94e97d52852fc7bc355a5bd93ede2a57ee9a0d2f019c",
+  "freeze_contract_sha256": "7e010e0f30495217a8b4b5186bc42f9de7485d575d5b58509f0d14a72d891571",
+  "protocol": {
+    "schema_version": "paper_a_a2p_prospective_decision_protocol_v1",
+    "status": "PROSPECTIVE_DECISION_PROTOCOL_PROPOSAL_FROZEN_NOT_EXECUTED",
+    "date": "2026-12-20",
+    "base_head": "29d0e02725df66b408259e4cc9354e5265787c4c",
+    "objective": "Predeclare a prospective comparison of fusion-candidate selection rules driven by official PID synergy, official LSMI synergy, EMAP matched-support gap, or calibrated predictive utility, evaluated by confirmation-role selection regret, diagnostic validity, controls and resource cost; diagnostics remain distinct estimands and are never interchanged.",
+    "scope_and_confirmands": {
+      "no_confirmation_access_in_a2p": true,
+      "prospective_confirmation_principle": "All selector scores, candidate eligibility, thresholds, tie-breaks, direction of preference and analysis code must be frozen before confirmation unsealing; confirmation outcomes never feed candidate training, calibration, diagnostic computation or selection.",
+      "crema_d_irony": {
+        "authorization_status": "EXPOSED_DEVELOPMENT_ROLES_ONLY; sealed confirmation requires separate explicit unsealing/authorization",
+        "excluded_exposed_roles": [
+          "source_assess",
+          "development_assess"
+        ],
+        "exposed_roles_must_never_be_prospective_confirmation": true,
+        "allowed_confirmation_role": "sealed confirmation_assess from official fold-test 14 speakers (disjoint from fold-train/fold-val development roles) only if separately authorized and unsealed under fresh receipt",
+        "role_group_disjointness_requirement": "strict simultaneous speaker/video-donor/audio-source clip disjointness for confirmation vs all development roles; no replacement rows/groups by outcome; all 7 classes present"
+      },
+      "hateful_memes": {
+        "authorization_status": "BLOCKED_ACCESS_ROUTE_METADATA_ONLY; no payload/checkpoint acquisition authorized",
+        "exposed_development_roles_policy": "any roles inspected during development/qualification must be excluded from prospective confirmation; define new unexposed group-disjoint confirmation role manifest after authorized acquisition before scoring",
+        "allowed_confirmation_roles": [
+          "newly_defined_group_disjoint_confirmation_role_after_authorized_acquisition_and_freeze"
+        ],
+        "test_unseen_unlabelled_never_target": true,
+        "image_subdir_primary": "img_clean",
+        "img_ocr_arm": "separate preregistered sensitivity arm only; never primary confirmation",
+        "confounder_grouping_requirement": "all declared families group_id, template_group_id, phrase_group_id, source_group_id, image_sha256 and normalized_text must be role-disjoint across confirmation and development",
+        "if_strict_group_disjoint_confirmation_impossible": "report limitation and block prospective confirmation; do not weaken grouping or reuse exposed roles"
+      },
+      "unit_of_analysis_and_uncertainty": "group-aware paired analysis over predeclared disjoint speaker/image/template/source groups; seed variability reported separately from group uncertainty; no independent-speaker significance claim"
+    },
+    "eligible_candidates": {
+      "primary_fusion_pool": [
+        "add_indep",
+        "add_joint",
+        "add_cap",
+        "int_erm",
+        "lowrank_bilinear",
+        "frozen_selected_add_plus_res"
+      ],
+      "reference_only_not_selectable_pool": [
+        "unimodal_a",
+        "unimodal_b"
+      ],
+      "approved_families_source": "A1-P/A1-Q approved model families only; no new architectures invented in prospective protocol",
+      "eligibility_criteria": [
+        "trained/frozen using source_train only with source_select-only checkpoint rule (group-macro unclipped NLL) and zero access to source_assess/development_assess/prospective confirmation for parameters/selection",
+        "approved architecture; matched capacity within capacity_tol=0.05 where applicable; frozen residual base invariant for frozen_selected_add_plus_res",
+        "calibration temperatures fit on source_select only per frozen micro objective; finite and strictly interior |logT| <= 2.99 for eligible calibrated predictions",
+        "deterministic seeds 0..4, passed adapter/feature/provenance/replay gates, valid group manifests and class coverage",
+        "missing, failed or noncompliant candidate marked ineligible with reason; no post hoc replacement/addition; at least two eligible fusion candidates required else block"
+      ],
+      "capacity_match_tol": 0.05,
+      "tie_break": "deterministic ascending lexicographic candidate_id unless rule explicitly selects minimum risk with same lexicographic tie-break"
+    },
+    "selection_rules": {
+      "all_rules_use_only_source_select_scores_after_source_only_training": true,
+      "rules": {
+        "SEL_PID": {
+          "diagnostic": "official discrete PID synergy S (nats) on source_select features discretized with source_train-only KMeans at frozen grid resolutions {(2,2),(3,3),(4,4)} and seeds 0..4; official ECOS/CLARABEL path only; scs_invoked=false",
+          "score_definition": "mean nats across frozen grid seed-resolution cells of official RUS-adjusted synergy S from official PID decomposition",
+          "direction": "maximize",
+          "validity_requirements": "all grid solves accepted with identity residual <=1e-5 nats and constraints within frozen tolerances; complete scores for every eligible candidate; otherwise rule status INVALID_DIAGNOSTIC_NO_SELECTION",
+          "positive_support_threshold_nats": 0.005
+        },
+        "SEL_LSMI": {
+          "diagnostic": "official LSMI synergy S (nats) on source_select using source_train-fitted official discriminator/entropy networks at source_only-selected checkpoint/config from proposed LSMI qualification protocol; no held-out-role tuning",
+          "score_definition": "source_select RUS-adjusted official LSMI synergy S mean across seeds 0..4 in nats",
+          "direction": "maximize",
+          "validity_requirements": "source_select mean joint discriminator CE <= ln(n_classes)+0.10 nats; finite components/losses, component identity <=1e-5 nats, state hash unchanged across evaluations; negative components retained unclipped; if gate fails status LSMI_DIAGNOSTIC_UNQUALIFIED (evaluated descriptively but not recommendable)",
+          "positive_support_threshold_nats": 0.005
+        },
+        "SEL_EMAP": {
+          "diagnostic": "source_select matched-support EMAP non-additive gap D_micro_cal = R_micro_cal(EMAP projected/decomposed predictor) - R_micro_cal(frozen selected_add comparator) on identical frozen EMAP matched subsets per frozen A1E1B/A1E1C pipeline",
+          "score_definition": "source_select EMAP matched-support calibrated gap D_micro_cal (nats, lower NLL is better so positive gap means projected predictor has lower NLL)",
+          "direction": "maximize",
+          "validity_requirements": "source_select matched subset >=20 rows and >=5 groups, all calibrations interior finite, valid EMAP projection replay, actual changed-feature control fraction >0 for CC/GC checks; else status EMAP_DIAGNOSTIC_UNQUALIFIED",
+          "positive_support_threshold_nats": 0.005
+        },
+        "SEL_CAL_UTIL": {
+          "diagnostic": "calibrated predictive utility: source_select group-macro unclipped NLL of the candidate under its source_select-only frozen calibration",
+          "score_definition": "group-macro unclipped NLL (nats) on source_select; lower is better",
+          "direction": "minimize",
+          "validity_requirements": "finite calibrated NLL and metrics, calibration temperatures finite interior |logT| <= 2.99 for all seeds; else rule status CALIBRATION_BOUNDARY_OR_INVALID"
+        }
+      },
+      "deterministic_tie_break": "candidate_id ascending lexical",
+      "no_outcome_dependent_direction": true
+    },
+    "diagnostic_thresholds": {
+      "frozen_before_confirmation": true,
+      "positive_support_threshold_nats": 0.005,
+      "pid_identity_max_abs_nats": 1e-05,
+      "lsmi_identity_max_abs_nats": 1e-05,
+      "lsmi_source_select_joint_ce_margin_over_uniform_nats": 0.1,
+      "emap_min_matched_support_rows": 20,
+      "emap_min_matched_support_groups": 5,
+      "calibration_interior_max_abs_logT": 2.99,
+      "candidate_capacity_match_rel_tol": 0.05,
+      "recommended_rule_success_thresholds": {
+        "mean_confirmation_regret_max_nats": 0.02,
+        "group_bootstrap_95pct_ci_upper_regret_max_nats": 0.05,
+        "worst_seed_fold_regret_max_nats": 0.1,
+        "must_pass_all_positive_and_negative_controls": true,
+        "must_complete_resource_accounting_within_caps": true,
+        "notes": "Thresholds fixed before confirmation; no post-hoc threshold revision allowed. Any rule not meeting all criteria is reported NOT_RECOMMENDED with full numbers, never dropped."
+      }
+    },
+    "selection_regret_and_primary_evaluation": {
+      "confirmation_risk_primary": "candidate group-macro unclipped NLL (nats) on prospective confirmation role under calibration locked from source_select; lower is better",
+      "secondary_metrics": [
+        "macro-F1",
+        "balanced accuracy",
+        "accuracy",
+        "SAR-class macro-F1 where applicable",
+        "Brier score",
+        "micro NLL"
+      ],
+      "selected_candidate_definition": "candidate chosen by each rule's frozen source_select score and deterministic tie-break; selection vector locked and hashed before confirmation unseal",
+      "oracle_best_on_confirmation": "argmin over eligible fusion candidates of confirmation primary risk; used only post hoc for regret evaluation, never for selection or recommended model choice",
+      "selection_regret_nats": "Regret_rule = R_confirmation(selected_candidate_rule) - min_c R_confirmation(c) >= 0 numerically (report tiny numerical negative as 0 with raw value)",
+      "also_report": [
+        "regret by seed and fold",
+        "paired regret differences between all rule pairs with group-level bootstrap 95% confidence intervals (deterministic bootstrap seed 0, 10000 resamples) and win/loss/tie counts",
+        "fraction of seeds/folds selecting oracle-best candidate",
+        "raw and calibrated predictive diagnostics identities and decomposition checks",
+        "selection-rule status flags, diagnostic validity failures and every non-selected candidate score"
+      ],
+      "no_significance_claim_rule": "if independent group support < predeclared threshold or intervals cross zero, report descriptive only; no p-values as decision gate"
+    },
+    "resource_costs": {
+      "accounting_fields_per_rule_and_candidate": [
+        "cpu_core_hours",
+        "a6000_gpu_hours",
+        "wall_hours",
+        "peak_storage_bytes",
+        "transfer_bytes",
+        "diagnostic_solver_seconds",
+        "cpu_threads",
+        "gpu_count",
+        "failed_or_retried_attempts_counted"
+      ],
+      "shared_vs_rule_specific": "candidate training cost reported as shared pool; diagnostic computation/solver time attributed per rule; total and per-rule costs must be summed and reported with selection regret and utility per compute hour",
+      "proposed_future_confirmation_caps_requiring_separate_approval": {
+        "cpu_core_hours": 200.0,
+        "a6000_gpu_hours": 20.0,
+        "additional_storage_bytes": 21474836480,
+        "new_pretrained_downloads": 0,
+        "new_packages": 0,
+        "confirmation_unsealing_requires_explicit_authorization": true
+      },
+      "over_cap_rule": "if frozen caps would be exceeded, stop before confirmation and request separate approval; never silently drop candidates/rules",
+      "a2p_actual_gpu_hours": 0.0
+    },
+    "positive_and_negative_controls": {
+      "positive_controls": [
+        "synthetic oracle risk table where candidate with known lowest confirmation risk is selected by a precomputed oracle selector: verifies regret=0 and correct regret arithmetic",
+        "synthetic calibrated-utility selector control where one candidate has strictly lower predeclared risk with interior calibration: verifies SEL_CAL_UTIL selects that candidate and regret=0",
+        "synthetic official PID/LSMI/EMAP diagnostic ranking controls with known rankings: verifies each selector picks its predeclared top-scoring candidate and that tie-break is deterministic",
+        "oracle-by-construction selector SEL_ORACLE reported only as sanity upper bound and never eligible for recommendation"
+      ],
+      "negative_controls": [
+        "label-permuted/known-null synthetic candidate: no selector may be recommended on null data; permutation distribution reported",
+        "random-prediction candidate must not beat oracle-best or be recommended on calibrated utility",
+        "metadata-only/template/phrase/source/unimodal shortcut controls and nuisance probes on confirmation as applicable; report all, no cherry-picking",
+        "group-leakage mutation negative tests: cross-role duplicate image/text/template/speaker injection must fail closed before scoring",
+        "OCR-leak img Hateful Memes arm excluded from primary confirmation; only separately preregistered sensitivity if ever approved"
+      ],
+      "control_failure_action": "any negative-control leakage or failed positive-control arithmetic invalidates the prospective run and blocks recommendation pending fix/re-freeze"
+    },
+    "independent_confirmation_requirements": {
+      "confirmation_sealing": "prospective confirmation rows/features/labels physically excluded and cryptographically bound by role-group manifest hash before development scoring; no access in A2-P or during selector development",
+      "preregistration_manifest": "freeze protocol JSON, code hashes, candidate manifest, role-group manifests, calibration/logit provenance hashes and selector selection vectors before unsealing",
+      "single_confirmatory_pass": "one predeclared confirmation pass over all folds/seeds/candidates/rules; no outcome-driven reruns, candidate additions, threshold edits or role reassignment; failed attempts counted",
+      "crema_d_no_exposed_confirmation_reuse": "source_assess and development_assess from A1E1B/A1E1C are exposed and must never serve as prospective confirmation; only separately authorized sealed fold-test confirmation_assess may be used",
+      "hateful_memes_confirmation": "requires authorized access route/license/checksums, frozen img_clean primary, group-disjoint unexposed confirmation role, official encoder provenance, and separate approval; if blocked, report blocked",
+      "independent_verification": "zero-production-import replay of candidate scores, selection rule execution, regret arithmetic, controls, resource accounting and provenance; fail-closed tamper tests; all results including failures preserved",
+      "decision_boundary": "this protocol is a proposal only; it does not execute prospective confirmation, establish Gate D, promote any dataset positive control, unseal CREMA-D/HM confirmation rows, acquire payloads/checkpoints, install packages, train backbones or initiate TIL-2"
+    }
+  },
+  "protocol_canonical_sha256": "b9c758a697c290de9f71aff1a4508bee301b008165c77a12a7a68383b7a75aa7",
+  "validation_checks": {
+    "four_required_selection_rules_present": true,
+    "exposed_crema_roles_explicitly_excluded": true,
+    "no_confirmation_access_declared": true,
+    "eligible_fusion_candidates_predeclared": true,
+    "thresholds_frozen_before_confirmation": true,
+    "regret_definition_present": true,
+    "resource_cost_fields_present": true,
+    "positive_and_negative_controls_present": true,
+    "independent_confirmation_reqs_present": true,
+    "historical_gate_i_not_met_preserved": true,
+    "historical_gate_d_false_preserved": true,
+    "hm_access_blocked_preserved": true,
+    "crema_speaker_disjoint_across_folds": true
+  },
+  "existing_receipt_hashes": {
+    "A1Q_METADATA_RECEIPT.json": "ce25c5dbf28228eb4e44efa177550c641732eb6d4b4ca9899ef8612e834753c0",
+    "A1Q_ORACLE_RECEIPT.json": "c37f69f9682d5e1813e288d89d6f77fb3b81746f739e965661fbe946d4c515cd",
+    "A1E1B_PREDICTIVE_DIAGNOSTICS_RECEIPT.json": "24ba4c0e8998eb046d71d1a4ac86c94cb17b93ae94fcda643078b7034a2a116e",
+    "A1E1C_GATE_D_RECEIPT.json": "1901d9c2fdce622e1e8c9fe79a465a66732de4f3b157fcd6e6663bc061de2210",
+    "A1E1C_FINAL_VERIFICATION_RECEIPT.json": "a66f164d1682b6cbabe36c2a2a02f5b245d1f15bd1eb43ff01faf19654e0872c"
+  },
+  "historical_e1c_e1b_preserved_hashes": {
+    "A1E1B_FINAL_VERIFICATION_RECEIPT.json": "e5e5859d306fc003dcea938f78a98c8096bc2c9cb8422875d98444dd80c7ca28",
+    "A1E1B_PREDICTIVE_DIAGNOSTICS_RECEIPT.json": "24ba4c0e8998eb046d71d1a4ac86c94cb17b93ae94fcda643078b7034a2a116e",
+    "A1E1B_PRE_SCORE_FREEZE_RECEIPT.json": "7d5f8e1a99c1ff8c966d45dd69105d70bd57e8f24b202b4e18734dcc377c3b39",
+    "A1E1C_FINAL_VERIFICATION_RECEIPT.json": "a66f164d1682b6cbabe36c2a2a02f5b245d1f15bd1eb43ff01faf19654e0872c",
+    "A1E1C_PRE_SCORE_FREEZE_RECEIPT.json": "be73ff22deb09ade11197739426a08aa031ddf6c1d9823820aee1a49307bbd47",
+    "A1E1C_IMPLEMENTATION_AUDIT_RECEIPT.json": "3ab7d40e6cda68f0ed08b807b04f2d1999b1c69eb34b528055b21fb31b405d0d",
+    "A1E1C_CONSTRUCTION_ORACLE_RECEIPT.json": "55ea6613224183792d909c96670fe294c6aa538b8cbe508a71989596bbfaa673",
+    "A1E1C_PID_INFORMATION_RECEIPT.json": "006964f730a024be51163859085bb94cee1195ece26f0922d0bfe088969ca162",
+    "A1E1C_LSMI_INFORMATION_RECEIPT.json": "8b9d7b989b91a45e05ff9f46b8feca488c4270cd2e167bdc5a74f774b913778e",
+    "A1E1C_GATE_D_RECEIPT.json": "1901d9c2fdce622e1e8c9fe79a465a66732de4f3b157fcd6e6663bc061de2210",
+    "A1E1C_INDEPENDENT_REPLAY_RECEIPT.json": "a3a6ae3c99ef591e9e7a7d60d3cb9a7b772490e17c16b35cc09adc3244211fdd",
+    "A1E1C_RESOURCE_ACCOUNTING_RECEIPT.json": "f3ab8ea57899680c01a1520331d66af1d59cea6dc089f2a2b7a3c409951675d9",
+    "acmmm/paper_a/a1e1c_common.py": "2baa09ce2d4800e1f21e9c69f004f6133b929d5968d560552fd070ff6786abe6",
+    "acmmm/paper_a/a1e1c_construction_oracle.py": "d32e38a9aeced1968e40e923347dc360b65502c28e002cf29bcfcdf2170550e8",
+    "acmmm/paper_a/a1e1c_pid_information.py": "e867157d1e4991a35731672530aa5ecf313c79a95f850a445475fef161af1077",
+    "acmmm/paper_a/a1e1c_lsmi_information.py": "72e909eccee822d3ef72e98bdc24e748c3640e0bf2b814305d300f6ac3228906"
+  },
+  "no_confirmation_data_read_or_unsealed": true,
+  "cpu_seconds_self": 0.105722,
+  "cpu_seconds_children": 0.001165,
+  "wall_seconds": 0.018383026123046875,
+  "gpu_hours": 0.0,
+  "private_results_sha256": "2da1a75cc4d77be001b777a115c2278275233366782307e4c67da180de9f857c",
+  "private_artifact_namespace": "acmmm-data/paper_a-a2p/prospective_protocol_v1"
+}

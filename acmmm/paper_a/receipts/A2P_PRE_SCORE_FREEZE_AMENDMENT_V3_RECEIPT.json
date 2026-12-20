@@ -1,0 +1,48 @@
+{
+  "schema_version": "paper_a_a2p_pre_score_freeze_amendment_receipt_v3",
+  "status": "A2P_PRE_SCORE_PROTOCOL_FROZEN_VERIFIED_AMENDMENT_V3",
+  "date": "2026-12-20",
+  "base_head": "29d0e02725df66b408259e4cc9354e5265787c4c",
+  "amends_v1_public_receipt_sha256": "6084949e56f6468c38bc94e97d52852fc7bc355a5bd93ede2a57ee9a0d2f019c",
+  "amends_v2_public_receipt_sha256": "9f9f84f86792fd8153ff69c02d7efc892351168d74e45dacc439d3c3a5a1b5b1",
+  "amends_v1_private_freeze_sha256": "2a5d58511643f17da6451f141efc2feec1aa37aea07c25d9a47cafc3e7159c1e",
+  "amends_v2_private_amendment_sha256": "4ee5acba87adffded765eb6c6319742517560930891bd74a9effaa4a96c35f95",
+  "v1_frozen_contract_sha256": "7e010e0f30495217a8b4b5186bc42f9de7485d575d5b58509f0d14a72d891571",
+  "reason": "P2 runner completed all official PID solves but failed before writing any private/public outputs due to scalar-vs-dict indexing bugs in clustering summary (r['S_nats'] over full compact result dict; rec['components'] storing scalar). Fixed only summary extraction/storage; scientific protocol, seeds, populations, solver policy unchanged.",
+  "failed_attempts_preserved": [
+    {
+      "stage": "P1",
+      "log_path": "/panfs/accrepfs.vampire/data/neurogroup/mingyangjiang/EEGxPlore/acmmm-data/paper_a-a2p/logs_v1/a2p_additive_certificate_failed__v0001.log",
+      "log_sha256": "585f1d7c1c60cdecaf8e9912ede776da02ccb8c29ac11081d0734d25c70d5706",
+      "reason": "metadata crosscheck key mapping"
+    },
+    {
+      "stage": "P2",
+      "log_path": "/panfs/accrepfs.vampire/data/neurogroup/mingyangjiang/EEGxPlore/acmmm-data/paper_a-a2p/logs_v1/a2p_pid_sensitivity_failed__v0001.log",
+      "log_sha256": "520676d652fe436d8b2cb21c4582660fa5d1cdc2b3f2a4c72cb47a2b9934ffa7",
+      "reason": "clustering summary dict/scalar key bug after solver completion; no outputs written",
+      "wall_upper_bound_seconds_from_log_timestamps": 14.0
+    }
+  ],
+  "code_hash_changes": {
+    "acmmm/paper_a/a2p_additive_certificate.py": {
+      "v1": "2ca68ef2f0275660fa6e798c14032be932e9472162a2c01ff6049ba44480691b",
+      "v3": "2ca68ef2f0275660fa6e798c14032be932e9472162a2c01ff6049ba44480691b",
+      "change": "crosscheck key mapping only"
+    },
+    "acmmm/paper_a/a2p_pid_sensitivity.py": {
+      "v1": "726d731634106e406e5d8f1d5ca9cd5be75886fbf165abfdfbb0c77e71981362",
+      "v3": "09ccd801c2fc816cb1962dc29a93b098a12f6ad256f0ac07f13e0b7200ea18e4",
+      "change": "clustering summary extraction/storage only; no scientific change"
+    }
+  },
+  "code_hashes_at_freeze_v3": {
+    "acmmm/paper_a/a2p_common.py": "d6e1e6d1e1c0864a956c88191bbe189adb96f3e5df1695fa0cc2bf64cc96f8af",
+    "acmmm/paper_a/a2p_scope_and_freeze.py": "673a516bf06018b259ead3c6ac486f7bb66791dbb291ce2a1fa33f0039d4f638",
+    "acmmm/paper_a/a2p_additive_certificate.py": "2ca68ef2f0275660fa6e798c14032be932e9472162a2c01ff6049ba44480691b",
+    "acmmm/paper_a/a2p_pid_sensitivity.py": "09ccd801c2fc816cb1962dc29a93b098a12f6ad256f0ac07f13e0b7200ea18e4"
+  },
+  "no_formal_private_results_exist_at_amendment": true,
+  "gpu_hours": 0.0,
+  "private_amendment_sha256": "de9b4cf36c76494f0f9bbe97ce16502d8b00caee47101ff3d6c97d93e2478bea"
+}

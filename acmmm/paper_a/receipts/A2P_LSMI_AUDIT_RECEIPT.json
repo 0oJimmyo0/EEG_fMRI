@@ -1,0 +1,1117 @@
+{
+  "schema_version": "paper_a_a2p_lsmi_audit_receipt_v1",
+  "status": "A2P_LSMI_FIDELITY_GENERALIZATION_AUDIT_COMPLETED",
+  "date": "2026-12-20",
+  "base_head": "29d0e02725df66b408259e4cc9354e5265787c4c",
+  "freeze_receipt_sha256": "6084949e56f6468c38bc94e97d52852fc7bc355a5bd93ede2a57ee9a0d2f019c",
+  "freeze_contract_sha256": "7e010e0f30495217a8b4b5186bc42f9de7485d575d5b58509f0d14a72d891571",
+  "official_lsmi_commit": "13e4db2e033a3721d5ea7c0e31c540b3445a5532",
+  "official_source_hashes": {
+    "README.md": "abe6acd718ffc048673b9bb6a519caf01b019c1ab751c2fa58241cb2717a2f9b",
+    "requirements.txt": "9d0a4137e02fb61c5f240c8c62e6e4efafd8a6ba72b7590285f5cbfc7f69093c",
+    "main_lsmi.py": "74218e5dffc6d1978ba1d267e7eb748da94e8f11e41cc05f9a22be3a20549431",
+    "entropy_estimation.py": "c82de686a2d75a5546f1b92032edb7dbf61afe255a676252a6e6f0a8c2a3576b",
+    "utils.py": "6dd7065cce443f325637b1419e5d03d92c646c650d0ec76b72ffd13328392ad4",
+    "gaussian_data.py": "3431a08807a0d755fc9b65c26e493485a275b0c86e5e5f421aad509cbf0d3f5e"
+  },
+  "official_source_line_counts": {
+    "README.md": 92,
+    "requirements.txt": 5,
+    "main_lsmi.py": 229,
+    "entropy_estimation.py": 53,
+    "utils.py": 99,
+    "gaussian_data.py": 61
+  },
+  "official_source_static_checks": {
+    "official_objective_log_score_formula_present": true,
+    "official_uniform_prior_log_score_semantics": true,
+    "official_get_mutual_info_eval_no_grad": true,
+    "official_get_entropy_eval_no_grad": true,
+    "official_rus_adjustment_present_unclipped": true,
+    "official_lsmi_decomposition_formulas": true,
+    "official_discriminator_trained_on_train_loader_only": true,
+    "official_entropy_trained_on_train_loader_only": true,
+    "official_no_validation_checkpoint_selection_or_early_stopping": true,
+    "official_training_uses_fixed_epochs_step_lr": true,
+    "official_adam_lr_1e3_no_weight_decay": true,
+    "official_discriminator_mlp_2_hidden_relu_layers": true,
+    "official_dataloader_default_shuffle_true_num_workers_16": true,
+    "official_dataset_manual_tensor_file": true,
+    "official_margkernel_K5_full_covariance_tril": true,
+    "official_margkernel_logvar_tanh_scale": true,
+    "official_default_cfg_cuda_epochs30_embed64_batch32_nclasses2_dims10": true,
+    "official_main_only_demo_estimation_no_training_validation_loop": true
+  },
+  "e1c_adapter_checks": {
+    "adapter_hash_verified": true,
+    "adapter_calls_official_LSMI_estimation_get_mutual_info_get_entropy": true,
+    "adapter_uses_deterministic_shuffle_false_workers_0": true,
+    "adapter_fits_source_train_only": true,
+    "adapter_no_validation_selection": true,
+    "adapter_state_unchanged_check": true,
+    "adapter_imports_unmodified_official_modules": true
+  },
+  "e1c_adapter_sha256": "72e909eccee822d3ef72e98bdc24e748c3640e0bf2b814305d300f6ac3228906",
+  "e1c_lsmi_receipt_sha256": "8b9d7b989b91a45e05ff9f46b8feca488c4270cd2e167bdc5a74f774b913778e",
+  "e1c_lsmi_config": {
+    "real": {
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "input_size_1": 512,
+      "input_size_2": 512,
+      "embed_size": 64,
+      "n_classes": 7,
+      "batch_size": 32,
+      "num_epochs_discriminator": 30,
+      "num_epochs_entropy_estimator": 30,
+      "device": "cpu",
+      "dtype": "float32",
+      "shuffle": false,
+      "num_workers": 0,
+      "threads": 1,
+      "feature_standardization": "source_train_only_per_feature_zscore_std_floor_1e-6"
+    },
+    "modality_1": "video frozen 512-D features",
+    "modality_2": "audio donor-source frozen 512-D features",
+    "fit_role": "source_train",
+    "validation_role": "source_select (validation only; no checkpoint/epoch/hyperparameter selection)",
+    "heldout_scoring_roles": [
+      "source_select",
+      "source_assess",
+      "development_assess"
+    ],
+    "all_reported_roles": [
+      "source_train",
+      "source_select",
+      "source_assess",
+      "development_assess"
+    ],
+    "source_train_only_standardization": {
+      "schema_version": "paper_a_a1e1c_lsmi_standardized_features_private_v1",
+      "status": "SOURCE_TRAIN_ONLY_STANDARDIZED_FEATURES_PREPARED",
+      "date": "2026-12-20",
+      "base_head": "acaf116df11f904b7211ff14ed2ae184316fc9c6",
+      "protocol_manifest_sha256": "27e12281b075d543ea33557ae9fd1b128cbc5b0ad122747809884b52632adb55",
+      "feature_receipt_sha256": "a32bd87631e7b95ae3bd16a68741e07497f786fcc4a6c8173eda66b5fd2cbfb2",
+      "feature_hashes": {
+        "video/source_train": "ffb48a81af3769d7ac7b3f9b1118e7bfe8885a06ac47e9f3cb9ba521d992c7bb",
+        "video/source_select": "d5a06d1ff515c3634e6e3a9c474b0ba3db7be62439f07e106959550a09b51d7e",
+        "video/source_assess": "d855657f088f19e6f5d4262d7c8470da6ec7152104db6fd1f250671f737b9e9f",
+        "video/development_assess": "5dd63d9ac444e8fc88026514fd7417488a600a0c66f26a489c94667ed30118eb",
+        "audio/source_train": "9414d4aeb96d9d221e644432c92afca00fc3d8b77209fd0f80d1ef170cd18128",
+        "audio/source_select": "3534a5679df8cf7b249e5d0cfb398b98470c8134fff5e82b826d3e8d75729e56",
+        "audio/source_assess": "92e74f06964ae3f55bb472be9f0a5a73ae63828a889420e28374c87f3ff25617",
+        "audio/development_assess": "042ef3802412557d95be59dcf6de28c0a14ee54ee8668c38f60b7fdabd37a642"
+      },
+      "role_counts": {
+        "source_train": 2753,
+        "source_select": 628,
+        "source_assess": 661,
+        "development_assess": 878
+      },
+      "modality_1_meaning": "video frozen 512-D features",
+      "modality_2_meaning": "audio donor-source frozen 512-D features",
+      "standardization": "source_train_only_per_feature_mean_std_ddof0_floor_1e-6_to_float32",
+      "standardization_stats_hashes": {
+        "video": {
+          "mean_sha256": "2630820949963cd8c807711db61ccf20df5efd6c08d75d49962af8870a517a96",
+          "std_sha256": "58a3d15b27d0e2f210ac04ec9327e3dc79cf7e8d18ba7a2f50dfd3a98fbf8d91",
+          "std_floor": 1e-06,
+          "ddof": 0,
+          "fit_role": "source_train"
+        },
+        "audio": {
+          "mean_sha256": "a881f12fbe3a4537bf9ade7a9ec72bf3e33d300f1a18bd6a53f695a4e02669d3",
+          "std_sha256": "80206853c47729eda41c39ab619adbae2aa45fdfb1f1c0a91c0b43482dc443a0",
+          "std_floor": 1e-06,
+          "ddof": 0,
+          "fit_role": "source_train"
+        }
+      },
+      "standardized_features_npz_sha256": "0a3ec24efdea2e2cde813d36f601f85653c1e574af68762a5a181d6acdcfe090",
+      "keys_count": 12,
+      "_path": "/panfs/accrepfs.vampire/data/neurogroup/mingyangjiang/EEGxPlore/acmmm-data/paper_a-a1e1c/lsmi_v1/standardized_features_private_v1.npz",
+      "_meta_path": "/panfs/accrepfs.vampire/data/neurogroup/mingyangjiang/EEGxPlore/acmmm-data/paper_a-a1e1c/lsmi_v1/standardized_features_private_v1.json",
+      "_sha256": "0a3ec24efdea2e2cde813d36f601f85653c1e574af68762a5a181d6acdcfe090"
+    },
+    "controls": {
+      "regimes": [
+        "OR",
+        "AND",
+        "XOR",
+        "NOISY_XOR_0P1",
+        "ADDITIVE_LOGIT_SYNERGY_BETA4"
+      ],
+      "sizes": [
+        64,
+        256
+      ],
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "val_size": 256,
+      "val_seed_base": 2000,
+      "train_seed_base": 1000,
+      "embed_size": 64,
+      "batch_size": 32,
+      "discriminator_epochs": 30,
+      "entropy_epochs": 30,
+      "shuffle": false,
+      "num_workers": 0
+    },
+    "heldout_scoring_semantics": "official functions unchanged; discriminators/entropy networks fitted on source_train only; evaluation calls model.eval()/torch.no_grad() and state hash unchanged; no refit or selection on held-out roles",
+    "units": "natural-log nats; bits=nats/ln2; official get_mutual_info uses log(K)+log softmax(out)[y] uniform-prior log-score semantics (documented caveat, not exact MI); entropy via official MargKernel Gaussian density; RUS adjustment preserved; negative components not clipped",
+    "blocker": null,
+    "blocker_rule": "if official LSMI could not support held-out scoring semantics without modification, stop subtask and report blocker; not triggered (official LSMI_estimation accepts held-out loader unchanged)"
+  },
+  "e1c_controls_reference_comparison": {
+    "n_controls": 30,
+    "max_abs_diff_vs_e0_reference": 0.0,
+    "tolerance": 1e-05,
+    "train_data_hashes_match_e0": true,
+    "errors": [],
+    "all_control_reference_checks_ok": true,
+    "per_control_abs_diffs": {
+      "OR__n64__s0": {
+        "train.R": 0.0,
+        "train.U1": 0.0,
+        "train.U2": 0.0,
+        "train.S": 0.0,
+        "val.R": 0.0,
+        "val.U1": 0.0,
+        "val.U2": 0.0,
+        "val.S": 0.0
+      },
+      "OR__n64__s1": {
+        "train.R": 0.0,
+        "train.U1": 0.0,
+        "train.U2": 0.0,
+        "train.S": 0.0,
+        "val.R": 0.0,
+        "val.U1": 0.0,
+        "val.U2": 0.0,
+        "val.S": 0.0
+      },
+      "OR__n64__s2": {
+        "train.R": 0.0,
+        "train.U1": 0.0,
+        "train.U2": 0.0,
+        "train.S": 0.0,
+        "val.R": 0.0,
+        "val.U1": 0.0,
+        "val.U2": 0.0,
+        "val.S": 0.0
+      },
+      "OR__n256__s0": {
+        "train.R": 0.0,
+        "train.U1": 0.0,
+        "train.U2": 0.0,
+        "train.S": 0.0,
+        "val.R": 0.0,
+        "val.U1": 0.0,
+        "val.U2": 0.0,
+        "val.S": 0.0
+      },
+      "OR__n256__s1": {
+        "train.R": 0.0,
+        "train.U1": 0.0,
+        "train.U2": 0.0,
+        "train.S": 0.0,
+        "val.R": 0.0,
+        "val.U1": 0.0,
+        "val.U2": 0.0,
+        "val.S": 0.0
+      },
+      "OR__n256__s2": {
+        "train.R": 0.0,
+        "train.U1": 0.0,
+        "train.U2": 0.0,
+        "train.S": 0.0,
+        "val.R": 0.0,
+        "val.U1": 0.0,
+        "val.U2": 0.0,
+        "val.S": 0.0
+      },
+      "AND__n64__s0": {
+        "train.R": 0.0,
+        "train.U1": 0.0,
+        "train.U2": 0.0,
+        "train.S": 0.0,
+        "val.R": 0.0,
+        "val.U1": 0.0,
+        "val.U2": 0.0,
+        "val.S": 0.0
+      },
+      "AND__n64__s1": {
+        "train.R": 0.0,
+        "train.U1": 0.0,
+        "train.U2": 0.0,
+        "train.S": 0.0,
+        "val.R": 0.0,
+        "val.U1": 0.0,
+        "val.U2": 0.0,
+        "val.S": 0.0
+      },
+      "AND__n64__s2": {
+        "train.R": 0.0,
+        "train.U1": 0.0,
+        "train.U2": 0.0,
+        "train.S": 0.0,
+        "val.R": 0.0,
+        "val.U1": 0.0,
+        "val.U2": 0.0,
+        "val.S": 0.0
+      },
+      "AND__n256__s0": {
+        "train.R": 0.0,
+        "train.U1": 0.0,
+        "train.U2": 0.0,
+        "train.S": 0.0,
+        "val.R": 0.0,
+        "val.U1": 0.0,
+        "val.U2": 0.0,
+        "val.S": 0.0
+      },
+      "AND__n256__s1": {
+        "train.R": 0.0,
+        "train.U1": 0.0,
+        "train.U2": 0.0,
+        "train.S": 0.0,
+        "val.R": 0.0,
+        "val.U1": 0.0,
+        "val.U2": 0.0,
+        "val.S": 0.0
+      },
+      "AND__n256__s2": {
+        "train.R": 0.0,
+        "train.U1": 0.0,
+        "train.U2": 0.0,
+        "train.S": 0.0,
+        "val.R": 0.0,
+        "val.U1": 0.0,
+        "val.U2": 0.0,
+        "val.S": 0.0
+      },
+      "XOR__n64__s0": {
+        "train.R": 0.0,
+        "train.U1": 0.0,
+        "train.U2": 0.0,
+        "train.S": 0.0,
+        "val.R": 0.0,
+        "val.U1": 0.0,
+        "val.U2": 0.0,
+        "val.S": 0.0
+      },
+      "XOR__n64__s1": {
+        "train.R": 0.0,
+        "train.U1": 0.0,
+        "train.U2": 0.0,
+        "train.S": 0.0,
+        "val.R": 0.0,
+        "val.U1": 0.0,
+        "val.U2": 0.0,
+        "val.S": 0.0
+      },
+      "XOR__n64__s2": {
+        "train.R": 0.0,
+        "train.U1": 0.0,
+        "train.U2": 0.0,
+        "train.S": 0.0,
+        "val.R": 0.0,
+        "val.U1": 0.0,
+        "val.U2": 0.0,
+        "val.S": 0.0
+      },
+      "XOR__n256__s0": {
+        "train.R": 0.0,
+        "train.U1": 0.0,
+        "train.U2": 0.0,
+        "train.S": 0.0,
+        "val.R": 0.0,
+        "val.U1": 0.0,
+        "val.U2": 0.0,
+        "val.S": 0.0
+      },
+      "XOR__n256__s1": {
+        "train.R": 0.0,
+        "train.U1": 0.0,
+        "train.U2": 0.0,
+        "train.S": 0.0,
+        "val.R": 0.0,
+        "val.U1": 0.0,
+        "val.U2": 0.0,
+        "val.S": 0.0
+      },
+      "XOR__n256__s2": {
+        "train.R": 0.0,
+        "train.U1": 0.0,
+        "train.U2": 0.0,
+        "train.S": 0.0,
+        "val.R": 0.0,
+        "val.U1": 0.0,
+        "val.U2": 0.0,
+        "val.S": 0.0
+      },
+      "NOISY_XOR_0P1__n64__s0": {
+        "train.R": 0.0,
+        "train.U1": 0.0,
+        "train.U2": 0.0,
+        "train.S": 0.0,
+        "val.R": 0.0,
+        "val.U1": 0.0,
+        "val.U2": 0.0,
+        "val.S": 0.0
+      },
+      "NOISY_XOR_0P1__n64__s1": {
+        "train.R": 0.0,
+        "train.U1": 0.0,
+        "train.U2": 0.0,
+        "train.S": 0.0,
+        "val.R": 0.0,
+        "val.U1": 0.0,
+        "val.U2": 0.0,
+        "val.S": 0.0
+      },
+      "NOISY_XOR_0P1__n64__s2": {
+        "train.R": 0.0,
+        "train.U1": 0.0,
+        "train.U2": 0.0,
+        "train.S": 0.0,
+        "val.R": 0.0,
+        "val.U1": 0.0,
+        "val.U2": 0.0,
+        "val.S": 0.0
+      },
+      "NOISY_XOR_0P1__n256__s0": {
+        "train.R": 0.0,
+        "train.U1": 0.0,
+        "train.U2": 0.0,
+        "train.S": 0.0,
+        "val.R": 0.0,
+        "val.U1": 0.0,
+        "val.U2": 0.0,
+        "val.S": 0.0
+      },
+      "NOISY_XOR_0P1__n256__s1": {
+        "train.R": 0.0,
+        "train.U1": 0.0,
+        "train.U2": 0.0,
+        "train.S": 0.0,
+        "val.R": 0.0,
+        "val.U1": 0.0,
+        "val.U2": 0.0,
+        "val.S": 0.0
+      },
+      "NOISY_XOR_0P1__n256__s2": {
+        "train.R": 0.0,
+        "train.U1": 0.0,
+        "train.U2": 0.0,
+        "train.S": 0.0,
+        "val.R": 0.0,
+        "val.U1": 0.0,
+        "val.U2": 0.0,
+        "val.S": 0.0
+      },
+      "ADDITIVE_LOGIT_SYNERGY_BETA4__n64__s0": {
+        "train.R": 0.0,
+        "train.U1": 0.0,
+        "train.U2": 0.0,
+        "train.S": 0.0,
+        "val.R": 0.0,
+        "val.U1": 0.0,
+        "val.U2": 0.0,
+        "val.S": 0.0
+      },
+      "ADDITIVE_LOGIT_SYNERGY_BETA4__n64__s1": {
+        "train.R": 0.0,
+        "train.U1": 0.0,
+        "train.U2": 0.0,
+        "train.S": 0.0,
+        "val.R": 0.0,
+        "val.U1": 0.0,
+        "val.U2": 0.0,
+        "val.S": 0.0
+      },
+      "ADDITIVE_LOGIT_SYNERGY_BETA4__n64__s2": {
+        "train.R": 0.0,
+        "train.U1": 0.0,
+        "train.U2": 0.0,
+        "train.S": 0.0,
+        "val.R": 0.0,
+        "val.U1": 0.0,
+        "val.U2": 0.0,
+        "val.S": 0.0
+      },
+      "ADDITIVE_LOGIT_SYNERGY_BETA4__n256__s0": {
+        "train.R": 0.0,
+        "train.U1": 0.0,
+        "train.U2": 0.0,
+        "train.S": 0.0,
+        "val.R": 0.0,
+        "val.U1": 0.0,
+        "val.U2": 0.0,
+        "val.S": 0.0
+      },
+      "ADDITIVE_LOGIT_SYNERGY_BETA4__n256__s1": {
+        "train.R": 0.0,
+        "train.U1": 0.0,
+        "train.U2": 0.0,
+        "train.S": 0.0,
+        "val.R": 0.0,
+        "val.U1": 0.0,
+        "val.U2": 0.0,
+        "val.S": 0.0
+      },
+      "ADDITIVE_LOGIT_SYNERGY_BETA4__n256__s2": {
+        "train.R": 0.0,
+        "train.U1": 0.0,
+        "train.U2": 0.0,
+        "train.S": 0.0,
+        "val.R": 0.0,
+        "val.U1": 0.0,
+        "val.U2": 0.0,
+        "val.S": 0.0
+      }
+    }
+  },
+  "e1c_units_probe": {
+    "perfect_deterministic_2class_get_mutual_info_mean": 0.6931471824645996,
+    "ln2_nats": 0.6931471805599453,
+    "abs_diff_vs_ln2": 1.904654323148236e-09,
+    "abs_diff_vs_one_bit_numeric_1p0": 0.3068528175354004,
+    "natural_log_nats_verified": true
+  },
+  "e1c_rus_probe": {
+    "cases": [
+      {
+        "case": 0,
+        "max_abs_diff_vs_independent": 0.0,
+        "sum_preservation_error": 5.551115123125783e-17,
+        "r_plus_u1_preservation_error": 0.0,
+        "r_plus_u2_preservation_error": 2.7755575615628914e-17
+      },
+      {
+        "case": 1,
+        "max_abs_diff_vs_independent": 0.0,
+        "sum_preservation_error": 5.551115123125783e-17,
+        "r_plus_u1_preservation_error": 1.3877787807814457e-17,
+        "r_plus_u2_preservation_error": 0.0
+      },
+      {
+        "case": 2,
+        "max_abs_diff_vs_independent": 0.0,
+        "sum_preservation_error": 0.0,
+        "r_plus_u1_preservation_error": 0.0,
+        "r_plus_u2_preservation_error": 0.0
+      }
+    ],
+    "ok": true
+  },
+  "e1c_convergence_summary": {
+    "per_seed": [
+      {
+        "seed": 0,
+        "initial_train_ce_uni1_uni2_joint": {
+          "uni1": 1.9507383797933437,
+          "uni2": 1.946997496763923,
+          "joint": 1.9598331395989974
+        },
+        "final_source_train_ce_uni1_uni2_joint": {
+          "uni1": 0.5712438860736974,
+          "uni2": 0.33865476412540646,
+          "joint": 0.0035105939352610195
+        },
+        "final_source_select_ce_uni1_uni2_joint": {
+          "uni1": 2.330593400700077,
+          "uni2": 3.4008124056895066,
+          "joint": 5.114593309961307
+        },
+        "final_source_assess_ce_uni1_uni2_joint": {
+          "uni1": 2.4853859160563228,
+          "uni2": 3.8390439195099106,
+          "joint": 5.748019050361529
+        },
+        "final_development_assess_ce_uni1_uni2_joint": {
+          "uni1": 3.1886231252978767,
+          "uni2": 3.017674281005164,
+          "joint": 4.755537597899556
+        },
+        "entropy_epoch_loss_first_last": [
+          59381.7951,
+          9902.233
+        ],
+        "state_unchanged_across_all_role_evaluations": true,
+        "identity_max_abs_diff": 8.881784197001252e-16,
+        "discriminator_ce_convergence_ok": true,
+        "entropy_loss_convergence_ok": true,
+        "negative_component_counts_by_role_seed": {
+          "R": 0,
+          "U1": 4,
+          "U2": 3,
+          "S": 1
+        }
+      },
+      {
+        "seed": 1,
+        "initial_train_ce_uni1_uni2_joint": {
+          "uni1": 1.9213413635341203,
+          "uni2": 1.9401022840576783,
+          "joint": 1.9958224474539377
+        },
+        "final_source_train_ce_uni1_uni2_joint": {
+          "uni1": 0.566326573286767,
+          "uni2": 0.3429923772560199,
+          "joint": 0.004103336486496204
+        },
+        "final_source_select_ce_uni1_uni2_joint": {
+          "uni1": 2.3329465579075417,
+          "uni2": 3.3537883788916716,
+          "joint": 4.794453701395898
+        },
+        "final_source_assess_ce_uni1_uni2_joint": {
+          "uni1": 2.423311038385181,
+          "uni2": 3.915201688498123,
+          "joint": 5.451921649130679
+        },
+        "final_development_assess_ce_uni1_uni2_joint": {
+          "uni1": 3.2154719867575956,
+          "uni2": 2.9402620124382417,
+          "joint": 4.42426699766537
+        },
+        "entropy_epoch_loss_first_last": [
+          59612.8005,
+          9420.6377
+        ],
+        "state_unchanged_across_all_role_evaluations": true,
+        "identity_max_abs_diff": 4.440892098500626e-16,
+        "discriminator_ce_convergence_ok": true,
+        "entropy_loss_convergence_ok": true,
+        "negative_component_counts_by_role_seed": {
+          "R": 0,
+          "U1": 3,
+          "U2": 3,
+          "S": 1
+        }
+      },
+      {
+        "seed": 2,
+        "initial_train_ce_uni1_uni2_joint": {
+          "uni1": 1.9586445010015845,
+          "uni2": 1.9398888505851837,
+          "joint": 1.9367279653500697
+        },
+        "final_source_train_ce_uni1_uni2_joint": {
+          "uni1": 0.5674951946923744,
+          "uni2": 0.3410865386852929,
+          "joint": 0.003070102268278523
+        },
+        "final_source_select_ce_uni1_uni2_joint": {
+          "uni1": 2.2848185961413536,
+          "uni2": 3.4340366436417695,
+          "joint": 5.008409241961825
+        },
+        "final_source_assess_ce_uni1_uni2_joint": {
+          "uni1": 2.4480770034616905,
+          "uni2": 3.8440725958473565,
+          "joint": 5.32285268548397
+        },
+        "final_development_assess_ce_uni1_uni2_joint": {
+          "uni1": 3.2292611072166633,
+          "uni2": 3.015187340608219,
+          "joint": 4.669356141926759
+        },
+        "entropy_epoch_loss_first_last": [
+          56226.8309,
+          9123.5459
+        ],
+        "state_unchanged_across_all_role_evaluations": true,
+        "identity_max_abs_diff": 4.440892098500626e-16,
+        "discriminator_ce_convergence_ok": true,
+        "entropy_loss_convergence_ok": true,
+        "negative_component_counts_by_role_seed": {
+          "R": 0,
+          "U1": 3,
+          "U2": 3,
+          "S": 0
+        }
+      },
+      {
+        "seed": 3,
+        "initial_train_ce_uni1_uni2_joint": {
+          "uni1": 1.958836283200531,
+          "uni2": 1.943054399531926,
+          "joint": 1.9369138598745188
+        },
+        "final_source_train_ce_uni1_uni2_joint": {
+          "uni1": 0.5712235519223394,
+          "uni2": 0.3398190271696282,
+          "joint": 0.0035372905858920578
+        },
+        "final_source_select_ce_uni1_uni2_joint": {
+          "uni1": 2.2831198463014735,
+          "uni2": 3.393977825808677,
+          "joint": 4.892735777387194
+        },
+        "final_source_assess_ce_uni1_uni2_joint": {
+          "uni1": 2.430883371523397,
+          "uni2": 3.876540060663728,
+          "joint": 5.102878175596968
+        },
+        "final_development_assess_ce_uni1_uni2_joint": {
+          "uni1": 3.2125293877238836,
+          "uni2": 2.950820024572907,
+          "joint": 4.483988483837362
+        },
+        "entropy_epoch_loss_first_last": [
+          61272.5995,
+          11138.2837
+        ],
+        "state_unchanged_across_all_role_evaluations": true,
+        "identity_max_abs_diff": 4.440892098500626e-16,
+        "discriminator_ce_convergence_ok": true,
+        "entropy_loss_convergence_ok": true,
+        "negative_component_counts_by_role_seed": {
+          "R": 0,
+          "U1": 4,
+          "U2": 3,
+          "S": 3
+        }
+      },
+      {
+        "seed": 4,
+        "initial_train_ce_uni1_uni2_joint": {
+          "uni1": 1.9408012910881693,
+          "uni2": 1.9614769100406757,
+          "joint": 1.9548526096032222
+        },
+        "final_source_train_ce_uni1_uni2_joint": {
+          "uni1": 0.5623173903886336,
+          "uni2": 0.34159536628323905,
+          "joint": 0.004176403907204799
+        },
+        "final_source_select_ce_uni1_uni2_joint": {
+          "uni1": 2.3890013345487557,
+          "uni2": 3.5165001662673463,
+          "joint": 5.1018691928523365
+        },
+        "final_source_assess_ce_uni1_uni2_joint": {
+          "uni1": 2.3344748160842688,
+          "uni2": 4.103157563216747,
+          "joint": 5.372524311971737
+        },
+        "final_development_assess_ce_uni1_uni2_joint": {
+          "uni1": 3.171552121503478,
+          "uni2": 3.0987829521196577,
+          "joint": 4.515932230851645
+        },
+        "entropy_epoch_loss_first_last": [
+          54248.1816,
+          9463.6957
+        ],
+        "state_unchanged_across_all_role_evaluations": true,
+        "identity_max_abs_diff": 4.440892098500626e-16,
+        "discriminator_ce_convergence_ok": true,
+        "entropy_loss_convergence_ok": true,
+        "negative_component_counts_by_role_seed": {
+          "R": 0,
+          "U1": 3,
+          "U2": 3,
+          "S": 0
+        }
+      }
+    ]
+  },
+  "e1c_role_component_summary": {
+    "source_train": {
+      "R": {
+        "mean_nats": 1.3781887777666588,
+        "std_readout_seed_nats": 0.0033428403068430377,
+        "min_nats": 1.3746662154831628,
+        "max_nats": 1.3835927012223914,
+        "mean_bits": 1.9883061150927808,
+        "n_positive_seeds": 5,
+        "n_negative_seeds": 0,
+        "per_seed_nats": [
+          1.3746662154831628,
+          1.3795835231808025,
+          1.378414902694001,
+          1.374686546252937,
+          1.3835927012223914
+        ]
+      },
+      "U1": {
+        "mean_nats": -4.452183869183338e-18,
+        "std_readout_seed_nats": 1.0797769082610019e-17,
+        "min_nats": -2.097043126789253e-17,
+        "max_nats": 8.388172507157013e-18,
+        "mean_bits": -6.423143589196638e-18,
+        "n_positive_seeds": 3,
+        "n_negative_seeds": 2,
+        "per_seed_nats": [
+          -1.2904880780241559e-17,
+          1.2904880780241559e-18,
+          1.9357321170362338e-18,
+          -2.097043126789253e-17,
+          8.388172507157013e-18
+        ]
+      },
+      "U2": {
+        "mean_nats": 0.22689170127256192,
+        "std_readout_seed_nats": 0.004555877775638431,
+        "min_nats": 0.2207220296534113,
+        "max_nats": 0.2325891178173019,
+        "mean_bits": 0.32733553224478523,
+        "n_positive_seeds": 5,
+        "n_negative_seeds": 0,
+        "per_seed_nats": [
+          0.2325891178173019,
+          0.22333419138935753,
+          0.22640865170821428,
+          0.2314045157945247,
+          0.2207220296534113
+        ]
+      },
+      "S": {
+        "mean_nats": 0.3371500712327857,
+        "std_readout_seed_nats": 0.0013133593324842954,
+        "min_nats": 0.33514416824026283,
+        "max_nats": 0.338889044521074,
+        "mean_bits": 0.48640473580290067,
+        "n_positive_seeds": 5,
+        "n_negative_seeds": 0,
+        "per_seed_nats": [
+          0.33514416824026283,
+          0.338889044521074,
+          0.3380164388868967,
+          0.3362817430210425,
+          0.3374189614946523
+        ]
+      }
+    },
+    "source_select": {
+      "R": {
+        "mean_nats": 1.1844033738799915,
+        "std_readout_seed_nats": 0.09267422525004197,
+        "min_nats": 1.0536288420675666,
+        "max_nats": 1.329097740209786,
+        "mean_bits": 1.7087328739088208,
+        "n_positive_seeds": 5,
+        "n_negative_seeds": 0,
+        "per_seed_nats": [
+          1.329097740209786,
+          1.0536288420675666,
+          1.2354641803510629,
+          1.1615482622840603,
+          1.1422778444874822
+        ]
+      },
+      "U1": {
+        "mean_nats": -1.562589227450881,
+        "std_readout_seed_nats": 0.09214834882930943,
+        "min_nats": -1.7137810180711142,
+        "max_nats": -1.4406652938408457,
+        "mean_bits": -2.2543397293899026,
+        "n_positive_seeds": 0,
+        "n_negative_seeds": 5,
+        "per_seed_nats": [
+          -1.7137810180711142,
+          -1.4406652938408457,
+          -1.5743726684599166,
+          -1.4987580718318365,
+          -1.5853690850506919
+        ]
+      },
+      "U2": {
+        "mean_nats": -2.658316337340956,
+        "std_readout_seed_nats": 0.11325951191714763,
+        "min_nats": -2.784000002749407,
+        "max_nats": -2.4615071241263373,
+        "mean_bits": -3.835139796995911,
+        "n_positive_seeds": 0,
+        "n_negative_seeds": 5,
+        "per_seed_nats": [
+          -2.784000002749407,
+          -2.4615071241263373,
+          -2.723590668029846,
+          -2.6096159910700116,
+          -2.7128679007291794
+        ]
+      },
+      "S": {
+        "mean_nats": 5.657187386625003e-17,
+        "std_readout_seed_nats": 2.799021736676018e-16,
+        "min_nats": -4.865181152497501e-16,
+        "max_nats": 2.9417374410450006e-16,
+        "mean_bits": 8.161596188063485e-17,
+        "n_positive_seeds": 4,
+        "n_negative_seeds": 1,
+        "per_seed_nats": [
+          9.051499818600003e-17,
+          2.2628749546500006e-16,
+          2.9417374410450006e-16,
+          -4.865181152497501e-16,
+          1.5840124682550003e-16
+        ]
+      }
+    },
+    "source_assess": {
+      "R": {
+        "mean_nats": 1.0055197249923282,
+        "std_readout_seed_nats": 0.2104962616838322,
+        "min_nats": 0.7413648148708369,
+        "max_nats": 1.369499298069012,
+        "mean_bits": 1.4506583207624657,
+        "n_positive_seeds": 5,
+        "n_negative_seeds": 0,
+        "per_seed_nats": [
+          1.369499298069012,
+          1.0593190735118656,
+          0.9766133369007199,
+          0.7413648148708369,
+          0.8808021016092055
+        ]
+      },
+      "U1": {
+        "mean_nats": -1.4840360702076045,
+        "std_readout_seed_nats": 0.24325607449263323,
+        "min_nats": -1.9089751443776353,
+        "max_nats": -1.2263380722812007,
+        "mean_bits": -2.141011478988857,
+        "n_positive_seeds": 0,
+        "n_negative_seeds": 5,
+        "per_seed_nats": [
+          -1.9089751443776353,
+          -1.5367200468383655,
+          -1.4787802726887,
+          -1.2263380722812007,
+          -1.2693668148521213
+        ]
+      },
+      "U2": {
+        "mean_nats": -2.975212760592012,
+        "std_readout_seed_nats": 0.1956726913700447,
+        "min_nats": -3.262633134215033,
+        "max_nats": -2.6719947687255807,
+        "mean_bits": -4.292324695295659,
+        "n_positive_seeds": 0,
+        "n_negative_seeds": 5,
+        "per_seed_nats": [
+          -3.262633134215033,
+          -3.0286106037119698,
+          -2.874775735945998,
+          -2.6719947687255807,
+          -3.0380495603614786
+        ]
+      },
+      "S": {
+        "mean_nats": 1.6446753187790517e-16,
+        "std_readout_seed_nats": 3.9400810465880175e-16,
+        "min_nats": -5.240387045129332e-16,
+        "max_nats": 5.589746181471288e-16,
+        "mean_bits": 2.3727649262750134e-16,
+        "n_positive_seeds": 4,
+        "n_negative_seeds": 1,
+        "per_seed_nats": [
+          5.321008384285168e-16,
+          5.589746181471288e-16,
+          1.934912139740061e-16,
+          -5.240387045129332e-16,
+          6.18096933528075e-17
+        ]
+      }
+    },
+    "development_assess": {
+      "R": {
+        "mean_nats": 0.30769355415211713,
+        "std_readout_seed_nats": 0.11226085221667446,
+        "min_nats": 0.19150738190681368,
+        "max_nats": 0.495150358027912,
+        "mean_bits": 0.4439079646887591,
+        "n_positive_seeds": 5,
+        "n_negative_seeds": 0,
+        "per_seed_nats": [
+          0.495150358027912,
+          0.21444300692825485,
+          0.3708179145033104,
+          0.26654910939429477,
+          0.19150738190681368
+        ]
+      },
+      "U1": {
+        "mean_nats": -1.5652709960530178,
+        "std_readout_seed_nats": 0.1159877008732488,
+        "min_nats": -1.7378633785356417,
+        "max_nats": -1.4171493726873723,
+        "mean_bits": -2.258208703653017,
+        "n_positive_seeds": 0,
+        "n_negative_seeds": 5,
+        "per_seed_nats": [
+          -1.7378633785356417,
+          -1.4840049363486045,
+          -1.654168904302875,
+          -1.5331683883905953,
+          -1.4171493726873723
+        ]
+      },
+      "U2": {
+        "mean_nats": -1.3663288061059415,
+        "std_readout_seed_nats": 0.12647134979932803,
+        "min_nats": -1.566914546937768,
+        "max_nats": -1.2087949946149334,
+        "mean_bits": -1.9711957927927801,
+        "n_positive_seeds": 0,
+        "n_negative_seeds": 5,
+        "per_seed_nats": [
+          -1.566914546937768,
+          -1.2087949946149334,
+          -1.4400951397310358,
+          -1.2714591126778674,
+          -1.3443802365681032
+        ]
+      },
+      "S": {
+        "mean_nats": -1.1046592645928664e-16,
+        "std_readout_seed_nats": 2.37055182874265e-16,
+        "min_nats": -4.612862863135047e-16,
+        "max_nats": 1.699475791681333e-16,
+        "mean_bits": -1.5936864429001778e-16,
+        "n_positive_seeds": 2,
+        "n_negative_seeds": 3,
+        "per_seed_nats": [
+          -4.612862863135047e-16,
+          -1.67924393701846e-16,
+          1.699475791681333e-16,
+          -2.3064314315675235e-16,
+          1.375766117075365e-16
+        ]
+      }
+    }
+  },
+  "e1c_heldout_scoring_semantics_verified": true,
+  "e1c_negative_components_preserved": true,
+  "e1c_blocker": null,
+  "evidence_classification": "OFFICIAL_IMPLEMENTATION_FAITHFUL; E1C_OVERFITTING_AND_NEGATIVE_HELDOUT_COMPONENTS_ARE_NOT_ADAPTER_DEFECTS AND_ARISE_FROM_OFFICIAL_ESTIMATOR_ASSUMPTIONS_AND_FINITE_SAMPLE_GENERALIZATION_WITHOUT_REGULARIZATION_OR_CHECKPOINT_SELECTION",
+  "key_findings": {
+    "official_implementation_defects_found": false,
+    "adapter_defects_found": false,
+    "implementation_fidelity": "Official functions called unchanged; only environment isolation/determinism settings (shuffle=False, num_workers=0, CPU/float32, fixed epochs) and source_train-only standardization were adapter choices; no objective, decomposition, RUS, optimizer, architecture, or training-loop change.",
+    "overfitting_mechanism": "Discriminator trained 30 epochs on source_train with no regularization, early stopping, or validation checkpoint selection reaches near-zero train CE ~0.0031-0.0042 nats while held-out source_select joint CE 4.79-5.11 nats > uniform ln(7)~1.946; log-score density-ratio estimator uses high-capacity 512-D MLP and 5-component full-covariance MargKernel with no calibration/selection, so held-out log scores and Gaussian-mixture entropy estimates do not generalize.",
+    "negative_component_mechanism": "Held-out RUS-adjusted U1/U2 are negative in all 5 seeds with large magnitudes because held-out log-score MI terms fall below in-sample entropy-scale R terms; official RUS preserves negatives in U1/U2 when R/S nonnegative; S collapses to ~0. This is estimator/assumption + finite-sample generalization behavior, not clipping or adapter bug.",
+    "official_assumptions": [
+      "Uniform-prior variational log-score MI proxy log(K)+log softmax(out)[y], not exact MI",
+      "Discriminator/classifier trained on train loader with no validation semantics; official estimation_main reports train and val LSMI after fitting train only",
+      "Default get_loader shuffle=True with 16 workers; E1C deliberately used shuffle=False/workers=0 for deterministic replay (documented, non-defect)",
+      "Official MargKernel hard-codes K=5 full-covariance lower-triangular Gaussian components with trainable weights; no regularization or sample-splitting",
+      "Official training fixed 30/30 epochs, Adam lr=1e-3 no weight decay, StepLR; no early stopping/checkpoint selection"
+    ]
+  },
+  "future_qualification_protocol": {
+    "status": "PROPOSED_NOT_EXECUTED_PENDING_EXPLICIT_APPROVAL",
+    "authorization_required": "separate researcher approval, fresh private scope/resource receipt, no confirmation access, no package installs",
+    "primary_question": "Does controlled representation-dimension/capacity/regularization reduction plus source-only checkpoint selection eliminate held-out LSMI discriminator overfitting and negative held-out components while preserving an identifiable decomposition on source_select, and how does any qualified LSMI readout compare with construction PID/EMAP/predictive diagnostics?",
+    "estimand_boundary": "Official LSMI output is uniform-prior log-score variational decomposition (natural-log nats, bits=nats/ln2), not exact MI and not equivalent to discrete construction PID, EMAP gap, or predictive risk interaction I; negative components retained unclipped and separately reported.",
+    "roles_and_selection_semantics": {
+      "fit": "source_train only; all preprocessing/PCA/discriminator/entropy/residual parameters fitted on source_train only",
+      "checkpoint_and_hyperparameter_selection": "source_select only; model state/epoch/weight_decay/dimension/capacity chosen solely by predeclared source_select selection statistic; source_select becomes selection set and is reported descriptive, never held-out generalization evidence",
+      "heldout_scoring": "source_assess (primary) and development_assess (secondary) evaluated once after source-only selection locked; no refit, no recalibration, no epoch restart based on either role; confirmation untouched",
+      "selection_statistic": "minimize source_select mean total discriminator cross-entropy = mean CE(uni1)+CE(uni2)+CE(joint) over frozen epoch checkpoints; ties broken by smaller epoch then deterministic candidate order; require finite losses and unchanged state hash across all role evaluations",
+      "do_not_select_by": "never select by LSMI synergy sign/magnitude, held-out role performance, or any mapping adapter disagreement"
+    },
+    "proposed_bounded_grid": {
+      "representation_dimension": {
+        "values": [
+          32,
+          128,
+          512
+        ],
+        "method": "deterministic source_train-only per-modality PCA directions (SVD on standardized source_train features, no target use) for D<512; D=512 is original unprojected frozen features comparator; projections applied identically to all roles"
+      },
+      "discriminator_capacity": {
+        "values": [
+          16,
+          64
+        ],
+        "method": "official cls_network architecture unchanged; hidden_dim=embed_size set to capacity value; joint discriminator input remains concatenation of two D-dimensional modalities"
+      },
+      "regularization": {
+        "values": [
+          0.0,
+          0.01
+        ],
+        "method": "Adam weight_decay added as documented training-hyperparameter deviation from official unregularized default (weight_decay=0 comparator preserves official setting); architecture/objective unchanged"
+      },
+      "checkpoint_candidates": {
+        "epochs": [
+          5,
+          10,
+          20,
+          30
+        ],
+        "evaluation": "source_select discriminator cross-entropy plus official decomposition diagnostics at each epoch checkpoint; selected epoch per config via source_select selection statistic only"
+      },
+      "frozen_seeds": [
+        0,
+        1,
+        2
+      ],
+      "total_source_train_fits_bound": 36,
+      "primary_grid_size": "3 dimensions x 2 capacities x 2 regularizations = 12 configs x 3 seeds = 36 fits",
+      "entropy_estimator": "official MargKernel K=5 full covariance unchanged; 30 entropy epochs default comparator; report entropy loss convergence per epoch; no architecture modification in primary grid",
+      "diagnostic_checks_on_selected_checkpoint": [
+        "source_select joint/unimodal CE vs initial and uniform ln(K) baseline",
+        "source_assess/development_assess joint/unimodal CE once",
+        "official decomposition R/U1/U2/S after RUS with negatives preserved",
+        "component sum identity <=1e-5",
+        "state hash invariance across all role evaluations"
+      ]
+    },
+    "predeclared_qualification_criteria_for_future_run": {
+      "discriminator_ce_generalization": "selected config qualifies estimator-input fit only if source_select and both held-out role mean joint CE <= ln(n_classes)+0.10 nats; otherwise flag SEVERE_HELDOUT_OVERFITTING_NOT_QUALIFIED",
+      "source_select_gap": "report source_select - source_train joint CE gap and require <=0.50 nats for no severe overfit; not a substitute for held-out roles",
+      "sign_stability": "across 3 frozen seeds, R/S reported with sign counts; no sign-stability claim claimed without predeclared seed criterion; any negative component retained and flagged",
+      "identity_and_state": "all selected checkpoints satisfy identity <=1e-5, finite losses/components, state invariant; otherwise candidate excluded",
+      "comparison_rule": "report unprojected official-default comparator (D=512,H=64,reg=0,epoch=30) alongside all source-only-selected configs; no positive-synergy claim from held-out near-zero/negative values",
+      "stop_rule": "if no config meets held-out CE criterion, stop LSMI decision use and mark diagnostic not qualified; do not tune on assessment roles or refit in A2-P"
+    },
+    "non_goals": [
+      "no real-data LSMI refitting in A2-P",
+      "no modification of official LSMI source",
+      "no architecture change to official MargKernel in primary grid",
+      "no equating LSMI with PID/EMAP/I",
+      "no confirmation access",
+      "no checkpoint downloads/packages/GPU inference beyond separately approved CPU plan"
+    ]
+  },
+  "no_real_data_lsmi_refit_performed": true,
+  "historical_e1c_e1b_preserved_hashes": {
+    "A1E1B_FINAL_VERIFICATION_RECEIPT.json": "e5e5859d306fc003dcea938f78a98c8096bc2c9cb8422875d98444dd80c7ca28",
+    "A1E1B_PREDICTIVE_DIAGNOSTICS_RECEIPT.json": "24ba4c0e8998eb046d71d1a4ac86c94cb17b93ae94fcda643078b7034a2a116e",
+    "A1E1B_PRE_SCORE_FREEZE_RECEIPT.json": "7d5f8e1a99c1ff8c966d45dd69105d70bd57e8f24b202b4e18734dcc377c3b39",
+    "A1E1C_FINAL_VERIFICATION_RECEIPT.json": "a66f164d1682b6cbabe36c2a2a02f5b245d1f15bd1eb43ff01faf19654e0872c",
+    "A1E1C_PRE_SCORE_FREEZE_RECEIPT.json": "be73ff22deb09ade11197739426a08aa031ddf6c1d9823820aee1a49307bbd47",
+    "A1E1C_IMPLEMENTATION_AUDIT_RECEIPT.json": "3ab7d40e6cda68f0ed08b807b04f2d1999b1c69eb34b528055b21fb31b405d0d",
+    "A1E1C_CONSTRUCTION_ORACLE_RECEIPT.json": "55ea6613224183792d909c96670fe294c6aa538b8cbe508a71989596bbfaa673",
+    "A1E1C_PID_INFORMATION_RECEIPT.json": "006964f730a024be51163859085bb94cee1195ece26f0922d0bfe088969ca162",
+    "A1E1C_LSMI_INFORMATION_RECEIPT.json": "8b9d7b989b91a45e05ff9f46b8feca488c4270cd2e167bdc5a74f774b913778e",
+    "A1E1C_GATE_D_RECEIPT.json": "1901d9c2fdce622e1e8c9fe79a465a66732de4f3b157fcd6e6663bc061de2210",
+    "A1E1C_INDEPENDENT_REPLAY_RECEIPT.json": "a3a6ae3c99ef591e9e7a7d60d3cb9a7b772490e17c16b35cc09adc3244211fdd",
+    "A1E1C_RESOURCE_ACCOUNTING_RECEIPT.json": "f3ab8ea57899680c01a1520331d66af1d59cea6dc089f2a2b7a3c409951675d9",
+    "acmmm/paper_a/a1e1c_common.py": "2baa09ce2d4800e1f21e9c69f004f6133b929d5968d560552fd070ff6786abe6",
+    "acmmm/paper_a/a1e1c_construction_oracle.py": "d32e38a9aeced1968e40e923347dc360b65502c28e002cf29bcfcdf2170550e8",
+    "acmmm/paper_a/a1e1c_pid_information.py": "e867157d1e4991a35731672530aa5ecf313c79a95f850a445475fef161af1077",
+    "acmmm/paper_a/a1e1c_lsmi_information.py": "72e909eccee822d3ef72e98bdc24e748c3640e0bf2b814305d300f6ac3228906"
+  },
+  "cpu_seconds_self": 0.108223,
+  "cpu_seconds_children": 0.017897,
+  "wall_seconds": 0.015551567077636719,
+  "gpu_hours": 0.0,
+  "private_results_sha256": "5e93bf52f6fff1c9cca57dcb3b8e55350832c6d53e811ebff637253a927f15c0",
+  "private_artifact_namespace": "acmmm-data/paper_a-a2p/lsmi_audit_v1"
+}

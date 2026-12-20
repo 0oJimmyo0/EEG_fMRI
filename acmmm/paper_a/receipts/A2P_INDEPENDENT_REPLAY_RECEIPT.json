@@ -1,0 +1,119 @@
+{
+  "schema_version": "paper_a_a2p_independent_replay_receipt_v1",
+  "status": "VERIFIED",
+  "date": "2026-12-20",
+  "base_head": "29d0e02725df66b408259e4cc9354e5265787c4c",
+  "all_checks_passed": true,
+  "total_checks": 6050,
+  "numeric_checks": 2907,
+  "provenance_checks": 3143,
+  "fail_closed_checks": 11,
+  "max_numeric_diffs_by_track": {
+    "p1": 0.0,
+    "p2": 7.254533640477234e-10,
+    "pid": 7.196935736253351e-08,
+    "p3": 0.0
+  },
+  "replay_zero_production_imports": true,
+  "replay_import_roots": [
+    "__future__",
+    "argparse",
+    "ast",
+    "fractions",
+    "hashlib",
+    "json",
+    "math",
+    "numpy",
+    "pathlib",
+    "resource",
+    "scipy",
+    "sys",
+    "time",
+    "traceback",
+    "typing"
+  ],
+  "results": {
+    "provenance": {
+      "status": "VERIFIED",
+      "scope_preflight_sha256": "ab068d6f5a50c6611717b46c45a3c4ffc197114d50c3ba173aaaca7005357c27",
+      "freeze_public_sha256": "6084949e56f6468c38bc94e97d52852fc7bc355a5bd93ede2a57ee9a0d2f019c",
+      "freeze_contract_sha256": "7e010e0f30495217a8b4b5186bc42f9de7485d575d5b58509f0d14a72d891571",
+      "amendment_v2_public_sha256": "9f9f84f86792fd8153ff69c02d7efc892351168d74e45dacc439d3c3a5a1b5b1",
+      "amendment_v3_public_sha256": "6f7e13e415fdf1fa4657f52fc1e436af00f1d320350c0a417d6cb9a04c4bb487",
+      "historical_preserved": true
+    },
+    "P1_additive_certificate": {
+      "status": "VERIFIED",
+      "all_rows_checked": 4920,
+      "deterministic_map_violations": 0,
+      "role_certificate_statuses": {
+        "source_train": "FEASIBLE_PRIMAL",
+        "source_select": "FEASIBLE_PRIMAL",
+        "source_assess": "FEASIBLE_PRIMAL",
+        "development_assess": "FEASIBLE_PRIMAL"
+      },
+      "union_status": "FEASIBLE_PRIMAL",
+      "nominal_full36_status": "FEASIBLE_PRIMAL",
+      "synthetic_statuses": {
+        "OR": "FEASIBLE_PRIMAL",
+        "AND": "FEASIBLE_PRIMAL",
+        "XOR": "INFEASIBLE_FARKAS",
+        "NOISY_XOR_0P1": "NOT_APPLICABLE_STOCHASTIC",
+        "ADDITIVE_LOGIT_SYNERGY_BETA4": "ADDITIVE_LOG_ODDS_IDENTITY_CERTIFIED",
+        "ADDITIVE_MULTICLASS_SLOPE4": "FEASIBLE_PRIMAL"
+      },
+      "public_receipt_sha256": "b07f5f623ee1047409705f582d49e89c526fe3a85331809af4de277194fd84e7",
+      "npz_keys_count": 30
+    },
+    "P2_pid_sensitivity": {
+      "status": "VERIFIED",
+      "n_runs": 123,
+      "max_P_reconstruction_abs_diff": 0.0,
+      "max_control_component_diff_vs_e1c_nats": 0.0,
+      "max_control_objective_diff_vs_e1c_nats": 0.0,
+      "exact_S_nats": {
+        "fine_4x4": 0.6931471805138678,
+        "coarse_mapA_2x2": 0.6931471798344919,
+        "coarse_mapAprime_2x2": 0.16782586031889707
+      },
+      "negative_component_count": 12,
+      "public_receipt_sha256": "3e69de0c5235c34891f2cd6250c2ae4c0e588311a144913f77fabbf226b0a4c1"
+    },
+    "P3_lsmi_audit": {
+      "status": "VERIFIED",
+      "evidence_classification": "OFFICIAL_IMPLEMENTATION_FAITHFUL; E1C_OVERFITTING_AND_NEGATIVE_HELDOUT_COMPONENTS_ARE_NOT_ADAPTER_DEFECTS AND_ARISE_FROM_OFFICIAL_ESTIMATOR_ASSUMPTIONS_AND_FINITE_SAMPLE_GENERALIZATION_WITHOUT_REGULARIZATION_OR_CHECKPOINT_SELECTION",
+      "public_receipt_sha256": "0a292b14b5cdb2d6a289ad6f736822e80d58b12a78bbe3db51b9784a7f6e6e92",
+      "future_grid_bound": 36
+    },
+    "P4_prospective_protocol": {
+      "status": "VERIFIED",
+      "protocol_canonical_sha256": "b9c758a697c290de9f71aff1a4508bee301b008165c77a12a7a68383b7a75aa7",
+      "public_receipt_sha256": "66a0073121613ea7b0d02bb2d54184cea2cae0d55df19b88e4f73ea15eed760d"
+    },
+    "P5_second_benchmark_audit": {
+      "status": "VERIFIED",
+      "proposal_canonical_sha256": "a03eb3706c26a2d5e0b8f7b3ec67fb1329c38eee6c3b250158617d86d1546fb8",
+      "public_receipt_sha256": "46837e1522273af01cf9fa87bbf87ca674de260b41250dd4e8cc51770daa8981",
+      "decision": "SECOND_BENCHMARK_PROPOSAL_PREPARED_BUT_BLOCKED_PENDING_RESEARCHER_LICENSE_REGISTRATION_MANIFEST_AND_APPROVAL"
+    }
+  },
+  "fail_closed_results": {
+    "self_imports_are_clean": true,
+    "tampered_production_import_detected": true,
+    "P1_primal_tamper_rejected": true,
+    "P1_farkas_tamper_rejected": true,
+    "P2_Q_marginal_tamper_rejected": true,
+    "P2_sample_mapping_tamper_rejected": true,
+    "P3_tamper_rejected": true,
+    "P4_protocol_tamper_rejected": true,
+    "P5_img_tamper_rejected": true,
+    "historical_gate_d_tamper_rejected": true,
+    "freeze_code_hash_tamper_rejected": true
+  },
+  "cpu_seconds_self": 0.546859,
+  "cpu_seconds_children": 0.019464,
+  "wall_seconds": 0.3985908031463623,
+  "gpu_hours": 0.0,
+  "private_results_sha256": "c82137a67c092b4894e7b45f27115d479497844a954b8c024c385c0021a38bbe",
+  "private_artifact_namespace": "acmmm-data/paper_a-a2p/replay_v1"
+}
