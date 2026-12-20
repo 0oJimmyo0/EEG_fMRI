@@ -18,25 +18,73 @@
     "partition_manifest_path": "acmmm/paper_b/cmj0a/HMC_FROZEN_PARTITION_MANIFEST.json",
     "partition_manifest_sha256": "d530c490162761aaccf1cd9abd71f9613f639dc1848527a1f9aed5c63e5c9d07",
     "partition_payload_sha256": "936543aa0c3e3d780c2cd7f1923d8ef5198ebf6f426970acc64ec2153a487b94",
-    "counts": {"source_train": 90, "validation": 20, "dev_test": 20, "sealed_final_test": 21},
+    "counts": {
+      "source_train": 90,
+      "validation": 20,
+      "dev_test": 20,
+      "sealed_final_test": 21
+    },
     "all_130_authorized_subjects_retained": true,
     "sealed_access_forbidden": true
   },
   "architecture": {
     "framework": "PyTorch 2.12.1 CPU/GPU",
-    "modalities": ["EEG", "EOG", "EMG", "ECG"],
-    "input_layout": {"EEG": 4, "EOG": 2, "EMG": 1, "ECG": 1},
+    "modalities": [
+      "EEG",
+      "EOG",
+      "EMG",
+      "ECG"
+    ],
+    "input_layout": {
+      "EEG": 4,
+      "EOG": 2,
+      "EMG": 1,
+      "ECG": 1
+    },
     "branch_encoders": {
       "independent_per_modality": true,
-      "stem": {"type": "Conv1d", "out_channels": 32, "kernel_size": 15, "stride": 5, "padding": 7, "bias": false, "norm": "BatchNorm1d(32, eps=1e-5, momentum=0.1, affine=true)", "activation": "ReLU"},
+      "stem": {
+        "type": "Conv1d",
+        "out_channels": 32,
+        "kernel_size": 15,
+        "stride": 5,
+        "padding": 7,
+        "bias": false,
+        "norm": "BatchNorm1d(32, eps=1e-5, momentum=0.1, affine=true)",
+        "activation": "ReLU"
+      },
       "residual_blocks": [
-        {"out_channels": 32, "stride": 2, "conv1": "Conv1d(32,32,k=5,s=2,p=2,bias=false)", "conv2": "Conv1d(32,32,k=5,s=1,p=2,bias=false)", "shortcut": "Conv1d(32,32,k=1,s=2,p=0,bias=false)+BN1d(32)"},
-        {"out_channels": 64, "stride": 2, "conv1": "Conv1d(32,64,k=5,s=2,p=2,bias=false)", "conv2": "Conv1d(64,64,k=5,s=1,p=2,bias=false)", "shortcut": "Conv1d(32,64,k=1,s=2,p=0,bias=false)+BN1d(64)"},
-        {"out_channels": 128, "stride": 2, "conv1": "Conv1d(64,128,k=5,s=2,p=2,bias=false)", "conv2": "Conv1d(128,128,k=5,s=1,p=2,bias=false)", "shortcut": "Conv1d(64,128,k=1,s=2,p=0,bias=false)+BN1d(128)"}
+        {
+          "out_channels": 32,
+          "stride": 2,
+          "conv1": "Conv1d(32,32,k=5,s=2,p=2,bias=false)",
+          "conv2": "Conv1d(32,32,k=5,s=1,p=2,bias=false)",
+          "shortcut": "Conv1d(32,32,k=1,s=2,p=0,bias=false)+BN1d(32)"
+        },
+        {
+          "out_channels": 64,
+          "stride": 2,
+          "conv1": "Conv1d(32,64,k=5,s=2,p=2,bias=false)",
+          "conv2": "Conv1d(64,64,k=5,s=1,p=2,bias=false)",
+          "shortcut": "Conv1d(32,64,k=1,s=2,p=0,bias=false)+BN1d(64)"
+        },
+        {
+          "out_channels": 128,
+          "stride": 2,
+          "conv1": "Conv1d(64,128,k=5,s=2,p=2,bias=false)",
+          "conv2": "Conv1d(128,128,k=5,s=1,p=2,bias=false)",
+          "shortcut": "Conv1d(64,128,k=1,s=2,p=0,bias=false)+BN1d(128)"
+        }
       ],
       "residual_order": "x -> Conv1d -> BN1d -> ReLU -> Conv1d -> BN1d + shortcut -> ReLU; conv biases false; BN1d eps=1e-5 momentum=0.1 affine=true track_running_stats=true",
       "output_pool": "AdaptiveAvgPool1d(1) then flatten to 128",
-      "expected_feature_lengths": [3000, 600, 300, 150, 75]
+      "expected_feature_lengths": [
+        3000,
+        600,
+        300,
+        150,
+        75
+      ]
     },
     "fusion": {
       "gate_per_modality": "Linear(128,32,bias=True) -> Tanh -> Linear(32,1,bias=False)",
@@ -49,7 +97,12 @@
     "frozen_parameter_count": {
       "total": 727173,
       "trainable": 727173,
-      "branches": {"EEG": 178432, "EOG": 177472, "EMG": 176992, "ECG": 176992},
+      "branches": {
+        "EEG": 178432,
+        "EOG": 177472,
+        "EMG": 176992,
+        "ECG": 176992
+      },
       "fusion": 16640,
       "classifier": 645,
       "derivation": "independent layer arithmetic verified against named-parameter sum"
@@ -57,7 +110,13 @@
   },
   "training": {
     "objective": "standard unweighted cross-entropy over five classes W/N1/N2/N3/R",
-    "class_order": ["W", "N1", "N2", "N3", "R"],
+    "class_order": [
+      "W",
+      "N1",
+      "N2",
+      "N3",
+      "R"
+    ],
     "loss_weights": "none",
     "optimizer": "AdamW(betas=(0.9,0.999), eps=1e-8, lr=1e-3, weight_decay=1e-4)",
     "batch_size": 128,
@@ -65,9 +124,16 @@
     "max_epochs": 30,
     "early_stopping_patience": 7,
     "lr_schedule": "torch.optim.lr_scheduler.CosineAnnealingLR(T_max=30, eta_min=1e-5), stepped once per epoch after optimizer/epoch",
-    "gradient_clipping": {"max_norm": 5.0, "norm_type": 2.0},
+    "gradient_clipping": {
+      "max_norm": 5.0,
+      "norm_type": 2.0
+    },
     "precision": "FP32 only; no AMP and no TF32 (torch.backends.cuda.matmul.allow_tf32=false, cudnn.allow_tf32=false)",
-    "seeds": [2027, 2028, 2029],
+    "seeds": [
+      2027,
+      2028,
+      2029
+    ],
     "determinism": "seed Python random, NumPy, torch, torch.cuda manually; torch.use_deterministic_algorithms(true); cuDNN deterministic=true benchmark=false; DataLoader num_workers=0, shuffle=true with torch.Generator seeded by training seed, drop_last=false",
     "training_partition": "source_train only",
     "checkpoint_selection": {
@@ -77,18 +143,59 @@
       "early_stopping": "stop after 7 consecutive epochs without strict improvement of validation primary subject-macro Macro-F1 or at max 30 epochs; restore best checkpoint",
       "dev_test_forbidden": true
     },
-    "required_reporting": ["primary subject-macro Macro-F1", "fixed-five-class subject-macro Macro-F1", "balanced accuracy", "accuracy", "per-class F1", "N1-F1", "parameter count", "training cost"]
+    "required_reporting": [
+      "primary subject-macro Macro-F1",
+      "fixed-five-class subject-macro Macro-F1",
+      "balanced accuracy",
+      "accuracy",
+      "per-class F1",
+      "N1-F1",
+      "parameter count",
+      "training cost"
+    ]
   },
   "preprocessing": {
     "native_sampling_rate_hz": 256,
     "physical_units": "uV",
-    "channel_order": ["EEG F4-M1", "EEG C4-M1", "EEG O2-M1", "EEG C3-M2", "EOG E1-M2", "EOG E2-M2", "EMG chin", "ECG"],
-    "modality_slices": {"EEG": [0, 4], "EOG": [4, 6], "EMG": [6, 7], "ECG": [7, 8]},
+    "channel_order": [
+      "EEG F4-M1",
+      "EEG C4-M1",
+      "EEG O2-M1",
+      "EEG C3-M2",
+      "EOG E1-M2",
+      "EOG E2-M2",
+      "EMG chin",
+      "ECG"
+    ],
+    "modality_slices": {
+      "EEG": [
+        0,
+        4
+      ],
+      "EOG": [
+        4,
+        6
+      ],
+      "EMG": [
+        6,
+        7
+      ],
+      "ECG": [
+        7,
+        8
+      ]
+    },
     "epoch_seconds": 30,
     "native_samples_per_epoch": 7680,
     "target_sampling_rate_hz": 100,
     "target_samples_per_epoch": 3000,
-    "stage_codes": ["W", "N1", "N2", "N3", "R"],
+    "stage_codes": [
+      "W",
+      "N1",
+      "N2",
+      "N3",
+      "R"
+    ],
     "authoritative_stage_source": {
       "file": "SNXXX_sleepscoring.edf",
       "parser": "EDF+ TAL annotations whose description is exactly 'Sleep stage W'/'Sleep stage N1'/'Sleep stage N2'/'Sleep stage N3'/'Sleep stage R' and duration exactly 30.0 s",
@@ -99,7 +206,24 @@
       "library": "scipy.signal",
       "design": "butter(order=4, Wn=bands_hz, btype='bandpass', fs=256, output='sos')",
       "application": "sosfiltfilt(sos, x, axis=-1) with SciPy 1.17.0 defaults (padtype='odd', padlen=None), applied independently to each completed epoch per channel in float64 physical uV",
-      "bands_hz": {"EEG": [0.3, 35.0], "EOG": [0.3, 35.0], "EMG": [10.0, 45.0], "ECG": [0.5, 40.0]}
+      "bands_hz": {
+        "EEG": [
+          0.3,
+          35.0
+        ],
+        "EOG": [
+          0.3,
+          35.0
+        ],
+        "EMG": [
+          10.0,
+          45.0
+        ],
+        "ECG": [
+          0.5,
+          40.0
+        ]
+      }
     },
     "resampling": {
       "library": "scipy.signal.resample_poly",
@@ -116,7 +240,10 @@
       "median": "q50",
       "iqr": "q75 - q25",
       "formula": "(x.astype(float64) - median) / max(iqr, 1e-6)",
-      "clip": [-20.0, 20.0],
+      "clip": [
+        -20.0,
+        20.0
+      ],
       "output_dtype": "float32",
       "artifact_samples_included": true,
       "frozen_source_only": true
@@ -132,15 +259,60 @@
       "signal_files": "cache/<split>/signals/<SNXXX>.h5; separate from label files",
       "label_files": "cache/<split>/labels/<SNXXX>.npy int8 stage labels (W=0,N1=1,N2=2,N3=3,R=4); no labels in signal HDF5",
       "signals_dataset": "signals float32 shape (n_epochs,8,3000), compression='lzf', chunks=(1,8,3000)",
-      "metadata_datasets": ["epoch_onsets_seconds float64", "epoch_original_index int32", "raw_max_adjacent_jump float32", "raw_clipped_fraction float32", "high_clipping_flag uint8"],
-      "attrs_required": ["subject_id", "partition", "source_manifest_sha256", "partition_manifest_sha256", "channel_order", "modality_slices", "native_sr", "target_sr", "filter_bands", "resample_up", "resample_down", "source_stats_sha256", "preprocessing_hash", "class_map", "recording_channel_clipped_fraction"],
+      "metadata_datasets": [
+        "epoch_onsets_seconds float64",
+        "epoch_original_index int32",
+        "raw_max_adjacent_jump float32",
+        "raw_clipped_fraction float32",
+        "high_clipping_flag uint8"
+      ],
+      "attrs_required": [
+        "subject_id",
+        "partition",
+        "source_manifest_sha256",
+        "partition_manifest_sha256",
+        "channel_order",
+        "modality_slices",
+        "native_sr",
+        "target_sr",
+        "filter_bands",
+        "resample_up",
+        "resample_down",
+        "source_stats_sha256",
+        "preprocessing_hash",
+        "class_map",
+        "recording_channel_clipped_fraction"
+      ],
       "label_isolation": "training scripts read source_train signals/labels and validation signals/labels only; validation tuning reads validation only; dev_test labels readable only by explicit dev-test evaluation script with allow flag after checkpoint/config hashes are frozen; dev_test signals never used for architecture/training/tuning selection; separate signal/label files and access guards; sealed subjects always rejected"
     },
-    "prohibitions": ["no whole-target-recording normalization", "no future-epoch filtering", "no target-derived statistics", "no channel masking", "no imputation", "no subject exclusion", "no anomaly-specific repair in primary baseline"],
-    "repository_preprocessing_hash": "sha256 of preprocessing.py + CMJ_0B_PROTOCOL_FROZEN.json recorded with cache provenance"
+    "prohibitions": [
+      "no whole-target-recording normalization",
+      "no future-epoch filtering",
+      "no target-derived statistics",
+      "no channel masking",
+      "no imputation",
+      "no subject exclusion",
+      "no anomaly-specific repair in primary baseline"
+    ],
+    "repository_preprocessing_hash": "sha256 of preprocessing.py + CMJ_0B_PROTOCOL_FROZEN.json recorded with cache provenance",
+    "raw_edf_channel_order": [
+      "EEG F4-M1",
+      "EEG C4-M1",
+      "EEG O2-M1",
+      "EEG C3-M2",
+      "EMG chin",
+      "EOG E1-M2",
+      "EOG E2-M2",
+      "ECG"
+    ],
+    "canonical_cache_reorder": "map raw EDF labels by label name to protocol channel_order; cache signals stored in protocol channel_order (EEG[4],EOG[2],EMG[1],ECG[1]) with respective modality slices"
   },
   "methods": {
-    "allowed": ["Source-Only", "BN-Adapt", "Tent-PU"],
+    "allowed": [
+      "Source-Only",
+      "BN-Adapt",
+      "Tent-PU"
+    ],
     "source_only": "frozen source checkpoint in eval mode, source BN running statistics, no updates",
     "bn_adapt": "stateless target-block BN-Adapt: frozen source parameters, no optimizer; for each block, BN1d layers use current-block batch statistics only (track_running_stats disabled, no running-stat carryover), predict that block; reset/reload source checkpoint at every subject/regime boundary",
     "tent_pu": {
@@ -169,20 +341,58 @@
     },
     "noise_seed_law": "per subject/modality: seed = int.from_bytes(sha256(f'cmj0b_noise_v1|{subject_id}|{modality}'.encode()).digest()[:8], 'little'); np.random.Generator(np.random.PCG64(seed)).standard_normal(shape=(n_epochs,C_mod,3000), dtype=float32); identical realization across all methods and training seeds; paired hashes verified",
     "conditions": {
-      "dropout": {"modalities": ["EEG", "EOG", "EMG", "ECG"], "operator": "persistent zero-fill all channels/epochs of selected modality in normalized inputs", "insertion": "entire recording from first epoch"},
-      "noise": {"modalities": ["EEG", "EOG", "EMG", "ECG"], "operator": "persistent additive post-normalization Gaussian noise sigma=3.0 in normalized units, generated per element for selected modality, then clip selected modality values to [-20,20]", "insertion": "entire recording from first epoch"},
-      "primary_qualifying_conditions": ["EEG_dropout", "EEG_noise"],
-      "secondary_conditions": ["EOG_dropout", "EMG_dropout", "ECG_dropout", "EOG_noise", "EMG_noise", "ECG_noise"],
+      "dropout": {
+        "modalities": [
+          "EEG",
+          "EOG",
+          "EMG",
+          "ECG"
+        ],
+        "operator": "persistent zero-fill all channels/epochs of selected modality in normalized inputs",
+        "insertion": "entire recording from first epoch"
+      },
+      "noise": {
+        "modalities": [
+          "EEG",
+          "EOG",
+          "EMG",
+          "ECG"
+        ],
+        "operator": "persistent additive post-normalization Gaussian noise sigma=3.0 in normalized units, generated per element for selected modality, then clip selected modality values to [-20,20]",
+        "insertion": "entire recording from first epoch"
+      },
+      "primary_qualifying_conditions": [
+        "EEG_dropout",
+        "EEG_noise"
+      ],
+      "secondary_conditions": [
+        "EOG_dropout",
+        "EMG_dropout",
+        "ECG_dropout",
+        "EOG_noise",
+        "EMG_noise",
+        "ECG_noise"
+      ],
       "secondary_cannot_trigger_progression": true
     }
   },
   "validation_tuning": {
     "partition": "validation_only",
     "method": "Tent-PU",
-    "grid_learning_rates": [0.0001, 0.0003, 0.001],
-    "grid_steps": [1, 3],
+    "grid_learning_rates": [
+      0.0001,
+      0.0003,
+      0.001
+    ],
+    "grid_steps": [
+      1,
+      3
+    ],
     "criterion": "per source seed, mean of validation primary subject-macro Macro-F1 over clean shuffled and clean chronological regimes",
-    "tie_break": ["fewer steps", "lower learning rate"],
+    "tie_break": [
+      "fewer steps",
+      "lower learning rate"
+    ],
     "freeze_before_dev_test": "selected per-seed configs, checkpoint hashes and protocol hash frozen; no dev_test performance for tuning"
   },
   "metrics_inference": {
@@ -190,7 +400,11 @@
       "name": "primary subject-macro Macro-F1",
       "eligible_classes": "classes present in each subject's ground truth only; same eligible class set for all methods, regimes and seeds",
       "definition": "per-subject/per-seed mean F1 over eligible classes (zero_division=0), then average subjects equally, then average seeds",
-      "used_for": ["source checkpoint selection", "Tent-PU validation tuning", "progression gates and contrasts"]
+      "used_for": [
+        "source checkpoint selection",
+        "Tent-PU validation tuning",
+        "progression gates and contrasts"
+      ]
     },
     "secondary_metrics": {
       "fixed_five_class_subject_macro_macro_f1": "per-subject macro over all five classes with absent true class F1=0, average subjects and seeds",
@@ -218,7 +432,14 @@
     },
     "multiplicity": {
       "primary_family_size": 6,
-      "primary_contrasts": ["BN-Adapt chronology interaction", "Tent-PU chronology interaction", "BN-Adapt EEG_dropout gain", "Tent-PU EEG_dropout gain", "BN-Adapt EEG_noise gain", "Tent-PU EEG_noise gain"],
+      "primary_contrasts": [
+        "BN-Adapt chronology interaction",
+        "Tent-PU chronology interaction",
+        "BN-Adapt EEG_dropout gain",
+        "Tent-PU EEG_dropout gain",
+        "BN-Adapt EEG_noise gain",
+        "Tent-PU EEG_noise gain"
+      ],
       "primary_adjusted_two_sided_level": "1 - 0.05/6 (Bonferroni)",
       "secondary_family_size": 12,
       "secondary_contrasts": "BN-Adapt and Tent-PU gains for the six remaining corruption conditions EOG/EMG/ECG dropout/noise",
@@ -277,6 +498,15 @@
     "basis": "Authoritative CMJ-0B specification plus explicit amendments in Final Protocol Resolution and Authorized Execution prompt; all 29 prior decision IDs resolved without another approval round.",
     "real_data_execution_authorized_after_freeze": true,
     "sealed_access_forbidden": true,
-    "forbidden_methods": ["CM-JEPA-TTA", "SIGReg adaptation", "SAR", "EATA", "READ", "ATTA"]
-  }
+    "forbidden_methods": [
+      "CM-JEPA-TTA",
+      "SIGReg adaptation",
+      "SAR",
+      "EATA",
+      "READ",
+      "ATTA"
+    ]
+  },
+  "protocol_revision": "v1.1_raw_edf_order_clarification_no_method_change",
+  "previous_frozen_sha256": "9d6066ead6ab1342d5e30b27628e0cd53707c104acfeb1a63eee2bee9bb2f546"
 }
