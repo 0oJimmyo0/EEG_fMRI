@@ -8,39 +8,46 @@ interpretation. **An explicit researcher-authorized stage transition may update
 this file before execution** (as recorded below for P4-S0); ambiguous,
 historical or implicit instructions never authorize a transition.
 
-Last updated for **P7-A1a bounded three-participant ds003768 EEG-fMRI technical
-pilot COMPLETE — TECHNICAL_NO_GO; independent verification PASS; STOP after
-P7-A1a; P7-A1b/P7-B/P6-A1b/P6-B0/P6-B1/P6-C/P6-D and all subsequent stages NOT
-AUTHORIZED.** Starting from verified base commit
-`ae8420a6e159756e2340eae64b8f3d4e9d259258` on `codex/t0-transfer` (draft PR
-#3), under explicit researcher authorization for P7-A1a only (exactly 3
-metadata-selected participants, one rest run each, task-local isolated
-environment, zero GPU/checkpoints/shared-env edits). Public-safe deliverables,
-synthetic fixtures, scripts, independent verifier and receipt are under
-`pilot/transfer/p7/p7a1a/`. Acquisition PASS 31/31 allowlisted objects /
-836,738,141 B with pre/post checksum/size verification; synchronization PASS
-all 3 runs (286 R128 = 286 BOLD volumes, TR 2.1 s, max mapping residual 2.4 ms,
-no dummy-volume invention); gradient AAS PASS all 3 runs (ratios
-1.28e-4/1.41e-4/6.72e-4 ≤0.10); synthetic fixtures PASS 7/7 under documented
-V2 implementation; hard immutable failures: real cardiac/BCG template ratio
-0.5086/0.5801/0.6478 all >0.30, pilot_B required-19 flatline channel (no
-interpolation), contiguous support longest 115/0/238 frames all <240 and total
-valid 228/0/256 (A/B total <240); full real fMRIPrep motion/registration/SDC
-not executed within caps (PARTIAL), actual NIfTI geometry/fieldmap checks and
-synthetic spatial/DiFuMo-64 semantics completed. Post-payload Amendments V1/V2
-are transparently recorded; no fresh researcher authorization for V2 was
-recorded, and NO_GO holds under both frozen v1 (synthetic BCG retention
-failure) and V2 diagnostics (real BCG failure), independently of channel and
-support failures. Resources respected: payload 836,738,141 B ≤2 GB;
-source/dependency ~460.4 MB apparent ≤2 GB; storage ~1.34 GB apparent /
-2.3 GiB block ≤20 GB; CPU conservative 1.20 core-hours ≤24 including failed
-attempts; 0 GPU/checkpoints; no scientific fitting/scoring, EEG model
-extraction, real DiMo target generation, EEG–BOLD association, evaluation
-outcome access or cohort acquisition. Preserve P1–P7-A0 artifacts
-byte-identically; NeuroBOLT development remains CLOSED/former locked-test
-EXPOSED, ACM MM isolation, ds006040 restrictions, NATVIEW NO-GO and
-EEGPT/REVE blockers preserved. STOP after P7-A1a; proposed P7-A1b remediation
-in `P7A1A_NEXT_STAGE_PROPOSAL.md` is NOT AUTHORIZED.
+Last updated for **P6-B0 scientific protocol freeze and execution readiness COMPLETE
+— decision `READY_FOR_P6_B1` (planning/source/metadata-allocation/synthetic
+verification only); independent verification PASS (`130 checks / 0 failures`);
+STOP after P6-B0; P6-B1/P6-C/P6-D/P6-A1b/P7-A1a-R/P7-A1b/P7-B and all subsequent
+stages NOT AUTHORIZED.** Starting from verified base commit
+`61340753c36547be3aedf0f7ce13016765b9663b` on `codex/t0-transfer` (draft PR #3).
+Public-safe deliverables, frozen config/representation contracts, anonymized
+432-allocation manifest, scripts/utilities, synthetic tests, independent
+verifier, verification receipt, resource erratum and P6-B1 proposal are under
+`pilot/transfer/p6/p6b0/`. P6-B0 executed zero real feature extraction, model
+inference, BOLD target decoding, scientific fitting/scoring, GPU jobs, neural
+payload acquisition, checkpoint downloads or shared-environment edits; P6-B0
+private root `18,873 B` apparent (<0.5 MB cap), conservative CPU `<0.25` of
+4.0 core-h, GPU0. Frozen P6-B0 design uses only the existing 12-participant/
+15-training-scan NeuroBOLT discovery cohort (development CLOSED, former
+locked-test EXPOSED/unavailable), all six P6-A1-qualified families
+(C1,C2,F1,F2,M1,M2), 19ch common primary comparison + separate 26ch bridge
+(C1,C2,F1,F2), B1440/B720 primary budgets + B360 supporting sensitivity,
+N3/N9 primary allocation + N6 supporting, 4 participant-disjoint outer
+folds×12 draws balanced BIBD/N6-complement/N9 allocations, matched contiguous
+support, identical allocation/inner manifests across representations,
+participant-disjoint 3-fold nested validation, extended 13-point α grid +
+historical 11-point sensitivity + Arm C fixed-df rho0.01 + training-only PCA
+ranks64/128, common-reference participant/ROI-macro NMSE primary and preserved
+historical P5 sign convention (`G_r=NMSE_r(N3)−NMSE_r(N9)`,
+`I_r=G_r−G_C1`; negative I = smaller diversity benefit vs C1), primary
+family 10 tests with Holm FWER0.05 and exact 2^12 sign-flip tests, practical
+magnitude ≥0.01 and consistency ≥9/12, full uncertainty/training-universe
+reporting, five-seed F1/F2 random-control plan (P6-C) and mechanistic/
+normalization/UBM RobustScaler plan (P6-D). F3 EEGPT/F4 REVE remain blocked;
+no independent-cohort or causal claims. `P6B0_RESOURCE_PLAN.md` recalculates
+P6-B1/C/D counts/caches/predictions/fit storage/runtime and proposes fresh caps
+(P6-B1 CPU24/GPU6/storage40GB; P6-C CPU12/GPU4/storage10GB; P6-D CPU12/GPU1/
+storage10GB—all NOT AUTHORIZED); `P6B0_RESOURCE_REPORT_ERRATUM.md` records
+prior resource-report discrepancies prospectively without modifying historical
+artifacts. P7-A1a `TECHNICAL_NO_GO` is accepted; P7-A1a-R/P7-A1b deferred
+without permanently retiring ds003768; P4-S0 NO-GO, NATVIEW infeasibility,
+ds006040 restrictions, NeuroBOLT development CLOSED/former locked-test EXPOSED,
+ACM MM isolation and EEGPT/REVE blockers preserved. **STOP after P6-B0; do not
+begin P6-B1/P6-C/P6-D or any P7 stage automatically.**
 
 Prior record preserved: **P6-A1 official foundation model implementation, temporal
 harmonization and runtime qualification COMPLETE — technical source/
@@ -76,6 +83,22 @@ NOT AUTHORIZED). Public-safe P6-A1 deliverables are under
 final public artifacts (`P6A1_VERIFICATION_RECEIPT.json`,
 `P6A1_INDEPENDENT_VERIFICATION_RECEIPT.json`). STOP after P6-A1; do not begin
 P6-A1b/P6-B0/P6-B1/P6-C/P6-D/P7 automatically.**
+
+- **P6-B0 COMPLETE — SCIENTIFIC PROTOCOL FREEZE AND EXECUTION READINESS;
+  DECISION `READY_FOR_P6_B1` (PLANNING READINESS ONLY); INDEPENDENT
+  VERIFICATION PASS (`130 checks / 0 failures`); STOP AFTER P6-B0.**
+  Public-safe deliverables/config/contracts/432-allocation anonymized manifest/
+  utilities/tests/verifier/receipt/resource erratum/P6-B1 proposal under
+  `pilot/transfer/p6/p6b0/`; frozen config SHA-256
+  `3ef118584accb3e46152afc2d6a12351edb150bb0a41ce3a47529c476f3bab92`,
+  manifest SHA-256 `692ff8d12b58274d1e4c2ac905ab1c0bd8f951e79edae36676e0f6f7ae44215b`.
+  Exact budgets/allocation/balance/temporal nesting/inner partitions/estimand
+  signs/aggregation/uncertainty/Holm+exact-sign-flip/Ridge-df/PCA/reference/
+  failure semantics and P6-A1/P5/P3/P4B/P7-A1a preservation verified; P6-B1
+  matrix recalculated with resource caps proposed (not authorized); erratum
+  recorded. Zero real feature extraction, inference, target decoding,
+  scientific fitting/scoring, GPU, payload, checkpoints or shared-env edits.
+  P6-B1/P6-C/P6-D NOT AUTHORIZED; stop after P6-B0.
 
 - **P7-A1a COMPLETE — BOUNDED THREE-PARTICIPANT ds003768 TECHNICAL PILOT;
   TECHNICAL_NO_GO; INDEPENDENT VERIFICATION PASS; STOP AFTER P7-A1a.**

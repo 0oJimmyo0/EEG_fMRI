@@ -7,6 +7,32 @@ was deleted, moved, or modified by R0; before/after SHA-256 evidence is in
 `docs/R0_PRESERVED_ARTIFACT_HASHES.json` and
 [R0_VERIFICATION_REPORT.md](R0_VERIFICATION_REPORT.md).
 
+## P6-B0 protocol, allocation and synthetic verifier utilities
+
+- `pilot/transfer/p6/p6b0/p6b0_protocol.py` — public-safe deterministic
+  protocol/allocation manifest generator for P6-B0 (AG(2,3) BIBD N3,
+  complement N6, all-nine N9, full-support common-quantile contiguous segments,
+  participant-disjoint 3-fold inner partitions, NumPy PCG64
+  `default_rng`); `--check` verifies deterministic manifest; metadata-only,
+  no real participant identifiers or payload.
+- `pilot/transfer/p6/p6b0/p6b0_reference.py` — synthetic-only reference math
+  for training-only StandardScaler/Ridge SVD/effective df/bisection/PCA,
+  common-reference metrics, G/I sign conventions, exact sign-flip, Holm and
+  bootstrap/paired-t diagnostics; no real data/fits.
+- `pilot/transfer/p6/p6b0/test_p6b0.py` — 29 synthetic/contract tests
+  (positive/negative/null/failure, allocation/balance/nesting/inner,
+  sign-flip/Holm, Ridge/df/PCA, historical contract preservation); PASS.
+- `pilot/transfer/p6/p6b0/p6b0_independent_verify.py` — independent public-safe
+  verifier with separately written allocation/manifest reconstruction,
+  P6-A1/P5/P3/P4B/P7-A1a hash/status preservation checks, synthetic
+  metric/estimand/uncertainty/Ridge-df/PCA/failure tests, resource arithmetic,
+  public-safety scan and fresh production test/manifest execution; final PASS
+  130 checks/0 failures, writes `P6B0_VERIFICATION_RECEIPT.json`.
+- P6-B0 is planning/readiness only (decision `READY_FOR_P6_B1`); no real
+  feature extraction, fitting/scoring, GPU, payload or stage progression is
+  authorized. P6-B1/C/D execution scripts/targets are not created/launched
+  here.
+
 ## P7-A1a scripts and verifier note
 
 - `pilot/transfer/p7/p7a1a/p7a1a_fetch_payload.py` — bounded allowlist-only

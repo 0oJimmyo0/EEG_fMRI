@@ -7,6 +7,63 @@ evidence fields see [EVIDENCE_REGISTRY.md](EVIDENCE_REGISTRY.md). Historical
 negative results, failed gates, repaired implementation histories and original
 receipts are preserved; nothing here should be read as authorizing execution.
 
+## P6-B0 scientific protocol freeze and execution readiness (2026-12-20)
+
+- **Authorization/scope:** planning, source inspection, metadata-only allocation
+  preparation and synthetic implementation verification only from verified
+  base commit `61340753c36547be3aedf0f7ce13016765b9663b`; ≤4 CPU-core-hours,
+  ≤500 MB new private storage, 0 GPU, 0 neural payload, 0 checkpoints;
+  no real feature extraction, model inference, BOLD target decoding,
+  scientific fitting/scoring, shared-environment edits or ACM MM changes.
+  P7-A1a `TECHNICAL_NO_GO` accepted; P7-A1a-R/P7-A1b deferred without
+  permanently retiring ds003768; unresolved causal explanations preserved as
+  hypotheses.
+- **Frozen design:** existing 12-participant/15-training-scan NeuroBOLT
+  discovery cohort only (dev CLOSED; former locked-test EXPOSED/unavailable);
+  all six P6-A1-qualified families C1,C2,F1,F2,M1,M2 with EEGPT/REVE blocked;
+  common 19-channel primary comparison + separate historical 26-channel bridge
+  C1/C2/F1/F2; B1440/B720 primary budgets + B360 supporting; N3 vs N9 primary
+  allocation + N6 supporting; four participant-disjoint outer folds×12 draws
+  balanced AG(2,3) BIBD N3 / complement N6 / all-nine N9 allocations with
+  matched contiguous 501-frame full-support windows and identical manifests
+  across representations; participant-disjoint 3-fold nested validation;
+  extended 13-point normalized-alpha grid + historical 11-point sensitivity +
+  Arm C fixed effective-df rho0.01 + training-only PCA ranks64/128;
+  common-reference participant/ROI macro NMSE primary with supporting
+  raw MSE/budget-local NMSE/Pearson r/R²/bias/prediction variance; preserved
+  P5 sign convention `G_r=NMSE_r(N3)−NMSE_r(N9)`, `I_r=G_r−G_C1` (negative I
+  means smaller diversity benefit relative to C1, not necessarily better
+  absolute prediction). Primary family 10 tests (5 non-reference
+  representations×2 primary budgets) with Holm FWER0.05, exact 2^12 sign-flip
+  participant-level tests, practical magnitude |I|≥0.01, participant
+  consistency ≥9/12, full participant/training-universe/draw/ROI uncertainty
+  reporting; F1/F2 five-seed random-control plan (P6-C); mechanistic/
+  normalization/UBM RobustScaler plan (P6-D); no independent-cohort or causal
+  claims.
+- **Deliverables/verification:** public-safe deliverables under
+  `pilot/transfer/p6/p6b0/` include literature/novelty audit, research plan,
+  SAP, frozen config (`3ef118584accb3e46152afc2d6a12351edb150bb0a41ce3a47529c476f3bab92`),
+  representation contracts, anonymized 432-allocation manifest
+  (`692ff8d12b58274d1e4c2ac905ab1c0bd8f951e79edae36676e0f6f7ae44215b`),
+  mechanistic plan, resource plan, prospective resource-report erratum,
+  verification report/receipt, P6-B1/C/D proposal, protocol/reference utilities,
+  synthetic tests and independent verifier. Production tests 29/29 PASS;
+  deterministic manifest check PASS; independent verifier PASS **130 checks /
+  0 failures** (decision `READY_FOR_P6_B1`, planning readiness only).
+- **Resources/governance:** P6-B0 private root 18,873 B apparent, conservative
+  CPU <0.25 of 4.0 core-h, GPU0/payload0/checkpoints0/shared-env0; fresh
+  read-only quota snapshot recorded; unrelated active job `15455151` untouched.
+  Recalculated P6-B1/C/D matrix counts/storage/runtime and proposed caps
+  (P6-B1 CPU24/GPU6/storage40GB; P6-C CPU12/GPU4/storage10GB; P6-D
+  CPU12/GPU1/storage10GB—all NOT AUTHORIZED) plus prospective erratum for
+  prior resource-report discrepancies (P6-A1 pre-correction receipt summary,
+  P7-A1a pre-payload vs final source/dependency snapshot, superseded P6-B1/C/D
+  projections) recorded without modifying historical artifacts. Proposed P6-B1
+  scope is in `P6B0_NEXT_STAGE_PROPOSAL.md` and is **NOT AUTHORIZED**; preserve
+  P4-S0 NO-GO, NATVIEW infeasibility, ds006040 restrictions, NeuroBOLT
+  development CLOSED/former locked-test EXPOSED, ACM MM isolation, EEGPT/REVE
+  blockers and all historical P1–P7-A1a artifacts. **STOP after P6-B0.**
+
 ## P7-A1a bounded three-participant ds003768 EEG–fMRI technical pilot (2026-12-20)
 
 - **Authorization/scope:** bounded P7-A1a technical pilot only, starting from

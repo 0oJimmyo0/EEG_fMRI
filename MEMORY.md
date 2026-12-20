@@ -3,13 +3,14 @@
 ## 1. Current Objective & Authorization
 
 - **Track/branch/worktree:** ICME/ICML working direction on `codex/t0-transfer`
-  at `.work/t0-transfer` (draft PR #3). P7-A1a bounded technical pilot is COMPLETE
-  with final decision **`TECHNICAL_NO_GO`** and independent verification PASS;
-  STOP after P7-A1a closeout (starting P7-A0 closeout commit
-  `ae8420a6e159756e2340eae64b8f3d4e9d259258`). P7-A1/P7-A1b/P7-B/P6-A1b/P6-B0/P6-B1/P6-C/P6-D
-  and later stages remain **not authorized**. Prior verified stages: P5-B1
-  complete; P6-A0 complete; P6-A1 complete technical qualification only; P7-A0
-  metadata-only complete.
+  at `.work/t0-transfer` (draft PR #3). **P6-B0 protocol freeze/readiness COMPLETE
+  with decision `READY_FOR_P6_B1` (planning readiness only) and independent
+  verification PASS (`130 checks / 0 failures`); STOP after P6-B0.** Starting
+  from verified base commit `61340753c36547be3aedf0f7ce13016765b9663b`.
+  P6-B1/P6-C/P6-D/P6-A1b/P7-A1a-R/P7-A1b/P7-B and later stages remain **not
+  authorized**. Prior verified stages: P7-A1a complete `TECHNICAL_NO_GO`
+  (independent verification PASS); P7-A0 metadata-only complete; P6-A1
+  technical qualification only; P6-A0 complete; P5-B1 complete.
 - **Working title:** *More Subjects or More Samples? Representation-Dependent
   Supervision Allocation for EEG-to-fMRI Prediction*.
 - **Primary question:** At fixed total paired-supervision budget, how does
@@ -50,6 +51,46 @@
   as untouched/pristine or external data.
 
 ## 2. Current Stage
+
+- **P6-B0 COMPLETE — SCIENTIFIC PROTOCOL FREEZE AND EXECUTION READINESS;
+  FINAL DECISION `READY_FOR_P6_B1` (PLANNING READINESS ONLY); INDEPENDENT
+  VERIFICATION PASS (`130 checks / 0 failures`); STOP AFTER P6-B0.** Started
+  from verified base commit `61340753c36547be3aedf0f7ce13016765b9663b`.
+  Public-safe deliverables/config/contracts/anonymized 432-allocation manifest/
+  scripts/tests/independent verifier/receipt/resource erratum/P6-B1 proposal
+  under `pilot/transfer/p6/p6b0/`. Frozen config SHA-256
+  `3ef118584accb3e46152afc2d6a12351edb150bb0a41ce3a47529c476f3bab92`;
+  manifest SHA-256
+  `692ff8d12b58274d1e4c2ac905ab1c0bd8f951e79edae36676e0f6f7ae44215b`.
+  Design uses only existing 12-participant/15-training-scan NeuroBOLT
+  discovery cohort (dev CLOSED, former locked-test EXPOSED), all six
+  P6-A1-qualified families (C1,C2,F1,F2,M1,M2), 19ch common primary comparison
+  + separate 26ch bridge C1/C2/F1/F2, B1440/B720 primary budgets + B360
+  supporting, N3/N9 primary allocation + N6 supporting, 4 participant-disjoint
+  outer folds×12 draws balanced BIBD/N6-complement/N9 allocations, matched
+  contiguous 501-frame support, identical allocation/inner manifests across
+  representations, participant-disjoint 3-fold nested validation, extended
+  13-point α grid + historical11 sensitivity + Arm C fixed effective-df
+  rho0.01 + training-only PCA ranks64/128, common-reference participant/ROI
+  macro NMSE primary, preserved P5 `G_r=NMSE_r(N3)−NMSE_r(N9)` /
+  `I_r=G_r−G_C1` sign convention (negative I = smaller diversity benefit vs
+  C1, not necessarily better absolute prediction), primary family10 tests with
+  Holm FWER0.05 + exact 2^12 sign-flip tests + practical≥0.01 + consistency
+  ≥9/12, full uncertainty/training-universe/draw/ROI caveats, P6-C F1/F2
+  five-seed random-control plan and P6-D mechanistic/normalization/UBM
+  RobustScaler plan. F3 EEGPT/F4 REVE remain blocked; no independent/causal
+  claims. Synthetic tests 29/29 PASS, independent verifier 130/130 PASS,
+  deterministic manifest PASS; exact budget/allocation/balance/nesting/inner/
+  estimand/Ridge-df/PCA/failure/P6-A1-preservation checks pass. Resources:
+  P6-B0 private root 18,873 B apparent, conservative CPU <0.25/4.0 core-h,
+  GPU0/payload0/checkpoints0/shared-env0. Recalculated P6-B1/C/D resource
+  plan and prospective resource-report erratum recorded; proposed P6-B1 caps
+  CPU24/GPU6/storage40GB, P6-C CPU12/GPU4/storage10GB, P6-D CPU12/GPU1/
+  storage10GB are NOT AUTHORIZED. P7-A1a `TECHNICAL_NO_GO` accepted;
+  P7-A1a-R/P7-A1b deferred without permanent ds003768 retirement; preserve
+  P4-S0 NO-GO, NATVIEW infeasibility, ds006040 restrictions, NeuroBOLT
+  development CLOSED/former locked-test EXPOSED, ACM MM isolation, EEGPT/REVE
+  blockers and all historical artifacts. **STOP after P6-B0.**
 
 - **P7-A1a COMPLETE — BOUNDED THREE-PARTICIPANT ds003768 EEG-fMRI TECHNICAL
   PILOT; FINAL DECISION `TECHNICAL_NO_GO`; INDEPENDENT VERIFICATION PASS; STOP

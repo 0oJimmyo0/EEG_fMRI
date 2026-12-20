@@ -17,6 +17,39 @@ Primary evidence: verified P1, P2, P3 and P4-B0 same-cohort discovery results
 (common-reference NMSE and representation-by-allocation interaction). See
 `PROJECT_SCOPE.md` and `docs/EVIDENCE_REGISTRY.md`.
 
+## Current Stage & Status (P6-B0 complete — scientific protocol freeze/readiness; READY_FOR_P6_B1 planning only; independent verification PASS; STOP after P6-B0, 2026-12-20)
+
+- **P6-B0 COMPLETE — SCIENTIFIC PROTOCOL FREEZE AND EXECUTION READINESS;
+  DECISION `READY_FOR_P6_B1` (PLANNING READINESS ONLY); INDEPENDENT
+  VERIFICATION PASS (`130 checks / 0 failures`); STOP AFTER P6-B0.** Public-safe
+  deliverables under `pilot/transfer/p6/p6b0/` include literature/novelty audit,
+  research plan, SAP, frozen config, representation contracts, anonymized
+  432-allocation manifest, mechanistic plan, recalculated resource plan,
+  resource-report erratum, verification report/receipt, next-stage proposal,
+  protocol/reference utilities, synthetic test suite and independent verifier.
+  Frozen config SHA-256
+  `3ef118584accb3e46152afc2d6a12351edb150bb0a41ce3a47529c476f3bab92`;
+  allocation manifest SHA-256
+  `692ff8d12b58274d1e4c2ac905ab1c0bd8f951e79edae36676e0f6f7ae44215b`.
+  Design freezes only the existing 12-participant/15-training-scan NeuroBOLT
+  discovery cohort, all six P6-A1-qualified families (C1,C2,F1,F2,M1,M2),
+  19ch primary comparison + separate 26ch bridge C1/C2/F1/F2, B1440/B720
+  primary + B360 supporting, N3/N9 primary + N6 supporting, balanced
+  BIBD/complement/full-support allocations with matched contiguous windows and
+  identical manifests across representations, participant-disjoint 3-fold
+  nested validation, extended/historical α grids, Arm C fixed-df and
+  training-only PCA controls, common-reference participant/ROI-macro NMSE,
+  preserved P5 G/I sign convention, Holm10+exact2^12 sign-flip primary family,
+  F1/F2 five-seed random-control plan and mechanistic/normalization/UBM
+  RobustScaler plan. EEGPT/REVE blocked; development CLOSED, former locked-test
+  EXPOSED; no independent/causal claims. 29/29 synthetic tests and independent
+  verifier 130/130 PASS; exact budgets/allocation/balance/nesting/inner/
+  estimand/aggregation/uncertainty/multiplicity/Ridge-df/PCA/failure/historical
+  preservation checks pass. P6-B0 private root 18,873 B apparent, conservative
+  CPU <0.25 of 4.0 core-h, GPU0/payload0/checkpoints0/shared-env0. P6-B1/C/D
+  NOT AUTHORIZED; recalculated proposed caps and erratum recorded; stop after
+  P6-B0.
+
 ## Current Stage & Status (P7-A1a complete — bounded ds003768 technical pilot; TECHNICAL_NO_GO; independent verification PASS; STOP after P7-A1a, 2026-12-20)
 
 - **P7-A1a COMPLETE — BOUNDED THREE-PARTICIPANT ds003768 TECHNICAL PILOT;
