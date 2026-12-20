@@ -7,6 +7,69 @@ evidence fields see [EVIDENCE_REGISTRY.md](EVIDENCE_REGISTRY.md). Historical
 negative results, failed gates, repaired implementation histories and original
 receipts are preserved; nothing here should be read as authorizing execution.
 
+## P6-B0-A approved versioned protocol amendment and final readiness (2026-12-20)
+
+- **Authorization/scope:** approved versioned protocol amendment A1–A4 from
+  verified base commit `a0300e5e0d12ad8361e6fadbc20fecd522948782`; planning/
+  source/metadata-reuse/synthetic verification only, ≤4 CPU-core-hours,
+  ≤500 MB new private storage, zero GPU/real feature extraction/target decode/
+  scientific fitting/scoring/payload/checkpoints/shared-env edits; P6-B0 and
+  P6-B0-R preserved byte-identically; no substantive amendment outside
+  researcher-approved A1–A4; STOP after P6-B0-A.
+- **Versioned amendment artifacts:** `P6B0A_FROZEN_CONFIG.json` (schema
+  `p6b0a-frozen-config-v1`, SHA-256
+  `94118b5733d1aa03c431898f80f2f19630c9e77dbc62718316bf26e98a95cb75`),
+  `P6B0A_STATISTICAL_ANALYSIS_PLAN.md`, `P6B0A_RESEARCH_PLAN.md`,
+  `P6B0A_MECHANISTIC_ANALYSIS_PLAN.md`, `P6B0A_RESOURCE_LEDGER.json`/`.md`
+  (SHA-256 `582805335c0c55e5f56f682aa9569a84604bff7bb3a3384795420cf0b04484f0`),
+  `P6B0A_P6B1_EXECUTION_PROPOSAL.md`, `P6B0A_AMENDMENT_RECORD.md`, reference/
+  tests/independent verifier and fresh verification report/receipt under
+  `pilot/transfer/p6/p6b0-amendment/`. Unchanged P6-B0 allocation manifest
+  (432 allocations/100 inner partitions, SHA-256
+  `692ff8d12b58274d1e4c2ac905ab1c0bd8f951e79edae36676e0f6f7ae44215b`) reused
+  byte-identically with no copied manifest; preserved config sections match
+  P6-B0 exactly.
+- **Applied amendments:** A1 removed formal significance/FWER gates and defined
+  `DISCOVERY_COHORT_SUPPORTED_EXPLORATORY` per representation iff
+  `I_r(1440)≤−0.01` inclusive, `I_r(720)<0` strict, ≥9/12 strictly negative
+  B1440 participant interactions, all4 B1440 outer-fold means strictly
+  negative, and no technical invalidation; all10 primary contrasts/controls
+  retained; exact2^12 sign-flip/Holm diagnostics retained only as labeled
+  assumption-conditional exploratory non-gating diagnostics; no confirmatory/
+  FWER/post-hoc rescue. A2 removed infeasible 64-frame calibration intervention
+  entirely with no52 substitute, retained transductive_full501 + qualified UBM
+  normalization sensitivity, and recalculated P6-D to1,152+192=1,344 outer
+  fits/refined raw `1,371,128,832 B`/removed calibration `1,105,446,912 B`.
+  A3 bound bridge-inclusive **20,736 outer fits/34,992 inner partitions/
+  475,632 Ridge solves or equivalent**; independently reconciled storage:
+  refined bridge-inclusive raw **`20,109,934,944 B`** vs P6-B0 stated
+  `20,054,369,376 B` net **+55,565,568 B** = bridge fit correction
+  `+308,219,904 B` − base fit refinement `−252,654,336 B` (plus documented
+  `6,912 B` rounded-average anchor), P6-C label discrepancy `37,847,040 B`/
+  refined raw `3,840,895,680 B`, headroom under proposed40GB cap
+  `19,890,065,056 B`; froze mandatory extraction/readout smoke gate and exact
+  numeric tolerances (SVD reuse+independent sklearn parity, PCA train-only,
+  common-reference counterfactual invariance, exact manifest/guards) not
+  executed; proposed P6-B1 caps CPU≤24 core-h/A6000≤6 GPU-h/storage≤
+  40,000,000,000 B/max1 concurrent GPU remain `PROPOSED_NOT_AUTHORIZED`.
+  A4 clarified bundled representation-family pipelines, restricted future
+  pretraining-specific comparisons to F1 CBraMod/F2 LaBraM architecture-matched
+  P6-C controls only subject to technical qualification, and preserved UBM/
+  Brain-OF/preprocessing/licensing/overlap/external-limitation/F3/F4/P7-A1a
+  NO_GO boundaries.
+- **Verification/resources/decision:** production synthetic tests 22/22 PASS;
+  independent verifier PASS **298 checks / 0 failures** (`P6B0A_VERIFICATION_RECEIPT.json`);
+  private review root~33.5 KB (<0.1 MB of 500 MB cap), conservative CPU<0.25
+  of4.0 core-h, GPU0/payload0/checkpoints0; failed attempts preserved
+  privately. Final decision **`READY_FOR_P6_B1_AUTHORIZATION` (amendment
+  readiness only)**; P6-B1/C/D/P7 remain NOT AUTHORIZED. P6-B1 still requires
+  separate explicit researcher authorization, approved caps, production
+  extraction/cache/nested-CV fitter/independent replay implementation, fresh
+  pre-access readiness receipts and mandatory smoke-gate PASS. Preserve
+  development CLOSED, former locked-test EXPOSED/unavailable, ACM MM
+  isolation, ds006040/NATVIEW/P4-S0 blockers and all historical artifacts.
+  **STOP after P6-B0-A.**
+
 ## P6-B0-R targeted statistical, temporal-support and execution-readiness audit (2026-12-20)
 
 - **Authorization/scope:** targeted audit from verified base commit

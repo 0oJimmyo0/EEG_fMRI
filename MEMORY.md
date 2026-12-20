@@ -3,17 +3,20 @@
 ## 1. Current Objective & Authorization
 
 - **Track/branch/worktree:** ICME/ICML working direction on `codex/t0-transfer`
-  at `.work/t0-transfer` (draft PR #3). **P6-B0-R targeted statistical/
-  temporal-support/execution-readiness audit COMPLETE with decision
-  `AMENDMENT_REQUIRED` and independent verification PASS (`102 checks /
-  0 failures`); STOP after P6-B0-R.** Starting from verified base commit
-  `82d7e102b787932a010ec5d8ecf5ec9e5b538866`. P6-B0 completed planning work is
-  preserved byte-identically; its prior `READY_FOR_P6_B1` readiness does not
-  authorize P6-B1, which remains **not authorized** pending researcher-approved
-  versioned amendments + fresh smoke/readiness receipts. P6-C/P6-D/P6-A1b/
-  P7-A1a-R/P7-A1b/P7-B/later stages remain **not authorized**. Prior verified
-  stages: P7-A1a complete `TECHNICAL_NO_GO`; P7-A0 metadata-only complete;
-  P6-A1 technical qualification only; P6-A0 complete; P5-B1 complete.
+  at `.work/t0-transfer` (draft PR #3). **P6-B0-A approved versioned protocol
+  amendment A1–A4 COMPLETE with final decision `READY_FOR_P6_B1_AUTHORIZATION`
+  (amendment readiness only, NOT execution authorization) and independent
+  verification PASS (`298 checks / 0 failures`, synthetic tests 22/22 PASS);
+  STOP after P6-B0-A.** Starting from verified base commit
+  `a0300e5e0d12ad8361e6fadbc20fecd522948782`. P6-B0 and P6-B0-R artifacts are
+  preserved byte-identically; unchanged P6-B0 allocation manifest is reused
+  byte-identically and primary methodology is unchanged. P6-B1 remains **not
+  authorized** pending separate explicit authorization, approved caps,
+  production extraction/cache/fitting/replay implementation, fresh readiness
+  receipts and mandatory smoke-gate PASS. P6-C/P6-D/P6-A1b/P7-A1a-R/P7-A1b/
+  P7-B/later stages remain **not authorized**. Prior verified stages: P7-A1a
+  complete `TECHNICAL_NO_GO`; P7-A0 metadata-only complete; P6-A1 technical
+  qualification only; P6-A0 complete; P5-B1 complete.
 - **Working title:** *More Subjects or More Samples? Representation-Dependent
   Supervision Allocation for EEG-to-fMRI Prediction*.
 - **Primary question:** At fixed total paired-supervision budget, how does
@@ -55,7 +58,45 @@
 
 ## 2. Current Stage
 
-- **P6-B0-R COMPLETE — TARGETED STATISTICAL, TEMPORAL-SUPPORT AND
+- **P6-B0-A COMPLETE — APPROVED VERSIONED PROTOCOL AMENDMENT A1–A4;
+  FINAL DECISION `READY_FOR_P6_B1_AUTHORIZATION` (AMENDMENT READINESS ONLY);
+  INDEPENDENT VERIFICATION PASS (`298 checks / 0 failures`); TESTS 22/22 PASS;
+  STOP AFTER P6-B0-A.** Public-safe amended config (schema
+  `p6b0a-frozen-config-v1`, SHA-256 `94118b5733d1aa03c431898f80f2f19630c9e77dbc62718316bf26e98a95cb75`),
+  SAP, research plan, mechanistic plan, resource ledger JSON/MD (SHA-256
+  `582805335c0c55e5f56f682aa9569a84604bff7bb3a3384795420cf0b04484f0`),
+  P6-B1 execution proposal, amendment record, reference/tests/verifier and
+  verification report/receipt under `pilot/transfer/p6/p6b0-amendment/`.
+  P6-B0/P6-B0-R preserved byte-identically; unchanged allocation manifest
+  (432 allocations/100 inner partitions, SHA-256
+  `692ff8d12b58274d1e4c2ac905ab1c0bd8f951e79edae36676e0f6f7ae44215b`) reused;
+  preserved config sections match P6-B0 exactly. Applied A1–A4: A1 formal
+  significance/FWER gates removed, `DISCOVERY_COHORT_SUPPORTED_EXPLORATORY`
+  per representation iff `I_r(1440)≤−0.01` inclusive, `I_r(720)<0` strict,
+  ≥9/12 strictly negative participant interactions B1440, all4 B1440 outer-
+  fold means strictly negative, no technical invalidation; all10 contrasts/
+  controls retained, exact2^12 sign-flip/Holm diagnostics labeled assumption-
+  conditional non-gating only; A2 64-frame calibration intervention removed
+  entirely no52 substitute, transductive_full501 + UBM sensitivity retained,
+  P6-D recalculated to1,152+192=1,344 outer fits/refined raw `1,371,128,832 B`
+  (removed calibration `1,105,446,912 B`); A3 bridge-inclusive matrix
+  **20,736/34,992/475,632** bound, refined bridge-inclusive raw
+  **`20,109,934,944 B`** vs stated `20,054,369,376 B` net **+55,565,568 B**
+  = bridge fit correction +308,219,904 B − base refinement −252,654,336 B
+  (+6,912 B rounded-average anchor note), P6-C label discrepancy 37,847,040 B,
+  refined P6-C raw3,840,895,680 B, headroom under 40 GB cap19,890,065,056 B,
+  smoke gate/exact tolerances frozen not executed, proposed caps
+  `PROPOSED_NOT_AUTHORIZED`; A4 bundled representation-family pipelines, F1
+  CBraMod/F2 LaBraM-only architecture-matched P6-C pretraining claims subject
+  to technical qualification, no M1/M2 pretraining-specific claim, preserved
+  UBM/Brain-OF/preprocessing/licensing/overlap/external limits. Zero real
+  feature extraction/target decoding/fitting/scoring/GPU/payload/checkpoints/
+  shared-env edits; private root~33.5KB, conservative CPU<0.25 of4.0 core-h;
+  failed attempts preserved. P6-B1/C/D/P7 NOT AUTHORIZED; P6-B1 requires
+  separate authorization/approved caps/production implementation/fresh
+  readiness receipts/smoke PASS. **STOP after P6-B0-A.**
+
+- **P6-B0-R COMPLETE — TARGETED STATISTICAL, TEMPORAL-SUPPORT AND- **P6-B0-R COMPLETE — TARGETED STATISTICAL, TEMPORAL-SUPPORT AND
   EXECUTION-READINESS AUDIT; DECISION `AMENDMENT_REQUIRED`; INDEPENDENT
   VERIFICATION PASS (`102 checks / 0 failures`); STOP AFTER P6-B0-R.**
   Public-safe review deliverables/scripts/tests/verifier/receipt under

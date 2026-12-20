@@ -7,6 +7,33 @@ was deleted, moved, or modified by R0; before/after SHA-256 evidence is in
 `docs/R0_PRESERVED_ARTIFACT_HASHES.json` and
 [R0_VERIFICATION_REPORT.md](R0_VERIFICATION_REPORT.md).
 
+## P6-B0-A amendment artifacts, reference utilities, tests and independent verifier
+
+- `pilot/transfer/p6/p6b0-amendment/P6B0A_FROZEN_CONFIG.json` — versioned
+  amended config (`p6b0a-frozen-config-v1`) binding A1 decision rule, A2
+  calibration removal/recalculated P6-D, A3 bridge-inclusive counts/refined
+  storage/mandatory smoke gate/tolerances, A4 claim boundaries and preserved
+  exact P6-B0 primary-methodology sections; unchanged P6-B0 allocation
+  manifest referenced/reused byte-identically.
+- `pilot/transfer/p6/p6b0-amendment/P6B0A_STATISTICAL_ANALYSIS_PLAN.md`,
+  `P6B0A_RESEARCH_PLAN.md`, `P6B0A_MECHANISTIC_ANALYSIS_PLAN.md`,
+  `P6B0A_RESOURCE_LEDGER.json`/`.md`, `P6B0A_P6B1_EXECUTION_PROPOSAL.md`,
+  `P6B0A_AMENDMENT_RECORD.md` — versioned amended planning documents; P6-B1/
+  P6-C/P6-D/P7 NOT AUTHORIZED; no execution scripts/targets created.
+- `pilot/transfer/p6/p6b0-amendment/p6b0a_reference.py` — public-safe
+  reference/protocol utility implementing A1 classification and labeled
+  non-gating sign-flip/Holm diagnostics plus reproducible A3 resource
+  arithmetic; synthetic/protocol checks only.
+- `pilot/transfer/p6/p6b0-amendment/test_p6b0a.py` — 22 synthetic/contract
+  tests PASS (boundary cases, preservation, calibration removal/resources,
+  smoke gate, roles/claims/cross-document consistency).
+- `pilot/transfer/p6/p6b0-amendment/p6b0a_independent_verify.py` — separate
+  independent verifier (independent resource/boundary oracle, P6-B0/P6-B0-R
+  preservation, unchanged manifest/config sections, smoke tolerances, role/
+  claim/public-safety checks, fresh production tests); final PASS
+  **298 checks / 0 failures**, decision `READY_FOR_P6_B1_AUTHORIZATION`
+  (amendment readiness only); writes `P6B0A_VERIFICATION_RECEIPT.json`.
+
 ## P6-B0-R audit utilities, synthetic tests and independent verifier
 
 - `pilot/transfer/p6/p6b0-review/p6b0r_audit_core.py` — public-safe synthetic-

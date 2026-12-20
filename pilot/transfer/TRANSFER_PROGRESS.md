@@ -17,6 +17,60 @@ Primary evidence: verified P1, P2, P3 and P4-B0 same-cohort discovery results
 (common-reference NMSE and representation-by-allocation interaction). See
 `PROJECT_SCOPE.md` and `docs/EVIDENCE_REGISTRY.md`.
 
+## Current Stage & Status (P6-B0-A complete — approved versioned amendment A1–A4; READY_FOR_P6_B1_AUTHORIZATION amendment readiness only; independent verification PASS; STOP after P6-B0-A, 2026-12-20)
+
+- **P6-B0-A COMPLETE — APPROVED VERSIONED PROTOCOL AMENDMENT A1–A4; FINAL
+  DECISION `READY_FOR_P6_B1_AUTHORIZATION` (AMENDMENT READINESS ONLY);
+  INDEPENDENT VERIFICATION PASS (`298 checks / 0 failures`); SYNTHETIC TESTS
+  22/22 PASS; STOP AFTER P6-B0-A.** Starting from verified base commit
+  `a0300e5e0d12ad8361e6fadbc20fecd522948782`; tested local HEAD, remote branch
+  and PR #3 matched. Versioned amended config (`p6b0a-frozen-config-v1`,
+  SHA-256 `94118b5733d1aa03c431898f80f2f19630c9e77dbc62718316bf26e98a95cb75`),
+  SAP, research plan, mechanistic plan, reconciled resource ledger JSON/MD
+  (SHA-256 `582805335c0c55e5f56f682aa9569a84604bff7bb3a3384795420cf0b04484f0`),
+  P6-B1 execution proposal, amendment record, reference/tests/verifier and
+  verification report/receipt under `pilot/transfer/p6/p6b0-amendment/`.
+  P6-B0 and P6-B0-R preserved byte-identically; unchanged P6-B0 allocation
+  manifest (432 allocations/100 inner partitions, SHA-256
+  `692ff8d12b58274d1e4c2ac905ab1c0bd8f951e79edae36676e0f6f7ae44215b`) reused
+  byte-identically with no copied manifest; preserved primary-methodology
+  config sections match P6-B0 exactly. Binding amendments applied: **A1**
+  formal significance/FWER gates removed; `DISCOVERY_COHORT_SUPPORTED_EXPLORATORY`
+  per representation iff `I_r(1440)≤−0.01` inclusive, `I_r(720)<0` strict,
+  ≥9/12 strictly negative B1440 participant interactions, all4 B1440 outer-fold
+  means strictly negative, and no technical invalidation; all10 primary
+  contrasts/controls retained; exact2^12 sign-flip/Holm diagnostics retained
+  only as explicitly labeled assumption-conditional exploratory diagnostics
+  (not gates); no confirmatory/FWER/post-hoc rescue. **A2** removed infeasible
+  64-frame off-support calibration intervention entirely with no52 substitute;
+  retained non-deployable transductive_full501 and qualified UBM normalization
+  sensitivity; P6-D recalculated to1,152 transductive+192 UBM=1,344 outer fits,
+  refined raw `1,371,128,832 B`, removed calibration bytes`1,105,446,912 B`.
+  **A3** bound bridge-inclusive **20,736 outer fits/34,992 inner partitions/
+  475,632 Ridge solves or equivalent**; independently reconciled storage:
+  refined bridge-inclusive raw `20,109,934,944 B` vs P6-B0 stated
+  `20,054,369,376 B`, net `+55,565,568 B` = bridge fit correction
+  `+308,219,904 B` − base fit refinement `−252,654,336 B` (documented
+  `6,912 B` rounded-average anchor), P6-C label discrepancy`37,847,040 B`/
+  refined raw`3,840,895,680 B`; headroom under proposed40GB cap
+  `19,890,065,056 B`; froze mandatory extraction/readout smoke gate and exact
+  numeric tolerances (SVD reuse+sklearn parity, PCA train-only, common-reference
+  counterfactual invariance, exact manifest/guard checks) not executed;
+  proposed P6-B1 caps CPU≤24/GPU≤6 h/storage≤40,000,000,000 B/max1 concurrent
+  GPU remain `PROPOSED_NOT_AUTHORIZED`. **A4** clarified bundled
+  representation-family pipelines; future pretraining-specific comparisons
+  restricted to F1 CBraMod/F2 LaBraM architecture-matched P6-C only subject to
+  technical qualification; preserved UBM overlap/Track B/Brain-OF dataset-count
+  discrepancy/CC BY-NC/preprocessing/external limits/F3/F4 blockers/P7-A1a
+  `TECHNICAL_NO_GO`. Zero real feature extraction, target decoding, scientific
+  fitting/scoring, GPU, new payload, checkpoint downloads or shared-environment
+  edits; private review root~33.5 KB (<0.1 MB of500 MB cap), conservative CPU
+  <0.25 of4.0 core-h, GPU0; failed attempts preserved privately. P6-B1/C/D/P7
+  NOT AUTHORIZED; P6-B1 requires separate explicit authorization/approved caps/
+  production implementation/fresh readiness receipts/mandatory smoke PASS.
+  Preserve development CLOSED, former locked-test EXPOSED/unavailable, ACM MM
+  isolation, P4-S0/NATVIEW/ds006040/F3/F4/P7 blockers. **STOP after P6-B0-A.**
+
 ## Current Stage & Status (P6-B0-R complete — targeted audit; AMENDMENT_REQUIRED; independent verification PASS; STOP after P6-B0-R, 2026-12-20)
 
 - **P6-B0-R COMPLETE — TARGETED STATISTICAL, TEMPORAL-SUPPORT AND
