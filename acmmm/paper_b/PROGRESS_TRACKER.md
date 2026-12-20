@@ -9,8 +9,8 @@
 | CMJ-0A task | Status | Deliverable / evidence |
 |---|---|---|
 | Task 0 — Repository recovery + CMJ-0P portability repair | **COMPLETE** | Start HEAD/clean/remote verified; CMJ-0P persistent private refs (79 artifacts, 462,480 B) hash-matched; `verify_cmj0p_portable.py` fresh run **64/64 VERIFIED**, original CMJ-0P files unchanged; receipt `CMJ_0P_PORTABILITY_REPAIR_RECEIPT.json`; approved CMJ-0A scope recorded |
-| Task 1 — Environment qualification | Pending | Python/package/CUDA/Slurm/EDF/determinism checks on compute nodes |
-| Task 2 — Subject identity + partition freeze | Pending | Official metadata check; PCG64(2027) 90/20/20/21 manifest + independent replay |
+| Task 1 — Environment qualification | **COMPLETE** | Slurm CPU/GPU compute-node probes (`env_probe.py`, receipts under `.../paper-b/cmj0a/receipts/env/`); Python 3.11.4 stack verified; MNE synthetic EDF parse passed; CPU bitwise determinism + PCG64 repeat; GPU A6000 forward/backward + exact 0.0 repeat diff; report `CMJ_0A_ENVIRONMENT_QUALIFICATION_REPORT.md`; CPU `0.0144 coreh`, GPU `0.0164 GPUh` |
+| Task 2 — Subject identity + partition freeze | **COMPLETE (FROZEN BEFORE ACQUISITION)** | Official v1.1 manifest + subject-level aggregate basis; `HMC_FROZEN_PARTITION_MANIFEST.json` SHA `d530c490...`, payload SHA `936543aa...`, NumPy 2.4.2 PCG64(2027), counts 90/20/20/21; independent `replay_partition.py` **17/17 VERIFIED**; `sealed_guard.py`/`test_sealed_guard.py` **6/6 pass** before download; scripts `generate_partition.py` + `replay_partition.py` + guard committed |
 | Task 3 — Bounded HMC acquisition | Pending | 130 nonsealed subjects only; sealed guard; allowlist; checksums; resumable; private storage |
 | Task 4 — Recording and annotation QA | Pending | 130 recordings channel/header/signal/annotation QA; source-train stage mapping; structural-only val/dev-test |
 | Task 5 — Independent verification | Pending | Separate replay + synthetic fixtures + resource/environment receipts |

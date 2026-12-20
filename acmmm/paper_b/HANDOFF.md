@@ -1,11 +1,13 @@
 # HANDOFF.md — ACM MM Paper B CMJ-0A (`codex/acmmm-robust-fusion`)
 
-## Current Stage — CMJ-0A HMC Data and Environment Qualification (Start + Task 0 Complete)
-- **Verified start HEAD = remote:** `0ebaf8a07cda9b31ed8988cf42b5e834af2bac07` (clean worktree). **CMJ-0P accepted as completed technical audit; original `BLOCKED — TECHNICAL ISSUES UNRESOLVED` classification and all CMJ-0P receipts preserved unchanged.**
+## Current Stage — CMJ-0A HMC Data and Environment Qualification (Tasks 0–2 Complete; Acquisition Pending)
+- **Verified start HEAD = remote:** `0ebaf8a07cda9b31ed8988cf42b5e834af2bac07` (clean worktree); Task-0 milestone commit `5ab4c5f99c44f8087c9697bb4eaea183ba729c2a`. **CMJ-0P accepted as completed technical audit; original `BLOCKED — TECHNICAL ISSUES UNRESOLVED` classification and all CMJ-0P receipts preserved unchanged.**
 - **Active direction:** CM-JEPA-TTA for synchronous EEG/EOG/EMG/ECG; CMST closed; HMS deferred. CMJ-0A scope: bounded HMC acquisition (130 nonsealed subjects only), data QA, environment qualification, reproducibility repairs; **no training/adaptation object/predictive evaluation; no sealed-subject access**.
 - **Caps:** CPU 8 core-hours; GPU 0.25 GPU-hours smoke only; network 20 GB; new persistent storage 20 GB; no full archive/duplicated caches.
 - **Task 0 complete:** persistent private hash-verified reference store at `/panfs/accrepfs.vampire/data/neurogroup/mingyangjiang/EEGxPlore/acmmm-data/paper-b/cmj0a/refs/cmj0p/` (79 artifacts, 462,480 B); portable replay `acmmm/paper_b/cmj0a/verify_cmj0p_portable.py` verified **64/64 checks** (`VERIFIED`, failure_count 0, 0.000533 CPU-coreh, peak RSS 608,472 KB); original CMJ-0P files hash-preserved; receipt `acmmm/paper_b/cmj0a/CMJ_0P_PORTABILITY_REPAIR_RECEIPT.json`; no unresolved-license code committed.
-- **Pending:** Task 1 environment qualification; Task 2 subject identity/partition freeze; Task 3 bounded acquisition; Task 4 recording/annotation QA; Task 5 independent verification; completion-gate deliverables under `acmmm/paper_b/cmj0a/`.
+- **Task 1 complete:** environment qualified on Slurm CPU/GPU nodes; `env_probe.py`, `CMJ_0A_ENVIRONMENT_QUALIFICATION_REPORT.md`; preferred Python 3.11.4 stack verified; EDF synthetic parse, deterministic CPU, A6000 GPU forward/backward exact repeat pass; CPU so far `0.0144 coreh`, GPU `0.0164 GPUh`.
+- **Task 2 frozen before acquisition:** `HMC_FROZEN_PARTITION_MANIFEST.json` (`8,151 B`, SHA `d530c490...`, payload SHA `936543aa0c3e3d780c2cd7f1923d8ef5198ebf6f426970acc64ec2153a487b94`), PCG64(2027), 90/20/20/21; independent replay **17/17 VERIFIED**; sealed guard unit tests **6/6 pass** (130 authorized/390 files, 21 sealed rejected) before any download; private mirror under `.../paper-b/cmj0a/partition/`.
+- **Pending:** Task 3 bounded acquisition (130 nonsealed subjects only, allowlist/checksums/resumable); Task 4 recording/annotation QA; Task 5 independent verification; completion-gate deliverables under `acmmm/paper_b/cmj0a/`.
 - **Stop for researcher review after CMJ-0A.** Do not initiate CMJ-0B, source training, TTA experiments, hyperparameter selection or sealed-test access. Historical CMJ-0P/CMST records below preserved.
 
 ---
