@@ -469,5 +469,60 @@ class TestSupportRadiiExhaustiveAndIsolation(unittest.TestCase):
                 self.assertEqual(names & banned, set(), f"hidden helper referenced by {node.name}")
 
 
+class TestCMST0RunnerReplayGuards(unittest.TestCase):
+    def test_independent_replay_import_guard_and_self_checks(self) -> None:
+        from acmmm.cmst import cmst0_replay as replay
+
+        guard = replay._source_import_guard()
+        self.assertTrue(guard["passed"])
+        self.assertEqual(guard["production_imports_found"], [])
+        checks = replay._run_self_checks()
+        self.assertTrue(checks["passed"])
+        for item in checks["checks"]:
+            self.assertTrue(item["passed"], item["name"])
+
+    def test_independent_replay_small_parity_and_support_fixture(self) -> None:
+        from acmmm.cmst import cmst0_replay as replay
+
+        rng = np.random.default_rng(17)
+        H1 = rng.normal(scale=0.2, size=(2, 3))
+        H2 = rng.normal(scale=0.2, size=(2, 3))
+        A, sizes = replay.measurement_matrix(3, 2, 2, 2, "partial_train_partial_test")
+        hidden = np.array([[0.0, 1.0], [1.0, 0.0], [0.0, 0.0], [1.0, 1.0], [1.0, 0.0]], dtype=float)
+        c = A @ hidden.reshape(-1)
+        r = replay.support_radius(sizes, c.tolist())
+        sol = replay.solve_deterministic(H1, H2, A, c, 2, r)
+        self.assertTrue(sol["kkt"]["all_pass"])
+        self.assertLessEqual(sol["coeff_parity"]["c0"], core.PARITY_TOL)
+        self.assertLessEqual(sol["coeff_parity"]["b_max_abs"], core.PARITY_TOL)
+        self.assertLessEqual(sol["coeff_parity"]["M_max_abs"], core.PARITY_TOL)
+        for method in replay.DETERMINISTIC_METHODS:
+            self.assertLessEqual(sol["intervals"][method][0], sol["intervals"][method][1] + 1e-7)
+        # Flip labels within an observed block; c and intervals must be unchanged.
+        hidden2 = hidden.copy()
+        swapped = False
+        for row in A:
+            idx = np.flatnonzero(np.abs(row) > 1e-12)
+            if idx.size <= 1:
+                continue
+            vals = hidden2.reshape(-1)[idx]
+            zeros = idx[vals == 0.0]
+            ones = idx[vals == 1.0]
+            if zeros.size and ones.size:
+                flat = hidden2.reshape(-1)
+                flat[zeros[0]] = 1.0
+                flat[ones[0]] = 0.0
+                swapped = True
+                break
+        if swapped:
+            c2 = A @ hidden2.reshape(-1)
+            self.assertLessEqual(float(np.max(np.abs(c2 - c))), core.ALG_TOL)
+            sol2 = replay.solve_deterministic(H1, H2, A, c2, 2, replay.support_radius(sizes, c2.tolist()))
+            for method in replay.DETERMINISTIC_METHODS:
+                self.assertLessEqual(abs(sol["intervals"][method][0] - sol2["intervals"][method][0]), core.ALG_TOL)
+                self.assertLessEqual(abs(sol["intervals"][method][1] - sol2["intervals"][method][1]), core.ALG_TOL)
+                self.assertEqual(sol["certificates"][method], sol2["certificates"][method])
+
+
 if __name__ == "__main__":
     unittest.main()
