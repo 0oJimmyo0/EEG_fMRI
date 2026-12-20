@@ -1,4 +1,14 @@
-# DATA_STORAGE_LEDGER.md — ACM MM Paper B CMJ-0A / Historical CMJ-0P / CMST-0 (`codex/acmmm-robust-fusion`)
+# DATA_STORAGE_LEDGER.md — ACM MM Paper B CMJ-0B / Historical CMJ-0A / CMJ-0P / CMST-0 (`codex/acmmm-robust-fusion`)
+
+## CMJ-0B Public/Private Ledger (Task 0 Draft; Blocked Pending Researcher Approval)
+- **Verified start HEAD:** `abe16cd85ac722065895d7774ffbeee7cd9f7a2f` (local = remote). **Caps for future CMJ-0B execution:** CPU ≤16 coreh; GPU ≤2.0 GPUh; new derived storage ≤15 GB; new acquisition 0; existing raw files read-only; persistent private artifacts outside Git. **Actual CMJ-0B usage so far:** Slurm job `15457774` (`cmj0b-task0-verify`, 4 CPUs) Slurm CPUTime `12:12=0.2033 coreh`, wall 3:00.24, parent RSS 1,022,820 KB, GPU 0, network 0; no derived raw cache/checkpoint; public-safe protocol files small (total 37,845 B before ledger edits); private receipt under `.../paper-b/cmj0b/receipts/` small.
+- **Public-safe deliverables under `acmmm/paper_b/cmj0b/`:** `CMJ_0B_PROTOCOL_DRAFT.json` (22,149 B, SHA `2b8ee480...`, `DRAFT_NOT_FROZEN_AWAITING_RESEARCHER_APPROVAL`, 29 unresolved researcher decisions) and `CMJ_0B_PROTOCOL_GAP_REPORT.md` (15,696 B, SHA `a7ab824c...`). No raw data, derived caches, checkpoints, individual annotations, or unresolved-license source in Git.
+- **Private artifacts:** `/panfs/accrepfs.vampire/data/neurogroup/mingyangjiang/EEGxPlore/acmmm-data/paper-b/cmj0b/receipts/task0_raw_guard_integrity_v1.{json,log}` (Task 0 raw integrity/guard verification **VERIFIED 26/26**, raw 390 files/14,425,265,765 B unchanged; no sealed access).
+- **Historical CMJ-0A/CMJ-0P/CMST-0/CMST-0V raw/private/public records below remain preserved read-only and unchanged.** No real-data preprocessing, training, adaptation, dev_test scoring, or sealed access occurred in CMJ-0B.
+
+---
+
+## Historical CMJ-0A Public/Private Ledger (Complete; `DATA AND ENVIRONMENT QUALIFIED`)
 
 ## CMJ-0A Public/Private Ledger (Complete; `DATA AND ENVIRONMENT QUALIFIED`)
 - **Verified start HEAD:** `0ebaf8a07cda9b31ed8988cf42b5e834af2bac07` (local = remote). **Final classification:** **`DATA AND ENVIRONMENT QUALIFIED`** (documented anomalies for researcher review; no silent repair/exclusion/preprocessing). **Caps:** CPU 8 core-hours; GPU 0.25 GPU-hours smoke only; network 20 GB; new persistent storage 20 GB; no full-dataset archive/duplicated raw caches; zero sealed-subject access.

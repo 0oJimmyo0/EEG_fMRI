@@ -1,4 +1,16 @@
-# HANDOFF.md — ACM MM Paper B CMJ-0A (`codex/acmmm-robust-fusion`)
+# HANDOFF.md — ACM MM Paper B CMJ-0B (`codex/acmmm-robust-fusion`)
+
+## Current Stage — CMJ-0B Preprocessing Freeze & Conventional TTA Qualification (Task 0 Protocol Draft; Blocked Pending Researcher Approval)
+- **Verified start HEAD = remote:** `abe16cd85ac722065895d7774ffbeee7cd9f7a2f` (clean worktree). CMJ-0A accepted as `DATA AND ENVIRONMENT QUALIFIED`; CMJ-0P historical `BLOCKED — TECHNICAL ISSUES UNRESOLVED` preserved.
+- **Current classification:** **`BLOCKED — IMPLEMENTATION OR SOURCE BASELINE NOT QUALIFIED`** at Task 0 approval gate: protocol draft contains **29 unresolved researcher decisions**; **no real-data preprocessing, training, adaptation, dev_test scoring, caches/checkpoints, or sealed access performed.**
+- **Task 0 verified:** frozen partition manifest SHA `d530c490162761aaccf1cd9abd71f9613f639dc1848527a1f9aed5c63e5c9d07`/payload `936543aa...` counts 90/20/20/21 preserved; all 130 retained no exclusion; sealed guard tests 6/6; partition replay 17/17; fresh independent raw integrity/guard Slurm job `15457774` `VERIFIED` 26/26 checks (390 raw files, zero sealed paths), raw bytes 14,425,265,765 B; HMC v1.1 docs and Tent pin `e9e926a6...` inspected.
+- **Public-safe artifacts:** `acmmm/paper_b/cmj0b/CMJ_0B_PROTOCOL_DRAFT.json` (`DRAFT_NOT_FROZEN_AWAITING_RESEARCHER_APPROVAL`, fixed requirements + 29 unresolved decisions), `CMJ_0B_PROTOCOL_GAP_REPORT.md`; private task0 receipt `.../paper-b/cmj0b/receipts/task0_raw_guard_integrity_v1.json`.
+- **Next authorized action:** researcher resolves/approves all unresolved methodological details (architecture dimensions, training hyperparameters, preprocessing edge cases, adaptation timing, corruption operators/seeds, metrics/bootstrap/multiplicity, diagnostics, gate metric scope); then freeze protocol JSON before Task 1. **Stop for researcher review; no Task 1–6 execution, forbidden methods, data acquisition, or sealed access.**
+- **Caps for future CMJ-0B execution (not consumed):** CPU ≤16 coreh; GPU ≤2.0 GPUh; derived storage ≤15 GB; no new dataset acquisition; GPU budget feasibility warning documented.
+
+---
+
+# Historical HANDOFF.md — ACM MM Paper B CMJ-0A (`codex/acmmm-robust-fusion`)
 
 ## Current Stage — CMJ-0A HMC Data and Environment Qualification (COMPLETE; STOP FOR RESEARCHER REVIEW)
 - **Verified start HEAD = remote:** `0ebaf8a07cda9b31ed8988cf42b5e834af2bac07` (clean worktree); milestone commits `5ab4c5f99c44f8087c9697bb4eaea183ba729c2a` (Task 0) and `791e68e151c9367b67c3aeccf1aad2732b055d36` (Task 1/2 freeze); final deliverables/planning commit reported in closeout. **CMJ-0P accepted as completed audit; original `BLOCKED — TECHNICAL ISSUES UNRESOLVED` classification and receipts preserved unchanged.**

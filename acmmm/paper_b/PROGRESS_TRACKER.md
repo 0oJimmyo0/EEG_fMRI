@@ -1,4 +1,24 @@
-# PROGRESS_TRACKER.md — ACM MM Paper B CMJ-0A (`codex/acmmm-robust-fusion`)
+# PROGRESS_TRACKER.md — ACM MM Paper B CMJ-0B (`codex/acmmm-robust-fusion`)
+
+**Current stage:** **CMJ-0B — PREPROCESSING FREEZE AND CONVENTIONAL TTA PROBLEM QUALIFICATION (Task 0 draft complete; awaiting researcher approval)**
+**Verified start HEAD (local = remote):** `abe16cd85ac722065895d7774ffbeee7cd9f7a2f`
+**Current classification:** **`BLOCKED — IMPLEMENTATION OR SOURCE BASELINE NOT QUALIFIED`** — protocol not frozen; **29 unresolved methodological decisions** require researcher approval; no real-data preprocessing/training/adaptation/dev_test scoring/caches/checkpoints/sealed access performed.
+**Caps:** CPU ≤16 coreh; GPU ≤2.0 GPUh; new derived storage ≤15 GB; new acquisition 0.
+
+| CMJ-0B task | Status | Deliverable / evidence |
+|---|---|---|
+| Task 0 — Protocol recovery and freeze | **PARTIAL — DRAFT COMPLETE, BLOCKED PENDING APPROVAL** | Start HEAD/remote/clean verified; AGENTS/MEMORY/CMJ-0P/0A/planning read; partition SHA `d530c490...` preserved; sealed guard 6/6, partition replay 17/17; fresh raw integrity/guard job `15457774` **26/26 VERIFIED** (390 files, zero sealed); HMC/Tent pin inspected; `CMJ_0B_PROTOCOL_DRAFT.json` (`DRAFT_NOT_FROZEN_AWAITING_RESEARCHER_APPROVAL`, 29 unresolved decisions) + `CMJ_0B_PROTOCOL_GAP_REPORT.md`; no preprocessing/training/scoring executed |
+| Task 1 — Deterministic preprocessing | **NOT STARTED — APPROVAL REQUIRED** | Frozen preprocessing core recorded in draft; unresolved PREP-01..06 edge/cache details; no real-data preprocessing/cache |
+| Task 2 — Shared source-model training | **NOT STARTED — APPROVAL REQUIRED** | Model family/seeds/core contract recorded; unresolved ARCH/TRAIN details; no training/checkpoints |
+| Task 3 — Conventional TTA implementation/fidelity | **NOT STARTED — APPROVAL REQUIRED** | Only Source-Only/BN-Adapt/Tent allowed; Tent pin inspected; unresolved ADAPT-01..04 semantics; no implementation |
+| Task 4 — Validation-only qualification/evaluation freeze | **NOT STARTED** | Block=16 epochs/8 min, regimes A/B/C concept, Tent grid recorded; unresolved REGIME/CORR/METRIC details; no validation runs |
+| Task 5 — Development-test qualification | **NOT STARTED** | No dev_test scoring/access; labels isolated |
+| Task 6 — Independent replay/progression gate | **NOT STARTED** | No experimental replay yet; mandatory independent replay requirements pending |
+| Persistent memory / Git synchronization | **Task 0 documented** | Memory/planning/protocol docs updated; commit/push milestone with remote verification |
+
+---
+
+# Historical PROGRESS_TRACKER.md — ACM MM Paper B CMJ-0A (`codex/acmmm-robust-fusion`)
 
 **Current stage:** **CMJ-0A — HMC DATA AND ENVIRONMENT QUALIFICATION (COMPLETE; STOP FOR RESEARCHER REVIEW)**
 **Final classification (exactly one):** **`DATA AND ENVIRONMENT QUALIFIED`** (documented anomalies for researcher review; no silent repair/exclusion/preprocessing)
