@@ -14,8 +14,8 @@
 | Path | Purpose | Status / size |
 |---|---|---|
 | `acmmm/paper_b/cmstv/CMST_0V_PROTOCOL_FREEZE.md` | Frozen CMST-0V Task A/B/C procedure, no-hidden-label search rule, exact conclusion precedence, caps | Committed freeze before execution; size/SHA recorded at closeout |
-| `acmmm/paper_b/cmst/CMST_0_ERRATUM_KRONECKER_ORDERING.md` | Separate Kronecker-ordering erratum (`L_obs⊗I_T`), historical freeze not rewritten | Pending implementation/verification |
-| `acmmm/cmst/cmst0v_core.py`, `cmst0v_runner.py`, `cmst0v_replay.py`; `acmmm/tests/test_cmst0v.py` | Public-safe Task A/B/C core, runner, independent replay, tests | Pending |
+| `acmmm/paper_b/cmst/CMST_0_ERRATUM_KRONECKER_ORDERING.md` | Separate Kronecker-ordering erratum (`L_obs⊗I_T`), historical freeze not rewritten; production/replay behavior verified in `test_cmst0v.py` | Verified (`27/27` combined tests); historical freeze untouched |
+| `acmmm/cmst/cmst0v_core.py`, `cmst0v_runner.py`, `cmst0v_replay.py`; `acmmm/tests/test_cmst0v.py` | Public-safe Task A/B/C core, runner, independent replay, tests | Implemented; combined tests `27/27` pass; execution pending |
 | `acmmm/paper_b/cmstv/CMST_0V_ANALYTICAL_FINDINGS.md`, `CMST_0V_INDEPENDENT_REPLAY.md`, `CMST_0V_FINAL_REPORT.md` | Analytical findings, replay receipt, exact final conclusion/report | Pending |
 
 **CMST-0V private root:** `/panfs/accrepfs.vampire/data/neurogroup/mingyangjiang/EEGxPlore/acmmm-data/paper-b/cmst0v/` (separate from historical `cmst0/`; not yet created/written).
