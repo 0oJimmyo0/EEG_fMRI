@@ -1,0 +1,1100 @@
+{
+  "schema_version": "paper_a_a1e1c_discretization_receipt_v1",
+  "status": "SOURCE_TRAIN_ONLY_DISCRETIZATION_COMPLETED",
+  "date": "2026-12-20",
+  "base_head": "acaf116df11f904b7211ff14ed2ae184316fc9c6",
+  "freeze_receipt_sha256": "be73ff22deb09ade11197739426a08aa031ddf6c1d9823820aee1a49307bbd47",
+  "freeze_contract_sha256": "fc6af8b31965e86b37c8f23965391447ef04594db69245c94c9c0af3879ff030",
+  "protocol_manifest_sha256": "27e12281b075d543ea33557ae9fd1b128cbc5b0ad122747809884b52632adb55",
+  "feature_receipt_sha256": "a32bd87631e7b95ae3bd16a68741e07497f786fcc4a6c8173eda66b5fd2cbfb2",
+  "feature_hashes": {
+    "video/source_train": "ffb48a81af3769d7ac7b3f9b1118e7bfe8885a06ac47e9f3cb9ba521d992c7bb",
+    "video/source_select": "d5a06d1ff515c3634e6e3a9c474b0ba3db7be62439f07e106959550a09b51d7e",
+    "video/source_assess": "d855657f088f19e6f5d4262d7c8470da6ec7152104db6fd1f250671f737b9e9f",
+    "video/development_assess": "5dd63d9ac444e8fc88026514fd7417488a600a0c66f26a489c94667ed30118eb",
+    "audio/source_train": "9414d4aeb96d9d221e644432c92afca00fc3d8b77209fd0f80d1ef170cd18128",
+    "audio/source_select": "3534a5679df8cf7b249e5d0cfb398b98470c8134fff5e82b826d3e8d75729e56",
+    "audio/source_assess": "92e74f06964ae3f55bb472be9f0a5a73ae63828a889420e28374c87f3ff25617",
+    "audio/development_assess": "042ef3802412557d95be59dcf6de28c0a14ee54ee8668c38f60b7fdabd37a642"
+  },
+  "config": {
+    "resolution_grid": [
+      [
+        2,
+        2
+      ],
+      [
+        3,
+        3
+      ],
+      [
+        4,
+        4
+      ]
+    ],
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "kmeans_params": {
+      "init": "k-means++",
+      "n_init": 1,
+      "max_iter": 300,
+      "tol": 0.0001,
+      "algorithm": "lloyd",
+      "copy_x": true
+    },
+    "standardization": "source_train_only_per_modality_mean_std_ddof0_floor_1e-6",
+    "fit_role": "source_train",
+    "target_labels_used": false,
+    "assessment_role_fitting_or_selection": false
+  },
+  "standardization_stats_hashes": {
+    "video": {
+      "mean_sha256": "2630820949963cd8c807711db61ccf20df5efd6c08d75d49962af8870a517a96",
+      "std_sha256": "58a3d15b27d0e2f210ac04ec9327e3dc79cf7e8d18ba7a2f50dfd3a98fbf8d91",
+      "std_floor": 1e-06,
+      "ddof": 0,
+      "fit_role": "source_train"
+    },
+    "audio": {
+      "mean_sha256": "a881f12fbe3a4537bf9ade7a9ec72bf3e33d300f1a18bd6a53f695a4e02669d3",
+      "std_sha256": "80206853c47729eda41c39ab619adbae2aa45fdfb1f1c0a91c0b43482dc443a0",
+      "std_floor": 1e-06,
+      "ddof": 0,
+      "fit_role": "source_train"
+    }
+  },
+  "configs": [
+    {
+      "seed": 0,
+      "K_video": 2,
+      "K_audio": 2,
+      "per_modality": {
+        "video": {
+          "K": 2,
+          "inertia": 1087821.0848077768,
+          "n_iter": 29,
+          "source_train_label_sha256": "ccbd1e34947f773033848824e9c714a5e7709fb6290a004355221a19c6ffc60e",
+          "centers_sha256": "b50423c0da68571ec24145d792fca1e992b2ef35d4f9520a7b113b314d1f846e",
+          "cluster_counts_by_role": {
+            "source_train": [
+              1943,
+              810
+            ],
+            "source_select": [
+              500,
+              128
+            ],
+            "source_assess": [
+              424,
+              237
+            ],
+            "development_assess": [
+              578,
+              300
+            ]
+          },
+          "all_clusters_occupied_all_roles": true
+        },
+        "audio": {
+          "K": 2,
+          "inertia": 1105993.1718221542,
+          "n_iter": 17,
+          "source_train_label_sha256": "c4cc2d946fab233030d5e25ff799bf645da433d6e1e641b13c9dd1c89816da8a",
+          "centers_sha256": "16c3cdf46b03d95c8fd33fad2bd7334743693268607a79ccf4ce173ba5ff44a2",
+          "cluster_counts_by_role": {
+            "source_train": [
+              1731,
+              1022
+            ],
+            "source_select": [
+              380,
+              248
+            ],
+            "source_assess": [
+              353,
+              308
+            ],
+            "development_assess": [
+              582,
+              296
+            ]
+          },
+          "all_clusters_occupied_all_roles": true
+        }
+      }
+    },
+    {
+      "seed": 1,
+      "K_video": 2,
+      "K_audio": 2,
+      "per_modality": {
+        "video": {
+          "K": 2,
+          "inertia": 1090328.3667651569,
+          "n_iter": 13,
+          "source_train_label_sha256": "706aa7ad1ca954e5e49cf55cf8154e16461be45834b77952f3de8b0cb52db01e",
+          "centers_sha256": "8c914b0b505bf6ad09fdb29664599039c975d31c5051c8184a498fc26c549a73",
+          "cluster_counts_by_role": {
+            "source_train": [
+              2214,
+              539
+            ],
+            "source_select": [
+              538,
+              90
+            ],
+            "source_assess": [
+              464,
+              197
+            ],
+            "development_assess": [
+              710,
+              168
+            ]
+          },
+          "all_clusters_occupied_all_roles": true
+        },
+        "audio": {
+          "K": 2,
+          "inertia": 1097189.2395544834,
+          "n_iter": 7,
+          "source_train_label_sha256": "b83039b40deb651347149bbded53880b842540a71a18c1eedf25ae18e4faa025",
+          "centers_sha256": "e005f2d28041399ee336614e24e993884e8ffa1d60d5298537af62c8869b4968",
+          "cluster_counts_by_role": {
+            "source_train": [
+              1568,
+              1185
+            ],
+            "source_select": [
+              328,
+              300
+            ],
+            "source_assess": [
+              301,
+              360
+            ],
+            "development_assess": [
+              496,
+              382
+            ]
+          },
+          "all_clusters_occupied_all_roles": true
+        }
+      }
+    },
+    {
+      "seed": 2,
+      "K_video": 2,
+      "K_audio": 2,
+      "per_modality": {
+        "video": {
+          "K": 2,
+          "inertia": 1090271.3539661677,
+          "n_iter": 13,
+          "source_train_label_sha256": "436bd7510c9bc72af6f86399aa27a383b726055327ea1dac2e883cb0da7a2e57",
+          "centers_sha256": "ef155e8f4d4bcecc14c60616418afaabc069198463c0d5db5d2c22d367ad4369",
+          "cluster_counts_by_role": {
+            "source_train": [
+              2163,
+              590
+            ],
+            "source_select": [
+              535,
+              93
+            ],
+            "source_assess": [
+              462,
+              199
+            ],
+            "development_assess": [
+              679,
+              199
+            ]
+          },
+          "all_clusters_occupied_all_roles": true
+        },
+        "audio": {
+          "K": 2,
+          "inertia": 1097194.8627914952,
+          "n_iter": 8,
+          "source_train_label_sha256": "4ff48763cea72f11ac77b1c5946df533f21b8c47b5a650053749eab7512b9ea3",
+          "centers_sha256": "aa9c9e3c60b7a49e72fd8d4f269a94ae652b0621cffcddd31ee01968f81cb59e",
+          "cluster_counts_by_role": {
+            "source_train": [
+              1186,
+              1567
+            ],
+            "source_select": [
+              300,
+              328
+            ],
+            "source_assess": [
+              361,
+              300
+            ],
+            "development_assess": [
+              381,
+              497
+            ]
+          },
+          "all_clusters_occupied_all_roles": true
+        }
+      }
+    },
+    {
+      "seed": 3,
+      "K_video": 2,
+      "K_audio": 2,
+      "per_modality": {
+        "video": {
+          "K": 2,
+          "inertia": 1087594.334845529,
+          "n_iter": 13,
+          "source_train_label_sha256": "385fd6b286cb33dddae168fa4e9e85478e6a5592b9d8fc8be23ad8a18cee19a4",
+          "centers_sha256": "8a836d1e3dab061cba8316854a1520d43dc41dd9a3a40221cda62041f52730e4",
+          "cluster_counts_by_role": {
+            "source_train": [
+              1996,
+              757
+            ],
+            "source_select": [
+              509,
+              119
+            ],
+            "source_assess": [
+              431,
+              230
+            ],
+            "development_assess": [
+              599,
+              279
+            ]
+          },
+          "all_clusters_occupied_all_roles": true
+        },
+        "audio": {
+          "K": 2,
+          "inertia": 1097194.8627914952,
+          "n_iter": 25,
+          "source_train_label_sha256": "a64386adb0ea25de7aff248d40fc7079d8c9bb408da07f0a6ccefd8877fdaa2d",
+          "centers_sha256": "12020228fdbbfa6277c136793f1d6d3747f46422c20ceba407796d7222ec5e38",
+          "cluster_counts_by_role": {
+            "source_train": [
+              1567,
+              1186
+            ],
+            "source_select": [
+              328,
+              300
+            ],
+            "source_assess": [
+              300,
+              361
+            ],
+            "development_assess": [
+              497,
+              381
+            ]
+          },
+          "all_clusters_occupied_all_roles": true
+        }
+      }
+    },
+    {
+      "seed": 4,
+      "K_video": 2,
+      "K_audio": 2,
+      "per_modality": {
+        "video": {
+          "K": 2,
+          "inertia": 1090307.3200895067,
+          "n_iter": 9,
+          "source_train_label_sha256": "084b23ba0ab59d11479d83ffdf9f7a84cc1cf2709ad4aae77b2bb24a7afa3e7f",
+          "centers_sha256": "5e5009a58638a89b2bb3d5b11049ee04cfe588811b1d7f2fee0e6b3910e15b6a",
+          "cluster_counts_by_role": {
+            "source_train": [
+              2199,
+              554
+            ],
+            "source_select": [
+              538,
+              90
+            ],
+            "source_assess": [
+              465,
+              196
+            ],
+            "development_assess": [
+              701,
+              177
+            ]
+          },
+          "all_clusters_occupied_all_roles": true
+        },
+        "audio": {
+          "K": 2,
+          "inertia": 1097189.2168546463,
+          "n_iter": 19,
+          "source_train_label_sha256": "fcc0b915bdf90b7b2cbcc9879aa98faeebc3c723fb05f300ab6f43f553394e03",
+          "centers_sha256": "9d051815490005347d7140f786f30e395e7dace8b7d145bf85bfc235a308d297",
+          "cluster_counts_by_role": {
+            "source_train": [
+              1183,
+              1570
+            ],
+            "source_select": [
+              300,
+              328
+            ],
+            "source_assess": [
+              359,
+              302
+            ],
+            "development_assess": [
+              380,
+              498
+            ]
+          },
+          "all_clusters_occupied_all_roles": true
+        }
+      }
+    },
+    {
+      "seed": 0,
+      "K_video": 3,
+      "K_audio": 3,
+      "per_modality": {
+        "video": {
+          "K": 3,
+          "inertia": 895993.2520771808,
+          "n_iter": 42,
+          "source_train_label_sha256": "25eac011289406199cdd7cd7f05ae5a9e675317278e162336ade198b98b8868c",
+          "centers_sha256": "ca7c8cb57ffaa339a5820d25821c80c332981b942bb514851ddee51031728ad2",
+          "cluster_counts_by_role": {
+            "source_train": [
+              1723,
+              524,
+              506
+            ],
+            "source_select": [
+              439,
+              82,
+              107
+            ],
+            "source_assess": [
+              389,
+              193,
+              79
+            ],
+            "development_assess": [
+              502,
+              146,
+              230
+            ]
+          },
+          "all_clusters_occupied_all_roles": true
+        },
+        "audio": {
+          "K": 3,
+          "inertia": 868557.1855863506,
+          "n_iter": 9,
+          "source_train_label_sha256": "fd665fd02164af9e5ab67099f119f23aa6d29699442bfdadb80af9ad1e1a96f7",
+          "centers_sha256": "c45af271b53ca982b3c89b4429dbaffbbf88661aa07fa50d4e660a3eaf0907b8",
+          "cluster_counts_by_role": {
+            "source_train": [
+              841,
+              1136,
+              776
+            ],
+            "source_select": [
+              249,
+              230,
+              149
+            ],
+            "source_assess": [
+              263,
+              192,
+              206
+            ],
+            "development_assess": [
+              297,
+              312,
+              269
+            ]
+          },
+          "all_clusters_occupied_all_roles": true
+        }
+      }
+    },
+    {
+      "seed": 1,
+      "K_video": 3,
+      "K_audio": 3,
+      "per_modality": {
+        "video": {
+          "K": 3,
+          "inertia": 895993.2520771808,
+          "n_iter": 59,
+          "source_train_label_sha256": "c65015b8f78ea09fb0d876fd3958e1f30eb11cbbf23fc105cb7157c4a58b8de6",
+          "centers_sha256": "ac48c56e2dcb77e6071112a08e3196190b47e4eab350cfb887550b93584bf0bc",
+          "cluster_counts_by_role": {
+            "source_train": [
+              506,
+              524,
+              1723
+            ],
+            "source_select": [
+              107,
+              82,
+              439
+            ],
+            "source_assess": [
+              79,
+              193,
+              389
+            ],
+            "development_assess": [
+              230,
+              146,
+              502
+            ]
+          },
+          "all_clusters_occupied_all_roles": true
+        },
+        "audio": {
+          "K": 3,
+          "inertia": 880477.262925656,
+          "n_iter": 11,
+          "source_train_label_sha256": "3cb7012609608f5a488fa01ff16db034fd078187c7ee9ff864ab217fcf434e08",
+          "centers_sha256": "44fdb1b27a8830c70b866db0a06f8bfa215a23bc2e7bc9620a227536aae62568",
+          "cluster_counts_by_role": {
+            "source_train": [
+              532,
+              1118,
+              1103
+            ],
+            "source_select": [
+              105,
+              291,
+              232
+            ],
+            "source_assess": [
+              148,
+              342,
+              171
+            ],
+            "development_assess": [
+              200,
+              367,
+              311
+            ]
+          },
+          "all_clusters_occupied_all_roles": true
+        }
+      }
+    },
+    {
+      "seed": 2,
+      "K_video": 3,
+      "K_audio": 3,
+      "per_modality": {
+        "video": {
+          "K": 3,
+          "inertia": 895992.9422731469,
+          "n_iter": 10,
+          "source_train_label_sha256": "0fd10ca5ac08862788b71898036486f8abce6c7deeceaf187de9a3b7c173cedf",
+          "centers_sha256": "d738860286fc785119d3f29b14141c0cad61c3765d4161532564e23a91a46153",
+          "cluster_counts_by_role": {
+            "source_train": [
+              506,
+              525,
+              1722
+            ],
+            "source_select": [
+              107,
+              82,
+              439
+            ],
+            "source_assess": [
+              79,
+              194,
+              388
+            ],
+            "development_assess": [
+              230,
+              146,
+              502
+            ]
+          },
+          "all_clusters_occupied_all_roles": true
+        },
+        "audio": {
+          "K": 3,
+          "inertia": 868570.4320266482,
+          "n_iter": 13,
+          "source_train_label_sha256": "93920a5fcecbb552a7551ce701bb7ee8d042c16bd3266d9b7ed877d6e1e33c0d",
+          "centers_sha256": "e372764f85ce96ff6658197583e04f1c92c253d073770d2bfc6dd578efed0909",
+          "cluster_counts_by_role": {
+            "source_train": [
+              854,
+              1123,
+              776
+            ],
+            "source_select": [
+              251,
+              229,
+              148
+            ],
+            "source_assess": [
+              266,
+              190,
+              205
+            ],
+            "development_assess": [
+              303,
+              309,
+              266
+            ]
+          },
+          "all_clusters_occupied_all_roles": true
+        }
+      }
+    },
+    {
+      "seed": 3,
+      "K_video": 3,
+      "K_audio": 3,
+      "per_modality": {
+        "video": {
+          "K": 3,
+          "inertia": 895993.2520771808,
+          "n_iter": 58,
+          "source_train_label_sha256": "19b3c5ce625ce88923fe7457da2af3bc5093ebf5dbfb2dcd88414109f7b78c2e",
+          "centers_sha256": "d041e512fb6ee0bd50b28e514d733d454617e28fb8444451e76f5f5a7c54bf02",
+          "cluster_counts_by_role": {
+            "source_train": [
+              506,
+              1723,
+              524
+            ],
+            "source_select": [
+              107,
+              439,
+              82
+            ],
+            "source_assess": [
+              79,
+              389,
+              193
+            ],
+            "development_assess": [
+              230,
+              502,
+              146
+            ]
+          },
+          "all_clusters_occupied_all_roles": true
+        },
+        "audio": {
+          "K": 3,
+          "inertia": 880449.7815674428,
+          "n_iter": 13,
+          "source_train_label_sha256": "6dd3dcec1a3860b318f6cdb8ab7ba820caf7ea61991d03726cc1dcd4da7ed788",
+          "centers_sha256": "a2efb9b537801bebd1afa9932cab0e9232d0e47301254e89abfab9e757c2dde4",
+          "cluster_counts_by_role": {
+            "source_train": [
+              1106,
+              1142,
+              505
+            ],
+            "source_select": [
+              234,
+              299,
+              95
+            ],
+            "source_assess": [
+              172,
+              345,
+              144
+            ],
+            "development_assess": [
+              317,
+              376,
+              185
+            ]
+          },
+          "all_clusters_occupied_all_roles": true
+        }
+      }
+    },
+    {
+      "seed": 4,
+      "K_video": 3,
+      "K_audio": 3,
+      "per_modality": {
+        "video": {
+          "K": 3,
+          "inertia": 895993.2520771808,
+          "n_iter": 38,
+          "source_train_label_sha256": "25eac011289406199cdd7cd7f05ae5a9e675317278e162336ade198b98b8868c",
+          "centers_sha256": "ca7c8cb57ffaa339a5820d25821c80c332981b942bb514851ddee51031728ad2",
+          "cluster_counts_by_role": {
+            "source_train": [
+              1723,
+              524,
+              506
+            ],
+            "source_select": [
+              439,
+              82,
+              107
+            ],
+            "source_assess": [
+              389,
+              193,
+              79
+            ],
+            "development_assess": [
+              502,
+              146,
+              230
+            ]
+          },
+          "all_clusters_occupied_all_roles": true
+        },
+        "audio": {
+          "K": 3,
+          "inertia": 868557.1855863506,
+          "n_iter": 8,
+          "source_train_label_sha256": "0c8c7558f5695ff02bb53a34b17594239378780b36f726965ca83ad6ad5bad73",
+          "centers_sha256": "deee93877962851e668ec74d63a5443b380caba992ad035a3511cbc1ec426f8d",
+          "cluster_counts_by_role": {
+            "source_train": [
+              841,
+              776,
+              1136
+            ],
+            "source_select": [
+              249,
+              149,
+              230
+            ],
+            "source_assess": [
+              263,
+              206,
+              192
+            ],
+            "development_assess": [
+              297,
+              269,
+              312
+            ]
+          },
+          "all_clusters_occupied_all_roles": true
+        }
+      }
+    },
+    {
+      "seed": 0,
+      "K_video": 4,
+      "K_audio": 4,
+      "per_modality": {
+        "video": {
+          "K": 4,
+          "inertia": 763955.4098831733,
+          "n_iter": 39,
+          "source_train_label_sha256": "b1f07a18c289852b8e1c9f4d86058d3cca1f4843399410bdba7cbe6e5934863b",
+          "centers_sha256": "fca1b30b3d849a5a9c4ffd0b5644848a59743c4ac9c3f917b5d9439e9a9ca1f1",
+          "cluster_counts_by_role": {
+            "source_train": [
+              618,
+              509,
+              1207,
+              419
+            ],
+            "source_select": [
+              217,
+              78,
+              253,
+              80
+            ],
+            "source_assess": [
+              228,
+              178,
+              188,
+              67
+            ],
+            "development_assess": [
+              162,
+              135,
+              404,
+              177
+            ]
+          },
+          "all_clusters_occupied_all_roles": true
+        },
+        "audio": {
+          "K": 4,
+          "inertia": 678552.8467332723,
+          "n_iter": 23,
+          "source_train_label_sha256": "f212cca84ffdc4f55eca86139dc7ac5535d4795031703dc29cdbf130e2d2aa92",
+          "centers_sha256": "43f83c66e55fc4697241807f0a401abc671c2d5c3f9ce0d684e59d724fffb486",
+          "cluster_counts_by_role": {
+            "source_train": [
+              417,
+              1030,
+              458,
+              848
+            ],
+            "source_select": [
+              118,
+              212,
+              88,
+              210
+            ],
+            "source_assess": [
+              120,
+              153,
+              130,
+              258
+            ],
+            "development_assess": [
+              167,
+              297,
+              180,
+              234
+            ]
+          },
+          "all_clusters_occupied_all_roles": true
+        }
+      }
+    },
+    {
+      "seed": 1,
+      "K_video": 4,
+      "K_audio": 4,
+      "per_modality": {
+        "video": {
+          "K": 4,
+          "inertia": 763960.0981263329,
+          "n_iter": 22,
+          "source_train_label_sha256": "28a3c0681b1a035275cac61bc871e7499193aec1906a61404b416fec3c43b9b6",
+          "centers_sha256": "5f3284e2e9bfd0099f36e4f1e37389c59b832fcdc304b4f010ec52a6eeef58a6",
+          "cluster_counts_by_role": {
+            "source_train": [
+              418,
+              1230,
+              596,
+              509
+            ],
+            "source_select": [
+              80,
+              257,
+              213,
+              78
+            ],
+            "source_assess": [
+              67,
+              192,
+              225,
+              177
+            ],
+            "development_assess": [
+              178,
+              407,
+              158,
+              135
+            ]
+          },
+          "all_clusters_occupied_all_roles": true
+        },
+        "audio": {
+          "K": 4,
+          "inertia": 721243.6592312974,
+          "n_iter": 30,
+          "source_train_label_sha256": "cfd6b6afe723e0c846e1c43236e5ca3e23b99e39e9fcc6b4c2a4bc2bf0aa86fe",
+          "centers_sha256": "b4e342eb983b484f613b2279954d0cd42d0a50968fc1d39ba4f27cd74b22ca29",
+          "cluster_counts_by_role": {
+            "source_train": [
+              760,
+              709,
+              818,
+              466
+            ],
+            "source_select": [
+              144,
+              188,
+              186,
+              110
+            ],
+            "source_assess": [
+              194,
+              199,
+              124,
+              144
+            ],
+            "development_assess": [
+              263,
+              241,
+              232,
+              142
+            ]
+          },
+          "all_clusters_occupied_all_roles": true
+        }
+      }
+    },
+    {
+      "seed": 2,
+      "K_video": 4,
+      "K_audio": 4,
+      "per_modality": {
+        "video": {
+          "K": 4,
+          "inertia": 763958.3662789084,
+          "n_iter": 38,
+          "source_train_label_sha256": "5ea737872d4f478c3285533ec8096db4aef59cf3ea6aa4b1b6035ccd72020fd4",
+          "centers_sha256": "b458e8c4f0e796166471e50d6fd8fb811f0cff3f63da7ba8a7474490009c05fa",
+          "cluster_counts_by_role": {
+            "source_train": [
+              1207,
+              509,
+              619,
+              418
+            ],
+            "source_select": [
+              252,
+              78,
+              218,
+              80
+            ],
+            "source_assess": [
+              188,
+              178,
+              228,
+              67
+            ],
+            "development_assess": [
+              404,
+              135,
+              162,
+              177
+            ]
+          },
+          "all_clusters_occupied_all_roles": true
+        },
+        "audio": {
+          "K": 4,
+          "inertia": 678552.8467332723,
+          "n_iter": 15,
+          "source_train_label_sha256": "87afbe6f7b689a1c0433139238d2fc4f3804b4d44b511d8904de3140d566c98b",
+          "centers_sha256": "cb5256f590babbc265c26dd1a2383d7964565a5259802880a255f8c4e42b3baf",
+          "cluster_counts_by_role": {
+            "source_train": [
+              848,
+              1030,
+              458,
+              417
+            ],
+            "source_select": [
+              210,
+              212,
+              88,
+              118
+            ],
+            "source_assess": [
+              258,
+              153,
+              130,
+              120
+            ],
+            "development_assess": [
+              234,
+              297,
+              180,
+              167
+            ]
+          },
+          "all_clusters_occupied_all_roles": true
+        }
+      }
+    },
+    {
+      "seed": 3,
+      "K_video": 4,
+      "K_audio": 4,
+      "per_modality": {
+        "video": {
+          "K": 4,
+          "inertia": 763958.3662789084,
+          "n_iter": 24,
+          "source_train_label_sha256": "43844f7e1ccc5bcb6f9d1618712cc4922c9e4c5a80fb34e59e27e56ea8ff7d1c",
+          "centers_sha256": "e5e0c03e5044e77f2fb2f776b73761f349b9d42dfe81f02af52d686dee16e359",
+          "cluster_counts_by_role": {
+            "source_train": [
+              418,
+              619,
+              509,
+              1207
+            ],
+            "source_select": [
+              80,
+              218,
+              78,
+              252
+            ],
+            "source_assess": [
+              67,
+              228,
+              178,
+              188
+            ],
+            "development_assess": [
+              177,
+              162,
+              135,
+              404
+            ]
+          },
+          "all_clusters_occupied_all_roles": true
+        },
+        "audio": {
+          "K": 4,
+          "inertia": 678553.6574833146,
+          "n_iter": 20,
+          "source_train_label_sha256": "4f82f577c6db9e3a084e0b8443178f3aa92fcfaea0fd57dd47dbff00afc3f7f7",
+          "centers_sha256": "a0cce1035a0386331ef9326bc31d81709311f9123c18c20240af82a19e9b018f",
+          "cluster_counts_by_role": {
+            "source_train": [
+              1030,
+              417,
+              457,
+              849
+            ],
+            "source_select": [
+              212,
+              118,
+              88,
+              210
+            ],
+            "source_assess": [
+              153,
+              120,
+              130,
+              258
+            ],
+            "development_assess": [
+              297,
+              167,
+              180,
+              234
+            ]
+          },
+          "all_clusters_occupied_all_roles": true
+        }
+      }
+    },
+    {
+      "seed": 4,
+      "K_video": 4,
+      "K_audio": 4,
+      "per_modality": {
+        "video": {
+          "K": 4,
+          "inertia": 764005.138276703,
+          "n_iter": 21,
+          "source_train_label_sha256": "a97404052483596834ff97ec84bdf1d0b18c26d26039fc14b79e2606b2659157",
+          "centers_sha256": "8f272a6a82c67bc50c13745d9d24eadf4e2f3e66edab4bd697c92b49769356f4",
+          "cluster_counts_by_role": {
+            "source_train": [
+              587,
+              509,
+              1242,
+              415
+            ],
+            "source_select": [
+              211,
+              77,
+              260,
+              80
+            ],
+            "source_assess": [
+              222,
+              177,
+              195,
+              67
+            ],
+            "development_assess": [
+              153,
+              136,
+              411,
+              178
+            ]
+          },
+          "all_clusters_occupied_all_roles": true
+        },
+        "audio": {
+          "K": 4,
+          "inertia": 678552.8467332723,
+          "n_iter": 30,
+          "source_train_label_sha256": "7e10cfadfd4964746399396919fe4480c5829cd8465d50d4a09b8fac2af2b9dc",
+          "centers_sha256": "6a117e39674eda73403d2e38c84fb2ab9638e76439d7109f53160006990a2432",
+          "cluster_counts_by_role": {
+            "source_train": [
+              417,
+              458,
+              848,
+              1030
+            ],
+            "source_select": [
+              118,
+              88,
+              210,
+              212
+            ],
+            "source_assess": [
+              120,
+              130,
+              258,
+              153
+            ],
+            "development_assess": [
+              167,
+              180,
+              234,
+              297
+            ]
+          },
+          "all_clusters_occupied_all_roles": true
+        }
+      }
+    }
+  ],
+  "determinism_gate": [
+    {
+      "modality": "video",
+      "K": 2,
+      "seed": 0,
+      "repeat_bitwise_equal": true
+    },
+    {
+      "modality": "audio",
+      "K": 2,
+      "seed": 0,
+      "repeat_bitwise_equal": true
+    }
+  ],
+  "labels_private_npz_sha256": "25d9aa5a6ae5c28dcb5d41ebbe11124cb2476dd4c695c4eaac9c8afbe6253538",
+  "labels_private_npz_keys_count": 150,
+  "private_results_sha256": "32af1ec82b7b148368b444b085e3cc8670afb38ccccaa240c6e976c396734007",
+  "private_artifact_namespace": "acmmm-data/paper_a-a1e1c/discretization_v1",
+  "cpu_seconds_self": 2.4431450000000003,
+  "cpu_seconds_children": 0.0007,
+  "wall_seconds": 1.9983758926391602,
+  "gpu_hours": 0.0
+}

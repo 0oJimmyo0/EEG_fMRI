@@ -1,0 +1,151 @@
+{
+  "schema_version": "paper_a_a1e1c_implementation_audit_receipt_v1",
+  "status": "E1B_METHODOLOGICAL_AUDIT_COMPLETED_NO_MATERIAL_DEFECT",
+  "date": "2026-12-20",
+  "base_head": "acaf116df11f904b7211ff14ed2ae184316fc9c6",
+  "scope_preflight_receipt_sha256": "c4e0730d0be25ea2e0f78a1b7ec642b87bf17292c4cd17946da3c943fabf30f1",
+  "audit_conclusion": "NO_MATERIAL_METHODOLOGICAL_DEFECT_FOUND_IN_E1B_SCRIPTS_OR_RECEIPTS",
+  "material_methodological_defects": [],
+  "non_material_observations": [
+    "E1B replay verifier implementation hash differs from its freeze-time code hash due to documented verifier-only fixes after freeze; production core/freeze/diagnostics/accounting hashes match the freeze and failed verifier logs are preserved externally. No production method/results changed.",
+    "E1B EMAP matched-support evaluation uses <=300-row deterministic group-stratified subsets rather than full-role support; this is a disclosed support limitation, not a hidden full-role comparison. E1C uses the same matched subsets and labels them separately.",
+    "Privileged oracle controls in E1B are explicitly separated from ordinary predictive features and are not used in comparator selection or calibration.",
+    "E1B residualized sensitivity preserves its negative seed result; E1B calibration uses source_select only; E1B Gate I outcome remains NOT_MET and is not repaired or re-labeled in E1C."
+  ],
+  "checks": {
+    "e1b_receipt_statuses_and_historical_gate_i_preserved": true,
+    "comparator_selection_audit": {
+      "per_seed_selection_recomputed_from_source_select_group_macro_nll": [
+        {
+          "seed": 0,
+          "selected_uni": "unimodal_b",
+          "selected_add": "add_indep"
+        },
+        {
+          "seed": 1,
+          "selected_uni": "unimodal_a",
+          "selected_add": "add_joint"
+        },
+        {
+          "seed": 2,
+          "selected_uni": "unimodal_b",
+          "selected_add": "add_cap"
+        },
+        {
+          "seed": 3,
+          "selected_uni": "unimodal_a",
+          "selected_add": "add_joint"
+        },
+        {
+          "seed": 4,
+          "selected_uni": "unimodal_a",
+          "selected_add": "add_joint"
+        }
+      ],
+      "errors": [],
+      "selection_rule_source_has_source_select": true,
+      "interaction_models_never_selected": true
+    },
+    "calibration_audit": {
+      "objective_records_checked": 80,
+      "all_source_role_source_select": true,
+      "max_abs_T_minus_exp_logT": 0.0,
+      "max_raw_decomposition_identity_error": 0.0,
+      "errors": []
+    },
+    "emap_support_audit": {
+      "matched_support_max_n": 300,
+      "same_subset_rows_original_and_projected_all_private_flags": true,
+      "max_abs_raw_gap_recompute_diff": 0.0,
+      "max_abs_calibrated_gap_recompute_diff": 0.0,
+      "pairwise_subset_jaccard_by_role": {
+        "source_assess": {
+          "min": 0.2631578947368421,
+          "mean": 0.2851751905520435,
+          "max": 0.2958963282937365
+        },
+        "development_assess": {
+          "min": 0.1787819253438114,
+          "mean": 0.21279645322965587,
+          "max": 0.23711340206185566
+        }
+      },
+      "support_limitation_disclosed_in_receipt": true,
+      "errors": []
+    },
+    "nuisance_residualization_audit": {
+      "observable_nuisance_columns_exact_9": [
+        "wav_duration_seconds",
+        "frame_count",
+        "wav_rms",
+        "wav_zero_crossing_rate",
+        "wav_bytes",
+        "frames_total_bytes",
+        "wav_sample_rate",
+        "wav_channels",
+        "wav_bits_per_sample"
+      ],
+      "privileged_oracle_controls_separate": true,
+      "source_train_only_ols_intercept_code_present": true,
+      "residualized_public_private_max_abs_diff": 0.0,
+      "residualized_source_assess_raw_I_by_seed": [
+        0.02184239065806759,
+        0.011133567232876507,
+        0.025672737770918053,
+        0.03456601429498285,
+        -0.016964613637042714
+      ],
+      "residualized_n_positive_seeds": 4,
+      "errors": []
+    },
+    "donor_intervention_audit": {
+      "seed_role_mode_records": 20,
+      "all_positive_changed_pairs_and_features": true,
+      "max_recomputed_unimodal_a_logit_diff": 0.0,
+      "roles_modes_summary_all_seeds_verified_effective": true,
+      "errors": []
+    },
+    "independent_replay_audit": {
+      "status": "VERIFIED",
+      "zero_production_acmmm_imports_recorded": true,
+      "zero_production_acmmm_imports_ast_verified": true,
+      "checks": {
+        "core_numeric": 75413,
+        "provenance_numeric": 551,
+        "gate_checks": 17
+      },
+      "max_abs_diffs": {
+        "core": 2.220446049250313e-16,
+        "forward_logits": 2.384185791015625e-06,
+        "emap_projected": 0.0,
+        "residualized_forward": 7.62939453125e-06,
+        "control_forward": 0.0,
+        "synib_forward": 0.0,
+        "provenance": 7.62939453125e-06
+      },
+      "tolerances": {
+        "core": 1e-08,
+        "forward": 1e-05,
+        "emap": 0.0001,
+        "provenance": 1e-05,
+        "provenance_individual_category_tolerances": {
+          "oracle_logits_and_bundle_hash_rebuild": 1e-09,
+          "control_restandardization": 1e-07,
+          "forward_logits": 1e-05,
+          "emap_projected": 0.0001
+        }
+      },
+      "gate_i_replay_matches_receipt": true,
+      "errors": []
+    }
+  },
+  "historical_e1b_results_preserved_unchanged": true,
+  "historical_gate_i_outcome_preserved": "GATE_I_DESCRIPTIVE_SCREENING_NOT_MET",
+  "all_audit_checks_passed": true,
+  "private_audit_results_sha256": "6f659a5978ec3367a67f8f415dc57cec798501759012db36fa2135a3bf8a8658",
+  "private_artifact_namespace": "acmmm-data/paper_a-a1e1c/freeze_v1",
+  "cpu_seconds_self": 0.37696599999999997,
+  "cpu_seconds_children": 4.370655999999999,
+  "wall_seconds": 4.824386358261108,
+  "gpu_hours": 0.0
+}

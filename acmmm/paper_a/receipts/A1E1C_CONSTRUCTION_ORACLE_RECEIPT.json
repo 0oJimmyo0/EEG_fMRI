@@ -1,0 +1,4469 @@
+{
+  "schema_version": "paper_a_a1e1c_construction_oracle_receipt_v1",
+  "status": "CONSTRUCTION_ORACLE_COMPLETED",
+  "date": "2026-12-20",
+  "base_head": "acaf116df11f904b7211ff14ed2ae184316fc9c6",
+  "freeze_receipt_sha256": "be73ff22deb09ade11197739426a08aa031ddf6c1d9823820aee1a49307bbd47",
+  "protocol_manifest_sha256": "27e12281b075d543ea33557ae9fd1b128cbc5b0ad122747809884b52632adb55",
+  "inputs": {
+    "used_privileged_categorical_inputs": [
+      "original_video_emotion",
+      "donor_audio_emotion"
+    ],
+    "is_ironic_used_as_input": false,
+    "target_label_used_as_input": false,
+    "speaker_identities_used_as_input": false,
+    "direct_swap_indicator_used_as_input": false,
+    "target_labels_used_only_for_fitting/evaluation_loss": true
+  },
+  "config": {
+    "alpha_grid": [
+      0.001,
+      0.01,
+      0.1,
+      1.0,
+      10.0
+    ],
+    "lambda_grid": [
+      0.001,
+      0.01,
+      0.1,
+      1.0,
+      10.0
+    ],
+    "optimizer_options": {
+      "gtol": 1e-08,
+      "ftol": 1e-12,
+      "maxiter": 5000,
+      "maxfun": 50000
+    },
+    "selection_metric": "source_select group-macro unclipped NLL only",
+    "calibration": "source_select-only scalar temperature bounds [-3,3], micro and group_macro objectives"
+  },
+  "cell_summary": {
+    "source_train": {
+      "n_rows": 2753,
+      "occupied_cells": 19,
+      "empty_cells": 17,
+      "occupied_triples": 19,
+      "total_cells": 36,
+      "class_coverage": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "original_emotion_coverage": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "donor_emotion_coverage": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "deterministic_construction_map_violating_cells": 0,
+      "occupied_cell_table": [
+        {
+          "original_video_emotion": 0,
+          "donor_audio_emotion": 0,
+          "count": 407,
+          "label_counts": {
+            "0": 407
+          }
+        },
+        {
+          "original_video_emotion": 0,
+          "donor_audio_emotion": 1,
+          "count": 26,
+          "label_counts": {
+            "6": 26
+          }
+        },
+        {
+          "original_video_emotion": 0,
+          "donor_audio_emotion": 2,
+          "count": 13,
+          "label_counts": {
+            "6": 13
+          }
+        },
+        {
+          "original_video_emotion": 0,
+          "donor_audio_emotion": 3,
+          "count": 8,
+          "label_counts": {
+            "6": 8
+          }
+        },
+        {
+          "original_video_emotion": 0,
+          "donor_audio_emotion": 4,
+          "count": 9,
+          "label_counts": {
+            "6": 9
+          }
+        },
+        {
+          "original_video_emotion": 0,
+          "donor_audio_emotion": 5,
+          "count": 17,
+          "label_counts": {
+            "6": 17
+          }
+        },
+        {
+          "original_video_emotion": 1,
+          "donor_audio_emotion": 1,
+          "count": 488,
+          "label_counts": {
+            "1": 488
+          }
+        },
+        {
+          "original_video_emotion": 1,
+          "donor_audio_emotion": 2,
+          "count": 19,
+          "label_counts": {
+            "6": 19
+          }
+        },
+        {
+          "original_video_emotion": 1,
+          "donor_audio_emotion": 3,
+          "count": 22,
+          "label_counts": {
+            "6": 22
+          }
+        },
+        {
+          "original_video_emotion": 1,
+          "donor_audio_emotion": 4,
+          "count": 19,
+          "label_counts": {
+            "6": 19
+          }
+        },
+        {
+          "original_video_emotion": 1,
+          "donor_audio_emotion": 5,
+          "count": 25,
+          "label_counts": {
+            "6": 25
+          }
+        },
+        {
+          "original_video_emotion": 2,
+          "donor_audio_emotion": 1,
+          "count": 56,
+          "label_counts": {
+            "6": 56
+          }
+        },
+        {
+          "original_video_emotion": 2,
+          "donor_audio_emotion": 2,
+          "count": 334,
+          "label_counts": {
+            "2": 334
+          }
+        },
+        {
+          "original_video_emotion": 3,
+          "donor_audio_emotion": 1,
+          "count": 73,
+          "label_counts": {
+            "6": 73
+          }
+        },
+        {
+          "original_video_emotion": 3,
+          "donor_audio_emotion": 3,
+          "count": 353,
+          "label_counts": {
+            "3": 353
+          }
+        },
+        {
+          "original_video_emotion": 4,
+          "donor_audio_emotion": 1,
+          "count": 82,
+          "label_counts": {
+            "6": 82
+          }
+        },
+        {
+          "original_video_emotion": 4,
+          "donor_audio_emotion": 4,
+          "count": 341,
+          "label_counts": {
+            "4": 341
+          }
+        },
+        {
+          "original_video_emotion": 5,
+          "donor_audio_emotion": 1,
+          "count": 90,
+          "label_counts": {
+            "6": 90
+          }
+        },
+        {
+          "original_video_emotion": 5,
+          "donor_audio_emotion": 5,
+          "count": 371,
+          "label_counts": {
+            "5": 371
+          }
+        }
+      ],
+      "max_cell_count": 488,
+      "min_occupied_cell_count": 8
+    },
+    "source_select": {
+      "n_rows": 628,
+      "occupied_cells": 19,
+      "empty_cells": 17,
+      "occupied_triples": 19,
+      "total_cells": 36,
+      "class_coverage": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "original_emotion_coverage": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "donor_emotion_coverage": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "deterministic_construction_map_violating_cells": 0,
+      "occupied_cell_table": [
+        {
+          "original_video_emotion": 0,
+          "donor_audio_emotion": 0,
+          "count": 87,
+          "label_counts": {
+            "0": 87
+          }
+        },
+        {
+          "original_video_emotion": 0,
+          "donor_audio_emotion": 1,
+          "count": 3,
+          "label_counts": {
+            "6": 3
+          }
+        },
+        {
+          "original_video_emotion": 0,
+          "donor_audio_emotion": 2,
+          "count": 4,
+          "label_counts": {
+            "6": 4
+          }
+        },
+        {
+          "original_video_emotion": 0,
+          "donor_audio_emotion": 3,
+          "count": 6,
+          "label_counts": {
+            "6": 6
+          }
+        },
+        {
+          "original_video_emotion": 0,
+          "donor_audio_emotion": 4,
+          "count": 4,
+          "label_counts": {
+            "6": 4
+          }
+        },
+        {
+          "original_video_emotion": 0,
+          "donor_audio_emotion": 5,
+          "count": 4,
+          "label_counts": {
+            "6": 4
+          }
+        },
+        {
+          "original_video_emotion": 1,
+          "donor_audio_emotion": 1,
+          "count": 109,
+          "label_counts": {
+            "1": 109
+          }
+        },
+        {
+          "original_video_emotion": 1,
+          "donor_audio_emotion": 2,
+          "count": 2,
+          "label_counts": {
+            "6": 2
+          }
+        },
+        {
+          "original_video_emotion": 1,
+          "donor_audio_emotion": 3,
+          "count": 3,
+          "label_counts": {
+            "6": 3
+          }
+        },
+        {
+          "original_video_emotion": 1,
+          "donor_audio_emotion": 4,
+          "count": 5,
+          "label_counts": {
+            "6": 5
+          }
+        },
+        {
+          "original_video_emotion": 1,
+          "donor_audio_emotion": 5,
+          "count": 9,
+          "label_counts": {
+            "6": 9
+          }
+        },
+        {
+          "original_video_emotion": 2,
+          "donor_audio_emotion": 1,
+          "count": 15,
+          "label_counts": {
+            "6": 15
+          }
+        },
+        {
+          "original_video_emotion": 2,
+          "donor_audio_emotion": 2,
+          "count": 74,
+          "label_counts": {
+            "2": 74
+          }
+        },
+        {
+          "original_video_emotion": 3,
+          "donor_audio_emotion": 1,
+          "count": 22,
+          "label_counts": {
+            "6": 22
+          }
+        },
+        {
+          "original_video_emotion": 3,
+          "donor_audio_emotion": 3,
+          "count": 81,
+          "label_counts": {
+            "3": 81
+          }
+        },
+        {
+          "original_video_emotion": 4,
+          "donor_audio_emotion": 1,
+          "count": 13,
+          "label_counts": {
+            "6": 13
+          }
+        },
+        {
+          "original_video_emotion": 4,
+          "donor_audio_emotion": 4,
+          "count": 81,
+          "label_counts": {
+            "4": 81
+          }
+        },
+        {
+          "original_video_emotion": 5,
+          "donor_audio_emotion": 1,
+          "count": 15,
+          "label_counts": {
+            "6": 15
+          }
+        },
+        {
+          "original_video_emotion": 5,
+          "donor_audio_emotion": 5,
+          "count": 91,
+          "label_counts": {
+            "5": 91
+          }
+        }
+      ],
+      "max_cell_count": 109,
+      "min_occupied_cell_count": 2
+    },
+    "source_assess": {
+      "n_rows": 661,
+      "occupied_cells": 19,
+      "empty_cells": 17,
+      "occupied_triples": 19,
+      "total_cells": 36,
+      "class_coverage": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "original_emotion_coverage": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "donor_emotion_coverage": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "deterministic_construction_map_violating_cells": 0,
+      "occupied_cell_table": [
+        {
+          "original_video_emotion": 0,
+          "donor_audio_emotion": 0,
+          "count": 98,
+          "label_counts": {
+            "0": 98
+          }
+        },
+        {
+          "original_video_emotion": 0,
+          "donor_audio_emotion": 1,
+          "count": 3,
+          "label_counts": {
+            "6": 3
+          }
+        },
+        {
+          "original_video_emotion": 0,
+          "donor_audio_emotion": 2,
+          "count": 3,
+          "label_counts": {
+            "6": 3
+          }
+        },
+        {
+          "original_video_emotion": 0,
+          "donor_audio_emotion": 3,
+          "count": 3,
+          "label_counts": {
+            "6": 3
+          }
+        },
+        {
+          "original_video_emotion": 0,
+          "donor_audio_emotion": 4,
+          "count": 5,
+          "label_counts": {
+            "6": 5
+          }
+        },
+        {
+          "original_video_emotion": 0,
+          "donor_audio_emotion": 5,
+          "count": 4,
+          "label_counts": {
+            "6": 4
+          }
+        },
+        {
+          "original_video_emotion": 1,
+          "donor_audio_emotion": 1,
+          "count": 116,
+          "label_counts": {
+            "1": 116
+          }
+        },
+        {
+          "original_video_emotion": 1,
+          "donor_audio_emotion": 2,
+          "count": 8,
+          "label_counts": {
+            "6": 8
+          }
+        },
+        {
+          "original_video_emotion": 1,
+          "donor_audio_emotion": 3,
+          "count": 5,
+          "label_counts": {
+            "6": 5
+          }
+        },
+        {
+          "original_video_emotion": 1,
+          "donor_audio_emotion": 4,
+          "count": 5,
+          "label_counts": {
+            "6": 5
+          }
+        },
+        {
+          "original_video_emotion": 1,
+          "donor_audio_emotion": 5,
+          "count": 3,
+          "label_counts": {
+            "6": 3
+          }
+        },
+        {
+          "original_video_emotion": 2,
+          "donor_audio_emotion": 1,
+          "count": 14,
+          "label_counts": {
+            "6": 14
+          }
+        },
+        {
+          "original_video_emotion": 2,
+          "donor_audio_emotion": 2,
+          "count": 78,
+          "label_counts": {
+            "2": 78
+          }
+        },
+        {
+          "original_video_emotion": 3,
+          "donor_audio_emotion": 1,
+          "count": 11,
+          "label_counts": {
+            "6": 11
+          }
+        },
+        {
+          "original_video_emotion": 3,
+          "donor_audio_emotion": 3,
+          "count": 83,
+          "label_counts": {
+            "3": 83
+          }
+        },
+        {
+          "original_video_emotion": 4,
+          "donor_audio_emotion": 1,
+          "count": 27,
+          "label_counts": {
+            "6": 27
+          }
+        },
+        {
+          "original_video_emotion": 4,
+          "donor_audio_emotion": 4,
+          "count": 79,
+          "label_counts": {
+            "4": 79
+          }
+        },
+        {
+          "original_video_emotion": 5,
+          "donor_audio_emotion": 1,
+          "count": 19,
+          "label_counts": {
+            "6": 19
+          }
+        },
+        {
+          "original_video_emotion": 5,
+          "donor_audio_emotion": 5,
+          "count": 97,
+          "label_counts": {
+            "5": 97
+          }
+        }
+      ],
+      "max_cell_count": 116,
+      "min_occupied_cell_count": 3
+    },
+    "development_assess": {
+      "n_rows": 878,
+      "occupied_cells": 19,
+      "empty_cells": 17,
+      "occupied_triples": 19,
+      "total_cells": 36,
+      "class_coverage": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "original_emotion_coverage": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "donor_emotion_coverage": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "deterministic_construction_map_violating_cells": 0,
+      "occupied_cell_table": [
+        {
+          "original_video_emotion": 0,
+          "donor_audio_emotion": 0,
+          "count": 127,
+          "label_counts": {
+            "0": 127
+          }
+        },
+        {
+          "original_video_emotion": 0,
+          "donor_audio_emotion": 1,
+          "count": 7,
+          "label_counts": {
+            "6": 7
+          }
+        },
+        {
+          "original_video_emotion": 0,
+          "donor_audio_emotion": 2,
+          "count": 3,
+          "label_counts": {
+            "6": 3
+          }
+        },
+        {
+          "original_video_emotion": 0,
+          "donor_audio_emotion": 3,
+          "count": 3,
+          "label_counts": {
+            "6": 3
+          }
+        },
+        {
+          "original_video_emotion": 0,
+          "donor_audio_emotion": 4,
+          "count": 7,
+          "label_counts": {
+            "6": 7
+          }
+        },
+        {
+          "original_video_emotion": 0,
+          "donor_audio_emotion": 5,
+          "count": 3,
+          "label_counts": {
+            "6": 3
+          }
+        },
+        {
+          "original_video_emotion": 1,
+          "donor_audio_emotion": 1,
+          "count": 155,
+          "label_counts": {
+            "1": 155
+          }
+        },
+        {
+          "original_video_emotion": 1,
+          "donor_audio_emotion": 2,
+          "count": 9,
+          "label_counts": {
+            "6": 9
+          }
+        },
+        {
+          "original_video_emotion": 1,
+          "donor_audio_emotion": 3,
+          "count": 7,
+          "label_counts": {
+            "6": 7
+          }
+        },
+        {
+          "original_video_emotion": 1,
+          "donor_audio_emotion": 4,
+          "count": 10,
+          "label_counts": {
+            "6": 10
+          }
+        },
+        {
+          "original_video_emotion": 1,
+          "donor_audio_emotion": 5,
+          "count": 7,
+          "label_counts": {
+            "6": 7
+          }
+        },
+        {
+          "original_video_emotion": 2,
+          "donor_audio_emotion": 1,
+          "count": 17,
+          "label_counts": {
+            "6": 17
+          }
+        },
+        {
+          "original_video_emotion": 2,
+          "donor_audio_emotion": 2,
+          "count": 95,
+          "label_counts": {
+            "2": 95
+          }
+        },
+        {
+          "original_video_emotion": 3,
+          "donor_audio_emotion": 1,
+          "count": 19,
+          "label_counts": {
+            "6": 19
+          }
+        },
+        {
+          "original_video_emotion": 3,
+          "donor_audio_emotion": 3,
+          "count": 119,
+          "label_counts": {
+            "3": 119
+          }
+        },
+        {
+          "original_video_emotion": 4,
+          "donor_audio_emotion": 1,
+          "count": 36,
+          "label_counts": {
+            "6": 36
+          }
+        },
+        {
+          "original_video_emotion": 4,
+          "donor_audio_emotion": 4,
+          "count": 116,
+          "label_counts": {
+            "4": 116
+          }
+        },
+        {
+          "original_video_emotion": 5,
+          "donor_audio_emotion": 1,
+          "count": 18,
+          "label_counts": {
+            "6": 18
+          }
+        },
+        {
+          "original_video_emotion": 5,
+          "donor_audio_emotion": 5,
+          "count": 120,
+          "label_counts": {
+            "5": 120
+          }
+        }
+      ],
+      "max_cell_count": 155,
+      "min_occupied_cell_count": 3
+    }
+  },
+  "unimodal_grid": {
+    "video_emotion_unimodal": {
+      "grid": [
+        {
+          "alpha": 0.001,
+          "source_select_group_macro_nll": 0.45642849520104856
+        },
+        {
+          "alpha": 0.01,
+          "source_select_group_macro_nll": 0.456526032752269
+        },
+        {
+          "alpha": 0.1,
+          "source_select_group_macro_nll": 0.4575005183127641
+        },
+        {
+          "alpha": 1.0,
+          "source_select_group_macro_nll": 0.4671573355349201
+        },
+        {
+          "alpha": 10.0,
+          "source_select_group_macro_nll": 0.5557758854350838
+        }
+      ],
+      "selected_alpha": 0.001
+    },
+    "audio_donor_emotion_unimodal": {
+      "grid": [
+        {
+          "alpha": 0.001,
+          "source_select_group_macro_nll": 0.38185016376148184
+        },
+        {
+          "alpha": 0.01,
+          "source_select_group_macro_nll": 0.38194966197316893
+        },
+        {
+          "alpha": 0.1,
+          "source_select_group_macro_nll": 0.3829437888825942
+        },
+        {
+          "alpha": 1.0,
+          "source_select_group_macro_nll": 0.39280031076614996
+        },
+        {
+          "alpha": 10.0,
+          "source_select_group_macro_nll": 0.4836127164372521
+        }
+      ],
+      "selected_alpha": 0.001
+    }
+  },
+  "additive_grid": [
+    {
+      "lambda": 0.001,
+      "source_select_group_macro_nll": 0.06379444893637701,
+      "optimizer": {
+        "success": true,
+        "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+        "nit": 52,
+        "fun": 0.1530875874839579,
+        "grad_max_abs": 2.96733119553517e-08
+      }
+    },
+    {
+      "lambda": 0.01,
+      "source_select_group_macro_nll": 0.28322153110467285,
+      "optimizer": {
+        "success": true,
+        "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+        "nit": 28,
+        "fun": 0.5132370848224849,
+        "grad_max_abs": 3.922886440926734e-08
+      }
+    },
+    {
+      "lambda": 0.1,
+      "source_select_group_macro_nll": 0.9232270663291342,
+      "optimizer": {
+        "success": true,
+        "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+        "nit": 13,
+        "fun": 1.2976774296288818,
+        "grad_max_abs": 5.835713554830986e-07
+      }
+    },
+    {
+      "lambda": 1.0,
+      "source_select_group_macro_nll": 1.7519693511600611,
+      "optimizer": {
+        "success": true,
+        "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+        "nit": 18,
+        "fun": 1.840397062737018,
+        "grad_max_abs": 2.5885488867671835e-07
+      }
+    },
+    {
+      "lambda": 10.0,
+      "source_select_group_macro_nll": 1.9178660951002517,
+      "optimizer": {
+        "success": true,
+        "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+        "nit": 24,
+        "fun": 1.926084593098427,
+        "grad_max_abs": 5.976197924237314e-07
+      }
+    }
+  ],
+  "saturated_grid": [
+    {
+      "lambda": 0.001,
+      "source_select_group_macro_nll": 0.04462430617599761,
+      "optimizer": {
+        "success": true,
+        "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+        "nit": 30,
+        "fun": 0.1420748074448942,
+        "grad_max_abs": 3.071851844131012e-08
+      }
+    },
+    {
+      "lambda": 0.01,
+      "source_select_group_macro_nll": 0.2792303093867997,
+      "optimizer": {
+        "success": true,
+        "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+        "nit": 23,
+        "fun": 0.6099000475955877,
+        "grad_max_abs": 1.0953448390492448e-08
+      }
+    },
+    {
+      "lambda": 0.1,
+      "source_select_group_macro_nll": 1.1973292485046798,
+      "optimizer": {
+        "success": true,
+        "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+        "nit": 11,
+        "fun": 1.5183812455237597,
+        "grad_max_abs": 5.08968679178038e-08
+      }
+    },
+    {
+      "lambda": 1.0,
+      "source_select_group_macro_nll": 1.8373015719897865,
+      "optimizer": {
+        "success": true,
+        "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+        "nit": 13,
+        "fun": 1.8851460152551367,
+        "grad_max_abs": 1.7109809487050594e-07
+      }
+    },
+    {
+      "lambda": 10.0,
+      "source_select_group_macro_nll": 1.9272910339219773,
+      "optimizer": {
+        "success": true,
+        "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+        "nit": 23,
+        "fun": 1.9308598753956385,
+        "grad_max_abs": 4.371324452230249e-07
+      }
+    }
+  ],
+  "selected_unimodal": "audio_donor_emotion_unimodal",
+  "selected_unimodal_source_select_nll": {
+    "video_emotion_unimodal": 0.45642849520104856,
+    "audio_donor_emotion_unimodal": 0.38185016376148184
+  },
+  "selected_unimodal_alpha": 0.001,
+  "selected_additive_lambda": 0.001,
+  "selected_saturated_lambda": 0.001,
+  "temperature_objectives": {
+    "video_emotion_unimodal": {
+      "micro": {
+        "objective": "micro",
+        "temperature": 1.013828213284503,
+        "log_temperature": 0.013733475909863273,
+        "objective_opt": 0.45432178818942837,
+        "objective_at_T_1": 0.454355631488743,
+        "bounds_logT": [
+          -3.0,
+          3.0
+        ],
+        "boundary_hit_abs_logT_ge_2_99": false,
+        "near_flat_objective_lt_1e-4": false
+      },
+      "group_macro": {
+        "objective": "group_macro",
+        "temperature": 1.0199275646625001,
+        "log_temperature": 0.019731609737728018,
+        "objective_opt": 0.45635872034083735,
+        "objective_at_T_1": 0.45642849520104856,
+        "bounds_logT": [
+          -3.0,
+          3.0
+        ],
+        "boundary_hit_abs_logT_ge_2_99": false,
+        "near_flat_objective_lt_1e-4": false
+      }
+    },
+    "audio_donor_emotion_unimodal": {
+      "micro": {
+        "objective": "micro",
+        "temperature": 1.071316894330831,
+        "log_temperature": 0.06888863409653237,
+        "objective_opt": 0.37834330490894486,
+        "objective_at_T_1": 0.37898678457678076,
+        "bounds_logT": [
+          -3.0,
+          3.0
+        ],
+        "boundary_hit_abs_logT_ge_2_99": false,
+        "near_flat_objective_lt_1e-4": false
+      },
+      "group_macro": {
+        "objective": "group_macro",
+        "temperature": 1.0830449964549056,
+        "log_temperature": 0.07977651512889578,
+        "objective_opt": 0.3809844603862351,
+        "objective_at_T_1": 0.38185016376148184,
+        "bounds_logT": [
+          -3.0,
+          3.0
+        ],
+        "boundary_hit_abs_logT_ge_2_99": false,
+        "near_flat_objective_lt_1e-4": false
+      }
+    },
+    "additive_logit": {
+      "micro": {
+        "objective": "micro",
+        "temperature": 0.04978740192997265,
+        "log_temperature": -2.9999933002483927,
+        "objective_opt": 9.066208505805227e-14,
+        "objective_at_T_1": 0.06343091065267334,
+        "bounds_logT": [
+          -3.0,
+          3.0
+        ],
+        "boundary_hit_abs_logT_ge_2_99": true,
+        "near_flat_objective_lt_1e-4": false
+      },
+      "group_macro": {
+        "objective": "group_macro",
+        "temperature": 0.04978740194861529,
+        "log_temperature": -2.999993299873948,
+        "objective_opt": 9.236217033732429e-14,
+        "objective_at_T_1": 0.06379444893637701,
+        "bounds_logT": [
+          -3.0,
+          3.0
+        ],
+        "boundary_hit_abs_logT_ge_2_99": true,
+        "near_flat_objective_lt_1e-4": false
+      }
+    },
+    "saturated_joint_logit": {
+      "micro": {
+        "objective": "micro",
+        "temperature": 0.08397547727267701,
+        "log_temperature": -2.4772304599908277,
+        "objective_opt": 0.0,
+        "objective_at_T_1": 0.044495715275214495,
+        "bounds_logT": [
+          -3.0,
+          3.0
+        ],
+        "boundary_hit_abs_logT_ge_2_99": false,
+        "near_flat_objective_lt_1e-4": false
+      },
+      "group_macro": {
+        "objective": "group_macro",
+        "temperature": 0.08397419972382232,
+        "log_temperature": -2.477245673462834,
+        "objective_opt": 0.0,
+        "objective_at_T_1": 0.04462430617599761,
+        "bounds_logT": [
+          -3.0,
+          3.0
+        ],
+        "boundary_hit_abs_logT_ge_2_99": false,
+        "near_flat_objective_lt_1e-4": false
+      }
+    }
+  },
+  "metrics_raw": {
+    "source_train": {
+      "video_emotion_unimodal": {
+        "nll_unclipped_micro": 0.44911518192530436,
+        "nll_unclipped_group_macro": 0.45022181158584546,
+        "nll_unclipped_class_balanced": 0.4121332732052463,
+        "nll_clipped_micro": 0.44911518192530436,
+        "nll_clipped_group_macro": 0.45022181158584546,
+        "nll_clipped_class_balanced": 0.41213327320524634,
+        "brier_micro": 0.2769865212466096,
+        "brier_group_macro": 0.27792433484273066,
+        "bacc": 0.8571428571428571,
+        "macro_f1": 0.7787180201815277,
+        "accuracy": 0.8332727933163822,
+        "per_class": {
+          "0": {
+            "name": "NEU",
+            "support": 407,
+            "tp": 407,
+            "fp": 73,
+            "fn": 0,
+            "precision": 0.8479166666666667,
+            "recall": 1.0,
+            "f1": 0.9177001127395715,
+            "nll_unclipped_mean": 0.16498504468690034
+          },
+          "1": {
+            "name": "HAP",
+            "support": 488,
+            "tp": 488,
+            "fp": 85,
+            "fn": 0,
+            "precision": 0.8516579406631762,
+            "recall": 1.0,
+            "f1": 0.9198868991517437,
+            "nll_unclipped_mean": 0.16058047801363104
+          },
+          "2": {
+            "name": "SAD",
+            "support": 334,
+            "tp": 334,
+            "fp": 56,
+            "fn": 0,
+            "precision": 0.8564102564102564,
+            "recall": 1.0,
+            "f1": 0.9226519337016573,
+            "nll_unclipped_mean": 0.15502070069637
+          },
+          "3": {
+            "name": "FEA",
+            "support": 353,
+            "tp": 353,
+            "fp": 73,
+            "fn": 0,
+            "precision": 0.8286384976525821,
+            "recall": 1.0,
+            "f1": 0.9062901155327343,
+            "nll_unclipped_mean": 0.1879848882687765
+          },
+          "4": {
+            "name": "DIS",
+            "support": 341,
+            "tp": 341,
+            "fp": 82,
+            "fn": 0,
+            "precision": 0.806146572104019,
+            "recall": 1.0,
+            "f1": 0.892670157068063,
+            "nll_unclipped_mean": 0.21550331754217408
+          },
+          "5": {
+            "name": "ANG",
+            "support": 371,
+            "tp": 371,
+            "fp": 90,
+            "fn": 0,
+            "precision": 0.8047722342733189,
+            "recall": 1.0,
+            "f1": 0.8918269230769231,
+            "nll_unclipped_mean": 0.2172084692415535
+          },
+          "6": {
+            "name": "SAR",
+            "support": 459,
+            "tp": 0,
+            "fp": 0,
+            "fn": 459,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "nll_unclipped_mean": 1.7836500139873186
+          }
+        },
+        "irony_class": {
+          "class_index": 6,
+          "name": "SAR",
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 459
+        }
+      },
+      "audio_donor_emotion_unimodal": {
+        "nll_unclipped_micro": 0.36235993831319396,
+        "nll_unclipped_group_macro": 0.3637266375304233,
+        "nll_unclipped_class_balanced": 0.31794058341618997,
+        "nll_clipped_micro": 0.36235993831319396,
+        "nll_clipped_group_macro": 0.3637266375304233,
+        "nll_clipped_class_balanced": 0.31794058341618986,
+        "brier_micro": 0.22975317246807506,
+        "brier_group_macro": 0.2308587076130025,
+        "bacc": 0.8571428571428571,
+        "macro_f1": 0.7956510673993288,
+        "accuracy": 0.8332727933163822,
+        "per_class": {
+          "0": {
+            "name": "NEU",
+            "support": 407,
+            "tp": 407,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "nll_unclipped_mean": 1.474186985868525e-05
+          },
+          "1": {
+            "name": "HAP",
+            "support": 488,
+            "tp": 488,
+            "fp": 327,
+            "fn": 0,
+            "precision": 0.5987730061349693,
+            "recall": 1.0,
+            "f1": 0.7490406753645433,
+            "nll_unclipped_mean": 0.5128792471296577
+          },
+          "2": {
+            "name": "SAD",
+            "support": 334,
+            "tp": 334,
+            "fp": 32,
+            "fn": 0,
+            "precision": 0.912568306010929,
+            "recall": 1.0,
+            "f1": 0.9542857142857144,
+            "nll_unclipped_mean": 0.09150847191733845
+          },
+          "3": {
+            "name": "FEA",
+            "support": 353,
+            "tp": 353,
+            "fp": 30,
+            "fn": 0,
+            "precision": 0.9216710182767625,
+            "recall": 1.0,
+            "f1": 0.9592391304347826,
+            "nll_unclipped_mean": 0.08158237598555598
+          },
+          "4": {
+            "name": "DIS",
+            "support": 341,
+            "tp": 341,
+            "fp": 28,
+            "fn": 0,
+            "precision": 0.924119241192412,
+            "recall": 1.0,
+            "f1": 0.9605633802816902,
+            "nll_unclipped_mean": 0.07893020421976071
+          },
+          "5": {
+            "name": "ANG",
+            "support": 371,
+            "tp": 371,
+            "fp": 42,
+            "fn": 0,
+            "precision": 0.8983050847457628,
+            "recall": 1.0,
+            "f1": 0.9464285714285715,
+            "nll_unclipped_mean": 0.10725978394834756
+          },
+          "6": {
+            "name": "SAR",
+            "support": 459,
+            "tp": 0,
+            "fp": 0,
+            "fn": 459,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "nll_unclipped_mean": 1.3534092588428104
+          }
+        },
+        "irony_class": {
+          "class_index": 6,
+          "name": "SAR",
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 459
+        }
+      },
+      "additive_logit": {
+        "nll_unclipped_micro": 0.061602660858414,
+        "nll_unclipped_group_macro": 0.06172674075341791,
+        "nll_unclipped_class_balanced": 0.05735459642323699,
+        "nll_clipped_micro": 0.061602660858414,
+        "nll_clipped_group_macro": 0.06172674075341789,
+        "nll_clipped_class_balanced": 0.057354596423236974,
+        "brier_micro": 0.01033674998124159,
+        "brier_group_macro": 0.010377734471154084,
+        "bacc": 1.0,
+        "macro_f1": 1.0,
+        "accuracy": 1.0,
+        "per_class": {
+          "0": {
+            "name": "NEU",
+            "support": 407,
+            "tp": 407,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "nll_unclipped_mean": 0.022663816151538896
+          },
+          "1": {
+            "name": "HAP",
+            "support": 488,
+            "tp": 488,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "nll_unclipped_mean": 0.05964633464881519
+          },
+          "2": {
+            "name": "SAD",
+            "support": 334,
+            "tp": 334,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "nll_unclipped_mean": 0.03512584543960173
+          },
+          "3": {
+            "name": "FEA",
+            "support": 353,
+            "tp": 353,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "nll_unclipped_mean": 0.034180530874334814
+          },
+          "4": {
+            "name": "DIS",
+            "support": 341,
+            "tp": 341,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "nll_unclipped_mean": 0.03528622924200686
+          },
+          "5": {
+            "name": "ANG",
+            "support": 371,
+            "tp": 371,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "nll_unclipped_mean": 0.034792911663588555
+          },
+          "6": {
+            "name": "SAR",
+            "support": 459,
+            "tp": 459,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "nll_unclipped_mean": 0.17978650694277284
+          }
+        },
+        "irony_class": {
+          "class_index": 6,
+          "name": "SAR",
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 459
+        }
+      },
+      "saturated_joint_logit": {
+        "nll_unclipped_micro": 0.0433067667465744,
+        "nll_unclipped_group_macro": 0.0433273506589277,
+        "nll_unclipped_class_balanced": 0.042737817760779846,
+        "nll_clipped_micro": 0.04330676674657458,
+        "nll_clipped_group_macro": 0.04332735065892788,
+        "nll_clipped_class_balanced": 0.04273781776078003,
+        "brier_micro": 0.002644105091985772,
+        "brier_group_macro": 0.002649357851658991,
+        "bacc": 1.0,
+        "macro_f1": 1.0,
+        "accuracy": 1.0,
+        "per_class": {
+          "0": {
+            "name": "NEU",
+            "support": 407,
+            "tp": 407,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "nll_unclipped_mean": 0.034071349638705506
+          },
+          "1": {
+            "name": "HAP",
+            "support": 488,
+            "tp": 488,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "nll_unclipped_mean": 0.028948130570706887
+          },
+          "2": {
+            "name": "SAD",
+            "support": 334,
+            "tp": 334,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "nll_unclipped_mean": 0.04068846666447268
+          },
+          "3": {
+            "name": "FEA",
+            "support": 353,
+            "tp": 353,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "nll_unclipped_mean": 0.03871633884593795
+          },
+          "4": {
+            "name": "DIS",
+            "support": 341,
+            "tp": 341,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "nll_unclipped_mean": 0.0399375707772851
+          },
+          "5": {
+            "name": "ANG",
+            "support": 371,
+            "tp": 371,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "nll_unclipped_mean": 0.03702547289722702
+          },
+          "6": {
+            "name": "SAR",
+            "support": 459,
+            "tp": 459,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "nll_unclipped_mean": 0.07977739493112376
+          }
+        },
+        "irony_class": {
+          "class_index": 6,
+          "name": "SAR",
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 459
+        }
+      }
+    },
+    "source_select": {
+      "video_emotion_unimodal": {
+        "nll_unclipped_micro": 0.454355631488743,
+        "nll_unclipped_group_macro": 0.45642849520104856,
+        "nll_unclipped_class_balanced": 0.41522860230975833,
+        "nll_clipped_micro": 0.454355631488743,
+        "nll_clipped_group_macro": 0.45642849520104856,
+        "nll_clipped_class_balanced": 0.41522860230975833,
+        "brier_micro": 0.2801834594089325,
+        "brier_group_macro": 0.2818290455729364,
+        "bacc": 0.8571428571428571,
+        "macro_f1": 0.7785887589146243,
+        "accuracy": 0.8328025477707006,
+        "per_class": {
+          "0": {
+            "name": "NEU",
+            "support": 87,
+            "tp": 87,
+            "fp": 21,
+            "fn": 0,
+            "precision": 0.8055555555555556,
+            "recall": 1.0,
+            "f1": 0.8923076923076924,
+            "nll_unclipped_mean": 0.1649850446869004
+          },
+          "1": {
+            "name": "HAP",
+            "support": 109,
+            "tp": 109,
+            "fp": 19,
+            "fn": 0,
+            "precision": 0.8515625,
+            "recall": 1.0,
+            "f1": 0.919831223628692,
+            "nll_unclipped_mean": 0.1605804780136311
+          },
+          "2": {
+            "name": "SAD",
+            "support": 74,
+            "tp": 74,
+            "fp": 15,
+            "fn": 0,
+            "precision": 0.8314606741573034,
+            "recall": 1.0,
+            "f1": 0.9079754601226994,
+            "nll_unclipped_mean": 0.15502070069637003
+          },
+          "3": {
+            "name": "FEA",
+            "support": 81,
+            "tp": 81,
+            "fp": 22,
+            "fn": 0,
+            "precision": 0.7864077669902912,
+            "recall": 1.0,
+            "f1": 0.8804347826086956,
+            "nll_unclipped_mean": 0.1879848882687765
+          },
+          "4": {
+            "name": "DIS",
+            "support": 81,
+            "tp": 81,
+            "fp": 13,
+            "fn": 0,
+            "precision": 0.8617021276595744,
+            "recall": 1.0,
+            "f1": 0.9257142857142857,
+            "nll_unclipped_mean": 0.21550331754217408
+          },
+          "5": {
+            "name": "ANG",
+            "support": 91,
+            "tp": 91,
+            "fp": 15,
+            "fn": 0,
+            "precision": 0.8584905660377359,
+            "recall": 1.0,
+            "f1": 0.9238578680203046,
+            "nll_unclipped_mean": 0.21720846924155351
+          },
+          "6": {
+            "name": "SAR",
+            "support": 105,
+            "tp": 0,
+            "fp": 0,
+            "fn": 105,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "nll_unclipped_mean": 1.8053173177189026
+          }
+        },
+        "irony_class": {
+          "class_index": 6,
+          "name": "SAR",
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 105
+        }
+      },
+      "audio_donor_emotion_unimodal": {
+        "nll_unclipped_micro": 0.37898678457678076,
+        "nll_unclipped_group_macro": 0.38185016376148184,
+        "nll_unclipped_class_balanced": 0.33216755184897845,
+        "nll_clipped_micro": 0.37898678457678076,
+        "nll_clipped_group_macro": 0.38185016376148184,
+        "nll_clipped_class_balanced": 0.33216755184897834,
+        "brier_micro": 0.2395399144509204,
+        "brier_group_macro": 0.24153986821651835,
+        "bacc": 0.8571428571428571,
+        "macro_f1": 0.7930495569593315,
+        "accuracy": 0.8328025477707006,
+        "per_class": {
+          "0": {
+            "name": "NEU",
+            "support": 87,
+            "tp": 87,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "nll_unclipped_mean": 1.4741869858685255e-05
+          },
+          "1": {
+            "name": "HAP",
+            "support": 109,
+            "tp": 109,
+            "fp": 68,
+            "fn": 0,
+            "precision": 0.615819209039548,
+            "recall": 1.0,
+            "f1": 0.7622377622377622,
+            "nll_unclipped_mean": 0.5128792471296578
+          },
+          "2": {
+            "name": "SAD",
+            "support": 74,
+            "tp": 74,
+            "fp": 6,
+            "fn": 0,
+            "precision": 0.925,
+            "recall": 1.0,
+            "f1": 0.961038961038961,
+            "nll_unclipped_mean": 0.09150847191733845
+          },
+          "3": {
+            "name": "FEA",
+            "support": 81,
+            "tp": 81,
+            "fp": 9,
+            "fn": 0,
+            "precision": 0.9,
+            "recall": 1.0,
+            "f1": 0.9473684210526316,
+            "nll_unclipped_mean": 0.08158237598555598
+          },
+          "4": {
+            "name": "DIS",
+            "support": 81,
+            "tp": 81,
+            "fp": 9,
+            "fn": 0,
+            "precision": 0.9,
+            "recall": 1.0,
+            "f1": 0.9473684210526316,
+            "nll_unclipped_mean": 0.07893020421976071
+          },
+          "5": {
+            "name": "ANG",
+            "support": 91,
+            "tp": 91,
+            "fp": 13,
+            "fn": 0,
+            "precision": 0.875,
+            "recall": 1.0,
+            "f1": 0.9333333333333333,
+            "nll_unclipped_mean": 0.10725978394834756
+          },
+          "6": {
+            "name": "SAR",
+            "support": 105,
+            "tp": 0,
+            "fp": 0,
+            "fn": 105,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "nll_unclipped_mean": 1.4529980378723297
+          }
+        },
+        "irony_class": {
+          "class_index": 6,
+          "name": "SAR",
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 105
+        }
+      },
+      "additive_logit": {
+        "nll_unclipped_micro": 0.06343091065267334,
+        "nll_unclipped_group_macro": 0.06379444893637701,
+        "nll_unclipped_class_balanced": 0.05883969994111755,
+        "nll_clipped_micro": 0.06343091065267334,
+        "nll_clipped_group_macro": 0.063794448936377,
+        "nll_clipped_class_balanced": 0.05883969994111753,
+        "brier_micro": 0.010864062989837869,
+        "brier_group_macro": 0.011006491023909742,
+        "bacc": 1.0,
+        "macro_f1": 1.0,
+        "accuracy": 1.0,
+        "per_class": {
+          "0": {
+            "name": "NEU",
+            "support": 87,
+            "tp": 87,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "nll_unclipped_mean": 0.022663816151538896
+          },
+          "1": {
+            "name": "HAP",
+            "support": 109,
+            "tp": 109,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "nll_unclipped_mean": 0.05964633464881519
+          },
+          "2": {
+            "name": "SAD",
+            "support": 74,
+            "tp": 74,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "nll_unclipped_mean": 0.03512584543960173
+          },
+          "3": {
+            "name": "FEA",
+            "support": 81,
+            "tp": 81,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "nll_unclipped_mean": 0.034180530874334814
+          },
+          "4": {
+            "name": "DIS",
+            "support": 81,
+            "tp": 81,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "nll_unclipped_mean": 0.03528622924200686
+          },
+          "5": {
+            "name": "ANG",
+            "support": 91,
+            "tp": 91,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "nll_unclipped_mean": 0.034792911663588555
+          },
+          "6": {
+            "name": "SAR",
+            "support": 105,
+            "tp": 105,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "nll_unclipped_mean": 0.19018223156793682
+          }
+        },
+        "irony_class": {
+          "class_index": 6,
+          "name": "SAR",
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 105
+        }
+      },
+      "saturated_joint_logit": {
+        "nll_unclipped_micro": 0.044495715275214495,
+        "nll_unclipped_group_macro": 0.04462430617599761,
+        "nll_unclipped_class_balanced": 0.043684617526756134,
+        "nll_clipped_micro": 0.044495715275214676,
+        "nll_clipped_group_macro": 0.04462430617599779,
+        "nll_clipped_class_balanced": 0.04368461752675633,
+        "brier_micro": 0.002897606692974863,
+        "brier_group_macro": 0.0029199484917962776,
+        "bacc": 1.0,
+        "macro_f1": 1.0,
+        "accuracy": 1.0,
+        "per_class": {
+          "0": {
+            "name": "NEU",
+            "support": 87,
+            "tp": 87,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "nll_unclipped_mean": 0.034071349638705506
+          },
+          "1": {
+            "name": "HAP",
+            "support": 109,
+            "tp": 109,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "nll_unclipped_mean": 0.028948130570706887
+          },
+          "2": {
+            "name": "SAD",
+            "support": 74,
+            "tp": 74,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "nll_unclipped_mean": 0.04068846666447268
+          },
+          "3": {
+            "name": "FEA",
+            "support": 81,
+            "tp": 81,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "nll_unclipped_mean": 0.03871633884593795
+          },
+          "4": {
+            "name": "DIS",
+            "support": 81,
+            "tp": 81,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "nll_unclipped_mean": 0.0399375707772851
+          },
+          "5": {
+            "name": "ANG",
+            "support": 91,
+            "tp": 91,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "nll_unclipped_mean": 0.03702547289722702
+          },
+          "6": {
+            "name": "SAR",
+            "support": 105,
+            "tp": 105,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "nll_unclipped_mean": 0.08640499329295784
+          }
+        },
+        "irony_class": {
+          "class_index": 6,
+          "name": "SAR",
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 105
+        }
+      }
+    },
+    "source_assess": {
+      "video_emotion_unimodal": {
+        "nll_unclipped_micro": 0.4485143524448977,
+        "nll_unclipped_group_macro": 0.4465906169160494,
+        "nll_unclipped_class_balanced": 0.4117206389399049,
+        "nll_clipped_micro": 0.4485143524448977,
+        "nll_clipped_group_macro": 0.4465906169160494,
+        "nll_clipped_class_balanced": 0.4117206389399049,
+        "brier_micro": 0.27648083373427057,
+        "brier_group_macro": 0.274855011545463,
+        "bacc": 0.8571428571428571,
+        "macro_f1": 0.7790337485980091,
+        "accuracy": 0.8335854765506808,
+        "per_class": {
+          "0": {
+            "name": "NEU",
+            "support": 98,
+            "tp": 98,
+            "fp": 18,
+            "fn": 0,
+            "precision": 0.8448275862068966,
+            "recall": 1.0,
+            "f1": 0.9158878504672897,
+            "nll_unclipped_mean": 0.16498504468690034
+          },
+          "1": {
+            "name": "HAP",
+            "support": 116,
+            "tp": 116,
+            "fp": 21,
+            "fn": 0,
+            "precision": 0.8467153284671532,
+            "recall": 1.0,
+            "f1": 0.9169960474308301,
+            "nll_unclipped_mean": 0.16058047801363107
+          },
+          "2": {
+            "name": "SAD",
+            "support": 78,
+            "tp": 78,
+            "fp": 14,
+            "fn": 0,
+            "precision": 0.8478260869565217,
+            "recall": 1.0,
+            "f1": 0.9176470588235294,
+            "nll_unclipped_mean": 0.15502070069637006
+          },
+          "3": {
+            "name": "FEA",
+            "support": 83,
+            "tp": 83,
+            "fp": 11,
+            "fn": 0,
+            "precision": 0.8829787234042553,
+            "recall": 1.0,
+            "f1": 0.9378531073446328,
+            "nll_unclipped_mean": 0.18798488826877646
+          },
+          "4": {
+            "name": "DIS",
+            "support": 79,
+            "tp": 79,
+            "fp": 27,
+            "fn": 0,
+            "precision": 0.7452830188679245,
+            "recall": 1.0,
+            "f1": 0.854054054054054,
+            "nll_unclipped_mean": 0.2155033175421742
+          },
+          "5": {
+            "name": "ANG",
+            "support": 97,
+            "tp": 97,
+            "fp": 19,
+            "fn": 0,
+            "precision": 0.8362068965517241,
+            "recall": 1.0,
+            "f1": 0.9107981220657276,
+            "nll_unclipped_mean": 0.2172084692415535
+          },
+          "6": {
+            "name": "SAR",
+            "support": 110,
+            "tp": 0,
+            "fp": 0,
+            "fn": 110,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "nll_unclipped_mean": 1.780761574129929
+          }
+        },
+        "irony_class": {
+          "class_index": 6,
+          "name": "SAR",
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 110
+        }
+      },
+      "audio_donor_emotion_unimodal": {
+        "nll_unclipped_micro": 0.37305577619324737,
+        "nll_unclipped_group_macro": 0.37256213647693526,
+        "nll_unclipped_class_balanced": 0.3279025691668867,
+        "nll_clipped_micro": 0.37305577619324737,
+        "nll_clipped_group_macro": 0.37256213647693526,
+        "nll_clipped_class_balanced": 0.3279025691668866,
+        "brier_micro": 0.23574492212303555,
+        "brier_group_macro": 0.23528242404286354,
+        "bacc": 0.8571428571428571,
+        "macro_f1": 0.7931392827860915,
+        "accuracy": 0.8335854765506808,
+        "per_class": {
+          "0": {
+            "name": "NEU",
+            "support": 98,
+            "tp": 98,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "nll_unclipped_mean": 1.4741869858685251e-05
+          },
+          "1": {
+            "name": "HAP",
+            "support": 116,
+            "tp": 116,
+            "fp": 74,
+            "fn": 0,
+            "precision": 0.6105263157894737,
+            "recall": 1.0,
+            "f1": 0.7581699346405228,
+            "nll_unclipped_mean": 0.5128792471296578
+          },
+          "2": {
+            "name": "SAD",
+            "support": 78,
+            "tp": 78,
+            "fp": 11,
+            "fn": 0,
+            "precision": 0.8764044943820225,
+            "recall": 1.0,
+            "f1": 0.9341317365269461,
+            "nll_unclipped_mean": 0.09150847191733844
+          },
+          "3": {
+            "name": "FEA",
+            "support": 83,
+            "tp": 83,
+            "fp": 8,
+            "fn": 0,
+            "precision": 0.9120879120879121,
+            "recall": 1.0,
+            "f1": 0.9540229885057472,
+            "nll_unclipped_mean": 0.08158237598555597
+          },
+          "4": {
+            "name": "DIS",
+            "support": 79,
+            "tp": 79,
+            "fp": 10,
+            "fn": 0,
+            "precision": 0.8876404494382022,
+            "recall": 1.0,
+            "f1": 0.9404761904761905,
+            "nll_unclipped_mean": 0.07893020421976073
+          },
+          "5": {
+            "name": "ANG",
+            "support": 97,
+            "tp": 97,
+            "fp": 7,
+            "fn": 0,
+            "precision": 0.9326923076923077,
+            "recall": 1.0,
+            "f1": 0.9651741293532339,
+            "nll_unclipped_mean": 0.10725978394834758
+          },
+          "6": {
+            "name": "SAR",
+            "support": 110,
+            "tp": 0,
+            "fp": 0,
+            "fn": 110,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "nll_unclipped_mean": 1.4231431590976875
+          }
+        },
+        "irony_class": {
+          "class_index": 6,
+          "name": "SAR",
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 110
+        }
+      },
+      "additive_logit": {
+        "nll_unclipped_micro": 0.06328255067558076,
+        "nll_unclipped_group_macro": 0.06327552133764999,
+        "nll_unclipped_class_balanced": 0.05887913782894495,
+        "nll_clipped_micro": 0.06328255067558075,
+        "nll_clipped_group_macro": 0.06327552133764999,
+        "nll_clipped_class_balanced": 0.05887913782894494,
+        "brier_micro": 0.01106330388448064,
+        "brier_group_macro": 0.011094108308193245,
+        "bacc": 1.0,
+        "macro_f1": 1.0,
+        "accuracy": 1.0,
+        "per_class": {
+          "0": {
+            "name": "NEU",
+            "support": 98,
+            "tp": 98,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "nll_unclipped_mean": 0.022663816151538896
+          },
+          "1": {
+            "name": "HAP",
+            "support": 116,
+            "tp": 116,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "nll_unclipped_mean": 0.05964633464881519
+          },
+          "2": {
+            "name": "SAD",
+            "support": 78,
+            "tp": 78,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "nll_unclipped_mean": 0.03512584543960173
+          },
+          "3": {
+            "name": "FEA",
+            "support": 83,
+            "tp": 83,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "nll_unclipped_mean": 0.034180530874334814
+          },
+          "4": {
+            "name": "DIS",
+            "support": 79,
+            "tp": 79,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "nll_unclipped_mean": 0.03528622924200686
+          },
+          "5": {
+            "name": "ANG",
+            "support": 97,
+            "tp": 97,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "nll_unclipped_mean": 0.034792911663588555
+          },
+          "6": {
+            "name": "SAR",
+            "support": 110,
+            "tp": 110,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "nll_unclipped_mean": 0.19045829678272866
+          }
+        },
+        "irony_class": {
+          "class_index": 6,
+          "name": "SAR",
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 110
+        }
+      },
+      "saturated_joint_logit": {
+        "nll_unclipped_micro": 0.043825402426876214,
+        "nll_unclipped_group_macro": 0.0438144345120237,
+        "nll_unclipped_class_balanced": 0.043208475766582655,
+        "nll_clipped_micro": 0.04382540242687639,
+        "nll_clipped_group_macro": 0.043814434512023895,
+        "nll_clipped_class_balanced": 0.043208475766582835,
+        "brier_micro": 0.0027745553231046374,
+        "brier_group_macro": 0.0027743372078456847,
+        "bacc": 1.0,
+        "macro_f1": 1.0,
+        "accuracy": 1.0,
+        "per_class": {
+          "0": {
+            "name": "NEU",
+            "support": 98,
+            "tp": 98,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "nll_unclipped_mean": 0.034071349638705506
+          },
+          "1": {
+            "name": "HAP",
+            "support": 116,
+            "tp": 116,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "nll_unclipped_mean": 0.028948130570706887
+          },
+          "2": {
+            "name": "SAD",
+            "support": 78,
+            "tp": 78,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "nll_unclipped_mean": 0.04068846666447268
+          },
+          "3": {
+            "name": "FEA",
+            "support": 83,
+            "tp": 83,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "nll_unclipped_mean": 0.03871633884593795
+          },
+          "4": {
+            "name": "DIS",
+            "support": 79,
+            "tp": 79,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "nll_unclipped_mean": 0.0399375707772851
+          },
+          "5": {
+            "name": "ANG",
+            "support": 97,
+            "tp": 97,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "nll_unclipped_mean": 0.03702547289722702
+          },
+          "6": {
+            "name": "SAR",
+            "support": 110,
+            "tp": 110,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "nll_unclipped_mean": 0.08307200097174343
+          }
+        },
+        "irony_class": {
+          "class_index": 6,
+          "name": "SAR",
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 110
+        }
+      }
+    },
+    "development_assess": {
+      "video_emotion_unimodal": {
+        "nll_unclipped_micro": 0.4501929882260176,
+        "nll_unclipped_group_macro": 0.4564770187853684,
+        "nll_unclipped_class_balanced": 0.41296781081672146,
+        "nll_clipped_micro": 0.4501929882260176,
+        "nll_clipped_group_macro": 0.4564770187853684,
+        "nll_clipped_class_balanced": 0.41296781081672146,
+        "brier_micro": 0.2773892411399974,
+        "brier_group_macro": 0.2825623220325352,
+        "bacc": 0.8571428571428571,
+        "macro_f1": 0.7800866044950255,
+        "accuracy": 0.8337129840546698,
+        "per_class": {
+          "0": {
+            "name": "NEU",
+            "support": 127,
+            "tp": 127,
+            "fp": 23,
+            "fn": 0,
+            "precision": 0.8466666666666667,
+            "recall": 1.0,
+            "f1": 0.9169675090252708,
+            "nll_unclipped_mean": 0.16498504468690034
+          },
+          "1": {
+            "name": "HAP",
+            "support": 155,
+            "tp": 155,
+            "fp": 33,
+            "fn": 0,
+            "precision": 0.824468085106383,
+            "recall": 1.0,
+            "f1": 0.9037900874635569,
+            "nll_unclipped_mean": 0.16058047801363107
+          },
+          "2": {
+            "name": "SAD",
+            "support": 95,
+            "tp": 95,
+            "fp": 17,
+            "fn": 0,
+            "precision": 0.8482142857142857,
+            "recall": 1.0,
+            "f1": 0.9178743961352658,
+            "nll_unclipped_mean": 0.15502070069637003
+          },
+          "3": {
+            "name": "FEA",
+            "support": 119,
+            "tp": 119,
+            "fp": 19,
+            "fn": 0,
+            "precision": 0.8623188405797102,
+            "recall": 1.0,
+            "f1": 0.9260700389105059,
+            "nll_unclipped_mean": 0.18798488826877646
+          },
+          "4": {
+            "name": "DIS",
+            "support": 116,
+            "tp": 116,
+            "fp": 36,
+            "fn": 0,
+            "precision": 0.7631578947368421,
+            "recall": 1.0,
+            "f1": 0.8656716417910448,
+            "nll_unclipped_mean": 0.21550331754217408
+          },
+          "5": {
+            "name": "ANG",
+            "support": 120,
+            "tp": 120,
+            "fp": 18,
+            "fn": 0,
+            "precision": 0.8695652173913043,
+            "recall": 1.0,
+            "f1": 0.9302325581395349,
+            "nll_unclipped_mean": 0.21720846924155346
+          },
+          "6": {
+            "name": "SAR",
+            "support": 146,
+            "tp": 0,
+            "fp": 0,
+            "fn": 146,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "nll_unclipped_mean": 1.7894917772676449
+          }
+        },
+        "irony_class": {
+          "class_index": 6,
+          "name": "SAR",
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 146
+        }
+      },
+      "audio_donor_emotion_unimodal": {
+        "nll_unclipped_micro": 0.37575720925741535,
+        "nll_unclipped_group_macro": 0.38272346887707986,
+        "nll_unclipped_class_balanced": 0.33006410306068024,
+        "nll_clipped_micro": 0.37575720925741535,
+        "nll_clipped_group_macro": 0.3827234688770798,
+        "nll_clipped_class_balanced": 0.3300641030606802,
+        "brier_micro": 0.23729036576091853,
+        "brier_group_macro": 0.24236133848324679,
+        "bacc": 0.8571428571428571,
+        "macro_f1": 0.793381306866009,
+        "accuracy": 0.8337129840546698,
+        "per_class": {
+          "0": {
+            "name": "NEU",
+            "support": 127,
+            "tp": 127,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "nll_unclipped_mean": 1.4741869858685251e-05
+          },
+          "1": {
+            "name": "HAP",
+            "support": 155,
+            "tp": 155,
+            "fp": 97,
+            "fn": 0,
+            "precision": 0.6150793650793651,
+            "recall": 1.0,
+            "f1": 0.7616707616707616,
+            "nll_unclipped_mean": 0.5128792471296577
+          },
+          "2": {
+            "name": "SAD",
+            "support": 95,
+            "tp": 95,
+            "fp": 12,
+            "fn": 0,
+            "precision": 0.8878504672897196,
+            "recall": 1.0,
+            "f1": 0.9405940594059405,
+            "nll_unclipped_mean": 0.09150847191733842
+          },
+          "3": {
+            "name": "FEA",
+            "support": 119,
+            "tp": 119,
+            "fp": 10,
+            "fn": 0,
+            "precision": 0.9224806201550387,
+            "recall": 1.0,
+            "f1": 0.9596774193548387,
+            "nll_unclipped_mean": 0.08158237598555602
+          },
+          "4": {
+            "name": "DIS",
+            "support": 116,
+            "tp": 116,
+            "fp": 17,
+            "fn": 0,
+            "precision": 0.8721804511278195,
+            "recall": 1.0,
+            "f1": 0.931726907630522,
+            "nll_unclipped_mean": 0.07893020421976073
+          },
+          "5": {
+            "name": "ANG",
+            "support": 120,
+            "tp": 120,
+            "fp": 10,
+            "fn": 0,
+            "precision": 0.9230769230769231,
+            "recall": 1.0,
+            "f1": 0.9600000000000001,
+            "nll_unclipped_mean": 0.10725978394834758
+          },
+          "6": {
+            "name": "SAR",
+            "support": 146,
+            "tp": 0,
+            "fp": 0,
+            "fn": 146,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "nll_unclipped_mean": 1.4382738963542425
+          }
+        },
+        "irony_class": {
+          "class_index": 6,
+          "name": "SAR",
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 146
+        }
+      },
+      "additive_logit": {
+        "nll_unclipped_micro": 0.06443769925963713,
+        "nll_unclipped_group_macro": 0.06520189921838473,
+        "nll_unclipped_class_balanced": 0.05983130183614632,
+        "nll_clipped_micro": 0.06443769925963715,
+        "nll_clipped_group_macro": 0.06520189921838472,
+        "nll_clipped_class_balanced": 0.05983130183614631,
+        "brier_micro": 0.01173639553247095,
+        "brier_group_macro": 0.012001240321770159,
+        "bacc": 1.0,
+        "macro_f1": 1.0,
+        "accuracy": 1.0,
+        "per_class": {
+          "0": {
+            "name": "NEU",
+            "support": 127,
+            "tp": 127,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "nll_unclipped_mean": 0.022663816151538896
+          },
+          "1": {
+            "name": "HAP",
+            "support": 155,
+            "tp": 155,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "nll_unclipped_mean": 0.0596463346488152
+          },
+          "2": {
+            "name": "SAD",
+            "support": 95,
+            "tp": 95,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "nll_unclipped_mean": 0.03512584543960173
+          },
+          "3": {
+            "name": "FEA",
+            "support": 119,
+            "tp": 119,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "nll_unclipped_mean": 0.034180530874334814
+          },
+          "4": {
+            "name": "DIS",
+            "support": 116,
+            "tp": 116,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "nll_unclipped_mean": 0.03528622924200686
+          },
+          "5": {
+            "name": "ANG",
+            "support": 120,
+            "tp": 120,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "nll_unclipped_mean": 0.034792911663588555
+          },
+          "6": {
+            "name": "SAR",
+            "support": 146,
+            "tp": 146,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "nll_unclipped_mean": 0.1971234448331382
+          }
+        },
+        "irony_class": {
+          "class_index": 6,
+          "name": "SAR",
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 146
+        }
+      },
+      "saturated_joint_logit": {
+        "nll_unclipped_micro": 0.043993652760934705,
+        "nll_unclipped_group_macro": 0.0442589705043574,
+        "nll_unclipped_class_balanced": 0.04334099017561115,
+        "nll_clipped_micro": 0.04399365276093488,
+        "nll_clipped_group_macro": 0.044258970504357585,
+        "nll_clipped_class_balanced": 0.043340990175611334,
+        "brier_micro": 0.0027886062133585204,
+        "brier_group_macro": 0.002834678443499749,
+        "bacc": 1.0,
+        "macro_f1": 1.0,
+        "accuracy": 1.0,
+        "per_class": {
+          "0": {
+            "name": "NEU",
+            "support": 127,
+            "tp": 127,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "nll_unclipped_mean": 0.034071349638705506
+          },
+          "1": {
+            "name": "HAP",
+            "support": 155,
+            "tp": 155,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "nll_unclipped_mean": 0.028948130570706887
+          },
+          "2": {
+            "name": "SAD",
+            "support": 95,
+            "tp": 95,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "nll_unclipped_mean": 0.04068846666447268
+          },
+          "3": {
+            "name": "FEA",
+            "support": 119,
+            "tp": 119,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "nll_unclipped_mean": 0.03871633884593795
+          },
+          "4": {
+            "name": "DIS",
+            "support": 116,
+            "tp": 116,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "nll_unclipped_mean": 0.0399375707772851
+          },
+          "5": {
+            "name": "ANG",
+            "support": 120,
+            "tp": 120,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "nll_unclipped_mean": 0.03702547289722702
+          },
+          "6": {
+            "name": "SAR",
+            "support": 146,
+            "tp": 146,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "nll_unclipped_mean": 0.08399960183494293
+          }
+        },
+        "irony_class": {
+          "class_index": 6,
+          "name": "SAR",
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 146
+        }
+      }
+    }
+  },
+  "metrics_calibrated": {
+    "micro": {
+      "source_assess": {
+        "video_emotion_unimodal": {
+          "nll_unclipped_micro": 0.4485666007991681,
+          "nll_unclipped_group_macro": 0.44666740801835914,
+          "nll_unclipped_class_balanced": 0.41228834906224077,
+          "nll_clipped_micro": 0.4485666007991681,
+          "nll_clipped_group_macro": 0.44666740801835914,
+          "nll_clipped_class_balanced": 0.4122883490622408,
+          "brier_micro": 0.2765090777465128,
+          "brier_group_macro": 0.2748979660939963,
+          "bacc": 0.8571428571428571,
+          "macro_f1": 0.7790337485980091,
+          "accuracy": 0.8335854765506808,
+          "per_class": {
+            "0": {
+              "name": "NEU",
+              "support": 98,
+              "tp": 98,
+              "fp": 18,
+              "fn": 0,
+              "precision": 0.8448275862068966,
+              "recall": 1.0,
+              "f1": 0.9158878504672897,
+              "nll_unclipped_mean": 0.16858710653220244
+            },
+            "1": {
+              "name": "HAP",
+              "support": 116,
+              "tp": 116,
+              "fp": 21,
+              "fn": 0,
+              "precision": 0.8467153284671532,
+              "recall": 1.0,
+              "f1": 0.9169960474308301,
+              "nll_unclipped_mean": 0.1641543472723677
+            },
+            "2": {
+              "name": "SAD",
+              "support": 78,
+              "tp": 78,
+              "fp": 14,
+              "fn": 0,
+              "precision": 0.8478260869565217,
+              "recall": 1.0,
+              "f1": 0.9176470588235294,
+              "nll_unclipped_mean": 0.15855726175219437
+            },
+            "3": {
+              "name": "FEA",
+              "support": 83,
+              "tp": 83,
+              "fp": 11,
+              "fn": 0,
+              "precision": 0.8829787234042553,
+              "recall": 1.0,
+              "f1": 0.9378531073446328,
+              "nll_unclipped_mean": 0.19170364898177938
+            },
+            "4": {
+              "name": "DIS",
+              "support": 79,
+              "tp": 79,
+              "fp": 27,
+              "fn": 0,
+              "precision": 0.7452830188679245,
+              "recall": 1.0,
+              "f1": 0.854054054054054,
+              "nll_unclipped_mean": 0.21930340373971757
+            },
+            "5": {
+              "name": "ANG",
+              "support": 97,
+              "tp": 97,
+              "fp": 19,
+              "fn": 0,
+              "precision": 0.8362068965517241,
+              "recall": 1.0,
+              "f1": 0.9107981220657276,
+              "nll_unclipped_mean": 0.2210115415702734
+            },
+            "6": {
+              "name": "SAR",
+              "support": 110,
+              "tp": 0,
+              "fp": 0,
+              "fn": 110,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "nll_unclipped_mean": 1.7627011335871507
+            }
+          },
+          "irony_class": {
+            "class_index": 6,
+            "name": "SAR",
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 110
+          }
+        },
+        "audio_donor_emotion_unimodal": {
+          "nll_unclipped_micro": 0.37274717691550086,
+          "nll_unclipped_group_macro": 0.3722318613421294,
+          "nll_unclipped_class_balanced": 0.32946738829758576,
+          "nll_clipped_micro": 0.37274717691550086,
+          "nll_clipped_group_macro": 0.3722318613421295,
+          "nll_clipped_class_balanced": 0.32946738829758576,
+          "brier_micro": 0.23578366366662426,
+          "brier_group_macro": 0.23532993111737724,
+          "bacc": 0.8571428571428571,
+          "macro_f1": 0.7931392827860915,
+          "accuracy": 0.8335854765506808,
+          "per_class": {
+            "0": {
+              "name": "NEU",
+              "support": 98,
+              "tp": 98,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "nll_unclipped_mean": 3.483176375644395e-05
+            },
+            "1": {
+              "name": "HAP",
+              "support": 116,
+              "tp": 116,
+              "fp": 74,
+              "fn": 0,
+              "precision": 0.6105263157894737,
+              "recall": 1.0,
+              "f1": 0.7581699346405228,
+              "nll_unclipped_mean": 0.5236663354760811
+            },
+            "2": {
+              "name": "SAD",
+              "support": 78,
+              "tp": 78,
+              "fp": 11,
+              "fn": 0,
+              "precision": 0.8764044943820225,
+              "recall": 1.0,
+              "f1": 0.9341317365269461,
+              "nll_unclipped_mean": 0.10619257909508455
+            },
+            "3": {
+              "name": "FEA",
+              "support": 83,
+              "tp": 83,
+              "fp": 8,
+              "fn": 0,
+              "precision": 0.9120879120879121,
+              "recall": 1.0,
+              "f1": 0.9540229885057472,
+              "nll_unclipped_mean": 0.09547261994268255
+            },
+            "4": {
+              "name": "DIS",
+              "support": 79,
+              "tp": 79,
+              "fp": 10,
+              "fn": 0,
+              "precision": 0.8876404494382022,
+              "recall": 1.0,
+              "f1": 0.9404761904761905,
+              "nll_unclipped_mean": 0.09259261548950339
+            },
+            "5": {
+              "name": "ANG",
+              "support": 97,
+              "tp": 97,
+              "fp": 7,
+              "fn": 0,
+              "precision": 0.9326923076923077,
+              "recall": 1.0,
+              "f1": 0.9651741293532339,
+              "nll_unclipped_mean": 0.12302236384744013
+            },
+            "6": {
+              "name": "SAR",
+              "support": 110,
+              "tp": 0,
+              "fp": 0,
+              "fn": 110,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "nll_unclipped_mean": 1.3652903724685521
+            }
+          },
+          "irony_class": {
+            "class_index": 6,
+            "name": "SAR",
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 110
+          }
+        },
+        "additive_logit": {
+          "nll_unclipped_micro": 1.053989640563961e-13,
+          "nll_unclipped_group_macro": 1.0570646144851147e-13,
+          "nll_unclipped_class_balanced": 9.047885096269847e-14,
+          "nll_clipped_micro": 1.0000000494736472e-07,
+          "nll_clipped_group_macro": 1.0000000494736472e-07,
+          "nll_clipped_class_balanced": 1.0000000494736472e-07,
+          "brier_micro": 1.4424456943737446e-24,
+          "brier_group_macro": 1.435415648431235e-24,
+          "bacc": 1.0,
+          "macro_f1": 1.0,
+          "accuracy": 1.0,
+          "per_class": {
+            "0": {
+              "name": "NEU",
+              "support": 98,
+              "tp": 98,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "nll_unclipped_mean": 0.0
+            },
+            "1": {
+              "name": "HAP",
+              "support": 116,
+              "tp": 116,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "nll_unclipped_mean": 0.0
+            },
+            "2": {
+              "name": "SAD",
+              "support": 78,
+              "tp": 78,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "nll_unclipped_mean": 0.0
+            },
+            "3": {
+              "name": "FEA",
+              "support": 83,
+              "tp": 83,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "nll_unclipped_mean": 0.0
+            },
+            "4": {
+              "name": "DIS",
+              "support": 79,
+              "tp": 79,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "nll_unclipped_mean": 0.0
+            },
+            "5": {
+              "name": "ANG",
+              "support": 97,
+              "tp": 97,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "nll_unclipped_mean": 0.0
+            },
+            "6": {
+              "name": "SAR",
+              "support": 110,
+              "tp": 110,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "nll_unclipped_mean": 6.333519567388893e-13
+            }
+          },
+          "irony_class": {
+            "class_index": 6,
+            "name": "SAR",
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 110
+          }
+        },
+        "saturated_joint_logit": {
+          "nll_unclipped_micro": 0.0,
+          "nll_unclipped_group_macro": 0.0,
+          "nll_unclipped_class_balanced": 0.0,
+          "nll_clipped_micro": 1.0000000494736472e-07,
+          "nll_clipped_group_macro": 1.0000000494736472e-07,
+          "nll_clipped_class_balanced": 1.0000000494736472e-07,
+          "brier_micro": 1.4665816719747e-37,
+          "brier_group_macro": 1.433537546063843e-37,
+          "bacc": 1.0,
+          "macro_f1": 1.0,
+          "accuracy": 1.0,
+          "per_class": {
+            "0": {
+              "name": "NEU",
+              "support": 98,
+              "tp": 98,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "nll_unclipped_mean": 0.0
+            },
+            "1": {
+              "name": "HAP",
+              "support": 116,
+              "tp": 116,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "nll_unclipped_mean": 0.0
+            },
+            "2": {
+              "name": "SAD",
+              "support": 78,
+              "tp": 78,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "nll_unclipped_mean": 0.0
+            },
+            "3": {
+              "name": "FEA",
+              "support": 83,
+              "tp": 83,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "nll_unclipped_mean": 0.0
+            },
+            "4": {
+              "name": "DIS",
+              "support": 79,
+              "tp": 79,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "nll_unclipped_mean": 0.0
+            },
+            "5": {
+              "name": "ANG",
+              "support": 97,
+              "tp": 97,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "nll_unclipped_mean": 0.0
+            },
+            "6": {
+              "name": "SAR",
+              "support": 110,
+              "tp": 110,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "nll_unclipped_mean": 0.0
+            }
+          },
+          "irony_class": {
+            "class_index": 6,
+            "name": "SAR",
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 110
+          }
+        }
+      },
+      "development_assess": {
+        "video_emotion_unimodal": {
+          "nll_unclipped_micro": 0.45022510563078744,
+          "nll_unclipped_group_macro": 0.45642153138030545,
+          "nll_unclipped_class_balanced": 0.4135139233927402,
+          "nll_clipped_micro": 0.45022510563078744,
+          "nll_clipped_group_macro": 0.45642153138030556,
+          "nll_clipped_class_balanced": 0.41351392339274023,
+          "brier_micro": 0.27742043144719636,
+          "brier_group_macro": 0.28254533575374613,
+          "bacc": 0.8571428571428571,
+          "macro_f1": 0.7800866044950255,
+          "accuracy": 0.8337129840546698,
+          "per_class": {
+            "0": {
+              "name": "NEU",
+              "support": 127,
+              "tp": 127,
+              "fp": 23,
+              "fn": 0,
+              "precision": 0.8466666666666667,
+              "recall": 1.0,
+              "f1": 0.9169675090252708,
+              "nll_unclipped_mean": 0.16858710653220246
+            },
+            "1": {
+              "name": "HAP",
+              "support": 155,
+              "tp": 155,
+              "fp": 33,
+              "fn": 0,
+              "precision": 0.824468085106383,
+              "recall": 1.0,
+              "f1": 0.9037900874635569,
+              "nll_unclipped_mean": 0.16415434727236763
+            },
+            "2": {
+              "name": "SAD",
+              "support": 95,
+              "tp": 95,
+              "fp": 17,
+              "fn": 0,
+              "precision": 0.8482142857142857,
+              "recall": 1.0,
+              "f1": 0.9178743961352658,
+              "nll_unclipped_mean": 0.15855726175219434
+            },
+            "3": {
+              "name": "FEA",
+              "support": 119,
+              "tp": 119,
+              "fp": 19,
+              "fn": 0,
+              "precision": 0.8623188405797102,
+              "recall": 1.0,
+              "f1": 0.9260700389105059,
+              "nll_unclipped_mean": 0.19170364898177938
+            },
+            "4": {
+              "name": "DIS",
+              "support": 116,
+              "tp": 116,
+              "fp": 36,
+              "fn": 0,
+              "precision": 0.7631578947368421,
+              "recall": 1.0,
+              "f1": 0.8656716417910448,
+              "nll_unclipped_mean": 0.2193034037397175
+            },
+            "5": {
+              "name": "ANG",
+              "support": 120,
+              "tp": 120,
+              "fp": 18,
+              "fn": 0,
+              "precision": 0.8695652173913043,
+              "recall": 1.0,
+              "f1": 0.9302325581395349,
+              "nll_unclipped_mean": 0.2210115415702734
+            },
+            "6": {
+              "name": "SAR",
+              "support": 146,
+              "tp": 0,
+              "fp": 0,
+              "fn": 146,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "nll_unclipped_mean": 1.7712801539006469
+            }
+          },
+          "irony_class": {
+            "class_index": 6,
+            "name": "SAR",
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 146
+          }
+        },
+        "audio_donor_emotion_unimodal": {
+          "nll_unclipped_micro": 0.3752689625537014,
+          "nll_unclipped_group_macro": 0.3818165760626151,
+          "nll_unclipped_class_balanced": 0.3314518161481376,
+          "nll_clipped_micro": 0.37526896255370146,
+          "nll_clipped_group_macro": 0.38181657606261515,
+          "nll_clipped_class_balanced": 0.33145181614813773,
+          "brier_micro": 0.2372884050093639,
+          "brier_group_macro": 0.24220706847039944,
+          "bacc": 0.8571428571428571,
+          "macro_f1": 0.793381306866009,
+          "accuracy": 0.8337129840546698,
+          "per_class": {
+            "0": {
+              "name": "NEU",
+              "support": 127,
+              "tp": 127,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "nll_unclipped_mean": 3.483176375644398e-05
+            },
+            "1": {
+              "name": "HAP",
+              "support": 155,
+              "tp": 155,
+              "fp": 97,
+              "fn": 0,
+              "precision": 0.6150793650793651,
+              "recall": 1.0,
+              "f1": 0.7616707616707616,
+              "nll_unclipped_mean": 0.5236663354760812
+            },
+            "2": {
+              "name": "SAD",
+              "support": 95,
+              "tp": 95,
+              "fp": 12,
+              "fn": 0,
+              "precision": 0.8878504672897196,
+              "recall": 1.0,
+              "f1": 0.9405940594059405,
+              "nll_unclipped_mean": 0.10619257909508456
+            },
+            "3": {
+              "name": "FEA",
+              "support": 119,
+              "tp": 119,
+              "fp": 10,
+              "fn": 0,
+              "precision": 0.9224806201550387,
+              "recall": 1.0,
+              "f1": 0.9596774193548387,
+              "nll_unclipped_mean": 0.09547261994268257
+            },
+            "4": {
+              "name": "DIS",
+              "support": 116,
+              "tp": 116,
+              "fp": 17,
+              "fn": 0,
+              "precision": 0.8721804511278195,
+              "recall": 1.0,
+              "f1": 0.931726907630522,
+              "nll_unclipped_mean": 0.09259261548950333
+            },
+            "5": {
+              "name": "ANG",
+              "support": 120,
+              "tp": 120,
+              "fp": 10,
+              "fn": 0,
+              "precision": 0.9230769230769231,
+              "recall": 1.0,
+              "f1": 0.9600000000000001,
+              "nll_unclipped_mean": 0.12302236384744013
+            },
+            "6": {
+              "name": "SAR",
+              "support": 146,
+              "tp": 0,
+              "fp": 0,
+              "fn": 146,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "nll_unclipped_mean": 1.3791813674224156
+            }
+          },
+          "irony_class": {
+            "class_index": 6,
+            "name": "SAR",
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 146
+          }
+        },
+        "additive_logit": {
+          "nll_unclipped_micro": 1.4107267619328094e-13,
+          "nll_unclipped_group_macro": 1.412224599750087e-13,
+          "nll_unclipped_class_balanced": 1.2119550851047033e-13,
+          "nll_clipped_micro": 1.0000000494736472e-07,
+          "nll_clipped_group_macro": 1.0000000494736472e-07,
+          "nll_clipped_class_balanced": 1.0000000494736472e-07,
+          "brier_micro": 2.113873394021175e-24,
+          "brier_group_macro": 2.1069704143958874e-24,
+          "bacc": 1.0,
+          "macro_f1": 1.0,
+          "accuracy": 1.0,
+          "per_class": {
+            "0": {
+              "name": "NEU",
+              "support": 127,
+              "tp": 127,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "nll_unclipped_mean": 0.0
+            },
+            "1": {
+              "name": "HAP",
+              "support": 155,
+              "tp": 155,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "nll_unclipped_mean": 0.0
+            },
+            "2": {
+              "name": "SAD",
+              "support": 95,
+              "tp": 95,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "nll_unclipped_mean": 0.0
+            },
+            "3": {
+              "name": "FEA",
+              "support": 119,
+              "tp": 119,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "nll_unclipped_mean": 0.0
+            },
+            "4": {
+              "name": "DIS",
+              "support": 116,
+              "tp": 116,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "nll_unclipped_mean": 0.0
+            },
+            "5": {
+              "name": "ANG",
+              "support": 120,
+              "tp": 120,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "nll_unclipped_mean": 0.0
+            },
+            "6": {
+              "name": "SAR",
+              "support": 146,
+              "tp": 146,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "nll_unclipped_mean": 8.483685595732922e-13
+            }
+          },
+          "irony_class": {
+            "class_index": 6,
+            "name": "SAR",
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 146
+          }
+        },
+        "saturated_joint_logit": {
+          "nll_unclipped_micro": 0.0,
+          "nll_unclipped_group_macro": 0.0,
+          "nll_unclipped_class_balanced": 0.0,
+          "nll_clipped_micro": 1.0000000494736472e-07,
+          "nll_clipped_group_macro": 1.0000000494736472e-07,
+          "nll_clipped_class_balanced": 1.0000000494736472e-07,
+          "brier_micro": 1.2623982108444037e-37,
+          "brier_group_macro": 1.3506912191693287e-37,
+          "bacc": 1.0,
+          "macro_f1": 1.0,
+          "accuracy": 1.0,
+          "per_class": {
+            "0": {
+              "name": "NEU",
+              "support": 127,
+              "tp": 127,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "nll_unclipped_mean": 0.0
+            },
+            "1": {
+              "name": "HAP",
+              "support": 155,
+              "tp": 155,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "nll_unclipped_mean": 0.0
+            },
+            "2": {
+              "name": "SAD",
+              "support": 95,
+              "tp": 95,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "nll_unclipped_mean": 0.0
+            },
+            "3": {
+              "name": "FEA",
+              "support": 119,
+              "tp": 119,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "nll_unclipped_mean": 0.0
+            },
+            "4": {
+              "name": "DIS",
+              "support": 116,
+              "tp": 116,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "nll_unclipped_mean": 0.0
+            },
+            "5": {
+              "name": "ANG",
+              "support": 120,
+              "tp": 120,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "nll_unclipped_mean": 0.0
+            },
+            "6": {
+              "name": "SAR",
+              "support": 146,
+              "tp": 146,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "nll_unclipped_mean": 0.0
+            }
+          },
+          "irony_class": {
+            "class_index": 6,
+            "name": "SAR",
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 146
+          }
+        }
+      }
+    },
+    "group_macro": {
+      "source_assess": {
+        "video_emotion_unimodal": {
+          "nll_unclipped_micro": 0.4486101755874542,
+          "nll_unclipped_group_macro": 0.4467216035723059,
+          "nll_unclipped_class_balanced": 0.41255478643558885,
+          "nll_clipped_micro": 0.4486101755874542,
+          "nll_clipped_group_macro": 0.44672160357230595,
+          "nll_clipped_class_balanced": 0.41255478643558885,
+          "brier_micro": 0.2765330946957989,
+          "brier_group_macro": 0.2749284036318805,
+          "bacc": 0.8571428571428571,
+          "macro_f1": 0.7790337485980091,
+          "accuracy": 0.8335854765506808,
+          "per_class": {
+            "0": {
+              "name": "NEU",
+              "support": 98,
+              "tp": 98,
+              "fp": 18,
+              "fn": 0,
+              "precision": 0.8448275862068966,
+              "recall": 1.0,
+              "f1": 0.9158878504672897,
+              "nll_unclipped_mean": 0.17016720530983653
+            },
+            "1": {
+              "name": "HAP",
+              "support": 116,
+              "tp": 116,
+              "fp": 21,
+              "fn": 0,
+              "precision": 0.8467153284671532,
+              "recall": 1.0,
+              "f1": 0.9169960474308301,
+              "nll_unclipped_mean": 0.16572254532556546
+            },
+            "2": {
+              "name": "SAD",
+              "support": 78,
+              "tp": 78,
+              "fp": 14,
+              "fn": 0,
+              "precision": 0.8478260869565217,
+              "recall": 1.0,
+              "f1": 0.9176470588235294,
+              "nll_unclipped_mean": 0.16010973982905033
+            },
+            "3": {
+              "name": "FEA",
+              "support": 83,
+              "tp": 83,
+              "fp": 11,
+              "fn": 0,
+              "precision": 0.8829787234042553,
+              "recall": 1.0,
+              "f1": 0.9378531073446328,
+              "nll_unclipped_mean": 0.19333255080832903
+            },
+            "4": {
+              "name": "DIS",
+              "support": 79,
+              "tp": 79,
+              "fp": 27,
+              "fn": 0,
+              "precision": 0.7452830188679245,
+              "recall": 1.0,
+              "f1": 0.854054054054054,
+              "nll_unclipped_mean": 0.22096538588837647
+            },
+            "5": {
+              "name": "ANG",
+              "support": 97,
+              "tp": 97,
+              "fp": 19,
+              "fn": 0,
+              "precision": 0.8362068965517241,
+              "recall": 1.0,
+              "f1": 0.9107981220657276,
+              "nll_unclipped_mean": 0.222674676264423
+            },
+            "6": {
+              "name": "SAR",
+              "support": 110,
+              "tp": 0,
+              "fp": 0,
+              "fn": 110,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "nll_unclipped_mean": 1.7549114016235414
+            }
+          },
+          "irony_class": {
+            "class_index": 6,
+            "name": "SAR",
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 110
+          }
+        },
+        "audio_donor_emotion_unimodal": {
+          "nll_unclipped_micro": 0.37281086168605215,
+          "nll_unclipped_group_macro": 0.3722922501046822,
+          "nll_unclipped_class_balanced": 0.3298249601076807,
+          "nll_clipped_micro": 0.37281086168605215,
+          "nll_clipped_group_macro": 0.3722922501046822,
+          "nll_clipped_class_balanced": 0.3298249601076807,
+          "brier_micro": 0.235829525064653,
+          "brier_group_macro": 0.23537691554977966,
+          "bacc": 0.8571428571428571,
+          "macro_f1": 0.7931392827860915,
+          "accuracy": 0.8335854765506808,
+          "per_class": {
+            "0": {
+              "name": "NEU",
+              "support": 98,
+              "tp": 98,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "nll_unclipped_mean": 3.968952926264301e-05
+            },
+            "1": {
+              "name": "HAP",
+              "support": 116,
+              "tp": 116,
+              "fp": 74,
+              "fn": 0,
+              "precision": 0.6105263157894737,
+              "recall": 1.0,
+              "f1": 0.7581699346405228,
+              "nll_unclipped_mean": 0.5253199892769548
+            },
+            "2": {
+              "name": "SAD",
+              "support": 78,
+              "tp": 78,
+              "fp": 11,
+              "fn": 0,
+              "precision": 0.8764044943820225,
+              "recall": 1.0,
+              "f1": 0.9341317365269461,
+              "nll_unclipped_mean": 0.10861018635414779
+            },
+            "3": {
+              "name": "FEA",
+              "support": 83,
+              "tp": 83,
+              "fp": 8,
+              "fn": 0,
+              "precision": 0.9120879120879121,
+              "recall": 1.0,
+              "f1": 0.9540229885057472,
+              "nll_unclipped_mean": 0.09777087711605015
+            },
+            "4": {
+              "name": "DIS",
+              "support": 79,
+              "tp": 79,
+              "fp": 10,
+              "fn": 0,
+              "precision": 0.8876404494382022,
+              "recall": 1.0,
+              "f1": 0.9404761904761905,
+              "nll_unclipped_mean": 0.0948564397747891
+            },
+            "5": {
+              "name": "ANG",
+              "support": 97,
+              "tp": 97,
+              "fp": 7,
+              "fn": 0,
+              "precision": 0.9326923076923077,
+              "recall": 1.0,
+              "f1": 0.9651741293532339,
+              "nll_unclipped_mean": 0.12559954548150856
+            },
+            "6": {
+              "name": "SAR",
+              "support": 110,
+              "tp": 0,
+              "fp": 0,
+              "fn": 110,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "nll_unclipped_mean": 1.3565779932210518
+            }
+          },
+          "irony_class": {
+            "class_index": 6,
+            "name": "SAR",
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 110
+          }
+        },
+        "additive_logit": {
+          "nll_unclipped_micro": 1.053989640563961e-13,
+          "nll_unclipped_group_macro": 1.0570646144851147e-13,
+          "nll_unclipped_class_balanced": 9.047885096269847e-14,
+          "nll_clipped_micro": 1.0000000494736472e-07,
+          "nll_clipped_group_macro": 1.0000000494736472e-07,
+          "nll_clipped_class_balanced": 1.0000000494736472e-07,
+          "brier_micro": 1.4424457061528644e-24,
+          "brier_group_macro": 1.4354156601580204e-24,
+          "bacc": 1.0,
+          "macro_f1": 1.0,
+          "accuracy": 1.0,
+          "per_class": {
+            "0": {
+              "name": "NEU",
+              "support": 98,
+              "tp": 98,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "nll_unclipped_mean": 0.0
+            },
+            "1": {
+              "name": "HAP",
+              "support": 116,
+              "tp": 116,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "nll_unclipped_mean": 0.0
+            },
+            "2": {
+              "name": "SAD",
+              "support": 78,
+              "tp": 78,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "nll_unclipped_mean": 0.0
+            },
+            "3": {
+              "name": "FEA",
+              "support": 83,
+              "tp": 83,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "nll_unclipped_mean": 0.0
+            },
+            "4": {
+              "name": "DIS",
+              "support": 79,
+              "tp": 79,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "nll_unclipped_mean": 0.0
+            },
+            "5": {
+              "name": "ANG",
+              "support": 97,
+              "tp": 97,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "nll_unclipped_mean": 0.0
+            },
+            "6": {
+              "name": "SAR",
+              "support": 110,
+              "tp": 110,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "nll_unclipped_mean": 6.333519567388893e-13
+            }
+          },
+          "irony_class": {
+            "class_index": 6,
+            "name": "SAR",
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 110
+          }
+        },
+        "saturated_joint_logit": {
+          "nll_unclipped_micro": 0.0,
+          "nll_unclipped_group_macro": 0.0,
+          "nll_unclipped_class_balanced": 0.0,
+          "nll_clipped_micro": 1.0000000494736472e-07,
+          "nll_clipped_group_macro": 1.0000000494736472e-07,
+          "nll_clipped_class_balanced": 1.0000000494736472e-07,
+          "brier_micro": 1.464755497714842e-37,
+          "brier_group_macro": 1.43175249145409e-37,
+          "bacc": 1.0,
+          "macro_f1": 1.0,
+          "accuracy": 1.0,
+          "per_class": {
+            "0": {
+              "name": "NEU",
+              "support": 98,
+              "tp": 98,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "nll_unclipped_mean": 0.0
+            },
+            "1": {
+              "name": "HAP",
+              "support": 116,
+              "tp": 116,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "nll_unclipped_mean": 0.0
+            },
+            "2": {
+              "name": "SAD",
+              "support": 78,
+              "tp": 78,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "nll_unclipped_mean": 0.0
+            },
+            "3": {
+              "name": "FEA",
+              "support": 83,
+              "tp": 83,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "nll_unclipped_mean": 0.0
+            },
+            "4": {
+              "name": "DIS",
+              "support": 79,
+              "tp": 79,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "nll_unclipped_mean": 0.0
+            },
+            "5": {
+              "name": "ANG",
+              "support": 97,
+              "tp": 97,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "nll_unclipped_mean": 0.0
+            },
+            "6": {
+              "name": "SAR",
+              "support": 110,
+              "tp": 110,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "nll_unclipped_mean": 0.0
+            }
+          },
+          "irony_class": {
+            "class_index": 6,
+            "name": "SAR",
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 110
+          }
+        }
+      },
+      "development_assess": {
+        "video_emotion_unimodal": {
+          "nll_unclipped_micro": 0.45025996683682173,
+          "nll_unclipped_group_macro": 0.45641851467964945,
+          "nll_unclipped_class_balanced": 0.4137710407419952,
+          "nll_clipped_micro": 0.4502599668368218,
+          "nll_clipped_group_macro": 0.45641851467964945,
+          "nll_clipped_class_balanced": 0.4137710407419952,
+          "brier_micro": 0.27744563541224554,
+          "brier_group_macro": 0.28254948215157777,
+          "bacc": 0.8571428571428571,
+          "macro_f1": 0.7800866044950255,
+          "accuracy": 0.8337129840546698,
+          "per_class": {
+            "0": {
+              "name": "NEU",
+              "support": 127,
+              "tp": 127,
+              "fp": 23,
+              "fn": 0,
+              "precision": 0.8466666666666667,
+              "recall": 1.0,
+              "f1": 0.9169675090252708,
+              "nll_unclipped_mean": 0.17016720530983656
+            },
+            "1": {
+              "name": "HAP",
+              "support": 155,
+              "tp": 155,
+              "fp": 33,
+              "fn": 0,
+              "precision": 0.824468085106383,
+              "recall": 1.0,
+              "f1": 0.9037900874635569,
+              "nll_unclipped_mean": 0.1657225453255655
+            },
+            "2": {
+              "name": "SAD",
+              "support": 95,
+              "tp": 95,
+              "fp": 17,
+              "fn": 0,
+              "precision": 0.8482142857142857,
+              "recall": 1.0,
+              "f1": 0.9178743961352658,
+              "nll_unclipped_mean": 0.16010973982905033
+            },
+            "3": {
+              "name": "FEA",
+              "support": 119,
+              "tp": 119,
+              "fp": 19,
+              "fn": 0,
+              "precision": 0.8623188405797102,
+              "recall": 1.0,
+              "f1": 0.9260700389105059,
+              "nll_unclipped_mean": 0.193332550808329
+            },
+            "4": {
+              "name": "DIS",
+              "support": 116,
+              "tp": 116,
+              "fp": 36,
+              "fn": 0,
+              "precision": 0.7631578947368421,
+              "recall": 1.0,
+              "f1": 0.8656716417910448,
+              "nll_unclipped_mean": 0.2209653858883765
+            },
+            "5": {
+              "name": "ANG",
+              "support": 120,
+              "tp": 120,
+              "fp": 18,
+              "fn": 0,
+              "precision": 0.8695652173913043,
+              "recall": 1.0,
+              "f1": 0.9302325581395349,
+              "nll_unclipped_mean": 0.22267467626442305
+            },
+            "6": {
+              "name": "SAR",
+              "support": 146,
+              "tp": 0,
+              "fp": 0,
+              "fn": 146,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "nll_unclipped_mean": 1.7634251817683853
+            }
+          },
+          "irony_class": {
+            "class_index": 6,
+            "name": "SAR",
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 146
+          }
+        },
+        "audio_donor_emotion_unimodal": {
+          "nll_unclipped_micro": 0.3753061882792001,
+          "nll_unclipped_group_macro": 0.3817898873897732,
+          "nll_unclipped_class_balanced": 0.33178270261121223,
+          "nll_clipped_micro": 0.3753061882792001,
+          "nll_clipped_group_macro": 0.3817898873897732,
+          "nll_clipped_class_balanced": 0.33178270261121223,
+          "brier_micro": 0.23732731983680766,
+          "brier_group_macro": 0.24222121030450136,
+          "bacc": 0.8571428571428571,
+          "macro_f1": 0.793381306866009,
+          "accuracy": 0.8337129840546698,
+          "per_class": {
+            "0": {
+              "name": "NEU",
+              "support": 127,
+              "tp": 127,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "nll_unclipped_mean": 3.9689529262643015e-05
+            },
+            "1": {
+              "name": "HAP",
+              "support": 155,
+              "tp": 155,
+              "fp": 97,
+              "fn": 0,
+              "precision": 0.6150793650793651,
+              "recall": 1.0,
+              "f1": 0.7616707616707616,
+              "nll_unclipped_mean": 0.5253199892769548
+            },
+            "2": {
+              "name": "SAD",
+              "support": 95,
+              "tp": 95,
+              "fp": 12,
+              "fn": 0,
+              "precision": 0.8878504672897196,
+              "recall": 1.0,
+              "f1": 0.9405940594059405,
+              "nll_unclipped_mean": 0.10861018635414783
+            },
+            "3": {
+              "name": "FEA",
+              "support": 119,
+              "tp": 119,
+              "fp": 10,
+              "fn": 0,
+              "precision": 0.9224806201550387,
+              "recall": 1.0,
+              "f1": 0.9596774193548387,
+              "nll_unclipped_mean": 0.09777087711605013
+            },
+            "4": {
+              "name": "DIS",
+              "support": 116,
+              "tp": 116,
+              "fp": 17,
+              "fn": 0,
+              "precision": 0.8721804511278195,
+              "recall": 1.0,
+              "f1": 0.931726907630522,
+              "nll_unclipped_mean": 0.0948564397747891
+            },
+            "5": {
+              "name": "ANG",
+              "support": 120,
+              "tp": 120,
+              "fp": 10,
+              "fn": 0,
+              "precision": 0.9230769230769231,
+              "recall": 1.0,
+              "f1": 0.9600000000000001,
+              "nll_unclipped_mean": 0.1255995454815086
+            },
+            "6": {
+              "name": "SAR",
+              "support": 146,
+              "tp": 0,
+              "fp": 0,
+              "fn": 146,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "nll_unclipped_mean": 1.3702821907457723
+            }
+          },
+          "irony_class": {
+            "class_index": 6,
+            "name": "SAR",
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 146
+          }
+        },
+        "additive_logit": {
+          "nll_unclipped_micro": 1.4107267619328094e-13,
+          "nll_unclipped_group_macro": 1.412224599750087e-13,
+          "nll_unclipped_class_balanced": 1.2119550851047033e-13,
+          "nll_clipped_micro": 1.0000000494736472e-07,
+          "nll_clipped_group_macro": 1.0000000494736472e-07,
+          "nll_clipped_class_balanced": 1.0000000494736472e-07,
+          "brier_micro": 2.11387341121216e-24,
+          "brier_group_macro": 2.1069704315322797e-24,
+          "bacc": 1.0,
+          "macro_f1": 1.0,
+          "accuracy": 1.0,
+          "per_class": {
+            "0": {
+              "name": "NEU",
+              "support": 127,
+              "tp": 127,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "nll_unclipped_mean": 0.0
+            },
+            "1": {
+              "name": "HAP",
+              "support": 155,
+              "tp": 155,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "nll_unclipped_mean": 0.0
+            },
+            "2": {
+              "name": "SAD",
+              "support": 95,
+              "tp": 95,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "nll_unclipped_mean": 0.0
+            },
+            "3": {
+              "name": "FEA",
+              "support": 119,
+              "tp": 119,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "nll_unclipped_mean": 0.0
+            },
+            "4": {
+              "name": "DIS",
+              "support": 116,
+              "tp": 116,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "nll_unclipped_mean": 0.0
+            },
+            "5": {
+              "name": "ANG",
+              "support": 120,
+              "tp": 120,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "nll_unclipped_mean": 0.0
+            },
+            "6": {
+              "name": "SAR",
+              "support": 146,
+              "tp": 146,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "nll_unclipped_mean": 8.483685595732922e-13
+            }
+          },
+          "irony_class": {
+            "class_index": 6,
+            "name": "SAR",
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 146
+          }
+        },
+        "saturated_joint_logit": {
+          "nll_unclipped_micro": 0.0,
+          "nll_unclipped_group_macro": 0.0,
+          "nll_unclipped_class_balanced": 0.0,
+          "nll_clipped_micro": 1.0000000494736472e-07,
+          "nll_clipped_group_macro": 1.0000000494736472e-07,
+          "nll_clipped_class_balanced": 1.0000000494736472e-07,
+          "brier_micro": 1.260824668017532e-37,
+          "brier_group_macro": 1.3490077974787238e-37,
+          "bacc": 1.0,
+          "macro_f1": 1.0,
+          "accuracy": 1.0,
+          "per_class": {
+            "0": {
+              "name": "NEU",
+              "support": 127,
+              "tp": 127,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "nll_unclipped_mean": 0.0
+            },
+            "1": {
+              "name": "HAP",
+              "support": 155,
+              "tp": 155,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "nll_unclipped_mean": 0.0
+            },
+            "2": {
+              "name": "SAD",
+              "support": 95,
+              "tp": 95,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "nll_unclipped_mean": 0.0
+            },
+            "3": {
+              "name": "FEA",
+              "support": 119,
+              "tp": 119,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "nll_unclipped_mean": 0.0
+            },
+            "4": {
+              "name": "DIS",
+              "support": 116,
+              "tp": 116,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "nll_unclipped_mean": 0.0
+            },
+            "5": {
+              "name": "ANG",
+              "support": 120,
+              "tp": 120,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "nll_unclipped_mean": 0.0
+            },
+            "6": {
+              "name": "SAR",
+              "support": 146,
+              "tp": 146,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "nll_unclipped_mean": 0.0
+            }
+          },
+          "irony_class": {
+            "class_index": 6,
+            "name": "SAR",
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 146
+          }
+        }
+      }
+    }
+  },
+  "decomposition": {
+    "raw": {
+      "source_assess": {
+        "selected_unimodal": "audio_donor_emotion_unimodal",
+        "R_uni": 0.37256213647693526,
+        "R_add": 0.06327552133764999,
+        "R_sat": 0.0438144345120237,
+        "U": 0.30928661513928524,
+        "I": 0.019461086825626292,
+        "M": 0.32874770196491154
+      },
+      "development_assess": {
+        "selected_unimodal": "audio_donor_emotion_unimodal",
+        "R_uni": 0.38272346887707986,
+        "R_add": 0.06520189921838473,
+        "R_sat": 0.0442589705043574,
+        "U": 0.31752156965869516,
+        "I": 0.020942928714027337,
+        "M": 0.33846449837272247
+      }
+    },
+    "micro": {
+      "source_assess": {
+        "selected_unimodal": "audio_donor_emotion_unimodal",
+        "R_uni": 0.3722318613421294,
+        "R_add": 1.0570646144851147e-13,
+        "R_sat": 0.0,
+        "U": 0.3722318613420237,
+        "I": 1.0570646144851147e-13,
+        "M": 0.3722318613421294
+      },
+      "development_assess": {
+        "selected_unimodal": "audio_donor_emotion_unimodal",
+        "R_uni": 0.3818165760626151,
+        "R_add": 1.412224599750087e-13,
+        "R_sat": 0.0,
+        "U": 0.3818165760624739,
+        "I": 1.412224599750087e-13,
+        "M": 0.3818165760626151
+      }
+    },
+    "group_macro": {
+      "source_assess": {
+        "selected_unimodal": "audio_donor_emotion_unimodal",
+        "R_uni": 0.3722922501046822,
+        "R_add": 1.0570646144851147e-13,
+        "R_sat": 0.0,
+        "U": 0.3722922501045765,
+        "I": 1.0570646144851147e-13,
+        "M": 0.3722922501046822
+      },
+      "development_assess": {
+        "selected_unimodal": "audio_donor_emotion_unimodal",
+        "R_uni": 0.3817898873897732,
+        "R_add": 1.412224599750087e-13,
+        "R_sat": 0.0,
+        "U": 0.381789887389632,
+        "I": 1.412224599750087e-13,
+        "M": 0.3817898873897732
+      }
+    }
+  },
+  "empirical_plugin_population_oracle": {
+    "source_train": {
+      "description": "Descriptive empirical plug-in oracle quantities computed from the role's finite empirical cell frequencies; these are NOT true population probabilities or population Bayes risks.",
+      "label": "empirical_plugin_role_frequencies",
+      "H_emp_Y_given_X1_nats": 0.449104284822889,
+      "H_emp_Y_given_X2_nats": 0.36234867797004777,
+      "H_emp_Y_given_X1X2_nats": 0.0,
+      "R_uni_empirical_oracle_nats": 0.36234867797004777,
+      "R_add_empirical_oracle_nats": 6.400924976609312e-08,
+      "R_joint_empirical_oracle_nats": 0.0,
+      "U_empirical_oracle_nats": 0.362348613960798,
+      "I_empirical_oracle_nats": 6.400924976609312e-08,
+      "M_empirical_oracle_nats": 0.36234867797004777,
+      "identity_error": 0.0,
+      "additive_oracle_optimizer": {
+        "success": true,
+        "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+        "nit": 27,
+        "grad_max_abs": 8.403814967109508e-09
+      },
+      "note_deterministic_empirical_map": "In these finite role samples label equals original emotion when original==donor emotion and SAR(6) otherwise; in-sample saturated conditional entropy is therefore zero. This is empirical support behavior, not proof that true population conditional entropy is zero."
+    },
+    "source_select": {
+      "description": "Descriptive empirical plug-in oracle quantities computed from the role's finite empirical cell frequencies; these are NOT true population probabilities or population Bayes risks.",
+      "label": "empirical_plugin_role_frequencies",
+      "H_emp_Y_given_X1_nats": 0.448632497660658,
+      "H_emp_Y_given_X2_nats": 0.37723702005283377,
+      "H_emp_Y_given_X1X2_nats": 0.0,
+      "R_uni_empirical_oracle_nats": 0.37723702005283377,
+      "R_add_empirical_oracle_nats": 3.0480665962920087e-08,
+      "R_joint_empirical_oracle_nats": 0.0,
+      "U_empirical_oracle_nats": 0.37723698957216784,
+      "I_empirical_oracle_nats": 3.0480665962920087e-08,
+      "M_empirical_oracle_nats": 0.37723702005283377,
+      "identity_error": 0.0,
+      "additive_oracle_optimizer": {
+        "success": true,
+        "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+        "nit": 28,
+        "grad_max_abs": 6.240610168601981e-09
+      },
+      "note_deterministic_empirical_map": "In these finite role samples label equals original emotion when original==donor emotion and SAR(6) otherwise; in-sample saturated conditional entropy is therefore zero. This is empirical support behavior, not proof that true population conditional entropy is zero."
+    },
+    "source_assess": {
+      "description": "Descriptive empirical plug-in oracle quantities computed from the role's finite empirical cell frequencies; these are NOT true population probabilities or population Bayes risks.",
+      "label": "empirical_plugin_role_frequencies",
+      "H_emp_Y_given_X1_nats": 0.44446018921364616,
+      "H_emp_Y_given_X2_nats": 0.36962092369882826,
+      "H_emp_Y_given_X1X2_nats": 0.0,
+      "R_uni_empirical_oracle_nats": 0.36962092369882826,
+      "R_add_empirical_oracle_nats": 5.804999640905344e-08,
+      "R_joint_empirical_oracle_nats": 0.0,
+      "U_empirical_oracle_nats": 0.36962086564883184,
+      "I_empirical_oracle_nats": 5.804999640905344e-08,
+      "M_empirical_oracle_nats": 0.36962092369882826,
+      "identity_error": 0.0,
+      "additive_oracle_optimizer": {
+        "success": true,
+        "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+        "nit": 26,
+        "grad_max_abs": 5.17161127760582e-09
+      },
+      "note_deterministic_empirical_map": "In these finite role samples label equals original emotion when original==donor emotion and SAR(6) otherwise; in-sample saturated conditional entropy is therefore zero. This is empirical support behavior, not proof that true population conditional entropy is zero."
+    },
+    "development_assess": {
+      "description": "Descriptive empirical plug-in oracle quantities computed from the role's finite empirical cell frequencies; these are NOT true population probabilities or population Bayes risks.",
+      "label": "empirical_plugin_role_frequencies",
+      "H_emp_Y_given_X1_nats": 0.4455974155146664,
+      "H_emp_Y_given_X2_nats": 0.37216171968971085,
+      "H_emp_Y_given_X1X2_nats": 0.0,
+      "R_uni_empirical_oracle_nats": 0.37216171968971085,
+      "R_add_empirical_oracle_nats": 4.4394350946082485e-08,
+      "R_joint_empirical_oracle_nats": 0.0,
+      "U_empirical_oracle_nats": 0.3721616752953599,
+      "I_empirical_oracle_nats": 4.4394350946082485e-08,
+      "M_empirical_oracle_nats": 0.37216171968971085,
+      "identity_error": 0.0,
+      "additive_oracle_optimizer": {
+        "success": true,
+        "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+        "nit": 27,
+        "grad_max_abs": 6.708767119208815e-09
+      },
+      "note_deterministic_empirical_map": "In these finite role samples label equals original emotion when original==donor emotion and SAR(6) otherwise; in-sample saturated conditional entropy is therefore zero. This is empirical support behavior, not proof that true population conditional entropy is zero."
+    }
+  },
+  "joint_counts_file_sha256": "58bd289ce64954d7abbe64d9406b5417ed22bf772f79c88581a2627a5978f10f",
+  "no_stochastic_readout_seeds_note": "C2 source-fitted categorical predictors are deterministic given frozen source_train/select; no readout seeds are sampled.",
+  "private_results_sha256": "af6031af8045393be8328a01cda65cbef275d28981d1d72f6b474c0bfb9e0d76",
+  "private_artifact_namespace": "acmmm-data/paper_a-a1e1c/construction_v1",
+  "cpu_seconds_self": 0.570017,
+  "cpu_seconds_children": 0.0,
+  "wall_seconds": 0.38320469856262207,
+  "gpu_hours": 0.0
+}

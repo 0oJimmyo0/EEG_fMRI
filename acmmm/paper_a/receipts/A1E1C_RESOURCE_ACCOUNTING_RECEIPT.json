@@ -1,0 +1,355 @@
+{
+  "schema_version": "paper_a_a1e1c_resource_accounting_receipt_v1",
+  "status": "WITHIN_A1E1C_CEILINGS",
+  "date": "2026-12-20",
+  "base_head": "acaf116df11f904b7211ff14ed2ae184316fc9c6",
+  "caps": {
+    "cpu_core_hours": 24.0,
+    "gpu_a6000_hours": 2.0,
+    "additional_storage_bytes": 3221225472,
+    "zero_new_dataset_downloads": true,
+    "zero_new_checkpoint_downloads": true,
+    "zero_backbone_training": true,
+    "zero_confirmation_access": true,
+    "zero_package_installs": true
+  },
+  "totals": {
+    "attempts_count": 21,
+    "attempts_non_completed_included": 6,
+    "cpu_seconds_self_plus_children": 9427.319206,
+    "cpu_core_hours": 2.6186997794444444,
+    "gpu_a6000_hours": 0.0,
+    "max_concurrent_a6000_gpus_observed": 0,
+    "stage_root_apparent_bytes_at_accounting": 104469129,
+    "stage_root_file_count_at_accounting": 100,
+    "stage_component_apparent_bytes": {
+      "__pycache__": 26519,
+      "build_attempts_manifest.py": 7862,
+      "construction_v1": 136329,
+      "discretization_v1": 1623937,
+      "freeze_v1": 50656,
+      "gate_d_v1": 193740,
+      "logs_v1": 23073,
+      "lsmi_v1": 79683354,
+      "make_final_receipt.py": 11861,
+      "matched_v1": 235435,
+      "pid_v1": 527934,
+      "preserved_failed_lsmi_formal_v1_timeout": 20174911,
+      "preserved_failed_replay_formal_v1": 124977,
+      "preserved_replay_verifier_v1": 115962,
+      "preserved_replay_verifier_v2": 115968,
+      "preserved_superseded_freeze_v1": 559560,
+      "preserved_superseded_freeze_v2": 814413,
+      "receipts": 39597,
+      "replay_v1": 3041
+    },
+    "new_dataset_download_bytes": 0,
+    "new_checkpoint_download_bytes": 0,
+    "new_backbone_training_gpu_hours": 0.0,
+    "confirmation_access_bytes": 0,
+    "new_package_installs": 0,
+    "authorized_e1c_pid_counts": {
+      "controls": 5,
+      "construction": 4,
+      "representation": 60
+    },
+    "authorized_e1c_lsmi_counts": {
+      "controls": 30,
+      "real_seeds": 5
+    },
+    "real_data_pid_lsmi_executions_within_authorized_e1c_scope": true
+  },
+  "attempts": [
+    {
+      "attempt_name": "pid_synthetic_selftest_failed_v1",
+      "attempt_version": 1,
+      "status": "FAILED",
+      "cpu_seconds_self": 5.0,
+      "cpu_seconds_children": 0.0,
+      "wall_seconds": 5.0,
+      "gpu_a6000_hours": 0.0,
+      "public_receipt_sha256": null,
+      "notes": "Pre-freeze synthetic self-test failed shape check for 2-class controls; fixed and rerun; no real-data scoring."
+    },
+    {
+      "attempt_name": "c0_audit_freeze_failed_static_check_v1",
+      "attempt_version": 1,
+      "status": "FAILED",
+      "cpu_seconds_self": 5.0,
+      "cpu_seconds_children": 0.0,
+      "wall_seconds": 5.0,
+      "gpu_a6000_hours": 0.0,
+      "public_receipt_sha256": null,
+      "notes": "Pre-freeze audit static code check looked up wrong calibration/intervention names; fixed audit; no data scoring."
+    },
+    {
+      "attempt_name": "c0_audit_and_freeze_superseded_v1",
+      "attempt_version": 1,
+      "status": "COMPLETED",
+      "cpu_seconds_self": 0.38525699999999996,
+      "cpu_seconds_children": 4.474923,
+      "wall_seconds": 4.907928943634033,
+      "gpu_a6000_hours": 0.0,
+      "public_receipt_sha256": null,
+      "notes": "Superseded freeze v1 (receipt preserved externally preserved_superseded_freeze_v1/); invalidated by C2 implementation fix."
+    },
+    {
+      "attempt_name": "c1_formal_superseded_v1",
+      "attempt_version": 1,
+      "status": "COMPLETED",
+      "cpu_seconds_self": 1.8383829999999999,
+      "cpu_seconds_children": 0.0,
+      "wall_seconds": 0.2804453372955322,
+      "gpu_a6000_hours": 0.0,
+      "public_receipt_sha256": null,
+      "notes": "Superseded C1 formal run under superseded freeze v1; rewritten after fresh freeze; outputs preserved externally."
+    },
+    {
+      "attempt_name": "c2_formal_failed_serialization_v1",
+      "attempt_version": 1,
+      "status": "FAILED",
+      "cpu_seconds_self": 2.0,
+      "cpu_seconds_children": 0.0,
+      "wall_seconds": 2.0,
+      "gpu_a6000_hours": 0.0,
+      "public_receipt_sha256": null,
+      "notes": "Failed serializing callable in diagnostic grid record; partial counts preserved under preserved_superseded_freeze_v1/private_c2_partial_v1/; no result used."
+    },
+    {
+      "attempt_name": "c0_audit_and_freeze_superseded_v2",
+      "attempt_version": 1,
+      "status": "COMPLETED",
+      "cpu_seconds_self": 0.392016,
+      "cpu_seconds_children": 4.569494,
+      "wall_seconds": 5.05197286605835,
+      "gpu_a6000_hours": 0.0,
+      "public_receipt_sha256": null,
+      "notes": "Superseded freeze v2 (receipt preserved externally preserved_superseded_freeze_v2/); invalidated by discretization/LSMI mean ddof implementation fix."
+    },
+    {
+      "attempt_name": "c1_formal_superseded_v2",
+      "attempt_version": 1,
+      "status": "COMPLETED",
+      "cpu_seconds_self": 1.819297,
+      "cpu_seconds_children": 0.0,
+      "wall_seconds": 0.28697657585144043,
+      "gpu_a6000_hours": 0.0,
+      "public_receipt_sha256": null,
+      "notes": "Superseded C1 formal run under superseded freeze v2; preserved externally."
+    },
+    {
+      "attempt_name": "c2_formal_superseded_v2",
+      "attempt_version": 1,
+      "status": "COMPLETED",
+      "cpu_seconds_self": 0.556079,
+      "cpu_seconds_children": 0.0,
+      "wall_seconds": 0.37459421157836914,
+      "gpu_a6000_hours": 0.0,
+      "public_receipt_sha256": null,
+      "notes": "Superseded C2 formal run under superseded freeze v2; preserved externally."
+    },
+    {
+      "attempt_name": "discretization_failed_mean_ddof_v1",
+      "attempt_version": 1,
+      "status": "FAILED",
+      "cpu_seconds_self": 3.0,
+      "cpu_seconds_children": 0.0,
+      "wall_seconds": 3.0,
+      "gpu_a6000_hours": 0.0,
+      "public_receipt_sha256": null,
+      "notes": "Failed on numpy mean ddof keyword before producing outputs; fixed across discretization/LSMI/replay before fresh freeze."
+    },
+    {
+      "attempt_name": "lsmi_formal_killed_timeout_v1",
+      "attempt_version": 1,
+      "status": "INTERRUPTED",
+      "cpu_seconds_self": 3600.0,
+      "cpu_seconds_children": 0.0,
+      "wall_seconds": 600.0,
+      "gpu_a6000_hours": 0.0,
+      "public_receipt_sha256": null,
+      "notes": "Formal LSMI parent/5 workers killed by shell tool 600s timeout; partial standardized features only preserved under preserved_failed_lsmi_formal_v1_timeout/; conservative 3600s CPU estimate; no partial result used."
+    },
+    {
+      "attempt_name": "replay_verifier_preformal_failed_v1",
+      "attempt_version": 1,
+      "status": "FAILED",
+      "cpu_seconds_self": 5.0,
+      "cpu_seconds_children": 0.0,
+      "wall_seconds": 5.0,
+      "gpu_a6000_hours": 0.0,
+      "public_receipt_sha256": null,
+      "notes": "Verifier-only saturated helper NameError during pre-formal implementation test; pre-fix verifier preserved under preserved_replay_verifier_v1/; no production change/results."
+    },
+    {
+      "attempt_name": "prefreeze_implementation_selftests_completed",
+      "attempt_version": 1,
+      "status": "COMPLETED",
+      "cpu_seconds_self": 30.0,
+      "cpu_seconds_children": 0.0,
+      "wall_seconds": 30.0,
+      "gpu_a6000_hours": 0.0,
+      "public_receipt_sha256": null,
+      "notes": "Conservative estimate for successful pre-freeze PID synthetic controls, LSMI minimum controls/mini-realpath, replay/gate-D helper self-tests."
+    },
+    {
+      "attempt_name": "c0_audit_and_freeze_final_v3",
+      "attempt_version": 1,
+      "status": "COMPLETED",
+      "cpu_seconds_self": 0.37696599999999997,
+      "cpu_seconds_children": 4.370655999999999,
+      "wall_seconds": 4.824386358261108,
+      "gpu_a6000_hours": 0.0,
+      "public_receipt_sha256": "be73ff22deb09ade11197739426a08aa031ddf6c1d9823820aee1a49307bbd47",
+      "notes": "Final valid freeze v3 audit/freeze; all checks pass."
+    },
+    {
+      "attempt_name": "c1_matched_disagreement_final",
+      "attempt_version": 1,
+      "status": "COMPLETED",
+      "cpu_seconds_self": 1.805005,
+      "cpu_seconds_children": 0.0,
+      "wall_seconds": 0.2832779884338379,
+      "gpu_a6000_hours": 0.0,
+      "public_receipt_sha256": "ef75202eebc16979f6f3ed189db29b87f5fee31df1de5a44ddcbe959092d1d23",
+      "notes": "Final C1 matched-support disagreement; identity 0.0."
+    },
+    {
+      "attempt_name": "c2_construction_oracle_final",
+      "attempt_version": 1,
+      "status": "COMPLETED",
+      "cpu_seconds_self": 0.570017,
+      "cpu_seconds_children": 0.0,
+      "wall_seconds": 0.38320469856262207,
+      "gpu_a6000_hours": 0.0,
+      "public_receipt_sha256": "55ea6613224183792d909c96670fe294c6aa538b8cbe508a71989596bbfaa673",
+      "notes": "Final C2 construction oracle."
+    },
+    {
+      "attempt_name": "c3_discretization_final",
+      "attempt_version": 1,
+      "status": "COMPLETED",
+      "cpu_seconds_self": 2.4431450000000003,
+      "cpu_seconds_children": 0.0007,
+      "wall_seconds": 1.9983758926391602,
+      "gpu_a6000_hours": 0.0,
+      "public_receipt_sha256": "c7abd641a2bccbfa28dda3d5f0c8b35797571636508287f546014a139c69d5e3",
+      "notes": "Final source_train-only discretization."
+    },
+    {
+      "attempt_name": "c3_pid_information_final",
+      "attempt_version": 1,
+      "status": "COMPLETED",
+      "cpu_seconds_self": 82.04964700000001,
+      "cpu_seconds_children": 0.005778,
+      "wall_seconds": 116.3247013092041,
+      "gpu_a6000_hours": 0.0,
+      "public_receipt_sha256": "006964f730a024be51163859085bb94cee1195ece26f0922d0bfe088969ca162",
+      "notes": "Final official PID ECOS/CLARABEL evaluation; SCS never invoked."
+    },
+    {
+      "attempt_name": "c3_lsmi_information_final",
+      "attempt_version": 1,
+      "status": "COMPLETED",
+      "cpu_seconds_self": 15.458313,
+      "cpu_seconds_children": 5151.140819,
+      "wall_seconds": 1470.9881596565247,
+      "gpu_a6000_hours": 0.0,
+      "public_receipt_sha256": "8b9d7b989b91a45e05ff9f46b8feca488c4270cd2e167bdc5a74f774b913778e",
+      "notes": "Final official LSMI controls + 5-seed held-out evaluation."
+    },
+    {
+      "attempt_name": "c4_gate_d_final",
+      "attempt_version": 1,
+      "status": "COMPLETED",
+      "cpu_seconds_self": 0.129353,
+      "cpu_seconds_children": 0.0,
+      "wall_seconds": 0.09615826606750488,
+      "gpu_a6000_hours": 0.0,
+      "public_receipt_sha256": "1901d9c2fdce622e1e8c9fe79a465a66732de4f3b157fcd6e6663bc061de2210",
+      "notes": "Final Gate D agreement/disagreement matrix and mechanism report."
+    },
+    {
+      "attempt_name": "independent_replay_final",
+      "attempt_version": 1,
+      "status": "COMPLETED",
+      "cpu_seconds_self": 4.9327760000000005,
+      "cpu_seconds_children": 0.0005819999999999999,
+      "wall_seconds": 4.810892343521118,
+      "gpu_a6000_hours": 0.0,
+      "public_receipt_sha256": "a3a6ae3c99ef591e9e7a7d60d3cb9a7b772490e17c16b35cc09adc3244211fdd",
+      "notes": "Final independent zero-production-import replay."
+    },
+    {
+      "attempt_name": "verification_regression_tests_completed",
+      "attempt_version": 1,
+      "status": "COMPLETED",
+      "cpu_seconds_self": 500.0,
+      "cpu_seconds_children": 0.0,
+      "wall_seconds": 500.0,
+      "gpu_a6000_hours": 0.0,
+      "public_receipt_sha256": null,
+      "notes": "Conservative aggregate allocation for final Paper A suite, legacy acmmm 164 tests, legacy TIL 99 tests, and pre-sanity test runs; logs external."
+    }
+  ],
+  "attempts_manifest_sha256": "791a2d5b926461637c0475f58820e9f63309ac5f981e5bd11c8306304f10ccf4",
+  "receipt_crosscheck_sources": [
+    {
+      "attempt_name": "c0_audit_and_freeze_final_v3",
+      "public_receipt": "/panfs/accrepfs.vampire/data/neurogroup/mingyangjiang/EEGxPlore/eeg-fmri/.work/acmmm-audit/acmmm/paper_a/receipts/A1E1C_PRE_SCORE_FREEZE_RECEIPT.json",
+      "receipt_sha256": "be73ff22deb09ade11197739426a08aa031ddf6c1d9823820aee1a49307bbd47"
+    },
+    {
+      "attempt_name": "c1_matched_disagreement_final",
+      "public_receipt": "/panfs/accrepfs.vampire/data/neurogroup/mingyangjiang/EEGxPlore/eeg-fmri/.work/acmmm-audit/acmmm/paper_a/receipts/A1E1C_MATCHED_DISAGREEMENT_RECEIPT.json",
+      "receipt_sha256": "ef75202eebc16979f6f3ed189db29b87f5fee31df1de5a44ddcbe959092d1d23"
+    },
+    {
+      "attempt_name": "c2_construction_oracle_final",
+      "public_receipt": "/panfs/accrepfs.vampire/data/neurogroup/mingyangjiang/EEGxPlore/eeg-fmri/.work/acmmm-audit/acmmm/paper_a/receipts/A1E1C_CONSTRUCTION_ORACLE_RECEIPT.json",
+      "receipt_sha256": "55ea6613224183792d909c96670fe294c6aa538b8cbe508a71989596bbfaa673"
+    },
+    {
+      "attempt_name": "c3_discretization_final",
+      "public_receipt": "/panfs/accrepfs.vampire/data/neurogroup/mingyangjiang/EEGxPlore/eeg-fmri/.work/acmmm-audit/acmmm/paper_a/receipts/A1E1C_DISCRETIZATION_RECEIPT.json",
+      "receipt_sha256": "c7abd641a2bccbfa28dda3d5f0c8b35797571636508287f546014a139c69d5e3"
+    },
+    {
+      "attempt_name": "c3_pid_information_final",
+      "public_receipt": "/panfs/accrepfs.vampire/data/neurogroup/mingyangjiang/EEGxPlore/eeg-fmri/.work/acmmm-audit/acmmm/paper_a/receipts/A1E1C_PID_INFORMATION_RECEIPT.json",
+      "receipt_sha256": "006964f730a024be51163859085bb94cee1195ece26f0922d0bfe088969ca162"
+    },
+    {
+      "attempt_name": "c3_lsmi_information_final",
+      "public_receipt": "/panfs/accrepfs.vampire/data/neurogroup/mingyangjiang/EEGxPlore/eeg-fmri/.work/acmmm-audit/acmmm/paper_a/receipts/A1E1C_LSMI_INFORMATION_RECEIPT.json",
+      "receipt_sha256": "8b9d7b989b91a45e05ff9f46b8feca488c4270cd2e167bdc5a74f774b913778e"
+    },
+    {
+      "attempt_name": "c4_gate_d_final",
+      "public_receipt": "/panfs/accrepfs.vampire/data/neurogroup/mingyangjiang/EEGxPlore/eeg-fmri/.work/acmmm-audit/acmmm/paper_a/receipts/A1E1C_GATE_D_RECEIPT.json",
+      "receipt_sha256": "1901d9c2fdce622e1e8c9fe79a465a66732de4f3b157fcd6e6663bc061de2210"
+    },
+    {
+      "attempt_name": "independent_replay_final",
+      "public_receipt": "/panfs/accrepfs.vampire/data/neurogroup/mingyangjiang/EEGxPlore/eeg-fmri/.work/acmmm-audit/acmmm/paper_a/receipts/A1E1C_INDEPENDENT_REPLAY_RECEIPT.json",
+      "receipt_sha256": "a3a6ae3c99ef591e9e7a7d60d3cb9a7b772490e17c16b35cc09adc3244211fdd"
+    }
+  ],
+  "checks": {
+    "cpu_within_24_core_hours": true,
+    "gpu_zero_within_2_a6000_hours": true,
+    "max_concurrent_gpus_zero_within_2": true,
+    "storage_within_3_GiB": true,
+    "zero_new_dataset_download_bytes": true,
+    "zero_new_checkpoint_download_bytes": true,
+    "zero_new_backbone_training": true,
+    "zero_confirmation_access": true,
+    "zero_new_package_installs": true,
+    "all_attempts_including_failed_counted": true,
+    "authorized_e1c_pid_lsmi_scope_counts_verified": true
+  },
+  "all_caps_passed": true,
+  "gpu_hours_accounting_script": 0.0,
+  "cpu_seconds_self_accounting_script": 0.057747999999999994,
+  "elapsed_seconds_accounting_script": 0.0719759464263916
+}
