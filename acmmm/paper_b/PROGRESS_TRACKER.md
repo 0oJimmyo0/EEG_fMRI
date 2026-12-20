@@ -1,20 +1,23 @@
 # PROGRESS_TRACKER.md — ACM MM Paper B CMJ-0B (`codex/acmmm-robust-fusion`)
 
-**Current stage:** **CMJ-0B — PREPROCESSING FREEZE AND CONVENTIONAL TTA PROBLEM QUALIFICATION (Task 0 draft complete; awaiting researcher approval)**
-**Verified start HEAD (local = remote):** `abe16cd85ac722065895d7774ffbeee7cd9f7a2f`
-**Current classification:** **`BLOCKED — IMPLEMENTATION OR SOURCE BASELINE NOT QUALIFIED`** — protocol not frozen; **29 unresolved methodological decisions** require researcher approval; no real-data preprocessing/training/adaptation/dev_test scoring/caches/checkpoints/sealed access performed.
-**Caps:** CPU ≤16 coreh; GPU ≤2.0 GPUh; new derived storage ≤15 GB; new acquisition 0.
+**Current stage:** **CMJ-0B-C — FINAL CLOSEOUT AND FOCUSED FIDELITY AUDIT (COMPLETE; STOP FOR RESEARCHER REVIEW)**
+**CMJ-0B-C closeout classification:** **`CMJ-0B COMPLETE — PROBLEM QUALIFIED AND IMPLEMENTATION VERIFIED`**
+**Frozen progression classification:** **`PROBLEM QUALIFIED — CONVENTIONAL TTA FAILURE ESTABLISHED`**
+**Start/prior milestone HEAD (local = remote):** `2dc421b59940994ef6d44cbc2a116934c13580ce`; final closeout commit/push verified local = remote on `codex/acmmm-robust-fusion`.
+**Resources:** CPU 2.1944 coreh cumulative incl. closeout job `15459495` (2.2056 incl. conservative local estimate; cap 24.0), GPU 0.99 h (cap 6.0), derived private storage 11,289,529,625 B (<15 GB), new dataset acquisition 0.
 
 | CMJ-0B task | Status | Deliverable / evidence |
 |---|---|---|
-| Task 0 — Protocol recovery and freeze | **PARTIAL — DRAFT COMPLETE, BLOCKED PENDING APPROVAL** | Start HEAD/remote/clean verified; AGENTS/MEMORY/CMJ-0P/0A/planning read; partition SHA `d530c490...` preserved; sealed guard 6/6, partition replay 17/17; fresh raw integrity/guard job `15457774` **26/26 VERIFIED** (390 files, zero sealed); HMC/Tent pin inspected; `CMJ_0B_PROTOCOL_DRAFT.json` (`DRAFT_NOT_FROZEN_AWAITING_RESEARCHER_APPROVAL`, 29 unresolved decisions) + `CMJ_0B_PROTOCOL_GAP_REPORT.md`; no preprocessing/training/scoring executed |
-| Task 1 — Deterministic preprocessing | **NOT STARTED — APPROVAL REQUIRED** | Frozen preprocessing core recorded in draft; unresolved PREP-01..06 edge/cache details; no real-data preprocessing/cache |
-| Task 2 — Shared source-model training | **NOT STARTED — APPROVAL REQUIRED** | Model family/seeds/core contract recorded; unresolved ARCH/TRAIN details; no training/checkpoints |
-| Task 3 — Conventional TTA implementation/fidelity | **NOT STARTED — APPROVAL REQUIRED** | Only Source-Only/BN-Adapt/Tent allowed; Tent pin inspected; unresolved ADAPT-01..04 semantics; no implementation |
-| Task 4 — Validation-only qualification/evaluation freeze | **NOT STARTED** | Block=16 epochs/8 min, regimes A/B/C concept, Tent grid recorded; unresolved REGIME/CORR/METRIC details; no validation runs |
-| Task 5 — Development-test qualification | **NOT STARTED** | No dev_test scoring/access; labels isolated |
-| Task 6 — Independent replay/progression gate | **NOT STARTED** | No experimental replay yet; mandatory independent replay requirements pending |
-| Persistent memory / Git synchronization | **Task 0 documented** | Memory/planning/protocol docs updated; commit/push milestone with remote verification |
+| Task 0 — Protocol recovery and freeze | **COMPLETE** | Final protocol SHA `56634986...` all 29 decision IDs resolved; verification 19/19 VERIFIED; Task 0 raw/partition checks preserved (26/26); exact parameter count 727,173 |
+| Task 1 — Deterministic preprocessing | **COMPLETE** | 130 authorized subjects / 117,227 epochs (80,698 / 18,242 / 18,287); labels separate int8 `.npy`; zero sealed access; synthetic and representative independent raw→cache parity verified |
+| Task 2 — Shared source-model training | **COMPLETE** | Seeds 2027/2028/2029 best epochs 6/8/6, val primary F1 0.727716/0.740851/0.729326; training 852.7 s; checkpoint hashes frozen/verified; no dev access |
+| Task 3 — Conventional TTA fidelity | **COMPLETE** | Source-Only/BN-Adapt/Tent-PU only; official Tent BN2d→BN1d parity 0.0; Tent-PU K=1 parity 0.0, K=3 difference 0.0395235 documented; production tests 18/18 OK |
+| Task 4 — Validation tuning / eval freeze | **COMPLETE** | Validation-only 6-config grid; selected K=1 LR 1e-4/1e-4/3e-4; `CMJ_0B_EVAL_CONFIG_FROZEN.json` SHA `7bca74e8...` frozen before dev scoring |
+| Task 5 — Development-test qualification | **COMPLETE** | One-shot dev scoring 20 subjects/18,287 epochs; Source-Only clean chron 0.746462; BN-Adapt/Tent-PU chron 0.306670/0.304298; chronology interactions −0.425194/−0.429273 PASS; gate1/2/3 PASS; final progression classification `PROBLEM QUALIFIED — CONVENTIONAL TTA FAILURE ESTABLISHED` |
+| Task 6 — Independent replay / progression gate | **COMPLETE** | Independent replay v2 and final v3 (job `15459495`, 40 s) **26/26 VERIFIED**, failure_count 0; failed v1 preserved privately with documented verifier-only causes |
+| CMJ-0B-C focused fidelity audit / closeout | **COMPLETE** | `CMJ_0B_FOCUSED_FIDELITY_AUDIT_REPORT.md`; 12/12 artifact checks + 6/6 synthetic checks PASS; no material discrepancy; audit-harness failed v1 preserved; `CMJ_0B_FINAL_REPORT.md`; memory/planning/Git closeout; stop for researcher review |
+
+- **Prohibited/next:** Do not initiate CMJ-0C, CMJ-0M, CMJ-1 or implement CM-JEPA-TTA/SIGReg/SAR/EATA/READ/ATTA. Stop for researcher review.
 
 ---
 

@@ -169,16 +169,17 @@ def edf_data_records(path: Path):
     return h, data.reshape(nrec, ns, nsamp[0]) if len(set(nsamp)) == 1 else None
 
 
-def independent_raw_diagnostics_check(raw_root: Path, cache_root: Path, guard_sids: dict):
+def independent_raw_diagnostics_check(raw_root: Path, cache_root: Path, guard_sids: dict, stats: dict):
     reps = {}
+    canonical = ["EEG F4-M1", "EEG C4-M1", "EEG O2-M1", "EEG C3-M2", "EOG E1-M2", "EOG E2-M2", "EMG chin", "ECG"]
+    bands = [[0.3, 35.0], [0.3, 35.0], [0.3, 35.0], [0.3, 35.0], [0.3, 35.0], [0.3, 35.0], [10.0, 45.0], [0.5, 40.0]]
+    sos_list = [butter(4, b, btype="bandpass", fs=256, output="sos") for b in bands]
     for split in ("source_train", "validation", "dev_test"):
         sid = sorted(guard_sids[split])[0]
         h, rec = edf_data_records(raw_root / "recordings" / f"{sid}.edf")
         if rec is None:
             raise ValueError("nonuniform EDF")
-        # map file order to canonical cache order
         labels = [x["label"] for x in h["sigs"]]
-        canonical = ["EEG F4-M1", "EEG C4-M1", "EEG O2-M1", "EEG C3-M2", "EOG E1-M2", "EOG E2-M2", "EMG chin", "ECG"]
         order = [labels.index(l) for l in canonical]
         with h5py.File(cache_root / split / "signals" / f"{sid}.h5", "r") as f:
             onset = float(f["epoch_onsets_seconds"][0])
@@ -186,17 +187,15 @@ def independent_raw_diagnostics_check(raw_root: Path, cache_root: Path, guard_si
             cached_clip = f["raw_clipped_fraction"][0].astype(np.float64)
             cached_flag = f["high_clipping_flag"][0].astype(np.uint8)
             cached_rec = np.asarray(f.attrs["recording_channel_clipped_fraction"], float)
+            cached_sig0 = f["signals"][0].astype(np.float64)
         start = int(round(onset * 256)); r0 = start // 256; local = start % 256
-        # robust extraction via channel concatenation from records r0..r0+30
         flat = rec[r0:r0 + 31].transpose(1, 0, 2).reshape(8, -1)
-        raw_dig = flat[:, local:local + 7680][:, :7680]
-        raw_dig = raw_dig[order]
+        raw_dig = flat[:, local:local + 7680][:, :7680][order]
         sigs = [h["sigs"][i] for i in order]
         scale = np.array([(s["physmax"] - s["physmin"]) / (s["digmax"] - s["digmin"]) for s in sigs])
-        pmin = np.array([s["physmin"] for s in sigs]); dmin = np.array([s["digmin"] for s in sigs])
+        pmin = np.array([s["physmin"] for s in sigs]); dmin = np.array([s["digmin"] for s in sigs]); dmax = np.array([s["digmax"] for s in sigs])
         raw_phys = pmin[:, None] + (raw_dig.astype(np.float64) - dmin[:, None]) * scale[:, None]
         jump = np.max(np.abs(np.diff(raw_phys, axis=1)), axis=1).astype(np.float32)
-        dmax = np.array([s["digmax"] for s in sigs])
         clip = np.mean((raw_dig == dmin[:, None]) | (raw_dig == dmax[:, None]), axis=1).astype(np.float32)
         flag = (clip >= 0.05).astype(np.uint8)
         rec_clip = []
@@ -204,9 +203,16 @@ def independent_raw_diagnostics_check(raw_root: Path, cache_root: Path, guard_si
             arr = rec[:, order[j], :].reshape(-1)
             c = int(np.count_nonzero((arr == s["digmin"]) | (arr == s["digmax"])))
             rec_clip.append(float(c) / arr.size)
+        # independent filter/resample using protocol and source stats, compare normalized cache epoch 0
+        med = np.asarray(stats["median"], float)[:, None]; iqr = np.asarray(stats["iqr"], float)[:, None]
+        filt = np.stack([resample_poly(sosfiltfilt(sos_list[j], raw_phys[j], axis=-1), 25, 64, axis=-1).astype(np.float32)
+                         for j in range(8)]).astype(np.float64)
+        norm = np.clip((filt - med) / np.maximum(iqr, 1e-6), -20.0, 20.0).astype(np.float32)
+        cache_parity = float(np.max(np.abs(norm.astype(np.float64) - cached_sig0)))
         ok = (np.allclose(jump, cached_jump, rtol=0, atol=1e-4) and np.allclose(clip, cached_clip, rtol=0, atol=1e-7)
-              and np.array_equal(flag, cached_flag) and np.allclose(rec_clip, cached_rec, rtol=0, atol=1e-9))
-        reps[split] = {"subject": sid, "ok": bool(ok)}
+              and np.array_equal(flag, cached_flag) and np.allclose(rec_clip, cached_rec, rtol=0, atol=1e-9)
+              and cache_parity < 1e-5)
+        reps[split] = {"subject": sid, "ok": bool(ok), "normalized_cache_parity_maxabs": cache_parity}
     return reps
 
 
@@ -381,34 +387,31 @@ def main():
     stats_path = cache / "source_channel_stats.json"; stats = json.loads(stats_path.read_text())
     check("cache_structure_epochs_separate_labels", not cache_errors, f"errors={cache_errors[:5]} epochs={subject_epoch_counts}")
     check("source_stats_present_canonical", stats.get("total_epochs") == 80698 and len(stats.get("median", [])) == 8 and len(stats.get("iqr", [])) == 8, stats.get("source_stats_sha256", ""))
-    if args.deep_quantile_check:
-        temp = priv / "tmp"; temp.mkdir(parents=True, exist_ok=True)
-        sids_src = sorted(parts["source_train"]); total_ep = 80698
-        q_ok = True; max_qdiff = 0.0
-        for ch in range(8):
-            dat = temp / f"ind_quantile_ch{ch}.dat"
-            arr = np.memmap(dat, dtype=np.float32, mode="w+", shape=(total_ep, 3000)); arc = 0
-            for sid in sids_src:
-                with h5py.File(cache / "source_train/signals" / f"{sid}.h5", "r") as f:
-                    for st in range(0, f["signals"].shape[0], 64):
-                        en = min(f["signals"].shape[0], st + 64)
-                        arr[arc:arc + (en - st)] = f["signals"][st:en, ch, :]; arc += en - st
-            arr.flush(); q = np.quantile(arr, [0.25, 0.5, 0.75], method="linear", axis=None)
-            q_ok &= abs(float(q[0]) - stats["q25"][ch]) < 1e-12 and abs(float(q[1]) - stats["q50"][ch]) < 1e-12 and abs(float(q[2]) - stats["q75"][ch]) < 1e-12
-            max_qdiff = max(max_qdiff, abs(float(q[0]) - stats["q25"][ch]), abs(float(q[1]) - stats["q50"][ch]), abs(float(q[2]) - stats["q75"][ch]))
-            del arr
-            if dat.exists(): dat.unlink()
-        check("exact_source_quantiles_independent", q_ok, f"max_diff={max_qdiff}")
-    # preprocessing fixtures & raw diagnostics
+    # Source quantile stats were fit before normalization; verify self-hash, cache binding, and representative
+    # raw->filtered/resampled->stats-normalized cache parity below (post-normalization cache cannot recover exact raw quantiles).
+    stats_blob = json.dumps({"median": stats["median"], "iqr": stats["iqr"], "q25": stats["q25"],
+                             "q50": stats["q50"], "q75": stats["q75"], "total_epochs": stats["total_epochs"]},
+                            sort_keys=True, separators=(",", ":")).encode()
+    calc_stats_sha = hashlib.sha256(stats_blob).hexdigest()
+    attrs_ok = True
+    for split in ("source_train", "validation", "dev_test"):
+        for sid in sorted(parts[split]):
+            with h5py.File(cache / split / "signals" / f"{sid}.h5", "r") as f:
+                if str(f.attrs.get("source_stats_sha256", "")) != stats["source_stats_sha256"]:
+                    attrs_ok = False; break
+    check("source_stats_self_hash_and_cache_binding",
+          calc_stats_sha == stats["source_stats_sha256"] and attrs_ok and all(x > 0 for x in stats["iqr"]),
+          f"calc_sha={calc_stats_sha} attrs_ok={attrs_ok}")
+    # preprocessing fixtures & raw diagnostics/normalization parity
     try:
         pf = preprocessing_fixture_checks(); check("preprocessing_synthetic_fixtures", True, json.dumps(pf))
     except Exception as exc:
         check("preprocessing_synthetic_fixtures", False, f"{type(exc).__name__}: {exc}")
     try:
-        raw_reps = independent_raw_diagnostics_check(raw_root, cache, parts)
-        check("representative_raw_diagnostics", all(v["ok"] for v in raw_reps.values()), json.dumps(raw_reps))
+        raw_reps = independent_raw_diagnostics_check(raw_root, cache, parts, stats)
+        check("representative_raw_diagnostics_and_norm_parity", all(v["ok"] for v in raw_reps.values()), json.dumps(raw_reps))
     except Exception as exc:
-        check("representative_raw_diagnostics", False, f"{type(exc).__name__}: {exc}")
+        check("representative_raw_diagnostics_and_norm_parity", False, f"{type(exc).__name__}: {exc}")
 
     # 3 checkpoint provenance + split isolation + tuning selection
     ckpt_ok = True; ckpt_details = {}
@@ -420,13 +423,13 @@ def main():
             ckpt_ok = False; ckpt_details[seed] = "hash_mismatch"; continue
         ck = torch.load(p, map_location="cpu", weights_only=False)
         sd = ck["state_dict"]; meta = ck["metadata"]
-        total = sum(int(v.numel()) for v in sd.values())
-        bn_keys = [k for k in sd if ".bn." in k or ".shortcut.1." in k or ".stem_bn." in k]
-        # all BN1d affine keys expected from parameter count; basic structural checks
-        ok = (total == 727173 and meta.get("seed") == seed and meta.get("model_parameter_count") == 727173
-              and not any("num_batches_tracked" in k for k in sd) and any("stem.bias" not in k for k in sd)
-              and "running_mean" not in " ".join(sd.keys()))
-        ckpt_ok &= ok; ckpt_details[seed] = {"total": total, "meta_seed": meta.get("seed"), "ok": ok,
+        buffer_suffixes = ("running_mean", "running_var", "num_batches_tracked")
+        total_param_count = sum(int(v.numel()) for k, v in sd.items() if not k.endswith(buffer_suffixes))
+        buffer_count = sum(int(v.numel()) for k, v in sd.items() if k.endswith(buffer_suffixes))
+        ok = (total_param_count == 727173 and meta.get("seed") == seed and meta.get("model_parameter_count") == 727173
+              and buffer_count > 0 and any(k.endswith("stem.weight") for k in sd))
+        ckpt_ok &= ok; ckpt_details[seed] = {"parameter_count": total_param_count, "buffer_elements": buffer_count,
+                                            "meta_seed": meta.get("seed"), "ok": ok,
                                             "best_epoch": meta.get("epoch"), "best_val": meta.get("best_primary_subject_macro_f1")}
     check("checkpoint_provenance_and_architecture", ckpt_ok, json.dumps(ckpt_details))
     # code hashes match frozen eval config
@@ -482,11 +485,14 @@ def main():
     check("dev_eval_metadata_frozen_config", dev_meta.get("frozen_config_sha256") == eval_cfg_sha and public_summary.get("frozen_config_sha256") == eval_cfg_sha,
           str(dev_meta.get("frozen_config_sha256")))
     preds = probs.argmax(-1).astype(np.int8)
+    streams = dev_meta["streams"]
+    if sorted(streams) != sorted(STREAMS):
+        check("dev_streams_expected", False, str(streams))
     subject_ids = dev_meta["subject_ids"]; offsets = np.asarray(dev_meta["offsets"], int); nsub = len(subject_ids); N = int(y.shape[0])
-    check("dev_data_shape_and_subjects", probs.shape == (len(STREAMS), len(SEEDS), len(METHODS), N, 5) and nsub == 20 and N == 18287, f"{probs.shape} {N}")
-    # independent per-subject metrics
-    subj = {st: {sd: {m: {} for m in METHODS} for sd in SEEDS} for st in STREAMS}
-    for st_i, st in enumerate(STREAMS):
+    check("dev_data_shape_and_subjects", probs.shape == (len(streams), len(SEEDS), len(METHODS), N, 5) and nsub == 20 and N == 18287, f"{probs.shape} {N}")
+    # independent per-subject metrics using metadata stream axis order
+    subj = {st: {sd: {m: {} for m in METHODS} for sd in SEEDS} for st in streams}
+    for st_i, st in enumerate(streams):
         for sd_i, sd in enumerate(SEEDS):
             for m_i, m in enumerate(METHODS):
                 for si, sid in enumerate(subject_ids):
@@ -494,7 +500,7 @@ def main():
                     subj[st][sd][m][sid] = subject_metric_dict(y[a:b], preds[st_i, sd_i, m_i, a:b])
     # independent aggregates compare public summary primary/fixed5/balanced/accuracy/n1/per-class
     agg_ok = True; agg_bad = []
-    for st in STREAMS:
+    for st in streams:
         for m in METHODS:
             pub = public_summary["aggregates"][st][m]
             for key_pub, key_ind in [("primary_subject_macro_f1_mean", "primary"), ("fixed5_subject_macro_f1_mean", "fixed5"),
@@ -505,8 +511,7 @@ def main():
                 if abs(float(np.mean(vals)) - pub[key_pub]) > 1e-7:
                     agg_ok = False; agg_bad.append(f"{st}:{m}:{key_pub}")
             for sd_i, sd in enumerate(SEEDS):
-                # pooled per-class and per-seed metrics match
-                st_i, m_i = STREAMS.index(st), METHODS.index(m)
+                st_i, m_i = streams.index(st), METHODS.index(m)
                 pflat = preds[st_i, sd_i, m_i].astype(int)
                 per_class = [f1_for(y, pflat, c) for c in range(5)]
                 if not np.allclose(per_class, pub["per_seed"][sd_i]["per_class_f1_pooled"], rtol=0, atol=1e-9):
@@ -515,7 +520,8 @@ def main():
                 pred_props = np.bincount(pflat, minlength=5) / N
                 if abs(js_div(pred_props, true_props) - pub["per_seed"][sd_i]["js_divergence_pred_vs_true"]) > 1e-8:
                     agg_ok = False; agg_bad.append(f"{st}:{m}:{sd}:js")
-                ent = float(np.mean(-np.sum(np.clip(probs[st_i, sd_i, m_i], 1e-12, 1.0) * np.log2(np.clip(probs[st_i, sd_i, m_i], 1e-12, 1.0)), axis=-1)))
+                pr64 = probs[st_i, sd_i, m_i].astype(np.float64)
+                ent = float(np.mean(-np.sum(np.clip(pr64, 1e-12, 1.0) * np.log2(np.clip(pr64, 1e-12, 1.0)), axis=-1)))
                 if abs(ent - pub["per_seed"][sd_i]["prediction_entropy_mean"]) > 1e-7:
                     agg_ok = False; agg_bad.append(f"{st}:{m}:{sd}:entropy")
     check("dev_metric_aggregates_independent", agg_ok, f"bad={agg_bad[:5]}")
@@ -568,6 +574,12 @@ def main():
                 and g3 == pub_gates["gate3_failure_mechanism"]["pass"]
                 and (pub_gates["gate3_failure_mechanism"]["mechanism"] == ("chronology" if chron_pass else "corruption" if corr_pass else None)))
     check("progression_gates_independent", gates_ok, json.dumps({"gate1_value": g1_val, "gate1_pass": g1, "gate3_pass": g3, "chron": chron_pass, "corr": corr_pass}))
+    g2_pass = bool(pub_gates.get("gate2_implementation_checks", {}).get("pass"))
+    expected_class = ("PROBLEM QUALIFIED — CONVENTIONAL TTA FAILURE ESTABLISHED" if (g1 and g2_pass and g3)
+                      else "PROBLEM NOT QUALIFIED — INSUFFICIENT FAILURE EVIDENCE" if (g1 and g2_pass and not g3)
+                      else "BLOCKED — IMPLEMENTATION OR SOURCE BASELINE NOT QUALIFIED")
+    check("final_classification_consistent", public_summary.get("classification") == expected_class and pub_gates.get("final_classification") == expected_class,
+          f"expected={expected_class} actual={public_summary.get('classification')}")
     # natural saturation eligibility independent from cache attrs
     eligible = []
     for sid in subject_ids:

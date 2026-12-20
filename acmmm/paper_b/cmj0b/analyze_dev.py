@@ -199,6 +199,12 @@ def main():
             "mechanism": "chronology" if chron_any else ("corruption" if corruption_any else None),
         },
     }
+    if gate1_pass and args.gate2_passed:
+        classification = ("PROBLEM QUALIFIED — CONVENTIONAL TTA FAILURE ESTABLISHED" if gate3_pass
+                          else "PROBLEM NOT QUALIFIED — INSUFFICIENT FAILURE EVIDENCE")
+    else:
+        classification = "BLOCKED — IMPLEMENTATION OR SOURCE BASELINE NOT QUALIFIED"
+    gates["final_classification"] = classification
     # Natural-saturation exploratory slice
     guard = load_guard()
     cache_root = Path(args.cache_root)
@@ -238,6 +244,7 @@ def main():
     }
     public = {
         "schema": "cmj0b-dev-results-summary-v1",
+        "classification": classification,
         "protocol_sha256": meta["protocol_sha256"], "frozen_config_sha256": meta["frozen_config_sha256"],
         "selected_configs": meta["selected_configs"], "subject_count": n_subj,
         "subject_ids": subject_ids, "total_epochs": n_epochs,
