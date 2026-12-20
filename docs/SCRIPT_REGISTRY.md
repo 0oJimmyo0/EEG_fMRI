@@ -7,6 +7,15 @@ was deleted, moved, or modified by R0; before/after SHA-256 evidence is in
 `docs/R0_PRESERVED_ARTIFACT_HASHES.json` and
 [R0_VERIFICATION_REPORT.md](R0_VERIFICATION_REPORT.md).
 
+## P6-D Task-0 feasibility-blocked artifacts (BLOCKED before real-data execution; STOP; P7 NOT AUTHORIZED)
+
+- `pilot/transfer/p6/p6d/P6D_FROZEN_CONFIG.json` — recovered authentic P6-B0/P6-B0-A P6-D scope/estimands/diagnostics/resource-and-verification requirements and feasibility blockers (schema `p6d-recovered-frozen-scope-v1`; status `RECOVERED_FROZEN_SCOPE_BLOCKED_FEASIBILITY_UNRESOLVED_CONTRACTS_NO_REAL_DATA_EXECUTION`; no pre-access freeze).
+- `pilot/transfer/p6/p6d/P6D_SOURCE_IMPLEMENTATION_AUDIT.md` — official UBM normalization/preprocessing source audit, synthetic official-Processor parity (`4.77e-7` max abs), synthetic A6000 throughput benchmark and implementation-contract issues.
+- `pilot/transfer/p6/p6d/P6D_FEASIBILITY_BLOCKER_REPORT.md` — scope-discrepancy explanation (latest P6-C P6-D analysis/documentation proposal vs restored amended P6-B0/P6-B0-A scope), exact frame/GPU/storage feasibility arithmetic, transductive multi-scan and UBM segment-contract blockers, and required researcher decisions.
+- `pilot/transfer/p6/p6d/P6D_FEASIBILITY_RECEIPT.json`, `P6D_FULL_RESOURCE_LEDGER.md`, `P6D_TASK0_STATUS_RECEIPT.json` — machine-readable feasibility stop decision, synthetic-only resource accounting (CPU `0.048611`/12 core-h, A6000 GPU `0.028611`/1 GPU-h, storage ~10 KB/10 GB) and missing-due-to-blocker deliverables.
+- `pilot/transfer/p6/p6d/P6D_EXTERNAL_REPLICATION_PROPOSAL.md` — `NOT ISSUED`; documents why no external protocol can be proposed before resolved P6-D feasibility/execution/replay.
+- No P6-D executable production scripts, pre-access freeze, real-data caches/predictions, geometry/intervention results, independent replay receipt, scientific decision or final execution receipt were created; P6-D execution stopped before real-data access. Preserve P6-B1/P6-C/historical artifacts, development CLOSED, former locked-test EXPOSED/unavailable, ACM MM isolation, F3/F4 blockers, P7-A1a `TECHNICAL_NO_GO`; P7 NOT AUTHORIZED.
+
 ## P6-C architecture-matched random pretraining-control artifacts (COMPLETE; independently replayed PASS; STOP after P6-C)
 
 - `pilot/transfer/p6/p6c/P6C_FROZEN_CONFIG.json` — frozen P6-C config
