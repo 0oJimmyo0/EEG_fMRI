@@ -3,10 +3,11 @@
 ## 1. Current Objective & Authorization
 
 - **Track/branch/worktree:** ICME/ICML working direction on `codex/t0-transfer`
-  at `.work/t0-transfer` (draft PR #3). Latest verified base commit for P6-A1:
-  `aa0d960e126005bbb8da8d03b8b1a413f91666d2` (P5-B1 complete; P6-A0 complete;
-  P6-A1 complete technical qualification only and STOPPED after verified
-  independent closeout; P6-A1b/P6-B0/P6-B1/P6-C/P6-D/P7 **not authorized**).
+  at `.work/t0-transfer` (draft PR #3). Latest verified base commit for P7-A0:
+  `cfde4fbd4d779242319b8f79c6d383609a11f2ce` (P5-B1 complete; P6-A0 complete;
+  P6-A1 complete technical qualification only; P7-A0 metadata-only complete and
+  STOPPED after verified closeout; P7-A1/P7-B/P6-A1b/P6-B0/P6-B1/P6-C/P6-D
+  **not authorized**).
 - **Working title:** *More Subjects or More Samples? Representation-Dependent
   Supervision Allocation for EEG-to-fMRI Prediction*.
 - **Primary question:** At fixed total paired-supervision budget, how does
@@ -47,6 +48,34 @@
   as untouched/pristine or external data.
 
 ## 2. Current Stage
+
+- **P7-A0 COMPLETE — METADATA-ONLY EXTERNAL EEG-fMRI DATASET QUALIFICATION
+  AND REPLICATION FEASIBILITY; INDEPENDENT VERIFICATION PASS; STOP AFTER
+  P7-A0.** Started from verified base commit
+  `cfde4fbd4d779242319b8f79c6d383609a11f2ce` on `codex/t0-transfer` (PR #3),
+  after P6-A1 closeout. All public-safe deliverables/verifier/receipt are under
+  `pilot/transfer/p7/p7a0/`. P7-A0 performed zero participant-level
+  neural/imaging/event payload acquisition, zero checkpoint download, zero
+  GPU/Slurm job, zero scientific fitting/scoring/extraction, zero BOLD target
+  decode, zero shared-environment change and zero ACM MM modification.
+  Decision: exact historical B1440/N3 independent resting-state replication is
+  metadata-infeasible across all audited candidates; `ds003768` is the sole
+  `METADATA_QUALIFIED_FOR_PAYLOAD_GATE` candidate and only for a predeclared
+  reduced-budget B720/B360 + N6/N9 sensitivity payload gate (exact B1440/N3
+  remains impossible: 286 R128 rest triggers vs 480 frames required);
+  `ds007216` is `CONDITIONAL_METADATA_QUALIFICATION` as fragmented/quasi-rest
+  ES extension only; Gallego-Rudolf/Mendeley is `INSUFFICIENT_METADATA`; NIMH
+  ME-REST, 7T Zenodo, NATVIEW, ds002739, ds002725 and ds002158 are
+  `INFEASIBLE_UNDER_PROPOSED_PROTOCOL`; ds006040 remains
+  `RESTRICTED_BY_EXPOSURE_OR_AUTHORIZATION`. Preserve P4-S0 NO-GO, NATVIEW
+  `INFEASIBLE_UNDER_FROZEN_ELIGIBILITY`, NeuroBOLT development CLOSED/former
+  locked-test EXPOSED, ACM MM isolation, F3/F4 blocked statuses, and all
+  historical P1–P6 artifacts/receipts. Fresh ACCRE read-only snapshot: home
+  52.7/186.3 GiB (298,589 files), group storage 24.2/25.5 TiB (about 94.9%
+  of quota; ~1.3 TiB headroom), global df 4.0/5.8 PiB, no active jobs;
+  proposed P7-A1 ds003768 payload/timing gate (minimal rest allowlist 436
+  objects / 18,292,039,434 B) is NOT AUTHORIZED. **STOP after P7-A0; P7-A1,
+  P7-B, P6-A1b, P6-B0, P6-B1, P6-C, P6-D remain NOT AUTHORIZED.**
 
 - **P6-A1 COMPLETE — OFFICIAL FOUNDATION MODEL IMPLEMENTATION, TEMPORAL
   HARMONIZATION AND RUNTIME QUALIFICATION; TECHNICAL ONLY; INDEPENDENT

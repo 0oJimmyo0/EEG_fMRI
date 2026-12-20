@@ -8,7 +8,27 @@ interpretation. **An explicit researcher-authorized stage transition may update
 this file before execution** (as recorded below for P4-S0); ambiguous,
 historical or implicit instructions never authorize a transition.
 
-Last updated for **P6-A1 official foundation model implementation, temporal
+Last updated for **P7-A0 metadata-only external EEG-fMRI dataset qualification
+COMPLETE — metadata/source/arithmetic planning only; independent verification
+PASS; STOP after P7-A0; P7-A1/P7-B/P6-A1b/P6-B0/P6-B1/P6-C/P6-D and all
+subsequent stages NOT AUTHORIZED.** P7-A0 executed zero participant-level
+neural/imaging/event payload acquisition, zero checkpoint download, zero GPU
+or Slurm job, zero scientific fitting/scoring/extraction and zero BOLD target
+decode; all public-safe deliverables and verification receipt are under
+`pilot/transfer/p7/p7a0/`. Scientific feasibility finding: exact historical
+B1440/N3 independent resting-state external replication is metadata-infeasible
+across all audited candidates; `ds003768` is the sole
+`METADATA_QUALIFIED_FOR_PAYLOAD_GATE` candidate and only for a predeclared
+reduced-budget B720/B360 + N6/N9 sensitivity payload gate (exact B1440/N3
+still impossible); `ds007216` is `CONDITIONAL_METADATA_QUALIFICATION` as a
+fragmented/quasi-rest extension; Gallego-Rudolf is `INSUFFICIENT_METADATA`;
+NIMH/7T/NATVIEW/ds002739/ds002725/ds002158 are
+`INFEASIBLE_UNDER_PROPOSED_PROTOCOL`; ds006040 remains
+`RESTRICTED_BY_EXPOSURE_OR_AUTHORIZATION`; NeuroBOLT development remains
+CLOSED and its former locked-test partition remains EXPOSED; ACM MM isolation
+and P4-S0 NO-GO remain preserved. STOP after P7-A0 closeout.
+
+Prior record preserved: **P6-A1 official foundation model implementation, temporal
 harmonization and runtime qualification COMPLETE — technical source/
 implementation/runtime qualification only; independent verification PASS
 (`797 checks / 0 failures`); STOP after P6-A1; P6-A1b/P6-B0/P6-B1/P6-C/P6-D/P7
@@ -42,6 +62,39 @@ NOT AUTHORIZED). Public-safe P6-A1 deliverables are under
 final public artifacts (`P6A1_VERIFICATION_RECEIPT.json`,
 `P6A1_INDEPENDENT_VERIFICATION_RECEIPT.json`). STOP after P6-A1; do not begin
 P6-A1b/P6-B0/P6-B1/P6-C/P6-D/P7 automatically.**
+
+- **P7-A0 COMPLETE — METADATA-ONLY EXTERNAL EEG-fMRI DATASET QUALIFICATION AND
+  REPLICATION FEASIBILITY; INDEPENDENT VERIFICATION PASS; STOP AFTER P7-A0.**
+  Starting from verified base commit
+  `cfde4fbd4d779242319b8f79c6d383609a11f2ce` on `codex/t0-transfer` (draft PR
+  #3). Public-safe deliverables under `pilot/transfer/p7/p7a0/` include
+  `P7A0_SOURCE_MANIFEST.json`, `P7A0_LITERATURE_AND_DATASET_DISCOVERY.md`,
+  `P7A0_DATASET_QUALIFICATION_MATRIX.json`, `P7A0_METADATA_AUDIT.md`,
+  `P7A0_EXPOSURE_AND_OVERLAP_AUDIT.md`, `P7A0_ALLOCATION_FEASIBILITY.md`,
+  `P7A0_PREPROCESSING_AND_MODEL_COMPATIBILITY.md`,
+  `P7A0_PROPOSED_EXTERNAL_REPLICATION_PROTOCOL.md`,
+  `P7A0_MINIMAL_ACQUISITION_PLAN.md`, `P7A0_RESOURCE_PLAN.md`,
+  `P7A0_SCIENTIFIC_DECISION.md`, `P7A0_VERIFICATION_REPORT.md`,
+  `P7A0_VERIFICATION_RECEIPT.json`, `P7A0_NEXT_STAGE_PROPOSAL.md` and static
+  verifier `p7a0_verify.py`. Required statuses assigned exactly as recorded in
+  the matrix: `ds003768` `METADATA_QUALIFIED_FOR_PAYLOAD_GATE` (reduced-budget
+  B720/B360 + N6/N9 sensitivity only; exact B1440/N3 arithmetically impossible);
+  `ds007216` `CONDITIONAL_METADATA_QUALIFICATION` (fragmented ES extension
+  only); Gallego-Rudolf `INSUFFICIENT_METADATA`; NIMH ME-REST, 7T Zenodo,
+  NATVIEW, ds002739, ds002725, ds002158 `INFEASIBLE_UNDER_PROPOSED_PROTOCOL`;
+  ds006040 `RESTRICTED_BY_EXPOSURE_OR_AUTHORIZATION`. P7-A0 executed zero
+  participant-level neural/imaging/event payload acquisition, zero checkpoint
+  download, zero GPU/Slurm job, zero scientific fitting/scoring/extraction, zero
+  BOLD target decode, zero shared-environment modification, zero ACM MM
+  modification and zero automatic progression; private metadata stayed within
+  caps and public artifacts exclude participant identifiers/private paths/hashes.
+  P7-A0 fresh ACCRE read-only audit: home 52.7 GiB used / 186.3 GiB soft /
+  232.8 GiB hard (298,589 files), group `/data/neurogroup` 24.2 TiB used /
+  25.5 TiB quota / 25.9 TiB limit last reported 2026-12-19 19:43:06, global
+  df 4.0/5.8 PiB (69%), no active jobs, zero payload/GPU/checkpoints, proposed
+  P7-A1 payload/timing gate (ds003768 minimal rest allowlist 436 objects /
+  18,292,039,434 B) NOT AUTHORIZED. **STOP after P7-A0; do not begin P7-A1,
+  P7-B, P6-A1b, P6-B0, P6-B1, P6-C or P6-D automatically.**
 
 - **P6-A1 COMPLETE — OFFICIAL FOUNDATION MODEL IMPLEMENTATION, TEMPORAL
   HARMONIZATION AND RUNTIME QUALIFICATION; TECHNICAL ONLY; INDEPENDENT

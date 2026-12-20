@@ -7,6 +7,17 @@ was deleted, moved, or modified by R0; before/after SHA-256 evidence is in
 `docs/R0_PRESERVED_ARTIFACT_HASHES.json` and
 [R0_VERIFICATION_REPORT.md](R0_VERIFICATION_REPORT.md).
 
+## P7-A0 static verifier note
+
+- `pilot/transfer/p7/p7a0/p7a0_verify.py` is a standalone public-safe static
+  verifier for P7-A0 deliverables (arithmetic, required statuses, pinned
+  metadata consistency, public-safety scan, artifact digests and verification
+  receipt generation). It uses only committed public-safe files and performs no
+  network access, payload read, model execution, fitting/scoring or GPU/Slurm
+  launch. P7-A0 has no execution launcher; `P7A0_SOURCE_MANIFEST.json` and
+  `P7A0_DATASET_QUALIFICATION_MATRIX.json` are planning/evidence records only,
+  not authorizations.
+
 ## 1. Inventory scope and method
 
 - Tracked-file snapshot at R0 start: **463 files** total (`5984681` bytes),

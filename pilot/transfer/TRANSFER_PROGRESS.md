@@ -17,7 +17,44 @@ Primary evidence: verified P1, P2, P3 and P4-B0 same-cohort discovery results
 (common-reference NMSE and representation-by-allocation interaction). See
 `PROJECT_SCOPE.md` and `docs/EVIDENCE_REGISTRY.md`.
 
-## Current Stage & Status (P6-A1 complete — technical runtime qualification only; independent verification PASS; STOP after P6-A1; locked-test partition EXPOSED, 2026-12-20)
+## Current Stage & Status (P7-A0 complete — metadata-only external qualification; independent verification PASS; STOP after P7-A0; locked-test partition EXPOSED, 2026-12-20)
+
+- **P7-A0 COMPLETE — METADATA-ONLY EXTERNAL EEG-fMRI DATASET QUALIFICATION AND
+  REPLICATION FEASIBILITY; INDEPENDENT VERIFICATION PASS; STOP AFTER P7-A0.**
+  Started from verified base commit
+  `cfde4fbd4d779242319b8f79c6d383609a11f2ce` on `codex/t0-transfer` (draft PR
+  #3). Public-safe deliverables/verifier/receipt under
+  `pilot/transfer/p7/p7a0/`: source manifest, literature/discovery, dataset
+  qualification matrix, metadata audit, exposure/overlap audit, allocation
+  feasibility, preprocessing/model compatibility, proposed external
+  replication protocol, minimal acquisition plan, resource plan, scientific
+  decision, verification report, verification receipt, next-stage proposal
+  and `p7a0_verify.py`. P7-A0 executed zero participant-level
+  neural/imaging/event payload acquisition, zero checkpoint download, zero
+  GPU/Slurm job, zero scientific fitting/scoring/extraction, zero BOLD target
+  decode, zero shared-environment change and zero ACM MM modification.
+  Required statuses: ds003768 `METADATA_QUALIFIED_FOR_PAYLOAD_GATE` (reduced-
+  budget B720/B360 + N6/N9 sensitivity payload gate only; exact B1440/N3
+  arithmetically infeasible: 286 R128 rest triggers < 480 frames); ds007216
+  `CONDITIONAL_METADATA_QUALIFICATION` (fragmented/quasi-rest ES extension
+  only); Gallego-Rudolf/Mendeley `INSUFFICIENT_METADATA`; NIMH ME-REST, 7T
+  Zenodo, NATVIEW, ds002739, ds002725, ds002158
+  `INFEASIBLE_UNDER_PROPOSED_PROTOCOL`; ds006040
+  `RESTRICTED_BY_EXPOSURE_OR_AUTHORIZATION`. Preserve P4-S0 NO-GO, NATVIEW
+  `INFEASIBLE_UNDER_FROZEN_ELIGIBILITY`, NeuroBOLT development CLOSED/former
+  locked-test EXPOSED, ACM MM isolation, F3/F4 blocked statuses and all
+  historical P1–P6 artifacts. Fresh read-only ACCRE snapshot: home
+  52.7/186.3 GiB soft / 232.8 GiB hard (298,589 files; 3M/3.5M), group
+  `/data/neurogroup` 24.2/25.5 TiB quota / 25.9 TiB limit last reported
+  2026-12-19 19:43:06, global df 4.0/5.8 PiB (69%), no active jobs, zero
+  payload/GPU/checkpoints, conservative interactive CPU accounting 1.0 core-h
+  (≤4 cap), private metadata scratch 218M (≤500 MB cap). Proposed P7-A1
+  ds003768 payload/timing gate (minimal rest allowlist 436 objects /
+  18,292,039,434 B; transfer cap ≤20 GB decimal proposed only) is NOT
+  AUTHORIZED. **STOP after P7-A0; do not begin P7-A1, P7-B, P6-A1b, P6-B0,
+  P6-B1, P6-C or P6-D automatically.**
+
+## Prior Stage & Status (P6-A1 complete — technical runtime qualification only; independent verification PASS; STOP after P6-A1; locked-test partition EXPOSED, 2026-12-20)
 
 - **P1–P3 COMPLETE; P4-B0 COMPLETE; P4-B1 BLOCKED; P4-R COMPLETE
   (NATVIEW infeasible under tested gates); P4-S0 COMPLETE — accepted `NO-GO`

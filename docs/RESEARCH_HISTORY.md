@@ -7,6 +7,50 @@ evidence fields see [EVIDENCE_REGISTRY.md](EVIDENCE_REGISTRY.md). Historical
 negative results, failed gates, repaired implementation histories and original
 receipts are preserved; nothing here should be read as authorizing execution.
 
+## P7-A0 metadata-only external EEG–fMRI dataset qualification (2026-12-19/20)
+
+- **Authorization/scope:** metadata-only P7-A0 from verified base commit
+  `cfde4fbd4d779242319b8f79c6d383609a11f2ce` on `codex/t0-transfer` (draft PR
+  #3). Zero participant-level neural/imaging/event payload download/access,
+  zero checkpoint download, zero GPU/Slurm job, zero scientific
+  fitting/scoring/extraction, zero BOLD target decode, zero shared-environment
+  or ACM MM modification; STOP after verified P7-A0.
+- **Candidates verified from primary sources:** OpenNeuro ds003768 v1.0.13,
+  ds007216 v1.2.0, ds002739 v1.0.0, ds002725 v1.0.0, ds002158 v1.0.2;
+  Mendeley Data Gallego-Rudolf v2 (`crhybxpdy6.2`); Zenodo 15781280 (7T,
+  8 participants); Figshare 28225415 v3 (NIMH ME-REST/Bolt); NATVIEW prior
+  P4/P6 evidence; ds006040 prior P4-S0 evidence; screened ds002336/ds002338/
+  ds006033. NeuroSync-Bench preprint treated as discovery pointer only.
+- **Arithmetic verified:** B360 = 3×120 = 6×60 = 9×40 = 360; B720 = 3×240 =
+  6×120 = 9×80 = 720; B1440 = 3×480 = 6×240 = 9×160 = 1440; historical
+  TR 2.1 s durations 252/126/84, 504/252/168, 1008/504/336 s; observation-count
+  vs duration-matched vs reduced-budget vs fragmented/task-conditioned classes
+  separated; no concatenation.
+- **Scientific decision (metadata-level):** exact historical B1440/N3
+  independent resting-state external replication is metadata-infeasible across
+  all audited candidates with nominal ≥20 participants. `ds003768` is the sole
+  `METADATA_QUALIFIED_FOR_PAYLOAD_GATE` candidate and only for a predeclared
+  reduced-budget B720/B360 + N6/N9 sensitivity payload gate (33 participants;
+  all 66 rest runs have exact standard 19 channels in headers and 286 R128
+  triggers spanning 598.5 s, 283–286 realized valid frames after 16-s history;
+  exact B1440/N3 480 frames impossible); `ds007216` is
+  `CONDITIONAL_METADATA_QUALIFICATION` as a fragmented/quasi-rest ES extension
+  (max per-participant valid frames 280–398; marker/report anomalies); Gallego
+  is `INSUFFICIENT_METADATA` (generic channel labels, no trigger sidecar, raw
+  `.fdt` 15/20, zero attrition); NIMH, 7T, NATVIEW, ds002739, ds002725,
+  ds002158 are `INFEASIBLE_UNDER_PROPOSED_PROTOCOL`; ds006040 is
+  `RESTRICTED_BY_EXPOSURE_OR_AUTHORIZATION`. All exposure boundaries/blocked
+  model statuses preserved.
+- **Resources/governance:** fresh read-only `accre_storage`: home 52.7 GiB /
+  186.3 GiB soft / 232.8 GiB hard (298,589 files; 3M/3.5M), group
+  `/data/neurogroup` 24.2 TiB / 25.5 TiB quota / 25.9 TiB limit last reported
+  2026-12-19 19:43:06 (~1.3 TiB headroom; ~94.9% utilization), global df
+  4.0/5.8 PiB (69%), no active jobs, existing environments untouched, zero
+  payload/GPU/checkpoints, conservative interactive CPU accounting 1.0 core-h
+  (cap 4), private metadata scratch 218 MiB (cap ≤500 MB). Proposed P7-A1
+  ds003768 reduced-budget payload/timing gate (minimal rest allowlist 436
+  objects / 18,292,039,434 B) is NOT AUTHORIZED; STOP after P7-A0.
+
 ## 1. Early paired EEG–fMRI work and initial ICME/ICML exploration
 
 - **Audit/plans (`audit_paired_npz.py`, `PROJECT_PLAN.md`, `FAST_TRACK.md`,

@@ -12,6 +12,48 @@ chronology is in [RESEARCH_HISTORY.md](RESEARCH_HISTORY.md). No entry below
 authorizes execution. Untested central hypotheses are not labelled
 scientifically rejected.
 
+## Closed technical qualification (P7-A0 metadata-only external qualification)
+
+### E18 — P7-A0 metadata-only external EEG–fMRI dataset qualification and replication feasibility
+- **Label:** `CLOSED_TECHNICAL_QUALIFICATION` (metadata/source/arithmetic
+  planning only; no payload acquisition, no checkpoint download, no GPU/Slurm
+  job, no feature extraction/model execution/Ridge fitting/scoring, no BOLD
+  target decode; P7-A1/P7-B/P6-B etc. `PROPOSED_NOT_AUTHORIZED`).
+- **Original research question:** Is there an independent acquisition cohort
+  that can support the fixed-budget representation-dependent supervision-
+  allocation replication (19-channel common montage, 16-s pre-trigger support,
+  participant-grouped validation, N3 vs N9 with B360/B720/B1440 and N6
+  sensitivity) without reopening exposed/closed partitions?
+- **Experiment/implementation:** pinned OpenNeuro/Mendeley/Zenodo/Figshare
+  metadata, small text/JSON/TSV/header sidecars and primary publications only;
+  deliverables under `pilot/transfer/p7/p7a0/` including
+  `P7A0_SOURCE_MANIFEST.json`, `P7A0_DATASET_QUALIFICATION_MATRIX.json`,
+  `P7A0_SCIENTIFIC_DECISION.md`, `p7a0_verify.py` and verification receipt.
+- **Verification status:** independent static verifier PASS (see
+  `P7A0_VERIFICATION_RECEIPT.json` / `P7A0_VERIFICATION_REPORT.md`); public
+  safety scan clean; no private payload/path/participant identifiers.
+- **Scientific outcome:** exact historical B1440/N3 independent resting-state
+  external replication is `INFEASIBLE_UNDER_PROPOSED_PROTOCOL` across all
+  audited candidates (max ds003768 286 rest frames vs 480; other cohorts fail
+  frame/sample/exposure/frozen gates). `ds003768` is
+  `METADATA_QUALIFIED_FOR_PAYLOAD_GATE` for a predeclared reduced-budget
+  B720/B360 + N6/N9 sensitivity payload gate only; `ds007216` is
+  `CONDITIONAL_METADATA_QUALIFICATION` (fragmented/quasi-rest ES extension);
+  Gallego-Rudolf `INSUFFICIENT_METADATA`; NIMH/7T/NATVIEW/ds002739/ds002725/
+  ds002158 `INFEASIBLE_UNDER_PROPOSED_PROTOCOL`; ds006040
+  `RESTRICTED_BY_EXPOSURE_OR_AUTHORIZATION`. No new scientific BOLD utility
+  claim is made and no exact-replication substitute is silently declared.
+- **Supports / does not support:** supports transparency of external-cohort
+  feasibility, arithmetic verification of B360/B720/B1440 N3/N6/N9, and a
+  bounded P7-A1 payload/timing gate proposal if separately authorized; does not
+  support claiming exact B1440/N3 external replication or making new
+  BOLD-prediction/model-generalization claims.
+- **Current relevance/dependency:** P7-A0 closed metadata-only evidence;
+  P4-S0 NO-GO, NATVIEW frozen eligibility, ds006040 exposure restrictions,
+  NeuroBOLT development CLOSED/former locked-test EXPOSED, ACM MM isolation,
+  F3/F4 blocked statuses and all P1–P6 artifacts/receipts preserved; no stage
+  after P7-A0 authorized.
+
 ## Closed technical qualification (P6-A0 source/metadata/planning)
 
 ### E17 — P6-A0 foundation-model source qualification and research expansion planning
