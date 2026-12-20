@@ -1,0 +1,163 @@
+{
+  "schema": "cmj0a-resource-consumption-receipt-v1",
+  "stage": "CMJ-0A HMC data and environment qualification",
+  "classification": "DATA AND ENVIRONMENT QUALIFIED",
+  "generated_utc": "2026-12-20T06:25:21Z",
+  "caps": {
+    "cpu_core_hours": 8.0,
+    "gpu_hours": 0.25,
+    "network_bytes": 20000000000,
+    "new_persistent_storage_bytes": 20000000000,
+    "full_dataset_archive_allowed": false,
+    "sealed_subject_access_allowed": false
+  },
+  "slurm_jobs": {
+    "cpu_partition_jobs": [
+      {
+        "job_id": "15456062",
+        "name": "cmj0a-env-probe",
+        "allocs": 1,
+        "elapsed": "00:00:13",
+        "cpu_seconds": 13,
+        "state": "COMPLETED"
+      },
+      {
+        "job_id": "15456077",
+        "name": "cmj0a-cpu-env",
+        "allocs": 1,
+        "elapsed": "00:00:39",
+        "cpu_seconds": 39,
+        "state": "COMPLETED"
+      },
+      {
+        "job_id": "15456115",
+        "name": "cmj0a-head-check",
+        "allocs": 1,
+        "elapsed": "00:00:48",
+        "cpu_seconds": 48,
+        "state": "COMPLETED"
+      },
+      {
+        "job_id": "15456125",
+        "name": "cmj0a-acquire",
+        "allocs": 1,
+        "elapsed": "00:04:06",
+        "cpu_seconds": 246,
+        "state": "COMPLETED"
+      },
+      {
+        "job_id": "15456143",
+        "name": "cmj0a-format-inspect",
+        "allocs": 1,
+        "elapsed": "00:00:02",
+        "cpu_seconds": 2,
+        "state": "COMPLETED"
+      },
+      {
+        "job_id": "15456144",
+        "name": "cmj0a-annot-inspect",
+        "allocs": 1,
+        "elapsed": "00:00:07",
+        "cpu_seconds": 7,
+        "state": "COMPLETED"
+      },
+      {
+        "job_id": "15456152",
+        "name": "cmj0a-qa-preflight",
+        "allocs": 1,
+        "elapsed": "00:00:07",
+        "cpu_seconds": 7,
+        "state": "COMPLETED"
+      },
+      {
+        "job_id": "15456154",
+        "name": "cmj0a-qa-pre-tolerance-fix",
+        "allocs": 4,
+        "elapsed": "00:02:19",
+        "cpu_seconds": 556,
+        "state": "COMPLETED"
+      },
+      {
+        "job_id": "15456163",
+        "name": "cmj0a-qa-final",
+        "allocs": 4,
+        "elapsed": "00:02:06",
+        "cpu_seconds": 504,
+        "state": "COMPLETED"
+      },
+      {
+        "job_id": "15456179",
+        "name": "cmj0a-independent-replay-final",
+        "allocs": 4,
+        "elapsed": "00:03:04",
+        "cpu_seconds": 744,
+        "state": "COMPLETED"
+      }
+    ],
+    "gpu_partition_jobs": [
+      {
+        "job_id": "15456092",
+        "name": "cmj0a-gpu-env-test",
+        "gpus": 1,
+        "elapsed": "00:00:11",
+        "gpu_seconds": 11,
+        "state": "COMPLETED"
+      },
+      {
+        "job_id": "15456094",
+        "name": "cmj0a-gpu-env-pre-seed-fix",
+        "gpus": 1,
+        "elapsed": "00:00:35",
+        "gpu_seconds": 35,
+        "state": "COMPLETED"
+      },
+      {
+        "job_id": "15456100",
+        "name": "cmj0a-gpu-env-final",
+        "gpus": 1,
+        "elapsed": "00:00:13",
+        "gpu_seconds": 13,
+        "state": "COMPLETED"
+      }
+    ],
+    "cumulative_cpu_core_hours_allocated": 0.6017,
+    "cumulative_cpu_core_hours_conservative_bound": 0.8,
+    "cumulative_gpu_hours": 0.0164,
+    "cumulative_gpu_hours_conservative_bound": 0.02,
+    "peak_memory_kb": 4195272,
+    "peak_memory_note": "Slurm MaxRSS for final 4-worker QA job 15456163 = 4,195,272 KB; /usr/bin/time parent RSS 417,852 KB.",
+    "resource_receipt_note": "CPU measured as Slurm AllocCPUS x Elapsed CPUTime (sum 2,166 s = 0.6017 coreh; conservative bound <0.8 coreh incl. login/pre/post checks), cap 8 coreh. GPU measured as 1 GPU x elapsed for three short environment smoke jobs = 59 s = 0.0164 GPUh, cap 0.25 GPUh; peak Slurm MaxRSS 4,195,272 KB (final 4-worker QA job 15456163).",
+    "cumulative_cpu_seconds_allocated": 2166
+  },
+  "network": {
+    "acquisition_downloaded_body_bytes": 14425265765,
+    "acquisition_head_check_and_metadata_conservative_bytes": 2000000,
+    "total_network_conservative_bound_bytes": 14430000000,
+    "full_dataset_archive_downloaded": false,
+    "physiological_files_authorized_and_downloaded": 390,
+    "sealed_subject_files_downloaded": 0,
+    "checkpoint_downloads": 0,
+    "note": "Only 130 nonsealed subjects x 3 allowlisted files were downloaded (14,425,265,765 B) from official PhysioNet/AWS S3 endpoints; no full archive; metadata/HEAD/page retrieval conservatively bounded <2 MB; total well below 20,000,000,000 B cap."
+  },
+  "storage": {
+    "private_raw_apparent_bytes": 14425265765,
+    "private_root_total_apparent_bytes": 14430195437,
+    "private_root_allocated_blocks_du_gib_approx": 17,
+    "new_persistent_storage_cap_bytes": 20000000000,
+    "public_safe_repo_deliverables_bytes_note": "Under 1 MB; exact final bytes recorded in DATA_STORAGE_LEDGER after final commit.",
+    "no_duplicated_raw_caches": true,
+    "no_private_data_in_git": true,
+    "note": "All raw recordings/annotations are stored only under private ACCRE storage outside Git; apparent bytes 14,426,128,922 B and allocated blocks ~17 GiB both below 20 GB cap; no duplicated raw-data caches.",
+    "private_root_allocated_blocks_du_bytes": 18085220352,
+    "private_root_allocated_blocks_note": "du -B1 -s private root = 18,085,220,352 B (~18.09 GB decimal) < 20,000,000,000 B cap; apparent bytes 14,430,195,437 B."
+  },
+  "independent_verification": {
+    "status": "VERIFIED",
+    "check_count": 26,
+    "failure_count": 0,
+    "job_id": "15456179",
+    "script": "acmmm/paper_b/cmj0a/replay_cmj0a_independent.py",
+    "private_receipt": "/panfs/accrepfs.vampire/data/neurogroup/mingyangjiang/EEGxPlore/acmmm-data/paper-b/cmj0a/qa/cmj0a_independent_replay_v1.json",
+    "verified_checks": "full 390-file SHA-256 against official SHA256SUMS; exact 130/390 allowlist & zero sealed paths; partition reproduction; synthetic EDF/unit/sampling + annotation fixtures; all-130 headers; all-130 txt/TAL structural checks; source-train mapping; representative MNE header parse and full signal QA recompute; env versions; resource receipt schema/caps"
+  }
+}

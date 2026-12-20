@@ -1,6 +1,7 @@
 # PROGRESS_TRACKER.md — ACM MM Paper B CMJ-0A (`codex/acmmm-robust-fusion`)
 
-**Current stage:** **CMJ-0A — HMC DATA AND ENVIRONMENT QUALIFICATION (IN PROGRESS)**
+**Current stage:** **CMJ-0A — HMC DATA AND ENVIRONMENT QUALIFICATION (COMPLETE; STOP FOR RESEARCHER REVIEW)**
+**Final classification (exactly one):** **`DATA AND ENVIRONMENT QUALIFIED`** (documented anomalies for researcher review; no silent repair/exclusion/preprocessing)
 **Verified start HEAD (local = remote):** `0ebaf8a07cda9b31ed8988cf42b5e834af2bac07`
 **Scope:** bounded HMC acquisition (130 nonsealed subjects only), data QA, environment qualification, reproducibility repairs; no training/adaptation objective/predictive evaluation; no sealed-subject access. CMJ-0P accepted as completed audit; original `BLOCKED — TECHNICAL ISSUES UNRESOLVED` classification and receipts preserved.
 **Caps:** CPU 8 core-hours; GPU 0.25 GPU-hours smoke only; network 20 GB; new persistent storage 20 GB; no full archive/duplicated raw caches.
@@ -11,10 +12,10 @@
 | Task 0 — Repository recovery + CMJ-0P portability repair | **COMPLETE** | Start HEAD/clean/remote verified; CMJ-0P persistent private refs (79 artifacts, 462,480 B) hash-matched; `verify_cmj0p_portable.py` fresh run **64/64 VERIFIED**, original CMJ-0P files unchanged; receipt `CMJ_0P_PORTABILITY_REPAIR_RECEIPT.json`; approved CMJ-0A scope recorded |
 | Task 1 — Environment qualification | **COMPLETE** | Slurm CPU/GPU compute-node probes (`env_probe.py`, receipts under `.../paper-b/cmj0a/receipts/env/`); Python 3.11.4 stack verified; MNE synthetic EDF parse passed; CPU bitwise determinism + PCG64 repeat; GPU A6000 forward/backward + exact 0.0 repeat diff; report `CMJ_0A_ENVIRONMENT_QUALIFICATION_REPORT.md`; CPU `0.0144 coreh`, GPU `0.0164 GPUh` |
 | Task 2 — Subject identity + partition freeze | **COMPLETE (FROZEN BEFORE ACQUISITION)** | Official v1.1 manifest + subject-level aggregate basis; `HMC_FROZEN_PARTITION_MANIFEST.json` SHA `d530c490...`, payload SHA `936543aa...`, NumPy 2.4.2 PCG64(2027), counts 90/20/20/21; independent `replay_partition.py` **17/17 VERIFIED**; `sealed_guard.py`/`test_sealed_guard.py` **6/6 pass** before download; scripts `generate_partition.py` + `replay_partition.py` + guard committed |
-| Task 3 — Bounded HMC acquisition | Pending | 130 nonsealed subjects only; sealed guard; allowlist; checksums; resumable; private storage |
-| Task 4 — Recording and annotation QA | Pending | 130 recordings channel/header/signal/annotation QA; source-train stage mapping; structural-only val/dev-test |
-| Task 5 — Independent verification | Pending | Separate replay + synthetic fixtures + resource/environment receipts |
-| Persistent memory / Git synchronization | In progress | Update after verified milestones; commit/push + remote HEAD verification |
+| Task 3 — Bounded HMC acquisition | **COMPLETE** | Only 130 nonsealed subjects/390 allowlisted files acquired into private `.../paper-b/cmj0a/raw/`; 390/390 SHA-256 verified, 0 failures, total `14,425,265,765 B`; exact raw allowlist 0 missing/extra/partial; zero sealed paths/access; no full archive/checkpoint; `HMC_ACQUISITION_AND_PROVENANCE_MANIFEST.json`, `acquire_hmc.py`; job `15456125` |
+| Task 4 — Recording and annotation QA | **COMPLETE** | All 130: 8 channels/256Hz/uV/ranges/header-size 130/130; durations 3.9178–10.9303 h mean 7.5179; 0 nonfinite/0 constant; 117,487 txt rows/0 malformed; timestamp alignment 130/130 (`0.050001s` tolerance); 30-s stage duration/grid 130/130; EDF+ TAL vs txt 130/130; source-train mapping W=14087/N1=8956/N2=29051/N3=16515/R=12089; val/dev stage values withheld; anomalies: clipping 19,571,917/7,205,675,008 samples (0.27162%), severe ECG SN098 99.9945%/SN036 74.04%, half-range jumps 119/130 recs, Lights-on nonzero durations SN034 0.67s/SN095 0.41s; report `CMJ_0A_RECORDING_AND_ANNOTATION_QA_REPORT.md`, summary JSON; job `15456163` |
+| Task 5 — Independent verification | **COMPLETE** | `replay_cmj0a_independent.py` (no production imports) job `15456179` **26/26 VERIFIED**, failure_count 0; all 390 hashes independently verified, exact partition/sealed isolation, synthetic EDF/annotation fixtures, all 130 headers/annotations, source-train mapping, representative MNE/signal recompute, env/resource checks; synthetic unittest v2 **4/4 pass**; failed v1/pre-tolerance-fix receipts preserved privately; reports `CMJ_0A_INDEPENDENT_VERIFICATION_REPORT.md`, `CMJ_0A_SEALED_ACCESS_VERIFICATION_REPORT.md` |
+| Persistent memory / Git synchronization | **COMPLETE** | Memory/planning/ledger updated; verified milestone commits/pushes and remote HEAD equality checks performed |
 
 ---
 
