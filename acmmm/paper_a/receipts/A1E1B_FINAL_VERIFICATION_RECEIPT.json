@@ -1,0 +1,203 @@
+{
+  "schema_version": "paper_a_a1e1b_final_verification_receipt_v1",
+  "status": "A1_E1B_COMPLETE_VERIFIED_STOP_AFTER_E1B",
+  "date": "2026-12-20",
+  "branch": "codex/acmmm-audit",
+  "worktree": ".work/acmmm-audit",
+  "base_head": "7982804a77b0a4535bce958d05f5cb30767ab716",
+  "receipt_hashes": {
+    "A1E1B_PRE_SCORE_FREEZE_RECEIPT.json": {
+      "sha256": "7d5f8e1a99c1ff8c966d45dd69105d70bd57e8f24b202b4e18734dcc377c3b39",
+      "bytes": 23628
+    },
+    "A1E1B_PREDICTIVE_DIAGNOSTICS_RECEIPT.json": {
+      "sha256": "24ba4c0e8998eb046d71d1a4ac86c94cb17b93ae94fcda643078b7034a2a116e",
+      "bytes": 2059293
+    },
+    "A1E1B_NUISANCE_INTERVENTION_RECEIPT.json": {
+      "sha256": "1939018c472356764c2f0bd1d5a7fb50edcd218570c7b421c319f43d7d8aed9f",
+      "bytes": 699995
+    },
+    "A1E1B_INDEPENDENT_REPLAY_RECEIPT.json": {
+      "sha256": "3524545a9a2b9622209ee04c09015fdef6dde67012b9b8e9d92def346617b67b",
+      "bytes": 2648
+    },
+    "A1E1B_RESOURCE_ACCOUNTING_RECEIPT.json": {
+      "sha256": "cc837c919628dfc660a479a75307d42dbd927ac1035216a0bdf7fa13f9b39d97",
+      "bytes": 9866
+    }
+  },
+  "code_hashes_current": {
+    "a1e1b_core.py": {
+      "sha256": "3a6134537ac2c7e7fd507f4d76b8a041e56255ede3a9c78d174f6c708f540516",
+      "matches_freeze_code_hash": true
+    },
+    "a1e1b_pre_score_freeze.py": {
+      "sha256": "3de801d5909ec42a9ae4ed0c7b0f27e59135315a6949dd381690382d3a6ab7d5",
+      "matches_freeze_code_hash": true
+    },
+    "a1e1b_predictive_diagnostics.py": {
+      "sha256": "07a482994f0d556ef592a41931980bc158a3a06f692e497b93988dfc28593cd5",
+      "matches_freeze_code_hash": true
+    },
+    "a1e1b_independent_replay.py": {
+      "sha256": "4b0c6b94f8183053ac76330670c30aa295f4c5bfa3734da045b807d454b8f78d",
+      "matches_freeze_code_hash": false,
+      "note": "Independent verifier implementation fixed after freeze; failed logs v1-v3 preserved; production scripts/hyperparameters/results unchanged."
+    },
+    "a1e1b_resource_accounting.py": {
+      "sha256": "ec92701bada1f21539e71b22ec8e5d4d4aaddee122d4122f3499f140eb12502d",
+      "matches_freeze_code_hash": true
+    },
+    "tests/test_a1e1b_qualification.py": {
+      "sha256": "70ca364d1834f9ef23fdee1918c08afcfe1ec8bee33386473c1ca2954825c185",
+      "matches_freeze_code_hash": null
+    }
+  },
+  "freeze_replay_verifier_code_hash_note": "a1e1b_independent_replay.py current SHA differs from code_hashes_at_freeze due to verifier-only implementation fixes (failed verifier logs v1-v3 preserved under external logs_v1); production core/freeze/diagnostics/accounting scripts match final freeze code hashes exactly.",
+  "report_hashes": {
+    "A1E1B_PRE_SCORE_FREEZE.md": {
+      "sha256": "9f7f139fa65ffae1660239f1d4e0f7506c5f4330d1d1f8c7654118c1bd06b756",
+      "bytes": 12703
+    },
+    "A1E1B_PREDICTIVE_DIAGNOSTIC_REPORT.md": {
+      "sha256": "44b004403a50804c496ae6815cd21846a4232aedf825aad17146371659a0edf3",
+      "bytes": 12113
+    },
+    "A1E1B_NUISANCE_INTERVENTION_REPORT.md": {
+      "sha256": "b5c88609b9cf954f60cfaea7a03797d443e3ab7a034fb3d3f20b5034a6b459f5",
+      "bytes": 9929
+    },
+    "A1E1B_INDEPENDENT_VERIFICATION_REPORT.md": {
+      "sha256": "df7552a632a878a78b76afd19b51d7546cd68ed7e333089b064a709b9d466c9e",
+      "bytes": 11498
+    },
+    "A1E1B_FINAL_HANDOFF.md": {
+      "sha256": "be25b1a30d53d2b53c944099515a4d10eb7587e9baba3f795096556484bd039b",
+      "bytes": 9139
+    }
+  },
+  "test_results": {
+    "paper_a_tests": {
+      "expected_count": 58,
+      "expected_passed": 58,
+      "final_log": "logs_v1/e1b_paper_a_tests_closeout__v0003.log",
+      "failed_prior_logs_preserved": [
+        "logs_v1/e1b_paper_a_tests_closeout__v0001.log",
+        "logs_v1/e1b_paper_a_tests_closeout__v0002.log"
+      ]
+    },
+    "legacy_acmmm_tests": {
+      "passed": 164,
+      "total": 164,
+      "seconds": 15.534,
+      "log": "logs_v1/e1b_acmmm_legacy_tests_venv_nifti__v0001.log"
+    },
+    "legacy_til_tests": {
+      "passed": 99,
+      "total": 99,
+      "seconds": 243.445,
+      "log": "logs_v1/e1b_til_legacy_tests_venv_nifti__v0001.log"
+    },
+    "replay_verified": true
+  },
+  "verification_summary": {
+    "pre_score_freeze_status": "PRE_SCORE_PROTOCOL_FROZEN_VERIFIED",
+    "predictive_diagnostics_status": "PREDICTIVE_DIAGNOSTICS_EXECUTED_PENDING_INDEPENDENT_REPLAY",
+    "gate_i_outcome": "GATE_I_DESCRIPTIVE_SCREENING_NOT_MET",
+    "gate_i_passed": false,
+    "independent_replay_status": "VERIFIED",
+    "independent_replay_checks": {
+      "core_numeric": 75413,
+      "provenance_numeric": 551,
+      "gate_checks": 17
+    },
+    "independent_replay_max_abs_diffs": {
+      "core": 2.220446049250313e-16,
+      "forward_logits": 2.384185791015625e-06,
+      "emap_projected": 0.0,
+      "residualized_forward": 7.62939453125e-06,
+      "control_forward": 0.0,
+      "synib_forward": 0.0,
+      "provenance": 7.62939453125e-06
+    },
+    "independent_replay_tolerances": {
+      "core": 1e-08,
+      "forward": 1e-05,
+      "emap": 0.0001,
+      "provenance": 1e-05,
+      "provenance_individual_category_tolerances": {
+        "oracle_logits_and_bundle_hash_rebuild": 1e-09,
+        "control_restandardization": 1e-07,
+        "forward_logits": 1e-05,
+        "emap_projected": 0.0001
+      }
+    },
+    "gate_i_replay_outcome": "GATE_I_DESCRIPTIVE_SCREENING_NOT_MET",
+    "gate_i_replay_passed": false,
+    "zero_production_acmmm_imports_in_replay": true,
+    "all_structural_checks_passed": true,
+    "no_real_data_pid_lsmi_executed": true,
+    "no_additional_backbone_training_or_downloads": true,
+    "no_confirmation_access": true
+  },
+  "resource_summary": {
+    "status": "WITHIN_A1E1B_CEILINGS",
+    "attempts_count_including_failed": 14,
+    "attempts_non_completed_included": 7,
+    "cpu_core_hours": 0.13835906388888888,
+    "cpu_cap_hours": 16.0,
+    "gpu_a6000_hours": 0.0,
+    "gpu_cap_hours": 2.0,
+    "stage_root_apparent_bytes_at_accounting": 96222099,
+    "storage_cap_bytes": 5368709120,
+    "new_dataset_download_bytes": 0,
+    "new_checkpoint_download_bytes": 0,
+    "new_backbone_training_gpu_hours": 0.0,
+    "real_data_pid_lsmi_executions": 0,
+    "confirmation_access_bytes": 0,
+    "new_package_installs": 0
+  },
+  "failure_history_preserved": {
+    "external_namespace": "acmmm-data/paper_a-a1e1b",
+    "pre_score_freeze_failed_and_superseded_revisions": [
+      "logs_v1/e1b_pre_score_freeze_failed__v0001.log",
+      "preserved_failed_freeze_v1/",
+      "preserved_pre_score_freeze_revision_v1/",
+      "preserved_pre_score_freeze_revision_v2/",
+      "preserved_pre_score_freeze_revision_v3/",
+      "preserved_pre_score_freeze_revision_v4/"
+    ],
+    "predictive_diagnostics_failed_attempts": [
+      "logs_v1/e1b_predictive_diagnostics_failed__v0001.log",
+      "logs_v1/e1b_predictive_diagnostics_failed__v0002.log",
+      "logs_v1/e1b_predictive_diagnostics_failed__v0003.log",
+      "preserved_failed_diagnostics_v2_seed0_partial/",
+      "preserved_failed_diagnostics_v3_seed0to4_partial/"
+    ],
+    "independent_replay_failed_attempts_and_pre_cleanup_pass": [
+      "logs_v1/e1b_independent_replay_failed__v0001.log",
+      "logs_v1/e1b_independent_replay_failed__v0002.log",
+      "logs_v1/e1b_independent_replay_failed__v0003.log",
+      "preserved_replay_formal_v1/"
+    ],
+    "test_only_failed_logs": [
+      "logs_v1/e1b_paper_a_tests_closeout__v0001.log",
+      "logs_v1/e1b_paper_a_tests_closeout__v0002.log"
+    ],
+    "old_accounting_receipt_preserved": "preserved_accounting_v1_receipt.json",
+    "note": "All failures/revisions preserved versioned; no failed partial output used in final diagnostics; production protocol/hyperparameters/results unchanged by verifier fixes."
+  },
+  "scope": {
+    "stopped_after": "A1-E1B",
+    "e1c_initiated": false,
+    "til2_initiated": false,
+    "additional_training": false,
+    "additional_downloads": false,
+    "real_data_pid_lsmi_executed": false,
+    "confirmation_unsealing": false,
+    "proposed_e1c_scope_reference": "acmmm/paper_a/A1E1B_FINAL_HANDOFF.md#3-proposed-e1c-scope-not-initiated-requires-separate-researcher-approval"
+  },
+  "all_checks_passed": true,
+  "gpu_hours": 0.0
+}

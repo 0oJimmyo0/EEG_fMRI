@@ -1,0 +1,77 @@
+{
+  "schema_version": "paper_a_a1e1b_independent_replay_receipt_v1",
+  "status": "VERIFIED",
+  "date": "2026-12-20",
+  "private_results_sha256": "96bcccd9a52c00eca8e16b414cd732177ea0b9f3ee3222542416d3bf6d0323f0",
+  "checks": {
+    "core_numeric": 75413,
+    "provenance_numeric": 551,
+    "gate_checks": 17
+  },
+  "max_abs_diffs": {
+    "core": 2.220446049250313e-16,
+    "forward_logits": 2.384185791015625e-06,
+    "emap_projected": 0.0,
+    "residualized_forward": 7.62939453125e-06,
+    "control_forward": 0.0,
+    "synib_forward": 0.0,
+    "provenance": 7.62939453125e-06
+  },
+  "tolerances": {
+    "core": 1e-08,
+    "forward": 1e-05,
+    "emap": 0.0001,
+    "provenance": 1e-05,
+    "provenance_individual_category_tolerances": {
+      "oracle_logits_and_bundle_hash_rebuild": 1e-09,
+      "control_restandardization": 1e-07,
+      "forward_logits": 1e-05,
+      "emap_projected": 0.0001
+    }
+  },
+  "stages": {
+    "provenance_and_freeze": {
+      "passed": true,
+      "bundle_manifest_sha256": "59a211fe5c9dbceb0d4edfb70c53b5d494226b0fd545333b8a64f49f1bb42001",
+      "feature_sha256": "2c6ac6b995c7b4a07f244100373e12833561a79a98a12e8da2552ec1474d4daf",
+      "role_row_order_hashes": {
+        "source_train": "3e2bdfb7b0114917aa56e2607d108e92cac0519f2ffa791a006cb24f7328ce42",
+        "source_select": "69d522eadf371f52d4024b5135bed48a78c6e6857140618955f871f5ea895b92",
+        "source_assess": "bd719b220654e2c92b3bb92c1040db1b365a437ba854f1daf20e34f5266984d2",
+        "development_assess": "7761935f228170c21aeda2c333c4e74a232590ae8e5df5fb54c8ebc2a6db6c8f"
+      }
+    },
+    "per_seed_forward_selection_metrics_calibration_emap_interventions": {
+      "passed": true,
+      "seeds_replayed": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    "nuisance_oracle_subsets_dependence_residualized_gate_i": {
+      "passed": true,
+      "gate_i_outcome": "GATE_I_DESCRIPTIVE_SCREENING_NOT_MET",
+      "gate_i_passed": false
+    },
+    "fail_closed_negative_checks": {
+      "nonfinite_logits_rejected": true,
+      "invalid_donor_role_closure_rejected": true,
+      "length_mismatch_rejected": true,
+      "corrupted_subset_identity_rejected": true,
+      "corrupted_metric_value_rejected": true
+    }
+  },
+  "gate_i_replay_outcome": "GATE_I_DESCRIPTIVE_SCREENING_NOT_MET",
+  "gate_i_passed": false,
+  "zero_production_acmmm_imports": true,
+  "no_real_data_pid_lsmi_executed": true,
+  "no_confirmation_access": true,
+  "private_artifact_namespace": "acmmm-data/paper_a-a1e1b/replay_v1",
+  "cpu_seconds_self": 12.419414,
+  "cpu_seconds_children": 0.07271,
+  "wall_seconds": 11.450002908706665,
+  "gpu_hours": 0.0
+}

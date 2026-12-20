@@ -1,0 +1,552 @@
+{
+  "schema_version": "paper_a_a1e1b_pre_score_freeze_receipt_v1",
+  "status": "PRE_SCORE_PROTOCOL_FROZEN_VERIFIED",
+  "base_head": "7982804a77b0a4535bce958d05f5cb30767ab716",
+  "scope_preflight_receipt_sha256": "c768f09495ff95a04094738908fd5ed4ff6fd6ed64de1e6f729f6034f6ee35c9",
+  "frozen_contract_sha256": "84b44e1e4fd17bdae929ea1dde1c89ecfcf59ac22bf52f7f31dfbad6315345d9",
+  "frozen_contract": {
+    "schema_version": "paper_a_a1e1b_pre_score_frozen_contract_v1",
+    "stage": "A1-E1B",
+    "status": "FROZEN_BEFORE_ASSESSMENT_SCORING",
+    "base_head": "7982804a77b0a4535bce958d05f5cb30767ab716",
+    "authorization_scope_receipt_namespace": "acmmm-data/paper_a-a1e1b/receipts/e1b_scope_preflight_v1.json",
+    "protocol": {
+      "protocol_manifest_sha256": "27e12281b075d543ea33557ae9fd1b128cbc5b0ad122747809884b52632adb55",
+      "roles": [
+        "source_train",
+        "source_select",
+        "source_assess",
+        "development_assess"
+      ],
+      "primary_assessment_role": "source_assess",
+      "secondary_development_role": "development_assess",
+      "confirmation_role_excluded_and_unacquired": true,
+      "n_classes": 7,
+      "class_names": [
+        "NEU",
+        "HAP",
+        "SAD",
+        "FEA",
+        "DIS",
+        "ANG",
+        "SAR"
+      ],
+      "irony_class_index": 6,
+      "modality_a": "frozen A1-E1A 512-D video features",
+      "modality_b": "frozen A1-E1A 512-D audio (donor-source) features",
+      "environment_id_rule": "verified CremaDIronyAdapter convention: 'src' for source_train/source_select/source_assess, 'tgt' for development_assess",
+      "group_id_rule": "video_speaker_id (verified adapter); role-local donor-connected speaker graph has one component per role",
+      "row_identity_and_order": "Protocol R manifest row_index_in_role order per role; source_train, source_select, source_assess, development_assess concatenated"
+    },
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "approved_families": [
+      "unimodal_a",
+      "unimodal_b",
+      "add_indep",
+      "add_joint",
+      "add_cap",
+      "int_erm",
+      "lowrank_bilinear",
+      "frozen_selected_add_plus_res"
+    ],
+    "comparator_pools": {
+      "UNI_POOL": [
+        "unimodal_a",
+        "unimodal_b"
+      ],
+      "ADD_POOL": [
+        "add_indep",
+        "add_joint",
+        "add_cap"
+      ]
+    },
+    "selection_rule": "selected_uni = argmin UNI_POOL and selected_add = argmin ADD_POOL on source_select group-macro unclipped NLL only; interaction models never selected by outcome",
+    "hyperparameters": {
+      "hidden_dim": 64,
+      "epochs": 80,
+      "lr": 0.001,
+      "weight_decay": 0.001,
+      "capacity_tol": 0.05,
+      "residual_rank": 16,
+      "record_history": true,
+      "return_model_states": true,
+      "temp_log_bounds": [
+        -3.0,
+        3.0
+      ],
+      "emap_max_n": 300,
+      "cc_seed_offset": 3000,
+      "gc_seed_offset": 4000,
+      "confirmation_authorized": false,
+      "run_emap": true,
+      "run_cc": true,
+      "run_gc": true
+    },
+    "fitting_protocol": {
+      "optimizer": "torch.optim.Adam(trainable, lr=1e-3, weight_decay=1e-3) from models_v3p.train_model_v3",
+      "loss": "full-batch cross-entropy on source_train",
+      "epochs": 80,
+      "checkpoint_rule": "minimum source_select micro unclipped NLL (strict <)",
+      "normalization": "source_train-only per-feature mean/std floor 1e-6",
+      "capacity_tolerance": 0.05,
+      "residual_base_frozen_invariant": true,
+      "torch_deterministic_seeding": "torch.manual_seed(seed) and CPU single-thread execution",
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    "synib_vanilla_reference": {
+      "name": "synib_vanilla_frozen_feature",
+      "official_source_sha256": "5d40c11f8440ba0426440a77c7792b24cb2d70440f8c82e426f40821a6efee49",
+      "official_config_sha256": "ea78252e22cc3023f9f8b7c4dba8a043adf8ccb94970174beb8313de138d7ca2",
+      "config_adaptation": "official synib.json model args with l=0.0 (penalty off), num_classes=7, cls_type=mlp, dropout=0.1, synergy_type=gaussian, official multi_loss weights combined=c=g=1",
+      "architecture": "pinned official FusionIBModel_Mask + official FusionTrunkLinear + LinearHead + MLPHead; frozen-feature identity adapters with trainable official MLPHead unimodal heads; frozen A1-E1A 512-D features, no backbone training",
+      "training": {
+        "epochs": 80,
+        "lr": 0.001,
+        "weight_decay": 0.001,
+        "optimizer": "Adam",
+        "selection": "source_select micro unclipped NLL",
+        "standardization": "source_train-only z-score a/b"
+      },
+      "explicitly_not_official_end_to_end_training": true,
+      "reported_separately_not_selected": true
+    },
+    "metrics": {
+      "primary_metric": "float64 stable group-macro unclipped NLL",
+      "reported": "raw and calibrated micro/group-macro NLL, class-balanced NLL, clipped NLL, Brier micro/group, balanced accuracy, macro-F1, accuracy, per-class precision/recall/F1/support, irony(SAR)-class precision/recall/F1/support",
+      "decompositions": {
+        "U": "R(selected_uni)-R(selected_add)",
+        "I": "R(selected_add)-R(int_erm)",
+        "M": "U+I",
+        "identity_tolerance": 1e-12
+      },
+      "raw_and_calibrated": true
+    },
+    "calibration": {
+      "source_role": "source_select only",
+      "model": "scalar temperature T=exp(logT), logT in [-3,3]",
+      "objectives": [
+        "micro unclipped NLL",
+        "group_macro unclipped NLL"
+      ],
+      "default_decomposition_objective": "micro",
+      "sensitivity_objective": "group_macro",
+      "flags_recorded": [
+        "temperature",
+        "log_temperature",
+        "objective at T=1",
+        "boundary |logT|>=2.99",
+        "near_flat <1e-4"
+      ],
+      "never_calibrated_on_assessment": true
+    },
+    "emap": {
+      "official_emap_sha256": "7596430f0e66883bde53310c8c85ca15809abfdaa5e2f99db638248ebc82014e",
+      "detector": "int_erm",
+      "subset_selector": "deterministic group-stratified subset, max_n=300, seed=0..4",
+      "matched_support_only": true,
+      "gaps": "raw and calibrated (both micro and group_macro int_erm temperatures) NLL_group_macro(projected)-NLL_group_macro(original) on identical subset rows",
+      "persist_private": [
+        "subset indices",
+        "projected logits",
+        "original subset logits"
+      ],
+      "public_report": "subset size/hash/gaps, pairwise Jaccard across seeds"
+    },
+    "interventions": {
+      "modes": [
+        "CC class-conditional (environment x class)",
+        "GC group-conditioned (environment x group x class)"
+      ],
+      "target_roles": [
+        "source_assess",
+        "development_assess"
+      ],
+      "permuted_modality": "modality_b (audio)",
+      "seeds": {
+        "cc": "3000+seed",
+        "gc": "4000+seed"
+      },
+      "reuse": "verified interventions.py + til1h_hac_runner _verify_donor_and_intervention + Q0 changed-feature fraction",
+      "reporting": "changed pair count/fraction, actual changed-feature count/fraction, effectiveness/status/reason, per-model repaired-original NLL shifts, unimodal_a invariance"
+    },
+    "nuisance_and_oracle_controls": {
+      "observable_nuisance_columns": [
+        "wav_duration_seconds",
+        "frame_count",
+        "wav_rms",
+        "wav_zero_crossing_rate",
+        "wav_bytes",
+        "frames_total_bytes",
+        "wav_sample_rate",
+        "wav_channels",
+        "wav_bits_per_sample"
+      ],
+      "control_feature_sets": {
+        "metadata_only_nuisance_9": [
+          "wav_duration_seconds",
+          "frame_count",
+          "wav_rms",
+          "wav_zero_crossing_rate",
+          "wav_bytes",
+          "frames_total_bytes",
+          "wav_sample_rate",
+          "wav_channels",
+          "wav_bits_per_sample"
+        ],
+        "audio_construction_shortcut_7": [
+          "wav_duration_seconds",
+          "wav_rms",
+          "wav_zero_crossing_rate",
+          "wav_bytes",
+          "wav_sample_rate",
+          "wav_channels",
+          "wav_bits_per_sample"
+        ],
+        "video_construction_shortcut_2": [
+          "frame_count",
+          "frames_total_bytes"
+        ],
+        "speaker_donor_frequency_2": [
+          "speaker_role_frequency",
+          "donor_role_frequency"
+        ]
+      },
+      "control_readout": "approved UnimodalMLP, same hidden64/epochs80/lr1e-3/wd1e-3/Adam/source_train-only standardization/source_select micro-NLL selection, seeds0..4",
+      "speaker_donor_frequency_definition": "within-role fraction of rows sharing the row video speaker and within-role fraction sharing the row audio_source_clip_id (unsupervised metadata frequencies, computed per role; no speaker IDs as features)",
+      "duration_frame_stratified": "source_train quartile bins of wav_duration_seconds and frame_count; per-bin support/group-macro/micro I; suppress comparative claims for bins <20 rows or <5 groups",
+      "leave_one": "leave-one-video-speaker and leave-one-donor-audio-source groups recompute group-macro selected_add/int_erm I on evaluation roles, descriptive ranges only",
+      "residualization": "OLS with intercept on 9 observable nuisance predictors fit source_train only per feature dimension; all approved readouts refit on residualized features with identical protocol; residualized raw I is Gate I shortcut check",
+      "privileged_oracle_controls_only": [
+        "oracle_original_emotion",
+        "oracle_donor_original_emotion",
+        "oracle_is_ironic",
+        "oracle_metadata_joint",
+        "oracle_true_label_identity"
+      ],
+      "oracle_definitions": "source_train Laplace-smoothed empirical conditional-label log-probability lookup for original_emotion, donor_original_emotion, is_ironic, and their joint category; oracle_true_label_identity = true-label one-hot logit-30 upper bound; never ordinary predictive features",
+      "forbidden_ordinary_features": [
+        "label",
+        "is_ironic",
+        "donor_clip",
+        "audio_clip",
+        "audio_source_clip_id",
+        "original_emotion",
+        "donor_original_emotion",
+        "video_speaker_id",
+        "audio_speaker_id",
+        "speaker",
+        "speaker_id",
+        "donor"
+      ]
+    },
+    "fixed_unimodal_error_subsets": {
+      "primary": "evaluation rows misclassified by all source-trained unimodal_a and unimodal_b predictors across all seeds0..4 (10 predictors)",
+      "sensitivity": [
+        "unimodal_a majority-of-5-seeds wrong",
+        "unimodal_b majority-of-5-seeds wrong",
+        "both modalities majority wrong"
+      ],
+      "assignment": "uses only frozen predictions/true labels after feature freeze; never model fitting/selection/calibration",
+      "reporting": "support, per-group count min/max, all-model per-seed/mean accuracy/macro-F1/Brier/group-macro NLL; suppress comparative claims if support<20 or groups<5; never replaces whole-role group-macro NLL"
+    },
+    "dependence_uncertainty": {
+      "rule": "Each role has one donor-connected speaker component; no independent-speaker bootstrap significance or naive p-values",
+      "primary_report": "paired descriptive group effects (video speaker groups) and readout-seed variability separately",
+      "single_component_verified": true
+    },
+    "gate_i_frozen_screening": {
+      "primary_role": "source_assess",
+      "secondary_role_reported_not_gate": "development_assess",
+      "C1": "mean source_assess raw I >= 0.02 nats",
+      "C2": "raw I > 0 in at least 4/5 readout seeds",
+      "C3": "mean calibrated I > 0 under both micro and group_macro source_select temperature objectives",
+      "C4": "all comparator, provenance, leakage, and capacity checks pass",
+      "C5": "no unresolved material shortcut confounding: (a) best nuisance/metadata-only shortcut model mean source_assess group-macro NLL does not beat mean selected_add NLL by >=0.02 nats (selected_add_mean - best_shortcut_mean < 0.02), and (b) nuisance-residualized sensitivity mean source_assess raw I >= 0.02 with positive I in >=4/5 seeds",
+      "interpretation": "descriptive screening criteria, not statistical confirmation; development cannot establish positive control; confirmation remains sealed/unacquired; Gate D pending E1C; no PID synergy inference from predictive I or EMAP"
+    },
+    "independent_verification_requirements": [
+      "zero production acmmm imports (AST test)",
+      "independent model forwards from saved states/features/normalization",
+      "independent comparator selection",
+      "independent all metrics and per-class/irony metrics",
+      "independent calibration objectives micro/group_macro and calibrated decompositions",
+      "independent matched-support EMAP subset and projection using official hash-pinned emap.py",
+      "independent donor intervention validity/counts/changed-feature fractions/shifts",
+      "independent nuisance/oracle/control/residualized/fixed-subset/uncertainty/Gate-I checks",
+      "provenance hash checks and fail-closed negative tests"
+    ],
+    "resource_caps": {
+      "cpu_core_hours": 16.0,
+      "gpu_a6000_hours": 2.0,
+      "additional_storage_bytes": 5368709120,
+      "zero_downloads": true,
+      "zero_backbone_training": true,
+      "zero_real_pid_lsmi": true,
+      "zero_confirmation_access": true
+    },
+    "commands": {
+      "B0_pre_score_freeze": "NATIVE_PY -m acmmm.paper_a.a1e1b_pre_score_freeze --stage-root STAGE",
+      "B1_predictive_diagnostics": "OMP/MKL/OPENBLAS/TORCH_NUM_THREADS=1 NATIVE_PY -m acmmm.paper_a.a1e1b_predictive_diagnostics --stage-root STAGE",
+      "B2_independent_replay": "OMP/MKL/OPENBLAS/TORCH_NUM_THREADS=1 NATIVE_PY -m acmmm.paper_a.a1e1b_independent_replay --stage-root STAGE",
+      "resource_accounting": "NATIVE_PY -m acmmm.paper_a.a1e1b_resource_accounting --stage-root STAGE"
+    },
+    "code_hashes_at_freeze": {
+      "acmmm/paper_a/a1e1b_core.py": "3a6134537ac2c7e7fd507f4d76b8a041e56255ede3a9c78d174f6c708f540516",
+      "acmmm/paper_a/a1e1b_pre_score_freeze.py": "3de801d5909ec42a9ae4ed0c7b0f27e59135315a6949dd381690382d3a6ab7d5",
+      "acmmm/paper_a/a1e1b_predictive_diagnostics.py": "07a482994f0d556ef592a41931980bc158a3a06f692e497b93988dfc28593cd5",
+      "acmmm/paper_a/a1e1b_independent_replay.py": "f23acf793f491f570b41e1b8b91a6172e43bc27ccc8d2e5667ba553d14ec8a0d",
+      "acmmm/paper_a/a1e1b_resource_accounting.py": "ec92701bada1f21539e71b22ec8e5d4d4aaddee122d4122f3499f140eb12502d"
+    },
+    "reuse_file_hashes_verified": {
+      "acmmm/paper_a/adapter.py": "125dcfd521b78ad55911dbb465aaa34b1c4a2b8c75d26ba4e1412882584c3b35",
+      "acmmm/paper_a/q0_safeguards.py": "557c6a2a28f1266df85d2156a5ea3641c5f18496445b657dc4ab79d9ea57571f",
+      "acmmm/paper_a/benchmark_adapters.py": "cffa5459d960feb0b37e6cae817fa8d956002cb9e57ffd14e4456f66217f9251",
+      "acmmm/til/baselines/models_v3p.py": "54a01e47f2f184785db0fc80ebe557f2f5238ceb9d395100dac7e5e34e0df1aa",
+      "acmmm/til/baselines/models_v2.py": "976d1f852ac203dff5f59b8ec5be129709e97695adb04782f3c4f2452f52a346",
+      "acmmm/til/baselines/models.py": "00cb74021c9d02844553f35ad201204d174c4fd1741a5113d14a7fe810a78494",
+      "acmmm/til/diagnostics/interventions.py": "e436e84104c22e59150e91316c1f57786309deec33d8028c231d87c37ac8a786",
+      "acmmm/til/diagnostics/til1h_hac_runner.py": "c46e7742e7951b39714fde2ce479761ddea464d0efa515c07764c5aa629bd5a3"
+    },
+    "pinned_external_reference_hashes_verified": {
+      "acmmm-data/til-refs/EMAP_EMNLP2020/emap.py": "7596430f0e66883bde53310c8c85ca15809abfdaa5e2f99db638248ebc82014e",
+      "acmmm-data/paper_a-a1q/refs/SynIB/src/synib/models/vlm/synib_mask_model.py": "5d40c11f8440ba0426440a77c7792b24cb2d70440f8c82e426f40821a6efee49",
+      "acmmm-data/paper_a-a1q/refs/SynIB/run/configs/cremad/synib.json": "ea78252e22cc3023f9f8b7c4dba8a043adf8ccb94970174beb8313de138d7ca2"
+    },
+    "capacity_precheck": {
+      "d_a": 512,
+      "d_b": 512,
+      "n_classes": 7,
+      "hidden_dim": 64,
+      "int_erm_param_count": 70215,
+      "add_cap_hidden_dim": 60,
+      "add_cap_param_count": 69727,
+      "add_cap_relative_param_difference": 0.006950081891333761,
+      "add_cap_within_5pct": true,
+      "lowrank_bilinear": {
+        "hidden_dim": 64,
+        "rank": 27,
+        "param_count": 70226,
+        "target_param_count": 70215,
+        "relative_param_difference": 0.0001566616819767856,
+        "abs_param_difference": 11
+      },
+      "all_within_5pct": true
+    },
+    "stop_after": "A1-E1B; do not initiate E1C, TIL-2, additional training, or confirmation unsealing"
+  },
+  "input_provenance_summary": {
+    "protocol_manifest_sha256": "27e12281b075d543ea33557ae9fd1b128cbc5b0ad122747809884b52632adb55",
+    "protocol_rows_total": 4920,
+    "role_rows": {
+      "source_train": 2753,
+      "source_select": 628,
+      "source_assess": 661,
+      "development_assess": 878
+    },
+    "role_label_counts": {
+      "source_train": {
+        "NEU": 407,
+        "HAP": 488,
+        "SAD": 334,
+        "FEA": 353,
+        "DIS": 341,
+        "ANG": 371,
+        "SAR": 459
+      },
+      "source_select": {
+        "NEU": 87,
+        "HAP": 109,
+        "SAD": 74,
+        "FEA": 81,
+        "DIS": 81,
+        "ANG": 91,
+        "SAR": 105
+      },
+      "source_assess": {
+        "NEU": 98,
+        "HAP": 116,
+        "SAD": 78,
+        "FEA": 83,
+        "DIS": 79,
+        "ANG": 97,
+        "SAR": 110
+      },
+      "development_assess": {
+        "NEU": 127,
+        "HAP": 155,
+        "SAD": 95,
+        "FEA": 119,
+        "DIS": 116,
+        "ANG": 120,
+        "SAR": 146
+      }
+    },
+    "role_component_counts": {
+      "source_train": {
+        "n_speakers": 43,
+        "n_components": 1,
+        "component_sizes_sorted": [
+          43
+        ],
+        "single_donor_connected_component": true,
+        "n_unique_video_speakers": 43,
+        "n_unique_audio_speakers": 43,
+        "n_unique_donor_audio_sources": 2357
+      },
+      "source_select": {
+        "n_speakers": 10,
+        "n_components": 1,
+        "component_sizes_sorted": [
+          10
+        ],
+        "single_donor_connected_component": true,
+        "n_unique_video_speakers": 10,
+        "n_unique_audio_speakers": 10,
+        "n_unique_donor_audio_sources": 536
+      },
+      "source_assess": {
+        "n_speakers": 10,
+        "n_components": 1,
+        "component_sizes_sorted": [
+          10
+        ],
+        "single_donor_connected_component": true,
+        "n_unique_video_speakers": 10,
+        "n_unique_audio_speakers": 10,
+        "n_unique_donor_audio_sources": 562
+      },
+      "development_assess": {
+        "n_speakers": 14,
+        "n_components": 1,
+        "component_sizes_sorted": [
+          14
+        ],
+        "single_donor_connected_component": true,
+        "n_unique_video_speakers": 14,
+        "n_unique_audio_speakers": 14,
+        "n_unique_donor_audio_sources": 752
+      }
+    },
+    "role_family_disjointness": {
+      "video_speaker_id": {
+        "n_roles": 4,
+        "n_groups_total": 77,
+        "pairwise_disjoint": true
+      },
+      "audio_speaker_id": {
+        "n_roles": 4,
+        "n_groups_total": 77,
+        "pairwise_disjoint": true
+      },
+      "video_clip_id": {
+        "n_roles": 4,
+        "n_groups_total": 4920,
+        "pairwise_disjoint": true
+      },
+      "audio_source_clip_id": {
+        "n_roles": 4,
+        "n_groups_total": 4207,
+        "pairwise_disjoint": true
+      }
+    },
+    "confirmation_roles_present": 0,
+    "confirmation_rows_accessed": 0,
+    "all_roles_full_class_coverage": true,
+    "all_donor_role_closed": true,
+    "contradiction_map_verified": true,
+    "metadata_csv_sha256": "8192d5faaeabf1bda31871a673b27ab71ad58e4da30c0628e61b8b3527ce9bef",
+    "nuisance_columns": [
+      "wav_duration_seconds",
+      "frame_count",
+      "wav_rms",
+      "wav_zero_crossing_rate",
+      "wav_bytes",
+      "frames_total_bytes",
+      "wav_sample_rate",
+      "wav_channels",
+      "wav_bits_per_sample"
+    ],
+    "forbidden_ordinary_features": [
+      "label",
+      "is_ironic",
+      "donor_clip",
+      "audio_clip",
+      "audio_source_clip_id",
+      "original_emotion",
+      "donor_original_emotion",
+      "video_speaker_id",
+      "audio_speaker_id",
+      "speaker",
+      "speaker_id",
+      "donor"
+    ],
+    "feature_receipt_sha256": "a32bd87631e7b95ae3bd16a68741e07497f786fcc4a6c8173eda66b5fd2cbfb2",
+    "training_verification_receipt_sha256": "0002ffd1c58b74ea98758297229a2740bc0fb6ffe42283f5c9a66bc0b24ca395",
+    "feature_hashes": {
+      "audio": {
+        "source_train": "9414d4aeb96d9d221e644432c92afca00fc3d8b77209fd0f80d1ef170cd18128",
+        "source_select": "3534a5679df8cf7b249e5d0cfb398b98470c8134fff5e82b826d3e8d75729e56",
+        "source_assess": "92e74f06964ae3f55bb472be9f0a5a73ae63828a889420e28374c87f3ff25617",
+        "development_assess": "042ef3802412557d95be59dcf6de28c0a14ee54ee8668c38f60b7fdabd37a642"
+      },
+      "video": {
+        "source_train": "ffb48a81af3769d7ac7b3f9b1118e7bfe8885a06ac47e9f3cb9ba521d992c7bb",
+        "source_select": "d5a06d1ff515c3634e6e3a9c474b0ba3db7be62439f07e106959550a09b51d7e",
+        "source_assess": "d855657f088f19e6f5d4262d7c8470da6ec7152104db6fd1f250671f737b9e9f",
+        "development_assess": "5dd63d9ac444e8fc88026514fd7417488a600a0c66f26a489c94667ed30118eb"
+      }
+    },
+    "role_row_order_hashes": {
+      "source_train": "3e2bdfb7b0114917aa56e2607d108e92cac0519f2ffa791a006cb24f7328ce42",
+      "source_select": "69d522eadf371f52d4024b5135bed48a78c6e6857140618955f871f5ea895b92",
+      "source_assess": "bd719b220654e2c92b3bb92c1040db1b365a437ba854f1daf20e34f5266984d2",
+      "development_assess": "7761935f228170c21aeda2c333c4e74a232590ae8e5df5fb54c8ebc2a6db6c8f"
+    },
+    "checkpoint_provenance": {
+      "audio": {
+        "selected_state_dict_path_namespace": "acmmm-data/paper_a-a1e1a/training/runs/audio_seed0/selected_best_accuracy_state_dict.pt",
+        "selected_state_dict_file_sha256": "92ced4cd7d24b30a938352a88ea252f40ad9251fff8ca8dfc0102a5fc7dc93da",
+        "selected_state_sha256": "3aa1c9b0e29aa76039f15873aedd4879d447d68402a0cc387a6c96be59ab3854",
+        "official_checkpoint_sha256": "1a56cd924af63d41bc562f954a90f09f5a3d439517a0422e8a56ac048ee0e81c",
+        "selected_state_file_bytes": 44776651,
+        "n_state_keys": 122
+      },
+      "video": {
+        "selected_state_dict_path_namespace": "acmmm-data/paper_a-a1e1a/training/runs/video_seed0/selected_best_accuracy_state_dict.pt",
+        "selected_state_dict_file_sha256": "8ca89d0c3e98c90362e6790e5c327d1a9f0bd5f943330ea4d68db4a62f814657",
+        "selected_state_sha256": "d5da0a675d3c1b312c9900cd650159a5fb71b586a8d062d2512bf334d573aaac",
+        "official_checkpoint_sha256": "ab46c2d63412eb9f87b4f5327df6efa947e9e9cd954b1b01a0beb45a271552e2",
+        "selected_state_file_bytes": 44801931,
+        "n_state_keys": 122
+      }
+    },
+    "modality_a_meaning": "frozen A1-E1A 512-D video features",
+    "modality_b_meaning": "frozen A1-E1A 512-D audio (donor-source) features"
+  },
+  "fail_closed_negative_checks": {
+    "duplicate_sample_id_rejected": true,
+    "role_group_leakage_rejected": true,
+    "nonfinite_feature_rejected": true,
+    "invalid_role_rejected": true
+  },
+  "all_pre_score_checks_passed": true,
+  "no_assessment_scoring_or_fitting_executed": true,
+  "private_results_sha256": "9b6cec3130a4c0d93d699fe174d32c8a0c4336847362de93e31617b728ab695c",
+  "private_artifact_namespace": "acmmm-data/paper_a-a1e1b/reference_v1",
+  "cpu_seconds_self": 3.990772,
+  "cpu_seconds_children": 0.075708,
+  "wall_seconds": 3.038205146789551,
+  "gpu_hours": 0.0
+}
