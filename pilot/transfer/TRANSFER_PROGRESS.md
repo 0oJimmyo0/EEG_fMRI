@@ -17,7 +17,7 @@ Primary evidence: verified P1, P2, P3 and P4-B0 same-cohort discovery results
 (common-reference NMSE and representation-by-allocation interaction). See
 `PROJECT_SCOPE.md` and `docs/EVIDENCE_REGISTRY.md`.
 
-## Current Stage & Status (P6-A0 complete; STOP after P6-A0; P6-A1 not authorized; locked-test partition EXPOSED, 2026-12-19)
+## Current Stage & Status (P6-A1 complete — technical runtime qualification only; independent verification PASS; STOP after P6-A1; locked-test partition EXPOSED, 2026-12-20)
 
 - **P1–P3 COMPLETE; P4-B0 COMPLETE; P4-B1 BLOCKED; P4-R COMPLETE
   (NATVIEW infeasible under tested gates); P4-S0 COMPLETE — accepted `NO-GO`
@@ -34,6 +34,37 @@ Primary evidence: verified P1, P2, P3 and P4-B0 same-cohort discovery results
   rescue, new checkpoints/refits or manuscript-driven model change is authorized
   now; the five locked-test participants/eight scans are EXPOSED, not
   untouched/pristine or independent external data.**
+- **P6-A1 COMPLETE — official foundation model implementation, temporal
+  harmonization and runtime qualification; technical only; independent
+  verification PASS (`797 checks / 0 failures`); STOP after P6-A1.** Frozen
+  config v4 SHA-256
+  `983b5ca0fce678d03a3434d10bcb127eeb890d224efc2e6841be35e5a1cc403b`
+  and protocol v4 SHA-256
+  `cb92ebf6aa3573ea35dbcbf01f14b9f7c05187f795313ce79dd4ab57da460bcd`;
+  public-safe deliverables under `pilot/transfer/p6/p6a1/` include all 17
+  required reports/JSONs, adapters, fixtures/tests, independent verifier and
+  receipts. Runtime-qualified and independently accepted: C1, C2, F1 CBraMod,
+  F2 LaBraM, M1 UBM (Track A) and M2 Brain-OF (native 256-d only). Blocked:
+  F3 EEGPT `CONDITIONAL_TECHNICAL_GATE_FAILED` (unresolved official Figshare
+  checkpoint provenance/license); F4 REVE `CONDITIONAL_TECHNICAL_GATE_FAILED`
+  with `BLOCKED_PENDING_LICENSE_ACCEPTANCE` (exact responsible-use license
+  terms recorded; no acceptance/download/env; optional P6-A1b addendum proposed
+  only and NOT AUTHORIZED); neither is a negative scientific result. Technical
+  amendment history v2/v3/v4 and M2 `router.counts`/`mne==1.13.2` repairs
+  documented; targeted independent A6000 UBM precision job `15454683`
+  quantitatively reconciled bf16 varlen-attention discrepancy; resources
+  satisfied (transfer `730,585,865 B`; measured SLURM CPU `0.301389 core-h` +
+  conservative interactive estimate `1.00 h`; measured A6000 GPU `0.150833 h`;
+  max concurrent A6000 `1`; current private storage ~`5.03 GB` apparent /
+  ~`8.8 GB` du; zero new neural payload; historical peak storage not
+  monitored/not claimed). `ds003768` `NO_DOCUMENTED_ACM_MM_EXPOSURE` preserved
+  separately from `ds006040`; locked-test EXPOSED, development closed, P4-S0
+  NO-GO, NATVIEW infeasible and ACM MM isolation preserved. Zero BOLD target
+  decoding, scientific fitting/scoring, neural training, full-cohort
+  extraction, five-seed execution, development/exposed-test access, new neural
+  payload acquisition, ACM MM modification or automatic progression. P6-A1b/
+  P6-B0/P6-B1/P6-C/P6-D/P7 remain **NOT AUTHORIZED**; STOP after P6-A1.
+
 - **P6-A0 COMPLETE — foundation model source qualification and research
   expansion planning; source/metadata/planning only; STOP after P6-A0.**
   Verified starting commit `c225517189b3901b3d6e78391f6ccfcc714c32ad`, branch
@@ -188,6 +219,85 @@ Primary evidence: verified P1, P2, P3 and P4-B0 same-cohort discovery results
   below are historical, not current authorized work. Detailed history has also
   been consolidated in `docs/RESEARCH_HISTORY.md`; full pre-R0 `MEMORY.md` is
   preserved at `docs/history/MEMORY_PRE_R0.md`.
+
+## P6-A1 Official Foundation Model Implementation, Temporal Harmonization and Runtime Qualification (2026-12-19/20)
+
+- **Status:** COMPLETE — bounded technical source/implementation/runtime
+  qualification only; independent verification PASS (`p6a1_independent_verify.py`
+  final `797 checks / 0 failures`); **STOP after P6-A1; P6-A1b/P6-B0/P6-B1/
+  P6-C/P6-D/P7 NOT AUTHORIZED.** Base commit
+  `aa0d960e126005bbb8da8d03b8b1a413f91666d2` on `codex/t0-transfer` (draft PR
+  #3); frozen config v4
+  `983b5ca0fce678d03a3434d10bcb127eeb890d224efc2e6841be35e5a1cc403b`
+  and protocol v4
+  `cb92ebf6aa3573ea35dbcbf01f14b9f7c05187f795313ce79dd4ab57da460bcd`
+  preserved; v1–v4 technical amendment history documented in
+  `P6A1_EXTERNAL_AUDIT_AMENDMENTS.md` (no v5).
+- **Deliverables & contracts:** 17 required reports/JSONs,
+  `p6a1_common.py`, `p6a1_data.py`, conventional/pooling/support/model
+  adapters, qualification drivers, `test_p6a1.py` (13/13 synthetic/contract
+  tests PASS), `p6a1_independent_verify.py`, `P6A1_INDEPENDENT_VERIFICATION_RECEIPT.json`
+  and `P6A1_VERIFICATION_RECEIPT.json` under `pilot/transfer/p6/p6a1/`.
+  Qualified and independently accepted: C1 (`C1_ORDERED4_19CH` 380-d /
+  `C1_GLOBAL_MEAN_19CH` 95-d; historical 26ch parity 520-d); C2
+  (`C2_ORDERED4_19CH` 1140-d / `C2_GLOBAL_MEAN_19CH` 285-d; 26ch parity
+  1924-d); F1 CBraMod (`CBRA_MOD_ORDERED4_800` 800-d /
+  `CBRA_MOD_GLOBAL_200` 200-d; official rev
+  `b9e96100…e32a`, checkpoint 19,775,842 B); F2 LaBraM
+  (`LABRAM_ORDERED4_800` 800-d / `LABRAM_GLOBAL_200` 200-d; official rev
+  `c431221e…0548`, checkpoint 96,612,769 B); M1 UBM (`UBM_ORDERED2_1536`
+  1536-d / `UBM_GLOBAL_768` 768-d; official rev `8bb91c7d…bad0ed`, checkpoint
+  521,567,528 B + config 56,728 B; Track A official Processor; Track-B smoke
+  only; overlap `UNKNOWN_INSUFFICIENT_DISCLOSURE`); M2 Brain-OF native
+  (`BRAINOF_NATIVE_256` 256-d only, no explicit temporal bins; official rev
+  `4b6f4e11…624c`, checkpoint 204,450,919 B; dataset-count discrepancy
+  unresolved). F3 EEGPT `CONDITIONAL_TECHNICAL_GATE_FAILED` (unresolved
+  official Figshare checkpoint provenance/license; no checkpoint/env/runtime;
+  not a negative scientific result); F4 REVE `CONDITIONAL_TECHNICAL_GATE_FAILED`
+  with `BLOCKED_PENDING_LICENSE_ACCEPTANCE` (exact responsible-use license
+  terms/source link recorded; no acceptance/download/env; not a negative
+  scientific result; optional P6-A1b addendum proposed only and NOT
+  AUTHORIZED).
+- **Verification/fidelity/amendments:** config/protocol v1–v4 hashes, official
+  source revisions/model source hashes, checkpoint SHA-256/bytes, checkpoint
+  loading coverage, historical 16-s pre-trigger support/501 rows/alignment,
+  C1/C2 independent references exact, temporal pooling independent references
+  exact, historical 26ch cache parity zero failing elements, private receipt
+  integrity, authorized training-role boundaries, public-safety scan and
+  structured statuses all PASS. UBM amendment v4 root cause independently
+  confirmed by targeted A6000 job `15454683` (A6000 cc8.6; 24 varlen calls q/k/v
+  dtype `torch.bfloat16`; normal GPU b2-vs-b1 max abs `0.0090666`, normal
+  GPU-vs-CPU `0.010486`, forced non-varlen fp32 SDPA b2-vs-b1 `4.649e-6`,
+  reconciliation to official Ampere bf16 attention path). Brain-OF
+  `router.counts` diagnostic buffers verified mutable during forward (16
+  buffers) while all named parameters/`probs_correction_bias` bitwise unchanged,
+  manual counts perturbation output delta `0.0`, intervening-repeat `0.0`,
+  batch/order differences within tolerance; `update_bias` only invoked in
+  official training engine loops; `mne==1.13.2` isolated-venv repair and failed
+  jobs `15454034`/`15454045` documented. F2 v3 fp16 amendment preserved
+  separately.
+- **Resources & failed attempts:** all 25 `p6a1*` SLURM jobs recorded including
+  failed/cancelled/debug/independent verification attempts in
+  `P6A1_RESOURCE_LEDGER.md`; new checkpoint/source transfer `730,585,865 B`
+  ≤2.0 GB; measured SLURM CPU `0.301389 core-h` + conservative interactive
+  estimate `1.00 h` (cap 12); measured A6000 GPU `0.150833 h` (cap 6); max
+  concurrent A6000 `1`; current private storage ~`5.03 GB` apparent / ~`8.8 GB`
+  du (cap 30 GB; historical peak storage not monitored/not claimed); conditional
+  CPU conservative total `0.838056 core-h` (M1 `0.612222`, M2 `0.225833`; caps
+  2.5 each/7.5 total); final verification/closeout `0.266667 core-h` ≤1.5;
+  dependency download estimate `125,719,863 B` separate; zero new neural
+  payload.
+- **Boundaries/proposals:** only 3 authorized training-role scans/EEG
+  inputs/timing read; BOLD targets never opened/decoded; development closed;
+  locked-test EXPOSED; P4-S0 NO-GO, NATVIEW
+  `INFEASIBLE_UNDER_FROZEN_ELIGIBILITY`, ACM MM isolation and all P1–P5/P6-A0
+  historical files preserved. `ds003768` `NO_DOCUMENTED_ACM_MM_EXPOSURE`
+  preserved separately from `ds006040` restrictions. `P6A1_NEXT_STAGE_PROPOSAL.md`
+  proposes P7-A0 metadata-only ds003768 prioritization, P6-B0 protocol freeze
+  using independently qualified representations, pooling/readout/random/
+  mechanistic controls, revised projections and optional P6-A1b REVE
+  addendum; all subsequent stages remain **NOT AUTHORIZED** and must not execute
+  automatically. **STOP after P6-A1.**
 
 ## P6-A0 Foundation Model Source Qualification and Research Expansion Planning (2026-12-19)
 

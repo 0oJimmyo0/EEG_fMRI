@@ -3,10 +3,10 @@
 ## 1. Current Objective & Authorization
 
 - **Track/branch/worktree:** ICME/ICML working direction on `codex/t0-transfer`
-  at `.work/t0-transfer` (draft PR #3). Latest verified starting HEAD before
-  P6-A0: `c225517189b3901b3d6e78391f6ccfcc714c32ad` (P5-B1 complete; remote
-  branch and PR #3 head matched at P6-A0 audit start). P6-A0 completed source
-  qualification/planning only and STOPPED; P6-A1 is **not authorized**.
+  at `.work/t0-transfer` (draft PR #3). Latest verified base commit for P6-A1:
+  `aa0d960e126005bbb8da8d03b8b1a413f91666d2` (P5-B1 complete; P6-A0 complete;
+  P6-A1 complete technical qualification only and STOPPED after verified
+  independent closeout; P6-A1b/P6-B0/P6-B1/P6-C/P6-D/P7 **not authorized**).
 - **Working title:** *More Subjects or More Samples? Representation-Dependent
   Supervision Allocation for EEG-to-fMRI Prediction*.
 - **Primary question:** At fixed total paired-supervision budget, how does
@@ -31,19 +31,80 @@
   locked-test internal confirmation and independent read-only verification are
   COMPLETE — frozen classification
   `INTERNAL_HELD_OUT_DIRECTIONAL_CONFIRMATION_BOUNDED`, locked-test partition
-  EXPOSED; P6-A0 source qualification/planning COMPLETE — STOP after P6-A0,
-  P6-A1 NOT AUTHORIZED.** P6-A0 performed source inspection, metadata
-  retrieval, lightweight local verification and planning only (zero dataset
-  payload, checkpoint downloads, GPU/Slurm jobs, scientific fitting/scoring,
-  development/exposed-test access, shared-env changes or ACM MM changes);
-  source-level feasibility is not runtime qualification. No further
-  locked-test/development payload access, P5-B1 rerun/additional locked-test
-  analysis, external validation, rescue, new checkpoints/refits or
-  manuscript-driven model change is authorized now; the exposed five
-  locked-test participants/eight scans must not be described as
-  untouched/pristine or external data.
+  EXPOSED; P6-A0 source qualification/planning COMPLETE; P6-A1 official
+  foundation model implementation, temporal harmonization and runtime
+  qualification COMPLETE — technical only, independent verification PASS
+  (`797 checks / 0 failures`), STOP after P6-A1; P6-A1b/P6-B0/P6-B1/P6-C/P6-D/
+  P7 NOT AUTHORIZED.** P6-A1 executed zero BOLD target decoding, scientific
+  fitting/scoring, neural training, full-cohort extraction, five-seed
+  random-control execution, development/exposed-test access, external neural
+  payload acquisition, ACM MM modification, shared-environment edits or
+  automatic progression; source/runtime qualification is not scientific
+  BOLD-prediction utility. No further locked-test/development payload access,
+  P5-B1 rerun/additional locked-test analysis, external validation, rescue,
+  new checkpoints/refits or manuscript-driven model change is authorized now;
+  the exposed five locked-test participants/eight scans must not be described
+  as untouched/pristine or external data.
 
 ## 2. Current Stage
+
+- **P6-A1 COMPLETE — OFFICIAL FOUNDATION MODEL IMPLEMENTATION, TEMPORAL
+  HARMONIZATION AND RUNTIME QUALIFICATION; TECHNICAL ONLY; INDEPENDENT
+  VERIFICATION PASS (`797 checks / 0 failures`); STOP AFTER P6-A1.** Frozen
+  config v4 SHA-256
+  `983b5ca0fce678d03a3434d10bcb127eeb890d224efc2e6841be35e5a1cc403b`
+  and protocol v4 SHA-256
+  `cb92ebf6aa3573ea35dbcbf01f14b9f7c05187f795313ce79dd4ab57da460bcd`
+  preserved; technical amendment history v2 (prospective naming cleanup),
+  v3 (F2 fp16 cross-batch tolerance after root-cause debug), v4 (M1 official
+  Ampere bf16 varlen-attention tolerance after root-cause debug) documented in
+  `pilot/transfer/p6/p6a1/P6A1_EXTERNAL_AUDIT_AMENDMENTS.md`; no v5 created.
+  All 17 required public-safe deliverables plus adapters/fixtures/tests,
+  independent verifier `p6a1_independent_verify.py` and public-safe receipts
+  under `pilot/transfer/p6/p6a1/`. Qualified and independently accepted
+  representations: C1 band power (`C1_ORDERED4_19CH` 380-d primary,
+  `C1_GLOBAL_MEAN_19CH` 95-d supporting; historical 26ch parity 520-d); C2
+  band power + log-Euclidean Ledoit-Wolf covariance
+  (`C2_ORDERED4_19CH` 1140-d primary, `C2_GLOBAL_MEAN_19CH` 285-d supporting;
+  historical 26ch parity 1924-d); F1 CBraMod (`CBRA_MOD_ORDERED4_800` 800-d /
+  `CBRA_MOD_GLOBAL_200` 200-d); F2 LaBraM (`LABRAM_ORDERED4_800` 800-d /
+  `LABRAM_GLOBAL_200` 200-d); M1 UBM (`UBM_ORDERED2_1536` 1536-d /
+  `UBM_GLOBAL_768` 768-d, Track A official Processor; Track-B smoke only);
+  M2 Brain-OF native (`BRAINOF_NATIVE_256` 256-d only; no explicit temporal-bin
+  output). F3 EEGPT `CONDITIONAL_TECHNICAL_GATE_FAILED` — unresolved official
+  Figshare checkpoint provenance/license, no checkpoint/env/runtime, not a
+  negative scientific result, troubleshooting not reopened. F4 REVE
+  `CONDITIONAL_TECHNICAL_GATE_FAILED` with `BLOCKED_PENDING_LICENSE_ACCEPTANCE`
+  — custom responsible-use license requirement and official link recorded; no
+  license accepted, checkpoint downloaded or env created; not a negative
+  scientific result; optional P6-A1b REVE addendum proposed only and NOT
+  AUTHORIZED. Independent verification includes UBM precision audit: official
+  `neuraltrain 0.5.0` `_titan.Attention` Ampere cc≥8 varlen path casts q/k/v to
+  `torch.bfloat16`; targeted A6000 job `15454683` captured 24 calls dtype
+  `torch.bfloat16`, normal GPU b2-vs-b1 max abs `0.0090666`, normal GPU-vs-CPU
+  `0.010486`, forced non-varlen fp32 SDPA b2-vs-b1 `4.649e-6`, reconciliation
+  to official bf16 path; Brain-OF state/telemetry verification: 16 mutable
+  `.router.counts` diagnostic buffers change during forward while all named
+  parameters and `probs_correction_bias` are bitwise unchanged, manual counts
+  perturbation changes output `0.0`, intervening-repeat `0.0`, batch/order
+  differences small within tolerance; `update_bias` only called in official
+  training engines. M2 `mne==1.13.2` repair documented with failed jobs
+  `15454034`/`15454045`. Resource reconciliation: new checkpoint/source
+  transfer `730,585,865 B` (cap 2.0 GB); measured SLURM CPU `0.301389 core-h`
+  + conservative interactive estimate `1.00 h` (cap 12); measured A6000 GPU
+  `0.150833 h` (cap 6); max concurrent A6000 `1`; current private storage
+  ~`5.03 GB` apparent / ~`8.8 GB` du (cap 30 GB; historical peak not monitored
+  and not claimed); conditional models conservative CPU total `0.838056 h`
+  (M1 `0.612222 h`, M2 `0.225833 h`, each ≤2.5 and total ≤7.5); final
+  verification/closeout `0.266667 h` ≤1.5; dependency download estimate
+  `125,719,863 B` separately; zero new neural payload. `ds003768`
+  `NO_DOCUMENTED_ACM_MM_EXPOSURE` preserved separately from `ds006040` prior
+  exposure restrictions; NATVIEW/P4-S0 NO-GO and ACM MM isolation preserved;
+  locked-test EXPOSED and development closed. `P6A1_NEXT_STAGE_PROPOSAL.md`
+  proposes P7-A0 metadata-only ds003768 prioritization, P6-B0 protocol freeze
+  using independently qualified representations, pooling/readout/random/
+  mechanistic controls, revised projections and optional P6-A1b — all
+  **NOT AUTHORIZED**. STOP after P6-A1.
 
 - **P6-A0 COMPLETE — FOUNDATION MODEL SOURCE QUALIFICATION AND RESEARCH
   EXPANSION PLANNING; SOURCE/METADATA/PLANNING ONLY; STOP AFTER P6-A0.**
@@ -473,7 +534,14 @@
   production C/D/E bind verified historical CUDA-autocast inference, frozen
   budget-local archive and superseding code hashes; P5-B1 one-shot state is
   consumed/closed and locked-test partition EXPOSED; do not rerun Stage E or
-  production without separate future authorization.
+  production without separate future authorization. P6-A1 completed bounded
+  technical qualification under `pilot/transfer/p6/p6a1/`: adapters
+  `p6a1_{common,data,conventional,pooling,historical_support,cbramod,labram,ubm,brainof,qualify_*}.py`,
+  synthetic/contract suite `test_p6a1.py`, final independent verifier
+  `p6a1_independent_verify.py` (PASS 797 checks/0 failures), frozen config/
+  protocol v4, public-safe reports/matrix/ledgers/receipts
+  `P6A1_*`; runtime drivers not committed; do not launch/rerun without new
+  authorization and fresh receipt.
 - Private roots (not committed): `.work/runs/p1-paired-allocation/`,
   `p2-allocation-robustness/`, `p3-allocation-mechanism/`,
   `p4-external-validation/` (raw/atlas/bridge/recovery),
@@ -483,8 +551,12 @@
   authorization/readiness/allowlist, Stage C/D/E outputs, failed pre-payload
   attempt receipts, consumed one-shot state and verification receipts preserved;
   locked-test partition EXPOSED), plus
-  historical D1/T1/P0 caches/checkpoints. Never modify/delete them or commit
-  IDs/manifests.
+  `.work/runs/p6a1-qualification/` (P6-A1 isolated envs, downloaded/pinned
+  official sources/checkpoints, frozen private receipts, qualification
+  feature archives/logs/failed-attempt evidence, targeted independent A6000
+  precision receipt and resource ledger; owner-only, never modify/delete or
+  commit IDs/manifests/private hashes), plus historical D1/T1/P0 caches/
+  checkpoints. Never modify/delete them or commit IDs/manifests.
 - Preserved invalidated/historical: P0 v1 mixed pretrained/random dispatch
   result invalid; corrected v2 valid upstream. T1-E target-processing/banded
   fusion retired. D1/PRIV-fMRI/ICML exploratory or deferred; Platonic/modality
@@ -495,23 +567,30 @@
 
 ## 5. Exact Next Action & Pointers
 
-- **P6-A0 COMPLETE — STOP after P6-A0; P6-A1 and later stages NOT
-  AUTHORIZED.** Commit/push verified public-safe P6-A0 deliverables under
-  `pilot/transfer/p6/` and permitted state/registry updates on
-  `codex/t0-transfer` (draft PR #3), verify live remote HEAD and PR head;
-  preserve all P5-B1 configurations/results/code hashes/private artifacts/
-  frozen classifications, exposed locked-test status, consumed one-shot state
-  (`SCORING_COMPLETE`), historical receipts and accepted `run_04` artifacts.
-  See `pilot/transfer/p6/P6A0_VERIFICATION_REPORT.md`,
-  `P6A0_SOURCE_MANIFEST.json`, `P6A0_MODEL_QUALIFICATION_MATRIX.json`,
-  `P6A0_NEXT_STAGE_PROPOSAL.md` (models/blockers/resource estimates/exact
-  proposed P6-A1 scope/caps), and the other `P6A0_*` reports.
-- **Do not automatically:** proceed to P6-A1/P6-B0/P6-B1/P6-C/P6-D/P7, acquire
-  dataset payloads or download checkpoints, launch GPU/Slurm jobs, perform
-  scientific fitting/scoring, modify shared environments or historical
-  artifacts, access development or exposed locked-test payloads, or modify
-  ACM MM/NATVIEW. Preserve P4-S0 NO-GO and all historical receipts including
-  preserved failed/superseded attempts; P6-A0 made no such execution changes.
+- **P6-A1 COMPLETE — STOP after P6-A1; P6-A1b/P6-B0/P6-B1/P6-C/P6-D/P7 and
+  all subsequent stages NOT AUTHORIZED.** Commit/push verified public-safe
+  P6-A1 deliverables under `pilot/transfer/p6/p6a1/` and permitted
+  state/registry updates on `codex/t0-transfer` (draft PR #3); verify live
+  remote HEAD and PR head; preserve all P1–P5/P6-A0 historical artifacts,
+  P5-B1 configurations/results/code hashes/private artifacts/frozen
+  classifications, exposed locked-test status, consumed one-shot state
+  (`SCORING_COMPLETE`), accepted `run_04` artifacts, P4-S0 NO-GO, NATVIEW
+  infeasibility and ACM MM isolation. See
+  `pilot/transfer/p6/p6a1/P6A1_VERIFICATION_RECEIPT.json`,
+  `P6A1_INDEPENDENT_VERIFICATION_REPORT.md`, `P6A1_QUALIFICATION_MATRIX.json`,
+  `P6A1_SOURCE_CHECKPOINT_LEDGER.json`, `P6A1_RESOURCE_LEDGER.md`,
+  `P6A1_QUALIFICATION_CONFIG.json`/`P6A1_QUALIFICATION_PROTOCOL.md` (v4),
+  `P6A1_NEXT_STAGE_PROPOSAL.md` and the remaining P6A1 reports.
+- **Do not automatically:** proceed to optional P6-A1b REVE qualification
+  (explicit license acceptance not provided; NOT AUTHORIZED), P6-B0/P6-B1/
+  P6-C/P6-D/P7 or external validation; acquire dataset payloads or download
+  checkpoints/build envs; launch GPU/Slurm jobs; perform scientific fitting/
+  scoring or neural training; access development or exposed locked-test
+  payloads; modify shared environments, historical artifacts or ACM MM. Do not
+  represent P6-A1 runtime qualification as scientific BOLD-prediction utility
+  or pretrained-specific advantage; F3 EEGPT and F4 REVE remain blocked
+  technical gates, not negative scientific results. Preserve P4-S0 NO-GO and
+  all historical receipts including preserved failed/superseded attempts.
 - **Do not rerun or extend P5-B1:** its authorization is consumed, one-shot
   state is `SCORING_COMPLETE`, and locked-test partition is EXPOSED. Do not
   launch external validation, rescue experiments, additional locked-test

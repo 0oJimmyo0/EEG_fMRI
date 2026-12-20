@@ -67,6 +67,105 @@ scientifically rejected.
   P5-B1 exposed locked-test status/closed development partition and ACM MM
   isolation preserved.
 
+## Closed technical qualification (P6-A1 official foundation model implementation/runtime)
+
+### E23 — P6-A1 official foundation model implementation, temporal harmonization and runtime qualification
+- **Label:** `CLOSED_TECHNICAL_QUALIFICATION` (bounded technical source/
+  implementation/runtime qualification only; independent verification PASS
+  797 checks / 0 failures; no scientific BOLD-prediction result; P6-A1b/P6-B0/
+  P6-B1/P6-C/P6-D/P7 `PROPOSED_NOT_AUTHORIZED`).
+- **Original research question:** Can the approved conventional baselines and
+  source-supported EEG foundation-model candidates be implemented with
+  official-source/checkpoint fidelity, exact 19-channel temporal support and
+  harmonized preprocessing/pooling, and independently qualified runtime
+  behavior on the authorized three training-role scans before any scientific
+  fitting/scoring?
+- **Experiment/implementation:** frozen config v4 SHA-256
+  `983b5ca0fce678d03a3434d10bcb127eeb890d224efc2e6841be35e5a1cc403b`
+  and protocol v4 SHA-256
+  `cb92ebf6aa3573ea35dbcbf01f14b9f7c05187f795313ce79dd4ab57da460bcd`
+  (technical amendment history v1–v4 documented prospectively; no v5);
+  public-safe deliverables under `pilot/transfer/p6/p6a1/P6A1_*`,
+  adapter/support/pooling/conventional modules, synthetic/contract
+  `test_p6a1.py`, independent `p6a1_independent_verify.py` and receipts.
+  Runtime qualification jobs `15454031` (C1/C2 CPU), `15454032` (F1/F2
+  A6000), `15454033` (M1 UBM A6000), `15454122` (M2 Brain-OF A6000) and
+  targeted independent A6000 precision job `15454683`; all failed/superseded/
+  debug attempts preserved and counted. Only three frozen private-allowlist
+  training-role scans (EEG inputs/timing metadata) read; BOLD targets never
+  opened/decoded; no scientific Ridge fitting/scoring, neural training,
+  full-cohort extraction, five-seed random-control execution, development/
+  exposed-test access, external neural payload acquisition, ACM MM
+  modification, shared-environment edit or automatic stage progression.
+- **Source/commit references:** base commit
+  `aa0d960e126005bbb8da8d03b8b1a413f91666d2`; official pinned sources:
+  CBraMod `b9e96100…e32a` (checkpoint 19,775,842 B), LaBraM
+  `c431221e…0548` (checkpoint 96,612,769 B), UBM `8bb91c7d…bad0ed`
+  (checkpoint 521,567,528 B + config 56,728 B), Brain-OF `4b6f4e11…624c`
+  (checkpoint 204,450,919 B), EEGPT `ea7282f6…1144c` (preflight only),
+  REVE `06a7059a…be1c7` (preflight only). Full ledger
+  `P6A1_SOURCE_CHECKPOINT_LEDGER.json`; frozen reports under
+  `pilot/transfer/p6/p6a1/`.
+- **Qualified feature contracts & verification status:** C1
+  `C1_ORDERED4_19CH` 380-d primary/`C1_GLOBAL_MEAN_19CH` 95-d supporting
+  (historical 26ch parity 520-d); C2 `C2_ORDERED4_19CH` 1140-d/global 285-d
+  (log-Euclidean Ledoit-Wolf; historical 26ch parity 1924-d); F1 CBraMod
+  `CBRA_MOD_ORDERED4_800` 800-d/global 200-d; F2 LaBraM
+  `LABRAM_ORDERED4_800` 800-d/global 200-d; M1 UBM `UBM_ORDERED2_1536`
+  1536-d/global 768-d (Track A official Processor; Track-B smoke only;
+  overlap `UNKNOWN_INSUFFICIENT_DISCLOSURE`); M2 Brain-OF native
+  `BRAINOF_NATIVE_256` 256-d only (no explicit temporal-bin output;
+  dataset-count discrepancy unresolved). Independent verifier PASS 797/797:
+  frozen/v1–v4 hashes, source revisions/checkpoint identities/loading coverage,
+  historical support/alignment/context fixtures, C1/C2 independent references
+  exact, independent temporal pooling references exact, UBM ordered/global
+  half semantics, Brain-OF native semantics/router diagnostic state tests,
+  historical CBraMod/LaBraM/conventional 26ch cache parity, direct
+  official-vs-adapter parity, private receipt integrity, authorized-role
+  boundaries, structured statuses, resource caps and public-safety scan.
+  UBM official `neuraltrain 0.5.0` Ampere varlen attention bf16 q/k/v path
+  verified by source and A6000 runtime capture/reconciliation (normal GPU
+  b2-vs-b1 max abs `0.0090666`, forced fp32 SDPA `4.649e-6`; normal
+  GPU-vs-CPU `0.010486` explained by normal-vs-fp32 `0.010334`; bf16
+  reference epsilon `0.00390625`); Brain-OF router.counts buffers 16 mutable
+  diagnostic buffers, parameters/`probs_correction_bias` bitwise unchanged,
+  manual counts perturbation output delta `0.0`, intervening-repeat `0.0`;
+  M2 `mne==1.13.2` repair documented with failed jobs `15454034`/`15454045`.
+- **Blocked conditional models (not negative scientific results):** F3 EEGPT
+  `CONDITIONAL_TECHNICAL_GATE_FAILED` — unresolved official Figshare
+  checkpoint provenance/license; no checkpoint/env/runtime; troubleshooting not
+  reopened. F4 REVE `CONDITIONAL_TECHNICAL_GATE_FAILED` —
+  `BLOCKED_PENDING_LICENSE_ACCEPTANCE`; exact custom responsible-use license
+  requirement and official source link recorded; no acceptance/download/env;
+  optional P6-A1b addendum proposed only and NOT AUTHORIZED.
+- **Scientific outcome:** none — technical qualification only; no BOLD target
+  outcome, scientific model selection, pretraining-specific advantage, causal
+  mechanism or external generalization evidence produced.
+- **Resources:** new checkpoint/source transfer `730,585,865 B` (cap 2.0 GB);
+  measured SLURM CPU `0.301389 core-h` + conservative interactive estimate
+  `1.00 h` (cap 12); measured A6000 GPU `0.150833 h` (cap 6); max concurrent
+  A6000 `1`; current private storage ~`5.03 GB` apparent / ~`8.8 GB` du block
+  usage (cap 30 GB; historical peak storage not monitored/not claimed);
+  conservative conditional CPU total `0.838056 h` (M1 `0.612222`, M2
+  `0.225833`; caps 2.5 each/7.5 total); final verification/closeout
+  `0.266667 h` ≤1.5; dependency download estimate `125,719,863 B` separate;
+  zero new neural payload.
+- **Preserved boundaries / next proposal:** locked-test EXPOSED; development
+  closed; P4-S0 NO-GO; NATVIEW `INFEASIBLE_UNDER_FROZEN_ELIGIBILITY`; ACM MM
+  isolation; P1–P5/P6-A0 historical files preserved byte-identical;
+  `ds003768` `NO_DOCUMENTED_ACM_MM_EXPOSURE` preserved separately from
+  `ds006040` restrictions. `P6A1_NEXT_STAGE_PROPOSAL.md` proposes optional
+  P6-A1b REVE addendum, P7-A0 metadata-only ds003768 qualification and P6-B0
+  scientific protocol freeze using independently qualified representations,
+  pooling/readout/random/mechanistic controls and revised projections; all
+  subsequent stages **NOT AUTHORIZED**. **STOP after P6-A1.**
+- **Supports / does not support:** supports technical readiness of the
+  accepted representations for separately authorized future protocol design;
+  does not support scientific BOLD prediction utility, pretrained-specific
+  advantage, causal mechanism or external validation.
+- **Current relevance/dependency:** closed technical qualification evidence;
+  do not rerun/launch without new explicit authorization and fresh receipts.
+
 ## Active primary evidence
 
 ### E1 — P1 paired-supervision allocation pilot

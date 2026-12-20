@@ -394,6 +394,91 @@ receipts are preserved; nothing here should be read as authorizing execution.
   Exact proposed P6-A1 scope/caps in `P6A0_NEXT_STAGE_PROPOSAL.md` remain
   **not authorized**; STOP after P6-A0.
 
+## P6-A1 foundation-model implementation, temporal harmonization and runtime qualification (2026-12-19/20)
+
+- **Status:** COMPLETE — bounded technical source/implementation/runtime
+  qualification only; independent verification PASS (`p6a1_independent_verify.py`
+  final 797 checks / 0 failures); STOP after P6-A1; P6-A1b/P6-B0/P6-B1/P6-C/
+  P6-D/P7 NOT AUTHORIZED. Base commit
+  `aa0d960e126005bbb8da8d03b8b1a413f91666d2` on `codex/t0-transfer` (draft PR
+  #3); preserved locked-test EXPOSED, development closed, P4-S0 NO-GO, NATVIEW
+  `INFEASIBLE_UNDER_FROZEN_ELIGIBILITY`, ACM MM isolation and all P1–P5/
+  P6-A0 historical artifacts byte-identical.
+- **Frozen contracts/deliverables:** config v4 SHA-256
+  `983b5ca0fce678d03a3434d10bcb127eeb890d224efc2e6841be35e5a1cc403b`;
+  protocol v4 SHA-256
+  `cb92ebf6aa3573ea35dbcbf01f14b9f7c05187f795313ce79dd4ab57da460bcd`;
+  prospective technical amendment history v1–v4 documented in
+  `pilot/transfer/p6/p6a1/P6A1_EXTERNAL_AUDIT_AMENDMENTS.md` (v2 naming
+  cleanup; v3 F2 CUDA autocast fp16 cross-batch/matched-map tolerance; v4 M1
+  official Ampere bf16 varlen-attention cross-batch/matched-position tolerance;
+  no v5). All 17 required public-safe P6-A1 reports/JSONs, adapters/fixtures
+  `p6a1_*.py`, synthetic/contract `test_p6a1.py` (13/13 PASS), independent
+  verifier and receipts under `pilot/transfer/p6/p6a1/`.
+- **Qualified/independently accepted representations:** C1
+  `C1_ORDERED4_19CH` 380-d primary / `C1_GLOBAL_MEAN_19CH` 95-d supporting
+  (historical 26ch parity 520-d); C2 `C2_ORDERED4_19CH` 1140-d / global 285-d
+  (log-Euclidean Ledoit-Wolf covariance; historical 26ch parity 1924-d); F1
+  CBraMod `CBRA_MOD_ORDERED4_800` 800-d / `CBRA_MOD_GLOBAL_200` 200-d
+  (official source `b9e96100…e32a`, checkpoint 19,775,842 B, 4,883,800
+  params after proj_out Identity); F2 LaBraM `LABRAM_ORDERED4_800` 800-d /
+  global 200-d (source `c431221e…0548`, checkpoint 96,612,769 B, 5,819,936
+  params); M1 UBM `UBM_ORDERED2_1536` 1536-d / `UBM_GLOBAL_768` 768-d
+  (source `8bb91c7d…bad0ed`, checkpoint 521,567,528 B + config 56,728 B;
+  Track A official Processor; Track-B smoke only; overlap
+  `UNKNOWN_INSUFFICIENT_DISCLOSURE`); M2 Brain-OF native
+  `BRAINOF_NATIVE_256` 256-d only (no explicit temporal-bin output; source
+  `4b6f4e11…624c`, checkpoint 204,450,919 B, 47,539,000 params; dataset-count
+  discrepancy unresolved). All runtime passes technically qualified only; no
+  scientific BOLD-prediction/scoring/training/full-cohort extraction/five-seed
+  random-control execution occurred.
+- **Blocked conditional models (not negative scientific results):** F3 EEGPT
+  `CONDITIONAL_TECHNICAL_GATE_FAILED` — unresolved official Figshare checkpoint
+  provenance/license; no checkpoint/env/runtime; troubleshooting not reopened.
+  F4 REVE `CONDITIONAL_TECHNICAL_GATE_FAILED` with
+  `BLOCKED_PENDING_LICENSE_ACCEPTANCE` — exact custom responsible-use license
+  requirement and official source link recorded; no acceptance/download/env;
+  optional standalone P6-A1b addendum proposed only and NOT AUTHORIZED.
+- **Independent verification/fidelity:** executed verifier final PASS 797/0
+  covering frozen/v1–v4 hashes, official source revisions/model-source hashes,
+  checkpoint bytes/SHA-256, direct official-source vs adapter parity, checkpoint
+  loading coverage, historical 16-s pre-trigger support/501-row alignment,
+  context-dependence fixtures, C1/C2 independent references exact, independent
+  temporal pooling references exact, UBM ordered-half/global semantics,
+  Brain-OF native semantics/router.counts diagnostic state tests, historical
+  CBraMod/LaBraM/conventional 26ch cache parity zero failing elements, private
+  receipt integrity, authorized training-role boundaries, structured statuses,
+  resource caps and public-safety scan. UBM v4 root cause independently audited
+  via official `neuraltrain 0.5.0` `_titan.Attention` source and targeted A6000
+  job `15454683`: 24 varlen calls q/k/v dtype `torch.bfloat16`; normal GPU
+  b2-vs-b1 max abs `0.0090666` / GPU-vs-CPU `0.010486`; forced non-varlen fp32
+  SDPA b2-vs-b1 `4.649e-6`; normal-vs-fp32 `0.010334`; quantitative
+  reconciliation to Ampere bf16 attention. Brain-OF `router.counts` 16 mutable
+  diagnostic buffers changed during forward while all named parameters and
+  `probs_correction_bias` were bitwise unchanged; manual counts perturbation
+  output delta `0.0`, intervening-repeat `0.0`, batch/order differences within
+  tolerance; `update_bias` only called in official training engine loops; M2
+  `mne==1.13.2` isolated-env repair and failed jobs `15454034`/`15454045`
+  preserved.
+- **Resources:** 25 `p6a1*` SLURM job records including all failed/cancelled/
+  debug/independent verification attempts; new checkpoint/source transfer
+  `730,585,865 B` ≤2.0 GB; measured SLURM CPU `0.301389 core-h` + conservative
+  interactive estimate `1.00 h` (cap 12); measured A6000 GPU `0.150833 h` ≤6.0;
+  max concurrent A6000 `1`; current private storage ~`5.03 GB` apparent /
+  ~`8.8 GB` du block usage ≤30 GB (historical peak storage not monitored/not
+  claimed); conditional CPU conservative total `0.838056 core-h` (M1
+  `0.612222`, M2 `0.225833`; caps 2.5 each/7.5 total); final verification/
+  closeout `0.266667 core-h` ≤1.5; dependency download estimate `125,719,863 B`
+  accounted separately; zero new neural dataset payload.
+- **Governance/proposals/stop:** `ds003768` `NO_DOCUMENTED_ACM_MM_EXPOSURE`
+  preserved separately from `ds006040` prior cross-project exposure
+  restrictions; no absence-of-exposure proof claim. `P6A1_NEXT_STAGE_PROPOSAL.md`
+  proposes optional P6-A1b REVE addendum, P7-A0 metadata-only ds003768
+  qualification and P6-B0 scientific protocol freeze using independently
+  qualified representations with pooling/readout/random-control/mechanistic
+  sensitivities and revised projections; all subsequent stages remain
+  **NOT AUTHORIZED** and must not execute automatically. **STOP after P6-A1.**
+
 ## 6. ACM MM (separate track)
 
 Documents in this branch under `pilot/ACMMM_POSITIONING.md` and old root

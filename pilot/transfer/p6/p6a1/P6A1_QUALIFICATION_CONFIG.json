@@ -1,0 +1,944 @@
+{
+  "schema": "eeg-fmri.p6a1.qualification-config.v1",
+  "stage": "P6-A1",
+  "title": "Official Foundation Model Implementation, Temporal Harmonization, and Runtime Qualification",
+  "status": "FROZEN_BEFORE_REAL_SCAN_INFERENCE",
+  "created_utc": "2026-12-19T22:44:25Z",
+  "starting_commit": "aa0d960e126005bbb8da8d03b8b1a413f91666d2",
+  "branch": "codex/t0-transfer",
+  "authorization": {
+    "source": "researcher P6-A1 authorization prompt (bounded scope) + CURRENT_STAGE.md",
+    "acceptance_of_P6_A0": true,
+    "amendments_incorporated": [
+      "preserve ordered temporal information where source-supported rather than collapsing all temporal tokens",
+      "distinguish ds003768 unauthorized/unqualified status from ds006040 prior cross-project exposure restrictions",
+      "bounded per-model resource timeboxes and explicit qualification priorities"
+    ]
+  },
+  "scope": {
+    "technical_qualification_only": true,
+    "scientific_fitting_or_scoring": false,
+    "neural_training_or_finetuning": false,
+    "bold_target_decoding": false,
+    "full_cohort_feature_extraction": false,
+    "random_control_five_seed_execution": false,
+    "development_payload_access": false,
+    "exposed_locked_test_payload_access": false,
+    "external_neural_dataset_payload_acquisition": false,
+    "acm_mm_private_data_access_or_modification": false,
+    "shared_environment_modification": false,
+    "automatic_progression_after_P6_A1": false,
+    "historical_P1_to_P5_modification": false,
+    "historical_26ch_P5_B1_result_preserved_separately": true,
+    "exposed_locked_test_partition_status": "EXPOSED; unavailable for new model selection, feature extraction, random controls or scientific evaluation",
+    "development_partition_status": "CLOSED; payloads prohibited",
+    "P4_S0_decision": "NO-GO preserved",
+    "NATVIEW_decision": "INFEASIBLE_UNDER_FROZEN_ELIGIBILITY preserved"
+  },
+  "dataset_governance": {
+    "NeuroBOLT": {
+      "dataset_url": "https://huggingface.co/datasets/NeurdyLab/NeuroBOLT",
+      "revision": "dcec0d2c7fb2e8902b54f5b0245e847667937ea4",
+      "license": "Apache-2.0",
+      "official_code": "https://github.com/soupeeli/NeuroBOLT",
+      "official_code_revision": "b51b966516a9b0c0a87e6ee6a7b997101a443394",
+      "authorized_role_this_stage": "training-only; at most the 3 metadata-selected scans in private allowlist; EEG inputs and timing metadata only"
+    },
+    "ds003768": {
+      "status": "NO_DOCUMENTED_ACM_MM_EXPOSURE; unauthorized for P6 neural payload access; external replication candidate pending P7 metadata and payload qualification",
+      "caveat": "absence of documented exposure does not prove absence of exposure"
+    },
+    "ds006040": {
+      "status": "prior cross-project exposure restrictions and existing technical qualification blockers remain applicable",
+      "caveat": "not conflated with ds003768"
+    },
+    "ds003768_naming_note": "prospective P6-A1 documentation references ds003768 exclusively; no conflated typo identifier is used; historical P6-A0 text is not rewritten",
+    "NATVIEW": "P4-R INFEASIBLE_UNDER_FROZEN_ELIGIBILITY and P4-S0 NO-GO preserved"
+  },
+  "harmonized_channels_19": [
+    "Fp1",
+    "Fp2",
+    "F7",
+    "F3",
+    "Fz",
+    "F4",
+    "F8",
+    "T7",
+    "C3",
+    "Cz",
+    "C4",
+    "T8",
+    "P7",
+    "P3",
+    "Pz",
+    "P4",
+    "P8",
+    "O1",
+    "O2"
+  ],
+  "harmonized_channel_source_names": [
+    "FP1",
+    "FP2",
+    "F7",
+    "F3",
+    "FZ",
+    "F4",
+    "F8",
+    "T7",
+    "C3",
+    "CZ",
+    "C4",
+    "T8",
+    "P7",
+    "P3",
+    "PZ",
+    "P4",
+    "P8",
+    "O1",
+    "O2"
+  ],
+  "historical_channels_26": [
+    "FP1",
+    "FP2",
+    "F3",
+    "F4",
+    "C3",
+    "C4",
+    "P3",
+    "P4",
+    "O1",
+    "O2",
+    "F7",
+    "F8",
+    "T7",
+    "T8",
+    "P7",
+    "P8",
+    "FPZ",
+    "FZ",
+    "CZ",
+    "PZ",
+    "POZ",
+    "OZ",
+    "FT9",
+    "FT10",
+    "TP9",
+    "TP10"
+  ],
+  "historical_support_contract": {
+    "source_sampling_hz": 250.0,
+    "common_sampling_hz": 200.0,
+    "resampling": "event-preserving MNE resample from 250 Hz to 200 Hz with R149 trigger event mapping; no temporal extension",
+    "release_highpass_hz": 0.5,
+    "full_record_filter_note": "historical release preprocessing applies a full-record 0.5 Hz zero-phase FIR filter before window extraction; this creates dependence outside the nominal 16-s model input interval and must be documented, not described as isolated/causal processing",
+    "trigger_index_definition": "sample index t of each R149 trigger in the 200-Hz event-preserving resampled recording, relative to first_samp=0",
+    "window_interval_samples": "[t-3200, t) at 200 Hz",
+    "window_duration_seconds": 16.0,
+    "window_inclusive_exclusive": "left-inclusive, right-exclusive",
+    "extended_centering_interval_samples": "[t-3200, t] inclusive (3201 samples)",
+    "epoch_centering_rule": "subtract the per-channel mean over the inclusive 3201-sample extended interval [t-3200, t], then retain the first 3200 samples [t-3200, t)",
+    "per_window_mean_centering_is_not_temporal_recentering": true,
+    "frames_per_scan": 567,
+    "support_frames_inclusive": [
+      33,
+      533
+    ],
+    "support_frame_count": 501,
+    "tr_seconds": 2.1,
+    "trigger_step_samples": 420,
+    "trigger_step_atol_samples": 2,
+    "nominal_temporal_bins_half_open": [
+      {
+        "bin": 0,
+        "relative_seconds": [
+          -16,
+          -12
+        ],
+        "window_sample_offsets": [
+          0,
+          800
+        ]
+      },
+      {
+        "bin": 1,
+        "relative_seconds": [
+          -12,
+          -8
+        ],
+        "window_sample_offsets": [
+          800,
+          1600
+        ]
+      },
+      {
+        "bin": 2,
+        "relative_seconds": [
+          -8,
+          -4
+        ],
+        "window_sample_offsets": [
+          1600,
+          2400
+        ]
+      },
+      {
+        "bin": 3,
+        "relative_seconds": [
+          -4,
+          0
+        ],
+        "window_sample_offsets": [
+          2400,
+          3200
+        ]
+      }
+    ],
+    "causal_future_context_prohibited": true
+  },
+  "input_tracks": {
+    "track_A_primary": "Common 16-s pre-trigger observation support with each model's source-supported model-native preprocessing; filter/notch/scaling steps documented per model, including full-record dependence and internal contextual receptive field",
+    "track_B_sensitivity": "Common release-derived 19-channel 200-Hz epoch-centered signals (0.5 Hz high-pass full-record FIR + inclusive 3201-sample epoch centering; unit conversion and EEGPT 256-Hz resampling only; no extra model-specific filter/robust scaling). Preprocessing-matched sensitivity candidate, not a replacement for Track A.",
+    "track_B_not_primary_replacement": true,
+    "unavoidable_differences_required_in_reports": [
+      "filtering",
+      "notch",
+      "robust scaling",
+      "sampling rate",
+      "patching",
+      "normalization",
+      "temporal pooling",
+      "contextual computation",
+      "full-record dependence",
+      "effective receptive field"
+    ]
+  },
+  "scan_allowlist": {
+    "role": "training-only",
+    "scan_count": 3,
+    "participant_count": 3,
+    "selection_method": "reuse of frozen P5-B0-Q metadata-only 3-scan training selection (independent of BOLD values, prediction outcomes and representation performance)",
+    "selection_rule_summary": "deterministic lexicographic 3-combination of sorted training scan IDs with 3 distinct participants covering available deterministic recording lengths; metadata-only MNE header n_times and trigger metadata; no BOLD values or outcomes",
+    "immutable_split_relative_path": ".work/runs/neurobolt-round2/split.json",
+    "immutable_split_sha256": "be6d8f1f6a51ea6dc1b5c65ec081ddd1750fc490f9a73b78c086ed24efe9f359",
+    "immutable_split_fingerprint": "606675d33a92936de7dad8a3d37747253e075b1b434314e66be706337ae1e33d",
+    "p5b0q_selection_relative_path": ".work/runs/p5b0-confirmatory/p5b0q/training_scan_selection_private.json",
+    "p5b0q_selection_sha256": "35fb66f98397bf936cb14be0bdb9d46d5315082d1f5dfaaaf6623487db3171f2",
+    "role_manifest_sha256": "dc542c4fd490ddb9304e3060a8611cabe709d2770369dbe9fcfdd4e1dc9bc120",
+    "training_only_release_metadata_relative_path": ".work/runs/p5b0-confirmatory/p5b0q/release_metadata_training_only_15_private.json",
+    "training_only_release_metadata_sha256": "9adac3fa04bc14e3005e3f4eb7945ace6e0cd728028ef55eabe962e31fdd781c",
+    "private_allowlist_relative_path": ".work/runs/p6a1-qualification/private_scan_allowlist.json",
+    "private_allowlist_sha256": "c605cdf83f842fd144577c80afe476918c031a8719903aff50cef1d9d340033d",
+    "target_decode_prohibited": true,
+    "development_or_exposed_test_allowed": false,
+    "same_scan_set_across_all_models": true,
+    "metadata_only_selection_frozen_before_real_scan_access": true
+  },
+  "candidates": [
+    {
+      "id": "C1",
+      "family": "historical_band_power",
+      "category": "conventional",
+      "priority_rank": 1,
+      "license_status": "not_applicable",
+      "source": {
+        "canonical_historical_code": [
+          "pilot/stage_d/tokens.py",
+          "pilot/transfer/p5/p5b1_production_loader.py"
+        ],
+        "p6a1_adapter": "pilot/transfer/p6/p6a1/p6a1_conventional.py",
+        "source_revision": "starting commit aa0d960e... + preserved historical contract"
+      },
+      "environment": "existing verified project-local Python 3.11.5 / torch 2.12.1 / mne 1.12.1 environment for preprocessing; CPU feature computation",
+      "input_contract": {
+        "track_A": "release 250 Hz -> event-preserving 200 Hz; full-record 0.5 Hz zero-phase FIR high-pass; 19 harmonized channels exact order; exact 16-s pre-trigger interval [t-16s,t); epoch-centering using inclusive 3201-sample extended window; microvolt input; no additional model filter",
+        "track_B": "same as Track A (common release-derived epoch-centered/scaled input)"
+      },
+      "output_contract": {
+        "native_output": "four chronological 4-s blocks x 19 channels x 5 bands log-power",
+        "ordered_variant": {
+          "name": "C1_ORDERED4_19CH",
+          "dimension": 380,
+          "feature_order": "[time_block, channel, band]",
+          "bands_hz": [
+            [
+              0.5,
+              4.0
+            ],
+            [
+              4.0,
+              8.0
+            ],
+            [
+              8.0,
+              13.0
+            ],
+            [
+              13.0,
+              30.0
+            ],
+            [
+              30.0,
+              45.0
+            ]
+          ],
+          "welch_nperseg": 400,
+          "floor": 1e-12,
+          "temporal_resolution_seconds": 4.0
+        },
+        "supporting_global_variant": {
+          "name": "C1_GLOBAL_MEAN_19CH",
+          "dimension": 95,
+          "definition": "arithmetic mean across the four ordered block band-power vectors; supporting diagnostic only"
+        },
+        "historical_26ch_parity_dimension": 520
+      },
+      "precision": {
+        "compute": "float64 Welch/log on float32 centered windows",
+        "stored": "float32",
+        "tolerance_vs_historical_26ch_cache": {
+          "atol": 2e-05,
+          "rtol": 0.0
+        },
+        "synthetic_independent_reference": {
+          "atol": 1e-10,
+          "rtol": 1e-10
+        }
+      },
+      "blocked_or_conditional_reasons": []
+    },
+    {
+      "id": "C2",
+      "family": "band_power_plus_logcovariance",
+      "category": "conventional",
+      "priority_rank": 1,
+      "license_status": "not_applicable",
+      "source": {
+        "canonical_historical_code": [
+          "pilot/icml_privileged/covariance.py (preserved S1 source)",
+          "pilot/stage_d/tokens.py",
+          "pilot/transfer/p5/p5b1_production_loader.py"
+        ],
+        "p6a1_adapter": "pilot/transfer/p6/p6a1/p6a1_conventional.py",
+        "source_revision": "starting commit aa0d960e... + preserved historical covariance specification"
+      },
+      "environment": "existing verified project-local Python 3.11.5 / scikit-learn 1.8.0 environment; CPU only",
+      "input_contract": {
+        "track_A": "same release-derived 19-channel 200-Hz epoch-centered waves as C1; no additional filter",
+        "track_B": "same as Track A"
+      },
+      "output_contract": {
+        "native_output": "four chronological 4-s blocks; per block Ledoit-Wolf covariance log-Euclidean vectorization; band power concatenated with log-covariance",
+        "ordered_variant": {
+          "name": "C2_ORDERED4_19CH",
+          "dimension": 1140,
+          "band_dimension": 380,
+          "logcov_dimension": 760,
+          "ordering": "band_power block-major [time_block, channel, band] followed by logcov block-major [time_block, upper-triangle-row-major]",
+          "covariance_estimator": "sklearn.covariance.LedoitWolf(assume_centered=False) on per-block (800 time points, 19 channels) arrays",
+          "symmetrization": "(covariance + covariance.T) * 0.5",
+          "matrix_log": "symmetric eigendecomposition; log(max(eigenvalue, lambda_max * 1e-12)); reconstruct V diag(log) V^T and symmetrize",
+          "eigenvalue_floor_relative_to_max": 1e-12,
+          "vectorization": "row-major upper triangle i<=j; diagonal unchanged; off-diagonal multiplied by sqrt(2)",
+          "constant_bin_behavior": "fail closed; no positive variance => error"
+        },
+        "supporting_global_variant": {
+          "name": "C2_GLOBAL_MEAN_19CH",
+          "dimension": 285,
+          "definition": "mean band-power block vector (95) concatenated with mean block logcov vector (190); supporting diagnostic only"
+        },
+        "historical_26ch_parity_dimension": 1924,
+        "historical_26ch_logcov_dimension": 1404
+      },
+      "precision": {
+        "compute": "float64 Ledoit-Wolf/eigendecomposition/log/vectorization",
+        "stored": "float32",
+        "tolerance_vs_historical_26ch_cache": {
+          "atol": 2e-05,
+          "rtol": 0.0002
+        },
+        "synthetic_independent_reference": {
+          "atol": 1e-08,
+          "rtol": 1e-08
+        }
+      },
+      "blocked_or_conditional_reasons": []
+    },
+    {
+      "id": "F1",
+      "family": "CBraMod",
+      "category": "EEG foundation model",
+      "priority_rank": 1,
+      "license_status": "code MIT; checkpoint Hub card Apache-2.0; academic research use compatible",
+      "source": {
+        "repo_url": "https://github.com/wjq-learning/CBraMod",
+        "repo_revision": "b9e961003214326972c567eff390e75b0287e32a",
+        "model_source_file": "models/cbramod.py",
+        "model_source_sha256": "caa7c5a0e4acd488a6f625b56f7b54dc4e7190d6b68ef5b76dff2cef86874a14",
+        "checkpoint_url": "https://huggingface.co/weighting666/CBraMod",
+        "checkpoint_hub_revision": "500543c7e30bda1b22bfd51a49301b238dee21fd",
+        "checkpoint_file": "pretrained_weights.pth",
+        "checkpoint_bytes": 19775842,
+        "checkpoint_sha256": "0792cb808c14e6b7a2bb2ce1dff379bc47bc54c49a779825bdfeb33bf8157178",
+        "checkpoint_reuse": "existing verified local checkpoint; no new download"
+      },
+      "environment": {
+        "mode": "reuse existing verified project-local environment without modification",
+        "python": "3.11.5",
+        "torch": "2.12.1+computecanada",
+        "cuda_runtime": "13.2",
+        "numpy": "2.4.2+computecanada",
+        "timm": "0.4.12+computecanada",
+        "mne": "1.12.1",
+        "gpu_required_for_real_scan": "one NVIDIA RTX A6000"
+      },
+      "input_contract": {
+        "track_A": "release 250 Hz -> event-preserving 200 Hz; full-record 0.5 Hz FIR high-pass; 16-s pre-trigger interval [t-16s,t); inclusive 3201-sample epoch centering; 19 channels exact harmonized order; scaling microvolts/100 once; reshape (B,19,16,200) with 16 chronological 1-s patches; project-matched adaptation documented against official TUEG 0.3-75 Hz/60-Hz-notch preprocessing",
+        "track_B": "common release-derived 19-channel 200-Hz epoch-centered scaled input (microvolts/100); no extra model-specific filter"
+      },
+      "output_contract": {
+        "official_api": "CBraMod() from official source; load_state_dict(strict=True); proj_out=torch.nn.Identity(); eval(); requires_grad=False; output token tensor (B,19,16,200)",
+        "ordered_variant": {
+          "name": "CBRA_MOD_ORDERED4_800",
+          "dimension": 800,
+          "definition": "mean across 19 channel tokens, then mean over four chronological groups of four 1-s patches, flatten [time_bin, embedding]",
+          "token_axes": "native output (batch, channel=19, time_patch=16, hidden=200)"
+        },
+        "supporting_global_variant": {
+          "name": "CBRA_MOD_GLOBAL_200",
+          "dimension": 200,
+          "definition": "mean over channel and 16 time-patch tokens"
+        },
+        "historical_26ch_parity_dimension": 800
+      },
+      "precision": {
+        "mode": "historical CUDA autocast float16 with batch size 16; model parameters float32; pooled output stored float32",
+        "tolerance_vs_historical_26ch_cache": {
+          "atol": 2e-05,
+          "rtol": 0.0002
+        },
+        "official_vs_adapter_parity": {
+          "atol": 0.0001,
+          "rtol": 0.001
+        },
+        "repeat_determinism": {
+          "atol": 0.0001,
+          "rtol": 0.001
+        },
+        "batch_consistency": {
+          "atol": 0.005,
+          "rtol": 0.01
+        }
+      },
+      "blocked_or_conditional_reasons": []
+    },
+    {
+      "id": "F2",
+      "family": "LaBraM_Base",
+      "category": "EEG foundation model",
+      "priority_rank": 1,
+      "license_status": "code MIT; generic labram-base checkpoint from official repo (no separate weight license found); academic research use compatible",
+      "source": {
+        "repo_url": "https://github.com/935963004/LaBraM",
+        "repo_revision": "c431221e6cfd23dbfa9950e0180682fb322b0548",
+        "model_source_file": "modeling_finetune.py",
+        "model_source_sha256": "7b3514c9a661ebd417a2dd9834a9f2fab0a2e518c8212c73ebebaaa165c29d88",
+        "checkpoint_url": "https://github.com/935963004/LaBraM/tree/c431221e6cfd23dbfa9950e0180682fb322b0548/checkpoints",
+        "checkpoint_file": "checkpoints/labram-base.pth",
+        "checkpoint_bytes": 96612769,
+        "checkpoint_sha256": "7c50583826afac76c4ab18f43d958df40496c8229accc09ed6a227c9bb57c37c",
+        "checkpoint_reuse": "existing verified local generic checkpoint; no new download"
+      },
+      "environment": {
+        "mode": "reuse existing verified project-local environment without modification",
+        "python": "3.11.5",
+        "torch": "2.12.1+computecanada",
+        "cuda_runtime": "13.2",
+        "timm": "0.4.12+computecanada",
+        "gpu_required_for_real_scan": "one NVIDIA RTX A6000"
+      },
+      "input_contract": {
+        "track_A": "release 250 Hz -> event-preserving 200 Hz; full-record 0.5 Hz FIR high-pass; 16-s pre-trigger interval [t-16s,t); inclusive 3201-sample epoch centering; 19 harmonized channels mapped to official standard_1020 vocabulary via input_chans=[0]+[index(ch)+1]; input (B,19,16,200); microvolts/100 once; project-matched adaptation documented against official 0.1-75 Hz/50-Hz-notch preprocessing",
+        "track_B": "common release-derived 19-channel 200-Hz epoch-centered scaled input (microvolts/100); no extra model-specific filter"
+      },
+      "output_contract": {
+        "official_api": "labram_base_patch200_200(num_classes=0, use_mean_pooling=False, init_values=0.1) from official source; load checkpoint model state with documented key coverage and tensor equality; eval(); requires_grad=False; forward_features(x, input_chans=..., return_patch_tokens=True) -> (B, C*T, 200) patch tokens",
+        "ordered_variant": {
+          "name": "LABRAM_ORDERED4_800",
+          "dimension": 800,
+          "definition": "reshape patch tokens to (batch, channel=19, time_patch=16, hidden=200), mean over channels, mean over four chronological groups of four 1-s patches, flatten [time_bin, embedding]"
+        },
+        "supporting_global_variant": {
+          "name": "LABRAM_GLOBAL_200",
+          "dimension": 200,
+          "definition": "mean over all channel-time patch tokens"
+        },
+        "historical_26ch_parity_dimension": 800
+      },
+      "precision": {
+        "mode": "historical CUDA autocast float16 with batch size 8 for historical-cache parity and new qualification; model parameters float32; pooled output stored float32",
+        "tolerance_vs_historical_26ch_cache": {
+          "atol": 0.001,
+          "rtol": 0.001
+        },
+        "official_vs_adapter_parity": {
+          "atol": 0.0001,
+          "rtol": 0.001
+        },
+        "repeat_determinism": {
+          "atol": 0.0001,
+          "rtol": 0.001
+        },
+        "batch_consistency": {
+          "atol": 0.02,
+          "rtol": 0.02,
+          "justification": "CUDA autocast fp16 root-cause debug: same-batch repeat exact 0.0; CPU fp32 batch1-vs-batch8 max abs 5.25e-6; GPU fp16 ordered4 max abs 0.01280 at absmax 10.106 (mean abs diff 0.00231), due reduction/kernel precision order; predeclared amended tolerance ~0.2% of max output for fp16 autocast batch/permutation consistency; historical cache parity and same-batch determinism tolerances unchanged"
+        },
+        "channel_permutation_consistency": {
+          "atol": 0.02,
+          "rtol": 0.02,
+          "justification": "same fp16 autocast precision basis as batch consistency; matched channel-map permutation changes token order and fp16 reduction order"
+        }
+      },
+      "blocked_or_conditional_reasons": []
+    },
+    {
+      "id": "F3",
+      "family": "EEGPT",
+      "category": "EEG foundation model",
+      "priority_rank": 4,
+      "license_status": "code Apache-2.0; official checkpoint license not separately stated / UNVERIFIED",
+      "source": {
+        "repo_url": "https://github.com/BINE022/EEGPT",
+        "repo_revision": "ea7282f698c406cd423ccbedbe9960853761144c",
+        "official_checkpoint_link": "https://figshare.com/s/e37df4f8a907a866df4b",
+        "expected_checkpoint_relative_path": "Files/EEGPT/checkpoint/eegpt_mcae_58chs_4s_large4E.ckpt",
+        "official_download_url_reported_by_secondary_source": "https://figshare.com/ndownloader/files/46452745?private_link=e37df4f8a907a866df4b",
+        "checkpoint_bytes": null,
+        "checkpoint_sha256": null,
+        "checkpoint_provenance_status": "UNVERIFIED_PREFLIGHT_BLOCKED",
+        "official_article_search_result": "Figshare API search returned article 29206745 'EEGPT checkpoints' DOI 10.6084/m9.figshare.29206745.v1 with license null and files limited to downstream PhysioP300/SleepEDFx checkpoints, not the pretrained 58ch/4s/large4E checkpoint",
+        "unverified_mirror_rejected": "eeg-telecom-paris/eegpt-large-official weights.safetensors not accepted as official"
+      },
+      "environment": {
+        "mode": "task-local isolated environment only if checkpoint/license preflight passes",
+        "official_python_requirement": "requirements snapshot lists torch 2.0.0 / numpy 1.26.4 / scipy 1.10.1 / pytorch-lightning 2.1.2 / braindecode 0.8.1 / timm 0.9.16; isolated compatibility to be qualified if unblocked",
+        "created_this_stage_if_blocked": false
+      },
+      "input_contract": {
+        "track_A": "256 Hz source contract; deterministic anti-aliasing resample of exact 16-s observation interval [t-16s,t) from 200 Hz to 256 Hz (4096 samples); 19 harmonized channels mapped by official CHANNEL_DICT uppercase names; primary full-16s img_size=[19,4096], patch_size=64 (0.25 s, 64 patches), embed_num=4, embed_dim=512, depth=8; predeclared fallback only on verified technical failure: four contiguous non-overlapping 4-s native windows (19x1024 each) as distinct contextual-computation contract, not a pooling change",
+        "track_B": "common release-derived 19-channel 200-Hz epoch-centered input resampled deterministically to 256 Hz; no extra model-specific filter"
+      },
+      "output_contract": {
+        "official_api": "EEGTransformer target encoder forward(x, chan_ids) -> (B, N_time_patches, embed_num=4, 512); native summary_token slots are learned tokens, not chronological bins; special-token handling must be verified from source/runtime",
+        "ordered_variant": {
+          "name": "EEGPT_TIME_ORDERED4_SUMMARY_8192",
+          "dimension": 8192,
+          "status": "SOURCE_LEVEL_PROPOSAL_ONLY_BLOCKED_UNTIL_CHECKPOINT_AND_RUNTIME",
+          "definition": "partition chronological time-patch axis N=64 into four ordered 4-s bins of 16 patches each; mean over patches within each bin separately for each of the 4 summary slots; concatenate [time_bin, summary_slot, 512]",
+          "caveat": "summary slots are learned query slots, not temporal bins; contextual attention spans all bins"
+        },
+        "supporting_global_variant": {
+          "name": "EEGPT_NATIVE_SUMMARY_GLOBAL_2048",
+          "dimension": 2048,
+          "status": "SOURCE_LEVEL_PROPOSAL_ONLY_BLOCKED",
+          "definition": "mean over all time patches for each of the 4 summary slots; concatenate 4x512"
+        },
+        "predeclared_four_by_four_s_fallback": {
+          "name": "EEGPT_4x4S_NATIVE_CONTEXT_FALLBACK",
+          "dimension": 8192,
+          "status": "NOT_ACTIVATED_BLOCKED",
+          "definition": "four contiguous 4-s windows at 256 Hz each encoded separately (output (B,16,4,512)); mean over 16 time patches per summary slot -> 4x512 per 4-s window; concatenate four ordered windows -> 8192; distinct contextual computation contract"
+        }
+      },
+      "precision": {
+        "mode": "predeclare only after checkpoint/license resolution; expected float32 or official source precision; not qualified",
+        "tolerances_predeclared_for_future_qualification": {
+          "official_vs_adapter_parity": {
+            "atol": 0.0001,
+            "rtol": 0.001
+          },
+          "repeat_determinism": {
+            "atol": 1e-06,
+            "rtol": 1e-05
+          },
+          "batch_consistency": {
+            "atol": 0.0001,
+            "rtol": 0.001
+          }
+        }
+      },
+      "blocked_or_conditional_reasons": [
+        "official Figshare checkpoint bytes/SHA-256/license unresolved; share-link endpoint returned AWS WAF challenge and Figshare API search did not identify the pretrained artifact",
+        "unverified Hugging Face mirror rejected",
+        "isolated environment and 19ch/16s or predeclared fallback not qualified because license/provenance gate failed",
+        "process stopped at preflight; no training or scientific fitting performed"
+      ]
+    },
+    {
+      "id": "F4",
+      "family": "REVE_Base",
+      "category": "EEG foundation model",
+      "priority_rank": 2,
+      "license_status": "code MIT; weights custom reve-responsible-use-license-v1.0 requiring explicit acceptance before download/operation; blocked pending researcher approval",
+      "source": {
+        "repo_url": "https://github.com/elouayas/reve_eeg",
+        "repo_revision": "06a7059a07c3dabd80aee60c3dbc1eca4bdbe1c7",
+        "checkpoint_url": "https://huggingface.co/brain-bzh/reve-base",
+        "checkpoint_hub_revision": "33841986f6cc1438d9dcdbca5a2137d60f6007d9",
+        "checkpoint_file": "model.safetensors",
+        "checkpoint_bytes": 276773456,
+        "checkpoint_sha256_lfs_oid": "8ecc650619598748286c2457f81f5c6bd12e8bb59db44f7b02af1955c44de8fe",
+        "checkpoint_parameters": 69189632,
+        "license_url": "https://huggingface.co/brain-bzh/reve-base/raw/33841986f6cc1438d9dcdbca5a2137d60f6007d9/LICENSE",
+        "license_exact_acceptance_term": "Section 2: By downloading, copying, modifying, redistributing, operating, deploying, or otherwise exercising rights in the Model under this License, You accept and agree to comply with this License.",
+        "positions_url": "https://huggingface.co/brain-bzh/reve-positions",
+        "positions_revision": "befa5b57a455b77cf302daf610c2e9ed8140bace"
+      },
+      "environment": {
+        "mode": "not created; blocked before license acceptance and download",
+        "official_requirements": "Python>=3.11; transformers==4.56.2; torch>=2.6; timm>=1.0.19; safetensors>=0.5.3; accelerate>=1.5.2; hydra-core; lmdb; mne; scipy; scikit-learn; other official pyproject dependencies"
+      },
+      "input_contract": {
+        "track_A": "200 Hz native; 16-s interval 3200 samples; patch_size=200, overlap=20, step=180 -> 17 overlapping ~1-s patches with starts 0,180,...,2880 (last patch covers 2880..3080, leaving final 120 samples without a patch start); 19 channel coordinates from official position bank; official preprocessing to be frozen only after license acceptance",
+        "track_B": "common release-derived 19-channel 200-Hz epoch-centered input with official coordinate lookup; not run"
+      },
+      "output_contract": {
+        "official_api": "AutoModel.from_pretrained(reve-base, trust_remote_code=True); forward(eeg, pos) -> (B,19,17,512); official attention_pooling returns (B,512)",
+        "ordered_variant": {
+          "name": "REVE_ORDERED4_2048",
+          "dimension": 2048,
+          "status": "SOURCE_LEVEL_DESIGN_ONLY_BLOCKED",
+          "definition": "assign each of 17 patches to four ordered 4-s bins by patch center timestamp with half-open bin boundaries [0,800),[800,1600),[1600,2400),[2400,3200) samples; expected patch counts [4,5,4,4]; mean over 19 channels and assigned patches per bin; concatenate four bins x 512",
+          "assignment_rule": "patch_center = start + 100 samples; bin = floor(patch_center / 800); no patch center lies on a bin boundary; overlapping patch receptive fields; contextual attention spans bins; no simple reshape of 17-token sequence into four equal groups"
+        },
+        "supporting_global_variant": {
+          "name": "REVE_GLOBAL_512",
+          "dimension": 512,
+          "status": "SOURCE_LEVEL_DESIGN_ONLY_BLOCKED",
+          "definition": "mean over all 19x17 channel-patch tokens"
+        },
+        "secondary_official_variant": {
+          "name": "REVE_ATTENTION_POOL_512",
+          "dimension": 512,
+          "status": "SOURCE_LEVEL_DESIGN_ONLY_BLOCKED",
+          "definition": "official learned cls_query_token attention_pooling over channel-patch tokens"
+        }
+      },
+      "precision": {
+        "mode": "not qualified; predeclared future tolerances would follow official transformers 4.56.2 float32 contract",
+        "tolerances_predeclared_for_future_qualification": {
+          "official_vs_adapter_parity": {
+            "atol": 0.0001,
+            "rtol": 0.001
+          },
+          "repeat_determinism": {
+            "atol": 1e-06,
+            "rtol": 1e-05
+          },
+          "batch_consistency": {
+            "atol": 0.0001,
+            "rtol": 0.001
+          }
+        }
+      },
+      "blocked_or_conditional_reasons": [
+        "custom REVE Responsible Use License v1.0 Section 2 requires acceptance by downloading/operating; researcher acceptance cannot be assumed or performed by agent",
+        "no checkpoint downloaded; no isolated transformers==4.56.2 environment created",
+        "runtime parity, coordinate lookup/runtime behavior and 17-patch boundary semantics not qualified",
+        "pending explicit researcher license/terms acceptance before any future P6-A1 repair/retry"
+      ]
+    },
+    {
+      "id": "M1",
+      "family": "Universal_Brain_Model_Base",
+      "category": "multimodal brain foundation model",
+      "priority_rank": 3,
+      "license_status": "code MIT; weights CC BY-NC 4.0 (non-commercial academic research use compatible; attribution/non-commercial)",
+      "source": {
+        "repo_url": "https://github.com/facebookresearch/universal-brain",
+        "repo_revision": "8bb91c7dfe6336eb3839436aee4568d4b9bad0ed",
+        "checkpoint_url": "https://huggingface.co/facebook/universal-brain-base",
+        "checkpoint_hub_revision": "821039809dcd3560e2524cf76dc14017cc3c4e32",
+        "checkpoint_file": "model.safetensors",
+        "checkpoint_bytes": 521567528,
+        "checkpoint_sha256_lfs_oid": "43ff00ec3aa96ea2756def8be94512de01d24df99c53ed02903253e7ef3aad83",
+        "config_file": "config.json",
+        "config_bytes": 56728,
+        "checkpoint_parameters": 130386368,
+        "overlap_classification": "UNKNOWN_INSUFFICIENT_DISCLOSURE for NeuroBOLT/ds003768/ds007216 (released Base v0.1 checkpoint trained on subset; record-level disclosure insufficient)"
+      },
+      "environment": {
+        "mode": "task-local isolated venv under private qualification root; shared environments untouched",
+        "python": "3.12.4",
+        "official_requirements": "Python>=3.12; universal-brain==0.1.1 / neuraltrain[pretrain]==0.5.0 / neuralbench==0.5.0 / neuralset==0.5.0 / neuralfetch==0.5.0 / exca>=0.6.2 / nilearn / pyyaml / tqdm; torch>=2.10 (preinstalled pinned 2.10.0+cu130); mne>=1.13 from dependency resolution",
+        "planned_gpu": "one NVIDIA RTX A6000"
+      },
+      "input_contract": {
+        "track_A": "official EegExtractor/Processor preprocessing config: 200 Hz; notch 50/60 Hz with source harmonics; FIR band-pass 0.1-75 Hz; per-channel sklearn RobustScaler fit over full recording; clamp +/-20; store_dtype float16 per release config; two contiguous non-overlapping 8-s native input windows [t-16s,t-8s) and [t-8s,t) covering exact 16-s support; 19 harmonized channels with exact MNI305 coordinates from neuralset.extractors.ChannelPositions(n_spatial_dims=3, layout_or_montage_name='colin27_1020', coord_frame='mni', normalize=None) for those 19 names plus matching raw.set_montage('colin27_1020') for Processor channel positions; verify exact names/values in environment report",
+        "track_B": "common release-derived 19-channel 200-Hz epoch-centered input scaled microvolts/100, formatted to (windows,19,1600) with same MNI305 coordinates but without model-specific FIR/notch/RobustScaler/clamp; sensitivity feasibility only, expected out-of-distribution amplitude risk documented"
+      },
+      "output_contract": {
+        "official_api": "universal_brain.load_encoder(<local release folder>, device='eeg', revision=None, progress=False) built from config.json + model.safetensors; eval(); requires_grad=False; representation='tokens'; forward(x, channel_positions=...) returns token tensor expected shape (B, 19*16=304, 768) with patchifier flatten order (space, time) = channel-major then 0.5-s patch; no register tokens in representation='tokens' path (verify actual output and source)",
+        "ordered_variant": {
+          "name": "UBM_ORDERED2_1536",
+          "dimension": 1536,
+          "definition": "two contiguous native 8-s half-window forwards in chronological order; per-half mean over 19x16=304 valid patch tokens -> 768 per half; concatenate [half0=(t-16,t-8), half1=(t-8,t)] -> 1536; same native half-window representations used for both ordered and global variants",
+          "normalization_scope": "official RobustScaler is fit across the complete full recording (and thus across both halves), not independently within each half; document full-record dependence"
+        },
+        "supporting_global_variant": {
+          "name": "UBM_GLOBAL_768",
+          "dimension": 768,
+          "definition": "arithmetic mean of the same two native 8-s half-window token-mean vectors"
+        },
+        "claim_limits": [
+          "two independent 8-s forwards are not equivalent to a native 16-s forward",
+          "paired EEG-fMRI or multi-device pretraining does not establish EEG-fMRI alignment or causal utility"
+        ]
+      },
+      "precision": {
+        "mode": "float32 model weights and forward under torch.inference_mode(); no autocast by default; GPU A6000; record actual dtype/autocast state; official neuraltrain 0.5.0 _titan.Attention internally casts q,k,v to torch.bfloat16 for CUDA Ampere varlen flash attention even when weights/activations are float32 (source-verified); actual GPU mixed precision recorded; same-batch repeat determinism remains exact",
+        "official_vs_adapter_parity": {
+          "atol": 0.0001,
+          "rtol": 0.001
+        },
+        "repeat_determinism": {
+          "atol": 1e-06,
+          "rtol": 1e-05
+        },
+        "batch_consistency": {
+          "atol": 0.02,
+          "rtol": 0.01,
+          "justification": "Technical amendment v4 after failed synthetic gate: root-cause debug jobs 15454012/15454013/15454024/15454027 show same-batch repeat exact 0.0, CPU fp32 batch1-vs-batch2 max_abs 3.1e-6, GPU batch1-vs-batch2 max_abs 0.0090666 at absmax 6.8648 (mean 0.000912) because official neuraltrain 0.5.0 _titan.Attention casts q,k,v to bfloat16 for CUDA Ampere varlen flash attention; plain linear GPU-vs-CPU ~2.03e-6; forcing SDPA math backend/IEEE flags did not change GPU output; tolerance 0.02/0.01 (~0.3% absmax) applies only to cross-batch-composition synthetic consistency; repeat determinism remains 1e-6/1e-5"
+        },
+        "channel_permutation_consistency": {
+          "atol": 0.02,
+          "rtol": 0.01,
+          "justification": "Same official CUDA bf16 varlen-attention precision basis as batch consistency; observed matched-position channel-permutation max_abs 0.000881 ordered and 0.000551 global at absmax ~4.997/4.882 in debug job 15454027"
+        }
+      },
+      "blocked_or_conditional_reasons": []
+    },
+    {
+      "id": "M2",
+      "family": "Brain_OF_Base",
+      "category": "multimodal brain foundation model",
+      "priority_rank": 5,
+      "license_status": "code Apache-2.0; weights CC BY-NC 4.0 (non-commercial academic research use compatible; attribution/non-commercial)",
+      "source": {
+        "repo_url": "https://github.com/HanningGuo/BrainOF",
+        "repo_revision": "4b6f4e11f928ea9659c66d0b77871d8c2f0e624c",
+        "checkpoint_url": "https://huggingface.co/han-ning/Brain-OF-Base",
+        "checkpoint_hub_revision": "4ad20e7259e80e01bb921a1d4bc3ed035fa17e5e",
+        "checkpoint_file": "brainof_base_50M_A22M.pth",
+        "checkpoint_bytes": 204450919,
+        "checkpoint_sha256_lfs_oid": "2d04b79581b8285f22813ea85389af72cee4085dbd42734f684152245a5f067a",
+        "checkpoint_parameters": {
+          "total": 47500000,
+          "active": 21500000
+        },
+        "smallest_official_eeg_capable_variant": "Base; Huge/Giant not substituted",
+        "dataset_count_discrepancy": "README/model card: 37 public datasets/5.87M samples/32,278 participants; arXiv/project page ~40 datasets; Base_Pretraining.yaml enumerates 51 dataset-name entries; exact released manifest not public; no target cohort named in inspected disclosures; reported as documented discrepancy, not resolved by assumption"
+      },
+      "environment": {
+        "mode": "task-local isolated venv under private qualification root; shared environments untouched",
+        "python": "3.14.2",
+        "official_requirements": "Python 3.14, PyTorch 2.10.0 CUDA 13.0, timm==1.0.12, einops==0.8.2, numpy==2.4.3, scipy==1.17.1 plus official requirements.txt packages for training/preprocessing; minimal inference subset installed for model/DataTransform execution and documented",
+        "planned_gpu": "one NVIDIA RTX A6000"
+      },
+      "input_contract": {
+        "track_A": "release 250 Hz -> event-preserving 200 Hz; full-record 0.5 Hz FIR high-pass; 16-s pre-trigger interval [t-16s,t); inclusive 3201-sample epoch centering; 19 harmonized channels exact order; microvolt input; official DataTransform(signal_size=(19,3200), patch_size=64, max_seq_length=2048, normalization=True) applied per window: per-channel z-score mean/std along time with eps=1e-8, no truncation, padding 0 because 3200 divisible by 64, 19x50=950 valid tokens; no dataset-specific TUAB/LEMON filter applied because those are dataset-specific examples and not a universal model contract; no extension outside 16-s support",
+        "track_B": "common release-derived 19-channel 200-Hz epoch-centered input passed to same official DataTransform (z-score makes unit scaling invariant); technical path collapses to Track A for this model; dataset-specific filters omitted and documented"
+      },
+      "output_contract": {
+        "official_api": "brainof_base_50M_A22M(num_classes=0, drop_path_rate=0.0, drop_path_type='progressive', max_seq_length=2048, qk_scale=None, ffn_dropout_rate=0.0, attn_dropout_rate=0.0, layer_scale_type='per_channel', layer_scale_init_value=1e-3, use_checkpoint=False, weight_init_style='pytorch', classifier_head_init_scale=0.001) from official source; load checkpoint['model'] entries with prefix 'encoder.' stripped, verify key coverage/tensor equality not relying on strict=False; eval(); requires_grad=False; model(x=(B,2048,64), attn_masks.bool()=(B,2048)) -> (B,256) native pooled embedding after ARNESS(128 latents)+DINT+avgpool over latents; no explicit temporal-bin output, no artificial four-bin temporal structure imposed",
+        "native_variant": {
+          "name": "BRAINOF_NATIVE_256",
+          "dimension": 256,
+          "definition": "official forward output with num_classes=0; global native pooled representation after latent ARNESS/DINT average pooling; output layer head=Identity"
+        },
+        "temporal_bin_structure": "NONE_CONFIRMED_SUBJECT_TO_SOURCE_AND_RUNTIME; no ordered temporal-bin variant defined for Brain-OF",
+        "official_enable_lp_head": "two-layer 4x MLP head exists in official code; project Ridge on 256-d is explicitly project-matched adaptation"
+      },
+      "precision": {
+        "mode": "float32 model weights and forward under torch.inference_mode(); official engine uses bfloat16 autocast during training/eval; for frozen qualification use deterministic float32 and record precision contract; verify batch1 vs larger batch consistency",
+        "official_vs_adapter_parity": {
+          "atol": 0.0001,
+          "rtol": 0.001
+        },
+        "repeat_determinism": {
+          "atol": 1e-06,
+          "rtol": 1e-05
+        },
+        "batch_consistency": {
+          "atol": 0.0001,
+          "rtol": 0.001
+        }
+      },
+      "blocked_or_conditional_reasons": []
+    }
+  ],
+  "temporal_pooling_spec": {
+    "preserve_ordered_where_supported": true,
+    "global_or_native_secondary_diagnostics_required": true,
+    "token_to_interval_verification": [
+      "exact mapping from model tokens to temporal intervals",
+      "chronological ordering",
+      "special-token handling",
+      "channel aggregation",
+      "token aggregation",
+      "concatenation ordering",
+      "actual output dimension",
+      "determinism",
+      "boundary behavior",
+      "cache integrity"
+    ],
+    "synthetic_fixture_requirements": [
+      "distinguishable token values assigned per temporal bin",
+      "independent pooling reference implementation",
+      "controlled permutation fixture demonstrating ordered pooling retains order and expected global permutation invariance of bin vectors",
+      "no raw-input permutation invariance claim for contextual encoders"
+    ],
+    "proposed_primary_by_source_fidelity_and_temporal_retention": {
+      "C1": "C1_ORDERED4_19CH",
+      "C2": "C2_ORDERED4_19CH",
+      "F1": "CBRA_MOD_ORDERED4_800",
+      "F2": "LABRAM_ORDERED4_800",
+      "F3": "EEGPT_TIME_ORDERED4_SUMMARY_8192 if valid; blocked",
+      "F4": "REVE_ORDERED4_2048 if unblocked; blocked",
+      "M1": "UBM_ORDERED2_1536",
+      "M2": "BRAINOF_NATIVE_256"
+    },
+    "scientific_claims_prohibited": [
+      "no claim ordered pooling improves BOLD prediction before scientific evaluation",
+      "no claim matching bin counts makes representations equally expressive",
+      "no claim raw contextual tokens depend only on their assigned bin"
+    ]
+  },
+  "qualification_gates": {
+    "source_license_provenance": [
+      "canonical implementation and exact source revision verified",
+      "checkpoint provenance, license, file size, SHA-256 or immutable published object identity verified",
+      "official configuration and expected tensor inventory verified",
+      "actual checkpoint-loading coverage verified; missing/unexpected/intentionally excluded keys enumerated; strict=False never alone accepted",
+      "intended pretrained encoder loaded and tensor equality verified; frozen inference mode; absence of unintended parameter updates; parameter counts and fingerprints recorded; official output and linear-probing conventions recorded"
+    ],
+    "environment": [
+      "isolated task-local environment snapshot with actual Python/PyTorch/CUDA/package versions/origins; shared envs untouched; runtime imports verified",
+      "no shared/historical/upstream source tree modification; checkpoints not committed"
+    ],
+    "channel_coordinate": [
+      "exact 19-channel names/order/aliases; no silent interpolation, zero-padding, duplication or substitution",
+      "source-supported mapping for LaBraM standard_1020/input_chans, EEGPT CHANNEL_DICT, REVE positions, UBM MNI305 coordinates; actual coordinate values/hashes recorded for UBM; coordinate ordering/units verified"
+    ],
+    "support_alignment": [
+      "trigger index/window/start/end/inclusive-exclusive audit verified with impulse/ramp/index-coded/boundary fixtures",
+      "exact frames 33-533 inclusive and all 501 frame indices verified; expected feature count 501 support frames per scan; no out-of-support samples in nominal model input; full-record preprocessing dependence documented",
+      "no development/exposed-test/target decode access; authorized-role and unauthorized-scan rejection tests"
+    ],
+    "synthetic_runtime": [
+      "shape and dtype tests, finite-value tests, channel mapping tests, architecture-appropriate channel permutation/temporal boundary tests",
+      "direct official-reference versus adapter parity; checkpoint identity/loading verified; repeated-inference determinism; batch-one versus larger-batch consistency; numerical precision/autocast verification; output-layer verification",
+      "independent pooling verification not calling same wrapper; cache shape/dtype/byte-size/checksum verification"
+    ],
+    "real_scan_bounded": [
+      "only 3 prespecified authorized training-role scans; EEG inputs and timing metadata only; no BOLD target decode/inspection",
+      "authorized scan identity, EEG units, sampling rate, channel mapping, trigger/frame mapping, common support, expected feature count, finite values, feature variance/non-degeneracy, repeated extraction consistency, ordered and global pooling outputs, cache integrity, actual resource usage",
+      "feature statistics used for technical sanity only; not for model ranking or downstream predictive utility; stream native token outputs to pooled representations; no full raw-token caches retained"
+    ]
+  },
+  "failure_and_stopping_conditions": {
+    "fail_closed_on": [
+      "source revision/hash/license mismatch or unresolved required license acceptance",
+      "checkpoint bytes/SHA-256/tensor coverage mismatch; unintended parameter updates",
+      "isolated environment incompatibility or shared-environment modification",
+      "channel/coordinate/support/alignment mismatch or leakage/unauthorized scan access",
+      "official-reference parity failure, pooling parity failure, determinism failure outside predeclared tolerance, cache integrity failure",
+      "resource cap or per-model timebox exhaustion",
+      "BOLD target decoding/prohibited access request or automatic stage progression request"
+    ],
+    "technical_amendment_ledger": "If a technical amendment is necessary (e.g., coordinate or source API discrepancy), record original failed contract, evidence, proposed correction and new config hash before rerunning; no outcome-driven changes; do not relax tolerances merely because a check fails",
+    "conditional_blocked_behavior": "fail closed, preserve diagnostic evidence, do not let blocked candidate prevent next candidate from being attempted, continue only within remaining authorization and budget",
+    "essential_budget_rule": "reserve 3.0 CPU-core-hours for essential/shared; if essential qualification requires more, reduce conditional-model budget or request authorization rather than compromising essential verification; do not consume final 1.5 CPU-core-hour verification reserve for model troubleshooting",
+    "resource_caps_rule": "do not silently exceed caps; count allocated resources including failed attempts; scheduler-compliant jobs with explicit per-job walltime limits; no GPU computation on login nodes",
+    "stop_after": "P6-A1; do not begin P6-B0, P6-B1, P6-C, P6-D or P7; P7-A0 metadata qualification remains separately queued"
+  },
+  "resource_allocation": {
+    "hard_caps": {
+      "new_checkpoint_source_package_transfer_bytes_max": 2000000000,
+      "allocated_cpu_core_hours_max": 12.0,
+      "allocated_a6000_gpu_hours_max": 6.0,
+      "concurrent_a6000_gpus_max": 1,
+      "new_private_storage_bytes_max": 30000000000,
+      "new_neural_dataset_payload_acquisition_bytes": 0
+    },
+    "cpu_reserves": {
+      "essential_representations_and_shared_infrastructure_core_hours": 3.0,
+      "conditional_model_qualification_core_hours_total": 7.5,
+      "final_independent_verification_and_closeout_core_hours": 1.5,
+      "per_conditional_model_core_hours_hard_max": 2.5
+    },
+    "gpu_allocations": {
+      "count_allocated_a6000_gpu_hours_including_failed_attempts": true,
+      "max_walltime_per_gpu_job": "00:30:00",
+      "per_model_allocated_gpu_timebox_hours_max": {
+        "F1_CBraMod": 0.75,
+        "F2_LaBraM": 0.75,
+        "M1_UBM_Base": 1.5,
+        "M2_Brain_OF_Base": 1.5,
+        "contingency_and_failed_attempts": 1.5
+      }
+    },
+    "qualification_priority_order": [
+      "C1",
+      "C2",
+      "F1",
+      "F2",
+      "F4_REVE",
+      "M1_UBM",
+      "F3_EEGPT",
+      "M2_Brain_OF"
+    ],
+    "conditional_preflight_order_before_expensive_install": [
+      "F4_REVE",
+      "M1_UBM",
+      "F3_EEGPT",
+      "M2_Brain_OF"
+    ],
+    "resource_ledger_requirements": [
+      "actual allocated CPU/GPU usage including failed attempts",
+      "dependency-package downloads accounted separately from checkpoint/source-package transfers; report both",
+      "actual peak GPU memory and runtime profiling per model",
+      "refresh quota/filesystem/scheduler/environment snapshot before qualification"
+    ],
+    "dependency_download_accounting": "pip install logs with no-cache-dir; parse/sum downloaded package sizes; report separately; do not use dependency downloads to circumvent storage/resource caps"
+  },
+  "deliverables": {
+    "directory": "pilot/transfer/p6/p6a1",
+    "required_reports": [
+      "P6A1_EXTERNAL_AUDIT_AMENDMENTS.md",
+      "P6A1_QUALIFICATION_PROTOCOL.md",
+      "P6A1_QUALIFICATION_CONFIG.json",
+      "P6A1_HISTORICAL_SUPPORT_AUDIT.md",
+      "P6A1_SOURCE_CHECKPOINT_LEDGER.json",
+      "P6A1_ENVIRONMENT_REPORT.md",
+      "P6A1_CONVENTIONAL_BASELINE_VERIFICATION.md",
+      "P6A1_MODEL_FIDELITY_REPORT.md",
+      "P6A1_TEMPORAL_POOLING_SPEC.md",
+      "P6A1_TEMPORAL_POOLING_VERIFICATION.md",
+      "P6A1_HARMONIZATION_VERIFICATION.md",
+      "P6A1_RANDOM_CONTROL_FEASIBILITY.md",
+      "P6A1_QUALIFICATION_MATRIX.json",
+      "P6A1_RESOURCE_LEDGER.md",
+      "P6A1_INDEPENDENT_VERIFICATION_REPORT.md",
+      "P6A1_VERIFICATION_RECEIPT.json",
+      "P6A1_NEXT_STAGE_PROPOSAL.md"
+    ],
+    "code_and_tests": "reproducible adapter code, synthetic fixtures, unit tests, independent verification scripts, public-safe execution receipts under same directory; no checkpoints/raw data/feature arrays/private scan identifiers/credentials/private absolute paths committed"
+  },
+  "qualification_status_vocabulary": [
+    "SOURCE_AND_RUNTIME_QUALIFIED",
+    "CONDITIONAL_TECHNICAL_GATE_FAILED",
+    "EXCLUDED_TECHNICAL_FAILURE"
+  ],
+  "freeze_note": "This configuration was frozen before any real-scan EEG waveform inference. Only metadata-only split/selection files and source/checkpoint/license metadata were accessed before freeze. Any subsequent change requires a documented prospective technical amendment ledger with original contract, evidence, correction and new config hash."
+}
