@@ -1,0 +1,115 @@
+{
+  "status": "VERIFIED",
+  "check_count": 19,
+  "failure_count": 0,
+  "failures": [],
+  "checks": [
+    {
+      "name": "schema_status",
+      "ok": true,
+      "detail": "FROZEN_RESEARCHER_APPROVED_AMENDMENTS_RESOLVED"
+    },
+    {
+      "name": "researcher_approved",
+      "ok": true,
+      "detail": "{'researcher_approved': True, 'basis': 'Authoritative CMJ-0B specification plus explicit amendments in Final Protocol Resolution and Authorized Execution prompt; all 29 prior decision IDs resolved without another approval round.', 'real_data_execution_authorized_after_freeze': True, 'sealed_access_forbidden': True, 'forbidden_methods': ['CM-JEPA-TTA', 'SIGReg adaptation', 'SAR', 'EATA', 'READ', 'ATTA']}"
+    },
+    {
+      "name": "all_29_decision_ids_resolved",
+      "ok": true,
+      "detail": "count=29"
+    },
+    {
+      "name": "partition_manifest_hash",
+      "ok": true,
+      "detail": "d530c490162761aaccf1cd9abd71f9613f639dc1848527a1f9aed5c63e5c9d07"
+    },
+    {
+      "name": "partition_counts",
+      "ok": true,
+      "detail": "{'source_train': 90, 'validation': 20, 'dev_test': 20, 'sealed_final_test': 21}"
+    },
+    {
+      "name": "parameter_count_independent",
+      "ok": true,
+      "detail": "{\"branches\": {\"EEG\": 178432, \"EOG\": 177472, \"EMG\": 176992, \"ECG\": 176992}, \"fusion\": 16640, \"classifier\": 645, \"total\": 727173}"
+    },
+    {
+      "name": "architecture_fixed",
+      "ok": true,
+      "detail": "stem/blocks/fusion"
+    },
+    {
+      "name": "training_fixed",
+      "ok": true,
+      "detail": "AdamW/batch/epochs/patience/seeds/clip"
+    },
+    {
+      "name": "preprocessing_fixed",
+      "ok": true,
+      "detail": "bands/resample/stats"
+    },
+    {
+      "name": "diagnostic_metadata_fixed",
+      "ok": true,
+      "detail": "jump/clip metadata"
+    },
+    {
+      "name": "cache_layout_fixed",
+      "ok": true,
+      "detail": "cache/<split>/signals/<SNXXX>.h5; separate from label files"
+    },
+    {
+      "name": "methods_only_allowed",
+      "ok": true,
+      "detail": "['Source-Only', 'BN-Adapt', 'Tent-PU']"
+    },
+    {
+      "name": "block_partial_policy",
+      "ok": true,
+      "detail": "retain all partial blocks; apply current-block BN stats and same K updates; verify B*L>1 at every BN1d layer including singleton partial blocks"
+    },
+    {
+      "name": "corruption_conditions_fixed",
+      "ok": true,
+      "detail": "{'dropout': {'modalities': ['EEG', 'EOG', 'EMG', 'ECG'], 'operator': 'persistent zero-fill all channels/epochs of selected modality in normalized inputs', 'insertion': 'entire recording from first epoch'}, 'noise': {'modalities': ['EEG', 'EOG', 'EMG', 'ECG'], 'operator': 'persistent additive post-normalization Gaussian noise sigma=3.0 in normalized units, generated per element for selected modality, then clip selected modality values to [-20,20]', 'insertion': 'entire recording from first epoch'}, 'primary_qualifying_conditions': ['EEG_dropout', 'EEG_noise'], 'secondary_conditions': ['EOG_dropout', 'EMG_dropout', 'ECG_dropout', 'EOG_noise', 'EMG_noise', 'ECG_noise'], 'secondary_cannot_trigger_progression': True}"
+    },
+    {
+      "name": "corruption_seed_sha256",
+      "ok": true,
+      "detail": "SHA-256 seed laws"
+    },
+    {
+      "name": "bootstrap_fixed",
+      "ok": true,
+      "detail": "{'type': 'participant-clustered paired percentile bootstrap', 'replicates': 10000, 'seed': 2030, 'rng': 'numpy.random.Generator(numpy.random.PCG64(2030))', 'index_rule': 'one shared matrix idx = rng.integers(0,n_subjects,size=(10000,n_subjects)) used for all contrasts', 'seed_averaging': 'average paired contrasts across three training seeds within participant before bootstrap', 'ci_method': 'percentile intervals of bootstrap means, two-sided linear quantiles', 'unadjusted_ci': 'descriptive 95% intervals reported for all contrasts'}"
+    },
+    {
+      "name": "multiplicity_fixed",
+      "ok": true,
+      "detail": "{'primary_family_size': 6, 'primary_contrasts': ['BN-Adapt chronology interaction', 'Tent-PU chronology interaction', 'BN-Adapt EEG_dropout gain', 'Tent-PU EEG_dropout gain', 'BN-Adapt EEG_noise gain', 'Tent-PU EEG_noise gain'], 'primary_adjusted_two_sided_level': '1 - 0.05/6 (Bonferroni)', 'secondary_family_size': 12, 'secondary_contrasts': 'BN-Adapt and Tent-PU gains for the six remaining corruption conditions EOG/EMG/ECG dropout/noise', 'secondary_adjusted_two_sided_level': '1 - 0.05/12 (Bonferroni)', 'secondary_cannot_trigger_progression': True, 'unadjusted_results': 'reported descriptively only'}"
+    },
+    {
+      "name": "metrics_convention_fixed",
+      "ok": true,
+      "detail": "primary/saturation"
+    },
+    {
+      "name": "progression_gates_fixed",
+      "ok": true,
+      "detail": "thresholds"
+    }
+  ],
+  "protocol_sha256": "9d6066ead6ab1342d5e30b27628e0cd53707c104acfeb1a63eee2bee9bb2f546",
+  "parameter_count": {
+    "branches": {
+      "EEG": 178432,
+      "EOG": 177472,
+      "EMG": 176992,
+      "ECG": 176992
+    },
+    "fusion": 16640,
+    "classifier": 645,
+    "total": 727173
+  }
+}
