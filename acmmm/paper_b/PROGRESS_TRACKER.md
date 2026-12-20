@@ -1,31 +1,27 @@
-# PROGRESS_TRACKER.md — ACM MM Paper B OOG-0 (`codex/acmmm-robust-fusion`)
+# PROGRESS_TRACKER.md — ACM MM Paper B CMST-0 (`codex/acmmm-robust-fusion`)
 
 **Branch:** `codex/acmmm-robust-fusion`
 **Worktree:** `.work/acmmm-robust-fusion`
-**Verified B1A Closeout / OOG-0 Start HEAD:** `e0888ebd3b183e2124159753059134249cc3cfe4`
-**Current Stage:** **OOG-0 COMPLETE — STOPPED FOR RESEARCHER REVIEW. OOG-1 NOT INITIATED.**
-**Final OOG-0 Decision:** **OOG PHENOMENON QUALIFIED — METHODOLOGICAL GAP UNRESOLVED.**
-**Redirection:** robust complementary fusion retired; B0/B1A preserved; Paper B now OOG; novelty provisional; `TIL-2` remains blocked.
+**Verified CMST-0 Start / OOG-0 Closeout HEAD:** `3d5fc51ca66af2a0c1390373bf7bc182fee2d796`
+**Current Stage:** **CMST-0A PROTOCOL FREEZE COMMITTED; CMST-0B/0C/0D PENDING.**
+**Scope:** bounded CMST-0 synthetic qualification only; OOG-1 and `TIL-2` remain blocked; no literature review/research directions/new architectures/real-data scoring/CMST-1.
 
-| OOG-0 task | Status | Deliverable / evidence |
+| CMST-0 task | Status | Deliverable / evidence |
 |---|---|---|
-| 0. Verify worktree/branch/HEAD; read rules/skills/B1A/historical reports; record redirection | **COMPLETE** | Isolated worktree/branch verified at `e0888eb...`; AGENTS/MEMORY/FAST_TRACK/SELF_AUDIT/BASELINE_FIDELITY_GATE and relevant GT/TIL/B1A records read; skills activated; redirection recorded PB-D-014 |
-| OOG-0A. Protocol freeze (operators, noise, splits, seeds, grids, metrics, gates) | **COMPLETE** | `acmmm/paper_b/oog/OOG_0_PROTOCOL_FREEZE.md` (SHA `ae15c7c8...`, pre-score errata 1–2 recorded before scoring); reference provenance inspected; freeze/redirection commit `4dc64d02...` pushed/verified |
-| OOG-0B. Baseline implementation and fidelity verification | **COMPLETE** | `acmmm/oog/__init__.py`, `oog0_core.py`, `oog0_runner.py`, `oog0_replay.py`, `acmmm/tests/test_oog0.py`; analytical objectives derived and verified vs independent NumPy/SciPy; fail-closed tests 13/13; `OOG_0_IMPLEMENTATION_FIDELITY.md`; commits `7986e721...` and implementation fixes `91170f20...`/`c1dd5594...` pushed/verified |
-| OOG-0C. Synthetic execution | **COMPLETE** | Final clean 540 configs (360 main +180 metadata mismatch; seeds0–4; N 128/512/2048; 6 regimes; repeated/independent; noisy/noiseless; nullspace invariance) at `c1dd5594...`, exit0, CPU `92.594 s`=`0.02572` coreh, 0 GPU; private artifacts/receipts under `acmmm-data/paper-b/oog0/`; gates S1–S4 all pass; `OOG_0_SYNTHETIC_RESULTS.md`; initial failed/pre-fix runs preserved privately with SHA sums |
-| OOG-0D. Independent verification | **COMPLETE** | Replay without production imports status **`VERIFIED`** (540 configs; 110,700 metric checks max `2.84e-14`; 3,240 parameter checks max rel `2.87e-15`; normal residual `9.01e-15`; 13/13 gate checks match; expected non-identifiability controls pass; receipt SHA `4a0f335d...`); OOG tests 13/13; historical regression tests 47/47 selected; `OOG_0_INDEPENDENT_VERIFICATION.md`; technical gates T1–T4 pass |
-| Final report / closeout | **COMPLETE** | `OOG_0_FINAL_REPORT.md` with exact decision **`OOG PHENOMENON QUALIFIED — METHODOLOGICAL GAP UNRESOLVED`**, numerical evidence, receipts, equivalence, resources, commit SHAs, limitations; stop for researcher review; no OOG-1 |
-| Persistent memory / planning / GitHub sync | **COMPLETE** | Root `MEMORY.md`, branch `HANDOFF.md`, `DECISION_LOG.md` (PB-D-014..022), `PROGRESS_TRACKER.md`, `DATA_STORAGE_LEDGER.md` updated; content milestone `1b26bcc672ad14d9a6f988b066392930c3586f7b` pushed/verified remote; closeout HEAD on top verified against remote; all verified public-safe milestones pushed with remote HEAD verification after every push |
+| 0. Verify worktree/branch/HEAD/remote/status; read rules/memory/planning/OOG artifacts; activate skills; record scope | **COMPLETE** | Clean worktree at `3d5fc51...`, remote synchronized; AGENTS/MEMORY/planning/OOG-0 final artifacts read; `$source-driven-development`, `$verification-before-completion`, `$systematic-debugging` activated/read; scope recorded PB-D-023 |
+| CMST-0A. Freeze mathematical contract, fixture suite, 30-seed screen, metrics/gates/decision mapping | **COMPLETE** | `acmmm/paper_b/cmst/CMST_0_PROTOCOL_FREEZE.md` (`32,075 B`) frozen/committed before screen; reference repos narrowly inspected (`wsbounds` `0f540b7f...`, `LogME` `56551ca9...`) in private `cmst0/refs/`; freeze/redirection commit pushed/verified remote |
+| CMST-0B. Analytical and implementation verification | **PENDING** | Implement versioned modules/tests; pass 10 required fixture groups (point ID, identical-predictor zero, exact `[0.15,1.35]` positive, reversal/ambiguous, singular/heterogeneous/inconsistent rejection, dense/lowrank/witness parity, trust-region hard-case/KKT, exhaustive binary enumeration, no feasible-completion exclusion, hidden-label isolation); `CMST_0_IMPLEMENTATION_AUDIT.md`; commit/push verified |
+| CMST-0C. Frozen practical-informativeness screen | **PENDING** | Execute only after freeze: 30 fresh seeds `30000..30029`; 24 groups×4 obs (16 train/8 test groups); T=8 binary occupancy; equal non-nested noisy views; λ=1; informative/reversed/no-signal; blocks1/2/4/8; full-train-partial-test & partial-train-partial-test; compare 6 methods + small exhaustive support; metrics certificate/incorrect/abstention/width/improvement/support gaps/runtime/memory; private artifacts under `cmst0/`; hidden labels isolated/not persisted/committed; `CMST_0_SYNTHETIC_RESULTS.md` |
+| CMST-0D. Independent replay/verification and final report | **PENDING** | Independent replay without production scoring imports; zero incorrect deterministic certificates/complete fixture success/dense-lowrank agreement; primary gate G1 `R_joint≥0.20`, G2 improvement vs separate `≥10pp`, G3 zero incorrect (thresholds non-retroactive); exact decision one of three; `CMST_0_INDEPENDENT_REPLAY.md`, `CMST_0_FINAL_REPORT.md`; commit/push/verify remote; stop for researcher review |
+| Persistent memory/planning/Git sync | **IN PROGRESS** | Root `MEMORY.md`, `HANDOFF.md`, `DECISION_LOG.md`, `PROGRESS_TRACKER.md`, `DATA_STORAGE_LEDGER.md` updated per milestone; verified commits pushed with remote HEAD verification after every push |
 
-## Historical B0/B1A state preserved
+## Historical state preserved
 
-- B0/B1A reports and decisions preserved; B1A final decision `NOVELTY OR BENCHMARK REVISION REQUIRED` remains historical for retired formulation; `TIL-2` blocked; historical worktrees/main/ICME/Paper A untouched.
-- No OOG-1, real datasets/checkpoints, new neural architecture, GPU work, or sealed access.
+- B0/B1A/OOG-0 reports/decisions/artifacts/worktrees preserved; OOG-0 final decision `OOG PHENOMENON QUALIFIED — METHODOLOGICAL GAP UNRESOLVED`; OOG-1 blocked; `TIL-2` blocked; no changes to historical worktrees/main/ICME/Paper A.
 
-## OOG-0 final resource accounting
+## CMST-0 resource accounting (to update)
 
-- **GPU-hours:** `0` (cap `0`).
-- **CPU-core-hours:** documented final execution `92.594 s` (`0.02572` coreh) + replay `97.38 s` (`0.02705` coreh) + selected tests `~31.2 s` (`0.00867` coreh) = **~`0.0614` CPU-core-hours**; unlogged interactive dev/debugging short single-thread commands conservatively far below `4` coreh cap.
-- **Additional persistent storage:** private OOG-0 root total **`192,111,152 B`** (~`183.2 MiB`, cap `500 MB`) including refs, preserved failed/pre-fix runs and final clean artifacts (`predictions 53,677,624 B`; `results 7,317,227 B`); public-safe Git docs/code/tests small; no raw/private artifacts committed.
-- **Reference source-code transfer:** ~`5.8 MB` downloads (official PDFs `3,930,228 B`; shallow `edongdongchen/MOI` clone at `b90c219d...`; local refs files `4,102,551 B`) of `50 MB` cap.
-- **Dataset/checkpoint acquisition:** `0`; **sealed access:** `0`; **OOG-1:** `No`.
+- GPU-hours: `0` (cap `0`).
+- CPU-core-hours: active, cap `2`.
+- Additional private storage: active, cap `500 MB` (refs ~11.05 MB so far).
+- New dataset/checkpoint downloads: `0`; CMST-1 launched: `No`.

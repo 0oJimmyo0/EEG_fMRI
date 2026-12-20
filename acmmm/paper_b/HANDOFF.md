@@ -1,31 +1,24 @@
-# HANDOFF.md — ACM MM Paper B OOG (`codex/acmmm-robust-fusion`)
+# HANDOFF.md — ACM MM Paper B CMST (`codex/acmmm-robust-fusion`)
 
 **Branch:** `codex/acmmm-robust-fusion`
 **Worktree:** `.work/acmmm-robust-fusion`
-**Verified B1A Closeout / OOG-0 Start HEAD:** `e0888ebd3b183e2124159753059134249cc3cfe4`
-**Current Stage:** **OOG-0 COMPLETE — STOPPED FOR RESEARCHER REVIEW. OOG-1 NOT INITIATED.**
-**Final OOG-0 Decision:** **OOG PHENOMENON QUALIFIED — METHODOLOGICAL GAP UNRESOLVED.**
-**Redirection:** previous robust complementary fusion formulation retired; B0/B1A preserved; Paper B now Observation-Operator Generalization (OOG); novelty provisional; `TIL-2` remains blocked.
+**Verified CMST-0 Start / OOG-0 Closeout HEAD:** `3d5fc51ca66af2a0c1390373bf7bc182fee2d796`
+**Current Stage:** **CMST-0A PROTOCOL FREEZE COMMITTED; CMST-0B ANALYTICAL/IMPLEMENTATION VERIFICATION NEXT.**
+**Scope:** CMST-0 bounded synthetic only; OOG-1 and `TIL-2` remain blocked; no literature review/research directions/new architectures/real-data scoring/CMST-1. Historical B0/B1A/OOG-0 preserved.
 
 ## Start Here
 
 1. Read repository-root `MEMORY.md` for current state and exact next action.
-2. Read OOG-0 deliverables under `acmmm/paper_b/oog/`:
-   - `OOG_0_FINAL_REPORT.md` — exact decision, numerical evidence, receipts, resources, commitments/limitations, stop state.
-   - `OOG_0_PROTOCOL_FREEZE.md` — frozen protocol incl. pre-score errata 1–2 (SHA-256 `ae15c7c8...`).
-   - `OOG_0_IMPLEMENTATION_FIDELITY.md` — analytical objective derivations, reference provenance, numerical stabilization, fail-closed tests.
-   - `OOG_0_SYNTHETIC_RESULTS.md` — design spectra/ranks/budgets, main metrics, baselines, controls, gate outcomes, equivalence.
-   - `OOG_0_INDEPENDENT_VERIFICATION.md` — independent replay receipt, fail-closed tests, historical regression tests.
-3. Branch planning: `acmmm/paper_b/DECISION_LOG.md` (PB-D-014 onward), `PROGRESS_TRACKER.md`, `DATA_STORAGE_LEDGER.md`. Historical B0/B1A reports/decisions under `acmmm/paper_b/` preserved.
+2. Read frozen CMST-0 protocol: `acmmm/paper_b/cmst/CMST_0_PROTOCOL_FREEZE.md` (`32,075 B`).
+3. Read branch planning: `acmmm/paper_b/DECISION_LOG.md` (PB-D-023 onward for CMST), `PROGRESS_TRACKER.md`, `DATA_STORAGE_LEDGER.md`.
+4. Historical B0/B1A/OOG-0 artifacts remain under `acmmm/paper_b/` and `acmmm/paper_b/oog/`; do not modify them.
 
 ## Current Verified State
 
-- **OOG-0 complete:** OOG-0A protocol freeze/errata; OOG-0B implementation/unit tests; OOG-0C final clean synthetic execution (540 configs); OOG-0D independent replay `VERIFIED`; all technical gates T1–T4 and scientific gates S1–S4 pass. Public-safe code/tests/docs committed/pushed to `origin/codex/acmmm-robust-fusion`; remote HEAD verified after every push. Final clean OOG-0C run at commit `c1dd5594c81e07b5cbfedb61c431cb0e83061d80`; OOG-0 content milestone commit `1b26bcc672ad14d9a6f988b066392930c3586f7b` pushed/verified remote; this closeout documentation commit is HEAD on top and verified against `git ls-remote origin refs/heads/codex/acmmm-robust-fusion` after push (see `PROGRESS_TRACKER.md`/`DECISION_LOG.md`).
-- **Decision:** `OOG PHENOMENON QUALIFIED — METHODOLOGICAL GAP UNRESOLVED`. Phenomenon qualified in frozen synthetic OOG design (complementary operator NMSE gain >10% in 5/5 seeds at N=512/2048 both modes; held-out identifiable operator beats matched single; partial non-identifiable nullspace not recovered). Observation-consistent shared linear predictor is mathematically equivalent to joint aggregate-supervision regression and conventional aggregate supervision explains the entire benefit; **no new method claimed**.
-- **Verification receipts:** independent replay `VERIFIED` (540 configs, 110,700 metric checks max diff `2.84e-14`, 3,240 parameter checks max rel `2.87e-15`, normal residual `9.01e-15`, 13/13 gate checks match; private receipt SHA `4a0f335d...`); OOG tests 13/13; historical regression tests 47/47 selected (TIL/GT). Initial failed/pre-fix runs preserved privately (`initial_run_v1/`, `run_v2_before_metric_fix/`) with hashes; not accepted as final evidence.
-- **Resources:** 0 GPU-hours; documented execution+replay+tests CPU ~`0.0614` CPU-core-hours (far below 4 cap); private root total `192,111,152 B` (~`183.2 MiB` of 500 MB cap) including refs/preserved runs/clean predictions-results; reference transfer ~`5.8 MB` of 50 MB cap; no real datasets/checkpoints, no sealed access, no new neural architecture, no OOG-1.
-- **Historical preserved:** B0/B1A decisions/artifacts/worktrees untouched; historical B1A decision `NOVELTY OR BENCHMARK REVISION REQUIRED` remains for retired formulation; `TIL-2` blocked.
+- **CMST-0A complete:** worktree/branch/start HEAD verified (clean, remote synchronized); AGENTS/MEMORY/planning/OOG-0 final artifacts read; mandatory skills activated/read; scope/protocol frozen in `CMST_0_PROTOCOL_FREEZE.md`; official reference repos cloned read-only in private `cmst0/refs/` (`wsbounds` `0f540b7f...`, `LogME` `56551ca9...`) and narrowly inspected for provenance only; protocol freeze + redirection milestone committed/pushed to `origin/codex/acmmm-robust-fusion` with remote HEAD verified (hash recorded in `PROGRESS_TRACKER.md`/`DECISION_LOG.md`).
+- **Pending CMST-0B/0C/0D:** implement/test exact contract and analytical fixtures (incl. exact `[0.15,1.35]` positive fixture, reversal/ambiguous, singular/heterogeneous/inconsistent rejection, dense/lowrank trust-region + KKT/witness parity, hard cases, exhaustive binary containment, hidden-label isolation); create `CMST_0_IMPLEMENTATION_AUDIT.md`; execute frozen 30-seed screen after freeze with private artifacts under `/panfs/accrepfs.vampire/data/neurogroup/mingyangjiang/EEGxPlore/acmmm-data/paper-b/cmst0/` (hidden labels isolated/not persisted/committed); independent replay without production imports; write `CMST_0_SYNTHETIC_RESULTS.md`, `CMST_0_INDEPENDENT_REPLAY.md`, `CMST_0_FINAL_REPORT.md`; update memory/planning; commit/push each verified milestone; stop after CMST-0 for researcher review.
+- **Caps:** CPU only ≤2 CPU-core-hours; ≤500 MB additional private storage; 0 GPU; zero new dataset/checkpoint downloads; no changes to historical worktrees; no CMST-1/OOG-1/real-data scoring; `TIL-2` blocked.
 
 ## Exact Next Action
 
-**Stop after OOG-0 for researcher review.** No active jobs/tasks; do not initiate OOG-1, acquire real datasets/checkpoints, implement a new neural architecture, alter historical worktrees, or change `TIL-2` status without explicit researcher approval. Final report provides numerical evidence, receipts, conventional-baseline equivalence, resource usage, commit SHAs, and remaining limitations.
+Implement **CMST-0B** under committed `CMST_0_PROTOCOL_FREEZE.md`, run all analytical/implementation fixtures and hidden-isolation tests, document implementation audit, commit/push verified milestone and verify remote HEAD. Do not execute the frozen 30-seed screen until CMST-0B fixtures pass and freeze remains committed. Stop for researcher review after CMST-0 final report.
