@@ -1,0 +1,288 @@
+{
+  "schema": "cmj0c1-protocol-frozen-v1",
+  "status": "FROZEN_BEFORE_VALIDATION_SCORING",
+  "frozen_utc": "2026-12-20T21:24:04Z",
+  "protocol_revision": "v1",
+  "stage": "CMJ-0C1 Normalization Failure Mechanism Qualification",
+  "scope": "Validation-only controlled normalization-statistics and entropy-update comparison (C0-C5, mixture alphas 0.1/0.25/0.5) using existing CMJ-0B source checkpoints and both validation clean regimes plus EEG dropout/noise chronological streams; no retraining, no dev_test inference, no sealed access, no CM-JEPA-TTA.",
+  "approval": "Researcher-specified CMJ-0C1 prompt; CMJ-0B accepted complete and verified at HEAD 1a5e9953aff28e3e1aabbde9cbbfcdb51107733b.",
+  "source_cmj0b": {
+    "protocol_path": "acmmm/paper_b/cmj0b/CMJ_0B_PROTOCOL_FROZEN.json",
+    "protocol_sha256": "566349863a73064033925e7082444ce1798928b18ab94113b47389cdee4cba71",
+    "eval_config_path": "acmmm/paper_b/cmj0b/CMJ_0B_EVAL_CONFIG_FROZEN.json",
+    "eval_config_sha256": "7bca74e8480cb7bbb98045ca4ac7b83340e52c2658b53a7d73fe78b51d7d3fa9"
+  },
+  "data": {
+    "partition_manifest_path": "acmmm/paper_b/cmj0a/HMC_FROZEN_PARTITION_MANIFEST.json",
+    "partition_manifest_sha256": "d530c490162761aaccf1cd9abd71f9613f639dc1848527a1f9aed5c63e5c9d07",
+    "validation_subject_count": 20,
+    "validation_total_epochs": 18242,
+    "validation_id_set_sha256": "418d52bf007e95fa19ddf3ac8df33f55c5090bbad51190921721ba3e2f707b54",
+    "validation_cache_manifest_sha256": "8e1cc7d2fe1d59eb40d08f078e3eac650a59c34ea59639453bd21a325069f93d",
+    "source_stats_sha256": "768e7395f078d718a4c1a2467240154ef7284bf7a5ee710d9dc64add3b27e2d3",
+    "cache_root_logical": "acmmm-data/paper-b/cmj0b/cache/validation (read-only private)",
+    "checkpoint_dir_logical": "acmmm-data/paper-b/cmj0b/checkpoints (read-only private)",
+    "eval_root_logical": "acmmm-data/paper-b/cmj0c1",
+    "validation_only": true,
+    "dev_test_not_accessed": true,
+    "sealed_not_accessed": true,
+    "labels_never_loaded_during_evaluation": true,
+    "labels_never_enter_adaptation_or_blocks": true
+  },
+  "checkpoint_hashes": {
+    "2027": {
+      "sha256": "f52546cd276b7593f51df1f42967afce87d5e3d904e87f7cb26624f847173771",
+      "bytes": 3019247,
+      "selected_lr": 0.0001,
+      "steps": 1,
+      "best_epoch": 6
+    },
+    "2028": {
+      "sha256": "72ee2b0371ec97706025e100ca8af340ba42f1ec041bf90ad0409771e4cb8152",
+      "bytes": 3019695,
+      "selected_lr": 0.0001,
+      "steps": 1,
+      "best_epoch": 8
+    },
+    "2029": {
+      "sha256": "84fac1c000ac6eeffc9948d1494da03a87e8b8f7096fad7c0b0f157e93c2c260",
+      "bytes": 3019247,
+      "selected_lr": 0.0003,
+      "steps": 1,
+      "best_epoch": 6
+    }
+  },
+  "candidates": [
+    {
+      "id": "C0",
+      "family": "C0",
+      "bn_stats": "source",
+      "entropy_updates": false,
+      "alpha": null
+    },
+    {
+      "id": "C1",
+      "family": "C1",
+      "bn_stats": "block",
+      "entropy_updates": false,
+      "alpha": null
+    },
+    {
+      "id": "C2",
+      "family": "C2",
+      "bn_stats": "source",
+      "entropy_updates": true,
+      "alpha": null
+    },
+    {
+      "id": "C3",
+      "family": "C3",
+      "bn_stats": "block",
+      "entropy_updates": true,
+      "alpha": null
+    },
+    {
+      "id": "C4_a0p1",
+      "family": "C4",
+      "bn_stats": "mixture",
+      "entropy_updates": false,
+      "alpha": 0.1
+    },
+    {
+      "id": "C4_a0p25",
+      "family": "C4",
+      "bn_stats": "mixture",
+      "entropy_updates": false,
+      "alpha": 0.25
+    },
+    {
+      "id": "C4_a0p5",
+      "family": "C4",
+      "bn_stats": "mixture",
+      "entropy_updates": false,
+      "alpha": 0.5
+    },
+    {
+      "id": "C5_a0p1",
+      "family": "C5",
+      "bn_stats": "mixture",
+      "entropy_updates": true,
+      "alpha": 0.1
+    },
+    {
+      "id": "C5_a0p25",
+      "family": "C5",
+      "bn_stats": "mixture",
+      "entropy_updates": true,
+      "alpha": 0.25
+    },
+    {
+      "id": "C5_a0p5",
+      "family": "C5",
+      "bn_stats": "mixture",
+      "entropy_updates": true,
+      "alpha": 0.5
+    }
+  ],
+  "candidate_ids": [
+    "C0",
+    "C1",
+    "C2",
+    "C3",
+    "C4_a0p1",
+    "C4_a0p25",
+    "C4_a0p5",
+    "C5_a0p1",
+    "C5_a0p25",
+    "C5_a0p5"
+  ],
+  "main_streams": [
+    "clean_shuffled",
+    "clean_chronological",
+    "EEG_dropout",
+    "EEG_noise"
+  ],
+  "corruption_streams": [
+    "EEG_dropout",
+    "EEG_noise"
+  ],
+  "seeds": [
+    2027,
+    2028,
+    2029
+  ],
+  "block_size": 16,
+  "secondary_block_sizes": [
+    4,
+    64
+  ],
+  "secondary_candidate_ids": [
+    "C0",
+    "C1",
+    "C3"
+  ],
+  "secondary_streams": [
+    "clean_shuffled",
+    "clean_chronological"
+  ],
+  "mixture_formula": "mu = (1-alpha)*mu_source + alpha*mu_block; var = (1-alpha)*var_source + alpha*var_block + alpha*(1-alpha)*(mu_source-mu_block)^2; mu_block/var_block computed over BN1d axes (0,2) with population variance (unbiased=False); alpha in {0.1,0.25,0.5}; mixture statistics detached from gradients; source buffers preserved; no running-stat accumulation; C4/C5 mixture variants and C2 frozen-source entropy variants are explicitly NOT official Tent.",
+  "entropy_update_spec": {
+    "optimizer": "Adam(betas=(0.9,0.999), eps=1e-8, weight_decay=0.0)",
+    "learning_rate": "per-seed CMJ-0B selected LR: 2027=1e-4, 2028=1e-4, 2029=3e-4",
+    "steps": 1,
+    "scoring_timing": "score detached logits from first forward per block before current-block optimizer update; K=1 entropy loss mean softmax entropy temperature 1; optimizer step then zero_grad; carry affine/optimizer across blocks within subject-stream; fresh model+optimizer from source checkpoint at every subject-stream-seed-candidate boundary",
+    "trainable_params": "BN1d affine weight/bias only (40 BN1d layers, 80 affine parameter tensors); all other parameters frozen",
+    "gradient_semantics": "mixture and source BN statistics detached from gradients; gradients flow only through BN affine parameters (and through activations as chain rule); C3 current-block native BN + affine updates equals CMJ-0B Tent-PU K=1; C2 uses eval frozen source running stats with affine-only entropy updates; C5 mixture stats detached; C2/C4/C5 not official Tent.",
+    "source_buffers": "source BN running buffers preserved unchanged; no running-stat accumulation for any candidate"
+  },
+  "metrics": {
+    "primary": "primary subject-macro Macro-F1 using ground-truth-present classes per subject, zero_division=0, average subjects equally then seeds; reuses CMJ-0B metrics.py",
+    "secondary": [
+      "fixed-five-class subject-macro F1",
+      "balanced accuracy",
+      "accuracy",
+      "N1-F1 eligible subjects",
+      "pooled per-class F1",
+      "predicted/true class proportions",
+      "base-2 JS divergence",
+      "mean base-2 prediction entropy",
+      "flip rate vs C0",
+      "BN affine displacement",
+      "mean update loss"
+    ],
+    "definition_source": "CMJ-0B metrics.py SHA-256 included in code_hashes"
+  },
+  "analysis": {
+    "seed_averaging_within_participant": true,
+    "bootstrap": {
+      "type": "participant-clustered paired percentile bootstrap",
+      "replicates": 10000,
+      "seed": 2030,
+      "rng": "numpy.random.Generator(numpy.random.PCG64(2030))",
+      "shared_index_matrix": true,
+      "index_shape": "10000 x 20",
+      "ci_method": "percentile intervals of bootstrap means, two-sided linear quantiles",
+      "exploratory": true,
+      "multiplicity_adjustment": "none (exploratory intervals only)"
+    },
+    "contrast_formulas": {
+      "paired_gain_over_C0": "candidate minus C0 on same stream/seed averaged seeds within participant",
+      "chronology_interaction": "(F_candidate,chron - F_C0,chron) - (F_candidate,shuffle - F_C0,shuffle)",
+      "normalization_effect": "C1 - C0",
+      "entropy_effect_C2_minus_C0": "C2 - C0",
+      "entropy_effect_C3_minus_C1": "C3 - C1",
+      "factorial_interaction": "(C3 - C1) - (C2 - C0)",
+      "recovery_fraction": "(candidate - C1) / (C0 - C1), defined only when aggregate mean C0 - C1 denominator > 0"
+    },
+    "contrast_scope": "all paired gains over C0 for every candidate x 4 main streams; chronology interactions all candidates; normalization/entropy/factorial effects per 4 streams; recovery fractions all candidates x all streams where denominator positive; secondary block-size comparisons C0/C1/C3 at 4 and 64 vs block 16."
+  },
+  "screening": {
+    "clean_recovery_min": 0.9,
+    "clean_recovery_definition": "clean_chronological recovery fraction (candidate-C1)/(C0-C1) when C0-C1>0; pass if defined and >=0.90",
+    "clean_deficit_max": 0.01,
+    "clean_deficit_definition": "max over clean_shuffled and clean_chronological of aggregate mean F1(C0) - F1(candidate); pass if <=0.01",
+    "useful_adaptation_gain_min": 0.02,
+    "useful_adaptation_gain_definition": "point paired gain over C0 >= +0.02 on at least one primary EEG corruption stream (EEG_dropout or EEG_noise); per-stream values reported",
+    "residual_eeg_corruption_failure_gain_max": -0.02,
+    "residual_eeg_corruption_failure_definition": "per-stream residual failure flag when paired gain over C0 <= -0.02 on EEG_dropout or EEG_noise; candidate any flag if either",
+    "majority_class_collapse": "warning only: flood flag if maximum predicted class proportion across clean regimes >= 0.50; do not interpret collapse as successful recovery",
+    "note": "All screens are exploratory point-estimate flags; no significance claims."
+  },
+  "diagnostics": {
+    "computed_after_predictions_finalized": true,
+    "block_class_homogeneity": "mean over 16-epoch blocks of dominant predicted-class fraction per block, averaged subjects/seeds; true-label block homogeneity/entropy also reported for chronology/shuffle blocks from validation labels during post-prediction analysis",
+    "class_entropy": "mean per-epoch base-2 predictive probability entropy plus pooled predicted/true class-distribution entropies",
+    "n2_prediction_bias": "predicted N2 pooled proportion minus true N2 pooled proportion (per seed then mean across seeds), plus proportions",
+    "layerwise_bn_statistic_shift": "passive per-block summaries captured during forward passes (no effect on adaptation): per BN1d layer, mean over channels/blocks of |mu_eff - mu_source|/sqrt(var_source+eps) and (var_eff+eps)/(var_source+eps); effective stats are source for C0/C2, block for C1/C3, mixture for C4/C5; analyzer aggregates after predictions finalized",
+    "modality_specific_effects": "per-corruption EEG_dropout and EEG_noise paired gains over C0, per-class F1, N2 bias and prediction distributions reported separately"
+  },
+  "limits": {
+    "validation_only": true,
+    "no_dev_test": true,
+    "no_sealed": true,
+    "no_retraining": true,
+    "no_tuning": true,
+    "no_methodology_changes_after_freeze": true,
+    "intervals_exploratory": true
+  },
+  "no_post_score_changes": true,
+  "validation_only": true,
+  "no_dev_test_or_sealed_access": true,
+  "resource_caps": {
+    "aggregate_gpu_hours_max": 1.5,
+    "max_concurrent_gpus": 2,
+    "cpu_core_hours_max": 4.0,
+    "storage_bytes_max": 500000000,
+    "new_dataset_acquisition_bytes": 0
+  },
+  "workload_profile": {
+    "path_logical": "acmmm-data/paper-b/cmj0c1/receipts/cmj0c1_validation_profile_v1.json",
+    "json_sha256": "c000157b7992cea4e378e0fd4749b561a1a138dd24cc7ac384df12b49798e105",
+    "estimated_total_gpu_hours": 0.6661938148628828,
+    "estimated_main_seconds": 1927.0854520262658,
+    "estimated_secondary_seconds": 471.21228148011215,
+    "within_cap_with_margin": true,
+    "profile_note": "Profile uses one real validation signal without labels/metrics; estimates include per-call model creation and all 20-subject block totals, 4 streams x 3 seeds main + 2 block sizes x 2 clean regimes x 3 seeds secondary."
+  },
+  "code_hashes": {
+    "acmmm/paper_b/cmj0c1/normalization.py": "796f8c6c1af673a88c51c0352f38a04ad429cf73c4a6ac5c791c09f69cf777de",
+    "acmmm/paper_b/cmj0c1/evaluate_validation.py": "bd657cf86c54f8344aebb88ebb627051fce206d32c3c33d60be5f96a9c05dbfc",
+    "acmmm/paper_b/cmj0c1/analyze_validation.py": "4ad394038b922efe23760d6d2a366c8de87948f4b42e04a10487203e0772606d",
+    "acmmm/paper_b/cmj0c1/independent_replay.py": "89909d9255fca96388fc22b5a55b890a4d8f090d1717a6bdfcb38d49ab694b75",
+    "acmmm/paper_b/cmj0c1/verify_cmj0c1_protocol.py": "1dfae6d5b6d07909d9fe313b49db3f024fbef089c0c4db6af62bbd500808ebf5",
+    "acmmm/paper_b/cmj0c1/profile_cmj0c1.py": "317dc89c7d4746f67188f911ec8eef3d80be19219259e67a153bba8311ad66a9",
+    "acmmm/paper_b/cmj0c1/make_cmj0c1_fixture.py": "ba2ebcd2e7495e410f4948cd046a07b092da0e1e0e8bc9d33b9f1df486cad785",
+    "acmmm/paper_b/cmj0c1/test_cmj0c1_normalization.py": "4d8dd6d86fa693682bf9728a9a843180b3e6941c5a70800c5d2fb5924ea895e9",
+    "acmmm/paper_b/cmj0b/model.py": "d38c8b52ac5545e6e53d2bd4146c29fe40f1b1242306a1b84fa44b1b4c23df50",
+    "acmmm/paper_b/cmj0b/tta.py": "8a7fcb06ef9a21d2e6cbf095a74114379ee6e56837db67660725edd85ee04338",
+    "acmmm/paper_b/cmj0b/metrics.py": "b49679860d013a09310add4f1912be407f6be086d5d77ac4148fa2a3bee8bdea",
+    "acmmm/paper_b/cmj0b/cmj0b_access.py": "b7db337d9e596471f1dba236ea58730724b785acb472f6a4442d4f039780dd80",
+    "acmmm/paper_b/cmj0a/sealed_guard.py": "e39f0435aa8ef3089199f244f056339ee8c403a0a3deb50b7087198ae914df2b"
+  },
+  "fixture_receipt": {
+    "json_path": "/panfs/accrepfs.vampire/data/neurogroup/mingyangjiang/EEGxPlore/acmmm-data/paper-b/cmj0c1/receipts/cmj0c1_production_fixture_v1.json",
+    "npz_path": "/panfs/accrepfs.vampire/data/neurogroup/mingyangjiang/EEGxPlore/acmmm-data/paper-b/cmj0c1/receipts/cmj0c1_production_fixture_v1.npz",
+    "json_sha256": "38c19894e46e0098bbbf26454ad1ba6aed9faccaf61e3cdca97eeb0410602d75",
+    "npz_sha256": "9e3e98830ad7ab681fb1a647aea69c01e2928d8971e87f4e625bdf0d6c7fa90b"
+  }
+}

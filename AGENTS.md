@@ -42,3 +42,10 @@ Before editing or running experiments, read [pilot/SELF_AUDIT_PROTOCOL.md](pilot
 
 - CMJ-0B-C closeout classification: **`CMJ-0B COMPLETE — PROBLEM QUALIFIED AND IMPLEMENTATION VERIFIED`**; frozen progression classification: **`PROBLEM QUALIFIED — CONVENTIONAL TTA FAILURE ESTABLISHED`**. See `MEMORY.md`, `acmmm/paper_b/HANDOFF.md`, `acmmm/paper_b/cmj0b/CMJ_0B_FINAL_REPORT.md` and `CMJ_0B_FOCUSED_FIDELITY_AUDIT_REPORT.md`.
 - Current scope is closed: **do not initiate CMJ-0C, CMJ-0M, CMJ-1 or implement CM-JEPA-TTA/SIGReg/SAR/EATA/READ/ATTA**, and do not run new preprocessing, training, tuning, dev_test scoring, methodology changes or sealed-subject access without explicit researcher authorization. Preserve historical CMJ-0A/CMJ-0P/CMST records and failed verification receipts read-only; keep raw data, individual labels, private predictions/caches/checkpoints and credentials out of Git.
+
+
+## Current CMJ-0C1 status (protocol frozen; validation evaluation authorized)
+
+- CMJ-0B remains accepted closed at `1a5e9953aff28e3e1aabbde9cbbfcdb51107733b`; current stage is **CMJ-0C1 Normalization Failure Mechanism Qualification** under `acmmm/paper_b/cmj0c1/` and `MEMORY.md`.
+- Authorized scope: frozen protocol `CMJ_0C1_PROTOCOL_FROZEN.json` (SHA `1feebbc0...`, freeze verification 18/18 VERIFIED), validation-only 20 subjects/18,242 epochs using existing three CMJ-0B checkpoints; no retraining, dev_test inference, sealed access, tuning, post-score methodology changes, or CM-JEPA-TTA. Labels must never enter adaptation/block construction; evaluator must not load labels. Caps: aggregate GPU ≤1.5 h (max two concurrent A6000s), CPU ≤4 coreh, storage ≤500 MB, new dataset acquisition 0.
+- Never commit raw data, labels, private predictions, caches, checkpoints or credentials; preserve historical receipts and failed verification logs. Stop for researcher review after CMJ-0C1 closeout; do not initiate CMJ-0C2, CMJ-0M or CMJ-1.

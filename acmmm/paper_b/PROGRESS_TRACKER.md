@@ -1,3 +1,22 @@
+# PROGRESS_TRACKER.md — ACM MM Paper B CMJ-0C1 (`codex/acmmm-robust-fusion`)
+
+**Current stage:** **CMJ-0C1 — NORMALIZATION FAILURE MECHANISM QUALIFICATION (protocol/implementation frozen; validation evaluation pending)**
+**Start HEAD (local = remote):** `1a5e9953aff28e3e1aabbde9cbbfcdb51107733b` (clean; CMJ-0B accepted complete/verified)
+**Current classification:** pending validation evaluation, post-prediction analysis, independent replay and final closeout.
+**Caps:** aggregate GPU ≤1.5 h (max 2 concurrent A6000s), CPU ≤4 coreh, storage ≤500 MB, new acquisition 0.
+
+| CMJ-0C1 task | Status | Deliverable / evidence |
+|---|---|---|
+| Task 0 — Recovery and protocol freeze | **COMPLETE** | Start state/checkpoint hashes/cache manifest/partition isolation verified; complete protocol + 13 code hashes frozen at SHA `1feebbc0...`; freeze verification **18/18 VERIFIED**; historical receipts unchanged |
+| Task 1 — Controlled comparisons implementation/verification | **COMPLETE** | C0-C5 + mixture alphas 0.1/0.25/0.5 implemented in `normalization.py`; synthetic tests **7/7 OK**; fixture parity C0 `9.3e-9`, C1/C3 `0.0`, mixture endpoints `0.0`; failed profile device bug preserved and fixed; profile estimate `0.666 GPU-h`; analyzer smoke passed |
+| Task 2 — Validation-only evaluation | **PENDING — AUTHORIZED** | Frozen 20 validation subjects/18,242 epochs; main 10 candidates ×3 seeds ×4 streams block16; secondary C0/C1/C3 blocks 4/64 ×2 clean regimes; labels not loaded during evaluation; no dev/sealed |
+| Task 3 — Analysis and independent verification | **PENDING** | Post-prediction metrics/contrasts/recovery/screens/diagnostics; participant bootstrap PCG64(2030) 10k; independent replay imports no production evaluation/normalization/metric modules |
+| Persistent memory / Git synchronization | **Task 0/1 milestone** | Memory/planning updated; protocol freeze commit/push pending/verification in progress |
+
+- **Stop/prohibited:** Do not initiate CMJ-0C2, CMJ-0M or CMJ-1; no dev_test/sealed access, retraining, tuning or methodology changes after freeze.
+
+---
+
 # PROGRESS_TRACKER.md — ACM MM Paper B CMJ-0B (`codex/acmmm-robust-fusion`)
 
 **Current stage:** **CMJ-0B-C — FINAL CLOSEOUT AND FOCUSED FIDELITY AUDIT (COMPLETE; STOP FOR RESEARCHER REVIEW)**

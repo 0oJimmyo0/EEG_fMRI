@@ -1,3 +1,14 @@
+# DATA_STORAGE_LEDGER.md — ACM MM Paper B CMJ-0C1 / Historical CMJ-0B/CMJ-0A/CMJ-0P/CMST (`codex/acmmm-robust-fusion`)
+
+## CMJ-0C1 Public/Private Ledger (Protocol Frozen; Validation Evaluation Pending)
+- **Start HEAD:** `1a5e9953aff28e3e1aabbde9cbbfcdb51107733b` (clean; CMJ-0B accepted complete). **Caps:** aggregate GPU ≤1.5 h (max 2 concurrent A6000s), CPU ≤4 coreh, additional storage ≤500 MB, new dataset acquisition 0; existing CMJ-0B validation cache/checkpoints read-only; no dev_test/sealed access.
+- **Public-safe files (Git) under `acmmm/paper_b/cmj0c1/`:** frozen protocol `CMJ_0C1_PROTOCOL_FROZEN.json` (SHA `1feebbc0...`), `CMJ_0C1_PROTOCOL_FREEZE_VERIFICATION.json` (18/18 VERIFIED), `normalization.py`, `evaluate_validation.py`, `analyze_validation.py`, `independent_replay.py`, `verify_cmj0c1_protocol.py`, `profile_cmj0c1.py`, `make_cmj0c1_fixture.py`, `test_cmj0c1_normalization.py`; no raw data, labels, private predictions, caches, checkpoints, credentials or restricted third-party code.
+- **Private root (outside Git):** `/panfs/accrepfs.vampire/data/neurogroup/mingyangjiang/EEGxPlore/acmmm-data/paper-b/cmj0c1/` currently ~86 KB: `receipts/cmj0c1_production_fixture_v1.{json,npz}` (deterministic synthetic fixture), `receipts/cmj0c1_validation_profile_v1.{json,log}` (successful GPU profile job `15459604`, 18 s wall, 0.666 GPU-h estimate), `receipts/cmj0c1_validation_profile_failed_device_v1.log` (preserved failed job `15459603`, 14 s GPU), protocol freeze verification private copy/log, normalization tests log. No validation predictions or analysis outputs yet.
+- **Resources used so far:** Slurm GPU jobs `15459603` failed 14 s + `15459604` completed 18 s (0.0089 GPU-h office/allocated elapsed; child CPU ~30 s); local CPU tests/fixture/verifier/smoke conservative ~1 min; network 0; no new dataset.
+- **Historical CMJ-0B/0A/0P/CMST records below remain preserved read-only and unchanged.**
+
+---
+
 # DATA_STORAGE_LEDGER.md — ACM MM Paper B CMJ-0B / Historical CMJ-0A / CMJ-0P / CMST-0 (`codex/acmmm-robust-fusion`)
 
 ## CMJ-0B Public/Private Ledger (Final Closeout Complete)

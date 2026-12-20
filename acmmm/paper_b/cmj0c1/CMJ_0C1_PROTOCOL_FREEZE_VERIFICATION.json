@@ -1,0 +1,125 @@
+{
+  "schema": "cmj0c1-protocol-freeze-verification-v1",
+  "status": "VERIFIED",
+  "check_count": 18,
+  "failure_count": 0,
+  "failures": [],
+  "checks": [
+    {
+      "name": "schema_status",
+      "ok": true,
+      "detail": "cmj0c1-protocol-frozen-v1/FROZEN_BEFORE_VALIDATION_SCORING"
+    },
+    {
+      "name": "required_protocol_sections",
+      "ok": true,
+      "detail": "missing=[]"
+    },
+    {
+      "name": "candidate_definitions",
+      "ok": true,
+      "detail": "n=10"
+    },
+    {
+      "name": "streams_seeds_block_size",
+      "ok": true,
+      "detail": "streams=['clean_shuffled', 'clean_chronological', 'EEG_dropout', 'EEG_noise'] seeds=[2027, 2028, 2029] bs=16"
+    },
+    {
+      "name": "source_cmj0b_and_selected_lrs",
+      "ok": true,
+      "detail": "proto=566349863a73064033925e7082444ce1798928b18ab94113b47389cdee4cba71 cfg=7bca74e8480cb7bbb98045ca4ac7b83340e52c2658b53a7d73fe78b51d7d3fa9 lr_ok=True"
+    },
+    {
+      "name": "checkpoint_hashes_and_bytes",
+      "ok": true,
+      "detail": "bad=[]"
+    },
+    {
+      "name": "partition_manifest_sha",
+      "ok": true,
+      "detail": "d530c490162761aaccf1cd9abd71f9613f639dc1848527a1f9aed5c63e5c9d07"
+    },
+    {
+      "name": "guard_partition_counts",
+      "ok": true,
+      "detail": "{\"source_train\": 90, \"validation\": 20, \"dev_test\": 20, \"sealed_final_test\": 21}"
+    },
+    {
+      "name": "validation_id_set_and_isolation",
+      "ok": true,
+      "detail": "count=20 id_hash=418d52bf007e95fa19ddf3ac8df33f55c5090bbad51190921721ba3e2f707b54"
+    },
+    {
+      "name": "validation_cache_manifest",
+      "ok": true,
+      "detail": "files=40 bytes=1752729287 sha=8e1cc7d2fe1d59eb40d08f078e3eac650a59c34ea59639453bd21a325069f93d"
+    },
+    {
+      "name": "source_stats_sha",
+      "ok": true,
+      "detail": "768e7395f078d718a4c1a2467240154ef7284bf7a5ee710d9dc64add3b27e2d3"
+    },
+    {
+      "name": "validation_epochs",
+      "ok": true,
+      "detail": "epochs=18242"
+    },
+    {
+      "name": "frozen_code_hashes",
+      "ok": true,
+      "detail": "bad=[] missing=[]"
+    },
+    {
+      "name": "independent_replay_import_isolation",
+      "ok": true,
+      "detail": "imports=['__future__', 'argparse', 'ast', 'datetime', 'hashlib', 'json', 'math', 'numpy', 'os', 'pathlib', 'sys', 'torch']"
+    },
+    {
+      "name": "production_fixture_receipt",
+      "ok": true,
+      "detail": "json=/panfs/accrepfs.vampire/data/neurogroup/mingyangjiang/EEGxPlore/acmmm-data/paper-b/cmj0c1/receipts/cmj0c1_production_fixture_v1.json npz=/panfs/accrepfs.vampire/data/neurogroup/mingyangjiang/EEGxPlore/acmmm-data/paper-b/cmj0c1/receipts/cmj0c1_production_fixture_v1.npz"
+    },
+    {
+      "name": "analysis_bootstrap_spec",
+      "ok": true,
+      "detail": "{\"type\": \"participant-clustered paired percentile bootstrap\", \"replicates\": 10000, \"seed\": 2030, \"rng\": \"numpy.random.Generator(numpy.random.PCG64(2030))\", \"shared_index_matrix\": true, \"index_shape\": \"10000 x 20\", \"ci_method\": \"percentile intervals of bootstrap means, two-sided linear quantiles\", \"exploratory\": true, \"multiplicity_adjustment\": \"none (exploratory intervals only)\"}"
+    },
+    {
+      "name": "screening_thresholds",
+      "ok": true,
+      "detail": "{\"clean_recovery_min\": 0.9, \"clean_recovery_definition\": \"clean_chronological recovery fraction (candidate-C1)/(C0-C1) when C0-C1>0; pass if defined and >=0.90\", \"clean_deficit_max\": 0.01, \"clean_deficit_definition\": \"max over clean_shuffled and clean_chronological of aggregate mean F1(C0) - F1(cand"
+    },
+    {
+      "name": "resource_caps",
+      "ok": true,
+      "detail": "{\"aggregate_gpu_hours_max\": 1.5, \"max_concurrent_gpus\": 2, \"cpu_core_hours_max\": 4.0, \"storage_bytes_max\": 500000000, \"new_dataset_acquisition_bytes\": 0}"
+    }
+  ],
+  "protocol_sha256": "1feebbc0a7dcfeff587d828da636f0442f78883228c97bcca19052cbc62bc20b",
+  "verified_utc": "2026-12-20T21:24:21Z",
+  "checkpoint_hashes": {
+    "2027": {
+      "sha256": "f52546cd276b7593f51df1f42967afce87d5e3d904e87f7cb26624f847173771",
+      "bytes": 3019247,
+      "selected_lr": 0.0001,
+      "steps": 1,
+      "best_epoch": 6
+    },
+    "2028": {
+      "sha256": "72ee2b0371ec97706025e100ca8af340ba42f1ec041bf90ad0409771e4cb8152",
+      "bytes": 3019695,
+      "selected_lr": 0.0001,
+      "steps": 1,
+      "best_epoch": 8
+    },
+    "2029": {
+      "sha256": "84fac1c000ac6eeffc9948d1494da03a87e8b8f7096fad7c0b0f157e93c2c260",
+      "bytes": 3019247,
+      "selected_lr": 0.0003,
+      "steps": 1,
+      "best_epoch": 6
+    }
+  },
+  "validation_cache_manifest_sha256": "8e1cc7d2fe1d59eb40d08f078e3eac650a59c34ea59639453bd21a325069f93d"
+}

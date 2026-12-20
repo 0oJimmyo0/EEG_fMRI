@@ -1,3 +1,16 @@
+# HANDOFF.md — ACM MM Paper B CMJ-0C1 (`codex/acmmm-robust-fusion`)
+
+## Current Stage — CMJ-0C1 Normalization Failure Mechanism Qualification (Protocol Frozen; Validation Evaluation Pending)
+- **Start state:** clean branch/worktree at verified HEAD/remote `1a5e9953aff28e3e1aabbde9cbbfcdb51107733b`; CMJ-0B accepted complete/verified (`acmmm/paper_b/cmj0b/CMJ_0B_FINAL_REPORT.md`); historical CMJ-0B/0A/0P/CMST records preserved below/read-only.
+- **Authorization/scope:** use only existing three source checkpoints and 20 validation subjects (18,242 epochs); no retraining, dev_test inference, sealed access, tuning or CM-JEPA-TTA. Labels never enter adaptation/blocks and are not loaded by evaluator.
+- **Frozen protocol:** `acmmm/paper_b/cmj0c1/CMJ_0C1_PROTOCOL_FROZEN.json` SHA-256 `1feebbc0a7dcfeff587d828da636f0442f78883228c97bcca19052cbc62bc20b`; status `FROZEN_BEFORE_VALIDATION_SCORING`; freeze verification **18/18 VERIFIED** (`CMJ_0C1_PROTOCOL_FREEZE_VERIFICATION.json`); 13 code hashes incl. evaluator/analyzer/verifier/independent replay frozen before scoring.
+- **Provenance:** checkpoints 2027/2028/2029 SHA prefix `f52546cd/72ee2b03/84fac1c0`, selected LRs `1e-4/1e-4/3e-4`, K=1; partition manifest `d530c490...` (validation 20); validation cache manifest `8e1cc7d2...` (40 files, 1,752,729,287 B); source stats `768e7395...`; no dev/sealed access.
+- **Implementation/verification:** 10 candidates (`C0,C1,C2,C3,C4_a0p1/0p25/0p5,C5_a0p1/0p25/0p5` where mixture candidates are `C4_a*`/`C5_a*`) × 3 seeds × 4 main streams + secondary C0/C1/C3 block sizes 4/64 clean regimes. Synthetic normalization tests 7/7 OK; fixture parity C0 `9.3e-9`, C1/C3 `0.0`, mixture endpoints `0.0`; failed device-placement profile job `15459603` preserved, successful profile job `15459604` estimated `0.666 GPU-h` (<1.5 cap). Analyzer synthetic smoke passed.
+- **Resources so far:** profile GPU jobs 14 s (failed) + 18 s (completed); local CPU ~1 min; private root ~86 KB. Caps GPU 1.5 h, CPU 4 coreh, storage 500 MB, no new acquisition.
+- **Next action:** run frozen `evaluate_validation.py` on validation cache via GPU Slurm; then post-prediction `analyze_validation.py`, independent replay (no production evaluation/normalization/metric imports), resource receipt, reports/deliverables under `acmmm/paper_b/cmj0c1/`, memory/planning updates and Git commit/push; return one of the three CMJ-0C1 classifications. **Stop for researcher review after closeout; do not initiate CMJ-0C2/0M/1.**
+
+---
+
 # HANDOFF.md — ACM MM Paper B CMJ-0B (`codex/acmmm-robust-fusion`)
 
 ## Current Stage — CMJ-0B Final Closeout & Focused Fidelity Audit (COMPLETE; STOP FOR RESEARCHER REVIEW)
