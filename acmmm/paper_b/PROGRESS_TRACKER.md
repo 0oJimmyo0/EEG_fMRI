@@ -1,19 +1,23 @@
 # PROGRESS_TRACKER.md — ACM MM Paper B CMJ-0C1 (`codex/acmmm-robust-fusion`)
 
-**Current stage:** **CMJ-0C1 — NORMALIZATION FAILURE MECHANISM QUALIFICATION (protocol/implementation frozen; validation evaluation pending)**
-**Start HEAD (local = remote):** `1a5e9953aff28e3e1aabbde9cbbfcdb51107733b` (clean; CMJ-0B accepted complete/verified)
-**Current classification:** pending validation evaluation, post-prediction analysis, independent replay and final closeout.
-**Caps:** aggregate GPU ≤1.5 h (max 2 concurrent A6000s), CPU ≤4 coreh, storage ≤500 MB, new acquisition 0.
+**Current stage:** **CMJ-0C1 — NORMALIZATION FAILURE MECHANISM QUALIFICATION (COMPLETE; STOP FOR RESEARCHER REVIEW)**
+**CMJ-0C1 closeout classification:** **`CMJ-0C1 COMPLETE — MECHANISM DIAGNOSTICS VERIFIED`**
+**Start HEAD (local = remote):** `1a5e9953aff28e3e1aabbde9cbbfcdb51107733b` (CMJ-0B accepted complete); protocol/implementation milestone `4fac6417...`; final closeout commit/push verified local = remote.
+**Resources:** GPU 0.8483 h (cap 1.5), CPU 0.9036 core-h incl. conservative local 120 s (cap 4.0), private+public storage 60,561,581 B (<500 MB), new acquisition/download 0.
 
 | CMJ-0C1 task | Status | Deliverable / evidence |
 |---|---|---|
-| Task 0 — Recovery and protocol freeze | **COMPLETE** | Start state/checkpoint hashes/cache manifest/partition isolation verified; complete protocol + 13 code hashes frozen at SHA `1feebbc0...`; freeze verification **18/18 VERIFIED**; historical receipts unchanged |
-| Task 1 — Controlled comparisons implementation/verification | **COMPLETE** | C0-C5 + mixture alphas 0.1/0.25/0.5 implemented in `normalization.py`; synthetic tests **7/7 OK**; fixture parity C0 `9.3e-9`, C1/C3 `0.0`, mixture endpoints `0.0`; failed profile device bug preserved and fixed; profile estimate `0.666 GPU-h`; analyzer smoke passed |
-| Task 2 — Validation-only evaluation | **PENDING — AUTHORIZED** | Frozen 20 validation subjects/18,242 epochs; main 10 candidates ×3 seeds ×4 streams block16; secondary C0/C1/C3 blocks 4/64 ×2 clean regimes; labels not loaded during evaluation; no dev/sealed |
-| Task 3 — Analysis and independent verification | **PENDING** | Post-prediction metrics/contrasts/recovery/screens/diagnostics; participant bootstrap PCG64(2030) 10k; independent replay imports no production evaluation/normalization/metric modules |
-| Persistent memory / Git synchronization | **Task 0/1 milestone** | Memory/planning updated; protocol freeze commit/push pending/verification in progress |
+| Task 0 — Recovery and protocol freeze | **COMPLETE** | Start HEAD/checkpoint hashes/cache manifest/partition isolation verified; protocol SHA `1feebbc0...`; freeze verification **18/18 VERIFIED**; historical receipts unchanged |
+| Task 1 — Controlled comparisons implementation/verification | **COMPLETE** | C0-C5 + mixture alphas 0.1/0.25/0.5 implemented; synthetic tests **7/7 OK**; fixture parity C0 `9.3e-9`, C1/C3 `0.0`, mixture endpoints `0.0`; failed pre-fix profile job `15459603` preserved and fixed; successful profile `15459604`; profile estimate 0.666 GPU-h |
+| Task 2 — Validation-only evaluation | **COMPLETE** | Job `15459612` exit 0 (A6000 50:22 wall, max RSS 2,668,976 KB); 20 validation subjects/18,242 epochs; 10 candidates ×3 seeds ×4 streams block16 + secondary C0/C1/C3 blocks 4/64 clean regimes; labels not loaded by evaluator; no dev/sealed access |
+| Task 3 — Analysis and independent verification | **COMPLETE** | Deterministic analyzer outputs `CMJ_0C1_VALIDATION_RESULTS.json`/CSV/private analysis; participant bootstrap PCG64(2030) 10k; independent replay job `15459700` **VERIFIED 19/19 checks**, failure_count 0 (no production evaluation/normalization/metric imports); all candidate contrasts/recovery/screening/diagnostics verified |
+| Persistent memory / Git synchronization | **COMPLETE** | Final report, public artifacts, memory/AGENTS/HANDOFF/DECISION_LOG/PROGRESS_TRACKER/DATA_STORAGE_LEDGER updated; final commit/push and local=remote HEAD verification performed |
 
-- **Stop/prohibited:** Do not initiate CMJ-0C2, CMJ-0M or CMJ-1; no dev_test/sealed access, retraining, tuning or methodology changes after freeze.
+- **Key screening result:** No candidate satisfies all three primary screens simultaneously (C2 clean recovery 0.9859 but deficit 0.0153 and EEG_noise failure −0.0458; C4_a0p1 recovery 0.9412/useful gain +0.0361/no residual failure but deficit 0.0261; C5_a0p1 recovery 0.9111 but deficit 0.0394/useful gain 0.0134/noise failure; C1/C3 majority N2 collapse not recovery).
+- **Stop/prohibited:** Do not initiate CMJ-0C2, CMJ-0M or CMJ-1; no dev_test/sealed access, retraining, tuning, post-freeze methodology changes or CM-JEPA-TTA. Stop for researcher review.
+
+---
+
 
 ---
 

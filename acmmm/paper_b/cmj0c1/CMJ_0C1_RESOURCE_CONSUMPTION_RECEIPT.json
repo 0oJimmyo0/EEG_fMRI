@@ -1,0 +1,91 @@
+{
+  "schema": "cmj0c1-resource-consumption-receipt-v1",
+  "stage": "CMJ-0C1 Normalization Failure Mechanism Qualification",
+  "status": "FINAL_CLOSEOUT",
+  "classification": "CMJ-0C1 COMPLETE \u2014 MECHANISM DIAGNOSTICS VERIFIED",
+  "generated_utc": "2026-12-20T22:22:10Z",
+  "caps": {
+    "aggregate_gpu_hours": 1.5,
+    "cpu_core_hours": 4.0,
+    "storage_bytes": 500000000,
+    "max_concurrent_gpus": 2,
+    "new_dataset_acquisition_bytes": 0
+  },
+  "actuals": {
+    "gpu_hours": 0.8483,
+    "gpu_seconds": 3054,
+    "cpu_core_hours": 0.9036,
+    "slurm_cpu_seconds": 3133,
+    "local_cpu_seconds_conservative": 120.0,
+    "cpu_seconds_including_local_conservative": 3253,
+    "storage_bytes": 59958476,
+    "public_stage_bytes": 603511,
+    "storage_bytes_including_public": 60561987,
+    "network_download_bytes": 0,
+    "new_dataset_acquisition_bytes": 0,
+    "job_count": 4,
+    "max_concurrent_gpus_observed": 1
+  },
+  "slurm_jobs": [
+    {
+      "job_id": "15459603",
+      "name": "cmj0c1-profile",
+      "partition": "batch_gpu",
+      "account": "neurogroup_acc",
+      "alloc_cpus": 1,
+      "elapsed_seconds": 14,
+      "cpu_seconds": 14,
+      "maxrss": null,
+      "exit_code": "1:0",
+      "state": "FAILED"
+    },
+    {
+      "job_id": "15459604",
+      "name": "cmj0c1-profile",
+      "partition": "batch_gpu",
+      "account": "neurogroup_acc",
+      "alloc_cpus": 1,
+      "elapsed_seconds": 18,
+      "cpu_seconds": 18,
+      "maxrss": null,
+      "exit_code": "0:0",
+      "state": "COMPLETED"
+    },
+    {
+      "job_id": "15459612",
+      "name": "cmj0c1-eval",
+      "partition": "batch_gpu",
+      "account": "neurogroup_acc",
+      "alloc_cpus": 1,
+      "elapsed_seconds": 3022,
+      "cpu_seconds": 3022,
+      "maxrss": null,
+      "exit_code": "0:0",
+      "state": "COMPLETED"
+    },
+    {
+      "job_id": "15459700",
+      "name": "cmj0c1-independent-replay",
+      "partition": "batch",
+      "account": "neurogroup",
+      "alloc_cpus": 1,
+      "elapsed_seconds": 79,
+      "cpu_seconds": 79,
+      "maxrss": null,
+      "exit_code": "0:0",
+      "state": "COMPLETED"
+    }
+  ],
+  "storage": {
+    "private_root": "/panfs/accrepfs.vampire/data/neurogroup/mingyangjiang/EEGxPlore/acmmm-data/paper-b/cmj0c1",
+    "private_root_apparent_bytes": 59958476,
+    "public_cmj0c1_apparent_bytes": 603511,
+    "note": "Private predictions/analysis/receipts/replay outside Git; public code/results/reports under acmmm/paper_b/cmj0c1; existing CMJ-0B validation cache/checkpoints reused read-only."
+  },
+  "network": {
+    "new_dataset_acquisition_bytes": 0,
+    "network_download_bytes": 0,
+    "note": "No new dataset/checkpoint/dependency downloads."
+  },
+  "notes": "Includes preserved failed pre-fix profile job 15459603 (device placement), successful profile 15459604, 50m22s validation evaluation 15459612, CPU independent replay 15459700 (1m19s), and conservative 120 s local CPU accounting for tests/fixture/verifier/smoke/analyzer/reporting. No dev_test or sealed access; labels not loaded during evaluation."
+}
