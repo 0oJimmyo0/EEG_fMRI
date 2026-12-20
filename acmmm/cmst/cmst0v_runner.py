@@ -160,7 +160,7 @@ def _aggregate_task_a_subset(records: list[dict[str, Any]]) -> dict[str, Any]:
             "recovered_certificate_count": recovered,
             "recovered_certificate_rate": float(recovered / n) if n else None,
             "containment_violations": contain_viol,
-            "historical_width_stats": _stats([float(x["historical_width"]) for x in h]),
+            "historical_width_stats": _stats([float(x["width"]) for x in h]),
             "width_gap_stats": _stats([float(x["width_gap"]) for x in h]),
             "lower_gap_stats": _stats([float(x["lower_gap"]) for x in h]),
             "upper_gap_stats": _stats([float(x["upper_gap"]) for x in h]),
