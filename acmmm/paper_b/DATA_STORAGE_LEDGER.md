@@ -7,6 +7,24 @@
 
 ---
 
+## CMST-0V Public/Private Ledger (`codex/acmmm-robust-fusion`, separate root)
+
+**CMST-0V start HEAD:** `679a8b51b8495d75ee88c579d20e19cad6f89d25` (remote verified); **CMST-0 decision preserved** `TECHNICALLY VERIFIED BUT PRACTICALLY UNINFORMATIVE`. Historical `cmst0/` private artifacts are read-only and untouched.
+
+| Path | Purpose | Status / size |
+|---|---|---|
+| `acmmm/paper_b/cmstv/CMST_0V_PROTOCOL_FREEZE.md` | Frozen CMST-0V Task A/B/C procedure, no-hidden-label search rule, exact conclusion precedence, caps | Committed freeze before execution; size/SHA recorded at closeout |
+| `acmmm/paper_b/cmst/CMST_0_ERRATUM_KRONECKER_ORDERING.md` | Separate Kronecker-ordering erratum (`L_obs⊗I_T`), historical freeze not rewritten | Pending implementation/verification |
+| `acmmm/cmst/cmst0v_core.py`, `cmst0v_runner.py`, `cmst0v_replay.py`; `acmmm/tests/test_cmst0v.py` | Public-safe Task A/B/C core, runner, independent replay, tests | Pending |
+| `acmmm/paper_b/cmstv/CMST_0V_ANALYTICAL_FINDINGS.md`, `CMST_0V_INDEPENDENT_REPLAY.md`, `CMST_0V_FINAL_REPORT.md` | Analytical findings, replay receipt, exact final conclusion/report | Pending |
+
+**CMST-0V private root:** `/panfs/accrepfs.vampire/data/neurogroup/mingyangjiang/EEGxPlore/acmmm-data/paper-b/cmst0v/` (separate from historical `cmst0/`; not yet created/written).
+
+- Caps: **≤1 CPU-core-hour**, **≤100 MB new private storage**, **0 GPU-hours**, **0 dataset/checkpoint downloads**. Task A/B use historical stored `H1_all/H2_all` and observed `c` read-only; Task B never uses hidden fine labels to initialize/guide search; private witness completions (constructed feasible binary labels, not hidden ground truth) may be stored only under `cmst0v/`; no private/raw/hidden tensors committed.
+- Failure/resource receipts and replay status to be added after verification/execution.
+
+---
+
 ## 1. CMST-0 Public-Safe Files (Git, Complete)
 
 | Path | Purpose | Status / size |
