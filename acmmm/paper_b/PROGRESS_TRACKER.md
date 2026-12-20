@@ -1,3 +1,21 @@
+# PROGRESS_TRACKER.md — ACM MM Paper B CMJ-0C2-P (`codex/acmmm-robust-fusion`)
+
+**Current stage:** **CMJ-0C2-P — CROSS-MODAL FEASIBILITY PROTOCOL PREPARATION (COMPLETE; STOP FOR RESEARCHER APPROVAL)**
+**Verified start HEAD/remote:** `e2c91cac3ed167f496956ef886576556dc0d87d3`; final prep commit/push verified local = remote.
+**Preparation state:** **No CMJ-0C2 execution authorized.** Resolution required for 17 unresolved scientific decision IDs; proposal not frozen.
+**Preparation resources:** CPU 0.008333 core-h conservative (cap 0.25), GPU 0, acquisition 0, no Slurm jobs.
+
+| CMJ-0C2-P task | Status | Deliverable / evidence |
+|---|---|---|
+| Task 1 — Recovery and CMJ-0C1 report correction | **COMPLETE** | Start HEAD/remote/worktree verified; read AGENTS/MEMORY/CMJ-0B/0C1 protocols/final reports/receipts; corrected only CMJ-0C1 final report §4 textual grouping for C5_a0p1 (useful gain +0.013432 fails, EEG-noise residual −0.052876, deficit 0.0394) with correction note; all numerical results/receipts unchanged; verifier checked exact report diff and results hash |
+| Task 2 — Exact CMJ-0C2 protocol proposal/unresolved decisions | **COMPLETE** | `acmmm/paper_b/cmj0c2/CMJ_0C2_PROTOCOL_PROPOSAL.json` (draft not frozen, all execution flags false, 17 unresolved decisions), `CMJ_0C2_PROTOCOL_PROPOSAL.md`, `CMJ_0C2_GAP_REPORT.md`; exact methodology, hyperparameters, leakage guards, verification plan, official refs/custom control distinction, resource estimates and proposed screens |
+| Preparation verification | **COMPLETE** | `verify_cmj0c2_preparation.py` + `CMJ_0C2_PREPARATION_VERIFICATION.json`: **15/15 VERIFIED**, failure_count 0; failed first key-typo attempt preserved privately; no experimental/private outputs under public cmj0c2 |
+| Persistent memory / Git synchronization | **COMPLETE** | MEMORY/AGENTS/HANDOFF/DECISION_LOG/PROGRESS_TRACKER/DATA_STORAGE_LEDGER updated; public-safe IDs/docs committed/pushed; local=remote HEAD verified |
+
+- **Next action / stop:** Researcher resolves 17 unresolved decisions (`SPLIT-01`, `SEED-01`, `FEAT-01`, `PRED-01`, `PRED-02`, `PRED-03`, `CTRL-01`, `CAL-01`, `CAL-02`, `DET-01`, `DET-02`, `DET-03`, `REC-01`, `REC-GUIDE-01`, `LAT-01`, `SCR-01`, `STAT-01`), approves/amends proposed defaults and future caps, then authorizes protocol freeze/execution. **Stop; do not execute CMJ-0C2 experiments, CMJ-0M or CMJ-1.**
+
+---
+
 # PROGRESS_TRACKER.md — ACM MM Paper B CMJ-0C1 (`codex/acmmm-robust-fusion`)
 
 **Current stage:** **CMJ-0C1 — NORMALIZATION FAILURE MECHANISM QUALIFICATION (COMPLETE; STOP FOR RESEARCHER REVIEW)**

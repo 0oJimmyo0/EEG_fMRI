@@ -1,3 +1,14 @@
+# DATA_STORAGE_LEDGER.md — ACM MM Paper B CMJ-0C2-P / Historical CMJ-0C1/0B/0A/0P/CMST (`codex/acmmm-robust-fusion`)
+
+## CMJ-0C2-P Public/Private Ledger (Preparation Complete; No Execution Authorized)
+- **Start HEAD/remote:** `e2c91cac3ed167f496956ef886576556dc0d87d3`; final prep commit/push verified local = remote. **Preparation caps:** CPU ≤0.25 core-h, GPU 0, acquisition 0. **Preparation actuals:** local CPU 30 s conservative total = **0.008333 core-h** (verifier script self CPU 0.0536 s), GPU **0 h**, dataset acquisition **0 B**, no Slurm jobs, no real-data feature extraction/predictor fitting.
+- **Public-safe deliverables (Git) under `acmmm/paper_b/cmj0c2/`:** `CMJ_0C2_PROTOCOL_PROPOSAL.json` (~59 KB; status DRAFT_PROPOSAL_NOT_FROZEN_AWAITING_RESEARCHER_APPROVAL, all execution flags false, 17 unresolved decisions), `CMJ_0C2_PROTOCOL_PROPOSAL.md`, `CMJ_0C2_GAP_REPORT.md`, `verify_cmj0c2_preparation.py`, `CMJ_0C2_PREPARATION_VERIFICATION.json` (15/15 VERIFIED). Also corrected `acmmm/paper_b/cmj0c1/CMJ_0C1_FINAL_REPORT.md` §4 text only + correction note; no numerical results/tables/protocol/historical receipts changed. No raw data, labels, private features, predictions, checkpoints, credentials or restricted third-party code in Git.
+- **Private artifacts (outside Git):** `/panfs/accrepfs.vampire/data/neurogroup/mingyangjiang/EEGxPlore/acmmm-data/paper-b/cmj0c2/receipts/cmj0c2_preparation_verify_failed_key_v1.log` (777 B; preserved failed first verifier key-typo log, fixed/reverified; no dataset/feature/prediction content). No CMJ-0C2 feature cache, embeddings, predictions or predictor outputs exist.
+- **Future proposed execution caps (not consumed):** two A6000 max concurrent, aggregate GPU ≤2 h, CPU ≤8 core-h, storage ≤2 GB, zero new acquisition/downloads; estimates ~0.8 GPU-h, ~3 CPU-core-h, ~1.1 GB features/outputs (float32 embeddings ~832 MB + ≤250 MB outputs); profile first, stop if projected >80% cap. **No execution until researcher resolves 17 decisions and approves protocol freeze.**
+- **Historical CMJ-0C1/0B/0A/0P/CMST records below remain preserved read-only and unchanged.**
+
+---
+
 # DATA_STORAGE_LEDGER.md — ACM MM Paper B CMJ-0C1 / Historical CMJ-0B/CMJ-0A/CMJ-0P/CMST (`codex/acmmm-robust-fusion`)
 
 ## CMJ-0C1 Public/Private Ledger (Final Closeout Complete)

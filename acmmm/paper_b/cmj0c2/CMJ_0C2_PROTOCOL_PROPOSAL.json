@@ -1,0 +1,671 @@
+{
+  "schema": "cmj0c2-protocol-proposal-v1",
+  "stage": "CMJ-0C2-P Cross-Modal Feasibility Protocol Preparation",
+  "status": "DRAFT_PROPOSAL_NOT_FROZEN_AWAITING_RESEARCHER_APPROVAL",
+  "frozen": false,
+  "prepared_utc": "2026-12-20T22:49:17Z",
+  "objective": "Prepare an exact, leakage-guarded validation-only protocol to test whether source-trained cross-modal predictors provide useful corruption detection and task-relevant latent reconstruction, and whether oracle-guided or deployable detection-guided recovery improves over Source-Only and simple controls, before any decision to develop CM-JEPA-TTA.",
+  "approval_gate": {
+    "execution_authorized": false,
+    "source_feature_extraction_authorized": false,
+    "predictor_fitting_authorized": false,
+    "detector_fitting_authorized": false,
+    "recovery_evaluation_authorized": false,
+    "backbone_retraining_authorized": false,
+    "online_adaptation_authorized": false,
+    "dev_test_access_authorized": false,
+    "sealed_access_authorized": false,
+    "cm_jepa_tta_implementation_authorized": false,
+    "sigreg_implementation_authorized": false,
+    "acquisition_authorized": false,
+    "required_before_execution": "Researcher resolves all unresolved decision IDs in this proposal/gap report, approves or amends proposed defaults, freezes CMJ-0C2 protocol and code hashes, and explicitly authorizes execution."
+  },
+  "repository": {
+    "url": "https://github.com/0oJimmyo0/EEG_FMRI",
+    "branch": "codex/acmmm-robust-fusion",
+    "worktree": "/panfs/accrepfs.vampire/data/neurogroup/mingyangjiang/EEGxPlore/eeg-fmri/.work/acmmm-robust-fusion",
+    "expected_start_head": "e2c91cac3ed167f496956ef886576556dc0d87d3"
+  },
+  "source_artifacts": {
+    "cmj0b_protocol": {
+      "path": "acmmm/paper_b/cmj0b/CMJ_0B_PROTOCOL_FROZEN.json",
+      "sha256": "566349863a73064033925e7082444ce1798928b18ab94113b47389cdee4cba71"
+    },
+    "cmj0b_eval_config": {
+      "path": "acmmm/paper_b/cmj0b/CMJ_0B_EVAL_CONFIG_FROZEN.json",
+      "sha256": "7bca74e8480cb7bbb98045ca4ac7b83340e52c2658b53a7d73fe78b51d7d3fa9"
+    },
+    "cmj0b_final_report": {
+      "path": "acmmm/paper_b/cmj0b/CMJ_0B_FINAL_REPORT.md",
+      "sha256": "bc88fd83c36ca3f8b1192da51285e04973a6834cc912a6618a153b68d2912081"
+    },
+    "cmj0c1_protocol": {
+      "path": "acmmm/paper_b/cmj0c1/CMJ_0C1_PROTOCOL_FROZEN.json",
+      "sha256": "1feebbc0a7dcfeff587d828da636f0442f78883228c97bcca19052cbc62bc20b"
+    },
+    "cmj0c1_final_report_corrected": {
+      "path": "acmmm/paper_b/cmj0c1/CMJ_0C1_FINAL_REPORT.md",
+      "sha256_after_cmj0c2_p_correction": "afdaf1afd4121bc5c0f73934f8760bb59c2ca0dca413e44eaf3d40595ece24fc",
+      "correction": "CMJ-0C2-P Task 1 corrected only the CMJ-0C1 final report section 4 textual screening conclusion: C5_a0p1 fails the useful-gain screen (maximum gain +0.013432 < 0.02) and has a residual EEG-noise failure (-0.052876); it is not grouped with C4_a0p1 as passing those checks. All numerical results, tables, protocol and historical receipts preserved unchanged; a documentation correction note is appended in the report."
+    },
+    "cmj0c1_results": {
+      "path": "acmmm/paper_b/cmj0c1/CMJ_0C1_VALIDATION_RESULTS.json",
+      "sha256": "3f1c80b06ebeb72cc2af6e2271bf51a542f5d5ed5c27aeae4ddd203c720c2675"
+    },
+    "frozen_model_code": {
+      "model.py": "d38c8b52ac5545e6e53d2bd4146c29fe40f1b1242306a1b84fa44b1b4c23df50",
+      "tta.py": "8a7fcb06ef9a21d2e6cbf095a74114379ee6e56837db67660725edd85ee04338",
+      "metrics.py": "b49679860d013a09310add4f1912be407f6be086d5d77ac4148fa2a3bee8bdea"
+    },
+    "partition_manifest": {
+      "path": "acmmm/paper_b/cmj0a/HMC_FROZEN_PARTITION_MANIFEST.json",
+      "sha256": "d530c490162761aaccf1cd9abd71f9613f639dc1848527a1f9aed5c63e5c9d07",
+      "counts": {
+        "source_train": 90,
+        "validation": 20,
+        "dev_test": 20,
+        "sealed_final_test": 21
+      }
+    },
+    "checkpoints": {
+      "2027": {
+        "sha256": "f52546cd276b7593f51df1f42967afce87d5e3d904e87f7cb26624f847173771",
+        "bytes": 3019247,
+        "best_epoch": 6,
+        "selected_cmj0b_lr": 0.0001,
+        "best_validation_primary_macro_f1": 0.7277158753921987
+      },
+      "2028": {
+        "sha256": "72ee2b0371ec97706025e100ca8af340ba42f1ec041bf90ad0409771e4cb8152",
+        "bytes": 3019695,
+        "best_epoch": 8,
+        "selected_cmj0b_lr": 0.0001,
+        "best_validation_primary_macro_f1": 0.7408511048703722
+      },
+      "2029": {
+        "sha256": "84fac1c000ac6eeffc9948d1494da03a87e8b8f7096fad7c0b0f157e93c2c260",
+        "bytes": 3019247,
+        "best_epoch": 6,
+        "selected_cmj0b_lr": 0.0003,
+        "best_validation_primary_macro_f1": 0.7293255624314814
+      }
+    }
+  },
+  "fixed_requirements_from_prompt": [
+    "Use existing three frozen source checkpoints, frozen source BN, 90 source-training participants and 20 validation participants.",
+    "Extract four modality-specific pre-fusion embeddings and verify original-logit parity.",
+    "Use source-trained ridge and lightweight MLP cross-modal predictors, source-mean control and temporally mismatched control.",
+    "Use participant-disjoint predictor selection and residual calibration.",
+    "Compare corruption detection using cross-modal residuals versus simple signal-quality indicators.",
+    "Compare recovery against Source-Only, masked fusion, mean imputation, remaining-modality supervised classifiers and oracle clean-latent replacement.",
+    "Separate oracle-guided and deployable detection-guided recovery.",
+    "Evaluate all eight existing corruption conditions, clean performance, latent prediction metrics, AUROC/AUPRC, per-class F1 and participant-paired bootstrap.",
+    "Proposed exploratory screens: clean deficit <=0.01, corruption recovery gain >=0.03 over simple controls, detection AUROC >=0.80.",
+    "Preparation only now: no real-data feature extraction, predictor fitting, backbone retraining, dev_test/sealed access, online adaptation, SIGReg or CM-JEPA-TTA implementation."
+  ],
+  "data_and_participant_roles": {
+    "source_train": {
+      "participants": 90,
+      "epochs": 80698,
+      "use": "Participant-disjoint source roles for predictor fitting, hyperparameter selection, residual calibration, supervised remaining-modality classifiers/task probes and detector training/selection/calibration depending on approved detector design."
+    },
+    "validation": {
+      "participants": 20,
+      "epochs": 18242,
+      "use": "Untouched held-out validation participants for final clean and eight-corruption evaluation only after protocol/code/role/threshold freeze."
+    },
+    "prohibited_partitions": [
+      "dev_test",
+      "sealed_final_test"
+    ],
+    "proposed_role_split": {
+      "status": "PROPOSED_DEFAULT_PENDING_APPROVAL_SPLIT-01",
+      "algorithm": "np.random.Generator(np.random.PCG64(2041)).permutation(np.array(sorted(source_train_subject_ids)))",
+      "fit": {
+        "count": 54,
+        "role": "Fit ridge/MLP predictors, source-mean baseline, optional mismatch-trained control, remaining-modality classifiers/task probes, and source-trained detector parameters."
+      },
+      "select": {
+        "count": 18,
+        "role": "Select predictor family/hyperparameters, regularization, early-stopping epoch and detector regularization using participant-mean selection metrics only."
+      },
+      "calibrate": {
+        "count": 18,
+        "role": "Fit residual calibration statistics, clean/quality-indicator calibration statistics, detector thresholds and conformal/quantile calibration only."
+      },
+      "validation": {
+        "count": 20,
+        "role": "Final one-shot evaluation only; no selection, calibration, thresholding or tuning on validation."
+      },
+      "participant_disjoint": true,
+      "role_manifest_hash_required_before_execution": true,
+      "in_sample_encoder_caveat": "The frozen source encoders were trained on all 90 source_train participants, so source_train features are in-sample for the encoder. Roles are participant-disjoint for predictors/calibrators/detectors; validation is the only encoder and predictor held-out evaluation. Retraining or changing the encoder is out of CMJ-0C2 scope."
+    },
+    "labels_policy": {
+      "source_train_labels": "May be used only for source-supervised remaining-modality classifiers and optional task probe if approved; never used to fit unsupervised cross-modal predictors or simple signal-quality baselines.",
+      "validation_labels": "Read only after all predictions/scores/interventions are finalized and frozen, for evaluation metrics and bootstrap.",
+      "detection_labels": "Validation corruption-condition labels are protocol-defined evaluation labels only and are never used at inference. Source synthetic corruption labels may be used only if the researcher approves the source-supervised detector option.",
+      "no_dev_test_sealed_labels": true
+    }
+  },
+  "source_model_and_embedding_extraction": {
+    "checkpoint_seed_handling": {
+      "status": "PROPOSED_DEFAULT_PENDING_APPROVAL_SEED-01",
+      "proposed_default": "For each frozen source checkpoint seed in {2027,2028,2029}, extract embeddings and train/select/calibrate predictors and detectors independently in that checkpoint's embedding geometry; evaluate all three seeds and report seed-averaged and per-seed metrics. Do not pool embeddings across checkpoints.",
+      "seeds": [
+        2027,
+        2028,
+        2029
+      ]
+    },
+    "model_configuration": {
+      "checkpoint_load": "torch.load(map_location='cpu', weights_only=False); strict load of checkpoint state_dict into frozen CMJ0BModel; source checkpoint file hashes verified before extraction.",
+      "mode": "model.eval()",
+      "source_bn": "frozen source BatchNorm1d running_mean/running_var buffers used exactly as saved; no batch-stat reconfiguration; no running-stat updates; source state tensors and buffers must remain bitwise unchanged.",
+      "gradients": "torch.no_grad(); model.requires_grad_(False); no optimizer; no parameter or buffer mutation.",
+      "precision_and_determinism": "FP32 only; no AMP; torch.backends.cuda.matmul.allow_tf32=false; torch.backends.cudnn.allow_tf32=false; torch.use_deterministic_algorithms(True); cudnn.deterministic=True; cudnn.benchmark=False; deterministic dataloader order.",
+      "proposed_batch_size": 256,
+      "input_layout": "canonical cache tensor (B, 8, 3000) split as EEG [0:4], EOG [4:6], EMG [6:7], ECG [7:8].",
+      "modality_order": [
+        "EEG",
+        "EOG",
+        "EMG",
+        "ECG"
+      ]
+    },
+    "prefusion_embedding_definition": {
+      "status": "PROPOSED_DEFAULT_PENDING_APPROVAL_FEAT-01",
+      "definition": "For each modality m, z_m = model.encoders[m](x_m) after BranchEncoder AdaptiveAvgPool1d(1), shape (B,128), before GatedFusion weighting.",
+      "reference_forward_equations": "scores = stack_i(ModalityGate_i(z_i),dim=1); weights = softmax(scores,dim=1); fused = sum_i weights_i * z_i; logits = model.classifier(fused).",
+      "original_logit_parity_verification": "For deterministic synthetic fixture and for every future extraction batch, compare reconstructed logits from extracted z_m through the original fusion gates and classifier against model(*model.split_inputs(x))[0]; proposed tolerance max_abs <= 1e-6 and argmax exact; also verify gate weights max_abs <= 1e-6; verify z_m shapes (B,128), finite, and checkpoint/source-state hash unchanged.",
+      "normalization": "No L2/whitening/normalization of embeddings is applied to extracted raw pre-fusion embeddings; predictor-specific input/target standardization may be applied using fit-role statistics only if approved.",
+      "projection_space": "128-d pooled pre-fusion embedding per modality; no token/time-patch JEPA predictor, no SIGReg, no additional trainable encoder."
+    },
+    "feature_extraction_scope_for_future_execution": {
+      "source_train_clean": "For each seed: all 90 source_train participants' clean signals -> four 128-d modality embeddings and source labels (private); used for role-restricted predictor/classifier/detector fitting, selection and calibration.",
+      "validation_clean": "For each seed: all 20 validation participants' clean signals -> four 128-d modality embeddings; no validation labels read during extraction.",
+      "validation_corrupted": "For each seed and each of the eight existing corruption conditions: compute only the corrupted target modality's encoder embedding from the corrupted input; reuse the three unaffected modality embeddings from the clean extraction because corruption is applied persistently to exactly one modality. This preserves exact input semantics of the full corrupted stream and reduces storage/compute; verify equivalence on a synthetic/fixture batch against full four-branch corrupted forward.",
+      "no_real_extraction_now": true,
+      "private_storage_only": "All features, embeddings, predictions and labels-derived analysis outputs must be stored outside Git under the private CMJ-0C2 root; public Git contains code, protocol, hashes, aggregate public results and reports only."
+    }
+  },
+  "corruptions": {
+    "conditions": [
+      "EEG_dropout",
+      "EOG_dropout",
+      "EMG_dropout",
+      "ECG_dropout",
+      "EEG_noise",
+      "EOG_noise",
+      "EMG_noise",
+      "ECG_noise"
+    ],
+    "operator_and_seed_source": "Exact CMJ-0B corruption operators, severity, post-normalization clipping, modality slices and seed laws from acmmm/paper_b/cmj0b/stream_engine.py (modality dropout zeros selected modality; Gaussian noise sigma=3.0 normalized units clipped [-20,20]; noise seed law sha256('cmj0b_noise_v1|{subject_id}|{modality}') first 8 bytes little-endian PCG64; persistent whole-recording insertion).",
+    "new_corruption_design_allowed_now": false,
+    "clean_condition": "Clean validation inputs (original chronological epoch order); optional clean shuffled order parity check must produce identical epoch-wise embeddings/predictions because 0C2 methods are epoch-wise, no block adaptation.",
+    "evaluation_corruption_conditions_required": "All eight conditions plus clean performance.",
+    "source_synthetic_corruptions": "May be generated on source-role participants only if needed for approved supervised detector training/selection/calibration; never on validation for training."
+  },
+  "cross_modal_predictors": {
+    "prediction_task": {
+      "status": "PROPOSED_DEFAULT_PENDING_APPROVAL_PRED-01",
+      "definition": "For each target modality m in {EEG,EOG,EMG,ECG}, predict its 128-d clean pre-fusion embedding z_m from the concatenation x_-m of the remaining three clean modality embeddings (384-d) in canonical modality order excluding m. Four target predictors per family per seed.",
+      "input_dim": 384,
+      "target_dim": 128,
+      "targets": [
+        "EEG",
+        "EOG",
+        "EMG",
+        "ECG"
+      ],
+      "families": [
+        "ridge",
+        "lightweight_mlp"
+      ],
+      "not_official_tent_or_jepa": "These predictors are custom diagnostic controls/models for CMJ-0C2 feasibility; they are not Tent, not JEPA, and do not implement CM-JEPA-TTA."
+    },
+    "ridge_model": {
+      "status": "PROPOSED_DEFAULT_PENDING_APPROVAL_PRED-02",
+      "form": "Multi-output linear ridge regression with unpenalized intercept: f_m(x)=x W + b; closed-form solution W=(X^T X + lambda I)^-1 X^T (Y - mean_Y) on centered standardized fit-role data; predicted targets inverse-standardized back to raw 128-d embedding space for residual/latent metrics.",
+      "input_standardization": "Fit-role per-dimension mean and population standard deviation (ddof=0, eps=1e-8); fit statistics saved and reused for selection/calibration/validation; no validation statistics.",
+      "target_standardization": "Proposed fit-role per-dimension target mean and population std for ridge and MLP; inverse transform predictions before computing raw-space residual/latent metrics; report whether standardization was used.",
+      "lambda_grid": [
+        0.01,
+        0.1,
+        1.0,
+        10.0,
+        100.0,
+        1000.0
+      ],
+      "selection": "Per target, seed and family, select lambda on select-role participants by minimum participant-mean normalized MSE (each participant equal weight); fit final ridge on fit-role participants only after selection; calibrate residuals on calibrate-role participants only.",
+      "deterministic": true,
+      "reference_formula_source": "Custom closed-form ridge implementation verified against independent linear least-squares reference on synthetic fixture; not an external library reference implementation."
+    },
+    "lightweight_mlp_model": {
+      "status": "PROPOSED_DEFAULT_PENDING_APPROVAL_PRED-03",
+      "architecture": "Linear(384,256,bias=True) -> ReLU -> Linear(256,128,bias=True); no dropout, no LayerNorm, no batch norm; FP32; parameter count 131,200 per target predictor (384*256+256 + 256*128+128).",
+      "initialization": "PyTorch default initialization under deterministic torch.manual_seed(source_checkpoint_seed). proposed fixed init seed = source checkpoint seed for each predictor/seed combination; record exact torch seed and deterministic algorithms.",
+      "loss": "Mean squared error in fit-role standardized target space averaged over batch elements and 128 dimensions (torch.nn.MSELoss reduction='mean').",
+      "optimizer": "AdamW(betas=(0.9,0.999), eps=1e-8, lr=1e-3, weight_decay=1e-4).",
+      "batch_size": 256,
+      "max_epochs": 30,
+      "early_stopping": "Evaluate participant-mean normalized validation MSE on select-role participants after each epoch; patience=5; restore best select-role epoch; no gradient clipping; no class weighting; no scheduler.",
+      "selection": "No architecture search beyond proposed fixed lightweight MLP; optional sensitivity only if approved separately. Final deployed predictor fit on fit-role data with best epoch; calibrate immediately on calibrate-role.",
+      "reference_formula_source": "Custom lightweight MLP diagnostic predictor using documented PyTorch modules/APIs; not an official JEPA/Tent implementation."
+    },
+    "source_mean_control": {
+      "status": "PROPOSED_DEFAULT_PENDING_APPROVAL_CTRL-01",
+      "definition": "For each seed, target, role data and epoch, ignore context x_-m and predict the fit-role clean target mean vector mu_fit_m (128-d). This constant predictor is a custom trivial baseline; no context/labels used.",
+      "fit_statistics": "Fit-role clean target mean per target/seed only; no validation statistics."
+    },
+    "temporally_mismatched_control": {
+      "status": "PROPOSED_DEFAULT_PENDING_APPROVAL_CTRL-01",
+      "primary_proposed_definition": "Evaluate each matched source-trained predictor (ridge and MLP) on context embeddings taken from a different epoch of the same participant: for target epoch index t in participant recording of n epochs, replace context x_-m(t) with x_-m(t') where t'=(t + max(1,64 % n)) % n. Pair target z_m(t) remains at epoch t; no target leakage. This destroys same-epoch temporal alignment while preserving participant/recording state context.",
+      "secondary_optional_definition": "Optionally refit ridge/MLP control predictors on mismatched fit-role context-target pairs using the same mismatch mapping and evaluate on correspondingly mismatched select/calibrate/validation pairs; if approved, report alongside primary input-shift control.",
+      "source_mean_and_temporal_controls_labeled": "Explicitly custom diagnostic controls, not official reference implementations."
+    }
+  },
+  "residual_calibration_and_detection": {
+    "residual_definition": "For target m, residual r_m(t)=z_m(t)-f_m(x_-m(t)) in raw 128-d embedding space; separate residual channels for clean, each corruption condition, predictor family/control and seed.",
+    "participant_disjoint_calibration": {
+      "role": "calibrate-role source_train participants only (18 proposed participants); no validation epochs/statistics used for any calibration statistic or threshold.",
+      "mean_std": "For each seed, target and predictor family/control, compute calibration-role clean residual per-dimension mean mu_cal and population std sigma_cal (ddof=0, eps=1e-6); save statistics and hash.",
+      "standardized_residual_score": "s_m(t)=sqrt(mean_{j=1..128} ((r_mj(t)-mu_cal_j)/(sigma_cal_j+1e-6))^2); report raw L2 residual norm as secondary.",
+      "source_mean_control_residual": "Source-mean residual is z_m(t)-mu_fit_m; standardize with calibration-role statistics of that residual if evaluated as detector baseline.",
+      "threshold_proposal": "Proposed primary threshold per detector/target/seed = empirical 99th percentile of calibration-role clean anomaly scores (target one-sided false-positive rate 1%, quantile method='linear'); threshold frozen before validation; also report TPR/FPR across validation thresholds and alternative calibration FPR 5%/10% as diagnostic only. Threshold rule is an unresolved scientific decision."
+    },
+    "simple_signal_quality_indicators": {
+      "status": "PROPOSED_DEFAULT_PENDING_APPROVAL_DET-02",
+      "computation": "From normalized input tensor x (B,8,3000) per modality m over all channels and 3000 time samples per epoch, compute custom simple indicators without using encoder/predictor outputs. For each modality compute scalar indicators by pooling all its channels and time points; also save per-channel values if needed for diagnostics.",
+      "proposed_indicator_list": [
+        "zero_fraction (fraction of elements with absolute value <= 1e-8)",
+        "mean (arithmetic mean)",
+        "std (population standard deviation ddof=0)",
+        "mean_abs (mean absolute value)",
+        "rms (root mean square)",
+        "max_abs (maximum absolute value)",
+        "excess_kurtosis (fourth standardized moment minus 3; zero-variance guard)",
+        "line_length (mean absolute first difference along time, averaged channels)",
+        "clipped_fraction_abs_ge_20 (fraction with absolute value >=20.0; noise clipping diagnostic)"
+      ],
+      "standardization": "Each indicator standardized using calibrate-role clean mean and std (eps 1e-6) separately per modality and seed; proposed scalar quality anomaly score q_m(t)=sqrt(mean_j((ind_mj(t)-mu_cal,mj)/(sigma_cal,mj+1e-6))^2); per-indicator z-scores and max absolute z-score also reported.",
+      "labeled_custom_control": "Simple signal-quality indicators and scores are custom diagnostic baselines, not official reference implementations."
+    },
+    "detection_experiment": {
+      "status": "PROPOSED_DEFAULT_PENDING_APPROVAL_DET-01_DET-03",
+      "primary_task": "Per-epoch binary corruption detection for each of the eight conditions c: positive scores are corrupted-condition validation epochs, negative scores are clean validation epochs; same 20 participants and epoch identities. No recording-level trivial leakage; also optionally report recording-level diagnostic separately.",
+      "proposed_feature_sets_compared": {
+        "cross_modal_residual": "Standardized residual feature vector: per seed/predictor family, concatenation of the four target standardized residual scores and/or standardized residual features; primary anomaly score for condition c is the calibrated anomaly score of the corrupted target modality m(c) (and proposed modality/condition detector below for deployable intervention).",
+        "simple_quality": "Simple signal-quality indicator anomaly score for corrupted target modality m(c) using same calibration rule; and/or concatenated quality vector for supervised detector comparison."
+      },
+      "proposed_primary_detector_family": "L2-regularized multinomial logistic regression (linear softmax classifier) over the chosen feature representation, trained on source fit-role clean + synthetic-corruption epochs, selected on source select-role participants, threshold/clean-rejection calibrated on source calibrate-role clean epochs; no validation labels/threshold tuning.",
+      "proposed_secondary_detector": "Unsupervised calibration-only standardized L2 anomaly score s_m(t) versus simple quality q_m(t), with no synthetic corruption labels, thresholds at calibration clean 99th percentile; report AUROC/AUPRC for both residual and quality feature sets.",
+      "proposed_multiclass_labels": [
+        "clean",
+        "EEG_dropout",
+        "EOG_dropout",
+        "EMG_dropout",
+        "ECG_dropout",
+        "EEG_noise",
+        "EOG_noise",
+        "EMG_noise",
+        "ECG_noise"
+      ],
+      "proposed_logistic_hyperparams": "PyTorch Linear(input_dim,9) with bias; AdamW lr=1e-3, betas=(0.9,0.999), eps=1e-8, weight_decay grid {1e-4,1e-2,1e-1} selected on select-role participant-mean macro-F1; batch size 256; max epochs 30; early stopping patience 5; FP32 deterministic; feature standardization fit-role only. These values are proposals requiring DET-03 approval.",
+      "auroc_auprc": "For each condition c and detector, score positive epochs with p(c) (or 1 - p(clean) / binary logistic positive probability), negative with clean epochs; compute AUROC and AUPRC with exact tie handling (pooled validation epochs); report per-condition and mean across all eight conditions, per modality, per predictor/feature set, and seed-averaged; participant-paired bootstrap 10,000 replicates PCG64(2030) resampling the 20 validation participants with replacement, pooling resampled participants' epoch scores/labels within each replicate, linear percentile 95% intervals (exploratory).",
+      "threshold_metrics": "At frozen calibration threshold report TPR, FPR, precision, F1, balanced accuracy, and predicted corrupted-modality/condition confusion; no validation threshold tuning."
+    }
+  },
+  "recovery_comparisons": {
+    "recovery_arms": {
+      "source_only": "Frozen source model on corrupted input; no intervention; reference baseline.",
+      "masked_fusion": "Drop the designated corrupted/detected modality branch m; recompute GatedFusion softmax over the remaining three modality gate scores (equal logic with masked score set to -inf or equivalent normalization) and weighted sum of their 128-d embeddings; apply frozen original classifier. Weights over remaining three sum to 1; no retraining.",
+      "mean_imputation": "Replace modality m embedding with fit-role source mean embedding mu_fit_m (128-d) before original four-branch GatedFusion and classifier; no retraining; no corruption labels in mean value.",
+      "predicted_latent_replacement_ridge": "Replace corrupted modality m embedding with ridge cross-modal prediction f_ridge_m(x_-m); feed all four resulting embeddings through original GatedFusion and classifier; no retraining.",
+      "predicted_latent_replacement_mlp": "Same as above using lightweight MLP predictor f_mlp_m(x_-m).",
+      "remaining_modality_supervised_classifier": "Custom supervised 5-class classifier using only the three remaining modality embeddings (concatenated 384-d, target modality excluded) trained on source fit-role participants with source sleep-stage labels; no target-modality input; exact proposed family: linear softmax classifier Linear(384,5) with bias, AdamW lr=1e-3, betas=(0.9,0.999), eps=1e-8, weight_decay grid {1e-4,1e-2} selected on select-role participant-mean primary macro-F1, batch 256, max epochs 30, patience 5, cross-entropy unweighted, no class weights; optional lightweight MLP diagnostic only if separately approved; one classifier per excluded target/seed.",
+      "oracle_clean_latent_replacement": "Oracle-only upper bound: replace corrupted modality embedding with the true clean target modality embedding z_m^clean from clean encoder output; feed all four embeddings through original GatedFusion and classifier. Verify logits/predictions match clean Source-Only exactly within 1e-6/argmax; cannot be deployed because it requires clean latent/labels/target truth."
+    },
+    "oracle_guided_policy": {
+      "definition": "Uses protocol ground-truth corrupted condition/modality (never observable at deployment) to select the true target modality m(c) and always apply the recovery arm on corrupted streams. On clean streams oracle policy performs no intervention (Source-Only clean reference). Oracle clean-latent replacement is evaluated only in this oracle-guided setting.",
+      "reporting": "Reported separately from deployable detection-guided results; no mixture of oracle and detected outcomes in deployable claims."
+    },
+    "deployable_detection_guided_policy": {
+      "status": "PROPOSED_DEFAULT_PENDING_APPROVAL_REC-GUIDE-01",
+      "definition": "At inference uses only observable inputs, frozen source model features, and source-trained/calibrated detector (no ground-truth corruption labels, no validation labels, no oracle target identity). Proposed default: fit 9-class multinomial logistic detector on source fit-role clean+eight synthetic corruption conditions for two feature sets (cross-modal residual features vs simple quality indicators); select on select role; calibrate clean-rejection/threshold on calibrate role; on validation epoch, if detector's calibrated non-clean decision is positive, choose predicted modality m* (from predicted condition) and apply the chosen detection-guided recovery arm (masked fusion, mean imputation, predicted-latent replacement, or remaining-modality classifier) using m*; if detector says clean/no positive decision, do not intervene (output Source-Only predictions). Oracle clean-latent replacement is excluded from deployable policy.",
+      "required_reporting": "Report clean-stream false-positive rate/clean deficit for every deployable arm, per-corruption recovery before/after detection, detection confusion between corrupted and detected modality, detector-guided vs oracle-guided gap, and behavior when detection is wrong or condition is not detected.",
+      "no_label_access_test": "Code/interface verification must prove detection-guided inference functions receive no condition/modality/label arguments and no validation labels; perturbing ground-truth labels must not change deployable intervention selection."
+    }
+  },
+  "metrics": {
+    "classification_metrics": {
+      "primary": "CMJ-0B primary subject-macro Macro-F1 over ground-truth-present classes per participant (zero_division=0), averaged participants equally then seeds within participant; reuse exact CMJ-0B metrics.py definitions.",
+      "secondary": [
+        "fixed-five-class subject-macro F1",
+        "balanced accuracy",
+        "accuracy",
+        "N1-F1 and eligible subject count",
+        "per-class pooled F1 for W/N1/N2/N3/R",
+        "predicted and true class proportions",
+        "base-2 JS divergence",
+        "mean base-2 predictive entropy",
+        "flip rate relative to Source-Only same stream/seed/participant",
+        "confusion matrices as private aggregates"
+      ],
+      "reporting_groups": "Per seed and seed-averaged within participant; clean; all eight corruption conditions individually and aggregate mean across eight; per recovery arm, predictor family, feature set, oracle-guided and deployable detection-guided policies.",
+      "majority_collapse_warning": "Report predicted class distributions/N2 bias; majority-class collapse must not be interpreted as successful recovery."
+    },
+    "latent_prediction_metrics": {
+      "status": "PROPOSED_DEFAULT_PENDING_APPROVAL_LAT-01",
+      "per_target_clean_and_corrupted": [
+        "MSE in raw 128-d embedding space averaged over epochs/dims",
+        "RMSE",
+        "MAE",
+        "cosine similarity between predicted and target embedding",
+        "R2 = 1 - SSE/SST where SST uses held-out participant/epoch target mean declared explicitly (proposed validation-selected-role or per-condition target mean; exact choice pending LAT-01)",
+        "normalized MSE = MSE divided by fit-role clean target variance (per dimension mean variance; scale-free across modalities)"
+      ],
+      "controls": "Report same latent metrics for ridge, MLP, source-mean control and temporally mismatched control on clean and all eight corruption conditions, per target modality and seed.",
+      "task_relevant_latent_reconstruction": "Proposed two complementary task-relevance measures: (1) frozen source classifier primary subject-macro F1 after predicted-latent replacement/masked fusion/mean imputation/remaining-modality classifier/oracle clean-latent (classification recovery), and (2) a custom source-fit linear task probe Linear(128,5) trained on clean source fit-role target embeddings per modality/seed to predict sleep stage, evaluated on corrupted target, predicted/reconstructed target and clean target embeddings reporting probe primary subject-macro F1, accuracy, logit MSE/cosine; exact definition and weight in screens pending LAT-01.",
+      "not_task_success_claim": "Latent MSE/cosine/probe improvements are diagnostic; only recruitment/classification recovery and detection screens determine feasibility."
+    },
+    "detection_metrics": {
+      "required": "AUROC and AUPRC for cross-modal residuals vs simple signal-quality indicators for every one of eight conditions, plus clean-vs-corrupted detection threshold metrics (TPR/FPR/precision/F1/balanced accuracy); report means across eight conditions and per condition/seed, never cherry-pick a single condition.",
+      "multiple_comparisons": "Intervals exploratory; no multiplicity-adjusted significance claims; report all candidate arms/conditions."
+    },
+    "participant_paired_bootstrap": {
+      "status": "PROPOSED_DEFAULT_PENDING_APPROVAL_STAT-01",
+      "replicates": 10000,
+      "rng": "numpy.random.Generator(numpy.random.PCG64(2030))",
+      "index_rule": "One shared matrix idx = rng.integers(0,20,size=(10000,20)) for all participant-paired contrasts; average seeds within participant before bootstrap.",
+      "ci_method": "Percentile intervals of bootstrap means, two-sided linear quantiles, 95% exploratory unadjusted intervals; report per-condition/per-arm point estimates and intervals.",
+      "detection_bootstrap": "For detection AUROC/AUPRC contrasts, resample the 20 validation participants with replacement using the same shared participant index matrix and recompute AUROC/AUPRC on pooled resampled participants' scores/labels; report exploratory percentile intervals.",
+      "no_confirmatory_claims": true
+    }
+  },
+  "proposed_exploratory_screens": {
+    "status": "PROPOSED_DEFINITIONS_PENDING_APPROVAL_SCR-01",
+    "thresholds_fixed_by_prompt": {
+      "clean_deficit_max": 0.01,
+      "corruption_recovery_gain_min_over_simple_controls": 0.03,
+      "detection_auroc_min": 0.8
+    },
+    "proposed_operational_definitions": {
+      "clean_deficit": "For each recovery arm under deployable detection-guided policy (and oracle arm separately), clean_deficit = max over clean evaluation conditions (clean original, optional clean shuffled parity) of [primary F1(Source-Only clean) - primary F1(recovery arm clean)] averaged seeds/participants; oracle-guided clean no-intervention deficit is 0 by construction. Pass if <=0.01.",
+      "corruption_recovery_gain_over_simple_controls": "For each corruption condition c and recovery arm, compute primary F1(arm,c) - max[primary F1(Source-Only,c), primary F1(masked fusion,c), primary F1(mean imputation,c), primary F1(remaining-modality supervised classifier,c)] using the same guidance setting (oracle vs deployable) unless researcher specifies another comparison set; report per condition and mean/min across all eight; pass proposed if mean across all eight >= +0.03 and no condition has a negative gain below -0.02 (exact aggregation and whether simple controls include Source-Only/oracle are unresolved SCR-01). Do not compare deployable recovery to oracle clean-latent replacement.",
+      "detection_auroc": "For each detection feature set (cross-modal residual vs simple quality indicators), report AUROC for each of eight conditions, mean across eight, min across eight, and participant bootstrap intervals; proposed pass if mean AUROC >=0.80 and each of the two primary EEG conditions (EEG_dropout, EEG_noise) >=0.80 (exact all-condition vs mean criterion unresolved SCR-01). AUPRC reported alongside but not only basis for screen."
+    },
+    "reporting_rule": "Report every candidate/formulation and every corruption condition; screens are exploratory point-estimate feasibility indicators, never confirmatory success claims; no post-score threshold changes; majority-class collapse not recovery."
+  },
+  "leakage_guards": [
+    "No dev_test or sealed_final_test access; validation only after protocol/code/role/hyperparameter/threshold freeze.",
+    "Participant-disjoint source fit/select/calibrate roles and validation; role manifest IDs and hashes frozen before execution; no source-train participant in more than one role.",
+    "No validation labels loaded during feature extraction, predictor/detector fitting, selection, calibration or thresholding; validation labels read only in post-prediction analyzer.",
+    "No validation statistics in standardization, residual calibration, detector training or threshold selection; all means/stds/calibrations saved from source roles only.",
+    "No corruption labels at inference; oracle-guided and deployable detection-guided results reported separately; deployable inference interface excludes ground-truth condition/modality/labels.",
+    "No target-modality information in remaining-modality supervised classifiers/predictors; masked/remaining arms must exclude target input via explicit masking/interface tests.",
+    "No target-leakage in temporally mismatched control: target epoch t paired with context from t' != t under deterministic circular offset; mismatch mapping exhaustively verified.",
+    "Source model checkpoints frozen and unchanged; strict checkpoint hash verification; feature extraction eval mode/source BN running stats, no gradients/ephemeral adaptation; original-logit parity checked.",
+    "No retraining, backbone fine-tuning, SIGReg, CM-JEPA-TTA, online adaptation or new data acquisition during CMJ-0C2.",
+    "Private embeddings/features/predictions/labels outputs outside Git; public Git contains protocol/code/hashes/aggregate reports only; historical receipts unchanged."
+  ],
+  "verification_plan": {
+    "preparation_verification_now": "Verify repo/HEAD/provenance, CMJ-0C1 correction exact and numerical receipts unchanged, proposal/gap report completeness, unresolved decisions enumerated, no experimental/private outputs, resource caps arithmetic; write preparation verification receipt under acmmm/paper_b/cmj0c2/.",
+    "pre_execution_freeze": "Resolve decisions, freeze CMJ-0C2 protocol with status FROZEN_BEFORE_SOURCE_FEATURE_EXTRACTION_AND_PREDICTOR_FITTING; hash all production code (extraction, predictor training/selection/calibration, detector, recovery evaluator, analyzer, independent replay, protocol verifier) and source artifacts; independent protocol verification must pass before extraction/fitting.",
+    "feature_extraction_checks": "Checkpoint hashes/source BN eval mode/state immutability; deterministic fixture extraction parity logits max_abs<=1e-6 and argmax exact; gate-weight parity<=1e-6; embedding shapes/finite; repeated extraction deterministic; corrupted-target-only embedding equivalence to full corrupted forward verified on fixture; validation labels never loaded; role isolation hashes.",
+    "predictor_and_detector_checks": "Ridge closed-form verified against independent least-squares/lstsq reference on synthetic fixture; MLP reset/seed determinism and train loss decrease fixture; source-mean constant exact; temporal mismatch mapping exhaustive no same-epoch; standardization fit-only; participant-disjoint role simulation test; detector threshold/calibration frozen; AUROC/AUPRC independent implementations verified on perfect/random/tied synthetic cases; bootstrap index matrix deterministic; no validation IDs reachable from fitting/selection/calibration modules (AST/interface tests).",
+    "recovery_checks": "Masked fusion weights over remaining three sum to 1 and exclude target branch; mean imputation equals fit-role mean and excludes target input; remaining-modality classifier logits invariant to target-modality perturbations and target input excluded; oracle clean-latent logits match clean Source-Only <=1e-6/argmax exact; deployable interface receives no ground-truth labels; detection-guided wrong-detection behavior deterministic; no majority-collapse reward.",
+    "analysis_and_replay": "Deterministic frozen analyzer computes classification metrics, latent metrics, AUROC/AUPRC, per-class F1, participant-paired bootstrap, screen flags and all eight conditions from persisted artifacts; independent replay imports no production extraction/predictor/normalization/detector/metric modules and independently recomputes metrics/AUROC/AUPRC/bootstrap/screens/hashes from persisted predictions/scores and validation labels; resource receipt verified within caps; stop on verification failure and preserve failed receipts."
+  },
+  "resources": {
+    "preparation_caps": {
+      "cpu_core_hours_max": 0.25,
+      "gpu_hours": 0,
+      "acquisition_bytes": 0
+    },
+    "preparation_scope": "Documentation/protocol preparation only; no real-data feature extraction, predictor fitting, feature cache or GPU use.",
+    "future_execution_caps_proposed": {
+      "max_concurrent_gpus": 2,
+      "gpu_type": "NVIDIA RTX A6000",
+      "aggregate_gpu_hours_max": 2.0,
+      "cpu_core_hours_max": 8.0,
+      "storage_bytes_max": 2000000000,
+      "new_dataset_acquisition_bytes": 0,
+      "new_checkpoint_or_dependency_downloads": 0
+    },
+    "future_resource_estimates": {
+      "feature_extraction_gpu_hours_estimate": 0.2,
+      "predictor_mlp_training_and_selection_gpu_hours_estimate": 0.4,
+      "detector_and_recovery_scoring_gpu_hours_estimate": 0.2,
+      "total_gpu_hours_estimate": 0.8,
+      "cpu_core_hours_estimate": 3.0,
+      "storage_bytes_estimate": 1100000000,
+      "storage_breakdown_estimate": "float32 features: source_train clean embeddings 3 seeds * 4 modalities * 80,698 epochs *128 dims *4 B = 495,808,512 B; validation clean embeddings = 112,078,848 B; validation corrupted target-only embeddings = 224,157,696 B (8 conditions reusing unaffected modalities); feature total ~832 MB; predictors/residual stats/detector scores/metrics/receipts/logs estimated <=250 MB; total <=1.1 GB (<2 GB cap).",
+      "batching_plan": "Extract in epoch chunks batch 256 with deterministic order; reuse three unaffected modality embeddings for single-modality corruption; store private features compressed/uncompressed under private CMJ-0C2 root; profile first on one participant/subset before full extraction/fitting and stop if projected use exceeds 80% of GPU/CPU/storage caps.",
+      "resource_guards": "Profile first; no silent coverage reduction; log all Slurm jobs/local CPU; update resource receipt; stop before exceeding caps or seek authorization."
+    }
+  },
+  "official_references_and_control_distinction": {
+    "reference_implementations_and_official_references": [
+      {
+        "id": "HMC-v1.1",
+        "title": "HMC sleep staging database v1.1 official dataset documentation",
+        "url": "https://physionet.org/content/hmc-sleep-staging/1.1/",
+        "doi": "10.13026/t79q-fr32",
+        "license": "CC BY 4.0",
+        "use": "Data, 30-s epoch definition, stage labels and partition provenance; no new acquisition."
+      },
+      {
+        "id": "CMJ-0B-frozen-model",
+        "title": "Frozen CMJ-0B four-branch model, architecture and checkpoints",
+        "path": "acmmm/paper_b/cmj0b/model.py",
+        "sha256": "d38c8b52ac5545e6e53d2bd4146c29fe40f1b1242306a1b84fa44b1b4c23df50",
+        "use": "Reference implementation for pre-fusion BranchEncoder embeddings, gated fusion equations, classifier, parameter count 727,173 and checkpoint state_dict loading."
+      },
+      {
+        "id": "CMJ-0B-corruption-and-metrics",
+        "title": "Frozen CMJ-0B corruption operators, seed laws and classification metrics",
+        "paths": [
+          "acmmm/paper_b/cmj0b/stream_engine.py",
+          "acmmm/paper_b/cmj0b/metrics.py"
+        ],
+        "use": "Reference implementation for all eight corruption conditions/severity/seed laws and primary/secondary metric definitions; CMJ-0C2 reuses exact definitions."
+      },
+      {
+        "id": "Tent-pinned",
+        "title": "Official Tent reference implementation (pinned commit e9e926a668d85244c66a6d5c006efbd2b82e83e8)",
+        "url": "https://github.com/DequanWang/tent/tree/e9e926a668d85244c66a6d5c006efbd2b82e83e8",
+        "use": "Background conventional TTA reference semantics already verified in CMJ-0B; CMJ-0C2 does not implement or modify Tent/adaptation."
+      },
+      {
+        "id": "PyTorch-BatchNorm1d",
+        "title": "PyTorch BatchNorm1d official documentation",
+        "url": "https://docs.pytorch.org/docs/stable/generated/torch.nn.BatchNorm1d.html",
+        "use": "Official API reference for frozen source BN running-stat evaluation semantics; source model uses eval mode and saved buffers."
+      },
+      {
+        "id": "PyTorch-Linear-MLP",
+        "title": "PyTorch Linear and MSELoss official documentation",
+        "url": "https://docs.pytorch.org/docs/stable/generated/torch.nn.Linear.html ; https://docs.pytorch.org/docs/stable/generated/torch.nn.MSELoss.html",
+        "use": "Documented modules/loss for custom lightweight MLP predictor and remaining-modality classifier proposal; no JEPA implementation."
+      },
+      {
+        "id": "PyTorch-AdamW",
+        "title": "PyTorch AdamW official documentation",
+        "url": "https://docs.pytorch.org/docs/stable/generated/torch.optim.AdamW.html",
+        "use": "Proposed optimizer for custom MLP predictor/classifier/detector; hyperparameters listed explicitly."
+      },
+      {
+        "id": "NumPy-PCG64",
+        "title": "NumPy PCG64 bit generator and Generator official documentation",
+        "url": "https://numpy.org/doc/stable/reference/random/bit_generators/pcg64.html",
+        "use": "Deterministic role partition, corruption seed law compatibility, shared participant bootstrap index matrix PCG64(2030)."
+      },
+      {
+        "id": "JEPA-conceptual",
+        "title": "I-JEPA: Self-Supervised Learning from Images with a Joint-Embedding Predictive Architecture (conceptual context only; not implemented)",
+        "url": "https://arxiv.org/abs/2301.08243",
+        "use": "Conceptual motivation for testing cross-modal prediction before any CM-JEPA-TTA development; CMJ-0C2 predictors are custom diagnostic models, not I-JEPA/JEPA implementations."
+      }
+    ],
+    "custom_diagnostic_controls_not_reference_implementations": [
+      "Cross-modal ridge predictors and lightweight MLP predictors",
+      "Source-mean constant predictor control",
+      "Temporally mismatched context control",
+      "Simple signal-quality indicators and anomaly scores",
+      "Residual standardization/calibration and proposed anomaly scores",
+      "Multinomial logistic detector trained on source synthetic corruptions (proposed option)",
+      "Masked-fusion recovery",
+      "Mean-imputation recovery",
+      "Remaining-modality supervised linear classifier",
+      "Predicted-latent replacement recovery",
+      "Oracle clean-latent replacement upper bound",
+      "Oracle-guided vs deployable detection-guided intervention policies",
+      "Task-relevant linear probe diagnostic"
+    ],
+    "no_forbidden_implementation": "No JEPA/SIGReg/CM-JEPA-TTA/online adaptation/new Tent method is implemented; CMJ-0C2 is diagnostic feasibility preparation only."
+  },
+  "unresolved_scientific_decisions": [
+    {
+      "id": "SPLIT-01",
+      "status": "UNRESOLVED_PENDING_RESEARCHER_APPROVAL",
+      "topic": "Source-train participant role split and whether validation is strictly final-held-out",
+      "proposed_default": "PCG64(2041) permutation of sorted 90 source_train IDs -> fit 54 / select 18 / calibrate 18; validation 20 untouched until frozen evaluation.",
+      "impact": "Determines predictor training data, selection variance, calibration sizes and independence; validation used only final evaluation prevents optimistic test tuning."
+    },
+    {
+      "id": "SEED-01",
+      "status": "UNRESOLVED_PENDING_RESEARCHER_APPROVAL",
+      "topic": "Whether to fit separate predictors/calibrators per frozen checkpoint seed or pool/select one seed",
+      "proposed_default": "Independent fitting/evaluation for each of seeds 2027, 2028, 2029; report seed-averaged and per-seed results.",
+      "impact": "Each checkpoint defines a different latent space; pooling embeddings across checkpoints is not semantically aligned."
+    },
+    {
+      "id": "FEAT-01",
+      "status": "UNRESOLVED_PENDING_RESEARCHER_APPROVAL",
+      "topic": "Embedding normalization/projection before prediction and exact parity tolerance",
+      "proposed_default": "Use raw 128-d pooled pre-fusion embeddings without L2/whitening; predictor-specific fit-only standardization allowed; logit parity max_abs<=1e-6 and argmax exact.",
+      "impact": "Normalization/scaling changes ridge/MLP behavior, residual calibration and cross-modal distances."
+    },
+    {
+      "id": "PRED-01",
+      "status": "UNRESOLVED_PENDING_RESEARCHER_APPROVAL",
+      "topic": "Cross-modal context/target definition",
+      "proposed_default": "Predict each target modality embedding from concatenation of the remaining three modality embeddings (384->128), four targets per family/seed.",
+      "impact": "Pairwise donor-only or subset models would answer different modality-redundancy questions and increase multiplicity."
+    },
+    {
+      "id": "PRED-02",
+      "status": "UNRESOLVED_PENDING_RESEARCHER_APPROVAL",
+      "topic": "Ridge regularization, standardization and selection criterion",
+      "proposed_default": "Fit-only input/target standardization; lambda grid {0.01,0.1,1,10,100,1000}; per-target lambda selected on select-role participant-mean normalized MSE; unpenalized intercept.",
+      "impact": "Ridge performance and residual scale depend on lambda/standardization/selection."
+    },
+    {
+      "id": "PRED-03",
+      "status": "UNRESOLVED_PENDING_RESEARCHER_APPROVAL",
+      "topic": "Lightweight MLP architecture and training hyperparameters",
+      "proposed_default": "384->256->128 ReLU MLP, no dropout/norm; MSE standardized targets; AdamW lr=1e-3, wd=1e-4, betas .9/.999, eps1e-8, batch256, max30 epochs, patience5 selection early stopping; deterministic init tied to checkpoint seed.",
+      "impact": "Model capacity/training budget affects predictive quality and resource use."
+    },
+    {
+      "id": "CTRL-01",
+      "status": "UNRESOLVED_PENDING_RESEARCHER_APPROVAL",
+      "topic": "Temporal mismatch control construction and source-mean control details",
+      "proposed_default": "Source-mean = fit-role clean target mean constant; temporal mismatch = matched predictors evaluated with context shifted circularly by +max(1,64 mod n) epochs within same participant; optional refit-on-mismatched-pairs control secondary only if approved.",
+      "impact": "Controls must isolate cross-modal temporal coupling and trivial class/state mean baselines; choice affects interpretation of prediction skill."
+    },
+    {
+      "id": "CAL-01",
+      "status": "UNRESOLVED_PENDING_RESEARCHER_APPROVAL",
+      "topic": "Residual calibration statistic and anomaly score",
+      "proposed_default": "Calibrate-role clean residual per-dim mean/population std; score = RMS of standardized residuals with eps 1e-6; also report raw residual norms.",
+      "impact": "Diagonal standardized residual score vs full covariance Mahalanobis/shrinkage or conformal score changes detector AUROC and threshold behavior."
+    },
+    {
+      "id": "CAL-02",
+      "status": "UNRESOLVED_PENDING_RESEARCHER_APPROVAL",
+      "topic": "Detector threshold/clean rejection rule",
+      "proposed_default": "Per-target/seed threshold = empirical 99th percentile of calibrate-role clean score (target one-sided FPR 1%, linear quantile); report sensitivity at 5%/10% calibration FPR diagnostically; freeze thresholds before validation.",
+      "impact": "Threshold determines clean deficit/false-positive interventions and detection-guided recovery; cannot be tuned on validation."
+    },
+    {
+      "id": "DET-01",
+      "status": "UNRESOLVED_PENDING_RESEARCHER_APPROVAL",
+      "topic": "Detection granularity and binary task definition",
+      "proposed_default": "Per-epoch binary clean-vs-condition detection for each of eight conditions (same 20 participants/epochs); optional recording-level diagnostic separately; no temporal smoothing.",
+      "impact": "Recording-level persistent corruption detection is trivial; epoch-level detection measures local cross-modal anomaly and directly affects deployable intervention decisions."
+    },
+    {
+      "id": "DET-02",
+      "status": "UNRESOLVED_PENDING_RESEARCHER_APPROVAL",
+      "topic": "Simple signal-quality indicator set/formulas and aggregation",
+      "proposed_default": "Nine per-modality indicators (zero_fraction, mean, std, mean_abs, rms, max_abs, excess_kurtosis, line_length, clipped_fraction_abs_ge_20) pooled channels/time; calibrate standardized norm score; report per-indicator diagnostics.",
+      "impact": "A weaker/stronger simple control changes whether cross-modal residuals add value beyond signal quality."
+    },
+    {
+      "id": "DET-03",
+      "status": "UNRESOLVED_PENDING_RESEARCHER_APPROVAL",
+      "topic": "Detector model family: source-supervised vs calibration-only unsupervised, feature vectors and classifier hyperparameters",
+      "proposed_default": "Primary: 9-class multinomial logistic classifier on source fit clean+8 synthetic corruption epochs for both feature sets (cross-modal residual features vs quality indicators), regularization grid {1e-4,1e-2,1e-1} selected on select role, threshold calibrated on calibration role clean; secondary: unsupervised standardized anomaly scores for both feature sets. Logistic training AdamW lr1e-3, wd per grid, batch256, max30 epochs, patience5.",
+      "impact": "Supervised source-synthetic detectors can identify corruption modality/condition better than unsupervised anomaly norms but rely on synthetic corruption labels; both feature sets must use identical fair detector protocol."
+    },
+    {
+      "id": "REC-01",
+      "status": "UNRESOLVED_PENDING_RESEARCHER_APPROVAL",
+      "topic": "Remaining-modality supervised classifier architecture/training",
+      "proposed_default": "Frozen source linear softmax classifier excluded target modality only: Linear(384,5), AdamW lr1e-3 wd grid {1e-4,1e-2} select-role primary macro-F1, batch256 max30 epochs patience5 unweighted cross-entropy; one per excluded modality/seed; optional MLP diagnostic only if approved.",
+      "impact": "Classifier strength sets the simple remaining-modality control ceiling for recovery screens."
+    },
+    {
+      "id": "REC-GUIDE-01",
+      "status": "UNRESOLVED_PENDING_RESEARCHER_APPROVAL",
+      "topic": "Deployable detection-guided modality/condition decision and intervention policy",
+      "proposed_default": "Use primary 9-class source-trained detector; if calibrated non-clean decision is positive, choose predicted condition's modality and apply chosen recovery arm; else output Source-Only; report wrong-detection cases and clean false positives. Alternative: per-modality binary detectors/argmax score policy.",
+      "impact": "Detection-guided recovery can fail from wrong modality selection or false positives; policy must be explicit and frozen before validation."
+    },
+    {
+      "id": "LAT-01",
+      "status": "UNRESOLVED_PENDING_RESEARCHER_APPROVAL",
+      "topic": "Latent prediction metrics, R2 reference mean and task-relevant reconstruction definition",
+      "proposed_default": "MSE/RMSE/MAE/cosine/R2/normalized MSE per target/predictor/control/condition; R2 against held-out clean target mean reported explicitly; task relevance = frozen source classifier recovery plus custom source-fit linear task probe on target embeddings (probe primary F1, accuracy, and logit MSE/cosine).",
+      "impact": "Defines whether latent reconstruction is judged merely numerically or by task-relevant information."
+    },
+    {
+      "id": "SCR-01",
+      "status": "UNRESOLVED_PENDING_RESEARCHER_APPROVAL",
+      "topic": "Exact operational definitions of proposed exploratory screens (aggregation across conditions, simple-control set, oracle vs deployable, AUROC criterion)",
+      "proposed_default": "Clean deficit max over clean conditions <=0.01; corruption recovery gain = arm F1 - max(Source-Only, masked fusion, mean imputation, remaining-modality supervised classifier) same guidance setting, requiring mean over 8 conditions >=+0.03 and no condition <=-0.02; detection AUROC mean over 8 >=0.80 and both EEG_dropout/EEG_noise >=0.80; report per-condition all values; no confirmatory claims.",
+      "impact": "Ambiguity about control set/aggregation can change screen pass/fail; researcher must fix before execution."
+    },
+    {
+      "id": "STAT-01",
+      "status": "UNRESOLVED_PENDING_RESEARCHER_APPROVAL",
+      "topic": "Bootstrap scope/shared matrix for detection AUROC-AUPRC and recovery contrasts",
+      "proposed_default": "10,000 participant-clustered paired percentile bootstrap PCG64(2030), shared 10,000x20 index matrix; seed-average within participant; detection bootstrap resamples participants and pools epoch scores/labels per replicate; unadjusted exploratory 95% CIs, no multiplicity adjustment.",
+      "impact": "Defines interval meaning and resampling dependence across many contrasts/metrics."
+    }
+  ],
+  "researcher_approval_questions": [
+    "Approve or amend the source-train participant role split (proposed fit 54 / select 18 / calibrate 18) and confirm validation 20 is strictly held-out final evaluation.",
+    "Approve or amend per-checkpoint predictor fitting/evaluation and embedding standardization/projection choices.",
+    "Approve or amend ridge/MLP architecture, hyperparameter grids, early-stopping and selection criteria.",
+    "Approve temporal-mismatch control definition (input-shift primary vs mismatch-refit secondary) and source-mean control definition.",
+    "Approve residual calibration statistic, threshold rule and unsupervised vs source-supervised detector design for fair cross-modal residual vs simple-quality comparison.",
+    "Approve simple signal-quality indicator set and remaining-modality supervised classifier specification.",
+    "Approve deployable detection-guided policy (multiclass detector vs per-modality score threshold/argmax) and explicit oracle/deployable separation.",
+    "Approve latent prediction metrics/task-probe definition and exact operational screen aggregation/control-set definitions.",
+    "Approve future resource caps (2 A6000 concurrent max, 2 GPU-h, 8 CPU-core-h, 2 GB storage, zero acquisition) and profile-first guard."
+  ],
+  "no_execution_performed": {
+    "real_data_feature_extraction": false,
+    "predictor_fitting": false,
+    "detector_fitting": false,
+    "backbone_retraining": false,
+    "dev_test_access": false,
+    "sealed_access": false,
+    "online_adaptation": false,
+    "sigreg_or_cm_jepa_tta_implementation": false,
+    "new_data_acquisition": false
+  }
+}
