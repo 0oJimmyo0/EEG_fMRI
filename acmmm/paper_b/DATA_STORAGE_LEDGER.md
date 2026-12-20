@@ -12,11 +12,11 @@
 | Path | Purpose | Status / size |
 |---|---|---|
 | `acmmm/paper_b/cmst/CMST_0_PROTOCOL_FREEZE.md` | Frozen CMST-0A math contract, CMST-0B fixtures, CMST-0C screen and CMST-0D gates | Committed freeze; `32,075 B` |
-| `acmmm/paper_b/cmst/CMST_0_IMPLEMENTATION_AUDIT.md` | Implementation/objective/trust-region/reference provenance/tests audit | Pending CMST-0B |
+| `acmmm/paper_b/cmst/CMST_0_IMPLEMENTATION_AUDIT.md` | Implementation/objective/trust-region/reference provenance/tests audit | CMST-0B complete; 13,214 B |
 | `acmmm/paper_b/cmst/CMST_0_SYNTHETIC_RESULTS.md` | Frozen screen results/metrics/support gaps/runtime-memory | Pending CMST-0C |
 | `acmmm/paper_b/cmst/CMST_0_INDEPENDENT_REPLAY.md` | Independent replay/fixture/gate receipts | Pending CMST-0D |
 | `acmmm/paper_b/cmst/CMST_0_FINAL_REPORT.md` | Exact final decision/evidence/resources/commits/limitations | Pending closeout |
-| `acmmm/cmst/` versioned modules + `acmmm/tests/test_cmst0.py` | Public-safe implementation, tests, independent replay | Pending CMST-0B/0D |
+| `acmmm/cmst/__init__.py`, `cmst0_core.py`, `acmmm/tests/test_cmst0.py` | Public-safe implementation + 17 tests; replay pending | CMST-0B committed; init 84 B; core 43,393 B; tests 27,689 B |
 | Root `MEMORY.md`; branch `HANDOFF.md`, `DECISION_LOG.md`, `PROGRESS_TRACKER.md`, `DATA_STORAGE_LEDGER.md` | Persistent state/decisions/progress/resources | Updated per milestone |
 
 No raw/private/hidden labels, predictions, checkpoints, credentials, or caches committed. OOG-0 historical docs/artifacts preserved (content `1b26bcc...`, closeout `3d5fc51...`).
