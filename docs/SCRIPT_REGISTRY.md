@@ -7,6 +7,53 @@ was deleted, moved, or modified by R0; before/after SHA-256 evidence is in
 `docs/R0_PRESERVED_ARTIFACT_HASHES.json` and
 [R0_VERIFICATION_REPORT.md](R0_VERIFICATION_REPORT.md).
 
+## P6-B1 full scientific execution artifacts (COMPLETE; independently replayed PASS; STOP after P6-B1)
+
+- `pilot/transfer/p6/p6b1/P6B1_FULL_CONFIG.json` — full amended-protocol config
+  (schema `p6b1-full-config-v1`, SHA-256
+  `dac7aff7f8cedd6f83179c22afea812b41244ee72402c37817695ea522c25859`) binding
+  P6-B0-A config/ledger/manifest, full 20,736/34,992/475,632 matrix scope,
+  cumulative caps, verification tolerances and deliverables; full run complete,
+  P6-C/P6-D/P7 NOT AUTHORIZED.
+- `pilot/transfer/p6/p6b1/P6B1_FULL_PREACCESS_FREEZE.json` — public pre-access
+  freeze (SHA-256 `9db8403e…`) binding original config/code hashes, role guard,
+  source/checkpoint/environment identities and cumulative smoke baseline before
+  full real access; original freeze-bound scripts preserved byte-identically.
+- Full-run scripts under `pilot/transfer/p6/p6b1/`: `p6b1_full_common.py`
+  (config/freeze/role/cache/resource helpers), `p6b1_full_store.py` (private
+  binary shard store), `p6b1_extract_full.py` (target-free 15-scan extraction),
+  `p6b1_full_run.py` (SVD-reuse production matrix driver),
+  `p6b1_full_score.py` (original bound scoring script; failure attempt 1
+  preserved), `p6b1_full_replay.py` (original bound replay script; preflight
+  hash-key bug caught before submission and repaired in v2),
+  `p6b1_full_cache_verify.py` (independent cache verification),
+  `p6b1_full_pilot_verify.py` (representative larger-budget/N6/N9 verification),
+  `p6b1_full_setup.py` (fresh private predeclaration/allowlist/public freeze),
+  `p6b1_full_synthetic_verify.py` (190 synthetic checks),
+  `p6b1_full_results_build.py` (post-replay public results JSON builder),
+  `p6b1_full_reports_build.py`/`p6b1_full_reports_build_v2.py` (post-replay
+  report builders), `p6b1_full_closeout_verify.py` (final closeout verifier and
+  public execution receipt builder).
+- Versioned implementation repairs (protocol/method unchanged; original
+  freeze-bound files preserved): `p6b1_full_score_v2.py` fixes misplaced
+  artifact byte-coverage completeness check after failed scoring attempt 1
+  (58 s / 0.016111 core-h counted; no outputs); `p6b1_full_replay_v2.py` fixes
+  replay preflight shard-receipt hash-key lookup before replay submission (no
+  job/resource consumed); `p6b1_full_repair_regression_test.py` PASS 11/0;
+  public `P6B1_FULL_REPAIR_RECEIPT.json` records scope unchanged.
+- Public-safe outputs: `P6B1_FULL_CACHE_VERIFICATION_REPORT.md`/`_RECEIPT.json`
+  (`FULL_CACHE_VERIFICATION_PASS`, 1830/0),
+  `P6B1_FULL_PILOT_VERIFICATION_REPORT.md`/`_RECEIPT.json`
+  (`FULL_PILOT_VERIFICATION_PASS`, 108/108 exact alphas),
+  `P6B1_INDEPENDENT_REPLAY_REPORT.md`/`_RECEIPT.json`
+  (`INDEPENDENT_REPLAY_PASS`, 19 check categories/0 failures),
+  `P6B1_SCIENTIFIC_RESULTS.json`, `P6B1_SCIENTIFIC_DECISION.md`,
+  `P6B1_FULL_EXECUTION_REPORT.md`, `P6B1_FULL_RESOURCE_LEDGER.md`,
+  `P6B1_P6C_SCOPE_PROPOSAL.md` (proposal only, NOT executed),
+  `P6B1_FULL_EXECUTION_RECEIPT.json` (166 checks/0 failures; decision
+  `P6B1_FULL_COMPLETE_INDEPENDENTLY_VERIFIED`). Private caches/artifacts/
+  predictions/targets/logs remain outside Git; public safety scan clean.
+
 ## P6-B1 production implementation, smoke gate utilities and independent verifiers
 
 - `pilot/transfer/p6/p6b1/P6B1_FROZEN_CONFIG.json` — Tasks 0–2 smoke-only frozen

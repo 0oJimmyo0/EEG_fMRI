@@ -17,7 +17,72 @@ Primary evidence: verified P1, P2, P3 and P4-B0 same-cohort discovery results
 (common-reference NMSE and representation-by-allocation interaction). See
 `PROJECT_SCOPE.md` and `docs/EVIDENCE_REGISTRY.md`.
 
-## Current Stage & Status (P6-B1 Tasks 0–2 complete — production implementation and real-data smoke gate; decision SMOKE_GATE_PASS; independent verification PASS; STOP after Task 2, 2026-12-20)
+## Current Stage & Status (P6-B1 full scientific execution complete — Tasks 0–4; decision P6B1_FULL_COMPLETE_INDEPENDENTLY_VERIFIED; STOP after P6-B1, 2026-12-20)
+
+- **P6-B1 FULL SCIENTIFIC EXECUTION COMPLETE — TASKS 0–4; DECISION
+  `P6B1_FULL_COMPLETE_INDEPENDENTLY_VERIFIED`; STOP AFTER FULL P6-B1; P6-C/
+  P6-D/P7 NOT AUTHORIZED.** Started from verified base commit
+  `bee91aeaa7e256851127a02051bd0956c0e09bf9`; prior P6-B0/P6-B0-R/P6-B0-A and
+  P6-B1 smoke artifacts preserved byte-identically; unchanged 432-allocation/
+  100-inner-partition manifest `692ff8d1…` reused; explicit researcher full
+  authorization recorded in `CURRENT_STAGE.md` before full real access. Fresh
+  full pre-access freeze (`9db8403e…`) bound original config (`dac7aff7…`) and
+  code hashes, role guards/predeclaration (15 training-role scans/12
+  participants), source/checkpoint/environment identities and cumulative smoke
+  baseline. Complete target-free caches for all 15 training-role scans across
+  15 frozen variants (60 files / 316,064,280 B) independently verified before
+  fitting: `FULL_CACHE_VERIFICATION_PASS`, 1830 checks/0 failures, repeats
+  `0`, historical 26ch parity zero failing elements. Representative
+  larger-budget/N6/N9 pilot PASS: `FULL_PILOT_VERIFICATION_PASS`, 108/108 exact
+  selected alphas, 192 outer configurations, 324 inner fold partitions, 0
+  failures. Exact full matrix production across 84 shards: **20,736 outer fit
+  configurations / 34,992 inner fit partitions / 475,632 Ridge
+  solves-or-equivalent**, 432 condition groups / 207 contrasts / 13 metrics;
+  pre-score validation verified all 20,736 record/partition/held-scan/fit-scan/
+  prediction/artifact identities/hashes before target loading and outer-held
+  scoring; 9,610,099,200 B artifacts and 9,973,186,560 B predictions in private
+  namespace. Production scoring all prespecified metrics/decomposition/ROI
+  diagnostics/common-reference denominators/sign-flip-Holm diagnostics.
+  Independent complete-matrix replay PASS: `INDEPENDENT_REPLAY_PASS`, 19 check
+  categories/0 failures, exact `0` maxima for artifacts, predictions, selection
+  curves, scikit-parity comparisons, metric arrays, ROI metrics and
+  aggregation; Arm C fixed-df target rel max `6.17e-16`; 14,256 non-Arm-C
+  selected alphas exact; common-reference denominators hash-matched and fit
+  isolation verified. Amended A1 exploratory labels C2/F1/F2/M1/M2 =
+  `DISCOVERY_COHORT_SUPPORTED_EXPLORATORY` (I(B1440) -0.0391/-0.0475/-0.0419/
+  -0.0419/-0.0605; I(B720) -0.0245/-0.0321/-0.0291/-0.0166/-0.0309; B1440
+  negative participants 10/12,12/12,11/12,10/12,12/12; all four B1440 fold
+  means negative) with explicit limitations: M1 Arm C fixed effective df does
+  not meet criteria (I(B1440) -0.00562, 7/12 negative, fold mean +0.0119);
+  M1/M2 substantial upper-alpha-boundary saturation (Arm A boundary hits
+  M1 574/104/162, M2 239/72/612 of 1,296; Arm H M1 277/432, M2 308/432 at
+  1e3); global/native Arm A pooling attenuates interactions toward zero; M2
+  absolute NMSE exceeds 1 in every primary Arm A condition; historical 26ch
+  bridge Arm A preserves F1/F2/C2 negative directions; Arm H nearly identical
+  and PCA64/128 preserve patterns. All 10 primary contrasts and all
+  supporting/control/negative results reported without rescue in
+  `pilot/transfer/p6/p6b1/P6B1_SCIENTIFIC_RESULTS.json` and
+  `P6B1_SCIENTIFIC_DECISION.md`; sign-flip/Holm assumption-conditional
+  exploratory only, not gates; no confirmatory/FWER/causal/external/
+  pretraining-specific overclaim. Versioned repairs: original freeze-bound
+  `p6b1_full_score.py` and `p6b1_full_replay.py` preserved; failed scoring
+  attempt 1 (58 s / 0.016111 core-h counted, no outputs) fixed in
+  `p6b1_full_score_v2.py`; replay preflight hash-key defect fixed in
+  `p6b1_full_replay_v2.py` before submission with no job/resource consumed;
+  regression 11/0 plus fresh tests 13/13 and synthetic 190/0 PASS;
+  `P6B1_FULL_REPAIR_RECEIPT.json`. Cumulative resources including prior smoke,
+  failed attempt and verification/closeout: CPU `16.183989`/24 core-h, A6000
+  GPU `0.285485`/6 h (max one concurrent, all GPU jobs ≤30 min), private full
+  storage `20,014,859,469` B plus smoke `125,149,372` B (≈20.14 GB ≤40 GB),
+  zero downloads/new checkpoints/neural training/shared-env edits/ACM MM
+  changes. Final public-safe receipt `P6B1_FULL_EXECUTION_RECEIPT.json` (166
+  checks/0 failures); proposed P6-C scope documented only (NOT executed/NOT
+  authorized). Preserve development CLOSED, former locked-test EXPOSED/
+  unavailable, ACM MM isolation, F3/F4 blockers, P7-A1a TECHNICAL_NO_GO and
+  all historical artifacts. **STOP after full P6-B1; P6-C/P6-D/P7 NOT
+  AUTHORIZED.**
+
+## Historical Stage Record (P6-B1 Tasks 0–2 complete — production implementation and real-data smoke gate; decision SMOKE_GATE_PASS; independent verification PASS; STOP after Task 2, 2026-12-20; superseded by full P6-B1 completion above)
 
 - **P6-B1 TASKS 0–2 COMPLETE — PRODUCTION IMPLEMENTATION AND REAL-DATA SMOKE
   GATE; DECISION `SMOKE_GATE_PASS`; FRESH INDEPENDENT SMOKE VERIFICATION PASS

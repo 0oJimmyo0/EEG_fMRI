@@ -61,11 +61,23 @@ infrastructure do not make the scientific contributions identical.
 
 ## Current scope boundary
 
-The only supported empirical claim currently available is the same-cohort
-representation-dependent supervision-allocation finding from P1–P3, with the
-P2 sampling sensitivity and P4-B0 B360 fixed-complexity caveat preserved. The
-external validation protocol is **not executed**: P4-B1 is blocked, P4-R
-found NATVIEW infeasible under tested eligibility gates, and P4-S0 is
-proposed only. No independent-cohort confirmation, no locked/development-data
-claim, and no publication-readiness claim is made. See
-[CURRENT_STAGE.md](CURRENT_STAGE.md).
+The supported empirical evidence is the same-cohort representation-dependent
+supervision-allocation finding from P1–P3 (with the P2 sampling sensitivity and
+P4-B0 B360 fixed-complexity caveat preserved), now extended by the completed
+full P6-B1 amended frozen discovery-cohort matrix (E25; 20,736 outer fits /
+34,992 inner partitions / 475,632 Ridge solves-or-equivalent; independent
+replay PASS). All five non-reference representations C2/F1/F2/M1/M2 received
+the amended A1 exploratory label `DISCOVERY_COHORT_SUPPORTED_EXPLORATORY`, and
+the discovery cohort may be described only as showing representation-family-
+dependent allocation interactions under bundled frozen pipelines within the
+12-participant NeuroBOLT discovery cohort, with explicit limitations: M1 Arm C
+fixed-df does not meet criteria and M1/M2 show upper-alpha-boundary saturation;
+global/native Arm A pooling attenuates interactions; M2 absolute NMSE exceeds
+1; historical 26ch bridge is separate; sign-flip/Holm diagnostics are
+exploratory only; no confirmatory/FWER/causal/pretraining-specific claim is
+made. The external validation protocol is **not executed**: P4-B1 is blocked,
+P4-R found NATVIEW infeasible under tested eligibility gates, P4-S0 is
+proposed only, and the P6-C F1/F2 architecture-matched random-control proposal
+is not executed or authorized (P6-C/P6-D/P7 NOT AUTHORIZED). No independent-
+cohort confirmation, no locked/development-data claim, and no publication-
+readiness claim is made. See [CURRENT_STAGE.md](CURRENT_STAGE.md).
