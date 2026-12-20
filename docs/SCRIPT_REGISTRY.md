@@ -7,6 +7,37 @@ was deleted, moved, or modified by R0; before/after SHA-256 evidence is in
 `docs/R0_PRESERVED_ARTIFACT_HASHES.json` and
 [R0_VERIFICATION_REPORT.md](R0_VERIFICATION_REPORT.md).
 
+## P6-B1 production implementation, smoke gate utilities and independent verifiers
+
+- `pilot/transfer/p6/p6b1/P6B1_FROZEN_CONFIG.json` — Tasks 0–2 smoke-only frozen
+  config binding P6-B0-A config/ledger/manifest, cumulative caps, role guards,
+  predeclared allocation `u1-d00-B360-N3`, aliases `smoke_1..3` and exact
+  P6-B0-A smoke tolerances; full P6-B1/P6-C/P6-D/P7 NOT AUTHORIZED.
+- `pilot/transfer/p6/p6b1/{p6b1_common,p6b1_data,p6b1_targets,p6b1_fitting,p6b1_extract,p6b1_extract_smoke,p6b1_readout_smoke}.py`
+  — production fail-closed role/private-root guards, EEG loader reusing exact
+  P6-A1 preprocessing, separate training-role target loader (never imported by
+  extraction), SVD-reuse/sklearn-compatible Ridge/PCA/fixed-df nested-CV fitter
+  and scoring/common-reference/decision-rule/matrix utilities, extraction and
+  readout smoke job entry points; no full scientific matrix driver/launch.
+- `pilot/transfer/p6/p6b1/test_p6b1.py` — 13 synthetic/contract tests PASS
+  (frozen bindings, matrix counts, Ridge/SVD/PCA/fixed-df, nested selection,
+  common-reference isolation, role/cache guards, amended decision boundaries,
+  non-gating diagnostics).
+- `pilot/transfer/p6/p6b1/p6b1_impl_independent_verify.py` — separate
+  pre-real-data implementation verifier; PASS 56 checks/0 failures; writes
+  `P6B1_IMPLEMENTATION_VERIFICATION_RECEIPT.json`.
+- `pilot/transfer/p6/p6b1/p6b1_smoke_independent_verify.py` — separate
+  real-data smoke gate verifier; independently recomputes historical parity,
+  target QA, sklearn selection/PCA/Arm C/outer parity, common-reference checks,
+  role guards, matrix accounting and resource projection; final PASS 662
+  checks/0 failures decision `SMOKE_GATE_PASS`; writes
+  `P6B1_SMOKE_GATE_RECEIPT.json` and private detailed evidence receipt.
+- Public-safe P6-B1 documentation/receipts: `P6B1_PREACCESS_FREEZE.json`,
+  `P6B1_SMOKE_RESULTS.json`, `P6B1_SMOKE_GATE_REPORT.md`,
+  `P6B1_IMPLEMENTATION_VERIFICATION_REPORT.md`, `P6B1_RESOURCE_LEDGER.md`,
+  `P6B1_NEXT_STAGE_PROPOSAL.md`; full scientific execution/P6-C/D/P7 not
+  authorized; STOP after Task 2.
+
 ## P6-B0-A amendment artifacts, reference utilities, tests and independent verifier
 
 - `pilot/transfer/p6/p6b0-amendment/P6B0A_FROZEN_CONFIG.json` — versioned

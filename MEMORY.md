@@ -3,18 +3,19 @@
 ## 1. Current Objective & Authorization
 
 - **Track/branch/worktree:** ICME/ICML working direction on `codex/t0-transfer`
-  at `.work/t0-transfer` (draft PR #3). **P6-B0-A approved versioned protocol
-  amendment A1–A4 COMPLETE with final decision `READY_FOR_P6_B1_AUTHORIZATION`
-  (amendment readiness only, NOT execution authorization) and independent
-  verification PASS (`298 checks / 0 failures`, synthetic tests 22/22 PASS);
-  STOP after P6-B0-A.** Starting from verified base commit
-  `a0300e5e0d12ad8361e6fadbc20fecd522948782`. P6-B0 and P6-B0-R artifacts are
-  preserved byte-identically; unchanged P6-B0 allocation manifest is reused
-  byte-identically and primary methodology is unchanged. P6-B1 remains **not
-  authorized** pending separate explicit authorization, approved caps,
-  production extraction/cache/fitting/replay implementation, fresh readiness
-  receipts and mandatory smoke-gate PASS. P6-C/P6-D/P6-A1b/P7-A1a-R/P7-A1b/
-  P7-B/later stages remain **not authorized**. Prior verified stages: P7-A1a
+  at `.work/t0-transfer` (draft PR #3). **P6-B1 Tasks 0–2 COMPLETE — Task 1
+  production implementation synthetic/independent verification PASS
+  (`IMPLEMENTATION_READY_FOR_REAL_DATA_SMOKE`, 56/0 checks, 13/13 tests) and
+  Task 2 mandatory predeclared real-data extraction/readout smoke gate
+  `SMOKE_GATE_PASS` with fresh independent smoke verification PASS (`662
+  checks / 0 failures`); STOP after Task 2 for researcher review.** Starting
+  from verified base commit `2e20af3bb4ab69158841a812d0dc7db28e311770`.
+  P6-B0/P6-B0-R/P6-B0-A artifacts preserved byte-identically; unchanged
+  allocation manifest reused byte-identically. **Full scientific P6-B1
+  execution is NOT AUTHORIZED; P6-C/P6-D/P6-A1b/P7-A1a-R/P7-A1b/P7-B/later
+  stages remain not authorized.** Prior verified stages: P6-B0-A versioned
+  amendment complete `READY_FOR_P6_B1_AUTHORIZATION` (planning readiness);
+  P6-B0-R audit complete `AMENDMENT_REQUIRED`; P6-B0 complete; P7-A1a
   complete `TECHNICAL_NO_GO`; P7-A0 metadata-only complete; P6-A1 technical
   qualification only; P6-A0 complete; P5-B1 complete.
 - **Working title:** *More Subjects or More Samples? Representation-Dependent
@@ -58,7 +59,37 @@
 
 ## 2. Current Stage
 
-- **P6-B0-A COMPLETE — APPROVED VERSIONED PROTOCOL AMENDMENT A1–A4;
+- **P6-B1 TASKS 0–2 COMPLETE — PRODUCTION IMPLEMENTATION AND REAL-DATA SMOKE
+  GATE; DECISION `SMOKE_GATE_PASS`; INDEPENDENT SMOKE VERIFICATION PASS (`662
+  checks / 0 failures`); IMPLEMENTATION VERIFICATION PASS (56/0; tests 13/13);
+  STOP AFTER TASK 2; FULL SCIENTIFIC P6-B1 RUN AND P6-C/P6-D/P7 NOT
+  AUTHORIZED.** Public-safe production stack/config/tests/pre-access freeze/
+  implementation verification report+receipt/production smoke results/smoke
+  gate report+receipt/resource ledger/next-stage proposal under
+  `pilot/transfer/p6/p6b1/`. Predeclared allocation `u1-d00-B360-N3` (universe
+  1 draw0 B360 N3 slots[3,6,8], inner `u1:3-6-8`), three predeclared
+  training-role extraction scan aliases and 11 outer-fit training-role target
+  scans bound privately + public pre-access freeze before real access. Task 2
+  smoke: extraction target-free all six 19ch primary+supporting variants and
+  26ch bridge C1/C2/F1/F2; official source/checkpoint/loaded-state identities
+  verified; repeats observed0.0 within tolerances; independent historical 26ch
+  parity max abs diffs C1 9.54e-7, C2 cov0.0, F1 0.0, F2 2.38e-6 within
+  tolerances. Readout smoke 15 feature sets×13 α: worst production parity pred
+  abs4.76e-8, coef3.47e-18, intercept/selection curve/scaler0.0, achieved df
+  2.84e-14, Arm C target rel3.70e-16, α norm rel8.57e-16, PCA explained ratio
+  1.67e-16, PCA pred1.41e-9, common-ref inverse scaling error2.22e-16/fit
+  change0.0; 11 authorized targets checksum-before-decode/ROI/frame QA, no
+  persistence, no outer-held/dev/exposed-test access; independent sklearn
+  selection 15/15 ArmA/H, 6/6 PCA64, 6/6 PCA128, curve max diff0.0, ArmC
+  outer parity, outer parity15/15, fresh tests PASS. Matrix identity verified
+  20,736/34,992/475,632 (not executed). Recorded smoke events≈0.2207 CPU-h/
+  ≈0.0966 GPU-h (+conservative uncounted <0.40 CPU-h), storage≈125MB;
+  conservative full-run projection≈10.01 CPU-h, ≈1.36 GPU-h, ≈25.26GB within
+  cumulative caps but NOT authorization. Failed/superseded attempts preserved
+  privately/counted. Preserve role/exposure/F3-F4/P7-A1a boundaries and all
+  historical artifacts. **STOP after Task 2; do not scale to full run.**
+
+- **P6-B0-A COMPLETE — APPROVED VERSIONED PROTOCOL AMENDMENT A1–A4;- **P6-B0-A COMPLETE — APPROVED VERSIONED PROTOCOL AMENDMENT A1–A4;
   FINAL DECISION `READY_FOR_P6_B1_AUTHORIZATION` (AMENDMENT READINESS ONLY);
   INDEPENDENT VERIFICATION PASS (`298 checks / 0 failures`); TESTS 22/22 PASS;
   STOP AFTER P6-B0-A.** Public-safe amended config (schema

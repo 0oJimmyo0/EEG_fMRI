@@ -17,6 +17,48 @@ Primary evidence: verified P1, P2, P3 and P4-B0 same-cohort discovery results
 (common-reference NMSE and representation-by-allocation interaction). See
 `PROJECT_SCOPE.md` and `docs/EVIDENCE_REGISTRY.md`.
 
+## Current Stage & Status (P6-B1 Tasks 0–2 complete — production implementation and real-data smoke gate; decision SMOKE_GATE_PASS; independent verification PASS; STOP after Task 2, 2026-12-20)
+
+- **P6-B1 TASKS 0–2 COMPLETE — PRODUCTION IMPLEMENTATION AND REAL-DATA SMOKE
+  GATE; DECISION `SMOKE_GATE_PASS`; FRESH INDEPENDENT SMOKE VERIFICATION PASS
+  (`662 checks / 0 failures`); IMPLEMENTATION VERIFICATION PASS (56/0; 13/13
+  tests); STOP AFTER TASK 2; FULL SCIENTIFIC P6-B1 RUN AND P6-C/P6-D/P7 NOT
+  AUTHORIZED.** Started from verified base commit
+  `2e20af3bb4ab69158841a812d0dc7db28e311770`; local HEAD/remote/PR #3 matched;
+  P6-B0/P6-B0-R/P6-B0-A artifacts preserved byte-identically; unchanged
+  432-allocation/100-inner-partition manifest `692ff8d1…` reused. Public-safe
+  production stack/config/tests/pre-access freeze/implementation verification
+  report+receipt/production smoke results/smoke gate report+receipt/resource
+  ledger/next-stage proposal under `pilot/transfer/p6/p6b1/`. Pre-access freeze
+  bound P6-B0-A config `94118b57…`/ledger `58280533…`/manifest, source-
+  checkpoint-environment identities, private training-role predeclaration and
+  smoke allocation `u1-d00-B360-N3` before real access; predeclared three
+  training-role extraction scan aliases and 11 outer-fit training-role target
+  scans; extraction target-free; targets only for readout smoke QA/inference,
+  checksum before decode, ROI/frame aligned, no persistence, no outer-held/dev/
+  exposed-test access. Extraction smoke verified official loader identities
+  (CBraMod/LaBraM/UBM/Brain-OF), precision/synthetic checks, repeats observed
+  `0.0`, historical 26ch parity independently within tolerances (max abs C1
+  `9.54e-07`, C2 cov `0.0`, F1 `0.0`, F2 `2.38e-06`). Readout smoke 15 feature
+  sets ×13 α verified SVD-reuse vs sklearn parity (worst pred abs `4.76e-08`,
+  coef `3.47e-18`, intercept/selection curve/scaler `0.0`, achieved df
+  `2.84e-14`, Arm C target rel `3.70e-16`, α norm rel `8.57e-16`), Arm H reuse,
+  Arm C fixed-df, PCA64/128 on frozen six primary families (explained ratio
+  `1.67e-16`, pred `1.41e-09`), common-reference isolation/inverse scaling
+  (error `2.22e-16`, fit change `0.0`), role/guard fail-closed mutations and
+  matrix accounting 20,736/34,992/475,632 (full matrix NOT executed).
+  Independent actual-data verification confirmed 15/15 Arm A/H selection matches,
+  6/6 each PCA rank matches, curve max diff `0.0`, Arm C outer parity, outer
+  parity 15/15, fresh tests PASS. Recorded smoke events ≈0.2207 CPU-h / ≈0.0966
+  GPU-h (+conservative uncounted/interactive <0.40 CPU-h), private storage
+  ≈125 MB; conservative full-run projection ≈10.01 CPU-h ≤24, ≈1.36 GPU-h ≤6,
+  ≈25.26 GB ≤40 GB; full run NOT AUTHORIZED pending separate researcher
+  authorization and fresh full-run pre-access freeze. Failed/superseded
+  attempts preserved privately and counted. Preserve development CLOSED, former
+  locked-test EXPOSED/unavailable, ACM MM isolation, F3/F4 blockers, P7-A1a
+  `TECHNICAL_NO_GO` and all historical artifacts. **STOP after Task 2; do not
+  scale to full scientific execution until separately authorized.**
+
 ## Current Stage & Status (P6-B0-A complete — approved versioned amendment A1–A4; READY_FOR_P6_B1_AUTHORIZATION amendment readiness only; independent verification PASS; STOP after P6-B0-A, 2026-12-20)
 
 - **P6-B0-A COMPLETE — APPROVED VERSIONED PROTOCOL AMENDMENT A1–A4; FINAL

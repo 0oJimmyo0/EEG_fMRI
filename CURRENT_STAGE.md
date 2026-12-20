@@ -8,71 +8,45 @@ interpretation. **An explicit researcher-authorized stage transition may update
 this file before execution** (as recorded below for P4-S0); ambiguous,
 historical or implicit instructions never authorize a transition.
 
-Last updated for **P6-B0-A approved versioned protocol amendment A1–A4
-COMPLETE — final decision `READY_FOR_P6_B1_AUTHORIZATION` (amendment readiness
-only, NOT execution authorization); independent verification PASS (`298 checks
-/ 0 failures`), production synthetic tests 22/22 PASS; STOP after P6-B0-A;
-P6-B1/P6-C/P6-D/P6-A1b/P7-A1a-R/P7-A1b/P7-B and all subsequent stages NOT
+Last updated for **P6-B1 Tasks 0–2 COMPLETE — Task 1 production implementation
+synthetic/independent verification PASS (`IMPLEMENTATION_READY_FOR_REAL_DATA_SMOKE`,
+56 checks / 0 failures; production tests 13/13 PASS); Task 2 mandatory
+predeclared real-data extraction/readout smoke gate COMPLETE — decision
+`SMOKE_GATE_PASS`; fresh independent smoke verification PASS (`662 checks / 0
+failures`); STOP after Task 2 for researcher review; full scientific P6-B1
+execution NOT AUTHORIZED; P6-C/P6-D/P7 and all subsequent stages NOT
 AUTHORIZED.** Starting from verified base commit
-`a0300e5e0d12ad8361e6fadbc20fecd522948782` on `codex/t0-transfer` (PR #3;
-local HEAD, remote branch and PR #3 matched), researcher-approved amendments
-A1–A4 were applied as a versioned amendment under
-`pilot/transfer/p6/p6b0-amendment/`: `P6B0A_FROZEN_CONFIG.json` (schema
-`p6b0a-frozen-config-v1`, SHA-256
-`94118b5733d1aa03c431898f80f2f19630c9e77dbc62718316bf26e98a95cb75`), amended
-SAP, research plan, mechanistic plan, reconciled `P6B0A_RESOURCE_LEDGER.json`/
-`.md` (ledger SHA-256
-`582805335c0c55e5f56f682aa9569a84604bff7bb3a3384795420cf0b04484f0`),
-P6-B1 execution proposal, amendment record, synthetic reference/tests,
-independent verifier and fresh verification report/receipt. P6-B0 and P6-B0-R
-artifacts remain byte-identical; preserved P6-B0 config/manifest/receipt
-hashes `3ef118584accb3e46152afc2d6a12351edb150bb0a41ce3a47529c476f3bab92` /
-`692ff8d12b58274d1e4c2ac905ab1c0bd8f951e79edae36676e0f6f7ae44215b` /
-`0431d133…`; unchanged P6-B0 allocation manifest (432 allocations, 100 inner
-partition definitions) is reused byte-identically with no copied manifest;
-preserved config sections (dataset/roles, support/preprocessing,
-representation contracts, design, readout protocol, metrics/endpoints,
-public/private boundary, governance/scope) match P6-B0 exactly. Applied
-amendments: **A1** removed formal significance/FWER gates and defined
-`DISCOVERY_COHORT_SUPPORTED_EXPLORATORY` per representation using
-`I_r(1440) ≤ −0.01` inclusive, `I_r(720) < 0` strict, ≥9/12 strictly negative
-participant interactions at B1440, all four B1440 outer-fold mean interactions
-strictly negative, and no technical invalidation; retained all 10 primary
-contrasts, all controls, and exact 2^12 sign-flip/Holm only as labeled
-assumption-conditional exploratory diagnostics (not gates); no confirmatory
-inference, guaranteed FWER control or post-hoc rescue. **A2** removed the
-infeasible 64-frame off-support calibration intervention entirely with no
-52-frame substitute, retained explicitly non-deployable `transductive_full501`
-and qualified `UBM_fullrecord_vs_training_scaler` diagnostics, and recalculated
-P6-D to 1,152 transductive +192 UBM =1,344 outer fits with refined raw storage
-`1,371,128,832 B` (removed calibration bytes `1,105,446,912 B`). **A3** bound
-bridge-inclusive P6-B1 counts **20,736 outer fits /34,992 inner partitions/
-475,632 Ridge solves or equivalent** and independently reconciled storage:
-refined bridge-inclusive raw `20,109,934,944 B` vs P6-B0 stated
-`20,054,369,376 B`, net `+55,565,568 B` = bridge fit correction
-`+308,219,904 B` − base fit refinement `−252,654,336 B` (plus documented
-`6,912 B` rounded-average anchor difference), P6-C label discrepancy
-`37,847,040 B`/refined raw `3,840,895,680 B`, headroom under proposed 40 GB cap
-`19,890,065,056 B`; froze mandatory extraction/readout smoke gate and exact
-numeric tolerances (SVD reuse + independent sklearn parity, PCA, common-
-reference invariance, exact manifest/guard checks) not executed; proposed
-P6-B1 caps CPU≤24 core-h, A6000 GPU≤6 h, storage≤40,000,000,000 B, max1
-concurrent GPU remain `PROPOSED_NOT_AUTHORIZED`. **A4** clarified bundled
-representation-family pipeline claims, restricted future pretraining-specific
-comparisons to F1 CBraMod/F2 LaBraM architecture-matched P6-C controls only
-subject to technical qualification, and preserved UBM/Brain-OF/preprocessing-
-access/licensing/overlap/external-generalization limitations. P6-B0-A executed
-zero real feature extraction, target decode, scientific fitting/scoring, GPU,
-new payload, checkpoints or shared-environment edits; private review root
-~33.5 KB apparent (<0.1 MB of 500 MB cap), conservative CPU <0.25 of 4.0
-core-hours, GPU0; failed attempts preserved privately. Preserve development
-CLOSED, former locked-test EXPOSED/unavailable, ACM MM isolation, ds006040/
-NATVIEW/P4-S0 blockers, F3/F4 blockers, P7-A1a `TECHNICAL_NO_GO` and
-P7-A1a-R/P7-A1b deferral without permanent ds003768 retirement. Decision is
-amendment readiness only; P6-B1 still requires separate explicit
-authorization, approved caps, production extraction/cache/fitting/replay
-implementation, fresh readiness receipts and mandatory smoke-gate PASS.
-**P6-B1/P6-C/P6-D/P7 NOT AUTHORIZED; STOP after P6-B0-A.**
+`2e20af3bb4ab69158841a812d0dc7db28e311770` on `codex/t0-transfer` (PR #3).
+Tasks 0–2 executed only within cumulative P6-B1 ceilings: measured recorded
+events ≈0.2207 CPU-core-h / ≈0.0966 A6000 GPU-h plus conservative uncounted/
+interactive/pre-smoke/verifier estimate still <0.40 CPU-core-h; private task
+namespace storage ≈125 MB apparent; zero payload/checkpoint/source/dependency
+downloads; zero neural training/fine-tuning/shared-env edits; max one concurrent
+A6000; all jobs ≤30 min; all failed attempts preserved and counted. Public-safe
+P6-B1 stack, frozen config (`5877eff7…`), pre-access freeze, implementation
+verification report/receipt, smoke results, smoke gate report/receipt,
+resource ledger and next-stage proposal under `pilot/transfer/p6/p6b1/`.
+Pre-access freeze bound P6-B0-A config SHA-256 `94118b57…`, P6-B0-A resource
+ledger `58280533…`, unchanged allocation manifest `692ff8d1…`, source/
+checkpoint/environment identities, private training-role guard/predeclaration
+(recorded privately outside Git) and smoke allocation `u1-d00-B360-N3` with
+three predeclared training-role scan aliases before real access. Task 2 smoke
+verified extraction target-free all six 19ch primary+supporting variants and
+historical 26ch bridge C1/C2/F1/F2 on predeclared scans, official loaded-state/
+precision/checkpoint/source identities, deterministic repeats `0.0`, historical
+26ch parity independently within tolerances, target QA on 11 outer-fit
+training-role scans only (checksum before decode, ROI/frame alignment, no target
+persistence, no outer-held/dev/exposed-test access), SVD-reuse vs sklearn
+parity across all 13 alphas, Arm H reuse, Arm C fixed-df, PCA64/128 on frozen
+six primary families, common-reference denominator isolation/inverse scaling,
+role/guard fail-closed mutations and matrix accounting 20,736/34,992/475,632.
+Conservative full-run projection ≈10.01 CPU-core-h ≤24, ≈1.36 A6000 GPU-h ≤6,
+≈25.26 GB ≤40,000,000,000 B cap; full run still requires separate explicit
+researcher authorization. P6-B0/P6-B0-R/P6-B0-A artifacts preserved
+byte-identically. Preserve development CLOSED, former locked-test
+EXPOSED/unavailable, ACM MM isolation, F3/F4 blockers, P7-A1a
+`TECHNICAL_NO_GO`/P7 deferrals and all historical artifacts. **STOP after Task
+2; full P6-B1 execution and P6-C/P6-D/P7 NOT AUTHORIZED.**
 
 Prior record preserved: **P6-A1 official foundation model implementation, temporal
 harmonization and runtime qualification COMPLETE — technical source/
@@ -108,6 +82,45 @@ NOT AUTHORIZED). Public-safe P6-A1 deliverables are under
 final public artifacts (`P6A1_VERIFICATION_RECEIPT.json`,
 `P6A1_INDEPENDENT_VERIFICATION_RECEIPT.json`). STOP after P6-A1; do not begin
 P6-A1b/P6-B0/P6-B1/P6-C/P6-D/P7 automatically.**
+
+- **P6-B1 TASKS 0–2 COMPLETE — PRODUCTION IMPLEMENTATION AND REAL-DATA SMOKE
+  GATE; DECISION `SMOKE_GATE_PASS`; INDEPENDENT SMOKE VERIFICATION PASS (`662
+  checks / 0 failures`); IMPLEMENTATION VERIFICATION PASS (56/0; tests 13/13);
+  STOP AFTER TASK 2; FULL SCIENTIFIC P6-B1 RUN AND P6-C/P6-D/P7 NOT
+  AUTHORIZED.** Public-safe production stack (`p6b1_common.py`,
+  `p6b1_data.py`, `p6b1_targets.py`, `p6b1_fitting.py`, `p6b1_extract.py`,
+  `p6b1_extract_smoke.py`, `p6b1_readout_smoke.py`), tests, frozen config,
+  pre-access freeze, implementation verification report/receipt, production
+  smoke results, smoke gate report/receipt, resource ledger and next-stage
+  proposal under `pilot/transfer/p6/p6b1/`. Task 1 synthetic/independent
+  verification PASS before real access (13/13 tests; 56/0 independent checks).
+  Predeclared allocation `u1-d00-B360-N3` (universe1/draw0/B360/N3 slots
+  [3,6,8]; inner `u1:3-6-8`), three predeclared training-role extraction scan
+  aliases and 11 outer-fit training-role target scans were bound by private
+  predeclaration/role guard and public pre-access freeze before first real
+  access. Task 2 smoke: extraction target-free all six 19ch primary+supporting
+  variants and 26ch bridge C1/C2/F1/F2; official source/checkpoint/loaded-state
+  checks pass (CBraMod `077f9978…`, LaBraM `f5e9baef…`/f02 match, UBM
+  `d61dcf17…`, Brain-OF `a44e89e9…`); repeats observed `0.0` within
+  tolerances; independent historical 26ch parity max abs diffs C1 `9.54e-07`,
+  C2 cov `0.0`, F1 `0.0`, F2 `2.38e-06` within tolerances. Readout smoke on
+  15 feature sets ×13 α: worst production parity pred abs `4.76e-08`, coef
+  `3.47e-18`, intercept/selection curve/scaler `0.0`, achieved df `2.84e-14`,
+  Arm C target rel `3.70e-16`, α norm rel `8.57e-16`, PCA explained ratio
+  `1.67e-16`, PCA pred `1.41e-09`, common-reference inverse scaling error
+  `2.22e-16` with fit change `0.0`; 11 authorized targets checksum-before-
+  decode/ROI/frame QA, no persistence, no outer-held/dev/test access;
+  independent sklearn selection matches 15/15 Arm A/H and 6/6 each PCA rank,
+  curve max diff `0.0`, Arm C outer α/df parity, outer parity 15/15, tests
+  fresh PASS. Matrix execution identity verified 20,736/34,992/475,632; full
+  matrix NOT executed. Actual recorded smoke events ≈0.2207 CPU-core-h /
+  ≈0.0966 GPU-h (plus conservative uncounted/interactive estimate <0.40 CPU-h),
+  storage ≈125 MB; conservative full-run projection ≈10.01 CPU-h, ≈1.36 GPU-h,
+  ≈25.26 GB, within cumulative caps but NOT authorization. Failed/superseded
+  attempts preserved privately and counted. Preserve development CLOSED,
+  former locked-test EXPOSED/unavailable, ACM MM isolation, F3/F4 blockers,
+  P7-A1a `TECHNICAL_NO_GO` and all historical artifacts. **STOP after Task 2;
+  do not scale to full scientific execution until separately authorized.**
 
 - **P6-B0-A COMPLETE — APPROVED VERSIONED PROTOCOL AMENDMENT A1–A4;
   FINAL DECISION `READY_FOR_P6_B1_AUTHORIZATION` (AMENDMENT READINESS ONLY);
