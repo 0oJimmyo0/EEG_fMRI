@@ -7,6 +7,32 @@ was deleted, moved, or modified by R0; before/after SHA-256 evidence is in
 `docs/R0_PRESERVED_ARTIFACT_HASHES.json` and
 [R0_VERIFICATION_REPORT.md](R0_VERIFICATION_REPORT.md).
 
+## P7-A1a scripts and verifier note
+
+- `pilot/transfer/p7/p7a1a/p7a1a_fetch_payload.py` — bounded allowlist-only
+  OpenNeuro HTTPS downloader/checksum verifier (public-safe, reads private
+  allowlist argument; no private IDs/hashes hardcoded). Executed once for
+  P7-A1a acquisition PASS; do not rerun for new cohort without fresh
+  authorization.
+- `pilot/transfer/p7/p7a1a/p7a1a_process_pilot.py` — P7-A1a task-local MNE/
+  nibabel/nilearn processor for three pilot runs (gradient AAS, resampling,
+  QRS, BCG, EOG SSP, channel/bad-interval QC, sync/support, NIfTI geometry,
+  private cleaned 200-Hz µV arrays, public-safe aggregate summary). Final run
+  includes documented V1/V2 implementation amendments; no scientific fitting,
+  model extraction or real DiMo target generation. Do not relaunch without
+  fresh authorization/private payload.
+- `pilot/transfer/p7/p7a1a/p7a1a_synthetic_tests.py` — deterministic
+  synthetic-only fixtures for all preprocessing/spatial/DiFuMo-64 operations
+  (`P7A1A_SYNTHETIC_SUMMARY.json`, 7/7 PASS under V2; synthetic only, no
+  participant data).
+- `pilot/transfer/p7/p7a1a/p7a1a_independent_verify.py` — independent
+  public-safe verifier with optional private-root deep checks (fresh allowlist
+  checksum recomputation, cleaned-array channel QC, support-mask arithmetic,
+  sync/geometry/resource/decision consistency, public-safety scan); executed
+  final PASS and wrote public-safe `P7A1A_VERIFICATION_RECEIPT.json`. P7-A1a
+  delivered `TECHNICAL_NO_GO`; these scripts are not an authorization for
+  P7-A1b or later stages.
+
 ## P7-A0 static verifier note
 
 - `pilot/transfer/p7/p7a0/p7a0_verify.py` is a standalone public-safe static

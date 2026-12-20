@@ -17,6 +17,34 @@ Primary evidence: verified P1, P2, P3 and P4-B0 same-cohort discovery results
 (common-reference NMSE and representation-by-allocation interaction). See
 `PROJECT_SCOPE.md` and `docs/EVIDENCE_REGISTRY.md`.
 
+## Current Stage & Status (P7-A1a complete — bounded ds003768 technical pilot; TECHNICAL_NO_GO; independent verification PASS; STOP after P7-A1a, 2026-12-20)
+
+- **P7-A1a COMPLETE — BOUNDED THREE-PARTICIPANT ds003768 TECHNICAL PILOT;
+  FINAL DECISION `TECHNICAL_NO_GO`; INDEPENDENT VERIFICATION PASS; STOP AFTER
+  P7-A1a.** Public-safe deliverables under `pilot/transfer/p7/p7a1a/` include
+  frozen protocol/config/source audit, amendment V1/V2 records, acquisition/
+  EEG/synchronization/support/fMRI/resource/decision/independent-verification
+  reports, source manifest, public summary, synthetic summary, verification
+  receipt, next-stage proposal, acquisition/processing/synthetic/verifier
+  scripts. Hard immutable failures: cardiac/BCG evoked-template RMS ratio
+  0.5086/0.5801/0.6478 all >0.30; pilot_B required-19 flatline channel;
+  contiguous valid support longest 115/0/238 frames (<240 all runs) and total
+  valid 228/0/256. Acquisition PASS 31/31 objects / 836,738,141 B; sync gate
+  PASS all 3 (286 R128 = 286 BOLD volumes, TR 2.1 s, max residual 2.4 ms);
+  gradient AAS PASS (1.28e-4/1.41e-4/6.72e-4); synthetic 7/7 PASS under
+  documented V2 with frozen v1 BCG retention failure preserved. Full real
+  fMRIPrep preprocessing not executed within caps (PARTIAL); NIfTI geometry/
+  fieldmap and synthetic spatial/DiFuMo-64 checks complete. Post-payload V1/V2
+  amendments documented without fresh researcher authorization; NO_GO robust
+  under v1 and V2. Resources respected: payload 836,738,141 B; source/deps
+  ~460.4 MB apparent; storage ~1.34 GB apparent / 2.3 GiB block; CPU
+  conservative 1.20 core-h ≤24 including failed attempts; GPU 0; checkpoints
+  0; no scientific fitting/model extraction/real DiMo target/outcome access.
+  All failed attempts/receipts preserved privately; P1–P7-A0 artifacts
+  preserved byte-identically. P7-A1b proposal NOT AUTHORIZED; no later stage
+  authorized. **STOP after P7-A1a; do not begin P7-A1b/P7-B/P6-A1b/P6-B0/
+  P6-B1/P6-C/P6-D automatically.**
+
 ## Current Stage & Status (P7-A0 complete — metadata-only external qualification; independent verification PASS; STOP after P7-A0; locked-test partition EXPOSED, 2026-12-20)
 
 - **P7-A0 COMPLETE — METADATA-ONLY EXTERNAL EEG-fMRI DATASET QUALIFICATION AND

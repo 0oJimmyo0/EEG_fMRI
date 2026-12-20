@@ -8,25 +8,39 @@ interpretation. **An explicit researcher-authorized stage transition may update
 this file before execution** (as recorded below for P4-S0); ambiguous,
 historical or implicit instructions never authorize a transition.
 
-Last updated for **P7-A0 metadata-only external EEG-fMRI dataset qualification
-COMPLETE — metadata/source/arithmetic planning only; independent verification
-PASS; STOP after P7-A0; P7-A1/P7-B/P6-A1b/P6-B0/P6-B1/P6-C/P6-D and all
-subsequent stages NOT AUTHORIZED.** P7-A0 executed zero participant-level
-neural/imaging/event payload acquisition, zero checkpoint download, zero GPU
-or Slurm job, zero scientific fitting/scoring/extraction and zero BOLD target
-decode; all public-safe deliverables and verification receipt are under
-`pilot/transfer/p7/p7a0/`. Scientific feasibility finding: exact historical
-B1440/N3 independent resting-state external replication is metadata-infeasible
-across all audited candidates; `ds003768` is the sole
-`METADATA_QUALIFIED_FOR_PAYLOAD_GATE` candidate and only for a predeclared
-reduced-budget B720/B360 + N6/N9 sensitivity payload gate (exact B1440/N3
-still impossible); `ds007216` is `CONDITIONAL_METADATA_QUALIFICATION` as a
-fragmented/quasi-rest extension; Gallego-Rudolf is `INSUFFICIENT_METADATA`;
-NIMH/7T/NATVIEW/ds002739/ds002725/ds002158 are
-`INFEASIBLE_UNDER_PROPOSED_PROTOCOL`; ds006040 remains
-`RESTRICTED_BY_EXPOSURE_OR_AUTHORIZATION`; NeuroBOLT development remains
-CLOSED and its former locked-test partition remains EXPOSED; ACM MM isolation
-and P4-S0 NO-GO remain preserved. STOP after P7-A0 closeout.
+Last updated for **P7-A1a bounded three-participant ds003768 EEG-fMRI technical
+pilot COMPLETE — TECHNICAL_NO_GO; independent verification PASS; STOP after
+P7-A1a; P7-A1b/P7-B/P6-A1b/P6-B0/P6-B1/P6-C/P6-D and all subsequent stages NOT
+AUTHORIZED.** Starting from verified base commit
+`ae8420a6e159756e2340eae64b8f3d4e9d259258` on `codex/t0-transfer` (draft PR
+#3), under explicit researcher authorization for P7-A1a only (exactly 3
+metadata-selected participants, one rest run each, task-local isolated
+environment, zero GPU/checkpoints/shared-env edits). Public-safe deliverables,
+synthetic fixtures, scripts, independent verifier and receipt are under
+`pilot/transfer/p7/p7a1a/`. Acquisition PASS 31/31 allowlisted objects /
+836,738,141 B with pre/post checksum/size verification; synchronization PASS
+all 3 runs (286 R128 = 286 BOLD volumes, TR 2.1 s, max mapping residual 2.4 ms,
+no dummy-volume invention); gradient AAS PASS all 3 runs (ratios
+1.28e-4/1.41e-4/6.72e-4 ≤0.10); synthetic fixtures PASS 7/7 under documented
+V2 implementation; hard immutable failures: real cardiac/BCG template ratio
+0.5086/0.5801/0.6478 all >0.30, pilot_B required-19 flatline channel (no
+interpolation), contiguous support longest 115/0/238 frames all <240 and total
+valid 228/0/256 (A/B total <240); full real fMRIPrep motion/registration/SDC
+not executed within caps (PARTIAL), actual NIfTI geometry/fieldmap checks and
+synthetic spatial/DiFuMo-64 semantics completed. Post-payload Amendments V1/V2
+are transparently recorded; no fresh researcher authorization for V2 was
+recorded, and NO_GO holds under both frozen v1 (synthetic BCG retention
+failure) and V2 diagnostics (real BCG failure), independently of channel and
+support failures. Resources respected: payload 836,738,141 B ≤2 GB;
+source/dependency ~460.4 MB apparent ≤2 GB; storage ~1.34 GB apparent /
+2.3 GiB block ≤20 GB; CPU conservative 1.20 core-hours ≤24 including failed
+attempts; 0 GPU/checkpoints; no scientific fitting/scoring, EEG model
+extraction, real DiMo target generation, EEG–BOLD association, evaluation
+outcome access or cohort acquisition. Preserve P1–P7-A0 artifacts
+byte-identically; NeuroBOLT development remains CLOSED/former locked-test
+EXPOSED, ACM MM isolation, ds006040 restrictions, NATVIEW NO-GO and
+EEGPT/REVE blockers preserved. STOP after P7-A1a; proposed P7-A1b remediation
+in `P7A1A_NEXT_STAGE_PROPOSAL.md` is NOT AUTHORIZED.
 
 Prior record preserved: **P6-A1 official foundation model implementation, temporal
 harmonization and runtime qualification COMPLETE — technical source/
@@ -62,6 +76,24 @@ NOT AUTHORIZED). Public-safe P6-A1 deliverables are under
 final public artifacts (`P6A1_VERIFICATION_RECEIPT.json`,
 `P6A1_INDEPENDENT_VERIFICATION_RECEIPT.json`). STOP after P6-A1; do not begin
 P6-A1b/P6-B0/P6-B1/P6-C/P6-D/P7 automatically.**
+
+- **P7-A1a COMPLETE — BOUNDED THREE-PARTICIPANT ds003768 TECHNICAL PILOT;
+  TECHNICAL_NO_GO; INDEPENDENT VERIFICATION PASS; STOP AFTER P7-A1a.**
+  Public-safe deliverables/receipt under `pilot/transfer/p7/p7a1a/`. Hard
+  immutable failures: BCG evoked-template RMS ratio 0.5086/0.5801/0.6478
+  (>0.30 all runs); pilot_B required-19 channel flatline (no interpolation);
+  support longest contiguous 115/0/238 (<240 all runs; total 228/0/256), so
+  B720 N3=240 fails all runs and B360 not uniformly supported; B1440/N3
+  metadata-infeasible. Acquisition (31 objects/836,738,141 B), sync gate
+  (286 R128=286 volumes, TR 2.1 s, max residual 2.4 ms) and gradient AAS
+  (1.28e-4/1.41e-4/6.72e-4) PASS; synthetic 7/7 PASS under documented V2
+  while frozen v1 synthetic BCG failed neural retention as recorded. Full real
+  fMRI preprocessing not executed within caps (PARTIAL); actual NIfTI
+  geometry/fieldmap and synthetic spatial/DiFuMo-64 semantics complete.
+  Post-payload V1/V2 amendments documented without fresh researcher
+  authorization; NO_GO holds under frozen v1 and V2. Resources ≤caps
+  (conservative CPU 1.20/24 core-h; GPU 0; checkpoints 0). P7-A1b proposed only,
+  NOT AUTHORIZED; do not begin any later stage automatically.
 
 - **P7-A0 COMPLETE — METADATA-ONLY EXTERNAL EEG-fMRI DATASET QUALIFICATION AND
   REPLICATION FEASIBILITY; INDEPENDENT VERIFICATION PASS; STOP AFTER P7-A0.**

@@ -12,6 +12,57 @@ chronology is in [RESEARCH_HISTORY.md](RESEARCH_HISTORY.md). No entry below
 authorizes execution. Untested central hypotheses are not labelled
 scientifically rejected.
 
+## Closed technical qualification (P7-A1a bounded three-participant ds003768 pilot)
+
+### E19 — P7-A1a bounded ds003768 EEG-fMRI technical pilot (TECHNICAL_NO_GO)
+- **Label:** `CLOSED_TECHNICAL_QUALIFICATION` (bounded technical pilot only;
+  final decision `TECHNICAL_NO_GO`; no scientific fitting/scoring, EEG
+  foundation-model extraction, real DiMo target time series, EEG–BOLD
+  association, evaluation-outcome access or cohort acquisition; P7-A1b/
+  P7-B/P6-B etc. `PROPOSED_NOT_AUTHORIZED`).
+- **Original research question:** Under Option B reduced-budget independent
+  resting-state replication on ds003768, can a bounded three-participant
+  technical pilot qualify EEG artifact correction, EEG–fMRI synchronization,
+  fMRI preprocessing feasibility and realized contiguous support for B720 N3=240
+  (plus B360/N6/N9 sensitivity; B1440/N3 infeasible)?
+- **Experiment/implementation:** frozen pre-payload protocol/config/source
+  audit; exact 31-object / 836,738,141 B allowlist acquisition (technical-pilot
+  exposed participants; no IDs in public artifacts); MNE-Python 1.13.2 official
+  gradient AAS, 5000→200 Hz resampling, QRS detection, EOG SSP, bad-channel/
+  bad-interval QC; documented post-payload V1 implementation repairs and V2
+  BCG diagnostic replacement; synchronization/support arithmetic; actual
+  BOLD/T1w/fieldmap geometry and synthetic spatial/DiFuMo-64 fixtures; resource
+  ledger; independent verifier. Deliverables under `pilot/transfer/p7/p7a1a/`
+  including `P7A1A_SOURCE_MANIFEST.json`, `P7A1A_SCIENTIFIC_DECISION.md`,
+  `P7A1A_VERIFICATION_RECEIPT.json`, `P7A1A_INDEPENDENT_VERIFICATION_REPORT.md`,
+  `p7a1a_independent_verify.py`.
+- **Verification status:** independent verifier PASS over frozen hashes,
+  acquisition allowlist/checksum recomputation, role/public-safety boundaries,
+  synthetic thresholds, units/resampling, synchronization and support
+  arithmetic recomputation, channel QC recomputation, fMRI geometry, resource
+  caps and decision-rule consistency; receipt public-safe. Independent
+  verification PASS does **not** mean technical GO.
+- **Scientific outcome:** final **`TECHNICAL_NO_GO`** due hard immutable
+  failures: cardiac/BCG evoked-template RMS ratio 0.5086/0.5801/0.6478 all
+  >0.30; one required-19 channel flatline in pilot_B (no interpolation);
+  contiguous valid support longest 115/0/238 frames (<240 all runs) and total
+  valid 228/0/256; frozen v1 synthetic BCG neural retention failure preserved
+  and V2 real cardiac failure observed. Acquisition, synchronization (286
+  R128 = 286 volumes, TR 2.1 s, max mapping residual 2.4 ms) and gradient AAS
+  (1.28e-4/1.41e-4/6.72e-4) passed; full real fMRI preprocessing not executed
+  within caps (PARTIAL; geometry/fieldmap/synthetic semantics complete);
+  resources ≤caps (conservative CPU 1.20/24 core-h; GPU 0; checkpoints 0).
+  No threshold, budget or exclusion rule was relaxed; no concatenation.
+- **Supports / does not support:** supports transparent technical NO-GO,
+  measured blockers and resource/futility bounds for ds003768 under the frozen
+  protocol; does not support scientific BOLD prediction utility or external-
+  cohort replication and does not establish cohort eligibility.
+- **Current relevance/dependency:** P7-A1a closed technical evidence; P7-A1b
+  remediation proposal NOT AUTHORIZED; preserve P4-S0 NO-GO, NATVIEW
+  infeasibility, ds006040 restrictions, NeuroBOLT development CLOSED/former
+  locked-test EXPOSED, ACM MM isolation, EEGPT/REVE blockers and all P1–P7-A0
+  artifacts.
+
 ## Closed technical qualification (P7-A0 metadata-only external qualification)
 
 ### E18 — P7-A0 metadata-only external EEG–fMRI dataset qualification and replication feasibility

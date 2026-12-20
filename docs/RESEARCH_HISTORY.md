@@ -7,6 +7,56 @@ evidence fields see [EVIDENCE_REGISTRY.md](EVIDENCE_REGISTRY.md). Historical
 negative results, failed gates, repaired implementation histories and original
 receipts are preserved; nothing here should be read as authorizing execution.
 
+## P7-A1a bounded three-participant ds003768 EEG–fMRI technical pilot (2026-12-20)
+
+- **Authorization/scope:** bounded P7-A1a technical pilot only, starting from
+  P7-A0 closeout commit `ae8420a6e159756e2340eae64b8f3d4e9d259258` on
+  `codex/t0-transfer`; exactly three metadata-selected technical-pilot exposed
+  participants, one rest run each, task-local isolated env, ≤2 GB payload/source,
+  ≤20 GB storage, ≤24 CPU-h including failed attempts, 0 GPU/checkpoints.
+  No scientific fitting/scoring, EEG foundation-model extraction, real DiMo
+  target time series, EEG–BOLD association, evaluation-outcome access or
+  full 436-object cohort acquisition. STOP after P7-A1a.
+- **Acquisition/source:** pinned OpenNeuro ds003768 v1.0.13 commit
+  `a3b1ccbc491ab764618bda8611311eb710ebbe38` DOI
+  `10.18112/openneuro.ds003768.v1.0.13`; exact 31-object /
+  836,738,141 B allowlist (3×9 + 4 root) verified pre/post by MD5/SHA-256/size
+  and exact set; 21.0 s transfer; public-safe artifacts no participant IDs,
+  object paths or private hashes. Frozen pre-payload protocol/config/source
+  audit hashes preserved; post-payload V1/V2 implementation/BCG amendments
+  documented transparently (V2 no fresh researcher authorization recorded).
+- **Technical results:** raw 5000 Hz exact 32 channels finite; resampling/unit
+  synthetic checks pass; synchronization gate PASS all 3 runs (286 R128 = 286
+  BOLD volumes, TR 2.1 s, jitter 0/0/1 sample, mapping residual 0/0/2.4 ms,
+  no dummy-volume invention, undocumented dummy provenance limitation);
+  gradient AAS PASS all 3 (ratios 1.28e-4/1.41e-4/6.72e-4 ≤0.10); EOG SSP
+  synthetic pass and real diagnostics reported; QRS average pulses
+  55.4/70.4/88.1 BPM; synthetic fixtures 7/7 PASS under documented V2 while
+  frozen v1 synthetic BCG failed neural retention (recorded); actual BOLD/T1w/
+  fieldmap geometry/affine/finite checks complete; synthetic spatial centroid
+  error 0.000575 voxel and ordered DiFuMo-64 synthetic recovery error
+  9.04e-7; no real DiMo target/ROI time series.
+- **Hard failures / decision:** **`TECHNICAL_NO_GO`** because (1) cardiac/BCG
+  evoked-template RMS ratio 0.5086/0.5801/0.6478 all >0.30 (and frozen v1
+  synthetic BCG retention failed); (2) pilot_B required-19 channel flatline
+  (`std=0`, RMS=0 µV; no interpolation); (3) contiguous valid support longest
+  **115/0/238** frames all <240 and total **228/0/256** (B720 N3=240 fails all;
+  B360 N3=120 only pilot_C; B1440/N3=480 metadata-infeasible); full real
+  fMRIPrep preprocessing not executed within caps (PARTIAL). Independent
+  verifier PASS (implementation/hash/allowlist/synthetic/unit/resampling/sync/
+  support arithmetic/fMRI geometry/resource/public-safety/decision consistency;
+  see `P7A1A_VERIFICATION_RECEIPT.json` and
+  `P7A1A_INDEPENDENT_VERIFICATION_REPORT.md`), not technical GO.
+- **Resources/governance:** payload 836,738,141 B ≤2 GB; source/dependency
+  ~460.4 MB apparent ≤2 GB; storage ~1.34 GB apparent / 2.3 GiB block ≤20 GB;
+  conservative CPU 1.20 core-h ≤24 including failed attempts; GPU 0;
+  checkpoints 0; zero shared-env edits. Post-payload V1 implementation repairs
+  (including cleaned staging unit µV repair after independent verification)
+  and V2 BCG diagnostic replacement documented without fresh authorization; no
+  threshold/budget relaxed, no post-outcome V3 tuning. Proposed P7-A1b
+  remediation scope in `P7A1A_NEXT_STAGE_PROPOSAL.md` NOT AUTHORIZED; preserve
+  P1–P7-A0 bytes and all prior blockers. **STOP after P7-A1a.**
+
 ## P7-A0 metadata-only external EEG–fMRI dataset qualification (2026-12-19/20)
 
 - **Authorization/scope:** metadata-only P7-A0 from verified base commit

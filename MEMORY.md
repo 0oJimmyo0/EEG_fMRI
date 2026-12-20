@@ -3,11 +3,13 @@
 ## 1. Current Objective & Authorization
 
 - **Track/branch/worktree:** ICME/ICML working direction on `codex/t0-transfer`
-  at `.work/t0-transfer` (draft PR #3). Latest verified base commit for P7-A0:
-  `cfde4fbd4d779242319b8f79c6d383609a11f2ce` (P5-B1 complete; P6-A0 complete;
-  P6-A1 complete technical qualification only; P7-A0 metadata-only complete and
-  STOPPED after verified closeout; P7-A1/P7-B/P6-A1b/P6-B0/P6-B1/P6-C/P6-D
-  **not authorized**).
+  at `.work/t0-transfer` (draft PR #3). P7-A1a bounded technical pilot is COMPLETE
+  with final decision **`TECHNICAL_NO_GO`** and independent verification PASS;
+  STOP after P7-A1a closeout (starting P7-A0 closeout commit
+  `ae8420a6e159756e2340eae64b8f3d4e9d259258`). P7-A1/P7-A1b/P7-B/P6-A1b/P6-B0/P6-B1/P6-C/P6-D
+  and later stages remain **not authorized**. Prior verified stages: P5-B1
+  complete; P6-A0 complete; P6-A1 complete technical qualification only; P7-A0
+  metadata-only complete.
 - **Working title:** *More Subjects or More Samples? Representation-Dependent
   Supervision Allocation for EEG-to-fMRI Prediction*.
 - **Primary question:** At fixed total paired-supervision budget, how does
@@ -48,6 +50,43 @@
   as untouched/pristine or external data.
 
 ## 2. Current Stage
+
+- **P7-A1a COMPLETE — BOUNDED THREE-PARTICIPANT ds003768 EEG-fMRI TECHNICAL
+  PILOT; FINAL DECISION `TECHNICAL_NO_GO`; INDEPENDENT VERIFICATION PASS; STOP
+  AFTER P7-A1a.** Started from P7-A0 closeout commit
+  `ae8420a6e159756e2340eae64b8f3d4e9d259258` under explicit P7-A1a-only
+  authorization (3 metadata-selected exposed technical-pilot participants, one
+  rest run each; task-local isolated env; 0 GPU/checkpoints/shared-env edits).
+  Public-safe deliverables/reports/synthetic fixtures/scripts/verifier/receipt
+  under `pilot/transfer/p7/p7a1a/`. Acquisition PASS 31/31 allowlist objects /
+  836,738,141 B pre/post verified; sync PASS all 3 runs (286 R128 = 286 BOLD
+  volumes, TR 2.1 s, jitter 0/0/1 sample, mapping residual 0/0/2.4 ms ≤2.5 ms,
+  dummy provenance undocumented limitation; no offset invention); gradient AAS
+  PASS all 3 (ratios 1.28e-4/1.41e-4/6.72e-4 ≤0.10); synthetic fixtures PASS
+  7/7 under documented V2, while frozen v1 synthetic BCG failed neural
+  retention (recorded). Hard immutable failures: cardiac/BCG evoked-template
+  RMS ratio **0.5086/0.5801/0.6478** all >0.30; pilot_B one required-19
+  channel flatline (std=0, RMS=0 µV; no interpolation); contiguous valid
+  support longest **115/0/238** frames all <240 and total **228/0/256**
+  (A/B total <240), so B720 N3=240 fails all runs and B360 not uniformly
+  supported; B1440/N3=480 metadata-infeasible. Full real fMRIPrep
+  motion/registration/SDC not executed within caps (**PARTIAL**); actual
+  BOLD/T1w/fieldmap geometry/affine/finite checks complete and synthetic
+  spatial/DiFuMo-64 semantics pass (no real DiMo target or ROI extraction).
+  Post-payload Amendments V1 (implementation repairs + private cleaned staging
+  unit µV repair after independent verification) and V2 (post-payload BCG
+  diagnostic implementation replacement) are documented; V2 had no fresh
+  researcher authorization, no threshold/budget changed, no post-outcome V3
+  tuning; NO_GO holds under frozen v1 and V2. Resources respected: payload
+  836,738,141 B ≤2 GB; source/dependency ~460.4 MB apparent ≤2 GB; storage
+  ~1.34 GB apparent / 2.3 GiB block ≤20 GB; conservative CPU 1.20/24 core-h
+  including failed attempts; GPU 0; checkpoints 0; zero scientific
+  fitting/scoring/EEG model extraction/real DiMo target/outcome access/cohort
+  acquisition. P7-A1b proposal (`P7A1A_NEXT_STAGE_PROPOSAL.md`) is **NOT
+  AUTHORIZED**; preserve P4-S0 NO-GO, NATVIEW infeasibility, ds006040
+  restrictions, NeuroBOLT dev CLOSED/former locked-test EXPOSED, ACM MM
+  isolation, EEGPT/REVE blockers and all P1–P7-A0 artifacts. **STOP after
+  P7-A1a.**
 
 - **P7-A0 COMPLETE — METADATA-ONLY EXTERNAL EEG-fMRI DATASET QUALIFICATION
   AND REPLICATION FEASIBILITY; INDEPENDENT VERIFICATION PASS; STOP AFTER
