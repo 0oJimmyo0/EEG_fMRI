@@ -1,0 +1,420 @@
+{
+  "schema_version": "paper_a_a2l_pre_score_freeze_receipt_v5_amendment",
+  "status": "A2L_PRE_SCORE_PROTOCOL_FROZEN_VERIFIED",
+  "date": "2026-12-20",
+  "base_head": "fdc7b06fe9baa2496d044230d4b1dcb42f286123",
+  "scope_preflight_receipt_sha256": "7091d1fcc22c72c0af99178fbcc4e11ffbcb5be6568417967ce35a0f048fb74b",
+  "authorization_receipt_sha256": "aaa9f5310c5b53bd743bba25c57b5e08fb7ffb1785b76b367d468b7daca7fcec",
+  "frozen_contract_sha256": "6770e4b440d246a6add6a2faaa11782d93b9a12885b6de22876e33a07d6330c4",
+  "frozen_contract": {
+    "schema_version": "paper_a_a2l_pre_score_frozen_contract_v1",
+    "stage": "A2-L LSMI Generalization Qualification",
+    "status": "FROZEN_BEFORE_L1_L2_L3_EXECUTION_AND_ASSESSMENT_SCORING",
+    "date": "2026-12-20",
+    "base_head": "fdc7b06fe9baa2496d044230d4b1dcb42f286123",
+    "authorization_scope_receipt_sha256": "7091d1fcc22c72c0af99178fbcc4e11ffbcb5be6568417967ce35a0f048fb74b",
+    "researcher_confirmed_authorization_receipt_sha256": "aaa9f5310c5b53bd743bba25c57b5e08fb7ffb1785b76b367d468b7daca7fcec",
+    "prior_license_block_receipts_preserved": {
+      "A2L_L0_PREFLIGHT_BLOCKED_RECEIPT.json": "d8468eec6b70533f2cdfdb2e8c6e184078d4e435c366eba25feed32124500242",
+      "A2L_L0_FINAL_CLOSEOUT_RECEIPT.json": "cdae3cdc44a7eb4d68d02af829885ce3f3906a5064ebcfdcd7a6d7442450da2e",
+      "note": "Prior L0 license-block reports/receipts preserved historically; researcher then explicitly confirmed author permission obtained for academic research use of the pinned official third-party source code itself (not merely dataset/feature access)."
+    },
+    "prohibitions_confirmed": [
+      "no new downloads/new packages/backbone training",
+      "zero confirmation access",
+      "do not execute P4 confirmation, P5 acquisition/additional benchmarks, or TIL-2; stop after A2-L",
+      "preserve Gate I NOT_MET and Gate D not scientifically established",
+      "preserve prior A1-E1C/A2-P and A2-L L0-blocked artifacts",
+      "no official LSMI source modification; reuse pinned official implementation",
+      "no assessment-role access during training/selection; exploratory assessment evaluation only after selection frozen",
+      "no selection using predictive I, EMAP, or desired LSMI synergy values/agreement"
+    ],
+    "official_reference": {
+      "repository_url": "https://github.com/GeWu-Lab/LSMI_Estimator/tree/13e4db2e033a3721d5ea7c0e31c540b3445a5532",
+      "pinned_commit": "13e4db2e033a3721d5ea7c0e31c540b3445a5532",
+      "source_hashes": {
+        "README.md": "abe6acd718ffc048673b9bb6a519caf01b019c1ab751c2fa58241cb2717a2f9b",
+        "requirements.txt": "9d0a4137e02fb61c5f240c8c62e6e4efafd8a6ba72b7590285f5cbfc7f69093c",
+        "main_lsmi.py": "74218e5dffc6d1978ba1d267e7eb748da94e8f11e41cc05f9a22be3a20549431",
+        "entropy_estimation.py": "c82de686a2d75a5546f1b92032edb7dbf61afe255a676252a6e6f0a8c2a3576b",
+        "utils.py": "6dd7065cce443f325637b1419e5d03d92c646c650d0ec76b72ffd13328392ad4",
+        "gaussian_data.py": "3431a08807a0d755fc9b65c26e493485a275b0c86e5e5f421aad509cbf0d3f5e"
+      },
+      "official_functions_reused_unchanged": [
+        "utils.setup_seed",
+        "utils.cls_network",
+        "utils.feature_dataset",
+        "entropy_estimation.MargKernel",
+        "main_lsmi.obtain_feature_input",
+        "main_lsmi.get_mutual_info",
+        "main_lsmi.get_entropy",
+        "main_lsmi.LSMI_estimation",
+        "main_lsmi.RUS_adjustment"
+      ],
+      "official_code_modified": false,
+      "documented_adaptation_scope": "Optional Adam weight_decay regularization, deterministic CPU DataLoader (shuffle=False, num_workers=0, drop_last=False), checkpoint state capture at frozen epochs, source_train-only fitting/PCA, source_select-only selection, and assessment evaluation separated after selection freeze. Official entropy training loop behavior (including absence of optimizer.zero_grad()) is preserved verbatim.",
+      "environment": {
+        "python_env": "acmmm-data/paper_a-a1e0/envs/lsmi_hydra",
+        "torch": "2.12.1 CPU (cuda_available false observed)",
+        "numpy": "2.4.2",
+        "hydra": "1.3.2 real hydra no stub",
+        "device": "cpu",
+        "threads": 1,
+        "dtype": "float32"
+      },
+      "license_note": "No public software license is claimed for the official repository; use is under the researcher-confirmed author permission recorded in the authorization receipt. Private correspondence/evidence stays outside public Git."
+    },
+    "l1_synthetic_qualification_protocol": {
+      "status": "FROZEN_REQUIRED_BEFORE_L2",
+      "units_and_probes": {
+        "perfect_2class_y_equals_x1_probe": "official get_mutual_info mean must equal ln2 within 1e-5 nats and differ from 1.0 bit by >0.1; natural-log nats verified",
+        "rus_direct_probe": "3 frozen cases; official RUS_adjustment vs independent numpy implementation max abs diff <=1e-6 and total/R+U1/R+U2 sum preservation <=1e-6",
+        "objective_fidelity": "official get_mutual_info per-sample values vs independent model forward + log_softmax formula max abs diff <=1e-5; sampling/order/class-prior checks exact",
+        "sampling": "fixtures sampled with numpy default_rng fixed seeds; train seed = 1000 + seed, val size=256 with seed=2000+seed; deterministic Loader shuffle=False/num_workers=0/drop_last=False/batch_size=32; verify concatenated loader a,b,y bitwise equal input arrays and class counts/priors recorded",
+        "state_immutability": "model state hashes before/after all official evaluations must be exactly equal",
+        "reproducibility": "repeat representative control run must match all returned means and pointwise key summaries within 1e-6 nats",
+        "known_state_controls": "30 frozen E0/E1C controls (5 regimes OR/AND/XOR/NOISY_XOR_0P1/ADDITIVE_LOGIT_SYNERGY_BETA4 x n_train 64/256 x seeds 0/1/2) run through adapted checkpoint-capturing path with H=64, weight_decay=0.0, 30/30 epochs, D=2; after discriminator training evaluate discriminator CE/accuracy on train then val loaders before entropy estimator creation (matching qualified E0/E1C adapter RNG-stream call order; DataLoader iterator creation consumes deterministic torch RNG); epoch-30 estimates must match preserved E0 official reference max abs diff <=1e-5 nats; all finite/identity/state gates pass; checkpoints at 5/10/20/30 captured"
+      },
+      "adapted_path_grid": {
+        "fixtures": [
+          "OR",
+          "AND",
+          "XOR",
+          "NOISY_XOR_0P1",
+          "ADDITIVE_LOGIT_SYNERGY_BETA4"
+        ],
+        "n_train": 256,
+        "seed": 0,
+        "hidden_dims": [
+          16,
+          64
+        ],
+        "weight_decay": 0.01,
+        "input_dim": 2,
+        "epochs": [
+          5,
+          10,
+          20,
+          30
+        ],
+        "purpose": "qualify adapted weight_decay>0 and checkpoint-selection path on every existing fixture; verify finite/identity/state-immutability/deterministic selection; descriptive selected vs epoch30 estimates, no outcome tuning"
+      },
+      "compression_population_vs_estimation_diagnostic": {
+        "fixture": "existing exact XOR fixture p1=[[0,1],[1,0]] (balanced labels; exact discrete population known)",
+        "representations": {
+          "full": "original 2-D one-hot binary features",
+          "invertible_permutation": "both modalities columns swapped [col1,col0] (deterministic bijection; exact population distribution is isomorphic and exactly preserved)",
+          "lossy_collapse": "both modalities mapped to constant vector [0.5,0.5] for every row (deterministic many-to-one lossy map; features carry zero label information)"
+        },
+        "sizes": [
+          64,
+          256
+        ],
+        "seeds": [
+          0,
+          1,
+          2
+        ],
+        "config": "input_dim=2, H=64, weight_decay=0.0, 30/30 epochs, checkpoint capture",
+        "exact_population_optimal_discriminator_logscore_mi_nats": {
+          "full": {
+            "I_X1Y": 0.6931471805599453,
+            "I_X2Y": 0.6931471805599453,
+            "I_X12Y": 0.6931471805599453
+          },
+          "invertible_permutation": {
+            "I_X1Y": 0.6931471805599453,
+            "I_X2Y": 0.6931471805599453,
+            "I_X12Y": 0.6931471805599453
+          },
+          "lossy_collapse": {
+            "I_X1Y": 0.0,
+            "I_X2Y": 0.0,
+            "I_X12Y": 0.0
+          }
+        },
+        "exact_population_note": "For XOR binary uniform features/labels, Bayes-optimal classifier achieves uniform-prior log-score MI equal to ln2 for each of X1-Y, X2-Y, joint-Y (Y deterministic from both); invertible permutation preserves these exact values; lossy constant features are independent of Y so exact limiting values are 0. Differences between full and invertible finite-sample estimates are estimation/optimization error at a shared population estimand; lossy shift is a change in population estimand (exact -ln2 per MI term). Exact discrete Shannon values analytically computed; report MAE across seeds/N vs exact population and difference full-vs-invertible vs full-vs-lossy; no hard performance threshold beyond finite/identity/state gates (descriptive diagnostic with exact reference values).",
+        "runs_count": 18
+      },
+      "hard_gate_conditions": [
+        "official source hashes match pinned commit",
+        "units/RUS probes pass",
+        "all 30 E0/E1C controls complete with finite outputs/pointwise arrays, identity ok, state unchanged, max abs diff vs E0 official reference <=1e-5",
+        "adapted weight_decay>0 path runs finite/identity/state-unchanged with deterministic selection on all 5 fixtures x 2 hidden dims (10 runs)",
+        "compression diagnostic 18 runs finite/identity/state-unchanged; exact population values verified",
+        "deterministic repeat diff <=1e-6",
+        "no output finite/identity/state/determinism failure"
+      ],
+      "failure_handling": "Any hard gate failure sets status L1_MATERIAL_VERIFICATION_FAILURE_STOP and stops before L2 training/selection/scoring; failed attempt/log preserved; no silent rerun or threshold relaxation."
+    },
+    "l2_real_data_qualification_protocol": {
+      "status": "FROZEN_BEFORE_TRAINING_SELECTION_AND_ASSESSMENT_SCORING",
+      "feature_preprocessing": {
+        "source_features": "existing A1-E1A frozen 512-D features selected by public A1E1A feature receipt hashes",
+        "feature_hashes_expected": {
+          "video/source_train": "ffb48a81af3769d7ac7b3f9b1118e7bfe8885a06ac47e9f3cb9ba521d992c7bb",
+          "video/source_select": "d5a06d1ff515c3634e6e3a9c474b0ba3db7be62439f07e106959550a09b51d7e",
+          "video/source_assess": "d855657f088f19e6f5d4262d7c8470da6ec7152104db6fd1f250671f737b9e9f",
+          "video/development_assess": "5dd63d9ac444e8fc88026514fd7417488a600a0c66f26a489c94667ed30118eb",
+          "audio/source_train": "9414d4aeb96d9d221e644432c92afca00fc3d8b77209fd0f80d1ef170cd18128",
+          "audio/source_select": "3534a5679df8cf7b249e5d0cfb398b98470c8134fff5e82b826d3e8d75729e56",
+          "audio/source_assess": "92e74f06964ae3f55bb472be9f0a5a73ae63828a889420e28374c87f3ff25617",
+          "audio/development_assess": "042ef3802412557d95be59dcf6de28c0a14ee54ee8668c38f60b7fdabd37a642"
+        },
+        "standardization": "per modality per feature on source_train only: mean = mean over source_train float64; std = max(std(ddof=0), 1e-6); z = ((raw - mean)/std).astype(float32); same stats applied to source_select and (only after selection freeze) assessment/development roles",
+        "e1c_standardized_crosscheck": "D=512 standardized source_train/source_select arrays must be bitwise equal to preserved E1C standardized arrays (npz SHA 0a3ec24e...fe090); assessment standardized arrays crosschecked after selection freeze before exploratory scoring",
+        "pca_for_D_less_than_512": "fit per modality on standardized source_train only in float64: center = train64.mean(axis=0); Xc = train64 - center; U,s,Vt = numpy.linalg.svd(Xc, full_matrices=False); deterministic sign convention per Vt row: j=argmax(abs(v)) first index; if v[j] < 0 multiply row by -1; top D rows P=Vt[:D]; projected = ((z_float64 - center) @ P.T).astype(float32); applied without refit to all roles",
+        "D_512": "unprojected standardized 512-D features (official-default/E1C comparator input; no PCA projection)",
+        "no_target_use_in_preprocessing": true,
+        "selection_role_preprocessing_isolation": "prepare-features script reads only source_train/source_select raw feature arrays; assessment/development feature files are never opened until after selection freeze receipt exists"
+      },
+      "data_roles": {
+        "fit_role": "source_train (2753 rows; 7 classes)",
+        "selection_role": "source_select (628 rows; 7 classes)",
+        "assessment_roles_exploratory_after_selection_freeze": [
+          "source_assess (661 rows)",
+          "development_assess (878 rows)"
+        ],
+        "class_priors": "natural role empirical class priors; deterministic sequential sampling shuffle=False num_workers=0 drop_last=False batch_size=32; no class balancing/reweighting/resampling; all CE comparisons use identical role rows/order/labels",
+        "confirmation_access": 0
+      },
+      "grid": {
+        "representation_dimensions": [
+          32,
+          128,
+          512
+        ],
+        "hidden_dimensions": [
+          16,
+          64
+        ],
+        "weight_decay": [
+          0.0,
+          0.01
+        ],
+        "seeds": [
+          0,
+          1,
+          2
+        ],
+        "checkpoint_epochs": [
+          5,
+          10,
+          20,
+          30
+        ],
+        "max_real_data_training_trajectories": 36,
+        "candidate_order": "nested ascending D, H, weight_decay, seed; global candidate_order 0..35",
+        "total_trajectories": 36,
+        "total_checkpoint_candidates": 144
+      },
+      "density_ratio_sampling_and_objective": {
+        "objective": "official uniform-prior log-score variational MI proxy log(K)+log softmax(out)[y] (natural-log nats, bits=nats/ln2; not exact MI)",
+        "density_ratio_sampling": "discriminators trained on deterministic sequential source_train batches (batch_size=32, no resampling/class balancing, natural class priors); entropy MargKernel trained on marginal batches from same loader; evaluation on deterministic sequential loaders of the full role with identical row order/labels/class priors for model and baseline comparisons",
+        "decomposition": "official LSMI_estimation RUS-adjusted R/U1/U2/S; negative components preserved unclipped; identity sum R+U1+U2+S == mean(I_X12Y) within 1e-5 nats and independent pointwise RUS recompute vs returned means <=1e-5",
+        "units": "natural-log nats, explicit bits=nats/ln2"
+      },
+      "optimization": {
+        "discriminator": "official cls_network(input_dim=D for unimodal, hidden_dim=H, output_dim=7; joint input_dim=2D); Adam lr=1e-3, weight_decay=grid wd (0.0 official default comparator or 0.01), StepLR step_size=15 gamma=0.1; loss=CE_uni1+CE_uni2+CE_joint; 30 epochs; optimizer.zero_grad per batch; deterministic CPU single-thread",
+        "entropy": "official MargKernel(dim=D) K=5 full covariance lower-triangular; Adam lr=1e-3 weight_decay=grid wd, StepLR step_size=20 gamma=0.1; 30 epochs; official loop preserved verbatim INCLUDING absence of optimizer.zero_grad (documented upstream behavior; no local modification)",
+        "random_seed": "utils.setup_seed(seed) once before discriminator model creation; after discriminator training evaluate discriminator CE/accuracy on source_train then source_select loaders only (pre-entropy discriminator CE evaluation; assessment roles not loaded) before entropy estimator creation; no reseed before entropy model creation. Preserves qualified E0/E1C adapter role-evaluation RNG-stream call order for available selection roles; deliberately omits E1C four-role pre-entropy assessment diagnostics to enforce source_select isolation (documented source-only isolation adaptation).",
+        "checkpoint_capture": "state snapshots for discriminators and entropies saved at epochs 5,10,20,30 without altering training/RNG; all 36 trajectories saved to private checkpoint namespace"
+      },
+      "validation_ce_and_selection": {
+        "validation_ce_definition": "full-role unclipped mean CrossEntropyLoss over deterministic sequential loader (batch_size=32, shuffle=False, num_workers=0, drop_last=False) for uni1, uni2, joint; selection_score(epoch) = CE_uni1(source_select)+CE_uni2(source_select)+CE_joint(source_select) (nats); computed from saved checkpoint states; source_train CE recorded for diagnostics not selection",
+        "per_trajectory_checkpoint_selection": "choose epoch minimizing (selection_score, epoch) tuple by exact float ordering; tie -> smaller epoch",
+        "global_primary_configuration_selection": "choose among 36 trajectory-selected checkpoints minimizing (selection_score, candidate_order); tie -> smaller candidate_order (ascending D,H,wd,seed); no use of source_assess/development_assess or synergy sign/value",
+        "selection_freeze": "selection manifest with all checkpoint diagnostics, selected epoch per trajectory, primary trajectory and state file hashes written and public receipt committed/locked before any assessment feature read; evaluation script requires this receipt hash",
+        "failure_handling": "each of 36 trajectories attempted once; crash/nonfinite/state/identity failure recorded with reason and log; failed trajectory excluded from selection but counted in resources; no automatic retry/replacement beyond 36 max (if a code-level failure occurs, preserve failure and stop/amend explicitly before further fits); if <1 valid trajectory stop; primary selected only among valid completed trajectories"
+      },
+      "no_information_discriminator_baselines": {
+        "NOINFO_UNIFORM_CONSTANT": "feature-independent zero logits; CE=ln(7) exactly; official MI-proxy mean=0 exactly; evaluated/checked on identical role loader rows/labels/class priors",
+        "NOINFO_PRIOR_CONSTANT": "feature-independent constant logits log(p_train_class) using source_train empirical class prior; CE_role = mean(-log p_train(y_role)); official MI-proxy mean = mean(log7 + log p_train(y_role)); computed from identical role loader labels/order/class counts used for candidate CE; report CE difference model-baseline and baseline-relative CE",
+        "sampling_and_prior_verification": "for every role: verify loader concatenated a,b,y bitwise equals feature arrays, record row counts/class counts/priors; verify baseline CE formula from loader labels matches independent class-count formula within 1e-5; model and baseline use identical rows/order/no resampling; source_train prior fixed for all roles"
+      },
+      "information_identities_and_validity_thresholds": {
+        "finite": "all CE, component estimates, pointwise arrays, losses finite",
+        "identity_sum_error_max_nats": 1e-05,
+        "independent_recompute_max_abs_diff_nats": 1e-05,
+        "bits_conversion_tolerance": 1e-12,
+        "state_unchanged_across_all_evals": "exact state hash pre/post evaluation equality required",
+        "negative_components": "preserved unclipped and reported with counts/signs; not forced to zero; no positive synergy claim from near-zero/negative values",
+        "heldout_joint_ce_ceiling_nats": 2.045910149055313,
+        "heldout_joint_ce_margin_over_uniform_nats": 0.1,
+        "source_select_minus_source_train_joint_ce_gap_max_nats": 0.5,
+        "per_trajectory_qualified": "numerical_valid (finite/identity/recompute/state unchanged) AND joint CE <= ln(7)+0.10 nats on source_select, source_assess, AND development_assess AND (source_select_joint_CE - source_train_joint_CE) <= 0.50 nats",
+        "overall_qualification_classification_frozen": {
+          "QUALIFIED": "L1 all hard gates pass AND L3 independent replay verified AND global primary source_select-selected trajectory passes per-trajectory qualified criteria on both assessment roles",
+          "PARTIALLY_QUALIFIED": "L1 all hard gates pass AND L3 replay verified AND primary trajectory fails per-trajectory qualified criteria but at least one of the 36 selected trajectory checkpoints passes per-trajectory qualified criteria",
+          "NOT_QUALIFIED": "L1 hard gate fails OR L3 replay fails OR no selected trajectory checkpoint passes per-trajectory qualified criteria"
+        }
+      },
+      "assessment_evaluation_after_selection_freeze": {
+        "exploratory_only": true,
+        "all_36_trajectory_selected_checkpoints_evaluated": "all four roles (train/select/assess/development) CE/accuracy, R/U1/U2/S nats/bits, identities, negative counts, generalization gaps, baseline-relative CE, state immutability, pointwise arrays saved privately for replay",
+        "e1c_comparator": "epoch-30 endpoint states for D=512,H=64,wd=0.0,seeds 0,1,2 evaluated on all four roles; all-role discriminator CE compared to preserved E1C public receipt values (tolerance 1e-4 nats; discriminator states unaffected by pre-entropy eval call order); LSMI decomposition estimates reported descriptively versus preserved E1C results including known differences from source_train-only pre-entropy CE call-order RNG adaptation (2 source roles vs E1C 4 roles); no exact LSMI estimate equality requirement and no reselection",
+        "sensitivity_aggregation": "aggregate over seeds 0..2 for each (D,H,wd) cell and marginals for D, H, weight_decay; report primary selected trajectory separately; comparison with preserved E1C results (source_train/source_select/source_assess/development) and negative components",
+        "no_selection_using_I_EMAP_or_synergy": true,
+        "no_generalization_beyond_tested_settings": true
+      }
+    },
+    "l3_verification_protocol": {
+      "status": "FROZEN",
+      "independent_replay_zero_production_imports": "standalone replay imports only stdlib + numpy/torch; AST guard rejects any acmmm/a1e1c/a2l production import or dynamic import; independent mlp/MargKernel definitions and forward/loss/RUS/preprocessing/PCA/no-info baseline/selection logic",
+      "replay_scope": [
+        "provenance/authorization/freeze/prior blocker/historical hashes/source hashes",
+        "preprocessing replay from A1E1A raw features: source_train-only standardization/PCA, byte/tolerance comparisons, role-isolation checks (no assessment keys/reads before selection freeze)",
+        "L1 units/RUS/objective fidelity/sampling/state immutability/30 controls parity/adapted path/compression exact population diagnostic",
+        "L2 checkpoint selection replay from saved discriminator checkpoint states/source_select CE metrics; selected epochs/primary match frozen selection manifest",
+        "saved-state forward replay for selected trajectories (independent modules) vs saved official outputs/pointwise arrays/CE/component identities within 1e-4/1e-5 tolerances",
+        "validity gates/thresholds/negative components/classification recomputation; E1C comparator parity; failed fits/resource accounting/provenance",
+        "fail-closed tamper checks >=10 categories"
+      ],
+      "tests": "additive A2-L qualification tests + complete Paper A suite + legacy acmmm/tests + legacy TIL tests; all must pass at closeout",
+      "classification_boundary": "final QUALIFIED/PARTIALLY_QUALIFIED/NOT_QUALIFIED determined only by frozen criteria above; no post-hoc threshold/threshold relaxation or selection changes; no generalization beyond tested grid/settings",
+      "stop_after": "A2-L only; no P4 confirmation, P5 acquisition, additional benchmarks, or TIL-2"
+    },
+    "resource_caps": {
+      "cpu_core_hours": 12.0,
+      "gpu_a6000_hours": 2.0,
+      "max_concurrent_a6000_gpus": 2,
+      "additional_storage_bytes": 2147483648,
+      "preferred_compute": "CPU if measured throughput sufficient (planned 8 single-thread CPU worker processes for 36 fits; no GPU planned)",
+      "zero_downloads": true,
+      "zero_packages": true,
+      "zero_backbone_training": true,
+      "zero_confirmation_access": true,
+      "count_all_attempts_including_failed": true
+    },
+    "verification_requirements": [
+      "L1 all hard gates pass before L2; stop on material verification failure",
+      "selection frozen without source_assess/development_assess access",
+      "all 36 fits attempted once and reported incl failures/resources",
+      "assessment roles evaluated only after selection freeze as exploratory qualification",
+      "independent zero-production-import replay of preprocessing/selection/saved-state forwards/estimator outputs/validity/provenance",
+      "complete Paper A and legacy regression tests pass",
+      "resource caps enforced; all attempts counted; storage <=2 GiB; CPU <=12 core-hours; GPU <=2 h (planned 0)",
+      "Gate I NOT_MET and Gate D false preserved; prior artifacts preserved unchanged"
+    ],
+    "code_hashes_at_freeze": {
+      "acmmm/paper_a/a2l_common.py": "f60c731945f1cf8129983fc3393670ad315940ee40632e4a668b32ed9e2e1c13",
+      "acmmm/paper_a/a2l_lsmi_adapters.py": "dddff6c725c1fbc1187b77ba343ce9e9b306710c01e30eb3245522a48558915c",
+      "acmmm/paper_a/a2l_authorization_and_freeze.py": "a221416b66e9721741f6d66661ab76749ca5add7e30885b6ca8b94debb4e04ea",
+      "acmmm/paper_a/a2l_prepare_features.py": "2113652aa3f9847d030295831e1b5a70f1e8c372e261c6461f1fc5c64bf895e8",
+      "acmmm/paper_a/a2l_synthetic_qualification.py": "48dee7b05343e62c3d41931a35994d9e482f662d62898b743e06d1a3e1f978e2",
+      "acmmm/paper_a/a2l_real_data_qualification.py": "396b6227e077b82b057f082bfd827f1c71a210a613b29f7a53cf1f1c1507088e",
+      "acmmm/paper_a/a2l_evaluate_selected.py": "9d4860f020f1346b20f41e8a6f486b9ad201cc19605d92af4d115a38e758ec5f",
+      "acmmm/paper_a/a2l_independent_replay.py": "86c60a65b6f87cd7ad04ff2413fe0b8d249c78c104608c9628f14c8b2fb6338e",
+      "acmmm/paper_a/a2l_resource_accounting.py": "4fb32e0295f5cee74727da4dae5f2cc489805595b84546aa4dbfc68f9198cb7d"
+    },
+    "supersedes_superseded_freeze_v1_public_sha256": "f913965d6bd2913fa953fc51be6b6986b040f8c588c1a7c0e936252f8c823f24",
+    "supersedes_superseded_freeze_v2_public_sha256": "049097f0d6e2efaaa132ac978339f1dcfe42e3d1a99a41f21942bfc4393d2e50",
+    "prior_failed_parent_v1_preservation": {
+      "log_relative_path": "logs_v1/a2l_real_data_qualification_failed__v0001.log",
+      "log_sha256": "e488b151d6de1e9bb1aa99ede4382f8c976f6cb2cf9dc0602b86f04d762e8d81",
+      "console_log_relative_path": "logs_v1/a2l_l2_parent_console__v0001.log",
+      "console_log_sha256": "3658c22c6f474bba3aa2b379106811f719681c216af11e8aed2a090c8f445ea7",
+      "root_cause": "Parent selection aggregation rec dictionary stored checkpoint CE keys as ints in memory but E1C comparator lookup used string key '30', raising KeyError after all 36 worker fits completed; no selection/assessment receipt written. Fixed by string keys and added --reuse-completed-workers aggregation-only path; 36 completed worker trajectories/checkpoints reused without retraining.",
+      "all_36_workers_completed": true,
+      "selection_not_frozen": true,
+      "assessment_not_scored": true,
+      "retraining_performed": false,
+      "failed_attempt_counted_in_resources": true
+    },
+    "prior_failed_replay_v1_preservation": {
+      "log_relative_path": "logs_v1/a2l_independent_replay_failed__v0001.log",
+      "log_sha256": "590ecc20ddc263f926d40543387a59e94290b1f8b6925442ccab0d6ba329a13e",
+      "root_cause": "Replay verifier v1 failed first provenance check using old superseded v2 top-level key name/stale private freeze path after v3 amendment; verifier-only provenance key/path fix and common require_freeze path update; no production/result/scientific change and no L2 re-execution.",
+      "verifier_only_fix": true,
+      "selection_and_evaluation_completed_under_freeze_v3": true,
+      "results_unchanged": true
+    },
+    "supersedes_superseded_freeze_v3_public_sha256": "38abbfc89a2cd68529b7dd211a6d607667d5cc8555caee7eaf6b85e522c4762b",
+    "supersedes_superseded_freeze_v4_public_sha256": "f112872369f2a85c6ed2404ce01bc556313720dea2b08a8be765e9b32e50c698",
+    "prior_failed_replay_v2_preservation": {
+      "log_relative_path": "logs_v1/a2l_independent_replay_failed__v0002.log",
+      "log_sha256": "960834e7ddb7d517f58b8ff8429aa829186d49a3c6a1411c336c38101c0200b3",
+      "root_cause": "Replay verifier v2 still looked for failed-L1 hash fields on canonical v4 top-level instead of superseded v2 receipt; fixed to read hashes from preserved superseded v2 receipt and prior_failed_parent fields; verifier-only; selection/evaluation completed under v3; no result change.",
+      "verifier_only_fix": true,
+      "selection_and_evaluation_completed_under_freeze_v3": true,
+      "results_unchanged": true
+    },
+    "amendment_reason": "Verifier-only replay provenance field lookup fix after failed replay v2; no production/result/scientific change."
+  },
+  "verified_inputs_summary": {
+    "official_commit": "13e4db2e033a3721d5ea7c0e31c540b3445a5532",
+    "official_source_hashes": {
+      "README.md": "abe6acd718ffc048673b9bb6a519caf01b019c1ab751c2fa58241cb2717a2f9b",
+      "requirements.txt": "9d0a4137e02fb61c5f240c8c62e6e4efafd8a6ba72b7590285f5cbfc7f69093c",
+      "main_lsmi.py": "74218e5dffc6d1978ba1d267e7eb748da94e8f11e41cc05f9a22be3a20549431",
+      "entropy_estimation.py": "c82de686a2d75a5546f1b92032edb7dbf61afe255a676252a6e6f0a8c2a3576b",
+      "utils.py": "6dd7065cce443f325637b1419e5d03d92c646c650d0ec76b72ffd13328392ad4",
+      "gaussian_data.py": "3431a08807a0d755fc9b65c26e493485a275b0c86e5e5f421aad509cbf0d3f5e"
+    },
+    "feature_hashes": {
+      "video/source_train": "ffb48a81af3769d7ac7b3f9b1118e7bfe8885a06ac47e9f3cb9ba521d992c7bb",
+      "video/source_select": "d5a06d1ff515c3634e6e3a9c474b0ba3db7be62439f07e106959550a09b51d7e",
+      "video/source_assess": "d855657f088f19e6f5d4262d7c8470da6ec7152104db6fd1f250671f737b9e9f",
+      "video/development_assess": "5dd63d9ac444e8fc88026514fd7417488a600a0c66f26a489c94667ed30118eb",
+      "audio/source_train": "9414d4aeb96d9d221e644432c92afca00fc3d8b77209fd0f80d1ef170cd18128",
+      "audio/source_select": "3534a5679df8cf7b249e5d0cfb398b98470c8134fff5e82b826d3e8d75729e56",
+      "audio/source_assess": "92e74f06964ae3f55bb472be9f0a5a73ae63828a889420e28374c87f3ff25617",
+      "audio/development_assess": "042ef3802412557d95be59dcf6de28c0a14ee54ee8668c38f60b7fdabd37a642"
+    },
+    "e1c_standardized_npz_sha256": "0a3ec24efdea2e2cde813d36f601f85653c1e574af68762a5a181d6acdcfe090"
+  },
+  "supersedes_superseded_freeze_v1_public_sha256": "f913965d6bd2913fa953fc51be6b6986b040f8c588c1a7c0e936252f8c823f24",
+  "supersedes_superseded_freeze_v2_public_sha256": "049097f0d6e2efaaa132ac978339f1dcfe42e3d1a99a41f21942bfc4393d2e50",
+  "supersedes_superseded_freeze_v3_public_sha256": "38abbfc89a2cd68529b7dd211a6d607667d5cc8555caee7eaf6b85e522c4762b",
+  "supersedes_superseded_freeze_v4_public_sha256": "f112872369f2a85c6ed2404ce01bc556313720dea2b08a8be765e9b32e50c698",
+  "supersedes_freeze_v4_private_sha256": "330639ca34827f0b0837ce1ad59dafe516f57263f91e90ee1bdc09f01a4a4457",
+  "prior_failed_parent_v1_preservation": {
+    "log_relative_path": "logs_v1/a2l_real_data_qualification_failed__v0001.log",
+    "log_sha256": "e488b151d6de1e9bb1aa99ede4382f8c976f6cb2cf9dc0602b86f04d762e8d81",
+    "console_log_relative_path": "logs_v1/a2l_l2_parent_console__v0001.log",
+    "console_log_sha256": "3658c22c6f474bba3aa2b379106811f719681c216af11e8aed2a090c8f445ea7",
+    "root_cause": "Parent selection aggregation rec dictionary stored checkpoint CE keys as ints in memory but E1C comparator lookup used string key '30', raising KeyError after all 36 worker fits completed; no selection/assessment receipt written. Fixed by string keys and added --reuse-completed-workers aggregation-only path; 36 completed worker trajectories/checkpoints reused without retraining.",
+    "all_36_workers_completed": true,
+    "selection_not_frozen": true,
+    "assessment_not_scored": true,
+    "retraining_performed": false,
+    "failed_attempt_counted_in_resources": true
+  },
+  "prior_failed_replay_v1_preservation": {
+    "log_relative_path": "logs_v1/a2l_independent_replay_failed__v0001.log",
+    "log_sha256": "590ecc20ddc263f926d40543387a59e94290b1f8b6925442ccab0d6ba329a13e",
+    "root_cause": "Replay verifier v1 failed first provenance check using old superseded v2 top-level key name/stale private freeze path after v3 amendment; verifier-only provenance key/path fix and common require_freeze path update; no production/result/scientific change and no L2 re-execution.",
+    "verifier_only_fix": true,
+    "selection_and_evaluation_completed_under_freeze_v3": true,
+    "results_unchanged": true
+  },
+  "prior_failed_replay_v2_preservation": {
+    "log_relative_path": "logs_v1/a2l_independent_replay_failed__v0002.log",
+    "log_sha256": "960834e7ddb7d517f58b8ff8429aa829186d49a3c6a1411c336c38101c0200b3",
+    "root_cause": "Replay verifier v2 still looked for failed-L1 hash fields on canonical v4 top-level instead of superseded v2 receipt; fixed to read hashes from preserved superseded v2 receipt and prior_failed_parent fields; verifier-only; selection/evaluation completed under v3; no result change.",
+    "verifier_only_fix": true,
+    "selection_and_evaluation_completed_under_freeze_v3": true,
+    "results_unchanged": true
+  },
+  "changed_code_files_v4_to_v5": {
+    "acmmm/paper_a/a2l_common.py": {
+      "v4": "b217e1c9bd4d763a3d30dbd0d6b5a67092f17358fc1c7b045ee7fedf1f2f3e1c",
+      "v5": "f60c731945f1cf8129983fc3393670ad315940ee40632e4a668b32ed9e2e1c13"
+    },
+    "acmmm/paper_a/a2l_independent_replay.py": {
+      "v4": "cb92b00b7f2787450ce919a6c2af367bdfde1821e5a170b495496a4c01ac1ed5",
+      "v5": "86c60a65b6f87cd7ad04ff2413fe0b8d249c78c104608c9628f14c8b2fb6338e"
+    }
+  },
+  "all_pre_score_checks_passed": true,
+  "no_l2_assessment_scoring_before_amendment": true,
+  "failed_l1_v1_preserved_and_counted": true,
+  "failed_parent_v1_preserved_and_counted": true,
+  "all_36_worker_results_completed_reused_no_retraining": true,
+  "private_results_sha256": "5a27a45f75afdb05a74d7c4dd3f9f6bee0c4995ca3c6d0ae762e91c3a7b16f22",
+  "private_artifact_namespace": "acmmm-data/paper_a-a2l/freeze_v5",
+  "cpu_seconds_self": 0.10972499999999999,
+  "cpu_seconds_children": 0.031007999999999997,
+  "wall_seconds": 0.058856964111328125,
+  "gpu_hours": 0.0
+}

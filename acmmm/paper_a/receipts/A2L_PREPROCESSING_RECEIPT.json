@@ -1,0 +1,258 @@
+{
+  "schema_version": "paper_a_a2l_preprocessing_receipt_v1",
+  "status": "A2L_SOURCE_ROLE_PREPROCESSING_COMPLETED_ASSESSMENT_UNACCESSED",
+  "date": "2026-12-20",
+  "base_head": "fdc7b06fe9baa2496d044230d4b1dcb42f286123",
+  "freeze_receipt_sha256": "f913965d6bd2913fa953fc51be6b6986b040f8c588c1a7c0e936252f8c823f24",
+  "freeze_contract_sha256": "d1f20e531a08b650867fdd135b4ce74cd9ae98703ed4a3a07889dd7eebf650ec",
+  "feature_receipt_sha256": "a32bd87631e7b95ae3bd16a68741e07497f786fcc4a6c8173eda66b5fd2cbfb2",
+  "source_feature_hashes": {
+    "video/source_train": "ffb48a81af3769d7ac7b3f9b1118e7bfe8885a06ac47e9f3cb9ba521d992c7bb",
+    "video/source_select": "d5a06d1ff515c3634e6e3a9c474b0ba3db7be62439f07e106959550a09b51d7e",
+    "audio/source_train": "9414d4aeb96d9d221e644432c92afca00fc3d8b77209fd0f80d1ef170cd18128",
+    "audio/source_select": "3534a5679df8cf7b249e5d0cfb398b98470c8134fff5e82b826d3e8d75729e56"
+  },
+  "roles_loaded": [
+    "source_train",
+    "source_select"
+  ],
+  "roles_not_loaded": [
+    "source_assess",
+    "development_assess"
+  ],
+  "assessment_raw_feature_files_opened": 0,
+  "standardization": "source_train_only per modality per feature mean/std ddof=0 floor=1e-6 -> float32",
+  "standardization_stats_hashes": {
+    "video": {
+      "mean_sha256": "2630820949963cd8c807711db61ccf20df5efd6c08d75d49962af8870a517a96",
+      "std_sha256": "58a3d15b27d0e2f210ac04ec9327e3dc79cf7e8d18ba7a2f50dfd3a98fbf8d91",
+      "std_floor": 1e-06,
+      "ddof": 0,
+      "fit_role": "source_train"
+    },
+    "audio": {
+      "mean_sha256": "a881f12fbe3a4537bf9ade7a9ec72bf3e33d300f1a18bd6a53f695a4e02669d3",
+      "std_sha256": "80206853c47729eda41c39ab619adbae2aa45fdfb1f1c0a91c0b43482dc443a0",
+      "std_floor": 1e-06,
+      "ddof": 0,
+      "fit_role": "source_train"
+    }
+  },
+  "e1c_standardized_bitwise_crosscheck": {
+    "video/source_train": {
+      "bitwise_equal": true,
+      "max_abs_diff": 0.0,
+      "shape": [
+        2753,
+        512
+      ],
+      "e1c_array_sha256": "7bca4849c5697b2ce6f185e04e8d119984258db71abd21cf7eab6d45ef329eb9"
+    },
+    "video/source_select": {
+      "bitwise_equal": true,
+      "max_abs_diff": 0.0,
+      "shape": [
+        628,
+        512
+      ],
+      "e1c_array_sha256": "07fd6db741677b4d5fec9d7cd48f3ad3a040cbf4eaff8bef8218ac066a17e3ca"
+    },
+    "audio/source_train": {
+      "bitwise_equal": true,
+      "max_abs_diff": 0.0,
+      "shape": [
+        2753,
+        512
+      ],
+      "e1c_array_sha256": "26a0cbaecdad9dcb48314321a2f1fba72e91399b695568fb64d5115fd02df737"
+    },
+    "audio/source_select": {
+      "bitwise_equal": true,
+      "max_abs_diff": 0.0,
+      "shape": [
+        628,
+        512
+      ],
+      "e1c_array_sha256": "8b57db127de1b9c173a67682ac5c8831972c1872f8546c2471a73f99aeabdcf1"
+    },
+    "D512_video/source_train": {
+      "bitwise_equal": true,
+      "max_abs_diff": 0.0,
+      "shape": [
+        2753,
+        512
+      ],
+      "e1c_array_sha256": "7bca4849c5697b2ce6f185e04e8d119984258db71abd21cf7eab6d45ef329eb9"
+    },
+    "D512_video/source_select": {
+      "bitwise_equal": true,
+      "max_abs_diff": 0.0,
+      "shape": [
+        628,
+        512
+      ],
+      "e1c_array_sha256": "07fd6db741677b4d5fec9d7cd48f3ad3a040cbf4eaff8bef8218ac066a17e3ca"
+    },
+    "D512_audio/source_train": {
+      "bitwise_equal": true,
+      "max_abs_diff": 0.0,
+      "shape": [
+        2753,
+        512
+      ],
+      "e1c_array_sha256": "26a0cbaecdad9dcb48314321a2f1fba72e91399b695568fb64d5115fd02df737"
+    },
+    "D512_audio/source_select": {
+      "bitwise_equal": true,
+      "max_abs_diff": 0.0,
+      "shape": [
+        628,
+        512
+      ],
+      "e1c_array_sha256": "8b57db127de1b9c173a67682ac5c8831972c1872f8546c2471a73f99aeabdcf1"
+    }
+  },
+  "pca_convention": "source_train-only centered SVD on standardized float64; Vt top D; deterministic sign row argmax(abs) positive; project ((z_float64-center)@Vt[:D].T).astype(float32); D=512 unprojected standardized",
+  "pca_center_hashes": {
+    "video": "9753d3cdfb0039f1a5e4d60c7fd377345f9a9e2fcb17b923289502a78a76d1e3",
+    "audio": "515ea43cd1aa34d0693b67232549587e860f05d6efca3fdb24b054a4a48703d9"
+  },
+  "pca_Vt_hashes": {
+    "video": "3580dedd175c36fa5658256e5997fed1af1fca5dc6d4f2bf392ba42d7b7c14ca",
+    "audio": "2c362ef45d6f3310f73eccd42d1e981bf7112bfde2299bb1ac790ecaccfb4b3b"
+  },
+  "pca_singular_values_top5": {
+    "video": [
+      674.6856680079063,
+      546.2932761544787,
+      440.2502415345869,
+      412.7466333647097,
+      378.9797282577104
+    ],
+    "audio": [
+      645.096187006951,
+      575.0534545838075,
+      556.4225158011404,
+      420.46345194232816,
+      244.75001526564125
+    ]
+  },
+  "array_meta": {
+    "D32__video__source_train": {
+      "shape": [
+        2753,
+        32
+      ],
+      "dtype": "float32",
+      "sha256": "115a445908ee711743df74bdfef57fa73ddc30bd8de2de8e3a74ae5456b00163",
+      "all_finite": true
+    },
+    "D32__video__source_select": {
+      "shape": [
+        628,
+        32
+      ],
+      "dtype": "float32",
+      "sha256": "3f9cc619a5b77fa28e4af22aa72185c74a54461fe797c5e2931b4c671bc15e1b",
+      "all_finite": true
+    },
+    "D32__audio__source_train": {
+      "shape": [
+        2753,
+        32
+      ],
+      "dtype": "float32",
+      "sha256": "049d17d05ebce144b0609c2b247a8c625c6bcb172bf2e2a97631ac7cf7d8d501",
+      "all_finite": true
+    },
+    "D32__audio__source_select": {
+      "shape": [
+        628,
+        32
+      ],
+      "dtype": "float32",
+      "sha256": "d6df5a89f84b6a0b44f6fffb98d8a3183a437d1d76b94eaee1576c94e0586b2a",
+      "all_finite": true
+    },
+    "D128__video__source_train": {
+      "shape": [
+        2753,
+        128
+      ],
+      "dtype": "float32",
+      "sha256": "93d2387d8d3042098ababbccba5dacb6f7e679cef2c402e6f900b6f05c09d294",
+      "all_finite": true
+    },
+    "D128__video__source_select": {
+      "shape": [
+        628,
+        128
+      ],
+      "dtype": "float32",
+      "sha256": "2f5aa425db13a4228946701549ce507d378c2a86cf790dbf700732851caa4fa7",
+      "all_finite": true
+    },
+    "D128__audio__source_train": {
+      "shape": [
+        2753,
+        128
+      ],
+      "dtype": "float32",
+      "sha256": "85683edc52ad0669b2546429a5cfa6bad757db90db94a01e087567a435fce732",
+      "all_finite": true
+    },
+    "D128__audio__source_select": {
+      "shape": [
+        628,
+        128
+      ],
+      "dtype": "float32",
+      "sha256": "2c6046c36d10bd341fbd3c595e4d6a6347f3482dd43514e3410cd0668ba14610",
+      "all_finite": true
+    },
+    "D512__video__source_train": {
+      "shape": [
+        2753,
+        512
+      ],
+      "dtype": "float32",
+      "sha256": "7bca4849c5697b2ce6f185e04e8d119984258db71abd21cf7eab6d45ef329eb9",
+      "all_finite": true
+    },
+    "D512__video__source_select": {
+      "shape": [
+        628,
+        512
+      ],
+      "dtype": "float32",
+      "sha256": "07fd6db741677b4d5fec9d7cd48f3ad3a040cbf4eaff8bef8218ac066a17e3ca",
+      "all_finite": true
+    },
+    "D512__audio__source_train": {
+      "shape": [
+        2753,
+        512
+      ],
+      "dtype": "float32",
+      "sha256": "26a0cbaecdad9dcb48314321a2f1fba72e91399b695568fb64d5115fd02df737",
+      "all_finite": true
+    },
+    "D512__audio__source_select": {
+      "shape": [
+        628,
+        512
+      ],
+      "dtype": "float32",
+      "sha256": "8b57db127de1b9c173a67682ac5c8831972c1872f8546c2471a73f99aeabdcf1",
+      "all_finite": true
+    }
+  },
+  "feature_npz_sha256": "a24db29930fd81b14ff0a3dd18e8284196327fd15d3fa4e62da66610f3d9cb04",
+  "stats_npz_sha256": "d6470910090b5a7dc3749ffbf25600540ac5f1bbd492ae6967c893f9f0c75724",
+  "private_results_sha256": "a1449366e5d7a2cd97e0c94f8f21ee7fbc077c0a9d31742c3eb7fa9464cd6719",
+  "private_artifact_namespace": "acmmm-data/paper_a-a2l/features_v1",
+  "cpu_seconds_self": 1.119331,
+  "cpu_seconds_children": 0.0,
+  "wall_seconds": 1.2527945041656494,
+  "gpu_hours": 0.0
+}
