@@ -3,24 +3,27 @@
 **Branch:** `codex/acmmm-robust-fusion`
 **Worktree:** `.work/acmmm-robust-fusion`
 **Verified CMST-0V Start / CMST-0 Closeout HEAD:** `679a8b51b8495d75ee88c579d20e19cad6f89d25`
-**CMST-0 preserved decision:** **`TECHNICALLY VERIFIED BUT PRACTICALLY UNINFORMATIVE`**
-**Current Stage:** **CMST-0V PROTOCOL FREEZE + IMPLEMENTATION/TESTS + ERRATUM VERIFIED (27/27 TESTS PASS); EXECUTION/RECEIPT/REPLAY/REPORTING PENDING.**
+**Current Stage:** **CMST-0V COMPLETE (TASKS A/B/C EXECUTED, REPLAY VERIFIED, REPORTS COMPLETE); STOP FOR RESEARCHER REVIEW.**
+**Exact Final Conclusion:** **`FUNDAMENTAL RANKING AMBIGUITY ESTABLISHED`**
+**CMST-0 Preserved Decision:** **`TECHNICALLY VERIFIED BUT PRACTICALLY UNINFORMATIVE`**
 **Scope:** bounded CMST-0V synthetic follow-up only; OOG-1/`TIL-2` remain blocked; no literature review/research directions/new architectures/real-data scoring/CMST-1.
 
 | CMST-0V task | Status | Deliverable / evidence |
 |---|---|---|
-| 0. Verify worktree/branch/HEAD/remote/clean; read AGENTS/pilot rules/MEMORY/CMST-0 artifacts; activate skills | **COMPLETE** | Clean branch at expected `679a8b51...` = remote; rules/planning/CMST-0 docs read; skills activated via skill tool; start state recorded |
-| Freeze CMST-0V search/analysis protocol before execution | **COMPLETE** | `acmmm/paper_b/cmstv/CMST_0V_PROTOCOL_FREEZE.md` committed/pushed (Task A 270 cells; Task B 30 primary cells 16 init/seed + exact conditional test optimization + up to 3 deterministic swap sweeps + no hidden-label guidance; Task C erratum/replay; caps + exact decision precedence); planning/memory/ledger updated |
-| Task A. Exact binary-support bounds on 270 `full_train_partial_test` b≥2 cells | **PENDING EXECUTION** | Reuse historical H/observed c read-only; block-sorted extrema; verify block exhaustive + 16 applicable historical full-train small fixtures; compare historical energy-ball bounds: cert rates, genuine opposite-sign ambiguity, width/endpoint gaps, ties; private results + public analytical findings |
-| Task B. Constructive non-identifiability search on 30 primary cells | **PENDING EXECUTION** | Frozen 16 initializations/seed incl deterministic + seeded-random; exact conditional test-label optimization; ≤3 deterministic feasible swap sweeps/init; preserve all searches; no hidden-label guidance; mark `PROVABLY AMBIGUOUS` vs `UNRESOLVED`; verify every witness binary/Az=c/direct refitted risk/opposite signs; store private witnesses; 25/30 criterion/G1 unattainability |
-| Task C. Erratum, tests, independent replay, reports, Git sync | **IN PROGRESS (code/tests/erratum verified 27/27; replay/reports pending)** | Separate Kronecker erratum (`L_obs⊗I_T` vs historical freeze notation) verifying production/replay already correct; new tests + independent replay (no production cmst0v imports) covering A/B/witnesses/small fixtures/decision/resources; preserve failures; analytical findings + replay + final report with exact one conclusion (precedence fundamental ambiguity → relaxation failure → mixed/unresolved); commit/push milestones, verify remote; stop after CMST-0V |
+| 0. Verify worktree/branch/HEAD/remote/clean; read AGENTS/pilot rules/MEMORY/CMST-0 artifacts; activate skills | **COMPLETE** | Clean branch at expected `679a8b51...` = remote; rules/planning/CMST-0 read; skills activated via skill tool; start recorded |
+| Freeze CMST-0V protocol before execution | **COMPLETE** | `acmmm/paper_b/cmstv/CMST_0V_PROTOCOL_FREEZE.md` commit `84d99d13...`, SHA `c301d3e9...`; commit/push/remote verified; planning/memory/ledger updated |
+| Task A. Exact binary-support bounds on 270 full-train b≥2 cells | **COMPLETE** | Frozen formula + sorted block coefficients; 270/270 computed; 183,241 block patterns exhaustive/0 mismatches; observed parity `0.0`, formula parity `≤1.665e-16`; 16/16 applicable small fixtures pass (206 completions); exact certs **1/270 (0.3704%; seed30012 informative b2 negative)**; genuine opposite ambiguity **269/270 (99.6296%)**; ties **0**; historical methods 0/270 certs, 0 containment violations, each recovered 1; exact width mean `0.312687` vs joint `0.469914` (gap `0.157227`); private results + `CMST_0V_ANALYTICAL_FINDINGS.md` |
+| Task B. Constructive non-identifiability search on 30 primary cells | **COMPLETE** | Frozen 16 inits/seed, exact conditional test opt, up to 3 swap sweeps/init; no hidden-label guidance (guard passed); 168,384 candidates/106,082 accepted/1,440 sweeps; **PROVABLY AMBIGUOUS 30/30 (100%)**, **UNRESOLVED 0/30**; best-min Δ range `[-0.285479,-0.160470]`, best-max `[+0.075130,+0.244961]`; 60/60 constructed witnesses verified binary/Az=c/direct risk/opposite sign 0 violations; 25/30 criterion PASS → original G1 20% gate unattainable (0/30=0% max); private witnesses/results |
+| Task C. Erratum, tests, independent replay, reports, Git sync | **COMPLETE** | `CMST_0_ERRATUM_KRONECKER_ORDERING.md` (historical freeze not rewritten, notation fix `L_obs⊗I_T`, production/replay behavior verified correct); combined tests **27/27 pass** (~1.08 s); independent replay `cmst0v_replay.py` (no production `cmst0v` imports; AST guard pass) receipt **`VERIFIED`, failure_count 0**, 270 Task A cells bound diff `0.0`, 16 small fixtures/206 completions, 30 Task B seeds re-searched, 60 witnesses verified, candidate/accepted/sweep totals exact, erratum 2/2, decision matches, max diffs `≤5.76e-16`/formula `≤1.67e-16`; reports `CMST_0V_ANALYTICAL_FINDINGS.md`, `CMST_0V_INDEPENDENT_REPLAY.md`, `CMST_0V_FINAL_REPORT.md`; preserved failed pre-execution attempt; final docs milestone committed/pushed remote verified |
+| Persistent memory/planning/Git sync | **COMPLETE** | Root `MEMORY.md`, `HANDOFF.md`, `DECISION_LOG.md` (PB-D-028..030), `PROGRESS_TRACKER.md`, `DATA_STORAGE_LEDGER.md` updated; stop state recorded |
 
-## CMST-0 Historical State (Preserved)
+## Historical State Preserved
 
-- CMST-0 complete at start HEAD `679a8b51b8495d75ee88c579d20e19cad6f89d25`; final decision `TECHNICALLY VERIFIED BUT PRACTICALLY UNINFORMATIVE`; protocol freeze `fcd20dfa...`; code/audit `6216aef9...`; runner/replay `0a86eac2...`; fixes `d14a1e28...`; reports under `acmmm/paper_b/cmst/`. Historical `cmst0/` private artifacts read-only and preserved. OOG-0 preserved; OOG-1 and `TIL-2` blocked.
+- CMST-0 complete at start HEAD `679a8b51b8495d75ee88c579d20e19cad6f89d25`; decision `TECHNICALLY VERIFIED BUT PRACTICALLY UNINFORMATIVE`; historical private `cmst0/` artifacts read-only and hashes re-verified unchanged; historical protocol freeze SHA `7b8e8c46...` unchanged (erratum separate file). B0/B1A/OOG-0 preserved; OOG-0 historical decision `OOG PHENOMENON QUALIFIED — METHODOLOGICAL GAP UNRESOLVED`; OOG-1 and `TIL-2` blocked.
 
-## CMST-0V Resource Accounting (to update)
+## CMST-0V Resource Accounting (Final)
 
-- GPU-hours: `0` (cap `0`); new dataset/checkpoint downloads: `0`; CMST-1: No.
-- CPU-core-hours: pending execution, cap `1.0`.
-- New private storage under `.../paper-b/cmst0v/`: pending, cap `100 MB`.
+- **GPU-hours:** `0` (cap `0`); **new dataset/checkpoint downloads:** `0`; **CMST-1:** No.
+- **CPU:** production wall `7.10 s`, CPU `6.994748 s = 0.0019430 coreh`, peak RSS `112,972 KB`; independent replay wall `6.5748 s`, CPU `6.518901 s = 0.0018108 coreh`, peak RSS `113,000 KB`; combined exact `13.513649 s = 0.0037538 coreh` (cap `1.0`); failed pre-execution attempt/test overhead negligible/well below `0.01 coreh`. No active jobs.
+- **New private storage under `.../paper-b/cmst0v/`:** `1,245,286 B` apparent (~`1.19 MiB`; cap `100 MB`), including freeze/results/public-summary/witnesses/resource/replay receipts and preserved failed-attempt folder; historical `cmst0/` untouched.
+- **Fresh tests:** combined CMST-0 + CMST-0V unit suite **27/27 pass**; **failed artifact preserved privately:** `failed_runs/attempt1_failed_aggregation_keyerror/cmst0v_failed_receipt_v1.json` (pre-execution aggregation key error; not accepted evidence).

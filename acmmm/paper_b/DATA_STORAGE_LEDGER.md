@@ -9,19 +9,35 @@
 
 ## CMST-0V Public/Private Ledger (`codex/acmmm-robust-fusion`, separate root)
 
-**CMST-0V start HEAD:** `679a8b51b8495d75ee88c579d20e19cad6f89d25` (remote verified); **CMST-0 decision preserved** `TECHNICALLY VERIFIED BUT PRACTICALLY UNINFORMATIVE`. Historical `cmst0/` private artifacts are read-only and untouched.
+**CMST-0V start HEAD:** `679a8b51b8495d75ee88c579d20e19cad6f89d25` (remote verified); **CMST-0V final conclusion:** **`FUNDAMENTAL RANKING AMBIGUITY ESTABLISHED`**; **CMST-0 decision preserved:** `TECHNICALLY VERIFIED BUT PRACTICALLY UNINFORMATIVE`. Historical `cmst0/` private artifacts are read-only and untouched (hashes re-verified).
 
-| Path | Purpose | Status / size |
+| Path | Purpose | Status / size / hash |
 |---|---|---|
-| `acmmm/paper_b/cmstv/CMST_0V_PROTOCOL_FREEZE.md` | Frozen CMST-0V Task A/B/C procedure, no-hidden-label search rule, exact conclusion precedence, caps | Committed freeze before execution; size/SHA recorded at closeout |
-| `acmmm/paper_b/cmst/CMST_0_ERRATUM_KRONECKER_ORDERING.md` | Separate Kronecker-ordering erratum (`L_obs⊗I_T`), historical freeze not rewritten; production/replay behavior verified in `test_cmst0v.py` | Verified (`27/27` combined tests); historical freeze untouched |
-| `acmmm/cmst/cmst0v_core.py`, `cmst0v_runner.py`, `cmst0v_replay.py`; `acmmm/tests/test_cmst0v.py` | Public-safe Task A/B/C core, runner, independent replay, tests | Implemented; combined tests `27/27` pass; execution pending |
-| `acmmm/paper_b/cmstv/CMST_0V_ANALYTICAL_FINDINGS.md`, `CMST_0V_INDEPENDENT_REPLAY.md`, `CMST_0V_FINAL_REPORT.md` | Analytical findings, replay receipt, exact final conclusion/report | Pending |
+| `acmmm/paper_b/cmstv/CMST_0V_PROTOCOL_FREEZE.md` | Frozen CMST-0V Task A/B/C protocol, search procedure, caps, conclusion precedence | Committed `84d99d13...`; `19,451 B`; SHA `c301d3e9ac5a6bd38adda20ba2985da4d9567c8ab8eb4d587022dfa6b9c545c5` |
+| `acmmm/paper_b/cmst/CMST_0_ERRATUM_KRONECKER_ORDERING.md` | Separate Kronecker erratum (`L_obs⊗I_T`), historical freeze not rewritten; production/replay verified correct | Verified; `4,683 B`; SHA `2a4fafed...`; combined `27/27` tests |
+| `acmmm/cmst/cmst0v_core.py` | Public-safe Task A exact bounds, Task B frozen search, erratum ordering, no-hidden-label guard | Committed `603a33d3...`; SHA `23c59b99...` |
+| `acmmm/cmst/cmst0v_runner.py` | Frozen runner; freeze receipt, Task A/B execution, witness verification, private artifacts, decision | Committed `d9ce4f9f...` (aggregation key fix); SHA `a01c81a1...` |
+| `acmmm/cmst/cmst0v_replay.py` | Independent no-production-import replay (Task A/B/witnesses/small fixtures/erratum/decision/caps) | Committed `603a33d3...`; SHA `0cb5343f...` |
+| `acmmm/tests/test_cmst0v.py` | Self-contained CMST-0V tests (bounds, ordering, init/search, guards) | Committed `603a33d3...`; SHA `ea6df1cb...`; combined `27/27 pass` |
+| `acmmm/paper_b/cmstv/CMST_0V_ANALYTICAL_FINDINGS.md` | Task A/B/C analytical findings, per-seed evidence, decision, limitations | Complete; `19,464 B`; SHA `99e990dd...` |
+| `acmmm/paper_b/cmstv/CMST_0V_INDEPENDENT_REPLAY.md` | Independent replay coverage/diffs/failures/resources/verification receipt | Complete; `9,108 B`; SHA `1d062bcf...` |
+| `acmmm/paper_b/cmstv/CMST_0V_FINAL_REPORT.md` | Exact final conclusion `FUNDAMENTAL RANKING AMBIGUITY ESTABLISHED`, evidence/resources/commits/stop | Complete; `13,744 B`; SHA `aca25f94...` |
 
-**CMST-0V private root:** `/panfs/accrepfs.vampire/data/neurogroup/mingyangjiang/EEGxPlore/acmmm-data/paper-b/cmst0v/` (separate from historical `cmst0/`; not yet created/written).
+**CMST-0V private root:** `/panfs/accrepfs.vampire/data/neurogroup/mingyangjiang/EEGxPlore/acmmm-data/paper-b/cmst0v/` (separate from historical `cmst0/`).
 
-- Caps: **≤1 CPU-core-hour**, **≤100 MB new private storage**, **0 GPU-hours**, **0 dataset/checkpoint downloads**. Task A/B use historical stored `H1_all/H2_all` and observed `c` read-only; Task B never uses hidden fine labels to initialize/guide search; private witness completions (constructed feasible binary labels, not hidden ground truth) may be stored only under `cmst0v/`; no private/raw/hidden tensors committed.
-- Failure/resource receipts and replay status to be added after verification/execution.
+| CMST-0V private artifact | Contents / size / SHA-256 | Status |
+|---|---|---|
+| `cmst0v_freeze_receipt_v1.json` | Protocol SHA/commit, pre-execution HEAD `d9ce4f9f...`, source/historical hashes, caps, preserved CMST-0 decision; `1,862 B`; SHA `78ec47b6...` | Bound before accepted Task A/B execution |
+| `cmst0v_private_results_v1.json` | Task A 270 cell records/summary, small verification, Task B 30 seed records/summaries, erratum check, decision, resources; `984,424 B`; SHA `047f5f923c6abf9c8d128abcf095abdd5e3c697212f8115db0fe5cf665ee1f56` | Final production results |
+| `cmst0v_public_summary_v1.json` | Public-safe aggregate/summary/per-seed scalars; `158,979 B`; SHA `c5cf9c201bc8a2c4f66cd6cbab62f56d2612776a9d8d1c195feb8f0ff82ab9dd` | Final public summary (private copy) |
+| `cmst0v_witnesses_v1.npz` | 120 constructed feasible binary witness arrays (30 seeds × train/test×neg/pos), no hidden ground-truth labels; `79,102 B`; SHA `6515f684b2db4ff3c611776565fc720c80eb2084a79562bab68efb3d686c65a2` | Verified by production+replay |
+| `cmst0v_resource_receipt_v1.json` | Production resource actuals/artifact hashes; `3,039 B`; SHA `7069ee84f7205ed2e6f5ee2f4105ad42b8bfaa3e873956dc12a5c6ba7eb793a9` | Final production receipt |
+| `cmst0v_replay_receipt_v1.json` | Independent replay status `VERIFIED`, failure_count 0, counts/max diffs/decision/resources; `14,431 B`; SHA `6ace2be55f4a72ecc9cbb4207eaf6e0d0b1132495de6c89871b588009214903f` | Final replay verification receipt |
+| `failed_runs/attempt1_failed_aggregation_keyerror/` | Preserved failed pre-execution runner attempt (`cmst0v_failed_receipt_v1.json` SHA `3eb3c51a...`; `cmst0v_freeze_receipt_v1.json` SHA `8ad9eba8...`) | Preserved read-only, not accepted evidence; fixed in `d9ce4f9f...`; no Task B execution/results |
+
+**CMST-0V final private storage:** `1,245,286 B` apparent (~`1.19 MiB`; cap `100 MB` / 100,000,000 B). No raw hidden fine labels read/stored by Task A/B; constructed witness completions stored privately only; no private/raw/hidden tensors committed.
+
+**CMST-0V resources:** production CPU `6.994748 s` (`0.001943 coreh`), wall `7.10 s`, peak RSS `112,972 KB`; replay CPU `6.518901 s` (`0.001811 coreh`), wall `6.5748 s`, peak RSS `113,000 KB`; combined exact `0.003754 coreh` (cap `1.0`); 0 GPU; 0 dataset/checkpoint downloads; CMST-1 `No`; failed pre-execution attempt/test overhead negligible/well below `0.01 coreh`.
 
 ---
 
