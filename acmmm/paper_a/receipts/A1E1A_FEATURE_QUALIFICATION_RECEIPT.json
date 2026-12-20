@@ -1,0 +1,271 @@
+{
+  "schema_version": "paper_a_a1e1a_feature_qualification_receipt_v1",
+  "status": "FROZEN_512D_FEATURES_EXTRACTED_ALL_PROTOCOL_R_ROLES_VERIFIED",
+  "date": "2026-12-19",
+  "training_verification_receipt_sha256": "0002ffd1c58b74ea98758297229a2740bc0fb6ffe42283f5c9a66bc0b24ca395",
+  "full_role_media_receipt_sha256": "94bfc28aea85e0349165ebb4812dfc06543d77005e1839365df8a5ff2d8497e1",
+  "protocol_role_manifest_sha256": "27e12281b075d543ea33557ae9fd1b128cbc5b0ad122747809884b52632adb55",
+  "source_hashes": {
+    "src/synib/entrypoints/train.py": "f4bbac61babdfdfc8fa28fe35d60838c8ba9e0fa9e9f6e2570c3df8f806b019b",
+    "src/synib/training/pipeline/agent.py": "16510973253509d5da0d5ae481185a31f2848b2940d871c436b29f2349af19f1",
+    "src/synib/training/pipeline/helpers/Loader.py": "afb09a9298390f3b7e8289936ae7f7bfadc55db2c33a93ef5d83135ea8344758",
+    "src/synib/training/pipeline/helpers/Trainer.py": "a75c199ae6c0163dd6fb181aaa2b3ea38b6172287fbf5a84e4a4b53cc5e73091",
+    "src/synib/training/pipeline/helpers/Monitor_n_Save.py": "db5bd994096cc3d1c250d24c7bda546fd4b480c0c660857f76edd41aff24358d",
+    "src/synib/training/pipeline/helpers/Evaluator.py": "8216ddfb6d51cc0d651299f8e85bb99c76d410e89770f2bd5c0feac5e93763ce",
+    "src/synib/training/pipeline/helpers/Validator_Tester.py": "4a711e16e7c94c9f41f0a59fc0369c8140305882507227b97a48c6074cd3083a",
+    "src/synib/training/pipeline/helpers/Bias_Infusion.py": "12127e220eb547fcb6aa60a733d3d41287ea7eff3252d904899026dc4feaf94e",
+    "src/synib/models/crema_d/crema_backbone_fusion_models.py": "077bad63289011118c8e937bf24eea3d65d131316ae67e1e0c4be3a0b89aea99",
+    "src/synib/models/model_utils/backbone.py": "27416fffc1e0a9bca8e1e9b5ea2c8fd3ffe0919980d4d386816a1555ab4eb322",
+    "src/synib/models/model_utils/fusion_gates.py": "a39f8942e240fce7869cc1b8fe11310d85bdbc29c8c31cc0751d213e9fb955e1",
+    "src/synib/models/vlm/synib_mask_model.py": "5d40c11f8440ba0426440a77c7792b24cb2d70440f8c82e426f40821a6efee49",
+    "src/synib/mydatasets/Irony_Cremad/dataloader.py": "1f36527467b80897b28dad307e08e85ca65cc71be363d47d40e4a57c442e3d16",
+    "src/synib/utils/schedulers/warmup_scheduler.py": "d99a9b872c7fc44c54fbd53b7de5f0517e17998ae02bd632457ca629165a1c4f",
+    "src/synib/utils/system/deterministic.py": "08aef890c074fcd71441f18bdbb602a538b287e158c8791436254d4509cbbc05",
+    "src/synib/utils/configuration/config.py": "0c1daecbac9c97b425d417e90f9271bcee44f54df4dfa3590a143be3472dec40",
+    "run/configs/cremad/default.json": "2d012e7f11ea1aca74b1f4554925fc6194f89e32b650fd326c7d2c698ea8d890",
+    "run/configs/cremad/uni_audio.json": "ea23d3e3a89da7b83a5d3652138ca011ad994842e18cbcf4fafae5853093515a",
+    "run/configs/cremad/uni_video.json": "89f683daa5f8b9b3a446afc9e2b816c1cca002c5dab785961cabdd8e4a78d0ad"
+  },
+  "environment": {
+    "python": "/panfs/accrepfs.vampire/data/neurogroup/mingyangjiang/EEGxPlore/acmmm-data/paper_a-a1e0r/envs/native_preproc/bin/python",
+    "torch": "2.9.1",
+    "cuda": "12.6",
+    "gpu_name": "NVIDIA RTX A6000",
+    "gpu_total_memory": 50897289216
+  },
+  "job": {
+    "slurm_job_id": "15455935",
+    "slurm_node": "gpu0300",
+    "slurm_cpus_per_task": "8",
+    "slurm_partition": "batch_gpu",
+    "cuda_visible_devices": "0",
+    "hostname": "gpu0300"
+  },
+  "roles": [
+    "source_train",
+    "source_select",
+    "source_assess",
+    "development_assess"
+  ],
+  "results": {
+    "audio": {
+      "model_class": "Audio_ResNet",
+      "selected_checkpoint_path_namespace": "acmmm-data/paper_a-a1e1a/training/runs/audio_seed0/selected_best_accuracy_state_dict.pt",
+      "selected_checkpoint_file_sha256": "92ced4cd7d24b30a938352a88ea252f40ad9251fff8ca8dfc0102a5fc7dc93da",
+      "selected_state_sha256": "3aa1c9b0e29aa76039f15873aedd4879d447d68402a0cc387a6c96be59ab3854",
+      "checkpoint_sha256": "1a56cd924af63d41bc562f954a90f09f5a3d439517a0422e8a56ac048ee0e81c",
+      "num_classes": 6,
+      "head_shape": [
+        6,
+        512
+      ],
+      "n_parameters": 11173318,
+      "roles": {
+        "source_train": {
+          "n_rows": 2753,
+          "feature_shape": [
+            2753,
+            512
+          ],
+          "feature_dtype": "float32",
+          "all_finite": true,
+          "repeat_bitwise_equal": true,
+          "repeat_max_abs_diff": 0.0,
+          "classifier_input_equals_features_exact": true,
+          "reconstructed_ironic_audio_swap_pairs": 459,
+          "pairing_manifest_verified": true,
+          "role_row_order_hash": "3e2bdfb7b0114917aa56e2607d108e92cac0519f2ffa791a006cb24f7328ce42",
+          "feature_array_sha256": "9414d4aeb96d9d221e644432c92afca00fc3d8b77209fd0f80d1ef170cd18128",
+          "feature_file_path_namespace": "acmmm-data/paper_a-a1e1a/features/features_v1/audio/source_train_features.npy",
+          "feature_min": 0.0,
+          "feature_max": 7.015346050262451,
+          "feature_mean": 0.6368409395217896,
+          "no_scoring_or_prediction_storage": true,
+          "confirmation_accessed": false
+        },
+        "source_select": {
+          "n_rows": 628,
+          "feature_shape": [
+            628,
+            512
+          ],
+          "feature_dtype": "float32",
+          "all_finite": true,
+          "repeat_bitwise_equal": true,
+          "repeat_max_abs_diff": 0.0,
+          "classifier_input_equals_features_exact": true,
+          "reconstructed_ironic_audio_swap_pairs": 105,
+          "pairing_manifest_verified": true,
+          "role_row_order_hash": "69d522eadf371f52d4024b5135bed48a78c6e6857140618955f871f5ea895b92",
+          "feature_array_sha256": "3534a5679df8cf7b249e5d0cfb398b98470c8134fff5e82b826d3e8d75729e56",
+          "feature_file_path_namespace": "acmmm-data/paper_a-a1e1a/features/features_v1/audio/source_select_features.npy",
+          "feature_min": 0.0,
+          "feature_max": 6.39610481262207,
+          "feature_mean": 0.630513608455658,
+          "no_scoring_or_prediction_storage": true,
+          "confirmation_accessed": false
+        },
+        "source_assess": {
+          "n_rows": 661,
+          "feature_shape": [
+            661,
+            512
+          ],
+          "feature_dtype": "float32",
+          "all_finite": true,
+          "repeat_bitwise_equal": true,
+          "repeat_max_abs_diff": 0.0,
+          "classifier_input_equals_features_exact": true,
+          "reconstructed_ironic_audio_swap_pairs": 110,
+          "pairing_manifest_verified": true,
+          "role_row_order_hash": "bd719b220654e2c92b3bb92c1040db1b365a437ba854f1daf20e34f5266984d2",
+          "feature_array_sha256": "92e74f06964ae3f55bb472be9f0a5a73ae63828a889420e28374c87f3ff25617",
+          "feature_file_path_namespace": "acmmm-data/paper_a-a1e1a/features/features_v1/audio/source_assess_features.npy",
+          "feature_min": 0.0,
+          "feature_max": 5.808919906616211,
+          "feature_mean": 0.6611500978469849,
+          "no_scoring_or_prediction_storage": true,
+          "confirmation_accessed": false
+        },
+        "development_assess": {
+          "n_rows": 878,
+          "feature_shape": [
+            878,
+            512
+          ],
+          "feature_dtype": "float32",
+          "all_finite": true,
+          "repeat_bitwise_equal": true,
+          "repeat_max_abs_diff": 0.0,
+          "classifier_input_equals_features_exact": true,
+          "reconstructed_ironic_audio_swap_pairs": 146,
+          "pairing_manifest_verified": true,
+          "role_row_order_hash": "7761935f228170c21aeda2c333c4e74a232590ae8e5df5fb54c8ebc2a6db6c8f",
+          "feature_array_sha256": "042ef3802412557d95be59dcf6de28c0a14ee54ee8668c38f60b7fdabd37a642",
+          "feature_file_path_namespace": "acmmm-data/paper_a-a1e1a/features/features_v1/audio/development_assess_features.npy",
+          "feature_min": 0.0,
+          "feature_max": 5.277226448059082,
+          "feature_mean": 0.6228965520858765,
+          "no_scoring_or_prediction_storage": true,
+          "confirmation_accessed": false
+        }
+      },
+      "no_classifier_predictions_stored_or_scored": true
+    },
+    "video": {
+      "model_class": "Video_ResNet",
+      "selected_checkpoint_path_namespace": "acmmm-data/paper_a-a1e1a/training/runs/video_seed0/selected_best_accuracy_state_dict.pt",
+      "selected_checkpoint_file_sha256": "8ca89d0c3e98c90362e6790e5c327d1a9f0bd5f943330ea4d68db4a62f814657",
+      "selected_state_sha256": "d5da0a675d3c1b312c9900cd650159a5fb71b586a8d062d2512bf334d573aaac",
+      "checkpoint_sha256": "ab46c2d63412eb9f87b4f5327df6efa947e9e9cd954b1b01a0beb45a271552e2",
+      "num_classes": 6,
+      "head_shape": [
+        6,
+        512
+      ],
+      "n_parameters": 11179590,
+      "roles": {
+        "source_train": {
+          "n_rows": 2753,
+          "feature_shape": [
+            2753,
+            512
+          ],
+          "feature_dtype": "float32",
+          "all_finite": true,
+          "repeat_bitwise_equal": true,
+          "repeat_max_abs_diff": 0.0,
+          "classifier_input_equals_features_exact": true,
+          "reconstructed_ironic_audio_swap_pairs": 459,
+          "pairing_manifest_verified": true,
+          "role_row_order_hash": "3e2bdfb7b0114917aa56e2607d108e92cac0519f2ffa791a006cb24f7328ce42",
+          "feature_array_sha256": "ffb48a81af3769d7ac7b3f9b1118e7bfe8885a06ac47e9f3cb9ba521d992c7bb",
+          "feature_file_path_namespace": "acmmm-data/paper_a-a1e1a/features/features_v1/video/source_train_features.npy",
+          "feature_min": 0.0,
+          "feature_max": 6.917664051055908,
+          "feature_mean": 0.7360711097717285,
+          "no_scoring_or_prediction_storage": true,
+          "confirmation_accessed": false
+        },
+        "source_select": {
+          "n_rows": 628,
+          "feature_shape": [
+            628,
+            512
+          ],
+          "feature_dtype": "float32",
+          "all_finite": true,
+          "repeat_bitwise_equal": true,
+          "repeat_max_abs_diff": 0.0,
+          "classifier_input_equals_features_exact": true,
+          "reconstructed_ironic_audio_swap_pairs": 105,
+          "pairing_manifest_verified": true,
+          "role_row_order_hash": "69d522eadf371f52d4024b5135bed48a78c6e6857140618955f871f5ea895b92",
+          "feature_array_sha256": "d5a06d1ff515c3634e6e3a9c474b0ba3db7be62439f07e106959550a09b51d7e",
+          "feature_file_path_namespace": "acmmm-data/paper_a-a1e1a/features/features_v1/video/source_select_features.npy",
+          "feature_min": 0.0,
+          "feature_max": 5.341055870056152,
+          "feature_mean": 0.6764136552810669,
+          "no_scoring_or_prediction_storage": true,
+          "confirmation_accessed": false
+        },
+        "source_assess": {
+          "n_rows": 661,
+          "feature_shape": [
+            661,
+            512
+          ],
+          "feature_dtype": "float32",
+          "all_finite": true,
+          "repeat_bitwise_equal": true,
+          "repeat_max_abs_diff": 0.0,
+          "classifier_input_equals_features_exact": true,
+          "reconstructed_ironic_audio_swap_pairs": 110,
+          "pairing_manifest_verified": true,
+          "role_row_order_hash": "bd719b220654e2c92b3bb92c1040db1b365a437ba854f1daf20e34f5266984d2",
+          "feature_array_sha256": "d855657f088f19e6f5d4262d7c8470da6ec7152104db6fd1f250671f737b9e9f",
+          "feature_file_path_namespace": "acmmm-data/paper_a-a1e1a/features/features_v1/video/source_assess_features.npy",
+          "feature_min": 0.0,
+          "feature_max": 14.761134147644043,
+          "feature_mean": 0.857475221157074,
+          "no_scoring_or_prediction_storage": true,
+          "confirmation_accessed": false
+        },
+        "development_assess": {
+          "n_rows": 878,
+          "feature_shape": [
+            878,
+            512
+          ],
+          "feature_dtype": "float32",
+          "all_finite": true,
+          "repeat_bitwise_equal": true,
+          "repeat_max_abs_diff": 0.0,
+          "classifier_input_equals_features_exact": true,
+          "reconstructed_ironic_audio_swap_pairs": 146,
+          "pairing_manifest_verified": true,
+          "role_row_order_hash": "7761935f228170c21aeda2c333c4e74a232590ae8e5df5fb54c8ebc2a6db6c8f",
+          "feature_array_sha256": "5dd63d9ac444e8fc88026514fd7417488a600a0c66f26a489c94667ed30118eb",
+          "feature_file_path_namespace": "acmmm-data/paper_a-a1e1a/features/features_v1/video/development_assess_features.npy",
+          "feature_min": 0.0,
+          "feature_max": 6.48060417175293,
+          "feature_mean": 0.776821494102478,
+          "no_scoring_or_prediction_storage": true,
+          "confirmation_accessed": false
+        }
+      },
+      "no_classifier_predictions_stored_or_scored": true
+    }
+  },
+  "all_roles_extracted_twice_bitwise_deterministic": true,
+  "pairings_verified_against_frozen_protocol_r": true,
+  "classifier_input_equals_features_exact": true,
+  "no_readout_fit_scoring_calibration_pid_lsmi_or_assessment_metrics": true,
+  "confirmation_or_test_accessed": false,
+  "private_results_sha256": "a12667251be8d7055d7c82c64c26c82e9057d7ce985b55b21f08618acf6e0535",
+  "private_artifact_namespace": "acmmm-data/paper_a-a1e1a/features",
+  "wall_seconds": 143.22648978233337,
+  "cpu_seconds_self": 54.289519,
+  "cpu_seconds_children": 496.540179,
+  "gpu_hours": 0.0
+}
