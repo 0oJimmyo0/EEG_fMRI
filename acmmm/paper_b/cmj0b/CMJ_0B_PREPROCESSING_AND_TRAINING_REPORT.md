@@ -1,0 +1,26 @@
+# CMJ-0B Preprocessing and Shared Source Training Report
+
+## Preprocessing (Task 1)
+
+- **Protocol:** `CMJ_0B_PROTOCOL_FROZEN.json` SHA-256 `56634986...`, all 29 prior decision IDs resolved; raw EDF channel order (`EEG4, EMG, EOG2, ECG`) mapped to canonical cache order (`EEG4, EOG2, EMG1, ECG1`). No target-derived normalization, anomaly repair, channel masking, imputation, or subject exclusion.
+- **Synthetic verification:** `test_cmj0b_preprocessing.py` passed **6/6** on final run: filter frequency response/attenuation, 256→100 Hz resampling to 3,000 samples, epoch alignment/physical-unit conversion/diagnostics, bitwise future-epoch independence, exact source-quantile normalization formula, sealed-subject and dev-label access guards. Pre-fix failed receipts preserved privately (npy temp suffix; NFS temp cleanup; no data/method change).
+- **Preprocessing profile (before full run):** representative subjects `SN001`/`SN008`/`SN003` = 2,655 epochs; LZF cache/uncompressed ratio `1.0016`; exact quantile benchmark one channel array `968,376,000 B` temp, `6.36 s` quantile time, peak RSS `~2.0 GB`; profile job OOM before `--mem=16G` preserved privately as failed profiling receipt.
+- **Full run:** 130 authorized subjects / **117,227 epochs** (source_train 80,698; validation 18,242; dev_test 18,287). Private cache `/panfs/accrepfs.vampire/data/neurogroup/mingyangjiang/EEGxPlore/acmmm-data/paper-b/cmj0b/cache/` has separate per-subject `signals/<SNXXX>.h5` (float32 `(N,8,3000)`, LZF chunks `(1,8,3000)`) and `labels/<SNXXX>.npy` (int8, W/N1/N2/N3/R=0/1/2/3/4); signal HDF5 contains no labels; raw maximum adjacent jump, raw clipped fraction, high-clipping flag (`>=0.05`), and recording-level clipped fractions stored separately as diagnostics. Exact pooled source-training channel statistics computed on all source_train epoch samples with `np.quantile([.25,.5,.75], method='linear')` (stats SHA `768e7395f078d718a4c1a2467240154ef7284bf7a5ee710d9dc64add3b27e2d3`): medians `[0.292354, 0.196273, 0.081563, 0.007277, 0.115875, 0.100036, ~0, 0.939052]`, IQRs `[20.2023, 19.4496, 16.5261, 19.1418, 16.0203, 15.1319, 2.8067, 65.7022]`.
+- **Cache provenance/validation:** 261 files total (130 signals + 130 labels + stats), **11,245,571,471 B** (<15 GB derived/temp cap), all 130 HDF5 normalized=True/float32/shape `(N,8,3000)`, all label arrays int8 valid, no labels in HDF5, zero bad records, all stage onsets 30-s grid and original-index identities verified; all 130 subjects retained. No raw data copied into Git.
+- **Full preprocessing jobs (Slurm CPU):** `15457819` source unnormalized (90 subjects/80,698 epochs, 7,758,891,903 B, wall 339 s), `15457824` exact stats (257.8 s), `15457834` normalize source (42 s), `15457835` other splits (40 subjects/36,529 epochs, 177 s). Failed launch attempts (`15457818` pickle-local worker, `15457807` raw-order profile before clarification, `15457810` OOM before `--mem=16G`) preserved privately; root causes documented in MEMORY/receipts, no methodology changes.
+
+## Shared Source Training (Task 2)
+
+- **Architecture:** exact `acmmm/paper_b/cmj0b/model.py`; independently derived parameter count **727,173** (branches EEG 178,432, EOG 177,472, EMG 176,992, ECG 176,992; fusion 16,640; classifier 645); no dropout/stochastic layers; BN1d eps 1e-5 momentum 0.1 affine true.
+- **Training protocol:** AdamW lr 1e-3, weight decay 1e-4, batch 128 retaining partial batch, max 30 epochs, patience 7, cosine LR eta_min 1e-5, grad clip 5.0, FP32/no AMP/TF32, deterministic algorithms, seeds 2027/2028/2029, source_train only, validation-only checkpoint selection by primary subject-macro Macro-F1 (earliest wins exact ties), no dev_test access.
+- **Synthetic verification:** `test_cmj0b_model_training.py` **5/5 pass** (parameter count formula, module shapes/ownership/gradient flow/no stochastic layers, seed determinism/checkpoint load, metric conventions including absent N1, split-isolation AST). Pre-fix test/log preserved privately; no model/experiment change.
+- **Training profile (before full run):** batch-128 step `0.02987 s`, validation batch-512 forward `0.01320 s`, estimated per epoch `19.32 s`, worst-case 3 seeds × 30 epochs `0.483 GPU-hours`; actually trained max 15 epochs/seed due early stopping.
+
+| Seed | Best epoch | Epochs completed (early stop) | Val primary subject-macro Macro-F1 | Val fixed-5 macro F1 | Val balanced acc | Val accuracy | Val N1-F1 | Checkpoint SHA-256 (prefix) |
+|---:|---:|---:|---:|---:|---:|---:|---:|---|
+| 2027 | 6 | 13 (yes) | 0.727716 | 0.713663 | 0.742120 | 0.780246 | 0.432274 | `f52546cd276b...` |
+| 2028 | 8 | 15 (yes) | 0.740851 | 0.726232 | 0.749904 | 0.793014 | 0.451862 | `72ee2b0371ec...` |
+| 2029 | 6 | 13 (yes) | 0.729326 | 0.714410 | 0.732399 | 0.784940 | 0.452459 | `84fac1c000ac...` |
+
+- **Training cost/reporting:** total training-loop time `852.7 s = 0.237 GPU-hours`; three GPU Slurm jobs; checkpoints private under `.../paper-b/cmj0b/checkpoints/`; public summary `CMJ_0B_SOURCE_TRAINING_SUMMARY.json`. Validation N1 eligible count 20/20 for all seeds. Model/checkpoint provenance hashes frozen in `CMJ_0B_EVAL_CONFIG_FROZEN.json` before dev scoring.
+- **Scope:** no dev_test performance inspected during architecture/training selection; no adaptation or CM-JEPA-TTA/SIGReg/SAR/EATA/READ/ATTA implemented.
