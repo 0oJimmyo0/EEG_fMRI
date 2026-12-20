@@ -1,6 +1,18 @@
-# HANDOFF.md — ACM MM Paper B CMJ-0P (`codex/acmmm-robust-fusion`)
+# HANDOFF.md — ACM MM Paper B CMJ-0A (`codex/acmmm-robust-fusion`)
 
-## Current Stage — CMJ-0P Technical Preparation (COMPLETE, BLOCKED AT TECHNICAL GATES)
+## Current Stage — CMJ-0A HMC Data and Environment Qualification (Start + Task 0 Complete)
+- **Verified start HEAD = remote:** `0ebaf8a07cda9b31ed8988cf42b5e834af2bac07` (clean worktree). **CMJ-0P accepted as completed technical audit; original `BLOCKED — TECHNICAL ISSUES UNRESOLVED` classification and all CMJ-0P receipts preserved unchanged.**
+- **Active direction:** CM-JEPA-TTA for synchronous EEG/EOG/EMG/ECG; CMST closed; HMS deferred. CMJ-0A scope: bounded HMC acquisition (130 nonsealed subjects only), data QA, environment qualification, reproducibility repairs; **no training/adaptation object/predictive evaluation; no sealed-subject access**.
+- **Caps:** CPU 8 core-hours; GPU 0.25 GPU-hours smoke only; network 20 GB; new persistent storage 20 GB; no full archive/duplicated caches.
+- **Task 0 complete:** persistent private hash-verified reference store at `/panfs/accrepfs.vampire/data/neurogroup/mingyangjiang/EEGxPlore/acmmm-data/paper-b/cmj0a/refs/cmj0p/` (79 artifacts, 462,480 B); portable replay `acmmm/paper_b/cmj0a/verify_cmj0p_portable.py` verified **64/64 checks** (`VERIFIED`, failure_count 0, 0.000533 CPU-coreh, peak RSS 608,472 KB); original CMJ-0P files hash-preserved; receipt `acmmm/paper_b/cmj0a/CMJ_0P_PORTABILITY_REPAIR_RECEIPT.json`; no unresolved-license code committed.
+- **Pending:** Task 1 environment qualification; Task 2 subject identity/partition freeze; Task 3 bounded acquisition; Task 4 recording/annotation QA; Task 5 independent verification; completion-gate deliverables under `acmmm/paper_b/cmj0a/`.
+- **Stop for researcher review after CMJ-0A.** Do not initiate CMJ-0B, source training, TTA experiments, hyperparameter selection or sealed-test access. Historical CMJ-0P/CMST records below preserved.
+
+---
+
+# HANDOFF.md — Historical ACM MM Paper B CMJ-0P (`codex/acmmm-robust-fusion`)
+
+## Historical Stage — CMJ-0P Technical Preparation (COMPLETE, BLOCKED AT TECHNICAL GATES)
 - **Verified start HEAD:** `74c38ea343bd9b32e861be5b2eaf27b34fe54a3b` (local = `origin/codex/acmmm-robust-fusion`; clean worktree). Task-0 record commit `a59200103d16c45ae538f28904b44792e93e63d5`.
 - **Active research candidate:** Cross-Modal JEPA Test-Time Adaptation (CM-JEPA-TTA) for synchronous EEG/EOG/EMG/ECG. CMST direction closed (CMST-0/CMST-0V decisions preserved); HMS deferred; historical results/retired directions preserved.
 - **Final classification (exactly one):** **`BLOCKED — TECHNICAL ISSUES UNRESOLVED`**. CMJ-0P deliverables are complete and independently verified (`59/59` checks, `status=VERIFIED`), but the following technical gates remain open for researcher review: HMC header/unit/annotation/per-recording QA + explicit unique-subject confirmation (no recordings accessed); license gaps (LeJEPA CC BY-NC vs MIT declaration, ATTA no license, READ no LICENSE file); missing/legacy dependencies and conda `libze_loader` environment issue; ATTA external `utils`/normalization/checkpoint reproducibility gap; CM-JEPA-TTA objective/protocol not approved.

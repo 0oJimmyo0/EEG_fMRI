@@ -1,0 +1,69 @@
+{
+  "schema": "cmj0p-portability-repair-receipt-v1",
+  "stage": "CMJ-0A Task 0",
+  "generated_utc": "2026-12-20T05:48:50Z",
+  "scope": "Replace CMJ-0P verifier transient cache dependencies with persistent private hash-verified reference artifacts and explicit configurable paths; preserve original CMJ-0P audit receipts; no unresolved-license third-party code committed.",
+  "original_cmj0p_receipts_preserved": {
+    "directory": "acmmm/paper_b/cmj0p/",
+    "file_count": 7,
+    "all_hashes_unchanged": true,
+    "files": {
+      "CMJ_0P_HMC_TECHNICAL_CONTRACT.md": "6fea0d82740074161875d1f581ff78e713d81451ae499448ba835fd606f8a7c5",
+      "CMJ_0P_OFFICIAL_REFERENCE_IMPLEMENTATION_AUDIT.md": "4e64241147eb0152128c0c690dc20cc9f6f6adab4e48442ca86c344b0d1fd8aa",
+      "CMJ_0P_SOURCE_PROVENANCE_MANIFEST.json": "2abc2aea8fb4491ce2bd57052eef927c486c33af138b3e6bb6be65d42c6519c7",
+      "CMJ_0P_IMPLEMENTATION_READINESS_REPORT.md": "dee9c69a83166ec030ce1d5a47bb4bb712264af7985095f723807a1710a00c9f",
+      "CMJ_0P_INDEPENDENT_VERIFICATION_REPORT.md": "d1a1e2544c26bc390097370404cdaccec2cf9f629f9026de205e35bae789d0c2",
+      "CMJ_0P_RESOURCE_CONSUMPTION_RECEIPT.json": "3af710553e5aad1ba9103cff095fb30a0d856a435cb7d6a80e6a59165f54c335",
+      "verify_cmj0p.py": "9b8dda1ecdc28df82a5499204813f141c715c7da2033b860cfadc9d3142dfc25"
+    }
+  },
+  "persistent_private_reference_store": {
+    "private_root": "/panfs/accrepfs.vampire/data/neurogroup/mingyangjiang/EEGxPlore/acmmm-data/paper-b/cmj0a/refs/cmj0p",
+    "outside_git": true,
+    "layout": {
+      "hmc_metadata": "Official HMC v1.1 metadata files plus official SHA256SUMS.txt",
+      "reference_implementations": "Selected pinned official source/license files laid out by official repository folder"
+    },
+    "artifact_count": 79,
+    "artifact_bytes": 462480,
+    "selected_reference_source_license_bytes": 407249,
+    "hmc_metadata_bytes": 12011,
+    "official_sha256sums_bytes": 43220,
+    "official_sha256sums_sha256": "8089d591e654e8a312012c173a12173251929d522d7955064fa4cae223715db7",
+    "private_portable_manifest": "/panfs/accrepfs.vampire/data/neurogroup/mingyangjiang/EEGxPlore/acmmm-data/paper-b/cmj0a/refs/cmj0p/cmj0p_portable_reference_manifest_v1.json",
+    "private_portable_manifest_bytes": 25764,
+    "private_portable_manifest_sha256": "1cb5a8fa7c786421f26efca1077465cc55802f7ac798c4b82c13e529ed565e4c",
+    "all_copied_hashes_match_cmj0p_manifest": true
+  },
+  "portable_replay": {
+    "script": "acmmm/paper_b/cmj0a/verify_cmj0p_portable.py",
+    "script_bytes": 13162,
+    "script_sha256": "415ee0d7de00e17c2712d55b5080387e9c9cc4904c25303bd8fc939e41a0bdd6",
+    "default_reference_root": "/panfs/accrepfs.vampire/data/neurogroup/mingyangjiang/EEGxPlore/acmmm-data/paper-b/cmj0a/refs/cmj0p",
+    "configurable_paths": ["--reference-root", "CMJ0P_REFERENCE_ROOT", "--manifest", "--cmj0p-dir", "--stage-dir"],
+    "command": "/usr/bin/time -v python3 acmmm/paper_b/cmj0a/verify_cmj0p_portable.py --with-sigreg-probe",
+    "status": "VERIFIED",
+    "check_count": 64,
+    "failure_count": 0,
+    "original_cmj0p_preserved": true,
+    "wall_seconds": 2.28,
+    "user_seconds": 1.58,
+    "sys_seconds": 0.34,
+    "cpu_seconds": 1.92,
+    "cpu_core_hours": 0.000533,
+    "peak_rss_kilobytes": 608472,
+    "sigreg_probe": {
+      "epps_mean": 1.2323580980300903,
+      "slice_loss": 0.693378210067749,
+      "grad_norm": 0.5391055345535278,
+      "global_step": 1
+    },
+    "transient_cache_path_used": false,
+    "notes": "The portable verifier reads only the persistent private reference root and repository public-safe CMJ-0P receipts; it does not import production adaptation/QA/split modules. No third-party source code with unresolved licensing was added to Git."
+  },
+  "licensing_guard": {
+    "public_git_contains_unresolved_third_party_source": false,
+    "persistent_private_reference_only": true,
+    "unresolved_license_repos": ["LeJEPA (CC BY-NC 4.0 vs pyproject MIT)", "ATTA (no license)", "READ (README Apache-2.0, no LICENSE file/API None)"]
+  }
+}

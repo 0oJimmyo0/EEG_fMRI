@@ -1,6 +1,15 @@
-# DATA_STORAGE_LEDGER.md — ACM MM Paper B CMJ-0P / Historical CMST-0 (`codex/acmmm-robust-fusion`)
+# DATA_STORAGE_LEDGER.md — ACM MM Paper B CMJ-0A / Historical CMJ-0P / CMST-0 (`codex/acmmm-robust-fusion`)
 
-## CMJ-0P Public/Private Ledger (Complete; BLOCKED at Technical Gates)
+## CMJ-0A Public/Private Ledger (Current Stage — In Progress)
+- **Verified start HEAD:** `0ebaf8a07cda9b31ed8988cf42b5e834af2bac07` (local = remote). **Caps:** CPU 8 core-hours; GPU 0.25 GPU-hours smoke only; network 20 GB; new persistent storage 20 GB; no full-dataset archive/duplicated raw caches; zero sealed-subject access.
+- **Private root (outside Git):** `/panfs/accrepfs.vampire/data/neurogroup/mingyangjiang/EEGxPlore/acmmm-data/paper-b/cmj0a/`; persistent private reference store `refs/cmj0p/` = **79 artifacts, 462,480 B** (`hmc_metadata/` incl. official `SHA256SUMS.txt` 43,220 B; `reference_implementations/` 407,249 B across LeJEPA/tent/SAR/EATA/READ/ATTA; HMC metadata 12,011 B). All copied hashes match CMJ-0P manifest; private portable manifest `refs/cmj0p/cmj0p_portable_reference_manifest_v1.json` 25,764 B SHA `1cb5a8fa...`. No unresolved-license source committed to Git.
+- **Public-safe CMJ-0A artifacts so far:** `acmmm/paper_b/cmj0a/verify_cmj0p_portable.py` (13,162 B SHA `415ee0d7...`), `CMJ_0P_PORTABILITY_REPAIR_RECEIPT.json`; original CMJ-0P `acmmm/paper_b/cmj0p/` 7 files preserved unchanged (hash-verified).
+- **Resource receipt so far:** portable replay fresh run `VERIFIED` 64/64 checks, wall 2.28 s, CPU 1.92 s = 0.000533 coreh, peak RSS 608,472 KB; 0 GPU; no Slurm jobs yet; persistent reference storage 462,480 B plus manifest 25,764 B; no physiological recordings acquired yet.
+- **Historical CMJ-0P/CMST-0/CMST-0V records below remain preserved unchanged.**
+
+---
+
+## Historical CMJ-0P Public/Private Ledger (Complete; BLOCKED at Technical Gates)
 - **Verified start HEAD:** `74c38ea343bd9b32e861be5b2eaf27b34fe54a3b` (local = remote). **Stage:** CMJ-0P technical preparation/audit only; no CMJ-1, training, real-data scoring, dataset/checkpoint downloads, or sealed-partition access. **Final classification:** **`BLOCKED — TECHNICAL ISSUES UNRESOLVED`** (deliverables/verification complete; open gates in readiness report/PB-D-032).
 - **Public-safe deliverables under `acmmm/paper_b/cmj0p/` (7 files, total `107,988 B`):**
 

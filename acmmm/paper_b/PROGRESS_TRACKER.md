@@ -1,6 +1,26 @@
-# PROGRESS_TRACKER.md — ACM MM Paper B CMJ-0P (`codex/acmmm-robust-fusion`)
+# PROGRESS_TRACKER.md — ACM MM Paper B CMJ-0A (`codex/acmmm-robust-fusion`)
 
-**Current stage:** **CMJ-0P — TECHNICAL PREPARATION AND IMPLEMENTATION-FIDELITY AUDIT (COMPLETE; STOP FOR RESEARCHER REVIEW)**
+**Current stage:** **CMJ-0A — HMC DATA AND ENVIRONMENT QUALIFICATION (IN PROGRESS)**
+**Verified start HEAD (local = remote):** `0ebaf8a07cda9b31ed8988cf42b5e834af2bac07`
+**Scope:** bounded HMC acquisition (130 nonsealed subjects only), data QA, environment qualification, reproducibility repairs; no training/adaptation objective/predictive evaluation; no sealed-subject access. CMJ-0P accepted as completed audit; original `BLOCKED — TECHNICAL ISSUES UNRESOLVED` classification and receipts preserved.
+**Caps:** CPU 8 core-hours; GPU 0.25 GPU-hours smoke only; network 20 GB; new persistent storage 20 GB; no full archive/duplicated raw caches.
+**Stop state:** stop for researcher review after CMJ-0A; do not initiate CMJ-0B, source training, TTA experiments, hyperparameter selection or sealed-test access.
+
+| CMJ-0A task | Status | Deliverable / evidence |
+|---|---|---|
+| Task 0 — Repository recovery + CMJ-0P portability repair | **COMPLETE** | Start HEAD/clean/remote verified; CMJ-0P persistent private refs (79 artifacts, 462,480 B) hash-matched; `verify_cmj0p_portable.py` fresh run **64/64 VERIFIED**, original CMJ-0P files unchanged; receipt `CMJ_0P_PORTABILITY_REPAIR_RECEIPT.json`; approved CMJ-0A scope recorded |
+| Task 1 — Environment qualification | Pending | Python/package/CUDA/Slurm/EDF/determinism checks on compute nodes |
+| Task 2 — Subject identity + partition freeze | Pending | Official metadata check; PCG64(2027) 90/20/20/21 manifest + independent replay |
+| Task 3 — Bounded HMC acquisition | Pending | 130 nonsealed subjects only; sealed guard; allowlist; checksums; resumable; private storage |
+| Task 4 — Recording and annotation QA | Pending | 130 recordings channel/header/signal/annotation QA; source-train stage mapping; structural-only val/dev-test |
+| Task 5 — Independent verification | Pending | Separate replay + synthetic fixtures + resource/environment receipts |
+| Persistent memory / Git synchronization | In progress | Update after verified milestones; commit/push + remote HEAD verification |
+
+---
+
+# Historical PROGRESS_TRACKER.md — ACM MM Paper B CMJ-0P (`codex/acmmm-robust-fusion`)
+
+**Historical stage:** **CMJ-0P — TECHNICAL PREPARATION AND IMPLEMENTATION-FIDELITY AUDIT (COMPLETE; STOP FOR RESEARCHER REVIEW)**
 **Verified start HEAD (local = remote):** `74c38ea343bd9b32e861be5b2eaf27b34fe54a3b`; Task-0 record commit `a59200103d16c45ae538f28904b44792e93e63d5`
 **Active research candidate:** CM-JEPA-TTA (synchronous EEG/EOG/EMG/ECG); CMST closed; HMS deferred; historical artifacts preserved.
 **Final classification (exactly one):** **`BLOCKED — TECHNICAL ISSUES UNRESOLVED`** (deliverables/verification complete; open technical gates listed in readiness report and `DECISION_LOG.md` PB-D-032).
