@@ -1,4 +1,14 @@
-# DATA_STORAGE_LEDGER.md — ACM MM Paper B CMST-0 (`codex/acmmm-robust-fusion`)
+# DATA_STORAGE_LEDGER.md — ACM MM Paper B CMJ-0P / Historical CMST-0 (`codex/acmmm-robust-fusion`)
+
+## CMJ-0P Public/Private Ledger (Current Stage)
+- **Verified start HEAD:** `74c38ea343bd9b32e861be5b2eaf27b34fe54a3b` (local = remote). **Stage:** CMJ-0P technical preparation/audit only; no CMJ-1, training, real-data scoring, dataset/checkpoint downloads, or sealed-partition access.
+- **Public-safe deliverables:** `acmmm/paper_b/cmj0p/` (HMC technical contract, official reference implementation audit, source-provenance manifest, implementation readiness report, independent verification report, resource consumption receipt). Final byte counts/hashes recorded in the manifest/receipt and below after completion.
+- **Transient reference metadata/source cache (outside Git):** `/panfs/accrepfs.vampire/home/jiangm5/.cache/codex-tmp/opencode/{cmj0p_refs,cmj0p_meta}` — selected official reference source files, licenses and small official HMC metadata files for audit hashing only; no HMC recordings or annotations; no model checkpoints. Network transfer is documentation/reference code only and is far below the 100 MB cap (exact selected payload recorded in the manifest and resource receipt).
+- **Resource caps:** CPU ≤1 CPU-core-hour, new storage ≤100 MB, network ≤100 MB, 0 GPU required, zero physiological recording/checkpoint downloads. ACCRE inspection found one unrelated running job (`15455151`, `paper-a-e1a-video`) preserved untouched; no CMJ-0P Slurm jobs launched.
+- **Historical CMST-0/CMST-0V records below remain preserved unchanged** (CMST closed; HMS deferred; active candidate CM-JEPA-TTA).
+
+---
+# Historical DATA_STORAGE_LEDGER.md — ACM MM Paper B CMST-0 (`codex/acmmm-robust-fusion`)
 
 **Branch:** `codex/acmmm-robust-fusion`
 **Worktree:** `.work/acmmm-robust-fusion`

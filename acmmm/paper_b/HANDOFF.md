@@ -1,4 +1,16 @@
-# HANDOFF.md — ACM MM Paper B CMST-0 / CMST-0V (`codex/acmmm-robust-fusion`)
+# HANDOFF.md — ACM MM Paper B CMJ-0P (`codex/acmmm-robust-fusion`)
+
+## Current Stage — CMJ-0P Technical Preparation (Start Recovery)
+- **Verified start HEAD:** `74c38ea343bd9b32e861be5b2eaf27b34fe54a3b` (local = `origin/codex/acmmm-robust-fusion`; clean worktree).
+- **Active research candidate:** Cross-Modal JEPA Test-Time Adaptation (CM-JEPA-TTA) for synchronous EEG/EOG/EMG/ECG. CMST direction closed; HMS deferred; all historical results/retired directions preserved. No CMJ-1, training, real-data scoring, dataset/checkpoint downloads, or sealed-test access.
+- **CMJ-0P deliverables:** see `acmmm/paper_b/cmj0p/` (HMC technical contract, official reference implementation audit, source-provenance manifest, implementation readiness report, independent verification report, resource consumption receipt).
+- **Skills:** explicitly activated via skill loader (`source-driven-development`, `verification-before-completion`, `systematic-debugging`); paths recorded in root `MEMORY.md`.
+- **Resources inspected:** one unrelated user Slurm job `15455151` (`paper-a-e1a-video`) remains running and untouched; no CMJ-0P Slurm jobs launched; 0 GPU used; PANFS 5.8 P total / 1.9 P free. Caps remain CPU ≤1 core-hour, new storage ≤100 MB, network ≤100 MB.
+- **Stop for researcher review after CMJ-0P.** See historical CMST-0/CMST-0V closeout below (preserved).
+
+---
+
+# HANDOFF.md — Historical ACM MM Paper B CMST-0 / CMST-0V (`codex/acmmm-robust-fusion`)
 
 **Branch:** `codex/acmmm-robust-fusion`
 **Worktree:** `.work/acmmm-robust-fusion`

@@ -1,4 +1,21 @@
-# PROGRESS_TRACKER.md — ACM MM Paper B CMST-0 / CMST-0V (`codex/acmmm-robust-fusion`)
+# PROGRESS_TRACKER.md — ACM MM Paper B CMJ-0P (`codex/acmmm-robust-fusion`)
+
+**Current stage:** **CMJ-0P — TECHNICAL PREPARATION AND IMPLEMENTATION-FIDELITY AUDIT**
+**Verified start HEAD (local = remote):** `74c38ea343bd9b32e861be5b2eaf27b34fe54a3b`
+**Active research candidate:** CM-JEPA-TTA (synchronous EEG/EOG/EMG/ECG); CMST closed; HMS deferred; historical artifacts preserved.
+**Stop state:** stop for researcher review after CMJ-0P; no CMJ-1, training, real-data scoring, dataset/checkpoint acquisition, unapproved objective implementation, or sealed-test access.
+
+| CMJ-0P task | Status | Deliverable / evidence |
+|---|---|---|
+| Task 0 — Repository/context recovery, skills, ACCRE inspection | **IN PROGRESS / COMPLETE AT START** | Clean branch/HEAD = remote verified; AGENTS/MEMORY/planning and CMST-0V closeout read; skills activated via skill loader; ACCRE partitions/jobs/storage/Python env inspected; start recorded in root `MEMORY.md` and `DECISION_LOG.md` |
+| Task 1 — HMC dataset technical contract | Pending | `acmmm/paper_b/cmj0p/CMJ_0P_HMC_TECHNICAL_CONTRACT.md` |
+| Task 2 — Official reference implementation audit | Pending | `acmmm/paper_b/cmj0p/CMJ_0P_OFFICIAL_REFERENCE_IMPLEMENTATION_AUDIT.md` + manifest |
+| Task 3 — Implementation readiness & verification | Pending | readiness report, independent verification report, resource receipt |
+| Persistent memory / Git synchronization | In progress | Commit/push each verified milestone; verify remote HEAD equals local |
+
+---
+
+# Historical PROGRESS_TRACKER.md — ACM MM Paper B CMST-0 / CMST-0V (`codex/acmmm-robust-fusion`)
 
 **Branch:** `codex/acmmm-robust-fusion`
 **Worktree:** `.work/acmmm-robust-fusion`
