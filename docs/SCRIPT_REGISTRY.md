@@ -7,6 +7,25 @@ was deleted, moved, or modified by R0; before/after SHA-256 evidence is in
 `docs/R0_PRESERVED_ARTIFACT_HASHES.json` and
 [R0_VERIFICATION_REPORT.md](R0_VERIFICATION_REPORT.md).
 
+## P6-B0-R audit utilities, synthetic tests and independent verifier
+
+- `pilot/transfer/p6/p6b0-review/p6b0r_audit_core.py` — public-safe synthetic-
+  only audit core: correlated-null sign-flip/Holm simulations, historical
+  calibration-frame overlap index fixtures, SVD-reuse/sklearn/PCA/fixed-df
+  profiling/parity, bridge-inclusive matrix/resource arithmetic; no real
+  signals/targets/feature extraction/fits. Outputs
+  `P6B0R_SYNTHETIC_AUDIT_RESULTS.json`.
+- `pilot/transfer/p6/p6b0-review/test_p6b0r.py` — 12 synthetic/contract tests;
+  PASS.
+- `pilot/transfer/p6/p6b0-review/p6b0r_independent_verify.py` — separate
+  independent verifier (P6-B0 byte preservation, independent enumeration/
+  calibration/count/storage/readout/PCA/common-reference checks, decision/
+  amendments/claim/public-safety checks, fresh production tests); final PASS
+  102 checks/0 failures; writes `P6B0R_VERIFICATION_RECEIPT.json`.
+- P6-B0-R decision `AMENDMENT_REQUIRED`; proposed amendments A1–A4 are NOT
+  APPLIED and require researcher approval. P6-B1/C/D/P7 execution scripts/
+  targets are not authorized or launched.
+
 ## P6-B0 protocol, allocation and synthetic verifier utilities
 
 - `pilot/transfer/p6/p6b0/p6b0_protocol.py` — public-safe deterministic

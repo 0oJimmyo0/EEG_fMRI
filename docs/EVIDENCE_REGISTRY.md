@@ -12,6 +12,16 @@ chronology is in [RESEARCH_HISTORY.md](RESEARCH_HISTORY.md). No entry below
 authorizes execution. Untested central hypotheses are not labelled
 scientifically rejected.
 
+## Closed technical qualification (P6-B0-R targeted audit)
+
+### E21 — P6-B0-R statistical, calibration-support, implementation/resource and claim audit
+- **Label:** `CLOSED_TECHNICAL_QUALIFICATION` (targeted read-only/source/synthetic audit only; decision `AMENDMENT_REQUIRED`; P6-B1/C/D/P7 `PROPOSED_NOT_AUTHORIZED`; zero real feature extraction, target decode, scientific fitting/scoring, GPU, payload or checkpoints).
+- **Original research question:** Are the frozen P6-B0 statistical inference, P6-D calibration-support arithmetic, implementation/resource projections and scientific claim boundaries sufficiently valid and transparent to support a future P6-B1 authorization request?
+- **Experiment/implementation:** reviewed peer-reviewed CV/dependence/sign-flip/Holm literature; audited P6-B0 config/SAP/mechanistic/resource/utilities and historical P5 readout/support implementations; ran deterministic synthetic correlated-null simulations, calibration index-overlap fixtures, SVD-reuse/sklearn/PCA/fixed-df profiling and bridge-inclusive storage arithmetic under `pilot/transfer/p6/p6b0-review/`; no substantive amendments applied; P6-B0 preserved byte-identically.
+- **Verification status:** production tests 12/12 PASS; independent verifier PASS **102 checks / 0 failures** (`P6B0R_VERIFICATION_RECEIPT.json`), including P6-B0 byte preservation, independent sign-flip/calibration/count/storage/readout/PCA/common-reference arithmetic, report/amendment/public-safety checks and fresh test execution. Bounded audit run wall32.05s/CPU31.78s; private root~16.5KB; conservative CPU<0.25/4.0 core-h.
+- **Scientific/methodological outcome:** **`AMENDMENT_REQUIRED`** before P6-B1 authorization: (1) exact 2^12 sign-flip+Holm FWER0.05 primary rule not justified under shared outer-model/overlapping-universe dependence (simulated rho0.8 single0.173/Holm0.482; rho0.95 0.199/0.601); proposed A1 assumption-conditional exploratory effect-size/consistency criteria; (2) P6-D `calib64_disjoint` infeasible (13/64 raw-window overlap; all frames full-record/UBM dependent; max raw-window-disjoint52); proposed A2 removal/optional labeled52 non-independent diagnostic, primary P6-B1 unchanged; (3) bridge-inclusive matrix20,736/34,992/475,632 verified, config base-only projection/bridge fit artifact underestimate308,219,904 B corrected prospectively via proposed A3 plus mandatory predeclared smoke gate; (4) proposed A4 claim-boundary clarifications (bundled representation-family vs architecture/pretraining/regularization/preprocessing; F1/F2-only random controls; UBM/Brain-OF limitations; P7-A1a NO_GO preserved).
+- **Supports / does not support:** supports a researcher amendment decision before any P6-B1 authorization; does not authorize P6-B1/C/D/P7 execution or support confirmatory/FWER/causal/independent claims. P6-B0 preserved; P4-S0 NO-GO, NATVIEW infeasibility, ds006040 restrictions, NeuroBOLT development CLOSED/former locked-test EXPOSED, ACM MM isolation, EEGPT/REVE blockers preserved.
+
 ## Closed technical qualification (P6-B0 protocol freeze and execution readiness)
 
 ### E20 — P6-B0 scientific protocol freeze, allocation manifest and readiness verification

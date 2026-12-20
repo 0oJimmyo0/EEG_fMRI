@@ -3,14 +3,17 @@
 ## 1. Current Objective & Authorization
 
 - **Track/branch/worktree:** ICME/ICML working direction on `codex/t0-transfer`
-  at `.work/t0-transfer` (draft PR #3). **P6-B0 protocol freeze/readiness COMPLETE
-  with decision `READY_FOR_P6_B1` (planning readiness only) and independent
-  verification PASS (`130 checks / 0 failures`); STOP after P6-B0.** Starting
-  from verified base commit `61340753c36547be3aedf0f7ce13016765b9663b`.
-  P6-B1/P6-C/P6-D/P6-A1b/P7-A1a-R/P7-A1b/P7-B and later stages remain **not
-  authorized**. Prior verified stages: P7-A1a complete `TECHNICAL_NO_GO`
-  (independent verification PASS); P7-A0 metadata-only complete; P6-A1
-  technical qualification only; P6-A0 complete; P5-B1 complete.
+  at `.work/t0-transfer` (draft PR #3). **P6-B0-R targeted statistical/
+  temporal-support/execution-readiness audit COMPLETE with decision
+  `AMENDMENT_REQUIRED` and independent verification PASS (`102 checks /
+  0 failures`); STOP after P6-B0-R.** Starting from verified base commit
+  `82d7e102b787932a010ec5d8ecf5ec9e5b538866`. P6-B0 completed planning work is
+  preserved byte-identically; its prior `READY_FOR_P6_B1` readiness does not
+  authorize P6-B1, which remains **not authorized** pending researcher-approved
+  versioned amendments + fresh smoke/readiness receipts. P6-C/P6-D/P6-A1b/
+  P7-A1a-R/P7-A1b/P7-B/later stages remain **not authorized**. Prior verified
+  stages: P7-A1a complete `TECHNICAL_NO_GO`; P7-A0 metadata-only complete;
+  P6-A1 technical qualification only; P6-A0 complete; P5-B1 complete.
 - **Working title:** *More Subjects or More Samples? Representation-Dependent
   Supervision Allocation for EEG-to-fMRI Prediction*.
 - **Primary question:** At fixed total paired-supervision budget, how does
@@ -52,7 +55,48 @@
 
 ## 2. Current Stage
 
-- **P6-B0 COMPLETE — SCIENTIFIC PROTOCOL FREEZE AND EXECUTION READINESS;
+- **P6-B0-R COMPLETE — TARGETED STATISTICAL, TEMPORAL-SUPPORT AND
+  EXECUTION-READINESS AUDIT; DECISION `AMENDMENT_REQUIRED`; INDEPENDENT
+  VERIFICATION PASS (`102 checks / 0 failures`); STOP AFTER P6-B0-R.**
+  Public-safe review deliverables/scripts/tests/verifier/receipt under
+  `pilot/transfer/p6/p6b0-review/`; P6-B0 artifacts preserved byte-identically.
+  Findings: (1) frozen primary exact2^12 sign-flip+Holm FWER0.05 claim not
+  statistically justified because 12 participant interactions share four outer
+  models/folds and overlapping9-participant universes; exact enumeration only
+  arithmetic exact under assumed sign-invariance; correlated-null simulations
+  show severe potential inflation (rho0.5 single0.131/Holm0.279; rho0.8
+  0.173/0.482; rho0.95 0.199/0.601; rho0 sanity0.049/0.041). Proposed A1
+  replaces confirmatory p/FWER gate with assumption-conditional exploratory
+  effect-size/consistency criteria (I(1440)≤−0.01, B720 same negative
+  direction, ≥9/12 negative, all4 outer-fold mean effects negative; sign-flip/
+  Holm only labeled exploratory sensitivity or omitted) and researcher-reviewed
+  progression; not applied. (2) P6-D `calib64_disjoint` infeasible: proposed
+  labels8..39+542..573 include 13 raw-window-overlapping frames34..39,542..548;
+  only51/64 raw-window-disjoint; max raw-window-disjoint subset52 =
+  labels8..33+549..574; all off-support frames also have full-record
+  resampling/0.5Hz FIR and UBM full-record RobustScaler dependence. Proposed
+  A2 removes it (recommended) or optional labeled52 non-independent diagnostic;
+  primary P6-B1 unchanged. (3) Bridge-inclusive matrix verified20,736 outer
+  fits/34,992 inner partitions/475,632 Ridge solves-or-equivalent; frozen
+  machine config records only base17,280/29,808/404,784; bridge fit artifact
+  resource-plan estimate understated308,219,904 B; refined bridge-inclusive raw
+  storage20,109,934,944 B vs stated20,054,369,376 B; SVD reuse/sklearn parity
+  max0.0 (historical style diff~1e-14), fixed-df max rel error3.70e-16,
+  PCA parity8.67e-19, profile fit CPU≈2.56h/conservative estimate≈6.84h;
+  proposed A3 corrects resource traceability and predeclares mandatory
+  real-data extraction/runtime smoke gate/numeric replay tolerances before
+  P6-B1. (4) Proposed A4 clarifies bundled representation-family vs
+  architecture/pretraining/regularization/preprocessing effects; restricts
+  architecture-matched pretraining claims to F1/F2 P6-C only; preserves
+  UBM/Brain-OF/F3/F4/Track-B limitations and P7-A1a TECHNICAL_NO_GO/deferrals.
+  Synthetic tests12/12 PASS; independent verifier102/102 PASS; bounded audit
+  run wall32.05s/CPU31.78s; private review root~16.5KB, conservative CPU<0.25
+  of4.0 core-h, GPU0/payload0/checkpoints0. No amendments applied; P6-B1/C/D
+  and P7 NOT AUTHORIZED; researcher must approve/revise/reject A1–A4 via
+  versioned P6-B0-A amendment, then separate P6-B1 authorization with fresh
+  smoke/caps. **STOP after P6-B0-R.**
+
+- **P6-B0 COMPLETE — SCIENTIFIC PROTOCOL FREEZE AND EXECUTION READINESS;- **P6-B0 COMPLETE — SCIENTIFIC PROTOCOL FREEZE AND EXECUTION READINESS;
   FINAL DECISION `READY_FOR_P6_B1` (PLANNING READINESS ONLY); INDEPENDENT
   VERIFICATION PASS (`130 checks / 0 failures`); STOP AFTER P6-B0.** Started
   from verified base commit `61340753c36547be3aedf0f7ce13016765b9663b`.

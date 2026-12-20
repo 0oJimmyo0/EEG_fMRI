@@ -17,6 +17,31 @@ Primary evidence: verified P1, P2, P3 and P4-B0 same-cohort discovery results
 (common-reference NMSE and representation-by-allocation interaction). See
 `PROJECT_SCOPE.md` and `docs/EVIDENCE_REGISTRY.md`.
 
+## Current Stage & Status (P6-B0-R complete — targeted audit; AMENDMENT_REQUIRED; independent verification PASS; STOP after P6-B0-R, 2026-12-20)
+
+- **P6-B0-R COMPLETE — TARGETED STATISTICAL, TEMPORAL-SUPPORT AND
+  EXECUTION-READINESS AUDIT; DECISION `AMENDMENT_REQUIRED`; INDEPENDENT
+  VERIFICATION PASS (`102 checks / 0 failures`); STOP AFTER P6-B0-R.**
+  P6-B0 preserved byte-identically; public-safe deliverables under
+  `pilot/transfer/p6/p6b0-review/` include statistical validity audit,
+  calibration-support audit, implementation/resource audit, scientific claim
+  audit, source references, proposed protocol amendments A1–A4 (NOT APPLIED;
+  researcher approval required), synthetic audit core/results/tests, independent
+  verifier/receipt and next-stage proposal. Verified defects/evidence: exact
+  2^12 sign-flip+Holm FWER claim not valid under shared-fold/overlapping-
+  universe dependence (rho0.8 single0.173/Holm0.482; rho0.95 0.199/0.601);
+  `calib64_disjoint` has13/64 raw-window-overlap frames (34..39,542..548) and
+  full-record/UBM RobustScaler dependence, max raw-window-disjoint52
+  (8..33,549..574); bridge-inclusive matrix20,736/34,992/475,632 verified,
+  bridge fit artifact underestimate308,219,904 B, refined raw storage
+  20,109,934,944 B; SVD-reuse/sklearn parity0.0, fixed-df max rel error
+  3.70e-16, PCA parity8.67e-19, profile fit CPU≈2.56h; no substantive
+  amendments applied; primary P6-B1 design unaffected, P6-D calibration64
+  amendment required. P6-B1/C/D/P7 NOT AUTHORIZED; researcher must
+  approve/revise/reject A1–A4 through versioned P6-B0-A amendment then fresh
+  P6-B1 smoke/caps/readiness. Private review root~16.5KB, conservative
+  CPU<0.25 of4.0 core-h, GPU0/payload0/checkpoints0; failed attempts preserved.
+
 ## Current Stage & Status (P6-B0 complete — scientific protocol freeze/readiness; READY_FOR_P6_B1 planning only; independent verification PASS; STOP after P6-B0, 2026-12-20)
 
 - **P6-B0 COMPLETE — SCIENTIFIC PROTOCOL FREEZE AND EXECUTION READINESS;

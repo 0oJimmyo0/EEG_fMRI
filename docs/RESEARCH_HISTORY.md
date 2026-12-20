@@ -7,6 +7,55 @@ evidence fields see [EVIDENCE_REGISTRY.md](EVIDENCE_REGISTRY.md). Historical
 negative results, failed gates, repaired implementation histories and original
 receipts are preserved; nothing here should be read as authorizing execution.
 
+## P6-B0-R targeted statistical, temporal-support and execution-readiness audit (2026-12-20)
+
+- **Authorization/scope:** targeted audit from verified base commit
+  `82d7e102b787932a010ec5d8ecf5ec9e5b538866`; planning/source/metadata/
+  synthetic verification only, ≤4 CPU-core-hours, ≤500 MB new private storage,
+  zero GPU/real feature extraction/target decode/scientific fitting/scoring/
+  payload/checkpoints/shared-env edits; P6-B0 preserved byte-identically;
+  no substantive amendments applied; STOP after P6-B0-R.
+- **Statistical finding:** peer-reviewed CV-dependence/paired-inference/
+  sign-flip/Holm sources (Bengio & Grandvalet 2004; Nadeau & Bengio 2003;
+  Dietterich 1998; Demšar 2006; Holm 1979; Phipson & Smyth 2010; Hemerik &
+  Goeman 2017/2018) plus design audit show exact2^12 sign-flip enumeration is
+  arithmetically exact only under assumed sign invariance, not statistically
+  exact under shared four-fold models/overlapping9-participant universes;
+  correlated-null simulation gives nominal0.05 single/Holm rejections
+  0.0494/0.0412 at rho0, 0.1310/0.2792 at rho0.5, 0.1733/0.4824 at rho0.8,
+  0.1988/0.6012 at rho0.95. Holm FWER premise invalid; primary supported-claim
+  and progression rules require proposed amendment A1 (assumption-conditional
+  exploratory effect-size/consistency criteria).
+- **Calibration-support finding:** synthetic historical index audit + read-only
+  aggregate metadata/historical support records confirm proposed P6-D
+  `calib64_disjoint` is infeasible: labels34..39 and542..548 (13/64) overlap
+  evaluated support raw windows; only51/64 raw-window-disjoint; max off-support
+  raw-window-disjoint52 = labels8..33+549..574; all off-support frames also
+  coupled through full-record resampling/0.5-Hz FIR and UBM full-record
+  RobustScaler. Proposed A2 removes `calib64_disjoint` (recommended) or
+  relabels optional52 non-independent diagnostic; primary P6-B1 unchanged.
+- **Implementation/resource finding:** bridge-inclusive matrix verified
+  20,736 outer fits/34,992 inner partitions/475,632 Ridge solves or equivalent;
+  P6-B0 machine config records only base17,280/29,808/404,784; bridge fit
+  artifact estimate understated308,219,904 B; refined bridge-inclusive raw
+  storage20,109,934,944 B vs stated20,054,369,376 B (<40GB proposed cap);
+  SVD-reuse vs sklearn parity max0.0, historical style diff≤1.07e-14,
+  fixed-df max rel error3.70e-16, PCA parity8.67e-19, profile fit CPU≈2.56h
+  (conservative P6-B1 estimate≈6.84h); proposed A3 corrects resource
+  traceability and predeclares mandatory real-data smoke gate/numeric replay
+  tolerances. Proposed A4 clarifies bundled representation-family vs
+  architecture/pretraining/regularization/preprocessing claims (F1/F2-only
+  random controls; UBM/Brain-OF limitations; P7-A1a NO_GO preserved).
+- **Verification/resources/decision:** 12/12 synthetic tests PASS; independent
+  verifier PASS **102 checks/0 failures**; bounded audit run wall32.05s/
+  CPU31.78s; private review root~16.5KB, conservative CPU<0.25 of4.0 core-h,
+  GPU0/payload0/checkpoints0. Decision **`AMENDMENT_REQUIRED`**; researcher
+  must approve/revise/reject A1–A4 via versioned P6-B0-A amendment before any
+  P6-B1 authorization, fresh smoke gate/caps/readiness receipts. P6-B1/C/D/P7
+  remain NOT AUTHORIZED. Preserve development CLOSED, former locked-test
+  EXPOSED/unavailable, ACM MM isolation, ds006040/NATVIEW/P4-S0 blockers,
+  F3/F4 blockers and all historical artifacts. **STOP after P6-B0-R.**
+
 ## P6-B0 scientific protocol freeze and execution readiness (2026-12-20)
 
 - **Authorization/scope:** planning, source inspection, metadata-only allocation
