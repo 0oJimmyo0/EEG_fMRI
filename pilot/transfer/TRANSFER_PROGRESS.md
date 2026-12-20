@@ -17,7 +17,61 @@ Primary evidence: verified P1, P2, P3 and P4-B0 same-cohort discovery results
 (common-reference NMSE and representation-by-allocation interaction). See
 `PROJECT_SCOPE.md` and `docs/EVIDENCE_REGISTRY.md`.
 
-## Current Stage & Status (P6-B1 full scientific execution complete — Tasks 0–4; decision P6B1_FULL_COMPLETE_INDEPENDENTLY_VERIFIED; STOP after P6-B1, 2026-12-20)
+## Current Stage & Status (P6-C complete — Tasks 0–4; decision P6C_FULL_COMPLETE_INDEPENDENTLY_VERIFIED; STOP after P6-C, 2026-12-20)
+
+- **P6-C BOUNDED ARCHITECTURE-MATCHED PRETRAINING CONTROLS COMPLETE —
+  DECISION `P6C_FULL_COMPLETE_INDEPENDENTLY_VERIFIED`; STOP AFTER P6-C;
+  P6-D/P7 NOT AUTHORIZED.** Explicit researcher P6-C authorization recorded in
+  `CURRENT_STAGE.md` before real access; cumulative caps CPU ≤12 core-h, A6000
+  GPU ≤4 GPU-h (max one concurrent, ≤30 min/job), peak new P6-C private storage
+  ≤10,000,000,000 B, zero downloads/new checkpoints/neural training/shared-env
+  edits/ACM MM changes; all failed/cancelled attempts counted. Fresh config
+  `8b756135…` and pre-access freeze `3e5f8d7d…` bound code/source/seeds/
+  initialization/role/resource/tolerance contracts before real data. Task-1:
+  F1 CBraMod and F2 LaBraM Base × seeds `[11,23,47,89,137]` fully random
+  downstream encoders constructed from official pinned sources with zero
+  checkpoint/tokenizer loads; synthetic qualification PASS 90/0; independent
+  verification PASS 328/0 (post-repair refresh). Extraction: 10 encoders ×15
+  training-role scans =150 target-free 19ch ordered 800-d caches
+  (241,160,700 B; repeats 0; model states unchanged; cache verification PASS
+  1,787 checks/0 failures with fresh target-free raw geometry for all 15
+  scans). Representative readout pilot PASS 40/40 exact alphas across 4
+  allocations ×10 encoders ×Arms A/C (80 outer configs / 120 inner fold
+  partitions / 1,640 solves-or-equivalent; sklearn/prediction/metric parity
+  PASS). Exact frozen matrix: **3,840 outer fits / 5,760 inner partitions /
+  78,720 Ridge solves-or-equivalent** (40 shards; 96 records/shard; artifacts
+  1,647,329,280 B; predictions 1,846,886,400 B). Reused P6-B1 F1_ordered/
+  F2_ordered pretrained artifacts read-only after full identity/denominator
+  checks and 768 subset prediction re-scores (16 reused condition groups; no
+  pretrained refit); scoring produced 96 condition groups (80 random +16
+  reused), all 13 metrics, decomposition closure, alpha/df and constant/weak
+  diagnostics, participant/fold/draw consistency. Independent complete-matrix
+  replay PASS `INDEPENDENT_REPLAY_PASS`: 3,840 records re-fit with own
+  loaders/fitter/scorer/analysis; exact 0 record/array/analysis parity maxima;
+  Arm C target rel `6.17e-16`; 1,920/1,920 Arm A selected alphas exact;
+  reused P6-B1 metrics/diagnostics parity 0; 40/40 units zero failures. Final
+  closeout PASS 61 checks/0 failures / fresh contract tests 5/5; decision
+  `P6C_FULL_COMPLETE_INDEPENDENTLY_VERIFIED`. Scientific bounded descriptive
+  findings: J mean positive in 1/8 architecture×budget×arm cells and negative
+  in 7/8; all |J mean| <0.01; participant values mixed-sign 8/8; per-seed
+  J_seed not uniformly same-sign 6/8; absolute NMSE/r/R² and all 13 metrics/
+  decomposition/alpha/df/constant-weak diagnostics reported for every seed
+  without seed selection or n=60 inflation; no confirmatory/FWER/causal/
+  external/pretraining-overclaim (F1/F2 discovery fully-random-downstream
+  only; LaBraM VQ-NSP tokenizer not instantiated/loaded; F3/F4 blocked).
+  Versioned repairs 001–006 preserved freeze-bound scripts byte-identically
+  (`P6C_REPAIR_RECEIPT.json`/`P6C_REPAIR_RECORD_ADDENDUM.md`). Final resources:
+  CPU `5.316056`/12 core-h, A6000 GPU `0.180510`/4 GPU-h, private P6-C storage
+  `3,755,947,039` B /10 GB; zero downloads/new checkpoints/neural training/
+  shared-env edits/ACM MM changes. Public-safe artifacts under
+  `pilot/transfer/p6/p6c/` including `P6C_FINAL_EXECUTION_RECEIPT.json`,
+  `P6C_SCIENTIFIC_RESULTS.json`, `P6C_SCIENTIFIC_DECISION.md`,
+  `P6C_FULL_RESOURCE_LEDGER.md`, `P6C_P6D_SCOPE_PROPOSAL.md`. Preserve
+  development CLOSED, former locked-test EXPOSED/unavailable, ACM MM isolated,
+  F3/F4 blockers, UBM/Brain-OF limitations, P7-A1a `TECHNICAL_NO_GO`; **STOP
+  after P6-C; P6-D/P7 NOT AUTHORIZED.**
+
+## Prior Stage & Status (P6-B1 full scientific execution complete — Tasks 0–4; decision P6B1_FULL_COMPLETE_INDEPENDENTLY_VERIFIED; STOP after P6-B1, 2026-12-20)
 
 - **P6-B1 FULL SCIENTIFIC EXECUTION COMPLETE — TASKS 0–4; DECISION
   `P6B1_FULL_COMPLETE_INDEPENDENTLY_VERIFIED`; STOP AFTER FULL P6-B1; P6-C/

@@ -7,6 +7,59 @@ was deleted, moved, or modified by R0; before/after SHA-256 evidence is in
 `docs/R0_PRESERVED_ARTIFACT_HASHES.json` and
 [R0_VERIFICATION_REPORT.md](R0_VERIFICATION_REPORT.md).
 
+## P6-C architecture-matched random pretraining-control artifacts (COMPLETE; independently replayed PASS; STOP after P6-C)
+
+- `pilot/transfer/p6/p6c/P6C_FROZEN_CONFIG.json` — frozen P6-C config
+  (SHA-256 `8b756135af0822361abe73dd50dd14c26ed57bc33cdfa0da1755c4820c8e77b8`)
+  binding P6-B0/P6-B0-A/B1 artifacts, P6-A1/P6-B1 public receipts, F1/F2
+  x seeds [11,23,47,89,137] fully random downstream contract, exact
+  3,840/5,760/78,720 matrix scope, separate caps, tolerances and deliverables.
+- `pilot/transfer/p6/p6c/P6C_PREACCESS_FREEZE.json` — public pre-access freeze
+  (SHA-256 `3e5f8d7d…`, created before real-data access) binding all P6-C code,
+  Task-1 qualification/independent verification receipts, P6-B1 reuse identity
+  hashes, role/exposure guards, source/seed/initialization/resource/tolerance
+  contracts and cumulative pre-freeze resource baseline.
+- Core public-safe modules/scripts: `p6c_common.py`, `p6c_random.py`,
+  `p6c_analysis.py`, `p6c_store.py`, `p6c_setup.py`, `p6c_extract.py`,
+  `p6c_cache_verify.py`, `p6c_readout_pilot.py`, `p6c_matrix_run.py`,
+  `p6c_score.py`, `p6c_independent_replay.py`, `p6c_reports_build.py`,
+  `p6c_closeout_verify.py`, `test_p6c.py`, `p6c_synth_qualify.py`,
+  `p6c_task1_independent_verify_v1.py`/`_v2.py`.
+- Versioned post-freeze repairs (original freeze-bound scripts preserved
+  byte-identically; no methodology change): `p6c_extract_v2.py` (adds missing
+  `import json` for summary print after all F1 outputs written),
+  `p6c_cache_verify_v2.py` (same import fix; clean rerun),
+  `p6c_matrix_run_v2.py` (same import fix preventively before matrix run),
+  `p6c_score_v2.py` (random group-key lookup uses encoder_id variant; failed
+  attempt counted), `p6c_independent_replay_v2.py` (restrict random-array
+  parity check to 80 random indices; failed attempt counted),
+  `p6c_closeout_verify_v2.py` (allow benign aggregate-count runtime storage
+  key; failed attempt counted). Detailed in `P6C_REPAIR_RECEIPT.json`,
+  `P6C_REPAIR_RECORD_ADDENDUM.md`; original Task-0/Task-1 attempt history in
+  `P6C_REPAIR_RECORD.md`, `pre_repair_task1/`, `pre_repair_cache_verify/`,
+  `P6C_TASK1_INDEPENDENT_VERIFICATION_ATTEMPT1_FAILED_*`,
+  `P6C_INDEPENDENT_REPLAY_ATTEMPT1_FAILED_RECEIPT.json`.
+- Public-safe receipts/reports/results: `P6C_INITIALIZATION_SOURCE_AUDIT.md`,
+  `P6C_TASK1_QUALIFICATION_REPORT.md`/`_RECEIPT.json` (PASS 90/0),
+  `P6C_TASK1_INDEPENDENT_VERIFICATION_REPORT.md`/`_RECEIPT.json` (PASS
+  328/0), `P6C_EXTRACTION_REPORT.md`/`_RECEIPT.json` (10 encoders ×15 scans
+  =150 caches/241,160,700 B; repeats 0), `P6C_CACHE_VERIFICATION_REPORT.md`/
+  `_RECEIPT.json` (`CACHE_VERIFICATION_PASS`, 1,787/0),
+  `P6C_PILOT_VERIFICATION_REPORT.md`/`_RECEIPT.json`
+  (`PILOT_VERIFICATION_PASS`, 40/40 exact alphas, 80 outer/120 folds/1,640
+  solves-equivalent), `P6C_MATRIX_EXECUTION_REPORT.md`/`_RECEIPT.json`
+  (3,840/5,760/78,720; artifacts 1,647,329,280 B; predictions 1,846,886,400 B),
+  `P6C_INDEPENDENT_REPLAY_REPORT.md`/`_RECEIPT.json`
+  (`INDEPENDENT_REPLAY_PASS`, 40/40 units zero failures, 0 parity maxima,
+  Arm C target rel 6.17e-16, reused 768 records/16 groups parity 0),
+  `P6C_SCIENTIFIC_RESULTS.json`, `P6C_SCIENTIFIC_DECISION.md`,
+  `P6C_FULL_RESOURCE_LEDGER.md`, `P6C_P6D_SCOPE_PROPOSAL.md` (NOT AUTHORIZED/
+  NOT EXECUTED), `P6C_FINAL_EXECUTION_RECEIPT.json` (decision
+  `P6C_FULL_COMPLETE_INDEPENDENTLY_VERIFIED`, 61 checks/0 failures, tests 5/5,
+  21 deliverables, final CPU 5.316056/12 core-h, GPU 0.180510/4 GPU-h,
+  storage 3,755,947,039/10 GB). Private caches/artifacts/predictions/scoring/
+  replay logs remain outside Git; STOP after P6-C; P6-D/P7 NOT AUTHORIZED.
+
 ## P6-B1 full scientific execution artifacts (COMPLETE; independently replayed PASS; STOP after P6-B1)
 
 - `pilot/transfer/p6/p6b1/P6B1_FULL_CONFIG.json` — full amended-protocol config

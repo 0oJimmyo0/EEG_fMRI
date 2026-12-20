@@ -2,6 +2,51 @@
 
 ## 1. Current Objective & Authorization
 
+- **CURRENT STAGE — P6-C COMPLETE (Tasks 0–4): decision
+  `P6C_FULL_COMPLETE_INDEPENDENTLY_VERIFIED`; STOP after P6-C; P6-D/P7 NOT
+  AUTHORIZED.** Bounded architecture-matched **fully random downstream**
+  pretraining controls for F1 CBraMod and F2 LaBraM Base × seeds
+  `[11,23,47,89,137]` on the existing 12-participant/15-training-scan
+  NeuroBOLT discovery cohort: fresh config `8b756135…` / pre-access freeze
+  `3e5f8d7d…` before real access; Task-1 synthetic qualification PASS 90/0 and
+  independent verification PASS 328/0 (post-repair refresh); 150 target-free
+  random 19ch ordered caches (241,160,700 B; 10 encoders ×15 scans; cache
+  verification PASS 1,787/0; repeats 0; fresh raw geometry target-free);
+  representative readout pilot PASS 40/40 exact alphas (4 allocations ×10
+  encoders ×Arm A/C; 80 outer configurations / 120 inner partitions / 1,640
+  solves-or-equivalent); exact frozen matrix 3,840 outer fits / 5,760 inner
+  partitions / 78,720 Ridge solves-or-equivalent (artifacts 1,647,329,280 B;
+  predictions 1,846,886,400 B); P6-B1 pretrained F1_ordered/F2_ordered reused
+  read-only only after identity/denominator/rescoring checks (16 condition
+  groups; 768 subset predictions re-scored); 96 condition groups scored
+  (80 random +16 reused); independent complete-matrix replay PASS
+  `INDEPENDENT_REPLAY_PASS` (3,840 records re-fit; exact 0 parity maxima;
+  Arm C target rel 6.17e-16; 1,920/1,920 Arm A selected alphas exact; reused
+  P6-B1 subset parity 0); closeout PASS 61 checks/0 failures and fresh tests
+  5/5; 21 public deliverables under `pilot/transfer/p6/p6c/` (including
+  config/freeze/initialization audit/task-1 receipts/extraction/cache/pilot/
+  matrix/replay/scientific results/decision/resource ledger/P6-D proposal/
+  final receipt/repair record receipts). Bounded descriptive outcome: across
+  8 architecture×budget×arm cells J mean positive 1/8 and negative 7/8, all
+  |J mean| < 0.01, participant values mixed-sign 8/8, per-seed J_seed not
+  uniformly same-sign 6/8; absolute NMSE/r/R², all 13 metrics, decomposition,
+  alpha/df and constant/weak diagnostics reported for every seed without
+  seed selection or n=60 inflation; no confirmatory/FWER/causal/external/
+  pretraining-overclaim (F1/F2 discovery fully-random-downstream only;
+  LaBraM VQ-NSP tokenizer not instantiated/loaded; F3/F4 blocked). Versioned
+  post-freeze repairs 001–006 preserved original freeze-bound scripts
+  byte-identically and counted every failed/cancelled attempt (extraction/
+  cache/score summary/key/mask/closeout-check fixes; see
+  `P6C_REPAIR_RECEIPT.json`/`P6C_REPAIR_RECORD_ADDENDUM.md`). Final cumulative
+  resources: CPU `5.316056`/12 core-h, A6000 GPU `0.180510`/4 GPU-h (max one
+  concurrent, GPU jobs ≤30 min), private P6-C storage `3,755,947,039` B /
+  10,000,000,000 B; zero downloads/new checkpoints/neural training/shared-env
+  edits/ACM MM changes. Preserve development CLOSED, former locked-test
+  EXPOSED/unavailable, ACM MM isolation, F3/F4 blockers, UBM/Brain-OF
+  limitations, P7-A1a `TECHNICAL_NO_GO`; **STOP after P6-C; P6-D/P7 NOT
+  AUTHORIZED.**
+- **Prior completed stage — P6-B1:** (historical; P6-C was subsequently
+  explicitly authorized and completed as above; P6-D/P7 remain NOT AUTHORIZED)
 - **Track/branch/worktree:** ICME/ICML working direction on `codex/t0-transfer`
   at `.work/t0-transfer` (draft PR #3). **P6-B1 FULL SCIENTIFIC EXECUTION
   COMPLETE (Tasks 0–4) — decision `P6B1_FULL_COMPLETE_INDEPENDENTLY_VERIFIED`;
@@ -848,8 +893,18 @@
 
 ## 5. Exact Next Action & Pointers
 
-- **P6-A1 COMPLETE — STOP after P6-A1; P6-A1b/P6-B0/P6-B1/P6-C/P6-D/P7 and
-  all subsequent stages NOT AUTHORIZED.** Commit/push verified public-safe
+- **P6-C COMPLETE — decision `P6C_FULL_COMPLETE_INDEPENDENTLY_VERIFIED`; STOP
+  after P6-C; P6-D/P7 NOT AUTHORIZED.** Public artifacts under
+  `pilot/transfer/p6/p6c/`; start with `P6C_FINAL_EXECUTION_RECEIPT.json`,
+  `P6C_SCIENTIFIC_DECISION.md`, `P6C_SCIENTIFIC_RESULTS.json`,
+  `P6C_PREACCESS_FREEZE.json`, `P6C_REPAIR_RECEIPT.json`,
+  `P6C_FULL_RESOURCE_LEDGER.md`, `P6C_P6D_SCOPE_PROPOSAL.md`. All P6-B1 and
+  historical artifacts preserved byte-identically; private P6-C/P6-B1 roots
+  outside Git untouched. Do not execute P6-D/P7 or rerun P6-C without separate
+  explicit researcher authorization and fresh governance/protocol chain.
+- **Prior completed stage — P6-A1 (historical):** P6-A1 completed bounded
+  technical qualification; its authorization is consumed; P6-A1b/P6-B0/P6-B1/
+  P6-C/P6-D/P7 and all subsequent stages NOT AUTHORIZED by that stage. Commit/push verified public-safe
   P6-A1 deliverables under `pilot/transfer/p6/p6a1/` and permitted
   state/registry updates on `codex/t0-transfer` (draft PR #3); verify live
   remote HEAD and PR head; preserve all P1–P5/P6-A0 historical artifacts,

@@ -75,9 +75,20 @@ fixed-df does not meet criteria and M1/M2 show upper-alpha-boundary saturation;
 global/native Arm A pooling attenuates interactions; M2 absolute NMSE exceeds
 1; historical 26ch bridge is separate; sign-flip/Holm diagnostics are
 exploratory only; no confirmatory/FWER/causal/pretraining-specific claim is
-made. The external validation protocol is **not executed**: P4-B1 is blocked,
-P4-R found NATVIEW infeasible under tested eligibility gates, P4-S0 is
-proposed only, and the P6-C F1/F2 architecture-matched random-control proposal
-is not executed or authorized (P6-C/P6-D/P7 NOT AUTHORIZED). No independent-
-cohort confirmation, no locked/development-data claim, and no publication-
-readiness claim is made. See [CURRENT_STAGE.md](CURRENT_STAGE.md).
+made. The completed P6-C bounded architecture-matched **fully random downstream**
+pretraining controls for F1 CBraMod and F2 LaBraM Base (five seeds each;
+3,840 outer fits / 5,760 inner partitions / 78,720 solves-or-equivalent;
+independent replay PASS; decision `P6C_FULL_COMPLETE_INDEPENDENTLY_VERIFIED`)
+add descriptive F1/F2 discovery-cohort evidence only: J mean positive in 1/8
+and negative in 7/8 architecture×budget×arm cells, all |J mean| <0.01,
+participant values mixed-sign 8/8, per-seed inconsistency 6/8; absolute NMSE/r/
+R² and all metrics/diagnostics reported for every seed without seed selection
+or n=60 inflation; no confirmatory/FWER/causal/external/pretraining-overclaim,
+no M1/M2 pretraining-specific claim, no four-architecture random-control claim
+(F3/F4 blocked), and LaBraM released forward does not instantiate/load VQ-NSP
+tokenizer (tokenizer-only control deferred/not primary). The external
+validation protocol is **not executed**: P4-B1 is blocked, P4-R found NATVIEW
+infeasible under tested eligibility gates, P4-S0 is proposed only, and P6-D/P7
+remain **NOT AUTHORIZED** (bounded P6-D proposal only, not executed). No
+independent-cohort confirmation, no locked/development-data claim, and no
+publication-readiness claim is made. See [CURRENT_STAGE.md](CURRENT_STAGE.md).

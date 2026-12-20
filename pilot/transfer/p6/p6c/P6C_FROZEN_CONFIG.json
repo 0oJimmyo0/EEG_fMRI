@@ -1,0 +1,408 @@
+{
+  "analysis_contract": {
+    "no_confirmatory_gate": "P6-C is descriptive architecture-matched pretraining-control analysis; no confirmatory p-value, FWER gate, causal generalization, external validation or n=60 seed inflation; bounded decision reports directions/magnitudes/consistency including contradictions; no post-hoc seed selection or rescue; conclusions restricted to F1/F2 and existing discovery cohort.",
+    "populations": "12 discovery participants; four outer folds; 12 draws; seeds are repeated initialization controls within participant",
+    "required_contrasts": [
+      "For each architecture F1/F2, budget B1440/B720, arm A/C: G_pretrained, G_random for every seed, J=G_pretrained-mean_seed(G_random)",
+      "Absolute pretrained/random NMSE, Pearson r and R2 at N3 and N9; pretrained-minus-random absolute performance differences at each N",
+      "Participant/fold/draw consistency for G and J; seed range/SD and leave-one-seed-out sensitivity",
+      "Alpha boundary hits, achieved df, prediction variance and constant-predictor behavior for pretrained and random encoders",
+      "All seeds/null/contradictory findings reported without rescue"
+    ],
+    "required_metrics": [
+      "common-reference NMSE primary",
+      "raw MSE",
+      "Pearson r",
+      "evaluation-mean R2",
+      "bias",
+      "prediction variance",
+      "target variance",
+      "budget-local NMSE",
+      "MSE decomposition B2_var/A2_var/U_var/S2_var/R_var",
+      "selected alpha normalized distribution/boundaries",
+      "achieved df and df/n_fit",
+      "constant-prediction/weak-prediction diagnostics"
+    ],
+    "seed_aggregation": "participant-level aggregation first; for each participant and condition metric average over five random seeds within participant; G_pretrained/G_random per architecture/budget/arm; J = G_pretrained - mean_seed(G_random); report per-seed G_random and per-seed J, seed range/SD, leave-one-seed-out J and random values descriptively; seeds not independent biological replicates, no n=60 p-values or seed-level inflation; no seed selection"
+  },
+  "artifact_layout": {
+    "artifact_store_relative": "artifacts/{encoder_id}/u{universe}.bin + .index.json",
+    "feature_cache_relative": "features/{alias}/{encoder_id}.npz + .meta.json",
+    "independent_replay_private_relative": "replay/independent_replay_private.json",
+    "p6b1_private_root_env": "P6B1_PRIVATE_ROOT",
+    "prediction_store_relative": "predictions/{encoder_id}/u{universe}.bin + .index.json",
+    "private_artifacts_not_in_git": true,
+    "private_root_env": "P6C_PRIVATE_ROOT",
+    "production_results_private_relative": "results/production_run_private.json",
+    "public_artifacts_dir": "pilot/transfer/p6/p6c/",
+    "scoring_arrays_private_relative": "results/scoring_arrays_private.npz",
+    "scoring_results_private_relative": "results/scoring_results_private.json"
+  },
+  "authorization": {
+    "all_failed_attempts_and_verification_counted": true,
+    "basis": "explicit researcher P6-C bounded execution prompt after accepted P6B1_FULL_COMPLETE_INDEPENDENTLY_VERIFIED; stage transition recorded in CURRENT_STAGE.md before full real-data access",
+    "cumulative_resource_caps": {
+      "acmmm_modification": false,
+      "cpu_core_hours": 12.0,
+      "gpu_hours_a6000": 4.0,
+      "gpu_job_walltime_minutes": 30,
+      "max_concurrent_a6000_gpus": 1,
+      "neural_training_or_finetuning": false,
+      "new_checkpoints": 0,
+      "new_payload_checkpoint_source_dependency_download_bytes": 0,
+      "peak_new_p6c_private_storage_bytes": 10000000000,
+      "shared_environment_modifications": 0
+    },
+    "p6_d_p7_authorized": false,
+    "scope": "P6-C Tasks 0-4 only: qualify architecture-matched fully random downstream F1 CBraMod and F2 LaBraM encoders for seeds [11,23,47,89,137], extract target-free 19-channel ordered features for all ten encoders on the existing 12-participant/15-training-scan discovery cohort, execute exact frozen B1440/B720 N3/N9 Arm A/Arm C matrix, reuse verified P6-B1 pretrained caches/results after exact identity/allocation checks, independently replay the complete matrix, report pretraining-specific contrasts for F1/F2 only, bounded decision and P6-D proposal (not executed); STOP after P6-C",
+    "stop_rule": "STOP after P6-C closeout; P6-D/P7 remain separately unauthorized; stop immediately and report if projected/actual cumulative P6-C usage exceeds authorization or any role/identity/verification gate fails."
+  },
+  "bindings": {
+    "p6a1_qualification_config_path": "pilot/transfer/p6/p6a1/P6A1_QUALIFICATION_CONFIG.json",
+    "p6a1_qualification_config_path_sha256": "983b5ca0fce678d03a3434d10bcb127eeb890d224efc2e6841be35e5a1cc403b",
+    "p6b0_config_path": "pilot/transfer/p6/p6b0/P6B0_FROZEN_CONFIG.json",
+    "p6b0_config_path_sha256": "3ef118584accb3e46152afc2d6a12351edb150bb0a41ce3a47529c476f3bab92",
+    "p6b0a_config_path": "pilot/transfer/p6/p6b0-amendment/P6B0A_FROZEN_CONFIG.json",
+    "p6b0a_config_path_sha256": "94118b5733d1aa03c431898f80f2f19630c9e77dbc62718316bf26e98a95cb75",
+    "p6b0a_resource_ledger_path": "pilot/transfer/p6/p6b0-amendment/P6B0A_RESOURCE_LEDGER.json",
+    "p6b0a_resource_ledger_path_sha256": "582805335c0c55e5f56f682aa9569a84604bff7bb3a3384795420cf0b04484f0",
+    "p6b1_cache_verification_receipt_path": "pilot/transfer/p6/p6b1/P6B1_FULL_CACHE_VERIFICATION_RECEIPT.json",
+    "p6b1_cache_verification_receipt_path_sha256": "fe14ed0f3e9206a818ff480f087366932022eac5dd27b7a4f58ae6b5649ab496",
+    "p6b1_full_config_path": "pilot/transfer/p6/p6b1/P6B1_FULL_CONFIG.json",
+    "p6b1_full_config_path_sha256": "dac7aff7f8cedd6f83179c22afea812b41244ee72402c37817695ea522c25859",
+    "p6b1_full_execution_receipt_path": "pilot/transfer/p6/p6b1/P6B1_FULL_EXECUTION_RECEIPT.json",
+    "p6b1_full_execution_receipt_path_sha256": "930707abdbfc30bec944eb6130e52b6cd501f903adabb566f0fc2290f42019d0",
+    "p6b1_full_preaccess_freeze_path": "pilot/transfer/p6/p6b1/P6B1_FULL_PREACCESS_FREEZE.json",
+    "p6b1_full_preaccess_freeze_path_sha256": "9db8403e8d51e7dda174b3ea3e732129733452ea4d4681537cff438ed873c249",
+    "p6b1_full_resource_ledger_path": "pilot/transfer/p6/p6b1/P6B1_FULL_RESOURCE_LEDGER.md",
+    "p6b1_full_resource_ledger_path_sha256": "bbd0b8bb52a58b40167a1e0510ab1e0143565bafb85f2ae667d6232aac88c39f",
+    "p6b1_independent_replay_receipt_path": "pilot/transfer/p6/p6b1/P6B1_INDEPENDENT_REPLAY_RECEIPT.json",
+    "p6b1_independent_replay_receipt_path_sha256": "a491abf68db3ad080bc3db91f1c9f8c31a9fe4efeffaa8b2a4ab36ae052853ec",
+    "p6b1_independent_replay_report_path": "pilot/transfer/p6/p6b1/P6B1_INDEPENDENT_REPLAY_REPORT.md",
+    "p6b1_independent_replay_report_path_sha256": "315e14a0d08b7a195c2bb504aac272847ea8222e5fd91c78468395b923a1bf4b",
+    "p6b1_p6c_scope_proposal_path": "pilot/transfer/p6/p6b1/P6B1_P6C_SCOPE_PROPOSAL.md",
+    "p6b1_p6c_scope_proposal_path_sha256": "93cff273555026ffee99156f1274f9d802625733e45732be5d0443da895bf1a0",
+    "p6b1_pilot_verification_receipt_path": "pilot/transfer/p6/p6b1/P6B1_FULL_PILOT_VERIFICATION_RECEIPT.json",
+    "p6b1_pilot_verification_receipt_path_sha256": "ce5d043674d0ffc6e7033625668ead00cf3a2f5bd60f7d0607be7e5d231080a5",
+    "p6b1_repair_receipt_path": "pilot/transfer/p6/p6b1/P6B1_FULL_REPAIR_RECEIPT.json",
+    "p6b1_repair_receipt_path_sha256": "f936f16a8a07ad44a1d52af38c6c734e08d6c728128a10ae16b32966e7df33fa",
+    "p6b1_scientific_decision_path": "pilot/transfer/p6/p6b1/P6B1_SCIENTIFIC_DECISION.md",
+    "p6b1_scientific_decision_path_sha256": "e8c948c8dd03783a1c4d05f75f19fcb711c752cef6b8c0378b17065446e97499",
+    "p6b1_scientific_results_path": "pilot/transfer/p6/p6b1/P6B1_SCIENTIFIC_RESULTS.json",
+    "p6b1_scientific_results_path_sha256": "a7f2b44cedba3e4fa786a40f18e9072d08cec35a9dbf86c26d83571c2cb48528",
+    "unchanged_allocation_manifest_path": "pilot/transfer/p6/p6b0/P6B0_ALLOCATION_MANIFEST.json",
+    "unchanged_allocation_manifest_path_sha256": "692ff8d12b58274d1e4c2ac905ab1c0bd8f951e79edae36676e0f6f7ae44215b"
+  },
+  "created_date_utc": "2026-12-20",
+  "deliverables": {
+    "cache_verification_receipt": "P6C_CACHE_VERIFICATION_RECEIPT.json",
+    "cache_verification_report": "P6C_CACHE_VERIFICATION_REPORT.md",
+    "extraction_receipt": "P6C_EXTRACTION_RECEIPT.json",
+    "extraction_report": "P6C_EXTRACTION_REPORT.md",
+    "final_execution_receipt": "P6C_FINAL_EXECUTION_RECEIPT.json",
+    "frozen_config": "P6C_FROZEN_CONFIG.json",
+    "full_resource_ledger": "P6C_FULL_RESOURCE_LEDGER.md",
+    "independent_replay_receipt": "P6C_INDEPENDENT_REPLAY_RECEIPT.json",
+    "independent_replay_report": "P6C_INDEPENDENT_REPLAY_REPORT.md",
+    "initialization_source_audit": "P6C_INITIALIZATION_SOURCE_AUDIT.md",
+    "matrix_execution_receipt": "P6C_MATRIX_EXECUTION_RECEIPT.json",
+    "matrix_execution_report": "P6C_MATRIX_EXECUTION_REPORT.md",
+    "p6d_scope_proposal": "P6C_P6D_SCOPE_PROPOSAL.md",
+    "pilot_verification_receipt": "P6C_PILOT_VERIFICATION_RECEIPT.json",
+    "pilot_verification_report": "P6C_PILOT_VERIFICATION_REPORT.md",
+    "preaccess_freeze": "P6C_PREACCESS_FREEZE.json",
+    "scientific_decision_report": "P6C_SCIENTIFIC_DECISION.md",
+    "scientific_results_json": "P6C_SCIENTIFIC_RESULTS.json",
+    "task1_independent_verification_receipt": "P6C_TASK1_INDEPENDENT_VERIFICATION_RECEIPT.json",
+    "task1_independent_verification_report": "P6C_TASK1_INDEPENDENT_VERIFICATION_REPORT.md",
+    "task1_qualification_receipt": "P6C_TASK1_QUALIFICATION_RECEIPT.json",
+    "task1_qualification_report": "P6C_TASK1_QUALIFICATION_REPORT.md"
+  },
+  "full_matrix_scope": {
+    "alpha_grid_extended": [
+      1e-07,
+      1e-06,
+      1e-05,
+      0.0001,
+      0.001,
+      0.01,
+      0.1,
+      1.0,
+      10.0,
+      100.0,
+      1000.0,
+      10000.0,
+      100000.0
+    ],
+    "arms": {
+      "A": "extended 13-point alpha grid nested 3-fold inner selection + outer refit at selected alpha",
+      "C": "fixed effective df rho=0.01 300-step bisection on fitting-partition singular values; outer refit at mapped alpha; no inner selection"
+    },
+    "cohort": "12 discovery participants/15 training-role scans",
+    "encoders": [
+      "F1_random_seed11",
+      "F1_random_seed23",
+      "F1_random_seed47",
+      "F1_random_seed89",
+      "F1_random_seed137",
+      "F2_random_seed11",
+      "F2_random_seed23",
+      "F2_random_seed47",
+      "F2_random_seed89",
+      "F2_random_seed137"
+    ],
+    "expected_counts": {
+      "allocations_per_encoder": 192,
+      "analysis_condition_groups_total": 96,
+      "encoders": 10,
+      "pretrained_reused_condition_groups": 16,
+      "random_condition_groups": 80,
+      "random_inner_fit_partitions": 5760,
+      "random_outer_fit_configurations": 3840,
+      "random_ridge_solves_or_equivalent": 78720,
+      "records_per_shard": 96,
+      "task_universe_shards": 40,
+      "total_encoder_allocations": 1920
+    },
+    "fixed_df_rho": 0.01,
+    "manifest": "unchanged P6B0_ALLOCATION_MANIFEST.json SHA-256 692ff8d12b58274d1e4c2ac905ab1c0bd8f951e79edae36676e0f6f7ae44215b",
+    "manifest_unchanged": true,
+    "p6c_allocations_subset": {
+      "allocations_per_encoder": 192,
+      "budgets": [
+        1440,
+        720
+      ],
+      "draws": 12,
+      "n_participants": [
+        3,
+        9
+      ],
+      "total_encoder_allocations": 1920,
+      "universes": 4
+    },
+    "pretrained_reuse": {
+      "enabled": true,
+      "no_target_or_outcome_access_before_preaccess_freeze": true,
+      "refit_pretrained": false,
+      "required_identity_checks": [
+        "P6-B1 full config/preaccess freeze/execution receipt/scientific results/independent replay receipt/cache verification receipt hashes match frozen bindings",
+        "P6-B1 F1_ordered/F2_ordered feature caches for all 15 aliases match P6-B1 extraction receipt hashes",
+        "P6-B1 scoring arrays/results hashes match frozen private bindings and common-reference denominators match independently recomputed P6-C denominators",
+        "P6-B1 pretrained prediction shards for F1_ordered/F2_ordered universes 0-3 hashes match production receipt; subset arm A/C B1440/B720 N3/N9 predictions independently re-scored and match reused P6-B1 metric arrays",
+        "reused pretrained condition groups exactly 16 (F1/F2 x arm A/C x budgets B1440/B720 x N3/N9) with exact allocation/draw/participant identity"
+      ],
+      "source": "verified P6-B1 full matrix private pretrained artifacts/results for F1_ordered/F2_ordered only"
+    },
+    "unique_inner_partitions_full_manifest": 100
+  },
+  "phase": "FULL_BOUNDED_EXECUTION_TASKS_0_4",
+  "preserved_historical_artifacts": {
+    "all_p6b1_and_historical_artifacts_preserved_byte_identically": true,
+    "no_modification_of_p6b1_config_freezes_results_receipts_or_private_root": true,
+    "p6_b1_full_preaccess_freeze_sha256": "9db8403e8d51e7dda174b3ea3e732129733452ea4d4681537cff438ed873c249",
+    "p6_b1_private_reuse_read_only": true,
+    "p6_b1_public_execution_receipt_sha256": "930707abdbfc30bec944eb6130e52b6cd501f903adabb566f0fc2290f42019d0"
+  },
+  "random_encoder_contract": {
+    "all_seeds_reported_no_selection": true,
+    "architecture_parameter_shape_parity": true,
+    "architectures": {
+      "F1": "CBraMod",
+      "F2": "LaBraM_Base"
+    },
+    "fully_random_downstream": true,
+    "historical_p0_dispatch_defect_addressed": "P6-C uses a dedicated P6-C private cache namespace with explicit encoder_id (architecture+seed) in every cache path/meta/index/record and model-state fingerprints bound to Task1 qualification; random arms never load/read checkpoint files and feature dispatch validates encoder_id first and rejects pretrained/random or cross-seed overlap, addressing the historical P0 v1 random-CBraMod cache-dispatch defect.",
+    "inference_contract": {
+      "F1_precision": "model parameters float32; CUDA autocast float16 batch_size=16; pooled output float32",
+      "F2_precision": "model parameters float32; CUDA autocast float16 batch_size=8; pooled output float32; standard_1020 vocab input_chans=[0]+[vocab.index(ch)+1]",
+      "channels_19": [
+        "Fp1",
+        "Fp2",
+        "F7",
+        "F3",
+        "Fz",
+        "F4",
+        "F8",
+        "T7",
+        "C3",
+        "Cz",
+        "C4",
+        "T8",
+        "P7",
+        "P3",
+        "Pz",
+        "P4",
+        "P8",
+        "O1",
+        "O2"
+      ],
+      "eval_mode": true,
+      "feature_dtype": "float32",
+      "feature_shape": [
+        501,
+        800
+      ],
+      "global_pca_or_historical_random_matrix_included": false,
+      "inference_mode": true,
+      "no_dropout": true,
+      "pooling": "F1/F2 ordered19ch: mean across 19 channel tokens then mean over four chronological 4-patch groups -> 800-d float32; same as P6-B1 F1_ordered/F2_ordered",
+      "preprocessing": "identical P6-A1 Track A project-matched F1/F2 release-derived 19-channel 200-Hz full-record 0.5-Hz FIR high-pass + 3201-sample epoch centering; 16x1-s patches (19,16,200); microvolts/100 once; no extra filter",
+      "requires_grad": false,
+      "support_frame_count": 501,
+      "support_frames_inclusive": [
+        33,
+        533
+      ]
+    },
+    "initialization_protocol": {
+      "F1": {
+        "constructor": "official CBraMod() from pinned source; replace proj_out with torch.nn.Identity(); do not call load_state_dict or torch.load checkpoint",
+        "fixed_nonlearned_parameter": "patch_embedding.mask_encoding zero vector requires_grad=False preserved byte-identically",
+        "learned_parameters": "all remaining parameters initialized by official constructor default initialization and official _weights_init under seed",
+        "proj_out_identity": true
+      },
+      "F2": {
+        "constructor": "official labram_base_patch200_200(num_classes=0, use_mean_pooling=False, init_values=0.1) from pinned source; do not call load_state_dict or torch.load checkpoint",
+        "head": "Identity (num_classes=0); excluded identically from both arms",
+        "learned_parameters": "all parameters including TemporalConv patch_embed, cls_token, pos_embed (129x200), time_embed (16x200), 12 transformer blocks/layer-scale gamma/norms initialized by official constructor, trunc_normal_ and _init_weights/fix_init_weight under seed",
+        "tokenizer_audit": "LaBraM pretraining used separate VQ-NSP neural tokenizer (vqnsp.pth) to generate pretraining targets; released downstream modeling_finetune forward uses TemporalConv patch embedding and does not instantiate or invoke the VQ quantizer/codebook; vqnsp.pth is not loaded or used in either pretrained downstream or random downstream arm; primary P6-C control is fully random downstream encoding, NOT tokenizer-only/partially pretrained; tokenizer-only control deferred/not proposed"
+      },
+      "clean_construction": true,
+      "construct_model_on_cpu_before_device_move": true,
+      "rng_seed_order": [
+        "random.seed(seed)",
+        "numpy.random.seed(seed)",
+        "torch.manual_seed(seed)",
+        "if torch.cuda.is_available(): torch.cuda.manual_seed_all(seed)"
+      ]
+    },
+    "no_partial_checkpoint_loading_or_tokenizer_leakage": true,
+    "seeds": [
+      11,
+      23,
+      47,
+      89,
+      137
+    ],
+    "seeds_are_repeated_initialization_controls_not_participants": true,
+    "source_contracts": {
+      "F1": {
+        "checkpoint_loaded_in_random_arm": false,
+        "checkpoint_sha256_public": "0792cb808c14e6b7a2bb2ce1dff379bc47bc54c49a779825bdfeb33bf8157178",
+        "model_source_file": "models/cbramod.py",
+        "model_source_sha256": "caa7c5a0e4acd488a6f625b56f7b54dc4e7190d6b68ef5b76dff2cef86874a14",
+        "repo_revision": "b9e961003214326972c567eff390e75b0287e32a"
+      },
+      "F2": {
+        "checkpoint_loaded_in_random_arm": false,
+        "checkpoint_sha256_public": "7c50583826afac76c4ab18f43d958df40496c8229accc09ed6a227c9bb57c37c",
+        "model_source_file": "modeling_finetune.py",
+        "model_source_sha256": "7b3514c9a661ebd417a2dd9834a9f2fab0a2e518c8212c73ebebaaa165c29d88",
+        "readme_sha256": "e5f410f36a9f97601dfef910958ed7a605f35b4ad1cae3d1d93793e61a17ba40",
+        "repo_revision": "c431221e6cfd23dbfa9950e0180682fb322b0548"
+      }
+    }
+  },
+  "resource_ledger": {
+    "all_failed_attempts_and_verification_counted": true,
+    "caps": {
+      "acmmm_modification": false,
+      "cpu_core_hours": 12.0,
+      "gpu_hours_a6000": 4.0,
+      "gpu_job_walltime_minutes": 30,
+      "max_concurrent_a6000_gpus": 1,
+      "neural_training": false,
+      "new_checkpoints": 0,
+      "new_payload_bytes": 0,
+      "new_source_dependency_bytes": 0,
+      "peak_new_p6c_private_storage_bytes": 10000000000,
+      "shared_env_edits": 0
+    },
+    "planned_fit_artifact_bytes": 1693409280,
+    "planned_prediction_bytes": 1846886400,
+    "planned_random_cache_allowance_bytes": 300600000,
+    "planned_refined_raw_bytes": 3840895680,
+    "planned_streaming_no_native_token_cache": true,
+    "stop_if_exceeds_caps": true
+  },
+  "role_and_exposure_guards": {
+    "acmmm_isolation": "ACM MM sealed/reserved data/artifacts isolated; no modification/transfer",
+    "allowed_cohort": "existing 12-participant/15-training-scan NeuroBOLT discovery cohort only",
+    "allowed_role": "training role only",
+    "blocked_families": {
+      "F3_EEGPT": "blocked technical gate",
+      "F4_REVE": "blocked technical gate/license"
+    },
+    "development_partition": "CLOSED; never read/used/selected",
+    "extraction_target_free": true,
+    "fail_closed_on": [
+      "unauthorized/wrong-role/dev/exposed-test scan",
+      "missing/stale/invalid config/code/source/checkpoint/environment/feature/target/predeclaration/receipt hash",
+      "pretrained-weight contamination or checkpoint load in random arm",
+      "partial/missing/duplicate/nonfinite feature or cache",
+      "role guard failure",
+      "reference-variance leakage into fitting/selection/scaling/df",
+      "tolerance failure, cap exceedance, seed replacement/selection, or outcome-dependent tuning/exclusion"
+    ],
+    "former_locked_test_partition": "EXPOSED by prior P5-B1 and unavailable; never read/used as independent confirmation",
+    "preserved_limitations": [
+      "UBM overlap UNKNOWN_INSUFFICIENT_DISCLOSURE; Track B not qualified; Brain-OF dataset-count discrepancy/deterministic fp32 deviation; F3/F4 blockers; P7-A1a TECHNICAL_NO_GO; development CLOSED; former locked-test EXPOSED/unavailable",
+      "P6-C does not claim M1/M2 pretraining-specific controls or four-architecture random-control evidence"
+    ],
+    "public_privacy": "public artifacts contain no participant/scan identifiers, raw signals, individual predictions, target arrays, private paths/hashes, credentials or checkpoints; private caches/artifacts/predictions/logs stay outside Git",
+    "target_access_scope": "training-role targets of 12 discovery participants/15 training-role scans only for authorized P6-C scoring/replay and pretrained P6-B1 reuse verification; target arrays never persisted; no development/former-test target access"
+  },
+  "schema": "p6c-frozen-config-v1",
+  "stage": "P6-C",
+  "starting_commit": "0fc739906c33c1b6fbd9c73c4d389dcd07d01e54",
+  "status": "P6C_BOUNDED_EXECUTION_AUTHORIZED_STOP_AFTER_P6C_P6D_P7_NOT_AUTHORIZED",
+  "title": "Architecture-matched fully random downstream pretraining controls for F1 CBraMod and F2 LaBraM on the NeuroBOLT discovery cohort",
+  "verification_tolerances": {
+    "achieved_df_max_abs": 1e-08,
+    "aggregation_tol": 1e-10,
+    "alpha_normalized_max_rel": 1e-07,
+    "architecture_parameter_shapes_dtypes_exact": true,
+    "architecture_state_keys_exact": true,
+    "arm_c_target_df_max_rel": 1e-06,
+    "batch_consistency_F1_atol": 0.005,
+    "batch_consistency_F1_rtol": 0.01,
+    "batch_consistency_F2_atol": 0.02,
+    "batch_consistency_F2_rtol": 0.02,
+    "bootstrap_interval_abs_tol": 1e-12,
+    "checkpoint_loaded_random_exact": false,
+    "coefficient_max_abs": 1e-06,
+    "common_reference_counterfactual_fit_change_max_abs": 1e-12,
+    "constant_diagnostic_abs_tol": 1e-12,
+    "decision_classification": "exact label equality",
+    "distinct_seed_state_fingerprint_exact": true,
+    "feature_cache_hash_exact": true,
+    "feature_dtype": "float32",
+    "feature_shape": [
+      501,
+      800
+    ],
+    "feature_values_finite_exact": true,
+    "fixed_nonlearned_tensors_exact": true,
+    "forward_parity_F1_atol": 0.0001,
+    "forward_parity_F1_rtol": 0.001,
+    "forward_parity_F2_atol": 0.0001,
+    "forward_parity_F2_rtol": 0.001,
+    "intercept_max_abs": 1e-08,
+    "metric_abs_tol": 1e-08,
+    "metric_rel_tol": 1e-08,
+    "participant_values_abs_tol": 1e-08,
+    "prediction_max_abs": 1e-05,
+    "prediction_max_rel": 1e-05,
+    "repeat_determinism_F1_atol": 0.0001,
+    "repeat_determinism_F1_rtol": 0.001,
+    "repeat_determinism_F2_atol": 0.0001,
+    "repeat_determinism_F2_rtol": 0.001,
+    "same_seed_state_fingerprint_exact": true,
+    "scaler_mean_max_abs": 1e-10,
+    "scaler_scale_max_abs": 1e-10,
+    "selected_alpha": "exact equality",
+    "selection_curve_max_abs": 1e-06,
+    "source": "P6-B1 frozen numeric tolerances reused; P6-A1 F1/F2 precision/parity tolerances reused; random initialization/fingerprint checks exact unless stated"
+  }
+}
