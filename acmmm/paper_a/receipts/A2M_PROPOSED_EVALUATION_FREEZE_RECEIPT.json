@@ -1,0 +1,449 @@
+{
+  "schema_version": "paper_a_a2m_proposed_evaluation_freeze_receipt_v1",
+  "status": "PROPOSED_EVALUATION_PROTOCOL_FROZEN_NOT_EXECUTED_PENDING_PROVIDER_GROUP_METADATA_AND_APPROVAL",
+  "date": "2026-12-20",
+  "base_head": "ae771b4f8f48213ba91904127bd4f80a761dcf24",
+  "upstream_receipt_hashes": {
+    "A2M_PROVENANCE_RECEIPT.json": "6a5084aa513caf41c4d655429a18783cbc3bf0031211262156bc2dd214b05ace",
+    "A2M_BENCHMARK_PARTITION_AUDIT_RECEIPT.json": "161d83f45ea9382450cb2ca445c33f36fc43420fe17ac506e7b45afc3edd5a7a",
+    "A2M_BASELINE_FIDELITY_RECEIPT.json": "79c1b8945b3106e1121bdba0b97a969af0151502d74eb95b6dbe19d058cf57c3",
+    "A2M_ADAPTER_QUALIFICATION_RECEIPT.json": "3bcfbe772da4ce094378d0eb29771f1c5cc9ba13b73006b202f983b66e73091b"
+  },
+  "protocol": {
+    "schema_version": "paper_a_a2m_proposed_evaluation_protocol_v1",
+    "status": "PROPOSED_EVALUATION_PROTOCOL_FROZEN_NOT_EXECUTED_PENDING_PROVIDER_GROUP_METADATA_AND_APPROVAL",
+    "date": "2026-12-20",
+    "base_head": "ae771b4f8f48213ba91904127bd4f80a761dcf24",
+    "upstream_receipt_hashes": {
+      "A2M_PROVENANCE_RECEIPT.json": "6a5084aa513caf41c4d655429a18783cbc3bf0031211262156bc2dd214b05ace",
+      "A2M_BENCHMARK_PARTITION_AUDIT_RECEIPT.json": "161d83f45ea9382450cb2ca445c33f36fc43420fe17ac506e7b45afc3edd5a7a",
+      "A2M_BASELINE_FIDELITY_RECEIPT.json": "79c1b8945b3106e1121bdba0b97a969af0151502d74eb95b6dbe19d058cf57c3",
+      "A2M_ADAPTER_QUALIFICATION_RECEIPT.json": "3bcfbe772da4ce094378d0eb29771f1c5cc9ba13b73006b202f983b66e73091b"
+    },
+    "preserved_historical_status": {
+      "a2l_final_status": "A2_L_COMPLETE_VERIFIED_STOP_AFTER_A2L",
+      "a2l_final_classification": "NOT_QUALIFIED",
+      "a2l_no_lsmi_refit": true,
+      "gate_i_outcome_preserved": "GATE_I_DESCRIPTIVE_SCREENING_NOT_MET",
+      "gate_d_scientifically_established": false,
+      "mustard_is_not_assumed_interaction_positive": true
+    },
+    "current_a2m_execution_status": {
+      "real_data_fitting_or_scoring_executed": false,
+      "confirmation_role_established_or_accessed": false,
+      "real_data_scoring_stopped_before_execution": true,
+      "abstention_code": "ROLE_GROUP_ISOLATION_UNQUALIFIED_ABSTAIN",
+      "executable_proposal_prepared": true
+    },
+    "prerequisites_before_any_future_scoring": {
+      "hard_preconditions": [
+        "Separate explicit researcher approval and fresh scoped/resource receipts.",
+        "Provider/official author-supplied reliable episode and source-video identifiers for every row (or authoritative mapping), with versioned checksum/manifest and license/provenance; zero raw television footage acquisition.",
+        "Frozen role-group manifest where source_train, source_select, source_assess, development_assess and sealed confirmation_assess are disjoint across show, speaker, episode_id, normalized utterance, context-overlap component/context fingerprints; role sizes/class/group powers meet predeclared minima; if any family cannot be constructed honestly, block rather than fabricate group IDs.",
+        "Role-scoped caches/manifests built and hash-bound per role; monolithic cache must be split so confirmation features/labels never enter modeling code; independent fail-closed guard tests reject wrong-role/cross-role/duplicate/stale/oracle access.",
+        "Resolve official baseline fidelity gaps: obtain/provide exact missing PID synthetic/experiments2 datasets.pickle+results.pickle or freeze an official-provider extract with checksums; obtain official BATCH notebook external artifacts or freeze an audited adaptation of the drop_last/batching/CUDA path with parity proof; document MultiBench 371/81/300 feature-extractor lineage or label transcript as released-code bridge with limitations.",
+        "Freeze all code/config/seed/calibration/EMAP/PID/model-selection protocol hashes before development scoring; lock confirmation role cryptographically/sealed before any development scoring; single confirmation pass only under separate approval."
+      ],
+      "minimum_proposed_role_feasibility_criteria": {
+        "required_roles": [
+          "source_train",
+          "source_select",
+          "source_assess",
+          "development_assess",
+          "confirmation_assess"
+        ],
+        "each_role_nonempty": true,
+        "each_role_both_classes_present": true,
+        "each_role_min_episode_groups": 2,
+        "each_role_min_rows": 20,
+        "each_role_min_rows_per_class": 5,
+        "strict_disjoint_group_families": [
+          "show",
+          "speaker",
+          "episode_id",
+          "normalized_utterance",
+          "context_overlap_component"
+        ],
+        "if_infeasible_action": "ROLE_PARTITION_INFEASIBLE_ABSTAIN_STOP_BEFORE_SCORING"
+      },
+      "confirmation_sealing": {
+        "physical_or_cryptographic_sealing_required": true,
+        "manifest_hash_and_role_cache_hash_frozen_before_development": true,
+        "single_authorized_confirmation_pass_only": true,
+        "no_exposed_role_reuse_as_confirmation": true,
+        "no_outcome_driven_reruns_or_threshold_edits": true,
+        "independent_role_guard_negative_tests_required": [
+          "wrong_role_row",
+          "confirmation_feature_access",
+          "cross_role_group_overlap",
+          "duplicate_id",
+          "duplicate_utterance",
+          "context_component_leak",
+          "stale_manifest_hash",
+          "monolithic_cache_access"
+        ]
+      }
+    },
+    "official_baseline_reproduction_plan": {
+      "primary_official_target": {
+        "name": "NeurIPS-2023 PID/MultiBench MUStARD processed-cache baseline",
+        "processed_cache": {
+          "file": "MultiBench official sarcasm.pkl (provider Google Drive id 1EMBUmUL5B0PTncGx3L-sBElGOmjFbr_h, official size 207,565,218 B)",
+          "acquired_local_sha256": "dc92424f98f1ac4adca3ec50291f442b08efbad0d741307ed06c50eec74c95d5",
+          "rows": 690,
+          "official_splits": {
+            "train": 414,
+            "valid": 138,
+            "test": 138
+          },
+          "modality_order": {
+            "0": "vision",
+            "1": "audio",
+            "2": "text"
+          },
+          "feature_dimensions": {
+            "vision": 371,
+            "audio": 81,
+            "text": 300
+          },
+          "label_convention": "official MultiBench sarcasm: +1 sarcastic vs -1 non-sarcastic; loader class flag>0 -> 1 else 0; binary classes 0/1",
+          "loader_drops_3_text_empty_rows": true,
+          "official_multibench_loader_has_no_extreme_vision_filter": true
+        },
+        "modality_grouping_for_published_pid_analysis": {
+          "pairs": {
+            "sarcasm01": [
+              "vision",
+              "audio"
+            ],
+            "sarcasm02": [
+              "vision",
+              "text"
+            ],
+            "sarcasm12": [
+              "audio",
+              "text"
+            ]
+          },
+          "mapping_basis": "code-derived convention from MultiBench Affectdataset [vision,audio,text] order and PID bounds_real named modality pairs; PID results.csv abbreviates 01/02/12 without explicit named table; label caveat in all outputs",
+          "full_three_modality_group": [
+            "vision",
+            "audio",
+            "text"
+          ],
+          "synib_mustard_vt_is_separate_adapted_not_official_pid_baseline": true
+        },
+        "batch_estimator_literal_configuration": {
+          "estimator": "official PID CEAlignmentInformation/CEAlignment/critic_ce_alignment (estimators/batch_estimates.ipynb + ce_alignment_information.py)",
+          "batch_size": 256,
+          "discriminator_mlp_hidden_dim": 32,
+          "discriminator_layers_argument": 3,
+          "discriminator_activation": "relu",
+          "discriminator_optimizer": "Adam(lr=1e-3)",
+          "alignment_hidden_dim": 32,
+          "alignment_embed_dim": 10,
+          "alignment_layers_argument": 3,
+          "alignment_activation": "relu",
+          "alignment_optimizer": "Adam(align_parameters, lr=1e-3)",
+          "discriminator_epochs_default": 40,
+          "ce_epochs_default": 10,
+          "notebook_example_call": {
+            "discrim_epochs": 40,
+            "ce_epochs": 8
+          },
+          "sinkhorn_max_iterations": 500,
+          "sinkhorn_atol": 0.01,
+          "exact_notebook_is_mosei_example": true,
+          "must_resolve_before_execution": [
+            "external MOSEI/pickle dependence or documented MUStARD execution wrapper",
+            "drop_last=True test loader incompatibility for split 138<256",
+            "CUDA requirement vs authorized CPU/GPU budget",
+            "seed/initialization/checkpoint/random-state protocol"
+          ]
+        },
+        "fusion_architectures_and_model_selection": {
+          "official_published_results_fixture": "PID synthetic/model_selection/results.csv",
+          "sarcasm_pairs_in_results_csv": [
+            "sarcasm01",
+            "sarcasm02",
+            "sarcasm12"
+          ],
+          "methods_present_in_sarcasm_rows": {
+            "sarcasm01": [
+              "additive",
+              "agree",
+              "align",
+              "early_fusion",
+              "elem",
+              "lower",
+              "mi",
+              "outer"
+            ],
+            "sarcasm02": [
+              "additive",
+              "agree",
+              "align",
+              "early_fusion",
+              "elem",
+              "lower",
+              "mi",
+              "outer"
+            ],
+            "sarcasm12": [
+              "additive",
+              "agree",
+              "align",
+              "early_fusion",
+              "elem",
+              "lower",
+              "mi",
+              "outer"
+            ]
+          },
+          "published_dataset_pid_rows": {
+            "sarcasm01": {
+              "R": 0.13897798270621006,
+              "U1": 0.011877762823042586,
+              "U2": 0.014874411390546792,
+              "S": 0.20343665623725246
+            },
+            "sarcasm02": {
+              "R": 0.13867465545033503,
+              "U1": 0.010734627613323378,
+              "U2": 0.015180203579565224,
+              "S": 0.33586827021206883
+            },
+            "sarcasm12": {
+              "R": 0.14303847036997697,
+              "U1": 0.006366768520297835,
+              "U2": 0.007814059491009587,
+              "S": 0.3671213343146194
+            }
+          },
+          "official_model_selection_notebook": "PID synthetic/model_selection/model_selection.ipynb (and analysis.ipynb)",
+          "official_selection_procedure": {
+            "normalize_pid_profiles": "divide each [R,U1,U2,S] profile by its four-component sum",
+            "match_real_to_synthetic_reference": "L1 distance to old synthetic/experiments2 dataset PID profiles; top-3 synthetic datasets' highest-accuracy methods define selected model set",
+            "evaluate": "selected best method test accuracy / oracle-best method test accuracy * 100; official recorded sarcasm relative scores 100.0 (sarcasm01, sarcasm02), 96.90721649484544 (sarcasm12); oracle-best accuracies 0.615942028985507, 0.695652173913043, 0.702898550724637",
+            "missing_external_assets_blocker": [
+              "synthetic/experiments2/datasets.pickle",
+              "synthetic/experiments2/results.pickle"
+            ]
+          },
+          "exact_vs_adapted_rule": "Exact official reproduction requires resolving missing external assets and exact loader/estimator parity with independent replay; adapted SynIB V+T / corrupt-filter / drop_last-fixed / CPU variants must be labeled adapted and never substituted silently for the NeurIPS-2023 baseline."
+        }
+      },
+      "secondary_official_mustard_repo_svm_audit": {
+        "status": "SOURCE_AUDITED_NOT_PRIMARY_UNTIL_EXTERNAL_FEATURES_AND_SPLIT_CONFLICT_RESOLVED",
+        "external_features_not_acquired": [
+          "BERT_text_features.zip 565,821,676 B",
+          "visual resnet_pool5 HDF5 730,215,544 + 1,928,098,936 B",
+          "raw video mmsd_raw_data.zip 1,403,183,019 B prohibited"
+        ],
+        "split_conflict": "official data_loader speaker_independent_split code tests show==FRIENDS while docstring says Train Friends/TGG/Sa Test TBBT; do not claim exact speaker-independent reproduction until resolved"
+      }
+    },
+    "additive_vs_nonadditive_predictive_utility_plan": {
+      "reuse_paper_a_infrastructure": [
+        "PaperABundle/Q0 safeguards",
+        "benchmark adapter role isolation",
+        "source_train-only fitting and source_select-only selection",
+        "group-macro unclipped NLL primary metric",
+        "capacity matching and calibration contracts"
+      ],
+      "candidate_pool_proposed": {
+        "additive": [
+          "add_indep",
+          "add_joint",
+          "add_cap",
+          "frozen_selected_add_plus_res"
+        ],
+        "nonadditive": [
+          "int_erm",
+          "lowrank_bilinear"
+        ],
+        "unimodal_reference_only": [
+          "unimodal_a",
+          "unimodal_b"
+        ],
+        "seeds": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "selection_rule": "source_select group-macro unclipped NLL; selection frozen before assessment/confirmation; no selection on assessment outcomes or diagnostic agreement"
+      },
+      "primary_utility_contrast": "Delta_nonadd = R_select(best_additive) - R_select(best_nonadditive), positive favors non-additive predictive utility; report per-seed/per-group and paired group-bootstrap CIs; no interaction-positive claim without predeclared thresholds/confirmation.",
+      "shortcut_nuisance_controls": [
+        "unimodal modality-only",
+        "metadata/show/speaker-only controls where applicable",
+        "label permutation/null",
+        "context-only/text-only/audio-only/vision-only diagnostic controls",
+        "confirmation group leakage negative guards"
+      ],
+      "no_claim_from_a2m": "A2-M performs no fitting/scoring and makes no predictive utility or positive-control claim."
+    },
+    "matched_support_diagnostic_disagreement_plan": {
+      "reuse_paper_a_emap": {
+        "official_emap_commit": "b14bed3dbb4b2bba417fa4974f113506e596483c",
+        "emap_py_sha256": "7596430f0e66883bde53310c8c85ca15809abfdaa5e2f99db638248ebc82014e",
+        "max_n": 300,
+        "subset_selection": "frozen source_select/group-aware matched support with identical roles/subsets across comparators",
+        "no_license_claim": true
+      },
+      "diagnostics_compared_as_distinct": {
+        "PID": "official discrete PID ECOS/CLARABEL estimator never SCS; source_train-only KMeans discretization; identity/constraint gates",
+        "LSMI": "official continuous LSMI; A2-L real-data qualification preserved NOT_QUALIFIED; no refit in A2-M; future LSMI use requires separate approval and estimator abstention",
+        "EMAP": "matched-support calibrated gap; minimum 20 rows/5 groups else abstain",
+        "predictive_utility": "source_select/held-out group-macro unclipped NLL calibrated only source_train/source_select"
+      },
+      "diagnostic_disagreement_reporting": "Report diagnostic ranking agreement, sign/ranking disagreement and regret separately; never treat diagnostics as interchangeable; never select on diagnostic score without predeclared rule.",
+      "preserve_a2l_not_qualified": "A2-L final classification NOT_QUALIFIED and receipts hashes preserved; no LSMI refit or claim of positive LSMI result on MUStARD."
+    },
+    "published_pid_model_selection_plan": {
+      "exact_reproduction_requires": [
+        "missing experiments2 synthetic datasets/results artifacts",
+        "frozen mapping of published results.csv sarcasm01/02/12 rows to modality-pair convention",
+        "no assessment/confirmation tuning of model-selection rule"
+      ],
+      "adapted_extension": "Apply the same predeclared PID-profile matching/top-3 selection rule to a future frozen MUStARD development protocol only after role freeze, labeling it adapted (not exact paper reproduction); report selection regret vs oracle-best on confirmation.",
+      "forbidden": [
+        "selecting methods on assessment/confirmation accuracy",
+        "claiming exact reproduction from results.csv alone without end-to-end artifact parity"
+      ]
+    },
+    "group_aware_uncertainty_and_selection_regret_plan": {
+      "primary_metric": "group-macro unclipped NLL (nats) with cluster bootstrap over episode_id primary groups, and show/speaker cluster sensitivity reported separately; no significance claims if independent group count below predeclared threshold",
+      "bootstrap": {
+        "seed": 0,
+        "n_resamples": 10000,
+        "resampling_unit": "episode_id with show/speaker sensitivity"
+      },
+      "selection_regret": "Regret_rule = R_confirmation(selected_candidate_rule) - min_c R_confirmation(c) over eligible fusion candidates; post-hoc oracle used only for evaluation, never selection",
+      "recommended_rule_thresholds_proposed_not_executed": {
+        "mean_confirmation_regret_max_nats": 0.02,
+        "group_bootstrap_95pct_ci_upper_regret_max_nats": 0.05,
+        "worst_seed_or_fold_regret_max_nats": 0.1
+      },
+      "reporting": [
+        "per-seed and per-group regret",
+        "paired rule regret differences",
+        "win/loss/tie",
+        "fraction selecting oracle-best",
+        "all non-selected scores",
+        "cost per rule"
+      ]
+    },
+    "estimator_abstention_rules": {
+      "global_abstention": {
+        "ROLE_GROUP_ISOLATION_UNQUALIFIED_ABSTAIN": "if required show/speaker/episode/context group identities or strict disjoint roles cannot be constructed/verified, abstain and stop before scoring",
+        "BASELINE_FIDELITY_BLOCKED_ABSTAIN": "if official baseline artifacts/loader/estimator parity cannot be resolved and labeled exact vs adapted, abstain from official reproduction claims",
+        "CONFIRMATION_SEAL_FAILURE_ABSTAIN": "any confirmation access/leak/stale seal or group overlap -> stop/abstain and preserve failure evidence"
+      },
+      "estimator_specific_abstention": {
+        "LSMI": {
+          "status_preserved": "A2-L NOT_QUALIFIED",
+          "abstain_if": [
+            "qualification status remains NOT_QUALIFIED or not separately approved/requalified",
+            "held-out CE ceiling/identity/state/negative-component validity fails",
+            "refit without separate approval"
+          ],
+          "action": "ABSTAIN / descriptive-only if separately approved; never recommend model using unqualified LSMI or refit in A2-M"
+        },
+        "PID": {
+          "abstain_if": [
+            "ECOS/CLARABEL solver validity fails or constraint/identity tolerances violated",
+            "SCS fallback required",
+            "discretization/group support invalid"
+          ],
+          "action": "ABSTAIN"
+        },
+        "EMAP": {
+          "abstain_if": [
+            "matched subset <20 rows or <5 groups",
+            "non-interior calibration or projection replay failure",
+            "actual changed feature control invalid"
+          ],
+          "action": "EMAP_DIAGNOSTIC_UNQUALIFIED_ABSTAIN"
+        },
+        "CAL_UTIL": {
+          "abstain_if": [
+            "calibration boundary |logT|>2.99",
+            "non-finite metrics",
+            "insufficient group/class coverage"
+          ],
+          "action": "CALIBRATION_OR_SUPPORT_ABSTAIN"
+        }
+      },
+      "combined_rule": "If any required diagnostic for a selection rule abstains, that rule MUST ABSTAIN; report all numeric diagnostics/abstentions without dropping failures; no unqualified estimator may select a model or support a positive claim."
+    },
+    "resource_accounting_and_stop_boundaries": {
+      "current_a2m_caps": {
+        "cpu_core_hours": 6.0,
+        "gpu_a6000_hours": 0.0,
+        "feature_transfer_bytes": 500000000,
+        "additional_storage_bytes": 2147483648,
+        "new_packages": 0,
+        "backbone_training": 0,
+        "real_data_fitting_scoring": 0,
+        "confirmation_access": 0
+      },
+      "proposed_future_caps_requiring_separate_approval": {
+        "cpu_core_hours_max": 200.0,
+        "gpu_a6000_hours_max": 20.0,
+        "additional_storage_bytes_max": 21474836480,
+        "new_pretrained_downloads": 0,
+        "new_packages": 0,
+        "confirmation_access": "only after separate explicit authorization and sealed protocol freeze",
+        "raw_video_footage": 0
+      },
+      "stop_after_a2m": "No A2-ME, P4 confirmation, P5 acquisition, additional benchmarks, confirmation unsealing, LSMI refit, or TIL-2 in A2-M; stop after closeout."
+    },
+    "verification_requirements_for_future_execution": [
+      "Zero-production-import independent replay of role/manifest hashes, adapter outputs, features, baselines, diagnostics, model election, uncertainty/regret and abstention logic.",
+      "Fail-closed tamper tests on role isolation, confirmation exclusion, duplicate/context leakage, group disjointness, stale hashes, and estimator abstention triggers.",
+      "Complete Paper A + relevant legacy tests before commit/push and after closeout; all failures/logs preserved and counted."
+    ]
+  },
+  "protocol_canonical_sha256": "0509bba0ec35412c9f840149d09f46874fa947ef01f752acdca7ae98e87aee7f",
+  "validation_checks": {
+    "status_proposal_not_executed": true,
+    "a2l_not_qualified_preserved": true,
+    "gate_i_not_met_preserved": true,
+    "gate_d_false_preserved": true,
+    "no_interaction_positive_assumption": true,
+    "no_current_fitting_scoring_or_confirmation": true,
+    "hard_prerequisites_include_episode_metadata_and_role_disjointness": true,
+    "role_feasibility_fail_closed": true,
+    "confirmation_sealing_required": true,
+    "modality_pairs_and_caveat_present": true,
+    "batch_config_literal_present": true,
+    "model_selection_procedure_and_penalty_present": true,
+    "additive_vs_nonadditive_plan_present": true,
+    "matched_support_disagreement_plan_present": true,
+    "pid_model_selection_plan_forbids_assessment_tuning": true,
+    "group_uncertainty_regret_plan_present": true,
+    "estimator_abstention_rules_cover_all": true,
+    "lsmi_abstention_from_not_qualified_present": true,
+    "resource_caps_and_stop_boundary_present": true
+  },
+  "all_validation_checks_passed": true,
+  "historical_preserved_hashes": {
+    "A1E1C_FINAL_VERIFICATION_RECEIPT.json": "a66f164d1682b6cbabe36c2a2a02f5b245d1f15bd1eb43ff01faf19654e0872c",
+    "A2P_FINAL_VERIFICATION_RECEIPT.json": "55647dd63f30509d75228c4e44795266fcecb48a1f33463d10dbbe57c184a557",
+    "A2L_FINAL_VERIFICATION_RECEIPT.json": "fbcffa5d9208a475df24245081e7df12668591575a5ff1f12eb8d9ab46b59677",
+    "A2L_L2_REAL_DATA_QUALIFICATION_RECEIPT.json": "eb54ca8847ff1dc44287fa0a3c2414b064a773945428d30856fefd10b30f0f45",
+    "A2L_L3_INDEPENDENT_REPLAY_RECEIPT.json": "5aaa8a1fa8588531f8023d4cf710c279f03dbff634c305275bdc77b632c4b803",
+    "A2L_RESOURCE_ACCOUNTING_RECEIPT.json": "77ea2eb1107260ed0d2e6744165a6b8199e96cff01d1785cb99361f7427ff1b0"
+  },
+  "classification": "PARTIALLY_READY",
+  "no_fitting_scoring_or_confirmation_access": true,
+  "gpu_hours": 0.0,
+  "private_results_sha256": "68b5a2a1e9a96d3a7c72b624ff0caf142dfedaba1045cd607c34d9fdc86320de",
+  "private_artifact_namespace": "acmmm-data/paper_a-a2m/proposed_freeze_v1",
+  "cpu_seconds_self": 0.091452,
+  "cpu_seconds_children": 0.043325,
+  "wall_seconds": 0.005180835723876953
+}

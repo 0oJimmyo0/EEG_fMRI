@@ -1,0 +1,448 @@
+{
+  "schema_version": "paper_a_a2m_adapter_qualification_receipt_v1",
+  "status": "A2M_SYNTHETIC_ADAPTER_QUALIFIED_NONSCORING_FEATURE_CHECKS_COMPLETED",
+  "date": "2026-12-20",
+  "base_head": "ae771b4f8f48213ba91904127bd4f80a761dcf24",
+  "provenance_public_receipt_sha256": "6a5084aa513caf41c4d655429a18783cbc3bf0031211262156bc2dd214b05ace",
+  "partition_public_receipt_sha256": "161d83f45ea9382450cb2ca445c33f36fc43420fe17ac506e7b45afc3edd5a7a",
+  "classification": "PARTIALLY_READY",
+  "adapter": {
+    "class": "MUSTARDAdapter",
+    "schema_version": "paper_a_a2m_mustard_adapter_v1",
+    "code_sha256": "af5277525533b6d9bad5d0f32f4ce7ac0650499d6a4a3f24f7f5260d5eab43cb",
+    "required_record_fields": [
+      "id",
+      "utterance",
+      "label",
+      "role",
+      "split",
+      "show",
+      "speaker",
+      "episode_id"
+    ],
+    "required_group_families_role_disjoint": [
+      "show",
+      "speaker",
+      "episode_id",
+      "normalized_utterance"
+    ],
+    "official_splits": [
+      "train",
+      "valid",
+      "test"
+    ],
+    "official_task": "binary sarcasm (0/1)",
+    "fails_closed_on_missing_episode_id": true
+  },
+  "synthetic_qualification": {
+    "all_passed": true,
+    "positive_checks": {
+      "valid_synthetic_5role_conversion_succeeded": true,
+      "bundle_roles_all_five": true,
+      "bundle_group_role_disjoint_validated": true,
+      "development_bundle_excludes_confirmation_assess": true,
+      "manifest_and_feature_hashes_recorded": true,
+      "role_class_coverage_reported": true
+    },
+    "negative_checks": [
+      {
+        "name": "missing_episode_id_field",
+        "passed": true,
+        "error_type": "ValueError",
+        "error_message": "MUStARD record 0 missing required fields ['episode_id']"
+      },
+      {
+        "name": "empty_episode_id",
+        "passed": true,
+        "error_type": "ValueError",
+        "error_message": "Empty episode_id in MUStARD record 0"
+      },
+      {
+        "name": "missing_speaker_field",
+        "passed": true,
+        "error_type": "ValueError",
+        "error_message": "MUStARD record 0 missing required fields ['speaker']"
+      },
+      {
+        "name": "duplicate_id",
+        "passed": true,
+        "error_type": "ValueError",
+        "error_message": "Duplicate MUStARD id detected"
+      },
+      {
+        "name": "duplicate_normalized_utterance",
+        "passed": true,
+        "error_type": "ValueError",
+        "error_message": "Duplicate normalized MUStARD utterance detected"
+      },
+      {
+        "name": "cross_role_show_leakage",
+        "passed": true,
+        "error_type": "ValueError",
+        "error_message": "Role/group leakage in family show between source_select and source_train: ['synthetic_show_0']"
+      },
+      {
+        "name": "cross_role_speaker_leakage",
+        "passed": true,
+        "error_type": "ValueError",
+        "error_message": "Role/group leakage in family speaker between source_select and source_train: ['synthetic_speaker_0_0']"
+      },
+      {
+        "name": "cross_role_episode_leakage",
+        "passed": true,
+        "error_type": "ValueError",
+        "error_message": "Role/group leakage in family episode_id between source_select and source_train: ['synthetic_episode_0_0']"
+      },
+      {
+        "name": "label_outside_binary",
+        "passed": true,
+        "error_type": "ValueError",
+        "error_message": "MUStARD label outside 0/1 in record 0"
+      },
+      {
+        "name": "bool_label_rejected",
+        "passed": true,
+        "error_type": "ValueError",
+        "error_message": "MUStARD label must be integer in record 0"
+      },
+      {
+        "name": "string_label_rejected",
+        "passed": true,
+        "error_type": "ValueError",
+        "error_message": "MUStARD label must be integer in record 0"
+      },
+      {
+        "name": "invalid_role",
+        "passed": true,
+        "error_type": "ValueError",
+        "error_message": "Invalid Paper A role 'test_role' in MUStARD record 0"
+      },
+      {
+        "name": "invalid_split",
+        "passed": true,
+        "error_type": "ValueError",
+        "error_message": "Invalid official split 'confirmation' in MUStARD record 0"
+      },
+      {
+        "name": "nonfinite_feature",
+        "passed": true,
+        "error_type": "ValueError",
+        "error_message": "Non-finite MUSTARD feature values"
+      },
+      {
+        "name": "feature_row_identity_drift",
+        "passed": true,
+        "error_type": "ValueError",
+        "error_message": "MUSTARD feature/sample row identity mismatch or order drift"
+      },
+      {
+        "name": "feature_row_count_mismatch",
+        "passed": true,
+        "error_type": "ValueError",
+        "error_message": "MUSTARD feature array shape/row mismatch"
+      },
+      {
+        "name": "nonnumeric_feature",
+        "passed": true,
+        "error_type": "ValueError",
+        "error_message": "MUSTARD features must be numeric"
+      },
+      {
+        "name": "missing_source_version",
+        "passed": true,
+        "error_type": "ValueError",
+        "error_message": "MUSTARD manifest requires provenance.source_version"
+      },
+      {
+        "name": "official_metadata_missing_episode_fails_closed",
+        "passed": true,
+        "error_type": "ValueError",
+        "error_message": "MUStARD record 0 missing required fields ['episode_id']"
+      }
+    ],
+    "n_positive_checks": 6,
+    "n_negative_checks": 19,
+    "n_negative_checks_passed": 19,
+    "synthetic_rows": 20,
+    "synthetic_roles": [
+      "source_train",
+      "source_select",
+      "source_assess",
+      "development_assess",
+      "confirmation_assess"
+    ],
+    "synthetic_modality_dims": {
+      "modality_a": 4,
+      "modality_b": 3
+    },
+    "development_bundle_excludes_confirmation_assess": true,
+    "manifest_sha256": "e27d266414a5dc0a28d771b8ce2692825c785df038855952e8b60179ddfae862",
+    "feature_sha256": "d162a99441e23d455d4ca535838a50861f824b3e7ef093c0f3397135937654f0",
+    "role_class_coverage": {
+      "selected_roles": [
+        "source_train",
+        "source_select",
+        "source_assess",
+        "development_assess",
+        "confirmation_assess"
+      ],
+      "required_roles": [
+        "source_train",
+        "source_select",
+        "source_assess",
+        "development_assess"
+      ],
+      "all_roles_present": true,
+      "per_role": {
+        "source_train": {
+          "n_rows": 4,
+          "n_groups": 4,
+          "n_classes_present": 2,
+          "classes_present": [
+            0,
+            1
+          ],
+          "missing_classes": [],
+          "required_all_classes": true,
+          "all_classes_present": true
+        },
+        "source_select": {
+          "n_rows": 4,
+          "n_groups": 4,
+          "n_classes_present": 2,
+          "classes_present": [
+            0,
+            1
+          ],
+          "missing_classes": [],
+          "required_all_classes": true,
+          "all_classes_present": true
+        },
+        "source_assess": {
+          "n_rows": 4,
+          "n_groups": 4,
+          "n_classes_present": 2,
+          "classes_present": [
+            0,
+            1
+          ],
+          "missing_classes": [],
+          "required_all_classes": true,
+          "all_classes_present": true
+        },
+        "development_assess": {
+          "n_rows": 4,
+          "n_groups": 4,
+          "n_classes_present": 2,
+          "classes_present": [
+            0,
+            1
+          ],
+          "missing_classes": [],
+          "required_all_classes": true,
+          "all_classes_present": true
+        },
+        "confirmation_assess": {
+          "n_rows": 4,
+          "n_groups": 4,
+          "n_classes_present": 2,
+          "classes_present": [
+            0,
+            1
+          ],
+          "missing_classes": [],
+          "required_all_classes": true,
+          "all_classes_present": true
+        }
+      }
+    }
+  },
+  "non_scoring_development_feature_checks": {
+    "status": "COMPLETED_NO_FITTING_OR_SCORING",
+    "official_pickle_sha256": "dc92424f98f1ac4adca3ec50291f442b08efbad0d741307ed06c50eec74c95d5",
+    "official_rows": 690,
+    "label_counts_by_split": {
+      "train": {
+        "0": 208,
+        "1": 206
+      },
+      "valid": {
+        "0": 58,
+        "1": 80
+      },
+      "test": {
+        "0": 79,
+        "1": 59
+      }
+    },
+    "all_finite": true,
+    "feature_summary": {
+      "train": {
+        "n_rows": 414,
+        "modalities": {
+          "vision": {
+            "shape": [
+              414,
+              50,
+              371
+            ],
+            "dtype": "float64",
+            "all_finite": true,
+            "zero_fraction": 0.7486007265908825,
+            "rows_with_nonzero_signal": 412,
+            "n_nonconstant_columns": 371,
+            "n_columns": 371,
+            "all_columns_nonconstant": true
+          },
+          "audio": {
+            "shape": [
+              414,
+              50,
+              81
+            ],
+            "dtype": "float64",
+            "all_finite": true,
+            "zero_fraction": 0.7894990159241367,
+            "rows_with_nonzero_signal": 404,
+            "n_nonconstant_columns": 81,
+            "n_columns": 81,
+            "all_columns_nonconstant": true
+          },
+          "text": {
+            "shape": [
+              414,
+              50,
+              300
+            ],
+            "dtype": "float64",
+            "all_finite": true,
+            "zero_fraction": 0.7545893719806763,
+            "rows_with_nonzero_signal": 412,
+            "n_nonconstant_columns": 300,
+            "n_columns": 300,
+            "all_columns_nonconstant": true
+          }
+        }
+      },
+      "valid": {
+        "n_rows": 138,
+        "modalities": {
+          "vision": {
+            "shape": [
+              138,
+              50,
+              371
+            ],
+            "dtype": "float64",
+            "all_finite": true,
+            "zero_fraction": 0.7479721864135318,
+            "rows_with_nonzero_signal": 137,
+            "n_nonconstant_columns": 371,
+            "n_columns": 371,
+            "all_columns_nonconstant": true
+          },
+          "audio": {
+            "shape": [
+              138,
+              50,
+              81
+            ],
+            "dtype": "float64",
+            "all_finite": true,
+            "zero_fraction": 0.7840329218106996,
+            "rows_with_nonzero_signal": 135,
+            "n_nonconstant_columns": 81,
+            "n_columns": 81,
+            "all_columns_nonconstant": true
+          },
+          "text": {
+            "shape": [
+              138,
+              50,
+              300
+            ],
+            "dtype": "float64",
+            "all_finite": true,
+            "zero_fraction": 0.7524637681159421,
+            "rows_with_nonzero_signal": 137,
+            "n_nonconstant_columns": 300,
+            "n_columns": 300,
+            "all_columns_nonconstant": true
+          }
+        }
+      },
+      "test": {
+        "n_rows": 138,
+        "modalities": {
+          "vision": {
+            "shape": [
+              138,
+              50,
+              371
+            ],
+            "dtype": "float64",
+            "all_finite": true,
+            "zero_fraction": 0.7691323879839056,
+            "rows_with_nonzero_signal": 138,
+            "n_nonconstant_columns": 371,
+            "n_columns": 371,
+            "all_columns_nonconstant": true
+          },
+          "audio": {
+            "shape": [
+              138,
+              50,
+              81
+            ],
+            "dtype": "float64",
+            "all_finite": true,
+            "zero_fraction": 0.8011969940955448,
+            "rows_with_nonzero_signal": 138,
+            "n_nonconstant_columns": 81,
+            "n_columns": 81,
+            "all_columns_nonconstant": true
+          },
+          "text": {
+            "shape": [
+              138,
+              50,
+              300
+            ],
+            "dtype": "float64",
+            "all_finite": true,
+            "zero_fraction": 0.773768115942029,
+            "rows_with_nonzero_signal": 138,
+            "n_nonconstant_columns": 300,
+            "n_columns": 300,
+            "all_columns_nonconstant": true
+          }
+        }
+      }
+    },
+    "checks": {
+      "all_690_rows_finite_all_modalities": true,
+      "expected_dims_371_81_300": true,
+      "row_identity_alignment_verified_elsewhere": true,
+      "no_model_fitting_scoring_invoked": true,
+      "no_confirmation_modeling_access": true,
+      "official_adapter_conversion_fails_closed_missing_episode": true
+    },
+    "official_adapter_conversion_status": "FAILED_CLOSED_MISSING_EPISODE_ID_AND_UNRESOLVED_STRICT_ROLE_ISOLATION",
+    "official_role_manifest_created": false,
+    "confirmation_modeling_access": 0,
+    "fit_or_score_calls": 0
+  },
+  "preserved_a2l_not_qualified_and_gate_status": {
+    "a2l_final_classification": "NOT_QUALIFIED",
+    "gate_i_outcome_preserved": "GATE_I_DESCRIPTIVE_SCREENING_NOT_MET",
+    "gate_d_scientifically_established": false
+  },
+  "all_checks_passed": true,
+  "no_fitting_or_scoring_or_confirmation_access": true,
+  "gpu_hours": 0.0,
+  "private_results_sha256": "805ec27838b257ba360d719746a7083ecc5a6f75bfe606a3e86e7d69c8b3bd6f",
+  "private_artifact_namespace": "acmmm-data/paper_a-a2m/adapter_v1",
+  "cpu_seconds_self": 1.6708379999999998,
+  "cpu_seconds_children": 0.0,
+  "wall_seconds": 0.16120314598083496
+}

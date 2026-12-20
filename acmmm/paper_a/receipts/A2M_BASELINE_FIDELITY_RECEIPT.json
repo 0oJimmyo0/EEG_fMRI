@@ -1,0 +1,910 @@
+{
+  "schema_version": "paper_a_a2m_baseline_fidelity_receipt_v1",
+  "status": "A2M_BASELINE_FIDELITY_AUDIT_COMPLETED_PROTOCOL_AUDIT_ONLY_WITH_BLOCKERS",
+  "date": "2026-12-20",
+  "base_head": "ae771b4f8f48213ba91904127bd4f80a761dcf24",
+  "provenance_public_receipt_sha256": "6a5084aa513caf41c4d655429a18783cbc3bf0031211262156bc2dd214b05ace",
+  "partition_public_receipt_sha256": "161d83f45ea9382450cb2ca445c33f36fc43420fe17ac506e7b45afc3edd5a7a",
+  "classification": "PARTIALLY_READY",
+  "official_mustard_reference": {
+    "repo": "https://github.com/soujanyaporia/MUStARD",
+    "pinned_commit": "b34b5134beeec42a36cdac79330637de9cc9894e",
+    "license": "MIT"
+  },
+  "official_multibench_loader_audit": {
+    "official_reference": "MultiBench/datasets/affect/get_data.py",
+    "official_commit": "49f9be224f342de005b7f001281f33df4301eb22",
+    "modality_index_order_in_loader": {
+      "0": "vision",
+      "1": "audio",
+      "2": "text"
+    },
+    "feature_dimensions_in_acquired_sarcasm_pkl": {
+      "vision": 371,
+      "audio": 81,
+      "text": 300
+    },
+    "modality_pair_grouping_inferred": {
+      "sarcasm01": [
+        "vision",
+        "audio"
+      ],
+      "sarcasm02": [
+        "vision",
+        "text"
+      ],
+      "sarcasm12": [
+        "audio",
+        "text"
+      ]
+    },
+    "modality_pair_mapping_explicit_named_table_in_pid_repo": false,
+    "modality_pair_mapping_basis": "MultiBench Affectdataset returns [vision, audio, text, ind, label] in order indices 0/1/2; PID bounds_real notebook names modality pairs vision_text/vision_audio/audio_text; PID results.csv abbreviates pairs 01/02/12; frozen A2-M convention is 01=vision+audio, 02=vision+text, 12=audio+text with explicit code-derived provenance caveat.",
+    "official_multibench_mustard_split_sizes": {
+      "train": 414,
+      "valid": 138,
+      "test": 138
+    },
+    "official_loader_drops_text_empty_3_rows": true,
+    "official_multibench_loader_has_no_extreme_vision_filter": true,
+    "underlying_371_81_300_feature_extractor_lineage_documented": false,
+    "official_mustard_repo_feature_spaces": {
+      "audio_features_p": "librosa MFCC 13 + delta 13 + mel 128 + delta 128 + spectral centroid 1 = 283-D per frame, variable time length; official extract_audio_features.py",
+      "bert_text_features": "BERT-base uncased 4-layer average CLS token embedding 768-D; external BERT_text_features.zip 565,821,676 B not acquired",
+      "visual_resnet_pool5": "ResNet-152 pool5 2048-D per frame; external HDF5 releases total 2,658,314,480 B not acquired",
+      "glove_dictionary": "glove_full_dict.p 300-D word vectors for official SVM text path"
+    },
+    "official_multibench_cache_is_not_interchangeable_with_mustard_repo_raw_features": true
+  },
+  "official_mustard_svm_baseline_audit": {
+    "official_reference": "MUStARD train_svm.py/config.py/data_loader.py",
+    "official_commit": "b34b5134beeec42a36cdac79330637de9cc9894e",
+    "exact_reproduction_status": "NOT_EXECUTED_AUDIT_ONLY_BLOCKED_BY_MISSING_OR_OVERSIZED_OFFICIAL_PREEXTRACTED_FEATURES_AND_UNVERIFIED_EXECUTION",
+    "classifier": "sklearn SVM SVC(C=config.svm_c, gamma=scale, kernel=rbf) with optional StandardScaler pipeline",
+    "evaluation": "official 5-fold stratified CV via saved data/split_indices.p with weighted F1 / classification report; speaker-independent mode calls show-based FRIENDS-vs-rest split",
+    "feature_files_present_in_clone": [
+      "data/sarcasm_data.json",
+      "data/split_indices.p",
+      "data/audio_features.p",
+      "data/glove_full_dict.p",
+      "data/bert-input.txt"
+    ],
+    "external_feature_files_not_acquired": [
+      "BERT_text_features.zip (565,821,676 B)",
+      "visual context_final/resnet_pool5.hdf5 (1,928,098,936 B)",
+      "visual utterances_final/resnet_pool5.hdf5 (730,215,544 B)",
+      "mmsd_raw_data.zip (1,403,183,019 B, prohibited raw footage)"
+    ],
+    "script_checks": {
+      "svm_rbf_classifier": true,
+      "weighted_f1_metric_in_classification_report": true,
+      "stratified_kfold_5": true,
+      "official_split_indices_file_loaded": true,
+      "speaker_independent_code_tests_friends": true,
+      "speaker_independent_docstring_conflict": true,
+      "speaker_dependent_and_independent_config_classes": true
+    },
+    "speaker_independent_split_conflict": "Implementation tests show==FRIENDS (356 rows) vs rest (334); docstring states Train Friends/TGG/Sa, Test TBBT. Do not call this exact speaker-independent split without resolving with authors."
+  },
+  "neurips_2023_pid_model_selection_audit": {
+    "official_results_csv_sha256": "14b9b427ef1b8ea3436460447522a0e18635fc442c44fe5ce9a9f3284c62b80b",
+    "official_notebook_sha256": "9b54da54f5f45c5a565b588b1aebd6742b937897a53bcd8a9ca2b2b59ccf7f11",
+    "official_analysis_notebook_sha256": "304f1df7cff5a231a5155918207cf58f059257e1471d2a2c81847dbce0e82fbd",
+    "official_commit": "a4d9eef88a389da8ac75bd6376c76404988332d0",
+    "csv_columns": [
+      "dataset",
+      " model",
+      " R",
+      " U1",
+      " U2",
+      " S",
+      " acc"
+    ],
+    "sarcasm_pair_results": {
+      "sarcasm01": {
+        "modality_pair_inferred": [
+          "vision",
+          "audio"
+        ],
+        "dataset_pid_estimate_row": {
+          "model": "dataset",
+          "R": 0.13897798270621006,
+          "U1": 0.011877762823042586,
+          "U2": 0.014874411390546792,
+          "S": 0.20343665623725246,
+          "acc": 1.0
+        },
+        "method_rows": {
+          "additive": {
+            "model": "additive",
+            "R": 0.25151035647113806,
+            "U1": 0.12479060025361519,
+            "U2": 2.8621335544022744e-07,
+            "S": 0.15364890432201128,
+            "acc": 0.608695652173913
+          },
+          "align": {
+            "model": "align",
+            "R": 0.27251232677029036,
+            "U1": 0.12295872894624592,
+            "U2": 5.261997866056406e-07,
+            "S": 0.13735119344572821,
+            "acc": 0.615942028985507
+          },
+          "agree": {
+            "model": "agree",
+            "R": 0.330148235571387,
+            "U1": 0.09869090453766557,
+            "U2": 5.171433992974859e-07,
+            "S": 0.15578564472592477,
+            "acc": 0.579710144927536
+          },
+          "early_fusion": {
+            "model": "early_fusion",
+            "R": 5.557240500231607e-12,
+            "U1": 1.333558671073274e-16,
+            "U2": 8.921557380697944e-17,
+            "S": -5.557202199198184e-12,
+            "acc": 0.57246376811594
+          },
+          "elem": {
+            "model": "elem",
+            "R": 0.3559788057019293,
+            "U1": 0.06577968034099718,
+            "U2": 5.042575077205473e-07,
+            "S": 0.1595632732870762,
+            "acc": 0.550724637681159
+          },
+          "outer": {
+            "model": "outer",
+            "R": 0.3315765937659855,
+            "U1": 0.0463544280093105,
+            "U2": 5.776786357655283e-07,
+            "S": 0.1781147968423602,
+            "acc": 0.601449275362318
+          },
+          "lower": {
+            "model": "lower",
+            "R": 0.2419514435959932,
+            "U1": 0.08135366040657857,
+            "U2": 2.682786029694196e-07,
+            "S": 0.24477098292225874,
+            "acc": 0.58695652173913
+          },
+          "mi": {
+            "model": "MI",
+            "R": 0.2822128068667616,
+            "U1": 0.036502285007198286,
+            "U2": 0.01717133569662334,
+            "S": 0.17858580961722154,
+            "acc": 0.557971014492753
+          }
+        },
+        "method_names_present": [
+          "MI",
+          "additive",
+          "agree",
+          "align",
+          "early_fusion",
+          "elem",
+          "lower",
+          "outer"
+        ],
+        "best_accuracy_method_and_value": [
+          0.615942028985507,
+          "align"
+        ],
+        "n_method_rows": 8
+      },
+      "sarcasm02": {
+        "modality_pair_inferred": [
+          "vision",
+          "text"
+        ],
+        "dataset_pid_estimate_row": {
+          "model": "dataset",
+          "R": 0.13867465545033503,
+          "U1": 0.010734627613323378,
+          "U2": 0.015180203579565224,
+          "S": 0.33586827021206883,
+          "acc": 1.0
+        },
+        "method_rows": {
+          "early_fusion": {
+            "model": "early_fusion",
+            "R": 4.823721070501376e-12,
+            "U1": 2.2683291437696623e-16,
+            "U2": 7.302213039533126e-17,
+            "S": -4.823582819154509e-12,
+            "acc": 0.57246376811594
+          },
+          "outer": {
+            "model": "outer",
+            "R": 0.1828891287659375,
+            "U1": 0.013406375962944413,
+            "U2": 0.015115024177881931,
+            "S": 0.33598324752767295,
+            "acc": 0.594202898550724
+          },
+          "lower": {
+            "model": "lower",
+            "R": 0.17306270375482916,
+            "U1": 4.278747395030554e-07,
+            "U2": 0.05528190243899876,
+            "S": 0.275977697778383,
+            "acc": 0.579710144927536
+          },
+          "elem": {
+            "model": "elem",
+            "R": 0.18459447812701857,
+            "U1": 0.01270983366969045,
+            "U2": 0.036100408822349495,
+            "S": 0.3236765979774788,
+            "acc": 0.637681159420289
+          },
+          "mi": {
+            "model": "MI",
+            "R": 0.20346697084691096,
+            "U1": 0.00985342990414814,
+            "U2": 0.031196284282572873,
+            "S": 0.2524169031423824,
+            "acc": 0.630434782608695
+          },
+          "additive": {
+            "model": "additive",
+            "R": 0.13953765073383922,
+            "U1": 0.0012126538393277715,
+            "U2": 0.07369007461683459,
+            "S": 0.33054859513740303,
+            "acc": 0.688405797101449
+          },
+          "align": {
+            "model": "align",
+            "R": 0.15692392339054523,
+            "U1": 0.0011619372279032475,
+            "U2": 0.08122255625046478,
+            "S": 0.29420850745872734,
+            "acc": 0.695652173913043
+          },
+          "agree": {
+            "model": "agree",
+            "R": 0.19339756228120142,
+            "U1": 3.953547367116368e-07,
+            "U2": 0.07394899057603041,
+            "S": 0.2658514945439585,
+            "acc": 0.666666666666666
+          }
+        },
+        "method_names_present": [
+          "MI",
+          "additive",
+          "agree",
+          "align",
+          "early_fusion",
+          "elem",
+          "lower",
+          "outer"
+        ],
+        "best_accuracy_method_and_value": [
+          0.695652173913043,
+          "align"
+        ],
+        "n_method_rows": 8
+      },
+      "sarcasm12": {
+        "modality_pair_inferred": [
+          "audio",
+          "text"
+        ],
+        "dataset_pid_estimate_row": {
+          "model": "dataset",
+          "R": 0.14303847036997697,
+          "U1": 0.006366768520297835,
+          "U2": 0.007814059491009587,
+          "S": 0.3671213343146194,
+          "acc": 1.0
+        },
+        "method_rows": {
+          "additive": {
+            "model": "additive",
+            "R": 0.1681635157157274,
+            "U1": 0.0012115919438626722,
+            "U2": 0.041396514541808656,
+            "S": 0.333208215955027,
+            "acc": 0.702898550724637
+          },
+          "align": {
+            "model": "align",
+            "R": 0.19917673359625648,
+            "U1": 1.839719859430418e-07,
+            "U2": 0.0609400970469172,
+            "S": 0.2896990711460709,
+            "acc": 0.702898550724637
+          },
+          "agree": {
+            "model": "agree",
+            "R": 0.17672687216471838,
+            "U1": 9.300165104391667e-08,
+            "U2": 0.05085897595042683,
+            "S": 0.30561250163913095,
+            "acc": 0.681159420289855
+          },
+          "early_fusion": {
+            "model": "early_fusion",
+            "R": 0.06166947705817703,
+            "U1": 1.1448799942077563e-07,
+            "U2": 0.03496729506899769,
+            "S": 0.03905004247026504,
+            "acc": 0.4202898550724637
+          },
+          "mi": {
+            "model": "mi",
+            "R": 0.1812796372029139,
+            "U1": 0.0026704647868078593,
+            "U2": 0.07547535013368097,
+            "S": 0.29106749607399846,
+            "acc": 0.630434782608695
+          },
+          "outer": {
+            "model": "outer",
+            "R": 0.1978873147309813,
+            "U1": 2.8426942520405275e-07,
+            "U2": 0.13441859380616183,
+            "S": 0.2528077239966279,
+            "acc": 0.594202898550724
+          },
+          "lower": {
+            "model": "lower",
+            "R": 0.21162994219679598,
+            "U1": 4.747417196498057e-07,
+            "U2": 0.05403206778892659,
+            "S": 0.2621770612846396,
+            "acc": 0.594202898550724
+          },
+          "elem": {
+            "model": "elem",
+            "R": 0.17466180888331956,
+            "U1": 0.007007877762790197,
+            "U2": 0.11477073349622993,
+            "S": 0.22786497641976677,
+            "acc": 0.601449275362318
+          }
+        },
+        "method_names_present": [
+          "additive",
+          "agree",
+          "align",
+          "early_fusion",
+          "elem",
+          "lower",
+          "mi",
+          "outer"
+        ],
+        "best_accuracy_method_and_value": [
+          0.702898550724637,
+          "align"
+        ],
+        "n_method_rows": 8
+      }
+    },
+    "all_dataset_names_in_results_csv": [
+      "enrico",
+      "humor01",
+      "humor02",
+      "humor12",
+      "mimic",
+      "mosei01",
+      "mosei02",
+      "mosei12",
+      "sarcasm01",
+      "sarcasm02",
+      "sarcasm12"
+    ],
+    "modality_pair_convention": {
+      "sarcasm01": [
+        "vision",
+        "audio"
+      ],
+      "sarcasm02": [
+        "vision",
+        "text"
+      ],
+      "sarcasm12": [
+        "audio",
+        "text"
+      ]
+    },
+    "modality_pair_mapping_caveat": "PID results.csv uses abbreviations 01/02/12 without an explicit named table; mapping follows MultiBench Affectdataset modality order [vision, audio, text] and must be labeled code-derived convention.",
+    "model_selection_procedure": {
+      "input": "results.csv precomputed PID estimates and method test accuracies; dataset PID row and per-method rows; no model training performed by notebook",
+      "normalization": "for each dataset/method, divide each PID component [R,U1,U2,S] by sum of its four components => simplex normalized PID profile",
+      "old_reference_source": "synthetic/experiments2/datasets.pickle and results.pickle [missing from pinned repo -> notebook cannot execute end-to-end from repo alone]",
+      "closest_match_metric": "L1 distance sum |normalized_dataset_profile - normalized_old_dataset_profile| over [redundancy, unique1, unique2, synergy]",
+      "selection_rule": "top-3 methods by synthetic old-dataset accuracy (measures[-3:]) are matched to each real dataset; mapping recon->mfm in evaluation loop",
+      "performance_metric_in_paper_workflow": "best selected method's test accuracy divided by oracle-best method accuracy for each real dataset * 100",
+      "sarcasm_recorded_notebook_output": {
+        "sarcasm01": {
+          "selected_models_line": "sarcasm01 selected models [(0.6594444444444445, 'recon'), (0.6605555555555556, 'agree'), (0.6633333333333333, 'align')]",
+          "relative_best_percent": 100.0
+        },
+        "sarcasm02": {
+          "selected_models_line": "sarcasm02 selected models [(0.735, 'align'), (0.7355555555555555, 'agree'), (0.7438888888888889, 'recon')]",
+          "relative_best_percent": 100.0
+        },
+        "sarcasm12": {
+          "selected_models_line": "sarcasm12 selected models [(0.6844444444444444, 'early_fusion'), (0.685, 'recon'), (0.6877777777777778, 'agree')]",
+          "relative_best_percent": 96.90721649484544
+        }
+      },
+      "oracle_best_from_recorded_output_cell7": {
+        "sarcasm01": 0.615942028985507,
+        "sarcasm02": 0.695652173913043,
+        "sarcasm12": 0.702898550724637
+      },
+      "sarcasm_oracle_best_methods": {
+        "sarcasm01": "align",
+        "sarcasm02": "align",
+        "sarcasm12": "align/additive tie reported"
+      }
+    },
+    "notebook_checks": {
+      "reads_results_csv": true,
+      "extracts_dataset_rows_into_datasets_dict": true,
+      "extracts_method_rows": true,
+      "normalizes_pid_profiles_by_measure_sum": true,
+      "old_synthetic_experiments2_assets_required": true,
+      "old_assets_absent_in_pinned_repo": true,
+      "model_selection_matches_closest_old_dataset_by_l1": true,
+      "selects_top_three_models_from_matched_synthetic_dataset": true,
+      "evaluates_selected_vs_oracle_best_accuracy_ratio": true,
+      "analysis_notebook_same_old_assets_dependency": true,
+      "selected_sarcasm_outputs_present_in_recorded_cell_output": true
+    },
+    "notebook_end_to_end_runnable_from_repo_alone": false,
+    "missing_old_assets": [
+      "synthetic/experiments2/datasets.pickle",
+      "synthetic/experiments2/results.pickle"
+    ],
+    "not_executed_in_a2m": true
+  },
+  "pid_batch_estimator_audit": {
+    "official_reference": "PID/estimators/batch_estimates.ipynb + estimators/ce_alignment_information.py",
+    "official_commit": "a4d9eef88a389da8ac75bd6376c76404988332d0",
+    "notebook_sha256": "2dd539359937e26c173dab69788012dfc05cac01e09573b39037c012ad348a14",
+    "script_sha256": "5b66e55dc4d1dea0f27144034afeef51b9217f2e1ebf74f9241130d6d84f7d36",
+    "estimator_family": "CEAlignmentInformation / CEAlignment / critic_ce_alignment (BATCH CE-alignment learned-discriminator PID estimator)",
+    "configuration_literal_from_notebook": {
+      "batch_size": 256,
+      "discriminator_hidden_dim": 32,
+      "discriminator_layers_argument": 3,
+      "discriminator_activation": "relu",
+      "discriminator_optimizer": "Adam(lr=1e-3)",
+      "alignment_hidden_dim": 32,
+      "alignment_embed_dim": 10,
+      "alignment_layers_argument": 3,
+      "alignment_activation": "relu",
+      "alignment_optimizer": "Adam(align_parameters, lr=1e-3)",
+      "discriminator_epochs_default": 40,
+      "ce_alignment_epochs_default": 10,
+      "notebook_example_call": {
+        "discrim_epochs": 40,
+        "ce_epochs": 8
+      },
+      "sinkhorn_max_iterations": 500,
+      "sinkhorn_tolerance_rtol": 0,
+      "sinkhorn_tolerance_atol": 0.01,
+      "num_labels_in_example": 2,
+      "example_modalities": [
+        0,
+        2
+      ],
+      "example_dataset": "mosei"
+    },
+    "notebook_checks": {
+      "batch_size_256": true,
+      "discriminator_mlp_hidden32_layers3_relu": true,
+      "discriminator_adam_lr_1e_3": true,
+      "ce_alignment_information_cfg": true,
+      "align_optimizer_adam_lr_1e_3": true,
+      "discrim_epochs_default_40": true,
+      "ce_epochs_default_10": true,
+      "notebook_call_uses_discrim_epochs_40_ce_epochs_8": true,
+      "sinkhorn_500_iter_atol_0p01": true,
+      "cuda_required_in_notebook_code": true,
+      "test_loader_drop_last_true": true,
+      "mosei_example_not_mustard": true,
+      "no_mustard_data_path_or_results_in_notebook": true,
+      "external_mosei_pickles_not_in_repo": true,
+      "ce_alignment_information_py_has_classes_and_defaults": true,
+      "batch_estimates_not_mustard_specific": true
+    },
+    "exact_reproduction_gaps_and_risks": [
+      "BATCH notebook uses external MOSEI dataset artifacts (mosei_raw.pkl, mosei_*_ce_dataset.pkl) absent from pinned PID repo; it contains no MUStARD-specific data path or run result.",
+      "Notebook code hard-codes .cuda(); A2-M is CPU-only zero-GPU and did not execute it.",
+      "eval test loader uses drop_last=True in critic_ce_alignment; on MUStARD official valid/test splits of 138 rows (<256 batch) this would yield zero batches and break torch.stack, so direct unmodified BATCH execution requires an explicit adaptation/fix and re-audit before use.",
+      "Notebook does not serialize random seeds/initialization state for discriminators/alignment; exact numeric reproduction requires preserving state/seed protocol.",
+      "The notebook prints redundancy/unique1/unique2/synergy from one CE-alignment loss formulation in natural-log-style quantities; official results.csv contains precomputed rows from an external multi-method pipeline not reproduced by the notebook itself."
+    ],
+    "not_executed_in_a2m": true
+  },
+  "synib_mustard_vt_adapted_audit": {
+    "official_reference": "SynIB commit 3f3d3b86b7487a51175fe362e3b911ddd4c06e16 (2026 local reference, distinct from NeurIPS-2023 PID baseline)",
+    "modality_grouping": "frozen MultiBench V+T features only: vision 371-D (modality c) + text 300-D (modality g); audio 81-D is not used by default configs",
+    "configs": {
+      "default": {
+        "exp_name": "MUSTARD Experiment",
+        "agent": "Agent",
+        "task": "classification",
+        "training_params": {
+          "cuda": true,
+          "gpu_device": [
+            0
+          ],
+          "seed": 109,
+          "batch_size": 32,
+          "test_batch_size": 32,
+          "data_loader_workers": 8,
+          "pin_memory": true,
+          "async_loading": true,
+          "validation": true,
+          "rec_test": true,
+          "test_on_bottoms": false,
+          "use_test_set": true,
+          "verbose": true,
+          "adversarial_training": {
+            "use": false,
+            "adv_epsilon": 0.01
+          },
+          "tdqm_disable": false,
+          "wandb_disable": true,
+          "res": true
+        },
+        "scheduler": {
+          "type": "cosanneal",
+          "max_lr": 0.03,
+          "warm_up_steps": 780
+        },
+        "optimizer": {
+          "type": "Adam",
+          "learning_rate": 0.0001,
+          "momentum": 0.9,
+          "weight_decay": 0.0001,
+          "beta1": 0.9,
+          "beta2": 0.999
+        },
+        "early_stopping": {
+          "max_epoch": 100,
+          "end_of_epoch_check": true,
+          "log_interval": 10,
+          "save_every_step": 3000,
+          "validate_every": 185,
+          "save_every_valstep": 50,
+          "validate_after": 0,
+          "n_steps_stop": 30,
+          "n_steps_stop_after": 0
+        },
+        "dataset": {
+          "dataloader_class": "FactorCL_MustardFiltered_Dataloader",
+          "data_roots": "./src/synib/mydatasets/Factor_CL_Datasets/prepared/mustard/mustard_data.pkl",
+          "data_type": "sarcasm",
+          "z_norm": true,
+          "mustard_video_filter": {
+            "enabled": true,
+            "vision_absmax_threshold": 1000000.0,
+            "check_aligned_segment": true,
+            "min_aligned_len": 1
+          },
+          "kfold_data_roots": "./src/synib/mydatasets/Factor_CL_Datasets/prepared/mustard/mustard_synergy3.pkl"
+        },
+        "model": {
+          "model_class": "Base_Model",
+          "save_base_dir": "./artifacts/models/multibench/mustard/vt",
+          "args": {
+            "d_model": 40,
+            "num_classes": 2,
+            "fc_inner": 64,
+            "dropout": 0.1,
+            "cls_type": "linear",
+            "clip_grad": false,
+            "bias_infusion": {
+              "method": false
+            },
+            "multi_loss": {
+              "multi_supervised_w": {
+                "combined": 1,
+                "c": 0,
+                "g": 0
+              }
+            }
+          },
+          "load_ongoing": false,
+          "save_dir": "{}.pth.tar",
+          "encoders": [
+            {
+              "model": "FactorCL_Uni",
+              "args": {
+                "n_features": 371,
+                "hidden_size": 40,
+                "modality": "c",
+                "num_classes": 2,
+                "freeze_encoder": false
+              },
+              "pretrainedEncoder": {
+                "use": true,
+                "dir": "unimodal_video_{}.pth.tar"
+              }
+            },
+            {
+              "model": "FactorCL_Uni",
+              "args": {
+                "n_features": 300,
+                "hidden_size": 40,
+                "modality": "g",
+                "num_classes": 2,
+                "freeze_encoder": false
+              },
+              "pretrainedEncoder": {
+                "use": true,
+                "dir": "unimodal_text_{}.pth.tar"
+              }
+            }
+          ]
+        }
+      },
+      "synib_u": {
+        "model": {
+          "model_class": "FusionIBModel_Mask",
+          "args": {
+            "d_model": 40,
+            "num_classes": 2,
+            "fc_inner": 64,
+            "dropout": 0.1,
+            "cls_type": "mlp",
+            "norm_decision": false,
+            "bias_infusion": {},
+            "multi_loss": {
+              "multi_supervised_w": {
+                "combined": 1,
+                "c": 1,
+                "g": 1
+              }
+            }
+          },
+          "load_ongoing": false,
+          "ceu": {
+            "val": "./artifacts/ceus/mustard/mustard_ceu_val_kfold10.pkl",
+            "test": "./artifacts/ceus/mustard/mustard_ceu_test_kfold10.pkl"
+          },
+          "save_dir": "SynIB_RMask_{}.pth.tar",
+          "encoders": [
+            {
+              "model": "FactorCL_Uni",
+              "args": {
+                "n_features": 371,
+                "hidden_size": 40,
+                "modality": "c",
+                "num_classes": 2,
+                "freeze_encoder": false
+              },
+              "pretrainedEncoder": {
+                "use": true,
+                "dir": "unimodal_video_fold{}_vldaccuracy_lr0.0005_wd0.00001.pth.tar"
+              }
+            },
+            {
+              "model": "FactorCL_Uni",
+              "args": {
+                "n_features": 300,
+                "hidden_size": 40,
+                "modality": "g",
+                "num_classes": 2,
+                "freeze_encoder": false
+              },
+              "pretrainedEncoder": {
+                "use": true,
+                "dir": "unimodal_text_fold{}_vldaccuracy_lr0.0005_wd0.0001.pth.tar"
+              }
+            },
+            {
+              "name": "enc_2_fusion_trunk",
+              "model": "FusionTrunkLinear",
+              "args": {
+                "d_model": 40,
+                "fc_inner": 64,
+                "dropout": 0.1,
+                "freeze_encoder": false
+              },
+              "pretrainedEncoder": {
+                "use": false,
+                "dir": "enc_2_fusion_trunk_{}.pth.tar"
+              },
+              "save_encoder": false
+            },
+            {
+              "name": "enc_3_fusion_head",
+              "model": "LinearHead",
+              "args": {
+                "in_dim": 64,
+                "num_classes": 2,
+                "freeze_encoder": false
+              },
+              "pretrainedEncoder": {
+                "use": false,
+                "dir": "enc_3_fusion_head_{}.pth.tar"
+              },
+              "save_encoder": false
+            }
+          ]
+        }
+      },
+      "uni_text": {
+        "model": {
+          "model_class": "FactorCL_Uni",
+          "args": {
+            "n_features": 300,
+            "hidden_size": 40,
+            "modality": "g",
+            "num_classes": 2,
+            "clip_grad": false,
+            "bias_infusion": {
+              "method": false
+            },
+            "multi_loss": {
+              "multi_supervised_w": {
+                "combined": 1,
+                "c": 0,
+                "g": 0
+              }
+            }
+          },
+          "load_ongoing": false,
+          "save_dir": "unimodal_text_{}.pth.tar",
+          "encoders": []
+        }
+      },
+      "uni_video": {
+        "model": {
+          "model_class": "FactorCL_Uni",
+          "args": {
+            "n_features": 371,
+            "hidden_size": 40,
+            "modality": "c",
+            "num_classes": 2,
+            "clip_grad": false,
+            "bias_infusion": {
+              "method": false
+            },
+            "multi_loss": {
+              "multi_supervised_w": {
+                "combined": 1,
+                "c": 0,
+                "g": 0
+              }
+            }
+          },
+          "load_ongoing": false,
+          "save_dir": "unimodal_video_{}.pth.tar",
+          "encoders": []
+        }
+      }
+    },
+    "default_dataset_requirements": {
+      "data_roots": "./src/synib/mydatasets/Factor_CL_Datasets/prepared/mustard/mustard_data.pkl",
+      "kfold_data_roots": "./src/synib/mydatasets/Factor_CL_Datasets/prepared/mustard/mustard_synergy3.pkl",
+      "dataloader_class": "FactorCL_MustardFiltered_Dataloader",
+      "missing_expected_prepared_kfold_asset": true
+    },
+    "checks": {
+      "default_dataset_sarcasm_znorm_true": true,
+      "default_filter_config_matches": true,
+      "default_encoders_only_video371_and_text300": true,
+      "synib_config_only_video371_and_text300": true,
+      "uni_text_300_uni_video_371": true,
+      "v_plus_t_not_audio": true,
+      "mustard_default_hyperparams": true,
+      "mustard_model_d_model40_fc_inner64_dropout0p1_cls_linear": true,
+      "kfold_asset_missing_from_ref_repo": true,
+      "synib_loader_adds_corrupt_vision_filter": true,
+      "synib_folds_0_1_2_documented": true,
+      "synib_not_neurips2023_pid_reference": true
+    },
+    "adapted_differences_vs_official_multibench": [
+      "SynIB uses V+T only (ignores audio) while official MultiBench/PID MUStARD uses 3 modalities and pairwise groupings 01/02/12.",
+      "SynIB config enables corrupt-video filter threshold 1e6 and z_norm=True; official MultiBench loader does not apply the 1e6 vision filter (38 additional rows dropped).",
+      "SynIB expects prepared kfold file mustard_synergy3.pkl and CEU artifacts not present in pinned SynIB repo; A2-M acquired only official MultiBench sarcasm.pkl and did not build/run SynIB caches."
+    ],
+    "not_executed_in_a2m": true
+  },
+  "exact_vs_adapted_classification": {
+    "official_mustard_svm_5fold_and_show_split": {
+      "status": "SOURCE_AUDITED_NOT_EXECUTED",
+      "note": "exact reproduction blocked by missing external pre-extracted features and ambiguous speaker-independent code comment"
+    },
+    "official_multibench_pid_results_csv_and_model_selection_notebook": {
+      "status": "PUBLISHED_ARTIFACTS_AUDITED_AND_OUTPUTS_PARSED",
+      "note": "exact end-to-end notebook blocked by missing experiments2 pickles"
+    },
+    "official_pid_batch_estimator": {
+      "status": "SOURCE_CONFIG_AUDITED_NOT_EXECUTED",
+      "note": "exact MUStARD reproduction blocked by MOSEI-only example external artifacts, CUDA requirement and drop_last batch mismatch"
+    },
+    "synib_mustard_vt_adapted_reference": {
+      "status": "SOURCE_AUDITED_NOT_EXECUTED",
+      "adaptation_vs_pid_baseline": "V+T-only grouping, z_norm, corrupt-vision threshold filter; 2026 reference not NeurIPS 2023 baseline"
+    },
+    "paper_a_role_isolated_evaluation": {
+      "status": "BLOCKED_PENDING_PROVIDER_EPISODE_GROUP_METADATA_AND_APPROVAL",
+      "no_fitting_scoring_or_confirmation_access": true
+    }
+  },
+  "paper_a_reuse_infrastructure_hashes": {
+    "acmmm/paper_a/adapter.py": {
+      "sha256": "125dcfd521b78ad55911dbb465aaa34b1c4a2b8c75d26ba4e1412882584c3b35"
+    },
+    "acmmm/paper_a/q0_safeguards.py": {
+      "sha256": "557c6a2a28f1266df85d2156a5ea3641c5f18496445b657dc4ab79d9ea57571f"
+    },
+    "acmmm/paper_a/benchmark_adapters.py": {
+      "sha256": "cffa5459d960feb0b37e6cae817fa8d956002cb9e57ffd14e4456f66217f9251"
+    },
+    "acmmm/paper_a/a2m_adapter.py": {
+      "sha256": "af5277525533b6d9bad5d0f32f4ce7ac0650499d6a4a3f24f7f5260d5eab43cb"
+    },
+    "acmmm/paper_a/a1e1c_pid_information.py": {
+      "sha256": "e867157d1e4991a35731672530aa5ecf313c79a95f850a445475fef161af1077"
+    },
+    "acmmm/paper_a/a1e1c_lsmi_information.py": {
+      "sha256": "72e909eccee822d3ef72e98bdc24e748c3640e0bf2b814305d300f6ac3228906"
+    },
+    "acmmm/paper_a/a1e1c_gate_d.py": {
+      "sha256": "9877e33efcb7289955eb5b337831dc4439f62c1ca8a03a2cc63eeed26f64fc6e"
+    },
+    "acmmm/paper_a/a2p_prospective_protocol.py": {
+      "sha256": "6383ded03d66c62b051ec8fd5bbdc2ccd44ae1adc82ef60aa5b86552f1a9db51"
+    },
+    "acmmm/paper_a/a2p_second_benchmark_audit.py": {
+      "sha256": "b5f883d72d813c94e7e68348cff2741c4140c53fb93de3da3d9dfadf4b1bd739"
+    },
+    "acmmm/paper_a/a2l_common.py": {
+      "sha256": "5993a1e641a26fe78fcfe6dde891086c136b6e74b75cddbe7d0b1552842f077c"
+    },
+    "acmmm/paper_a/a2l_evaluate_selected.py": {
+      "sha256": "9d4860f020f1346b20f41e8a6f486b9ad201cc19605d92af4d115a38e758ec5f"
+    }
+  },
+  "historical_preserved_hashes": {
+    "A1E1C_FINAL_VERIFICATION_RECEIPT.json": "a66f164d1682b6cbabe36c2a2a02f5b245d1f15bd1eb43ff01faf19654e0872c",
+    "A2P_FINAL_VERIFICATION_RECEIPT.json": "55647dd63f30509d75228c4e44795266fcecb48a1f33463d10dbbe57c184a557",
+    "A2L_FINAL_VERIFICATION_RECEIPT.json": "fbcffa5d9208a475df24245081e7df12668591575a5ff1f12eb8d9ab46b59677",
+    "A2L_L2_REAL_DATA_QUALIFICATION_RECEIPT.json": "eb54ca8847ff1dc44287fa0a3c2414b064a773945428d30856fefd10b30f0f45",
+    "A2L_L3_INDEPENDENT_REPLAY_RECEIPT.json": "5aaa8a1fa8588531f8023d4cf710c279f03dbff634c305275bdc77b632c4b803",
+    "A2L_RESOURCE_ACCOUNTING_RECEIPT.json": "77ea2eb1107260ed0d2e6744165a6b8199e96cff01d1785cb99361f7427ff1b0"
+  },
+  "checks": {
+    "official_multibench_loader_grouping_checked": true,
+    "official_mustard_svm_baseline_source_checked": true,
+    "official_pid_results_csv_parsed_for_three_sarcasm_pairs": true,
+    "official_pid_model_selection_procedure_checked_with_missing_asset_blocker": true,
+    "official_pid_batch_estimator_configuration_checked_with_gaps": true,
+    "synib_mustard_vt_adaptation_checked_distinct_from_baseline": true,
+    "paper_a_reuse_infrastructure_hashed": true,
+    "historical_a2l_not_qualified_gate_i_gate_d_preserved": true,
+    "no_fitting_scoring_or_execution_performed": true
+  },
+  "all_checks_passed": true,
+  "blockers": [
+    "No episode/source-video group identities in official MUStARD metadata; strict Paper A development/confirmation role freeze blocked (see partition receipt).",
+    "Official MUStARD raw pre-extracted BERT/visual features exceed A2-M 500 MB feature transfer cap and raw video footage is prohibited; only MIT MultiBench processed sarcasm.pkl + official metadata/audio/Glove repo snapshot acquired.",
+    "Official PID model-selection notebook depends on synthetic/experiments2/datasets.pickle and results.pickle absent from pinned repo; published results.csv outputs preserved/parsed but end-to-end notebook rerun not possible from repo alone.",
+    "Official BATCH estimator notebook is a MOSEI example requiring CUDA and external pickles; test loader drop_last=True is incompatible with MUStARD split size 138<256 without an explicit adapted fix and re-audit.",
+    "MultiBench processed 371/81/300 feature extractor lineage is undocumented in pinned MultiBench repo and is not interchangeable with official MUStARD repo raw feature spaces."
+  ],
+  "no_fitting_scoring_or_execution_performed": true,
+  "no_gpu_hours": true,
+  "gpu_hours": 0.0,
+  "private_results_sha256": "4b6054754e445627736af8668e7db2679732f058642b336fb8a4b7bfce452e85",
+  "private_artifact_namespace": "acmmm-data/paper_a-a2m/baseline_v1",
+  "cpu_seconds_self": 0.10533699999999999,
+  "cpu_seconds_children": 0.019964,
+  "wall_seconds": 0.009540319442749023
+}

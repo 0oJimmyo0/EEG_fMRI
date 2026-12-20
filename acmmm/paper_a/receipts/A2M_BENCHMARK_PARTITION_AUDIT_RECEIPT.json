@@ -1,0 +1,1059 @@
+{
+  "schema_version": "paper_a_a2m_benchmark_partition_audit_receipt_v1",
+  "status": "A2M_PARTITION_AUDIT_COMPLETED_GROUP_ISOLATION_BLOCKED_STOP_BEFORE_SCORING",
+  "date": "2026-12-20",
+  "base_head": "ae771b4f8f48213ba91904127bd4f80a761dcf24",
+  "provenance_public_receipt_sha256": "6a5084aa513caf41c4d655429a18783cbc3bf0031211262156bc2dd214b05ace",
+  "classification": "PARTIALLY_READY",
+  "row_identity_and_labels": {
+    "n_rows_cache": 690,
+    "n_rows_metadata": 690,
+    "id_intersection": 690,
+    "missing_ids": 0,
+    "duplicate_ids": 0,
+    "label_source": "official data/sarcasm_data.json sarcasm bool vs MultiBench labels (-1/+1; >0->1)",
+    "label_mismatches": 0,
+    "pickle_row_order_equals_metadata_order": false,
+    "join_requires_id_mapping": true,
+    "class_balance_all": {
+      "0": 345,
+      "1": 345
+    }
+  },
+  "official_metadata_schema": {
+    "fields": [
+      "context",
+      "context_speakers",
+      "sarcasm",
+      "show",
+      "speaker",
+      "utterance"
+    ],
+    "n_field_shapes": {
+      "('context', 'context_speakers', 'sarcasm', 'show', 'speaker', 'utterance')": 690
+    },
+    "episode_field_present": false,
+    "source_video_or_episode_identifier_field_present": false,
+    "empty_utterance_rows": 0,
+    "context_speaker_len_mismatch_rows": 0,
+    "context_length_histogram": {
+      "1": 138,
+      "2": 123,
+      "3": 184,
+      "4": 74,
+      "5": 69,
+      "6": 54,
+      "7": 31,
+      "8": 12,
+      "9": 4,
+      "11": 1
+    },
+    "n_shows": 4,
+    "show_stats": {
+      "BBT": {
+        "n_rows": 280,
+        "n_non_sarcastic": 140,
+        "n_sarcastic": 140
+      },
+      "FRIENDS": {
+        "n_rows": 356,
+        "n_non_sarcastic": 204,
+        "n_sarcastic": 152
+      },
+      "GOLDENGIRLS": {
+        "n_rows": 40,
+        "n_non_sarcastic": 1,
+        "n_sarcastic": 39
+      },
+      "SARCASMOHOLICS": {
+        "n_rows": 14,
+        "n_non_sarcastic": 0,
+        "n_sarcastic": 14
+      }
+    },
+    "n_speaker_labels": 21,
+    "n_show_speaker_pairs": 23,
+    "multi_show_placeholder_speaker_labels": [
+      "PERSON",
+      "PERSON1"
+    ],
+    "placeholder_speaker_labels": [
+      "MEMBER-BOY",
+      "MEMBER-GIRL",
+      "MODERATOR",
+      "PERSON",
+      "PERSON1",
+      "PERSON3"
+    ],
+    "speaker_label_group_stats": {
+      "AMY": {
+        "n_rows": 17,
+        "n_non_sarcastic": 8,
+        "n_sarcastic": 9,
+        "shows": [
+          "BBT"
+        ]
+      },
+      "BERNADETTE": {
+        "n_rows": 11,
+        "n_non_sarcastic": 6,
+        "n_sarcastic": 5,
+        "shows": [
+          "BBT"
+        ]
+      },
+      "CHANDLER": {
+        "n_rows": 158,
+        "n_non_sarcastic": 38,
+        "n_sarcastic": 120,
+        "shows": [
+          "FRIENDS"
+        ]
+      },
+      "DOROTHY": {
+        "n_rows": 39,
+        "n_non_sarcastic": 1,
+        "n_sarcastic": 38,
+        "shows": [
+          "GOLDENGIRLS"
+        ]
+      },
+      "HOWARD": {
+        "n_rows": 47,
+        "n_non_sarcastic": 24,
+        "n_sarcastic": 23,
+        "shows": [
+          "BBT"
+        ]
+      },
+      "JOEY": {
+        "n_rows": 36,
+        "n_non_sarcastic": 33,
+        "n_sarcastic": 3,
+        "shows": [
+          "FRIENDS"
+        ]
+      },
+      "LEONARD": {
+        "n_rows": 34,
+        "n_non_sarcastic": 15,
+        "n_sarcastic": 19,
+        "shows": [
+          "BBT"
+        ]
+      },
+      "MEMBER-BOY": {
+        "n_rows": 2,
+        "n_non_sarcastic": 0,
+        "n_sarcastic": 2,
+        "shows": [
+          "SARCASMOHOLICS"
+        ]
+      },
+      "MEMBER-GIRL": {
+        "n_rows": 5,
+        "n_non_sarcastic": 0,
+        "n_sarcastic": 5,
+        "shows": [
+          "SARCASMOHOLICS"
+        ]
+      },
+      "MODERATOR": {
+        "n_rows": 7,
+        "n_non_sarcastic": 0,
+        "n_sarcastic": 7,
+        "shows": [
+          "SARCASMOHOLICS"
+        ]
+      },
+      "MONICA": {
+        "n_rows": 29,
+        "n_non_sarcastic": 23,
+        "n_sarcastic": 6,
+        "shows": [
+          "FRIENDS"
+        ]
+      },
+      "PENNY": {
+        "n_rows": 34,
+        "n_non_sarcastic": 11,
+        "n_sarcastic": 23,
+        "shows": [
+          "BBT"
+        ]
+      },
+      "PERSON": {
+        "n_rows": 45,
+        "n_non_sarcastic": 33,
+        "n_sarcastic": 12,
+        "shows": [
+          "BBT",
+          "FRIENDS"
+        ]
+      },
+      "PERSON1": {
+        "n_rows": 4,
+        "n_non_sarcastic": 4,
+        "n_sarcastic": 0,
+        "shows": [
+          "BBT",
+          "FRIENDS"
+        ]
+      },
+      "PERSON3": {
+        "n_rows": 1,
+        "n_non_sarcastic": 1,
+        "n_sarcastic": 0,
+        "shows": [
+          "BBT"
+        ]
+      },
+      "PHOEBE": {
+        "n_rows": 35,
+        "n_non_sarcastic": 27,
+        "n_sarcastic": 8,
+        "shows": [
+          "FRIENDS"
+        ]
+      },
+      "RACHEL": {
+        "n_rows": 32,
+        "n_non_sarcastic": 25,
+        "n_sarcastic": 7,
+        "shows": [
+          "FRIENDS"
+        ]
+      },
+      "RAJ": {
+        "n_rows": 26,
+        "n_non_sarcastic": 19,
+        "n_sarcastic": 7,
+        "shows": [
+          "BBT"
+        ]
+      },
+      "ROSE": {
+        "n_rows": 1,
+        "n_non_sarcastic": 0,
+        "n_sarcastic": 1,
+        "shows": [
+          "GOLDENGIRLS"
+        ]
+      },
+      "ROSS": {
+        "n_rows": 38,
+        "n_non_sarcastic": 33,
+        "n_sarcastic": 5,
+        "shows": [
+          "FRIENDS"
+        ]
+      },
+      "SHELDON": {
+        "n_rows": 89,
+        "n_non_sarcastic": 44,
+        "n_sarcastic": 45,
+        "shows": [
+          "BBT"
+        ]
+      }
+    }
+  },
+  "official_multibench_split_summary": {
+    "train": {
+      "n_rows": 414,
+      "label_counts": {
+        "0": 208,
+        "1": 206
+      },
+      "show_counts": {
+        "BBT": 164,
+        "FRIENDS": 214,
+        "GOLDENGIRLS": 29,
+        "SARCASMOHOLICS": 7
+      },
+      "n_speakers": 19,
+      "zero_modality_rows": {
+        "text": 2,
+        "audio": 10,
+        "vision": 2
+      },
+      "any_inf": false,
+      "any_nan": false,
+      "modality_shapes": {
+        "vision": [
+          414,
+          50,
+          371
+        ],
+        "audio": [
+          414,
+          50,
+          81
+        ],
+        "text": [
+          414,
+          50,
+          300
+        ]
+      },
+      "modality_dtypes": {
+        "vision": "float64",
+        "audio": "float64",
+        "text": "float64"
+      },
+      "feature_abs_max": {
+        "vision": 47984440.0,
+        "audio": 2920.6166666666663,
+        "text": 3.960900068283081
+      }
+    },
+    "valid": {
+      "n_rows": 138,
+      "label_counts": {
+        "0": 58,
+        "1": 80
+      },
+      "show_counts": {
+        "BBT": 64,
+        "FRIENDS": 61,
+        "GOLDENGIRLS": 9,
+        "SARCASMOHOLICS": 4
+      },
+      "n_speakers": 17,
+      "zero_modality_rows": {
+        "text": 1,
+        "audio": 3,
+        "vision": 1
+      },
+      "any_inf": false,
+      "any_nan": false,
+      "modality_shapes": {
+        "vision": [
+          138,
+          50,
+          371
+        ],
+        "audio": [
+          138,
+          50,
+          81
+        ],
+        "text": [
+          138,
+          50,
+          300
+        ]
+      },
+      "modality_dtypes": {
+        "vision": "float64",
+        "audio": "float64",
+        "text": "float64"
+      },
+      "feature_abs_max": {
+        "vision": 45659804.0,
+        "audio": 2765.0888888888894,
+        "text": 4.144499778747559
+      }
+    },
+    "test": {
+      "n_rows": 138,
+      "label_counts": {
+        "0": 79,
+        "1": 59
+      },
+      "show_counts": {
+        "BBT": 52,
+        "FRIENDS": 81,
+        "GOLDENGIRLS": 2,
+        "SARCASMOHOLICS": 3
+      },
+      "n_speakers": 18,
+      "zero_modality_rows": {
+        "text": 0,
+        "audio": 0,
+        "vision": 0
+      },
+      "any_inf": false,
+      "any_nan": false,
+      "modality_shapes": {
+        "vision": [
+          138,
+          50,
+          371
+        ],
+        "audio": [
+          138,
+          50,
+          81
+        ],
+        "text": [
+          138,
+          50,
+          300
+        ]
+      },
+      "modality_dtypes": {
+        "vision": "float64",
+        "audio": "float64",
+        "text": "float64"
+      },
+      "feature_abs_max": {
+        "vision": 34328712.0,
+        "audio": 4341.02,
+        "text": 4.144499778747559
+      }
+    }
+  },
+  "feature_missingness_and_extremes": {
+    "any_inf_any_split": false,
+    "any_nan_any_split": false,
+    "zero_modality_rows_by_split": {
+      "train": {
+        "text": 2,
+        "audio": 10,
+        "vision": 2
+      },
+      "valid": {
+        "text": 1,
+        "audio": 3,
+        "vision": 1
+      },
+      "test": {
+        "text": 0,
+        "audio": 0,
+        "vision": 0
+      }
+    },
+    "tri_modal_zero_rows_count": 3,
+    "audio_only_zero_additional_rows_count": 10,
+    "aligned_vision_absmax_gt_1e6_rows": 38,
+    "aligned_vision_absmax_gt_1e6_rows_by_split": {
+      "test": 4,
+      "train": 31,
+      "valid": 3
+    },
+    "vision_global_abs_max": {
+      "train": 47984440.0,
+      "valid": 45659804.0,
+      "test": 34328712.0
+    },
+    "audio_global_abs_max": {
+      "train": 2920.6166666666663,
+      "valid": 2765.0888888888894,
+      "test": 4341.02
+    },
+    "text_global_abs_max": {
+      "train": 3.960900068283081,
+      "valid": 4.144499778747559,
+      "test": 4.144499778747559
+    },
+    "extreme_threshold_note": "Official SynIB FactorCL_MustardFiltered config enables vision_absmax_threshold=1e6 aligned-segment filter; official MultiBench loader has no such filter."
+  },
+  "official_loader_drop_entry_audit": {
+    "rule": "MultiBench Affectdataset drop_entry drops rows with text sum == 0",
+    "n_dropped": 3,
+    "dropped_by_split": {
+      "train": 2,
+      "valid": 1
+    },
+    "dropped_by_show": {
+      "SARCASMOHOLICS": 3
+    },
+    "dropped_by_label": {
+      "1": 3
+    },
+    "remaining_n": 687,
+    "remaining_by_split": {
+      "train": 412,
+      "valid": 137,
+      "test": 138
+    },
+    "remaining_label_counts": {
+      "0": 345,
+      "1": 342
+    },
+    "all_dropped_are_sarcastic_positives_and_text_empty": true
+  },
+  "synib_adapted_filter_audit": {
+    "official_file": "SynIB/src/synib/mydatasets/Factor_CL_Datasets/FactorCL_Datasets_MustardFiltered.py",
+    "config_default": {
+      "enabled": true,
+      "vision_absmax_threshold": 1000000.0,
+      "check_aligned_segment": true,
+      "min_aligned_len": 1
+    },
+    "n_dropped_total": 41,
+    "dropped_by_split": {
+      "test": 4,
+      "train": 33,
+      "valid": 4
+    },
+    "dropped_by_reason": {
+      "text_empty": 3,
+      "vision_absmax>1e6": 38
+    },
+    "remaining_summary": {
+      "n_rows": 649,
+      "by_split": {
+        "test": 134,
+        "train": 381,
+        "valid": 134
+      },
+      "label_counts": {
+        "0": 333,
+        "1": 316
+      },
+      "show_label_counts": {
+        "BBT|0": 131,
+        "BBT|1": 135,
+        "FRIENDS|0": 201,
+        "FRIENDS|1": 146,
+        "GOLDENGIRLS|0": 1,
+        "GOLDENGIRLS|1": 25,
+        "SARCASMOHOLICS|1": 10
+      }
+    },
+    "difference_from_official_multibench_loader": "SynIB adds corrupt-vision threshold filtering and drops 38 additional rows; official MultiBench loader only drop_entry drops 3 text-empty rows."
+  },
+  "duplicates_and_context_provenance": {
+    "duplicate_normalized_utterance_groups": 8,
+    "duplicate_utterance_rows": 17,
+    "duplicate_cross_split_groups": 6,
+    "duplicate_cross_split_pairs": 7,
+    "duplicate_cross_label_groups": 1,
+    "duplicate_context_list_groups": 0,
+    "rows_with_context_containing_another_target": 59,
+    "target_in_context_edges": 76,
+    "cross_split_context_rows_in_official_multibench_split": 35,
+    "cross_split_context_edges_in_official_multibench_split": 41,
+    "unique_context_utterances": 2155,
+    "context_utterances_spanning_multiple_splits": 41,
+    "context_utterances_in_multiple_rows": 62,
+    "rows_with_same_speaker_in_context": 472,
+    "rows_with_exact_target_text_inside_context": 5,
+    "exact_duplicate_feature_arrays": {
+      "vision": {
+        "n_groups": 1,
+        "n_rows_in_duplicate_groups": 3
+      },
+      "audio": {
+        "n_groups": 1,
+        "n_rows_in_duplicate_groups": 13
+      },
+      "text": {
+        "n_groups": 10,
+        "n_rows_in_duplicate_groups": 28
+      }
+    }
+  },
+  "temporal_alignment_and_support": {
+    "rule": "Official Affectdataset aligned=True trims vision/audio/text from first nonzero text timestep; no timestamp/offset metadata in cache",
+    "per_split": {
+      "train": {
+        "first_nonzero_text_timestep_min": 0,
+        "first_nonzero_text_timestep_max": 49,
+        "first_nonzero_text_timestep_median": 39.0,
+        "rows_without_nonzero_text": 2,
+        "nonzero_support_len_text_minmax": [
+          1,
+          47
+        ],
+        "nonzero_support_len_audio_minmax": [
+          0,
+          50
+        ],
+        "nonzero_support_len_vision_minmax": [
+          1,
+          50
+        ],
+        "rows_with_nonzero_audio_before_text_start": 21,
+        "rows_with_nonzero_vision_before_text_start": 23,
+        "rows_with_modality_support_len_mismatch": 118
+      },
+      "valid": {
+        "first_nonzero_text_timestep_min": 1,
+        "first_nonzero_text_timestep_max": 49,
+        "first_nonzero_text_timestep_median": 38.0,
+        "rows_without_nonzero_text": 1,
+        "nonzero_support_len_text_minmax": [
+          1,
+          49
+        ],
+        "nonzero_support_len_audio_minmax": [
+          0,
+          49
+        ],
+        "nonzero_support_len_vision_minmax": [
+          1,
+          49
+        ],
+        "rows_with_nonzero_audio_before_text_start": 8,
+        "rows_with_nonzero_vision_before_text_start": 8,
+        "rows_with_modality_support_len_mismatch": 31
+      },
+      "test": {
+        "first_nonzero_text_timestep_min": 15,
+        "first_nonzero_text_timestep_max": 49,
+        "first_nonzero_text_timestep_median": 39.0,
+        "rows_without_nonzero_text": 0,
+        "nonzero_support_len_text_minmax": [
+          1,
+          34
+        ],
+        "nonzero_support_len_audio_minmax": [
+          1,
+          35
+        ],
+        "nonzero_support_len_vision_minmax": [
+          1,
+          35
+        ],
+        "rows_with_nonzero_audio_before_text_start": 10,
+        "rows_with_nonzero_vision_before_text_start": 10,
+        "rows_with_modality_support_len_mismatch": 28
+      }
+    },
+    "note": "Rows with nonzero audio/vision before first nonzero text indicate dropped leading frames under official trim; cache cannot establish true physical synchronization; row-level alignment is nominal sequence-index trimming."
+  },
+  "official_mustard_5fold_audit": {
+    "folds": [
+      {
+        "fold": 0,
+        "n_train": 552,
+        "n_test": 138,
+        "test_label_counts": {
+          "0": 64,
+          "1": 74
+        },
+        "test_show_counts": {
+          "BBT": 64,
+          "FRIENDS": 65,
+          "GOLDENGIRLS": 8,
+          "SARCASMOHOLICS": 1
+        },
+        "shared_shows_between_train_and_test": [
+          "BBT",
+          "FRIENDS",
+          "GOLDENGIRLS",
+          "SARCASMOHOLICS"
+        ],
+        "n_shared_shows": 4,
+        "n_shared_speakers": 16,
+        "n_test_speakers": 16
+      },
+      {
+        "fold": 1,
+        "n_train": 552,
+        "n_test": 138,
+        "test_label_counts": {
+          "0": 67,
+          "1": 71
+        },
+        "test_show_counts": {
+          "BBT": 48,
+          "FRIENDS": 76,
+          "GOLDENGIRLS": 12,
+          "SARCASMOHOLICS": 2
+        },
+        "shared_shows_between_train_and_test": [
+          "BBT",
+          "FRIENDS",
+          "GOLDENGIRLS",
+          "SARCASMOHOLICS"
+        ],
+        "n_shared_shows": 4,
+        "n_shared_speakers": 17,
+        "n_test_speakers": 18
+      },
+      {
+        "fold": 2,
+        "n_train": 552,
+        "n_test": 138,
+        "test_label_counts": {
+          "0": 75,
+          "1": 63
+        },
+        "test_show_counts": {
+          "BBT": 60,
+          "FRIENDS": 71,
+          "GOLDENGIRLS": 4,
+          "SARCASMOHOLICS": 3
+        },
+        "shared_shows_between_train_and_test": [
+          "BBT",
+          "FRIENDS",
+          "GOLDENGIRLS",
+          "SARCASMOHOLICS"
+        ],
+        "n_shared_shows": 4,
+        "n_shared_speakers": 18,
+        "n_test_speakers": 19
+      },
+      {
+        "fold": 3,
+        "n_train": 552,
+        "n_test": 138,
+        "test_label_counts": {
+          "0": 62,
+          "1": 76
+        },
+        "test_show_counts": {
+          "BBT": 60,
+          "FRIENDS": 68,
+          "GOLDENGIRLS": 6,
+          "SARCASMOHOLICS": 4
+        },
+        "shared_shows_between_train_and_test": [
+          "BBT",
+          "FRIENDS",
+          "GOLDENGIRLS",
+          "SARCASMOHOLICS"
+        ],
+        "n_shared_shows": 4,
+        "n_shared_speakers": 17,
+        "n_test_speakers": 17
+      },
+      {
+        "fold": 4,
+        "n_train": 552,
+        "n_test": 138,
+        "test_label_counts": {
+          "0": 77,
+          "1": 61
+        },
+        "test_show_counts": {
+          "BBT": 48,
+          "FRIENDS": 76,
+          "GOLDENGIRLS": 10,
+          "SARCASMOHOLICS": 4
+        },
+        "shared_shows_between_train_and_test": [
+          "BBT",
+          "FRIENDS",
+          "GOLDENGIRLS",
+          "SARCASMOHOLICS"
+        ],
+        "n_shared_shows": 4,
+        "n_shared_speakers": 18,
+        "n_test_speakers": 19
+      }
+    ],
+    "all_folds_cover_all_690": true,
+    "all_folds_share_all_4_shows": true,
+    "any_fold_group_disjoint": false,
+    "preserved_for_reproduction_only": true,
+    "not_group_disjoint_warning": "Official MUStARD StratifiedKFold folds mix all 4 shows and 16-19 speakers; they must not be used as Paper A group-disjoint development/confirmation roles."
+  },
+  "official_speaker_independent_split_audit": {
+    "function_name": "speaker_independent_split",
+    "implementation_test_show": "FRIENDS",
+    "implementation_train_shows": [
+      "BBT",
+      "GOLDENGIRLS",
+      "SARCASMOHOLICS"
+    ],
+    "docstring_comment_states": {
+      "train": "Friends, TGG, Sa",
+      "test": "TBBT"
+    },
+    "docstring_vs_implementation_conflict": true,
+    "n_train": 334,
+    "n_test": 356,
+    "train_label_counts": {
+      "0": 141,
+      "1": 193
+    },
+    "test_label_counts": {
+      "0": 204,
+      "1": 152
+    },
+    "speaker_labels_shared_between_train_test": [
+      "PERSON",
+      "PERSON1"
+    ],
+    "is_true_speaker_disjoint": false,
+    "is_show_disjoint_friends_vs_rest": true,
+    "note": "Official code tests show==FRIENDS (356 rows) vs rest (334); docstring claims test TBBT, and function is leave-one-show-out rather than speaker-disjoint (placeholder speaker labels PERSON/PERSON1 recur across FRIENDS/BBT)."
+  },
+  "role_feasibility_and_isolation": {
+    "required_paper_a_roles": [
+      "source_train",
+      "source_select",
+      "source_assess",
+      "development_assess",
+      "confirmation_assess"
+    ],
+    "official_metadata_fields": [
+      "utterance",
+      "speaker",
+      "context",
+      "context_speakers",
+      "sarcasm",
+      "show"
+    ],
+    "episode_id_field_present": false,
+    "source_video_or_episode_identifiers_available": false,
+    "n_show_groups": 4,
+    "show_group_stats": {
+      "BBT": {
+        "n_rows": 280,
+        "n_non_sarcastic": 140,
+        "n_sarcastic": 140
+      },
+      "FRIENDS": {
+        "n_rows": 356,
+        "n_non_sarcastic": 204,
+        "n_sarcastic": 152
+      },
+      "GOLDENGIRLS": {
+        "n_rows": 40,
+        "n_non_sarcastic": 1,
+        "n_sarcastic": 39
+      },
+      "SARCASMOHOLICS": {
+        "n_rows": 14,
+        "n_non_sarcastic": 0,
+        "n_sarcastic": 14
+      }
+    },
+    "n_speaker_labels": 21,
+    "n_show_speaker_pairs": 23,
+    "multi_show_placeholder_speaker_labels": [
+      "PERSON",
+      "PERSON1"
+    ],
+    "placeholder_speaker_labels": [
+      "MEMBER-BOY",
+      "MEMBER-GIRL",
+      "MODERATOR",
+      "PERSON",
+      "PERSON1",
+      "PERSON3"
+    ],
+    "speaker_stats": {
+      "AMY": {
+        "n_rows": 17,
+        "n_non_sarcastic": 8,
+        "n_sarcastic": 9,
+        "shows": [
+          "BBT"
+        ]
+      },
+      "BERNADETTE": {
+        "n_rows": 11,
+        "n_non_sarcastic": 6,
+        "n_sarcastic": 5,
+        "shows": [
+          "BBT"
+        ]
+      },
+      "CHANDLER": {
+        "n_rows": 158,
+        "n_non_sarcastic": 38,
+        "n_sarcastic": 120,
+        "shows": [
+          "FRIENDS"
+        ]
+      },
+      "DOROTHY": {
+        "n_rows": 39,
+        "n_non_sarcastic": 1,
+        "n_sarcastic": 38,
+        "shows": [
+          "GOLDENGIRLS"
+        ]
+      },
+      "HOWARD": {
+        "n_rows": 47,
+        "n_non_sarcastic": 24,
+        "n_sarcastic": 23,
+        "shows": [
+          "BBT"
+        ]
+      },
+      "JOEY": {
+        "n_rows": 36,
+        "n_non_sarcastic": 33,
+        "n_sarcastic": 3,
+        "shows": [
+          "FRIENDS"
+        ]
+      },
+      "LEONARD": {
+        "n_rows": 34,
+        "n_non_sarcastic": 15,
+        "n_sarcastic": 19,
+        "shows": [
+          "BBT"
+        ]
+      },
+      "MEMBER-BOY": {
+        "n_rows": 2,
+        "n_non_sarcastic": 0,
+        "n_sarcastic": 2,
+        "shows": [
+          "SARCASMOHOLICS"
+        ]
+      },
+      "MEMBER-GIRL": {
+        "n_rows": 5,
+        "n_non_sarcastic": 0,
+        "n_sarcastic": 5,
+        "shows": [
+          "SARCASMOHOLICS"
+        ]
+      },
+      "MODERATOR": {
+        "n_rows": 7,
+        "n_non_sarcastic": 0,
+        "n_sarcastic": 7,
+        "shows": [
+          "SARCASMOHOLICS"
+        ]
+      },
+      "MONICA": {
+        "n_rows": 29,
+        "n_non_sarcastic": 23,
+        "n_sarcastic": 6,
+        "shows": [
+          "FRIENDS"
+        ]
+      },
+      "PENNY": {
+        "n_rows": 34,
+        "n_non_sarcastic": 11,
+        "n_sarcastic": 23,
+        "shows": [
+          "BBT"
+        ]
+      },
+      "PERSON": {
+        "n_rows": 45,
+        "n_non_sarcastic": 33,
+        "n_sarcastic": 12,
+        "shows": [
+          "BBT",
+          "FRIENDS"
+        ]
+      },
+      "PERSON1": {
+        "n_rows": 4,
+        "n_non_sarcastic": 4,
+        "n_sarcastic": 0,
+        "shows": [
+          "BBT",
+          "FRIENDS"
+        ]
+      },
+      "PERSON3": {
+        "n_rows": 1,
+        "n_non_sarcastic": 1,
+        "n_sarcastic": 0,
+        "shows": [
+          "BBT"
+        ]
+      },
+      "PHOEBE": {
+        "n_rows": 35,
+        "n_non_sarcastic": 27,
+        "n_sarcastic": 8,
+        "shows": [
+          "FRIENDS"
+        ]
+      },
+      "RACHEL": {
+        "n_rows": 32,
+        "n_non_sarcastic": 25,
+        "n_sarcastic": 7,
+        "shows": [
+          "FRIENDS"
+        ]
+      },
+      "RAJ": {
+        "n_rows": 26,
+        "n_non_sarcastic": 19,
+        "n_sarcastic": 7,
+        "shows": [
+          "BBT"
+        ]
+      },
+      "ROSE": {
+        "n_rows": 1,
+        "n_non_sarcastic": 0,
+        "n_sarcastic": 1,
+        "shows": [
+          "GOLDENGIRLS"
+        ]
+      },
+      "ROSS": {
+        "n_rows": 38,
+        "n_non_sarcastic": 33,
+        "n_sarcastic": 5,
+        "shows": [
+          "FRIENDS"
+        ]
+      },
+      "SHELDON": {
+        "n_rows": 89,
+        "n_non_sarcastic": 44,
+        "n_sarcastic": 45,
+        "shows": [
+          "BBT"
+        ]
+      }
+    },
+    "show_only_partition": {
+      "feasible_five_role_nonempty_disjoint": false,
+      "reason": "Only 4 show groups exist for 5 Paper A roles; smallest shows have extreme class imbalance (GOLDENGIRLS 39:1, SARCASMOHOLICS 14:0) and must not be used as standalone confirmation/assessment roles."
+    },
+    "speaker_only_partition": {
+      "verifiable_strict_group_disjoint": false,
+      "reason": "Speaker labels are not reliable individual identities across shows for placeholder groups; episodes/context are shared across rows and speakers but no episode/source-video IDs exist, so episode/context-disjoint roles cannot be verified."
+    },
+    "context_confounding": {
+      "rows_with_context_containing_another_target": 59,
+      "cross_split_context_rows_in_official_multibench_split": 35,
+      "cross_split_context_edges_in_official_multibench_split": 41,
+      "rows_with_same_speaker_in_context": 472,
+      "unique_context_utterances_spanning_multiple_splits": 41
+    },
+    "strict_group_disjoint_roles_feasible": false,
+    "stop_before_scoring": true,
+    "monolithic_cache_contains_all_official_rows": true,
+    "paper_a_role_scoped_cache_exists": false,
+    "confirmation_role_established": false,
+    "confirmation_rows_accessed_for_modeling": 0,
+    "no_real_data_fitting_or_scoring_performed": true,
+    "limitation_summary": "Official metadata provide reliable show and speaker fields but no episode/source-video identifier; official folds are stratified random across shows/speakers and leak context/speakers; show-only five-role isolation is impossible (4 shows, severe imbalance); speaker strings include cross-show placeholders and cannot verify episode/context independence. Fail closed: no Paper A development or confirmation role is established/accessed and scoring must stop."
+  },
+  "checks": {
+    "row_identity_690_ids_join_exact": true,
+    "label_alignment_690_zero_mismatches": true,
+    "official_metadata_schema_verified_no_episode_field": true,
+    "official_multibench_shapes_dtypes_finite_verified": true,
+    "official_split_missingness_and_alignment_quantified": true,
+    "duplicate_utterance_cross_split_and_context_overlap_quantified": true,
+    "official_five_folds_reproduced_and_leaky": true,
+    "official_speaker_independent_split_conflict_documented": true,
+    "drop_entry_3_rows_quantified": true,
+    "synib_corrupt_filter_41_rows_quantified": true,
+    "show_only_strict_five_role_partition_infeasible": true,
+    "episode_identity_absent_strict_roles_blocked": true,
+    "confirmation_not_established_or_modeling_accessed": true,
+    "no_fitting_or_scoring_performed": true
+  },
+  "all_checks_passed": true,
+  "classification_rubric": {
+    "READY": "All M0-M2 assets/provenance/group isolation/adapter/baseline/proposal gates pass and strict development+sealed confirmation roles are feasible/verified.",
+    "PARTIALLY_READY": "Qualification/audit/adapter/proposal/replay artifacts pass on acquired official assets, but one or more real-scoring prerequisites (here episode/source-video group identities and strict role isolation) remain unresolved; stop before scoring and abstain.",
+    "BLOCKED": "Required official asset/provenance/access/license/adapter unavailable or fundamentally unqualified; no safe role construction."
+  },
+  "classification_explanation": "M0 official assets/license/checksums and M1/M2 qualification artifacts are acquired/audited, but strict Paper A group-disjoint development and sealed confirmation roles cannot be established from official metadata (no episode/source-video IDs; show-only 5-role partition impossible; official folds leaky; context/speaker overlap). Stop before scoring; classification PARTIALLY_READY with real-data scoring BLOCKED/ABSTAINED pending provider episode/source-video group metadata and fresh approval.",
+  "no_fitting_or_scoring_or_confirmation_access": true,
+  "gpu_hours": 0.0,
+  "private_results_sha256": "6c78afa6a9a48b551e8756bd8cfed5c2b448da9cf6582191b557124492278832",
+  "private_artifact_namespace": "acmmm-data/paper_a-a2m/partition_v1",
+  "cpu_seconds_self": 0.56828,
+  "cpu_seconds_children": 0.0,
+  "wall_seconds": 0.4615669250488281
+}
