@@ -1,0 +1,462 @@
+{
+  "schema_version": "paper_a_a1e0r2_protocol_r_receipt_v1",
+  "status": "COMPLETED_PROTOCOL_R_FROZEN_AND_VERIFIED",
+  "providers": {
+    "official_provider_commit": "1658cd342dff90010aa843eaeebd53610a08b1dc",
+    "provider_repo": "CheyneyComputerScience/CREMA-D"
+  },
+  "source_hashes": {
+    "parquet": {
+      "alpha_1.0/train-00000-of-00002.parquet": "bceadde2685db85ae7207c0ce2b8dda3633ead1a866001630f4a2487e986e332",
+      "alpha_1.0/train-00001-of-00002.parquet": "325e605a6967b1d7a1557d73a944875b9fdf9dcd57d866ecc7026a8c4d8bc53e",
+      "alpha_1.0/validation-00000-of-00001.parquet": "ee698b35aabc65647fb8d98201435b03e8cd41a0fd901e235e1a9d5a30a41c0f"
+    },
+    "official_dataloader": "1f36527467b80897b28dad307e08e85ca65cc71be363d47d40e4a57c442e3d16",
+    "missing_manifest": "9fea8cffbf0804fc67f3bc7501e92891f21e7607e3caa0284a570c5dfdd3f35d"
+  },
+  "original_audio": {
+    "total_clip_identities": 4921,
+    "parquet_recovered_original_audio": 4205,
+    "provider_selective_missing_audio": 716,
+    "missing_after_acquisition": 0,
+    "all_wav_valid_16k_mono_pcm16": true
+  },
+  "partition_algorithm": "numeric speaker_id ascending sort; first 43 -> source_train, next 10 (indices 43..52) -> source_select, last 10 (indices 53..62) -> source_assess; all 14 official validation speakers -> development_assess; metadata-only (no model predictions/outcomes).",
+  "speaker_role_counts": {
+    "source_train": 43,
+    "source_select": 10,
+    "source_assess": 10,
+    "development_assess": 14
+  },
+  "excluded_zero_frame_row": {
+    "split": "train",
+    "original_emotion": 0,
+    "label": 6,
+    "is_ironic": 1,
+    "frame_count": 0
+  },
+  "role_results": {
+    "source_train": {
+      "n_speakers": 43,
+      "n_rows": 2753,
+      "label_counts": {
+        "NEU": 407,
+        "HAP": 488,
+        "SAD": 334,
+        "FEA": 353,
+        "DIS": 341,
+        "ANG": 371,
+        "SAR": 459
+      },
+      "original_emotion_counts": {
+        "NEU": 480,
+        "HAP": 573,
+        "SAD": 390,
+        "FEA": 426,
+        "DIS": 423,
+        "ANG": 461
+      },
+      "ironic_rows": 459,
+      "ironic_fraction": 0.16672720668361787,
+      "target_k_expected": 459,
+      "unique_donor_clips": 377,
+      "donor_frequency": {
+        "min": 1,
+        "max": 5,
+        "mean": 1.2175066312997347
+      },
+      "role_clip_order_hash": "3e2bdfb7b0114917aa56e2607d108e92cac0519f2ffa791a006cb24f7328ce42",
+      "role_manifest_rows_hash": "cf63e4cfa92b320ff9d3e0d881438409340fa34c79f557e61a9eeca58a79a6af",
+      "video_speakers_count": 43,
+      "audio_speakers_count": 43,
+      "donor_speaker_components": {
+        "n_components": 1,
+        "sizes_sorted": [
+          43
+        ]
+      },
+      "clip_donor_components": {
+        "n_components": 2294,
+        "singletons": 1980,
+        "largest": 6
+      },
+      "original_media_complete": true,
+      "role_original_audio_kinds": {
+        "parquet_recovered_original_audio": 2363,
+        "provider_selective_missing_audio": 390
+      }
+    },
+    "source_select": {
+      "n_speakers": 10,
+      "n_rows": 628,
+      "label_counts": {
+        "NEU": 87,
+        "HAP": 109,
+        "SAD": 74,
+        "FEA": 81,
+        "DIS": 81,
+        "ANG": 91,
+        "SAR": 105
+      },
+      "original_emotion_counts": {
+        "NEU": 108,
+        "HAP": 128,
+        "SAD": 89,
+        "FEA": 103,
+        "DIS": 94,
+        "ANG": 106
+      },
+      "ironic_rows": 105,
+      "ironic_fraction": 0.16719745222929935,
+      "target_k_expected": 105,
+      "unique_donor_clips": 87,
+      "donor_frequency": {
+        "min": 1,
+        "max": 3,
+        "mean": 1.206896551724138
+      },
+      "role_clip_order_hash": "69d522eadf371f52d4024b5135bed48a78c6e6857140618955f871f5ea895b92",
+      "role_manifest_rows_hash": "aa88cee3b1359981c393fc94067daf8a109f030b3b15e4493a6ad920f7cec791",
+      "video_speakers_count": 10,
+      "audio_speakers_count": 10,
+      "donor_speaker_components": {
+        "n_components": 1,
+        "sizes_sorted": [
+          10
+        ]
+      },
+      "clip_donor_components": {
+        "n_components": 523,
+        "singletons": 449,
+        "largest": 9
+      },
+      "original_media_complete": true,
+      "role_original_audio_kinds": {
+        "parquet_recovered_original_audio": 533,
+        "provider_selective_missing_audio": 95
+      }
+    },
+    "source_assess": {
+      "n_speakers": 10,
+      "n_rows": 661,
+      "label_counts": {
+        "NEU": 98,
+        "HAP": 116,
+        "SAD": 78,
+        "FEA": 83,
+        "DIS": 79,
+        "ANG": 97,
+        "SAR": 110
+      },
+      "original_emotion_counts": {
+        "NEU": 116,
+        "HAP": 137,
+        "SAD": 92,
+        "FEA": 94,
+        "DIS": 106,
+        "ANG": 116
+      },
+      "ironic_rows": 110,
+      "ironic_fraction": 0.1664145234493192,
+      "target_k_expected": 110,
+      "unique_donor_clips": 87,
+      "donor_frequency": {
+        "min": 1,
+        "max": 4,
+        "mean": 1.264367816091954
+      },
+      "role_clip_order_hash": "bd719b220654e2c92b3bb92c1040db1b365a437ba854f1daf20e34f5266984d2",
+      "role_manifest_rows_hash": "d549c06472e3249579d41f71d419bc3e3f6864ee281e449b376a864a592d89ad",
+      "video_speakers_count": 10,
+      "audio_speakers_count": 10,
+      "donor_speaker_components": {
+        "n_components": 1,
+        "sizes_sorted": [
+          10
+        ]
+      },
+      "clip_donor_components": {
+        "n_components": 551,
+        "singletons": 475,
+        "largest": 7
+      },
+      "original_media_complete": true,
+      "role_original_audio_kinds": {
+        "parquet_recovered_original_audio": 557,
+        "provider_selective_missing_audio": 104
+      }
+    },
+    "development_assess": {
+      "n_speakers": 14,
+      "n_rows": 878,
+      "label_counts": {
+        "NEU": 127,
+        "HAP": 155,
+        "SAD": 95,
+        "FEA": 119,
+        "DIS": 116,
+        "ANG": 120,
+        "SAR": 146
+      },
+      "original_emotion_counts": {
+        "NEU": 150,
+        "HAP": 188,
+        "SAD": 112,
+        "FEA": 138,
+        "DIS": 152,
+        "ANG": 138
+      },
+      "ironic_rows": 146,
+      "ironic_fraction": 0.1662870159453303,
+      "target_k_expected": 146,
+      "unique_donor_clips": 124,
+      "donor_frequency": {
+        "min": 1,
+        "max": 3,
+        "mean": 1.1774193548387097
+      },
+      "role_clip_order_hash": "7761935f228170c21aeda2c333c4e74a232590ae8e5df5fb54c8ebc2a6db6c8f",
+      "role_manifest_rows_hash": "d33b138389c7a060d343dd84a2e9ddef20d308bc910a513630781d8efe57d044",
+      "video_speakers_count": 14,
+      "audio_speakers_count": 14,
+      "donor_speaker_components": {
+        "n_components": 1,
+        "sizes_sorted": [
+          14
+        ]
+      },
+      "clip_donor_components": {
+        "n_components": 732,
+        "singletons": 628,
+        "largest": 6
+      },
+      "original_media_complete": true,
+      "role_original_audio_kinds": {
+        "parquet_recovered_original_audio": 752,
+        "provider_selective_missing_audio": 126
+      }
+    }
+  },
+  "overlap_checks": {
+    "video_speakers": {
+      "pairwise_overlap_counts": [],
+      "max_overlap": 0
+    },
+    "audio_speakers": {
+      "pairwise_overlap_counts": [],
+      "max_overlap": 0
+    },
+    "video_clips": {
+      "pairwise_overlap_counts": [],
+      "max_overlap": 0
+    },
+    "audio_source_clips": {
+      "pairwise_overlap_counts": [],
+      "max_overlap": 0
+    }
+  },
+  "protocol_r_vs_protocol_o": {
+    "protocol_o_train_rows": 4043,
+    "protocol_r_source_roles_rows_total": 4042,
+    "row_difference_source_total_minus_o_train": -1,
+    "protocol_o_validation_rows": 878,
+    "protocol_r_development_rows": 878,
+    "row_difference_dev_minus_o_val": 0,
+    "protocol_o_train_label_counts": {
+      "NEU": 571,
+      "HAP": 689,
+      "SAD": 484,
+      "FEA": 521,
+      "DIS": 527,
+      "ANG": 577,
+      "SAR": 674
+    },
+    "protocol_r_source_combined_label_counts": {
+      "NEU": 592,
+      "HAP": 713,
+      "SAD": 486,
+      "FEA": 517,
+      "DIS": 501,
+      "ANG": 559,
+      "SAR": 674
+    },
+    "protocol_o_validation_label_counts": {
+      "NEU": 127,
+      "HAP": 155,
+      "SAD": 95,
+      "FEA": 119,
+      "DIS": 116,
+      "ANG": 120,
+      "SAR": 146
+    },
+    "protocol_r_development_label_counts": {
+      "NEU": 127,
+      "HAP": 155,
+      "SAD": 95,
+      "FEA": 119,
+      "DIS": 116,
+      "ANG": 120,
+      "SAR": 146
+    },
+    "protocol_o_train_original_emotion_counts": {
+      "NEU": 705,
+      "HAP": 838,
+      "SAD": 571,
+      "FEA": 623,
+      "DIS": 623,
+      "ANG": 683
+    },
+    "protocol_r_source_combined_original_emotion_counts": {
+      "NEU": 704,
+      "HAP": 838,
+      "SAD": 571,
+      "FEA": 623,
+      "DIS": 623,
+      "ANG": 683
+    },
+    "protocol_o_validation_original_emotion_counts": {
+      "NEU": 150,
+      "HAP": 188,
+      "SAD": 112,
+      "FEA": 138,
+      "DIS": 152,
+      "ANG": 138
+    },
+    "protocol_r_development_original_emotion_counts": {
+      "NEU": 150,
+      "HAP": 188,
+      "SAD": 112,
+      "FEA": 138,
+      "DIS": 152,
+      "ANG": 138
+    },
+    "protocol_o_train_ironic_rows": 674,
+    "protocol_r_source_combined_ironic_rows": 674,
+    "protocol_o_train_ironic_fraction": 0.16670789018055898,
+    "protocol_r_source_combined_ironic_fraction": 0.16674913409203365,
+    "protocol_o_validation_ironic_rows": 146,
+    "protocol_r_development_ironic_rows": 146,
+    "protocol_o_train_unique_donor_clips": 572,
+    "protocol_r_source_combined_unique_donor_clips": 551,
+    "protocol_o_train_donor_frequency": {
+      "n_donor_edges": 674,
+      "unique_donor_clips": 572,
+      "min": 1,
+      "max": 3,
+      "mean": 1.1783216783216783
+    },
+    "protocol_o_validation_donor_frequency": {
+      "n_donor_edges": 146,
+      "unique_donor_clips": 124,
+      "min": 1,
+      "max": 3,
+      "mean": 1.1774193548387097
+    },
+    "protocol_r_role_donor_frequency": {
+      "source_train": {
+        "min": 1,
+        "max": 5,
+        "mean": 1.2175066312997347
+      },
+      "source_select": {
+        "min": 1,
+        "max": 3,
+        "mean": 1.206896551724138
+      },
+      "source_assess": {
+        "min": 1,
+        "max": 4,
+        "mean": 1.264367816091954
+      },
+      "development_assess": {
+        "min": 1,
+        "max": 3,
+        "mean": 1.1774193548387097
+      }
+    },
+    "protocol_o_speaker_donor_graph": {
+      "train": {
+        "n_components": 1,
+        "n_speakers": 63
+      },
+      "validation": {
+        "n_components": 1,
+        "n_speakers": 14
+      }
+    },
+    "protocol_r_role_donor_speaker_graphs": {
+      "source_train": {
+        "n_components": 1,
+        "sizes_sorted": [
+          43
+        ]
+      },
+      "source_select": {
+        "n_components": 1,
+        "sizes_sorted": [
+          10
+        ]
+      },
+      "source_assess": {
+        "n_components": 1,
+        "sizes_sorted": [
+          10
+        ]
+      },
+      "development_assess": {
+        "n_components": 1,
+        "sizes_sorted": [
+          14
+        ]
+      }
+    },
+    "protocol_r_role_clip_donor_graphs": {
+      "source_train": {
+        "n_components": 2294,
+        "singletons": 1980,
+        "largest": 6
+      },
+      "source_select": {
+        "n_components": 523,
+        "singletons": 449,
+        "largest": 9
+      },
+      "source_assess": {
+        "n_components": 551,
+        "singletons": 475,
+        "largest": 7
+      },
+      "development_assess": {
+        "n_components": 732,
+        "singletons": 628,
+        "largest": 6
+      }
+    },
+    "excluded_zero_frame_row_removed_before_protocol_r_donor_generation": true,
+    "protocol_o_preserved_unchanged": true
+  },
+  "private_role_manifest_sha256": "27e12281b075d543ea33557ae9fd1b128cbc5b0ad122747809884b52632adb55",
+  "private_artifact_namespace": "acmmm-data/paper_a-a1e0r2/role_dataset",
+  "private_results_sha256": "a29aa9bf4cec84aa1c7a108fb90b5a988ae0180845da0e8ada56a9c9f6c8855b",
+  "gates": {
+    "acquisition_receipts_and_716_files_verified": true,
+    "source_parquet_hashes_verified": true,
+    "original_audio_complete_4921_of_4921": true,
+    "all_retained_clip_and_donor_original_audio_available": true,
+    "media_quality_rule_applied_single_zero_frame_excluded": true,
+    "deterministic_metadata_only_partition_43_10_10_14": true,
+    "base_six_original_emotion_coverage_all_roles": true,
+    "official_synib_donor_algorithm_called_unchanged": true,
+    "donor_algorithm_deterministic_rerun_equal": true,
+    "seven_class_coverage_all_roles": true,
+    "label_integrity_and_contradiction_map_verified": true,
+    "donor_closure_within_role_verified": true,
+    "simultaneous_speaker_clip_audio_source_disjointness_verified": true,
+    "private_role_manifest_frozen": true,
+    "protocol_o_preserved_unchanged": true
+  },
+  "all_gates_passed": true,
+  "cpu_seconds_self": 8.555861,
+  "elapsed_seconds": 16.58664560317993,
+  "gpu_hours": 0.0
+}

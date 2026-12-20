@@ -1,0 +1,423 @@
+{
+  "schema_version": "paper_a_a1e0r2_backbone_probe_receipt_v1",
+  "status": "COMPLETED_SOURCE_TRAIN_ONLY_BOUNDED_GPU_PROBES",
+  "max_steps_per_backbone": 100,
+  "seed": 0,
+  "batch_size": 64,
+  "source_hashes": {
+    "src/synib/models/crema_d/crema_backbone_fusion_models.py": "077bad63289011118c8e937bf24eea3d65d131316ae67e1e0c4be3a0b89aea99",
+    "src/synib/models/model_utils/backbone.py": "27416fffc1e0a9bca8e1e9b5ea2c8fd3ffe0919980d4d386816a1555ab4eb322",
+    "src/synib/models/model_utils/fusion_gates.py": "a39f8942e240fce7869cc1b8fe11310d85bdbc29c8c31cc0751d213e9fb955e1",
+    "src/synib/models/vlm/synib_mask_model.py": "5d40c11f8440ba0426440a77c7792b24cb2d70440f8c82e426f40821a6efee49",
+    "src/synib/mydatasets/Irony_Cremad/dataloader.py": "1f36527467b80897b28dad307e08e85ca65cc71be363d47d40e4a57c442e3d16",
+    "src/synib/utils/schedulers/warmup_scheduler.py": "d99a9b872c7fc44c54fbd53b7de5f0517e17998ae02bd632457ca629165a1c4f",
+    "src/synib/utils/system/deterministic.py": "08aef890c074fcd71441f18bdbb602a538b287e158c8791436254d4509cbbc05",
+    "run/configs/cremad/default.json": "2d012e7f11ea1aca74b1f4554925fc6194f89e32b650fd326c7d2c698ea8d890",
+    "run/configs/cremad/uni_audio.json": "ea23d3e3a89da7b83a5d3652138ca011ad994842e18cbcf4fafae5853093515a",
+    "run/configs/cremad/uni_video.json": "89f683daa5f8b9b3a446afc9e2b816c1cca002c5dab785961cabdd8e4a78d0ad",
+    "src/synib/entrypoints/train.py": "f4bbac61babdfdfc8fa28fe35d60838c8ba9e0fa9e9f6e2570c3df8f806b019b",
+    "src/synib/training/pipeline/helpers/Trainer.py": "a75c199ae6c0163dd6fb181aaa2b3ea38b6172287fbf5a84e4a4b53cc5e73091",
+    "src/synib/training/pipeline/helpers/Loader.py": "afb09a9298390f3b7e8289936ae7f7bfadc55db2c33a93ef5d83135ea8344758",
+    "src/synib/training/pipeline/helpers/Monitor_n_Save.py": "db5bd994096cc3d1c250d24c7bda546fd4b480c0c660857f76edd41aff24358d"
+  },
+  "environment": {
+    "python": "/panfs/accrepfs.vampire/data/neurogroup/mingyangjiang/EEGxPlore/acmmm-data/paper_a-a1e0r/envs/native_preproc/bin/python",
+    "torch": "2.9.1",
+    "cuda_version": "12.6",
+    "numpy": "1.26.4",
+    "import_stubs": {
+      "wandb": "import-only no-op stub; no wandb IO",
+      "peft": "import-only stub; LoRA unused",
+      "transformers": "import-only stub; CREMA ResNet path unaffected",
+      "accelerate": "minimal stub for official deterministic.py import",
+      "matplotlib": "import-only stub for official warmup_scheduler unused plt import"
+    },
+    "gpu_name": "NVIDIA RTX A6000"
+  },
+  "job": {
+    "slurm_job_id": "15454808",
+    "slurm_node": "gpu0081",
+    "slurm_cpus_per_task": "8",
+    "slurm_job_name": "paper-a-e0r2-probe",
+    "slurm_partition": "batch_gpu",
+    "cuda_visible_devices": "0",
+    "hostname": "gpu0081"
+  },
+  "protocol_role_manifest_sha256": "27e12281b075d543ea33557ae9fd1b128cbc5b0ad122747809884b52632adb55",
+  "probe_data_receipt_sha256": "5fe86f62edecc6c8bcc74dc32133b52a951b828e89fd6ee018417c6bf70db43b",
+  "results": {
+    "audio": {
+      "status": "COMPLETED_BOUNDED_PROBE_100_STEPS",
+      "executed": true,
+      "official_class": "Audio_ResNet",
+      "official_module_file": "/panfs/accrepfs.vampire/data/neurogroup/mingyangjiang/EEGxPlore/acmmm-data/paper_a-a1q/refs/SynIB/src/synib/models/crema_d/crema_backbone_fusion_models.py",
+      "official_config_sha256": "ea23d3e3a89da7b83a5d3652138ca011ad994842e18cbcf4fafae5853093515a",
+      "official_dataloader_sha256": "1f36527467b80897b28dad307e08e85ca65cc71be363d47d40e4a57c442e3d16",
+      "official_scheduler_sha256": "d99a9b872c7fc44c54fbd53b7de5f0517e17998ae02bd632457ca629165a1c4f",
+      "official_deterministic_sha256": "08aef890c074fcd71441f18bdbb602a538b287e158c8791436254d4509cbbc05",
+      "optimizer_steps": 100,
+      "seed": 0,
+      "batch_size": 64,
+      "dataset_rows": 2753,
+      "dataset_role": "source_train_only",
+      "num_classes": 6,
+      "epochs_containing_probe_steps": 3,
+      "epoch_boundaries": [
+        0,
+        44,
+        88
+      ],
+      "batch_sizes_observed": {
+        "min": 1,
+        "max": 64,
+        "unique": [
+          1,
+          64
+        ]
+      },
+      "optimizer": {
+        "type": "Adam",
+        "learning_rate": 0.001,
+        "betas": [
+          0.9,
+          0.999
+        ],
+        "eps": 1e-07,
+        "weight_decay": 0.0001
+      },
+      "scheduler": {
+        "type": "WarmupScheduler(CosineAnnealingWarmRestarts(T_0=4,T_mult=2))",
+        "n_warmup_steps": 780,
+        "n_steps_after_probe": 100,
+        "lr_values_during_probe_unique": [
+          0.001
+        ],
+        "lr_after_probe": 0.001
+      },
+      "loss_finite_all_steps": true,
+      "optimizer_state_steps_unique": [
+        100
+      ],
+      "grad_params_total": 62,
+      "grad_params_nonzero_first_step": 62,
+      "parameter_tensors_changed": 122,
+      "parameter_delta_l1": 112773.02548475284,
+      "final_parameters_finite": true,
+      "initial_state_sha256": "8e041708107b73c1690c858d03a56f41877bb9461914a7d4ef3997bd320320ad",
+      "final_state_sha256": "aff7189f2f4fbaad4be3f274b6055d236e98eb878b5cc93ee75396baf2694e1c",
+      "measured_wall_seconds_total": 33.72849359503016,
+      "step_timing": {
+        "wall_seconds": {
+          "n": 100,
+          "mean": 0.3163494263624307,
+          "median": 0.15541785946697928,
+          "min": 0.009524193010292947,
+          "max": 6.250563893001527,
+          "p95": 0.19201002141053175,
+          "sum": 31.634942636243068
+        },
+        "data_fetch_wait_seconds": {
+          "n": 100,
+          "mean": 0.13863003288162873,
+          "median": 0.0012053130194544792,
+          "min": 4.2880012188106775e-05,
+          "max": 4.956891592999455,
+          "p95": 0.01030414759297855,
+          "sum": 13.863003288162872
+        },
+        "prep_transfer_seconds": {
+          "n": 100,
+          "mean": 0.013064083408098668,
+          "median": 0.013163961993996054,
+          "min": 0.0003366009914316237,
+          "max": 0.027487766987178475,
+          "p95": 0.01507404900039546,
+          "sum": 1.3064083408098668
+        },
+        "compute_fwd_bwd_opt_seconds": {
+          "n": 100,
+          "mean": 0.1646553100727033,
+          "median": 0.1413217710214667,
+          "min": 0.009139622037764639,
+          "max": 2.0552149859722704,
+          "p95": 0.14353443391737528,
+          "sum": 16.46553100727033
+        },
+        "first_step_each_epoch_wall_seconds": {
+          "n": 3,
+          "mean": 5.091043247006989,
+          "median": 5.127935966011137,
+          "min": 3.894629882008303,
+          "max": 6.250563893001527,
+          "p95": 6.138301100302487,
+          "sum": 15.273129741020966
+        },
+        "note": "wall = fetch wait + host-to-device prep/sync + synced forward/backward/optimizer/scheduler; loader_only measures standalone CPU data-loading latency"
+      },
+      "samples_per_second_using_mean_wall": 202.30793757367968,
+      "effective_training_samples_per_second": 186.01482993371707,
+      "gpu": {
+        "name": "NVIDIA RTX A6000",
+        "total_memory_bytes": 50897289216,
+        "baseline_allocated_bytes": 44747776,
+        "baseline_reserved_bytes": 67108864,
+        "peak_allocated_bytes": 1726391296,
+        "peak_reserved_bytes": 2233466880
+      },
+      "cpu": {
+        "self_seconds_training": 17.460148,
+        "children_seconds_training": 96.964162,
+        "total_process_cpu_seconds_training": 114.42431,
+        "loader_only_batch_times_seconds": {
+          "n": 10,
+          "mean": 0.5020960907975678,
+          "median": 0.002270361001137644,
+          "min": 0.00020684004994109273,
+          "max": 2.9629064750042744,
+          "p95": 2.2892918720026483,
+          "sum": 5.020960907975677
+        },
+        "loader_only_self_seconds": 0.2695830000000008,
+        "loader_only_children_seconds": 0.0,
+        "loader_only_total_cpu_seconds": 0.2695830000000008,
+        "num_workers": 8,
+        "loader_only_batches": 10
+      },
+      "quarantined_probe_checkpoint": {
+        "quarantined": true,
+        "not_qualified_pretrained_checkpoint": true,
+        "do_not_use_for_feature_extraction": true,
+        "private_path_namespace": "acmmm-data/paper_a-a1e0r2/training/probe_quarantine_v1",
+        "filename": "audio_probe_seed0_steps100_QUARANTINED_NOT_QUALIFIED.pth.tar",
+        "bytes": 44778251,
+        "sha256": "a9f6cbac6be9949b53018f573cf88410e35a61c3b13e7289fd69b5456ee39f67",
+        "strict_reload_missing": 0,
+        "strict_reload_unexpected": 0,
+        "strict_reload_tensor_values_exact_equal": true,
+        "full_training_restart_from_approved_init_required": true
+      },
+      "projected_full_training_resources_from_probe": {
+        "status": "PROJECTION_FROM_100_STEP_PROBE_NOT_FULL_TRAINING",
+        "source_train_rows": 2753,
+        "batch_size": 64,
+        "batches_per_epoch": 44,
+        "last_batch_size_per_epoch": 1,
+        "max_epochs": 1500,
+        "patience_epochs": 100,
+        "max_steps_projection": 66000,
+        "formula": "max_steps = ceil(2753/64)*1500 = 66000; projected hours = mean measured probe step wall * 66000 / 3600; excludes validation/test forward cost and early-stop reduction",
+        "mean_step_wall_seconds": 0.3163494263624307,
+        "mean_step_compute_seconds": 0.1646553100727033,
+        "projected_hours_per_epoch_wall": 0.003866492988874153,
+        "projected_max_epoch_wall_hours_per_run": 5.799739483311229,
+        "projected_max_epoch_gpu_compute_hours_per_run": 3.018680684666227,
+        "projected_max_epoch_process_cpu_core_hours_per_run": 20.977790166666665,
+        "projected_pairs_max_epoch_wall_hours_by_seed_count": {
+          "one_seed_audio_plus_video": 16.164530765240002,
+          "three_seeds_audio_plus_video": 48.493592295720006,
+          "five_seeds_audio_plus_video": 80.82265382620001
+        },
+        "limitations": [
+          "100-step bounded probe only; not full training",
+          "max-epoch upper bound; official early stopping patience 100 validation epochs may stop earlier",
+          "excludes per-epoch source_select validation and final test/selection cost",
+          "seed0 probe only; does not measure seed variance",
+          "probe checkpoints quarantined, not qualified representations"
+        ]
+      },
+      "script_measured_node_wall_seconds_including_setup": 107.59282803535461
+    },
+    "video": {
+      "status": "COMPLETED_BOUNDED_PROBE_100_STEPS",
+      "executed": true,
+      "official_class": "Video_ResNet",
+      "official_module_file": "/panfs/accrepfs.vampire/data/neurogroup/mingyangjiang/EEGxPlore/acmmm-data/paper_a-a1q/refs/SynIB/src/synib/models/crema_d/crema_backbone_fusion_models.py",
+      "official_config_sha256": "89f683daa5f8b9b3a446afc9e2b816c1cca002c5dab785961cabdd8e4a78d0ad",
+      "official_dataloader_sha256": "1f36527467b80897b28dad307e08e85ca65cc71be363d47d40e4a57c442e3d16",
+      "official_scheduler_sha256": "d99a9b872c7fc44c54fbd53b7de5f0517e17998ae02bd632457ca629165a1c4f",
+      "official_deterministic_sha256": "08aef890c074fcd71441f18bdbb602a538b287e158c8791436254d4509cbbc05",
+      "optimizer_steps": 100,
+      "seed": 0,
+      "batch_size": 64,
+      "dataset_rows": 2753,
+      "dataset_role": "source_train_only",
+      "num_classes": 6,
+      "epochs_containing_probe_steps": 3,
+      "epoch_boundaries": [
+        0,
+        44,
+        88
+      ],
+      "batch_sizes_observed": {
+        "min": 1,
+        "max": 64,
+        "unique": [
+          1,
+          64
+        ]
+      },
+      "optimizer": {
+        "type": "Adam",
+        "learning_rate": 0.0001,
+        "betas": [
+          0.9,
+          0.999
+        ],
+        "eps": 1e-07,
+        "weight_decay": 0.0001
+      },
+      "scheduler": {
+        "type": "WarmupScheduler(CosineAnnealingWarmRestarts(T_0=4,T_mult=2))",
+        "n_warmup_steps": 780,
+        "n_steps_after_probe": 100,
+        "lr_values_during_probe_unique": [
+          0.0001
+        ],
+        "lr_after_probe": 0.0001
+      },
+      "loss_finite_all_steps": true,
+      "optimizer_state_steps_unique": [
+        100
+      ],
+      "grad_params_total": 62,
+      "grad_params_nonzero_first_step": 62,
+      "parameter_tensors_changed": 122,
+      "parameter_delta_l1": 14459.58804581035,
+      "final_parameters_finite": true,
+      "initial_state_sha256": "f322c8d784a41583e87cee0580ecb1116d0bdc5c6358b4cc070de4ea71e4fa1a",
+      "final_state_sha256": "9b4f7e2e10dbd15d36e961c527932fb3ce336961f843c7b87cac439e9323f8fc",
+      "measured_wall_seconds_total": 58.88848548999522,
+      "step_timing": {
+        "wall_seconds": {
+          "n": 100,
+          "mean": 0.5653522517415694,
+          "median": 0.4457629480166361,
+          "min": 0.011701138049829751,
+          "max": 4.840887384023517,
+          "p95": 0.4589319353806786,
+          "sum": 56.53522517415695
+        },
+        "data_fetch_wait_seconds": {
+          "n": 100,
+          "mean": 0.12826399377256167,
+          "median": 0.0012858679983764887,
+          "min": 4.2000028770416975e-05,
+          "max": 4.352954027010128,
+          "p95": 0.007690806535538273,
+          "sum": 12.826399377256166
+        },
+        "prep_transfer_seconds": {
+          "n": 100,
+          "mean": 0.013107106318930164,
+          "median": 0.012860310991527513,
+          "min": 0.00031537096947431564,
+          "max": 0.028495148988440633,
+          "p95": 0.015041691015358082,
+          "sum": 1.3107106318930164
+        },
+        "compute_fwd_bwd_opt_seconds": {
+          "n": 100,
+          "mean": 0.42398115165007766,
+          "median": 0.43175462100771256,
+          "min": 0.011289857036899775,
+          "max": 0.47246840997831896,
+          "p95": 0.4335827160190092,
+          "sum": 42.398115165007766
+        },
+        "first_step_each_epoch_wall_seconds": {
+          "n": 3,
+          "mean": 4.382178901326067,
+          "median": 4.471948764985427,
+          "min": 3.833700554969255,
+          "max": 4.840887384023517,
+          "p95": 4.8039935221197085,
+          "sum": 13.1465367039782
+        },
+        "note": "wall = fetch wait + host-to-device prep/sync + synced forward/backward/optimizer/scheduler; loader_only measures standalone CPU data-loading latency"
+      },
+      "samples_per_second_using_mean_wall": 113.20375890048689,
+      "effective_training_samples_per_second": 106.5403524610242,
+      "gpu": {
+        "name": "NVIDIA RTX A6000",
+        "total_memory_bytes": 50897289216,
+        "baseline_allocated_bytes": 64827904,
+        "baseline_reserved_bytes": 398458880,
+        "peak_allocated_bytes": 4660334592,
+        "peak_reserved_bytes": 6484393984
+      },
+      "cpu": {
+        "self_seconds_training": 45.616454999999995,
+        "children_seconds_training": 130.29480999999998,
+        "total_process_cpu_seconds_training": 175.911265,
+        "loader_only_batch_times_seconds": {
+          "n": 10,
+          "mean": 0.515649529104121,
+          "median": 0.0001984455157071352,
+          "min": 0.0001290409709326923,
+          "max": 4.436695028969552,
+          "p95": 2.722469371490293,
+          "sum": 5.15649529104121
+        },
+        "loader_only_self_seconds": 0.28277300000000594,
+        "loader_only_children_seconds": 0.0,
+        "loader_only_total_cpu_seconds": 0.28277300000000594,
+        "num_workers": 8,
+        "loader_only_batches": 10
+      },
+      "quarantined_probe_checkpoint": {
+        "quarantined": true,
+        "not_qualified_pretrained_checkpoint": true,
+        "do_not_use_for_feature_extraction": true,
+        "private_path_namespace": "acmmm-data/paper_a-a1e0r2/training/probe_quarantine_v1",
+        "filename": "video_probe_seed0_steps100_QUARANTINED_NOT_QUALIFIED.pth.tar",
+        "bytes": 44803467,
+        "sha256": "21e816978267316247e706e3c41a6466ca4bada519864b2ccd65b87403b7ba3c",
+        "strict_reload_missing": 0,
+        "strict_reload_unexpected": 0,
+        "strict_reload_tensor_values_exact_equal": true,
+        "full_training_restart_from_approved_init_required": true
+      },
+      "projected_full_training_resources_from_probe": {
+        "status": "PROJECTION_FROM_100_STEP_PROBE_NOT_FULL_TRAINING",
+        "source_train_rows": 2753,
+        "batch_size": 64,
+        "batches_per_epoch": 44,
+        "last_batch_size_per_epoch": 1,
+        "max_epochs": 1500,
+        "patience_epochs": 100,
+        "max_steps_projection": 66000,
+        "formula": "max_steps = ceil(2753/64)*1500 = 66000; projected hours = mean measured probe step wall * 66000 / 3600; excludes validation/test forward cost and early-stop reduction",
+        "mean_step_wall_seconds": 0.5653522517415694,
+        "mean_step_compute_seconds": 0.42398115165007766,
+        "projected_hours_per_epoch_wall": 0.006909860854619182,
+        "projected_max_epoch_wall_hours_per_run": 10.364791281928774,
+        "projected_max_epoch_gpu_compute_hours_per_run": 7.772987780251424,
+        "projected_max_epoch_process_cpu_core_hours_per_run": 32.25039858333333,
+        "projected_pairs_max_epoch_wall_hours_by_seed_count": {
+          "one_seed_audio_plus_video": 16.164530765240002,
+          "three_seeds_audio_plus_video": 48.493592295720006,
+          "five_seeds_audio_plus_video": 80.82265382620001
+        },
+        "limitations": [
+          "100-step bounded probe only; not full training",
+          "max-epoch upper bound; official early stopping patience 100 validation epochs may stop earlier",
+          "excludes per-epoch source_select validation and final test/selection cost",
+          "seed0 probe only; does not measure seed variance",
+          "probe checkpoints quarantined, not qualified representations"
+        ]
+      },
+      "script_measured_node_wall_seconds_including_setup": 107.59282803535461
+    }
+  },
+  "script_wall_seconds_including_setup": 107.59282803535461,
+  "quarantine_manifest": {
+    "quarantined": true,
+    "not_qualified_pretrained_checkpoint": true,
+    "do_not_use_for_feature_extraction": true,
+    "n_checkpoints": 2,
+    "private_manifest_sha256": "84002c0bcca6824dc59d7772744ef88f11ceb245d0e1319adad38c7a2f99fb68"
+  },
+  "private_artifact_namespace": "acmmm-data/paper_a-a1e0r2/training",
+  "private_results_sha256": "84002c0bcca6824dc59d7772744ef88f11ceb245d0e1319adad38c7a2f99fb68",
+  "script_wall_seconds_including_setup_recorded": true
+}

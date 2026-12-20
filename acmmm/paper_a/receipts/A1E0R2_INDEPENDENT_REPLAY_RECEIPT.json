@@ -1,0 +1,66 @@
+{
+  "schema_version": "paper_a_a1e0r2_independent_replay_receipt_v1",
+  "status": "VERIFIED",
+  "stages": {
+    "r1_missing_audio_acquisition": {
+      "passed": true,
+      "files_rehashed": 716,
+      "total_bytes": 57263126,
+      "missing_by_split": {
+        "train": 590,
+        "validation": 126
+      },
+      "manifest_equals_parquet_missing": true
+    },
+    "r2_protocol_r_roles_and_donors": {
+      "passed": true,
+      "role_rows": {
+        "source_train": 2753,
+        "source_select": 628,
+        "source_assess": 661,
+        "development_assess": 878
+      },
+      "donor_rows_replayed": 4920,
+      "original_audio_kinds_verified": true,
+      "protocol_o_comparison_verified": true
+    },
+    "r3_probe_data_materialization": {
+      "passed": true,
+      "files_rehashed": 24011,
+      "total_bytes": 608294235,
+      "roles_source_train_source_select_only": true,
+      "norm_source_train_only_distinct": true
+    },
+    "r3_backbone_qualification": {
+      "passed": true,
+      "feature_hashes_recomputed": 4,
+      "init_hashes_recomputed": 6,
+      "strict_heads_and_params_replayed": true
+    },
+    "r3_backbone_probe": {
+      "passed": true,
+      "probe_steps_audio": 100,
+      "probe_steps_video": 100,
+      "quarantined_checkpoints_verified": 2,
+      "projections_recomputed": true
+    },
+    "r4_resource_accounting": {
+      "passed": true,
+      "slurm_gpu_a6000_hours": 0.05611111111111111,
+      "slurm_allocated_cpu_core_hours": 0.4488888888888889,
+      "within_caps": true
+    }
+  },
+  "all_stages_passed": true,
+  "source_receipt_hashes": {
+    "A1E0R2_MISSING_AUDIO_POINTER_RECEIPT.json": "3ed80ad562df564f7247317a304cc3bf28c7c53fe78b3b9edea7cd0136746ff8",
+    "A1E0R2_MISSING_AUDIO_ACQUISITION_RECEIPT.json": "89fc53c0c323c442d5cd093a8bef3f877af9ae371b27d8265f0ef4601faf592d",
+    "A1E0R2_PROTOCOL_R_RECEIPT.json": "afba03404e0296cc59100f1351655a1ed962b8181781650e3bcbae7ccf2a523d",
+    "A1E0R2_PROBE_DATA_RECEIPT.json": "5fe86f62edecc6c8bcc74dc32133b52a951b828e89fd6ee018417c6bf70db43b",
+    "A1E0R2_BACKBONE_QUALIFICATION_RECEIPT.json": "5139f78f2ed1573f11d10e96da258633254dc5edb20d6fcfb62cc5f62bb97a26",
+    "A1E0R2_BACKBONE_PROBE_RECEIPT.json": "e4f711bc84524900cc6f2a6e9d6cd1594870093aa65e5094d80ccc3f57c0143f",
+    "A1E0R2_RESOURCE_ACCOUNTING_RECEIPT.json": "4373da243d6e4ac79939892a0f4366647d54cd192d485336e8a36442c0590544"
+  },
+  "elapsed_seconds": 12.957788705825806,
+  "gpu_hours": 0.0
+}

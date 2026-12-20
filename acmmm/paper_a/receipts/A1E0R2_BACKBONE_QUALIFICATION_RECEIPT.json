@@ -1,0 +1,361 @@
+{
+  "schema_version": "paper_a_a1e0r2_backbone_qualification_receipt_v1",
+  "status": "QUALIFIED_SOURCE_ONLY_SIX_CLASS_UNIMODAL_HEAD_INIT_LOAD_AND_512D_EXTRACTION",
+  "source_hashes": {
+    "src/synib/models/crema_d/crema_backbone_fusion_models.py": "077bad63289011118c8e937bf24eea3d65d131316ae67e1e0c4be3a0b89aea99",
+    "src/synib/models/model_utils/backbone.py": "27416fffc1e0a9bca8e1e9b5ea2c8fd3ffe0919980d4d386816a1555ab4eb322",
+    "src/synib/models/model_utils/fusion_gates.py": "a39f8942e240fce7869cc1b8fe11310d85bdbc29c8c31cc0751d213e9fb955e1",
+    "src/synib/models/vlm/synib_mask_model.py": "5d40c11f8440ba0426440a77c7792b24cb2d70440f8c82e426f40821a6efee49",
+    "src/synib/training/pipeline/helpers/Loader.py": "afb09a9298390f3b7e8289936ae7f7bfadc55db2c33a93ef5d83135ea8344758",
+    "src/synib/mydatasets/Irony_Cremad/dataloader.py": "1f36527467b80897b28dad307e08e85ca65cc71be363d47d40e4a57c442e3d16",
+    "run/configs/cremad/default.json": "2d012e7f11ea1aca74b1f4554925fc6194f89e32b650fd326c7d2c698ea8d890",
+    "run/configs/cremad/uni_audio.json": "ea23d3e3a89da7b83a5d3652138ca011ad994842e18cbcf4fafae5853093515a",
+    "run/configs/cremad/uni_video.json": "89f683daa5f8b9b3a446afc9e2b816c1cca002c5dab785961cabdd8e4a78d0ad",
+    "src/synib/entrypoints/train.py": "f4bbac61babdfdfc8fa28fe35d60838c8ba9e0fa9e9f6e2570c3df8f806b019b",
+    "src/synib/utils/schedulers/warmup_scheduler.py": "d99a9b872c7fc44c54fbd53b7de5f0517e17998ae02bd632457ca629165a1c4f",
+    "src/synib/utils/system/deterministic.py": "08aef890c074fcd71441f18bdbb602a538b287e158c8791436254d4509cbbc05",
+    "src/synib/training/pipeline/helpers/Trainer.py": "a75c199ae6c0163dd6fb181aaa2b3ea38b6172287fbf5a84e4a4b53cc5e73091",
+    "src/synib/training/pipeline/helpers/Monitor_n_Save.py": "db5bd994096cc3d1c250d24c7bda546fd4b480c0c660857f76edd41aff24358d"
+  },
+  "environment": {
+    "python": "/panfs/accrepfs.vampire/data/neurogroup/mingyangjiang/EEGxPlore/acmmm-data/paper_a-a1e0r/envs/native_preproc/bin/python",
+    "torch": "2.9.1",
+    "torchvision": "0.24.1",
+    "torchaudio": "2.9.1",
+    "numpy": "1.26.4",
+    "librosa": "0.11.0",
+    "cuda_available": false,
+    "import_stubs": {
+      "wandb": "import-only no-op stub; never executes wandb IO",
+      "peft": "import-only stub; LoRA not used",
+      "transformers": "import-only stub; CREMA ResNet path unaffected",
+      "accelerate": "minimal stub for official deterministic.py import (unused set_seed)"
+    }
+  },
+  "protocol_role_manifest_sha256": "27e12281b075d543ea33557ae9fd1b128cbc5b0ad122747809884b52632adb55",
+  "probe_data_receipt_sha256": "5fe86f62edecc6c8bcc74dc32133b52a951b828e89fd6ee018417c6bf70db43b",
+  "split_wiring": {
+    "official_dataloader_path": "/panfs/accrepfs.vampire/data/neurogroup/mingyangjiang/EEGxPlore/acmmm-data/paper_a-a1q/refs/SynIB/src/synib/mydatasets/Irony_Cremad/dataloader.py",
+    "official_dataloader_sha256": "1f36527467b80897b28dad307e08e85ca65cc71be363d47d40e4a57c442e3d16",
+    "source_train_len": 2753,
+    "source_select_len": 628,
+    "test_len": 0,
+    "split_metadata_sha256": "276803e5638665d613f364e9662c1ce2882aa7d2f30d554c40830357e9383fbb",
+    "roles_materialized": [
+      "source_train",
+      "source_select"
+    ],
+    "roles_not_materialized": [
+      "source_assess",
+      "development_assess"
+    ],
+    "irony_rate_config": 0.0,
+    "source_train_labels": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "source_select_labels": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "source_train_label_counts": {
+      "0": 480,
+      "1": 573,
+      "2": 390,
+      "3": 426,
+      "4": 423,
+      "5": 461
+    },
+    "source_select_label_counts": {
+      "0": 108,
+      "1": 128,
+      "2": 89,
+      "3": 103,
+      "4": 94,
+      "5": 106
+    },
+    "ironic_mask_all_zero": true,
+    "donor_audio_src_identity": true,
+    "return_data": {
+      "video": true,
+      "spectrogram": true,
+      "audio": false,
+      "face": false
+    },
+    "sampling_rate": 22050,
+    "num_frame": 3,
+    "source_train_only_wav_norm": {
+      "path_namespace": "acmmm-data/paper_a-a1e0r2/role_dataset/probe_assets_v1/norms",
+      "sha256": "622c0f62aa79f10b20922671fd809de06eccbbc7fe2c5c2649ba736240b12d42",
+      "rows_used": 2753,
+      "mean": -2.7470271025473114e-05,
+      "std": 0.06245224394899787,
+      "max_duration": 4.87156462585034,
+      "diff_vs_official_fold0_norm": {
+        "mean_abs_diff_vs_official_fold0": 4.798272032841556e-07,
+        "std_abs_diff_vs_official_fold0": 0.0011642187188285746,
+        "max_duration_abs_diff_vs_official_fold0": 0.0
+      },
+      "not_reused_official_full_fold_norm": true,
+      "note": "official default audio=false librosa path bypasses wav_norm; source_train-only norm documented for any audio=true torchaudio path"
+    },
+    "checkpoint_selection_role": "source_select (official valid_loader; only role materialized for validation/selection in R3)",
+    "no_assessment_scoring": true,
+    "official_train_py_num_classes_override_present": true,
+    "seven_class_interface_separate": "official configs remain num_classes=7; six-class source-only state uses distinct 6-row head and strict-incompatible with 7-class template"
+  },
+  "model_qualification": {
+    "audio": {
+      "official_class": "Audio_ResNet",
+      "official_module_file": "/panfs/accrepfs.vampire/data/neurogroup/mingyangjiang/EEGxPlore/acmmm-data/paper_a-a1q/refs/SynIB/src/synib/models/crema_d/crema_backbone_fusion_models.py",
+      "official_module_sha256": "077bad63289011118c8e937bf24eea3d65d131316ae67e1e0c4be3a0b89aea99",
+      "initialization": "official Kaiming/BN internal init; no torchvision/ImageNet pretrained weights; deterministic(seed) before construct"
+    },
+    "video": {
+      "official_class": "Video_ResNet",
+      "official_module_file": "/panfs/accrepfs.vampire/data/neurogroup/mingyangjiang/EEGxPlore/acmmm-data/paper_a-a1q/refs/SynIB/src/synib/models/crema_d/crema_backbone_fusion_models.py",
+      "official_module_sha256": "077bad63289011118c8e937bf24eea3d65d131316ae67e1e0c4be3a0b89aea99",
+      "initialization": "official Kaiming/BN internal init; no torchvision/ImageNet pretrained weights; deterministic(seed) before construct"
+    }
+  },
+  "initialization_hashes": {
+    "audio": {
+      "seed0_state_sha256": "8e041708107b73c1690c858d03a56f41877bb9461914a7d4ef3997bd320320ad",
+      "seed0_repeat_equal": true,
+      "seed109_state_sha256": "8815adc927d54bc0464cf0cea7fb35a20ef92dab9149d58558d6dac3f156af9d",
+      "seed109_differs_from_seed0": true,
+      "seed109_7class_state_sha256": "a71331a26b13a486695282163f5fe27a7557841ff3521a0b4a34a43dbce7631f",
+      "official_deterministic_source_sha256": "08aef890c074fcd71441f18bdbb602a538b287e158c8791436254d4509cbbc05",
+      "deterministic_source_path": "/panfs/accrepfs.vampire/data/neurogroup/mingyangjiang/EEGxPlore/acmmm-data/paper_a-a1q/refs/SynIB/src/synib/utils/system/deterministic.py"
+    },
+    "video": {
+      "seed0_state_sha256": "f322c8d784a41583e87cee0580ecb1116d0bdc5c6358b4cc070de4ea71e4fa1a",
+      "seed0_repeat_equal": true,
+      "seed109_state_sha256": "e5277e706265ab2fbe558e289a01549bb018e478144e85c2d23da15b14872619",
+      "seed109_differs_from_seed0": true,
+      "seed109_7class_state_sha256": "484baa4de38f572dc17e531b3638d668fe4d7be468e7e8f2d1027999cd45ea38",
+      "official_deterministic_source_sha256": "08aef890c074fcd71441f18bdbb602a538b287e158c8791436254d4509cbbc05",
+      "deterministic_source_path": "/panfs/accrepfs.vampire/data/neurogroup/mingyangjiang/EEGxPlore/acmmm-data/paper_a-a1q/refs/SynIB/src/synib/utils/system/deterministic.py"
+    }
+  },
+  "strict_checkpoint_checks": {
+    "audio": {
+      "six_class_state_keys": 122,
+      "seven_class_state_keys": 122,
+      "backbone_keys_identical_between_6_and_7": true,
+      "head_key_weight": "aclassifier.weight",
+      "head_key_bias": "aclassifier.bias",
+      "head_shape_six": [
+        6,
+        512
+      ],
+      "head_shape_seven": [
+        7,
+        512
+      ],
+      "params_six": 11173318,
+      "params_seven": 11173831,
+      "param_delta_7_minus_6": 513,
+      "strict_self_load_missing": 0,
+      "strict_self_load_unexpected": 0,
+      "restored_tensor_values_exact_equal": true,
+      "cross_head_strict_load_failures": {
+        "six_state_into_seven_model_strict_must_fail": true,
+        "seven_state_into_six_model_strict_must_fail": true
+      },
+      "checkpoint_required_official_keys_present": [
+        "model_state_dict",
+        "best_model_accuracy_state_dict",
+        "best_model_loss_state_dict"
+      ],
+      "official_loader_best_accuracy_branch_strict": true,
+      "seven_class_interface_preserved_separately": true
+    },
+    "video": {
+      "six_class_state_keys": 122,
+      "seven_class_state_keys": 122,
+      "backbone_keys_identical_between_6_and_7": true,
+      "head_key_weight": "vclassifier.0.weight",
+      "head_key_bias": "vclassifier.0.bias",
+      "head_shape_six": [
+        6,
+        512
+      ],
+      "head_shape_seven": [
+        7,
+        512
+      ],
+      "params_six": 11179590,
+      "params_seven": 11180103,
+      "param_delta_7_minus_6": 513,
+      "strict_self_load_missing": 0,
+      "strict_self_load_unexpected": 0,
+      "restored_tensor_values_exact_equal": true,
+      "cross_head_strict_load_failures": {
+        "six_state_into_seven_model_strict_must_fail": true,
+        "seven_state_into_six_model_strict_must_fail": true
+      },
+      "checkpoint_required_official_keys_present": [
+        "model_state_dict",
+        "best_model_accuracy_state_dict",
+        "best_model_loss_state_dict"
+      ],
+      "official_loader_best_accuracy_branch_strict": true,
+      "seven_class_interface_preserved_separately": true
+    }
+  },
+  "temp_checkpoint_verification": {
+    "audio": {
+      "temp_checkpoint_written_bytes": 44773323,
+      "temp_checkpoint_sha256": "c751acbe6804b840a018e5fbd57b051ecb6f10281f69435a52afd96beb1994e7",
+      "temp_checkpoint_deleted_after_verification": true,
+      "probe_quarantine_not_used_by_this_script": true
+    },
+    "video": {
+      "temp_checkpoint_written_bytes": 44798539,
+      "temp_checkpoint_sha256": "0388445c72fce5ed440f4227c87071549720cef302c4ad2e0ed4ca5aeb47a663",
+      "temp_checkpoint_deleted_after_verification": true,
+      "probe_quarantine_not_used_by_this_script": true
+    }
+  },
+  "feature_extraction": {
+    "audio": {
+      "train": {
+        "role": "train",
+        "batch_size": 4,
+        "rows_in_role": 2753,
+        "batch_spec_shape": [
+          4,
+          257,
+          188
+        ],
+        "batch_video_shape": null,
+        "feature_shape": [
+          4,
+          512
+        ],
+        "pred_shape": [
+          4,
+          6
+        ],
+        "feature_finite": true,
+        "repeat_max_abs_diff": 0.0,
+        "classifier_input_equals_features_max_abs_diff": 0.0,
+        "feature_sha256_first_batch": "8d670a3a3b10bb580879f3dfe68f584251e3089dd182b343452eb75258b007a0",
+        "no_scoring_performed": true
+      },
+      "val": {
+        "role": "val",
+        "batch_size": 4,
+        "rows_in_role": 628,
+        "batch_spec_shape": [
+          4,
+          257,
+          188
+        ],
+        "batch_video_shape": null,
+        "feature_shape": [
+          4,
+          512
+        ],
+        "pred_shape": [
+          4,
+          6
+        ],
+        "feature_finite": true,
+        "repeat_max_abs_diff": 0.0,
+        "classifier_input_equals_features_max_abs_diff": 0.0,
+        "feature_sha256_first_batch": "d057bf0d3ef3a3668e42194962a7e084db3a2dac069ebff99ccfc9e2ba64ee6a",
+        "no_scoring_performed": true
+      }
+    },
+    "video": {
+      "train": {
+        "role": "train",
+        "batch_size": 4,
+        "rows_in_role": 2753,
+        "batch_spec_shape": null,
+        "batch_video_shape": [
+          4,
+          3,
+          3,
+          224,
+          224
+        ],
+        "feature_shape": [
+          4,
+          512
+        ],
+        "pred_shape": [
+          4,
+          6
+        ],
+        "feature_finite": true,
+        "repeat_max_abs_diff": 0.0,
+        "classifier_input_equals_features_max_abs_diff": 0.0,
+        "feature_sha256_first_batch": "9d3c713ea8595fac227d6bdbce221d9970e29414e791e36b71569946c524ef2b",
+        "no_scoring_performed": true
+      },
+      "val": {
+        "role": "val",
+        "batch_size": 4,
+        "rows_in_role": 628,
+        "batch_spec_shape": null,
+        "batch_video_shape": [
+          4,
+          3,
+          3,
+          224,
+          224
+        ],
+        "feature_shape": [
+          4,
+          512
+        ],
+        "pred_shape": [
+          4,
+          6
+        ],
+        "feature_finite": true,
+        "repeat_max_abs_diff": 0.0,
+        "classifier_input_equals_features_max_abs_diff": 0.0,
+        "feature_sha256_first_batch": "0025a9e1a649a9f5a2df7dd0cc5fe2624967c9f761e1fcd37757b5746958bb9e",
+        "no_scoring_performed": true
+      }
+    }
+  },
+  "gates": {
+    "protocol_r_receipt_and_manifest_verified": true,
+    "probe_data_receipt_and_private_hash_verified": true,
+    "materialized_roles_source_train_source_select_only": true,
+    "split_order_and_labels_match_frozen_protocol_r": true,
+    "source_train_2753_source_select_628_test_empty": true,
+    "six_original_emotion_labels_all_roles": true,
+    "irony_disabled_and_donor_audio_identity_source_only": true,
+    "source_train_only_wav_norm_verified_not_official_fold0": true,
+    "official_source_hashes_verified": true,
+    "official_six_class_head_adaptation_verified": true,
+    "seven_class_irony_interface_preserved_separately": true,
+    "official_initialization_deterministic_seed0_and_seed109_diff": true,
+    "strict_checkpoint_load_self_exact_and_cross_head_fails": true,
+    "official_loader_best_accuracy_strict_branch_verified": true,
+    "feature_512d_extraction_shape_finite_deterministic": true,
+    "classifier_input_equals_512d_features": true,
+    "qualification_temp_checkpoint_deleted": true,
+    "no_training_no_assessment_scoring_no_gpu": true
+  },
+  "all_gates_passed": true,
+  "private_artifact_namespace": "acmmm-data/paper_a-a1e0r2",
+  "private_results_sha256": "fae5098a619b7b749a122e324f7fe6df7df33447b18810a9dc77d86ad502e034",
+  "cpu_seconds_self": 10.312323,
+  "elapsed_seconds": 18.39433240890503,
+  "gpu_hours": 0.0
+}
