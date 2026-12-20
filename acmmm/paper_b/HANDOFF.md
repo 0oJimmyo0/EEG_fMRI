@@ -1,12 +1,13 @@
 # HANDOFF.md — ACM MM Paper B CMJ-0P (`codex/acmmm-robust-fusion`)
 
-## Current Stage — CMJ-0P Technical Preparation (Start Recovery)
-- **Verified start HEAD:** `74c38ea343bd9b32e861be5b2eaf27b34fe54a3b` (local = `origin/codex/acmmm-robust-fusion`; clean worktree).
-- **Active research candidate:** Cross-Modal JEPA Test-Time Adaptation (CM-JEPA-TTA) for synchronous EEG/EOG/EMG/ECG. CMST direction closed; HMS deferred; all historical results/retired directions preserved. No CMJ-1, training, real-data scoring, dataset/checkpoint downloads, or sealed-test access.
-- **CMJ-0P deliverables:** see `acmmm/paper_b/cmj0p/` (HMC technical contract, official reference implementation audit, source-provenance manifest, implementation readiness report, independent verification report, resource consumption receipt).
+## Current Stage — CMJ-0P Technical Preparation (COMPLETE, BLOCKED AT TECHNICAL GATES)
+- **Verified start HEAD:** `74c38ea343bd9b32e861be5b2eaf27b34fe54a3b` (local = `origin/codex/acmmm-robust-fusion`; clean worktree). Task-0 record commit `a59200103d16c45ae538f28904b44792e93e63d5`.
+- **Active research candidate:** Cross-Modal JEPA Test-Time Adaptation (CM-JEPA-TTA) for synchronous EEG/EOG/EMG/ECG. CMST direction closed (CMST-0/CMST-0V decisions preserved); HMS deferred; historical results/retired directions preserved.
+- **Final classification (exactly one):** **`BLOCKED — TECHNICAL ISSUES UNRESOLVED`**. CMJ-0P deliverables are complete and independently verified (`59/59` checks, `status=VERIFIED`), but the following technical gates remain open for researcher review: HMC header/unit/annotation/per-recording QA + explicit unique-subject confirmation (no recordings accessed); license gaps (LeJEPA CC BY-NC vs MIT declaration, ATTA no license, READ no LICENSE file); missing/legacy dependencies and conda `libze_loader` environment issue; ATTA external `utils`/normalization/checkpoint reproducibility gap; CM-JEPA-TTA objective/protocol not approved.
+- **CMJ-0P deliverables:** `acmmm/paper_b/cmj0p/` (7 public-safe files, `107,988 B`): `CMJ_0P_HMC_TECHNICAL_CONTRACT.md`, `CMJ_0P_OFFICIAL_REFERENCE_IMPLEMENTATION_AUDIT.md`, `CMJ_0P_SOURCE_PROVENANCE_MANIFEST.json`, `CMJ_0P_IMPLEMENTATION_READINESS_REPORT.md`, `CMJ_0P_INDEPENDENT_VERIFICATION_REPORT.md`, `CMJ_0P_RESOURCE_CONSUMPTION_RECEIPT.json`, `verify_cmj0p.py`.
 - **Skills:** explicitly activated via skill loader (`source-driven-development`, `verification-before-completion`, `systematic-debugging`); paths recorded in root `MEMORY.md`.
-- **Resources inspected:** one unrelated user Slurm job `15455151` (`paper-a-e1a-video`) remains running and untouched; no CMJ-0P Slurm jobs launched; 0 GPU used; PANFS 5.8 P total / 1.9 P free. Caps remain CPU ≤1 core-hour, new storage ≤100 MB, network ≤100 MB.
-- **Stop for researcher review after CMJ-0P.** See historical CMST-0/CMST-0V closeout below (preserved).
+- **Resources:** 0 GPU-hours; no CMJ-0P Slurm jobs submitted (unrelated job `15455151` `paper-a-e1a-video` preserved untouched); CPU `<0.01 coreh` cap 1.0; measured payload `12,011 B` HMC metadata + `407,249 B` reference source/licenses; transient cache `590,021 B`; no physiological recordings/checkpoints downloaded; public-safe stage dir `107,988 B`. Verification run: wall `2.42 s`, CPU `3.60 s = 0.0010 coreh`, peak RSS `607,840 KB`.
+- **Stop for researcher review.** Next action is researcher review only; do not launch CMJ-1, acquire HMC recordings, finalize unapproved preprocessing/split membership, implement an unapproved adaptation objective, or access sealed final-test data. See historical CMST-0/CMST-0V closeout below (preserved).
 
 ---
 

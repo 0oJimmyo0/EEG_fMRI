@@ -1,17 +1,18 @@
 # PROGRESS_TRACKER.md — ACM MM Paper B CMJ-0P (`codex/acmmm-robust-fusion`)
 
-**Current stage:** **CMJ-0P — TECHNICAL PREPARATION AND IMPLEMENTATION-FIDELITY AUDIT**
-**Verified start HEAD (local = remote):** `74c38ea343bd9b32e861be5b2eaf27b34fe54a3b`
+**Current stage:** **CMJ-0P — TECHNICAL PREPARATION AND IMPLEMENTATION-FIDELITY AUDIT (COMPLETE; STOP FOR RESEARCHER REVIEW)**
+**Verified start HEAD (local = remote):** `74c38ea343bd9b32e861be5b2eaf27b34fe54a3b`; Task-0 record commit `a59200103d16c45ae538f28904b44792e93e63d5`
 **Active research candidate:** CM-JEPA-TTA (synchronous EEG/EOG/EMG/ECG); CMST closed; HMS deferred; historical artifacts preserved.
+**Final classification (exactly one):** **`BLOCKED — TECHNICAL ISSUES UNRESOLVED`** (deliverables/verification complete; open technical gates listed in readiness report and `DECISION_LOG.md` PB-D-032).
 **Stop state:** stop for researcher review after CMJ-0P; no CMJ-1, training, real-data scoring, dataset/checkpoint acquisition, unapproved objective implementation, or sealed-test access.
 
 | CMJ-0P task | Status | Deliverable / evidence |
 |---|---|---|
-| Task 0 — Repository/context recovery, skills, ACCRE inspection | **IN PROGRESS / COMPLETE AT START** | Clean branch/HEAD = remote verified; AGENTS/MEMORY/planning and CMST-0V closeout read; skills activated via skill loader; ACCRE partitions/jobs/storage/Python env inspected; start recorded in root `MEMORY.md` and `DECISION_LOG.md` |
-| Task 1 — HMC dataset technical contract | Pending | `acmmm/paper_b/cmj0p/CMJ_0P_HMC_TECHNICAL_CONTRACT.md` |
-| Task 2 — Official reference implementation audit | Pending | `acmmm/paper_b/cmj0p/CMJ_0P_OFFICIAL_REFERENCE_IMPLEMENTATION_AUDIT.md` + manifest |
-| Task 3 — Implementation readiness & verification | Pending | readiness report, independent verification report, resource receipt |
-| Persistent memory / Git synchronization | In progress | Commit/push each verified milestone; verify remote HEAD equals local |
+| Task 0 — Repository/context recovery, skills, ACCRE inspection | **COMPLETE** | Clean branch/HEAD = remote verified; AGENTS/MEMORY/planning/CMST-0V closeout read; skills activated via skill loader; ACCRE partitions/jobs/storage/Python env inspected; start commit `a592001...` pushed, remote verified |
+| Task 1 — HMC dataset technical contract | **COMPLETE (with data-access gates)** | `acmmm/paper_b/cmj0p/CMJ_0P_HMC_TECHNICAL_CONTRACT.md`; official v1.1/DOI/CC BY 4.0, 151 IDs/exclusions, 8 channels/256 Hz, AASM 30-s stages, 12.9/15.7 GB; metadata-only `12,011 B`; zero recordings/headers/annotations; units/header/annotation/subject-uniqueness gates explicitly listed |
+| Task 2 — Official reference implementation audit | **COMPLETE** | `CMJ_0P_OFFICIAL_REFERENCE_IMPLEMENTATION_AUDIT.md` + `CMJ_0P_SOURCE_PROVENANCE_MANIFEST.json`; six pinned official repos (LeJEPA, Tent, SAR, EATA, READ, ATTA IJCAI-2024 resolved) with exact SHAs/source files (`407,249 B`), objectives/params/normalization/optimizer/reset/dependencies; SIGReg projection/ECF/weights/normalization/batch/gradient deep-dive; license gaps recorded |
+| Task 3 — Implementation readiness & verification | **COMPLETE; CLASSIFIED BLOCKED** | `CMJ_0P_IMPLEMENTATION_READINESS_REPORT.md`, `CMJ_0P_INDEPENDENT_VERIFICATION_REPORT.md`, `CMJ_0P_RESOURCE_CONSUMPTION_RECEIPT.json`, `verify_cmj0p.py`; harness fresh run `status=VERIFIED`, `59/59` checks, `failure_count=0`, wall `2.42 s`, CPU `3.60 s=0.0010 coreh`, peak RSS `607,840 KB`; SIGReg CPU synthetic probe passed; unresolved gates: HMC header/uniqueness, licenses, env deps, ATTA external reproducibility, unapproved formulation |
+| Persistent memory / Git synchronization | **COMPLETE** | Root `MEMORY.md`, `HANDOFF.md`, `DECISION_LOG.md` (PB-D-031..032), `PROGRESS_TRACKER.md`, `DATA_STORAGE_LEDGER.md` updated; verified milestone commit/push and remote HEAD equality checks performed |
 
 ---
 

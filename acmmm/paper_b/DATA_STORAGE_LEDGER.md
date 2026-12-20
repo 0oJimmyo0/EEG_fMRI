@@ -1,10 +1,21 @@
 # DATA_STORAGE_LEDGER.md — ACM MM Paper B CMJ-0P / Historical CMST-0 (`codex/acmmm-robust-fusion`)
 
-## CMJ-0P Public/Private Ledger (Current Stage)
-- **Verified start HEAD:** `74c38ea343bd9b32e861be5b2eaf27b34fe54a3b` (local = remote). **Stage:** CMJ-0P technical preparation/audit only; no CMJ-1, training, real-data scoring, dataset/checkpoint downloads, or sealed-partition access.
-- **Public-safe deliverables:** `acmmm/paper_b/cmj0p/` (HMC technical contract, official reference implementation audit, source-provenance manifest, implementation readiness report, independent verification report, resource consumption receipt). Final byte counts/hashes recorded in the manifest/receipt and below after completion.
-- **Transient reference metadata/source cache (outside Git):** `/panfs/accrepfs.vampire/home/jiangm5/.cache/codex-tmp/opencode/{cmj0p_refs,cmj0p_meta}` — selected official reference source files, licenses and small official HMC metadata files for audit hashing only; no HMC recordings or annotations; no model checkpoints. Network transfer is documentation/reference code only and is far below the 100 MB cap (exact selected payload recorded in the manifest and resource receipt).
-- **Resource caps:** CPU ≤1 CPU-core-hour, new storage ≤100 MB, network ≤100 MB, 0 GPU required, zero physiological recording/checkpoint downloads. ACCRE inspection found one unrelated running job (`15455151`, `paper-a-e1a-video`) preserved untouched; no CMJ-0P Slurm jobs launched.
+## CMJ-0P Public/Private Ledger (Complete; BLOCKED at Technical Gates)
+- **Verified start HEAD:** `74c38ea343bd9b32e861be5b2eaf27b34fe54a3b` (local = remote). **Stage:** CMJ-0P technical preparation/audit only; no CMJ-1, training, real-data scoring, dataset/checkpoint downloads, or sealed-partition access. **Final classification:** **`BLOCKED — TECHNICAL ISSUES UNRESOLVED`** (deliverables/verification complete; open gates in readiness report/PB-D-032).
+- **Public-safe deliverables under `acmmm/paper_b/cmj0p/` (7 files, total `107,988 B`):**
+
+| File | Bytes | SHA-256 | Purpose |
+|---|---:|---|---|
+| `CMJ_0P_HMC_TECHNICAL_CONTRACT.md` | 10,466 | `6fea0d82740074161875d1f581ff78e713d81451ae499448ba835fd606f8a7c5` | Official HMC v1.1 contract; data-access gates marked |
+| `CMJ_0P_OFFICIAL_REFERENCE_IMPLEMENTATION_AUDIT.md` | 30,755 | `4e64241147eb0152128c0c690dc20cc9f6f6adab4e48442ca86c344b0d1fd8aa` | Pinned LeJEPA/SIGReg, Tent, SAR, EATA, READ, ATTA audit |
+| `CMJ_0P_SOURCE_PROVENANCE_MANIFEST.json` | 27,024 | `2abc2aea8fb4491ce2bd57052eef927c486c33af138b3e6bb6be65d42c6519c7` | HMC metadata + selected official source pins/bytes/hashes |
+| `CMJ_0P_IMPLEMENTATION_READINESS_REPORT.md` | 17,894 | `dee9c69a83166ec030ce1d5a47bb4bb712264af7985095f723807a1710a00c9f` | Interfaces, env compatibility, fidelity, fixtures/replay, blockers |
+| `CMJ_0P_INDEPENDENT_VERIFICATION_REPORT.md` | 7,485 | `d1a1e2544c26bc390097370404cdaccec2cf9f629f9026de205e35bae789d0c2` | Independent harness/replay evidence (`59/59` checks) |
+| `CMJ_0P_RESOURCE_CONSUMPTION_RECEIPT.json` | 3,165 | `3af710553e5aad1ba9103cff095fb30a0d856a435cb7d6a80e6a59165f54c335` | Budgets/actuals/network/storage/verification receipt |
+| `verify_cmj0p.py` | 11,199 | `9b8dda1ecdc28df82a5499204813f141c715c7da2033b860cfadc9d3142dfc25` | Independent manifest/HMC/static/SIGReg-probe harness |
+
+- **Provenance payload:** official HMC metadata `12,011 B` (`RECORDS`, `Subjects_info_aggregated.txt`, `HMCdatabase_quickcheck.xml`); selected official reference source/license files `407,249 B`; transient cache `/panfs/accrepfs.vampire/home/jiangm5/.cache/codex-tmp/opencode/{cmj0p_refs,cmj0p_meta}` total `590,021 B` outside Git (includes GitHub tree API JSON `65,653 B`); zero physiological recordings/headers/annotations/checkpoints downloaded. Network/docs retrieval documentation/reference code only, well below 100 MB cap.
+- **Verification/resources:** harness final run `status=VERIFIED`, `failure_count=0`, `check_count=59`; wall `2.42 s`, user `3.17 s`, sys `0.43 s` (`3.60 s = 0.0010 coreh`), peak RSS `607,840 KB`; overall CMJ-0P CPU conservative `<0.01 coreh` (cap 1.0); 0 GPU-hours; no CMJ-0P Slurm jobs (unrelated `15455151` preserved untouched); new private paper-b storage `0 B`; public-safe stage storage `107,988 B`; no shared env or historical private root modifications.
 - **Historical CMST-0/CMST-0V records below remain preserved unchanged** (CMST closed; HMS deferred; active candidate CM-JEPA-TTA).
 
 ---

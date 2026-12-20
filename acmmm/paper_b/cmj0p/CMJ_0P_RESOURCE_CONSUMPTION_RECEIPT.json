@@ -1,0 +1,70 @@
+{
+  "schema": "cmj0p-resource-consumption-receipt-v1",
+  "stage": "CMJ-0P technical preparation and implementation-fidelity audit",
+  "generated_utc": "2026-12-20T05:01:14Z",
+  "repository": {
+    "url": "https://github.com/0oJimmyo0/EEG_FMRI",
+    "branch": "codex/acmmm-robust-fusion",
+    "worktree": "/panfs/accrepfs.vampire/data/neurogroup/mingyangjiang/EEGxPlore/eeg-fmri/.work/acmmm-robust-fusion",
+    "start_head": "74c38ea343bd9b32e861be5b2eaf27b34fe54a3b",
+    "remote_head_at_start": "74c38ea343bd9b32e861be5b2eaf27b34fe54a3b"
+  },
+  "budgets": {
+    "cpu_core_hours_cap": 1.0,
+    "gpu_hours_cap_required": 0,
+    "new_storage_bytes_cap": 100000000,
+    "network_bytes_cap": 100000000,
+    "physiological_recordings_allowed": 0,
+    "checkpoint_downloads_allowed": 0,
+    "training_real_data_scoring_sealed_access_allowed": false
+  },
+  "actuals": {
+    "gpu_hours": 0,
+    "gpu_execution_performed": false,
+    "slurm_jobs_submitted_by_stage": 0,
+    "unrelated_running_job_observed_preserved": "15455151 paper-a-e1a-video (batch_gpu, gpu0300) — not touched",
+    "cpu_core_hours": {
+      "measured_verification_run_user_plus_sys_seconds": 3.60,
+      "measured_verification_run_cpu_core_hours": 0.0010,
+      "conservative_total_for_all_cmj0p_commands_upper_bound": 0.01,
+      "note": "Lightweight metadata/source inspection, hashing, static checks and one tiny CPU synthetic SIGReg forward/backward probe. No heavy computation or model training. Cap 1.0 core-hour."
+    },
+    "verification_run": {
+      "command": "/usr/bin/time -v python3 acmmm/paper_b/cmj0p/verify_cmj0p.py --with-sigreg-probe",
+      "wall_seconds": 2.42,
+      "user_seconds": 3.17,
+      "sys_seconds": 0.43,
+      "peak_rss_kilobytes": 607840,
+      "checks_passed": 59,
+      "checks_total": 59,
+      "status": "VERIFIED"
+    },
+    "network": {
+      "official_hmc_metadata_payload_bytes": 12011,
+      "selected_official_reference_source_license_bytes": 407249,
+      "measured_selected_payload_bytes": 419260,
+      "github_tree_api_metadata_bytes_cached": 65653,
+      "transient_cache_total_bytes": 590021,
+      "webpage_retrieval_conservative_upper_bound_bytes": 10000000,
+      "physiological_recording_bytes_downloaded": 0,
+      "annotation_bytes_downloaded": 0,
+      "checkpoint_bytes_downloaded": 0,
+      "note": "Official HMC page/metadata/docs, arXiv/Crossref/IJCAI metadata, and selected official reference source files only; total well below 100,000,000 B cap."
+    },
+    "storage": {
+      "public_safe_stage_deliverables_bytes": 107988,
+      "public_safe_stage_deliverables_note": "Final public-safe CMJ-0P stage directory total (7 files) including this receipt; well below 100 MB cap.",
+      "transient_cache_outside_git_bytes": 590021,
+      "new_private_paper_b_storage_bytes_created": 0,
+      "note": "No private dataset/checkpoint storage created. Historical cmst0/cmst0v/oog0 roots untouched."
+    }
+  },
+  "scan": {
+    "physiological_recordings_downloaded": 0,
+    "annotation_files_downloaded": 0,
+    "model_checkpoints_downloaded": 0,
+    "training_runs": 0,
+    "real_data_scoring_runs": 0,
+    "sealed_partition_accesses": 0
+  }
+}
