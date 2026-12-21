@@ -1,3 +1,13 @@
+# DATA_STORAGE_LEDGER.md — ACM MM Paper B CMJ-0C2 (FINAL CLOSEOUT)
+## CMJ-0C2 Final Ledger (Complete; Private Root Outside Git)
+- **Start HEAD:** `376db5f6fe228a1472c450d0d50cde6f16d13626`; final closeout commit/push local=remote verified. **Caps:** max concurrent A6000 2, aggregate GPU ≤2 h, CPU ≤8 core-h, storage ≤2 GB, zero acquisition.
+- **Final actuals:** 11 Slurm jobs, GPU **0.4594 h** (1,654 s; 23.0% cap), CPU **0.5742 core-h** incl. conservative local 240 s (cap 8), storage **1,297,924,046 B** total = private **1,296,103,960 B** + public **1,820,086 B** (<2 GB; profile projected 1.5807 GB within 80% rule), new dataset/network **0 B**, max concurrent GPUs 1. Receipt `CMJ_0C2_RESOURCE_CONSUMPTION_RECEIPT.json`.
+- **Public-safe artifacts (Git) under `acmmm/paper_b/cmj0c2/`:** frozen protocol/proposal/gap/role manifest/profile/freeze verification, corrected prep verifier v2/historical v1, production scripts/common/tests/fixture/profile/verifier/replay, extraction/quality/supervised-source/model-freeze/score-freeze receipts, validation results JSON/CSV, final report, independent replay receipt, resource receipt. No raw data, labels, private features/predictions/caches/checkpoints/credentials in Git.
+- **Private root (outside Git):** `/panfs/accrepfs.vampire/data/neurogroup/mingyangjiang/EEGxPlore/acmmm-data/paper-b/cmj0c2/` (`1,296,103,960 B`): `features/` base 128-d embeddings; `quality/` compact indicators; `models/` fitted predictors/classifiers/detectors/probes and calibration; `supervised_source/` compact source synthetic residual features; `evaluation/` frozen validation logits/ratios/latent metrics/private analysis/independent replay receipts/logs; `receipts/` extraction/model/score/resource receipts/logs, preserved failed profile/pipeline/replay/verifier logs, provisional pre-final-protocol receipts (`provisional_run_pre_final_protocol_v1/`), protocol historical copies, job scripts. Existing CMJ-0B cache/checkpoints reused read-only; no dev_test/sealed access.
+- **Stop for researcher review.** No CMJ-0M/CMJ-1, dev_test/sealed access, retraining, online adaptation, SIGReg or CM-JEPA-TTA. Historical ledgers below preserved.
+
+---
+
 # DATA_STORAGE_LEDGER.md — ACM MM Paper B CMJ-0C2 Execution (Active; Task 0 Frozen)
 ## CMJ-0C2 Active Execution Ledger (Task 0 Frozen; Tasks 1–4 Pending)
 - **Start HEAD:** `376db5f6fe228a1472c450d0d50cde6f16d13626`. **Caps:** max 2 concurrent A6000, aggregate GPU ≤2 h, CPU ≤8 core-h, storage ≤2 GB, zero acquisition.

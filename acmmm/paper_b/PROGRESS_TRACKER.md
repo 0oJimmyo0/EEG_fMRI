@@ -1,3 +1,18 @@
+# PROGRESS_TRACKER.md — ACM MM Paper B CMJ-0C2 (COMPLETE; STOP FOR RESEARCHER REVIEW)
+**CMJ-0C2 closeout classification:** **`CMJ-0C2 COMPLETE — FEASIBILITY DIAGNOSTICS VERIFIED`**
+**Canonical frozen protocol:** SHA `221dcadf...` (17/17 decisions +11 amendments; 15/15 freeze verified); start HEAD `376db5f6...`; final commit/push local=remote verified.
+| Task | Status | Evidence |
+|---|---|---|
+| Task 0 final protocol/code/profile freeze | COMPLETE | frozen protocol/role manifest/profile/fixture/code hashes; corrected prep verifier v2; pre-scoring implementation fixes documented/preserved |
+| Task 1 extraction/quality | COMPLETE | canonical job 15460713; parity logit/gate 0.0, argmax mismatch 0, state immutable, quality constant kurtosis 0/finite, labels not loaded |
+| Task 2 fit/calibration + supervised source features + model freeze | COMPLETE | fit predictors/remaining classifiers/probes/detectors; 16 model/calibration +12 feature files frozen before scoring; validation untouched |
+| Task 3 validation scoring/analysis/gates | COMPLETE | score freeze labels-loaded false, clean-latent parity 0.0; deterministic analyzer exit0; gates P/R/D PASS, L/E/S FAIL |
+| Task 4 independent replay/closeout | COMPLETE | independent replay job 15460754 26/26 VERIFIED; reports/results/CSV/resource receipt/memory/planning/Git closeout |
+- **Resources actual:** 11 Slurm jobs, GPU 0.4594 h, CPU 0.5742 core-h incl. conservative local 240 s, storage 1,297,924,046 B private+public, acquisition 0, max concurrent GPUs 1.
+- **Stop for researcher review.** Do not initiate CMJ-0M or CMJ-1; no dev_test/sealed access, retraining, online adaptation, SIGReg or CM-JEPA-TTA.
+
+---
+
 # PROGRESS_TRACKER.md — ACM MM Paper B CMJ-0C2 Execution (Active; Task 0 Frozen)
 **Current stage:** CMJ-0C2 final protocol freeze and sequential execution (Task 0 complete; Tasks 1–4 in progress).
 **Protocol SHA:** `5f08425f0975b9b5bd43f4e54020dd7b3cd31133c369f909c68a3647a5acee15`; freeze verification 15/15 VERIFIED; role manifest fit54/select18/calibrate18/validation20 PCG64(2041).

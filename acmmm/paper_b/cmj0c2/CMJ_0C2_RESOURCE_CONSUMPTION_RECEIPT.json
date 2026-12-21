@@ -1,0 +1,175 @@
+{
+  "schema": "cmj0c2-resource-consumption-receipt-v1",
+  "stage": "CMJ-0C2 Final Protocol Freeze and Execution",
+  "status": "FINAL_CLOSEOUT",
+  "generated_utc": "2026-12-21T03:13:48Z",
+  "caps": {
+    "aggregate_gpu_hours": 2.0,
+    "cpu_core_hours": 8.0,
+    "storage_bytes": 2000000000,
+    "max_concurrent_gpus": 2,
+    "new_dataset_acquisition_bytes": 0
+  },
+  "actuals": {
+    "gpu_hours": 0.4594,
+    "gpu_seconds": 1654,
+    "cpu_core_hours": 0.5742,
+    "slurm_cpu_seconds": 1827,
+    "local_cpu_seconds_conservative": 240.0,
+    "cpu_seconds_including_local_conservative": 2067,
+    "storage_bytes": 1297924046,
+    "private_root_apparent_bytes": 1296103960,
+    "public_root_apparent_bytes": 1820086,
+    "network_download_bytes": 0,
+    "new_dataset_acquisition_bytes": 0,
+    "job_count": 11,
+    "max_concurrent_gpus_observed": 1
+  },
+  "slurm_jobs": [
+    {
+      "job_id": "15460494",
+      "name": "cmj0c2-profile",
+      "partition": "batch_gpu",
+      "account": "neurogroup_acc",
+      "alloc_cpus": 0,
+      "elapsed_seconds": 0,
+      "cpu_seconds": 0,
+      "maxrss": null,
+      "exit_code": "0:0",
+      "state": "CANCELLED by 948159"
+    },
+    {
+      "job_id": "15460566",
+      "name": "cmj0c2-profile",
+      "partition": "batch_gpu",
+      "account": "neurogroup_acc",
+      "alloc_cpus": 1,
+      "elapsed_seconds": 24,
+      "cpu_seconds": 24,
+      "maxrss": null,
+      "exit_code": "1:0",
+      "state": "FAILED"
+    },
+    {
+      "job_id": "15460574",
+      "name": "cmj0c2-profile",
+      "partition": "batch_gpu",
+      "account": "neurogroup_acc",
+      "alloc_cpus": 1,
+      "elapsed_seconds": 6,
+      "cpu_seconds": 6,
+      "maxrss": null,
+      "exit_code": "0:0",
+      "state": "COMPLETED"
+    },
+    {
+      "job_id": "15460576",
+      "name": "cmj0c2-extract-emb",
+      "partition": "batch_gpu",
+      "account": "neurogroup_acc",
+      "alloc_cpus": 0,
+      "elapsed_seconds": 0,
+      "cpu_seconds": 0,
+      "maxrss": null,
+      "exit_code": "0:0",
+      "state": "CANCELLED by 948159"
+    },
+    {
+      "job_id": "15460593",
+      "name": "cmj0c2-gpu-pipeline",
+      "partition": "batch_gpu",
+      "account": "neurogroup_acc",
+      "alloc_cpus": 1,
+      "elapsed_seconds": 16,
+      "cpu_seconds": 16,
+      "maxrss": null,
+      "exit_code": "1:0",
+      "state": "FAILED"
+    },
+    {
+      "job_id": "15460605",
+      "name": "cmj0c2-gpu-pipeline",
+      "partition": "batch_gpu",
+      "account": "neurogroup_acc",
+      "alloc_cpus": 1,
+      "elapsed_seconds": 19,
+      "cpu_seconds": 19,
+      "maxrss": null,
+      "exit_code": "1:0",
+      "state": "FAILED"
+    },
+    {
+      "job_id": "15460614",
+      "name": "cmj0c2-gpu-pipeline",
+      "partition": "batch_gpu",
+      "account": "neurogroup_acc",
+      "alloc_cpus": 1,
+      "elapsed_seconds": 104,
+      "cpu_seconds": 104,
+      "maxrss": null,
+      "exit_code": "1:0",
+      "state": "FAILED"
+    },
+    {
+      "job_id": "15460620",
+      "name": "cmj0c2-gpu-fit-score",
+      "partition": "batch_gpu",
+      "account": "neurogroup_acc",
+      "alloc_cpus": 1,
+      "elapsed_seconds": 723,
+      "cpu_seconds": 723,
+      "maxrss": null,
+      "exit_code": "0:0",
+      "state": "COMPLETED"
+    },
+    {
+      "job_id": "15460708",
+      "name": "cmj0c2-independent-replay",
+      "partition": "batch",
+      "account": "neurogroup",
+      "alloc_cpus": 1,
+      "elapsed_seconds": 95,
+      "cpu_seconds": 95,
+      "maxrss": null,
+      "exit_code": "1:0",
+      "state": "FAILED"
+    },
+    {
+      "job_id": "15460713",
+      "name": "cmj0c2-final-pipeline",
+      "partition": "batch_gpu",
+      "account": "neurogroup_acc",
+      "alloc_cpus": 1,
+      "elapsed_seconds": 762,
+      "cpu_seconds": 762,
+      "maxrss": null,
+      "exit_code": "0:0",
+      "state": "COMPLETED"
+    },
+    {
+      "job_id": "15460754",
+      "name": "cmj0c2-independent-replay-final",
+      "partition": "batch",
+      "account": "neurogroup",
+      "alloc_cpus": 1,
+      "elapsed_seconds": 78,
+      "cpu_seconds": 78,
+      "maxrss": null,
+      "exit_code": "0:0",
+      "state": "COMPLETED"
+    }
+  ],
+  "storage": {
+    "private_root": "/panfs/accrepfs.vampire/data/neurogroup/mingyangjiang/EEGxPlore/acmmm-data/paper-b/cmj0c2",
+    "private_root_apparent_bytes": 1296103960,
+    "public_root": "/panfs/accrepfs.vampire/data/neurogroup/mingyangjiang/EEGxPlore/eeg-fmri/.work/acmmm-robust-fusion/acmmm/paper_b/cmj0c2",
+    "public_root_apparent_bytes": 1820086,
+    "note": "Private features/models/evaluation/receipts outside Git; public code/results/reports under acmmm/paper_b/cmj0c2; existing CMJ-0B cache/checkpoints reused read-only."
+  },
+  "network": {
+    "new_dataset_acquisition_bytes": 0,
+    "network_download_bytes": 0,
+    "note": "No new dataset/checkpoint/dependency downloads."
+  },
+  "notes": "Includes preserved failed profile/pipeline jobs and successful jobs; local CPU is conservative accounting for unit tests, fixture, analysis, verification, reports. Max concurrent GPUs observed 1. Caps enforced; profile-first guard applied."
+}
