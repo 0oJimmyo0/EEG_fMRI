@@ -1,0 +1,237 @@
+{
+  "schema_version": "paper_a_a2s3_math_verification_receipt_v1",
+  "status": "A2S3_TASK1_MATH_VERIFIED",
+  "date": "2026-12-20",
+  "all_checks_passed": true,
+  "synthetic_only": true,
+  "scope_preflight_sha256": "84b07e94e28dd6f6e15eb9441a5de5c583a8c817a42587ef197da4dde1087256",
+  "starting_head": "d7d2dbd40bb00c1dc84e61b7b3c9977738c952a9",
+  "historical_status_preserved": {
+    "gate_i": "GATE_I_DESCRIPTIVE_SCREENING_NOT_MET",
+    "gate_d_scientifically_established": false,
+    "a2l_final_classification": "NOT_QUALIFIED",
+    "a2m_classification": "PARTIALLY_READY",
+    "a2h_classification": "PARTIALLY_READY",
+    "a2s1_status": "A2_S1_COMPLETE_VERIFIED_STOP_AFTER_A2S1",
+    "a2s2_final_status": "A2_S2_COMPLETE_VERIFIED_STOP_AFTER_A2S2",
+    "a2s2_decision": "SCREENING_DOES_NOT_PROGRESS",
+    "preserved_receipt_hashes": {
+      "A2S1_FINAL_VERIFICATION_RECEIPT.json": "3ae400c3ad525dbfeee71b828cf1d3b35adad8972ec5e77987550cc1ef9b7637",
+      "A2S2_FINAL_VERIFICATION_RECEIPT.json": "d8246f8cd7735c8118400d6afa87d42378a0bd2c3887a3da9bf2ca84e7ee5ebb",
+      "A2L_FINAL_VERIFICATION_RECEIPT.json": "fbcffa5d9208a475df24245081e7df12668591575a5ff1f12eb8d9ab46b59677",
+      "A2M_FINAL_VERIFICATION_RECEIPT.json": "2c44f5aeac2e99c074251762c93ad2f298e62e59010ef20aee1aeac862de5558",
+      "A2H_FINAL_VERIFICATION_RECEIPT.json": "a4787be396921a5be1f84f9b535763f85fdca735fe979e096d795864831ca6c8"
+    }
+  },
+  "official_pid_reference": {
+    "repo": "https://github.com/pliang279/PID",
+    "commit": "a4d9eef88a389da8ac75bd6376c76404988332d0",
+    "rus_py_sha256": "03dc67829c8bca496370143d59459dc5cca9df1f5c7ee0e5b1e5d173e2d622d9",
+    "official_results_sha256": "66a1975b3fc68385d6a71977fe54737ec4ee8187de480ab087fa59581f0101c9",
+    "official_q_arrays_sha256": "96ee4af6624e15d039f760a963e9bfaf5a0a4a0d65ad1befa6c9661432eb62c0",
+    "solver_policy": "ECOS primary + CLARABEL crosscheck/fallback; SCS never invoked; constraints and identity gates enforced",
+    "continuous_pid_note": "No discretization of continuous Gaussian nuisance coordinates was used; PID invariance follows from exact feasible coupling product extension and marginalization algebra."
+  },
+  "analytical_statements": {
+    "information_preservation": "For Z_i=(X_i,eps_i), eps_i independent standard Gaussian independent of (X1,X2,Y): I(Z_i;Y)=I(X_i;Y), I(Z1,Z2;Y)=I(X1,X2;Y) for every dimension d; exact differential-entropy Gaussian terms cancel.",
+    "broja_pid_preservation": "Given any feasible coupling Q for (X1,X2,Y), product extension Q_Z(z1,z2,y)=Q(x1,x2,y)phi(eps1)phi(eps2) is feasible with identical I_Q; marginalizing eps recovers Q. Hence minimum I_Q (BROJA redundancy) and constrained minima defining U0,U1,S are invariant for all d; verified numerically on complete official PIP components.",
+    "bayes_risk_preservation": "Nuisance coordinates are independent of (X1,X2,Y), so Bayes-optimal error probability for both full and single-modality prediction is unchanged.",
+    "population_approximation_preservation": "For additive and full bilinear logistic families, conditional on discrete signal X the nuisance features have zero mean and are linearly independent random functions of centered independent Gaussians; convexity/positive-definite conditional Hessian implies unique population-optimal nuisance coefficients are zero. Embedded population optima and risks therefore coincide with the base discrete optima for every d. Under fixed modality-wise orthogonal rotations Q1,Q2, coefficient maps w_i->Q_i^T w_i and W->Q1^T W Q2 preserve predictions and isotropic L2 norm, so population optima and risks are invariant.",
+    "orthogonal_rotation_invariance": "No coordinate-wise preprocessing is applied; fixed modality-wise orthogonal rotations are exact isometries of both additive and bilinear function classes/penalties."
+  },
+  "verification_summary": {
+    "base_distributions": [
+      "A2S1_P_primary",
+      "A2S1_Q_primary",
+      "IND_rho0_beta1_gamma0",
+      "IND_rho0_beta1_gamma0.5",
+      "IND_rho0_beta1_gamma1"
+    ],
+    "dimensions": [
+      1,
+      4,
+      8,
+      16,
+      32
+    ],
+    "max_modality_and_joint_info_residual_nats": 5.10702591327572e-15,
+    "max_coupling_pid_info_residual_nats": 9.631184738623233e-15,
+    "max_bayes_risk_residual": 0.0,
+    "max_embedded_population_risk_residual": 0.0,
+    "max_official_component_identity_residual_nats": 3.885780586188048e-16,
+    "max_official_cross_solver_diff_nats": 1.4318641161636947e-08,
+    "max_official_constraint_error": 3.329725606349143e-09,
+    "complete_broja_pid_by_distribution": {
+      "A2S1_P_primary": {
+        "R_nats": 0.1308120265926913,
+        "U0_nats": 9.996788453258866e-09,
+        "U1_nats": 9.99678844982074e-09,
+        "S_nats": 0.14674816185377293,
+        "I_P_nats": 0.27756020844004115
+      },
+      "A2S1_Q_primary": {
+        "R_nats": 0.1308120265926913,
+        "U0_nats": 9.996788453258866e-09,
+        "U1_nats": 9.99678844982074e-09,
+        "S_nats": 0.1467481618537731,
+        "I_P_nats": 0.2775602084400413
+      },
+      "IND_rho0_beta1_gamma0": {
+        "R_nats": 0.07436575232530263,
+        "U0_nats": 1.4990914066128856e-08,
+        "U1_nats": 1.4990914066102058e-08,
+        "S_nats": 0.08954088042923822,
+        "I_P_nats": 0.16390666273636878
+      },
+      "IND_rho0_beta1_gamma0.5": {
+        "R_nats": 0.07082179345361787,
+        "U0_nats": 3.7118192794793467e-09,
+        "U1_nats": 3.711819457523405e-09,
+        "S_nats": 0.10261048556566378,
+        "I_P_nats": 0.17343228644292022
+      },
+      "IND_rho0_beta1_gamma1": {
+        "R_nats": 0.060587966178904246,
+        "U0_nats": 3.611810718379217e-09,
+        "U1_nats": 3.611810718436653e-09,
+        "S_nats": 0.14093693518323472,
+        "I_P_nats": 0.20152490858576055
+      }
+    },
+    "population_optima_by_distribution": {
+      "A2S1_P_primary": {
+        "additive_nll_nats": 0.41558697211990425,
+        "bilinear_nll_nats": 0.41558697211990425,
+        "fusion_advantage_A_minus_B_nats": 0.0,
+        "bayes_risk_full_nats": 0.25
+      },
+      "A2S1_Q_primary": {
+        "additive_nll_nats": 0.501879279094804,
+        "bilinear_nll_nats": 0.41558697211990403,
+        "fusion_advantage_A_minus_B_nats": 0.08629230697489998,
+        "bayes_risk_full_nats": 0.17000000000000004
+      },
+      "IND_rho0_beta1_gamma0": {
+        "additive_nll_nats": 0.5292405178235766,
+        "bilinear_nll_nats": 0.5292405178235765,
+        "fusion_advantage_A_minus_B_nats": 1.1102230246251565e-16,
+        "bayes_risk_full_nats": 0.3096014610110588
+      },
+      "IND_rho0_beta1_gamma0.5": {
+        "additive_nll_nats": 0.5356415329185681,
+        "bilinear_nll_nats": 0.517320346299076,
+        "fusion_advantage_A_minus_B_nats": 0.018321186619492114,
+        "bayes_risk_full_nats": 0.25334126035597265
+      },
+      "IND_rho0_beta1_gamma1": {
+        "additive_nll_nats": 0.5553951710442737,
+        "bilinear_nll_nats": 0.4843685744427739,
+        "fusion_advantage_A_minus_B_nats": 0.07102659660149979,
+        "bayes_risk_full_nats": 0.213562534321888
+      }
+    },
+    "orthogonal_rotation_max_abs_errors": {
+      "additive_eta": 1.5987211554602254e-14,
+      "bilinear_eta": 2.1316282072803006e-13,
+      "additive_slope_norm": 8.881784197001252e-16,
+      "bilinear_slope_norm": 1.7763568394002505e-15,
+      "tolerance": 1e-12
+    },
+    "checks_total": 41,
+    "checks_passed": 41,
+    "check_names": [
+      "additive_controls_positive_zero_gap",
+      "all_base_Y_marginals_interior",
+      "all_base_full_support_positive",
+      "bayes_risk_invariance_all",
+      "coupling_pid_preservation_all_dists_dims",
+      "coupling_preservation[A2S1_P_primary]",
+      "coupling_preservation[A2S1_Q_primary]",
+      "coupling_preservation[IND_rho0_beta1_gamma0.5]",
+      "coupling_preservation[IND_rho0_beta1_gamma0]",
+      "coupling_preservation[IND_rho0_beta1_gamma1]",
+      "historical_status_preserved",
+      "info_preservation[A2S1_P_primary]",
+      "info_preservation[A2S1_Q_primary]",
+      "info_preservation[IND_rho0_beta1_gamma0.5]",
+      "info_preservation[IND_rho0_beta1_gamma0]",
+      "info_preservation[IND_rho0_beta1_gamma1]",
+      "information_preservation_all_dists_dims",
+      "official_pid_feasible[A2S1_P_primary]",
+      "official_pid_feasible[A2S1_Q_primary]",
+      "official_pid_feasible[IND_rho0_beta1_gamma0.5]",
+      "official_pid_feasible[IND_rho0_beta1_gamma0]",
+      "official_pid_feasible[IND_rho0_beta1_gamma1]",
+      "official_solver_and_constraints_ok",
+      "orthogonal_invariance[A2S1_P_primary]",
+      "orthogonal_invariance[A2S1_Q_primary]",
+      "orthogonal_invariance[IND_rho0_beta1_gamma0.5]",
+      "orthogonal_invariance[IND_rho0_beta1_gamma0]",
+      "orthogonal_invariance[IND_rho0_beta1_gamma1]",
+      "orthogonal_invariance_all",
+      "population_bilinear_saturated[A2S1_P_primary]",
+      "population_bilinear_saturated[A2S1_Q_primary]",
+      "population_bilinear_saturated[IND_rho0_beta1_gamma0.5]",
+      "population_bilinear_saturated[IND_rho0_beta1_gamma0]",
+      "population_bilinear_saturated[IND_rho0_beta1_gamma1]",
+      "population_embedding_invariance_all",
+      "population_risk_invariance_embedding[A2S1_P_primary]",
+      "population_risk_invariance_embedding[A2S1_Q_primary]",
+      "population_risk_invariance_embedding[IND_rho0_beta1_gamma0.5]",
+      "population_risk_invariance_embedding[IND_rho0_beta1_gamma0]",
+      "population_risk_invariance_embedding[IND_rho0_beta1_gamma1]",
+      "positive_interaction_population_gap"
+    ]
+  },
+  "checks": {
+    "info_preservation[A2S1_P_primary]": true,
+    "coupling_preservation[A2S1_P_primary]": true,
+    "official_pid_feasible[A2S1_P_primary]": true,
+    "orthogonal_invariance[A2S1_P_primary]": true,
+    "population_bilinear_saturated[A2S1_P_primary]": true,
+    "population_risk_invariance_embedding[A2S1_P_primary]": true,
+    "info_preservation[A2S1_Q_primary]": true,
+    "coupling_preservation[A2S1_Q_primary]": true,
+    "official_pid_feasible[A2S1_Q_primary]": true,
+    "orthogonal_invariance[A2S1_Q_primary]": true,
+    "population_bilinear_saturated[A2S1_Q_primary]": true,
+    "population_risk_invariance_embedding[A2S1_Q_primary]": true,
+    "info_preservation[IND_rho0_beta1_gamma0]": true,
+    "coupling_preservation[IND_rho0_beta1_gamma0]": true,
+    "official_pid_feasible[IND_rho0_beta1_gamma0]": true,
+    "orthogonal_invariance[IND_rho0_beta1_gamma0]": true,
+    "population_bilinear_saturated[IND_rho0_beta1_gamma0]": true,
+    "population_risk_invariance_embedding[IND_rho0_beta1_gamma0]": true,
+    "info_preservation[IND_rho0_beta1_gamma0.5]": true,
+    "coupling_preservation[IND_rho0_beta1_gamma0.5]": true,
+    "official_pid_feasible[IND_rho0_beta1_gamma0.5]": true,
+    "orthogonal_invariance[IND_rho0_beta1_gamma0.5]": true,
+    "population_bilinear_saturated[IND_rho0_beta1_gamma0.5]": true,
+    "population_risk_invariance_embedding[IND_rho0_beta1_gamma0.5]": true,
+    "info_preservation[IND_rho0_beta1_gamma1]": true,
+    "coupling_preservation[IND_rho0_beta1_gamma1]": true,
+    "official_pid_feasible[IND_rho0_beta1_gamma1]": true,
+    "orthogonal_invariance[IND_rho0_beta1_gamma1]": true,
+    "population_bilinear_saturated[IND_rho0_beta1_gamma1]": true,
+    "population_risk_invariance_embedding[IND_rho0_beta1_gamma1]": true,
+    "all_base_full_support_positive": true,
+    "all_base_Y_marginals_interior": true,
+    "information_preservation_all_dists_dims": true,
+    "coupling_pid_preservation_all_dists_dims": true,
+    "bayes_risk_invariance_all": true,
+    "population_embedding_invariance_all": true,
+    "orthogonal_invariance_all": true,
+    "additive_controls_positive_zero_gap": true,
+    "positive_interaction_population_gap": true,
+    "official_solver_and_constraints_ok": true,
+    "historical_status_preserved": true
+  },
+  "resource_summary": {
+    "cpu_seconds_self": 0.336012,
+    "wall_seconds": 0.03282284736633301,
+    "gpu_hours": 0.0,
+    "synthetic_only": true
+  },
+  "private_results_file_sha256": "a9b621c56ad40f1ebbd9abcf12b1abd526399bec364cb309ab95a977795a1f47",
+  "stop_boundary": "STOP after A2-S3; no A2-S4, real data, checkpoints, packages, GPU training, LSMI, confirmation, selector development or historical protocol modification."
+}

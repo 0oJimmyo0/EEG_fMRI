@@ -1,0 +1,105 @@
+{
+  "schema_version": "paper_a_a2s3_protocol_freeze_receipt_v3",
+  "status": "A2S3_TASK2_PROTOCOL_FROZEN_BEFORE_SUBSTANTIVE_SCORING",
+  "date": "2026-12-20",
+  "all_validation_checks_passed": true,
+  "validation_checks_total": 30,
+  "validation_checks_passed": 30,
+  "validation_checks": {
+    "schema_version_correct": true,
+    "synthetic_only": true,
+    "starting_head_correct": true,
+    "scope_sha_matches_common": true,
+    "distributions_count_5_exact": true,
+    "interaction_dists_3": true,
+    "additive_controls_2": true,
+    "dims_exact": true,
+    "n_sizes_exact": true,
+    "reps_50": true,
+    "total_draws_3750": true,
+    "primary_lambda_1": true,
+    "lambda_grid_exact": true,
+    "eval_n_at_least_8192": true,
+    "solver_tols_exact": true,
+    "seeds_from_common": true,
+    "seed_uniqueness_750_base_cells_x3": true,
+    "seed_disjoint_from_a2s1_a2s2": true,
+    "rotation_subset_5_valid": true,
+    "multiplicity_111": true,
+    "multiplicity_z_computed": true,
+    "progression_five_criteria": true,
+    "fixed_tuned_separated": true,
+    "no_threshold_tuning_clause": true,
+    "resource_caps_match": true,
+    "historical_a2s2_decision_preserved": true,
+    "task1_math_receipt_hash_present": true,
+    "learner_verification_controls_declared": true,
+    "runtime_pilot_declared": true,
+    "stop_boundary_a2s3_only": true
+  },
+  "starting_head": "d7d2dbd40bb00c1dc84e61b7b3c9977738c952a9",
+  "scope_preflight_sha256": "84b07e94e28dd6f6e15eb9441a5de5c583a8c817a42587ef197da4dde1087256",
+  "task1_math_receipt_sha256": "780d4218d43863e1f100522ba01399be80a138564e60736b66a7dc3bcd9cf165",
+  "amendment_from_preserved_v1": {
+    "reason": "v2 fixed Task2 d=1 population-risk parity tolerance 1e-10 -> 1e-8 because frozen sklearn tol=1e-10 yielded max fitted risk diff 2.54e-9 vs A2-S1 Newton. v3 adds transparent pre-score rare-solver-fallback handling: formal experiment v1/v2 hit sklearn ConvergenceWarning status=2 ABNORMAL line-search in a high-dimensional penalized CV fold before any outputs were written; exact same objective now falls back to frozen SciPy L-BFGS-B reference with validity checks and recorded counts. No seeds, models, objective, lambda grid, solver tolerances, statistical procedures, multiplicity, progression thresholds or design changed; no scoring outputs used or produced before amendment.",
+    "v1_config_sha256": "47f7c0410a9361f93619e27c98292d1da0988f76921b2f674485ecc0de32d1c1",
+    "v1_freeze_receipt_sha256": "473dd6314b4ab607382c40deaee30e651a58e89928dd51081ddcdf50c35a248f",
+    "v2_config_sha256": "40acc5d424bfd4067c199f432560aee9628c2644fec1e49555dfab3d1d4a6a05",
+    "v2_freeze_receipt_sha256": "b44b24f57fc29e4364fc9991324e7ee25da7fc01375245fbc39c80af3706efd1",
+    "scoring_outputs_written_before_amendment": false
+  },
+  "public_config_sha256": "8a6ebccf57ba865ea5a2f96074d900ccd07867fc363ffe68e44f1e21e3353248",
+  "config_canonical_sha256": "a56754bbd450839ae4f6d83d288f0c5399fc55fa5fc05e7caf71dd1923ebac84",
+  "frozen_before_learner_verification_runtime_pilot_and_substantive_scoring": true,
+  "no_prospective_scoring_performed_before_freeze": true,
+  "historical_receipt_hashes_preserved": {
+    "A2S1_FINAL_VERIFICATION_RECEIPT.json": "3ae400c3ad525dbfeee71b828cf1d3b35adad8972ec5e77987550cc1ef9b7637",
+    "A2S2_FINAL_VERIFICATION_RECEIPT.json": "d8246f8cd7735c8118400d6afa87d42378a0bd2c3887a3da9bf2ca84e7ee5ebb",
+    "A2L_FINAL_VERIFICATION_RECEIPT.json": "fbcffa5d9208a475df24245081e7df12668591575a5ff1f12eb8d9ab46b59677",
+    "A2M_FINAL_VERIFICATION_RECEIPT.json": "2c44f5aeac2e99c074251762c93ad2f298e62e59010ef20aee1aeac862de5558",
+    "A2H_FINAL_VERIFICATION_RECEIPT.json": "a4787be396921a5be1f84f9b535763f85fdca735fe979e096d795864831ca6c8"
+  },
+  "summary": {
+    "distributions": [
+      "A2S1_P_primary",
+      "A2S1_Q_primary",
+      "IND_rho0_beta1_gamma0",
+      "IND_rho0_beta1_gamma0.5",
+      "IND_rho0_beta1_gamma1"
+    ],
+    "dimensions": [
+      1,
+      4,
+      8,
+      16,
+      32
+    ],
+    "n_sizes": [
+      64,
+      256,
+      1024
+    ],
+    "replicates": 50,
+    "total_scored_draws": 3750,
+    "primary_lambda": 1.0,
+    "tuned_lambda_grid": [
+      0.1,
+      1.0,
+      10.0,
+      100.0
+    ],
+    "n_eval": 8192,
+    "multiplicity_comparisons_per_regime": 111,
+    "rotation_subset_cells": 5,
+    "cpu_cap_hours": 12.0,
+    "gpu_cap_hours": 0.0,
+    "storage_cap_bytes": 2147483648
+  },
+  "resource_summary": {
+    "cpu_seconds_self": 0.3209,
+    "wall_seconds": 0.015081167221069336,
+    "gpu_hours": 0.0,
+    "synthetic_only": true
+  },
+  "stop_boundary": "STOP after A2-S3; no A2-S4, real data, checkpoints, packages, GPU training, LSMI, confirmation, selector development or historical protocol modification."
+}

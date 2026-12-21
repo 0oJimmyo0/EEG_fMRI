@@ -1,0 +1,518 @@
+{
+  "schema_version": "paper_a_a2s3_resource_accounting_receipt_v1",
+  "status": "WITHIN_A2S3_CEILINGS",
+  "date": "2026-12-20",
+  "starting_head": "d7d2dbd40bb00c1dc84e61b7b3c9977738c952a9",
+  "attempts_manifest_sha256": "d9713a569116b0913b1580a65d6c93ef26a13be55a9b60b6cc9eea13e9ddcfea",
+  "attempts": [
+    {
+      "attempt_name": "a2s3_preflight_source_and_scope_inspection",
+      "status": "COMPLETED",
+      "cpu_seconds_self": 0.5,
+      "cpu_seconds_children": 0.0,
+      "wall_seconds": 0.5,
+      "gpu_a6000_hours": 0.0,
+      "public_receipt_sha256": null,
+      "notes": "Exploratory source inspection, scope creation and initial environment checks; conservative value."
+    },
+    {
+      "attempt_name": "a2s3_exploratory_sklearn_smoke_failed_ftol_argument",
+      "status": "FAILED",
+      "cpu_seconds_self": 0.4,
+      "cpu_seconds_children": 0.0,
+      "wall_seconds": 0.5,
+      "gpu_a6000_hours": 0.0,
+      "public_receipt_sha256": null,
+      "notes": "Exploratory smoke command failed on unsupported ftol keyword; immediately corrected to tol; not a formal protocol attempt, no artifact."
+    },
+    {
+      "attempt_name": "a2s3_exploratory_fit_pipeline_smoke",
+      "status": "COMPLETED",
+      "cpu_seconds_self": 1.3,
+      "cpu_seconds_children": 0.0,
+      "wall_seconds": 1.36,
+      "gpu_a6000_hours": 0.0,
+      "public_receipt_sha256": null,
+      "notes": "Exploratory timing of fixed+tuned fits on synthetic smoke; measured CPU user+sys 1.29s."
+    },
+    {
+      "attempt_name": "a2s3_exploratory_rotation_smoke",
+      "status": "COMPLETED",
+      "cpu_seconds_self": 1.55,
+      "cpu_seconds_children": 0.0,
+      "wall_seconds": 1.6,
+      "gpu_a6000_hours": 0.0,
+      "public_receipt_sha256": null,
+      "notes": "Exploratory orthogonal-rotation fit smoke; measured CPU user+sys 1.53s."
+    },
+    {
+      "attempt_name": "a2s3_exploratory_parity_smoke",
+      "status": "COMPLETED",
+      "cpu_seconds_self": 0.8,
+      "cpu_seconds_children": 0.0,
+      "wall_seconds": 0.8,
+      "gpu_a6000_hours": 0.0,
+      "public_receipt_sha256": null,
+      "notes": "Exploratory SciPy/sklearn parity smoke; measured CPU user+sys 0.76s."
+    },
+    {
+      "attempt_name": "a2s3_exploratory_controls_smoke",
+      "status": "COMPLETED",
+      "cpu_seconds_self": 1.25,
+      "cpu_seconds_children": 0.0,
+      "wall_seconds": 1.26,
+      "gpu_a6000_hours": 0.0,
+      "public_receipt_sha256": null,
+      "notes": "Exploratory additive/positive control smoke; measured CPU user+sys 1.22s."
+    },
+    {
+      "attempt_name": "a2s3_official_pid_worker_failed_v1_sklearn_import",
+      "status": "FAILED",
+      "cpu_seconds_self": 0.4,
+      "cpu_seconds_children": 0.0,
+      "wall_seconds": 0.56,
+      "gpu_a6000_hours": 0.0,
+      "public_receipt_sha256": null,
+      "notes": "Preserved worker failure: pid_cvxpy environment lacks sklearn; common module imported sklearn at top level. Lazy import fix; no solver logic change."
+    },
+    {
+      "attempt_name": "a2s3_official_pid_worker_formal",
+      "status": "COMPLETED",
+      "cpu_seconds_self": 0.468153,
+      "cpu_seconds_children": 0.0,
+      "wall_seconds": 0.128059,
+      "gpu_a6000_hours": 0.0,
+      "public_receipt_sha256": null,
+      "notes": "Formal official ECOS/CLARABEL PID solve on five base distributions; private results in official_pid_v1/."
+    },
+    {
+      "attempt_name": "a2s3_math_verification_failed_v1_R_IQ_tolerance",
+      "status": "FAILED",
+      "cpu_seconds_self": 0.36,
+      "cpu_seconds_children": 0.0,
+      "wall_seconds": 0.39,
+      "gpu_a6000_hours": 0.0,
+      "public_receipt_sha256": null,
+      "notes": "Preserved verifier failure: check used tighter tolerance than official solver feasibility; aligned to existing official 1e-5 tolerance."
+    },
+    {
+      "attempt_name": "a2s3_math_verification_failed_v2_scalar_concatenate",
+      "status": "FAILED",
+      "cpu_seconds_self": 0.35,
+      "cpu_seconds_children": 0.0,
+      "wall_seconds": 0.39,
+      "gpu_a6000_hours": 0.0,
+      "public_receipt_sha256": null,
+      "notes": "Preserved verifier failure: scalar concatenation in rotation check; fixed before formal."
+    },
+    {
+      "attempt_name": "a2s3_math_verification_failed_v3_coupling_entropy_marginal",
+      "status": "FAILED",
+      "cpu_seconds_self": 0.37,
+      "cpu_seconds_children": 0.0,
+      "wall_seconds": 0.4,
+      "gpu_a6000_hours": 0.0,
+      "public_receipt_sha256": null,
+      "notes": "Preserved verifier failure: coupling extension entropy used base Y marginal instead of coupling Q Y marginal; fixed before formal."
+    },
+    {
+      "attempt_name": "a2s3_math_verification_formal",
+      "status": "COMPLETED",
+      "cpu_seconds_self": 0.336012,
+      "cpu_seconds_children": 0.0,
+      "wall_seconds": 0.03282284736633301,
+      "gpu_a6000_hours": 0.0,
+      "public_receipt_sha256": "780d4218d43863e1f100522ba01399be80a138564e60736b66a7dc3bcd9cf165",
+      "notes": "Task1 formal math verification 41/41 checks."
+    },
+    {
+      "attempt_name": "a2s3_protocol_freeze_failed_v1_format_string",
+      "status": "FAILED",
+      "cpu_seconds_self": 0.33,
+      "cpu_seconds_children": 0.0,
+      "wall_seconds": 0.38,
+      "gpu_a6000_hours": 0.0,
+      "public_receipt_sha256": null,
+      "notes": "Preserved freeze script failure on literal percent format string before any config write."
+    },
+    {
+      "attempt_name": "a2s3_protocol_freeze_failed_v2_seed_count_validator",
+      "status": "FAILED",
+      "cpu_seconds_self": 0.35,
+      "cpu_seconds_children": 0.0,
+      "wall_seconds": 0.37,
+      "gpu_a6000_hours": 0.0,
+      "public_receipt_sha256": null,
+      "notes": "Preserved freeze validator failure: expected 6750 seeds instead of 2250; verifier fixed, no config written."
+    },
+    {
+      "attempt_name": "a2s3_protocol_freeze_v1_formal_archived",
+      "status": "COMPLETED",
+      "cpu_seconds_self": 0.33,
+      "cpu_seconds_children": 0.0,
+      "wall_seconds": 0.38,
+      "gpu_a6000_hours": 0.0,
+      "public_receipt_sha256": null,
+      "notes": "Frozen v1 (archived preserved); superseded pre-score by v2 after learner verification tolerance issue."
+    },
+    {
+      "attempt_name": "a2s3_protocol_freeze_v2_formal_archived",
+      "status": "COMPLETED",
+      "cpu_seconds_self": 0.34,
+      "cpu_seconds_children": 0.0,
+      "wall_seconds": 0.38,
+      "gpu_a6000_hours": 0.0,
+      "public_receipt_sha256": null,
+      "notes": "Frozen v2 (archived preserved); superseded pre-score by v3 rare solver fallback handling."
+    },
+    {
+      "attempt_name": "a2s3_protocol_freeze_v3_formal",
+      "status": "COMPLETED",
+      "cpu_seconds_self": 0.3209,
+      "cpu_seconds_children": 0.0,
+      "wall_seconds": 0.015081167221069336,
+      "gpu_a6000_hours": 0.0,
+      "public_receipt_sha256": "d9a311ba9a859e133869c491bf0eac21b5964a670332fe6d2161e5a70337d71b",
+      "notes": "Frozen v3 public config/receipt 30/30 validation checks; v1/v2 preserved hashes."
+    },
+    {
+      "attempt_name": "a2s3_learner_verification_failed_v1_slope_design_compare",
+      "status": "FAILED",
+      "cpu_seconds_self": 1.44,
+      "cpu_seconds_children": 0.0,
+      "wall_seconds": 1.5,
+      "gpu_a6000_hours": 0.0,
+      "public_receipt_sha256": null,
+      "notes": "Preserved verifier failure: compared slopes-only design to A2-S1 design including intercept column; fixed comparison to phi[:,1:]."
+    },
+    {
+      "attempt_name": "a2s3_learner_verification_failed_v2_d1_risk_tolerance",
+      "status": "FAILED",
+      "cpu_seconds_self": 4.45,
+      "cpu_seconds_children": 0.0,
+      "wall_seconds": 4.52,
+      "gpu_a6000_hours": 0.0,
+      "public_receipt_sha256": null,
+      "notes": "Preserved learner verification failure: max d=1 risk parity 2.54e-9 exceeded frozen 1e-10 tolerance; transparent pre-score config v2 amendment to 1e-8."
+    },
+    {
+      "attempt_name": "a2s3_learner_verification_v1_formal_archived",
+      "status": "COMPLETED",
+      "cpu_seconds_self": 4.46,
+      "cpu_seconds_children": 0.0,
+      "wall_seconds": 4.56,
+      "gpu_a6000_hours": 0.0,
+      "public_receipt_sha256": null,
+      "notes": "Learner verification formal under frozen v2; receipt preserved privately, rerun after config v3 amendment."
+    },
+    {
+      "attempt_name": "a2s3_learner_verification_formal",
+      "status": "COMPLETED",
+      "cpu_seconds_self": 4.379878000000001,
+      "cpu_seconds_children": 0.0,
+      "wall_seconds": 4.108996152877808,
+      "gpu_a6000_hours": 0.0,
+      "public_receipt_sha256": "079f950201669ee6645843199ceaecfa67efb6d5d03b5133319bb2f11330e0d5",
+      "notes": "Task2 learner verification formal under v3; 11/11 checks."
+    },
+    {
+      "attempt_name": "a2s3_runtime_pilot_v1_formal_archived",
+      "status": "COMPLETED",
+      "cpu_seconds_self": 1.08,
+      "cpu_seconds_children": 0.0,
+      "wall_seconds": 1.14,
+      "gpu_a6000_hours": 0.0,
+      "public_receipt_sha256": null,
+      "notes": "Runtime pilot formal under frozen v2; receipt preserved privately, rerun after config v3 amendment."
+    },
+    {
+      "attempt_name": "a2s3_runtime_pilot_formal",
+      "status": "COMPLETED",
+      "cpu_seconds_self": 1.009212,
+      "cpu_seconds_children": 0.0,
+      "wall_seconds": 0.7120845317840576,
+      "gpu_a6000_hours": 0.0,
+      "public_receipt_sha256": "66e1d6daa779ff1455423e2cd91313745e5ab501f699c0c977798abad40c3680",
+      "notes": "Task3 runtime pilot formal under v3; separate synthetic smoke inputs."
+    },
+    {
+      "attempt_name": "a2s3_experiment_failed_v1_object_array_init",
+      "status": "FAILED",
+      "cpu_seconds_self": 0.66,
+      "cpu_seconds_children": 0.0,
+      "wall_seconds": 0.71,
+      "gpu_a6000_hours": 0.0,
+      "public_receipt_sha256": null,
+      "notes": "Preserved verifier/implementation failure before any outputs: np.zeros object array yielded integer zero in merge_stats; fixed to empty/fill None."
+    },
+    {
+      "attempt_name": "a2s3_experiment_failed_v2_sklearn_convergence_warning",
+      "status": "FAILED",
+      "cpu_seconds_self": 73.87,
+      "cpu_seconds_children": 0.0,
+      "wall_seconds": 74.47,
+      "gpu_a6000_hours": 0.0,
+      "public_receipt_sha256": null,
+      "notes": "Preserved solver failure before any outputs: rare sklearn L-BFGS ConvergenceWarning status=2 ABNORMAL line-search in high-dim CV fold; transparent pre-score v3 fallback to frozen SciPy reference added."
+    },
+    {
+      "attempt_name": "a2s3_experiment_failed_v3_postprocess_index_coverage",
+      "status": "FAILED",
+      "cpu_seconds_self": 374.09,
+      "cpu_seconds_children": 0.0,
+      "wall_seconds": 377.03,
+      "gpu_a6000_hours": 0.0,
+      "public_receipt_sha256": null,
+      "notes": "Preserved postprocessing failure before outputs after full loops: reversal CI array indexed as dict and rotation coverage expected R*4 instead of R; fixed before successful formal run."
+    },
+    {
+      "attempt_name": "a2s3_experiment_formal",
+      "status": "COMPLETED",
+      "cpu_seconds_self": 379.38998000000004,
+      "cpu_seconds_children": 0.0,
+      "wall_seconds": 381.86468052864075,
+      "gpu_a6000_hours": 0.0,
+      "public_receipt_sha256": "8db1131a41685a3613fe81d870850ba09fbdf9068d33f38c0cb5484e71b29274",
+      "notes": "Task3 formal prospective grid completed (105,000 main + 7,000 rotation fits; provisional criteria 1-4 and rotation pass pending replay)."
+    },
+    {
+      "attempt_name": "a2s3_independent_replay_failed_v1_precheck_unbound_H",
+      "status": "FAILED",
+      "cpu_seconds_self": 0.2,
+      "cpu_seconds_children": 0.0,
+      "wall_seconds": 0.2,
+      "gpu_a6000_hours": 0.0,
+      "public_receipt_sha256": null,
+      "notes": "Preserved precheck failure in replay population-fit helper remnant UnboundLocalError H; fixed before precheck/full replay."
+    },
+    {
+      "attempt_name": "a2s3_independent_replay_failed_v2_fit_count_accounting",
+      "status": "FAILED",
+      "cpu_seconds_self": 398.25,
+      "cpu_seconds_children": 0.0,
+      "wall_seconds": 403.62,
+      "gpu_a6000_hours": 0.0,
+      "public_receipt_sha256": null,
+      "notes": "Preserved replay failure after full refined loops before comparisons: replay fit counter omitted 24 CV-fold fits per draw (counted 15,000 instead of 105,000) though all CV fits executed; fixed accounting to include CV folds and reran formal replay."
+    },
+    {
+      "attempt_name": "a2s3_independent_replay_formal",
+      "status": "COMPLETED",
+      "cpu_seconds_self": 399.95874299999997,
+      "cpu_seconds_children": 0.0,
+      "wall_seconds": 403.2839334011078,
+      "gpu_a6000_hours": 0.0,
+      "public_receipt_sha256": "7a9fbdf3f5edf9c243c2c1d5afb4601355e25cfe8bb234ade0fb21c5f2578102",
+      "notes": "Task4 independent zero-production-import replay formal (105,000+7,000 independent SciPy refits, fail-closed checks)."
+    },
+    {
+      "attempt_name": "a2s3_tests_reports_resource_closeout_allocation",
+      "status": "COMPLETED",
+      "cpu_seconds_self": 600.0,
+      "cpu_seconds_children": 0.0,
+      "wall_seconds": 600.0,
+      "gpu_a6000_hours": 0.0,
+      "public_receipt_sha256": null,
+      "notes": "Conservative unmetered allocation for full test suites (Paper A, legacy acmmm, legacy TIL), report/planning updates, resource/final receipts and closeout reruns."
+    }
+  ],
+  "cpu_crosscheck_sources": [
+    {
+      "attempt_name": "a2s3_math_verification_formal",
+      "public_receipt": "A2S3_MATH_VERIFICATION_RECEIPT.json",
+      "sha256": "780d4218d43863e1f100522ba01399be80a138564e60736b66a7dc3bcd9cf165",
+      "path": "resource_summary.cpu_seconds_self"
+    },
+    {
+      "attempt_name": "a2s3_protocol_freeze_v3_formal",
+      "public_receipt": "A2S3_PROTOCOL_FREEZE_RECEIPT.json",
+      "sha256": "d9a311ba9a859e133869c491bf0eac21b5964a670332fe6d2161e5a70337d71b",
+      "path": "resource_summary.cpu_seconds_self"
+    },
+    {
+      "attempt_name": "a2s3_learner_verification_formal",
+      "public_receipt": "A2S3_LEARNER_VERIFICATION_RECEIPT.json",
+      "sha256": "079f950201669ee6645843199ceaecfa67efb6d5d03b5133319bb2f11330e0d5",
+      "path": "resource_summary.cpu_seconds_self"
+    },
+    {
+      "attempt_name": "a2s3_runtime_pilot_formal",
+      "public_receipt": "A2S3_RUNTIME_PILOT_RECEIPT.json",
+      "sha256": "66e1d6daa779ff1455423e2cd91313745e5ab501f699c0c977798abad40c3680",
+      "path": "resource_summary.cpu_seconds_self"
+    },
+    {
+      "attempt_name": "a2s3_experiment_formal",
+      "public_receipt": "A2S3_EXPERIMENT_RESULTS_RECEIPT.json",
+      "sha256": "8db1131a41685a3613fe81d870850ba09fbdf9068d33f38c0cb5484e71b29274",
+      "path": "timing_summary.process_self_cpu_s"
+    },
+    {
+      "attempt_name": "a2s3_independent_replay_formal",
+      "public_receipt": "A2S3_INDEPENDENT_REPLAY_RECEIPT.json",
+      "sha256": "7a9fbdf3f5edf9c243c2c1d5afb4601355e25cfe8bb234ade0fb21c5f2578102",
+      "path": "resource_summary.cpu_seconds_self"
+    }
+  ],
+  "totals": {
+    "attempts_count": 31,
+    "attempts_non_completed_included": 14,
+    "failed_attempts_with_preserved_logs_count": 13,
+    "failed_attempts_with_preserved_logs": [
+      {
+        "attempt_name": "a2s3_official_pid_worker_failed_v1_sklearn_import",
+        "log_relative_path": "logs_v1/a2s3_official_pid_worker_failed__v0001.log",
+        "sha256": "458ddb58c9b7b16c6821292f64ec1a6061e484d306cd0f4e03178414ad774f37"
+      },
+      {
+        "attempt_name": "a2s3_math_verification_failed_v1_R_IQ_tolerance",
+        "log_relative_path": "logs_v1/a2s3_math_verification_failed__v0001.log",
+        "sha256": "3d78926cc2512b41eb0dcae67a1e31108bb4cced07d23f4c6213e430219a701c"
+      },
+      {
+        "attempt_name": "a2s3_math_verification_failed_v2_scalar_concatenate",
+        "log_relative_path": "logs_v1/a2s3_math_verification_failed__v0002.log",
+        "sha256": "df34b7e30513c31afce8c9641aad8104c3570b478080639ad9bcda9b67e340fc"
+      },
+      {
+        "attempt_name": "a2s3_math_verification_failed_v3_coupling_entropy_marginal",
+        "log_relative_path": "logs_v1/a2s3_math_verification_failed__v0003.log",
+        "sha256": "ef01bd9df0d8032a6371f1804e1d1d3f8b88210a066a657055c126ba4f85fba4"
+      },
+      {
+        "attempt_name": "a2s3_protocol_freeze_failed_v1_format_string",
+        "log_relative_path": "logs_v1/a2s3_protocol_freeze_failed__v0001.log",
+        "sha256": "99df7cfbd507c915ea41ff345695950153715be8dfd840148791bc0386662d48"
+      },
+      {
+        "attempt_name": "a2s3_protocol_freeze_failed_v2_seed_count_validator",
+        "log_relative_path": "logs_v1/a2s3_protocol_freeze_failed__v0002.log",
+        "sha256": "d7d1e611eaf7ab8378662d254e812d2239976ef7d5195a899d6c0516f82105c2"
+      },
+      {
+        "attempt_name": "a2s3_learner_verification_failed_v1_slope_design_compare",
+        "log_relative_path": "logs_v1/a2s3_learner_verification_failed__v0001.log",
+        "sha256": "1ad748673d2714416d0cc0c7afcce348abf9ffda1a9625e8faaa5d56767034b4"
+      },
+      {
+        "attempt_name": "a2s3_learner_verification_failed_v2_d1_risk_tolerance",
+        "log_relative_path": "logs_v1/a2s3_learner_verification_failed__v0002.log",
+        "sha256": "b922a5cc9ec53611f011742c5cac1a25029228a581f1c052707009abc4bde39d"
+      },
+      {
+        "attempt_name": "a2s3_experiment_failed_v1_object_array_init",
+        "log_relative_path": "logs_v1/a2s3_experiment_failed__v0001.log",
+        "sha256": "cb2fe73e0af45b3af07cab574ea02d91f7b52fc4a331fcfe9e21b024a655b384"
+      },
+      {
+        "attempt_name": "a2s3_experiment_failed_v2_sklearn_convergence_warning",
+        "log_relative_path": "logs_v1/a2s3_experiment_failed__v0002.log",
+        "sha256": "c4817daded0783509f98e88cd52581673ec8fd87a5d15a6ff2941a8719d9559b"
+      },
+      {
+        "attempt_name": "a2s3_experiment_failed_v3_postprocess_index_coverage",
+        "log_relative_path": "logs_v1/a2s3_experiment_failed__v0003.log",
+        "sha256": "4f02a40ce79cbeda2d6f2519e729ace790b5e741a8de1535ea345dc3d01b30d2"
+      },
+      {
+        "attempt_name": "a2s3_independent_replay_failed_v1_precheck_unbound_H",
+        "log_relative_path": "logs_v1/a2s3_independent_replay_failed__v0001.log",
+        "sha256": "84bea7b8b2a2ac0a69df495474c7f0e5639fa61cc0553d7d75e0ec2c78eaccca"
+      },
+      {
+        "attempt_name": "a2s3_independent_replay_failed_v2_fit_count_accounting",
+        "log_relative_path": "logs_v1/a2s3_independent_replay_failed__v0002.log",
+        "sha256": "eb2b950f0f58c99e63d0523651e8f391b874ac0662c52c66ec187d1bf2abf482"
+      }
+    ],
+    "cpu_seconds_self_plus_children": 2252.992878,
+    "cpu_core_hours": 0.625831355,
+    "gpu_a6000_hours": 0.0,
+    "reference_source_transfer_bytes": 0,
+    "reference_source_transfer_cap_bytes": 50000000,
+    "stage_root_apparent_bytes_at_accounting": 1831033,
+    "stage_root_file_count_at_accounting": 48,
+    "stage_component_apparent_bytes": {
+      "build_docs.py": 26574,
+      "build_final_receipt.py": 15072,
+      "build_report.py": 36562,
+      "build_resource_manifest.py": 9842,
+      "experiment_v1": 1406347,
+      "freeze_v1_preserved": 25334,
+      "freeze_v2_preserved": 26245,
+      "learner_v1_preserved": 60875,
+      "learner_verification_v1": 49600,
+      "logs_v1": 88489,
+      "math_verification_v1": 28211,
+      "official_pid_v1": 27681,
+      "pilot_v1_preserved": 7914,
+      "receipts": 19433,
+      "runtime_pilot_v1": 2854
+    },
+    "storage_cap_bytes": 2147483648,
+    "real_dataset_bytes_accessed_or_acquired": 0,
+    "new_checkpoint_bytes": 0,
+    "new_package_installs": 0,
+    "backbone_or_model_training_executed": false,
+    "lsmi_optimization_or_refit_executed": false,
+    "confirmation_access": false,
+    "historical_protocol_modified_or_executed": false,
+    "selector_development_or_a2s2_heuristic_revival": false,
+    "a2s4_initiated": false,
+    "math_status": "A2S3_TASK1_MATH_VERIFIED",
+    "freeze_status": "A2S3_TASK2_PROTOCOL_FROZEN_BEFORE_SUBSTANTIVE_SCORING",
+    "learner_status": "A2S3_TASK2_LEARNERS_VERIFIED_BEFORE_SCORING",
+    "pilot_status": "A2S3_TASK3_RUNTIME_PILOT_FEASIBLE",
+    "experiment_status": "A2S3_TASK3_EXPERIMENT_COMPLETED_PENDING_INDEPENDENT_REPLAY",
+    "replay_status": "VERIFIED",
+    "replay_total_checks": 2727,
+    "replay_fail_closed_checks": 53,
+    "final_progression_recommendation": "INFORMATION_PRESERVING_REPRESENTATION_REVERSAL_ESTABLISHED",
+    "progression_criteria_final": {
+      "criterion1_verified_analytical_information_preservation": true,
+      "criterion2_fixed_at_least_two_interaction_distributions_opposite_significant_advantages": true,
+      "criterion3_fixed_both_directional_advantages_ge_0.005_nats": true,
+      "criterion4_reversal_survives_training_only_regularization_selection": true,
+      "criterion5_rotation_oracle_independent_replay_verified": true
+    },
+    "fixed_penalty_conclusion": "OPPOSITE_SIGNIFICANT_REVERSAL_ESTABLISHED_WITH_PRACTICAL_ADVANTAGES",
+    "tuned_penalty_conclusion": "REVERSAL_SURVIVES_TUNED_REGULARIZATION",
+    "historical_gate_decisions_preserved": true,
+    "all_attempts_gpu_hours_zero": true
+  },
+  "caps": {
+    "cpu_core_hours": 12.0,
+    "gpu_a6000_hours": 0.0,
+    "reference_source_transfer_bytes": 50000000,
+    "additional_storage_bytes": 2147483648
+  },
+  "checks": {
+    "cpu_within_cap": true,
+    "gpu_zero_within_cap": true,
+    "reference_transfer_within_cap": true,
+    "storage_within_cap": true,
+    "all_receipt_cpu_crosschecks_matched": true,
+    "failed_logs_preserved_count": true,
+    "no_real_datasets": true,
+    "no_new_checkpoints": true,
+    "no_new_packages": true,
+    "no_training": true,
+    "no_lsmi_refit": true,
+    "no_confirmation": true,
+    "no_historical_protocol_or_selector_or_a2s4": true,
+    "task1_math_verified": true,
+    "protocol_frozen_and_learners_verified": true,
+    "runtime_pilot_feasible": true,
+    "experiment_completed": true,
+    "replay_verified": true,
+    "final_progression_recorded": true,
+    "historical_preserved": true
+  },
+  "all_caps_passed": true,
+  "cpu_seconds_self": 0.32329699999999995,
+  "cpu_seconds_children": 0.0,
+  "wall_seconds": 0.03472614288330078,
+  "gpu_hours": 0.0,
+  "private_results_sha256": "5d29c26ed879bb04ae82897b8d1ee176a4a30678914c4c6787f4f8bffe8e7745",
+  "private_artifact_namespace": "acmmm-data/paper_a-a2s3/resource_v1"
+}
