@@ -646,7 +646,7 @@ def main():
     print(json.dumps({"status": "ANALYSIS_COMPLETE_VERIFICATION_PENDING", "gates": gates_brief,
                       "D_auroc": {c: d_vals[c]["point_estimate"] for c in C.CONDITIONS},
                       "D_mean": d_mean["point_estimate"],
-                      "L_localization": {c: l_vals[c]["point_estimate"] for c in C.CONDITIONS},
+                      "L_localization": {c: l_vals[c]["point_estimate"] for c in ["EEG_dropout", "EEG_noise"]},
                       "E_clean_deficit": clean_deficit["point_estimate"],
                       "S_mean_gain": s_mean["point_estimate"]}, indent=2))
     return 0

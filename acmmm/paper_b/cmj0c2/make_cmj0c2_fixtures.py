@@ -24,12 +24,20 @@ from model import CMJ0BModel  # noqa: E402
 from score_validation import full_logits, masked_logits  # noqa: E402
 
 
+class TinyGate(nn.Module):
+    def __init__(self):
+        super().__init__()
+        self.lin = nn.Linear(128, 1, bias=True)
+    def forward(self, x):
+        return self.lin(x).squeeze(-1)
+
+
 class TinyFusionModel(nn.Module):
     def __init__(self, seed=17):
         super().__init__()
         torch.manual_seed(seed)
         self.fusion = nn.Module()
-        self.fusion.gates = nn.ModuleList([nn.Linear(128, 1, bias=True) for _ in range(4)])
+        self.fusion.gates = nn.ModuleList([TinyGate() for _ in range(4)])
         self.classifier = nn.Linear(128, 5, bias=True)
 
     def forward(self, x):
@@ -142,8 +150,8 @@ def main():
     npz["rec_full_logits"] = full_l.numpy().astype(np.float32); npz["rec_masked_logits"] = masked_l.numpy().astype(np.float32)
     npz["rec_pred_logits"] = repl_pred.numpy().astype(np.float32); npz["rec_mean_logits"] = repl_mean.numpy().astype(np.float32)
     npz["rec_clean_logits"] = repl_clean.numpy().astype(np.float32)
-    npz["rec_gate_w"] = np.stack([g.weight.detach().numpy()[0] for g in tf.fusion.gates], axis=0)
-    npz["rec_gate_b"] = np.stack([g.bias.detach().numpy()[0] for g in tf.fusion.gates], axis=0)
+    npz["rec_gate_w"] = np.stack([g.lin.weight.detach().numpy()[0] for g in tf.fusion.gates], axis=0)
+    npz["rec_gate_b"] = np.stack([g.lin.bias.detach().numpy()[0] for g in tf.fusion.gates], axis=0)
     npz["rec_classifier_w"] = tf.classifier.weight.detach().numpy().astype(np.float32)
     npz["rec_classifier_b"] = tf.classifier.bias.detach().numpy().astype(np.float32)
     npz["policy_ratios"] = ratios.numpy(); npz["policy_trigger"] = trigger.numpy(); npz["policy_pred_mi"] = pred_mi.numpy()
