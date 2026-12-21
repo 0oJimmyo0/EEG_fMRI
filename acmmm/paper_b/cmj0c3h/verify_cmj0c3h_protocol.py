@@ -10,7 +10,9 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[2]
-EXPECTED_BASE_HEAD = "7bd114b81787ddf8364e2d606155eaa4bab9dabb"
+EXPECTED_BASE_HEAD = "5dc10c9033e3d92ad67d4b1b5fbaaf844ab9e764"
+ORIGINAL_PROTOCOL_SHA256 = "25a10688e4e66d4103407317422142c823bde17e0f814fca211e955807415b7d"
+V2_PROTOCOL_SHA256 = "3ff5f604c2e069ffa180417357cd4f26a51dc97bde4eb2df21dcc3eff136dd33"
 
 
 def sha(p: Path) -> str:
@@ -23,8 +25,8 @@ def sha(p: Path) -> str:
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--protocol", default=str(HERE / "CMJ_0C3H_PROTOCOL_FROZEN.json"))
-    ap.add_argument("--out", default=str(HERE / "CMJ_0C3H_PROTOCOL_FREEZE_VERIFICATION.json"))
+    ap.add_argument("--protocol", default=str(HERE / "CMJ_0C3H_PROTOCOL_FROZEN_V2_1.json"))
+    ap.add_argument("--out", default=str(HERE / "CMJ_0C3H_PROTOCOL_FREEZE_VERIFICATION_V2_1.json"))
     args = ap.parse_args()
     checks = []
 
@@ -35,11 +37,17 @@ def main():
 
     pp = Path(args.protocol)
     proto = json.loads(pp.read_text())
-    check("P01", "frozen protocol schema/status/head correct",
-          proto.get("schema") == "cmj0c3h-protocol-frozen-v1"
+    check("P01", "re-frozen protocol V2.1 schema/status/base head/superseded V2 hash and action-logit freeze binding correct",
+          proto.get("schema") == "cmj0c3h-protocol-frozen-v2-1"
           and proto.get("status") == "FROZEN_BEFORE_ACTION_LOGIT_SCORING"
-          and proto.get("base_head") == EXPECTED_BASE_HEAD,
-          {"schema": proto.get("schema"), "status": proto.get("status"), "base_head": proto.get("base_head")})
+          and proto.get("base_head") == EXPECTED_BASE_HEAD
+          and proto.get("supersedes_protocol_sha256") == V2_PROTOCOL_SHA256
+          and proto.get("action_logits_frozen_under_protocol_sha256") == V2_PROTOCOL_SHA256
+          and proto.get("original_protocol_sha256") == ORIGINAL_PROTOCOL_SHA256,
+          {"schema": proto.get("schema"), "status": proto.get("status"), "base_head": proto.get("base_head"),
+           "supersedes_protocol_sha256": proto.get("supersedes_protocol_sha256"),
+           "action_logits_frozen_under_protocol_sha256": proto.get("action_logits_frozen_under_protocol_sha256"),
+           "original_protocol_sha256": proto.get("original_protocol_sha256")})
     bad_code = {rel: {"expected": h, "actual": sha(REPO / rel) if (REPO / rel).is_file() else None}
                 for rel, h in proto.get("code_hashes", {}).items()
                 if not (REPO / rel).is_file() or sha(REPO / rel) != h}
@@ -113,13 +121,16 @@ def main():
           {"keys": list(am.keys())})
     res = proto.get("resources", {})
     caps = res.get("caps", {})
-    check("P09", "resource caps/profile-first stop rule frozen",
+    check("P09", "amended resource caps/profile-first stop rule frozen (private cap 1,000,000,000 B; 80% threshold 800,000,000 B), other caps unchanged",
           caps.get("gpu_hours") == 0.0 and caps.get("cpu_core_hours") == 0.25
-          and caps.get("private_storage_bytes") == 500000000 and caps.get("public_soft_cap_bytes") == 2000000
+          and caps.get("private_storage_bytes") == 1000000000 and caps.get("public_soft_cap_bytes") == 2000000
           and caps.get("new_dataset_acquisition_bytes") == 0
-          and "0.20" in res.get("profile_stop_rule", "") and "400" in res.get("profile_stop_rule", "")
-          and "80%" in res.get("profile_stop_rule", "") and "no silent coverage reductions" in res.get("profile_stop_rule", "").lower(),
-          {"caps": caps})
+          and "0.20" in res.get("profile_stop_rule", "") and "800" in res.get("profile_stop_rule", "")
+          and "1,000,000,000" in res.get("profile_stop_rule", "")
+          and "80%" in res.get("profile_stop_rule", "") and "cumulative" in res.get("profile_stop_rule", "").lower()
+          and "previous failed" in res.get("profile_stop_rule", "").lower()
+          and "no silent coverage reductions" in res.get("profile_stop_rule", "").lower(),
+          {"caps": caps, "stop_rule": res.get("profile_stop_rule")})
     hist_bad = {rel: h for rel, h in proto.get("historical_artifact_hashes", {}).items()
                 if not (REPO / rel).is_file() or sha(REPO / rel) != h}
     check("P10", "historical artifacts preserved/hashes verified and checkpoint hashes present",
@@ -130,8 +141,48 @@ def main():
           and "history" in proto.get("safeguards", {}).get("historical_preservation", "").lower()
           and "no private" in proto.get("safeguards", {}).get("private_data", "").lower(),
           {"safeguards": list(proto.get("safeguards", {}).keys())})
+    pa = proto.get("parity_amendment", {})
+    check("P12", "approved V2 historical numerical parity amendment recorded fully (allclose atol=1e-5 rtol=1e-6 equal_nan False, global max_abs<=3e-5, exact argmax, shapes/ordering/finite, per-group max/mean/percentile, normalized violations, root-cause verification, historical-only scope)",
+          pa.get("applies_exclusively_to") == "historical_CPU_vs_GPU_logit_comparisons"
+          and pa.get("allclose_atol") == 1e-5 and pa.get("allclose_rtol") == 1e-6
+          and pa.get("equal_nan") is False and pa.get("global_max_abs_limit") == 3e-5
+          and pa.get("require_exact_argmax_parity") is True
+          and pa.get("require_identical_shapes_and_ordering") is True
+          and pa.get("require_all_logits_finite") is True
+          and pa.get("require_per_group_max_mean_percentile_errors") is True
+          and pa.get("require_normalized_tolerance_violation_counts") is True
+          and pa.get("require_independent_numerical_root_cause_verification") is True
+          and pa.get("all_other_tolerances_and_requirements_unchanged") is True,
+          {"parity_amendment": pa})
+    sa = proto.get("storage_amendment", {})
+    check("P13", "approved V2 private storage amendment recorded fully (cap 1,000,000,000 B; 800,000,000 B 80% threshold; preserve failed evidence; filesystem capacity/quota/cumulative peak incl temp; other caps unchanged) and amendment file hash-bound",
+          sa.get("previous_private_storage_cap_bytes") == 500000000
+          and sa.get("private_storage_cap_bytes") == 1000000000
+          and sa.get("profiling_80pct_threshold_bytes") == 800000000
+          and sa.get("preserve_failed_arrays_logs_protocol_hashes_receipts_unchanged") is True
+          and sa.get("no_compression_or_deletion_required") is True
+          and sa.get("verify_filesystem_capacity_quota_cumulative_peak_including_temp") is True
+          and sa.get("all_other_resource_limits_unchanged") is True
+          and (REPO / proto.get("amendment_v2_file", "")).is_file()
+          and sha(REPO / proto.get("amendment_v2_file", "")) == proto.get("amendment_v2_sha256"),
+          {"storage_amendment": sa, "amendment_file": proto.get("amendment_v2_file"),
+           "amendment_sha256": proto.get("amendment_v2_sha256")})
+    fix = proto.get("implementation_fix", {})
+    check("P14", "documented pre-analysis implementation fix V2.1 recorded (interior CFFA numpy indexing bug fixed in analyzer and independent replay; no methodology change; action logits already frozen under V2 preserved; failed logs preserved)",
+          fix.get("fix_version") == "v2.1"
+          and fix.get("scope") == "pre_analysis_implementation_correctness_fix_only_no_scientific_methodology_change"
+          and fix.get("analyzer_interior_selection_fix") == "F[interior_idx, sti, sdi, mask] -> F[interior_idx, sti, sdi][:, mask] (intended 12-action selection over 19 training participants)"
+          and fix.get("independent_replay_interior_selection_fix") == "F[int_idx, sti, sdi, msk] -> F[int_idx, sti, sdi][:, msk] (same intended selection)"
+          and fix.get("action_logits_frozen_before_fix") is True
+          and fix.get("action_logits_freeze_receipt_sha256") == proto.get("action_logits_freeze_receipt_sha256")
+          and fix.get("no_scientific_methodology_change") is True
+          and fix.get("failed_analyzer_logs_preserved") is True
+          and (REPO / proto.get("implementation_fix_file", "")).is_file()
+          and sha(REPO / proto.get("implementation_fix_file", "")) == proto.get("implementation_fix_sha256"),
+          {"implementation_fix": fix, "fix_file": proto.get("implementation_fix_file"),
+           "fix_sha256": proto.get("implementation_fix_sha256")})
     receipt = {
-        "schema": "cmj0c3h-protocol-freeze-verification-v1",
+        "schema": "cmj0c3h-protocol-freeze-verification-v2-1",
         "status": "VERIFIED_PROTOCOL_FROZEN_BEFORE_ACTION_LOGIT_SCORING",
         "generated_utc": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "protocol_sha256": sha(pp),

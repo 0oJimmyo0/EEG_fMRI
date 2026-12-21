@@ -1,0 +1,50 @@
+{
+  "schema": "cmj0c3h-protocol-amendment-v2",
+  "status": "APPROVED_AMENDMENT_V2_FROZEN_BEFORE_RERUN",
+  "stage": "CMJ-0C3-H-E \u2014 Intervention Headroom Diagnostic Execution",
+  "generated_utc": "2026-12-21T18:12:05Z",
+  "base_head": "5dc10c9033e3d92ad67d4b1b5fbaaf844ab9e764",
+  "original_protocol_file": "acmmm/paper_b/cmj0c3h/CMJ_0C3H_PROTOCOL_FROZEN.json",
+  "original_protocol_sha256": "25a10688e4e66d4103407317422142c823bde17e0f814fca211e955807415b7d",
+  "original_protocol_freeze_verification_sha256": "4781935427ac78dab35fbe8a99cbfadcafd36a951aec224230f694e0a77a4145",
+  "original_parity_blocker_receipt_sha256": "40675374faed5b0e2a6c4fad25f751af12bce00868f85958146f3d88f39fc108",
+  "original_parity_blocker_report_sha256": "0f5d0ecfde2fea076fbb15d276fdec95b0426483eac4c42ee0b4decf889b20fc",
+  "authorization": "Researcher-approved recovery amendments A and B only; all other scientific methodology, action space, oracles, gates and resource limits unchanged.",
+  "preserved_original_protocol_and_failed_records_unchanged": true,
+  "amendments": {
+    "A_historical_numerical_parity": {
+      "description": "Replace the original historical CPU-vs-GPU logit comparison criterion with the approved combined numerical criterion plus additional requirements.",
+      "replaces_original_criterion": "historical_CPU_vs_GPU_logit_max_abs<=1e-5_with_exact_argmax_only",
+      "allclose_expression": "np.allclose(cpu_logits, historical_gpu_logits, atol=1e-5, rtol=1e-6, equal_nan=False)",
+      "allclose_atol": 1e-05,
+      "allclose_rtol": 1e-06,
+      "equal_nan": false,
+      "global_max_abs_limit": 3e-05,
+      "require_exact_argmax_parity": true,
+      "require_identical_shapes_and_ordering": true,
+      "require_all_logits_finite": true,
+      "require_per_group_max_mean_percentile_errors": true,
+      "require_normalized_tolerance_violation_counts": true,
+      "require_independent_numerical_root_cause_verification": true,
+      "applies_exclusively_to": "historical_CPU_vs_GPU_logit_comparisons",
+      "all_other_tolerances_and_verification_requirements_unchanged": true,
+      "independent_root_cause_verification_file": "acmmm/paper_b/cmj0c3h/CMJ_0C3H_PARITY_ROOT_CAUSE_VERIFICATION.json",
+      "independent_root_cause_verification_sha256": "7055212affe205f2ca1f837ed9a61b80afeeaf9027b27c79baffd86a452f474f",
+      "failed_root_cause_attempts_preserved_unchanged": {
+        "CMJ_0C3H_PARITY_ROOT_CAUSE_VERIFICATION_FAILED_V1.json": "525c536249c7924bd6d9a45b735355d4dc5c23d2814a47589d5ab4123cad4e45",
+        "CMJ_0C3H_PARITY_ROOT_CAUSE_VERIFICATION_FAILED_V2.json": "aee23fdb7a57311f886769701003aed5456ff63ff96e52181d6edcfeae8fd549"
+      }
+    },
+    "B_private_storage": {
+      "description": "Increase cumulative additional private storage cap and 80% profiling threshold while preserving all failed arrays, logs, original protocol hashes and receipts unchanged.",
+      "previous_private_storage_cap_bytes": 500000000,
+      "private_storage_cap_bytes": 1000000000,
+      "previous_profiling_80pct_threshold_bytes": 400000000,
+      "profiling_80pct_threshold_bytes": 800000000,
+      "preserve_failed_arrays_logs_original_protocol_hashes_and_receipts_unchanged": true,
+      "no_compression_or_deletion_required": true,
+      "verify_filesystem_capacity_quota_and_cumulative_peak_including_temp_files": true,
+      "all_other_resource_limits_unchanged": true
+    }
+  }
+}

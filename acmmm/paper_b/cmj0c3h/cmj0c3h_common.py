@@ -87,7 +87,12 @@ N_EPOCHS = 18242
 GATE_THRESHOLD = 0.03
 CLEAN_DEFICIT_MAX = 0.01
 ACTION_TOL = 1e-5
-PARITY_TOL = 1e-5
+# Amended V2 historical CPU-vs-GPU logit comparison criterion (applies ONLY to historical parity).
+HIST_PARITY_ATOL = 1e-5
+HIST_PARITY_RTOL = 1e-6
+HIST_PARITY_MAX_ABS = 3e-5
+HIST_PARITY_EQUAL_NAN = False
+HIST_PARITY_PERCENTILES = [50.0, 90.0, 95.0, 99.0, 99.9]
 MEAN_STD_EPS = 1e-8
 CE_EPS = 1e-12
 
@@ -107,6 +112,103 @@ def load_json(path: Path):
 def write_json(path: Path, obj):
     Path(path).parent.mkdir(parents=True, exist_ok=True)
     Path(path).write_text(json.dumps(obj, indent=2) + "\n")
+
+
+def historical_parity_metrics(cpu_logits, historical_logits, return_abs_diff=False):
+    """Amended V2 historical CPU-vs-GPU comparison metrics.
+
+    Criterion: np.allclose(cpu_logits, historical_logits, atol=1e-5, rtol=1e-6, equal_nan=False)
+    plus max_abs <= 3e-5, exact argmax parity, identical shapes/ordering and all logits finite.
+    """
+    a = np.asarray(cpu_logits)
+    b = np.asarray(historical_logits)
+    if a.shape != b.shape:
+        raise ValueError(f"parity shape mismatch {a.shape} vs {b.shape}")
+    if not (np.isfinite(a).all() and np.isfinite(b).all()):
+        raise ValueError("non-finite logits in historical parity comparison")
+    af = a.astype(np.float64)
+    bf = b.astype(np.float64)
+    diff = np.abs(af - bf)
+    tol = HIST_PARITY_ATOL + HIST_PARITY_RTOL * np.abs(bf)
+    allclose_ok = bool(np.allclose(a, b, atol=HIST_PARITY_ATOL, rtol=HIST_PARITY_RTOL,
+                                   equal_nan=HIST_PARITY_EQUAL_NAN))
+    argmax_mismatch = int(np.sum(np.argmax(a, axis=-1) != np.argmax(b, axis=-1)))
+    violations = int(np.sum(diff > tol))
+    max_abs = float(diff.max()) if diff.size else 0.0
+    max_rel = float(np.max(diff / np.maximum(np.abs(bf), 1e-12))) if diff.size else 0.0
+    max_norm = float(np.max(diff / tol)) if diff.size else 0.0
+    out = {
+        "shape": list(a.shape),
+        "n_elements": int(a.size),
+        "all_finite": True,
+        "shapes_identical": True,
+        "allclose_atol_1e-5_rtol_1e-6_equal_nan_false": allclose_ok,
+        "max_abs": max_abs,
+        "max_rel": max_rel,
+        "max_normalized_error": max_norm,
+        "normalized_tolerance_violation_count": violations,
+        "abs_tolerance_exceed_count": int(np.sum(diff > HIST_PARITY_ATOL)),
+        "argmax_mismatch": argmax_mismatch,
+        "passed": bool(allclose_ok and max_abs <= HIST_PARITY_MAX_ABS
+                       and argmax_mismatch == 0 and violations == 0),
+    }
+    if return_abs_diff:
+        out["_abs_diff_f32"] = diff.ravel().astype(np.float32)
+    return out
+
+
+def new_historical_parity_group():
+    return {
+        "checks": 0,
+        "n_elements": 0,
+        "all_finite": True,
+        "shapes_identical": True,
+        "allclose_all": True,
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "max_normalized_error": 0.0,
+        "normalized_tolerance_violation_count": 0,
+        "abs_tolerance_exceed_count": 0,
+        "argmax_mismatch": 0,
+        "shapes": [],
+        "_abs_diffs": [],
+    }
+
+
+def accumulate_historical_parity_group(group, info):
+    diffs = info.pop("_abs_diff_f32")
+    group["checks"] += 1
+    group["n_elements"] += int(info["n_elements"])
+    group["all_finite"] = bool(group["all_finite"] and info["all_finite"])
+    group["shapes_identical"] = bool(group["shapes_identical"] and info["shapes_identical"])
+    group["allclose_all"] = bool(group["allclose_all"] and info["allclose_atol_1e-5_rtol_1e-6_equal_nan_false"])
+    group["max_abs"] = max(float(group["max_abs"]), float(info["max_abs"]))
+    group["max_rel"] = max(float(group["max_rel"]), float(info["max_rel"]))
+    group["max_normalized_error"] = max(float(group["max_normalized_error"]), float(info["max_normalized_error"]))
+    group["normalized_tolerance_violation_count"] += int(info["normalized_tolerance_violation_count"])
+    group["abs_tolerance_exceed_count"] += int(info["abs_tolerance_exceed_count"])
+    group["argmax_mismatch"] += int(info["argmax_mismatch"])
+    shape = list(info["shape"])
+    if shape not in group["shapes"]:
+        group["shapes"].append(shape)
+    group["_abs_diffs"].append(diffs)
+
+
+def finalize_historical_parity_group(group):
+    g = dict(group)
+    arrs = g.pop("_abs_diffs")
+    diffs = np.concatenate(arrs) if arrs else np.array([], dtype=np.float32)
+    g["mean_abs"] = float(diffs.astype(np.float64).mean()) if diffs.size else 0.0
+    g["percentiles"] = {
+        f"p{p:g}": float(np.percentile(diffs.astype(np.float64), p)) if diffs.size else 0.0
+        for p in HIST_PARITY_PERCENTILES
+    }
+    g["passed"] = bool(
+        g["all_finite"] and g["shapes_identical"] and g["allclose_all"]
+        and g["max_abs"] <= HIST_PARITY_MAX_ABS and g["argmax_mismatch"] == 0
+        and g["normalized_tolerance_violation_count"] == 0
+    )
+    return g
 
 
 def softmax_np(logits):

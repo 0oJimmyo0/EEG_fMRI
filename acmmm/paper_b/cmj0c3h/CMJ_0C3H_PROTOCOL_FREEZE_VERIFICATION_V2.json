@@ -1,0 +1,212 @@
+{
+  "schema": "cmj0c3h-protocol-freeze-verification-v2",
+  "status": "VERIFIED_PROTOCOL_FROZEN_BEFORE_ACTION_LOGIT_SCORING",
+  "generated_utc": "2026-12-21T18:14:53Z",
+  "protocol_sha256": "3ff5f604c2e069ffa180417357cd4f26a51dc97bde4eb2df21dcc3eff136dd33",
+  "check_count": 13,
+  "failure_count": 0,
+  "all_checks_passed": true,
+  "checks": [
+    {
+      "id": "P01",
+      "description": "amended frozen protocol v2 schema/status/base head/superseded original hash correct",
+      "passed": true,
+      "detail": {
+        "schema": "cmj0c3h-protocol-frozen-v2",
+        "status": "FROZEN_BEFORE_ACTION_LOGIT_SCORING",
+        "base_head": "5dc10c9033e3d92ad67d4b1b5fbaaf844ab9e764",
+        "supersedes_protocol_sha256": "25a10688e4e66d4103407317422142c823bde17e0f814fca211e955807415b7d"
+      }
+    },
+    {
+      "id": "P02",
+      "description": "all frozen code hashes match files",
+      "passed": true,
+      "detail": {
+        "n_code_hashes": 12,
+        "bad": {}
+      }
+    },
+    {
+      "id": "P03",
+      "description": "21 unique primary actions and canonical order/tie rule frozen",
+      "passed": true,
+      "detail": {
+        "n": 21
+      }
+    },
+    {
+      "id": "P04",
+      "description": "exact formulas frozen for observed latent, mask, ridge replacement, partial blend, mean reference, CE loss and metrics",
+      "passed": true,
+      "detail": {
+        "formula_keys": [
+          "observed_latent_reconstruction",
+          "mask",
+          "full_replace",
+          "partial_blend",
+          "mean_impute_reference",
+          "natural_log_ce",
+          "primary_f1",
+          "bootstrap",
+          "secondary_metrics",
+          "interior_retention_task_utility"
+        ]
+      }
+    },
+    {
+      "id": "P05",
+      "description": "leave-one-participant-out CFFA/interior selection, global procedure, no post hoc condition exclusions and fold-dependence disclosure frozen",
+      "passed": true,
+      "detail": {
+        "keys": [
+          "cffa",
+          "interior_cffa",
+          "aggregation",
+          "no_condition_exclusions",
+          "global_selection_procedure",
+          "selection_criterion",
+          "crossfit_dependence_disclosure",
+          "same_cohort_bootstrap_distinction",
+          "stream_global_oracle_selection"
+        ]
+      }
+    },
+    {
+      "id": "P06",
+      "description": "separate pointwise CE, stream-global CE and stream-global Macro-F1 oracles; label oracle not deployable; corruption oracle not upper bound",
+      "passed": true,
+      "detail": {
+        "oracle_keys": [
+          "pointwise_ce_oracle",
+          "stream_global_ce_oracle",
+          "stream_global_macrof1_oracle",
+          "ce_vs_macrof1_distinction",
+          "label_oracle_status",
+          "corruption_oracle_definition",
+          "corruption_oracle_status"
+        ]
+      }
+    },
+    {
+      "id": "P07",
+      "description": "scientific gates H1-H4 exact rules frozen",
+      "passed": true,
+      "detail": {
+        "gates": [
+          "H1",
+          "H2",
+          "H3",
+          "H4",
+          "thresholds",
+          "classification_rule",
+          "pointwise_warning"
+        ]
+      }
+    },
+    {
+      "id": "P08",
+      "description": "all approved amendments explicitly recorded (21 actions/raw blend/frozen ridge, three oracles, CFFA, global procedure, bootstrap dependence, retention interpretation, deferred ridge-grid, pointwise warning)",
+      "passed": true,
+      "detail": {
+        "keys": [
+          "A1_actions",
+          "A2_oracles",
+          "A3_cffa",
+          "A4_global_procedure",
+          "A5_bootstrap_dependence",
+          "A6_interior_interpretation",
+          "A7_defer_ridge_grid",
+          "A8_pointwise_warning",
+          "A9_classification",
+          "A10_historical_parity_amendment_v2",
+          "A11_private_storage_amendment_v2"
+        ]
+      }
+    },
+    {
+      "id": "P09",
+      "description": "amended resource caps/profile-first stop rule frozen (private cap 1,000,000,000 B; 80% threshold 800,000,000 B), other caps unchanged",
+      "passed": true,
+      "detail": {
+        "caps": {
+          "gpu_hours": 0.0,
+          "cpu_core_hours": 0.25,
+          "private_storage_bytes": 1000000000,
+          "public_soft_cap_bytes": 2000000,
+          "new_dataset_acquisition_bytes": 0,
+          "max_concurrent_gpus": 0,
+          "max_concurrent_cpu_processes": 1
+        },
+        "stop_rule": "Profile complete cumulative workload including previous failed attempts, preserved failed artifacts and temporary files before full scoring; stop if projected cumulative usage exceeds 80% of any cap (CPU >0.20 core-h, private storage >800,000,000 B under the 1,000,000,000 B amended cap, public >1.6 MB, GPU >0); no silent coverage reductions; preserve failed receipts and artifacts."
+      }
+    },
+    {
+      "id": "P10",
+      "description": "historical artifacts preserved/hashes verified and checkpoint hashes present",
+      "passed": true,
+      "detail": {
+        "historical_bad": {}
+      }
+    },
+    {
+      "id": "P11",
+      "description": "proposal defaults approval/ridge-grid deferral and no refit/feature extraction/no new scoring safeguards recorded",
+      "passed": true,
+      "detail": {
+        "safeguards": [
+          "freeze_order",
+          "historical_preservation",
+          "private_data",
+          "no_validation_tuning",
+          "failed_evidence_preservation"
+        ]
+      }
+    },
+    {
+      "id": "P12",
+      "description": "approved V2 historical numerical parity amendment recorded fully (allclose atol=1e-5 rtol=1e-6 equal_nan False, global max_abs<=3e-5, exact argmax, shapes/ordering/finite, per-group max/mean/percentile, normalized violations, root-cause verification, historical-only scope)",
+      "passed": true,
+      "detail": {
+        "parity_amendment": {
+          "description": "Approved amendment A for historical CPU-vs-GPU logit comparison only.",
+          "replaces_original_criterion": "historical_CPU_vs_GPU_logit_max_abs<=1e-5_with_exact_argmax_only",
+          "allclose_expression": "np.allclose(cpu_logits, historical_gpu_logits, atol=1e-5, rtol=1e-6, equal_nan=False)",
+          "allclose_atol": 1e-05,
+          "allclose_rtol": 1e-06,
+          "equal_nan": false,
+          "global_max_abs_limit": 3e-05,
+          "require_exact_argmax_parity": true,
+          "require_identical_shapes_and_ordering": true,
+          "require_all_logits_finite": true,
+          "require_per_group_max_mean_percentile_errors": true,
+          "require_normalized_tolerance_violation_counts": true,
+          "require_independent_numerical_root_cause_verification": true,
+          "applies_exclusively_to": "historical_CPU_vs_GPU_logit_comparisons",
+          "all_other_tolerances_and_verification_requirements_unchanged": true,
+          "all_other_tolerances_and_requirements_unchanged": true
+        }
+      }
+    },
+    {
+      "id": "P13",
+      "description": "approved V2 private storage amendment recorded fully (cap 1,000,000,000 B; 800,000,000 B 80% threshold; preserve failed evidence; filesystem capacity/quota/cumulative peak incl temp; other caps unchanged) and amendment file hash-bound",
+      "passed": true,
+      "detail": {
+        "storage_amendment": {
+          "description": "Approved amendment B for cumulative additional private storage only.",
+          "previous_private_storage_cap_bytes": 500000000,
+          "private_storage_cap_bytes": 1000000000,
+          "previous_profiling_80pct_threshold_bytes": 400000000,
+          "profiling_80pct_threshold_bytes": 800000000,
+          "preserve_failed_arrays_logs_protocol_hashes_receipts_unchanged": true,
+          "no_compression_or_deletion_required": true,
+          "verify_filesystem_capacity_quota_cumulative_peak_including_temp": true,
+          "all_other_resource_limits_unchanged": true
+        },
+        "amendment_file": "acmmm/paper_b/cmj0c3h/CMJ_0C3H_PROTOCOL_AMENDMENT_V2.json",
+        "amendment_sha256": "710bb7193f340efc033d22cad79afb11ed4cb5a59840d9151500040d2d5b5464"
+      }
+    }
+  ]
+}

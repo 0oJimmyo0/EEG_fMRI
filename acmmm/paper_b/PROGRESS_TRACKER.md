@@ -1,5 +1,22 @@
-# PROGRESS_TRACKER.md — ACM MM Paper B CMJ-0C3-H-E (TASK 0 FROZEN; BLOCKED AT PARITY PREFLIGHT)
+# PROGRESS_TRACKER.md — ACM MM Paper B CMJ-0C3-H-E (COMPLETE — HEADROOM DIAGNOSTICS VERIFIED)
+
 **Stage:** CMJ-0C3-H-E — Intervention Headroom Diagnostic Execution
+**Status:** **`CMJ-0C3-H-E COMPLETE — HEADROOM DIAGNOSTICS VERIFIED`**; frozen headroom classification **`ORACLE_ONLY_HEADROOM — PRACTICAL OPPORTUNITY_NOT_QUALIFIED`**; recovery start/expected remote HEAD `5dc10c9033e3d92ad67d4b1b5fbaaf844ab9e764`; final closeout commit/push local=remote verified in completion response.
+| Task | Required work | Status | Evidence |
+|---|---|---|---|
+| A | Recover context/hashes; verify CPU-vs-GPU discrepancy independently; record amendments A/B; re-freeze affected protocol/code hashes; reverify fixtures/provenance/profile | COMPLETE | V2 amendment `CMJ_0C3H_PROTOCOL_AMENDMENT_V2.json`; root cause `VERIFIED_CPU_FP32_ROUNDING_EXPLANATION` (5/5; max-abs CPU fp32 1.1444e-5, exact fp64 1.4902e-5, argmax 0); V2 freeze verification 13/13; amendment verification 9/9; core tests 8/8; profile V2 within 80% caps (CPU 31.35%, private 51.76%, public 75%); original V1/blocker preserved unchanged |
+| B | Label-free action computation and amended historical parity preflight; freeze logits before labels | COMPLETE | All 25 actions × 9 streams × 3 seeds × 18,242 epochs CPU-only; endpoints 216 checks passed max-abs 5.722e-6 mismatch 0; historical parity 14/14 groups passed global max-abs 1.1444091796875e-5, argmax 0, normalized violations 0, shapes/order/finite; `CMJ_0C3H_ACTION_LOGITS_FREEZE_RECEIPT.json` SHA `af0f8447...` status `ACTION_LOGITS_FROZEN_BEFORE_LABELS`; file SHA `82e0ccfd...` 246,267,128 B; labels flags false |
+| C | Separate label-isolated diagnostic analyzer; fixed controls/actions/oracles/interpolation/disagreement/bootstrap/gates H1–H4 | COMPLETE | V2.1 documented pre-analysis indexing fix (no methodology change; failed analyzer logs preserved); `CMJ_0C3H_VALIDATION_RESULTS.json` SHA `9a22ebc5...` + CSV; H1 FAIL 0.001838 CI `[-0.000447,0.004290]`; H2 FAIL -0.017869 CI `[-0.022832,-0.012843]`; H3 FAIL 0.002005 CI `[0.001366,0.002746]`; H4 PASS deficits -0.000185/-0.010958; pointwise CE diagnostic oracle qualifies gain 0.168009 CI `[0.153859,0.183193]`; classification `ORACLE_ONLY_HEADROOM — PRACTICAL OPPORTUNITY_NOT_QUALIFIED` |
+| D | Independent replay without production imports | COMPLETE | `CMJ_0C3H_INDEPENDENT_REPLAY_RECEIPT.json` SHA `7c4fe093...` **VERIFIED 22/22**, failure_count 0, no production imports, labels only after freeze, public-safety/resource/root-cause checks pass |
+| Verification/closeout | Final report, resource receipt, memory/planning/Git closeout | COMPLETE | `CMJ_0C3H_FINAL_REPORT.md`, `CMJ_0C3H_RESOURCE_CONSUMPTION_RECEIPT.json`; final commit/push local=remote verified in completion response |
+- **Resources actual conservative:** CPU ~0.0646 core-h (cap 0.25; 25.8%); GPU 0; acquisition 0 B; private cumulative 492,682,204 B (cap 1 GB; 49.27%; <800 MB threshold); public `cmj0c3h/` below 2 MB soft cap (actual above 1.6 MB advisory due to 1.04 MB results JSON; no cap increase/coverage reduction); no temp duplicates.
+- **Stop:** Stop for researcher review; no CMJ-0C3-E/CMJ-0M/CMJ-1/ridge-grid/refitting/new extraction/dev_test/sealed/online adaptation/SIGReg. Historical blocker tracker below preserved.
+
+---
+
+# Historical PROGRESS_TRACKER.md — ACM MM Paper B CMJ-0C3-H-E (BLOCKED AT PARITY PREFLIGHT; SUPERSEDED)
+
+**Historical stage:** CMJ-0C3-H-E — Intervention Headroom Diagnostic Execution
 **Status:** `BLOCKED_HISTORICAL_PARITY_TOLERANCE_UNRESOLVED`; expected/verified base remote HEAD `7bd114b81787ddf8364e2d606155eaa4bab9dabb`; final closeout commit/push local=remote verified in completion response.
 | Task | Required work | Status | Evidence |
 |---|---|---|---|

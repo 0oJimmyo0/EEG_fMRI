@@ -103,13 +103,49 @@ def test_action_formula_endpoints():
     assert not np.allclose(C.softmax_np(scores)[:, keep], w)
 
 
+def test_amended_historical_parity_criterion():
+    # Amended V2 criterion: allclose(atol=1e-5, rtol=1e-6, equal_nan=False) + max_abs<=3e-5 + exact argmax.
+    # At |logit|=20, tolerance = 1e-5 + 1e-6*20 = 3e-5.
+    b = np.array([[20.0, -20.0, 1.0, 2.0]], dtype=np.float32)
+    a_ok = np.array([[20.0 + 1.5e-5, -20.0 - 1.5e-5, 1.0, 2.0]], dtype=np.float32)
+    m = C.historical_parity_metrics(a_ok, b, return_abs_diff=True)
+    assert m["allclose_atol_1e-5_rtol_1e-6_equal_nan_false"] and m["max_abs"] <= C.HIST_PARITY_MAX_ABS
+    assert m["argmax_mismatch"] == 0 and m["passed"] and m["normalized_tolerance_violation_count"] == 0
+    g = C.new_historical_parity_group(); C.accumulate_historical_parity_group(g, m)
+    gf = C.finalize_historical_parity_group(g)
+    assert gf["checks"] == 1 and gf["passed"] and gf["max_abs"] > 0 and "p99" in gf["percentiles"]
+    # Exceeds max_abs 3e-5 at large magnitude and relative tolerance at unit magnitude.
+    a_bad1 = np.array([[20.0 + 4.0e-5, -20.0, 1.0, 2.0]], dtype=np.float32)
+    assert not C.historical_parity_metrics(a_bad1, b)["passed"]
+    a_bad2 = np.array([[20.0, -20.0, 1.0 + 1.5e-5, 2.0]], dtype=np.float32)
+    mb = C.historical_parity_metrics(a_bad2, b)
+    assert not mb["allclose_atol_1e-5_rtol_1e-6_equal_nan_false"] and not mb["passed"]
+    # Exact argmax mismatch fails even if differences are tiny.
+    b2 = np.array([[1.0, 1.000001, 0.0, 0.0]], dtype=np.float32)
+    a2 = np.array([[1.000001, 1.0, 0.0, 0.0]], dtype=np.float32)
+    m2 = C.historical_parity_metrics(a2, b2)
+    assert m2["argmax_mismatch"] > 0 and not m2["passed"]
+    # Shape mismatch and non-finite logits fail closed.
+    try:
+        C.historical_parity_metrics(np.zeros((1, 5)), np.zeros((1, 4)))
+        raise AssertionError("shape mismatch not rejected")
+    except ValueError:
+        pass
+    try:
+        C.historical_parity_metrics(np.array([[np.nan, 0.0]]), np.zeros((1, 2)))
+        raise AssertionError("non-finite not rejected")
+    except ValueError:
+        pass
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--receipt", default=None)
     args = ap.parse_args()
     tests = [test_action_order, test_participant_metrics_reference, test_ce_natural_log,
              test_bootstrap_shared_idx, test_interior_and_global_selection_reference,
-             test_classification_rule, test_action_formula_endpoints]
+             test_classification_rule, test_action_formula_endpoints,
+             test_amended_historical_parity_criterion]
     results = []
     for t in tests:
         t()

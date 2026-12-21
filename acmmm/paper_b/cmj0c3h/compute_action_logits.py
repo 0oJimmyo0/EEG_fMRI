@@ -61,7 +61,7 @@ def blend_latent(obs_m, pred_m, alpha):
 
 
 def verify_protocol(proto: dict, proto_path: Path):
-    if proto.get("schema") != "cmj0c3h-protocol-frozen-v1":
+    if proto.get("schema") != "cmj0c3h-protocol-frozen-v2":
         raise RuntimeError("unexpected protocol schema")
     if proto.get("status") != "FROZEN_BEFORE_ACTION_LOGIT_SCORING":
         raise RuntimeError("protocol not frozen before action logit scoring")
@@ -154,15 +154,14 @@ def parity_check_entry(a, b):
     a = np.asarray(a); b = np.asarray(b)
     if a.shape != b.shape:
         raise RuntimeError(f"parity shape mismatch {a.shape} vs {b.shape}")
-    diff = np.abs(a.astype(np.float64) - b.astype(np.float64))
-    max_abs = float(diff.max()) if diff.size else 0.0
-    argmax_mismatch = int(np.sum(np.argmax(a, axis=-1) != np.argmax(b, axis=-1)))
-    return {"max_abs": max_abs, "argmax_mismatch": argmax_mismatch, "n_epochs": int(a.shape[0]), "shape": list(a.shape)}
+    info = C.historical_parity_metrics(a, b, return_abs_diff=True)
+    info["n_epochs"] = int(a.shape[0])
+    return info
 
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--protocol", default=str(_HERE / "CMJ_0C3H_PROTOCOL_FROZEN.json"))
+    ap.add_argument("--protocol", default=str(_HERE / "CMJ_0C3H_PROTOCOL_FROZEN_V2.json"))
     ap.add_argument("--cmj0c2-private-root", required=True)
     ap.add_argument("--checkpoint-dir", required=True)
     ap.add_argument("--out-dir", required=True)
@@ -322,10 +321,8 @@ def main():
     parity_groups = {}
 
     def acc_group(name, info):
-        g = parity_groups.setdefault(name, {"checks": 0, "max_abs": 0.0, "argmax_mismatch": 0})
-        g["checks"] += 1
-        g["max_abs"] = max(g["max_abs"], float(info["max_abs"]))
-        g["argmax_mismatch"] += int(info["argmax_mismatch"])
+        g = parity_groups.setdefault(name, C.new_historical_parity_group())
+        C.accumulate_historical_parity_group(g, info)
 
     # Source-Only all streams/seeds.
     for sti, stream in enumerate(C.STREAMS):
@@ -373,7 +370,8 @@ def main():
                             sel[mask_m] = act[action_idx[C.action_for(fam, mod)], sti, sdi][mask_m]
                     info = parity_check_entry(sel, saved[arm_idx[arm_name], sti, sdi])
                     acc_group(arm_name, info)
-    failed_parity = {k: v for k, v in parity_groups.items() if v["max_abs"] > C.PARITY_TOL or v["argmax_mismatch"] != 0}
+    parity_groups = {k: C.finalize_historical_parity_group(v) for k, v in parity_groups.items()}
+    failed_parity = {k: v for k, v in parity_groups.items() if not v["passed"]}
     if failed_parity:
         raise RuntimeError(f"historical parity failed: {failed_parity}")
     not_applicable = [a for a in arms if not any(a == k for k in parity_groups) and a not in ("predicted_latent_ridge_quality_guided", "predicted_latent_ridge_residual_ridge_guided", "predicted_latent_ridge_residual_mlp_guided") and "mlp" not in a and "remaining_modality" not in a]
@@ -409,12 +407,26 @@ def main():
             "passed": bool(endpoint_max_abs <= C.ACTION_TOL and endpoint_argmax_mismatch == 0),
         },
         "historical_parity": {
-            "tolerance_max_abs": C.PARITY_TOL,
+            "criterion": "np.allclose(cpu_logits, historical_gpu_logits, atol=1e-5, rtol=1e-6, equal_nan=False) AND global max_abs<=3e-5 AND exact argmax parity AND identical shapes/ordering AND all logits finite; per-group max/mean/percentile errors and normalized tolerance violation counts recorded",
+            "atol": C.HIST_PARITY_ATOL,
+            "rtol": C.HIST_PARITY_RTOL,
+            "equal_nan": C.HIST_PARITY_EQUAL_NAN,
+            "max_abs_limit": C.HIST_PARITY_MAX_ABS,
             "require_exact_argmax": True,
+            "identical_shapes_and_ordering_required": True,
+            "all_logits_finite_required": True,
             "groups": parity_groups,
+            "group_count": len(parity_groups),
             "all_groups_passed": True,
+            "shapes_and_ordering_identical_all": bool(all(v["shapes_identical"] and len(v["shapes"]) == 1 for v in parity_groups.values())),
+            "all_logits_finite": bool(all(v["all_finite"] for v in parity_groups.values())),
+            "global_max_abs": float(max(v["max_abs"] for v in parity_groups.values())),
+            "global_max_rel": float(max(v["max_rel"] for v in parity_groups.values())),
+            "global_max_normalized_error": float(max(v["max_normalized_error"] for v in parity_groups.values())),
+            "total_normalized_tolerance_violations": int(sum(v["normalized_tolerance_violation_count"] for v in parity_groups.values())),
+            "total_argmax_mismatch": int(sum(v["argmax_mismatch"] for v in parity_groups.values())),
             "not_applicable_arms": skip_arms,
-            "note": "MLP/remaining-modality arms were not recomputed because this stage is ridge/action-set only; no new predictor or classifier training performed.",
+            "note": "MLP/remaining-modality arms were not recomputed because this stage is ridge/action-set only; no new predictor or classifier training performed. Amended V2 criterion applies exclusively to historical CPU-vs-GPU logit comparisons; all other tolerances unchanged.",
         },
         "resource_use": {
             "device": "cpu",

@@ -40,7 +40,10 @@ BOOT_REP = 10000
 N = 18242
 NPART = 20
 ACTION_TOL = 1e-5
-PARITY_TOL = 1e-5
+HIST_PARITY_ATOL = 1e-5
+HIST_PARITY_RTOL = 1e-6
+HIST_PARITY_MAX_ABS = 3e-5
+HIST_PARITY_PERCENTILES = [50.0, 90.0, 95.0, 99.0, 99.9]
 
 
 def sha256_file(path: Path) -> str:
@@ -126,17 +129,25 @@ def main():
         eval_dir = cmj_root / "evaluation"; feats_dir = cmj_root / "features"; models_dir = cmj_root / "models"
         repo_root = Path(__file__).resolve().parent.parents[2]
         pub_cmj = repo_root / "acmmm" / "paper_b" / "cmj0c2"
-        check("R01", "protocol frozen schema/status and code hashes match",
-              proto.get("schema") == "cmj0c3h-protocol-frozen-v1" and proto.get("status") == "FROZEN_BEFORE_ACTION_LOGIT_SCORING"
-              and all((repo_root / rel).is_file() and sha256_file(repo_root / rel) == h for rel, h in proto.get("code_hashes", {}).items()),
+        check("R01", "amended/re-frozen protocol V2.1 schema/status and code hashes match",
+              proto.get("schema") == "cmj0c3h-protocol-frozen-v2-1" and proto.get("status") == "FROZEN_BEFORE_ACTION_LOGIT_SCORING"
+              and all((repo_root / rel).is_file() and sha256_file(repo_root / rel) == h for rel, h in proto.get("code_hashes", {}).items())
+              and proto.get("parity_amendment", {}).get("allclose_atol") == HIST_PARITY_ATOL
+              and proto.get("parity_amendment", {}).get("allclose_rtol") == HIST_PARITY_RTOL
+              and proto.get("parity_amendment", {}).get("global_max_abs_limit") == HIST_PARITY_MAX_ABS
+              and proto["resources"]["caps"].get("private_storage_bytes") == 1000000000
+              and proto.get("action_logits_frozen_under_protocol_sha256")
+              == sha256_file(repo_root / proto.get("supersedes_protocol_file", "acmmm/paper_b/cmj0c3h/CMJ_0C3H_PROTOCOL_FROZEN_V2.json")),
               {"code_files": len(proto.get("code_hashes", {}))})
-        check("R02", "action freeze receipt status/protocol/hash/label-isolation flags valid",
+        check("R02", "action freeze receipt status/protocol-v2 binding/receipt hash/label-isolation flags valid",
               freeze.get("status") == "ACTION_LOGITS_FROZEN_BEFORE_LABELS"
-              and freeze.get("protocol_sha256") == sha256_file(proto_path)
+              and freeze.get("protocol_sha256") == proto.get("action_logits_frozen_under_protocol_sha256")
+              and sha256_file(freeze_path) == proto.get("action_logits_freeze_receipt_sha256")
               and freeze.get("labels_loaded_during_action_scoring") is False
               and freeze.get("validation_labels_file_opened") is False
               and freeze.get("dev_test_or_sealed_accessed") is False,
-              {"status": freeze.get("status")})
+              {"status": freeze.get("status"), "freeze_protocol_sha256": freeze.get("protocol_sha256"),
+               "freeze_receipt_sha256": sha256_file(freeze_path)})
         action_path = out_root / freeze["action_logits_file"]
         check("R03", "frozen action logits file exists/hash/shape/action order match receipt and protocol",
               action_path.is_file() and action_path.stat().st_size == int(freeze["action_logits_bytes"])
@@ -329,10 +340,35 @@ def main():
         hist_groups = {}
 
         def add_hist(name, a, b):
-            d = float(np.max(np.abs(a.astype(np.float64) - b.astype(np.float64))))
+            a = np.asarray(a); b = np.asarray(b)
+            if a.shape != b.shape:
+                raise RuntimeError(f"historical parity shape mismatch {name}: {a.shape} vs {b.shape}")
+            if not (np.isfinite(a).all() and np.isfinite(b).all()):
+                raise RuntimeError(f"non-finite historical logits {name}")
+            af = a.astype(np.float64); bf = b.astype(np.float64)
+            diff = np.abs(af - bf)
+            tol = HIST_PARITY_ATOL + HIST_PARITY_RTOL * np.abs(bf)
+            allclose_ok = bool(np.allclose(a, b, atol=HIST_PARITY_ATOL, rtol=HIST_PARITY_RTOL, equal_nan=False))
+            d = float(diff.max()) if diff.size else 0.0
             m = int(np.sum(np.argmax(a, axis=-1) != np.argmax(b, axis=-1)))
-            g = hist_groups.setdefault(name, {"checks": 0, "max_abs": 0.0, "argmax_mismatch": 0})
-            g["checks"] += 1; g["max_abs"] = max(g["max_abs"], d); g["argmax_mismatch"] += m
+            g = hist_groups.setdefault(name, {
+                "checks": 0, "n_elements": 0, "all_finite": True, "shapes_identical": True,
+                "allclose_all": True, "max_abs": 0.0, "max_rel": 0.0,
+                "max_normalized_error": 0.0, "normalized_tolerance_violation_count": 0,
+                "abs_tolerance_exceed_count": 0, "argmax_mismatch": 0, "shapes": [], "_diffs": [],
+            })
+            g["checks"] += 1; g["n_elements"] += int(a.size)
+            g["allclose_all"] = bool(g["allclose_all"] and allclose_ok)
+            g["max_abs"] = max(g["max_abs"], d)
+            g["max_rel"] = max(g["max_rel"], float(np.max(diff / np.maximum(np.abs(bf), 1e-12))) if diff.size else 0.0)
+            g["max_normalized_error"] = max(g["max_normalized_error"], float(np.max(diff / tol)) if diff.size else 0.0)
+            g["normalized_tolerance_violation_count"] += int(np.sum(diff > tol))
+            g["abs_tolerance_exceed_count"] += int(np.sum(diff > HIST_PARITY_ATOL))
+            g["argmax_mismatch"] += m
+            shape = list(a.shape)
+            if shape not in g["shapes"]:
+                g["shapes"].append(shape)
+            g["_diffs"].append(diff.ravel().astype(np.float32))
 
         for sti in range(9):
             for sdi in range(3):
@@ -359,10 +395,31 @@ def main():
                                 an = f"{fam}__{mod}" if fam != "mean_impute" else f"mean_impute__{mod}"
                                 sel[msk] = np.asarray(act[ACTION_INDEX[an], sti, sdi])[msk]
                         add_hist(arm_name, sel, saved[arm_idx[arm_name], sti, sdi])
-        bad_hist_groups = {k: v for k, v in hist_groups.items() if v["max_abs"] > PARITY_TOL or v["argmax_mismatch"] != 0}
-        check("R11", "independent historical CMJ-0C2 arm parity verified (tolerance <=1e-5, exact argmax)",
-              not bad_hist_groups,
-              {"groups": len(hist_groups), "max_abs": max(v["max_abs"] for v in hist_groups.values()), "bad": bad_hist_groups})
+        for k, v in list(hist_groups.items()):
+            arrs = v.pop("_diffs")
+            diffs = np.concatenate(arrs) if arrs else np.array([], dtype=np.float32)
+            v["mean_abs"] = float(diffs.astype(np.float64).mean()) if diffs.size else 0.0
+            v["percentiles"] = {f"p{p:g}": float(np.percentile(diffs.astype(np.float64), p)) if diffs.size else 0.0
+                                for p in HIST_PARITY_PERCENTILES}
+            v["passed"] = bool(v["all_finite"] and v["shapes_identical"] and v["allclose_all"]
+                               and v["max_abs"] <= HIST_PARITY_MAX_ABS and v["argmax_mismatch"] == 0
+                               and v["normalized_tolerance_violation_count"] == 0 and len(v["shapes"]) == 1)
+        bad_hist_groups = {k: v for k, v in hist_groups.items() if not v["passed"]}
+        hist_global_max_abs = max(v["max_abs"] for v in hist_groups.values())
+        hist_total_argmax = int(sum(v["argmax_mismatch"] for v in hist_groups.values()))
+        hist_total_viol = int(sum(v["normalized_tolerance_violation_count"] for v in hist_groups.values()))
+        check("R11", "independent historical CMJ-0C2 arm parity verified under amended combined criterion (allclose atol=1e-5 rtol=1e-6, global max_abs<=3e-5, exact argmax, shapes/order/finite, per-group max/mean/percentiles/violations)",
+              not bad_hist_groups and hist_global_max_abs <= HIST_PARITY_MAX_ABS and hist_total_argmax == 0
+              and hist_total_viol == 0 and all(v["all_logits_finite"] if "all_logits_finite" in v else v["all_finite"] for v in hist_groups.values())
+              and all(v["shapes_identical"] and len(v["shapes"]) == 1 for v in hist_groups.values()),
+              {"groups": len(hist_groups), "global_max_abs": hist_global_max_abs,
+               "total_argmax_mismatch": hist_total_argmax,
+               "total_normalized_tolerance_violations": hist_total_viol,
+               "group_summary": {k: {"checks": v["checks"], "max_abs": v["max_abs"], "mean_abs": v["mean_abs"],
+                                     "percentiles": v["percentiles"], "argmax_mismatch": v["argmax_mismatch"],
+                                     "normalized_tolerance_violation_count": v["normalized_tolerance_violation_count"]}
+                                 for k, v in hist_groups.items()},
+               "bad": bad_hist_groups})
 
         # Independent metrics/oracles/gates from frozen action logits and labels.
         idx = np.random.Generator(np.random.PCG64(BOOT_SEED)).integers(0, NPART, size=(BOOT_REP, NPART))
@@ -439,7 +496,7 @@ def main():
             for sdi in range(3):
                 for p in range(20):
                     msk = np.ones(20, bool); msk[p] = False
-                    a = int_idx[int(np.argmax(F[int_idx, sti, sdi, msk].mean(axis=1)))]
+                    a = int_idx[int(np.argmax(F[int_idx, sti, sdi][:, msk].mean(axis=1)))]
                     target = PRIMARY_ACTIONS[a].split("__")[1]
                     full_a = ACTION_INDEX[f"full_replace__{target}"]
                     int_gain[sti, sdi, p] = F[a, sti, sdi, p] - max(F[0, sti, sdi, p], F[full_a, sti, sdi, p])
@@ -547,10 +604,72 @@ def main():
         replay_cpu = (time.process_time() - cpu_start) / 3600.0
         prod_cpu = af_cpu + ana_cpu + replay_cpu
         action_bytes = action_path.stat().st_size
-        check("R20", "resource accounting: GPU 0, production CPU (freeze+analysis+replay) within 0.25 core-h cap, action logits within 500 MB private cap",
-              freeze.get("resource_use", {}).get("gpu_hours") == 0.0 and prod_cpu <= 0.25 and action_bytes <= 500000000,
+        private_root_bytes = sum(p.stat().st_size for p in out_root.rglob("*") if p.is_file())
+        public_root_bytes = sum(p.stat().st_size for p in (repo_root / "acmmm" / "paper_b" / "cmj0c3h").rglob("*") if p.is_file())
+        check("R20", "resource accounting: GPU 0, production CPU (freeze+analysis+replay) within 0.25 core-h cap, cumulative private storage within amended 1 GB cap/800 MB 80% threshold, public within 2 MB cap",
+              freeze.get("resource_use", {}).get("gpu_hours") == 0.0 and prod_cpu <= 0.25
+              and action_bytes <= 1000000000
+              and private_root_bytes <= 1000000000 and private_root_bytes <= 800000000
+              and public_root_bytes <= 2000000,
               {"gpu_hours": 0.0, "action_freeze_cpu_hours": af_cpu, "analysis_cpu_hours": ana_cpu,
-               "replay_cpu_hours": replay_cpu, "sum_cpu_hours_including_replay": prod_cpu, "action_logits_bytes": action_bytes})
+               "replay_cpu_hours": replay_cpu, "sum_cpu_hours_including_replay": prod_cpu,
+               "action_logits_bytes": action_bytes,
+               "private_root_cumulative_bytes": private_root_bytes,
+               "private_cap_bytes": 1000000000, "private_80pct_threshold_bytes": 800000000,
+               "private_within_80pct": bool(private_root_bytes <= 800000000),
+               "public_cmj0c3h_bytes": public_root_bytes, "public_soft_cap_bytes": 2000000,
+               "public_within_80pct": bool(public_root_bytes <= 1600000)})
+        # Public-safety scan: no private paths or raw label/prediction/logit structures in public artifacts.
+        raw_key_names = {"y_true", "y_pred", "labels", "predictions", "logits", "probabilities", "raw_logits"}
+        raw_keys_found = []
+
+        def scan_keys(obj, prefix=""):
+            if isinstance(obj, dict):
+                for kk, vv in obj.items():
+                    if kk in raw_key_names:
+                        raw_keys_found.append(prefix + "/" + str(kk))
+                    scan_keys(vv, prefix + "/" + str(kk))
+            elif isinstance(obj, list):
+                for ii, vv in enumerate(obj):
+                    scan_keys(vv, prefix + "/" + str(ii))
+
+        scan_keys(public)
+        scan_keys(freeze)
+        pub_text = pub_path.read_text()
+        freeze_text = freeze_path.read_text()
+        forbidden_markers = ["/pan" + "fs/", "acmmm" + "-data", "validation/" + "labels", "source_" + "seed", ".pt\""]
+        bad_markers = [mk for mk in forbidden_markers if mk in pub_text or mk in freeze_text]
+        check("R21", "public-safety scan: public results/freeze receipt contain no private paths or raw labels/predictions/logits and label-isolation flags are valid",
+              not raw_keys_found and not bad_markers
+              and public.get("labels_loaded_only_in_separate_analyzer_after_freeze") is True
+              and public.get("action_logits_computed_without_labels") is True
+              and freeze.get("labels_loaded_during_action_scoring") is False
+              and freeze.get("validation_labels_file_opened") is False
+              and freeze.get("dev_test_or_sealed_accessed") is False,
+              {"raw_keys_found": raw_keys_found, "private_path_markers_found": bad_markers})
+        # Independent numerical root-cause verification receipt bound into the amended protocol.
+        rc_rel = proto.get("parity_root_cause_verification_file", "")
+        rc_path = repo_root / rc_rel if rc_rel else None
+        rc = json.loads(rc_path.read_text()) if (rc_path is not None and rc_path.is_file()) else {}
+        rc_hash_ok = bool(rc_path is not None and rc_path.is_file()
+                          and sha256_file(rc_path) == proto.get("parity_root_cause_verification_sha256"))
+        rc_tf = rc.get("cpu_torch_fp32_vs_saved_gpu_fp32", {})
+        rc_64 = rc.get("cpu_numpy_fp64_exact_vs_saved_gpu_fp32", {})
+        rc_ok = bool(rc_hash_ok and rc.get("schema") == "cmj0c3h-parity-root-cause-verification-v1"
+                     and rc.get("status") == "VERIFIED_CPU_FP32_ROUNDING_EXPLANATION"
+                     and rc.get("all_checks_passed") is True and rc.get("failure_count") == 0
+                     and rc_tf.get("allclose_atol_1e-5_rtol_1e-6_equal_nan_false") is True
+                     and rc_tf.get("max_abs", 1e9) <= HIST_PARITY_MAX_ABS
+                     and rc_tf.get("argmax_mismatch") == 0 and rc_tf.get("all_finite") is True
+                     and rc_tf.get("shapes_identical") is True
+                     and rc_64.get("allclose_atol_1e-5_rtol_1e-6_equal_nan_false") is True
+                     and rc_64.get("max_abs", 1e9) <= HIST_PARITY_MAX_ABS
+                     and rc_64.get("argmax_mismatch") == 0)
+        check("R22", "independent numerical root-cause verification receipt hash bound to amended protocol and CPU-FP32-rounding explanation verified",
+              rc_ok,
+              {"receipt_file": rc_rel, "receipt_hash_matches_protocol": rc_hash_ok,
+               "status": rc.get("status"), "max_abs_fp32_vs_saved": rc_tf.get("max_abs"),
+               "max_abs_fp64_vs_saved": rc_64.get("max_abs"), "argmax_mismatch": rc_tf.get("argmax_mismatch")})
         status_ok = True
     except Exception as exc:
         start_ok = False

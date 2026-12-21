@@ -47,7 +47,7 @@ EXISTING_ARMS_TO_REPORT = [
 
 
 def verify_frozen(proto: dict, proto_path: Path, freeze_receipt: dict, freeze_path: Path):
-    if proto.get("schema") != "cmj0c3h-protocol-frozen-v1" or proto.get("status") != "FROZEN_BEFORE_ACTION_LOGIT_SCORING":
+    if proto.get("schema") != "cmj0c3h-protocol-frozen-v2-1" or proto.get("status") != "FROZEN_BEFORE_ACTION_LOGIT_SCORING":
         raise RuntimeError("protocol not frozen before action logit scoring")
     repo_root = _HERE.parents[2]
     bad = []
@@ -59,7 +59,7 @@ def verify_frozen(proto: dict, proto_path: Path, freeze_receipt: dict, freeze_pa
         raise RuntimeError(f"frozen code hash mismatch: {bad}")
     if freeze_receipt.get("status") != "ACTION_LOGITS_FROZEN_BEFORE_LABELS":
         raise RuntimeError("action logits not frozen before labels")
-    if freeze_receipt.get("protocol_sha256") != C.sha256_file(proto_path):
+    if freeze_receipt.get("protocol_sha256") != proto.get("action_logits_frozen_under_protocol_sha256"):
         raise RuntimeError("action freeze protocol hash mismatch")
     if freeze_receipt.get("labels_loaded_during_action_scoring") is not False or freeze_receipt.get("validation_labels_file_opened") is not False:
         raise RuntimeError("freeze receipt label-isolation flags invalid")
@@ -127,7 +127,7 @@ def pooled_metrics(y_all, pred):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--protocol", default=str(_HERE / "CMJ_0C3H_PROTOCOL_FROZEN.json"))
+    ap.add_argument("--protocol", default=str(_HERE / "CMJ_0C3H_PROTOCOL_FROZEN_V2_1.json"))
     ap.add_argument("--action-freeze-receipt", default=str(_HERE / "CMJ_0C3H_ACTION_LOGITS_FREEZE_RECEIPT.json"))
     ap.add_argument("--cmj0c2-private-root", required=True)
     ap.add_argument("--cmj0c3h-private-root", required=True)
@@ -325,7 +325,7 @@ def main():
         for sdi in range(3):
             for p in range(20):
                 mask = np.ones(20, dtype=bool); mask[p] = False
-                means = F[interior_idx, sti, sdi, mask].mean(axis=1)
+                means = F[interior_idx, sti, sdi][:, mask].mean(axis=1)
                 loc = int(np.argmax(means))
                 a = interior_idx[loc]
                 interior_action[sti, sdi, p] = a

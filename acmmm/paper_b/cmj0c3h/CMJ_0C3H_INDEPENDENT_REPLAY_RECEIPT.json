@@ -1,0 +1,529 @@
+{
+  "schema": "cmj0c3h-independent-replay-receipt-v1",
+  "stage": "CMJ-0C3-H-E \u2014 Independent Verification Replay",
+  "status": "VERIFIED",
+  "generated_utc": "2026-12-21T18:24:59Z",
+  "check_count": 22,
+  "failure_count": 0,
+  "all_checks_passed": true,
+  "no_production_modules_imported": true,
+  "labels_loaded_only_after_freeze_verification": true,
+  "dev_test_or_sealed_accessed": false,
+  "checks": [
+    {
+      "id": "R01",
+      "description": "amended/re-frozen protocol V2.1 schema/status and code hashes match",
+      "passed": true,
+      "detail": {
+        "code_files": 12
+      }
+    },
+    {
+      "id": "R02",
+      "description": "action freeze receipt status/protocol-v2 binding/receipt hash/label-isolation flags valid",
+      "passed": true,
+      "detail": {
+        "status": "ACTION_LOGITS_FROZEN_BEFORE_LABELS",
+        "freeze_protocol_sha256": "3ff5f604c2e069ffa180417357cd4f26a51dc97bde4eb2df21dcc3eff136dd33",
+        "freeze_receipt_sha256": "af0f844735b871353ba05d72e28b36578f4dee6731d5af3f61011e7a0d31d2a8"
+      }
+    },
+    {
+      "id": "R03",
+      "description": "frozen action logits file exists/hash/shape/action order match receipt and protocol",
+      "passed": true,
+      "detail": {
+        "sha256": "82e0ccfd9b8dc43b8f4c63c03d12ecca330737545d2f6ee3f0e206fcdf846e21"
+      }
+    },
+    {
+      "id": "R04",
+      "description": "public results linked to protocol/action freeze and status/aggregate contract present",
+      "passed": true,
+      "detail": {
+        "status": "ANALYSIS_COMPLETE_PENDING_INDEPENDENT_REPLAY"
+      }
+    },
+    {
+      "id": "R05",
+      "description": "historical artifact hashes verified unchanged",
+      "passed": true,
+      "detail": {}
+    },
+    {
+      "id": "R06",
+      "description": "private checkpoints/models/features/score outputs present and hash-verified",
+      "passed": true,
+      "detail": {
+        "checkpoints_bad": [],
+        "models_bad": [],
+        "features_bad": [],
+        "scores_bad": []
+      }
+    },
+    {
+      "id": "R07",
+      "description": "metadata statuses/order/shapes/label isolation flags and validation offsets valid",
+      "passed": true,
+      "detail": {
+        "validation_participants": 20
+      }
+    },
+    {
+      "id": "R08",
+      "description": "validation labels read only in separate replay after freeze checks; validation files only, no dev_test/sealed access",
+      "passed": true,
+      "detail": {
+        "labels_loaded_after_freeze": true,
+        "validation_labels_count": 20
+      }
+    },
+    {
+      "id": "R09",
+      "description": "independent action-semantics recomputation matches frozen action logits (all 25 actions, 9 streams, 3 seeds) within tolerance with exact argmax",
+      "passed": true,
+      "detail": {
+        "max_abs": 0.0,
+        "argmax_mismatch": 0,
+        "tolerance": 1e-05
+      }
+    },
+    {
+      "id": "R10",
+      "description": "interpolation endpoint identities alpha=0 Source-Only and alpha=1 full replacement verified",
+      "passed": true,
+      "detail": {
+        "max_abs": 5.7220458984375e-06,
+        "argmax_mismatch": 0
+      }
+    },
+    {
+      "id": "R11",
+      "description": "independent historical CMJ-0C2 arm parity verified under amended combined criterion (allclose atol=1e-5 rtol=1e-6, global max_abs<=3e-5, exact argmax, shapes/order/finite, per-group max/mean/percentiles/violations)",
+      "passed": true,
+      "detail": {
+        "groups": 14,
+        "global_max_abs": 1.1444091796875e-05,
+        "total_argmax_mismatch": 0,
+        "total_normalized_tolerance_violations": 0,
+        "group_summary": {
+          "source_only": {
+            "checks": 27,
+            "max_abs": 1.1444091796875e-05,
+            "mean_abs": 4.708446552497325e-07,
+            "percentiles": {
+              "p50": 2.384185791015625e-07,
+              "p90": 9.5367431640625e-07,
+              "p95": 1.9073486328125e-06,
+              "p99": 2.86102294921875e-06,
+              "p99.9": 5.7220458984375e-06
+            },
+            "argmax_mismatch": 0,
+            "normalized_tolerance_violation_count": 0
+          },
+          "masked_fusion_oracle": {
+            "checks": 24,
+            "max_abs": 1.1444091796875e-05,
+            "mean_abs": 3.7943279846980057e-07,
+            "percentiles": {
+              "p50": 2.384185791015625e-07,
+              "p90": 9.5367431640625e-07,
+              "p95": 1.430511474609375e-06,
+              "p99": 2.384185791015625e-06,
+              "p99.9": 3.814697265625e-06
+            },
+            "argmax_mismatch": 0,
+            "normalized_tolerance_violation_count": 0
+          },
+          "mean_imputation_oracle": {
+            "checks": 24,
+            "max_abs": 9.5367431640625e-06,
+            "mean_abs": 4.134274248891091e-07,
+            "percentiles": {
+              "p50": 2.384185791015625e-07,
+              "p90": 9.5367431640625e-07,
+              "p95": 1.430511474609375e-06,
+              "p99": 2.384185791015625e-06,
+              "p99.9": 3.814697265625e-06
+            },
+            "argmax_mismatch": 0,
+            "normalized_tolerance_violation_count": 0
+          },
+          "predicted_latent_ridge_oracle": {
+            "checks": 24,
+            "max_abs": 8.58306884765625e-06,
+            "mean_abs": 4.541506437605928e-07,
+            "percentiles": {
+              "p50": 2.384185791015625e-07,
+              "p90": 9.5367431640625e-07,
+              "p95": 1.9073486328125e-06,
+              "p99": 2.86102294921875e-06,
+              "p99.9": 3.814697265625e-06
+            },
+            "argmax_mismatch": 0,
+            "normalized_tolerance_violation_count": 0
+          },
+          "clean_latent_replacement_oracle": {
+            "checks": 24,
+            "max_abs": 7.62939453125e-06,
+            "mean_abs": 4.0944962650080047e-07,
+            "percentiles": {
+              "p50": 2.384185791015625e-07,
+              "p90": 9.5367431640625e-07,
+              "p95": 1.430511474609375e-06,
+              "p99": 2.384185791015625e-06,
+              "p99.9": 3.814697265625e-06
+            },
+            "argmax_mismatch": 0,
+            "normalized_tolerance_violation_count": 0
+          },
+          "masked_fusion_residual_ridge_guided": {
+            "checks": 27,
+            "max_abs": 1.1444091796875e-05,
+            "mean_abs": 3.79570250526285e-07,
+            "percentiles": {
+              "p50": 2.384185791015625e-07,
+              "p90": 9.5367431640625e-07,
+              "p95": 1.430511474609375e-06,
+              "p99": 1.9073486328125e-06,
+              "p99.9": 3.814697265625e-06
+            },
+            "argmax_mismatch": 0,
+            "normalized_tolerance_violation_count": 0
+          },
+          "mean_imputation_residual_ridge_guided": {
+            "checks": 27,
+            "max_abs": 9.5367431640625e-06,
+            "mean_abs": 4.1333580012963186e-07,
+            "percentiles": {
+              "p50": 2.384185791015625e-07,
+              "p90": 9.5367431640625e-07,
+              "p95": 1.430511474609375e-06,
+              "p99": 2.1457672119140625e-06,
+              "p99.9": 3.814697265625e-06
+            },
+            "argmax_mismatch": 0,
+            "normalized_tolerance_violation_count": 0
+          },
+          "predicted_latent_ridge_residual_ridge_guided": {
+            "checks": 27,
+            "max_abs": 9.5367431640625e-06,
+            "mean_abs": 4.4784828307267897e-07,
+            "percentiles": {
+              "p50": 2.384185791015625e-07,
+              "p90": 9.5367431640625e-07,
+              "p95": 1.9073486328125e-06,
+              "p99": 2.86102294921875e-06,
+              "p99.9": 3.814697265625e-06
+            },
+            "argmax_mismatch": 0,
+            "normalized_tolerance_violation_count": 0
+          },
+          "masked_fusion_residual_mlp_guided": {
+            "checks": 27,
+            "max_abs": 9.5367431640625e-06,
+            "mean_abs": 3.81792696011858e-07,
+            "percentiles": {
+              "p50": 2.384185791015625e-07,
+              "p90": 9.5367431640625e-07,
+              "p95": 1.430511474609375e-06,
+              "p99": 2.384185791015625e-06,
+              "p99.9": 3.814697265625e-06
+            },
+            "argmax_mismatch": 0,
+            "normalized_tolerance_violation_count": 0
+          },
+          "mean_imputation_residual_mlp_guided": {
+            "checks": 27,
+            "max_abs": 9.5367431640625e-06,
+            "mean_abs": 4.1345475944109584e-07,
+            "percentiles": {
+              "p50": 2.384185791015625e-07,
+              "p90": 9.5367431640625e-07,
+              "p95": 1.430511474609375e-06,
+              "p99": 2.384185791015625e-06,
+              "p99.9": 3.814697265625e-06
+            },
+            "argmax_mismatch": 0,
+            "normalized_tolerance_violation_count": 0
+          },
+          "predicted_latent_ridge_residual_mlp_guided": {
+            "checks": 27,
+            "max_abs": 9.5367431640625e-06,
+            "mean_abs": 4.404814643130848e-07,
+            "percentiles": {
+              "p50": 2.384185791015625e-07,
+              "p90": 9.5367431640625e-07,
+              "p95": 1.6093254089355469e-06,
+              "p99": 2.86102294921875e-06,
+              "p99.9": 3.814697265625e-06
+            },
+            "argmax_mismatch": 0,
+            "normalized_tolerance_violation_count": 0
+          },
+          "masked_fusion_quality_guided": {
+            "checks": 27,
+            "max_abs": 1.1444091796875e-05,
+            "mean_abs": 3.826791070720819e-07,
+            "percentiles": {
+              "p50": 2.384185791015625e-07,
+              "p90": 9.5367431640625e-07,
+              "p95": 1.430511474609375e-06,
+              "p99": 2.384185791015625e-06,
+              "p99.9": 3.814697265625e-06
+            },
+            "argmax_mismatch": 0,
+            "normalized_tolerance_violation_count": 0
+          },
+          "mean_imputation_quality_guided": {
+            "checks": 27,
+            "max_abs": 9.5367431640625e-06,
+            "mean_abs": 4.1361266919758145e-07,
+            "percentiles": {
+              "p50": 2.384185791015625e-07,
+              "p90": 9.5367431640625e-07,
+              "p95": 1.430511474609375e-06,
+              "p99": 2.384185791015625e-06,
+              "p99.9": 3.814697265625e-06
+            },
+            "argmax_mismatch": 0,
+            "normalized_tolerance_violation_count": 0
+          },
+          "predicted_latent_ridge_quality_guided": {
+            "checks": 27,
+            "max_abs": 9.5367431640625e-06,
+            "mean_abs": 4.470776489732731e-07,
+            "percentiles": {
+              "p50": 2.384185791015625e-07,
+              "p90": 9.5367431640625e-07,
+              "p95": 1.6689300537109375e-06,
+              "p99": 2.86102294921875e-06,
+              "p99.9": 3.814697265625e-06
+            },
+            "argmax_mismatch": 0,
+            "normalized_tolerance_violation_count": 0
+          }
+        },
+        "bad": {}
+      }
+    },
+    {
+      "id": "R12",
+      "description": "independent fixed-action primary F1 point estimates and bootstrap CIs verified for all 25 actions x 9 streams",
+      "passed": true,
+      "detail": {
+        "mismatches": 0,
+        "example": []
+      }
+    },
+    {
+      "id": "R13",
+      "description": "independent CFFA selection/recomputation and H1 aggregate contrast/CI/pass verified",
+      "passed": true,
+      "detail": {
+        "independent": {
+          "point_estimate": 0.0018384237095443422,
+          "ci_95": [
+            -0.00044661209546851654,
+            0.004290359779770833
+          ]
+        },
+        "public": {
+          "point_estimate": 0.00183842,
+          "ci_95": [
+            -0.00044661,
+            0.00429036
+          ],
+          "bootstrap_replicates": 10000,
+          "bootstrap_seed": 2030,
+          "ci_method": "percentile_linear_two_sided",
+          "exploratory": true,
+          "n_participants": 20
+        },
+        "pass": false
+      }
+    },
+    {
+      "id": "R14",
+      "description": "independent cross-fitted interior interpolation endpoint comparison and H2 aggregate/CI/pass verified",
+      "passed": true,
+      "detail": {
+        "independent": {
+          "point_estimate": -0.017868597458641746,
+          "ci_95": [
+            -0.022832476979296693,
+            -0.012842928590478508
+          ]
+        },
+        "public": {
+          "point_estimate": -0.0178686,
+          "ci_95": [
+            -0.02283248,
+            -0.01284293
+          ],
+          "bootstrap_replicates": 10000,
+          "bootstrap_seed": 2030,
+          "ci_method": "percentile_linear_two_sided",
+          "exploratory": true,
+          "n_participants": 20
+        },
+        "pass": false
+      }
+    },
+    {
+      "id": "R15",
+      "description": "independent stream-global label oracle selection and H3 diagnostic aggregate/CI/pass verified",
+      "passed": true,
+      "detail": {
+        "independent": {
+          "point_estimate": 0.0020052696667265425,
+          "ci_95": [
+            0.0013662340388475587,
+            0.002746350873984535
+          ]
+        },
+        "public": {
+          "point_estimate": 0.00200527,
+          "ci_95": [
+            0.00136623,
+            0.00274635
+          ],
+          "bootstrap_replicates": 10000,
+          "bootstrap_seed": 2030,
+          "ci_method": "percentile_linear_two_sided",
+          "exploratory": true,
+          "n_participants": 20
+        },
+        "pass": false
+      }
+    },
+    {
+      "id": "R16",
+      "description": "fixed-selected-action vs selection-recomputed bootstrap distinction independently verified for MacroF1 stream oracle gain vs CFFA",
+      "passed": true,
+      "detail": {
+        "independent_selection_recomputed": {
+          "bootstrap_mean": 0.0029840425392642016,
+          "ci_95": [
+            0.0018960050423178982,
+            0.005517707838188025
+          ]
+        },
+        "public_selection_recomputed": {
+          "bootstrap_mean": 0.00298404,
+          "ci_95": [
+            0.00189601,
+            0.00551771
+          ],
+          "bootstrap_replicates": 10000,
+          "bootstrap_seed": 2030,
+          "ci_method": "percentile_linear_two_sided",
+          "exploratory": true,
+          "selection_recomputed": true,
+          "n_participants": 20
+        },
+        "fixed_selected_action_point": 0.0020052696667265425
+      }
+    },
+    {
+      "id": "R17",
+      "description": "pointwise CE oracle optimization/loss/recomputation verified (diagnostic only)",
+      "passed": true,
+      "detail": {
+        "independent_gain": {
+          "point_estimate": 0.16797258975461885,
+          "ci_95": [
+            0.15387423855554588,
+            0.18320780606941603
+          ]
+        },
+        "qualifies": true
+      }
+    },
+    {
+      "id": "R18",
+      "description": "H4 clean preservation deficits/CIs/pass independently verified",
+      "passed": true,
+      "detail": {
+        "quality_deficit": {
+          "point_estimate": -0.00018465462144651724,
+          "ci_95": [
+            -0.002109856631238207,
+            0.0014504990558182852
+          ]
+        },
+        "cffa_deficit": {
+          "point_estimate": -0.010957572541218014,
+          "ci_95": [
+            -0.024643441599614516,
+            0.0009724366307089526
+          ]
+        },
+        "pass": true
+      }
+    },
+    {
+      "id": "R19",
+      "description": "gate outcomes/H1-H4 pass booleans and headroom classification match independent recomputation",
+      "passed": true,
+      "detail": {
+        "classification": "ORACLE_ONLY_HEADROOM \u2014 PRACTICAL OPPORTUNITY_NOT_QUALIFIED",
+        "pass": {
+          "H1": false,
+          "H2": false,
+          "H3": false,
+          "H4": true,
+          "pointwise": true
+        }
+      }
+    },
+    {
+      "id": "R20",
+      "description": "resource accounting: GPU 0, production CPU (freeze+analysis+replay) within 0.25 core-h cap, cumulative private storage within amended 1 GB cap/800 MB 80% threshold, public within 2 MB cap",
+      "passed": true,
+      "detail": {
+        "gpu_hours": 0.0,
+        "action_freeze_cpu_hours": 0.014776345973055556,
+        "analysis_cpu_hours": 0.003664035209722222,
+        "replay_cpu_hours": 0.012967080049722222,
+        "sum_cpu_hours_including_replay": 0.0314074612325,
+        "action_logits_bytes": 246267128,
+        "private_root_cumulative_bytes": 492660300,
+        "private_cap_bytes": 1000000000,
+        "private_80pct_threshold_bytes": 800000000,
+        "private_within_80pct": true,
+        "public_cmj0c3h_bytes": 1714736,
+        "public_soft_cap_bytes": 2000000,
+        "public_within_80pct": false
+      }
+    },
+    {
+      "id": "R21",
+      "description": "public-safety scan: public results/freeze receipt contain no private paths or raw labels/predictions/logits and label-isolation flags are valid",
+      "passed": true,
+      "detail": {
+        "raw_keys_found": [],
+        "private_path_markers_found": []
+      }
+    },
+    {
+      "id": "R22",
+      "description": "independent numerical root-cause verification receipt hash bound to amended protocol and CPU-FP32-rounding explanation verified",
+      "passed": true,
+      "detail": {
+        "receipt_file": "acmmm/paper_b/cmj0c3h/CMJ_0C3H_PARITY_ROOT_CAUSE_VERIFICATION.json",
+        "receipt_hash_matches_protocol": true,
+        "status": "VERIFIED_CPU_FP32_ROUNDING_EXPLANATION",
+        "max_abs_fp32_vs_saved": 1.1444091796875e-05,
+        "max_abs_fp64_vs_saved": 1.4901919762166926e-05,
+        "argmax_mismatch": 0
+      }
+    }
+  ],
+  "resource_use": {
+    "gpu_hours": 0.0,
+    "cpu_seconds_process_time": 46.702805791,
+    "cpu_core_hours": 0.01297300225611111,
+    "wall_seconds": 69.91392875392921
+  }
+}

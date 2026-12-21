@@ -1,0 +1,196 @@
+{
+  "schema": "cmj0c3h-protocol-amendment-verification-v1",
+  "status": "VERIFIED_AMENDMENT_V2_FROZEN_BEFORE_RERUN",
+  "generated_utc": "2026-12-21T18:15:13Z",
+  "protocol_sha256": "3ff5f604c2e069ffa180417357cd4f26a51dc97bde4eb2df21dcc3eff136dd33",
+  "amendment_sha256": "710bb7193f340efc033d22cad79afb11ed4cb5a59840d9151500040d2d5b5464",
+  "root_cause_verification_sha256": "7055212affe205f2ca1f837ed9a61b80afeeaf9027b27c79baffd86a452f474f",
+  "profile_sha256": "a814a8e0964350028c599c31b76960222e392cbb998c27851c6e3d0826fd1b23",
+  "core_tests_receipt_sha256": "c656b7340bf98f5738ce176429646c70c7fb48f92ab37e988c83a9607f4ab7ed",
+  "proto_v2_freeze_verification_sha256": "6fbd39584493be28e97f15418920a35c83100792fd199f3d740263ceb073b9d1",
+  "check_count": 9,
+  "failure_count": 0,
+  "all_checks_passed": true,
+  "checks": [
+    {
+      "id": "A01",
+      "description": "original frozen protocol and failed verification records preserved unchanged with original hashes",
+      "passed": true,
+      "detail": {
+        "orig_proto_sha": "25a10688e4e66d4103407317422142c823bde17e0f814fca211e955807415b7d",
+        "orig_fv_sha": "4781935427ac78dab35fbe8a99cbfadcafd36a951aec224230f694e0a77a4145",
+        "blocker_receipt_sha": "40675374faed5b0e2a6c4fad25f751af12bce00868f85958146f3d88f39fc108",
+        "blocker_report_sha": "0f5d0ecfde2fea076fbb15d276fdec95b0426483eac4c42ee0b4decf889b20fc"
+      }
+    },
+    {
+      "id": "A02",
+      "description": "versioned V2 amendment records both approved amendments exactly and is hash-bound into re-frozen protocol",
+      "passed": true,
+      "detail": {
+        "amendment_sha256": "710bb7193f340efc033d22cad79afb11ed4cb5a59840d9151500040d2d5b5464",
+        "protocol_amendment_sha256": "710bb7193f340efc033d22cad79afb11ed4cb5a59840d9151500040d2d5b5464"
+      }
+    },
+    {
+      "id": "A03",
+      "description": "re-frozen protocol V2 hashes all match, supersedes original hash, caps/parity/storage fields correct and freeze verification V2 is 13/13 VERIFIED",
+      "passed": true,
+      "detail": {
+        "code_hash_bad": {},
+        "freeze_verification": "VERIFIED_PROTOCOL_FROZEN_BEFORE_ACTION_LOGIT_SCORING",
+        "fv_checks": 13,
+        "protocol_sha256": "3ff5f604c2e069ffa180417357cd4f26a51dc97bde4eb2df21dcc3eff136dd33",
+        "code_files": 12
+      }
+    },
+    {
+      "id": "A04",
+      "description": "provenance re-verified: historical artifacts, 3 checkpoints, 16 models/calibrations, 12 private features, 6 score outputs, 2 fit metadata hashes and metadata order/offsets valid; labels unopened",
+      "passed": true,
+      "detail": {
+        "historical_bad": {},
+        "checkpoints_verified": 3,
+        "models_verified": 16,
+        "private_features_verified": 12,
+        "fit_metadata_verified": 2,
+        "score_outputs_verified": 6,
+        "checkpoints_bad": [],
+        "models_bad": [],
+        "features_bad": [],
+        "fit_bad": [],
+        "scores_bad": [],
+        "metadata_valid": true
+      }
+    },
+    {
+      "id": "A05",
+      "description": "core fixture tests V2 receipt PASSED 8/8 including amended historical parity criterion test",
+      "passed": true,
+      "detail": {
+        "receipt_sha256": "c656b7340bf98f5738ce176429646c70c7fb48f92ab37e988c83a9607f4ab7ed",
+        "tests_passed": 8,
+        "tests": [
+          "test_action_order",
+          "test_participant_metrics_reference",
+          "test_ce_natural_log",
+          "test_bootstrap_shared_idx",
+          "test_interior_and_global_selection_reference",
+          "test_classification_rule",
+          "test_action_formula_endpoints",
+          "test_amended_historical_parity_criterion"
+        ]
+      }
+    },
+    {
+      "id": "A06",
+      "description": "independent numerical root-cause verification receipt VERIFIED (CPU FP32 rounding explanation, all 27 groups allclose/argmax exact, exact fp64 comparison) and failed root-cause attempts preserved",
+      "passed": true,
+      "detail": {
+        "root_cause_receipt_sha256": "7055212affe205f2ca1f837ed9a61b80afeeaf9027b27c79baffd86a452f474f",
+        "max_abs_fp32_vs_saved": 1.1444091796875e-05,
+        "max_abs_fp64_vs_saved": 1.4901919762166926e-05,
+        "argmax_mismatch": 0,
+        "failed_root_cause_attempts_preserved": {
+          "CMJ_0C3H_PARITY_ROOT_CAUSE_VERIFICATION_FAILED_V1.json": {
+            "exists": true,
+            "sha256": "525c536249c7924bd6d9a45b735355d4dc5c23d2814a47589d5ab4123cad4e45",
+            "bytes": 21594,
+            "status": "FAILED"
+          },
+          "CMJ_0C3H_PARITY_ROOT_CAUSE_VERIFICATION_FAILED_V2.json": {
+            "exists": true,
+            "sha256": "aee23fdb7a57311f886769701003aed5456ff63ff96e52181d6edcfeae8fd549",
+            "bytes": 22460,
+            "status": "FAILED"
+          }
+        }
+      }
+    },
+    {
+      "id": "A07",
+      "description": "cumulative workload profile V2 within 80% caps including preserved failed artifacts and prior failed attempts (CPU<=0.20 core-h, private<=800 MB, public<=1.6 MB, GPU=0, acquisition=0)",
+      "passed": true,
+      "detail": {
+        "receipt_sha256": "a814a8e0964350028c599c31b76960222e392cbb998c27851c6e3d0826fd1b23",
+        "projected": {
+          "gpu_hours": 0.0,
+          "cpu_core_hours": 0.07837776328143004,
+          "private_storage_bytes": 517594654,
+          "public_aggregate_bytes": 1500000,
+          "new_dataset_acquisition_bytes": 0,
+          "max_concurrent_cpu_processes": 1,
+          "new_workload_cpu_core_hours": 0.04837776328143004,
+          "new_workload_private_storage_bytes": 271267000,
+          "preserved_private_bytes": 246327654,
+          "preserved_public_bytes": 524873,
+          "prior_cpu_core_hours": 0.03
+        },
+        "fractions": {
+          "gpu_hours": 0.0,
+          "cpu_core_hours": 0.31351105312572014,
+          "private_storage_bytes": 0.517594654,
+          "public_aggregate_bytes": 0.75
+        },
+        "caps": {
+          "gpu_hours": 0.0,
+          "cpu_core_hours": 0.25,
+          "private_storage_bytes": 1000000000,
+          "public_aggregate_bytes": 2000000,
+          "new_dataset_acquisition_bytes": 0
+        },
+        "profile_script_cpu_core_hours": 0.00023125172277777773
+      }
+    },
+    {
+      "id": "A08",
+      "description": "filesystem capacity/quota and cumulative peak storage verified including temp: private and repo on same filesystem, ample capacity, current private<=800 MB and public<=1.6 MB (failed artifacts included), no quota violation reported",
+      "passed": true,
+      "detail": {
+        "same_filesystem_repo_and_private": true,
+        "available_bytes_private_root": 2026473599533056,
+        "available_bytes_repo": 2026473599533056,
+        "current_private_bytes": 246332278,
+        "current_public_bytes": 536479,
+        "private_80pct_threshold": 800000000,
+        "public_80pct_threshold": 1600000,
+        "quota_checks": {
+          "quota_s": {
+            "returncode": 1,
+            "stdout": "",
+            "stderr": ""
+          },
+          "lfs_quota": {
+            "returncode": null,
+            "error": "PermissionError(13, 'Permission denied')"
+          },
+          "df_private": {
+            "returncode": 0,
+            "stdout": "Filesystem                       1B-blocks             Used        Available Use% Mounted on\npanfs://accrepfs.vampire/ 6437361220583424 4410887621050368 2026473599533056  69% /panfs/accrepfs.vampire",
+            "stderr": ""
+          }
+        }
+      }
+    },
+    {
+      "id": "A09",
+      "description": "failed arrays/logs preserved unchanged (hash/bytes match blocker receipt), no compression/deletion performed, and public artifacts public-safe (no private data files or private path markers)",
+      "passed": true,
+      "detail": {
+        "failed_array_sha256": "aba40ee7a64bb5a3610661c746edad10a93ea903b060017d0c47d8f87a794131",
+        "failed_array_bytes": 246267128,
+        "failed_log_v3_sha256": "71946df002e9509a2b13a9a45cfdde7494dcd3a5524a0472d6cbbc77b1bca5ce",
+        "private_root_current_bytes": 246332278,
+        "bad_public_extensions": [],
+        "bad_public_markers": []
+      }
+    }
+  ],
+  "resource_use": {
+    "device": "cpu",
+    "gpu_hours": 0.0,
+    "cpu_seconds_process_time": 6.566100058,
+    "cpu_core_hours": 0.0018239182491666668,
+    "wall_seconds": 19.387681209947914
+  }
+}

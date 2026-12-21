@@ -15,7 +15,7 @@ import torch
 
 _HERE = Path(__file__).resolve().parent
 CAP_CPU_HOURS = 0.25
-CAP_STORAGE_BYTES = 500000000
+CAP_STORAGE_BYTES = 1000000000
 CAP_PUBLIC_BYTES = 2000000
 N = 18242
 NPART = 20
@@ -23,7 +23,13 @@ NPART = 20
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--out", default=str(_HERE / "CMJ_0C3H_WORKLOAD_PROFILE.json"))
+    ap.add_argument("--out", default=str(_HERE / "CMJ_0C3H_WORKLOAD_PROFILE_V2.json"))
+    ap.add_argument("--preserved-private-bytes", type=int, default=0,
+                    help="Existing preserved private bytes (e.g., failed parity artifacts) counted cumulatively.")
+    ap.add_argument("--preserved-public-bytes", type=int, default=0,
+                    help="Existing preserved public CMJ-0C3-H-E artifact bytes counted cumulatively.")
+    ap.add_argument("--prior-cpu-core-hours", type=float, default=0.0,
+                    help="Prior conservative CPU core-hours for this stage (including failed attempts).")
     args = ap.parse_args()
     cpu0 = time.process_time(); wall0 = time.perf_counter()
     torch.set_num_threads(1)
@@ -121,27 +127,37 @@ def main():
     t0 = time.process_time(); hashlib.sha256(buf).hexdigest(); hash_rate = (64 * 1024 * 1024) / max(time.process_time() - t0, 1e-6)
     hash_est = (1.5e9 / hash_rate) if hash_rate > 0 else 5.0
     projected_cpu_seconds = action_compute_cpu + analyzer_est + replay_est + hash_est + 10.0
-    projected_cpu_hours = projected_cpu_seconds / 3600.0
+    projected_cpu_hours_new = projected_cpu_seconds / 3600.0
+    projected_cpu_hours_cumulative = float(args.prior_cpu_core_hours) + projected_cpu_hours_new
     action_logits_bytes = 25 * 9 * 3 * N * 5 * 4
-    projected_private_bytes = action_logits_bytes + 25_000_000
-    projected_public_bytes = 1_500_000
+    projected_private_new = action_logits_bytes + 25_000_000
+    projected_private_cumulative = int(args.preserved_private_bytes) + projected_private_new
+    # Public aggregate projection is the total stage allowance (1.5 MB) including preserved public artifacts.
+    projected_public_cumulative = max(1_500_000, int(args.preserved_public_bytes))
     caps = {"gpu_hours": 0.0, "cpu_core_hours": CAP_CPU_HOURS, "private_storage_bytes": CAP_STORAGE_BYTES,
             "public_aggregate_bytes": CAP_PUBLIC_BYTES, "new_dataset_acquisition_bytes": 0}
-    projected = {"gpu_hours": 0.0, "cpu_core_hours": projected_cpu_hours, "private_storage_bytes": projected_private_bytes,
-                 "public_aggregate_bytes": projected_public_bytes, "new_dataset_acquisition_bytes": 0,
-                 "max_concurrent_cpu_processes": 1}
+    projected = {"gpu_hours": 0.0, "cpu_core_hours": projected_cpu_hours_cumulative,
+                 "private_storage_bytes": projected_private_cumulative,
+                 "public_aggregate_bytes": projected_public_cumulative,
+                 "new_dataset_acquisition_bytes": 0,
+                 "max_concurrent_cpu_processes": 1,
+                 "new_workload_cpu_core_hours": projected_cpu_hours_new,
+                 "new_workload_private_storage_bytes": projected_private_new,
+                 "preserved_private_bytes": int(args.preserved_private_bytes),
+                 "preserved_public_bytes": int(args.preserved_public_bytes),
+                 "prior_cpu_core_hours": float(args.prior_cpu_core_hours)}
     fractions = {
         "gpu_hours": 0.0,
-        "cpu_core_hours": projected_cpu_hours / CAP_CPU_HOURS,
-        "private_storage_bytes": projected_private_bytes / CAP_STORAGE_BYTES,
-        "public_aggregate_bytes": projected_public_bytes / CAP_PUBLIC_BYTES,
+        "cpu_core_hours": projected_cpu_hours_cumulative / CAP_CPU_HOURS,
+        "private_storage_bytes": projected_private_cumulative / CAP_STORAGE_BYTES,
+        "public_aggregate_bytes": projected_public_cumulative / CAP_PUBLIC_BYTES,
     }
     within = all(v <= 0.8 for v in fractions.values()) and projected["gpu_hours"] == 0.0 and projected["new_dataset_acquisition_bytes"] == 0
     receipt = {
-        "schema": "cmj0c3h-workload-profile-v1",
+        "schema": "cmj0c3h-workload-profile-v2",
         "status": "PROFILE_VERIFIED_WITHIN_80PCT_CAPS" if within else "STOP_PROJECTED_USAGE_EXCEEDS_80PCT_CAPS",
         "generated_utc": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
-        "profile_scope": "synthetic tensors only; no real data or labels read; complete workload projection including action logits, cross-fitting, selection-recomputed bootstrap, independent replay and provenance hashing",
+        "profile_scope": "synthetic tensors only; no real data or labels read; complete workload projection including action logits, cross-fitting, selection-recomputed bootstrap, independent replay and provenance hashing; cumulative caps include prior failed attempts and preserved failed artifacts under the approved storage amendment (private cap 1,000,000,000 B; 80% threshold 800,000,000 B)",
         "caps": caps,
         "projected": projected,
         "projected_fraction_of_caps": fractions,
@@ -161,20 +177,25 @@ def main():
             "independent_replay": replay_est,
             "provenance_hashing": hash_est,
             "fixed_overhead": 10.0,
-            "total": projected_cpu_seconds,
+            "total_new_workload": projected_cpu_seconds,
+            "prior_cpu_core_hours": float(args.prior_cpu_core_hours),
+            "cumulative_total_seconds": projected_cpu_hours_cumulative * 3600.0,
         },
         "projected_storage_components_bytes": {
             "action_logits_float32_25x9x3x18242x5": action_logits_bytes,
             "metadata_results_private_allowance": 25_000_000,
-            "private_total": projected_private_bytes,
-            "public_aggregate_projection": projected_public_bytes,
+            "new_workload_private_total": projected_private_new,
+            "preserved_private_bytes": int(args.preserved_private_bytes),
+            "cumulative_private_total": projected_private_cumulative,
+            "public_aggregate_projection_total": projected_public_cumulative,
+            "preserved_public_bytes": int(args.preserved_public_bytes),
         },
         "profile_script_cpu_core_hours": (time.process_time() - cpu0) / 3600.0,
         "profile_script_wall_seconds": time.perf_counter() - wall0,
-        "stop_rule": "Stop if projected usage exceeds 80% of any cap (CPU >0.20 core-h, private storage >400 MB, public >1.6 MB, GPU >0).",
+        "stop_rule": "Stop if projected cumulative usage exceeds 80% of any cap (CPU >0.20 core-h, private storage >800,000,000 B, public >1.6 MB, GPU >0); no silent coverage reductions; preserve failed receipts and artifacts.",
     }
     Path(args.out).write_text(json.dumps(receipt, indent=2) + "\n")
-    print(json.dumps({"status": receipt["status"], "projected_cpu_core_hours": projected_cpu_hours,
+    print(json.dumps({"status": receipt["status"], "projected_cpu_core_hours": projected_cpu_hours_cumulative,
                       "projected_cpu_fraction": fractions["cpu_core_hours"],
                       "projected_storage_fraction": fractions["private_storage_bytes"],
                       "within_80pct_caps": within}, indent=2))

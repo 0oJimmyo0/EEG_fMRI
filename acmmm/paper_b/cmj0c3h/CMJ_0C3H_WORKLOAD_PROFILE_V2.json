@@ -1,0 +1,64 @@
+{
+  "schema": "cmj0c3h-workload-profile-v2",
+  "status": "PROFILE_VERIFIED_WITHIN_80PCT_CAPS",
+  "generated_utc": "2026-12-21T18:13:16Z",
+  "profile_scope": "synthetic tensors only; no real data or labels read; complete workload projection including action logits, cross-fitting, selection-recomputed bootstrap, independent replay and provenance hashing; cumulative caps include prior failed attempts and preserved failed artifacts under the approved storage amendment (private cap 1,000,000,000 B; 80% threshold 800,000,000 B)",
+  "caps": {
+    "gpu_hours": 0.0,
+    "cpu_core_hours": 0.25,
+    "private_storage_bytes": 1000000000,
+    "public_aggregate_bytes": 2000000,
+    "new_dataset_acquisition_bytes": 0
+  },
+  "projected": {
+    "gpu_hours": 0.0,
+    "cpu_core_hours": 0.07837776328143004,
+    "private_storage_bytes": 517594654,
+    "public_aggregate_bytes": 1500000,
+    "new_dataset_acquisition_bytes": 0,
+    "max_concurrent_cpu_processes": 1,
+    "new_workload_cpu_core_hours": 0.04837776328143004,
+    "new_workload_private_storage_bytes": 271267000,
+    "preserved_private_bytes": 246327654,
+    "preserved_public_bytes": 524873,
+    "prior_cpu_core_hours": 0.03
+  },
+  "projected_fraction_of_caps": {
+    "gpu_hours": 0.0,
+    "cpu_core_hours": 0.31351105312572014,
+    "private_storage_bytes": 0.517594654,
+    "public_aggregate_bytes": 0.75
+  },
+  "within_80pct_caps": true,
+  "measured_components": {
+    "action_batch_seconds": 0.40205153699999974,
+    "action_batches_per_stream_seed": 5,
+    "pointwise_ce_21xN_seconds_one_stream_seed": 0.0022062479999997997,
+    "participant_metric_proxy_seconds": 0.0003008559999999605,
+    "crossfit_selection_proxy_seconds_one_stream_seed": 0.0006375749999998348,
+    "selection_recomputed_bootstrap_9streams_seconds": 0.15407894099999986,
+    "sha256_bytes_per_second": 325403162.9664667
+  },
+  "projected_components_seconds": {
+    "action_logit_compute_with_parity_and_save": 67.84619686874996,
+    "analyzer_including_oracles_crossfit_bootstrap": 12.556783030498377,
+    "independent_replay": 79.1473015961985,
+    "provenance_hashing": 4.609666317701334,
+    "fixed_overhead": 10.0,
+    "total_new_workload": 174.15994781314816,
+    "prior_cpu_core_hours": 0.03,
+    "cumulative_total_seconds": 282.1599478131481
+  },
+  "projected_storage_components_bytes": {
+    "action_logits_float32_25x9x3x18242x5": 246267000,
+    "metadata_results_private_allowance": 25000000,
+    "new_workload_private_total": 271267000,
+    "preserved_private_bytes": 246327654,
+    "cumulative_private_total": 517594654,
+    "public_aggregate_projection_total": 1500000,
+    "preserved_public_bytes": 524873
+  },
+  "profile_script_cpu_core_hours": 0.00023125172277777773,
+  "profile_script_wall_seconds": 0.9283990369876847,
+  "stop_rule": "Stop if projected cumulative usage exceeds 80% of any cap (CPU >0.20 core-h, private storage >800,000,000 B, public >1.6 MB, GPU >0); no silent coverage reductions; preserve failed receipts and artifacts."
+}
