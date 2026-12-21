@@ -1,0 +1,488 @@
+{
+  "schema": "cmj0c3h-protocol-proposal-v1",
+  "status": "DRAFT_PROPOSAL_NOT_FROZEN_AWAITING_RESEARCHER_APPROVAL",
+  "stage": "CMJ-0C3-H-P \u2014 Intervention Headroom Qualification (preparation only)",
+  "proposed_execution_stage": "CMJ-0C3-H-E \u2014 Intervention Headroom Diagnostic Execution",
+  "generated_utc": "2026-12-21T04:44:39Z",
+  "preparation_only": true,
+  "execution_authorized": false,
+  "repository": "https://github.com/0oJimmyo0/EEG_FMRI",
+  "branch": "codex/acmmm-robust-fusion",
+  "base_head": "7e1695a31674bee5a7de76b2463a8543664cb9ea",
+  "context": {
+    "cmj0c3_p": "Accepted as preparation; original draft and receipts preserved unchanged; CMJ-0C3-E deferred due to unresolved novelty/preemption risk.",
+    "directive": "Qualify task-aware intervention headroom using existing frozen artifacts before further reliability or adaptation development.",
+    "preservation": "Original CMJ-0C3-P draft, historical receipts and frozen CMJ-0C2 outcomes (P/R/D PASS; L/E/S FAIL) preserved unchanged; findings recorded in CMJ_0C3H_AUDIT_AMENDMENT.md."
+  },
+  "objective": "Prepare (not execute) a CPU-first diagnostic qualification of intervention headroom for frozen CMJ-0B/0C2 multimodal sleep-staging artifacts across clean and eight existing corruption conditions, decomposing Source-Only, quality-guided ridge, masking, mean imputation, full latent replacement, partial replacement alpha in {0,0.25,0.5,0.75,1}, corruption-oracle fixed actions and strictly diagnostic label-informed CE/Macro-F1 oracles, plus attribution/intervention disagreement, useful observed-information retention, action-space sensitivity and a separate source-only ridge-grid expansion.",
+  "scope": {
+    "checkpoints": "Existing three frozen CMJ-0B source checkpoints seeds 2027/2028/2029 and frozen source BN; no backbone retraining.",
+    "data": "Existing CMJ-0C2 source-role partition (fit54/select18/calibrate18 from 90 source_train participants; role manifest SHA-256 4ee7d8025cc47a26ac37f80544d6ddbbd994cc6f5054f459662421ebc2a504e2) and held-out 20 validation participants/18,242 epochs; existing 9 streams (clean + 8 CMJ-0B conditions: EEG/EOG/EMG/ECG dropout/noise). No new corruptions in main headroom comparison.",
+    "preparation_only_now": true,
+    "forbidden_in_preparation": [
+      "real-data feature extraction",
+      "predictor refitting",
+      "new validation scoring",
+      "refitting ridge predictors",
+      "dev_test/sealed access",
+      "online adaptation",
+      "SIGReg",
+      "CM-JEPA-TTA implementation",
+      "CMJ-0C3-E execution",
+      "CMJ-0M or CMJ-1 initiation",
+      "dataset acquisition",
+      "GPU use"
+    ],
+    "proposed_execution_note": "After researcher approval, execution is CPU-only and uses existing frozen validation/source embeddings, saved model weights and saved logits/ratios; it computes new diagnostic action logits for masking/full/partial/mean actions on CPU and then runs a label-isolated diagnostic analyzer. It does not perform new feature extraction, backbone training or predictor refitting in the main headroom comparison; source-only ridge-grid expansion is separate."
+  },
+  "provenance": {
+    "audit_amendment_sha256": "00063d3b1399c5dd3c8701988fde56665b8f5182d30cca5f9a16216da71f3286",
+    "readiness_report_sha256": "04aae2f3871f2632996ab8c6bcc00efc88c68c254bd63da2761a14e62ce3bfd5",
+    "literature_review_sha256": "54adc1bf791ab619f9ed85739c53570ae9ff2ae16e50bd8ec5ccb02cde31af2f",
+    "cmj0c2_protocol_sha256": "221dcadf609d029ada1347330f22ff2a832e694ed7d76b5111340886f1d4a8c8",
+    "cmj0c3_protocol_proposal_sha256": "90d3b8240068351facd9dce5e4e99d056931599d0491c2055e9c835c7147940f",
+    "cmj0c3_verification_receipt_sha256": "48c76807c7dfee552c66e685ae208126bc08d408899224a4cd977a6575ffa0db"
+  },
+  "frozen_inputs": {
+    "seeds": [
+      2027,
+      2028,
+      2029
+    ],
+    "modalities": [
+      "EEG",
+      "EOG",
+      "EMG",
+      "ECG"
+    ],
+    "streams": [
+      "clean",
+      "EEG_dropout",
+      "EOG_dropout",
+      "EMG_dropout",
+      "ECG_dropout",
+      "EEG_noise",
+      "EOG_noise",
+      "EMG_noise",
+      "ECG_noise"
+    ],
+    "checkpoint_hashes": {
+      "2027": "f52546cd276b7593f51df1f42967afce87d5e3d904e87f7cb26624f847173771",
+      "2028": "72ee2b0371ec97706025e100ca8af340ba42f1ec041bf90ad0409771e4cb8152",
+      "2029": "84fac1c000ac6eeffc9948d1494da03a87e8b8f7096fad7c0b0f157e93c2c260"
+    },
+    "available_private_artifacts": {
+      "validation_embeddings_keys": {
+        "clean": [
+          18242,
+          4,
+          128
+        ],
+        "corrupted_target": [
+          8,
+          18242,
+          128
+        ]
+      },
+      "source_train_embeddings_keys": {
+        "clean": [
+          80698,
+          4,
+          128
+        ]
+      },
+      "validation_quality_keys": {
+        "clean": [
+          18242,
+          4,
+          9
+        ],
+        "corrupted_target": [
+          18242,
+          8,
+          9
+        ]
+      },
+      "existing_arm_logits_shape": [
+        26,
+        9,
+        3,
+        18242,
+        5
+      ],
+      "existing_detection_ratios_shape": [
+        3,
+        3,
+        9,
+        18242,
+        4
+      ],
+      "ridge_predictors_arrays": 72,
+      "validation_label_files_present": 20,
+      "private_provenance_checks_passed": "3/3 checkpoints, 34/34 model/feature/score files, 2/2 fit metadata, 0 mismatches; validation label files existence only, no labels loaded in preparation"
+    },
+    "observed_latent_definition": "For stream s: if s=clean, z(t)=clean_embedding(t) shape (4,128). If s is corrupted with target modality k, z(t) copies clean_embedding(t) for all modalities and replaces modality k with corrupted_target[condition_index(s),t]. No feature extraction or encoder forward is required to reconstruct observed latents; only frozen gate/classifier logits are computed in execution.",
+    "private_data_note": "No private labels, feature arrays, predictions or checkpoints are committed to Git."
+  },
+  "action_space": {
+    "primary_unique_action_count": 21,
+    "primary_unique_actions": [
+      "source_only",
+      "mask__EEG",
+      "full_replace__EEG",
+      "partial__EEG__a025",
+      "partial__EEG__a050",
+      "partial__EEG__a075",
+      "mask__EOG",
+      "full_replace__EOG",
+      "partial__EOG__a025",
+      "partial__EOG__a050",
+      "partial__EOG__a075",
+      "mask__EMG",
+      "full_replace__EMG",
+      "partial__EMG__a025",
+      "partial__EMG__a050",
+      "partial__EMG__a075",
+      "mask__ECG",
+      "full_replace__ECG",
+      "partial__ECG__a025",
+      "partial__ECG__a050",
+      "partial__ECG__a075"
+    ],
+    "partial_curve_alpha_grid": [
+      0.0,
+      0.25,
+      0.5,
+      0.75,
+      1.0
+    ],
+    "definitions": {
+      "source_only": "A_0: use observed latent z (for corrupted stream includes corrupted modality embedding) and compute frozen source logits through all four gates and classifier; identical to CMJ-0C2 source_only.",
+      "mask__m": "CMJ-0C2 masked_fusion semantics: compute gate scores for all modalities; remove modality m from softmax normalization and fused weighted sum; assign zero weight to m; renormalize softmax over remaining 3 modalities; feed weighted sum to frozen classifier.",
+      "full_replace__m": "Compute ridge predicted latent f_m(z_-m) from the three remaining observed modalities using hash-verified saved ridge predictor parameters and the exact CMJ-0C2 standardization/prediction formula; replace z_m with f_m(z_-m); leave others observed; compute full four-gate logits with frozen model.",
+      "partial__m__alpha": "Compute p=f_m(z_-m) exactly as full_replace; replace z_m with (1-alpha)*z_m_observed + alpha*p for alpha in {0.25,0.50,0.75}; endpoints alpha=0 equals source_only and alpha=1 equals full_replace__m and are reported in the alpha curve, not duplicated in unique action set.",
+      "mean_impute__m": "Reference control outside primary action set: replace z_m with fit-role source clean target mean vector mu_fit,m from saved source_means; compute full four-gate logits. Saved CMJ-0C2 mean_imputation_oracle logits provide parity check for true k.",
+      "clean_latent_replace__m": "Reference diagnostic outside primary action set: replace z_m with the true clean validation embedding from the clean stream (uncorrupted signal required); saved CMJ-0C2 clean_latent_replacement_oracle provides parity reference for true k."
+    },
+    "canonical_order_and_ties": {
+      "canonical_order": [
+        "source_only",
+        "mask__EEG",
+        "full_replace__EEG",
+        "partial__EEG__a025",
+        "partial__EEG__a050",
+        "partial__EEG__a075",
+        "mask__EOG",
+        "full_replace__EOG",
+        "partial__EOG__a025",
+        "partial__EOG__a050",
+        "partial__EOG__a075",
+        "mask__EMG",
+        "full_replace__EMG",
+        "partial__EMG__a025",
+        "partial__EMG__a050",
+        "partial__EMG__a075",
+        "mask__ECG",
+        "full_replace__ECG",
+        "partial__ECG__a025",
+        "partial__ECG__a050",
+        "partial__ECG__a075"
+      ],
+      "ordering_rule": "source_only first, then modalities in canonical order EEG,EOG,EMG,ECG; within each modality action family order mask, full_replace, partial alpha=0.25, partial alpha=0.50, partial alpha=0.75; ties in action selection choose earliest action id in this order.",
+      "duplicate_endpoints": "Partial replacement curve also reports alpha=0 (identity = Source-Only) and alpha=1 (= full_replace(m)); these endpoints are not additional unique oracle actions."
+    },
+    "reference_controls": [
+      "source_only",
+      "predicted_latent_ridge_quality_guided",
+      "predicted_latent_ridge_residual_ridge_guided",
+      "masked_fusion_oracle",
+      "mean_imputation_oracle",
+      "predicted_latent_ridge_oracle",
+      "clean_latent_replacement_oracle",
+      "mask__m/mean_impute__m/full_replace__m/partial__m__alpha (all m, alpha grid)",
+      "policy_guided(policy,A) for p in {residual_ridge,residual_mlp,quality} and A in primary actions"
+    ],
+    "intervention_semantics": "All action logits use frozen CMJ-0B gate/classifier weights and frozen source logits; no threshold or model weight is changed. Masking removes a modality from gate softmax/fusion; replacement/partial actions modify only the selected modality embedding in the observed latent; other modalities stay observed (clean unless corrupted by stream definition)."
+  },
+  "oracles_and_metrics": {
+    "primary_deployable_controls": {
+      "source_only": "Frozen CMJ-0C2 source_only logits (label-free).",
+      "quality_guided_ridge": "Frozen CMJ-0C2 predicted_latent_ridge_quality_guided logits (quality detector threshold and intervention frozen; label-free); strongest internal deployable baseline but near-oracle on several existing conditions, so E3/S3 thresholds are amended for future protocols per audit amendment.",
+      "residual_ridge_guided": "Frozen CMJ-0C2 predicted_latent_ridge_residual_ridge_guided logits (descriptive reliability comparator)."
+    },
+    "corruption_oracle_fixed_actions": {
+      "definition": "Known synthetic corruption target modality k from stream definition (not validation class label). Apply a single fixed primary action A to modality k for all epochs of corrupted stream s (clean stream maps to Source-Only). Report every fixed action separately for every stream/seed, including alpha curve alpha in {0,0.25,0.5,0.75,1} on target k. No action selection uses class labels. Clearly non-deployable because k is unknown in deployment; never call theoretical upper bound.",
+      "external_reference_actions": "mean_impute__k (control), clean_latent_replace__k (input-clean diagnostic reference; saved CMJ-0C2 arm), predicted_latent_ridge_oracle (existing fixed full replacement on true k), masked_fusion_oracle/mean_imputation_oracle (existing saved controls).",
+      "clean_stream": "Source-Only is corruption-oracle on clean; additionally report clean-action sensitivity for each fixed primary action and target modality m to quantify potential clean perturbation."
+    },
+    "label_informed_CE_oracle": {
+      "loss_definition": "Natural-log cross-entropy in nats: L_CE(y_t, logits_a(t)) = -ln softmax(logits_a(t))[y_t]; numerically stable softmax over 5 logits; no label smoothing, no temperature scaling, no calibration, no averaging over seeds before action selection. All logits finite required.",
+      "pointwise_aggregation": "Pointwise per-epoch aggregation: Per epoch t and seed: choose a*_CE(t)=argmin_{a in 21 unique actions} L_CE(y_t, logits_a(t)); canonical first-occurrence action order tie-break. Evaluate metrics of selected logits; report oracle CE, accuracy, primary F1, action frequencies; strictly diagnostic.",
+      "stream_global_aggregation": "Per stream s and seed: choose one action a*_CE(s)=argmin_{a in 21 actions} mean_t L_CE(y_t, logits_a(t)); canonical tie-break; evaluate all metrics. This aggregation unit matches stream-global Macro-F1 oracle.",
+      "label_use_warning": "Label-informed oracles use validation labels at action selection; result is not deployable and can overfit 20 participants/18,242 epochs; never use for deployable gates/thresholds/claims or as theoretical upper bound."
+    },
+    "label_informed_MacroF1_oracle": {
+      "primary_metric_definition": "Primary recovery F1 follows CMJ-0C2: per participant, macro-F1 over ground-truth-present classes (zero_division=0), seed-specific logits evaluated on stream s; action selection maximizes participant-equal mean of per-participant macro-F1 (20 participants) for that stream and seed. Report per-class F1, collapse warnings and accuracy separately.",
+      "stream_global_aggregation": "Per stream and seed choose one action maximizing the seed-specific participant-equal primary subject-macro F1; canonical action tie-break; report seed-averaged metrics after selection for each seed and report selected action per seed/stream. Strictly diagnostic; uses validation labels.",
+      "participant_level_sensitivity": "Optional diagnostic sensitivity: choose one action per participant and seed maximizing that participant macro-F1; report as stricter label-overfit oracle, not primary.",
+      "CE_vs_MacroF1_distinction": "CE minimization is a pointwise proper loss on predicted class probabilities; Macro-F1 is a set-level nonlinear statistic over all epochs/participants/true-present classes. They are separate oracles and can disagree; report action disagreement rate, selected action frequencies and metric differences. Never substitute CE-oracle for Macro-F1 oracle or vice versa."
+    },
+    "headroom_definitions": {
+      "metric_set": "Primary: participant-equal seed-averaged subject-macro F1 (CMJ-0C2 definition, zero_division=0, equal participant weights). Secondary: accuracy, balanced accuracy, per-class F1, predicted/true class proportions, mean CE in nats, collapse warnings; report all per seed and seed-averaged.",
+      "headroom_vs_source": "For any action/oracle D: H_source(D)=M(D)-M(Source-Only), for each metric M (higher-is-better; report CE as nats lower-is-better separately).",
+      "headroom_vs_quality_ridge": "H_quality(D)=M(D)-M(quality_guided_ridge). This is the key diagnostic gap to the strongest internal deployable baseline.",
+      "decomposition": "Report (1) deprecated/legacy primitive: source_only; (2) deployable: quality_guided_ridge, residual_ridge_guided; (3) fixed corruption-oracle actions on true k (all actions, no class labels); (4) label-informed CE and Macro-F1 oracles (strictly diagnostic); (5) external references mean_impute(k), clean_latent_replace(k). Decompose gaps as: oracle_vs_source=H_source(oracle); oracle_vs_quality=H_quality(oracle); quality_vs_source=H_source(quality_guided_ridge); corruption_oracle_vs_quality=H_quality(corruption_oracle); label_oracle_minus_corruption_oracle=M(label_oracle)-M(corruption_oracle) (selection headroom beyond fixed known-target action); policy_oracle_gap=M(corruption_oracle_or_oracle)-M(policy_guided action/policy) (attribution/intervention disagreement loss).",
+      "attribution_disagreement": "Using frozen CMJ-0C2 detection ratios (no retuning): for each policy p in {residual_ridge, residual_mlp, quality}, trigger iff max_m ratio_p >1.0 strictly; predicted modality m_pol=argmax ratio (canonical first-occurrence tie). Report on clean and each corrupted stream: trigger rate, true-modality agreement, missed detection, wrong-modality intervention, clean false positive, and target disagreement rate (m_pol != true k when triggered). Report policy-guided action logits/metrics policy_guided(p,A): if trigger apply action A to m_pol else Source-Only; compare to corruption-oracle fixed action A on true k and to label-informed oracle; report cost_of_disagreement = M(oracle/action on true k)-M(policy_guided(p,A)) and decomposition into missed vs wrong-target contributions. All from frozen action logits/ratios, no new labels used for policy actions.",
+      "useful_observed_information_retention": "For each corrupted stream and true target k, evaluate partial(k,alpha) for alpha in {0,0.25,0.5,0.75,1}: Delta_alpha_vs_full(alpha)=M(partial(k,alpha))-M(full_replace(k)) and Delta_alpha_vs_source(alpha)=M(partial(k,alpha))-M(Source-Only). For interior alpha set, interior_retention_gain = max_{alpha in {0.25,0.50,0.75}} M(partial(k,alpha)) - max(M(alpha=0),M(alpha=1)) for higher-is-better metrics; report best alpha (diagnostic only, not deployable), alpha-curve, and latent/gate diagnostics (mean norms, cosine observed vs predicted, gate weight changes). Also report clean-stream fixed partial curves per modality m as clean action sensitivity.",
+      "action_space_sensitivity": "Compare headroom rankings and conclusions across action families (mask, full_replace, partial, mean_impute, clean_latent_replace), across policies, across aggregation units (pointwise CE, stream-global CE, stream-global Macro-F1, optional participant Macro-F1), and across clean vs corrupted streams. Report all action-family and condition results, selected action frequencies, and range/sign changes; no single action-space definition is claimed universally correct. Report action-family headroom and whether conclusions depend on including mean/clean-latent references.",
+      "uncertainty_and_inference": "Participant-paired cluster percentile bootstrap 10000 replicates, PCG64(2030) shared (10000,20) index matrix, seeds averaged within participant before bootstrap for deployable/fixed-action metrics; action logits/tie rules fixed before bootstrap; two-sided linear percentile 95% exploratory CIs; equal participant weighting primary, pooled secondary; report per-seed and seed-averaged; no confirmatory multiplicity claims; collapse warnings never counted as recovery."
+    },
+    "action_logit_freeze_and_label_isolation": {
+      "step_1_label_free": "Compute all primary/external action logits and policy-guided candidate logits using frozen embeddings/models only; verify parity against existing saved CMJ-0C2 arm logits for Source-Only, masked_fusion_oracle (true k), mean_imputation_oracle (true k), predicted_latent_ridge_oracle (true k), clean_latent_replacement_oracle (true k), quality-guided ridge and residual-guided arms; require max_abs parity <=1e-5 and finite arrays.",
+      "step_2_freeze": "Write private action logit arrays + SHA-256 freeze receipt with labels_loaded_during_action_scoring=false, validation_labels_file_opened=false, all action IDs/order/shapes/hashes, and no label access.",
+      "step_3_diagnostic_analyzer": "Separate analyzer process reads validation labels only after verifying freeze receipt/hashes; computes deployable baseline metrics, fixed corruption-oracle diagnostics, label-informed CE/Macro-F1 oracles (strictly diagnostic), attribution/intervention disagreement, retention and action-space sensitivity; writes private diagnostic output + public-safe aggregate results/receipts with explicit oracle labels."
+    }
+  },
+  "competitive_controls": {
+    "primary_family": "ridge globally; no per-condition family selection; no new MLP/backbone/predictor training in main CMJ-0C3-H-E.",
+    "deployable_controls": [
+      "source_only",
+      "predicted_latent_ridge_quality_guided",
+      "predicted_latent_ridge_residual_ridge_guided"
+    ],
+    "intervention_reference_controls": [
+      "masked_fusion_oracle",
+      "mean_imputation_oracle",
+      "predicted_latent_ridge_oracle",
+      "clean_latent_replacement_oracle"
+    ],
+    "oracle_controls_strictly_diagnostic": [
+      "corruption_oracle fixed actions",
+      "label_informed_CE_oracle",
+      "label_informed_MacroF1_oracle",
+      "policy_guided(policy,A) composition diagnostics"
+    ],
+    "descriptive_existing_mlp_arms": "Existing CMJ-0C2 MLP artifact logits/ratios may be reported descriptively only if hashes verified; not retrained and not primary."
+  },
+  "selection_safeguards": {
+    "deployable_vs_oracle_separation": "All label-informed oracles and input-clean references are labeled DIAGNOSTIC_NOT_DEPLOYABLE in outputs, tables and reports; never use them in deployable gate decisions, thresholds, alpha selection, or capability claims.",
+    "no_validation_tuning": "Alpha grid, action set, loss/log base, aggregation, bootstrap and metric definitions are frozen before label access; no post hoc alpha/model/action selection for deployable claims; every action/condition/segment reported (including negative/losing actions); no cherry-picking best \u03b1 as deployable evidence.",
+    "collapse_and_per_class": "Report per-class F1, predicted/true class proportions, majority-class collapse warnings, participant-level metrics and all 5 classes for every action/oracle/stream.",
+    "label_policy": "Validation labels only read in separate analyzer after label-free action logit freeze; no labels used for feature extraction, action logit computation, detector thresholds or policy-guided actions; no dev_test or sealed access; no new raw data or acquisition.",
+    "historical_preservation": "Preserve original CMJ-0C3-P draft, historical receipts and frozen CMJ-0C2 outcomes unchanged; new outputs only under new public folder and new private headroom output root; never commit private data/predictions/checkpoints/credentials.",
+    "independent_replay": "Separate CPU replay job/scripts import no production implementation modules; independently verify hashes, parity fixtures, action formulas, oracle loss/selection, tie rules, metric/headroom/retention formulas, label isolation and resource accounting; failure_count must be 0 before closeout."
+  },
+  "separate_ridge_grid_expansion": {
+    "status": "SEPARATE_SOURCE_ONLY_SUBSTUDY_NOT_MIXED_WITH_MAIN_HEADROOM_COMPARISONS",
+    "pending_decision": "H-RIDGEGRID-01",
+    "proposed_default": "After approval, separately run CPU-only source-only ridge grid expansion on existing source_train clean embeddings with frozen fit/select/calibrate roles; use existing grid {0.01,0.1,1,10,100,1000} plus proposed extended upper grid {3000,10000,30000,100000,1000000,10000000}; select lambda per target/seed by select-role participant-mean normalized MSE, ties larger lambda; report all selection curves and whether boundary selection persists. Do not use expanded-lambda predictors in main headroom comparisons; any validation headroom scoring with expanded predictors requires a separate frozen protocol after main closeout."
+  },
+  "progression_and_decision_gates": {
+    "mandatory_engineering_gates": [
+      {
+        "id": "H-P0",
+        "name": "Provenance, parity and CPU profile preflight",
+        "rule": "Verify all frozen public/private hashes and metadata statuses; construct action logits on CPU; parity vs saved CMJ-0C2 arms max_abs <=1e-5; all finite; synthetic/fixture CPU profile within 80% of caps; no labels loaded. Stop and report on any failure or projected >0.20 CPU core-h / >400 MB private storage."
+      },
+      {
+        "id": "H-P1",
+        "name": "Label-free action-logit freeze",
+        "rule": "All primary/reference action logits and policy-guided candidate arrays computed and frozen with SHA-256 receipt; labels_loaded_during_action_scoring=false and validation_labels_file_opened=false; parity and shape checks passed; no validation labels accessed."
+      },
+      {
+        "id": "H-P2",
+        "name": "Label-isolated diagnostic analyzer",
+        "rule": "Separate analyzer verifies freeze receipt/hashes then reads validation labels once; computes CE/Macro-F1 oracles strictly diagnostic, headroom/retention/disagreement/bootstrap tables; all finite; no deployable evidence from label oracles; deterministic outputs."
+      },
+      {
+        "id": "H-P3",
+        "name": "Independent replay",
+        "rule": "Separate CPU job imports no production modules; fixture tests for mask/full/partial/linear blend, CE/softmax, tie rules, CE vs Macro-F1 selection, participant macro-F1, bootstrap, headroom/retention formulas; verify artifact hashes/freeze order/label isolation/resource accounting; failure_count 0 required; failed logs preserved."
+      },
+      {
+        "id": "H-P4",
+        "name": "Public-safe closeout and stop",
+        "rule": "Public aggregate results/report/receipts only; memory/planning docs updated; commit/push public-safe artifacts; local HEAD equals remote; stop for researcher review; no automatic CMJ-0C3-E/CMJ-0M/CMJ-1/TTA/SIGReg/online adaptation."
+      }
+    ],
+    "scientific_decision_rules_pending_H-GATE-01": {
+      "H-DEC-01": "If no label-informed oracle (CE or Macro-F1) exceeds quality-guided ridge by >=0.03 F1 on any corrupted condition AND no fixed corruption-oracle action exceeds quality-guided ridge by >=0.03 F1 on any condition, report no actionable intervention headroom under the frozen model/action space and stop further reliability/TTA development pending researcher decision.",
+      "H-DEC-02": "If fixed corruption-oracle action headroom vs quality-guided ridge is >=0.03 F1 on any condition while detection attribution/intervention disagreement/missed detections are present, prioritize attribution/intervention-selection research over new reconstruction/adaptation; if only label-informed selection yields >=0.03 F1 headroom above fixed actions, prioritize task-aware action selection/uncertainty research; if interior partial alpha retention gain >=0.03 F1 over both endpoints on any condition, evaluate partial observed-information retention as a candidate mechanism; if clean-action sensitivity produces clean deficit >0.01 for an action, constrain/require clean preservation.",
+      "note": "All thresholds/margins are proposed exploratory decision rules pending H-GATE-01 approval, not frozen CMJ-0C2 gates and not changed after seeing results."
+    }
+  },
+  "resources": {
+    "preparation_actual": {
+      "stage": "CMJ-0C3-H-P preparation only",
+      "gpu_hours": 0.0,
+      "new_dataset_acquisition_bytes": 0,
+      "cpu_core_hours_cap": 0.25,
+      "cpu_core_hours_conservative_accounting": 0.05,
+      "note": "Documentation, public-file inspection, read-only private hash/header checks and verification only; no labels opened, no feature extraction/refit/scoring; final preparation accounting in CMJ_0C3H_PREPARATION_VERIFICATION.json."
+    },
+    "proposed_execution_caps": {
+      "max_concurrent_gpus": 0,
+      "gpu_hours_max": 0.0,
+      "cpu_core_hours_max": 0.25,
+      "private_storage_bytes_max": 500000000,
+      "public_artifacts_bytes_soft_max": 2000000,
+      "new_dataset_acquisition_bytes": 0
+    },
+    "proposed_execution_projection": {
+      "cpu_core_hours": 0.1,
+      "gpu_hours": 0.0,
+      "private_storage_bytes": 300000000,
+      "max_concurrent_cpu_processes": 1,
+      "projected_fraction_of_caps": {
+        "cpu_core_hours": 0.4,
+        "private_storage_bytes": 0.6,
+        "gpu_hours": 0.0
+      },
+      "basis": "Loading existing 3-seed validation embeddings/metadata, CPU gate/classifier forwards for ~21 unique actions x 9 streams x 3 seeds x 18,242 epochs, action logit freeze, label-isolated analyzer/bootstrap and independent replay; no encoder feature extraction/backbone training/predictor refit for main headroom; dense action logits stored compressed/float32 in private output.",
+      "profile_first_rule": "Mandatory CPU/fixture preflight and hash/parity check before full scoring; stop if projected CPU >0.20 core-h (80% of 0.25 cap), private storage >400 MB (80% of 500 MB cap), or GPU usage >0; no concurrency/dataset acquisition."
+    }
+  },
+  "verification_plan": {
+    "pre_freeze": [
+      "Protocol/code/fixture hash freeze before any action logit computation",
+      "Synthetic fixture tests for observed-latent reconstruction, mask semantics, ridge prediction formula, full/partial/mean actions, CE/softmax natural-log loss, canonical tie rules, participant macro-F1, bootstrap and headroom/retention formulas",
+      "Independent fixture calculations against reference numerical examples"
+    ],
+    "execution": [
+      "H-P0 provenance/parity/CPU profile receipt",
+      "H-P1 label-free action logit freeze receipt with hashes and labels_loaded false",
+      "H-P2 separate label-only diagnostic analyzer; deployable and diagnostic-oracle outputs separated; all finite; action/logit freeze unchanged",
+      "H-P3 independent replay with no production imports, failure_count 0, failed logs preserved"
+    ],
+    "closeout": [
+      "Public-safe aggregate results/report/readiness/amendment/gap/receipt only; never commit private embeddings/predictions/labels/models/checkpoints/credentials",
+      "Memory/AGENTS/handoff/decision/progress/storage updated; commit/push verified local=remote; stop for researcher review"
+    ]
+  },
+  "unresolved_decisions": {
+    "H-ACTION-01": {
+      "status": "UNRESOLVED_PENDING_RESEARCHER_APPROVAL",
+      "title": "Partial replacement semantics, interpolation space and alpha grid",
+      "proposed_default": "Linear convex blend in raw 128-d latent space: z_m^(alpha)=(1-alpha)*z_m_observed + alpha*f_m(z_-m), alpha in {0,0.25,0.5,0.75,1}; primary oracle actions use interior alpha in {0.25,0.50,0.75}; endpoints report identity and full replacement; ridge prediction f_m uses frozen CMJ-0C2 ridge predictors.",
+      "alternatives": [
+        "Blend in standardized/whitened latent space",
+        "Blend predicted latent toward fit-role source mean instead of observed latent",
+        "Different alpha grid (e.g., 0.1 increments or learnable alpha, but learnable alpha would require separate fit and validation safeguards)",
+        "Replace observed with predicted via residual shrinkage rather than convex blend"
+      ],
+      "why_unresolved": "Linear latent interpolation may leave the encoder manifold and gate behavior is nonlinear; the meaning and conclusions of partial retention depend on interpolation geometry and grid."
+    },
+    "H-ACTIONSPACE-01": {
+      "status": "UNRESOLVED_PENDING_RESEARCHER_APPROVAL",
+      "title": "Primary action-set membership, masking semantics and reference controls",
+      "proposed_default": "Primary unique action set = 21 actions: source_only + for each modality {mask(m), full_replace(m), partial(m,alpha=0.25/0.50/0.75)}. Mask uses exact CMJ-0C2 masked_fusion semantics (remove m from gate softmax and fused sum). Mean imputation, clean-latent replacement and existing saved arms are external reference/competitive controls, not members of the primary label-oracle action set. Clean stream evaluated for Source-Only, quality-guided ridge and fixed clean-action sensitivity for every primary action.",
+      "alternatives": [
+        "Include mean_impute(m) in the label-informed oracle action set (1+4*6=25 unique actions)",
+        "Include clean_latent_replace(m) in oracle actions (uses uncorrupted input; strongly oracle)",
+        "Restrict action set to full replacement + partial only (exclude masking)",
+        "Use all 25/29 actions or per-modality subsets"
+      ],
+      "why_unresolved": "Action-set membership determines reported headroom and computational/storage size; including input-oracle clean replacement answers a different question from deployable action headroom, and masking semantics need explicit confirmation."
+    },
+    "H-ORACLE-01": {
+      "status": "UNRESOLVED_PENDING_RESEARCHER_APPROVAL",
+      "title": "Exact oracle loss, aggregation units, Macro-F1 optimization and tie rules",
+      "proposed_default": "Cross-entropy loss in natural log nats: CE_a(t)=-ln softmax(logits_a(t))[y_t]; no temperature/label smoothing/calibration. Report (i) pointwise CE oracle choosing per-epoch argmin over 21 actions, (ii) stream-global CE oracle choosing one action per stream\u00d7seed minimizing mean CE, and (iii) Macro-F1 oracle choosing one action per stream\u00d7seed maximizing seed-specific participant-equal primary subject-macro F1 (per-participant macro-F1 over true-present classes, zero_division=0, equal participant weighting). Ties use canonical action order. Macro-F1 oracle-per-participant is an optional sensitivity. All label-informed oracles are strictly diagnostic and never deployable.",
+      "alternatives": [
+        "log2 bits instead of natural log nats",
+        "Temperature-scaled/calibrated probabilities before CE",
+        "Regularized/ensemble label oracle",
+        "Macro-F1 oracle at participant or epoch-aggregated level",
+        "Global action across all streams rather than per-stream",
+        "Select macro-F1 oracle per seed vs seed-averaged"
+      ],
+      "why_unresolved": "CE minimization is pointwise and probability-based while Macro-F1 is set-level/nonlinear and class-present dependent; different aggregation units change selection bias and headroom estimates, and huge per-epoch label selection can overfit."
+    },
+    "H-CORR-ORACLE-01": {
+      "status": "UNRESOLVED_PENDING_RESEARCHER_APPROVAL",
+      "title": "Corruption-oracle fixed-action intervention definition and clean-stream behavior",
+      "proposed_default": "For each corrupted stream the true corrupted modality k is known from the synthetic corruption definition (not from validation class labels). Apply each fixed primary action to k for all epochs of that stream and report every action separately; clean stream maps corruption-oracle to Source-Only, with separate clean-action sensitivity for applying fixed actions to clean modalities. Never call corruption-oracle performance a theoretical upper bound or deployable; label-informed action selection is separate.",
+      "alternatives": [
+        "Select a single best corruption-oracle fixed action per stream using validation labels (becomes label-informed diagnostic)",
+        "Restrict corruption-oracle to full replacement only (existing predicted_latent_ridge_oracle)",
+        "Report clean-stream per-modality actions only as a separate sensitivity table not part of corrupted headroom"
+      ],
+      "why_unresolved": "Distinguishing known corrupted target from unknown class labels and from input-clean oracle is essential for interpreting headroom; clean-stream action behavior and whether fixed-action selection may use labels need approval."
+    },
+    "H-HEADROOM-01": {
+      "status": "UNRESOLVED_PENDING_RESEARCHER_APPROVAL",
+      "title": "Headroom, attribution/intervention disagreement, retention and sensitivity metric definitions",
+      "proposed_default": "Higher-is-better metrics (primary participant-equal subject-macro F1; accuracy; negative CE) and CE nats reported separately per stream/seed/aggregation. Define Headroom(D,S)=M(D)-M(S) for D relative to Source-Only and quality-guided ridge; include corruption-oracle fixed actions, policy-guided actions from saved ratios, and label-informed oracles. Attribution/intervention disagreement from frozen CMJ-0C2 detection policies (trigger max ratio>1, canonical argmax): agree/wrong/missed/clean-FP rates, policy-guided action metrics vs corruption-oracle same action, and action agreement with label-informed oracles. Useful observed-information retention from alpha curves: Delta_partial_vs_full(alpha), Delta_partial_vs_source(alpha), interior_retention_gain = max_{alpha in {0.25,0.50,0.75}} M(alpha) - max(M(alpha=0),M(alpha=1)) for alpha=1 full replacement on target k; report optimal alpha and curves as diagnostic only. Action-space sensitivity across masks/full/partial/mean/clean-latent, policies, aggregation units and clean stream. Participant bootstrap 10k PCG64(2030) shared matrix, seed-averaged within participant before bootstrap for non-oracle policies; two-sided exploratory 95% percentile CIs; per-class and collapse warnings reported; no confirmatory multiplicity claims.",
+      "alternatives": [
+        "Pooled-epoch metrics primary",
+        "Only pooled F1 without participant CIs",
+        "Use logit/CE headroom as primary instead of F1",
+        "Define retention gain relative to full replacement only without interior-vs-endpoint comparison",
+        "Different bootstrap/CI method or matched-FPR weighting"
+      ],
+      "why_unresolved": "Metric scaling, reference contrast, aggregation and retention definitions determine conclusions and can create apparent headroom; must be predeclared and not chosen after seeing results."
+    },
+    "H-CONTROLS-01": {
+      "status": "UNRESOLVED_PENDING_RESEARCHER_APPROVAL",
+      "title": "Competitive controls and descriptive members",
+      "proposed_default": "Primary deployable controls: Source-Only and existing quality-guided ridge (predicted_latent_ridge_quality_guided), with existing predicted_latent_ridge_residual_ridge_guided as reliability comparator. Reference/competitive intervention controls: masked_fusion_oracle, mean_imputation_oracle, predicted_latent_ridge_oracle, clean_latent_replacement_oracle; mean_impute(m) externally computed for action-space sensitivity; existing MLP arms may be reported descriptively if reusing verified saved logits, not retrained and not primary; primary predictor family ridge globally; no per-condition family selection.",
+      "alternatives": [
+        "Include MLP-guided/MLP-oracle arms as co-primary",
+        "Exclude clean_latent_replacement_oracle from headroom report",
+        "Add remaining-modality classifiers as extra action families",
+        "Use only Source-Only and quality-guided ridge as controls"
+      ],
+      "why_unresolved": "Competitive control set affects apparent headroom and interpretation; excluded or co-primary controls must be explicitly approved."
+    },
+    "H-SELECTION-01": {
+      "status": "UNRESOLVED_PENDING_RESEARCHER_APPROVAL",
+      "title": "Label-leakage safeguards, action logit freeze order and deployable/oracle separation",
+      "proposed_default": "Compute all label-free action logits and policy-guided candidate logits/metrics first from hash-verified existing artifacts; verify parity to saved CMJ-0C2 arm logits; freeze action logits with sha256 receipt and labels_loaded_during_action_logit_computation=false before opening validation labels. A separate diagnostic analyzer reads validation labels only after freeze, writes outputs explicitly tagged label_informed_oracle_diagnostic_not_deployable, never alters frozen logits/thresholds/weights, and keeps deployable-baseline and diagnostic-oracle tables separate. No validation selection of alpha/predictor/aggregation for deployable claims; no cherry-picking best action reported as achievable; report all actions/conditions, per-class metrics and collapse warnings; preserve original draft/historical receipts/frozen CMJ-0C2 outcomes; keep private data out of Git.",
+      "alternatives": [
+        "Allow analyzer to recompute logits with labels present (rejected: leakage risk)",
+        "Let label-informed oracle choose action using test-time stream identity",
+        "Report single best oracle action as headline without all-action table",
+        "Allow validation-based alpha selection for deployable policy (would require separate matched-FPR/nested protocol and not proposed)"
+      ],
+      "why_unresolved": "Freeze order and reporting rules are essential to prevent label leakage and oracle overinterpretation; whether oracle diagnostics may use stream identity or clean-stream labels are scope choices."
+    },
+    "H-RIDGEGRID-01": {
+      "status": "UNRESOLVED_PENDING_RESEARCHER_APPROVAL",
+      "title": "Separate source-only ridge-grid expansion scope, grid and timing",
+      "proposed_default": "Run a separate CPU-only source-only substudy on existing source_train clean embeddings/roles after approval: closed-form ridge predictors with extended lambda grid beyond 1000 (proposed {3000,10000,30000,100000,1000000,10000000} plus existing {0.01..1000} reference), fit-role fit, select-role participant-mean normalized MSE selection, ties larger lambda; report selection curves/boundary behavior. Do NOT use expanded-lambda predictors in the main CMJ-0C3-H-E headroom comparisons; any validation headroom evaluation of expanded-lambda predictors requires a separately frozen protocol after main closeout.",
+      "alternatives": [
+        "No ridge-grid expansion (retain historical lambda=1000 boundary audit only)",
+        "Use expanded grid in main headroom actions (confounds regularization with intervention headroom; not recommended)",
+        "Run expansion as later standalone substudy",
+        "Different upper grid or selection metric"
+      ],
+      "why_unresolved": "Historical all-12 predictors selected boundary lambda=1000, so predictor bias may affect reconstruction headroom; however mixing grid expansion into main intervention comparisons confounds predictor regularization with action-space headroom and consumes extra scope."
+    },
+    "H-GATE-01": {
+      "status": "UNRESOLVED_PENDING_RESEARCHER_APPROVAL",
+      "title": "Progression gates and scientific headroom decision criteria",
+      "proposed_default": "Mandatory engineering gates H-P0..H-P4: P0 provenance/parity/profile within 80% caps; P1 label-free action logit freeze with parity; P2 label-only diagnostic analyzer; P3 independent replay importing no production modules, failure_count 0; P4 public-safe closeout/remote verification and stop. Proposed scientific decision rules (diagnostic, pending threshold approval): H-DEC-01 no-actionable-headroom if label-informed oracle (CE or MacroF1) does not exceed quality-guided ridge by >=0.03 F1 on any condition and no fixed corruption-oracle action exceeds quality-guided ridge by >=0.03 F1 on any condition; H-DEC-02 if corruption-oracle fixed-action headroom vs quality-guided ridge >=0.03 F1 exists with attribution/missed disagreements, prioritize attribution/intervention selection over new reconstruction/adaptation; if only label-informed selection yields such headroom, prioritize task-aware action selection/uncertainty; if partial alpha interior retention gain >=0.03 F1 over both endpoints on any condition, consider partial reconstruction; if clean action sensitivity causes clean deficit >0.01, constrain action/require preservation. Thresholds/margins are illustrative pending approval and never change frozen CMJ-0C2 gates.",
+      "alternatives": [
+        "No scientific stop/prioritization rules, descriptive report only",
+        "Different headroom threshold/margin (e.g., 0.01/0.02/0.05 F1) or CI requirement",
+        "Require headroom on mean across conditions rather than any condition",
+        "Use CE/accuracy rather than F1 for decision rule"
+      ],
+      "why_unresolved": "Scientific decision thresholds determine whether further reliability/TTA investment is justified; they must be approved before seeing validation headroom and not selected post hoc."
+    },
+    "H-RESOURCE-01": {
+      "status": "UNRESOLVED_PENDING_RESEARCHER_APPROVAL",
+      "title": "Proposed CPU-first execution resource caps, storage policy and profiling rule",
+      "proposed_default": "Execution CMJ-0C3-H-E: GPU 0 h, CPU cap <=0.25 core-hours, private output storage cap <=500,000,000 B, public aggregate artifacts <=2,000,000 B, dataset acquisition 0 B; planning projection CPU <=0.10 core-h, private storage <=300 MB, max 1 CPU process; synthetic/fixture CPU profile and actual parity preflight first; stop if projected >80% of any cap (CPU >0.20 core-h, private storage >400 MB, GPU >0); preserve failed logs; no parallel heavy jobs.",
+      "alternatives": [
+        "Tighter CPU/storage cap",
+        "Allow GPU only if CPU profiling unexpectedly exceeds cap (not anticipated; would require new authorization)",
+        "Store only aggregated metrics and delete dense action logits after freeze hash (not recommended before independent replay)"
+      ],
+      "why_unresolved": "Resource caps/storage policy require researcher approval; dense float32 action logits can fit within proposed storage but storage/replay retention strategy is a scope choice."
+    }
+  },
+  "unresolved_decision_count": 10,
+  "all_decisions_unresolved": true,
+  "references_location": "CMJ_0C3H_LITERATURE_REVIEW.md (verified primary references and official implementations)"
+}

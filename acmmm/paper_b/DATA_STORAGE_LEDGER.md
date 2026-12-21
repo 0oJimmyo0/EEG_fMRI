@@ -1,3 +1,13 @@
+# DATA_STORAGE_LEDGER.md — ACM MM Paper B CMJ-0C3-H-P (PREPARATION ONLY)
+## CMJ-0C3-H-P preparation ledger (complete; stop for researcher approval)
+- **Base/start HEAD:** `7e1695a31674bee5a7de76b2463a8543664cb9ea` (verified equal to remote at start); final closeout commit/push local=remote verified. **Scope:** preparation only; no new private feature/prediction/model directory created; no refit/new feature extraction/validation scoring; read-only private hash/header verification only; validation labels present 20/20 but not opened; no dataset acquisition; no GPU use.
+- **Preparation actuals:** GPU **0 h**; new dataset acquisition **0 B**; CPU conservative accounting **0.05 core-h** (cap **0.25**); public artifacts under `acmmm/paper_b/cmj0c3h/` **~0.17 MB including verification receipt** (exact bytes/hashes in `CMJ_0C3H_PREPARATION_VERIFICATION.json`). Original CMJ-0C3-P draft/receipts and historical CMJ-0C2 artifacts remain unchanged.
+- **Public-safe deliverables:** `CMJ_0C3H_AUDIT_AMENDMENT.md`, `CMJ_0C3H_READINESS_REPORT.md`, `CMJ_0C3H_LITERATURE_REVIEW.md`, `CMJ_0C3H_PROTOCOL_PROPOSAL.md/.json`, `CMJ_0C3H_GAP_REPORT.md`, `CMJ_0C3H_PREPARATION_VERIFICATION.json`, `verify_cmj0c3h_preparation.py`. No raw labels, private features/predictions/caches/checkpoints/credentials committed; no private path tokens in public files.
+- **Proposed CMJ-0C3-H-E execution budget (not authorized):** GPU 0 h; CPU ≤0.25 core-h; private output storage ≤500,000,000 B; public aggregate artifacts soft cap ≤2,000,000 B; dataset acquisition 0 B. Planning projection CPU ≤0.10 core-h, private storage ≤300 MB, one CPU process; mandatory CPU/fixture profile and parity preflight; stop if projected >80% caps (CPU >0.20 core-h, private storage >400 MB, GPU >0). Dense action logits remain private and are never committed; existing frozen artifacts reused read-only after hash verification.
+- **Stop:** Stop for researcher approval; do not initiate CMJ-0C3-H-E, CMJ-0C3-E, CMJ-0M or CMJ-1. Historical ledgers below preserved.
+
+---
+
 # DATA_STORAGE_LEDGER.md — ACM MM Paper B CMJ-0C3-P (PREPARATION ONLY)
 ## CMJ-0C3-P preparation ledger (complete; stop for researcher approval)
 - **Base/start HEAD:** `ede556d37c26b83cfc89884277a623df35fad506` (verified equal to remote at start); final closeout commit/push local=remote verified. **Scope:** preparation only; no new private feature/prediction/model directory created; audit read existing private CMJ-0C2 metadata/saved weights read-only; no refitting, rescoring, real-data extraction or dataset acquisition.

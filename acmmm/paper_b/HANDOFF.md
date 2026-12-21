@@ -1,3 +1,30 @@
+# HANDOFF.md — ACM MM Paper B CMJ-0C3-H-P (PREPARATION COMPLETE; STOP FOR RESEARCHER APPROVAL)
+
+## Current stage and stop state
+
+- **Stage:** **CMJ-0C3-H-P — Intervention Headroom Qualification** (preparation only; no execution authorized).
+- **Status:** `VERIFIED_PREPARATION_ONLY_AWAITING_RESEARCHER_APPROVAL`; verification **26/26 checks**, failure_count 0 (`acmmm/paper_b/cmj0c3h/CMJ_0C3H_PREPARATION_VERIFICATION.json`). Base/expected HEAD and verified remote at start `7e1695a31674bee5a7de76b2463a8543664cb9ea`; final closeout commit/push local=remote verified in completion response.
+- **Disposition:** CMJ-0C3-P accepted; **CMJ-0C3-E deferred** due to unresolved novelty/preemption risk. Goal is task-aware intervention headroom qualification before further reliability/adaptation development. **Stop for researcher approval; do not initiate CMJ-0C3-H-E, CMJ-0C3-E, CMJ-0M or CMJ-1.**
+
+## Deliverables (`acmmm/paper_b/cmj0c3h/`)
+
+- `CMJ_0C3H_AUDIT_AMENDMENT.md`: preserves original CMJ-0C3-P draft/receipts/frozen CMJ-0C2 outcomes; records (1) incident-edge maximum creates pre-normalization ties/attribution ambiguity -> future C2 evaluate `incident_mean` and `incoming_mean`; (2) E3/S3 thresholds poorly motivated vs near-oracle quality-guided ridge -> future non-inferiority on existing EEG/EOG corruptions + superiority on quality-insensitive conditions; (3) corruption-oracle/clean-latent replacement is not a theoretical upper bound and is non-deployable; label-informed oracles strictly diagnostic.
+- `CMJ_0C3H_READINESS_REPORT.md`: read-only private provenance verification (checkpoints 3/3, models/calibration 16/16, private features 12/12, score outputs 6/6, fit metadata 2/2, 0 mismatches; metadata statuses valid; validation label files 20/20 present unopened; validation embeddings clean `(18242,4,128)` / corrupted_target `(8,18242,128)`, source clean `(80698,4,128)`, 26-arm logits `(26,9,3,18242,5)`, detection ratios `(3,3,9,18242,4)`, 72 ridge arrays; CPU-first feasibility).
+- `CMJ_0C3H_LITERATURE_REVIEW.md`: verified primary literature/official implementations for task-aware modality selection/dynamic fusion, uncertainty-aware fusion/conformal risk control, partial latent reconstruction (MMIN/SMIL/MultiMAE/MMA), decision-theoretic selective/deferral recovery (Chow 1970; Geifman & El-Yaniv 2017; Mozannar & Sontag 2020), multimodal TTA (TENT/MM-TTA/Cao 2023/Dong 2025); novelty/preemption risk high; no algorithm-level novelty claimed; genuine gap is rigorous diagnostic headroom decomposition.
+- `CMJ_0C3H_PROTOCOL_PROPOSAL.md` / `.json` (`DRAFT_PROPOSAL_NOT_FROZEN_AWAITING_RESEARCHER_APPROVAL`): CPU-only protocol on existing clean + 8 corruption streams; deployable controls Source-Only/quality-guided ridge/residual-ridge guided; 21 primary unique actions = source_only + per modality mask/full_replace/partial α=0.25/0.50/0.75 (partial α curve includes endpoints 0/1), external mean/clean-latent references; corruption-oracle fixed actions (true k known, no class labels, non-deployable); label-informed CE natural-log nats oracle (pointwise + stream-global) and distinct stream-global Macro-F1 oracle (strictly diagnostic, never deployable); headroom vs Source-Only/quality-guided ridge, attribution/intervention disagreement from frozen CMJ-0C2 ratios + policy-guided composition, useful observed-information retention (`interior_retention_gain`), action-space sensitivity, bootstrap 10k PCG64(2030), freeze-before-labels/analyzer isolation; separate source-only ridge-grid substudy beyond λ=1000; gates H-P0..H-P4 + proposed H-DEC-01/02; 10 unresolved decisions.
+- `CMJ_0C3H_GAP_REPORT.md`: all 10 unresolved decisions (`H-ACTION-01`, `H-ACTIONSPACE-01`, `H-ORACLE-01`, `H-CORR-ORACLE-01`, `H-HEADROOM-01`, `H-CONTROLS-01`, `H-SELECTION-01`, `H-RIDGEGRID-01`, `H-GATE-01`, `H-RESOURCE-01`), approval checklist, risks and resource plan.
+- `CMJ_0C3H_PREPARATION_VERIFICATION.json` + `verify_cmj0c3h_preparation.py`: 26/26 checks passed; public-safe scan; hashes; private provenance counts; preparation actual GPU 0 h, CPU conservative 0.05 core-h (cap 0.25), acquisition 0, public artifacts ~0.17 MB including receipt; no labels opened/refit/extraction/scoring.
+
+## Proposed execution (not authorized)
+
+CPU-only: caps GPU 0 h, CPU ≤0.25 core-h, private storage ≤500,000,000 B, public aggregate soft cap ≤2,000,000 B, acquisition 0; planning projection CPU ≤0.10 core-h, private storage ≤300 MB, one CPU process; mandatory profile/parity preflight and stop if projected >80% caps. Two-stage freeze: label-free action logits with parity ≤1e-5 to saved CMJ-0C2 arms -> SHA-256 freeze receipt labels-loaded false -> separate label-isolated diagnostic analyzer -> independent replay (no production imports, failure_count 0) -> public-safe closeout/stop.
+
+## Next action
+
+Researcher review and resolution of the 10 unresolved decisions in `CMJ_0C3H_GAP_REPORT.md` / `CMJ_0C3H_PROTOCOL_PROPOSAL.json`. No computational execution is authorized until approval and separate freeze. Original CMJ-0C3-P draft and historical CMJ-0C2/0C3 sections below are preserved.
+
+---
+
 # HANDOFF.md — ACM MM Paper B CMJ-0C3-P (PREPARATION COMPLETE; STOP FOR RESEARCHER APPROVAL)
 
 ## Current stage and stop state

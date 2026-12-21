@@ -1,3 +1,17 @@
+# PROGRESS_TRACKER.md — ACM MM Paper B CMJ-0C3-H-P (PREPARATION COMPLETE; STOP FOR RESEARCHER APPROVAL)
+**Stage:** CMJ-0C3-H-P — Intervention Headroom Qualification (preparation only)
+**Status:** `VERIFIED_PREPARATION_ONLY_AWAITING_RESEARCHER_APPROVAL` (26/26 checks, failure_count 0); base/expected remote HEAD `7e1695a31674bee5a7de76b2463a8543664cb9ea`; final closeout commit/push local=remote verified in completion response.
+| Task | Required work | Status | Evidence |
+|---|---|---|---|
+| Task 1 | Audit closeout: read AGENTS/MEMORY/CMJ-0C2/0C3 protocols/reports/receipts; document independent-review findings; verify private artifacts/provenance; preserve drafts/receipts/frozen CMJ-0C2 | COMPLETE | `CMJ_0C3H_AUDIT_AMENDMENT.md`; `CMJ_0C3H_READINESS_REPORT.md`; private provenance 3/3 checkpoints, 16/16 models, 12/12 features, 6/6 outputs, 2/2 fit metadata, 0 mismatches; validation labels 20/20 present unopened; original CMJ-0C3-P/CMJ-0C2 hashes unchanged |
+| Task 2 | Literature review: task-aware modality selection, uncertainty-aware fusion, partial latent reconstruction, decision-theoretic recovery, multimodal TTA; direct preemption/gaps/mathematical assumptions | COMPLETE | `CMJ_0C3H_LITERATURE_REVIEW.md`; verified DOIs/official repos (MMIN, SMIL, MultiMAE, TENT, conformal-risk); high preemption/novelty risk, diagnostic gap identified |
+| Task 3 | Prepare CPU-first diagnostic protocol: Source-Only/quality-guided ridge, mask/full/partial α, corruption-oracle, label-informed CE vs Macro-F1 oracles, headroom/disagreement/retention/sensitivity metrics, safeguards, gates, verification, separate ridge-grid substudy | COMPLETE (proposal only) | `CMJ_0C3H_PROTOCOL_PROPOSAL.md/.json`; `CMJ_0C3H_GAP_REPORT.md`; 21 unique actions; 9 streams; 10 unresolved decisions; gates H-P0..P4/H-DEC-01/02; proposed caps CPU ≤0.25 core-h, GPU 0, storage ≤500 MB |
+| Verification | Preparation verification receipt, public-safe scan, resource accounting, memory/planning updates, Git closeout | COMPLETE | `CMJ_0C3H_PREPARATION_VERIFICATION.json` 26/26 VERIFIED; `MEMORY.md`/`AGENTS.md`/handoff/decision/progress/storage updated; commit/push verified |
+- **Resources (preparation):** GPU 0 h; dataset acquisition 0 B; CPU conservative 0.05 core-h (cap 0.25); public artifacts ~0.17 MB including receipt; no labels opened/refit/feature extraction/validation scoring. Proposed execution caps CPU ≤0.25 core-h, GPU 0, private storage ≤500 MB, acquisition 0; projection CPU ≤0.10 core-h, storage ≤300 MB; profile-first stop >80%.
+- **Stop:** **Stop for researcher approval.** No CMJ-0C3-H-E, CMJ-0C3-E, CMJ-0M or CMJ-1 until all 10 unresolved decisions are resolved and a separately frozen protocol is approved.
+
+---
+
 # PROGRESS_TRACKER.md — ACM MM Paper B CMJ-0C3-P (PREPARATION COMPLETE; STOP FOR RESEARCHER APPROVAL)
 **Stage:** CMJ-0C3-P — Structured Cross-Modal Reliability Qualification (preparation only)
 **Status:** `VERIFIED_PREPARATION_ONLY_AWAITING_RESEARCHER_APPROVAL` (27/27 checks, failure_count 0); base/expected remote HEAD `ede556d37c26b83cfc89884277a623df35fad506`; final closeout commit/push local=remote verified in completion response.

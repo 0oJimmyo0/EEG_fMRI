@@ -1,0 +1,438 @@
+{
+  "schema": "cmj0c3h-preparation-verification-v1",
+  "stage": "CMJ-0C3-H-P \u2014 Intervention Headroom Qualification (preparation only)",
+  "status": "VERIFIED_PREPARATION_ONLY_AWAITING_RESEARCHER_APPROVAL",
+  "generated_utc": "2026-12-21T04:50:05Z",
+  "base_head_expected": "7e1695a31674bee5a7de76b2463a8543664cb9ea",
+  "preparation_only": true,
+  "execution_authorized": false,
+  "verification_scope": {
+    "public_artifacts_only": true,
+    "real_data_accessed": false,
+    "validation_labels_opened": false,
+    "feature_extraction_performed": false,
+    "predictor_refitting_performed": false,
+    "validation_scoring_performed": false,
+    "gpu_hours": 0.0,
+    "new_dataset_acquisition_bytes": 0,
+    "cpu_core_hours_conservative_accounting": 0.05,
+    "cpu_core_hours_cap": 0.25,
+    "verification_script_elapsed_seconds": 2.5291,
+    "public_artifact_bytes_excluding_receipt": 152984,
+    "note": "Private provenance checks (when supplied) read existing artifact bytes for SHA-256 verification and NPZ headers only; validation labels were not opened/read and no action logits or validation scoring were computed."
+  },
+  "check_count": 26,
+  "failure_count": 0,
+  "all_checks_passed": true,
+  "checks": [
+    {
+      "id": "H01",
+      "description": "required CMJ-0C3-H-P documents exist and are non-empty",
+      "passed": true,
+      "detail": {
+        "missing": []
+      }
+    },
+    {
+      "id": "H02",
+      "description": "protocol proposal JSON parses",
+      "passed": true,
+      "detail": {
+        "top_keys": 27
+      }
+    },
+    {
+      "id": "H03",
+      "description": "base HEAD expected matches CMJ-0C3-H-P protocol base_head",
+      "passed": true,
+      "detail": {
+        "base_head": "7e1695a31674bee5a7de76b2463a8543664cb9ea"
+      }
+    },
+    {
+      "id": "H04",
+      "description": "local repository HEAD equals expected base HEAD at preparation verification",
+      "passed": true,
+      "detail": {
+        "local_head": "7e1695a31674bee5a7de76b2463a8543664cb9ea",
+        "expected": "7e1695a31674bee5a7de76b2463a8543664cb9ea"
+      }
+    },
+    {
+      "id": "H05",
+      "description": "original CMJ-0C3-P draft/receipts and frozen CMJ-0C2 artifacts preserved unchanged",
+      "passed": true,
+      "detail": {}
+    },
+    {
+      "id": "H06",
+      "description": "protocol is draft proposal not frozen, preparation-only, execution unauthorized",
+      "passed": true,
+      "detail": {
+        "schema": "cmj0c3h-protocol-proposal-v1",
+        "status": "DRAFT_PROPOSAL_NOT_FROZEN_AWAITING_RESEARCHER_APPROVAL",
+        "preparation_only": true,
+        "execution_authorized": false
+      }
+    },
+    {
+      "id": "H07",
+      "description": "frozen inputs define 3 seeds, 4 modalities, 9 streams and expected existing artifacts",
+      "passed": true,
+      "detail": {
+        "streams": [
+          "clean",
+          "EEG_dropout",
+          "EOG_dropout",
+          "EMG_dropout",
+          "ECG_dropout",
+          "EEG_noise",
+          "EOG_noise",
+          "EMG_noise",
+          "ECG_noise"
+        ]
+      }
+    },
+    {
+      "id": "H08",
+      "description": "primary action space has 21 unique canonical actions with exact formulas/options",
+      "passed": true,
+      "detail": {
+        "count": 21,
+        "actions": [
+          "source_only",
+          "mask__EEG",
+          "full_replace__EEG",
+          "partial__EEG__a025",
+          "partial__EEG__a050",
+          "partial__EEG__a075"
+        ]
+      }
+    },
+    {
+      "id": "H09",
+      "description": "protocol defines 8 existing corruptions + clean stream and no new corruption families",
+      "passed": true,
+      "detail": {
+        "streams": [
+          "clean",
+          "EEG_dropout",
+          "EOG_dropout",
+          "EMG_dropout",
+          "ECG_dropout",
+          "EEG_noise",
+          "EOG_noise",
+          "EMG_noise",
+          "ECG_noise"
+        ]
+      }
+    },
+    {
+      "id": "H10",
+      "description": "label-informed CE oracle defines natural-log nats loss, pointwise + stream-global aggregation and diagnostic warning",
+      "passed": true,
+      "detail": {
+        "loss": "Natural-log cross-entropy in nats: L_CE(y_t, logits_a(t)) = -ln softmax(logits_a(t))[y_t]; numerically stable softmax ov"
+      }
+    },
+    {
+      "id": "H11",
+      "description": "label-informed Macro-F1 oracle distinct from CE, set-level stream-global, participant-equal primary F1 and diagnostic",
+      "passed": true,
+      "detail": {
+        "macro_metric": "Primary recovery F1 follows CMJ-0C2: per participant, macro-F1 over ground-truth-present classes (zero_division=0), seed-specific logits evaluated on stream s; "
+      }
+    },
+    {
+      "id": "H12",
+      "description": "corruption-oracle fixed actions explicitly non-deployable and not theoretical upper bound; clean stream behavior defined",
+      "passed": true,
+      "detail": {
+        "definition": "Known synthetic corruption target modality k from stream definition (not validation class label). Apply a single fixed primary action A to modality k for all epochs of corrupted st"
+      }
+    },
+    {
+      "id": "H13",
+      "description": "protocol defines headroom decomposition, attribution/intervention disagreement, partial retention and action-space sensitivity",
+      "passed": true,
+      "detail": {
+        "keys": [
+          "metric_set",
+          "headroom_vs_source",
+          "headroom_vs_quality_ridge",
+          "decomposition",
+          "attribution_disagreement",
+          "useful_observed_information_retention",
+          "action_space_sensitivity",
+          "uncertainty_and_inference"
+        ]
+      }
+    },
+    {
+      "id": "H14",
+      "description": "protocol defines action-logit freeze-before-labels, deployable/oracle separation, competitive controls and separate ridge-grid expansion",
+      "passed": true,
+      "detail": {
+        "freeze_keys": [
+          "step_1_label_free",
+          "step_2_freeze",
+          "step_3_diagnostic_analyzer"
+        ]
+      }
+    },
+    {
+      "id": "H15",
+      "description": "10 unresolved decisions present and none silently resolved",
+      "passed": true,
+      "detail": {
+        "ids": [
+          "H-ACTION-01",
+          "H-ACTIONSPACE-01",
+          "H-CONTROLS-01",
+          "H-CORR-ORACLE-01",
+          "H-GATE-01",
+          "H-HEADROOM-01",
+          "H-ORACLE-01",
+          "H-RESOURCE-01",
+          "H-RIDGEGRID-01",
+          "H-SELECTION-01"
+        ]
+      }
+    },
+    {
+      "id": "H16",
+      "description": "progression gates include mandatory H-P0..H-P4 and proposed scientific decision rules",
+      "passed": true,
+      "detail": {
+        "gates": [
+          "H-P0",
+          "H-P1",
+          "H-P2",
+          "H-P3",
+          "H-P4"
+        ],
+        "scientific": [
+          "H-DEC-01",
+          "H-DEC-02",
+          "note"
+        ]
+      }
+    },
+    {
+      "id": "H17",
+      "description": "preparation/execution resource caps and projection consistent with CPU-only zero-GPU/zero-acquisition budgets",
+      "passed": true,
+      "detail": {
+        "preparation": {
+          "stage": "CMJ-0C3-H-P preparation only",
+          "gpu_hours": 0.0,
+          "new_dataset_acquisition_bytes": 0,
+          "cpu_core_hours_cap": 0.25,
+          "cpu_core_hours_conservative_accounting": 0.05,
+          "note": "Documentation, public-file inspection, read-only private hash/header checks and verification only; no labels opened, no feature extraction/refit/scoring; final preparation accounting in CMJ_0C3H_PREPARATION_VERIFICATION.json."
+        },
+        "caps": {
+          "max_concurrent_gpus": 0,
+          "gpu_hours_max": 0.0,
+          "cpu_core_hours_max": 0.25,
+          "private_storage_bytes_max": 500000000,
+          "public_artifacts_bytes_soft_max": 2000000,
+          "new_dataset_acquisition_bytes": 0
+        },
+        "projection": {
+          "cpu_core_hours": 0.1,
+          "gpu_hours": 0.0,
+          "private_storage_bytes": 300000000,
+          "max_concurrent_cpu_processes": 1,
+          "projected_fraction_of_caps": {
+            "cpu_core_hours": 0.4,
+            "private_storage_bytes": 0.6,
+            "gpu_hours": 0.0
+          },
+          "basis": "Loading existing 3-seed validation embeddings/metadata, CPU gate/classifier forwards for ~21 unique actions x 9 streams x 3 seeds x 18,242 epochs, action logit freeze, label-isolated analyzer/bootstrap and independent replay; no encoder feature extraction/backbone training/predictor refit for main headroom; dense action logits stored compressed/float32 in private output.",
+          "profile_first_rule": "Mandatory CPU/fixture preflight and hash/parity check before full scoring; stop if projected CPU >0.20 core-h (80% of 0.25 cap), private storage >400 MB (80% of 500 MB cap), or GPU usage >0; no concurrency/dataset acquisition."
+        }
+      }
+    },
+    {
+      "id": "H18",
+      "description": "verification plan includes pre-freeze fixtures, freeze-before-labels, analyzer, independent replay and public-safe closeout",
+      "passed": true,
+      "detail": {
+        "plan_keys": [
+          "pre_freeze",
+          "execution",
+          "closeout"
+        ]
+      }
+    },
+    {
+      "id": "H19",
+      "description": "audit amendment records all three independent-review findings and preservation statement",
+      "passed": true,
+      "detail": {
+        "audit_bytes": 8755
+      }
+    },
+    {
+      "id": "H20",
+      "description": "readiness report includes private provenance counts, array shapes, CPU feasibility and no-label-loaded statement",
+      "passed": true,
+      "detail": {
+        "readiness_bytes": 8375
+      }
+    },
+    {
+      "id": "H21",
+      "description": "literature review covers all five topics with verified DOIs/official implementations and preemption assessment",
+      "passed": true,
+      "detail": {
+        "lit_bytes": 20500
+      }
+    },
+    {
+      "id": "H22",
+      "description": "protocol MD and gap report enumerate all 10 unresolved decisions and DRAFT/NOT_FROZEN/approval status",
+      "passed": true,
+      "detail": {
+        "all_ids": true
+      }
+    },
+    {
+      "id": "H23",
+      "description": "protocol provenance hashes match current audit/readiness/literature documents and preserved CMJ-0C3/CMJ-0C2 anchors",
+      "passed": true,
+      "detail": {
+        "actual": {
+          "audit_amendment_sha256": "00063d3b1399c5dd3c8701988fde56665b8f5182d30cca5f9a16216da71f3286",
+          "readiness_report_sha256": "04aae2f3871f2632996ab8c6bcc00efc88c68c254bd63da2761a14e62ce3bfd5",
+          "literature_review_sha256": "54adc1bf791ab619f9ed85739c53570ae9ff2ae16e50bd8ec5ccb02cde31af2f"
+        }
+      }
+    },
+    {
+      "id": "H24",
+      "description": "private provenance: checkpoints/models/features/score outputs/fit metadata present and hash-verified; metadata statuses/shapes consistent; validation labels 20 files present unopened",
+      "passed": true,
+      "detail": {
+        "checkpoints_ok": 3,
+        "models_checked": 16,
+        "features_checked": 12,
+        "fit_metadata_checked": 2,
+        "score_outputs_checked": 6,
+        "mismatch_count": 0,
+        "metadata_statuses_ok": true,
+        "embedding_shapes_ok": true,
+        "validation_label_files_present": 20,
+        "validation_labels_opened": false
+      }
+    },
+    {
+      "id": "H25",
+      "description": "public-safety inventory: only allowed public artifacts, no symlinks/private path tokens",
+      "passed": true,
+      "detail": {
+        "unexpected": [],
+        "symlinks": [],
+        "leaks": {},
+        "files": [
+          "CMJ_0C3H_AUDIT_AMENDMENT.md",
+          "CMJ_0C3H_GAP_REPORT.md",
+          "CMJ_0C3H_LITERATURE_REVIEW.md",
+          "CMJ_0C3H_PREPARATION_VERIFICATION.json",
+          "CMJ_0C3H_PROTOCOL_PROPOSAL.json",
+          "CMJ_0C3H_PROTOCOL_PROPOSAL.md",
+          "CMJ_0C3H_READINESS_REPORT.md",
+          "verify_cmj0c3h_preparation.py"
+        ]
+      }
+    },
+    {
+      "id": "H26",
+      "description": "protocol/readiness contain no raw participant IDs or absolute private file paths",
+      "passed": true,
+      "detail": {
+        "audit_bytes": 8755
+      }
+    }
+  ],
+  "private_provenance_check": {
+    "checked": true,
+    "checkpoints_present_and_match": "3/3",
+    "models_present_and_match": "16/16",
+    "private_features_present_and_match": "12/12",
+    "score_outputs_present_and_match": "6/6",
+    "fit_metadata_present_and_match": "2/2",
+    "model_files_checked": 16,
+    "private_feature_files_checked": 12,
+    "score_output_files_checked": 6,
+    "fit_metadata_files_checked": 2,
+    "mismatches": 0,
+    "metadata_statuses_ok": true,
+    "embedding_shapes_ok": true,
+    "validation_label_files_present": 20,
+    "validation_labels_opened": false,
+    "dev_test_or_sealed_accessed": false
+  },
+  "key_verified_facts": {
+    "original_cmj0c3_preserved": true,
+    "frozen_cmj0c2_outcomes": {
+      "P": true,
+      "R": true,
+      "D": true,
+      "L": false,
+      "E": false,
+      "S": false
+    },
+    "primary_unique_action_count": 21,
+    "streams_count": 9,
+    "unresolved_decision_count": 10,
+    "unresolved_decision_ids": [
+      "H-ACTION-01",
+      "H-ACTIONSPACE-01",
+      "H-CONTROLS-01",
+      "H-CORR-ORACLE-01",
+      "H-GATE-01",
+      "H-HEADROOM-01",
+      "H-ORACLE-01",
+      "H-RESOURCE-01",
+      "H-RIDGEGRID-01",
+      "H-SELECTION-01"
+    ],
+    "mandatory_engineering_gates": [
+      "H-P0",
+      "H-P1",
+      "H-P2",
+      "H-P3",
+      "H-P4"
+    ],
+    "proposed_execution_caps": {
+      "max_concurrent_gpus": 0,
+      "gpu_hours_max": 0.0,
+      "cpu_core_hours_max": 0.25,
+      "private_storage_bytes_max": 500000000,
+      "public_artifacts_bytes_soft_max": 2000000,
+      "new_dataset_acquisition_bytes": 0
+    },
+    "proposed_execution_projection": {
+      "cpu_core_hours": 0.1,
+      "gpu_hours": 0.0,
+      "private_storage_bytes": 300000000
+    },
+    "stop_state": "Stop for researcher approval; do not initiate CMJ-0C3-H-E, CMJ-0C3-E, CMJ-0M or CMJ-1."
+  },
+  "public_artifact_hashes_excluding_receipt": {
+    "CMJ_0C3H_AUDIT_AMENDMENT.md": "00063d3b1399c5dd3c8701988fde56665b8f5182d30cca5f9a16216da71f3286",
+    "CMJ_0C3H_GAP_REPORT.md": "c153e0c4863a78514acc83b6656993aa0c929e2843aa07aab9dbc34750687e44",
+    "CMJ_0C3H_LITERATURE_REVIEW.md": "54adc1bf791ab619f9ed85739c53570ae9ff2ae16e50bd8ec5ccb02cde31af2f",
+    "CMJ_0C3H_PROTOCOL_PROPOSAL.json": "fa586f10225938d3fbc4007b5b8de51c302dfae906fc095208ed207d756da5ce",
+    "CMJ_0C3H_PROTOCOL_PROPOSAL.md": "38551d0eaab4c6ac15f8657fb09237d1dd4a419786b8a037e91613bb04aa75aa",
+    "CMJ_0C3H_READINESS_REPORT.md": "04aae2f3871f2632996ab8c6bcc00efc88c68c254bd63da2761a14e62ce3bfd5",
+    "verify_cmj0c3h_preparation.py": "82f5a598f4547da2b697af012f0b0f384712a183172277822bc667f539862aa4"
+  },
+  "supporting_document_hashes": {
+    "audit_amendment_sha256": "00063d3b1399c5dd3c8701988fde56665b8f5182d30cca5f9a16216da71f3286",
+    "readiness_report_sha256": "04aae2f3871f2632996ab8c6bcc00efc88c68c254bd63da2761a14e62ce3bfd5",
+    "literature_review_sha256": "54adc1bf791ab619f9ed85739c53570ae9ff2ae16e50bd8ec5ccb02cde31af2f"
+  }
+}
