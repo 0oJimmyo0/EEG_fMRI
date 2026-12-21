@@ -1,3 +1,19 @@
+# PROGRESS_TRACKER.md — ACM MM Paper B PB-N2 (COMPLETE — IMPLEMENTATION_VERIFIED)
+
+**Stage:** PB-N2 — Controlled Temporal Acquisition Value Learnability
+**Final classification:** **`IMPLEMENTATION_VERIFIED`**; start/expected verified HEAD `1516e9e28097eca272675159e01817f345ff1610`; final closeout commit/push local=remote verified in completion response.
+| Task | Required work | Status | Evidence |
+|---|---|---|---|
+| Freeze | Freeze complete protocol/spec before scoring; reuse frozen PB-N1 unchanged | COMPLETE | `CMJ_PBN2_SPEC_FROZEN.json` SHA `52fa3f22...` status `FROZEN_BEFORE_SCORING`; PB-N1 spec/modules hashes verified unchanged |
+| Task 1 | Strict observation interface + sentinel/invariance tests; complete tensors offline only | COMPLETE | `pbn2_observation.py`; `offline_extract_payloads` only in simulator; unit test invariance/sentinel/future rejection/label isolation passed |
+| Task 2 | Analytically controlled generator/exact population values; PB-N1 4-fixture cross-check | COMPLETE | `pbn2_generator.py`; C `0.03897674269391627`; Delta ±`-0.7389767426939162`/`+0.6610232573060837`; G_oracle `0.330511628653`; G_available sequence; relations verified; PB-N1 max abs error 0.0 |
+| Task 3 | Fixed learned-policy experiment 6 p × 5 seeds × train 4096/test 16384 × 7 arms, OLS, metrics, MSE | COMPLETE | `pbn2_experiment.py`, `run_pbn2_experiment.py`; results JSON `2c60fe60...`, CSV `eb968f63...` 259 rows; no tuning/gates/generator modifications |
+| Task 4 | Independent replay without production imports, analytic derivation, closed-form OLS, all decisions/metrics, isolation/budget/reproducibility | COMPLETE | `independent_replay.py`; **15/15 checks, `IMPLEMENTATION_VERIFIED`**, 3,440,640 test decisions validated, max abs `9.2148511043888e-15`, normalized error `5.4205006496e-05`, violations 0 vs atol/rtol 1e-10; receipt `6caa299a...`; unit tests 6/6 PASSED |
+| Closeout | Factual report, governance updates, resource accounting, commit/push | COMPLETE | `CMJ_PBN2_IMPLEMENTATION_REPORT.md`; CPU 0.000083910 core-h total (cap 2), GPU 0, acquisition 0 B, temp refs 24,500 B, public <5 MB; final commit/push in completion response |
+- **Stop:** STOP after PB-N2; no scientific conclusions, recommendations, literature review, subsequent stages, real/private data, HMC, external benchmarks, neural training, TTA, SIGReg or CMJ-R1. Historical trackers below preserved.
+
+---
+
 # PROGRESS_TRACKER.md — ACM MM Paper B PB-N1 (COMPLETE — IMPLEMENTATION_VERIFIED)
 
 **Stage:** PB-N1 — Budget-Preserving Temporal Acquisition Engine (synthetic implementation only)

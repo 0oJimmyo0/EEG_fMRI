@@ -1,0 +1,317 @@
+{
+  "schema": "cmj-pbn2-verification-receipt-v1",
+  "stage": "PB-N2 \u2014 Controlled Temporal Acquisition Value Learnability",
+  "status": "IMPLEMENTATION_VERIFIED",
+  "final_classification": "IMPLEMENTATION_VERIFIED",
+  "generated_utc": "2026-12-21T22:33:51Z",
+  "spec_sha256": "52fa3f22f1b2e2312b9065e9ceb21684c46bcdd1d5636892f946a1e68aba45ae",
+  "code_and_artifact_hashes": {
+    "CMJ_PBN2_SPEC_FROZEN.json": "52fa3f22f1b2e2312b9065e9ceb21684c46bcdd1d5636892f946a1e68aba45ae",
+    "pbn2_observation.py": "7badf3fe68c4b19759cd8a9893f6875415325fee19d550cc45d16200da2fafd5",
+    "pbn2_generator.py": "17d070604f6852cba1609287b22e417682f75d019ee66bcc8b27725a65d29f81",
+    "pbn2_experiment.py": "fc8245c563d50c54c598e90f091dd8b49e4f757e20bad7b3f5dd67bc2c78891d",
+    "run_pbn2_experiment.py": "e5d4549166fb16c75ae027097e96a7a3d509d6f13e8ef393cabe0f36d5dd2914",
+    "test_pbn2.py": "e06197675e39023c17779055a49cb8abb55c5fbdd9dc97c4d1142b434a10d198",
+    "independent_replay.py": "500986a73944bd8847990c10a2b2603865b5d745cfd7033e88279c434724bc3e",
+    "CMJ_PBN2_RESULTS.json": "2c60fe60cb14dc117a70434bdca5de7679ee6d52879fa168d3d10b7d470a73eb",
+    "CMJ_PBN2_RESULTS_TABLE.csv": "eb968f63c85a914b9d8ea873af6872e92d8c2403eb5f9e5b20e62ea70b719488",
+    "CMJ_PBN2_UNIT_TESTS_RECEIPT.json": "4c34f269e40611286b1e4df7804864671469e98d39e598e08db94c1152f578d2"
+  },
+  "pb_n1_frozen_artifacts_unchanged": true,
+  "no_production_imports": true,
+  "tolerances": {
+    "atol": 1e-10,
+    "rtol": 1e-10,
+    "equal_nan": false
+  },
+  "case_counts": {
+    "p_values": 6,
+    "seeds": 5,
+    "p_seed_cases": 30,
+    "arms": 7,
+    "per_seed_rows": 210,
+    "aggregate_by_p_rows": 42,
+    "aggregate_overall_rows": 7,
+    "csv_data_rows": 259,
+    "train_episodes_per_case": 4096,
+    "test_episodes_per_case": 16384,
+    "total_train_episodes": 122880,
+    "total_test_episodes": 491520,
+    "total_test_decisions_validated": 3440640,
+    "distinct_zq_pb_n1_fixtures": 4,
+    "numeric_comparisons": 2371,
+    "numeric_elements": 493891
+  },
+  "maximum_errors": {
+    "max_abs": 9.2148511043888e-15,
+    "max_rel": 84.93096470883185,
+    "max_normalized_tolerance_error": 5.42050064964047e-05,
+    "tolerance_violations": 0,
+    "max_closed_form_coefficient_error": 9.2148511043888e-15,
+    "max_analytic_formula_error": 0.0
+  },
+  "exact_discrete_checks": {
+    "test_decision_hashes_validated": 3440640,
+    "stream_hashes_unique": 60,
+    "budget_conserved": true,
+    "observation_sentinel_invariance": true,
+    "label_isolation": true
+  },
+  "checks": [
+    {
+      "id": "I01",
+      "description": "frozen PB-N2 protocol and unchanged PB-N1 artifacts; production results bind spec/code hashes",
+      "passed": true,
+      "detail": {
+        "spec_sha256": "52fa3f22f1b2e2312b9065e9ceb21684c46bcdd1d5636892f946a1e68aba45ae",
+        "results_sha256": "2c60fe60cb14dc117a70434bdca5de7679ee6d52879fa168d3d10b7d470a73eb",
+        "pb_n1_bad": {}
+      }
+    },
+    {
+      "id": "I02",
+      "description": "unit tests receipt PASSED with all required PB-N2 checks",
+      "passed": true,
+      "detail": {
+        "tests_passed": 6,
+        "tests": [
+          "test_spec_frozen_and_pb_n1_preserved",
+          "test_strict_observation_interface_invariance_and_sentinel",
+          "test_analytic_formula_pb_n1_and_population_relations",
+          "test_ols_closed_form_population_gains_and_label_isolation",
+          "test_simulation_properties_and_determinism",
+          "test_budget_conservation_and_admissible_exchange"
+        ]
+      }
+    },
+    {
+      "id": "I03",
+      "description": "analytic exchange utilities independently derived from reference logits/CE match Delta=0.7*Z-0.5*log(cosh(0.4))",
+      "passed": true,
+      "detail": {
+        "derived_delta_by_z": {
+          "-1": -0.7389767426939162,
+          "1": 0.6610232573060837
+        },
+        "max_formula_error": 0.0,
+        "c_math": 0.03897674269391627
+      }
+    },
+    {
+      "id": "I04",
+      "description": "production PB-N1 fixture checks agree with independently derived logit utilities on all 4 (Z,Q) fixtures",
+      "passed": true,
+      "detail": {
+        "n_fixtures": 4,
+        "production_max_abs_error": 0.0
+      }
+    },
+    {
+      "id": "I05",
+      "description": "joint probabilities, conditional expectations, Bayes/oracle actions and population gains independently verified; G_available<=G_oracle, zero at p=0.5, equality at p=1",
+      "passed": true,
+      "detail": {
+        "p_count": 6,
+        "max_gap_diff": 0.0,
+        "G_values": {
+          "0.5": {
+            "G_oracle": 0.33051162865304184,
+            "G_available": 0.0
+          },
+          "0.6": {
+            "G_oracle": 0.33051162865304184,
+            "G_available": 0.050511628653041846
+          },
+          "0.7": {
+            "G_oracle": 0.33051162865304184,
+            "G_available": 0.12051162865304181
+          },
+          "0.8": {
+            "G_oracle": 0.33051162865304184,
+            "G_available": 0.1905116286530419
+          },
+          "0.9": {
+            "G_oracle": 0.33051162865304184,
+            "G_available": 0.26051162865304184
+          },
+          "1.0": {
+            "G_oracle": 0.33051162865304184,
+            "G_available": 0.33051162865304184
+          }
+        }
+      }
+    },
+    {
+      "id": "I06",
+      "description": "closed-form binary-group-mean OLS coefficients match production and every test decision hash/count and all metrics/aggregates match independently",
+      "passed": true,
+      "detail": {
+        "cases": 30,
+        "test_episodes": 491520,
+        "train_episodes": 122880,
+        "total_test_decisions_validated": 3440640,
+        "max_coefficient_error": 9.2148511043888e-15,
+        "stream_hashes_unique": true,
+        "comparisons_so_far": 2371,
+        "max_abs_so_far": 9.2148511043888e-15,
+        "max_normalized_so_far": 5.42050064964047e-05,
+        "violations": 0
+      }
+    },
+    {
+      "id": "I07",
+      "description": "train/test isolation and deterministic PCG64 SeedSequence child streams verified for all 30 cases",
+      "passed": true,
+      "detail": {
+        "cases": 30,
+        "unique_train_test_stream_hashes": 60
+      }
+    },
+    {
+      "id": "I08",
+      "description": "observation restrictions independently verified: strict view invariant to hidden/unacquired/future payload changes, unavailable sentinel never inspected, future keys rejected, observed Q/mask exact",
+      "passed": true,
+      "detail": {
+        "obs_invariance": true,
+        "future_rejected": true,
+        "sentinel_never_inspected": true,
+        "obs_mask_exact": true
+      }
+    },
+    {
+      "id": "I09",
+      "description": "label isolation: all non-oracle policy decisions are functions of observed Q/schedule/RNG only and match exact hashes; labels used only for offline utility training/oracle",
+      "passed": true,
+      "detail": {
+        "non_oracle_label_independent": true,
+        "labels_used_in_policy_inputs": false
+      }
+    },
+    {
+      "id": "I10",
+      "description": "budget conservation and single admissible exchange independently verified",
+      "passed": true,
+      "detail": {
+        "admissible": [
+          [
+            0,
+            1,
+            1
+          ]
+        ],
+        "counts": [
+          2,
+          1
+        ],
+        "reference_cost": 6.0,
+        "candidate_cost": 6.0,
+        "production_budget": {
+          "admissible_exchanges": [
+            [
+              0,
+              1,
+              1
+            ]
+          ],
+          "reference_counts": [
+            2,
+            1
+          ],
+          "candidate_counts": [
+            2,
+            1
+          ],
+          "reference_cost": 6.0,
+          "candidate_cost": 6.0,
+          "cost_conserved": true,
+          "candidate_mask": [
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              0
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "I11",
+      "description": "deterministic reproducibility of PCG64 SeedSequence episode streams verified",
+      "passed": true,
+      "detail": {
+        "train_hash": "7bed114a7778e028f8edb5ef1a3b7bd33f8c7a73a62143b71d8c426577a03a29",
+        "test_hash": "cc07cea976be6ca1fd2bac5deaaeebf76ddc4dad06c43a386b16e637d75029e6"
+      }
+    },
+    {
+      "id": "I12",
+      "description": "results JSON/CSV row counts and full numeric agreement (except exact discrete checks) verified",
+      "passed": true,
+      "detail": {
+        "csv_data_rows": 259,
+        "expected_rows": 259,
+        "numeric_comparisons": 2371,
+        "numeric_elements": 493891,
+        "max_abs": 9.2148511043888e-15,
+        "max_rel": 84.93096470883185,
+        "max_normalized_tolerance_error": 5.42050064964047e-05,
+        "violations": 0
+      }
+    },
+    {
+      "id": "I13",
+      "description": "all float64 comparisons satisfy atol=1e-10 rtol=1e-10 with zero tolerance violations",
+      "passed": true,
+      "detail": {
+        "comparisons": 2371,
+        "elements": 493891,
+        "max_abs": 9.2148511043888e-15,
+        "max_rel": 84.93096470883185,
+        "max_norm": 5.42050064964047e-05,
+        "violations": 0
+      }
+    },
+    {
+      "id": "I15",
+      "description": "no production modules imported by independent replay",
+      "passed": true,
+      "detail": {
+        "imported_pbn2_modules": []
+      }
+    },
+    {
+      "id": "I14",
+      "description": "resource limits: CPU <=2 core-hours, GPU 0, acquisition 0 B, temporary storage <=100 MB, public artifacts <=5 MB",
+      "passed": true,
+      "detail": {
+        "production_cpu_core_hours": 2.4354844444444438e-05,
+        "unit_tests_cpu_core_hours": 1.6479532777777776e-05,
+        "replay_cpu_core_hours": 4.3075420833333333e-05,
+        "total_cpu_core_hours": 8.390979805555554e-05,
+        "gpu_hours": 0.0,
+        "dataset_checkpoint_acquisition_bytes": 0,
+        "temporary_public_reference_bytes": 24500,
+        "public_bytes_before_receipts": 376985,
+        "peak_rss_kb": 176580
+      }
+    }
+  ],
+  "check_count": 15,
+  "failure_count": 0,
+  "all_checks_passed": true,
+  "resource_use": {
+    "production_cpu_core_hours": 2.4354844444444438e-05,
+    "unit_tests_cpu_core_hours": 1.6479532777777776e-05,
+    "replay_cpu_core_hours": 4.3075420833333333e-05,
+    "total_cpu_core_hours": 8.390979805555554e-05,
+    "total_cpu_seconds": 0.302075273,
+    "gpu_hours": 0.0,
+    "dataset_checkpoint_acquisition_bytes": 0,
+    "temporary_public_reference_bytes": 24500,
+    "peak_rss_kb": 176580,
+    "public_bytes_measured_before_final_receipt": 376985
+  }
+}

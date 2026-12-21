@@ -1,0 +1,219 @@
+{
+  "schema": "cmj-pbn2-spec-v1",
+  "stage": "PB-N2 \u2014 Controlled Temporal Acquisition Value Learnability",
+  "status": "FROZEN_BEFORE_SCORING",
+  "generated_utc": "2026-12-21T22:29:05Z",
+  "scope": "Synthetic implementation and controlled feasibility scoring only; no real data, private caches, HMC, external benchmarks/ downloads, neural training, TTA, additional experiments or frozen PB-N1 modifications.",
+  "pb_n1_reuse": {
+    "spec_file": "acmmm/paper_b/pbn1/CMJ_PBN1_SPEC_FROZEN.json",
+    "spec_sha256": "5a51f970b5741e32b7b0fcd0d7e895cd8e4e0f4bc556d9d9cb31d545e88b4c10",
+    "modules_sha256": {
+      "pbn1_schedule.py": "ae841e1c6543608b6f3c95f08b000aa07d9520aba1db4d3a7315b0a5569dc12c",
+      "pbn1_history.py": "230b2a23968c26d7b4a5df9502c4dbac2fa500ecb07db1001cb32c077e473829",
+      "pbn1_predictor.py": "e7299c8a9293ca66ae193677d2dddc07b3033e435d08a126ad734c1c8a8ee5fe",
+      "pbn1_utility.py": "931630b09e52160010f7879597ea9f4148213f0e6cb19136be161754dffd672b"
+    },
+    "use": "Reuse frozen PB-N1 schedule, predictor and utility implementations unchanged; reference CAPE/GDFS semantics remain as recorded in PB-N1. PB-N1 modules are imported only by production/tests, never modified; independent replay imports no production modules."
+  },
+  "generator": {
+    "T": 2,
+    "M": 2,
+    "D": 1,
+    "H": 1,
+    "C": 2,
+    "costs": [
+      1.0,
+      4.0
+    ],
+    "reference_schedule": [
+      [
+        1,
+        0
+      ],
+      [
+        1,
+        1
+      ]
+    ],
+    "admissible_exchange": {
+      "t": 0,
+      "s": 1,
+      "m": 1,
+      "count": 1
+    },
+    "Z_support": [
+      -1,
+      1
+    ],
+    "Z_probability": [
+      0.5,
+      0.5
+    ],
+    "Q_rule": "Q=Z with probability p; otherwise Q=-Z",
+    "p_grid": [
+      0.5,
+      0.6,
+      0.7,
+      0.8,
+      0.9,
+      1.0
+    ],
+    "X_rules": {
+      "X[0,0]": "Q",
+      "X[1,0]": "0",
+      "X[0,1]": "1",
+      "X[1,1]": "-1"
+    },
+    "W_rules": {
+      "W[0]": "0",
+      "W[1]": "1"
+    },
+    "V": [
+      -0.5,
+      0.5
+    ],
+    "labels_rule": "labels_t=(Z+1)/2 for t=0,1 (values in {0,1})",
+    "decay": 0.8,
+    "loss": "PB-N1 mean per-step stable natural-log softmax cross-entropy over both steps"
+  },
+  "analytic_truth": {
+    "delta_formula": "Delta(t=0,s=1,m=1)=L(A)-L(A')=0.7*Z - 0.5*log(cosh(0.4))",
+    "conditional_formula": "E[Delta|Q]=0.7*(2*p-1)*Q - 0.5*log(cosh(0.4))",
+    "population_method": "exact enumeration over joint (Z,Q) in {-1,+1}^2 with probabilities P(Z=+1,Q=+1)=0.5*p, P(Z=-1,Q=-1)=0.5*p, P(Z=+1,Q=-1)=0.5*(1-p), P(Z=-1,Q=+1)=0.5*(1-p)",
+    "G_oracle": "E[max(Delta,0)] over joint (Z,Q)",
+    "G_available": "E[max(E[Delta|Q],0)] over Q marginal P(Q=+1)=P(Q=-1)=0.5",
+    "required_relations": [
+      "G_available <= G_oracle for every p",
+      "G_available == 0 at p=0.5",
+      "G_available == G_oracle at p=1 within 1e-12 (raw difference recorded)"
+    ],
+    "pb_n1_cross_check": "For every distinct (Z,Q) in {-1,+1}^2, construct the full PB-N2 fixture and verify frozen PB-N1 evaluate_exchange Delta equals analytic formula within atol=1e-10, rtol=1e-10"
+  },
+  "strict_observation_interface": {
+    "module": "pbn2_observation.py",
+    "sentinel": "module-level singleton UNAVAILABLE of class UnavailablePayload; must never be converted/validated as numeric; identity check only",
+    "adapter": "build_strict_history(decision_time, payloads, schedule_metadata) -> dict with fields t,obs,mask,times,costs,reference_schedule",
+    "payloads": "mapping (u,m)->finite float64-compatible 1-D payload shape (D,) for observed key or UNAVAILABLE sentinel for unavailable key; keys must satisfy 0<=u<=decision_time and 0<=m<M; future keys u>decision_time rejected; omitted keys treated as UNAVAILABLE mask=0",
+    "schedule_metadata": "mapping with keys T,M,D,costs,reference_schedule (known metadata only); no labels and no full-stream X argument",
+    "validation_scope": "policy interface validates only supplied observed payload arrays (shape (D,), finite) and metadata; no full-stream payload validation, no conversion/inspection of UNAVAILABLE sentinel",
+    "offline_extractor": "in simulator only: extract observed payloads from full X/A per PB-N1 rule (cheap m=0 through decision_time inclusive; expensive m>0 acquired strictly before decision_time where A[u,m]=1; all other keys 0..decision_time set to UNAVAILABLE; future keys absent)",
+    "required_checks": [
+      "future/hidden/unacquired payload perturbations leave strict view and policy outputs invariant",
+      "sentinel never inspected during adapter build",
+      "adapter rejects future keys and raw payload at unavailable-only keys? (raw supplied observed keys are copied into mask=1; policy experiment supplies only observed cheap key plus sentinel/omitted unavailable entries)",
+      "no labels/full-stream payload parameter accepted",
+      "policy decisions use only observed Q and known schedule metadata"
+    ]
+  },
+  "learned_policy_experiment": {
+    "seeds": [
+      2027,
+      2028,
+      2029,
+      2030,
+      2031
+    ],
+    "p_values": [
+      0.5,
+      0.6,
+      0.7,
+      0.8,
+      0.9,
+      1.0
+    ],
+    "n_train": 4096,
+    "n_test": 16384,
+    "rng_scheme": {
+      "root": "np.random.SeedSequence([int(seed), int(round(p*100))])",
+      "spawn": "train_ss, test_ss, random_policy_ss = root.spawn(3)",
+      "generators": "np.random.Generator(np.random.PCG64(child_ss)) for train, test, random policy respectively",
+      "episode_draw_order": "z_bits=rng.integers(0,2,size=N,dtype=np.int64); Z=2*z_bits-1; keep=rng.random(N)<p; Q=np.where(keep,Z,-Z); labels=(Z+1)//2 offline only; no additional draws for episodes",
+      "random_policy_draw": "random_actions = rng_random_policy.random(n_test) < 0.5",
+      "stream_hashes": "sha256 of concatenated little-endian int64 arrays [Z,Q] for train and test"
+    },
+    "ols": {
+      "dtype": "float64",
+      "implementation": "np.linalg.lstsq(A,y,rcond=None)[0]",
+      "design_matrices": {
+        "timing_only_intercept_only": "ones(n_train,1)",
+        "q_based_utility_regression": "column_stack([ones(n_train), Q_train])"
+      },
+      "target": "Delta_analytic(Z_train)",
+      "decision_rule": "predicted_delta > 0 strict",
+      "no_tuning": true,
+      "no_model_selection": true
+    },
+    "arms": [
+      "never_exchange",
+      "always_exchange",
+      "random_p0.5",
+      "timing_only_intercept_only",
+      "q_based_utility_regression",
+      "exact_observable_bayes",
+      "label_informed_oracle_diagnostic_only"
+    ],
+    "arm_definitions": {
+      "never_exchange": "action=False for every test episode",
+      "always_exchange": "action=True for every test episode",
+      "random_p0.5": "independent random_policy child stream uniform <0.5",
+      "timing_only_intercept_only": "fit OLS intercept only to Delta_train; exchange iff fitted intercept >0",
+      "q_based_utility_regression": "fit OLS with intercept using Q_train to predict Delta_train; exchange iff predicted Delta >0",
+      "exact_observable_bayes": "exchange iff E[Delta|Q]>0 using analytic conditional formula",
+      "label_informed_oracle_diagnostic_only": "exchange iff realized Delta(Z)>0; diagnostic only, uses Z/labels offline"
+    },
+    "metrics": {
+      "realized_gain": "mean over test episodes of action*Delta_test",
+      "population_gain": "exact E_p[action_policy * Delta] over joint (Z,Q) enumeration (random arm action probability 0.5 independent)",
+      "exchange_rate": "mean test action",
+      "population_exchange_rate": "exact E_p[action_policy] over joint (Z,Q) (random arm 0.5)",
+      "regret_vs_observable_bayes_population": "G_available - population_gain",
+      "regret_vs_observable_bayes_realized": "G_available - realized_gain",
+      "oracle_gap_population": "G_oracle - population_gain",
+      "oracle_gap_realized": "G_oracle - realized_gain",
+      "utility_prediction_mse": "mean over test episodes of (predicted_delta - Delta_test)^2; reported for timing_only_intercept_only and q_based_utility_regression, null otherwise",
+      "coefficients": "OLS fitted coefficients stored per seed/p for regression arms; null otherwise"
+    },
+    "test_decision_validation": "store test_decision_sha256 = sha256(packbits(action, bitorder='little')) and test_exchange_count for every p, seed, arm; independent replay must match exact action bits and counts",
+    "aggregation": [
+      "per seed per p",
+      "per p mean across 5 seeds",
+      "overall mean across all p and 5 seeds for each arm"
+    ],
+    "no_empirical_gates": true,
+    "no_generator_modification": true
+  },
+  "verification": {
+    "independent_replay": "no production imports; derive analytic utilities independently from reference logits/CE; enumerate joint probabilities/Bayes/population gains; closed-form binary-group-mean OLS coefficients; validate every test decision hash/count and every aggregate; verify train/test isolation, observation restrictions, label isolation, budget conservation, deterministic reproducibility",
+    "tolerance_if_float": "np.allclose(atol=1e-10, rtol=1e-10, equal_nan=False)",
+    "discrete_checks": "exact masks/counts/action bits/hash/canonical order",
+    "preserve_failures": true,
+    "final_status_allowed": [
+      "IMPLEMENTATION_VERIFIED",
+      "TECHNICAL_BLOCKER"
+    ]
+  },
+  "deliverables": {
+    "spec": "CMJ_PBN2_SPEC_FROZEN.json",
+    "modules": [
+      "pbn2_observation.py",
+      "pbn2_generator.py",
+      "pbn2_experiment.py"
+    ],
+    "runner": "run_pbn2_experiment.py",
+    "unit_tests": "test_pbn2.py",
+    "independent_replay": "independent_replay.py",
+    "results_json": "CMJ_PBN2_RESULTS.json",
+    "results_csv": "CMJ_PBN2_RESULTS_TABLE.csv",
+    "unit_tests_receipt": "CMJ_PBN2_UNIT_TESTS_RECEIPT.json",
+    "verification_receipt": "CMJ_PBN2_VERIFICATION_RECEIPT.json",
+    "independent_replay_receipt": "CMJ_PBN2_INDEPENDENT_REPLAY_RECEIPT.json",
+    "report": "CMJ_PBN2_IMPLEMENTATION_REPORT.md"
+  },
+  "limits": {
+    "cpu_core_hours_max": 2.0,
+    "gpu_hours_max": 0.0,
+    "dataset_checkpoint_acquisition_bytes_max": 0,
+    "temporary_storage_bytes_max": 100000000,
+    "public_artifacts_bytes_max": 5000000
+  }
+}

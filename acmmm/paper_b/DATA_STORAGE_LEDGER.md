@@ -1,3 +1,13 @@
+# DATA_STORAGE_LEDGER.md — ACM MM Paper B PB-N2 (COMPLETE — IMPLEMENTATION_VERIFIED)
+## PB-N2 controlled temporal acquisition value learnability ledger
+- **Start/expected verified remote HEAD:** `1516e9e28097eca272675159e01817f345ff1610`; final closeout commit/push local=remote verified in completion response. **Scope:** synthetic controlled implementation/scoring only; no real data, private caches, HMC, external benchmarks/downloads, neural training, TTA, additional experiments or frozen PB-N1 modifications.
+- **Public artifacts under `acmmm/paper_b/pbn2/`:** frozen spec SHA `52fa3f22...`; strict observation adapter, generator/exact population, experiment runner, unit tests, independent replay; results JSON SHA `2c60fe60...` (`225404` B), results CSV SHA `eb968f63...` (259 data rows), unit tests receipt SHA `4c34f269...`, verification/independent replay receipt SHA `6caa299a...`, factual implementation report; total public PB-N2 artifacts ~0.4 MB (<5 MB cap); no private data/labels/logits/checkpoints/credentials/caches committed.
+- **Temporary public-reference material:** no new PB-N2 downloads/copies; existing PB-N1 CAPE/GDFS snippets 24,500 B (<100 MB); not committed. No dataset/checkpoint acquisition.
+- **Resources actual:** CPU production `0.000024355` + tests `0.000016480` + replay `0.000043075` = `0.000083910` core-h (`0.302075` CPU-s; cap 2 core-h); GPU 0; dataset/checkpoint acquisition 0 B; peak RSS 176,580 KB; public artifacts <5 MB.
+- **Preserved artifacts:** PB-N1 frozen artifacts unchanged; CMJ-R0/CMJ-0C3-H-E/earlier stages unchanged. **STOP after PB-N2.**
+
+---
+
 # DATA_STORAGE_LEDGER.md — ACM MM Paper B PB-N1 (COMPLETE — IMPLEMENTATION_VERIFIED)
 ## PB-N1 synthetic implementation ledger
 - **Start/expected verified remote HEAD:** `35965975de8ec21c6bac2c57818c780cd5754726`; final closeout commit/push local=remote verified in completion response. **Scope:** separate explicitly authorized synthetic implementation stage only; no real data, private caches, HMC evaluation, external dataset downloads, model fitting, tuning, TTA, SIGReg, CMJ-R1 or subsequent PB stages.
