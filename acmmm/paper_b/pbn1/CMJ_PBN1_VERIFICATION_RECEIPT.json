@@ -1,0 +1,284 @@
+{
+  "schema": "cmj-pbn1-verification-receipt-v1",
+  "stage": "PB-N1 \u2014 Budget-Preserving Temporal Acquisition Engine",
+  "status": "IMPLEMENTATION_VERIFIED",
+  "generated_utc": "2026-12-21T22:14:21Z",
+  "spec_sha256": "5a51f970b5741e32b7b0fcd0d7e895cd8e4e0f4bc556d9d9cb31d545e88b4c10",
+  "code_and_artifact_hashes": {
+    "CMJ_PBN1_SPEC_FROZEN.json": "5a51f970b5741e32b7b0fcd0d7e895cd8e4e0f4bc556d9d9cb31d545e88b4c10",
+    "pbn1_schedule.py": "ae841e1c6543608b6f3c95f08b000aa07d9520aba1db4d3a7315b0a5569dc12c",
+    "pbn1_history.py": "230b2a23968c26d7b4a5df9502c4dbac2fa500ecb07db1001cb32c077e473829",
+    "pbn1_predictor.py": "e7299c8a9293ca66ae193677d2dddc07b3033e435d08a126ad734c1c8a8ee5fe",
+    "pbn1_utility.py": "931630b09e52160010f7879597ea9f4148213f0e6cb19136be161754dffd672b",
+    "run_pbn1_production.py": "790f48e99f0c0fcbc1b38e6ade1127ad82c705049a5449d6785771fc54559d23",
+    "test_pbn1.py": "580c5054421418ddc7b625bb51686164e203ab9b58dbd10b7561df00c10f2be3",
+    "independent_replay.py": "f532505e07d181ae8d1bb3c3a6d154634299e8e2b07effed7713342267e815c3",
+    "CMJ_PBN1_PRODUCTION_RESULTS.json": "143c2315bd5a90dffd24ec3d2af119a48e9b422245c4c09cdf56b56e9677e92c",
+    "CMJ_PBN1_UNIT_TESTS_RECEIPT.json": "4ec99db5de1891a955c038bc9bd49dce6b76393c10a616f7c0b1d6f0f886a2e5"
+  },
+  "no_production_imports": true,
+  "tolerances": {
+    "atol": 1e-10,
+    "rtol": 1e-10,
+    "equal_nan": false,
+    "cost_conservation_abs": 1e-12,
+    "zero_info_utility_abs": 1e-12
+  },
+  "case_counts": {
+    "primary_seeds": 3,
+    "primary_valid_exchanges_per_seed": 338,
+    "primary_valid_exchanges_total": 1014,
+    "tiny_valid_exchanges": 5,
+    "zero_info_exchange_controls": {
+      "1": 198,
+      "2": 140
+    },
+    "hand_exchanges": 2,
+    "history_reference_checks": 3,
+    "pre_exchange_prefix_checks": 1014,
+    "numeric_comparisons": 3074,
+    "numeric_elements": 6771
+  },
+  "maximum_errors": {
+    "max_abs": 0.0,
+    "max_rel": 0.0,
+    "max_normalized_tolerance_error": 0.0,
+    "tolerance_violations": 0,
+    "exact_mask_count_order_checks_passed": true
+  },
+  "resource_use": {
+    "cpu_core_hours_total": 0.0006669501122222221,
+    "production_cpu_core_hours": 0.0002597113633333333,
+    "unit_tests_cpu_core_hours": 0.00014771182777777777,
+    "replay_cpu_core_hours": 0.0002595269211111111,
+    "total_cpu_seconds": 2.4010204039999996,
+    "gpu_hours": 0.0,
+    "dataset_checkpoint_acquisition_bytes": 0,
+    "temporary_public_reference_bytes": 24500,
+    "peak_rss_kb": 175296,
+    "public_bytes_measured_before_final_receipt": 438192
+  },
+  "checks": [
+    {
+      "id": "I01",
+      "description": "frozen spec valid and production results bind current spec/code hashes",
+      "passed": true,
+      "detail": {
+        "spec_sha256": "5a51f970b5741e32b7b0fcd0d7e895cd8e4e0f4bc556d9d9cb31d545e88b4c10",
+        "production_sha256": "143c2315bd5a90dffd24ec3d2af119a48e9b422245c4c09cdf56b56e9677e92c",
+        "production_code_files": [
+          "CMJ_PBN1_SPEC_FROZEN.json",
+          "pbn1_history.py",
+          "pbn1_predictor.py",
+          "pbn1_schedule.py",
+          "pbn1_utility.py",
+          "run_pbn1_production.py"
+        ]
+      }
+    },
+    {
+      "id": "I02",
+      "description": "unit tests receipt PASSED with all required synthetic tests",
+      "passed": true,
+      "detail": {
+        "tests_passed": 11,
+        "tests": [
+          "test_spec_frozen",
+          "test_cost_and_count_conservation",
+          "test_invalid_action_rejection",
+          "test_history_invariance_to_future_unobserved_payload_perturbations",
+          "test_predictor_invariance_to_masked_payload_changes",
+          "test_label_isolation",
+          "test_identical_pre_exchange_logits",
+          "test_zero_information_modality_zero_exchange_utility",
+          "test_hand_constructed_beneficial_and_harmful_exchanges",
+          "test_recurrent_downstream_effects",
+          "test_exhaustive_tiny_sequence_enumeration_and_deterministic_replay"
+        ]
+      }
+    },
+    {
+      "id": "I03_2027",
+      "description": "seed 2027 fixture/weights reproduce exact deterministic hashes",
+      "passed": true,
+      "detail": {
+        "X_sha": "f5bd6a8ed1a3c3fb5d61ab11c4e549964af9a78e2c729a64d82cfa126e63081c",
+        "W_sha": "d58cc5abb4201a842995243364a14ee8133fddb1a94c5661f3097f63fe1c0014",
+        "V_sha": "dda5a2758f09c1cec1d448e22ba500c70d22118b934b7ce9feabfcf5492bddd9"
+      }
+    },
+    {
+      "id": "I03_2028",
+      "description": "seed 2028 fixture/weights reproduce exact deterministic hashes",
+      "passed": true,
+      "detail": {
+        "X_sha": "403c9bbd3fa27b7828a937fa2593bd13078333cd8969dc82199d5c14dc6eef8e",
+        "W_sha": "caf50ea3d129cce4851ee8f75f06d803bf00d0c6817f50bcbd713ae6e8afa5dd",
+        "V_sha": "5e25ec1341b024b5ff128b74ee651ef38f15792bbebc034f63804b0eeb0301bc"
+      }
+    },
+    {
+      "id": "I03_2029",
+      "description": "seed 2029 fixture/weights reproduce exact deterministic hashes",
+      "passed": true,
+      "detail": {
+        "X_sha": "ed880abe6f743a9419692ad18fefb1b646dc6502e4291e5d74f5b538a000fb27",
+        "W_sha": "92f2e312e9679cdba59bf4810b457a14839f267b88873bba513718ac8e19c425",
+        "V_sha": "922e026ca91b39314f0e623553a4f3f0fec1b9838a65a011d00958e7be42e3e2"
+      }
+    },
+    {
+      "id": "I04",
+      "description": "all primary seeds schedules/masks/counts/canonical exchange ordering exact; every baseline logit/hidden/loss and all 1014 exchange utilities agree within atol=1e-10 rtol=1e-10",
+      "passed": true,
+      "detail": {
+        "primary_seeds": 3,
+        "total_exchanges": 1014,
+        "exact_masks": true,
+        "exact_counts": true,
+        "exact_canonical_order": true,
+        "seed_stats": {
+          "2027": {
+            "exchange_count": 338,
+            "max_abs_delta": 0.21925339331934324,
+            "fixture_hashes_ok": true,
+            "history_exact": true
+          },
+          "2028": {
+            "exchange_count": 338,
+            "max_abs_delta": 0.2900188172263949,
+            "fixture_hashes_ok": true,
+            "history_exact": true
+          },
+          "2029": {
+            "exchange_count": 338,
+            "max_abs_delta": 0.13997308550097065,
+            "fixture_hashes_ok": true,
+            "history_exact": true
+          }
+        },
+        "max_abs_so_far": 0.0,
+        "max_normalized_so_far": 0.0,
+        "violations": 0,
+        "pre_exchange_prefix_checks": 1014,
+        "pre_exchange_prefix_exact": true
+      }
+    },
+    {
+      "id": "I05",
+      "description": "identical pre-exchange logits invariant independently verified for all primary exchanges",
+      "passed": true,
+      "detail": {
+        "checks": 1014,
+        "exact": true
+      }
+    },
+    {
+      "id": "I06",
+      "description": "independent history invariance to future and unacquired expensive payload perturbations (mask/obs exact)",
+      "passed": true,
+      "detail": {
+        "t": 10,
+        "obs_shape": [
+          11,
+          3,
+          8
+        ],
+        "n_perturbed": 1024
+      }
+    },
+    {
+      "id": "I07",
+      "description": "independent predictor invariance to masked payload changes (exact logits/hidden/masked arrays)",
+      "passed": true,
+      "detail": {
+        "masked_slots": 76,
+        "max_abs_diff": 0.0
+      }
+    },
+    {
+      "id": "I08",
+      "description": "independent label isolation: labels affect only offline loss, not history/predictor outputs",
+      "passed": true,
+      "detail": {
+        "loss_labels_orig": 1.7894539051610014,
+        "loss_labels_shifted": 1.7521464472274217
+      }
+    },
+    {
+      "id": "I09",
+      "description": "zero-information modality controls yield zero exchange utility within 1e-12 (independently recomputed both zeroed modalities)",
+      "passed": true,
+      "detail": {
+        "1": {
+          "count": 198,
+          "max_abs_delta": 0.0
+        },
+        "2": {
+          "count": 140,
+          "max_abs_delta": 0.0
+        }
+      }
+    },
+    {
+      "id": "I10",
+      "description": "hand-constructed beneficial (Delta>0) and harmful (Delta<0) exchanges independently reproduced",
+      "passed": true,
+      "detail": {
+        "beneficial_delta": 0.23926701952975865,
+        "harmful_delta": -0.4807329804702414
+      }
+    },
+    {
+      "id": "I11",
+      "description": "tiny-sequence exhaustive enumeration/order/utilities and deterministic replay agree (5 valid exchanges)",
+      "passed": true,
+      "detail": {
+        "tiny_exchanges": 5,
+        "exact_order": true,
+        "baseline_loss": 2.9090568575803815
+      }
+    },
+    {
+      "id": "I12",
+      "description": "no production modules imported by independent replay",
+      "passed": true,
+      "detail": {
+        "imported_pbn1_modules": []
+      }
+    },
+    {
+      "id": "I13",
+      "description": "all numeric comparisons satisfy atol=1e-10 rtol=1e-10 with zero tolerance violations",
+      "passed": true,
+      "detail": {
+        "comparisons": 3074,
+        "elements": 6771,
+        "max_abs_error": 0.0,
+        "max_rel_error": 0.0,
+        "max_normalized_tolerance_error": 0.0,
+        "violations": 0
+      }
+    },
+    {
+      "id": "I14",
+      "description": "resource limits: CPU <=1 core-hour, GPU 0, acquisition 0 B, temporary storage <=100 MB, public artifacts within 5 MB",
+      "passed": true,
+      "detail": {
+        "production_cpu_core_hours": 0.0002597113633333333,
+        "unit_tests_cpu_core_hours": 0.00014771182777777777,
+        "replay_cpu_core_hours": 0.0002595269211111111,
+        "total_cpu_core_hours": 0.0006669501122222221,
+        "gpu_hours": 0.0,
+        "dataset_checkpoint_acquisition_bytes": 0,
+        "temporary_public_reference_bytes": 24500,
+        "public_bytes_before_receipts": 438192,
+        "peak_rss_kb": 175296
+      }
+    }
+  ],
+  "check_count": 16,
+  "failure_count": 0,
+  "all_checks_passed": true,
+  "final_status": "IMPLEMENTATION_VERIFIED"
+}

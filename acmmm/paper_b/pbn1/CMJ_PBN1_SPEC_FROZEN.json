@@ -1,0 +1,310 @@
+{
+  "schema": "cmj-pbn1-spec-v1",
+  "stage": "PB-N1 \u2014 Budget-Preserving Temporal Acquisition Engine",
+  "status": "FROZEN_BEFORE_EXECUTION",
+  "generated_utc": "2026-12-21T22:10:40Z",
+  "scope": "Synthetic implementation and verification only; no real data, private caches, HMC evaluation, external dataset downloads, model fitting, tuning, TTA, SIGReg, CMJ-R1 or subsequent stages.",
+  "reference_semantics": {
+    "CAPE": {
+      "repo": "https://github.com/dzungdinhh/CAPE",
+      "commit": "cd983aecee5e71fd7059796ee27d487fa88ddbf7",
+      "inspected_paths": [
+        "cape/scoring.py",
+        "cape/deployment.py"
+      ],
+      "inspected_file_sha256": {
+        "cape/scoring.py": "c2e87b57119e0822936604620d2870f4d9dac8f27ba6573d93a4b8cf4f82e8a9",
+        "cape/deployment.py": "93c0f010cf8db9acb31c603fcbb0a75d4810eab852f6d2dfa897139070a6d899"
+      },
+      "implementation_principles": [
+        "scoring.py: temporal prefix mask feature_time <= predicted-visit index and time index channel establish causal temporal masking; future plan acquisitions restricted to feature_time >= visit; past|new & availability defines effective observed features; masked inputs multiply x by effective/prefix; cost is sum over newly planned features of repeated modality costs.",
+        "deployment.py: availability from x_test != 0 when availability_test absent; has_remaining_future_batch restricts to time_index >= current_times; masks update only at the earliest selected future feature time; no retroactive acquisition of past times."
+      ]
+    },
+    "GDFS": {
+      "repo": "https://github.com/iancovert/dynamic-selection",
+      "commit": "e2b6f7403fdac4d217ac2ec5dea96acd60240b60",
+      "inspected_paths": [
+        "dynamic_selection/greedy.py"
+      ],
+      "inspected_file_sha256": {
+        "dynamic_selection/greedy.py": "a9e4b266880625627081840db5b84f8e3781b646d5f793c51bcd7496f3eedadc"
+      },
+      "implementation_principles": [
+        "greedy.py forward: mask_layer(x, m) is applied before selector and predictor so unselected feature values are not observed by either; selected mask is accumulated via torch.max(m, onehot(logits)) with -1e6*m repeat penalty.",
+        "greedy.py forward: mask_layer(x, m) is applied before selector and predictor so unselected feature values are not observed by either; selected mask is accumulated via torch.max(m, onehot(logits)) with -1e6*m repeat penalty. PB-N1 adopts the observed-input masking principle (A[t,m]*X[t,m]) and binary mask accumulation concept; the exchange engine is our own specification and no baseline reproduction is performed."
+      ]
+    }
+  },
+  "inputs": {
+    "X": {
+      "shape": "[T, M, D]",
+      "dtype": "float64",
+      "finite_required": true
+    },
+    "A": {
+      "shape": "[T, M]",
+      "dtype": "int8 binary values {0,1}",
+      "finite_required": true
+    },
+    "costs": {
+      "shape": "[M]",
+      "dtype": "float64",
+      "strictly_positive_finite_required": true
+    },
+    "labels": {
+      "shape": "[T]",
+      "dtype": "int64",
+      "values": "0..C-1 for loss only; never accepted by history/predictor"
+    },
+    "modality_order": "m=0 cheap always-observed; m=1..M-1 expensive modalities",
+    "minimum_dimensions": {
+      "T": 1,
+      "M": 2,
+      "D": 1,
+      "classes": 2
+    }
+  },
+  "schedule": {
+    "definition": "reference periodic schedule: A[t,0]=1 for all t; for m>0, A[t,m]=1 iff t % stride[m] == phase[m]",
+    "stride_validation": "positive integer per modality",
+    "phase_validation": "integer in [0, stride[m]) per modality",
+    "allow_arbitrary_A_for_exchange_validation": true,
+    "total_cost": "C(A)=sum_{t=0..T-1} sum_{m=0..M-1} A[t,m]*costs[m] in float64"
+  },
+  "exchange": {
+    "definition": "A' = A + e(t,m) - e(s,m)",
+    "requirements": [
+      "m > 0",
+      "0 <= t < s < T",
+      "A[t,m] == 0",
+      "A[s,m] == 1"
+    ],
+    "conservation_and_invariants": [
+      "identical shape/dtype-compatible binary masks with values {0,1}",
+      "exact per-modality observation counts: sum_t A'[t,m] == sum_t A[t,m] for every m",
+      "equal total cost: abs(C(A')-C(A)) <= 1e-12",
+      "cheap modality unchanged: A'[:,0] == A[:,0]",
+      "unchanged past: A'[:t,:] == A[:t,:] and only cells (t,m),(s,m) differ: A'[t,m]=1, A'[s,m]=0, all other cells equal",
+      "reject invalid exchange with ValueError"
+    ],
+    "canonical_enumeration_order": "sorted lexicographically by (t, s, m) with t<s and m>0",
+    "utilities": "Delta(t,s,m)=L(A)-L(A'); positive means exchange lowers loss"
+  },
+  "causal_history": {
+    "definition": "pre-decision H_t for time t includes cheap modality m=0 observations and mask for times 0..t inclusive, previously acquired expensive m>0 observations/mask strictly before t (times 0..t-1 where A[u,m]=1), zero for all excluded entries, integer times 0..t, costs copy, and full known reference schedule (binary mask, no payload).",
+    "mask_rule": "mask[u,0]=1 for 0<=u<=t; mask[u,m]=A[u,m] for m>0 and 0<=u<t; mask[t,m]=0 for m>0; mask[u,m]=0 for u>t not represented",
+    "payload_rule": "obs = X * mask[:,:,None] (float64), allocated only for shape (t+1,M,D); future/unacquired expensive payload is never copied or referenced",
+    "explicit_exclusions": [
+      "all times > t",
+      "unacquired expensive values including current time t for m>0",
+      "labels"
+    ],
+    "history_fields": [
+      "t",
+      "obs",
+      "mask",
+      "times",
+      "costs",
+      "reference_schedule"
+    ]
+  },
+  "predictor": {
+    "decay": 0.8,
+    "hidden_state_initial": "zeros(H) float64",
+    "recurrence": "h_t = 0.8*h_{t-1} + sum_{m=0..M-1} (A[t,m]*X[t,m]) @ W[m]",
+    "masked_payload_rule": "use np.where(A[t,m] != 0, X[t,m], 0.0) before weighting; masked values must never affect output",
+    "logits": "logits_t = h_t @ V, shape [T, C] float64",
+    "weights_generation": {
+      "rng": "numpy.random.Generator(numpy.random.PCG64(seed))",
+      "draw_order": [
+        "W array shape (M,D,H) = rng.standard_normal((M,D,H)) / sqrt(D)",
+        "V array shape (H,C) = rng.standard_normal((H,C)) / sqrt(H)",
+        "X array shape (T,M,D) = rng.standard_normal((T,M,D))",
+        "labels shape (T,) = rng.integers(0,C,size=T,dtype=int64)"
+      ],
+      "seed_role": "same PCG64 seed drives weights, fixture X and labels in the stated order (no additional RNG draws); weights are float64 frozen per seed"
+    },
+    "loss": {
+      "name": "mean stable softmax cross-entropy in natural log nats",
+      "per_step": "m_t=max_c logits[t,c]; lse_t=m_t+log(sum_c exp(logits[t,c]-m_t)); ce_t=lse_t-logits[t,y_t]",
+      "sequence": "L(A)=mean_t ce_t float64",
+      "label_isolation": "labels accepted only by loss function after logits/history are computed"
+    }
+  },
+  "fixtures": {
+    "primary": {
+      "T": 48,
+      "M": 3,
+      "D": 8,
+      "hidden": 16,
+      "classes": 4,
+      "costs": [
+        1.0,
+        4.0,
+        10.0
+      ],
+      "strides": [
+        1,
+        4,
+        6
+      ],
+      "phases": [
+        0,
+        0,
+        0
+      ],
+      "seeds": [
+        2027,
+        2028,
+        2029
+      ],
+      "zero_info_controls": "separately copy seed-2027 fixture and set X[:,1,:]=0 or X[:,2,:]=0; all valid m exchanges must have |Delta| <= 1e-12"
+    },
+    "tiny_enumeration": {
+      "T": 6,
+      "M": 3,
+      "D": 2,
+      "hidden": 3,
+      "classes": 3,
+      "costs": [
+        1.0,
+        3.0,
+        7.0
+      ],
+      "strides": [
+        1,
+        2,
+        3
+      ],
+      "phases": [
+        0,
+        0,
+        0
+      ],
+      "seed": 2027
+    },
+    "hand_exchange": {
+      "T": 4,
+      "M": 2,
+      "D": 1,
+      "hidden": 1,
+      "classes": 2,
+      "costs": [
+        1.0,
+        4.0
+      ],
+      "A": [
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "X_cheap": "zeros(T,D)",
+      "X_expensive": "ones(T,D)",
+      "W0": [
+        [
+          0.0
+        ]
+      ],
+      "W1": [
+        [
+          1.0
+        ]
+      ],
+      "V": [
+        [
+          1.0,
+          -1.0
+        ]
+      ],
+      "exchange": {
+        "t": 1,
+        "s": 3,
+        "m": 1
+      },
+      "beneficial_labels": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "harmful_labels": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "expected_signs": {
+        "beneficial": "Delta > 0",
+        "harmful": "Delta < 0"
+      }
+    }
+  },
+  "tolerances": {
+    "independent_replay": "np.allclose(production, reference, atol=1e-10, rtol=1e-10, equal_nan=False) for all numeric arrays/scalars",
+    "exchange_cost_conservation_abs": 1e-12,
+    "zero_info_modality_exchange_utility_abs": 1e-12,
+    "exact": [
+      "masks",
+      "shapes",
+      "counts",
+      "canonical exchange ordering",
+      "labels/history isolation checks",
+      "masked-payload invariance"
+    ]
+  },
+  "required_unit_tests": [
+    "cost_and_count_conservation",
+    "invalid_action_rejection",
+    "history_invariance_to_future_unobserved_payload_perturbations",
+    "predictor_invariance_to_masked_payload_changes",
+    "label_isolation",
+    "identical_pre_exchange_logits",
+    "zero_information_modality_zero_exchange_utility",
+    "hand_constructed_beneficial_and_harmful_exchanges",
+    "recurrent_downstream_effects",
+    "exhaustive_tiny_sequence_enumeration_and_deterministic_replay"
+  ],
+  "deliverables": {
+    "modules": [
+      "pbn1_schedule.py",
+      "pbn1_history.py",
+      "pbn1_predictor.py",
+      "pbn1_utility.py"
+    ],
+    "runner": "run_pbn1_production.py",
+    "unit_tests": "test_pbn1.py",
+    "independent_replay": "independent_replay.py",
+    "receipts": [
+      "CMJ_PBN1_UNIT_TESTS_RECEIPT.json",
+      "CMJ_PBN1_INDEPENDENT_REPLAY_RECEIPT.json",
+      "CMJ_PBN1_VERIFICATION_RECEIPT.json"
+    ],
+    "production_results": "CMJ_PBN1_PRODUCTION_RESULTS.json",
+    "implementation_report": "CMJ_PBN1_IMPLEMENTATION_REPORT.md"
+  },
+  "resources": {
+    "cpu_core_hours_max": 1.0,
+    "gpu_hours_max": 0.0,
+    "dataset_checkpoint_acquisition_bytes_max": 0,
+    "temporary_storage_bytes_max": 100000000,
+    "public_artifacts_bytes_max": 5000000
+  },
+  "final_status_allowed": [
+    "IMPLEMENTATION_VERIFIED",
+    "TECHNICAL_BLOCKER"
+  ]
+}

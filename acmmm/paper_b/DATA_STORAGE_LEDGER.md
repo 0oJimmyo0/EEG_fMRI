@@ -1,3 +1,13 @@
+# DATA_STORAGE_LEDGER.md — ACM MM Paper B PB-N1 (COMPLETE — IMPLEMENTATION_VERIFIED)
+## PB-N1 synthetic implementation ledger
+- **Start/expected verified remote HEAD:** `35965975de8ec21c6bac2c57818c780cd5754726`; final closeout commit/push local=remote verified in completion response. **Scope:** separate explicitly authorized synthetic implementation stage only; no real data, private caches, HMC evaluation, external dataset downloads, model fitting, tuning, TTA, SIGReg, CMJ-R1 or subsequent PB stages.
+- **Public artifacts under `acmmm/paper_b/pbn1/`:** frozen spec SHA `5a51f970...`; four modules + production runner + unit tests + independent replay; production results SHA `143c2315...` (`359,189 B`); unit tests receipt SHA `4ec99db5...`; independent replay/verification receipts; factual implementation report. Total public PB-N1 artifacts ~0.46 MB (<5 MB cap); no private data/labels/logits/checkpoints/credentials/caches committed.
+- **Temporary public-reference material:** CAPE/GDFS pinned raw source snippets inspected under cache temp directory: 24,500 B (<100 MB limit); not committed; no dataset/checkpoint acquisition.
+- **Resources actual:** CPU production `0.000259711` + tests `0.000147712` + replay `0.000259527` = `0.000666950` core-h (2.401 CPU-s; cap 1 core-h); GPU 0; dataset/checkpoint acquisition 0 B; peak RSS 175,296 KB; public artifacts <5 MB.
+- **Preserved artifacts:** CMJ-0A–0C3-H-E and CMJ-R0 artifacts unchanged by PB-N1. **STOP after PB-N1.**
+
+---
+
 # DATA_STORAGE_LEDGER.md — ACM MM Paper B CMJ-R0 (COMPLETE — NO_QUALIFIED_DIRECTION)
 ## CMJ-R0 research/documentation ledger
 - **Start/expected verified remote HEAD:** `effc16c644d993a5c2ae4a548991a51a49aeea30`; final closeout commit/push local=remote verified in completion response. **Scope:** research/documentation only; no experiments, private data/cache inspection, new acquisition, validation rescoring, dev_test/sealed access, CMJ-R1 execution, CMJ-0M or CMJ-1.

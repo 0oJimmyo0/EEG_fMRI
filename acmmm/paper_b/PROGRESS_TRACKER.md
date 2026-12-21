@@ -1,3 +1,18 @@
+# PROGRESS_TRACKER.md — ACM MM Paper B PB-N1 (COMPLETE — IMPLEMENTATION_VERIFIED)
+
+**Stage:** PB-N1 — Budget-Preserving Temporal Acquisition Engine (synthetic implementation only)
+**Final status:** **`IMPLEMENTATION_VERIFIED`**; start/expected verified HEAD `35965975de8ec21c6bac2c57818c780cd5754726`; final closeout commit/push local=remote verified in completion response.
+| Task | Required work | Status | Evidence |
+|---|---|---|---|
+| Spec/reference | Freeze implementation specification/config before execution; inspect CAPE/GDFS pinned reference sources for temporal masking/cost and observed-input masking | COMPLETE | `CMJ_PBN1_SPEC_FROZEN.json` SHA `5a51f970...`; CAPE `cd983aec...` `cape/scoring.py`,`cape/deployment.py`; GDFS `e2b6f740...` `dynamic_selection/greedy.py`; inspected hashes recorded; no copies committed |
+| Task 1 | Schedule engine: float64 costs, periodic stride/phase schedule, cheap m=0, single-exchange validation/conservation/invalid rejection | COMPLETE | `pbn1_schedule.py`; `test_cost_and_count_conservation`, `test_invalid_action_rejection` PASS; 338/seed valid exchanges |
+| Task 2 | Causal history/predictor/utility: H_t excludes future/unobserved/labels; frozen recurrence predictor/masked payload/stable CE; exhaustive exchange utility with full recurrent recompute | COMPLETE | `pbn1_history.py`, `pbn1_predictor.py`, `pbn1_utility.py`, `run_pbn1_production.py`; `CMJ_PBN1_PRODUCTION_RESULTS.json` SHA `143c2315...` |
+| Task 3 | Synthetic verification primary fixtures seeds 2027–2029, 10 required test categories, independent replay without production imports, exact masks/counts and atol/rtol 1e-10 | COMPLETE | Unit tests **11/11 PASSED** (`CMJ_PBN1_UNIT_TESTS_RECEIPT.json` SHA `4ec99db5...`); independent replay **16/16 checks**, max abs/rel/normalized errors `0.0`, violations `0`, `IMPLEMENTATION_VERIFIED`; tiny enumeration 5; zero-info max |Delta| 0; hand beneficial/harmful signs verified |
+| Closeout | Report, governance updates, resource accounting, commit/push | COMPLETE | `CMJ_PBN1_IMPLEMENTATION_REPORT.md`, `CMJ_PBN1_VERIFICATION_RECEIPT.json`; CPU 0.000666950 core-h total, GPU 0, acquisition 0 B, temp refs 24,500 B, public <5 MB; final commit/push in completion response |
+- **Stop:** STOP after PB-N1; no scientific decisions, recommendations, literature review, subsequent stages, real/private data, HMC evaluation, external downloads, model fitting, tuning, TTA, SIGReg or CMJ-R1. Historical trackers below preserved.
+
+---
+
 # PROGRESS_TRACKER.md — ACM MM Paper B CMJ-R0 (COMPLETE — NO_QUALIFIED_DIRECTION)
 
 **Stage:** CMJ-R0 — Paper B Research Redirection and Novelty Audit
