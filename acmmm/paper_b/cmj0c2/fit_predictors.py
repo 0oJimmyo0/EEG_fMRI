@@ -157,6 +157,7 @@ def main():
             xmean, xstd = C.standardize_fit(X_fit); ymean, ystd = C.standardize_fit(Y_fit)
             Xs_fit = std_apply(X_fit, xmean, xstd); Ys_fit = std_apply(Y_fit, ymean, ystd)
             Xs_sel = std_apply(X_sel, xmean, xstd)
+            Ys_sel = std_apply(Y_sel, ymean, ystd)
             sel_subj = subject_of_epoch[sel_idx]
             ridge_eval = {}
             # sklearn Ridge objective semantics: center standardized X/Y, minimize ||Yc-XcW||^2 + lam||W||^2, unpenalized intercept.

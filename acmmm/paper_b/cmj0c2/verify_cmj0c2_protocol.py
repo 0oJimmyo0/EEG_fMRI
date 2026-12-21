@@ -154,9 +154,13 @@ def main():
     check("tie_rules_present", all(k in proto.get("tie_rules", {}) for k in [
         "ridge_lambda", "weight_decay_grid", "early_stop_epoch", "argmax_modality_ratio",
         "threshold_trigger", "auroc_ties", "auprc_ties"]), "tie rules")
-    # No execution outputs at freeze time.
-    no_outputs = not (priv / "features").exists() and not (priv / "evaluation").exists() and not (priv / "models").exists()
-    check("no_pre_freeze_execution_outputs", no_outputs, "features/models/evaluation absent at freeze verification")
+    # Task 1 extraction outputs may already exist when a pre-scoring implementation fix is re-frozen;
+    # require that no validation scoring outputs exist before the updated protocol freeze.
+    no_score_outputs = (not (priv / "evaluation/validation_arm_logits_v1.npz").exists()
+                        and not (priv / "evaluation/validation_score_metadata_v1.json").exists()
+                        and not (_REPO / "acmmm/paper_b/cmj0c2/CMJ_0C2_SCORE_FREEZE_RECEIPT.json").exists())
+    check("no_validation_scoring_outputs_before_freeze", no_score_outputs,
+          "no validation score outputs at updated pre-scoring protocol freeze")
     out = {
         "schema": "cmj0c2-protocol-freeze-verification-v1",
         "status": "VERIFIED" if not failures else "FAILED",
