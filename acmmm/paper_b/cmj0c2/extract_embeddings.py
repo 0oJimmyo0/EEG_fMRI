@@ -44,7 +44,8 @@ def verify_protocol(proto: dict, proto_path: Path):
     if bad:
         raise RuntimeError(f"frozen code hash mismatch: {bad}")
     rm = _HERE / "CMJ_0C2_ROLE_MANIFEST.json"
-    if C.sha256_file(rm) != proto.get("role_manifest_sha256"):
+    expected_role_sha = proto.get("role_manifest", {}).get("sha256", proto.get("role_manifest_sha256"))
+    if C.sha256_file(rm) != expected_role_sha:
         raise RuntimeError("role manifest hash mismatch")
 
 
