@@ -1,3 +1,13 @@
+# DATA_STORAGE_LEDGER.md — ACM MM Paper B CMJ-R0 (COMPLETE — NO_QUALIFIED_DIRECTION)
+## CMJ-R0 research/documentation ledger
+- **Start/expected verified remote HEAD:** `effc16c644d993a5c2ae4a548991a51a49aeea30`; final closeout commit/push local=remote verified in completion response. **Scope:** research/documentation only; no experiments, private data/cache inspection, new acquisition, validation rescoring, dev_test/sealed access, CMJ-R1 execution, CMJ-0M or CMJ-1.
+- **Public artifacts under `acmmm/paper_b/cmjr0/`:** historical closeout, literature/evidence matrix MD+JSON, candidate comparison, recommendation, verification script/receipt — well below 5 MB public documentation cap; no third-party code copies, no private data/labels/logits/checkpoints/credentials/caches committed. Governance updates in root MEMORY/AGENTS and Paper B handoff/decision/progress/ledger.
+- **Temporary public-reference material:** arXiv API metadata/HTML, public proceedings/project pages and official repo metadata/README/key code snippets under approved cache temp directory: ~11.4 MB (<250 MB cap); not committed; no datasets/checkpoints acquired.
+- **Resources actual conservative:** CPU ≤0.05 core-h (cap 1 core-h; local CPU lightweight parsing/web inspection/documentation only); GPU 0; dataset/checkpoint acquisition 0 B; no Slurm/GPU jobs.
+- **Preserved artifacts:** CMJ-0A–0C3-H-E frozen public/private artifacts unchanged; pointwise erratum only in active governance docs (frozen validation JSON `9a22ebc5...`, replay receipt `7c4fe093...`, final report unchanged). **Stop for researcher review.**
+
+---
+
 # DATA_STORAGE_LEDGER.md — ACM MM Paper B CMJ-0C3-H-E (COMPLETE — VERIFIED CLOSEOUT)
 ## CMJ-0C3-H-E recovery execution ledger (complete; failed artifacts preserved unchanged)
 - **Start/expected remote HEAD:** `5dc10c9033e3d92ad67d4b1b5fbaaf844ab9e764`; final closeout commit/push local=remote verified in completion response. **Scope:** amendments A/B freeze, label-free action computation, label-isolated analyzer, independent replay, final report; no dev_test/sealed access; GPU 0; dataset acquisition 0 B; no refitting/new feature extraction/ridge-grid/online adaptation/SIGReg/CMJ-0C3-E/CMJ-0M/CMJ-1.

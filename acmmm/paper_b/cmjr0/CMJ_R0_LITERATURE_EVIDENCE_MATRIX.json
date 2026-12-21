@@ -1,0 +1,816 @@
+{
+  "schema": "cmj-r0-literature-evidence-matrix-v1",
+  "stage": "CMJ-R0 \u2014 Paper B Research Redirection and Novelty Audit",
+  "retrieval_date": "2026-12-21",
+  "scope": "Primary-literature and official-implementation audit for temporal correlation, simultaneous label/covariate shift, multimodal TTA, synchronization/temporal order, cross-modal predictive learning, proxy identification, adaptation safety and semantic preservation. No third-party code or datasets committed.",
+  "evidence_policy": "Every reference states verified venue/URL/code pin where available and marks missing code or unverified venue explicitly. Web-search snippets were used for discovery; claims below are grounded in arXiv API metadata/HTML, proceedings/project pages, and pinned official repositories inspected in temporary public-reference storage.",
+  "mandatory_starting_references": [
+    "NOTE",
+    "Label Shift Adapter",
+    "UnMix-TNS",
+    "READ",
+    "Latte",
+    "Proxy Methods",
+    "PSDNorm",
+    "BriMPR",
+    "OATTA",
+    "DASP",
+    "MG-MTTA",
+    "Identifiability",
+    "FIRE",
+    "AdaPGC"
+  ],
+  "official_code_starting_points": {
+    "NOTE": {
+      "repo": "https://github.com/TaesikGong/NOTE",
+      "commit": "a714a2a2a9406903ba787b0bc240a95dd0342de5"
+    },
+    "unmixtns": {
+      "repo": "https://github.com/devavratTomar/unmixtns",
+      "commit": "8245340e711835c1d5738d36656ec003c9bd5d65"
+    },
+    "READ": {
+      "repo": "https://github.com/XLearning-SCU/2024-ICLR-READ",
+      "commit": "2f11912fe6959535928ba5754ce4d5a2cb2661b7"
+    },
+    "Latte": {
+      "repo": "https://github.com/AronCao49/Latte",
+      "commit": "15b7e69d646ba33153b634556bc82601993f10df"
+    },
+    "ttab": {
+      "repo": "https://github.com/LINs-lab/ttab",
+      "commit": "19cb3ce4e1a64a42f3b79bbce654bd5f8fb12421"
+    }
+  },
+  "category_coverage": [
+    "temporal_correlation",
+    "label_covariate_shift",
+    "multimodal_tta",
+    "physiological_temporal",
+    "temporal_order",
+    "proxy_identification",
+    "identifiability",
+    "adaptation_safety",
+    "evaluation_methodology"
+  ],
+  "references": [
+    {
+      "key": "NOTE",
+      "title": "NOTE: Robust Continual Test-time Adaptation Against Temporal Correlation",
+      "venue": "NeurIPS 2022",
+      "venue_evidence": "NeurIPS proceedings page and arXiv comment \"NeurIPS 2022 camera-ready version\" verified",
+      "arxiv": "2208.05117",
+      "urls": [
+        "https://arxiv.org/abs/2208.05117",
+        "https://proceedings.neurips.cc/paper_files/paper/2022/hash/ae6c7dbd9429b3a75c41b5fb47e57c9e-Abstract-Conference.html"
+      ],
+      "category": "temporal_correlation",
+      "code": {
+        "status": "official_repo_verified",
+        "repo": "https://github.com/TaesikGong/NOTE",
+        "commit": "a714a2a2a9406903ba787b0bc240a95dd0342de5",
+        "license": "MIT",
+        "paths": [
+          "learner/note.py",
+          "eval_script.py",
+          "main.py",
+          "note.yml"
+        ]
+      },
+      "assumptions": "Temporal correlation (non-i.i.d. test streams) breaks BN statistics and online adaptation; online evaluation can be batch-based or batch-free with IABN/PBRS; test stream ordering matters.",
+      "eval_ordering": "Explicit online/offline flags and temporally correlated vs i.i.d. stream modes in code; batch-based or single-instance inference.",
+      "compute_benchmark": "CIFAR10-C/CIFAR100-C/ImageNet-C and real distribution shifts; GPU experiments (exact hardware not extracted).",
+      "overlap": "Temporal-correlation correction via instance-aware normalization and prediction-balanced replay; preempts generic temporal-correlation robustness claims.",
+      "source": "arXiv metadata/HTML + NeurIPS page + pinned repo README/code"
+    },
+    {
+      "key": "Label Shift Adapter",
+      "title": "Label Shift Adapter for Test-Time Adaptation under Covariate and Label Shifts",
+      "venue": "ICCV 2023",
+      "venue_evidence": "CVF Open Access page and arXiv comment \"Accepted to ICCV 2023\" verified",
+      "arxiv": "2308.08810",
+      "urls": [
+        "https://arxiv.org/abs/2308.08810",
+        "https://openaccess.thecvf.com/content/ICCV2023/html/Park_Label_Shift_Adapter_for_Test-Time_Adaptation_under_Covariate_and_Label_ICCV_2023_paper.html"
+      ],
+      "category": "label_covariate_shift",
+      "code": {
+        "status": "no_official_code_verified",
+        "repo": null,
+        "commit": null,
+        "license": null,
+        "paths": [],
+        "notes": "No author-linked public code URL found in arXiv HTML; repo search did not verify an official implementation."
+      },
+      "assumptions": "Covariate and label shifts coexist; target label distribution estimated from unlabeled batch; batch-by-batch inference; source/target label imbalance.",
+      "eval_ordering": "Batch-based TTA with batch size 64; adaptation per test batch, no strict temporal-order identifiability claim.",
+      "compute_benchmark": "CIFAR10-C/CIFAR100-C/ImageNet-C/VisDA-C/OfficeHome/DomainNet; NVIDIA RTX A5000 GPU reported.",
+      "overlap": "Target label-prior adaptation under covariate+label shift; preempts generic label-shift adapter/fusion claims.",
+      "source": "arXiv metadata/HTML + CVF page + web search"
+    },
+    {
+      "key": "UnMix-TNS",
+      "title": "Un-Mixing Test-Time Normalization Statistics: Combatting Label Temporal Correlation",
+      "venue": "ICLR 2024",
+      "venue_evidence": "ICLR proceedings/poster page and arXiv metadata verified",
+      "arxiv": "2401.08328",
+      "urls": [
+        "https://arxiv.org/abs/2401.08328",
+        "https://proceedings.iclr.cc/paper_files/paper/2024/hash/de08b3ee7c0043a76ee4a44fe68e90bc-Abstract-Conference.html"
+      ],
+      "category": "temporal_correlation",
+      "code": {
+        "status": "official_repo_verified",
+        "repo": "https://github.com/devavratTomar/unmixtns",
+        "commit": "8245340e711835c1d5738d36656ec003c9bd5d65",
+        "license": null,
+        "paths": [
+          "tta_experiments/unmixtns.py",
+          "tta_experiments/methods/note.py",
+          "tta_experiments/cfgs/"
+        ]
+      },
+      "assumptions": "Label temporal correlation skews BN statistics; per-instance statistics can be recalibrated by mixing K components updated online with similar instances.",
+      "eval_ordering": "Online adaptation over correlated classification streams; batch size 64 and K=16 in reported setup; integrates into existing TTA methods.",
+      "compute_benchmark": "CIFAR/ImageNet corruption benchmarks; NVIDIA GeForce RTX 3080 reported; multi-component memory overhead.",
+      "overlap": "Online unmixing of BN statistics for non-i.i.d. temporal correlation; strong preemption for temporal-normalization claims.",
+      "source": "arXiv metadata/HTML + ICLR page + pinned repo code"
+    },
+    {
+      "key": "READ",
+      "title": "Test-time Adaptation against Multi-modal Reliability Bias",
+      "venue": "ICLR 2024",
+      "venue_evidence": "OpenReview/ICLR page and official repo README verified",
+      "arxiv": null,
+      "urls": [
+        "https://openreview.net/pdf?id=TPZRq4FALB",
+        "https://github.com/XLearning-SCU/2024-ICLR-READ"
+      ],
+      "category": "multimodal_tta",
+      "code": {
+        "status": "official_repo_verified",
+        "repo": "https://github.com/XLearning-SCU/2024-ICLR-READ",
+        "commit": "2f11912fe6959535928ba5754ce4d5a2cb2661b7",
+        "license": null,
+        "paths": [
+          "TTA/READ.py",
+          "run_read.py",
+          "models/"
+        ]
+      },
+      "assumptions": "Modality reliability bias: corrupted modality remains available but less informative; self-adaptive attention fusion + robust entropy adaptation handle reliability-bias shifts.",
+      "eval_ordering": "Online batch TTA (batch size 64 in run_read.py); multimodal audio-video action recognition corruption benchmarks; episodic/reset logic present in code.",
+      "compute_benchmark": "Multimodal action recognition benchmarks; GPU required (batch 64); exact hardware not extracted.",
+      "overlap": "Reliability-aware multimodal fusion and adaptation; direct preemption for modality-reliability gating claims.",
+      "source": "Official repo README/code + OpenReview/ICLR page + web search"
+    },
+    {
+      "key": "Latte",
+      "title": "Reliable Spatial-Temporal Voxels for Multi-Modal Test-Time Adaptation",
+      "venue": "ECCV 2024",
+      "venue_evidence": "ECVA ECCV 2024 OpenAccess PDF link in official repo README and Springer chapter verified; arXiv 2403.06461 updated to Latte++/interactive version",
+      "arxiv": "2403.06461",
+      "urls": [
+        "https://www.ecva.net/papers/eccv_2024/papers_ECCV/papers/04076.pdf",
+        "https://arxiv.org/abs/2403.06461",
+        "https://github.com/AronCao49/Latte"
+      ],
+      "category": "multimodal_tta",
+      "code": {
+        "status": "official_repo_verified",
+        "repo": "https://github.com/AronCao49/Latte",
+        "commit": "15b7e69d646ba33153b634556bc82601993f10df",
+        "license": "Apache-2.0",
+        "paths": [
+          "latte/models/",
+          "latte/data/",
+          "configs/a2d2_semantic_kitti/",
+          "configs/nuscenes/"
+        ]
+      },
+      "assumptions": "Multi-modal 3D segmentation sequences have spatial-temporal correlations; estimated poses and reliable cross-modal voxels supply pseudo-label/consistency signals online; per-frame temporal stability assumed.",
+      "eval_ordering": "Online multi-frame sequence adaptation with temporal voxel retrieval; separate dataset configs for A2D2/SemanticKITTI/NuScenes/SynTHIA.",
+      "compute_benchmark": "3D multi-modal segmentation; RTX 3090 reported for main experiments; heavy voxel/sequence memory.",
+      "overlap": "Spatial-temporal reliable voxels and cross-modal pseudo-label adaptation; preempts temporal-consistency/mm-TTA pairing claims.",
+      "source": "arXiv metadata/HTML + official repo README/code + ECVA link"
+    },
+    {
+      "key": "Proxy Methods",
+      "title": "Proxy Methods for Domain Adaptation",
+      "venue": "AISTATS 2024",
+      "venue_evidence": "PMLR v238 and AISTATS virtual page verified; official repo stair-lab/ProxyDA (koyejo-lab URL redirects) verified",
+      "arxiv": "2403.07442",
+      "urls": [
+        "https://arxiv.org/abs/2403.07442",
+        "https://proceedings.mlr.press/v238/tsai24b.html",
+        "https://github.com/stair-lab/ProxyDA"
+      ],
+      "category": "proxy_identification",
+      "code": {
+        "status": "official_repo_verified",
+        "repo": "https://github.com/stair-lab/ProxyDA (koyejo-lab/ProxyDA redirects)",
+        "commit": "b529d9ba59bbf2105351ca698f8f905dbeda30ea",
+        "license": "MIT",
+        "paths": [
+          "KPLA/",
+          "README.md"
+        ]
+      },
+      "assumptions": "Latent confounder shifts both covariates and labels so neither covariate nor label shift holds; proxies of latent confounder satisfy proximal causal completeness/exclusion conditions; i.i.d. samples per domain; offline/two-stage kernel estimation.",
+      "eval_ordering": "Offline domain adaptation / two-stage kernel estimation, not online streaming or temporal-order identification.",
+      "compute_benchmark": "Synthetic/regression and image domain-adaptation experiments; kernel estimation scales with sample size; no online latency target.",
+      "overlap": "Identifies latent-shift adaptation with proxy variables under explicit causal assumptions; preempts generic proxy identification claims for latent domain shift.",
+      "source": "arXiv metadata/HTML + PMLR page + pinned repo"
+    },
+    {
+      "key": "PSDNorm",
+      "title": "PSDNorm: Test-Time Temporal Normalization for Deep Learning in Sleep Staging",
+      "venue": "ICLR 2026 per official repo README; arXiv v3 (no arXiv comment/jref)",
+      "venue_evidence": "Official repo README states published at ICLR 2026; arXiv 2503.04582 metadata verified; publication venue not separately confirmed on ICLR page in this audit",
+      "arxiv": "2503.04582",
+      "urls": [
+        "https://arxiv.org/abs/2503.04582",
+        "https://github.com/tgnassou/PSDNorm"
+      ],
+      "category": "physiological_temporal",
+      "code": {
+        "status": "official_repo_verified",
+        "repo": "https://github.com/tgnassou/PSDNorm",
+        "commit": "73b898a0d7474dd35cde2e890845c2f3fa394850",
+        "license": "BSD-3-Clause",
+        "paths": [
+          "temporal_norm/",
+          "README.md"
+        ]
+      },
+      "assumptions": "EEG sleep staging shifts across subjects/institutions/devices; feature maps have temporal autocorrelation and non-stationarity; PSDNorm applies Monge/Wasserstein temporal alignment and running PSD normalization; Gaussian/stationarity assumptions discussed by authors.",
+      "eval_ordering": "Test-time normalization evaluated leave-one-dataset-out on sleep staging with temporal windows; whether windows are strictly causal/streaming was not confirmed from extracted text/code paths.",
+      "compute_benchmark": "10K subjects across 10 sleep datasets (NSRR); U-Net/transformer backbones; GPU training/large-scale benchmark.",
+      "overlap": "Temporal normalization for EEG sleep staging under domain shift; direct preemption for temporal-context normalization claims on sleep EEG.",
+      "source": "arXiv metadata/HTML + official repo README/tree"
+    },
+    {
+      "key": "BriMPR",
+      "title": "Bridging Modalities via Progressive Re-alignment for Multimodal Test-Time Adaptation",
+      "venue": "AAAI 2026 (Oral) per arXiv comment",
+      "venue_evidence": "arXiv metadata comment \"Accepted by AAAI 2026 (Oral)\" verified; official repo pinned",
+      "arxiv": "2511.22862",
+      "urls": [
+        "https://arxiv.org/abs/2511.22862",
+        "https://github.com/Luchicken/BriMPR"
+      ],
+      "category": "multimodal_tta",
+      "code": {
+        "status": "official_repo_verified",
+        "repo": "https://github.com/Luchicken/BriMPR",
+        "commit": "fe7bcac3c799ac78dbe0eb54c7c8bd327104d221",
+        "license": "MIT",
+        "paths": [
+          "README.md"
+        ]
+      },
+      "assumptions": "Varying modality shift causes coupling of unimodal shallow feature shift and cross-modal semantic misalignment; prompt-based unimodal calibration plus progressive cross-modal re-alignment; online unlabeled test streams.",
+      "eval_ordering": "Online multimodal TTA; corruption-based and real-world multimodal shift benchmarks.",
+      "compute_benchmark": "Multimodal shift and real-world shift benchmarks; GPU training/adaptation; exact hardware not extracted.",
+      "overlap": "Progressive prompt/feature calibration and cross-modal semantic realignment; preempts method-level cross-modal alignment approaches.",
+      "source": "arXiv metadata/HTML + pinned repo README"
+    },
+    {
+      "key": "OATTA",
+      "title": "Order-Aware Test-Time Adaptation: Leveraging Temporal Dynamics for Robust Streaming Inference",
+      "venue": "arXiv preprint 2601.21012v1 (no peer-reviewed venue comment verified)",
+      "venue_evidence": "arXiv metadata (comment only \"18 pages, 4 figures\") and HTML verified; no official code link found",
+      "arxiv": "2601.21012",
+      "urls": [
+        "https://arxiv.org/abs/2601.21012"
+      ],
+      "category": "temporal_order",
+      "code": {
+        "status": "no_official_code_verified",
+        "repo": null,
+        "commit": null,
+        "license": null,
+        "paths": [],
+        "notes": "No author-linked code URL found in arXiv HTML; DBLP record is CoRR only."
+      },
+      "assumptions": "Temporal dynamics provide supervisory signal; test-time adaptation as gradient-free recursive Bayesian estimation with learned dynamic transition matrix as temporal prior; LLR gate reverts to base predictor when temporal evidence absent/weakly structured streams.",
+      "eval_ordering": "Streaming temporal order explicitly modeled; improves established baselines across image classification, wearable/physiological signals and language sentiment.",
+      "compute_benchmark": "Lightweight model-agnostic inference overhead reported; exact FLOPs/latency and hardware not extracted; broad multi-domain benchmarks.",
+      "overlap": "Temporal-order Bayesian prior + safety gate for adaptation; direct preemption for temporal-order action gating and weakly structured stream safeguards.",
+      "source": "arXiv metadata/HTML"
+    },
+    {
+      "key": "DASP",
+      "title": "Decoupling Stability and Plasticity for Multi-Modal Test-Time Adaptation",
+      "venue": "CVPR 2026",
+      "venue_evidence": "CVF Open Access page and arXiv comment \"Accepted to CVPR 2026\" verified; official repo pinned",
+      "arxiv": "2603.00574",
+      "urls": [
+        "https://arxiv.org/abs/2603.00574",
+        "https://openaccess.thecvf.com/content/CVPR2026/html/He_Decoupling_Stability_and_Plasticity_for_Multi-Modal_Test-Time_Adaptation_CVPR_2026_paper.html",
+        "https://github.com/he4cs/DASP"
+      ],
+      "category": "multimodal_tta",
+      "code": {
+        "status": "official_repo_verified",
+        "repo": "https://github.com/he4cs/DASP",
+        "commit": "f43db39556d9bf14e96b83ea783bb41194a6e97b",
+        "license": null,
+        "paths": [
+          "methods/",
+          "test_time.py",
+          "cfgs/",
+          "README.md"
+        ]
+      },
+      "assumptions": "Continual multimodal TTA has negative transfer in unbiased modality and forgetting in biased modality; biased modality has higher interdimensional redundancy; asymmetric stable/plastic adapters per modality; sequential evolving test distributions.",
+      "eval_ordering": "Continual/sequential multimodal adaptation in single-modality and multimodal benchmarks; online adaptation code present.",
+      "compute_benchmark": "Multiple multimodal benchmarks; adapter updates; hardware not extracted from HTML snippet.",
+      "overlap": "Redundancy-based biased-modality diagnosis and asymmetric stability/plasticity; direct preemption for modality-reliability/stability claims.",
+      "source": "arXiv metadata/HTML + CVF page + pinned repo tree"
+    },
+    {
+      "key": "MG-MTTA",
+      "title": "Majorization-Guided Test-Time Adaptation for Vision-Language Models under Modality-Specific Shift",
+      "venue": "ACM MM 2026",
+      "venue_evidence": "CVF/ACM project site mg-mtta.github.io lists ACM Multimedia 2026 and DOI 10.1145/3767308.3836429; arXiv comment \"Accepted by ACM MM 2026\" verified",
+      "arxiv": "2604.24602",
+      "urls": [
+        "https://arxiv.org/abs/2604.24602",
+        "https://mg-mtta.github.io",
+        "https://github.com/cnLixianChen/Majorization-Guided-Multimodal-TTA"
+      ],
+      "category": "multimodal_tta",
+      "code": {
+        "status": "official_repo_verified",
+        "repo": "https://github.com/cnLixianChen/Majorization-Guided-Multimodal-TTA",
+        "commit": "8b68e86b301a7d8934fe222358865009e27ff9ea",
+        "license": null,
+        "paths": [
+          "README.md"
+        ]
+      },
+      "assumptions": "Asymmetric visual/textual shifts make an unreliable branch overconfident and dominant; frozen encoders; running-anchor consistency estimates branch drift and cross-modal conflict regulates fusion gate before entropy sharpening; sufficient conditions for entropy reduction preserving decision.",
+      "eval_ordering": "Online test-time adaptation of lightweight fusion module across visual, textual and joint shifts on vision-language models.",
+      "compute_benchmark": "Project site reports 41.0K trainable parameters and 1.64 GB peak memory on NVIDIA H20; ImageNet top-1 under textual/joint shifts.",
+      "overlap": "Reliability-aware fusion gating under modality-specific shift with explicit decision-preservation analysis; direct preemption for modality-dominance/conflict gates.",
+      "source": "arXiv metadata/HTML + project site + pinned repo"
+    },
+    {
+      "key": "Identifiability",
+      "title": "When is Test-Time Adaptation Identifiable From Unlabeled Evidence?",
+      "venue": "arXiv preprint 2609.11235v1 (no peer-reviewed venue verified)",
+      "venue_evidence": "arXiv metadata (no comment/journal) and HTML verified; no official code link found",
+      "arxiv": "2609.11235",
+      "urls": [
+        "https://arxiv.org/abs/2609.11235"
+      ],
+      "category": "identifiability",
+      "code": {
+        "status": "no_official_code_verified",
+        "repo": null,
+        "commit": null,
+        "license": null,
+        "paths": [],
+        "notes": "No author-linked code URL found in arXiv HTML."
+      },
+      "assumptions": "Exact non-identifiability: two worlds with identical observation/evidence law but different oracle TTA action cannot be distinguished by any selector; finite-batch Gaussian model with KEEP-vs-recenter boundary shrinking as 1/sqrt(n); deployment structure/order changes can reverse oracle action while order-blind evidence unchanged.",
+      "eval_ordering": "Explicitly studies evidence channel/order and finite-batch deployment structure; CIFAR-100-C controlled deployments and DomainNet-126.",
+      "compute_benchmark": "Theoretical Gaussian model + CIFAR-100-C/DomainNet-126 experiments; hardware not extracted.",
+      "overlap": "General no-go boundary for unlabeled-evidence TTA action selection; directly constrains any provisional-question identifiability claim.",
+      "source": "arXiv metadata/HTML"
+    },
+    {
+      "key": "FIRE",
+      "title": "Representation Editing for Multimodal Test-Time Adaptation",
+      "venue": "arXiv preprint 2609.32263v1 (no peer-reviewed venue verified)",
+      "venue_evidence": "arXiv metadata (no comment/journal) and HTML verified; no official code link found",
+      "arxiv": "2609.32263",
+      "urls": [
+        "https://arxiv.org/abs/2609.32263"
+      ],
+      "category": "multimodal_tta",
+      "code": {
+        "status": "no_official_code_verified",
+        "repo": null,
+        "commit": null,
+        "license": null,
+        "paths": [],
+        "notes": "No author-linked code URL found in arXiv HTML."
+      },
+      "assumptions": "Intermediate representation misalignment drives multimodal drop; layer-wise Fourier low-rank orthogonal representation editors align unimodal features online across corruption types.",
+      "eval_ordering": "Online multimodal TTA on two widely used multimodal benchmarks under corruption types; 5 random seeds.",
+      "compute_benchmark": "NVIDIA RTX-3090 GPUs reported; low-rank editors; exact wall time not extracted.",
+      "overlap": "Representation-editing multimodal TTA; direct preemption for intermediate feature calibration claims.",
+      "source": "arXiv metadata/HTML"
+    },
+    {
+      "key": "AdaPGC",
+      "title": "Calibrating Multimodal Test-Time Adaptation under Reliability and Availability Modality Shifts",
+      "venue": "arXiv 2611.03232v1; official repos describe AdaPGC as CVPR 2026 and AdaPGC+ extension",
+      "venue_evidence": "arXiv metadata/HTML verified; repos XuJinglinn/AdaPGC and AdaPGC-plus confirmed via GitHub API and pinned commits; exact CVPR proceedings page not separately fetched",
+      "arxiv": "2611.03232",
+      "urls": [
+        "https://arxiv.org/abs/2611.03232",
+        "https://github.com/XuJinglinn/AdaPGC",
+        "https://github.com/XuJinglinn/AdaPGC-plus"
+      ],
+      "category": "multimodal_tta",
+      "code": {
+        "status": "official_repo_verified",
+        "repo": "https://github.com/XuJinglinn/AdaPGC-plus (base: https://github.com/XuJinglinn/AdaPGC)",
+        "commit": "3f66592237f3cfcb7b90aa1ca2cef1ce8c9e7371",
+        "license": null,
+        "paths": [
+          "README.md"
+        ],
+        "base_repo_commit": "fc341d6b078c222a1a31727a059ffa06330d4eb0"
+      },
+      "assumptions": "Modality reliability shifts degrade quality while availability shifts remove modality; online paired modality-specific and fusion representations estimated with category-conditional Gaussian modeling/calibration.",
+      "eval_ordering": "Online test stream with sequential paired observations and missing-modality rates 0.5-0.9 in AdaPGC-plus; separate reliability/availability settings.",
+      "compute_benchmark": "Single NVIDIA A100 GPU reported; audio-visual/multimodal benchmarks; Gaussian estimation overhead.",
+      "overlap": "Category-conditional multimodal calibration under reliability/availability shifts; direct preemption for probabilistic calibration and availability handling.",
+      "source": "arXiv metadata/HTML + pinned repo README"
+    },
+    {
+      "key": "TTLSA",
+      "title": "Beyond Invariance: Test-Time Label-Shift Adaptation for Distributions with \"Spurious\" Correlations",
+      "venue": "NeurIPS 2023",
+      "venue_evidence": "NeurIPS 2023 proceedings/virtual page verified via web search; arXiv 2211.15646v4 metadata/abstract verified",
+      "arxiv": "2211.15646",
+      "urls": [
+        "https://arxiv.org/abs/2211.15646",
+        "https://github.com/nalzok/test-time-label-shift"
+      ],
+      "category": "label_covariate_shift",
+      "code": {
+        "status": "official_repo_verified",
+        "repo": "https://github.com/nalzok/test-time-label-shift",
+        "commit": "b107eba1bca2ec96a845386a0d7953e3e0cad75a",
+        "license": null,
+        "paths": [
+          "README.md"
+        ]
+      },
+      "assumptions": "Meta-data/group labels z explain spurious correlations; joint prior p(y,z) changes but feature generator p(x|y,z) is invariant; EM reweights discriminative outputs on unlabeled target batches.",
+      "eval_ordering": "Batch/offline unlabeled target adaptation; i.i.d. samples; no temporal ordering or paired synchronization.",
+      "compute_benchmark": "Image/text datasets and CheXpert; exact hardware not extracted.",
+      "overlap": "Expanded label-shift adaptation with nuisance group labels; preempts label-prior/group-shift correction claims.",
+      "source": "arXiv metadata/HTML + NeurIPS search + pinned repo"
+    },
+    {
+      "key": "BiM-TTA",
+      "title": "A Multimodal BiMamba Network with Test-Time Adaptation for Emotion Recognition Based on Physiological Signals",
+      "venue": "NeurIPS 2025 (poster)",
+      "venue_evidence": "NeurIPS 2025 virtual poster and OpenReview API metadata verified; official repo README states NeurIPS 2025",
+      "arxiv": null,
+      "urls": [
+        "https://neurips.cc/virtual/2025/poster/119989",
+        "https://openreview.net/forum?id=3vLp3J7540",
+        "https://github.com/mikasa-s/BiM-TTA"
+      ],
+      "category": "physiological_multimodal_tta",
+      "code": {
+        "status": "official_repo_verified",
+        "repo": "https://github.com/mikasa-s/BiM-TTA",
+        "commit": "50d4c9e3138023f9fd41304e9e2f2948ecf6c317",
+        "license": "MIT",
+        "paths": [
+          "code/Multi_Modal_BiMamba_Network.py",
+          "code/Multi_Modal_TTA.py",
+          "code/mamba/"
+        ]
+      },
+      "assumptions": "Physiological emotion signals have intra-modal long-range dependencies and inter-modal correlations; missing multimodal data amplifies distribution shift; two-level entropy filtering with mutual information sharing across modalities.",
+      "eval_ordering": "Online multimodal physiological TTA with missing-modality shift settings; two multimodal emotion datasets.",
+      "compute_benchmark": "Two multimodal physiological emotion datasets; Mamba/selective-scan modules; hardware not extracted.",
+      "overlap": "Physiological multimodal TTA with cross-modal mutual-information sharing and missing-modality filtering; direct preemption in physiological affect domain.",
+      "source": "NeurIPS/OpenReview API + pinned repo README/tree"
+    },
+    {
+      "key": "CARAT",
+      "title": "Source-Learned Reliance for Selective Test-Time Adaptation of Multimodal Time Series",
+      "venue": "arXiv preprint 2610.07499v1 (no peer-reviewed venue verified)",
+      "venue_evidence": "arXiv metadata/HTML verified; no author-linked code URL found in HTML",
+      "arxiv": "2610.07499",
+      "urls": [
+        "https://arxiv.org/abs/2610.07499"
+      ],
+      "category": "multimodal_time_series_tta",
+      "code": {
+        "status": "no_official_code_verified",
+        "repo": null,
+        "commit": null,
+        "license": null,
+        "paths": [],
+        "notes": "No author-linked code URL found in arXiv HTML."
+      },
+      "assumptions": "Cross-modal agreement can mislead when sensors measure different physical processes; source-trained missingness curriculum and frozen backbone reliance proxy decouple reliance from runtime corruption detection; one-class detector flags suspects; replaces with missingness symbol or attenuates before fusion.",
+      "eval_ordering": "Windowed multimodal time-series streams with five corruption types, four wearable datasets, three backbones, eight TTA baselines; streaming online.",
+      "compute_benchmark": "Profiled configs: 9.49% fewer GFLOPs and 47.82% fewer updated parameters than EATA; exact hardware not extracted.",
+      "overlap": "Very close preemption for source-learned reliance and cross-modal disagreement caveat in multimodal time-series TTA.",
+      "source": "arXiv metadata/HTML"
+    },
+    {
+      "key": "SIGHT",
+      "title": "Temporal Structure Matters for Efficient Test-Time Adaptation in Wearable Human Activity Recognition",
+      "venue": "arXiv 2605.04617v1; official repo describes AAAI 2027 (not yet proceedings-verified)",
+      "venue_evidence": "arXiv metadata/HTML verified; GitHub API repo description and pinned commit verified",
+      "arxiv": "2605.04617",
+      "urls": [
+        "https://arxiv.org/abs/2605.04617",
+        "https://github.com/zszhou21/SIGHT"
+      ],
+      "category": "temporal_order",
+      "code": {
+        "status": "official_repo_verified",
+        "repo": "https://github.com/zszhou21/SIGHT",
+        "commit": "1d76c180b82de45f01e0c49f0b0d2e539e6d54a2",
+        "license": null,
+        "paths": [
+          "README.md"
+        ]
+      },
+      "assumptions": "Wearable HAR streams have inter-window temporal structure; temporal continuity and observation-induced feature deviations provide complementary cues to preserve/release inertia and route transition refinement; prototype expected state, backprop-free lightweight edge deployment.",
+      "eval_ordering": "Online cross-user WHAR streams real-world datasets; stream-level marginal habit tracking; uses temporal order.",
+      "compute_benchmark": "Real-world WHAR datasets; backpropagation-free lightweight edge target; exact hardware not extracted.",
+      "overlap": "Near-direct preemption for separating semantic transitions from observation deviations using temporal structure in multimodal wearable streams.",
+      "source": "arXiv metadata/HTML + pinned repo API"
+    },
+    {
+      "key": "NeuroAdapt-Bench",
+      "title": "Test-Time Adaptation for EEG Foundation Models: A Systematic Study under Real-World Distribution Shifts",
+      "venue": "MLHC 2026 (per arXiv comment)",
+      "venue_evidence": "arXiv metadata comment accepted to MLHC 2026; official repo pinned; HTML verified",
+      "arxiv": "2604.16926",
+      "urls": [
+        "https://arxiv.org/abs/2604.16926",
+        "https://github.com/leegabriel/NeuroAdapt-Bench"
+      ],
+      "category": "physiological_tta_benchmark",
+      "code": {
+        "status": "official_repo_verified",
+        "repo": "https://github.com/leegabriel/NeuroAdapt-Bench",
+        "commit": "ba0ffc771a94de563a2c434e0c102802c92d7279",
+        "license": null,
+        "paths": [
+          "README.md"
+        ]
+      },
+      "assumptions": "EEG foundation models face clinical device/site/population shifts; evaluates TTA methods across multiple pretrained EEG foundation models, downstream tasks, datasets including extreme modality shift (Ear-EEG).",
+      "eval_ordering": "Benchmark includes in-distribution, OOD and extreme modality shifts; gradient and optimization-free TTA; no online temporal-order solution proposed.",
+      "compute_benchmark": "Multiple EEG foundation models and heterogeneous datasets; exact hardware not extracted.",
+      "overlap": "Direct empirical preemption for EEG physiological TTA benchmark and evidence that generic TTA often degrades.",
+      "source": "arXiv metadata/HTML + pinned repo API"
+    },
+    {
+      "key": "BalancedAccuracyIdentifiability",
+      "title": "What Balanced Accuracy Cannot Identify in Neural-Signal Decoding under Test-Time Adaptation",
+      "venue": "arXiv preprint 2611.17925v1 (no peer-reviewed venue verified)",
+      "venue_evidence": "arXiv metadata verified; HTML unavailable (404); abstract verified via arXiv API",
+      "arxiv": "2611.17925",
+      "urls": [
+        "https://arxiv.org/abs/2611.17925"
+      ],
+      "category": "physiological_identifiability",
+      "code": {
+        "status": "no_official_code_verified",
+        "repo": null,
+        "commit": null,
+        "license": null,
+        "paths": [],
+        "notes": "No author-linked code URL found; arXiv HTML unavailable."
+      },
+      "assumptions": "Full transductive TTA on neural-signal datasets (Siena EEG, PTB-XL ECG, Sleep-EDF EEG); aggregate balanced accuracy cannot identify deleted class; stream-interleaving/state-sharing construction can reverse sign (+3.5 to -2.4 pp).",
+      "eval_ordering": "Transductive per-batch update and scoring; 11 dataset-encoder cells; subject-level exact sign tests/CI with dependence audit; sleep stage evaluation.",
+      "compute_benchmark": "11 dataset-encoder cells; CPU/GPU not extracted; moderate benchmark.",
+      "overlap": "Direct preemption for neural-signal TTA identifiability/class-level semantic preservation and stream construction dependence.",
+      "source": "arXiv API metadata"
+    },
+    {
+      "key": "SCALAR",
+      "title": "Controlling Temporal Pseudo-Label Marginals for Stable Online Test-Time Adaptation",
+      "venue": "NeurIPS 2026 (per arXiv comment)",
+      "venue_evidence": "arXiv metadata comment accepted at NeurIPS 2026; official repo r-isr/SCALAR pinned; HTML verified",
+      "arxiv": "2611.12242",
+      "urls": [
+        "https://arxiv.org/abs/2611.12242",
+        "https://github.com/r-isr/SCALAR"
+      ],
+      "category": "adaptation_safety",
+      "code": {
+        "status": "official_repo_verified",
+        "repo": "https://github.com/r-isr/SCALAR",
+        "commit": "30a29981ba4f19fafb4d5ba8b1aa50d67ff75d11",
+        "license": "NOASSERTION",
+        "paths": [
+          "README.md"
+        ]
+      },
+      "assumptions": "Continual TTA instability manifests as narrowing pseudo-label class usage/collapse; controls temporal pseudo-label marginals across test stream online.",
+      "eval_ordering": "Online continual TTA over time-ordered streams (temporal pseudo-label marginals).",
+      "compute_benchmark": "Image corruption benchmarks; exact hardware not extracted; stable online method.",
+      "overlap": "Direct preemption for adaptation-safety/collapse diagnostics and temporal pseudo-label marginal control.",
+      "source": "arXiv metadata/HTML + pinned repo API"
+    },
+    {
+      "key": "MultiHypothesisTTA",
+      "title": "Multi-Hypothesis Test-Time Adaptation to Mitigate Underspecification",
+      "venue": "ECCV 2026 (per arXiv comment)",
+      "venue_evidence": "arXiv metadata comment accepted in ECCV 2026 verified; no official code link found",
+      "arxiv": "2607.00259",
+      "urls": [
+        "https://arxiv.org/abs/2607.00259"
+      ],
+      "category": "adaptation_safety",
+      "code": {
+        "status": "no_official_code_verified",
+        "repo": null,
+        "commit": null,
+        "license": null,
+        "paths": [],
+        "notes": "No code URL verified in this audit."
+      },
+      "assumptions": "Entropy minimization is underconstrained: multiple parameter updates achieve low entropy with different boundaries; posterior-inspired multi-hypothesis adaptation mitigates spurious collapse modes.",
+      "eval_ordering": "Episodic/streaming TTA evaluation; adaptation hypotheses; exact benchmark details not exhaustively extracted.",
+      "compute_benchmark": "Image classification TTA benchmarks; compute overhead of multiple hypotheses; hardware not extracted.",
+      "overlap": "Direct preemption for adaptation-safety/underspecification/entropy-collapse argument.",
+      "source": "arXiv metadata"
+    },
+    {
+      "key": "NEO",
+      "title": "NEO: No-Optimization Test-Time Adaptation through Latent Re-Centering",
+      "venue": "ICLR 2026 (per arXiv comment)",
+      "venue_evidence": "arXiv metadata comment ICLR 2026; official repo awesomealex1/NEO pinned; HTML verified",
+      "arxiv": "2510.05635",
+      "urls": [
+        "https://arxiv.org/abs/2510.05635",
+        "https://github.com/awesomealex1/NEO"
+      ],
+      "category": "adaptation_efficiency",
+      "code": {
+        "status": "official_repo_verified",
+        "repo": "https://github.com/awesomealex1/NEO",
+        "commit": "cd8ac01c4d981aee274b77a07ebb0712dd54db98",
+        "license": null,
+        "paths": [
+          "README.md"
+        ]
+      },
+      "assumptions": "Latent-space geometry permits re-centering target embeddings at origin; hyperparameter-free, no optimization, adds no significant compute.",
+      "eval_ordering": "Fully test-time adaptation; target embedding recentering per batch/stream; not explicitly multimodal or synchronized.",
+      "compute_benchmark": "ViT-Base ImageNet-C and other corruption benchmarks; negligible compute vs vanilla inference.",
+      "overlap": "Computationally efficient parameter-free latent adaptation; preempts trivial recentering baseline and efficiency claims.",
+      "source": "arXiv metadata/HTML + pinned repo API"
+    },
+    {
+      "key": "STAD",
+      "title": "Temporal Test-Time Adaptation with State-Space Models",
+      "venue": "TMLR 2024 (per arXiv comment)",
+      "venue_evidence": "arXiv metadata comment TMLR verified; HTML verified; no official code link found",
+      "arxiv": "2407.12492",
+      "urls": [
+        "https://arxiv.org/abs/2407.12492"
+      ],
+      "category": "temporal_order",
+      "code": {
+        "status": "no_official_code_verified",
+        "repo": null,
+        "commit": null,
+        "license": null,
+        "paths": [],
+        "notes": "No official code URL verified in this audit."
+      },
+      "assumptions": "Gradually evolving test distribution shifts over time; Bayesian filtering/state-space model adapts deployed model sequentially; not specifically multimodal or synchronization-identifiability.",
+      "eval_ordering": "Sequential time-evolving target stream; Bayesian state update.",
+      "compute_benchmark": "Image corruption/shift streams; exact hardware not extracted.",
+      "overlap": "Temporal state-space adaptation; preemption for temporal filtering/slow-shift claims.",
+      "source": "arXiv metadata/HTML"
+    },
+    {
+      "key": "AnalyticCTTA",
+      "title": "Analytic Continual Test-Time Adaptation for Multi-Modality Corruption",
+      "venue": "ACM MM 2025 (DOI verified via web search)",
+      "venue_evidence": "arXiv 2410.22373 metadata/HTML; ACM DOI 10.1145/3746027.3755545 found via search; no code link verified",
+      "arxiv": "2410.22373",
+      "urls": [
+        "https://arxiv.org/abs/2410.22373",
+        "https://doi.org/10.1145/3746027.3755545"
+      ],
+      "category": "multimodal_tta",
+      "code": {
+        "status": "no_official_code_verified",
+        "repo": null,
+        "commit": null,
+        "license": null,
+        "paths": [],
+        "notes": "No author-linked code URL found in HTML."
+      },
+      "assumptions": "Multi-modal continual TTA under multi-modality corruption must handle catastrophic forgetting and reliability bias; analytic/continual adaptation.",
+      "eval_ordering": "Continual test-time adaptation with evolving multi-modal corruptions; sequential stream.",
+      "compute_benchmark": "Multi-modal corruption benchmarks; exact hardware not extracted.",
+      "overlap": "Direct preemption for ACM MM multimodal corruption continual TTA.",
+      "source": "arXiv metadata/HTML + web search"
+    },
+    {
+      "key": "StableSleep",
+      "title": "StableSleep: Source-Free Test-Time Adaptation for Sleep Staging with Lightweight Safety Rails",
+      "venue": "arXiv preprint 2509.02982v1 (5-page paper; no peer-reviewed venue verified)",
+      "venue_evidence": "arXiv metadata/HTML verified; no code link found",
+      "arxiv": "2509.02982",
+      "urls": [
+        "https://arxiv.org/abs/2509.02982"
+      ],
+      "category": "physiological_temporal",
+      "code": {
+        "status": "no_official_code_verified",
+        "repo": null,
+        "commit": null,
+        "license": null,
+        "paths": [],
+        "notes": "No official code URL found."
+      },
+      "assumptions": "Sleep staging degrades on unseen physiology/recording conditions; streaming source-free TTA with Tent + BN refresh + entropy gate + EMA reset on Sleep-EDF Expanded single-lead EEG (100Hz, 30s epochs).",
+      "eval_ordering": "Streaming online sequential sleep staging with seconds-level latency.",
+      "compute_benchmark": "Sleep-EDF Expanded single-lead EEG; minimal memory; exact hardware not extracted.",
+      "overlap": "Direct physiological sleep-staging streaming TTA safety rails; preempts simple entropy-gated sleep adaptation.",
+      "source": "arXiv metadata/HTML"
+    },
+    {
+      "key": "PANDA",
+      "title": "A Probabilistic Framework for Multimodal Open-Set Test-Time Adaptation",
+      "venue": "arXiv preprint 2612.08759v1 (40 pages; venue not verified)",
+      "venue_evidence": "arXiv metadata/HTML verified; no official code link found",
+      "arxiv": "2612.08759",
+      "urls": [
+        "https://arxiv.org/abs/2612.08759"
+      ],
+      "category": "multimodal_tta",
+      "code": {
+        "status": "no_official_code_verified",
+        "repo": null,
+        "commit": null,
+        "license": null,
+        "paths": [],
+        "notes": "No author-linked code URL found in HTML."
+      },
+      "assumptions": "Multimodal open-set TTA with diagonal Laplace source-posterior anchor from source-side warm-up; source-free adaptation; multimodal action recognition experiments.",
+      "eval_ordering": "Online multimodal open-set TTA; source posterior anchor; batch/stream setting.",
+      "compute_benchmark": "Multimodal action recognition; 40-page manuscript; exact hardware not extracted.",
+      "overlap": "Source-posterior-anchored multimodal TTA safety in open-set setting; preempts probabilistic anchor claims.",
+      "source": "arXiv metadata/HTML"
+    },
+    {
+      "key": "NoisyTimeSeriesTTA",
+      "title": "Beyond Clean Data: Robust Test-Time Adaptation on Noisy Time-Series Streams",
+      "venue": "arXiv preprint 2611.35072v1 (venue not verified)",
+      "venue_evidence": "arXiv metadata verified; HTML unavailable (404); abstract verified via arXiv API",
+      "arxiv": "2611.35072",
+      "urls": [
+        "https://arxiv.org/abs/2611.35072"
+      ],
+      "category": "adaptation_safety",
+      "code": {
+        "status": "no_official_code_verified",
+        "repo": null,
+        "commit": null,
+        "license": null,
+        "paths": [],
+        "notes": "No official code URL verified; arXiv HTML unavailable."
+      },
+      "assumptions": "Time-series TTA streams can be contaminated by near/far OOD, adversarial, noise and perturbation samples; quality-weighted Global Gravitational Potential Loss avoids class-valued pseudo-labels to stabilize adaptation.",
+      "eval_ordering": "Five contaminated-stream protocols with performance measured on benign target samples; streaming time-series TTA.",
+      "compute_benchmark": "Time-series classification benchmarks; exact hardware not extracted.",
+      "overlap": "Direct preemption for adaptation safety under contaminated/noisy temporal streams.",
+      "source": "arXiv API metadata"
+    },
+    {
+      "key": "TTAB",
+      "title": "On Pitfalls of Test-Time Adaptation (TTAB)",
+      "venue": "ICML 2023",
+      "venue_evidence": "Official repo README verified; ICML 2023 paper arXiv 2306.03536; repo LINs-lab/ttab pinned",
+      "arxiv": "2306.03536",
+      "urls": [
+        "https://arxiv.org/abs/2306.03536",
+        "https://github.com/LINs-lab/ttab"
+      ],
+      "category": "evaluation_methodology",
+      "code": {
+        "status": "official_repo_verified",
+        "repo": "https://github.com/LINs-lab/ttab",
+        "commit": "19cb3ce4e1a64a42f3b79bbce654bd5f8fb12421",
+        "license": "Apache-2.0",
+        "paths": [
+          "ttab/benchmark.py",
+          "ttab/loads/",
+          "run_exp.py"
+        ]
+      },
+      "assumptions": "TTA model selection difficult due to online batch dependency; effectiveness varies by pretrained model; no existing method solves all shift classes; unified benchmark for online/episodic/offline settings.",
+      "eval_ordering": "Benchmark explicitly supports sample_wise/batch_wise, offline_pre_adapt, episodic and previous_batches streams in ttab/benchmark.py; evaluation ordering is a controlled factor.",
+      "compute_benchmark": "CIFAR/ImageNet/DomainNet synthetic and real shift benchmarks; GPU; large compute for full benchmark.",
+      "overlap": "Evaluation pitfalls and ordering/benchmarking; directly relevant to defensible experimental design and novelty claims.",
+      "source": "Official repo README/code + arXiv metadata"
+    }
+  ]
+}
