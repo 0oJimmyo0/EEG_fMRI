@@ -1,3 +1,13 @@
+# DATA_STORAGE_LEDGER.md — ACM MM Paper B CMJ-0C3-P (PREPARATION ONLY)
+## CMJ-0C3-P preparation ledger (complete; stop for researcher approval)
+- **Base/start HEAD:** `ede556d37c26b83cfc89884277a623df35fad506` (verified equal to remote at start); final closeout commit/push local=remote verified. **Scope:** preparation only; no new private feature/prediction/model directory created; audit read existing private CMJ-0C2 metadata/saved weights read-only; no refitting, rescoring, real-data extraction or dataset acquisition.
+- **Preparation actuals:** GPU **0 h**; new dataset acquisition **0 B**; CPU conservative accounting **0.10 core-h** (cap 0.5); public artifacts under `acmmm/paper_b/cmj0c3/` (~0.22 MB including verification receipt) only. Historical CMJ-0C1/0C2 artifacts/receipts remain unchanged; current CMJ-0C2 private root is not modified by CMJ-0C3-P. Public preparation artifact hashes are recorded in `CMJ_0C3_PREPARATION_VERIFICATION.json`.
+- **Public-safe deliverables:** `CMJ_0C3_HISTORICAL_AUDIT.md/.json`, `CMJ_0C3_LITERATURE_REVIEW.md`, `CMJ_0C3_MATHEMATICAL_ANALYSIS.md`, `CMJ_0C3_PROTOCOL_PROPOSAL.md/.json`, `CMJ_0C3_GAP_REPORT.md`, `CMJ_0C3_PREPARATION_VERIFICATION.json`, `verify_cmj0c3_preparation.py`. No raw labels, private features/predictions/caches/checkpoints/credentials committed.
+- **Proposed CMJ-0C3-E execution budget (not authorized):** caps 2 concurrent A6000 GPUs, aggregate GPU ≤2 h, CPU ≤8 core-h, storage ≤2 GB, acquisition 0; planning projection GPU 0.20 h, CPU 3.0 core-h, storage 800 MB, planned max 1 GPU; mandatory synthetic profile before real data and stop if projected >80% caps (GPU >1.60 h, CPU >6.40 core-h, storage >1.60 GB, concurrency >2). Dense corrupted embeddings planned to be streamed/not persisted; existing checkpoints/source features reused read-only only after hash verification.
+- **Stop:** Stop for researcher approval; do not initiate CMJ-0C3-E, CMJ-0M or CMJ-1. Historical ledgers below preserved.
+
+---
+
 # DATA_STORAGE_LEDGER.md — ACM MM Paper B CMJ-0C2 (FINAL CLOSEOUT)
 ## CMJ-0C2 Final Ledger (Complete; Private Root Outside Git)
 - **Start HEAD:** `376db5f6fe228a1472c450d0d50cde6f16d13626`; final closeout commit/push local=remote verified. **Caps:** max concurrent A6000 2, aggregate GPU ≤2 h, CPU ≤8 core-h, storage ≤2 GB, zero acquisition.

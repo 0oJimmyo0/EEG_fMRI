@@ -1,3 +1,27 @@
+# HANDOFF.md — ACM MM Paper B CMJ-0C3-P (PREPARATION COMPLETE; STOP FOR RESEARCHER APPROVAL)
+
+## Current stage and stop state
+
+- **Stage:** **CMJ-0C3-P — Structured Cross-Modal Reliability Qualification** (preparation only; no execution authorized).
+- **Status:** `VERIFIED_PREPARATION_ONLY_AWAITING_RESEARCHER_APPROVAL`; verification **27/27 checks**, failure_count 0 (`acmmm/paper_b/cmj0c3/CMJ_0C3_PREPARATION_VERIFICATION.json`). Base/expected and verified remote HEAD at start `ede556d37c26b83cfc89884277a623df35fad506`. Final closeout commit/push local=remote verified; see completion response.
+- **Researcher directive:** CMJ-0C2 accepted; preserve P/R/D PASS and L/E/S FAIL; retain cross-modal reconstruction; retire independent 3-to-1 residual ranking as primary reliability mechanism. **Stop for researcher approval; do not initiate CMJ-0C3-E, CMJ-0M or CMJ-1.**
+
+## Deliverables (`acmmm/paper_b/cmj0c3/`)
+
+- `CMJ_0C3_HISTORICAL_AUDIT.md` / `.json`: provenance verification (historical hashes unchanged; no refitting/rescoring/new feature extraction), all 12 ridge predictors selected λ=1000 at grid boundary with strictly decreasing select curves and raw weight condition numbers 3,100.8–25,738.7, MLP epoch-zero semantics (epoch 0 = after first full optimization pass) with 12/12 saved best epochs matching history argmin and 6/12 best at epoch 0, localization decomposition (EEG_noise missed 0.263906 vs wrong 0.098073 vs correct 0.638021; clean FP 0.094432), read-only SVD diagnostics.
+- `CMJ_0C3_LITERATURE_REVIEW.md`: verified primary references (structured residuals, pairwise consistency, block-sparse recovery, robust/missing-modality fusion, sensor desynchronization, cross-modal reconstruction fault detection, MultiBench) and official docs/implementation checks; **high preemption/novelty risk; no algorithm-level novelty claimed**.
+- `CMJ_0C3_MATHEMATICAL_ANALYSIS.md`: pairwise residual graph/joint attribution identifiability, common-mode null-space and 3-to-1 contamination counterexamples, predictor null spaces, residual covariance/conditioning, natural physiological disagreement, corruption-operator invariance and matched-FPR calibration math.
+- `CMJ_0C3_PROTOCOL_PROPOSAL.md` / `.json` (`DRAFT_PROPOSAL_NOT_FROZEN_AWAITING_RESEARCHER_APPROVAL`): arms C0–C5 (C5 quality+joint attribution primary structured policy; quality-guided ridge strongest internal baseline), 59 conditions (8 existing + 3 channel permutation + 16 temporal desync + 8 epoch substitution + 12 gain drift + 12 band interference), exact proposed operators/severities/marginal checks, source-only matched-FPR calibration at α=0.05/0.01, recovery/clean preservation, proposed gates D3/L3/I3/E3/S3 on quality-insensitive suite Q=27, separate ridge-grid expansion substudy, proposed caps/projection/progression gates, 12 unresolved decisions.
+- `CMJ_0C3_GAP_REPORT.md`: all 12 unresolved decisions (`CORR-PERM-01`, `CORR-DESYNC-01`, `CORR-EPOCH-01`, `CORR-GAIN-01`, `CORR-BAND-01`, `MATCH-FPR-01`, `PAIR-GRAPH-01`, `ATTR-DICT-01`, `ATTR-SOLVE-01`, `FUSE-01`, `GATE-01`, `RIDGEGRID-01`), approval checklist, risks, preparation accounting.
+- `CMJ_0C3_PREPARATION_VERIFICATION.json` and `verify_cmj0c3_preparation.py`: 27/27 checks passed, public-safe scan, artifact hashes, resource accounting. Preparation actual: GPU 0, dataset acquisition 0, CPU conservative 0.10 core-h (cap 0.5), public artifacts ~0.2 MB; no private CMJ-0C3 feature extraction/refit/scoring.
+- Proposed execution budget: caps 2 concurrent A6000 GPUs, ≤2 h GPU, ≤8 core-h CPU, ≤2 GB storage, zero acquisition; planning projection GPU 0.20 h (10%), CPU 3.0 core-h (37.5%), storage 800 MB (40%), planned 1 GPU; mandatory synthetic profile before real data and stop if >80% caps (GPU >1.60 h, CPU >6.40 core-h, storage >1.60 GB); progression gates P0 profile, P1 freeze/fixtures, P2 label-free calibration/score freeze, P3 independent replay, P4 public-safe closeout.
+
+## Next action
+
+Researcher review and resolution of the 12 unresolved decisions in `CMJ_0C3_GAP_REPORT.md` / `CMJ_0C3_PROTOCOL_PROPOSAL.json`. No computational execution is authorized until approval and separate freeze. Historical CMJ-0C2/0C1/0B sections below are preserved.
+
+---
+
 # HANDOFF.md — ACM MM Paper B CMJ-0C2 (COMPLETE; STOP FOR RESEARCHER REVIEW)
 - **Closeout classification:** **`CMJ-0C2 COMPLETE — FEASIBILITY DIAGNOSTICS VERIFIED`**. Start HEAD `376db5f6fe228a1472c450d0d50cde6f16d13626`; final canonical protocol SHA `221dcadf609d029ada1347330f22ff2a832e694ed7d76b5111340886f1d4a8c8`; freeze verification 15/15 VERIFIED; independent replay job `15460754` **26/26 VERIFIED**, failure_count 0.
 - **Frozen gates (primary family ridge globally):** **P PASS, R PASS, D PASS; L FAIL, E FAIL, S FAIL** (MLP mirrors P/R PASS). Key numbers: D AUROC EEG_dropout 0.997968, EEG_noise 0.914580, mean eight 0.824872; L localization 0.976303/0.638021 (missed detections counted incorrect); E clean deficit 0.004110 but gains +0.001540/−0.081838; S mean four-condition gain −0.091160.

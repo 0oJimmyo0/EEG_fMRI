@@ -1,0 +1,442 @@
+{
+  "schema": "cmj0c3-preparation-verification-v1",
+  "stage": "CMJ-0C3-P \u2014 Structured Cross-Modal Reliability Qualification (preparation only)",
+  "status": "VERIFIED_PREPARATION_ONLY_AWAITING_RESEARCHER_APPROVAL",
+  "generated_utc": "2026-12-21T04:17:18Z",
+  "base_head_expected": "ede556d37c26b83cfc89884277a623df35fad506",
+  "preparation_only": true,
+  "execution_authorized": false,
+  "verification_scope": {
+    "public_artifacts_only": true,
+    "real_data_accessed": false,
+    "feature_extraction_performed": false,
+    "predictor_refitting_performed": false,
+    "validation_scoring_performed": false,
+    "gpu_hours": 0.0,
+    "new_dataset_acquisition_bytes": 0,
+    "cpu_core_hours_conservative_accounting": 0.1,
+    "cpu_core_hours_cap": 0.5,
+    "verification_script_elapsed_seconds": 0.0144,
+    "public_artifact_bytes_excluding_receipt": 203099
+  },
+  "check_count": 27,
+  "failure_count": 0,
+  "all_checks_passed": true,
+  "checks": [
+    {
+      "id": "V01",
+      "description": "required preparation artifacts exist and are non-empty",
+      "passed": true,
+      "detail": {
+        "missing": []
+      }
+    },
+    {
+      "id": "V02",
+      "description": "audit and protocol proposal JSON parse",
+      "passed": true,
+      "detail": {
+        "audit_keys": 15,
+        "proto_keys": 25
+      }
+    },
+    {
+      "id": "V03",
+      "description": "expected base HEAD and verified remote match",
+      "passed": true,
+      "detail": {
+        "start_head": "ede556d37c26b83cfc89884277a623df35fad506",
+        "start_remote_head": "ede556d37c26b83cfc89884277a623df35fad506"
+      }
+    },
+    {
+      "id": "V04",
+      "description": "historical CMJ-0C2 protocol/role hashes match expected frozen values",
+      "passed": true,
+      "detail": {
+        "protocol_sha256": "221dcadf609d029ada1347330f22ff2a832e694ed7d76b5111340886f1d4a8c8"
+      }
+    },
+    {
+      "id": "V05",
+      "description": "historical public artifact hashes unchanged and verified against files",
+      "passed": true,
+      "detail": {}
+    },
+    {
+      "id": "V06",
+      "description": "historical CMJ-0C2 gate outcomes preserved P/R/D PASS and L/E/S FAIL",
+      "passed": true,
+      "detail": {
+        "P": true,
+        "R": true,
+        "D": true,
+        "L": false,
+        "E": false,
+        "S": false
+      }
+    },
+    {
+      "id": "V07",
+      "description": "audit states no refit/rescoring/new feature extraction and historical results byte-identical",
+      "passed": true,
+      "detail": {
+        "new_predictor_fitting_performed": false,
+        "validation_rescoring_performed": false,
+        "new_real_data_feature_extraction_performed": false,
+        "historical_results_byte_identical": true,
+        "audit_operations": "Read public CMJ-0C1/0C2 protocols/reports/results/receipts; inspected existing private CMJ-0C2 fit metadata and saved predictor/classifier state metadata read-only for lambda-selection, epoch/checkpoint and weight-conditioning diagnostics; no forward passes, refitting or validation rescoring."
+      }
+    },
+    {
+      "id": "V08",
+      "description": "audit includes all 12 seed x modality ridge predictors selecting lambda=1000 at grid boundary",
+      "passed": true,
+      "detail": {
+        "n": 12,
+        "selected": [
+          1000.0
+        ]
+      }
+    },
+    {
+      "id": "V09",
+      "description": "audit reports ridge grid-boundary status and positive lambda=1000 margins",
+      "passed": true,
+      "detail": {
+        "min_margin": 3.8e-05
+      }
+    },
+    {
+      "id": "V10",
+      "description": "ridge weight SVD diagnostics complete (12 rank-128 weight matrices) and summary matches",
+      "passed": true,
+      "detail": {
+        "condition_min": 3100.840149931113,
+        "condition_max": 25738.693112909346
+      }
+    },
+    {
+      "id": "V11",
+      "description": "MLP predictor histories: 12/12 saved best matches history argmin; epoch-0 best semantics documented",
+      "passed": true,
+      "detail": {
+        "best_epoch0_keys": [
+          "2027:ECG",
+          "2027:EEG",
+          "2028:ECG",
+          "2028:EEG",
+          "2028:EMG",
+          "2029:ECG"
+        ],
+        "best_epochs": [
+          0,
+          2,
+          4,
+          0,
+          0,
+          3,
+          0,
+          0,
+          6,
+          12,
+          1,
+          0
+        ]
+      }
+    },
+    {
+      "id": "V12",
+      "description": "secondary remaining classifiers/probes epoch-zero counts and model counts match audit",
+      "passed": true,
+      "detail": {
+        "remaining": {
+          "n_models": 24,
+          "selected_weight_decay_values": [
+            0.0001,
+            0.01
+          ],
+          "best_epoch_min": 0,
+          "best_epoch_max": 29,
+          "n_best_epoch0": 2
+        },
+        "probes": {
+          "n_models": 12,
+          "selected_weight_decay_values": [
+            0.0001,
+            0.01
+          ],
+          "best_epoch_min": 0,
+          "best_epoch_max": 26,
+          "n_best_epoch0": 5
+        }
+      }
+    },
+    {
+      "id": "V13",
+      "description": "localization decomposition matches public CMJ-0C2 results and partitions sum to 1",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "id": "V14",
+      "description": "localization failure shares correctly identify missed-detection dominance for EEG_noise",
+      "passed": true,
+      "detail": {
+        "EEG_noise_missed": 0.263906092222353,
+        "EEG_noise_wrong": 0.09807334612819948
+      }
+    },
+    {
+      "id": "V15",
+      "description": "protocol status is draft proposal not frozen; preparation-only; execution unauthorized",
+      "passed": true,
+      "detail": {
+        "status": "DRAFT_PROPOSAL_NOT_FROZEN_AWAITING_RESEARCHER_APPROVAL",
+        "preparation_only": true,
+        "execution_authorized": false
+      }
+    },
+    {
+      "id": "V16",
+      "description": "protocol defines arms C0-C5 and all six corruption families with exact counts",
+      "passed": true,
+      "detail": {
+        "arms": [
+          "C0",
+          "C1",
+          "C2",
+          "C3",
+          "C4",
+          "C5"
+        ],
+        "breakdown": {
+          "existing": 8,
+          "channel_permutation": 3,
+          "temporal_desynchronization": 16,
+          "same_subject_epoch_substitution": 8,
+          "gradual_gain_drift": 12,
+          "band_limited_interference": 12,
+          "total": 59
+        },
+        "total": 59
+      }
+    },
+    {
+      "id": "V17",
+      "description": "each proposed corruption specifies operator, severities, conditions and marginal-statistics checks",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "V18",
+      "description": "protocol gates define proposed exploratory gates D3/L3/I3/E3/S3 and quality-insensitive suite Q=27",
+      "passed": true,
+      "detail": {
+        "Q_count": 27,
+        "gates": [
+          "D3",
+          "L3",
+          "I3",
+          "E3",
+          "S3"
+        ]
+      }
+    },
+    {
+      "id": "V19",
+      "description": "all 12 unresolved decisions present and none silently resolved",
+      "passed": true,
+      "detail": {
+        "count": 12,
+        "bad": {}
+      }
+    },
+    {
+      "id": "V20",
+      "description": "preparation accounting and proposed execution caps/projection satisfy 80% rule",
+      "passed": true,
+      "detail": {
+        "preparation": {
+          "stage": "CMJ-0C3-P preparation only",
+          "gpu_hours": 0.0,
+          "new_dataset_acquisition_bytes": 0,
+          "cpu_core_hours_cap": 0.5,
+          "note": "Documentation, public-file inspection and verification only; no real-data extraction, predictor refitting or validation scoring; final preparation accounting recorded in CMJ_0C3_PREPARATION_VERIFICATION.json.",
+          "cpu_core_hours_conservative_accounting": 0.1
+        },
+        "caps": {
+          "max_concurrent_gpus": 2,
+          "gpu_type": "NVIDIA RTX A6000",
+          "aggregate_gpu_hours_max": 2.0,
+          "cpu_core_hours_max": 8.0,
+          "storage_bytes_max": 2000000000,
+          "new_dataset_acquisition_bytes": 0
+        },
+        "projection": {
+          "gpu_hours": 0.2,
+          "cpu_core_hours": 3.0,
+          "storage_bytes": 800000000,
+          "max_concurrent_gpus_planned": 1,
+          "projected_fraction_of_caps": {
+            "gpu_hours": 0.1,
+            "cpu_core_hours": 0.375,
+            "storage_bytes": 0.4
+          },
+          "basis": "CMJ-0C2 actual profile/closeout timings (GPU 0.4594 h, CPU 0.5742 core-h, storage 1.298 GB including expensive MLP/classifier/supervised-detector training) minus unneeded training; adds 12 directed pairwise ridge fits per seed, 59 validation condition streams (8 existing +51 new) with streaming corrupted-target branch forwards, source-only calibration and block-sparse attribution diagnostics; no MLP/supervised-detector training required for primary C0-C5; dense corrupted embeddings are streamed/not persisted.",
+          "projection_is_pre_profile_estimate": true,
+          "profile_first_rule": "Synthetic profiling job required before any real-data extraction. Stop and report if projected GPU >1.60 h, CPU >6.40 core-h, storage >1.60 GB, or concurrency >2 GPUs. Re-profile after pilot timing; never exceed caps."
+        }
+      }
+    },
+    {
+      "id": "V21",
+      "description": "ridge-grid expansion is explicitly separate from reliability comparisons with its own decision",
+      "passed": true,
+      "detail": "SEPARATE_SOURCE_ONLY_SUBSTUDY_NOT_PART_OF_RELIABILITY_COMPARISONS"
+    },
+    {
+      "id": "V22",
+      "description": "verification plan includes profile-first, label-free score freeze, independent replay, private-data guards and stop state",
+      "passed": true,
+      "detail": {
+        "plan_keys": [
+          "pre_freeze",
+          "during_execution",
+          "independent_replay",
+          "git_and_private"
+        ],
+        "mandatory_gates": [
+          "P0 synthetic workload profile before real-data extraction; stop if any projected use >80% of caps (GPU >1.6 h, CPU >6.4 core-h, storage >1.6 GB, concurrency >2 GPUs); profile job receipt required.",
+          "P1 protocol/code/fixture freeze hashes verified before extraction; all corruption-invariant and operator-parity tests pass; failed logs preserved.",
+          "P2 label-free frozen scoring: model/score freeze receipt before labels; validation labels file not opened during extraction/fitting/calibration/scoring; clean-latent oracle parity 0.0.",
+          "P3 independent replay in a separate job importing no production modules; all checks pass; any failure stops closeout and is preserved.",
+          "P4 public-safe closeout and Git remote HEAD verification; no private features/predictions/checkpoints/credentials committed; stop for researcher review before CMJ-0M/CMJ-1."
+        ]
+      }
+    },
+    {
+      "id": "V23",
+      "description": "protocol proposal MD and gap report enumerate all 12 unresolved decisions",
+      "passed": true,
+      "detail": {
+        "all_decision_ids_present": true
+      }
+    },
+    {
+      "id": "V24",
+      "description": "documents include required quantitative audit findings and concepts",
+      "passed": true,
+      "detail": {
+        "audit_numbers": true
+      }
+    },
+    {
+      "id": "V25",
+      "description": "protocol provenance hashes match current supporting documents",
+      "passed": true,
+      "detail": {
+        "provenance": {
+          "historical_audit_sha256": "1676e9fa19a3e151028b77dc48bb84575243178d5b1d30ce6c476a655ffecc60",
+          "literature_review_sha256": "7972aa7823fe7573a54fd79b286496dcf32a48b317b836b692468524cae67044",
+          "mathematical_analysis_sha256": "e6955ec3421f8437850738b6c7eecd091f161243fa49df57239d3ceb4d9ddc92",
+          "cmj0c2_protocol_sha256": "221dcadf609d029ada1347330f22ff2a832e694ed7d76b5111340886f1d4a8c8"
+        },
+        "actual": {
+          "historical_audit_sha256": "1676e9fa19a3e151028b77dc48bb84575243178d5b1d30ce6c476a655ffecc60",
+          "literature_review_sha256": "7972aa7823fe7573a54fd79b286496dcf32a48b317b836b692468524cae67044",
+          "mathematical_analysis_sha256": "e6955ec3421f8437850738b6c7eecd091f161243fa49df57239d3ceb4d9ddc92"
+        }
+      }
+    },
+    {
+      "id": "V26",
+      "description": "public-safety scan: only allowed public artifacts, no symlinks/private paths/raw feature names",
+      "passed": true,
+      "detail": {
+        "unexpected": [],
+        "symlinks": [],
+        "leaks": {},
+        "files": [
+          "CMJ_0C3_GAP_REPORT.md",
+          "CMJ_0C3_HISTORICAL_AUDIT.json",
+          "CMJ_0C3_HISTORICAL_AUDIT.md",
+          "CMJ_0C3_LITERATURE_REVIEW.md",
+          "CMJ_0C3_MATHEMATICAL_ANALYSIS.md",
+          "CMJ_0C3_PREPARATION_VERIFICATION.json",
+          "CMJ_0C3_PROTOCOL_PROPOSAL.json",
+          "CMJ_0C3_PROTOCOL_PROPOSAL.md",
+          "verify_cmj0c3_preparation.py"
+        ]
+      }
+    },
+    {
+      "id": "V27",
+      "description": "audit JSON is public-safe aggregate evidence and contains no private path/data identifiers",
+      "passed": true,
+      "detail": {
+        "audit_json_bytes": 34546
+      }
+    }
+  ],
+  "key_verified_facts": {
+    "historical_gates": {
+      "P": true,
+      "R": true,
+      "D": true,
+      "L": false,
+      "E": false,
+      "S": false
+    },
+    "ridge_selected_lambda_1000_count": 12,
+    "mlp_predictor_checkpoint_matches_argmin_count": 12,
+    "mlp_predictor_best_epoch0_count": 6,
+    "proposed_conditions_total": 59,
+    "quality_insensitive_suite_Q_count": 27,
+    "unresolved_decision_count": 12,
+    "unresolved_decision_ids": [
+      "ATTR-DICT-01",
+      "ATTR-SOLVE-01",
+      "CORR-BAND-01",
+      "CORR-DESYNC-01",
+      "CORR-EPOCH-01",
+      "CORR-GAIN-01",
+      "CORR-PERM-01",
+      "FUSE-01",
+      "GATE-01",
+      "MATCH-FPR-01",
+      "PAIR-GRAPH-01",
+      "RIDGEGRID-01"
+    ],
+    "proposed_execution_caps": {
+      "max_concurrent_gpus": 2,
+      "gpu_type": "NVIDIA RTX A6000",
+      "aggregate_gpu_hours_max": 2.0,
+      "cpu_core_hours_max": 8.0,
+      "storage_bytes_max": 2000000000,
+      "new_dataset_acquisition_bytes": 0
+    },
+    "proposed_execution_projection": {
+      "gpu_hours": 0.2,
+      "cpu_core_hours": 3.0,
+      "storage_bytes": 800000000,
+      "max_concurrent_gpus_planned": 1
+    },
+    "stop_state": "Stop for researcher approval; do not initiate CMJ-0C3-E, CMJ-0M or CMJ-1."
+  },
+  "public_artifact_hashes_excluding_receipt": {
+    "CMJ_0C3_GAP_REPORT.md": "0e64dab127737fdb322a6ca57d0986fced2e0330c18b4b306f0f1e832df86a73",
+    "CMJ_0C3_HISTORICAL_AUDIT.json": "1676e9fa19a3e151028b77dc48bb84575243178d5b1d30ce6c476a655ffecc60",
+    "CMJ_0C3_HISTORICAL_AUDIT.md": "c68fccd588a0992174f78c30fc2701e1f8d8317a0bd102fce4dd9ca39abebc29",
+    "CMJ_0C3_LITERATURE_REVIEW.md": "7972aa7823fe7573a54fd79b286496dcf32a48b317b836b692468524cae67044",
+    "CMJ_0C3_MATHEMATICAL_ANALYSIS.md": "e6955ec3421f8437850738b6c7eecd091f161243fa49df57239d3ceb4d9ddc92",
+    "CMJ_0C3_PROTOCOL_PROPOSAL.json": "90d3b8240068351facd9dce5e4e99d056931599d0491c2055e9c835c7147940f",
+    "CMJ_0C3_PROTOCOL_PROPOSAL.md": "97591f405394c894c02b84c36b6b272b6bdbb6ea4499c42cc732d41baa900e5a",
+    "verify_cmj0c3_preparation.py": "216f32ef2fdb5f617b2eb139d0a27554b183ed67fad56a94c8d64bcbd5b66ea4"
+  },
+  "supporting_document_hashes": {
+    "historical_audit_sha256": "1676e9fa19a3e151028b77dc48bb84575243178d5b1d30ce6c476a655ffecc60",
+    "literature_review_sha256": "7972aa7823fe7573a54fd79b286496dcf32a48b317b836b692468524cae67044",
+    "mathematical_analysis_sha256": "e6955ec3421f8437850738b6c7eecd091f161243fa49df57239d3ceb4d9ddc92"
+  }
+}

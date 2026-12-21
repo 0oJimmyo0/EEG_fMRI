@@ -1,0 +1,580 @@
+{
+  "schema": "cmj0c3-protocol-proposal-v1",
+  "status": "DRAFT_PROPOSAL_NOT_FROZEN_AWAITING_RESEARCHER_APPROVAL",
+  "stage": "CMJ-0C3-E \u2014 Structured Cross-Modal Reliability Qualification",
+  "generated_utc": "2026-12-21T04:12:14Z",
+  "preparation_only": true,
+  "execution_authorized": false,
+  "repository": "https://github.com/0oJimmyo0/EEG_FMRI",
+  "branch": "codex/acmmm-robust-fusion",
+  "base_head": "ede556d37c26b83cfc89884277a623df35fad506",
+  "acceptance_context": "CMJ-0C2 accepted; preserve P/R/D PASS and L/E/S FAIL; retain cross-modal reconstruction; retire independent 3-to-1 residual ranking as primary reliability mechanism.",
+  "objective": "Prepare (not execute) a validation-only qualification of structured cross-modal reliability mechanisms C0-C5 using existing frozen CMJ-0B source checkpoints, source-role partitions and ridge reconstruction, across existing and new corruption families with source-only matched-FPR calibration, localization, recovery, clean preservation, identifiability diagnostics, statistical gates and independent verification.",
+  "scope": {
+    "model_checkpoints": "Existing three frozen CMJ-0B source checkpoints seeds 2027/2028/2029 and frozen source BN statistics; no backbone retraining.",
+    "participants": "90 source_train participants (80,698 epochs) with frozen role split fit54/select18/calibrate18 via existing role manifest SHA-256 4ee7d8025cc47a26ac37f80544d6ddbbd994cc6f5054f459662421ebc2a504e2; 20 validation participants (18,242 epochs) held-out.",
+    "forbidden_now_and_in_execution": [
+      "real-data feature extraction during preparation",
+      "predictor refitting during preparation",
+      "new validation scoring during preparation",
+      "dev_test/sealed_final_test access",
+      "backbone retraining",
+      "online adaptation",
+      "SIGReg",
+      "CM-JEPA-TTA implementation",
+      "CMJ-0M or CMJ-1 initiation",
+      "dataset acquisition/download",
+      "validation threshold or hyperparameter tuning"
+    ],
+    "actual_execution_authorization": "Requires researcher resolution of all unresolved decisions and approval of a signed/frozen CMJ-0C3-E protocol; this JSON is a proposal, not a freeze."
+  },
+  "provenance": {
+    "historical_audit_sha256": "1676e9fa19a3e151028b77dc48bb84575243178d5b1d30ce6c476a655ffecc60",
+    "literature_review_sha256": "7972aa7823fe7573a54fd79b286496dcf32a48b317b836b692468524cae67044",
+    "mathematical_analysis_sha256": "e6955ec3421f8437850738b6c7eecd091f161243fa49df57239d3ceb4d9ddc92",
+    "cmj0c2_protocol_sha256": "221dcadf609d029ada1347330f22ff2a832e694ed7d76b5111340886f1d4a8c8"
+  },
+  "arms": {
+    "C0": {
+      "name": "signal_quality_detection",
+      "family": "primary_baseline_and_component",
+      "description": "Nine existing CMJ-0C2 per-modality signal-quality indicators (zero_fraction, mean, std, mean_abs, rms, max_abs, excess_kurtosis, line_length, clipped_fraction_abs_ge_20) computed from normalized modality inputs; calibrate-role clean per-indicator mean/std; modality evidence E_0,m = RMS z-score across indicators.",
+      "source_only_calibration": "Indicator standardization and evidence normalization/threshold use only fit/calibrate-role source clean data; validation labels never loaded.",
+      "role": "C0 is the quality-only comparator and defines the strongest internal baseline quality-guided ridge when paired with predicted-latent ridge recovery."
+    },
+    "C1": {
+      "name": "existing_3to1_residual_ranking_ridge",
+      "family": "historical_comparator",
+      "description": "Existing CMJ-0C2 3-to-1 cross-modal ridge predictors f_m(z_{-m}) (context 384-d -> target 128-d) with fit-role standardization, fixed ridge lambda grid and select-role participant-mean normalized MSE; residual r_m = z_m - f_m(z_{-m}); diagonal calibrate-role residual standardization; evidence E_1,m = RMS standardized residual. Reuse existing CMJ-0C2 predictors after verified hashes or deterministically refit identically before scoring; no per-condition family selection.",
+      "status_note": "Retired as primary reliability mechanism per researcher direction; retained only as historical/controlled comparator."
+    },
+    "C2": {
+      "name": "pairwise_residual_graph_ridge",
+      "family": "structured_component",
+      "description": "Twelve directed pairwise ridge predictors f_{i<-j} for ordered pairs i!=j (4*3; target i from donor j, 128-d input -> 128-d output), fitted on fit-role source clean embeddings with fit-only input/target standardization; shared ridge lambda grid {0.01,0.1,1,10,100,1000} and select-role participant-mean normalized MSE, ties within 1e-12 favor larger lambda; calibrate-role diagonal residual standardization; edge score e_{i<-j}=RMS standardized residual; node evidence E_2,m = max over incident directed edges {e_{m<-j} for j!=m, e_{j<-m} for j!=m} (12 directed edges total). Node/edge aggregation is proposed default pending PAIR-GRAPH-01.",
+      "source_only_calibration": "Fit/select/calibrate roles only; no synthetic corruption supervision; no validation statistics."
+    },
+    "C3": {
+      "name": "structured_joint_residual_attribution_ridge",
+      "family": "structured_component",
+      "description": "Joint block-sparse residual attribution using all 12 directed pairwise ridge residuals and the analytic affine fault dictionary D=[D_1,D_2,D_3,D_4] derived from frozen pairwise ridge weights: fault delta_k gives +delta_k on target-k evidence blocks (k<-j) and -A_{i<-k} delta_k on donor-k evidence blocks (i<-k), zero on non-incident blocks. Solve block group-lasso on four modality blocks in calibrate-role diagonally standardized residual coordinates with a predeclared lambda rule using source-calibrate clean diagnostics only (no validation/synthetic supervision for primary); modality evidence E_3,m = block norm/fitted contribution for block m (ties canonical; multi-block active rates reported). Dictionary/solver/covariance details pending ATTR-DICT-01 and ATTR-SOLVE-01.",
+      "mandatory_diagnostics": [
+        "rank and singular values of unwhitened and whitened D",
+        "per-coordinate exact/common-mode null-space diagnostic",
+        "residual covariance eigenvalue spectrum and shrinkage/conditioning",
+        "block support stability under paired bootstrap",
+        "active-block count distribution on clean and corrupted streams",
+        "dictionary/weights hash freeze"
+      ]
+    },
+    "C4": {
+      "name": "quality_plus_pairwise_consistency",
+      "family": "fusion",
+      "description": "Quality + pairwise consistency fusion using per-modality normalized evidence ratios: R_m=max(R_0,m, R_2,m) under the shared per-arm calibration/normalization rule; detection D=max_m R_m and policy threshold calibrated on source-calibrate clean to target participant-equal-weighted FPR alpha; identical fusion rule for C5 pending FUSE-01.",
+      "note": "Ablation to test incremental value of pairwise consistency over quality and over joint attribution."
+    },
+    "C5": {
+      "name": "quality_plus_joint_attribution",
+      "family": "fusion_primary_structured_policy",
+      "description": "Quality + structured joint attribution fusion using per-modality normalized evidence ratios: R_m=max(R_0,m, R_3,m); detection D=max_m R_m; localization argmax_m R_m; policy threshold calibrated source-only to matched clean FPR alpha. Primary structured policy for proposed detection/localization/recovery gates; same fusion rule as C4 pending FUSE-01.",
+      "note": "C0 and C1 remain baselines/comparators; all arms reported under identical matched-FPR metric definitions and participant-level bootstrap."
+    }
+  },
+  "policy_and_scoring": {
+    "shared_per_modality_evidence_definition": "Each arm p in {C0..C5} produces nonnegative per-modality evidence E_{p,m}(x,seed)>=0 from frozen encoders/predictors/calibration. For C2 the max-incident edge score is a proposed default; for C3 the block norm/contribution is a proposed default; unresolved aggregation/solver choices are tracked in the gap report.",
+    "normalization": "For each seed and arm p, q_{p,m} is the source-calibrate clean empirical 0.95 weighted quantile of E_{p,m} (participant-equal epoch weights); normalized ratio R_{p,m}=E_{p,m}/max(q_{p,m},eps). Thresholds/normalizers frozen before validation access.",
+    "detection_statistic": "D_p(x)=max_m R_{p,m}(x). Trigger iff D_p(x) > c_p strictly; localization m*=argmax_m R_{p,m} with canonical first-occurrence tie rule.",
+    "matched_fpr_threshold": "c_p is the source-calibrate clean empirical quantile of D_p chosen so the participant-equal-weighted rejection rate among clean calibrate epochs equals alpha (proposed primary alpha=0.05; sensitivity alpha=0.01). This target is defined over all four modality scores and is applied identically to every arm; realized validation clean FPR is reported. Exact scheme pending MATCH-FPR-01.",
+    "intervention_and_recovery": "Guided recovery arm predicted_latent_ridge_{p}_guided uses the same predicted-latent ridge reconstruction f_m(z_{-m}) as CMJ-0C2: if D_p>c_p replace predicted modality m*'s latent with f_{m*}(z_{-m*}) and compute frozen source logits; otherwise use Source-Only logits. Report clean deficit, F1/per-class F1/collapse warnings, and clean-latent oracle diagnostic separately; oracle is not a theoretical upper bound.",
+    "clean_preservation": "Report clean performance of every guided arm vs Source-Only and clean FPR; gate requires clean deficit <=0.01 and no majority-class collapse counted as recovery."
+  },
+  "corruptions": {
+    "existing_corruptions": {
+      "conditions": [
+        "EEG_dropout",
+        "EOG_dropout",
+        "EMG_dropout",
+        "ECG_dropout",
+        "EEG_noise",
+        "EOG_noise",
+        "EMG_noise",
+        "ECG_noise"
+      ],
+      "count": 8,
+      "operators": {
+        "dropout": "Exact CMJ-0B persistent zero-fill of all channels/epochs of selected modality in normalized input space: x'_mod=0.",
+        "noise": "Exact CMJ-0B additive post-normalization Gaussian noise sigma=3.0, seed sha_seed('cmj0b_noise_v1|{subject_id}|{modality}') PCG64 first 8 bytes little-endian for shape (n_epochs,C_mod,3000), identical realization across conditions/methods/seeds, clamped to [-20,20] after addition."
+      },
+      "note": "No change to historical CMJ-0B operators/severity; exact checks reproduce operator parity on fixtures."
+    },
+    "new_corruptions": {
+      "channel_permutation": {
+        "id": "channel_permutation",
+        "applicable_modalities": [
+          "EEG",
+          "EOG"
+        ],
+        "not_applicable_reason": "EMG and ECG have C_mod=1; channel permutation is identity and is not fabricated.",
+        "conditions": [
+          "EEG_channel_permutation_single_swap",
+          "EEG_channel_permutation_full_derangement",
+          "EOG_channel_permutation_single_swap"
+        ],
+        "severity_levels": [
+          "single_swap",
+          "full_derangement"
+        ],
+        "operator": "Apply a deterministic non-identity permutation pi_m of channel order persistently to every epoch of selected modality: x'[n,c,t]=x[n,pi(c),t]. single_swap: for C=2 swap channels (0,1); for C=4 choose adjacent pair index k=seed mod (C-1) and swap (k,k+1). full_derangement: PCG64(seed).permutation(C); if identity rotate by 1. Seed=sha_seed('cmj0c3_channel_perm_v1|{subject_id}|{modality}|{severity}'). Only EEG full_derangement and EEG/EOG single_swap are distinct conditions; EOG full_derangement equals swap and is not duplicated.",
+        "marginal_statistics_checks": [
+          "bitwise/multiset preservation of per-channel sample values under permutation (max abs reindex error <=1e-6 in float32)",
+          "pooled nine quality indicators invariant within <=1e-5 absolute/relative tolerance because flattening over channels/time is symmetric",
+          "pi is bijective, non-identity, recording-persistent; no amplitude/sample value changes"
+        ]
+      },
+      "temporal_desynchronization": {
+        "id": "temporal_desynchronization",
+        "applicable_modalities": [
+          "EEG",
+          "EOG",
+          "EMG",
+          "ECG"
+        ],
+        "conditions": [
+          "EEG_temporal_desync_minus300",
+          "EEG_temporal_desync_minus100",
+          "EEG_temporal_desync_plus100",
+          "EEG_temporal_desync_plus300",
+          "EOG_temporal_desync_minus300",
+          "EOG_temporal_desync_minus100",
+          "EOG_temporal_desync_plus100",
+          "EOG_temporal_desync_plus300",
+          "EMG_temporal_desync_minus300",
+          "EMG_temporal_desync_minus100",
+          "EMG_temporal_desync_plus100",
+          "EMG_temporal_desync_plus300",
+          "ECG_temporal_desync_minus300",
+          "ECG_temporal_desync_minus100",
+          "ECG_temporal_desync_plus100",
+          "ECG_temporal_desync_plus300"
+        ],
+        "severity_levels": [
+          "-300 samples (-3.0 s)",
+          "-100 samples (-1.0 s)",
+          "+100 samples (+1.0 s)",
+          "+300 samples (+3.0 s)"
+        ],
+        "operator": "At 100 Hz sampling, circularly roll normalized signal along the 3000-sample epoch time axis by signed lag tau samples: x'[n,c,t]=x[n,c,(t-tau) mod 3000]. Same tau persisted for all epochs of selected modality; no seed needed; sign convention positive tau delays output relative to input. Alternative whole-recording/zero-padded shift or fractional interpolation is unresolved CORR-DESYNC-01.",
+        "marginal_statistics_checks": [
+          "within-epoch per-channel sample multiset preserved exactly; mean/std/mean_abs/rms/max_abs/excess_kurtosis/zero_fraction/clipped_fraction invariant within <=1e-5",
+          "within-epoch per-channel FFT magnitude spectrum preserved within <=1e-5 relative tolerance (circular shift theorem)",
+          "line_length change accounted for solely by the single wrap-boundary adjacent difference; no claim of line_length invariance",
+          "tau mod 3000 != 0; finite; zero-lag cross-modal linear correlation or embedding change verified non-identically on non-constant fixtures"
+        ]
+      },
+      "same_subject_epoch_substitution": {
+        "id": "same_subject_epoch_substitution",
+        "applicable_modalities": [
+          "EEG",
+          "EOG",
+          "EMG",
+          "ECG"
+        ],
+        "conditions": [
+          "EEG_epoch_substitution_p50",
+          "EEG_epoch_substitution_p100",
+          "EOG_epoch_substitution_p50",
+          "EOG_epoch_substitution_p100",
+          "EMG_epoch_substitution_p50",
+          "EMG_epoch_substitution_p100",
+          "ECG_epoch_substitution_p50",
+          "ECG_epoch_substitution_p100"
+        ],
+        "severity_levels": [
+          "p50 = substitute ceil(0.5*n_epochs) epochs",
+          "p100 = full deterministic derangement of all epochs"
+        ],
+        "operator": "For each participant recording (n epochs) and selected modality, build a deterministic derangement pi of epoch indices using PCG64(seed), seed=sha_seed('cmj0c3_epoch_sub_v1|{subject_id}|{modality}'); if permutation has fixed points, rotate/repair deterministically to a no-fixed-point derangement. For p100 replace every epoch t by same-subject epoch pi(t). For p50 select deterministic subset S of size ceil(0.5*n) from a PCG64 permutation stream; replace t in S by same-subject epoch pi(t) with pi(t)!=t; unsubstituted epochs remain bitwise clean. Only same-subject modality data are used. Corrupted-epoch mask for p50 marks t in S as corrupted; only those epochs enter corrupted-epoch localization denominator and detection positives; unsubstituted epochs are clean negatives/diagnostics.",
+        "marginal_statistics_checks": [
+          "p100: epoch pool and per-epoch pooled quality-indicator multiset are exact permutations of clean same-subject values (<=1e-5); pooled sample moments/quantiles match clean epoch pool within tolerance; subject identity preserved",
+          "p50: substituted epochs are exact copies of same-subject clean epochs; subset size exact ceil(0.5*n); unsubstituted epochs bitwise identical to clean; no cross-subject or cross-modality mixing; corruption mask exact",
+          "no fixed points (pi(t)!=t) for every substituted epoch; all finite"
+        ]
+      },
+      "gradual_gain_drift": {
+        "id": "gradual_gain_drift",
+        "applicable_modalities": [
+          "EEG",
+          "EOG",
+          "EMG",
+          "ECG"
+        ],
+        "conditions": [
+          "EEG_gain_drift_d10",
+          "EEG_gain_drift_d25",
+          "EEG_gain_drift_d50",
+          "EOG_gain_drift_d10",
+          "EOG_gain_drift_d25",
+          "EOG_gain_drift_d50",
+          "EMG_gain_drift_d10",
+          "EMG_gain_drift_d25",
+          "EMG_gain_drift_d50",
+          "ECG_gain_drift_d10",
+          "ECG_gain_drift_d25",
+          "ECG_gain_drift_d50"
+        ],
+        "severity_levels": [
+          "delta=0.10 (+10% total recording drift)",
+          "delta=0.25 (+25%)",
+          "delta=0.50 (+50%)"
+        ],
+        "operator": "For a recording with N epochs indexed e=0..N-1 and selected modality, apply a deterministic multiplicative ramp g_e=1+delta*(e+0.5)/N to every sample of epoch e across all channels/time: x'_e=g_e*x_e. No clipping added; first/last epochs have average drift strictly inside (1,1+delta]. Sign/negative drift is an unresolved sensitivity extension CORR-GAIN-01.",
+        "marginal_statistics_checks": [
+          "sample-wise multiplicative ratio x'/x equals g_e within <=1e-6 for nonzero entries",
+          "mean/std/mean_abs/rms/max_abs/line_length for each epoch scale by g_e within <=1e-5 absolute/relative tolerance",
+          "zero_fraction, excess_kurtosis and clipped_fraction unchanged within <=1e-5 (no clipping introduced)",
+          "gain sequence exact formula, finite, positive; all channels/time use same epoch gain"
+        ]
+      },
+      "band_limited_interference": {
+        "id": "band_limited_interference",
+        "applicable_modalities": [
+          "EEG",
+          "EOG",
+          "EMG",
+          "ECG"
+        ],
+        "conditions": [
+          "EEG_band_interference_a050",
+          "EEG_band_interference_a100",
+          "EEG_band_interference_a200",
+          "EOG_band_interference_a050",
+          "EOG_band_interference_a100",
+          "EOG_band_interference_a200",
+          "EMG_band_interference_a050",
+          "EMG_band_interference_a100",
+          "EMG_band_interference_a200",
+          "ECG_band_interference_a050",
+          "ECG_band_interference_a100",
+          "ECG_band_interference_a200"
+        ],
+        "severity_levels": [
+          "alpha=0.5x source-fit clean channel std",
+          "alpha=1.0x",
+          "alpha=2.0x"
+        ],
+        "operator": "For each subject/modality, draw standard normal noise shape (n_epochs,C_mod,3000) with PCG64(seed), seed=sha_seed('cmj0c3_band_interference_v1|{subject_id}|{modality}'). For each epoch/channel apply ideal FFT band mask keeping positive/negative frequencies with 20 Hz <= |f| <= 30 Hz and zeroing DC/Nyquist, transform back to real zero-mean noise, subtract any residual mean, and rescale each epoch/channel to RMS alpha*sigma_fit[modality,channel], where sigma_fit is the population std of fit-role source clean normalized input for that modality/channel (source-only parameter, no validation statistics). Add noise to normalized signal x'=x+noise with no clipping. Band [20,30] Hz is unresolved as a single default pending CORR-BAND-01 (alternatives: line-noise-like/other passbands, per-modality bands, multi-band).",
+        "marginal_statistics_checks": [
+          "added noise has zero mean per epoch/channel (<=1e-5), exact target RMS alpha*sigma_fit per epoch/channel (<=1e-5), >=0.99 of added-noise power in [20,30] Hz, zero out-of-band bins under ideal mask (float tolerance <=1e-5)",
+          "no clipping applied; all corrupt outputs finite; clean+noise formula verified on fixtures",
+          "added-noise covariance with clean signal reported and near zero in expectation; resulting std/rms/line_length changes recorded; no claim that marginal variance is preserved (interference adds variance by design)"
+        ]
+      }
+    },
+    "total_conditions": 59,
+    "total_condition_count_breakdown": {
+      "existing": 8,
+      "channel_permutation": 3,
+      "temporal_desynchronization": 16,
+      "same_subject_epoch_substitution": 8,
+      "gradual_gain_drift": 12,
+      "band_limited_interference": 12,
+      "total": 59
+    }
+  },
+  "statistical_analysis": {
+    "primary_unit": "participant-level seed-averaged equal participant weighting; pooled secondary",
+    "bootstrap": "participant-paired cluster percentile bootstrap 10000 replicates, PCG64(2030) shared index matrix shape (10000,20), seeds averaged within participant before bootstrap, two-sided linear percentile 95% exploratory CIs",
+    "detection_metrics": "participant-level AUROC/AUPRC primary (exact grouped-threshold ties), pooled secondary; matched-FPR TPR at alpha=0.05/0.01; realized clean FPR; CIs",
+    "localization_metrics": "correct_localization, missed_detection, wrong_modality_intervention with denominator all corrupted epochs (or substituted-epoch mask for p50); clean_false_positive",
+    "recovery_metrics": "primary recovery F1 (same CMJ-0C2 subject-macro over true-present classes), accuracy, per-class F1, predicted/true class proportions, collapse warnings; clean deficit Source-Only minus guided arm; oracle clean-latent replacement diagnostic only",
+    "latent_metrics": "CMJ-0C2 definitions for MSE/RMSE/MAE/cosine/R2 fit-source-mean vs held-out-clean-mean separately/normalized MSE where applicable",
+    "all_candidates_reported": true,
+    "primary_predictor_family": "ridge globally across arms; no per-condition family selection; no MLP training in primary CMJ-0C3-E budget",
+    "multiplicity_statement": "Exploratory feasibility qualification; no confirmatory multiplicity claims; all conditions/arms reported with per-class metrics and collapse warnings."
+  },
+  "gates": {
+    "primary_structured_policy": "C5 (quality_plus_joint_attribution); component arms C2/C3/C4 and baselines C0/C1 all reported under identical matched-FPR definitions; primary predictor family ridge globally; no per-condition family selection.",
+    "quality_insensitive_suite_Q": {
+      "definition": "Pre-specified suite of marginal-statistic-preserving conditions where quality-only C0 is expected to have no systematic signal: all channel permutation conditions, all temporal desynchronization conditions, and all same-subject epoch substitution conditions.",
+      "count": 27,
+      "conditions": [
+        "EEG_channel_permutation_single_swap",
+        "EEG_channel_permutation_full_derangement",
+        "EOG_channel_permutation_single_swap",
+        "EEG_temporal_desync_minus300",
+        "EEG_temporal_desync_minus100",
+        "EEG_temporal_desync_plus100",
+        "EEG_temporal_desync_plus300",
+        "EOG_temporal_desync_minus300",
+        "EOG_temporal_desync_minus100",
+        "EOG_temporal_desync_plus100",
+        "EOG_temporal_desync_plus300",
+        "EMG_temporal_desync_minus300",
+        "EMG_temporal_desync_minus100",
+        "EMG_temporal_desync_plus100",
+        "EMG_temporal_desync_plus300",
+        "ECG_temporal_desync_minus300",
+        "ECG_temporal_desync_minus100",
+        "ECG_temporal_desync_plus100",
+        "ECG_temporal_desync_plus300",
+        "EEG_epoch_substitution_p50",
+        "EEG_epoch_substitution_p100",
+        "EOG_epoch_substitution_p50",
+        "EOG_epoch_substitution_p100",
+        "EMG_epoch_substitution_p50",
+        "EMG_epoch_substitution_p100",
+        "ECG_epoch_substitution_p50",
+        "ECG_epoch_substitution_p100"
+      ]
+    },
+    "proposed_exploratory_gates": {
+      "D3": {
+        "name": "Structured detection on quality-insensitive corruptions",
+        "rule": "Primary C5 mean participant-level seed-averaged AUROC across all Q conditions >=0.80 AND matched-FPR TPR at alpha=0.05 on Q exceeds C0 (quality) mean by >=0.10 with paired 95% CI lower bound >0.",
+        "metrics": "participant-level seed-averaged equal-weighted AUROC primary; AUPRC, pooled secondary; matched-FPR TPR; CIs via participant-paired 10k bootstrap.",
+        "thresholds_pending_approval": "GATE-01"
+      },
+      "L3": {
+        "name": "Structured localization on quality-insensitive corruptions",
+        "rule": "Primary C5 mean correct localization (missed detections counted incorrect; denominator all corrupted epochs) across Q >=0.80 AND each of the four modality-family means (average conditions per modality within Q) >=0.70; wrong-modality and missed-detection components reported for every condition; clean false positives reported.",
+        "thresholds_pending_approval": "GATE-01"
+      },
+      "I3": {
+        "name": "Structured incremental value and attribution complexity",
+        "rule": "On Q at alpha=0.05: (a) best of {C2,C3,C5} matched-FPR TPR gain vs C0 mean >=0.10 with paired 95% CI lower >0; (b) best of {C3,C5} mean correct-localization gain vs C1 mean >=0.10 with paired 95% CI lower >0; (c) diagnostic requirement to justify C3 over C2: report C3 minus C2 mean AUROC and mean correct localization with paired 95% CIs, and report whether C3 improves by >=0.05 on at least one of these metrics with CI lower >0; if not, C3 is not claimed superior to C2.",
+        "thresholds_pending_approval": "GATE-01"
+      },
+      "E3": {
+        "name": "Detection-guided recovery and clean preservation on existing EEG conditions",
+        "rule": "Primary guided arm predicted_latent_ridge_C5_guided vs strongest matched control at matched-FPR policy: recovery primary F1 gain >=0.03 on both EEG_dropout and EEG_noise AND clean deficit Source-Only minus arm <=0.01. Controls include source_only, masked/mean oracle simple controls, and quality-guided ridge (predicted_latent_ridge_C0_guided); collapse warnings never counted as recovery; all conditions reported.",
+        "thresholds_pending_approval": "GATE-01"
+      },
+      "S3": {
+        "name": "Recovery robustness across corruption families",
+        "rule": "Primary guided arm predicted_latent_ridge_C5_guided: mean recovery gain vs strongest matched control >=0.03 across EEG/EOG dropout/noise and every one of the existing eight conditions loses <=0.02 vs its strongest matched control; on Q report mean guided recovery gain vs quality-guided ridge with paired CI (descriptive/proposed requirement >=0.03) and every condition loss <=0.02; all conditions and per-class metrics reported.",
+        "thresholds_pending_approval": "GATE-01"
+      }
+    },
+    "mandatory_verification_gates": [
+      "P0 synthetic workload profile before real-data extraction; stop if any projected use >80% of caps (GPU >1.6 h, CPU >6.4 core-h, storage >1.6 GB, concurrency >2 GPUs); profile job receipt required.",
+      "P1 protocol/code/fixture freeze hashes verified before extraction; all corruption-invariant and operator-parity tests pass; failed logs preserved.",
+      "P2 label-free frozen scoring: model/score freeze receipt before labels; validation labels file not opened during extraction/fitting/calibration/scoring; clean-latent oracle parity 0.0.",
+      "P3 independent replay in a separate job importing no production modules; all checks pass; any failure stops closeout and is preserved.",
+      "P4 public-safe closeout and Git remote HEAD verification; no private features/predictions/checkpoints/credentials committed; stop for researcher review before CMJ-0M/CMJ-1."
+    ]
+  },
+  "ridge_grid_expansion_separate": {
+    "status": "SEPARATE_SOURCE_ONLY_SUBSTUDY_NOT_PART_OF_RELIABILITY_COMPARISONS",
+    "rationale": "Historical audit found all 12 CMJ-0C2 ridge predictors selected lambda=1000 with strictly decreasing select curves and grid-boundary selection; expansion must not be confounded with C0-C5 reliability comparisons.",
+    "proposed_default": "Separately frozen source-only ridge lambda-grid expansion on fit/select/calibrate roles (e.g., extend above 1000 with {3000,10000,30000,100000,1000000} or equivalent log grid; freeze selection rule and report select curves). No reliability policy C0-C5 in the main CMJ-0C3-E comparison may select or use expanded-lambda predictors; any downstream evaluation of expanded-lambda reconstruction must be a separately approved, separately frozen substudy after reliability closeout.",
+    "pending_decision": "RIDGEGRID-01"
+  },
+  "resources": {
+    "preparation_actual": {
+      "stage": "CMJ-0C3-P preparation only",
+      "gpu_hours": 0.0,
+      "new_dataset_acquisition_bytes": 0,
+      "cpu_core_hours_cap": 0.5,
+      "note": "Documentation, public-file inspection and verification only; no real-data extraction, predictor refitting or validation scoring; final preparation accounting recorded in CMJ_0C3_PREPARATION_VERIFICATION.json.",
+      "cpu_core_hours_conservative_accounting": 0.1
+    },
+    "proposed_execution_caps": {
+      "max_concurrent_gpus": 2,
+      "gpu_type": "NVIDIA RTX A6000",
+      "aggregate_gpu_hours_max": 2.0,
+      "cpu_core_hours_max": 8.0,
+      "storage_bytes_max": 2000000000,
+      "new_dataset_acquisition_bytes": 0
+    },
+    "proposed_execution_projection": {
+      "gpu_hours": 0.2,
+      "cpu_core_hours": 3.0,
+      "storage_bytes": 800000000,
+      "max_concurrent_gpus_planned": 1,
+      "projected_fraction_of_caps": {
+        "gpu_hours": 0.1,
+        "cpu_core_hours": 0.375,
+        "storage_bytes": 0.4
+      },
+      "basis": "CMJ-0C2 actual profile/closeout timings (GPU 0.4594 h, CPU 0.5742 core-h, storage 1.298 GB including expensive MLP/classifier/supervised-detector training) minus unneeded training; adds 12 directed pairwise ridge fits per seed, 59 validation condition streams (8 existing +51 new) with streaming corrupted-target branch forwards, source-only calibration and block-sparse attribution diagnostics; no MLP/supervised-detector training required for primary C0-C5; dense corrupted embeddings are streamed/not persisted.",
+      "projection_is_pre_profile_estimate": true,
+      "profile_first_rule": "Synthetic profiling job required before any real-data extraction. Stop and report if projected GPU >1.60 h, CPU >6.40 core-h, storage >1.60 GB, or concurrency >2 GPUs. Re-profile after pilot timing; never exceed caps."
+    },
+    "progression_gates": [
+      "P0 profile within 80% caps",
+      "P1 freeze/fixtures verified",
+      "P2 source-only calibration and label-free score freeze",
+      "P3 independent replay verified",
+      "P4 public-safe closeout and researcher review"
+    ]
+  },
+  "verification_plan": {
+    "pre_freeze": [
+      "protocol/code/fixture hash freeze before any real-data extraction",
+      "unit/parity tests for operators, normalization, ridge objective, pairwise dictionary construction, group-lasso fixtures and metrics",
+      "independent fixture calculations"
+    ],
+    "during_execution": [
+      "P0 synthetic profile job and stop-if->80%-caps receipt",
+      "source-only extraction/calibration with labels not loaded; parity checks; state immutability",
+      "freeze model/calibration/thresholds with receipt before validation scoring",
+      "score validation without labels; freeze scores; clean-latent oracle parity 0.0; only then analyzer reads labels"
+    ],
+    "independent_replay": [
+      "separate Slurm job imports no production modules",
+      "independently verify provenance, corrupted-operator invariants, pairwise dictionary algebra, calibration isolation, matched-FPR thresholds, scoring semantics, metrics, gate decisions and resource accounting",
+      "failure_count must be 0; preserve failed logs and rerun only after root-cause fix and fresh freeze/replay"
+    ],
+    "git_and_private": [
+      "public-safe aggregate artifacts only committed; never private features/predictions/caches/checkpoints/credentials",
+      "verify local HEAD equals remote branch HEAD",
+      "stop for researcher review before any CMJ-0M/CMJ-1 decision"
+    ]
+  },
+  "unresolved_decisions": {
+    "CORR-PERM-01": {
+      "status": "UNRESOLVED_PENDING_RESEARCHER_APPROVAL",
+      "proposed_default": "EEG/EOG only; single_swap + EEG full_derangement; recording-persistent deterministic PCG64 permutation; pooled quality invariants exact.",
+      "alternatives": [
+        "Include different swaps/cyclic shifts per epoch",
+        "Random channel rewire with changing permutation per epoch",
+        "Also apply across modality channel concatenation (not recommended: changes modality semantics)"
+      ],
+      "why_unresolved": "Applicability to C=1 modalities and severity choices determine condition count and whether quality sees any signal; researcher must approve operator/severity."
+    },
+    "CORR-DESYNC-01": {
+      "status": "UNRESOLVED_PENDING_RESEARCHER_APPROVAL",
+      "proposed_default": "Circular roll within each 3000-sample epoch by signed tau in {-300,-100,+100,+300} samples (+/-1 s,+/-3 s at 100 Hz), all four modalities, persisted across recording.",
+      "alternatives": [
+        "Whole-recording shift with zero padding/edge replication",
+        "Fractional-sample interpolation or clock-drift ramp",
+        "Only positive delays or a smaller severity grid to reduce condition count"
+      ],
+      "why_unresolved": "Operator choice controls marginal preservation, boundary artifacts and whether encoder translation invariance masks the fault; sign/severity grid affects compute and scientific conclusions."
+    },
+    "CORR-EPOCH-01": {
+      "status": "UNRESOLVED_PENDING_RESEARCHER_APPROVAL",
+      "proposed_default": "Same-subject full deterministic derangement (p=1.0) and partial substitution subset p=0.5 (ceil(0.5n) epochs), all modalities; p=0.5 corrupted-epoch mask labels only substituted epochs as positives.",
+      "alternatives": [
+        "Cyclic epoch offset k=64 instead of random derangement",
+        "Only full derangement or only partial mixtures",
+        "Within-stage constrained substitution vs unrestricted same-subject substitution"
+      ],
+      "why_unresolved": "Partial substitution introduces clean and corrupted epochs in one condition and requires an explicit corrupted-epoch mask; temporal offset vs random permutation changes temporal structure and marginal checks."
+    },
+    "CORR-GAIN-01": {
+      "status": "UNRESOLVED_PENDING_RESEARCHER_APPROVAL",
+      "proposed_default": "Recording-level linear multiplicative ramp g_e=1+delta*(e+0.5)/N for delta in {0.10,0.25,0.50}, all modalities, no clipping; positive drift only.",
+      "alternatives": [
+        "Within-epoch ramp",
+        "Centered bidirectional drift or negative gain direction",
+        "Add clipping to [-20,20] or lower severities"
+      ],
+      "why_unresolved": "Drift slope/parameterization and clipping change quality indicators and detectability; sign symmetry affects generalization claims."
+    },
+    "CORR-BAND-01": {
+      "status": "UNRESOLVED_PENDING_RESEARCHER_APPROVAL",
+      "proposed_default": "Ideal FFT band mask [20,30] Hz additive zero-mean deterministic noise per epoch/channel, RMS amplitude alpha in {0.5,1.0,2.0} times fit-role source clean channel std; all modalities; no clipping.",
+      "alternatives": [
+        "Per-modality physiological bands or power-line-like band",
+        "Narrowband sinusoid vs band-limited Gaussian process",
+        "Global vs per-epoch amplitude normalization"
+      ],
+      "why_unresolved": "Band/amplitude normalization changes both quality and encoder detectability and is a key design degree of freedom; one default band cannot be assumed universally realistic."
+    },
+    "MATCH-FPR-01": {
+      "status": "UNRESOLVED_PENDING_RESEARCHER_APPROVAL",
+      "proposed_default": "Per-arm per-modality evidence normalized by source-calibrate clean weighted 0.95 quantile q_{p,m}; policy threshold c_p chosen as source-calibrate clean weighted quantile of D_p=max_m E/q giving participant-equal-weighted clean rejection alpha=0.05 primary (alpha=0.01 sensitivity); strict > trigger; canonical argmax tie; realized validation clean FPR reported.",
+      "alternatives": [
+        "Pooled-epoch quantile calibration (historical CMJ-0C2 style)",
+        "Per-participant conformal thresholds",
+        "One-sided target calibration to overall FPR directly on a separate calibration split",
+        "alpha=0.01 primary or additional alpha levels"
+      ],
+      "why_unresolved": "Calibration weighting/quantile baseline and target FPR materially affect matched comparisons; CMJ-0C2 observed clean FP 9.44% vs nominal 1% shows pooled thresholds can miscalibrate under participant heterogeneity."
+    },
+    "PAIR-GRAPH-01": {
+      "status": "UNRESOLVED_PENDING_RESEARCHER_APPROVAL",
+      "proposed_default": "12 directed pairwise ridge predictors (i<-j for all i!=j); diagonal residual standardization; edge energy e_{i<-j}; node evidence E_2,m=max over 6 incident directed edges; shared per-modality normalization and policy threshold from MATCH-FPR-01.",
+      "alternatives": [
+        "6 undirected symmetric pairwise models",
+        "Mean/sum/log-sum/cycle-consistency node aggregation",
+        "Per-edge tail probabilities or Mahalanobis edge scores",
+        "Restrict to cross-modal pairs with strong coupling"
+      ],
+      "why_unresolved": "Directionality and aggregation alter contamination patterns, compute and false-positive dependence; no default is guaranteed optimal."
+    },
+    "ATTR-DICT-01": {
+      "status": "UNRESOLVED_PENDING_RESEARCHER_APPROVAL",
+      "proposed_default": "Analytic affine dictionary D=[D_1..D_4] from frozen pairwise ridge predictors (identity blocks for corrupted target edges, -A_{i<-k} blocks for donor edges), no synthetic corruption supervision; diagnostic rank/conditioning and common-mode null-space audit mandatory.",
+      "alternatives": [
+        "Empirical/calibration covariance-based templates",
+        "Source-synthetic-supervised dictionary estimation (would be explicitly supervised and not primary)",
+        "Joint nonlinear Jacobian dictionary estimated at operating points"
+      ],
+      "why_unresolved": "Dictionary construction determines identifiability and computational cost; analytic default may be rank-deficient or miss nonlinear encoder fault responses; supervised alternatives change scientific scope."
+    },
+    "ATTR-SOLVE-01": {
+      "status": "UNRESOLVED_PENDING_RESEARCHER_APPROVAL",
+      "proposed_default": "Block group lasso over four modality blocks on calibrate-role diagonally standardized residuals; predeclared lambda chosen from source-calibrate clean block-gradient max clean quantile (no validation labels); E_3,m=block norm/contribution; single-fault primary with multi-block active-rate diagnostics; mandatory covariance/shrinkage sensitivities.",
+      "alternatives": [
+        "Exhaustive block support selection over 15 nonempty subsets with BIC/GLRT",
+        "Block-sparse Bayesian learning with intra-block correlation",
+        "Shrinkage/full covariance whitening or robust loss",
+        "Nonnegative/simplex attribution or square-root group lasso"
+      ],
+      "why_unresolved": "Estimator, lambda/support rule, covariance whitening and high-dimensional identifiability choices are active methodological decisions that can change localization; they must be chosen and frozen before execution, not tuned on validation."
+    },
+    "FUSE-01": {
+      "status": "UNRESOLVED_PENDING_RESEARCHER_APPROVAL",
+      "proposed_default": "Per-modality max of normalized evidence ratios for C4 (C0+C2) and C5 (C0+C3): R_m=max(R_0,m,R_2/3,m), identical fusion rule for C4/C5; joint threshold calibrated source-only at matched FPR.",
+      "alternatives": [
+        "Calibrated weighted sum/product/log-likelihood fusion",
+        "Decision-level priority: quality first, consistency fallback",
+        "Feature concatenation into a supervised meta-detector (would add supervision)",
+        "Participant-equal Bayesian model averaging"
+      ],
+      "why_unresolved": "Fusion rule affects both clean FPR dependence and how much incremental value consistency appears to add over quality; simple max is transparent but may overweight noisy tails."
+    },
+    "GATE-01": {
+      "status": "UNRESOLVED_PENDING_RESEARCHER_APPROVAL",
+      "proposed_default": "Proposed exploratory gates D3/L3/I3/E3/S3 with thresholds/definitions in this proposal (AUROC 0.80; matched-FPR TPR gain 0.10 with CI lower >0; localization mean 0.80 and per-modality family mean 0.70; recovery gain 0.03; clean deficit 0.01; loss 0.02); pre-specified quality-insensitive suite Q=channel permutation+desync+epoch substitution; all conditions reported; no confirmatory multiplicity claims.",
+      "alternatives": [
+        "Different thresholds or all-condition per-condition gates",
+        "Require full Q per-condition 0.80 instead of family means",
+        "Change alpha=0.05/0.01 or CI method",
+        "Predefine different primary structured policy or require C3 over C2 explicitly"
+      ],
+      "why_unresolved": "Gates encode utility thresholds and trade-offs; researcher approval is required before execution and must not be changed after seeing validation results."
+    },
+    "RIDGEGRID-01": {
+      "status": "UNRESOLVED_PENDING_RESEARCHER_APPROVAL",
+      "proposed_default": "Separate source-only ridge-grid expansion substudy beyond lambda=1000 (e.g., {3000,10000,30000,100000,1000000}) using fit/select/calibrate only; not used in main C0-C5 reliability comparisons; separately frozen before any validation evaluation.",
+      "alternatives": [
+        "No expansion; retain boundary audit only",
+        "Expand grid for all reconstructors after main reliability closeout",
+        "Use expanded lambda in C1/C2 only with explicit confounding report"
+      ],
+      "why_unresolved": "Historical boundary selection is unresolved scientifically, but integrating expansion into reliability comparisons would confound predictor regularization with reliability mechanism; scope/timing need approval."
+    }
+  },
+  "unresolved_decision_count": 12,
+  "all_decisions_unresolved": true,
+  "references": [
+    "Chow & Willsky 1984 doi:10.1109/TAC.1984.1103593",
+    "Lou, Willsky & Verghese 1986 doi:10.1016/0005-1098(86)90031-2",
+    "Gertler & Cao 2004 doi:10.1016/j.jprocont.2004.10.005",
+    "Kang et al. 2018 doi:10.1016/j.future.2018.03.050",
+    "Yuan & Lin 2006 doi:10.1111/j.1467-9868.2005.00532.x",
+    "Eldar & Mishali 2009 doi:10.1109/TIT.2009.2030471",
+    "Zhang & Rao 2013 doi:10.1109/TSP.2013.2241055",
+    "Baltru\u0161aitis et al. 2019 doi:10.1109/TPAMI.2018.2798607",
+    "Reza et al. 2024 doi:10.1109/TPAMI.2024.3476487 (arXiv:2310.03986; project page csiplab.github.io/Missing-Modality-Adaptation)",
+    "Wu et al. 2024 arXiv:2409.07825",
+    "Finkenzeller et al. 2025 doi:10.4230/LIPIcs.ECRTS.2025.6",
+    "Kuhse et al. 2026 doi:10.4230/LIPIcs.ECRTS.2026.8",
+    "Jensen et al. 2026 arXiv:2609.16314",
+    "Liang et al. 2021 MultiBench arXiv:2107.07502; github.com/pliang279/MultiBench",
+    "scikit-learn Ridge and MultiTaskLasso documentation (2026-12-20)"
+  ]
+}

@@ -1,3 +1,17 @@
+# PROGRESS_TRACKER.md — ACM MM Paper B CMJ-0C3-P (PREPARATION COMPLETE; STOP FOR RESEARCHER APPROVAL)
+**Stage:** CMJ-0C3-P — Structured Cross-Modal Reliability Qualification (preparation only)
+**Status:** `VERIFIED_PREPARATION_ONLY_AWAITING_RESEARCHER_APPROVAL` (27/27 checks, failure_count 0); base/expected remote HEAD `ede556d37c26b83cfc89884277a623df35fad506`; final closeout commit/push local=remote verified in completion response.
+| Task | Required work | Status | Evidence |
+|---|---|---|---|
+| Task 1 | Historical audit: provenance, ridge λ=1000, MLP epoch-zero/trajectories/checkpoint restoration, localization decomposition | COMPLETE | `CMJ_0C3_HISTORICAL_AUDIT.md/.json`; historical hashes verified unchanged; 12/12 boundary λ=1000, 12/12 MLP best=argmin, 6/12 best at epoch 0; EEG_noise missed 0.263906 vs wrong 0.098073; no refit/rescoring |
+| Task 2 | Literature/mathematical qualification: multimodal fault isolation, pairwise consistency, structured attribution, block-sparse identifiability, desync, robust fusion, preemption | COMPLETE | `CMJ_0C3_LITERATURE_REVIEW.md`; `CMJ_0C3_MATHEMATICAL_ANALYSIS.md`; verified DOIs/official docs; high novelty/preemption risk documented |
+| Task 3 | Prepare CMJ-0C3-E protocol proposal: arms C0–C5, existing+5 new corruption families with exact operators/severities/marginal checks, source-only calibration/matched FPR/localization/recovery/clean preservation/gates/verification | COMPLETE (proposal only) | `CMJ_0C3_PROTOCOL_PROPOSAL.md/.json`; `CMJ_0C3_GAP_REPORT.md`; 59 conditions; Q=27; proposed gates D3/L3/I3/E3/S3; 12 unresolved decisions; quality-guided ridge baseline; separate ridge-grid substudy |
+| Verification | Preparation verification receipt, public-safe scan, resource accounting, memory/planning updates, Git closeout | COMPLETE | `CMJ_0C3_PREPARATION_VERIFICATION.json` 27/27 VERIFIED; `MEMORY.md`, `AGENTS.md`, handoff/decision/progress/storage records; commit/push verified |
+- **Resources (preparation):** GPU 0 h; dataset acquisition 0 B; CPU conservative 0.10 core-h (cap 0.5); public artifacts ~0.2 MB; no real-data extraction/refitting/validation scoring. Proposed execution caps 2 concurrent A6000 GPUs, ≤2 h GPU, ≤8 CPU core-h, ≤2 GB storage, zero acquisition; pre-profile projection GPU 0.20 h, CPU 3.0 core-h, storage 800 MB; stop if >80% caps.
+- **Stop:** **Stop for researcher approval.** Do not initiate CMJ-0C3-E, CMJ-0M or CMJ-1 until all 12 unresolved decisions are resolved and a separately frozen protocol is approved.
+
+---
+
 # PROGRESS_TRACKER.md — ACM MM Paper B CMJ-0C2 (COMPLETE; STOP FOR RESEARCHER REVIEW)
 **CMJ-0C2 closeout classification:** **`CMJ-0C2 COMPLETE — FEASIBILITY DIAGNOSTICS VERIFIED`**
 **Canonical frozen protocol:** SHA `221dcadf...` (17/17 decisions +11 amendments; 15/15 freeze verified); start HEAD `376db5f6...`; final commit/push local=remote verified.
