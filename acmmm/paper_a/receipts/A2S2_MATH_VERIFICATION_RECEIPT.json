@@ -1,0 +1,155 @@
+{
+  "schema_version": "paper_a_a2s2_math_verification_receipt_v1",
+  "status": "A2S2_TASK1_SCREENING_METHODS_VERIFIED",
+  "date": "2026-12-20",
+  "starting_head": "9d6c3e254d1071ff1d7c67625edb0b81c76560fc",
+  "scope_preflight_sha256": "f45b9bdcee124512ab3e45716a2f49f87c574de2c0477e028faba9b1d077cd61",
+  "sample_draw_count": 20,
+  "finite_difference": {
+    "gradient_max_abs_err": 5.257128510294251e-08,
+    "hessian_max_abs_err": 3.367688350408571e-09,
+    "eps_grad": 1e-06,
+    "eps_hess": 1e-05,
+    "grad_tol": 1e-05,
+    "hess_tol": 0.0001
+  },
+  "batch_single_parity": {
+    "obj_max_diff": 0.0,
+    "grad_max_diff": 0.0,
+    "hess_max_diff": 0.0
+  },
+  "schur_one_step": {
+    "max_schur_relative_diff": 1.8834027151154804e-16,
+    "max_quadratic_relative_diff": 1.9767249258943332e-16,
+    "max_reparameterization_relative_diff": 1.3877787807814457e-17,
+    "max_objective_scaling_relative_diff": 0.0,
+    "max_additive_block_gradient": 1.0305667430543508e-10,
+    "min_heff": 4.169064067117232,
+    "max_heff": 85.38745514686508,
+    "max_HAA_condition_number": 4.708810418328351,
+    "proposed_vectorized_vs_single_max_abs_diff": 2.842170943040401e-14
+  },
+  "fitter_parity": {
+    "max_theta_diff_vs_a2s1_fit_draw": 2.220446049250313e-16,
+    "max_objective_diff_vs_a2s1_fit_draw": 5.684341886080802e-14,
+    "max_risk_diff_vs_a2s1_fit_draw": 1.1102230246251565e-16,
+    "n_scipy_checked": 10,
+    "max_scipy_obj_diff": 1.1368683772161603e-13,
+    "max_scipy_theta_diff": 3.031241924134065e-11
+  },
+  "unpenalized_score_parity": {
+    "n_sample_draws": 20,
+    "n_valid": 18,
+    "max_theta_diff_vs_scipy": 3.468780818138839e-12,
+    "max_score_stat_diff_vs_scipy": 4.368061468085216e-12,
+    "n_scipy_checked": 18
+  },
+  "separation_fallback_cases": {
+    "single_class": {
+      "valid": false,
+      "fallback_reason": "SINGLE_CLASS",
+      "select_B": false
+    },
+    "rank_deficient": {
+      "valid": false,
+      "fallback_reason": "RANK_DEFICIENT_DESIGN",
+      "select_B": false
+    },
+    "complete_separation_x1": {
+      "valid": false,
+      "fallback_reason": "SINGULAR_NULL_HESSIAN",
+      "select_B": false,
+      "hessian_min_eig": 6.137312880118448e-11,
+      "iterations": 27
+    }
+  },
+  "score_test_controls": {
+    "null_rho0_beta0_gamma0_n32": {
+      "n_draws": 1000,
+      "rejections": 70,
+      "rejection_rate": 0.07,
+      "fallback_count": 2,
+      "fallback_reasons": {
+        "NONPOSITIVE_EFFICIENT_INFO": 1,
+        "SEPARATION_SUSPECTED": 1
+      },
+      "alpha": 0.05
+    },
+    "additive_rho0p5_beta1_gamma0_n32": {
+      "n_draws": 1000,
+      "rejections": 50,
+      "rejection_rate": 0.05,
+      "fallback_count": 179,
+      "fallback_reasons": {
+        "SEPARATION_SUSPECTED": 102,
+        "SINGULAR_NULL_HESSIAN": 58,
+        "NONPOSITIVE_EFFICIENT_INFO": 19
+      },
+      "alpha": 0.05
+    },
+    "interaction_rho0p5_beta0_gamma2_n32": {
+      "n_draws": 1000,
+      "rejections": 952,
+      "rejection_rate": 0.952,
+      "fallback_count": 37,
+      "fallback_reasons": {
+        "NONPOSITIVE_EFFICIENT_INFO": 5,
+        "SEPARATION_SUSPECTED": 16,
+        "SINGULAR_NULL_HESSIAN": 16
+      },
+      "alpha": 0.05
+    }
+  },
+  "predicted_vs_actual_improvement": {
+    "actual_min": 0.012643175370818938,
+    "actual_max": 102.52802430785198,
+    "predicted_min": 0.0126334929363349,
+    "predicted_max": 95.06835411527754,
+    "pearson_correlation": 0.9999659983231549,
+    "note": "Descriptive sanity only; one-step score is an experimental heuristic, not an exact actual improvement guarantee."
+  },
+  "checks": {
+    "finite_difference_gradient_ok": true,
+    "finite_difference_hessian_ok": true,
+    "batch_single_objective_parity": true,
+    "batch_single_gradient_parity": true,
+    "batch_single_hessian_parity": true,
+    "schur_complement_identity": true,
+    "predicted_improvement_quadratic_identity": true,
+    "reparameterization_scaling_invariance": true,
+    "objective_scaling_equivariance": true,
+    "additive_block_gradient_stationary": true,
+    "heff_positive_finite": true,
+    "haa_condition_stable": true,
+    "proposed_vectorized_parity": true,
+    "vectorized_fit_theta_parity": true,
+    "vectorized_fit_obj_parity": true,
+    "vectorized_fit_risk_parity": true,
+    "scipy_parity_obj": true,
+    "scipy_parity_theta": true,
+    "unpenalized_score_theta_parity": true,
+    "unpenalized_score_stat_parity": true,
+    "separation_single_class_handled": true,
+    "separation_rank_deficient_handled": true,
+    "separation_complete_handled": true,
+    "score_null_control_calibrated": true,
+    "score_interaction_power_control": true,
+    "predicted_actual_improvement_finite_nonnegative_actual": true,
+    "historical_preserved": true
+  },
+  "all_checks_passed": true,
+  "historical_preserved_hashes": {
+    "A2L_FINAL_VERIFICATION_RECEIPT.json": "fbcffa5d9208a475df24245081e7df12668591575a5ff1f12eb8d9ab46b59677",
+    "A2M_FINAL_VERIFICATION_RECEIPT.json": "2c44f5aeac2e99c074251762c93ad2f298e62e59010ef20aee1aeac862de5558",
+    "A2H_FINAL_VERIFICATION_RECEIPT.json": "a4787be396921a5be1f84f9b535763f85fdca735fe979e096d795864831ca6c8",
+    "A2S1_FINAL_VERIFICATION_RECEIPT.json": "3ae400c3ad525dbfeee71b828cf1d3b35adad8972ec5e77987550cc1ef9b7637"
+  },
+  "synthetic_only": true,
+  "no_real_data_checkpoints_gpu_or_historical_protocol_execution": true,
+  "gpu_hours": 0.0,
+  "private_results_sha256": "7a0269bff88070f7396c9d3d53bd40a12ae331849e3967abe95161c0521af531",
+  "private_artifact_namespace": "acmmm-data/paper_a-a2s2/math_verification_v1",
+  "cpu_seconds_self": 1.685908,
+  "cpu_seconds_children": 0.018135,
+  "wall_seconds": 1.3772039413452148
+}
