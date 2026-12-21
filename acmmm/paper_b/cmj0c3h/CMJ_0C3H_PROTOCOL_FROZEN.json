@@ -1,0 +1,203 @@
+{
+  "schema": "cmj0c3h-protocol-frozen-v1",
+  "status": "FROZEN_BEFORE_ACTION_LOGIT_SCORING",
+  "stage": "CMJ-0C3-H-E \u2014 Intervention Headroom Diagnostic Execution",
+  "generated_utc": "2026-12-21T05:26:38Z",
+  "base_head": "7bd114b81787ddf8364e2d606155eaa4bab9dabb",
+  "approval_record": {
+    "cmj0c3_h_p_accepted": true,
+    "approval": "Researcher accepted CMJ-0C3-H-P and approved all ten proposal defaults except the listed amendments; sequential protocol freeze and execution authorized.",
+    "proposal_sha256": "fa586f10225938d3fbc4007b5b8de51c302dfae906fc095208ed207d756da5ce",
+    "all_ten_proposal_defaults_approved_except_amendments": true,
+    "ridge_grid_expansion": "DEFERRED_TO_SEPARATE_SUBSTUDY_NO_REFITTING_IN_THIS_STAGE"
+  },
+  "data": {
+    "seeds": [
+      2027,
+      2028,
+      2029
+    ],
+    "modalities": [
+      "EEG",
+      "EOG",
+      "EMG",
+      "ECG"
+    ],
+    "streams": [
+      "clean",
+      "EEG_dropout",
+      "EOG_dropout",
+      "EMG_dropout",
+      "ECG_dropout",
+      "EEG_noise",
+      "EOG_noise",
+      "EMG_noise",
+      "ECG_noise"
+    ],
+    "corruptions": "existing CMJ-0B clean + eight corruption conditions only; no new corruptions",
+    "validation_participants": 20,
+    "validation_epochs": 18242,
+    "source_role_partition": "existing CMJ-0C2 fit54/select18/calibrate18 from 90 source_train; validation 20 held-out",
+    "validation_only": true,
+    "labels_policy": "Action logits computed label-free and frozen before validation labels are opened in a separate analyzer; validation labels read only in analyzer; no dev_test/sealed access.",
+    "no_refitting_no_new_feature_extraction": true
+  },
+  "checkpoint_hashes": {
+    "2027": "f52546cd276b7593f51df1f42967afce87d5e3d904e87f7cb26624f847173771",
+    "2028": "72ee2b0371ec97706025e100ca8af340ba42f1ec041bf90ad0409771e4cb8152",
+    "2029": "84fac1c000ac6eeffc9948d1494da03a87e8b8f7096fad7c0b0f157e93c2c260"
+  },
+  "historical_artifact_hashes": {
+    "acmmm/paper_b/cmj0c2/CMJ_0C2_PROTOCOL_FROZEN.json": "221dcadf609d029ada1347330f22ff2a832e694ed7d76b5111340886f1d4a8c8",
+    "acmmm/paper_b/cmj0c2/CMJ_0C2_VALIDATION_RESULTS.json": "66fc294e7d4d2bf4033715563bab55da7def886e6e05509f5102d0d564c4bc35",
+    "acmmm/paper_b/cmj0c2/CMJ_0C2_FINAL_REPORT.md": "bf092f205c5d4b26d00858c4b1a1cc84e297aeeb7d0cd4d4c9fa10f548b341be",
+    "acmmm/paper_b/cmj0c2/CMJ_0C2_MODEL_FREEZE_RECEIPT.json": "5a05489eb2e56307a8518d0c66c529f5f8cb9021e558829db8959153d372a158",
+    "acmmm/paper_b/cmj0c2/CMJ_0C2_SCORE_FREEZE_RECEIPT.json": "7e74f84802733e26d918cf8e9778bc55143e49be54108754947833fcbeb9eda5",
+    "acmmm/paper_b/cmj0c2/CMJ_0C2_ROLE_MANIFEST.json": "4ee7d8025cc47a26ac37f80544d6ddbbd994cc6f5054f459662421ebc2a504e2",
+    "acmmm/paper_b/cmj0c3h/CMJ_0C3H_PROTOCOL_PROPOSAL.json": "fa586f10225938d3fbc4007b5b8de51c302dfae906fc095208ed207d756da5ce",
+    "acmmm/paper_b/cmj0c3h/CMJ_0C3H_PREPARATION_VERIFICATION.json": "b977742bf3404a09e774342e8053555b995ddc932225274c241cedcc86048730",
+    "acmmm/paper_b/cmj0c3h/CMJ_0C3H_AUDIT_AMENDMENT.md": "00063d3b1399c5dd3c8701988fde56665b8f5182d30cca5f9a16216da71f3286"
+  },
+  "code_hashes": {
+    "acmmm/paper_b/cmj0c3h/cmj0c3h_common.py": "0ef11cf599d969517bc041cce8334044075c656ae01b4f6723c435fee7a229de",
+    "acmmm/paper_b/cmj0c3h/compute_action_logits.py": "aeab7b2d522eafdc656876f04312cf10716b9b3fdb51eefdaf9b72ba3fb824c0",
+    "acmmm/paper_b/cmj0c3h/analyze_headroom.py": "cb2031de52804a1e45c0b07346aa22955825cda577399d514fd680b946bd7400",
+    "acmmm/paper_b/cmj0c3h/profile_cmj0c3h.py": "298033c7d8ebb343fe6376a71bf047b010b2b6f12c8f9bca8b39aa1af03f5819",
+    "acmmm/paper_b/cmj0c3h/verify_cmj0c3h_protocol.py": "301b75364610559295d36d7075c4ce3edb962cc66a30ed05dad7596d4d9a30c0",
+    "acmmm/paper_b/cmj0c3h/test_cmj0c3h_core.py": "c85d9706209b1f87e8c950e862192e2b00b983c4f6393827abd687cd8178659b",
+    "acmmm/paper_b/cmj0c3h/independent_replay.py": "609eb55b0d83894e947354c6cd3050d5caba41ead1ca3beb7823b6753eeca0c4",
+    "acmmm/paper_b/cmj0b/model.py": "d38c8b52ac5545e6e53d2bd4146c29fe40f1b1242306a1b84fa44b1b4c23df50",
+    "acmmm/paper_b/cmj0b/cmj0b_access.py": "b7db337d9e596471f1dba236ea58730724b785acb472f6a4442d4f039780dd80",
+    "acmmm/paper_b/cmj0a/sealed_guard.py": "e39f0435aa8ef3089199f244f056339ee8c403a0a3deb50b7087198ae914df2b"
+  },
+  "action_space": {
+    "primary_unique_action_count": 21,
+    "primary_unique_actions": [
+      "source_only",
+      "mask__EEG",
+      "full_replace__EEG",
+      "partial__EEG__a025",
+      "partial__EEG__a050",
+      "partial__EEG__a075",
+      "mask__EOG",
+      "full_replace__EOG",
+      "partial__EOG__a025",
+      "partial__EOG__a050",
+      "partial__EOG__a075",
+      "mask__EMG",
+      "full_replace__EMG",
+      "partial__EMG__a025",
+      "partial__EMG__a050",
+      "partial__EMG__a075",
+      "mask__ECG",
+      "full_replace__ECG",
+      "partial__ECG__a025",
+      "partial__ECG__a050",
+      "partial__ECG__a075"
+    ],
+    "external_reference_actions": [
+      "mean_impute__EEG",
+      "mean_impute__EOG",
+      "mean_impute__EMG",
+      "mean_impute__ECG"
+    ],
+    "partial_alpha_grid": [
+      0.0,
+      0.25,
+      0.5,
+      0.75,
+      1.0
+    ],
+    "interior_alpha_values": [
+      0.25,
+      0.5,
+      0.75
+    ],
+    "tie_rule": "Canonical action order tie-break: source_only first, then modalities EEG, EOG, EMG, ECG; within modality mask, full_replace, partial a025, partial a050, partial a075; ties choose earliest action in this order.",
+    "mask_semantics": "Exact CMJ-0C2 masked_fusion semantics: compute gate scores for all four modalities, remove target modality m from softmax normalization and fused weighted sum, renormalize softmax over remaining three, apply frozen classifier.",
+    "ridge_predictors": "Frozen CMJ-0C2 ridge_predictors.npz weights/standardization; no refitting; predicted latent f_m(z_-m) from 384-d concatenation of the three observed other modalities.",
+    "mean_reference_semantics": "External mean_impute__m replaces modality m with fit-role source clean target mean from frozen source_means.npz; not part of 21 unique primary action set."
+  },
+  "formulas": {
+    "observed_latent_reconstruction": "For clean stream z(t)=validation_embeddings clean (18242,4,128). For corrupted condition c with target modality k: z(t) copies clean embeddings for other three modalities and replaces modality k with corrupted_target[c,t] (8,18242,128).",
+    "mask": "mask__m computes gate scores g_i(z_i) for all i; softmax over i!=m only; fused=sum_{i!=m} w_i z_i; logits=frozen classifier(fused).",
+    "full_replace": "full_replace__m computes f_m(z_-m) by exact CMJ-0C2 formula: xs=(ctx-xmean)/(xstd+1e-8); ps=xs W+b; pred=ps ystd+ymean; replaces z_m with pred, other modalities observed; computes full four-gate logits.",
+    "partial_blend": "partial__m__alpha sets z_m^(alpha)=(1-alpha) z_m_observed + alpha f_m(z_-m) for alpha in {0.25,0.50,0.75}; endpoints alpha=0 identity equals source_only and alpha=1 equals full_replace__m; raw 128-d latent linear interpolation; full four-gate logits computed with frozen gates/classifier.",
+    "mean_impute_reference": "External reference mean_impute__m sets z_m to fit-role source clean target mean; full four-gate logits; not a primary action or label-oracle action.",
+    "natural_log_ce": "Natural-log cross-entropy in nats: L_CE(y_t,logits_a(t))=-ln softmax(logits_a(t))[y_t]; no temperature scaling, no label smoothing, no calibration, no seed averaging before action selection.",
+    "primary_f1": "Per participant per stream per seed: macro-F1 over ground-truth-present classes with binary per-class F1 zero_division=0; participant-equal mean; seed-average within participant before participant contrasts.",
+    "bootstrap": "Participant-paired percentile bootstrap, 10000 replicates, PCG64(2030) shared (10000,20) index matrix, seeds averaged within participant before contrasts, equal participant weighting, two-sided linear percentile 95% exploratory CIs.",
+    "secondary_metrics": "Accuracy, balanced accuracy, fixed-five macro-F1, per-class pooled F1, predicted/true class proportions, mean CE nats, majority-class collapse flag (max predicted class proportion >=0.50); per seed and seed-averaged.",
+    "interior_retention_task_utility": "Interior retention gains are primary F1 task-utility differences between partial alpha actions and endpoint scores (Source-Only alpha=0 and full_replace_m alpha=1); they are not proof of private-information preservation."
+  },
+  "selection_procedure": {
+    "cffa": "For every stream, seed (3), and held-out participant p (20): select one action from the 21 primary actions maximizing the equal-weight mean primary F1 over the other 19 participants; ties use canonical action order; evaluate the excluded participant with that selected fixed action. Aggregate equally across participants and seeds; report all conditions; primary gate aggregate is equal-weight across all 8 corruptions.",
+    "interior_cffa": "For every stream, seed and held-out participant p: select one action from the 12 interior partial actions partial__m__a025/a050/a075 maximizing equal-weight mean primary F1 over the other 19 participants; ties canonical. Score excluded participant with selected action; compare against max(Source-Only, full_replace_m endpoint for the selected action target modality m) on the same excluded participant; seed-average gains within participant, aggregate participants equal and 8 corruptions equal.",
+    "aggregation": "equal participant weighting; seed-average within participant before participant contrast; gate aggregate equal-weight across all 8 corruption conditions; per-condition results reported separately; clean reported under H4/sensitivity",
+    "no_condition_exclusions": true,
+    "global_selection_procedure": "One identical deterministic selection procedure applied to every stream (including clean), seed and fold; no post hoc condition exclusions; no condition-specific selection metric; no validation tuning of deployable policies.",
+    "selection_criterion": "maximize equal-weight mean per-participant primary F1 on training participants; canonical earliest action in primary action order breaks exact ties",
+    "crossfit_dependence_disclosure": "Leave-one-participant-out folds overlap heavily: any two folds share 18 of 20 participants and selected actions depend on other participants labels; participant bootstrap with fixed fold-selected actions does not remove fold-selection dependence and may understate selection uncertainty. Disclosure required in all results.",
+    "same_cohort_bootstrap_distinction": "For same-cohort stream-global best-action statistics report both fixed-selected-action bootstrap (full-cohort action held fixed across participant resamples) and selection-recomputed bootstrap (action re-selected on each resample using same criterion/tie order); never conflate them.",
+    "stream_global_oracle_selection": "Stream-global Macro-F1 label oracle selects one action per stream/seed maximizing full-cohort equal-weight participant primary F1 (canonical tie order); stream-global CE oracle selects one action per stream/seed minimizing full-cohort equal-weight mean participant CE nats (canonical tie order). Both use all 20 validation participants labels and are strictly diagnostic."
+  },
+  "oracles": {
+    "pointwise_ce_oracle": "Pointwise per-epoch CE oracle selects argmin over 21 primary actions of natural-log CE per epoch using that epoch validation label; evaluates selected logits; strictly diagnostic.",
+    "stream_global_ce_oracle": "Stream-global CE oracle selects one action per stream/seed minimizing equal-weight mean per-participant mean CE nats over all 20 participants; diagnostic.",
+    "stream_global_macrof1_oracle": "Stream-global Macro-F1 oracle selects one action per stream/seed maximizing full-cohort equal-weight primary subject-macro F1 (per-participant macro-F1 over true-present classes, zero_division=0); diagnostic.",
+    "ce_vs_macrof1_distinction": "Pointwise CE minimizes a proper class-probability loss per epoch while Macro-F1 is a set-level nonlinear participant-aggregated statistic; report CE and Macro-F1 oracles as distinct with action disagreement and metric gaps; never substitute one for the other.",
+    "label_oracle_status": "All label-informed oracles (pointwise CE, stream-global CE, stream-global Macro-F1, cross-fitted fixed-action selection) are strictly diagnostic, not deployable, may overfit, are not deployable adaptation evidence, and are not theoretical upper bounds.",
+    "corruption_oracle_definition": "Corruption-oracle fixed actions use the known synthetic corruption target modality k from the stream definition (not validation class labels); apply one fixed action to k all epochs; clean stream maps to Source-Only plus clean sensitivity; non-deployable diagnostic probe.",
+    "corruption_oracle_status": "Corruption-oracle/clean-latent replacement is not a theoretical upper bound and is not deployable; pointwise label-oracle gains alone cannot qualify practical method development."
+  },
+  "scientific_gates": {
+    "H1": "Cross-fitted fixed-action selection (CFFA, select on 19 participants, evaluate excluded participant) primary F1 gain >=0.03 over quality-guided ridge (predicted_latent_ridge_quality_guided); aggregate equal-weight across 8 corruptions; paired participant bootstrap 95% CI lower >0. Report per-condition and clean CFFA diagnostics.",
+    "H2": "Cross-fitted interior interpolation selection (12 interior alpha in {0.25,0.50,0.75} actions; select on 19 participants, evaluate excluded participant) primary F1 gain >=0.03 over max(Source-Only, full_replace_m endpoint for selected action target modality m); aggregate equal-weight across 8 corruptions; paired participant bootstrap 95% CI lower >0. Report per-condition and endpoint-specific gains.",
+    "H3": "Stream-global Macro-F1 label oracle (full-cohort selected action; diagnostic only) primary F1 gain >=0.03 over cross-fitted fixed-action selection CFFA; aggregate equal-weight across 8 corruptions; paired participant bootstrap 95% CI lower >0. Report fixed-selected-action vs selection-recomputed bootstrap results separately; diagnostic only, not deployable.",
+    "H4": "Clean preservation constraint <=0.01 primary F1 deficit: pass iff clean deficit (Source-Only minus arm) <=0.01 for quality-guided ridge AND cross-fitted fixed-action selection CFFA; report clean-action sensitivity for all 21 primary + 4 mean actions and diagnostic clean oracles without claiming a deployable policy.",
+    "thresholds": {
+      "gain_f1": 0.03,
+      "ci_lower_strictly_gt": 0.0,
+      "clean_deficit_max": 0.01,
+      "alpha": 0.05
+    },
+    "classification_rule": "If H1, H2 and H3 all fail and pointwise CE oracle aggregate gain vs quality-guided ridge >=0.03 with paired 95% CI lower >0, classify ORACLE_ONLY_HEADROOM \u2014 PRACTICAL OPPORTUNITY_NOT_QUALIFIED. If none including pointwise qualifies, classify NO_QUALIFIED_HEADROOM. Otherwise classify HEADROOM_SIGNAL_DETECTED \u2014 PRACTICAL_OPPORTUNITY_NOT_QUALIFIED.",
+    "pointwise_warning": "Pointwise label-oracle gains alone cannot qualify practical method development; no oracle/cross-fitted result constitutes deployable adaptation evidence."
+  },
+  "amendments_applied": {
+    "A1_actions": "Retain 21 unique primary actions, raw-latent linear interpolation alpha in {0,0.25,0.5,0.75,1}, frozen ridge predictors; no refitting.",
+    "A2_oracles": "Separate pointwise CE (per-epoch), stream-global CE and stream-global Macro-F1 oracles; pointwise/stream-global CE and Macro-F1 reported distinctly.",
+    "A3_cffa": "Add leave-one-participant-out fixed-action selection: select on 19 participants, evaluate excluded participant; aggregate equally across participants and seeds.",
+    "A4_global_procedure": "Use one globally defined selection procedure applied identically to all streams/seeds/folds; no post hoc condition exclusions.",
+    "A5_bootstrap_dependence": "Bootstrap cross-fitted participant contrasts; explicitly disclose overlapping-fold selection dependence; for same-cohort best-action statistics distinguish fixed-selected-action vs selection-recomputed bootstrap results.",
+    "A6_interior_interpretation": "Interpret interior interpolation gains as task utility (primary F1 differences), not proof of private-information preservation.",
+    "A7_defer_ridge_grid": "Defer source-only ridge-grid expansion to a separate substudy; no refitting in this stage.",
+    "A8_pointwise_warning": "Pointwise label-oracle gains alone cannot qualify practical method development.",
+    "A9_classification": "Apply frozen classification rule including exact ORACLE_ONLY_HEADROOM \u2014 PRACTICAL OPPORTUNITY_NOT_QUALIFIED when only pointwise oracle gains qualify."
+  },
+  "resources": {
+    "caps": {
+      "gpu_hours": 0.0,
+      "cpu_core_hours": 0.25,
+      "private_storage_bytes": 500000000,
+      "public_soft_cap_bytes": 2000000,
+      "new_dataset_acquisition_bytes": 0,
+      "max_concurrent_gpus": 0,
+      "max_concurrent_cpu_processes": 1
+    },
+    "profile_stop_rule": "Profile complete workload including cross-fitting and bootstrap before full scoring; stop if projected usage exceeds 80% of any cap (CPU >0.20 core-h, private storage >400 MB, public >1.6 MB, GPU >0); no silent coverage reductions; preserve failed receipts."
+  },
+  "ridge_grid_expansion": "Ridge-grid expansion is DEFERRED to a separate substudy; no refitting in this stage. No new predictors fitted; frozen CMJ-0C2 ridge predictors only.",
+  "safeguards": {
+    "freeze_order": "Action logits computed label-free and frozen with SHA-256 receipt labels_loaded_before_freeze false flag; validation labels opened only in separate analyzer after freeze receipt verification; analysis logits immutable.",
+    "historical_preservation": "Preserve original CMJ-0C3-H-P proposal/gap/readiness/amendment/verification docs, historical receipts/failures and frozen CMJ-0C2 outcomes (P/R/D PASS; L/E/S FAIL) unchanged; history recorded.",
+    "private_data": "No private features, action logits, labels, predictions, checkpoints or credentials committed; no dev_test/sealed access; no online adaptation/SIGReg/CMJ-0C3-E/CMJ-0M/CMJ-1.",
+    "no_validation_tuning": "No deployable threshold/alpha/predictor selection on validation; all actions/conditions/per-class metrics/collapse warnings reported; label oracles tagged diagnostic."
+  },
+  "verification_plan": {
+    "task0_freeze": "Protocol/code/fixture hashes frozen before action logit scoring; core tests and synthetic profile within 80% caps.",
+    "task1_2_label_free": "Profile, verify provenance/hashes, compute all action logits, verify interpolation endpoints/masking/predictor/epoch alignment and historical parity <=1e-5 exact argmax; freeze logits receipt before labels.",
+    "task3_analyzer": "Separate label-isolated analyzer verifies freeze then reads labels; computes fixed/corruption-oracle/label oracles/CFFA/interior/retention/disagreement/bootstrap/gates; outputs private details + public-safe aggregate results.",
+    "task4_replay": "Independent replay imports no production modules; verifies provenance, action semantics, historical parity, endpoint identities, label isolation, oracle optimization, cross-fitted selection, metrics, bootstrap and gate decisions; zero failures required; failed receipts preserved."
+  }
+}

@@ -1,0 +1,118 @@
+{
+  "schema": "cmj0c3h-parity-blocker-receipt-v1",
+  "stage": "CMJ-0C3-H-E \u2014 Intervention Headroom Diagnostic Execution / Task 1-2 parity preflight",
+  "status": "BLOCKED_HISTORICAL_PARITY_TOLERANCE_UNRESOLVED",
+  "generated_utc": "2026-12-21T05:35:46Z",
+  "protocol_sha256": "25a10688e4e66d4103407317422142c823bde17e0f814fca211e955807415b7d",
+  "protocol_freeze_verification_sha256": "4781935427ac78dab35fbe8a99cbfadcafd36a951aec224230f694e0a77a4145",
+  "historical_parity_tolerance_approved": 1e-05,
+  "historical_parity_checks": {
+    "source_only": {
+      "checks": 27,
+      "max_abs": 1.52587890625e-05,
+      "argmax_mismatch": 0
+    },
+    "masked_fusion_oracle": {
+      "checks": 24,
+      "max_abs": 1.9073486328125e-05,
+      "argmax_mismatch": 0
+    },
+    "mean_imputation_oracle": {
+      "checks": 24,
+      "max_abs": 1.33514404296875e-05,
+      "argmax_mismatch": 0
+    },
+    "predicted_latent_ridge_oracle": {
+      "checks": 24,
+      "max_abs": 1.9073486328125e-05,
+      "argmax_mismatch": 0
+    },
+    "masked_fusion_residual_ridge_guided": {
+      "checks": 27,
+      "max_abs": 1.52587890625e-05,
+      "argmax_mismatch": 0
+    },
+    "mean_imputation_residual_ridge_guided": {
+      "checks": 27,
+      "max_abs": 1.52587890625e-05,
+      "argmax_mismatch": 0
+    },
+    "predicted_latent_ridge_residual_ridge_guided": {
+      "checks": 27,
+      "max_abs": 1.52587890625e-05,
+      "argmax_mismatch": 0
+    },
+    "masked_fusion_residual_mlp_guided": {
+      "checks": 27,
+      "max_abs": 1.9073486328125e-05,
+      "argmax_mismatch": 0
+    },
+    "mean_imputation_residual_mlp_guided": {
+      "checks": 27,
+      "max_abs": 1.33514404296875e-05,
+      "argmax_mismatch": 0
+    },
+    "predicted_latent_ridge_residual_mlp_guided": {
+      "checks": 27,
+      "max_abs": 1.33514404296875e-05,
+      "argmax_mismatch": 0
+    },
+    "masked_fusion_quality_guided": {
+      "checks": 27,
+      "max_abs": 1.9073486328125e-05,
+      "argmax_mismatch": 0
+    },
+    "mean_imputation_quality_guided": {
+      "checks": 27,
+      "max_abs": 1.33514404296875e-05,
+      "argmax_mismatch": 0
+    },
+    "predicted_latent_ridge_quality_guided": {
+      "checks": 27,
+      "max_abs": 1.9073486328125e-05,
+      "argmax_mismatch": 0
+    }
+  },
+  "historical_parity_argmax_mismatch_total": 0,
+  "historical_parity_max_abs": 1.9073486328125e-05,
+  "failing_groups_count": 13,
+  "parity_failure_cause_analysis": {
+    "root_cause": "Saved CMJ-0C2 arm logits were produced by GPU float32 forward passes; CPU-only float32/double recomputation from identical frozen checkpoints/embeddings agrees in argmax but differs by up to 1.91e-5 absolute at large-magnitude logits (|logit| up to ~25), exceeding the frozen max_abs<=1e-5 threshold.",
+    "exact_float64_diagnostic_max_abs_vs_saved_source_only": 1.52587890625e-05,
+    "note": "Even mathematically exact float64 CPU arithmetic differs from saved GPU float32 logits by 1.526e-5 at extreme logits because of GPU FP32 rounding; exact argmax parity is 0 mismatches across all checked historical arm groups. Satisfying max_abs<=1e-5 would require either GPU use (prohibited GPU=0) or changing the approved tolerance/parity criterion.",
+    "interpolation_endpoint_identity_check": "Passed before parity failure (<=1e-5 and argmax mismatch 0).",
+    "exact_argmax_parity_total_mismatch": 0
+  },
+  "label_and_execution_state": {
+    "validation_labels_opened": false,
+    "analyzer_run": false,
+    "action_logits_frozen": false,
+    "headroom_diagnostics_computed": false,
+    "H1_H2_H3_H4_outcomes": "NOT_COMPUTED_BLOCKED_BEFORE_ANALYZER",
+    "headroom_classification": "NOT_AVAILABLE_BLOCKED",
+    "dev_test_or_sealed_accessed": false,
+    "gpu_hours": 0.0,
+    "new_dataset_acquisition_bytes": 0
+  },
+  "preserved_failed_artifacts_private": {
+    "failed_log_name": "compute_action_logits_parity_failed_v3.log",
+    "failed_log_sha256": "71946df002e9509a2b13a9a45cfdde7494dcd3a5524a0472d6cbbc77b1bca5ce",
+    "failed_log_bytes": 3628,
+    "failed_action_logits_name": "failed_parity_v1/action_logits_v1.npy",
+    "failed_action_logits_sha256": "aba40ee7a64bb5a3610661c746edad10a93ea903b060017d0c47d8f87a794131",
+    "failed_action_logits_bytes": 246267128,
+    "earlier_failed_logs": [
+      "compute_action_logits_v1.log",
+      "compute_action_logits_v2.log"
+    ],
+    "note": "Failed artifacts are preserved privately and are not frozen/used for analysis."
+  },
+  "resource_use_conservative": {
+    "gpu_hours": 0.0,
+    "failed_compute_parity_run_cpu_hours_conservative_bound": 0.01,
+    "new_dataset_acquisition_bytes": 0,
+    "note": "Failed compute wall/CPU run was approximately 30 s single-thread CPU; conservative bound 0.01 core-h. Preparation/freeze/profile phases remain far below CPU<=0.25 core-h cap. No GPU or acquisition."
+  },
+  "required_researcher_decision": "Approve a compatible parity criterion (e.g., combined atol=1e-5 + rtol=1e-5 or documented relative-error bound with exact argmax parity) or another authorized resolution; frozen max_abs<=1e-5 is not achievable by exact CPU arithmetic against GPU float32-then-saved logits at large-magnitude logits. Do not silently relax tolerance.",
+  "stop_state": "Stopped before analyzer/headroom execution; validation labels unopened; await researcher decision."
+}

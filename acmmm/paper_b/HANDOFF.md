@@ -1,3 +1,27 @@
+# HANDOFF.md — ACM MM Paper B CMJ-0C3-H-E (BLOCKED AT PARITY PREFLIGHT; STOP FOR RESEARCHER DECISION)
+
+## Current stage and blocker
+
+- **Stage:** **CMJ-0C3-H-E — Intervention Headroom Diagnostic Execution** (Task 0 freeze complete; **blocked at Task 1–2 parity preflight**).
+- **Status:** **`BLOCKED_HISTORICAL_PARITY_TOLERANCE_UNRESOLVED`**. Expected/verified base HEAD at start `7bd114b81787ddf8364e2d606155eaa4bab9dabb`; final closeout commit/push local=remote verified in completion response.
+- **Blocker:** approved/frozen historical parity criterion max_abs logit difference `<=1e-5` + exact argmax parity failed only on absolute numerical tolerance: CPU recomputation from identical frozen artifacts achieved **exact argmax parity 0 mismatches** across all 13 checked historical arm groups, but **max_abs `1.9073486328125e-5`** (group maxima `1.335e-5`–`1.907e-5`). Exact float64 CPU arithmetic still differs from saved GPU float32 logits by `1.52587890625e-5` at extreme logits (relative ≈7.5e-7), proving GPU FP32 rounding is the root cause, not an implementation bug. Fixing within `1e-5` max_abs would require GPU (prohibited GPU=0) or an approved tolerance change; no silent change made.
+- **Execution state:** validation labels were **not opened**; separate analyzer was **not run**; action logits were **not frozen**; **H1/H2/H3/H4 and headroom classification were not computed**. No CMJ-0C3-E/CMJ-0M/CMJ-1/feature extraction/refitting/dev_test/sealed/online adaptation/SIGReg.
+
+## Completed Task 0 freeze and verified artifacts
+
+- `CMJ_0C3H_PROTOCOL_FROZEN.json` SHA `25a10688e4e66d4103407317422142c823bde17e0f814fca211e955807415b7d`; protocol freeze verification **11/11 VERIFIED** (`CMJ_0C3H_PROTOCOL_FREEZE_VERIFICATION.json`).
+- Frozen amendments/definitions: 21 unique primary actions + 4 external mean references; raw-latent linear partial blend with frozen ridge; separate pointwise CE (nats), stream-global CE and stream-global Macro-F1 oracles; leave-one-participant-out CFFA/interior selection (select 19, evaluate excluded; equal participant/seed aggregation); one global procedure no post hoc condition exclusions; bootstrap dependence disclosure; fixed-selected-action vs selection-recomputed bootstrap distinction for same-cohort statistics; interior gains as task utility not private-information proof; ridge-grid expansion deferred, no refitting; pointwise label-oracle warning. Scientific gates H1–H4 frozen with aggregate equal-weight 8 corruptions, threshold 0.03/F1, CI lower>0 for H1–H3, clean deficit ≤0.01 for H4; classification rule includes exact `ORACLE_ONLY_HEADROOM — PRACTICAL OPPORTUNITY_NOT_QUALIFIED` when only pointwise CE oracle qualifies.
+- Core tests **7/7 passed** (`CMJ_0C3H_CORE_TESTS_RECEIPT.json`). Synthetic workload profile `PROFILE_VERIFIED_WITHIN_80PCT_CAPS` (`CMJ_0C3H_WORKLOAD_PROFILE.json`): projected CPU 0.0227 core-h (9.1%), private storage ~271 MB (54.3%), public ~1.5 MB (75% of 2 MB soft cap), GPU 0, acquisition 0.
+- Production scripts frozen: `cmj0c3h_common.py`, `compute_action_logits.py`, `analyze_headroom.py`, `independent_replay.py`, `profile_cmj0c3h.py`, `test_cmj0c3h_core.py`, `verify_cmj0c3h_protocol.py`.
+- **Preserved failures:** private failed logs `compute_action_logits_v1.log` (metadata key), `compute_action_logits_v2.log` (endpoint probe clean obs bug), `compute_action_logits_v3.log` (parity tolerance failure), and unfrozen failed action-logit array under private `failed_parity_v1/` (246,267,128 B; hash in public blocker receipt); not used. Public blocker docs: `CMJ_0C3H_PARITY_BLOCKER_REPORT.md`, `CMJ_0C3H_PARITY_BLOCKER_RECEIPT.json`.
+- Resources actual conservative: GPU 0 h, acquisition 0 B, failed compute approx 30 s single-thread CPU (conservative 0.01 core-h), total prep/freeze/preflight far below CPU ≤0.25 core-h; private new root ~246 MB failed artifacts (<500 MB cap / <400 MB 80% bound); public artifacts under `cmj0c3h/` ~0.36 MB (<2 MB soft cap); no validation labels opened.
+
+## Next action / stop
+
+Researcher decision on a compatible CPU-vs-GPU logit parity criterion (e.g., approved combined criterion `allclose(atol=1e-5, rtol=1e-5)` or documented relative-error bound with exact argmax parity), or another authorized resolution. **Stopped; validation labels remain unopened and no headroom results are claimed.** Original CMJ-0C3-H-P/H-P preparation docs and historical CMJ-0C2/0C3 sections below preserved.
+
+---
+
 # HANDOFF.md — ACM MM Paper B CMJ-0C3-H-P (PREPARATION COMPLETE; STOP FOR RESEARCHER APPROVAL)
 
 ## Current stage and stop state

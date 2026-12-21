@@ -1,0 +1,54 @@
+{
+  "schema": "cmj0c3h-workload-profile-v1",
+  "status": "PROFILE_VERIFIED_WITHIN_80PCT_CAPS",
+  "generated_utc": "2026-12-21T05:27:00Z",
+  "profile_scope": "synthetic tensors only; no real data or labels read; complete workload projection including action logits, cross-fitting, selection-recomputed bootstrap, independent replay and provenance hashing",
+  "caps": {
+    "gpu_hours": 0.0,
+    "cpu_core_hours": 0.25,
+    "private_storage_bytes": 500000000,
+    "public_aggregate_bytes": 2000000,
+    "new_dataset_acquisition_bytes": 0
+  },
+  "projected": {
+    "gpu_hours": 0.0,
+    "cpu_core_hours": 0.022675086665190147,
+    "private_storage_bytes": 271267000,
+    "public_aggregate_bytes": 1500000,
+    "new_dataset_acquisition_bytes": 0,
+    "max_concurrent_cpu_processes": 1
+  },
+  "projected_fraction_of_caps": {
+    "gpu_hours": 0.0,
+    "cpu_core_hours": 0.09070034666076059,
+    "private_storage_bytes": 0.542534,
+    "public_aggregate_bytes": 0.75
+  },
+  "within_80pct_caps": true,
+  "measured_components": {
+    "action_batch_seconds": 0.17606885700000008,
+    "action_batches_per_stream_seed": 5,
+    "pointwise_ce_21xN_seconds_one_stream_seed": 0.000985921999999917,
+    "participant_metric_proxy_seconds": 8.118000000001402e-05,
+    "crossfit_selection_proxy_seconds_one_stream_seed": 0.00024030999999991032,
+    "selection_recomputed_bootstrap_9streams_seconds": 0.0756736039999999,
+    "sha256_bytes_per_second": 554104057.9788765
+  },
+  "projected_components_seconds": {
+    "action_logit_compute_with_parity_and_save": 29.711619618750014,
+    "analyzer_including_oracles_crossfit_bootstrap": 5.0,
+    "independent_replay": 34.211619618750014,
+    "provenance_hashing": 2.707072757184505,
+    "fixed_overhead": 10.0,
+    "total": 81.63031199468453
+  },
+  "projected_storage_components_bytes": {
+    "action_logits_float32_25x9x3x18242x5": 246267000,
+    "metadata_results_private_allowance": 25000000,
+    "private_total": 271267000,
+    "public_aggregate_projection": 1500000
+  },
+  "profile_script_cpu_core_hours": 0.00010975635027777775,
+  "profile_script_wall_seconds": 0.397528178000357,
+  "stop_rule": "Stop if projected usage exceeds 80% of any cap (CPU >0.20 core-h, private storage >400 MB, public >1.6 MB, GPU >0)."
+}

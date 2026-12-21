@@ -1,3 +1,13 @@
+# DATA_STORAGE_LEDGER.md — ACM MM Paper B CMJ-0C3-H-E (BLOCKED AT PARITY PREFLIGHT)
+## CMJ-0C3-H-E execution ledger (stopped; failed artifacts preserved privately)
+- **Base/start HEAD:** `7bd114b81787ddf8364e2d606155eaa4bab9dabb` (verified remote at start); final closeout commit/push local=remote verified. **Scope:** Task 0 freeze + Task 1–2 label-free action logit computation attempted; blocked at historical parity tolerance; analyzer not run; validation labels not opened; no dev_test/sealed access; GPU 0; dataset acquisition 0.
+- **Public-safe artifacts added under `acmmm/paper_b/cmj0c3h/`:** frozen protocol + protocol freeze verification, core tests receipt, synthetic workload profile, blocker report + receipt, production/verification scripts (`cmj0c3h_common.py`, `compute_action_logits.py`, `analyze_headroom.py`, `independent_replay.py`, `profile_cmj0c3h.py`, `test_cmj0c3h_core.py`, `verify_cmj0c3h_protocol.py`). Total public `cmj0c3h/` ~0.36 MB (<2 MB soft cap). No private data/labels/logits/checkpoints committed.
+- **New private root (outside Git):** ~246.3 MB total, containing preserved failed logs (`compute_action_logits_v1.log`, `compute_action_logits_v2.log`, `compute_action_logits_v3.log`) and unfrozen failed action-logit array under `failed_parity_v1/` (246,267,128 B; not used/frozen). This failed artifact is within private storage cap 500 MB and below 80% bound 400 MB; no final headroom results/private analysis files created.
+- **Resources actual conservative:** GPU **0 h**; acquisition **0 B**; failed compute ~30 s single-thread CPU (conservative 0.01 core-h); total preparation/freeze/profile/failed preflight conservative ≤0.02 core-h (cap 0.25); public artifacts ~0.36 MB; labels unopened.
+- **Stop:** Blocked pending researcher decision on compatible CPU-vs-GPU parity tolerance criterion; no CMJ-0C3-E/CMJ-0M/CMJ-1/online adaptation/SIGReg. Historical ledgers below preserved.
+
+---
+
 # DATA_STORAGE_LEDGER.md — ACM MM Paper B CMJ-0C3-H-P (PREPARATION ONLY)
 ## CMJ-0C3-H-P preparation ledger (complete; stop for researcher approval)
 - **Base/start HEAD:** `7e1695a31674bee5a7de76b2463a8543664cb9ea` (verified equal to remote at start); final closeout commit/push local=remote verified. **Scope:** preparation only; no new private feature/prediction/model directory created; no refit/new feature extraction/validation scoring; read-only private hash/header verification only; validation labels present 20/20 but not opened; no dataset acquisition; no GPU use.

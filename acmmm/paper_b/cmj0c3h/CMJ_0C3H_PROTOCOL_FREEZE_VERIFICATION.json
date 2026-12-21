@@ -1,0 +1,162 @@
+{
+  "schema": "cmj0c3h-protocol-freeze-verification-v1",
+  "status": "VERIFIED_PROTOCOL_FROZEN_BEFORE_ACTION_LOGIT_SCORING",
+  "generated_utc": "2026-12-21T05:28:06Z",
+  "protocol_sha256": "25a10688e4e66d4103407317422142c823bde17e0f814fca211e955807415b7d",
+  "check_count": 11,
+  "failure_count": 0,
+  "all_checks_passed": true,
+  "checks": [
+    {
+      "id": "P01",
+      "description": "frozen protocol schema/status/head correct",
+      "passed": true,
+      "detail": {
+        "schema": "cmj0c3h-protocol-frozen-v1",
+        "status": "FROZEN_BEFORE_ACTION_LOGIT_SCORING",
+        "base_head": "7bd114b81787ddf8364e2d606155eaa4bab9dabb"
+      }
+    },
+    {
+      "id": "P02",
+      "description": "all frozen code hashes match files",
+      "passed": true,
+      "detail": {
+        "n_code_hashes": 10,
+        "bad": {}
+      }
+    },
+    {
+      "id": "P03",
+      "description": "21 unique primary actions and canonical order/tie rule frozen",
+      "passed": true,
+      "detail": {
+        "n": 21
+      }
+    },
+    {
+      "id": "P04",
+      "description": "exact formulas frozen for observed latent, mask, ridge replacement, partial blend, mean reference, CE loss and metrics",
+      "passed": true,
+      "detail": {
+        "formula_keys": [
+          "observed_latent_reconstruction",
+          "mask",
+          "full_replace",
+          "partial_blend",
+          "mean_impute_reference",
+          "natural_log_ce",
+          "primary_f1",
+          "bootstrap",
+          "secondary_metrics",
+          "interior_retention_task_utility"
+        ]
+      }
+    },
+    {
+      "id": "P05",
+      "description": "leave-one-participant-out CFFA/interior selection, global procedure, no post hoc condition exclusions and fold-dependence disclosure frozen",
+      "passed": true,
+      "detail": {
+        "keys": [
+          "cffa",
+          "interior_cffa",
+          "aggregation",
+          "no_condition_exclusions",
+          "global_selection_procedure",
+          "selection_criterion",
+          "crossfit_dependence_disclosure",
+          "same_cohort_bootstrap_distinction",
+          "stream_global_oracle_selection"
+        ]
+      }
+    },
+    {
+      "id": "P06",
+      "description": "separate pointwise CE, stream-global CE and stream-global Macro-F1 oracles; label oracle not deployable; corruption oracle not upper bound",
+      "passed": true,
+      "detail": {
+        "oracle_keys": [
+          "pointwise_ce_oracle",
+          "stream_global_ce_oracle",
+          "stream_global_macrof1_oracle",
+          "ce_vs_macrof1_distinction",
+          "label_oracle_status",
+          "corruption_oracle_definition",
+          "corruption_oracle_status"
+        ]
+      }
+    },
+    {
+      "id": "P07",
+      "description": "scientific gates H1-H4 exact rules frozen",
+      "passed": true,
+      "detail": {
+        "gates": [
+          "H1",
+          "H2",
+          "H3",
+          "H4",
+          "thresholds",
+          "classification_rule",
+          "pointwise_warning"
+        ]
+      }
+    },
+    {
+      "id": "P08",
+      "description": "all approved amendments explicitly recorded (21 actions/raw blend/frozen ridge, three oracles, CFFA, global procedure, bootstrap dependence, retention interpretation, deferred ridge-grid, pointwise warning)",
+      "passed": true,
+      "detail": {
+        "keys": [
+          "A1_actions",
+          "A2_oracles",
+          "A3_cffa",
+          "A4_global_procedure",
+          "A5_bootstrap_dependence",
+          "A6_interior_interpretation",
+          "A7_defer_ridge_grid",
+          "A8_pointwise_warning",
+          "A9_classification"
+        ]
+      }
+    },
+    {
+      "id": "P09",
+      "description": "resource caps/profile-first stop rule frozen",
+      "passed": true,
+      "detail": {
+        "caps": {
+          "gpu_hours": 0.0,
+          "cpu_core_hours": 0.25,
+          "private_storage_bytes": 500000000,
+          "public_soft_cap_bytes": 2000000,
+          "new_dataset_acquisition_bytes": 0,
+          "max_concurrent_gpus": 0,
+          "max_concurrent_cpu_processes": 1
+        }
+      }
+    },
+    {
+      "id": "P10",
+      "description": "historical artifacts preserved/hashes verified and checkpoint hashes present",
+      "passed": true,
+      "detail": {
+        "historical_bad": {}
+      }
+    },
+    {
+      "id": "P11",
+      "description": "proposal defaults approval/ridge-grid deferral and no refit/feature extraction/no new scoring safeguards recorded",
+      "passed": true,
+      "detail": {
+        "safeguards": [
+          "freeze_order",
+          "historical_preservation",
+          "private_data",
+          "no_validation_tuning"
+        ]
+      }
+    }
+  ]
+}

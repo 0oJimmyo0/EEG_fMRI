@@ -1,3 +1,17 @@
+# PROGRESS_TRACKER.md — ACM MM Paper B CMJ-0C3-H-E (TASK 0 FROZEN; BLOCKED AT PARITY PREFLIGHT)
+**Stage:** CMJ-0C3-H-E — Intervention Headroom Diagnostic Execution
+**Status:** `BLOCKED_HISTORICAL_PARITY_TOLERANCE_UNRESOLVED`; expected/verified base remote HEAD `7bd114b81787ddf8364e2d606155eaa4bab9dabb`; final closeout commit/push local=remote verified in completion response.
+| Task | Required work | Status | Evidence |
+|---|---|---|---|
+| Task 0 | Freeze exact formulas/actions/tie order/selection procedure/code hashes/scientific gates after approved amendments | COMPLETE | `CMJ_0C3H_PROTOCOL_FROZEN.json` SHA `25a10688...`; `CMJ_0C3H_PROTOCOL_FREEZE_VERIFICATION.json` **11/11 VERIFIED**; core tests 7/7; workload profile within 80% caps (projected CPU 0.0227 core-h, private 271 MB, public 1.5 MB, GPU 0, acquisition 0) |
+| Tasks 1–2 | Verify provenance, profile, parity historical arms, compute action logits, verify endpoints/masking/predictors/alignment, freeze before labels | **BLOCKED at parity preflight** | Provenance passed; all 25 actions CPU-computed; endpoint identities passed; exact argmax parity 0 mismatches across 13 groups; **max_abs `1.907e-5` > frozen `1e-5`** (13/13 groups); exact float64 CPU max_abs `1.526e-5` vs saved GPU float32 proves GPU rounding root cause; no GPU allowed; failures preserved privately; public blocker report/receipt |
+| Task 3 | Separate label-isolated analyzer, headroom/oracles/CFFA/retention/disagreement/gates | **NOT EXECUTED (blocked)** | Validation labels not opened; analyzer not run; action logits not frozen; H1–H4/classification not computed |
+| Task 4 | Independent replay | **NOT EXECUTED (blocked)** | Frozen replay script not run; zero failures not claimed |
+- **Resources actual conservative:** GPU 0 h; acquisition 0 B; failed compute ~30 s CPU (conservative 0.01 core-h); total far below CPU ≤0.25 core-h cap; private new root ~246 MB failed artifacts (<400 MB 80% bound); public cmj0c3h ~0.36 MB (<2 MB soft cap); labels unopened.
+- **Stop:** Await researcher decision on compatible parity tolerance criterion / authorized resolution before any further execution; no CMJ-0C3-E/CMJ-0M/CMJ-1/online adaptation/SIGReg.
+
+---
+
 # PROGRESS_TRACKER.md — ACM MM Paper B CMJ-0C3-H-P (PREPARATION COMPLETE; STOP FOR RESEARCHER APPROVAL)
 **Stage:** CMJ-0C3-H-P — Intervention Headroom Qualification (preparation only)
 **Status:** `VERIFIED_PREPARATION_ONLY_AWAITING_RESEARCHER_APPROVAL` (26/26 checks, failure_count 0); base/expected remote HEAD `7e1695a31674bee5a7de76b2463a8543664cb9ea`; final closeout commit/push local=remote verified in completion response.
