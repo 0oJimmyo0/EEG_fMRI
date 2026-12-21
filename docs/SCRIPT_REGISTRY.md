@@ -472,3 +472,14 @@ training or full-cohort extraction artifacts. STOP after P6-A1.
 - `pilot/transfer/p7/p7r0/p7r0_synthetic_audit.py` — independent synthetic forensic probes using MNE-Python 1.13.2 (multi-rank BCG/band-window mismatch, PCA-OBS neural retention, QRS boundary probe, threshold algebra); synthetic data only; deterministic JSON mirrored in `P7R0_SYNTHETIC_AUDIT_RESULTS.json`; no private paths/payload/model fitting.
 - `pilot/transfer/p7/p7r0/p7r0_verify.py` — independent public-safe verifier for P7-R0 deliverables; recomputes support/budget/BIBD/attrition/MDD/ESS/threshold/synthetic assertions, manifest/frozen hashes, required-content and public-safety scan; writes `P7R0_VERIFICATION_RECEIPT.json`. Run without network/private data; PASS 166 checks/0 failures at closeout.
 - Neither script is a launcher for external acquisition, preprocessing, extraction, fitting or scoring; both are documentation/verification-only under P7-R0. No new P7-A2/P7-A1b experimental script is authorized.
+
+
+## P7-A2-P public-safe preparation/synthetic scripts (no real payload/launchers)
+
+- `pilot/transfer/p7/p7a2p/p7a2p_preprocessing.py` — task-local official MNE 1.13.2/nilearn 0.12.1 wrappers and QA components: trigger validation/five-dummy alignment resolver, AAS gradient crop, resampling, EOG SSP, QRS/refractory dedup, SSP/OBS/ICA BCG comparators, independent metrics, channel QC, SPM-HRF contamination/support arithmetic.
+- `p7a2p_synthetic_fixtures.py` — deterministic synthetic fixtures (multichannel multi-rank nonstationary BCG, QRS errors/jitter, gradient 200 Hz/native 5000 Hz, narrowband/broadband/transient/overlap neural, EOG, alignment cases, channel QC).
+- `p7a2p_synthetic_qualify.py` — runs development/held-out synthetic qualification; writes `P7A2P_SYNTHETIC_QUALIFICATION_RESULTS.json`.
+- `p7a2p_dev_diagnostics.py` — development-only AAS window/component diagnostics; writes `P7A2P_DEV_DIAGNOSTICS.json` (not held-out tuning).
+- `p7a2p_stats_sim.py` — P7-R0 power/multiplicity audit, complete-rule Monte Carlo operating characteristics, hierarchical core-uncertainty, attrition and support observation/duration calculations; writes `P7A2P_STATISTICAL_OC_RESULTS.json`.
+- `p7a2p_verify.py` — independent public-safe verification of P7-A2-P deliverables/config/synthetic/statistical/source/public-safety and fresh small synthetic checks; writes `P7A2P_VERIFICATION_RECEIPT.json`; PASS 252 checks/0 failures at closeout.
+- None of these scripts authorizes/executes payload acquisition, container download, real-data preprocessing, model extraction/fitting/scoring or scientific replication. P7-A2-E scripts are NOT AUTHORIZED.
