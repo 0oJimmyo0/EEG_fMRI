@@ -483,3 +483,12 @@ training or full-cohort extraction artifacts. STOP after P6-A1.
 - `p7a2p_stats_sim.py` — P7-R0 power/multiplicity audit, complete-rule Monte Carlo operating characteristics, hierarchical core-uncertainty, attrition and support observation/duration calculations; writes `P7A2P_STATISTICAL_OC_RESULTS.json`.
 - `p7a2p_verify.py` — independent public-safe verification of P7-A2-P deliverables/config/synthetic/statistical/source/public-safety and fresh small synthetic checks; writes `P7A2P_VERIFICATION_RECEIPT.json`; PASS 252 checks/0 failures at closeout.
 - None of these scripts authorizes/executes payload acquisition, container download, real-data preprocessing, model extraction/fitting/scoring or scientific replication. P7-A2-E scripts are NOT AUTHORIZED.
+
+
+## P7-A2-R scripts (synthetic/verification only; frozen core unchanged after freeze)
+
+- `pilot/transfer/p7/p7a2r/p7a2r_preprocessing.py` — task-local official MNE 1.13.2 AAS (`GradientRemover`/`remove_fmri_gradient_artifact`), dynamic window metadata, template/temporal residual metrics, support/formula/alignment helpers, paired-counterfactual transfer metrics, ECG/QRS/SSP rank2 wrappers and BCG metrics.
+- `p7a2r_fixtures.py` — deterministic synthetic gradient/neural/BCG fixtures (stochastic 1/f, alpha, bursts/transients, drift/jitter, native 5000 Hz, combined BCG overlap).
+- `p7a2r_qualify_lib.py` — development/held-out evaluator and gate logic. **Known substantive evaluation defect:** combined AAS+BCG path fits SSP projectors separately per condition and treats output difference as paired neural transfer; requires fixed-projector repair/reanalysis.
+- `p7a2r_development.py` — development-only candidate evaluation and selection rule; `p7a2r_analytical_audit.py` — analytical/MNE/template/support/contamination audit; `p7a2r_heldout_qualify.py` — one frozen held-out run after hash verification.
+- `p7a2r_verify.py` — independent closeout verifier: frozen/historical hashes, seed/spec separation, MNE unit checks, independent gate recomputation, support/duration-matched arithmetic, source provenance, report/public-safety checks, and substantive combined-projector assessment; writes `P7A2R_VERIFICATION_RECEIPT.json` (697 checks, 1 substantive failure; integrity/recomputation passed, overall verification_passed=false). Does not rerun held-out or modify frozen artifacts.

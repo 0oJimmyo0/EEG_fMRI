@@ -829,7 +829,7 @@ Primary evidence: verified P1, P2, P3 and P4-B0 same-cohort discovery results
   checks; all accepted 768 artifacts byte-identical; no production P5-B1
   authorization/readiness/allowlist created.
 - **Resources:** 3 fresh training scans (cap 3); GPU actual `0.01861` /
-  requested upper bound `0.16694` GPU-hours including transparent failed
+  requested upper bound `0.16697` GPU-hours including transparent failed
   launcher attempt `15449321` (1 s, exit 127, no Python/source access; script
   path relative to worktree corrected, successful job `15449326` 66 s)
   ≤0.25 cap; known CPU process time ≈`0.032` core-h, conservative bound ≤0.25
@@ -1605,3 +1605,10 @@ Private D0 outputs (not committed): `.work/runs/t1-transfer/diagnosis-round2/t1_
 - Starting HEAD `b98b2d03cd1c953f1fcbe4be7838a8cb2037b670`; P7-R0 accepted; P7-A2-P completed public-source access/independence audit, source/implementation audit, prospective preprocessing protocol + synthetic fixtures, synthetic qualification, statistical design/OC simulations, frozen proposed pilot config, resource/acquisition plan, independent verification PASS 252 checks/0 failures, decision `P7A2P_NOT_READY_FOR_PILOT_REVIEW_ACCESS_METHODOLOGY_RESOURCE_BLOCKERS`.
 - Readiness: access BLOCKED_ON_RESEARCHER_ACTION (EBRAINS restricted access/DUA/request/selective download/exposure/CC BY-SA); methodology BLOCKED (gradient AAS (4,4) TR1.94 alpha amplification 1.15–1.21 vs symmetric 0.95–1.05; dev-only (8,8) remedy requires versioned protocol + fresh held-out; BCG only ssp_rank2 passes 7/7 with overlap retention .754 risk; no CWL); implementation PASS synthetic harness; statistics PASS_WITH_DOCUMENTED_LIMITATIONS (exact-t Holm audit; complete rule; conditional core; attrition 47; observation vs duration matched; thresholds not weakened); resources BLOCKED/UNVERIFIED (fMRIPrep 23.0.1 digest/size public metadata only; no container download; original 40GB/150 CPU-h not assumed sufficient; FreeSurfer license/SDC/STC/dummy unresolved; revised caps need approval).
 - Deliverables/scripts under `pilot/transfer/p7/p7a2p/`; no payload/private historical data/container/GPU/checkpoint/model fitting/outcome access; STOP after P7-A2-P; P7-A2-E and external replication remain NOT AUTHORIZED.
+
+
+## P7-A2-R — Gradient AAS remediation & verification closeout (2026-12-21; COMPLETE; STOP)
+
+- Base HEAD `8889d44`; resumed verification/closeout only; frozen hashes verified; no held-out rerun/new fixtures/results changes.
+- Gradient-only Protocol V2 AAS `(32,32)` **A. METHODOLOGY_SYNTHETICALLY_QUALIFIED** (standard full neural suite 7/7 + native subset 1/1 + fresh frequency check; historical `(4,4)` fails 9/10 gating records). Combined AAS+`ssp_rank2` BCG neural preservation **D/INSUFFICIENT_EVIDENCE** due data-dependent projector refitting confounding paired difference; combined artifact/QRS/BCG suppression gates valid/pass. 10/10 frozen records breakdown disclosed (7 full + 1 native subset + 1 combined partial/confounded + 1 combined overlap artifact-only). Stress limits preserved: TR-harmonic null space (α NB .0313), severe nonstationarity temporal .2285>.20, overlap α power .5803/slope .7621 (V2 power adverse flag true, historical slope .75 borderline/false), synthetic-to-real unresolved.
+- Support updated: `(32,32)` edge loss 64 TR, history 9, V661 max 588/minV574/slack87; duration-matched S_dm560 minV633/slack28. Independent verifier `P7A2R_VERIFICATION_RECEIPT.json`: 697 checks, 1 substantive projector-isolation failure, integrity/recomputation passed; public-safety clean. Revised decision `P7A2R_METHODOLOGY_PARTIALLY_QUALIFIED_COMBINED_BCG_INSUFFICIENT_EVIDENCE_TECHNICAL_PILOT_NOT_READY`; EBRAINS access/license/exposure/FreeSurfer/resources blockers unchanged; P7-A2-E NOT READY/NOT AUTHORIZED; STOP after P7-A2-R.
