@@ -1,0 +1,1085 @@
+{
+  "schema_version": "paper_a_a2s1_analytical_reference_receipt_v1",
+  "status": "A2S1_ANALYTICAL_REFERENCE_VERIFIED",
+  "date": "2026-12-20",
+  "starting_head": "6f257528536408dfc8ecf692a8450b1a102b4cf2",
+  "scope_preflight_sha256": "80f1282f7998296182e2ace71a8714006e24e6b1d1ef1bf782bbd870d57d5d89",
+  "math_verification_receipt_sha256": "7a8a63af2ce9495aa685af368ce607f55d5a6d3c07606b8f7a306422ab1f3230",
+  "primary_pair": {
+    "t": 0.53,
+    "u": 0.69,
+    "s_root": 0.5261384521848657
+  },
+  "mc_reps_per_condition": 1000000,
+  "mc_seed_base": 20261220,
+  "conditions": {
+    "P_n32": {
+      "distribution": "P",
+      "n": 32,
+      "exact_expected_nll_A_nats": 0.4278447400191366,
+      "exact_expected_nll_B_nats": 0.46612697106540885,
+      "exact_B_minus_A_nats": 0.038282231046272264,
+      "exact_optimal_learner": "A",
+      "exact_advantage_of_optimal_nats": 0.038282231046272264,
+      "exact_A_details": {
+        "learner": "A",
+        "n": 32,
+        "expected_population_nll_nats": 0.4278447400191366,
+        "offdiag_contribution_nats": 0.3103380014076915,
+        "diag_contribution_nats": 0.11750673861144507,
+        "E_neg_log_theta_hat": 0.10047597260020637,
+        "E_neg_log_one_minus_theta_hat": 2.473079333413321,
+        "theta_pool": 0.952671473353217,
+        "p_diag": 0.5522769043697313,
+        "additional_symmetry_restriction": "Learner A pools both diagonal cells by correct-vs-incorrect target, uses one Beta(1,1)-smoothed diagonal correctness parameter, imposes complementary diagonal predictions q(correct|00)=q(correct|11)=theta_hat (equivalently equal accuracy on 00 and 11), and fixes off-diagonal predictions to 0.5."
+      },
+      "exact_B_details": {
+        "learner": "B",
+        "n": 32,
+        "expected_population_nll_nats": 0.46612697106540885,
+        "cells": [
+          {
+            "cell": "00",
+            "cell_mass": 0.27613845218486566,
+            "p_y1": 0.047328526646783005,
+            "contribution_nats": 0.06654503813248053,
+            "E_neg_log_q_hat": 2.086771386372988,
+            "E_neg_log_one_minus_q_hat": 0.1492859946566062
+          },
+          {
+            "cell": "01",
+            "cell_mass": 0.22386154781513434,
+            "p_y1": 0.5,
+            "contribution_nats": 0.1665184474002239,
+            "E_neg_log_q_hat": 0.7438456895586883,
+            "E_neg_log_one_minus_q_hat": 0.7438456895586883
+          },
+          {
+            "cell": "10",
+            "cell_mass": 0.22386154781513434,
+            "p_y1": 0.5,
+            "contribution_nats": 0.1665184474002239,
+            "E_neg_log_q_hat": 0.7438456895586883,
+            "E_neg_log_one_minus_q_hat": 0.7438456895586883
+          },
+          {
+            "cell": "11",
+            "cell_mass": 0.27613845218486566,
+            "p_y1": 0.952671473353217,
+            "contribution_nats": 0.06654503813248053,
+            "E_neg_log_q_hat": 0.1492859946566062,
+            "E_neg_log_one_minus_q_hat": 2.086771386372988
+          }
+        ]
+      },
+      "monte_carlo_replay": {
+        "reps": 1000000,
+        "seed": 20261220,
+        "mc_mean_A_nats": 0.42781979005285403,
+        "mc_mean_B_nats": 0.46607900064574054,
+        "mc_se_A_nats": 1.632815503149144e-05,
+        "mc_se_B_nats": 3.194385099053233e-05,
+        "mc_mean_B_minus_A_nats": 0.038259210592886506,
+        "mc_se_B_minus_A_nats": 2.53160766423867e-05
+      },
+      "mc_abs_error_A": 2.4949966282550307e-05,
+      "mc_abs_error_B": 4.7970419668308395e-05
+    },
+    "P_n64": {
+      "distribution": "P",
+      "n": 64,
+      "exact_expected_nll_A_nats": 0.4218828103326344,
+      "exact_expected_nll_B_nats": 0.4417670469624134,
+      "exact_B_minus_A_nats": 0.019884236629779006,
+      "exact_optimal_learner": "A",
+      "exact_advantage_of_optimal_nats": 0.019884236629779006,
+      "exact_A_details": {
+        "learner": "A",
+        "n": 64,
+        "expected_population_nll_nats": 0.4218828103326344,
+        "offdiag_contribution_nats": 0.3103380014076915,
+        "diag_contribution_nats": 0.1115448089249429,
+        "E_neg_log_theta_hat": 0.07525742761053954,
+        "E_neg_log_one_minus_theta_hat": 2.7526106724933777,
+        "theta_pool": 0.952671473353217,
+        "p_diag": 0.5522769043697313,
+        "additional_symmetry_restriction": "Learner A pools both diagonal cells by correct-vs-incorrect target, uses one Beta(1,1)-smoothed diagonal correctness parameter, imposes complementary diagonal predictions q(correct|00)=q(correct|11)=theta_hat (equivalently equal accuracy on 00 and 11), and fixes off-diagonal predictions to 0.5."
+      },
+      "exact_B_details": {
+        "learner": "B",
+        "n": 64,
+        "expected_population_nll_nats": 0.4417670469624134,
+        "cells": [
+          {
+            "cell": "00",
+            "cell_mass": 0.27613845218486566,
+            "p_y1": 0.047328526646783005,
+            "contribution_nats": 0.05887853363050597,
+            "E_neg_log_q_hat": 2.4675267333419453,
+            "E_neg_log_one_minus_q_hat": 0.10122760939731174
+          },
+          {
+            "cell": "01",
+            "cell_mass": 0.22386154781513434,
+            "p_y1": 0.5,
+            "contribution_nats": 0.16200498985070072,
+            "E_neg_log_q_hat": 0.7236838636731173,
+            "E_neg_log_one_minus_q_hat": 0.7236838636731173
+          },
+          {
+            "cell": "10",
+            "cell_mass": 0.22386154781513434,
+            "p_y1": 0.5,
+            "contribution_nats": 0.16200498985070072,
+            "E_neg_log_q_hat": 0.7236838636731173,
+            "E_neg_log_one_minus_q_hat": 0.7236838636731173
+          },
+          {
+            "cell": "11",
+            "cell_mass": 0.27613845218486566,
+            "p_y1": 0.952671473353217,
+            "contribution_nats": 0.05887853363050597,
+            "E_neg_log_q_hat": 0.10122760939731174,
+            "E_neg_log_one_minus_q_hat": 2.4675267333419453
+          }
+        ]
+      },
+      "monte_carlo_replay": {
+        "reps": 1000000,
+        "seed": 20262229,
+        "mc_mean_A_nats": 0.42188813081809656,
+        "mc_mean_B_nats": 0.4417557192408224,
+        "mc_se_A_nats": 8.169113529321682e-06,
+        "mc_se_B_nats": 1.891357262955771e-05,
+        "mc_mean_B_minus_A_nats": 0.019867588422725846,
+        "mc_se_B_minus_A_nats": 1.600468856333241e-05
+      },
+      "mc_abs_error_A": 5.3204854621458075e-06,
+      "mc_abs_error_B": 1.1327721591014583e-05
+    },
+    "P_n128": {
+      "distribution": "P",
+      "n": 128,
+      "exact_expected_nll_A_nats": 0.41909480668252086,
+      "exact_expected_nll_B_nats": 0.42926550003499625,
+      "exact_B_minus_A_nats": 0.01017069335247539,
+      "exact_optimal_learner": "A",
+      "exact_advantage_of_optimal_nats": 0.01017069335247539,
+      "exact_A_details": {
+        "learner": "A",
+        "n": 128,
+        "expected_population_nll_nats": 0.41909480668252086,
+        "offdiag_contribution_nats": 0.3103380014076915,
+        "diag_contribution_nats": 0.10875680527482934,
+        "E_neg_log_theta_hat": 0.06207292056267637,
+        "E_neg_log_one_minus_theta_hat": 2.911337457519763,
+        "theta_pool": 0.952671473353217,
+        "p_diag": 0.5522769043697313,
+        "additional_symmetry_restriction": "Learner A pools both diagonal cells by correct-vs-incorrect target, uses one Beta(1,1)-smoothed diagonal correctness parameter, imposes complementary diagonal predictions q(correct|00)=q(correct|11)=theta_hat (equivalently equal accuracy on 00 and 11), and fixes off-diagonal predictions to 0.5."
+      },
+      "exact_B_details": {
+        "learner": "B",
+        "n": 128,
+        "expected_population_nll_nats": 0.42926550003499625,
+        "cells": [
+          {
+            "cell": "00",
+            "cell_mass": 0.27613845218486566,
+            "p_y1": 0.047328526646783005,
+            "contribution_nats": 0.055795388194179535,
+            "E_neg_log_q_hat": 2.7503162295810863,
+            "E_neg_log_one_minus_q_hat": 0.07545878268985386
+          },
+          {
+            "cell": "01",
+            "cell_mass": 0.22386154781513434,
+            "p_y1": 0.5,
+            "contribution_nats": 0.15883736182331856,
+            "E_neg_log_q_hat": 0.7095339211827795,
+            "E_neg_log_one_minus_q_hat": 0.7095339211827796
+          },
+          {
+            "cell": "10",
+            "cell_mass": 0.22386154781513434,
+            "p_y1": 0.5,
+            "contribution_nats": 0.15883736182331856,
+            "E_neg_log_q_hat": 0.7095339211827795,
+            "E_neg_log_one_minus_q_hat": 0.7095339211827796
+          },
+          {
+            "cell": "11",
+            "cell_mass": 0.27613845218486566,
+            "p_y1": 0.952671473353217,
+            "contribution_nats": 0.05579538819417957,
+            "E_neg_log_q_hat": 0.07545878268985395,
+            "E_neg_log_one_minus_q_hat": 2.7503162295810877
+          }
+        ]
+      },
+      "monte_carlo_replay": {
+        "reps": 1000000,
+        "seed": 20263238,
+        "mc_mean_A_nats": 0.41909503613556603,
+        "mc_mean_B_nats": 0.42926333085589663,
+        "mc_se_A_nats": 4.568457097853065e-06,
+        "mc_se_B_nats": 9.664835101363393e-06,
+        "mc_mean_B_minus_A_nats": 0.010168294720330595,
+        "mc_se_B_minus_A_nats": 8.700498793452001e-06
+      },
+      "mc_abs_error_A": 2.294530451751875e-07,
+      "mc_abs_error_B": 2.169179099620333e-06
+    },
+    "P_n256": {
+      "distribution": "P",
+      "n": 256,
+      "exact_expected_nll_A_nats": 0.4174591047317386,
+      "exact_expected_nll_B_nats": 0.42289312886663644,
+      "exact_B_minus_A_nats": 0.005434024134897852,
+      "exact_optimal_learner": "A",
+      "exact_advantage_of_optimal_nats": 0.005434024134897852,
+      "exact_A_details": {
+        "learner": "A",
+        "n": 256,
+        "expected_population_nll_nats": 0.4174591047317386,
+        "offdiag_contribution_nats": 0.3103380014076915,
+        "diag_contribution_nats": 0.10712110332404708,
+        "E_neg_log_theta_hat": 0.0553304197630359,
+        "E_neg_log_one_minus_theta_hat": 2.984478245286176,
+        "theta_pool": 0.952671473353217,
+        "p_diag": 0.5522769043697313,
+        "additional_symmetry_restriction": "Learner A pools both diagonal cells by correct-vs-incorrect target, uses one Beta(1,1)-smoothed diagonal correctness parameter, imposes complementary diagonal predictions q(correct|00)=q(correct|11)=theta_hat (equivalently equal accuracy on 00 and 11), and fixes off-diagonal predictions to 0.5."
+      },
+      "exact_B_details": {
+        "learner": "B",
+        "n": 256,
+        "expected_population_nll_nats": 0.42289312886663644,
+        "cells": [
+          {
+            "cell": "00",
+            "cell_mass": 0.27613845218486566,
+            "p_y1": 0.047328526646783005,
+            "contribution_nats": 0.05438349569127834,
+            "E_neg_log_q_hat": 2.9106786980808708,
+            "E_neg_log_one_minus_q_hat": 0.06212500772663167
+          },
+          {
+            "cell": "01",
+            "cell_mass": 0.22386154781513434,
+            "p_y1": 0.5,
+            "contribution_nats": 0.15706306874203987,
+            "E_neg_log_q_hat": 0.7016080710374751,
+            "E_neg_log_one_minus_q_hat": 0.701608071037475
+          },
+          {
+            "cell": "10",
+            "cell_mass": 0.22386154781513434,
+            "p_y1": 0.5,
+            "contribution_nats": 0.15706306874203987,
+            "E_neg_log_q_hat": 0.7016080710374751,
+            "E_neg_log_one_minus_q_hat": 0.701608071037475
+          },
+          {
+            "cell": "11",
+            "cell_mass": 0.27613845218486566,
+            "p_y1": 0.952671473353217,
+            "contribution_nats": 0.0543834956912783,
+            "E_neg_log_q_hat": 0.06212500772663156,
+            "E_neg_log_one_minus_q_hat": 2.9106786980808708
+          }
+        ]
+      },
+      "monte_carlo_replay": {
+        "reps": 1000000,
+        "seed": 20264247,
+        "mc_mean_A_nats": 0.41746165619290704,
+        "mc_mean_B_nats": 0.4228955582603163,
+        "mc_se_A_nats": 2.6515621366113893e-06,
+        "mc_se_B_nats": 5.054821624513651e-06,
+        "mc_mean_B_minus_A_nats": 0.005433902067409235,
+        "mc_se_B_minus_A_nats": 4.5631405937049285e-06
+      },
+      "mc_abs_error_A": 2.551461168454061e-06,
+      "mc_abs_error_B": 2.4293936798369664e-06
+    },
+    "P_n512": {
+      "distribution": "P",
+      "n": 512,
+      "exact_expected_nll_A_nats": 0.4165450095351676,
+      "exact_expected_nll_B_nats": 0.4193860123078307,
+      "exact_B_minus_A_nats": 0.0028410027726630815,
+      "exact_optimal_learner": "A",
+      "exact_advantage_of_optimal_nats": 0.0028410027726630815,
+      "exact_A_details": {
+        "learner": "A",
+        "n": 512,
+        "expected_population_nll_nats": 0.4165450095351676,
+        "offdiag_contribution_nats": 0.3103380014076915,
+        "diag_contribution_nats": 0.1062070081274761,
+        "E_neg_log_theta_hat": 0.05192076049994992,
+        "E_neg_log_one_minus_theta_hat": 3.0181396742171636,
+        "theta_pool": 0.952671473353217,
+        "p_diag": 0.5522769043697313,
+        "additional_symmetry_restriction": "Learner A pools both diagonal cells by correct-vs-incorrect target, uses one Beta(1,1)-smoothed diagonal correctness parameter, imposes complementary diagonal predictions q(correct|00)=q(correct|11)=theta_hat (equivalently equal accuracy on 00 and 11), and fixes off-diagonal predictions to 0.5."
+      },
+      "exact_B_details": {
+        "learner": "B",
+        "n": 512,
+        "expected_population_nll_nats": 0.4193860123078307,
+        "cells": [
+          {
+            "cell": "00",
+            "cell_mass": 0.27613845218486566,
+            "p_y1": 0.047328526646783005,
+            "contribution_nats": 0.053562166078433074,
+            "E_neg_log_q_hat": 2.984335167246415,
+            "E_neg_log_one_minus_q_hat": 0.055343664701304765
+          },
+          {
+            "cell": "01",
+            "cell_mass": 0.22386154781513434,
+            "p_y1": 0.5,
+            "contribution_nats": 0.15613084007548206,
+            "E_neg_log_q_hat": 0.6974437620006785,
+            "E_neg_log_one_minus_q_hat": 0.6974437620006785
+          },
+          {
+            "cell": "10",
+            "cell_mass": 0.22386154781513434,
+            "p_y1": 0.5,
+            "contribution_nats": 0.15613084007548206,
+            "E_neg_log_q_hat": 0.6974437620006785,
+            "E_neg_log_one_minus_q_hat": 0.6974437620006785
+          },
+          {
+            "cell": "11",
+            "cell_mass": 0.27613845218486566,
+            "p_y1": 0.952671473353217,
+            "contribution_nats": 0.053562166078433476,
+            "E_neg_log_q_hat": 0.055343664701305015,
+            "E_neg_log_one_minus_q_hat": 2.984335167246441
+          }
+        ]
+      },
+      "monte_carlo_replay": {
+        "reps": 1000000,
+        "seed": 20265256,
+        "mc_mean_A_nats": 0.4165447939176751,
+        "mc_mean_B_nats": 0.4193856340697715,
+        "mc_se_A_nats": 1.3649974393102914e-06,
+        "mc_se_B_nats": 2.698192220344707e-06,
+        "mc_mean_B_minus_A_nats": 0.0028408401520963467,
+        "mc_se_B_minus_A_nats": 2.3741803785445298e-06
+      },
+      "mc_abs_error_A": 2.1561749247167583e-07,
+      "mc_abs_error_B": 3.782380592065593e-07
+    },
+    "P_n2048": {
+      "distribution": "P",
+      "n": 2048,
+      "exact_expected_nll_A_nats": 0.4158300025175862,
+      "exact_expected_nll_B_nats": 0.41655743120531946,
+      "exact_B_minus_A_nats": 0.0007274286877332892,
+      "exact_optimal_learner": "A",
+      "exact_advantage_of_optimal_nats": 0.0007274286877332892,
+      "exact_A_details": {
+        "learner": "A",
+        "n": 2048,
+        "expected_population_nll_nats": 0.4158300025175862,
+        "offdiag_contribution_nats": 0.3103380014076915,
+        "diag_contribution_nats": 0.10549200110989466,
+        "E_neg_log_theta_hat": 0.04934650830178789,
+        "E_neg_log_one_minus_theta_hat": 3.0426019509032804,
+        "theta_pool": 0.952671473353217,
+        "p_diag": 0.5522769043697313,
+        "additional_symmetry_restriction": "Learner A pools both diagonal cells by correct-vs-incorrect target, uses one Beta(1,1)-smoothed diagonal correctness parameter, imposes complementary diagonal predictions q(correct|00)=q(correct|11)=theta_hat (equivalently equal accuracy on 00 and 11), and fixes off-diagonal predictions to 0.5."
+      },
+      "exact_B_details": {
+        "learner": "B",
+        "n": 2048,
+        "expected_population_nll_nats": 0.41655743120531946,
+        "cells": [
+          {
+            "cell": "00",
+            "cell_mass": 0.27613845218486566,
+            "p_y1": 0.047328526646783005,
+            "contribution_nats": 0.05286649277673454,
+            "E_neg_log_q_hat": 3.0344995560481625,
+            "E_neg_log_one_minus_q_hat": 0.05020705841402092
+          },
+          {
+            "cell": "01",
+            "cell_mass": 0.22386154781513434,
+            "p_y1": 0.5,
+            "contribution_nats": 0.15541222282592576,
+            "E_neg_log_q_hat": 0.6942336651503265,
+            "E_neg_log_one_minus_q_hat": 0.6942336651503264
+          },
+          {
+            "cell": "10",
+            "cell_mass": 0.22386154781513434,
+            "p_y1": 0.5,
+            "contribution_nats": 0.15541222282592576,
+            "E_neg_log_q_hat": 0.6942336651503265,
+            "E_neg_log_one_minus_q_hat": 0.6942336651503264
+          },
+          {
+            "cell": "11",
+            "cell_mass": 0.27613845218486566,
+            "p_y1": 0.952671473353217,
+            "contribution_nats": 0.05286649277673341,
+            "E_neg_log_q_hat": 0.05020705841401987,
+            "E_neg_log_one_minus_q_hat": 3.034499556048098
+          }
+        ]
+      },
+      "monte_carlo_replay": {
+        "reps": 1000000,
+        "seed": 20266265,
+        "mc_mean_A_nats": 0.41582957071120874,
+        "mc_mean_B_nats": 0.4165582166631859,
+        "mc_se_A_nats": 3.443331351878017e-07,
+        "mc_se_B_nats": 6.895165769443646e-07,
+        "mc_mean_B_minus_A_nats": 0.000728645951977136,
+        "mc_se_B_minus_A_nats": 5.993890111098602e-07
+      },
+      "mc_abs_error_A": 4.3180637743223116e-07,
+      "mc_abs_error_B": 7.854578664145961e-07
+    },
+    "Q_n32": {
+      "distribution": "Q",
+      "n": 32,
+      "exact_expected_nll_A_nats": 0.5153096936674016,
+      "exact_expected_nll_B_nats": 0.4596681155355778,
+      "exact_B_minus_A_nats": -0.055641578131823854,
+      "exact_optimal_learner": "B",
+      "exact_advantage_of_optimal_nats": 0.055641578131823854,
+      "exact_A_details": {
+        "learner": "A",
+        "n": 32,
+        "expected_population_nll_nats": 0.5153096936674016,
+        "offdiag_contribution_nats": 0.1940812105567847,
+        "diag_contribution_nats": 0.3212284831106169,
+        "E_neg_log_theta_hat": 0.20315282856649336,
+        "E_neg_log_one_minus_theta_hat": 1.7936841607732363,
+        "theta_pool": 0.8472222222222222,
+        "p_diag": 0.72,
+        "additional_symmetry_restriction": "Learner A pools both diagonal cells by correct-vs-incorrect target, uses one Beta(1,1)-smoothed diagonal correctness parameter, imposes complementary diagonal predictions q(correct|00)=q(correct|11)=theta_hat (equivalently equal accuracy on 00 and 11), and fixes off-diagonal predictions to 0.5."
+      },
+      "exact_B_details": {
+        "learner": "B",
+        "n": 32,
+        "expected_population_nll_nats": 0.4596681155355778,
+        "cells": [
+          {
+            "cell": "00",
+            "cell_mass": 0.36,
+            "p_y1": 0.26388888888888884,
+            "contribution_nats": 0.22021628343271596,
+            "E_neg_log_q_hat": 1.2822266441987322,
+            "E_neg_log_one_minus_q_hat": 0.3713386876748545
+          },
+          {
+            "cell": "01",
+            "cell_mass": 0.14,
+            "p_y1": 0.21428571428571447,
+            "contribution_nats": 0.08170319847125496,
+            "E_neg_log_q_hat": 1.2630489243031757,
+            "E_neg_log_one_minus_q_hat": 0.39828846129236045
+          },
+          {
+            "cell": "10",
+            "cell_mass": 0.14,
+            "p_y1": 0.21428571428571447,
+            "contribution_nats": 0.08170319847125496,
+            "E_neg_log_q_hat": 1.2630489243031757,
+            "E_neg_log_one_minus_q_hat": 0.39828846129236045
+          },
+          {
+            "cell": "11",
+            "cell_mass": 0.36,
+            "p_y1": 0.9583333333333333,
+            "contribution_nats": 0.07604543516035193,
+            "E_neg_log_q_hat": 0.12130304455703982,
+            "E_neg_log_one_minus_q_hat": 2.279725652544876
+          }
+        ]
+      },
+      "monte_carlo_replay": {
+        "reps": 1000000,
+        "seed": 20267274,
+        "mc_mean_A_nats": 0.5153339010241733,
+        "mc_mean_B_nats": 0.45965021404456113,
+        "mc_se_A_nats": 1.846990899131961e-05,
+        "mc_se_B_nats": 3.0854908110575886e-05,
+        "mc_mean_B_minus_A_nats": -0.05568368697961218,
+        "mc_se_B_minus_A_nats": 2.6690916370674834e-05
+      },
+      "mc_abs_error_A": 2.4207356771666078e-05,
+      "mc_abs_error_B": 1.790149101665861e-05
+    },
+    "Q_n64": {
+      "distribution": "Q",
+      "n": 64,
+      "exact_expected_nll_A_nats": 0.509190671049523,
+      "exact_expected_nll_B_nats": 0.44024539216563996,
+      "exact_B_minus_A_nats": -0.06894527888388302,
+      "exact_optimal_learner": "B",
+      "exact_advantage_of_optimal_nats": 0.06894527888388302,
+      "exact_A_details": {
+        "learner": "A",
+        "n": 64,
+        "expected_population_nll_nats": 0.509190671049523,
+        "offdiag_contribution_nats": 0.1940812105567847,
+        "diag_contribution_nats": 0.3151094604927383,
+        "E_neg_log_theta_hat": 0.18499150201200354,
+        "E_neg_log_one_minus_theta_hat": 1.838769493321965,
+        "theta_pool": 0.8472222222222222,
+        "p_diag": 0.72,
+        "additional_symmetry_restriction": "Learner A pools both diagonal cells by correct-vs-incorrect target, uses one Beta(1,1)-smoothed diagonal correctness parameter, imposes complementary diagonal predictions q(correct|00)=q(correct|11)=theta_hat (equivalently equal accuracy on 00 and 11), and fixes off-diagonal predictions to 0.5."
+      },
+      "exact_B_details": {
+        "learner": "B",
+        "n": 64,
+        "expected_population_nll_nats": 0.44024539216563996,
+        "cells": [
+          {
+            "cell": "00",
+            "cell_mass": 0.36,
+            "p_y1": 0.26388888888888884,
+            "contribution_nats": 0.2148344608442905,
+            "E_neg_log_q_hat": 1.3118810689018432,
+            "E_neg_log_one_minus_q_hat": 0.3403990916928884
+          },
+          {
+            "cell": "01",
+            "cell_mass": 0.14,
+            "p_y1": 0.21428571428571447,
+            "contribution_nats": 0.07841588334459924,
+            "E_neg_log_q_hat": 1.407326007112384,
+            "E_neg_log_one_minus_q_hat": 0.32905548301116067
+          },
+          {
+            "cell": "10",
+            "cell_mass": 0.14,
+            "p_y1": 0.21428571428571447,
+            "contribution_nats": 0.07841588334459924,
+            "E_neg_log_q_hat": 1.407326007112384,
+            "E_neg_log_one_minus_q_hat": 0.32905548301116067
+          },
+          {
+            "cell": "11",
+            "cell_mass": 0.36,
+            "p_y1": 0.9583333333333333,
+            "contribution_nats": 0.068579164632151,
+            "E_neg_log_q_hat": 0.0834387783134912,
+            "E_neg_log_one_minus_q_hat": 2.6528524075997644
+          }
+        ]
+      },
+      "monte_carlo_replay": {
+        "reps": 1000000,
+        "seed": 20268283,
+        "mc_mean_A_nats": 0.5091830420334739,
+        "mc_mean_B_nats": 0.44022712872100433,
+        "mc_se_A_nats": 1.0532893136319258e-05,
+        "mc_se_B_nats": 1.7720108626092052e-05,
+        "mc_mean_B_minus_A_nats": -0.06895591331246953,
+        "mc_se_B_minus_A_nats": 1.5441954222602e-05
+      },
+      "mc_abs_error_A": 7.629016049115478e-06,
+      "mc_abs_error_B": 1.826344463562446e-05
+    },
+    "Q_n128": {
+      "distribution": "Q",
+      "n": 128,
+      "exact_expected_nll_A_nats": 0.5056635829732322,
+      "exact_expected_nll_B_nats": 0.42933306956058936,
+      "exact_B_minus_A_nats": -0.07633051341264285,
+      "exact_optimal_learner": "B",
+      "exact_advantage_of_optimal_nats": 0.07633051341264285,
+      "exact_A_details": {
+        "learner": "A",
+        "n": 128,
+        "expected_population_nll_nats": 0.5056635829732322,
+        "offdiag_contribution_nats": 0.1940812105567847,
+        "diag_contribution_nats": 0.31158237241644754,
+        "E_neg_log_theta_hat": 0.17552652147346923,
+        "E_neg_log_one_minus_theta_hat": 1.8591926756148305,
+        "theta_pool": 0.8472222222222222,
+        "p_diag": 0.72,
+        "additional_symmetry_restriction": "Learner A pools both diagonal cells by correct-vs-incorrect target, uses one Beta(1,1)-smoothed diagonal correctness parameter, imposes complementary diagonal predictions q(correct|00)=q(correct|11)=theta_hat (equivalently equal accuracy on 00 and 11), and fixes off-diagonal predictions to 0.5."
+      },
+      "exact_B_details": {
+        "learner": "B",
+        "n": 128,
+        "expected_population_nll_nats": 0.42933306956058936,
+        "cells": [
+          {
+            "cell": "00",
+            "cell_mass": 0.36,
+            "p_y1": 0.26388888888888884,
+            "contribution_nats": 0.21148070200577818,
+            "E_neg_log_q_hat": 1.3229307721652557,
+            "E_neg_log_one_minus_q_hat": 0.32378218358520344
+          },
+          {
+            "cell": "01",
+            "cell_mass": 0.14,
+            "p_y1": 0.21428571428571447,
+            "contribution_nats": 0.07612984468399997,
+            "E_neg_log_q_hat": 1.4843890451929067,
+            "E_neg_log_one_minus_q_hat": 0.2872561211655703
+          },
+          {
+            "cell": "10",
+            "cell_mass": 0.14,
+            "p_y1": 0.21428571428571447,
+            "contribution_nats": 0.07612984468399997,
+            "E_neg_log_q_hat": 1.4843890451929067,
+            "E_neg_log_one_minus_q_hat": 0.2872561211655703
+          },
+          {
+            "cell": "11",
+            "cell_mass": 0.36,
+            "p_y1": 0.9583333333333333,
+            "contribution_nats": 0.06559267818681122,
+            "E_neg_log_q_hat": 0.06338940394462272,
+            "E_neg_log_one_minus_q_hat": 2.9148889217277536
+          }
+        ]
+      },
+      "monte_carlo_replay": {
+        "reps": 1000000,
+        "seed": 20269292,
+        "mc_mean_A_nats": 0.5056714971978543,
+        "mc_mean_B_nats": 0.42935006579569396,
+        "mc_se_A_nats": 5.453530212388877e-06,
+        "mc_se_B_nats": 9.674805800251797e-06,
+        "mc_mean_B_minus_A_nats": -0.07632143140216036,
+        "mc_se_B_minus_A_nats": 8.517334544693302e-06
+      },
+      "mc_abs_error_A": 7.914224622096455e-06,
+      "mc_abs_error_B": 1.6996235104593804e-05
+    },
+    "Q_n256": {
+      "distribution": "Q",
+      "n": 256,
+      "exact_expected_nll_A_nats": 0.5038021374891041,
+      "exact_expected_nll_B_nats": 0.4229666542714273,
+      "exact_B_minus_A_nats": -0.08083548321767675,
+      "exact_optimal_learner": "B",
+      "exact_advantage_of_optimal_nats": 0.08083548321767675,
+      "exact_A_details": {
+        "learner": "A",
+        "n": 256,
+        "expected_population_nll_nats": 0.5038021374891041,
+        "offdiag_contribution_nats": 0.1940812105567847,
+        "diag_contribution_nats": 0.30972092693231934,
+        "E_neg_log_theta_hat": 0.1706936902924158,
+        "E_neg_log_one_minus_theta_hat": 1.869070689581325,
+        "theta_pool": 0.8472222222222222,
+        "p_diag": 0.72,
+        "additional_symmetry_restriction": "Learner A pools both diagonal cells by correct-vs-incorrect target, uses one Beta(1,1)-smoothed diagonal correctness parameter, imposes complementary diagonal predictions q(correct|00)=q(correct|11)=theta_hat (equivalently equal accuracy on 00 and 11), and fixes off-diagonal predictions to 0.5."
+      },
+      "exact_B_details": {
+        "learner": "B",
+        "n": 256,
+        "expected_population_nll_nats": 0.4229666542714273,
+        "cells": [
+          {
+            "cell": "00",
+            "cell_mass": 0.36,
+            "p_y1": 0.26388888888888884,
+            "contribution_nats": 0.20966014671305197,
+            "E_neg_log_q_hat": 1.327766632047249,
+            "E_neg_log_one_minus_q_hat": 0.3151785534662767
+          },
+          {
+            "cell": "01",
+            "cell_mass": 0.14,
+            "p_y1": 0.21428571428571447,
+            "contribution_nats": 0.07457986234128487,
+            "E_neg_log_q_hat": 1.5153001533622454,
+            "E_neg_log_one_minus_q_hat": 0.2647350703674315
+          },
+          {
+            "cell": "10",
+            "cell_mass": 0.14,
+            "p_y1": 0.21428571428571447,
+            "contribution_nats": 0.07457986234128487,
+            "E_neg_log_q_hat": 1.5153001533622454,
+            "E_neg_log_one_minus_q_hat": 0.2647350703674315
+          },
+          {
+            "cell": "11",
+            "cell_mass": 0.36,
+            "p_y1": 0.9583333333333333,
+            "contribution_nats": 0.06414678287580564,
+            "E_neg_log_q_hat": 0.0530738486814564,
+            "E_neg_log_one_minus_q_hat": 3.055753672046873
+          }
+        ]
+      },
+      "monte_carlo_replay": {
+        "reps": 1000000,
+        "seed": 20270301,
+        "mc_mean_A_nats": 0.5038011885607626,
+        "mc_mean_B_nats": 0.4229694545471596,
+        "mc_se_A_nats": 2.7412754307724e-06,
+        "mc_se_B_nats": 5.2714847733986255e-06,
+        "mc_mean_B_minus_A_nats": -0.080831734013603,
+        "mc_se_B_minus_A_nats": 4.701448330491814e-06
+      },
+      "mc_abs_error_A": 9.489283414598759e-07,
+      "mc_abs_error_B": 2.800275732295354e-06
+    },
+    "Q_n512": {
+      "distribution": "Q",
+      "n": 512,
+      "exact_expected_nll_A_nats": 0.5028482967500072,
+      "exact_expected_nll_B_nats": 0.4193950549423259,
+      "exact_B_minus_A_nats": -0.08345324180768132,
+      "exact_optimal_learner": "B",
+      "exact_advantage_of_optimal_nats": 0.08345324180768132,
+      "exact_A_details": {
+        "learner": "A",
+        "n": 512,
+        "expected_population_nll_nats": 0.5028482967500072,
+        "offdiag_contribution_nats": 0.1940812105567847,
+        "diag_contribution_nats": 0.30876708619322246,
+        "E_neg_log_theta_hat": 0.16825163013796174,
+        "E_neg_log_one_minus_theta_hat": 1.8739417437187802,
+        "theta_pool": 0.8472222222222222,
+        "p_diag": 0.72,
+        "additional_symmetry_restriction": "Learner A pools both diagonal cells by correct-vs-incorrect target, uses one Beta(1,1)-smoothed diagonal correctness parameter, imposes complementary diagonal predictions q(correct|00)=q(correct|11)=theta_hat (equivalently equal accuracy on 00 and 11), and fixes off-diagonal predictions to 0.5."
+      },
+      "exact_B_details": {
+        "learner": "B",
+        "n": 512,
+        "expected_population_nll_nats": 0.4193950549423259,
+        "cells": [
+          {
+            "cell": "00",
+            "cell_mass": 0.36,
+            "p_y1": 0.26388888888888884,
+            "contribution_nats": 0.20871640847242423,
+            "E_neg_log_q_hat": 1.3300417608104993,
+            "E_neg_log_one_minus_q_hat": 0.3108016648884032
+          },
+          {
+            "cell": "01",
+            "cell_mass": 0.14,
+            "p_y1": 0.21428571428571447,
+            "contribution_nats": 0.07369027067588439,
+            "E_neg_log_q_hat": 1.5283837350575895,
+            "E_neg_log_one_minus_q_hat": 0.2530796238559696
+          },
+          {
+            "cell": "10",
+            "cell_mass": 0.14,
+            "p_y1": 0.21428571428571447,
+            "contribution_nats": 0.07369027067588439,
+            "E_neg_log_q_hat": 1.5283837350575895,
+            "E_neg_log_one_minus_q_hat": 0.2530796238559696
+          },
+          {
+            "cell": "11",
+            "cell_mass": 0.36,
+            "p_y1": 0.9583333333333333,
+            "contribution_nats": 0.0632981051181328,
+            "E_neg_log_q_hat": 0.04784179714117601,
+            "E_neg_log_one_minus_q_hat": 3.119512340295133
+          }
+        ]
+      },
+      "monte_carlo_replay": {
+        "reps": 1000000,
+        "seed": 20271310,
+        "mc_mean_A_nats": 0.5028453842324263,
+        "mc_mean_B_nats": 0.41938746131364507,
+        "mc_se_A_nats": 1.3734327058114806e-06,
+        "mc_se_B_nats": 2.7277319217167095e-06,
+        "mc_mean_B_minus_A_nats": -0.08345792291878124,
+        "mc_se_B_minus_A_nats": 2.4420726163136043e-06
+      },
+      "mc_abs_error_A": 2.9125175808886183e-06,
+      "mc_abs_error_B": 7.593628680802045e-06
+    },
+    "Q_n2048": {
+      "distribution": "Q",
+      "n": 2048,
+      "exact_expected_nll_A_nats": 0.5021229490673917,
+      "exact_expected_nll_B_nats": 0.4165576705418063,
+      "exact_B_minus_A_nats": -0.08556527852558543,
+      "exact_optimal_learner": "B",
+      "exact_advantage_of_optimal_nats": 0.08556527852558543,
+      "exact_A_details": {
+        "learner": "A",
+        "n": 2048,
+        "expected_population_nll_nats": 0.5021229490673917,
+        "offdiag_contribution_nats": 0.1940812105567847,
+        "diag_contribution_nats": 0.30804173851060707,
+        "E_neg_log_theta_hat": 0.16640873104604503,
+        "E_neg_log_one_minus_theta_hat": 1.877567387022906,
+        "theta_pool": 0.8472222222222222,
+        "p_diag": 0.72,
+        "additional_symmetry_restriction": "Learner A pools both diagonal cells by correct-vs-incorrect target, uses one Beta(1,1)-smoothed diagonal correctness parameter, imposes complementary diagonal predictions q(correct|00)=q(correct|11)=theta_hat (equivalently equal accuracy on 00 and 11), and fixes off-diagonal predictions to 0.5."
+      },
+      "exact_B_details": {
+        "learner": "B",
+        "n": 2048,
+        "expected_population_nll_nats": 0.4165576705418063,
+        "cells": [
+          {
+            "cell": "00",
+            "cell_mass": 0.36,
+            "p_y1": 0.26388888888888884,
+            "contribution_nats": 0.2079942036710792,
+            "E_neg_log_q_hat": 1.3316890297973218,
+            "E_neg_log_one_minus_q_hat": 0.30748583335974977
+          },
+          {
+            "cell": "01",
+            "cell_mass": 0.14,
+            "p_y1": 0.21428571428571447,
+            "contribution_nats": 0.07298363635338391,
+            "E_neg_log_q_hat": 1.5375125455073997,
+            "E_neg_log_one_minus_q_hat": 0.2441659998923807
+          },
+          {
+            "cell": "10",
+            "cell_mass": 0.14,
+            "p_y1": 0.21428571428571447,
+            "contribution_nats": 0.07298363635338391,
+            "E_neg_log_q_hat": 1.5375125455073997,
+            "E_neg_log_one_minus_q_hat": 0.2441659998923807
+          },
+          {
+            "cell": "11",
+            "cell_mass": 0.36,
+            "p_y1": 0.9583333333333333,
+            "contribution_nats": 0.06259619416395927,
+            "E_neg_log_q_hat": 0.04388488555792984,
+            "E_neg_log_one_minus_q_hat": 3.163727243098226
+          }
+        ]
+      },
+      "monte_carlo_replay": {
+        "reps": 1000000,
+        "seed": 20272319,
+        "mc_mean_A_nats": 0.5021227619646801,
+        "mc_mean_B_nats": 0.4165582252807181,
+        "mc_se_A_nats": 3.4511887936882437e-07,
+        "mc_se_B_nats": 6.904060657708665e-07,
+        "mc_mean_B_minus_A_nats": -0.08556453668396197,
+        "mc_se_B_minus_A_nats": 6.168555211081816e-07
+      },
+      "mc_abs_error_A": 1.8710271165733872e-07,
+      "mc_abs_error_B": 5.547389118065738e-07
+    }
+  },
+  "regret_bounds_by_n": {
+    "n32": {
+      "n": 32,
+      "optimal_learner_P": "A",
+      "optimal_learner_Q": "B",
+      "optimal_learner_reverses_across_P_Q": true,
+      "advantage_A_over_B_on_P_nats": 0.038282231046272264,
+      "advantage_B_over_A_on_Q_nats": 0.055641578131823854,
+      "deterministic_selector_worst_case_expected_regret_lower_bound_nats": 0.038282231046272264,
+      "randomized_selector_probability_on_A_equalizer": 0.4075881438505374,
+      "randomized_selector_worst_case_expected_regret_lower_bound_nats": 0.022678847551664733,
+      "deterministic_selector_A_regrets": {
+        "P": 0.0,
+        "Q": 0.055641578131823854
+      },
+      "deterministic_selector_B_regrets": {
+        "P": 0.038282231046272264,
+        "Q": 0.0
+      },
+      "randomized_equalizer_regrets": {
+        "P": 0.022678847551664737,
+        "Q": 0.022678847551664737
+      },
+      "selector_information": "observes only exact complete population BROJA PID profile (R,U1,U2,S) and n; receives no raw training samples, sample statistics, learner risks, or distribution identity"
+    },
+    "n64": {
+      "n": 64,
+      "optimal_learner_P": "A",
+      "optimal_learner_Q": "B",
+      "optimal_learner_reverses_across_P_Q": true,
+      "advantage_A_over_B_on_P_nats": 0.019884236629779006,
+      "advantage_B_over_A_on_Q_nats": 0.06894527888388302,
+      "deterministic_selector_worst_case_expected_regret_lower_bound_nats": 0.019884236629779006,
+      "randomized_selector_probability_on_A_equalizer": 0.22384718091500566,
+      "randomized_selector_worst_case_expected_regret_lower_bound_nats": 0.015433206315556083,
+      "deterministic_selector_A_regrets": {
+        "P": 0.0,
+        "Q": 0.06894527888388302
+      },
+      "deterministic_selector_B_regrets": {
+        "P": 0.019884236629779006,
+        "Q": 0.0
+      },
+      "randomized_equalizer_regrets": {
+        "P": 0.015433206315556083,
+        "Q": 0.015433206315556083
+      },
+      "selector_information": "observes only exact complete population BROJA PID profile (R,U1,U2,S) and n; receives no raw training samples, sample statistics, learner risks, or distribution identity"
+    },
+    "n128": {
+      "n": 128,
+      "optimal_learner_P": "A",
+      "optimal_learner_Q": "B",
+      "optimal_learner_reverses_across_P_Q": true,
+      "advantage_A_over_B_on_P_nats": 0.01017069335247539,
+      "advantage_B_over_A_on_Q_nats": 0.07633051341264285,
+      "deterministic_selector_worst_case_expected_regret_lower_bound_nats": 0.01017069335247539,
+      "randomized_selector_probability_on_A_equalizer": 0.1175786296264336,
+      "randomized_selector_worst_case_expected_regret_lower_bound_nats": 0.008974837165740657,
+      "deterministic_selector_A_regrets": {
+        "P": 0.0,
+        "Q": 0.07633051341264285
+      },
+      "deterministic_selector_B_regrets": {
+        "P": 0.01017069335247539,
+        "Q": 0.0
+      },
+      "randomized_equalizer_regrets": {
+        "P": 0.008974837165740657,
+        "Q": 0.008974837165740657
+      },
+      "selector_information": "observes only exact complete population BROJA PID profile (R,U1,U2,S) and n; receives no raw training samples, sample statistics, learner risks, or distribution identity"
+    },
+    "n256": {
+      "n": 256,
+      "optimal_learner_P": "A",
+      "optimal_learner_Q": "B",
+      "optimal_learner_reverses_across_P_Q": true,
+      "advantage_A_over_B_on_P_nats": 0.005434024134897852,
+      "advantage_B_over_A_on_Q_nats": 0.08083548321767675,
+      "deterministic_selector_worst_case_expected_regret_lower_bound_nats": 0.005434024134897852,
+      "randomized_selector_probability_on_A_equalizer": 0.06298893203005733,
+      "randomized_selector_worst_case_expected_regret_lower_bound_nats": 0.00509174075801508,
+      "deterministic_selector_A_regrets": {
+        "P": 0.0,
+        "Q": 0.08083548321767675
+      },
+      "deterministic_selector_B_regrets": {
+        "P": 0.005434024134897852,
+        "Q": 0.0
+      },
+      "randomized_equalizer_regrets": {
+        "P": 0.00509174075801508,
+        "Q": 0.00509174075801508
+      },
+      "selector_information": "observes only exact complete population BROJA PID profile (R,U1,U2,S) and n; receives no raw training samples, sample statistics, learner risks, or distribution identity"
+    },
+    "n512": {
+      "n": 512,
+      "optimal_learner_P": "A",
+      "optimal_learner_Q": "B",
+      "optimal_learner_reverses_across_P_Q": true,
+      "advantage_A_over_B_on_P_nats": 0.0028410027726630815,
+      "advantage_B_over_A_on_Q_nats": 0.08345324180768132,
+      "deterministic_selector_worst_case_expected_regret_lower_bound_nats": 0.0028410027726630815,
+      "randomized_selector_probability_on_A_equalizer": 0.032922274092311694,
+      "randomized_selector_worst_case_expected_regret_lower_bound_nats": 0.00274747050068445,
+      "deterministic_selector_A_regrets": {
+        "P": 0.0,
+        "Q": 0.08345324180768132
+      },
+      "deterministic_selector_B_regrets": {
+        "P": 0.0028410027726630815,
+        "Q": 0.0
+      },
+      "randomized_equalizer_regrets": {
+        "P": 0.0027474705006844497,
+        "Q": 0.0027474705006844497
+      },
+      "selector_information": "observes only exact complete population BROJA PID profile (R,U1,U2,S) and n; receives no raw training samples, sample statistics, learner risks, or distribution identity"
+    },
+    "n2048": {
+      "n": 2048,
+      "optimal_learner_P": "A",
+      "optimal_learner_Q": "B",
+      "optimal_learner_reverses_across_P_Q": true,
+      "advantage_A_over_B_on_P_nats": 0.0007274286877332892,
+      "advantage_B_over_A_on_Q_nats": 0.08556527852558543,
+      "deterministic_selector_worst_case_expected_regret_lower_bound_nats": 0.0007274286877332892,
+      "randomized_selector_probability_on_A_equalizer": 0.008429781741984974,
+      "randomized_selector_worst_case_expected_regret_lower_bound_nats": 0.000721296622662839,
+      "deterministic_selector_A_regrets": {
+        "P": 0.0,
+        "Q": 0.08556527852558543
+      },
+      "deterministic_selector_B_regrets": {
+        "P": 0.0007274286877332892,
+        "Q": 0.0
+      },
+      "randomized_equalizer_regrets": {
+        "P": 0.000721296622662839,
+        "Q": 0.0007212966226628391
+      },
+      "selector_information": "observes only exact complete population BROJA PID profile (R,U1,U2,S) and n; receives no raw training samples, sample statistics, learner risks, or distribution identity"
+    }
+  },
+  "preliminary_values": {
+    "n32_P_A_expected_approx": 0.427845,
+    "n32_P_B_expected_approx": 0.466127,
+    "n32_Q_A_expected_approx": 0.51531,
+    "n32_Q_B_expected_approx": 0.459668
+  },
+  "exact_n32": {
+    "P_A": 0.4278447400191366,
+    "P_B": 0.46612697106540885,
+    "Q_A": 0.5153096936674016,
+    "Q_B": 0.4596681155355778
+  },
+  "checks": {
+    "P_n32_mc_A_agrees": true,
+    "P_n32_mc_B_agrees": true,
+    "P_n64_mc_A_agrees": true,
+    "P_n64_mc_B_agrees": true,
+    "P_n128_mc_A_agrees": true,
+    "P_n128_mc_B_agrees": true,
+    "P_n256_mc_A_agrees": true,
+    "P_n256_mc_B_agrees": true,
+    "P_n512_mc_A_agrees": true,
+    "P_n512_mc_B_agrees": true,
+    "P_n2048_mc_A_agrees": true,
+    "P_n2048_mc_B_agrees": true,
+    "Q_n32_mc_A_agrees": true,
+    "Q_n32_mc_B_agrees": true,
+    "Q_n64_mc_A_agrees": true,
+    "Q_n64_mc_B_agrees": true,
+    "Q_n128_mc_A_agrees": true,
+    "Q_n128_mc_B_agrees": true,
+    "Q_n256_mc_A_agrees": true,
+    "Q_n256_mc_B_agrees": true,
+    "Q_n512_mc_A_agrees": true,
+    "Q_n512_mc_B_agrees": true,
+    "Q_n2048_mc_A_agrees": true,
+    "Q_n2048_mc_B_agrees": true,
+    "preliminary_n32_values_verified_within_5e7": true,
+    "reversal_present_at_some_common_n": true,
+    "A_symmetry_restriction_identified": true,
+    "no_unrestricted_additive_generalization_claimed": true,
+    "all_mc_replays_agree": true,
+    "historical_gate_decisions_preserved": true
+  },
+  "all_checks_passed": true,
+  "historical_preserved_hashes": {
+    "A2L_FINAL_VERIFICATION_RECEIPT.json": "fbcffa5d9208a475df24245081e7df12668591575a5ff1f12eb8d9ab46b59677",
+    "A2M_FINAL_VERIFICATION_RECEIPT.json": "2c44f5aeac2e99c074251762c93ad2f298e62e59010ef20aee1aeac862de5558",
+    "A2H_FINAL_VERIFICATION_RECEIPT.json": "a4787be396921a5be1f84f9b535763f85fdca735fe979e096d795864831ca6c8"
+  },
+  "synthetic_only": true,
+  "no_historical_protocol_execution_or_real_data": true,
+  "gpu_hours": 0.0,
+  "private_results_sha256": "bd6fb19177ac8ce2dde6b207e2549f45e7b4967e8679ee014535d7aa2542c1a4",
+  "private_artifact_namespace": "acmmm-data/paper_a-a2s1/analytical_v1",
+  "cpu_seconds_self": 12.682136,
+  "cpu_seconds_children": 0.0,
+  "wall_seconds": 12.59895396232605
+}
