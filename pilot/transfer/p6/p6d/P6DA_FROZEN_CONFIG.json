@@ -1,0 +1,268 @@
+{
+  "amendment_A1_transductive": {
+    "allocation_representation_combinations": 1152,
+    "frozen_alpha_source": "P6-B1 Arm A selected_alpha_A / selected_alpha_normalized for same variant/allocation/record; no alpha re-selection",
+    "mode": "scan_specific_transductive_full501",
+    "outer_models": 4320,
+    "per_model": {
+      "aggregation": "preserve original scan/participant/draw aggregation: scan metrics -> average held scans within held participant -> draw -> 12 participants; 24 condition groups (6 reps x2 budgets x2 N) x12 draws x12 participants",
+      "deployability": "explicitly non-deployable retrospective transductive upper-bound-like diagnostic",
+      "prediction": "predict only that evaluation scan support frames (501x64 float32, actually 501x64)",
+      "readout": "fixed-intercept Ridge fit on transformed training design centered on training design mean and training target mean at frozen P6-B1 Arm A selected normalized alpha (alpha_actual=alpha_normalized*n_fit); refit for each scan-specific model",
+      "scaler_fit": "per-feature population mean and scale (std ddof=0; zero-variance columns scale=1) estimated ONLY from the 501 support frames of that single held evaluation scan features (EEG only; includes scored frames; no held BOLD/targets)",
+      "target_isolation": "no held target access during scaler/fitting/prediction; held targets only loaded by evaluator scoring after models/predictions sealed; counterfactual held-target permutation tests required; no outcome tuning/exclusions",
+      "training_transform": "apply that fixed eval-scan scaler to allocated outer-training features"
+    },
+    "prediction_scans": 4320,
+    "scope": "six primary P6-B1 representations x192 P6-D allocations; each held evaluation scan is an independent outer model"
+  },
+  "amendment_A2_UBM_alternative": {
+    "allocations": 192,
+    "apply": {
+      "access_label": "non-primary non-deployable training-only scaler-access sensitivity; explicitly distinguish training-only allocation-scaler access from official full-record preprocessing",
+      "readout": "outer Ridge fit on allocated training frames features/targets at frozen P6-B1 Arm A selected alpha; predict stacked outer-held scans; preserve original readout/scoring contract and aggregation",
+      "target_isolation": "scaler uses no BOLD/targets; no held target access during feature extraction or fitting; held targets only evaluator scoring after predictions sealed",
+      "train_and_held": "apply allocation-specific median/IQR to full filtered/resampled base of the allocated outer-training scans (used for their allocated frames) and all outer-held evaluation scans (all 501 frames); slice official two contiguous 8-s halves [t-16s,t-8s) and [t-8s,t) at 200Hz per support frame; clip +-20; float32; official UBM encoder with MNI305 positions, checkpoint/source identities, batch_frames=8 and official A6000 bf16 varlen-attention precision"
+    },
+    "expected_artifact_bytes": 159774720,
+    "expected_feature_storage_bytes": 3490283520,
+    "expected_frames": {
+      "half_windows": 1136160,
+      "held_frames": 360720,
+      "support_frames": 568080,
+      "training_frames": 207360
+    },
+    "expected_prediction_bytes": 92344320,
+    "frozen_alpha_source": "P6-B1 Arm A selected alpha for M1_ordered allocation; no re-selection",
+    "mode": "UBM_fullrecord_vs_training_scaler_allocation_specific",
+    "outer_models": 192,
+    "scaler_output": "official per-channel median center and IQR scale via sklearn.preprocessing.RobustScaler semantics (quantile_range=(25,75), zero-scale handling identical official sklearn)",
+    "scaler_samples": {
+      "base": "official post-filtering/post-resampling 200-Hz full recording base per scan (official notch[50,60]->FIR 0.1-75Hz->resample 200Hz before official RobustScaler)",
+      "counts_check": "store per-slot/source sample interval lists, unique sample counts, overlap deduplication check, union hash and verify no held/unallocated samples",
+      "sample_union": "for each allocated outer-training slot/source scan, take the interval union of sample indices covered by the allocated support-frame UBM 16-s windows (half0 [end-3200,end-1600) and half1 [end-1600,end) at 200 Hz); deduplicate overlap so each physical sample is counted exactly once per scan; separately identify each source scan; concatenate per-scan unique samples across allocated slots for per-channel median/IQR; exclude unallocated gaps, held scans and any unallocated samples"
+    },
+    "variant": "M1_ordered"
+  },
+  "amendment_A3_resource_ledger": {
+    "caps": {
+      "acmmm_modification": false,
+      "cpu_core_hours": 24.0,
+      "gpu_hours_a6000": 3.0,
+      "gpu_job_walltime_minutes": 30,
+      "max_concurrent_a6000_gpus": 1,
+      "neural_training": false,
+      "new_checkpoints": 0,
+      "new_payload_bytes": 0,
+      "peak_new_p6d_private_storage_bytes": 20000000000,
+      "shared_env_edits": 0
+    },
+    "filtered_base_and_diagnostics_allowance_bytes": 2000000000,
+    "known_raw_total_bytes": 6241862400,
+    "planned_total_under_cap_bytes": 8241862400,
+    "prior_p6d_profiling_usage_counted": true,
+    "projected_cpu_hours": {
+      "cap": 24.0,
+      "gpu_job_cpu_wall_accounted_above": 1.2,
+      "independent_replay_task1_task2": 3.0,
+      "projected_total": 7.7,
+      "reports_closeout": 0.2,
+      "task0_setup_synthetic": 0.1,
+      "task1_diagnostics": 2.0,
+      "transductive_4320_fits": 1.0,
+      "ubm_192_fits_scoring": 0.2,
+      "within_cap": true
+    },
+    "projected_gpu_hours": {
+      "cap": 3.0,
+      "job_load_preprocess_scaler_io_margin": 0.8,
+      "prior_profile": 0.0286,
+      "projected_total": 2.1317,
+      "smoke_and_independent_gpu_verification": 0.2,
+      "ubm_forward_only_best_observed": 1.1031,
+      "within_cap": true
+    },
+    "storage_cap_bytes": 20000000000,
+    "transductive_artifact_bytes": 1945393920,
+    "transductive_models": 4320,
+    "transductive_prediction_bytes": 554065920,
+    "transductive_produced_frame_predictions": 2164320,
+    "transductive_training_fit_rows": 4665600,
+    "ubm_artifact_bytes": 159774720,
+    "ubm_feature_bytes": 3490283520,
+    "ubm_half_windows": 1136160,
+    "ubm_models": 192,
+    "ubm_prediction_bytes": 92344320,
+    "ubm_support_frames": 568080
+  },
+  "artifact_layout": {
+    "filtered_base_relative": "features/ubm_filtered_base/{alias}.npy + .meta.json",
+    "p6b1_private_root_env": "P6B1_PRIVATE_ROOT",
+    "p6c_private_root_env": "P6C_PRIVATE_ROOT",
+    "private_root_env": "P6DA_PRIVATE_ROOT",
+    "public_artifacts_dir": "pilot/transfer/p6/p6d/",
+    "replay_private_relative": "replay/independent_replay_private.json",
+    "task1_results_private_relative": "results/task1_diagnostics_private.json",
+    "task2_results_private_relative": "results/task2_interventions_private.json",
+    "transductive_artifacts_relative": "artifacts/transductive/{variant}/u{u}.bin + .index.json",
+    "transductive_predictions_relative": "predictions/transductive/{variant}/u{u}.bin + .index.json",
+    "ubm_alt_artifacts_relative": "artifacts/ubm_alternative/{allocation_id}/u{u}.bin + .index.json",
+    "ubm_alt_feature_relative": "features/ubm_alternative/{allocation_id}.npz + .meta.json",
+    "ubm_alt_predictions_relative": "predictions/ubm_alternative/{allocation_id}/u{u}.bin + .index.json"
+  },
+  "authorization": {
+    "all_failed_attempts_and_verification_counted": true,
+    "basis": "Explicit researcher P6-D-A prompt accepting verified P6-D feasibility blocker report and authorizing Option A with amendments A1-A3; transition recorded in CURRENT_STAGE.md before real-data access; latest reduced P6-C P6-D proposal rejected/restored original amended P6-B0/P6-B0-A mechanistic scope.",
+    "cumulative_caps": {
+      "acmmm_modification": false,
+      "cpu_core_hours": 24.0,
+      "gpu_hours_a6000": 3.0,
+      "gpu_job_walltime_minutes": 30,
+      "max_concurrent_a6000_gpus": 1,
+      "neural_training_or_finetuning": false,
+      "new_checkpoints": 0,
+      "new_payload_checkpoint_source_dependency_download_bytes": 0,
+      "peak_new_p6d_private_storage_bytes": 20000000000,
+      "shared_environment_modifications": 0
+    },
+    "p7_authorized": false,
+    "prior_p6d_profiling_usage": {
+      "cpu_core_hours": 0.04861111111111112,
+      "gpu_hours_a6000": 0.028611111111111115,
+      "storage_bytes": 12217
+    },
+    "scope": "P6-D-A Tasks 0-3 only: full Task1 geometry/readout diagnostics; amended Task2 4,320 scan-specific transductive Ridge models + 192 allocation-specific UBM alternative-scaler outer models; Task3 descriptive synthesis; independent verification/replay; external-replication proposal; STOP after P6-D; P7 NOT AUTHORIZED.",
+    "stop_rule": "STOP immediately/report if projected or actual cumulative P6-D-A usage exceeds revised caps, any preaccess/synthetic/smoke/replay/role/leakage gate fails, or substantive methodology change unresolved. STOP after P6-D; P7 unauthorized."
+  },
+  "bindings": {
+    "p6a1_qualification_config_sha256": "983b5ca0fce678d03a3434d10bcb127eeb890d224efc2e6841be35e5a1cc403b",
+    "p6b0_allocation_manifest_sha256": "692ff8d12b58274d1e4c2ac905ab1c0bd8f951e79edae36676e0f6f7ae44215b",
+    "p6b0a_frozen_config_sha256": "94118b5733d1aa03c431898f80f2f19630c9e77dbc62718316bf26e98a95cb75",
+    "p6b0a_mechanistic_plan_sha256": "028eb3eb53613f5d276ab6e1a029ee449c094fefe398ecae9ec001652ded0bb5",
+    "p6b0a_resource_ledger_sha256": "582805335c0c55e5f56f682aa9569a84604bff7bb3a3384795420cf0b04484f0",
+    "p6b1_final_execution_receipt_sha256": "930707abdbfc30bec944eb6130e52b6cd501f903adabb566f0fc2290f42019d0",
+    "p6b1_full_config_sha256": "dac7aff7f8cedd6f83179c22afea812b41244ee72402c37817695ea522c25859",
+    "p6b1_full_preaccess_freeze_sha256": "9db8403e8d51e7dda174b3ea3e732129733452ea4d4681537cff438ed873c249",
+    "p6b1_scientific_results_sha256": "a7f2b44cedba3e4fa786a40f18e9072d08cec35a9dbf86c26d83571c2cb48528",
+    "p6c_final_execution_receipt_sha256": "cfbd34d906dbd98a894464321237780297b10800975469ebebdedec6f4148cb7",
+    "p6c_frozen_config_sha256": "8b756135af0822361abe73dd50dd14c26ed57bc33cdfa0da1755c4820c8e77b8",
+    "p6c_preaccess_freeze_sha256": "3e5f8d7d0ad1f2d21ef9b1fd90c765d230b95d5e69e37b074c68ad22d914c511",
+    "p6c_scientific_results_sha256": "ba1c01759fe5ac18285fa163ffd221818f830de8e3719ef6ddc27c6e1defd856",
+    "p6d_task0_feasibility_blocker_report_sha256": "40f019db281592d0246dbf8d6f445e0d1e9288ee5d81d47e1407bf500632c5c7",
+    "p6d_task0_feasibility_receipt_sha256": "638847befcd2102377bb850f192d6d052a0de63cd9a54d080f67d81bdc9f6c2a",
+    "p6d_task0_frozen_config_sha256": "c6f5178f981ec6fe198602ce5085dbc3f4b39bb9365837d7855c350010de88df",
+    "p6d_task0_resource_ledger_sha256": "a375b85bd149246b25870d2792c5dec2eac8b96dc6d8d61d17ed215e9e7a556f",
+    "p6d_task0_source_audit_sha256": "3441f2693742169ca46afc4e94e795e6d0bbce35aa121055555900549f799cbb",
+    "p6d_task0_status_receipt_sha256": "f6a696ffcdab7d877557aa372383c6e980aa9082f712e87bb8887dc9411cd20f"
+  },
+  "created_utc": "2026-12-21T01:27:59Z",
+  "deliverables": {
+    "amendment_record": "P6DA_AMENDMENT_A1_A2_A3.md",
+    "external_replication_proposal": "P6DA_EXTERNAL_REPLICATION_PROPOSAL.md",
+    "final_execution_receipt": "P6DA_FINAL_EXECUTION_RECEIPT.json",
+    "frozen_config": "P6DA_FROZEN_CONFIG.json",
+    "full_resource_ledger": "P6DA_FULL_RESOURCE_LEDGER.md",
+    "geometry_results": "P6DA_GEOMETRY_RESULTS.json",
+    "independent_replay_receipt": "P6DA_INDEPENDENT_REPLAY_RECEIPT.json",
+    "independent_replay_report": "P6DA_INDEPENDENT_REPLAY_REPORT.md",
+    "intervention_results": "P6DA_INTERVENTION_RESULTS.json",
+    "preaccess_freeze": "P6DA_PREACCESS_FREEZE.json",
+    "scientific_decision": "P6DA_SCIENTIFIC_DECISION.md",
+    "smoke_qualification_receipt": "P6DA_SMOKE_QUALIFICATION_RECEIPT.json",
+    "smoke_qualification_report": "P6DA_SMOKE_QUALIFICATION_REPORT.md",
+    "source_implementation_audit": "P6DA_SOURCE_IMPLEMENTATION_AUDIT.md",
+    "synthetic_verification_receipt": "P6DA_SYNTHETIC_VERIFICATION_RECEIPT.json",
+    "synthetic_verification_report": "P6DA_SYNTHETIC_VERIFICATION_REPORT.md",
+    "task1_diagnostics_report": "P6DA_TASK1_DIAGNOSTICS_REPORT.md",
+    "task2_intervention_report": "P6DA_TASK2_INTERVENTION_REPORT.md"
+  },
+  "feasibility": {
+    "option_A_authorized": true,
+    "preaccess_freeze_required_before_real_data": true,
+    "projected_within_caps": true,
+    "status": "RESOLVED_BY_AMENDMENT_A1_A2_A3_WITHIN_REVISED_CAPS"
+  },
+  "governance": {
+    "acmmm": "isolated no modification/transfer",
+    "development": "CLOSED never read/used",
+    "f3_f4_blockers_preserved": true,
+    "former_locked_test": "EXPOSED/unavailable never read/used as independent confirmation",
+    "frozen_query_allocation_subset": {
+      "allocations": 192,
+      "budgets": [
+        1440,
+        720
+      ],
+      "draws": 12,
+      "n_participants": [
+        3,
+        9
+      ],
+      "universes": 4
+    },
+    "p7a1a_technical_no_go_preserved": true,
+    "preserve_p6b1_p6c_historical_byte_identically": true,
+    "primary_representations": [
+      "C1_ordered",
+      "C2_ordered",
+      "F1_ordered",
+      "F2_ordered",
+      "M1_ordered",
+      "M2_native"
+    ],
+    "random_representations": [
+      "F1_random_seed11",
+      "F1_random_seed23",
+      "F1_random_seed47",
+      "F1_random_seed89",
+      "F1_random_seed137",
+      "F2_random_seed11",
+      "F2_random_seed23",
+      "F2_random_seed47",
+      "F2_random_seed89",
+      "F2_random_seed137"
+    ]
+  },
+  "schema": "p6da-frozen-config-v1",
+  "stage": "P6-D-A",
+  "starting_commit": "501adece87235b2cb7142eccfbb0ffb8ee192c66",
+  "status": "P6DA_AUTHORIZED_EXECUTION_FROZEN_STOP_AFTER_P6D_P7_NOT_AUTHORIZED",
+  "task1_definitions": {
+    "MSE_decomposition_contrasts": "exact B2/A2/U primary and B2/S2/R diagnostic with closure tolerance 1e-8; all six primary P6-B1 families Arms A/H/C vs C1 and P6-C random encoders normalized by participant/draw aggregation; exact identity interaction contrasts for all decomposition terms; correlation/association diagnostics between NMSE/r/R2/decomposition/prediction variance and interactions descriptive only; no p-value/FWER/causal claims",
+    "alpha_df_boundary_near_tie": "all six P6-B1 primary ordered Arm A/H/C records over all 432 allocations + all 10 P6-C random encoders Arm A/C records over 192 allocations; alpha/df/alpha_actual/df-fraction, Arm C target rho=0.01 rel error, boundary-hit table lower1e-7/historical1e3/intermediate1e4/extended1e5/interior, near-tie best-to-second relative gap=(second_min-min)/max(abs(min),1e-12), count grid points within predeclared relative gap 0.005, exact tie count, inner-fold agreement, per representation/budget/N/arm/universe/draw/seed and overall",
+    "association_only": "all Task1/3 relations descriptive associations, not identified mechanisms/causal mediation",
+    "autocorrelation_ESS": "target all 15 scans x64 ROIs; prediction/residual all 16 reps x192 P6-D allocations Arm A; sample autocorrelation centered denominator sum full; lags K=5,10,20; primary K=10 Bartlett/Newey-West tapered tau=1+2 sum_{k=1..K}(1-k/(K+1)) rho(k), clamp tau>=1, ESS=T/max(1,tau), raw/clamped/ESS-T; secondary initial-positive-sequence raw sum up to K=20 stopping before first nonpositive rho; constant series rho=0 flagged ESS null not silently N",
+    "cross_participant_geometry": "all 15 scans x16 reps full501 standardized feature correlation/covariance convention (mean0, std ddof=0 zero-var1, population covariance C=Z^T Z/T); trace-normalized covariance Frobenius cosine similarity; within-participant across-scan vs between-participant pairs; leading covariance subspace canonical correlations/principal angles k grid [4,8,16,32,64]; undefined/rank-deficient nulls",
+    "fit_geometry_allocation_scope": "six primary P6-B1 Arm A records all 432 allocations plus 10 P6-C random encoders Arm A 192 allocations; standard covariance convention lambda=s^2/(n_fit-1) from stored centered standardized fitting-design singular values; rank/nullity/condition/PR/erank/rank90-95-99/leading variance; standardization sensitivity on all 15 scans x16 reps raw-vs-standardized and 4 representative allocations x16 reps raw-vs-standardized",
+    "prediction_target_covariance": "prespecified Arm A B1440 N9 for all 16 reps; per scan average held predictions over 12 draws; raw ROI covariance over 501 frames ddof=0; trace-normalized covariance cosine/Frobenius similarity plus ROI covariance subspace angles k grid [4,8,16,32] between scan mean prediction and scan target; sensitivity condition Arm A B1440 N3",
+    "standardization_sensitivity_representative_allocations": [
+      "u0-d00-B1440-N9",
+      "u1-d01-B1440-N3",
+      "u2-d02-B720-N9",
+      "u3-d03-B720-N3"
+    ],
+    "universe_draw_sensitivity": "all four universes and 12 draws summarized with ranges/dispersion, leave-one-universe-out descriptive means, participant consistency; no favorable universe/draw selection"
+  },
+  "title": "P6-D-A Option A amended mechanistic and normalization-sensitivity investigation",
+  "verification_tolerances": {
+    "aggregation_tol": 1e-10,
+    "coefficient_max_abs": 1e-06,
+    "decomposition_closure_max_abs": 1e-08,
+    "dof_boundary_tol": 1e-12,
+    "ess_fixture_tol": 1e-12,
+    "intercept_max_abs": 1e-08,
+    "metric_abs_tol": 1e-08,
+    "metric_rel_tol": 1e-08,
+    "participant_values_abs_tol": 1e-08,
+    "prediction_max_abs": 1e-05,
+    "prediction_max_rel": 1e-05,
+    "scaler_mean_max_abs": 1e-10,
+    "scaler_scale_max_abs": 1e-10,
+    "singular_values_max_abs": 1e-10,
+    "source": "reuse P6-B1/P6-C frozen numeric fitting/metric/selection tolerances where applicable; synthetic/fixture identities exact where stated",
+    "ubm_baseline_feature_parity_atol": 0.0001,
+    "ubm_baseline_feature_parity_rtol": 0.001,
+    "ubm_independent_extract_atol": 1e-05,
+    "ubm_independent_extract_rtol": 1e-05
+  }
+}
