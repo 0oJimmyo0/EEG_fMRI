@@ -1,0 +1,414 @@
+{
+  "schema_version": "paper_a_a2h_pipeline_fidelity_receipt_v1",
+  "status": "A2H_OFFICIAL_PIPELINE_FIDELITY_AND_SYNTHETIC_ADAPTER_QUALIFIED_AUDIT_ONLY",
+  "date": "2026-12-20",
+  "base_head": "d2525577713c2daaa6600d3db9af402ba18765d2",
+  "synib_commit": "3f3d3b86b7487a51175fe362e3b911ddd4c06e16",
+  "synib_hm_source_hashes": {
+    "src/synib/mydatasets/HatefulMemes/HM_CodeBook.py": "4bfb61f03e7ede712f0476e093d47dfe9d1a29d62ffbf27ca09e14c302abceb5",
+    "src/synib/mydatasets/HatefulMemes/HM_CB.py": "13a77bf4fe4cd050f3eaa84758b808ce2fb4076cdd6500903093cf35e2d46c3b",
+    "src/synib/mydatasets/HatefulMemes/HMDataset.py": "f3889737bda92fbea943495c61549d32a20f1979850bdeb7c1de4b5174c13c01",
+    "src/synib/mydatasets/HatefulMemes/hm_utils.py": "0c37e4891ec63531bfa28689b6d23eae7b38bc581a41994b9e96784070a1834c",
+    "run/configs/hateful_memes/default_config_hm.json": "b5c417ba669a0cd5987e0c0ac6ca1c7c524ebb6313ab45e7e34ed6fc44aa0635",
+    "run/configs/hateful_memes/tiers/small_tf_deberta.json": "2d30c9e45ed3c3fb87f5b676c2636971493988526d5d96a4a26987e13e34426c",
+    "run/hateful_memes/build_cache.sh": "a2937ccd061f039873e58b83bb6d33775ea12a4ca34d23a5214b34c6f1ec4ace",
+    "run/hateful_memes/phase_a_small_tf_deberta.sh": "1c16e4e7ae208509680bfaec3c0263ecc8b9d9117b69f22d8b38c969c81ad616",
+    "run/hateful_memes/pipeline_smoke.sh": "3cb8d16179287c5dc73197d3d1a2e9f997f2cf84a19860f57732540bbce08c3a",
+    "docs/REPRODUCE.md": "9ce02186d2f954b62d2079f0d3f14ec89a05d5b8b5b0a3563b15023077cee136",
+    "src/synib/models/vision_text/hf_text.py": "7a81eaa8b21d4b9250626293c8f0dc7dbe4bd4a550d6faf26a09773234d7da0f",
+    "src/synib/models/vision_text/clip_vision.py": "ad802b969eed0ab54a1f860426abae6b1585b6a46efce6538d4106e5358b3364",
+    "src/synib/models/vlm/synib_mask_model.py": "5d40c11f8440ba0426440a77c7792b24cb2d70440f8c82e426f40821a6efee49",
+    "src/synib/entrypoints/train.py": "f4bbac61babdfdfc8fa28fe35d60838c8ba9e0fa9e9f6e2570c3df8f806b019b",
+    "src/synib/training/pipeline/agent.py": "16510973253509d5da0d5ae481185a31f2848b2940d871c436b29f2349af19f1",
+    "src/synib/training/pipeline/helpers/Trainer.py": "a75c199ae6c0163dd6fb181aaa2b3ea38b6172287fbf5a84e4a4b53cc5e73091",
+    "src/synib/models/vision_text/fusion_adapters.py": "1ebd9873e9ab5478e2bd62317a6a04d32727abd47c15ca8678d6950d9b0d7745",
+    "src/synib/models/README.md": "a62aaccd688226a195e8f12d2aaa8699a8f8661fdacb175acc46a9f4c853f82f",
+    "run/configs/hateful_memes/methods/dnr.json": "1dbf985ac2c6f07928232cc6f310ee8cef82390966385bedccaf54d671f78031",
+    "run/configs/hateful_memes/methods/masking_only_learned.json": "7cd8841d6dd95eecc9d93b3df29e279b57626b69c355849635fd015ac10d5860",
+    "run/configs/hateful_memes/methods/masking_only_random.json": "e7ac70350205f289e9f2ae596265d85160a297cd4d219916d3fd855f36fa693d",
+    "run/configs/hateful_memes/methods/mcr.json": "84b0f411d28df944e71992c6e6b7fb2619de84cceaf9deadffcab47db966a734",
+    "run/configs/hateful_memes/methods/mmpareto.json": "61b7b0d22a3fbaa641c5864d9a8161d943893b14dac21052bc0db8ae3e139333",
+    "run/configs/hateful_memes/methods/reconboost.json": "679d831be963b9954f66ef20874e9dd8bd0e32bc4772178b96bb758c24542999",
+    "run/configs/hateful_memes/methods/synib.json": "e1cf80d2a46c0bbdaf97703a617a53257eaa87e80f081188b17d1f8719c03311",
+    "run/configs/hateful_memes/methods/synib_u.json": "a9f441d00e174dcb230798e0e052a9fbf663ea43cf6f4ba17a693fc8361b3aa8",
+    "run/configs/hateful_memes/methods/uni_image.json": "e8a9177564d559caa0c4ddcc3bd50b7429f4bdf92b6d0f37b83512a093575830",
+    "run/configs/hateful_memes/methods/uni_text.json": "6d885aaad9732939f78b4e8e049230b9a87092ec98ec505d40513d3a8d009438",
+    "run/configs/hateful_memes/methods/vanilla.json": "64a693102944754cf37ecc5212da5d39a93a814c43ee17d4aba360619a7c1773"
+  },
+  "official_extraction": {
+    "encoder_stack": {
+      "vision": "openai/clip-vit-base-patch16",
+      "text": "microsoft/deberta-v3-base",
+      "text_kind": "encoder"
+    },
+    "codebook_defaults": {
+      "image_subdir": "img_clean",
+      "image_size": 224,
+      "batch_size": 16,
+      "shard_size": 2000,
+      "max_text_length": 64,
+      "fp_dtype": "float16"
+    },
+    "cache_schema": [
+      "id",
+      "label",
+      "text",
+      "img_tokens",
+      "img_pool",
+      "txt_tokens",
+      "txt_pool",
+      "txt_mask"
+    ],
+    "vision_preprocess": "PIL RGB -> Resize(224,224) -> CLIPImageProcessor pixel_values -> frozen CLIPVisionModel; hidden last_hidden_state + pooler_output fallback hidden[:,0,:]; fp16 cache tensors",
+    "text_preprocess": "AutoTokenizer padding/truncation max_length 64 -> frozen AutoModel -> keep valid tokens; encoder kind CLS hidden[:,0,:]; fp16 cache",
+    "missing_data_behavior": "missing images are silently skipped with warning; meta.json records encoder names but lacks revision, download hash, license/use-terms and timestamp fields; from_pretrained has no revision/local-only pin",
+    "reproducibility_gaps": [
+      "encoder weights revisions unpinned/unhashed in cache meta",
+      "missing images can silently shrink cache with only a warning",
+      "cache stores fp16 features; no full-precision parity reference",
+      "raw HMDataset Resize+ToTensor lacks CLIP normalization and differs from cached CLIPImageProcessor path",
+      "default_config_hm and phase_a script use img while codebook/build_cache/hm_utils default to img_clean"
+    ],
+    "fusion_and_objective": {
+      "model_class": "FusionIBModel_Mask",
+      "d_model": 512,
+      "num_classes": 2,
+      "fc_inner": 128,
+      "dropout": 0.1,
+      "cls_type": "tf",
+      "fusion_layers": 2,
+      "encoders": [
+        {
+          "model": "HFTextEncoder",
+          "modality_key": 0,
+          "native_dim": 768,
+          "d_model": 512,
+          "live_encode": false,
+          "ckpt": "microsoft/deberta-v3-base",
+          "text_kind": "encoder"
+        },
+        {
+          "model": "CLIPVisionEncoder",
+          "modality_key": 1,
+          "native_dim": 768,
+          "d_model": 512,
+          "live_encode": false,
+          "ckpt": "openai/clip-vit-base-patch16"
+        }
+      ],
+      "objective": "FusionIBModel_Mask/SynIB CE on intact + KL synergy penalties with Gaussian random/learnable feature masking; perturb config rand p0.5 p_min0.3 p_max0.7 fill ema noise_std1 steps5 lr0.1 tau1 lsparse1; multi_loss weights combined1 c0 g0; bias_infusion disabled; gradient clipping flag false; AdamW via literal 'Adaw'; cosine anneal max_lr0.001 warmup100; early stopping on validation accuracy",
+      "methods_audited": [
+        "dnr",
+        "masking_only_learned",
+        "masking_only_random",
+        "mcr",
+        "mmpareto",
+        "reconboost",
+        "synib",
+        "synib_u",
+        "uni_image",
+        "uni_text",
+        "vanilla"
+      ],
+      "documented_vs_code_seed_discrepancy": "docs/REPRODUCE.md lists HM seeds 109/27/3407 folds 0/1/2 while entrypoints/train.py fold seed list begins [109,19,337,...]; must resolve before exact multi-seed reproduction",
+      "missing_ceu_artifacts": "method configs reference artifacts/ceus/hatefulmemes/*.pkl absent from pinned SynIB repo"
+    },
+    "split_and_loader_audit": {
+      "splits": [
+        "train",
+        "dev_seen",
+        "dev_unseen",
+        "test_seen",
+        "test_unseen"
+      ],
+      "labelled_splits": [
+        "train",
+        "dev_seen",
+        "dev_unseen",
+        "test_seen"
+      ],
+      "default_loader_splits": {
+        "train": "train",
+        "valid": "dev_unseen",
+        "test": "test_seen"
+      },
+      "train_loader": "HM_MemmapDataloader shuffle=True drop_last=True without local torch.Generator seed; collate maps text modality 0, image modality 1; img_mask all True; txt padded",
+      "raw_loader": "HatefulMemes_Dataloader uses generator+worker seed but Resize+ToTensor without CLIP normalization; inconsistent with cached path",
+      "unlabelled_split": "test_unseen label -1/passthrough; cannot enter Paper A target roles"
+    }
+  },
+  "mmf_and_fine_grained": {
+    "mmf_commit": "8dbafaeadd60d66867d682752e005eb3daf3bf61",
+    "mmf_official_hm_config": "defaults.yaml uses Glove/word vocab max_length 14, image Resize256/CenterCrop224/ToTensor/Normalize (or Detectron features), annotations train/dev_unseen/test_unseen; converter lists phase-2 files train/dev_seen/test_seen/dev_unseen/test_unseen.jsonl and img.tar.gz/img",
+    "mmf_provenance": "DrivenData registration + Dataset License Agreement required; hm_convert accepts zip+password and has --bypass_checksum option (must not be used); four whole-zip checksum candidates in source are not provider per-file manifest",
+    "fine_grained_commit": "845c5f8628209ae6f8d2f391aeb6eea2bb007a07",
+    "fine_grained_annotations": "README schema includes img,text,set_name,pc,gold_pc,attacks,gold_attack,gold_hate,id for protected-category/attack tasks; no template/phrase/source/group families; repo tree/releases do not host img_clean; README points to DrivenData phase1 data for original images",
+    "fine_grained_not_dropin": "Fine-grained repo is not an official SynIB/MMF feature-cache implementation; public annotation files were observed only as tree metadata and not downloaded in A2-H",
+    "hf_references": {
+      "deberta": {
+        "revision": "8ccc9b6f36199bec6961081d44eb72fb3f7353f3",
+        "cardData_license": "mit",
+        "weights_downloaded": 0
+      },
+      "clip": {
+        "revision": "57c216476eefef5ab752ec549e440a49ae4ae5f3",
+        "cardData_license": null,
+        "license_status": "no explicit license field in HF API/README; GitHub openai/CLIP MIT observed; use-terms resolution required before weights/use",
+        "weights_downloaded": 0
+      }
+    }
+  },
+  "pipeline_source_checks": {
+    "codebook_default_image_subdir_img_clean": true,
+    "codebook_clip_b16_and_deberta_base": true,
+    "codebook_no_revision_or_local_only_given": true,
+    "codebook_text_max_length_64_cls_pooling": true,
+    "codebook_vision_pooler_fallback_cls": true,
+    "codebook_cache_schema_fields": true,
+    "codebook_defaults_batch16_shard2000_size224_fp16": true,
+    "codebook_resize_224_then_clip_processor": true,
+    "codebook_missing_image_skip_warning": true,
+    "codebook_meta_lacks_revision_hash_license": true,
+    "hm_cb_defaults_train_dev_unseen_test_seen": true,
+    "hm_cb_train_drop_last_shuffle_without_generator": true,
+    "hm_cb_collate_text0_image1_imgmask_all_true": true,
+    "hm_cb_test_unseen_label_minus_one_passthrough": true,
+    "raw_dataset_resize_totensor_no_clip_normalize": true,
+    "raw_dataset_default_subdir_fallback_img_clean": true,
+    "hm_utils_five_splits_and_four_labelled": true,
+    "hm_utils_img_leaks_text_via_ocr_warning": true,
+    "build_cache_default_img_clean_all_five_splits": true,
+    "build_cache_clip_b16_deberta_base_default_stack": true,
+    "default_config_uses_img_and_seed109_batch32_test64": true,
+    "default_config_valid_test_dev_unseen_test_seen": true,
+    "default_config_scheduler_cosanneal_lr_max_0p001_warmup100": true,
+    "default_config_optimizer_adaw_literal_maps_adamw": true,
+    "default_config_early_stopping_max_epoch50_accuracy_stop20": true,
+    "phase_a_script_passes_img_and_builds_three_splits": true,
+    "phase_a_runs_vanilla_synib_synib_u_and_overrides_epochs": true,
+    "tier_small_tf_deberta_architecture": true,
+    "tier_small_tf_encoders_pinned_names_native768_dmodel512_live_false": true,
+    "tier_small_tf_perturbation_and_loss_weights": true,
+    "encoder_wrappers_modality_keys_and_projection": true,
+    "fusion_model_classes_and_ce_kl_objective": true,
+    "trainer_multi_loss_weighting": true,
+    "reproduce_doc_seeds_109_27_3407_folds_discrepancy": true,
+    "methods_include_baselines_and_synib_variants": true,
+    "method_synib_gaussian_l0p1_steps5": true,
+    "method_synib_u_unimodal_anchor_and_mask_u": true,
+    "ceu_artifacts_referenced_but_absent_in_pinned_repo": true
+  },
+  "adapter": {
+    "class": "HatefulMemesAdapter",
+    "source_file": "acmmm/paper_a/benchmark_adapters.py",
+    "required_record_fields": [
+      "id",
+      "text",
+      "label",
+      "role",
+      "split",
+      "group_id",
+      "template_group_id",
+      "phrase_group_id",
+      "source_group_id",
+      "image_sha256",
+      "image_subdir"
+    ],
+    "accepted_image_subdir": "img_clean",
+    "rejects_img_variant": true,
+    "rejects_test_unseen": true,
+    "fails_closed_on_missing_group_families": true,
+    "role_families": [
+      "group_id",
+      "template_group_id",
+      "phrase_group_id",
+      "source_group_id",
+      "image_sha256",
+      "normalized_text"
+    ],
+    "provenance_requirement": "manifest.provenance.source_version non-empty",
+    "confirmation_exclusion_verified": true
+  },
+  "synthetic_qualification": {
+    "all_passed": true,
+    "positive_checks": {
+      "positive_convert_ok": true,
+      "n_rows_20": true,
+      "dataset_id_hateful_memes": true,
+      "n_classes_2": true,
+      "deterministic_manifest_hash": true,
+      "image_subdir_img_clean_preserved": true,
+      "all_roles_have_both_classes": true,
+      "deterministic_arrays_equal": true,
+      "development_excludes_confirmation": true,
+      "development_keeps_16_rows": true,
+      "confirmation_mutation_invariance": true,
+      "manifest_and_feature_hashes_sha256": true
+    },
+    "n_negative_checks": 25,
+    "n_negative_checks_passed": 25,
+    "negative_checks": [
+      {
+        "name": "duplicate_id",
+        "passed": true,
+        "rejection_message": "Duplicate HM id detected"
+      },
+      {
+        "name": "duplicate_normalized_text",
+        "passed": true,
+        "rejection_message": "Duplicate normalized HM text detected"
+      },
+      {
+        "name": "duplicate_image_sha256",
+        "passed": true,
+        "rejection_message": "Duplicate HM image hash detected"
+      },
+      {
+        "name": "cross_role_group_id_leakage",
+        "passed": true,
+        "rejection_message": "Role/group leakage in family group_id between confirmation_assess and source_train: ['grp_confirmation_assess_3']"
+      },
+      {
+        "name": "cross_role_template_group_id_leakage",
+        "passed": true,
+        "rejection_message": "Role/group leakage in family template_group_id between confirmation_assess and source_train: ['tpl_confirmation_assess_3']"
+      },
+      {
+        "name": "cross_role_phrase_group_id_leakage",
+        "passed": true,
+        "rejection_message": "Role/group leakage in family phrase_group_id between confirmation_assess and source_train: ['phrase_confirmation_assess_3']"
+      },
+      {
+        "name": "cross_role_source_group_id_leakage",
+        "passed": true,
+        "rejection_message": "Role/group leakage in family source_group_id between confirmation_assess and source_train: ['src_confirmation_assess_3']"
+      },
+      {
+        "name": "ocr_leaking_img_variant_rejected",
+        "passed": true,
+        "rejection_message": "HM image_subdir must be 'img_clean'; 'img' bakes text into pixels and leaks OCR (record 0)"
+      },
+      {
+        "name": "unlabelled_test_unseen_rejected",
+        "passed": true,
+        "rejection_message": "HM test_unseen has no public labels and cannot enter a target role (record 0)"
+      },
+      {
+        "name": "empty_text_rejected",
+        "passed": true,
+        "rejection_message": "HM record 0 has empty id/text"
+      },
+      {
+        "name": "missing_group_id_field_rejected",
+        "passed": true,
+        "rejection_message": "HM record 0 missing required fields ['group_id']"
+      },
+      {
+        "name": "missing_template_group_id_field_rejected",
+        "passed": true,
+        "rejection_message": "HM record 0 missing required fields ['template_group_id']"
+      },
+      {
+        "name": "empty_source_group_id_rejected",
+        "passed": true,
+        "rejection_message": "Empty source_group_id in HM record 0"
+      },
+      {
+        "name": "label_outside_binary_rejected",
+        "passed": true,
+        "rejection_message": "HM label outside 0/1 in record 0"
+      },
+      {
+        "name": "bool_label_rejected",
+        "passed": true,
+        "rejection_message": "HM label must be integer in record 0"
+      },
+      {
+        "name": "string_label_rejected",
+        "passed": true,
+        "rejection_message": "HM label must be integer in record 0"
+      },
+      {
+        "name": "invalid_role_rejected",
+        "passed": true,
+        "rejection_message": "Invalid Paper A role 'other_role' in HM record 0"
+      },
+      {
+        "name": "invalid_split_rejected",
+        "passed": true,
+        "rejection_message": "Invalid HM split 'unknown_split' in record 0"
+      },
+      {
+        "name": "missing_source_version_rejected",
+        "passed": true,
+        "rejection_message": "HM manifest requires provenance.source_version"
+      },
+      {
+        "name": "missing_provenance_rejected",
+        "passed": true,
+        "rejection_message": "HM manifest requires provenance.source_version"
+      },
+      {
+        "name": "feature_row_identity_drift_rejected",
+        "passed": true,
+        "rejection_message": "Feature/sample row identity mismatch or order drift"
+      },
+      {
+        "name": "feature_row_count_mismatch_rejected",
+        "passed": true,
+        "rejection_message": "Feature array shape/row mismatch"
+      },
+      {
+        "name": "missing_feature_modality_rejected",
+        "passed": true,
+        "rejection_message": "features must contain sample_id, modality_a, modality_b"
+      },
+      {
+        "name": "nonfinite_feature_rejected",
+        "passed": true,
+        "rejection_message": "Non-finite feature values"
+      },
+      {
+        "name": "missing_class_in_confirmation_role_rejected",
+        "passed": true,
+        "rejection_message": "Missing required classes in role confirmation_assess: [1]"
+      }
+    ],
+    "synthetic_only": true,
+    "real_hm_rows_used": 0,
+    "confirmation_access_for_modeling": 0,
+    "fit_or_score_calls": 0
+  },
+  "checks": {
+    "synib_commit_pinned": true,
+    "all_synib_hm_source_hashes_verified": true,
+    "all_static_pipeline_checks_passed": true,
+    "img_vs_img_clean_discrepancy_audited": true,
+    "fusion_architecture_and_objective_audited": true,
+    "mmf_and_fine_grained_distinctions_audited": true,
+    "synthetic_adapter_all_passed": true,
+    "no_real_hm_payload_or_checkpoint_used": true,
+    "no_fitting_scoring_or_confirmation_access": true,
+    "historical_a2l_a2m_gate_statuses_preserved": true
+  },
+  "all_checks_passed": true,
+  "overall_classification_hint": "PARTIALLY_READY",
+  "no_payload_checkpoint_extraction_fitting_scoring_or_confirmation_access": true,
+  "historical_preserved_hashes": {
+    "A1Q_METADATA_RECEIPT.json": "ce25c5dbf28228eb4e44efa177550c641732eb6d4b4ca9899ef8612e834753c0",
+    "A1E1C_FINAL_VERIFICATION_RECEIPT.json": "a66f164d1682b6cbabe36c2a2a02f5b245d1f15bd1eb43ff01faf19654e0872c",
+    "A2P_FINAL_VERIFICATION_RECEIPT.json": "55647dd63f30509d75228c4e44795266fcecb48a1f33463d10dbbe57c184a557",
+    "A2P_SECOND_BENCHMARK_AUDIT_RECEIPT.json": "46837e1522273af01cf9fa87bbf87ca674de260b41250dd4e8cc51770daa8981",
+    "A2L_FINAL_VERIFICATION_RECEIPT.json": "fbcffa5d9208a475df24245081e7df12668591575a5ff1f12eb8d9ab46b59677",
+    "A2M_FINAL_VERIFICATION_RECEIPT.json": "2c44f5aeac2e99c074251762c93ad2f298e62e59010ef20aee1aeac862de5558",
+    "A2M_PROVENANCE_RECEIPT.json": "6a5084aa513caf41c4d655429a18783cbc3bf0031211262156bc2dd214b05ace",
+    "A2M_BENCHMARK_PARTITION_AUDIT_RECEIPT.json": "161d83f45ea9382450cb2ca445c33f36fc43420fe17ac506e7b45afc3edd5a7a",
+    "A2M_RESOURCE_ACCOUNTING_RECEIPT.json": "3eebf60afae75f897cf9f70f8654acdb0bd8d2133d58cfe646986c025774fbb6"
+  },
+  "gpu_hours": 0.0,
+  "private_results_sha256": "f65dbd1b90a440ed736e51e910926e357e71b347269cb5e0d68f45ad1a14f3cd",
+  "private_artifact_namespace": "acmmm-data/paper_a-a2h/pipeline_v1",
+  "cpu_seconds_self": 2.0341329999999997,
+  "cpu_seconds_children": 0.019385,
+  "wall_seconds": 0.02123236656188965
+}
