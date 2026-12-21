@@ -465,3 +465,10 @@ byte-identical and added only the public-safe P6-A1 deliverables/code/receipts
 under `pilot/transfer/p6/p6a1/` plus required governance/current-state updates.
 It created no tracked P6-A1 launcher and made no scientific BOLD-prediction,
 training or full-cohort extraction artifacts. STOP after P6-A1.
+
+
+## P7-R0 public-safe audit/verification scripts
+
+- `pilot/transfer/p7/p7r0/p7r0_synthetic_audit.py` — independent synthetic forensic probes using MNE-Python 1.13.2 (multi-rank BCG/band-window mismatch, PCA-OBS neural retention, QRS boundary probe, threshold algebra); synthetic data only; deterministic JSON mirrored in `P7R0_SYNTHETIC_AUDIT_RESULTS.json`; no private paths/payload/model fitting.
+- `pilot/transfer/p7/p7r0/p7r0_verify.py` — independent public-safe verifier for P7-R0 deliverables; recomputes support/budget/BIBD/attrition/MDD/ESS/threshold/synthetic assertions, manifest/frozen hashes, required-content and public-safety scan; writes `P7R0_VERIFICATION_RECEIPT.json`. Run without network/private data; PASS 166 checks/0 failures at closeout.
+- Neither script is a launcher for external acquisition, preprocessing, extraction, fitting or scoring; both are documentation/verification-only under P7-R0. No new P7-A2/P7-A1b experimental script is authorized.

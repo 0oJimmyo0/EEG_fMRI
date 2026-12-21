@@ -1201,3 +1201,14 @@ ds006040 etc.) live on `codex/acmmm-mm11` and are **not** ICME/ICML evidence.
 See [CROSS_PROJECT_BOUNDARY.md](CROSS_PROJECT_BOUNDARY.md). Historical ACM MM
 planning text in this branch (`pilot/ACMMM_POSITIONING.md`) is superseded for
 navigation and is not an active ICME scope authority.
+
+
+## P7-R0 — External replication feasibility recovery and technical audit (2026-12-21)
+
+- **Decision/status:** `P7R0_COMPLETE_DIFFERENT_DATASET_QUALIFICATION_RECOMMENDED`; P7-R0 complete only; P6-D-A accepted complete/independently verified; historical P7-A1a `TECHNICAL_NO_GO` preserved; STOP after P7-R0; P7-A2/P7-A1b/external replication NOT AUTHORIZED.
+- **Evidence/implementation:** public metadata only (OpenNeuro/NEMAR/OSF/Zenodo/Figshare/EBRAINS/Mendeley/INDI), primary publications, official MNE-Python 1.13.2 source/docs, public-safe historical records, and independent synthetic probes (`pilot/transfer/p7/p7r0/p7r0_synthetic_audit.py`, `P7R0_SYNTHETIC_AUDIT_RESULTS.json`). No neural payload, private payload, GPU, checkpoint, model extraction/fitting/scoring, shared-environment or ACM MM modification.
+- **Deliverables:** `pilot/transfer/p7/p7r0/P7R0_TECHNICAL_AUDIT.md`, `P7R0_SOURCE_MANIFEST.json`, `P7R0_DATASET_MATRIX.csv`, `P7R0_REPLICATION_DESIGN.md`, `P7R0_STATISTICAL_FEASIBILITY.md`, `P7R0_VERIFICATION_RECEIPT.json`, `P7R0_SCIENTIFIC_DECISION.md`, `P7R0_NEXT_STAGE_PROPOSAL.md`, `p7r0_verify.py`.
+- **Source/audit references:** MNE-Python v1.13.2 `ssp.py`/`ecg.py`/`_pca_obs.py`/`_fmri_gradient.py`/`proj.py`; Allen 2000; Niazy 2005; Liu 2012 PMC3254729 (INPS); Kraljic 2022 PMC10406266; P7-A0/P7-A1a/P4/P6 public-safe records.
+- **Verification status:** independent verifier PASS (166 checks/0 failures) confirming public-safe implementation/arithmetic/hash/synthetic/report consistency only; not a scientific validation or stage authorization.
+- **Scientific findings:** audit classifications and synthetic evidence retain P7-A1a NO-GO; refreshed search ranks EBRAINS Charite 50 (DOI 10.25493/rsfp-ps6, access/DUA gate), ATR CWL 39 (atr-EfP-2025, application/noncommercial gate), MULTI-CLARID ds005795 (CC0 direct, reduced-budget B720/B360 only), ds003768 (remediation/reduced-budget only), ds007216 conditional; exclusions documented in matrix. Recommended one primary next action: Option 2 — different dataset technical qualification (proposed P7-A2, not authorized).
+- **Does not support:** no external validation, replication, pretraining-specific, causal, confirmatory/FWER or publication-readiness claim; no reversal/relaxation of historical thresholds or NO-GO decisions.

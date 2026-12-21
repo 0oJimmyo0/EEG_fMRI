@@ -1589,3 +1589,12 @@ Private D0 outputs (not committed): `.work/runs/t1-transfer/diagnosis-round2/t1_
 - Verify current state with read-only Git commands; do not reset/force-push/discard local commits or modify ACM MM worktree `.work/acmmm-mm11`. No experiment/GPU/data/feature/fit/outcome execution is authorized by R0.
 - Historical evidence/private roots referenced below are preserved; do not modify, rerun or delete them. P5-A preparation/read-only audit completed under `pilot/transfer/p5/` (`P5A_SCIENTIFIC_DECISION.md`) with P4-S0 **NO-GO** preserved; stop and await separate P5-B authorization.
 - Keep private data/IDs/raw predictions/credentials/checkpoints out of commits; stop on authorization conflicts.
+
+
+## P7-R0 — External replication feasibility recovery and technical audit (2026-12-21; COMPLETE; STOP)
+
+- Verified starting HEAD `f9c0bbe968837a76087ec8e63500b41039236ed5` on `codex/t0-transfer` (PR #3), clean worktree, local/remote matched. P6-D-A accepted complete/independently verified; P7-A1a `TECHNICAL_NO_GO` preserved.
+- Scope executed: source-driven forensic audit (MNE 1.13.2 official source + synthetic probes; no private payload), refreshed dataset search across OpenNeuro/NEMAR/OSF/Zenodo/Figshare/EBRAINS/Mendeley/INDI/primary papers, Design A/B/C feasibility comparison, statistical/power/attrition/ESS recomputation, protocol preparation and independent verification.
+- Deliverables: all eight required files + `P7R0_SYNTHETIC_AUDIT_RESULTS.json`, `p7r0_synthetic_audit.py`, `p7r0_verify.py` under `pilot/transfer/p7/p7r0/`; governance/registries updated; independent verifier PASS 166 checks/0 failures.
+- Key outcome: historical NO-GO preserved; technical audit explains BCG metric/domain/comparability and support-arithmetic defects and classifies blockers; refreshed candidates rank EBRAINS Charite 50 (10.25493/rsfp-ps6, access/DUA gate) and ATR CWL 39 (atr-EfP-2025, application/noncommercial gate) as metadata exact B1440/N3 candidates, MULTI-CLARID ds005795 (CC0 direct, B720/B360 reduced-budget) and ds003768 (remediation-only) next.
+- Recommendation: exactly one primary next action Option 2 — proceed to a different dataset's technical qualification (proposed separately authorizable P7-A2 Charite 50, NOT AUTHORIZED); STOP after P7-R0; no external acquisition/replication/model extraction/fitting/GPU/shared-env/ACM MM changes.
