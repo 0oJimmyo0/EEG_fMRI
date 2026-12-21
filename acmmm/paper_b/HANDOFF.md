@@ -1,3 +1,11 @@
+# HANDOFF.md — ACM MM Paper B CMJ-0C2 Execution (Active; Task 0 Frozen)
+- **Start HEAD/remote:** `376db5f6fe228a1472c450d0d50cde6f16d13626`; protocol/role/profile freeze complete; execution in progress.
+- **Frozen protocol:** `acmmm/paper_b/cmj0c2/CMJ_0C2_PROTOCOL_FROZEN.json` SHA `5f08425f...`; 17/17 decisions resolved + 11 amendments; role manifest fit54/select18/calibrate18/validation20 PCG64(2041); freeze verification **15/15 VERIFIED**; 21 frozen code hashes; profile job `15460574` projected GPU 0.267 h, CPU 1.5 core-h, storage 1.58 GB (within 80% caps). Failed profile job `15460566` key-error log preserved privately and fixed; preparation verifier v2 corrected tautology (16/16 VERIFIED) preserving historical v1 and failed logs.
+- **Next:** sequential Task1 extraction → Task2 fitting/calibration freeze → Task3 scoring without labels + analyzer/gates → Task4 independent replay → reports/resource receipt/docs/Git closeout. Caps: 2 concurrent A6000 max, GPU ≤2 h, CPU ≤8 core-h, storage ≤2 GB, zero acquisition. No dev_test/sealed access, retraining, online adaptation, SIGReg, CMJ-0M/CMJ-1. Preserve historical CMJ-0C1/0C2-P/0B records below.
+- **Stop:** stop only after completion/final verification or on blocker; never commit private features/predictions/checkpoints; labels not loaded during extraction/scoring.
+
+---
+
 # HANDOFF.md — ACM MM Paper B CMJ-0C2-P (`codex/acmmm-robust-fusion`)
 
 ## Current Stage — CMJ-0C2-P Cross-Modal Feasibility Protocol Preparation (COMPLETE; STOP FOR RESEARCHER APPROVAL)

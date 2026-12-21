@@ -1,3 +1,17 @@
+# PROGRESS_TRACKER.md — ACM MM Paper B CMJ-0C2 Execution (Active; Task 0 Frozen)
+**Current stage:** CMJ-0C2 final protocol freeze and sequential execution (Task 0 complete; Tasks 1–4 in progress).
+**Protocol SHA:** `5f08425f0975b9b5bd43f4e54020dd7b3cd31133c369f909c68a3647a5acee15`; freeze verification 15/15 VERIFIED; role manifest fit54/select18/calibrate18/validation20 PCG64(2041).
+**Profile (job 15460574):** projected GPU 0.2673 h / 2 h (13.4%), CPU 1.5 / 8 core-h (18.75%), storage 1.5807 GB / 2 GB (79.0%, within 80% rule); failed profile job 15460566 preserved/fixed.
+| Task | Status | Evidence |
+|---|---|---|
+| Task 0 protocol/code/profile freeze | COMPLETE | frozen protocol, amendments, role manifest, 21 code hashes, 15/15 verifier, fixture parity artifacts, corrected prep verifier v2 |
+| Task 1 extract embeddings/quality | IN PROGRESS | scripts frozen; execution pending |
+| Task 2 fit predictors/classifiers/calibration + supervised source features + freeze models | PENDING | scripts frozen; fit/calibration outputs must freeze before validation scoring |
+| Task 3 validation scoring/analyzer/gates | PENDING | labels only post-score; gates P/R/D/L/E/S |
+| Task 4 independent replay/closeout | PENDING | standalone replay no production imports; reports/resource/docs/Git |
+
+---
+
 # PROGRESS_TRACKER.md — ACM MM Paper B CMJ-0C2-P (`codex/acmmm-robust-fusion`)
 
 **Current stage:** **CMJ-0C2-P — CROSS-MODAL FEASIBILITY PROTOCOL PREPARATION (COMPLETE; STOP FOR RESEARCHER APPROVAL)**

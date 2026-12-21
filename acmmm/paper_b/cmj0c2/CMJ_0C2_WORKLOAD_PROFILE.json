@@ -1,0 +1,72 @@
+{
+  "schema": "cmj0c2-amended-workload-profile-v1",
+  "device": "NVIDIA RTX A6000",
+  "batch_size": 256,
+  "source_epochs": 80698,
+  "validation_epochs": 18242,
+  "timing_seconds": {
+    "full_model_forward_batch": 0.007172550656832755,
+    "branch_forward_batch": {
+      "EEG": 0.0017547030001878738,
+      "EOG": 0.0017394529810796182,
+      "EMG": 0.0017277463339269161,
+      "ECG": 0.0017321196695168812
+    },
+    "quality_indicator_batch": 0.0009723209853594502,
+    "mlp_predictor_train_step_batch": 0.0009542139790331324,
+    "mlp_predictor_eval_batch": 5.8190664276480675e-05,
+    "remaining_mlp_step": 0.0007057113495344917,
+    "remaining_linear_step": 0.0005316159998377165,
+    "probe_step": 0.0005329359943668047,
+    "supervised_detector_step": 0.000626260337109367
+  },
+  "estimated_seconds_by_component": {
+    "clean_embedding_extraction": 11.270946102146992,
+    "validation_corrupted_target_extraction": 4.055585621483624,
+    "source_supervised_corruption_features_including_branch_streaming": 24.029344807290478,
+    "quality_indicator_extraction": 6.111620785575361,
+    "mlp_predictor_training_selection": 66.60894907079637,
+    "remaining_modality_linear_mlp_classifiers": 171.40790356323123,
+    "task_probes": 73.44102457165717,
+    "seconds_supervised_logistic_detector": 582.914848071523,
+    "validation_scoring_estimated": 2.268489566445351,
+    "ridge_fit_estimated_seconds": 20.0,
+    "total_seconds": 962.1087121601497
+  },
+  "projected": {
+    "gpu_hours": 0.267252420044486,
+    "cpu_core_hours": 1.5,
+    "storage_bytes": 1580727782
+  },
+  "caps": {
+    "aggregate_gpu_hours_max": 2.0,
+    "cpu_core_hours_max": 8.0,
+    "storage_bytes_max": 2000000000
+  },
+  "projected_fraction_of_caps": {
+    "gpu_hours": 0.133626210022243,
+    "cpu_core_hours": 0.1875,
+    "storage_bytes": 0.790363891
+  },
+  "within_80pct_all_caps": true,
+  "storage_components_bytes": {
+    "base_embeddings": 832045056,
+    "quality_compact": 42742080,
+    "source_residual_features": 34861536,
+    "models_estimate": 30000000,
+    "validation_arm_logits": 256117680,
+    "validation_detection_ratios": 23641632,
+    "validation_supervised_logits": 35462448,
+    "validation_probe_logits": 39402720,
+    "latent_metrics_json": 3000000,
+    "analysis_private_json_est": 10000000,
+    "public_reports_receipts_est": 10000000,
+    "projected_with_20pct_overhead": 1580727782
+  },
+  "notes": [
+    "Synthetic-tensor profiling only; no real-data extraction, no labels, no scoring.",
+    "Worst-case max 30 epochs for all MLP/classifier/detector training; early stopping may reduce actual use.",
+    "Includes source supervised corruption feature extraction as streaming target-branch forward passes (no dense source corrupted embeddings persisted).",
+    "Storage projection includes all planned persisted feature/logit/analysis artifacts with 20% overhead; profile first rule: stop if projected exceeds 80% of any cap."
+  ]
+}

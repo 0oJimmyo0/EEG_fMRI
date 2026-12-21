@@ -1,3 +1,12 @@
+# DATA_STORAGE_LEDGER.md — ACM MM Paper B CMJ-0C2 Execution (Active; Task 0 Frozen)
+## CMJ-0C2 Active Execution Ledger (Task 0 Frozen; Tasks 1–4 Pending)
+- **Start HEAD:** `376db5f6fe228a1472c450d0d50cde6f16d13626`. **Caps:** max 2 concurrent A6000, aggregate GPU ≤2 h, CPU ≤8 core-h, storage ≤2 GB, zero acquisition.
+- **Profile (job 15460574):** projected GPU 0.2673 h, CPU 1.5 core-h, storage 1,580,727,782 B (79.0% cap; within 80% rule); workload includes source supervised corruption feature streaming. Failed profile job 15460566 log preserved privately (`.../paper-b/cmj0c2/receipts/cmj0c2_workload_profile_failed_key_v1.log`) and fixed.
+- **Public-safe files under `acmmm/paper_b/cmj0c2/`:** frozen protocol/proposal/gap/profile/role manifest/freeze verification, corrected prep verifier v2/receipt, historical prep verifier v1/receipt, production scripts/common/train/tests/fixture/profile/replay/verifier scripts. No private data/features/labels/predictions/checkpoints in Git.
+- **Private root:** `/panfs/accrepfs.vampire/data/neurogroup/mingyangjiang/EEGxPlore/acmmm-data/paper-b/cmj0c2/` currently receipts/fixture/profile/failed logs only (~small); future private features/models/evaluation outputs must stay within 2 GB cap. **Stop for researcher review after execution; no dev_test/sealed access, retraining, online adaptation, SIGReg, CMJ-0M/CMJ-1.** Historical ledgers below preserved.
+
+---
+
 # DATA_STORAGE_LEDGER.md — ACM MM Paper B CMJ-0C2-P / Historical CMJ-0C1/0B/0A/0P/CMST (`codex/acmmm-robust-fusion`)
 
 ## CMJ-0C2-P Public/Private Ledger (Preparation Complete; No Execution Authorized)

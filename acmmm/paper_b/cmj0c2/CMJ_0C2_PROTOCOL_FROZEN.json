@@ -1,0 +1,565 @@
+{
+  "schema": "cmj0c2-protocol-frozen-v1",
+  "status": "FROZEN_BEFORE_SOURCE_FEATURE_EXTRACTION_AND_PREDICTOR_FITTING",
+  "frozen_utc": "2026-12-21T02:10:57Z",
+  "stage": "CMJ-0C2 Final Protocol Freeze and Execution",
+  "base_head": "376db5f6fe228a1472c450d0d50cde6f16d13626",
+  "execution_sequence": [
+    "Task 1 extraction (frozen embeddings, parity, quality compact features)",
+    "Task 2 model/calibration fitting and separate model freeze before validation scoring",
+    "Task 3 validation scoring without labels then deterministic label analysis and gates",
+    "Task 4 independent replay without production imports, reports, resource receipt, memory/planning/Git closeout"
+  ],
+  "decision_resolution": {
+    "source_proposal_json": {
+      "path": "acmmm/paper_b/cmj0c2/CMJ_0C2_PROTOCOL_PROPOSAL.json",
+      "sha256": "0a041c95577a2cb1b1c4d17427386ad514f198471d42c12265411a04030bc52c"
+    },
+    "all_17_resolved": true,
+    "researcher_amendments": [
+      "Ridge: sklearn Ridge objective semantics; ties favor larger lambda.",
+      "Temporal mismatch: both \u00b164 circular epoch offsets (+64 and -64); synchronized donors (all context modalities from same shifted epoch).",
+      "Primary detection: clean-calibrated residual (cross-modal residual) vs signal-quality anomaly scores; no synthetic corruption supervision.",
+      "Secondary detection: proposed source-synthetic-supervised logistic detector (9-class); explicitly distinguished as known-corruption classification, not deployable unsupervised detection and not used for gates.",
+      "Intervention: target modality with maximum score/threshold ratio (canonical first occurrence tie); intervene iff ratio > 1.0 strictly; otherwise Source-Only; apply identical policy to residual and signal-quality detector families.",
+      "Report localization accuracy including missed detections, wrong-modality interventions and clean false positives (localization denominator all corrupted epochs).",
+      "Include linear and 384\u2192256\u21925 ReLU remaining-modality classifiers with identical training/selection protocols.",
+      "Constant-signal kurtosis = 0; require all quality indicators finite.",
+      "Report held-out-clean-mean and fit-source-mean R2 separately.",
+      "Detection AUROC/AUPRC: participant-level, seed-average within participant, equal participant weighting; pooled metrics secondary.",
+      "Corrected preparation verifier tautology in a new v2 verification revision; preserved historical v1 script/receipt and failed logs."
+    ],
+    "resolved_decisions": {
+      "SPLIT-01": {
+        "resolved": true,
+        "basis": "proposal_default",
+        "value": "PCG64(2041) permutation of sorted 90 source_train IDs -> fit 54 / select 18 / calibrate 18; validation 20 strictly held-out final evaluation"
+      },
+      "SEED-01": {
+        "resolved": true,
+        "basis": "proposal_default",
+        "value": "Independent fitting/calibration/evaluation per checkpoint seed 2027, 2028, 2029; report per-seed and seed-averaged; no cross-seed embedding pooling"
+      },
+      "FEAT-01": {
+        "resolved": true,
+        "basis": "proposal_default",
+        "value": "Raw 128-d pooled pre-fusion embeddings, no L2/whitening; predictor-specific fit-only standardization; original logit/gate parity max_abs <=1e-6 and argmax exact"
+      },
+      "PRED-01": {
+        "resolved": true,
+        "basis": "proposal_default",
+        "value": "Predict target modality 128-d embedding from concatenation of remaining three modality embeddings (384-d); four targets per family/seed"
+      },
+      "PRED-02": {
+        "resolved": true,
+        "basis": "researcher_amendment",
+        "value": "sklearn Ridge objective semantics: center standardized X/Y, minimize ||Yc-XcW||^2 + lambda||W||^2 with unpenalized intercept; fit-only standardization; lambda grid {0.01,0.1,1,10,100,1000}; select-role participant-mean standardized MSE; ties within 1e-12 favor larger lambda"
+      },
+      "PRED-03": {
+        "resolved": true,
+        "basis": "proposal_default",
+        "value": "Linear(384,256)->ReLU->Linear(256,128); MSE standardized targets; AdamW lr1e-3 betas(.9,.999) eps1e-8 wd1e-4; batch256; max30 epochs patience5; select-role participant-mean standardized-target MSE; restore best epoch; deterministic init"
+      },
+      "CTRL-01": {
+        "resolved": true,
+        "basis": "researcher_amendment",
+        "value": "Source-mean control = fit-role clean target mean constant; temporal mismatch control = matched predictor evaluated on synchronized donor context from +64 and -64 circular epochs within same participant; optional mismatch-refit secondary only if approved (not executed)"
+      },
+      "CAL-01": {
+        "resolved": true,
+        "basis": "proposal_default",
+        "value": "Per target/family/seed calibrate-role clean residual per-dim mean/population std (ddof=0, eps1e-6); anomaly score = RMS standardized residual; quality indicators calibrated identically per modality"
+      },
+      "CAL-02": {
+        "resolved": true,
+        "basis": "researcher_amendment",
+        "value": "Per-detector/target/modality/seed threshold = linear 99th percentile calibrate-role clean score; frozen; intervention strict ratio score/threshold >1.0; canonical first-occurrence argmax tie"
+      },
+      "DET-01": {
+        "resolved": true,
+        "basis": "researcher_amendment",
+        "value": "Primary per-epoch detection of each of eight corruption conditions vs clean; deployable anomaly statistic = max over four modalities of score/threshold ratio; participant-level seed-averaged equal-weighted AUROC/AUPRC primary; pooled secondary; localization includes missed detections"
+      },
+      "DET-02": {
+        "resolved": true,
+        "basis": "researcher_amendment",
+        "value": "Nine per-modality quality indicators: zero_fraction, mean, std(ddof=0), mean_abs, rms, max_abs, excess_kurtosis (constant-signal=0), line_length, clipped_fraction_abs_ge_20; pooled channels/time; finite required; fit/calibrate-role standardization"
+      },
+      "DET-03": {
+        "resolved": true,
+        "basis": "researcher_amendment",
+        "value": "Primary detection = clean-calibrated residual vs signal-quality anomaly scores with no synthetic corruption supervision; secondary = source-synthetic-supervised 9-class multinomial logistic detector over residual 4-d scores vs quality 36-d indicators, known-corruption classification only, not deployable unsupervised detection and not gates"
+      },
+      "REC-01": {
+        "resolved": true,
+        "basis": "researcher_amendment",
+        "value": "Remaining-modality classifiers linear Linear(384,5) and 384->256->5 ReLU MLP with identical training/selection protocol (fit role, select-role participant-mean primary macro-F1, AdamW lr1e-3, wd grid {1e-4,1e-2} ties larger wd, batch256, max30, patience5, unweighted CE, no class weights); report contrasts separately, not in E/S simple-control max"
+      },
+      "REC-GUIDE-01": {
+        "resolved": true,
+        "basis": "researcher_amendment",
+        "value": "Target modality = argmax score/threshold ratio (canonical first tie); intervene iff max ratio >1.0 strictly else Source-Only; identical policy for residual_ridge, residual_mlp, quality; oracle-guided separate; primary arm predicted_latent_ridge_residual_ridge_guided; E/S control arms include Source-Only, residual-guided masked/mean, quality-guided masked/mean/predicted_latent_ridge; remaining-modality classifiers separate; oracle clean-latent diagnostic only not upper bound"
+      },
+      "LAT-01": {
+        "resolved": true,
+        "basis": "researcher_amendment",
+        "value": "Metrics MSE/RMSE/MAE/cosine/R2/normalized_mse per participant equal-weight seed-averaged; report R2_fit_source_mean and R2_heldout_clean_mean separately; task probe linear 128->5 on clean target embeddings evaluated on observed and predicted ridge/MLP latents for clean and own-modality dropout/noise streams"
+      },
+      "SCR-01": {
+        "resolved": true,
+        "basis": "researcher_amendment",
+        "value": "Primary family ridge globally across all primary conditions; no validation per-condition family selection; gates P/R/D/L/E/S exact rules in gates section; report every candidate and condition; oracle clean-latent diagnostic only; collapse warned not recovery"
+      },
+      "STAT-01": {
+        "resolved": true,
+        "basis": "researcher_amendment",
+        "value": "Participant-paired bootstrap 10000 PCG64(2030) shared 10000x20 index matrix, seeds averaged within participant, equal participant weighting, linear percentile two-sided 95% exploratory CIs; detection AUROC/AUPRC participant-level primary, pooled secondary; tie-aware trapezoid AUROC and grouped-threshold average precision"
+      }
+    }
+  },
+  "source_provenance": {
+    "cmj0b_protocol_sha256": "566349863a73064033925e7082444ce1798928b18ab94113b47389cdee4cba71",
+    "cmj0b_eval_config_sha256": "7bca74e8480cb7bbb98045ca4ac7b83340e52c2658b53a7d73fe78b51d7d3fa9",
+    "cmj0b_final_report_sha256": "bc88fd83c36ca3f8b1192da51285e04973a6834cc912a6618a153b68d2912081",
+    "cmj0c1_protocol_sha256": "1feebbc0a7dcfeff587d828da636f0442f78883228c97bcca19052cbc62bc20b",
+    "cmj0c1_final_report_sha256": "afdaf1afd4121bc5c0f73934f8760bb59c2ca0dca413e44eaf3d40595ece24fc",
+    "cmj0c1_results_sha256": "3f1c80b06ebeb72cc2af6e2271bf51a542f5d5ed5c27aeae4ddd203c720c2675",
+    "partition_manifest_sha256": "d530c490162761aaccf1cd9abd71f9613f639dc1848527a1f9aed5c63e5c9d07",
+    "validation_cache_manifest_sha256": "8e1cc7d2fe1d59eb40d08f078e3eac650a59c34ea59639453bd21a325069f93d",
+    "source_stats_sha256": "768e7395f078d718a4c1a2467240154ef7284bf7a5ee710d9dc64add3b27e2d3",
+    "checkpoint_hashes": {
+      "2027": {
+        "sha256": "f52546cd276b7593f51df1f42967afce87d5e3d904e87f7cb26624f847173771",
+        "bytes": 3019247
+      },
+      "2028": {
+        "sha256": "72ee2b0371ec97706025e100ca8af340ba42f1ec041bf90ad0409771e4cb8152",
+        "bytes": 3019695
+      },
+      "2029": {
+        "sha256": "84fac1c000ac6eeffc9948d1494da03a87e8b8f7096fad7c0b0f157e93c2c260",
+        "bytes": 3019247
+      }
+    }
+  },
+  "data": {
+    "source_train_participants": 90,
+    "source_train_epochs": 80698,
+    "validation_participants": 20,
+    "validation_epochs": 18242,
+    "role_split_seed": 2041,
+    "validation_only": true,
+    "no_dev_test_or_sealed_access": true,
+    "labels_loaded_during_extraction_or_scoring": false,
+    "source_train_labels_allowed_for": [
+      "remaining_modality_supervised_classifiers",
+      "task_probes",
+      "secondary_supervised_detector"
+    ],
+    "validation_labels_read_only_in_post_score_analyzer": true
+  },
+  "role_manifest": {
+    "path": "acmmm/paper_b/cmj0c2/CMJ_0C2_ROLE_MANIFEST.json",
+    "sha256": "4ee7d8025cc47a26ac37f80544d6ddbbd994cc6f5054f459662421ebc2a504e2",
+    "counts": {
+      "fit": 54,
+      "select": 18,
+      "calibrate": 18,
+      "validation": 20
+    }
+  },
+  "exact_hyperparameters": {
+    "seeds": [
+      2027,
+      2028,
+      2029
+    ],
+    "modalities": [
+      "EEG",
+      "EOG",
+      "EMG",
+      "ECG"
+    ],
+    "conditions": [
+      "EEG_dropout",
+      "EOG_dropout",
+      "EMG_dropout",
+      "ECG_dropout",
+      "EEG_noise",
+      "EOG_noise",
+      "EMG_noise",
+      "ECG_noise"
+    ],
+    "streams": [
+      "clean",
+      "EEG_dropout",
+      "EOG_dropout",
+      "EMG_dropout",
+      "ECG_dropout",
+      "EEG_noise",
+      "EOG_noise",
+      "EMG_noise",
+      "ECG_noise"
+    ],
+    "extraction_batch_size": 256,
+    "quality_indicators": [
+      "zero_fraction",
+      "mean",
+      "std",
+      "mean_abs",
+      "rms",
+      "max_abs",
+      "excess_kurtosis",
+      "line_length",
+      "clipped_fraction_abs_ge_20"
+    ],
+    "quality_constant_kurtosis": 0.0,
+    "quality_zero_variance_threshold": 1e-12,
+    "quality_finite_required": true,
+    "ridge": {
+      "objective": "sklearn Ridge objective semantics ||Yc-XcW||^2 + lambda||W||^2, intercept unpenalized",
+      "input_target_standardization": "fit-role per-dim mean and population std (ddof=0, eps 1e-8)",
+      "lambda_grid": [
+        0.01,
+        0.1,
+        1.0,
+        10.0,
+        100.0,
+        1000.0
+      ],
+      "selection": "select-role participant-mean standardized-target MSE (per-dim fit variance normalized); ties favor larger lambda"
+    },
+    "mlp_predictor": {
+      "architecture": "Linear(384,256)->ReLU->Linear(256,128)",
+      "optimizer": "AdamW lr=1e-3 betas=(0.9,0.999) eps=1e-8 weight_decay=1e-4",
+      "batch_size": 256,
+      "max_epochs": 30,
+      "patience": 5,
+      "loss": "MSE standardized target",
+      "shuffle": "per epoch torch.Generator manual_seed((seed*1000003 + epoch*1009 + tag*97) mod (2^63-1)) randperm; retain final partial batch",
+      "selection": "select-role participant-mean standardized MSE; restore best epoch; early-stop ties keep earliest epoch"
+    },
+    "remaining_classifiers": {
+      "linear": "Linear(384,5)",
+      "mlp": "Linear(384,256)->ReLU->Linear(256,5)",
+      "identical_protocol": "AdamW lr1e-3 betas=.9/.999 eps1e-8 weight_decay grid [1e-4,1e-2] ties larger wd; batch256; max30 epochs patience5; unweighted cross-entropy; select-role participant-mean primary macro-F1; final model fit role only; no class weights",
+      "target_excluded": "classifier for excluded modality m uses only concatenation of remaining three embeddings (384-d)"
+    },
+    "task_probe": {
+      "architecture": "Linear(128,5)",
+      "protocol": "same supervised protocol as remaining linear classifiers on clean target embeddings per target/seed; evaluated on clean and own-modality dropout/noise streams for observed/predicted ridge/predicted MLP inputs"
+    },
+    "secondary_supervised_detector": {
+      "architecture": "Linear(4,9) residual features and Linear(36,9) quality features",
+      "classes": [
+        "clean",
+        "EEG_dropout",
+        "EOG_dropout",
+        "EMG_dropout",
+        "ECG_dropout",
+        "EEG_noise",
+        "EOG_noise",
+        "EMG_noise",
+        "ECG_noise"
+      ],
+      "features_residual": "4 primary-ridge calibrate-standardized target residual scores per observed input",
+      "features_quality": "4 modalities x 9 standardized quality indicators per observed input",
+      "training": "fit-role clean + eight synthetic source corruption conditions; fit-only feature standardization; AdamW lr1e-3 betas=.9/.999 eps1e-8 wd grid [1e-4,1e-2,1e-1] ties larger wd; batch256 max30 epochs patience5; select-role participant-mean 9-class macro-F1; final model fit role only; calibrate clean threshold on calibrate role; known-corruption classification only, not gates"
+    },
+    "residual_calibration": {
+      "role": "source_train calibrate 18 participants only",
+      "stat": "per-dim mean and population std (ddof=0, eps1e-6) of clean residual",
+      "score": "sqrt(mean over 128 dims of ((residual-mean)/(std+1e-6))^2)",
+      "threshold": "linear 99th percentile of calibrate-role clean scores per target/family/seed"
+    },
+    "quality_calibration": {
+      "role": "source_train calibrate only",
+      "stat": "per-modality 9-indicator mean/population std",
+      "score": "RMS standardized 9 indicators",
+      "threshold": "linear 99th percentile calibrate clean score per modality"
+    },
+    "deployable_policy": {
+      "trigger": "max over 4 modalities of score_m/threshold_m > 1.0 strictly",
+      "target_modality": "argmax ratio; canonical first occurrence tie order EEG,EOG,EMG,ECG",
+      "otherwise": "Source-Only",
+      "applies_to": [
+        "residual_ridge",
+        "residual_mlp",
+        "quality"
+      ]
+    },
+    "oracle_policy": "true corrupted modality used on corrupted streams; clean streams no intervention = Source-Only; oracle clean-latent replacement diagnostic only not theoretical upper bound",
+    "detector_threshold_quantile": 0.99,
+    "threshold_quantile_method": "linear",
+    "residual_std_eps": 1e-06,
+    "tie_tolerance": 1e-12,
+    "primary_family": "ridge",
+    "primary_recovery_arm": "predicted_latent_ridge_residual_ridge_guided",
+    "ES_control_arms": [
+      "source_only",
+      "masked_fusion_residual_ridge_guided",
+      "mean_imputation_residual_ridge_guided",
+      "masked_fusion_quality_guided",
+      "mean_imputation_quality_guided",
+      "predicted_latent_ridge_quality_guided"
+    ],
+    "R_control_arms": [
+      "source_only",
+      "masked_fusion_oracle",
+      "mean_imputation_oracle"
+    ],
+    "remaining_classifier_arms_not_in_ES_simple_controls": true,
+    "bootstrap": {
+      "replicates": 10000,
+      "rng": "numpy.random.Generator(numpy.random.PCG64(2030))",
+      "index_matrix_shape": [
+        10000,
+        20
+      ],
+      "seed_averaging": "within participant before bootstrap",
+      "participant_weighting": "equal",
+      "ci": "two-sided linear percentile 95% exploratory"
+    }
+  },
+  "candidate_models": {
+    "predictors": [
+      "ridge",
+      "mlp"
+    ],
+    "controls": [
+      "source_mean_control",
+      "temporal_mismatch_plus64_ridge/mlp",
+      "temporal_mismatch_minus64_ridge/mlp"
+    ],
+    "primary_detection_families": [
+      "residual_ridge",
+      "residual_mlp",
+      "quality"
+    ],
+    "secondary_detection": [
+      "supervised_logistic_residual",
+      "supervised_logistic_quality"
+    ],
+    "recovery_arms": {
+      "oracle": [
+        "source_only",
+        "masked_fusion_oracle",
+        "mean_imputation_oracle",
+        "predicted_latent_ridge_oracle",
+        "predicted_latent_mlp_oracle",
+        "remaining_modality_linear_oracle",
+        "remaining_modality_mlp_oracle",
+        "clean_latent_replacement_oracle"
+      ],
+      "guided_policies": [
+        "residual_ridge",
+        "residual_mlp",
+        "quality"
+      ],
+      "guided_arm_types": [
+        "masked_fusion",
+        "mean_imputation",
+        "predicted_latent_ridge",
+        "predicted_latent_mlp",
+        "remaining_modality_linear",
+        "remaining_modality_mlp"
+      ]
+    },
+    "all_candidates_reported": true,
+    "no_validation_per_condition_family_selection": true
+  },
+  "metric_formulas": {
+    "classification": "CMJ-0B primary subject-macro Macro-F1 over ground-truth-present classes per participant (zero_division=0), seed-averaged within participant then equal participant weighting; fixed5, balanced accuracy, accuracy, N1-F1; pooled per-class F1; predicted/true class proportions; base-2 JS divergence; mean base-2 prediction entropy; flip rate vs Source-Only; collapse warnings",
+    "detection_primary": "primary anomaly score D(x)=max_m score_m(x)/threshold_m; for condition c AUROC(score on corrupted condition-stream epochs, score on clean epochs) and AUPRC within participant per seed; seed-average within participant; equal participant average; pooled metrics secondary",
+    "auroc": "trapezoid ROC over unique-threshold groups incl (0,0),(1,1); exact ties handled by grouping equal scores (equivalent to 0.5 tie credit)",
+    "auprc": "grouped-threshold average precision sum_k (R_k-R_{k-1})*P_k over unique descending score thresholds",
+    "localization": "correct_localization = fraction corrupted epochs with max ratio>1 AND argmax modality == true corrupted modality; missed_detection = fraction max ratio<=1; wrong_modality_intervention = fraction max ratio>1 AND argmax != true modality; clean_false_positive = fraction clean epochs max ratio>1; missed detections included in localization denominator",
+    "latent": {
+      "mse": "mean over epochs and 128 dims squared error per participant",
+      "rmse": "sqrt(mse)",
+      "mae": "mean abs error",
+      "cosine": "mean over epochs dot(y,pred)/(||y||||pred||+1e-12)",
+      "r2_fit_source_mean": "1 - SSE/SST where SST uses fit-role clean source-mean target vector",
+      "r2_heldout_clean_mean": "1 - SSE/SST where SST uses global held-out validation clean target mean vector; reported separately from r2_fit_source_mean",
+      "normalized_mse": "raw MSE divided by fit-role clean target scalar variance"
+    },
+    "task_probe": "probe primary macro-F1, accuracy, probe logit MSE and cosine vs clean-target probe logits",
+    "supervised_secondary": "9-class known-corruption accuracy/macro-F1/per-class F1 and binary posterior p(condition) participant-level AUROC/AUPRC; explicitly not deployable unsupervised detection"
+  },
+  "tie_rules": {
+    "ridge_lambda": "ties within 1e-12 absolute selection metric favor larger lambda",
+    "weight_decay_grid": "ties within 1e-12 favor larger weight_decay",
+    "early_stop_epoch": "ties keep earliest epoch",
+    "argmax_modality_ratio": "canonical first occurrence in order EEG,EOG,EMG,ECG",
+    "threshold_trigger": "strict max ratio > 1.0; exact 1.0 does not trigger",
+    "control_strongest": "ties in aggregate primary F1 choose first in frozen control-arm list order",
+    "auroc_ties": "exact score ties grouped at threshold; trapezoid ROC; equivalent 0.5 credit",
+    "auprc_ties": "exact score ties grouped at unique threshold; grouped-threshold average precision",
+    "bootstrap_quantile": "numpy linear quantile"
+  },
+  "gates": {
+    "P": {
+      "family": "ridge",
+      "target": "EEG",
+      "stream": "clean",
+      "metric": "participant_mean_mse_lower_is_better",
+      "controls": [
+        "source_mean_control",
+        "temporal_mismatch_plus64_ridge",
+        "temporal_mismatch_minus64_ridge"
+      ],
+      "rule": "synchronized EEG prediction beats source-mean and both mismatch controls; paired contrast control-sync MSE point >0 and 95% CI lower >0 for all three; MLP mirror reported"
+    },
+    "R": {
+      "family": "ridge",
+      "conditions": [
+        "EEG_dropout",
+        "EEG_noise"
+      ],
+      "arm": "predicted_latent_ridge_oracle",
+      "controls": [
+        "source_only",
+        "masked_fusion_oracle",
+        "mean_imputation_oracle"
+      ],
+      "threshold": 0.03,
+      "rule": "oracle-guided reconstruction primary F1 minus strongest matched oracle simple control >=0.03 in both EEG conditions; MLP mirror reported"
+    },
+    "D": {
+      "policy": "residual_ridge",
+      "threshold": 0.8,
+      "conditions": [
+        "EEG_dropout",
+        "EEG_noise"
+      ],
+      "rule": "participant-level seed-averaged equal-weighted AUROC >=0.80 on both EEG conditions and mean across all eight conditions >=0.80"
+    },
+    "L": {
+      "policy": "residual_ridge",
+      "threshold": 0.8,
+      "conditions": [
+        "EEG_dropout",
+        "EEG_noise"
+      ],
+      "rule": "correct modality localization >=0.80 on both EEG conditions; denominator all corrupted epochs including missed detections and wrong-modality interventions"
+    },
+    "E": {
+      "policy": "residual_ridge",
+      "arm": "predicted_latent_ridge_residual_ridge_guided",
+      "threshold": 0.03,
+      "clean_deficit_max": 0.01,
+      "conditions": [
+        "EEG_dropout",
+        "EEG_noise"
+      ],
+      "controls": [
+        "source_only",
+        "masked_fusion_residual_ridge_guided",
+        "mean_imputation_residual_ridge_guided",
+        "masked_fusion_quality_guided",
+        "mean_imputation_quality_guided",
+        "predicted_latent_ridge_quality_guided"
+      ],
+      "rule": "detection-guided recovery F1 minus strongest matched simple/quality-guided control >=0.03 on both EEG conditions AND clean deficit Source-Only minus arm <=0.01"
+    },
+    "S": {
+      "policy": "residual_ridge",
+      "arm": "predicted_latent_ridge_residual_ridge_guided",
+      "threshold": 0.03,
+      "max_loss": 0.02,
+      "mean_conditions": [
+        "EEG_dropout",
+        "EEG_noise",
+        "EOG_dropout",
+        "EOG_noise"
+      ],
+      "controls": [
+        "source_only",
+        "masked_fusion_residual_ridge_guided",
+        "mean_imputation_residual_ridge_guided",
+        "masked_fusion_quality_guided",
+        "mean_imputation_quality_guided",
+        "predicted_latent_ridge_quality_guided"
+      ],
+      "rule": "mean recovery gain vs strongest matched control >=0.03 across EEG/EOG dropout/noise; every one of eight conditions gain >= -0.02 (no loss >0.02)"
+    }
+  },
+  "resource_caps": {
+    "max_concurrent_gpus": 2,
+    "gpu_type": "NVIDIA RTX A6000",
+    "aggregate_gpu_hours_max": 2.0,
+    "cpu_core_hours_max": 8.0,
+    "storage_bytes_max": 2000000000,
+    "new_dataset_acquisition_bytes": 0
+  },
+  "profile_receipt": {
+    "path": "acmmm/paper_b/cmj0c2/CMJ_0C2_WORKLOAD_PROFILE.json",
+    "sha256": "2dc7076ab12a164c388d3b5ff0b623bc7a1dd3e518e0a1181bab3f613d805497",
+    "projected": {
+      "gpu_hours": 0.267252420044486,
+      "cpu_core_hours": 1.5,
+      "storage_bytes": 1580727782
+    },
+    "caps": {
+      "aggregate_gpu_hours_max": 2.0,
+      "cpu_core_hours_max": 8.0,
+      "storage_bytes_max": 2000000000
+    },
+    "within_80pct_all_caps": true
+  },
+  "fixture_receipt": {
+    "json_path": "/panfs/accrepfs.vampire/data/neurogroup/mingyangjiang/EEGxPlore/acmmm-data/paper-b/cmj0c2/receipts/cmj0c2_fixture_v1.json",
+    "npz_path": "/panfs/accrepfs.vampire/data/neurogroup/mingyangjiang/EEGxPlore/acmmm-data/paper-b/cmj0c2/receipts/cmj0c2_fixture_v1.npz",
+    "json_sha256": "eed6a9e3c4d478c6f0193e12a53db763d44a61a41883241c2b352460bcc81394",
+    "npz_sha256": "acd88ca2e5f69ea3b4874b24b87698db7d4f8cc0ca1d223f843210ee4a145644",
+    "extraction_parity": {
+      "max_abs_logit_diff": 0.0,
+      "max_abs_gate_weight_diff": 0.0,
+      "argmax_mismatch": 0
+    }
+  },
+  "preparation_verification_v2": {
+    "path": "acmmm/paper_b/cmj0c2/CMJ_0C2_PREPARATION_VERIFICATION_V2.json",
+    "sha256": "97e38b09e46c16a7c9b2426b3c210b35846a43bdcc12ffb39611d2bdbe0f4f10",
+    "status": "VERIFIED"
+  },
+  "historical_receipts": {
+    "acmmm/paper_b/cmj0c2/CMJ_0C2_PREPARATION_VERIFICATION.json": "462b98d5e6f2a8ed1a18f42b97654ab55a77d953d9bd4f72eddd616ae394f58c",
+    "acmmm/paper_b/cmj0c2/verify_cmj0c2_preparation.py": "5899204c50cec14da8300ff1d733435691d70c5968a951059e9a9f05b913f5b9",
+    "acmmm/paper_b/cmj0c2/CMJ_0C2_PROTOCOL_PROPOSAL.json": "0a041c95577a2cb1b1c4d17427386ad514f198471d42c12265411a04030bc52c",
+    "acmmm/paper_b/cmj0c2/CMJ_0C2_GAP_REPORT.md": "3bba571a42d0eeafce78dbafbbdd9d0a4092e9d4aa5f96af68ca5913ff8fd392",
+    "acmmm/paper_b/cmj0c2/CMJ_0C2_PREPARATION_VERIFICATION_V2.json": "97e38b09e46c16a7c9b2426b3c210b35846a43bdcc12ffb39611d2bdbe0f4f10",
+    "acmmm/paper_b/cmj0c2/verify_cmj0c2_preparation_v2.py": "f28b111605cfb510826bbd4e0029c6c8f616141a7a01ee7fe3d605914f81c10d"
+  },
+  "verification_plan": {
+    "freeze_verification": "verify_cmj0c2_protocol.py checks decisions/amendments/roles/code/profile/fixture/historical receipts/no pre-freeze outputs",
+    "task1": "extraction parity logits/gates <=1e-6, argmax exact, state immutability, epoch alignment, split isolation; quality indicators finite incl constant-signal kurtosis=0",
+    "task2": "unit tests core/ridge/tie/quality/AUROC; fit metadata validation untouched; model/calibration/feature hashes frozen before validation scoring",
+    "task3": "score without labels; clean-latent oracle parity<=1e-6; frozen score outputs; analyzer reads labels only after score freeze; gates P/R/D/L/E/S all reported",
+    "task4": "independent replay imports no production modules; independently checks provenance, fixtures, extraction parity, calibration isolation, recovery semantics, metrics, gate decisions and resource caps",
+    "failed_checks_policy": "preserve failed receipts/logs; stop on unresolved verification failure"
+  },
+  "code_hashes": {
+    "acmmm/paper_b/cmj0c2/cmj0c2_common.py": "bc9f3cc76135dca832d3d2ff61d638245f851b5f1cb2fa732503d267c3f26567",
+    "acmmm/paper_b/cmj0c2/cmj0c2_train.py": "09023e498f9b7c4096d62d4845c6941f9b1af343b9a97c7d1af4db556ba781b8",
+    "acmmm/paper_b/cmj0c2/extract_embeddings.py": "e36d183c93cabf68cccfcee63db520f432fc939521b8098530438128c4648970",
+    "acmmm/paper_b/cmj0c2/extract_quality_features.py": "c96185c0da08300074ce11384c9d01de89e301d1ebb3876a80fab3e5ef6ea933",
+    "acmmm/paper_b/cmj0c2/fit_predictors.py": "5bc6b0e45a4a943db20bee8fb0856b026905a7241d278b3100a05cde4fadff0b",
+    "acmmm/paper_b/cmj0c2/extract_supervised_source.py": "e0cbcbc270f971f43e2ea7ad344c2f2bdf6cc715459a959c3bda903364677236",
+    "acmmm/paper_b/cmj0c2/fit_supervised_detector.py": "9adee7414bffc149cf9e6d75367eb8d04f869f30370cecc7da03168fa6d51500",
+    "acmmm/paper_b/cmj0c2/freeze_models.py": "f3da95cacb2e6e9e7f382cdb97acf57ee2d332fccc075a53aaebeca83c714920",
+    "acmmm/paper_b/cmj0c2/score_validation.py": "9a0997f9c62142c029421cfc6d3031b472a8297bb6e934595b7311a6107ea487",
+    "acmmm/paper_b/cmj0c2/analyze_validation.py": "65e4561667077981664ea8e1710ff2e7caafcb54e6a360c318776c2da0b46457",
+    "acmmm/paper_b/cmj0c2/independent_replay.py": "3d8a4adf5dfa2017edaa6bf7affe2bdf1c3cd7d68a42fe5c300ebe7b076943e0",
+    "acmmm/paper_b/cmj0c2/verify_cmj0c2_protocol.py": "bbbc5cfa527255952a9a6941fad15bb4e1cbc597fa8323fda2f45583cbcb20e7",
+    "acmmm/paper_b/cmj0c2/profile_cmj0c2.py": "521a61d17902296b8b9a437be387d7917b0ebc987a4d538394e8df1282962d47",
+    "acmmm/paper_b/cmj0c2/make_cmj0c2_fixtures.py": "351f41cb30d81074e616c4656d5b8e0227737f265dba25e09b30d8f4b2377fb4",
+    "acmmm/paper_b/cmj0c2/make_role_manifest.py": "ec8a07af6af95df611fc72356a039cbc2e4f789b2ddb84aeaa340f9d8dfad81b",
+    "acmmm/paper_b/cmj0c2/test_cmj0c2_core.py": "3c4304aa1b4e71045793dddfdaeecf911d10f09155d3d9eb874c27b9cd2430fe",
+    "acmmm/paper_b/cmj0b/model.py": "d38c8b52ac5545e6e53d2bd4146c29fe40f1b1242306a1b84fa44b1b4c23df50",
+    "acmmm/paper_b/cmj0b/tta.py": "8a7fcb06ef9a21d2e6cbf095a74114379ee6e56837db67660725edd85ee04338",
+    "acmmm/paper_b/cmj0b/metrics.py": "b49679860d013a09310add4f1912be407f6be086d5d77ac4148fa2a3bee8bdea",
+    "acmmm/paper_b/cmj0b/stream_engine.py": "8342844dba5db061b44021dd49c9dfa672adfe75250120abf1ba4150e0a3cfbb",
+    "acmmm/paper_b/cmj0b/cmj0b_access.py": "b7db337d9e596471f1dba236ea58730724b785acb472f6a4442d4f039780dd80"
+  }
+}
