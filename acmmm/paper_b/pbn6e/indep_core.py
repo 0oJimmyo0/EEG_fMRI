@@ -405,13 +405,12 @@ def entropy_trajectory_indep(model, inertial, visual, diff_norm, labels, K, thre
     logits_out = np.zeros((T, 19), dtype=np.float32); actions = np.zeros(B, dtype=np.int64)
     hidden = torch.zeros((1, 1, 128), dtype=torch.float32, device=device); prev_age = 10
     def step_no(r, age_val):
-        nonlocal hidden
         x = torch.as_tensor(inertial[r], dtype=torch.float32, device=device).view(1, 1, 600)
         v = torch.zeros((1, 1, model.proj_dim), dtype=torch.float32, device=device)
         mb = torch.zeros((1, 1), dtype=torch.bool, device=device)
         with torch.no_grad():
-            lg, hidden, _ = forward_emb_indep(model, x, v, mb, torch.tensor([[float(age_val)]], dtype=torch.float32, device=device), hidden)
-        return lg[0, 0, :].detach().cpu().numpy().astype(np.float32)
+            lg, hnew, _ = forward_emb_indep(model, x, v, mb, torch.tensor([[float(age_val)]], dtype=torch.float32, device=device), hidden)
+        return lg[0, 0, :].detach().cpu().numpy().astype(np.float32), hnew
     def probs_entropy(logits):
         x = np.asarray(logits, dtype=np.float64); sh = x - x.max(); lp = sh - np.log(np.exp(sh).sum())
         return float(-np.sum(np.exp(lp) * lp))
@@ -422,11 +421,11 @@ def entropy_trajectory_indep(model, inertial, visual, diff_norm, labels, K, thre
                 pre_age = min(prev_age + 1, 10)
                 if r == b + K - 1:
                     chosen = r; break
-                cand = step_no(r, pre_age)
+                cand, cand_hidden = step_no(r, pre_age)
                 if probs_entropy(cand) > threshold:
                     chosen = r; break
-                logits_out[r] = cand; prev_age = pre_age
-            # acquire
+                logits_out[r] = cand; hidden = cand_hidden; prev_age = pre_age
+            # acquire at row chosen from state before chosen row
             x = torch.as_tensor(inertial[chosen], dtype=torch.float32, device=device).view(1, 1, 600)
             emb = sparse_project(model, store, chosen)
             v = emb.view(1, 1, model.proj_dim); mb = torch.ones((1, 1), dtype=torch.bool, device=device)
@@ -436,7 +435,7 @@ def entropy_trajectory_indep(model, inertial, visual, diff_norm, labels, K, thre
             actions[bi] = chosen - b; prev_age = 0
             for rr in range(chosen + 1, b + K):
                 pre_rr = min(prev_age + 1, 10)
-                logits_out[rr] = step_no(rr, pre_rr); prev_age = pre_rr
+                rr_logits, hidden = step_no(rr, pre_rr); logits_out[rr] = rr_logits; prev_age = pre_rr
     return {"logits": logits_out, "actions": actions, "fetch_indices": list(store.fetch_indices),
             "bytes_fetched": int(store.bytes_fetched)}
 

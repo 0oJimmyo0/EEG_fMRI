@@ -1,0 +1,97 @@
+{
+  "schema": "cmj-pbn6-final-verification-receipt-v1",
+  "campaign": "ACM MM 2027 Paper B PB-N6A through PB-N6E",
+  "status": "VERIFIED",
+  "generated_utc": "2026-12-22T22:27:47Z",
+  "frozen_protocol": {
+    "path": "acmmm/paper_b/pbn6a/CMJ_PBN6A_E_PROTOCOL_FROZEN.json",
+    "sha256": "3930c968b4d741157ea0c5924ac979e2c8f353f47c38b95b75d516f93fc656ad",
+    "status": "FROZEN_BEFORE_OUTCOME_SCORING"
+  },
+  "base_head": "28fb1648c7f922efda5babf15e5830081b824727",
+  "prior_verified_stage_head": "c56175f4532a9459caf61f6bd6d2ab3accd34c5a",
+  "stages": {
+    "PB-N6A": {
+      "path": "acmmm/paper_b/pbn6a/CMJ_PBN6A_VERIFICATION_RECEIPT.json",
+      "status": "VERIFIED",
+      "sha256": "de542913bab83301dbd7a019f5fbc1ea43396f5e4546f6c773b5bd108fdbe2f5",
+      "max_errors": {
+        "candidate_ce_max_abs_diff": 2.8433286614060194e-06,
+        "utility_max_abs_diff": 0.0,
+        "history_h_before_max_abs_diff": 0.0,
+        "history_logits_max_abs_diff": 0.0,
+        "pbn5b_sparse_logits_max_abs_diff": 0.0,
+        "pbn5b_corruption_max_abs_diff": 0.0
+      }
+    },
+    "PB-N6B": {
+      "path": "acmmm/paper_b/pbn6b/CMJ_PBN6B_INDEPENDENT_REPLAY_RECEIPT.json",
+      "status": "VERIFIED",
+      "sha256": "091f1539e24629e1ac3fd2fe11023d41129a0d1157ec60b1ce824e7066653ce4",
+      "max_errors": {
+        "candidate_loss_regeneration_max_abs_diff": 0.0,
+        "metric_and_aggregate_reconstruction_max_abs_diff": 0.0
+      }
+    },
+    "PB-N6C": {
+      "path": "acmmm/paper_b/pbn6c/CMJ_PBN6C_VERIFICATION_RECEIPT.json",
+      "status": "VERIFIED",
+      "sha256": "fa22d2706c0b2d06554af16a7c64a45d58ab4fa388a95b165ba78fbfc58cb941",
+      "max_errors": null
+    },
+    "PB-N6D": {
+      "path": "acmmm/paper_b/pbn6d/CMJ_PBN6D_VERIFICATION_RECEIPT.json",
+      "status": "VERIFIED",
+      "sha256": "5af67c08ea3cf272398401d889be53923e6f506bd8ef88d474a1b7eaf8b0d94e",
+      "max_errors": {
+        "metric_reconstruction_max_abs_diff": 2.220446049250313e-16,
+        "historical_frozen_metric_parity_max_abs_diff": 0.0
+      }
+    },
+    "PB-N6E": {
+      "path": "acmmm/paper_b/pbn6e/CMJ_PBN6E_INDEPENDENT_VERIFICATION_RECEIPT.json",
+      "status": "VERIFIED",
+      "sha256": "6c85cc2aaee9ab3f75c6e73d1a59666ff1d65e826c8c55df2fc3c1c8056dc066",
+      "max_errors": {
+        "metric_reconstruction_max_abs_diff": 0.0,
+        "trajectory_logits_max_abs_diff_vs_private": 0.0,
+        "oof_target_regeneration_max_abs_diff": 0.0,
+        "unacquired_visual_corruption_max_abs_diff": 0.0,
+        "future_inertial_feature_max_abs_diff": 0.0,
+        "uniform_replicate_metric_max_abs_diff": 0.0
+      }
+    }
+  },
+  "final_results": {
+    "path": "acmmm/paper_b/PB_N6A_PB_N6E_RESULTS.json",
+    "sha256": "5975b8742a354c5bc8ad8f6c1fd692339db8d6107398cb57dea24f6958046d14"
+  },
+  "final_report": {
+    "path": "acmmm/paper_b/PB_N6A_PB_N6E_CONSOLIDATED_FINAL_REPORT.md",
+    "sha256": "e35332cddfe23cc8445e40dd3b2519050b1a38f8beb31ae4099d0dc88cb6ed80"
+  },
+  "resource_accounting": {
+    "path": "acmmm/paper_b/CMJ_PBN6_RESOURCE_ACCOUNTING.json"
+  },
+  "final_checklist": {
+    "path": "acmmm/paper_b/pbn6/CMJ_PBN6_CHECKLIST.json"
+  },
+  "checks": {
+    "all_stages_verified": true,
+    "programmatic_public_privacy_no_participant_ids_in_public_results": false,
+    "private_storage_under_authorized_root": true,
+    "worktree_clean_at_generation": null,
+    "remote_equality_verified_after_final_push": null
+  },
+  "provenance_flags": {
+    "i3d_internal_receptive_field_verified": false,
+    "optical_flow_support_verified": false,
+    "upstream_normalization_fit_verified": false,
+    "nominal_window_end_availability_used": true,
+    "no_physical_sensing_or_energy_saving_claim": true,
+    "no_strict_end_to_end_causality_claim": true,
+    "development_only_shared_training_dependence_across_rotations": true,
+    "no_confirmatory_significance_claim": true
+  },
+  "note": "Final consolidated verification receipt; mount public results contain no participant IDs/private records/weights/logits; exact final HEAD/remote/worktree verified after final commit/push."
+}

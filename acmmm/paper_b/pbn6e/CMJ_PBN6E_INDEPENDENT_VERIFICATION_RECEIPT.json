@@ -1,0 +1,40 @@
+{
+  "schema": "cmj-pbn6e-independent-verification-receipt-v1",
+  "stage": "PB-N6E \u2014 Independent verification and closeout",
+  "status": "VERIFIED",
+  "no_production_policy_target_metric_imports": true,
+  "checks": {
+    "all_metrics_reconstructed_from_private_logits_and_raw_uniform_reps": true,
+    "integer_action_count_parity": true,
+    "full_trajectory_verification_all_deployable_arms": true,
+    "sampled_32_blocks_per_budget_oof_target_regeneration": true,
+    "future_inertial_and_unacquired_visual_corruption_invariance": true,
+    "sparse_read_authorization_exact_and_masking": true,
+    "diagnostic_arrays_unreachable_static_and_runtime": true,
+    "fold_membership_and_controller_parameters": true
+  },
+  "max_observed_errors": {
+    "metric_reconstruction_max_abs_diff": 0.0,
+    "trajectory_logits_max_abs_diff_vs_private": 0.0,
+    "oof_target_regeneration_max_abs_diff": 0.0,
+    "unacquired_visual_corruption_max_abs_diff": 0.0,
+    "future_inertial_feature_max_abs_diff": 0.0,
+    "uniform_replicate_metric_max_abs_diff": 0.0
+  },
+  "tolerances": {
+    "float32_compatible_atol": 1e-06,
+    "float32_compatible_rtol": 1e-05,
+    "float64_aggregate_metrics_atol": 1e-10,
+    "trajectory_logits_atol": 1e-05,
+    "trajectory_logits_rtol": 1e-05,
+    "oof_target_atol": 1e-05,
+    "oof_target_rtol": 1e-05
+  },
+  "sampled_candidate_blocks_checked_total": 768,
+  "oof_arm_block_targets_checked": 4608,
+  "sampling_rng_key": "PCG64(SeedSequence([62027, 6100, rotation, seed, K])) per K/rotation/seed; >=32 unique policy-fit blocks",
+  "failure_count": 0,
+  "failure_examples_redacted_count": 0,
+  "wall_seconds": 920.0366795063019,
+  "note": "Detailed checker trace with private mapping under private pbn6/verification/."
+}

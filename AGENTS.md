@@ -1,5 +1,13 @@
 # EEG-fMRI repository execution rules
 
+## Current PB-N6A–PB-N6E campaign status (complete — VERIFIED; stop after PB-N6E)
+
+- **Authorized PB-N6A–PB-N6E complete and independently verified** under frozen pre-score protocol `acmmm/paper_b/pbn6a/CMJ_PBN6A_E_PROTOCOL_FROZEN.json` SHA `3930c968b4d741157ea0c5924ac979e2c8f353f47c38b95b75d516f93fc656ad` (`FROZEN_BEFORE_OUTCOME_SCORING`); base HEAD `28fb1648c7f922efda5babf15e5830081b824727`; PB-N1–PB-N5F preserved unchanged. Final consolidated report `acmmm/paper_b/PB_N6A_PB_N6E_CONSOLIDATED_FINAL_REPORT.md`; results `acmmm/paper_b/PB_N6A_PB_N6E_RESULTS.json`; final verification receipt `acmmm/paper_b/CMJ_PBN6_FINAL_VERIFICATION_RECEIPT.json`; resource accounting `acmmm/paper_b/CMJ_PBN6_RESOURCE_ACCOUNTING.json`; checklist `acmmm/paper_b/pbn6/CMJ_PBN6_CHECKLIST.json`.
+- **Verified stages:** PB-N6A tests 6/6 + real parity VERIFIED; PB-N6B tests 4/4 + independent checker VERIFIED (96 sampled blocks, max error 0.0); PB-N6C tests 5/5 + verifier VERIFIED (metric reconstruction max 1.11e-16); PB-N6D tests 1/1 + verifier VERIFIED (historical parity exact 0.0; flag-only correction preserved); PB-N6E independent no-production-import checker VERIFIED (768 sampled blocks, 4,608 OOF arm-block targets, all max errors 0.0, 0 failures).
+- **Key descriptive results:** K10 overall17 closed-loop Macro-F1 C2 `.6416` vs optimized periodic `.6386` (delta `+0.00300`, CI `[-0.0014,+0.0079]`, 9/17 positive); C2−entropy `-0.00120`; C2−signal `+0.00284`; C2−C2_E1_only `+0.00322`; C2−C2_shuffled `+0.00109`; K5 C2−periodic `-0.005075`; primary PB-N6B E2−E1 realized CE gain negative (`-0.001130` K10). Descriptive screens tabulated only; no research decision or confirmatory significance claim; stop after PB-N6E.
+- **Resources:** all attempts incl. failed/retried: GPU 1.3753 A6000 h / 16; CPU allocated+local 5.5241 core-h / 100; max concurrent A6000 2 / 2; private storage 1,958,456,650 B (~1.96 GB) / 15 GB; public additions 2,610,515 B (~2.6 MB) / 30 MB; temporary reference source 46,200 B / 50 MB; dataset/checkpoint acquisition 0 B. Private payloads under authorized `acmmm-data/paper-b/pbn6/`.
+- **Provenance/stop:** I3D internal receptive field/optical-flow support/upstream normalization fit remain `UNVERIFIED`; nominal window-end availability; no physical sensing/energy-saving/strict causality/confirmatory-significance/competitor-equivalence/publication-success claims; shared-training dependence across rotations acknowledged. Historical sections below preserved. Stop after PB-N6E; no PB-N7 or subsequent tasks.
+
 
 ## Current PB-N5A–PB-N5F campaign status (complete — VERIFIED; stop after PB-N5F)
 

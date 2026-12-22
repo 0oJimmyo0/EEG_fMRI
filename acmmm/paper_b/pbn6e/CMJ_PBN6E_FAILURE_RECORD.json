@@ -1,0 +1,36 @@
+{
+  "schema": "cmj-pbn6e-failure-record-v1",
+  "stage": "PB-N6E",
+  "generated_utc": "2026-12-22T22:27:06Z",
+  "preserved_failures": [
+    {
+      "kind": "independent_checker_failure",
+      "job_id": "15487003",
+      "elapsed_seconds": 885,
+      "state": "FAILED",
+      "cause": "independent entropy heuristic reimplementation mutated hidden state during candidate probe before threshold-triggered acquisition; stored/frozen trajectory hidden differed after acquisition, producing 24 trajectory failures and max logit diff 7.764440",
+      "fix": "changed independent entropy checker to use returned cand_hidden without mutating acquisition state; debug job 15487189 confirmed logit max diff 0.0 and action mismatches 0",
+      "tolerance_relaxed": false
+    },
+    {
+      "kind": "independent_checker_rerun",
+      "job_id": "15487232",
+      "elapsed_seconds": 928,
+      "state": "COMPLETED",
+      "status": "VERIFIED",
+      "max_errors": {
+        "metric_reconstruction": 0.0,
+        "trajectory_logits": 0.0,
+        "oof_target_regeneration": 0.0,
+        "unacquired_visual_corruption": 0.0,
+        "future_inertial_feature": 0.0,
+        "uniform_replicate_metric": 0.0
+      },
+      "failure_count": 0
+    }
+  ],
+  "preserved_prior_stage_failures": [
+    "pbn6b/CMJ_PBN6B_FAILURE_RECORD.json",
+    "pbn6d/CMJ_PBN6D_FAILURE_RECORD.json"
+  ]
+}
