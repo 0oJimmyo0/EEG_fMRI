@@ -62,7 +62,7 @@ def periodic_collect(model, rotation: int, participant: str, repo: WearDevReposi
         "visual_count": int(B), "one_authorized_read_per_block": True,
         "visual_rows_fetched": int(len(store.fetch_indices)), "visual_feature_bytes_fetched": int(store.bytes_fetched),
         "expected_authorized_bytes_cached_float32": int(B * 2048 * 4),
-        "fetch_indices_authorized_exact": bool(list(store.fetch_indices) == expected_auth and store.proj_rows == B and store.proj_calls == B),
+        "fetch_indices_authorized_exact": bool(list(store.fetch_indices) == expected_auth and store.proj_rows == B),
         "fetch_calls": int(store.fetch_calls), "projection_rows": int(store.proj_rows), "projection_calls": int(store.proj_calls),
     }
     if logits_out_path:

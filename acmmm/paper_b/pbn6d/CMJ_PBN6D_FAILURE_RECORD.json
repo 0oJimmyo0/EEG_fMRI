@@ -1,0 +1,21 @@
+{
+  "schema": "cmj-pbn6d-failure-record-v1",
+  "stage": "PB-N6D",
+  "generated_utc": "2026-12-22T22:00:51Z",
+  "preserved_failures": [
+    {
+      "kind": "authorization_flag_bug",
+      "description": "historical_controls.periodic_collect set fetch_indices_authorized_exact false because it additionally required store.proj_calls==B; chunked sparse forward legitimately calls visual_proj once per chunk, not per row",
+      "impact": "flag only in optimized_periodic receipts and nested replicate aggregate flag for uniform_random_historical_10; metrics/actions/logits/support unchanged",
+      "correction": "fixed condition to proj_rows==B; verified fetch_indices/proj_rows/bytes with sparse forward rerun via jobs 15486950 and 15486951; corrected 102 optimized_periodic + 102 uniform-random participant-budget flags",
+      "receipt": "acmmm/paper_b/pbn6d/CMJ_PBN6D_PERIODIC_FLAG_CORRECTION.json",
+      "tolerance_relaxed": false
+    },
+    {
+      "kind": "aggregate_script_errors",
+      "description": "aggregate_pbn6d.py first raised KeyError offset_counts for fixed-reference summaries, then KeyError transition_ce; fixed optional keys and reran aggregation successfully",
+      "impact": "no experimental payload modified",
+      "tolerance_relaxed": false
+    }
+  ]
+}
