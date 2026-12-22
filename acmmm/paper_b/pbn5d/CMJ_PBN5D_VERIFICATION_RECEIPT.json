@@ -1,0 +1,42 @@
+{
+  "schema": "cmj-pbn5d-verification-receipt-v1",
+  "stage": "PB-N5D \u2014 Extended-horizon supervision",
+  "status": "VERIFIED",
+  "final_classification": "VERIFIED",
+  "generated_utc": "2026-12-22T06:55:44Z",
+  "frozen_spec_sha256": "48ab1834493ceac57759e21f78f5c18c07f5ad0573c964da1dce751cb90c14d3",
+  "artifact_hashes": {
+    "CMJ_PBN5DF_UNIT_TESTS_RECEIPT.json": "b292b543cbace910d68204209865c72e908488e5e82e96e082b2b3590850f0ca",
+    "CMJ_PBN5D_INDEPENDENT_REPLAY_RECEIPT.json": "6e6147bf5224a51e0b063e03c4b2d6f3268b1e73e641d17768d0111b3f7c4320",
+    "CMJ_PBN5D_REPORT.md": "bddee40309fd165915df387e0ee66e780493ce0e4ae7028fab9ec0e1f65fe5ae",
+    "CMJ_PBN5D_RESULTS.json": "d21ab26b51def32126c9bf0ab24be8a4d39272b8e2e0b43c8c63737f667f8acc",
+    "CMJ_PBN5D_RESULTS_TABLE.csv": "eb68dda6c41c658919e219c47ffc6dcbc18834c8ce0971bbc303f0ba90121c57",
+    "aggregate_pbn5d.py": "b96871c12382c43d5ef9e312b30de174c8e97a2f76ed630ab4b0623c45ebb5bf",
+    "pbn5_stats.py": "ba064b47ac202240b9443cf8edd5ae8f49cdc02d4b3cb002670a319068da6fc8",
+    "pbn5df_core.py": "999785da8ba0c0458a90886a2be0f89ea7eb298a75929ab07c8eeb5323c54888",
+    "run_pbn5d.py": "0e4ddea3ea15083afa4f47b3d463e3bb93c9e66ef1b693933428e4021694d18f",
+    "test_pbn5df.py": "284c09d89168d0f3a23f8d93d5c98109c2c1d4287876ec93d17d134e98fe6404",
+    "verify_pbn5d.py": "cc3575d229e2349f8b34a65d17d5fa2d44e834f1dd151fbe3b84d10f644e2156"
+  },
+  "checks": [
+    {
+      "id": "N5D-01",
+      "description": "12/12 rotation/seed jobs completed; H=1 target compatibility 24/24 max abs error 0.0 <= 1e-5",
+      "passed": true
+    },
+    {
+      "id": "N5D-02",
+      "description": "independent no-production-import replay 5/5 VERIFIED",
+      "passed": true
+    },
+    {
+      "id": "N5D-03",
+      "description": "unit tests 3/3 PASSED; public results aggregate/anonymous only",
+      "passed": true
+    }
+  ],
+  "notes": [
+    "Initial generic H=1 replay differed up to 1.38e-3 and failed tolerance; corrected direct PB-N4 target formulation yielded 0.0 and jobs were rerun. Frozen spec/thresholds unchanged."
+  ],
+  "blockers": []
+}
