@@ -1,3 +1,9 @@
+# PROGRESS_TRACKER.md — Campaign PB-N3B..PB-N5 (PB-N3B COMPLETE `VERIFIED`)
+
+- **2026-12-22T01:50:15Z PB-N3B:** complete `VERIFIED`; 30 new features acquired/verified (1,922,473,024 B), all 34 dev features verified, groups/rotations exact, current-row-only wrapper and midpoint labels tested 7/7, independent replay 7/7; receipt `ec62de4c...`. Next: PB-N3C in progress. Relevant PB-N3A/PB-N2/PB-N1 historical trackers below preserved.
+
+---
+
 # PROGRESS_TRACKER.md — ACM MM Paper B PB-N3A (COMPLETE — VERIFIED; STOP AFTER PB-N3A)
 
 **Stage:** PB-N3A — WEAR Data and Temporal Acquisition Qualification (executor-only)

@@ -1,0 +1,70 @@
+{
+  "schema": "cmj-pbn3b-verification-receipt-v1",
+  "stage": "PB-N3B \u2014 Development cohort",
+  "status": "VERIFIED",
+  "final_classification": "VERIFIED",
+  "generated_utc": "2026-12-22T01:50:02Z",
+  "campaign_spec_sha256": "b93368a0999071c9d165a5fad6366ef7696983266340dd12d2416d86c8904eba",
+  "acquisition_manifest_sha256": "458a9e7669af0f85c244d89b1dadec93c432688543adaa4fd15daeda0daa88ac",
+  "code_and_artifact_hashes": {
+    "CMJ_PBN3B_ACQUISITION_MANIFEST.json": "458a9e7669af0f85c244d89b1dadec93c432688543adaa4fd15daeda0daa88ac",
+    "CMJ_PBN3B_CAMPAIGN_SPEC_FROZEN.json": "b93368a0999071c9d165a5fad6366ef7696983266340dd12d2416d86c8904eba",
+    "CMJ_PBN3B_CHECKLIST.json": "fea89d64673284e932bbcab52aa1bc555fbb06524f04a1d186a9ffffb55a20ab",
+    "CMJ_PBN3B_DATA_QUALIFICATION_REPORT.md": "6cbbfffbc9e6151cbc9d2264a28dc9ff5896678d67f28140fded9c207606d4a1",
+    "CMJ_PBN3B_DATA_VERIFICATION_SUMMARY.json": "e2e4cb205833116398db50c6722307d067f214e692e4d944d2231fb2ef0e1973",
+    "CMJ_PBN3B_INDEPENDENT_REPLAY_RECEIPT.json": "e19baa3359e31d540126113b947b0a959faeb8cb23ca1aecd3a99fb7371a4a08",
+    "CMJ_PBN3B_UNIT_TESTS_RECEIPT.json": "fb264bc1bb2bba8343c8d57c1c89bab7a5b4be3216c0aab3ca2fd020c3f997e6",
+    "acquire_pbn3b_features.py": "d49a27d5c71152b4d5c8fd9782e6269ea525478ed161c8dc688280ed82e7aadc",
+    "independent_replay_pbn3b.py": "f0cd9c1a8c319d3f250e555025ac3ddf0b08c76bccef45c282ec4286910b6e2f",
+    "pbn3b_data.py": "3a727a28dba9b4b4e035b1eba6280c200c8aaefc52371b14b374c598a8f703c7",
+    "pbn3b_wrappers.py": "4377e29615e1841c6b072763c07dc457a2587f6fe3b9921358a7740cb8c71d13",
+    "test_pbn3b.py": "d48f0520d958b01a72142fed2dce929d38da474bed24616c384458d8bb5d9d13",
+    "verify_pbn3b_data.py": "24ca347e9dba0b9141cfd5bb72c87c05861243b289932b5fc5af178ebf17b785"
+  },
+  "checks": [
+    {
+      "id": "N3B-01",
+      "description": "complete campaign config frozen before predictive scoring and acquisition manifest frozen before payload download",
+      "passed": true
+    },
+    {
+      "id": "N3B-02",
+      "description": "30 new sbj_3..17 inertial/I3D files acquired and all 34 development files verified size/SHA/shape/dtype/finite/participant/window/support",
+      "passed": true
+    },
+    {
+      "id": "N3B-03",
+      "description": "no sbj_0 feature access/presence; PB-N3A read-only files unchanged; bounded transfer",
+      "passed": true
+    },
+    {
+      "id": "N3B-04",
+      "description": "four groups/rotations partition verified",
+      "passed": true
+    },
+    {
+      "id": "N3B-05",
+      "description": "current-row-only no-retrospective wrapper and midpoint half-open label wrapper implemented without modifying PB-N3A",
+      "passed": true
+    },
+    {
+      "id": "N3B-06",
+      "description": "unit tests 7/7 PASSED and independent replay 7/7 VERIFIED",
+      "passed": true
+    }
+  ],
+  "data_summary_sha256": "e2e4cb205833116398db50c6722307d067f214e692e4d944d2231fb2ef0e1973",
+  "unit_tests_receipt_sha256": "fb264bc1bb2bba8343c8d57c1c89bab7a5b4be3216c0aab3ca2fd020c3f997e6",
+  "independent_replay_receipt_sha256": "e19baa3359e31d540126113b947b0a959faeb8cb23ca1aecd3a99fb7371a4a08",
+  "new_transfer_bytes": 1922473024,
+  "tolerances": {
+    "numpy_atol": 1e-10,
+    "numpy_rtol": 1e-10,
+    "torch_atol": 1e-05,
+    "torch_rtol": 1e-05
+  },
+  "blockers": [],
+  "unresolved_provenance_flags": [
+    "I3D internal receptive field/optical-flow support/upstream normalization fit unverified"
+  ]
+}

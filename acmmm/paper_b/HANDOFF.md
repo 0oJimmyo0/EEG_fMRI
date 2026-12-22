@@ -1,3 +1,9 @@
+# HANDOFF.md — PB-N3B COMPLETE `VERIFIED`; campaign continues PB-N3C–PB-N5
+
+- **2026-12-22T01:50:15Z PB-N3B complete:** campaign spec frozen SHA `b93368a0...`; acquisition manifest frozen SHA `458a9e76...`; 30 new sbj_3..17 features (1,922,473,024 B) verified, all 34 dev files verified, PB-N3A unchanged; current-row-only no-retrospective wrapper + midpoint half-open conflict-rejecting labels implemented; unit tests 7/7, independent replay 7/7 `VERIFIED`; receipt SHA `ec62de4c...`; public artifacts under `acmmm/paper_b/pbn3b/`; private receipt `pbn3b/receipts/data_verification_receipt.json`. No sbj_0 feature access. Historical PB-N3A handoff and earlier sections below preserved.
+
+---
+
 # HANDOFF.md — ACM MM Paper B PB-N3A (COMPLETE — VERIFIED; STOP AFTER PB-N3A)
 
 - **PB-N3A complete:** WEAR Data and Temporal Acquisition Qualification; executor-only final classification **`VERIFIED`**; visual extraction-internal provenance sub-item **`UNVERIFIED`** and explicitly flagged. Start/expected verified HEAD `eb4a953301eec78e5f784af4cef72eded5625f99`; final closeout commit/push local=remote verified in completion response; worktree clean. PB-N1/PB-N2 accepted and preserved byte-for-byte unchanged.

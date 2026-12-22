@@ -1,3 +1,9 @@
+# DATA_STORAGE_LEDGER.md — Campaign PB-N3B..PB-N5 (PB-N3B COMPLETE `VERIFIED`)
+
+- **2026-12-22T01:50:15Z PB-N3B:** new transfer 1,922,473,024 B; cumulative PB-N3A+PB-N3B feature transfer 2,191,308,252 B (<8 GB); private root `paper-b/pbn3b/features` stores sbj_3..17 inertial/I3D (`1,922,473,024 B`); PB-N3A reused read-only unchanged; public additions under `acmmm/paper_b/pbn3b/` ~0.6 MB; no checkpoints/raw labels committed. Historical ledgers below preserved.
+
+---
+
 # DATA_STORAGE_LEDGER.md — ACM MM Paper B PB-N3A (COMPLETE — VERIFIED)
 ## PB-N3A WEAR data acquisition and qualification ledger
 - **Start/expected verified remote HEAD:** `eb4a953301eec78e5f784af4cef72eded5625f99`; final closeout commit/push local=remote verified in completion response. **Scope:** executor-only official WEAR metadata/provenance record, bounded acquisition of first-split training participants `sbj_1`/`sbj_2` processed inertial+I3D features, temporal adapter, synthetic tests, independent replay; no training/scoring/policy fitting/oracle analysis/HMC/external benchmark/raw video/combined substitution/full archive/PB-N3B.

@@ -1,0 +1,448 @@
+{
+  "schema": "cmj-pbn3-campaign-spec-v1",
+  "campaign": "ACM MM 2027 Paper B PB-N3B through PB-N5",
+  "status": "FROZEN_BEFORE_PREDICTIVE_SCORING",
+  "generated_utc": "2026-12-22T01:46:55Z",
+  "base_head": "a4641ae6c207c00cbb38471c0d7b5d621d03bc16",
+  "continuity": "Accept PB-N1, PB-N2, PB-N3A; preserve all frozen artifacts unchanged; supersede PB-N3A stop for PB-N3B\u2013PB-N5 only.",
+  "scope": "WEAR development-only offline-precomputed feature allocation campaign; participants sbj_1..sbj_17 only; no sbj_0 feature access, no test partitions, raw video, combined features, full archive, HMC, AVE, new datasets, external model checkpoints, foundation-model training, hyperparameter searches, TTA, literature review or PB-N6.",
+  "provenance_flags": {
+    "i3d_internal_receptive_field_verified": false,
+    "optical_flow_support_verified": false,
+    "upstream_normalization_fit_verified": false,
+    "nominal_window_end_availability_used": true,
+    "delayed_availability_evaluated_in_PB_N5": [
+      1,
+      2
+    ],
+    "strict_physical_sensing_claimed": false,
+    "end_to_end_causality_claimed": false,
+    "energy_saving_claimed": false
+  },
+  "official_references": {
+    "WEAR": {
+      "repo": "https://github.com/mariusbock/wear",
+      "commit": "65cb6c4fda912dbce9b243e67d8a9bc73f4d87ba",
+      "use": "Official processed feature layout, labels, 60-frame/30-stride timing; actual campaign backbone/policies are task-specific adaptations, not exact official WEAR baselines."
+    },
+    "MiniROAD": {
+      "repo": "https://github.com/jbistanbul/MiniROAD",
+      "commit": "8307131c1304952d786116ed477c267320ad58f1",
+      "use": "Inspection of recurrent/action-segmentation training and evaluation semantics only; campaign GRU/classifier is a new task-specific architecture."
+    },
+    "CAPE": {
+      "repo": "https://github.com/dzungdinhh/CAPE",
+      "commit": "cd983aecee5e71fd7059796ee27d487fa88ddbf7",
+      "use": "Temporal acquisition mask/policy concepts inspected in PB-N1 and here; campaign offline block acquisition wrappers are task-specific."
+    },
+    "GDFS": {
+      "repo": "https://github.com/iancovert/dynamic-selection",
+      "commit": "e2b6f7403fdac4d217ac2ec5dea96acd60240b60",
+      "use": "Observed-input masking / greedy selection concepts inspected in PB-N1 and here; campaign policies are not official reproductions."
+    },
+    "DIME": {
+      "repo": "https://github.com/suinleelab/DIME",
+      "commit": "06ba70f7bcd54dbd8ccd64bed398dfef90d09da5",
+      "use": "Dynamic feature masking/greedy utility concepts inspected only; campaign does not reproduce DIME architecture/estimator."
+    },
+    "departure_note": "All learned models, schedules, thresholds, delayed-delivery rules, metrics and statistical procedures are frozen in this campaign specification; none is described as exact official reproduction."
+  },
+  "data": {
+    "participants_development": [
+      "sbj_1",
+      "sbj_2",
+      "sbj_3",
+      "sbj_4",
+      "sbj_5",
+      "sbj_6",
+      "sbj_7",
+      "sbj_8",
+      "sbj_9",
+      "sbj_10",
+      "sbj_11",
+      "sbj_12",
+      "sbj_13",
+      "sbj_14",
+      "sbj_15",
+      "sbj_16",
+      "sbj_17"
+    ],
+    "excluded": "sbj_0 and any participant >17; no test splits",
+    "feature_root_reuse": {
+      "sbj_1_sbj_2": "read-only from PB-N3A authorized private root"
+    },
+    "feature_root_new": {
+      "sbj_3_sbj_17": "authorized private root pbn3b/features"
+    },
+    "annotations": "reuse PB-N3A wear_split_1.json read-only; first-split annotations; validation sbj_0 ignored; annotation JSON loaded for metadata/labels only",
+    "feature_config": "60fps/60-frame/30-stride nominal window; inertial 600-d float64, visual I3D 2048-d float64",
+    "temporal_grid": "row t support [0.5*t,0.5*t+1.0) s; nominal earliest availability window end 0.5*t+1.0 s; nominal midpoint 0.5*t+0.5 s",
+    "label_rule": {
+      "class_set": "19 classes: 0=null, 1..18=annotation label_id 0..17 ordered by label_dict",
+      "activity_rule": "activity containing nominal window midpoint 0.5*t+0.5; annotation intervals half-open [start,end); otherwise 0/null",
+      "overlap_rule": "reject conflicting overlapping annotations or conflicting midpoint coverage; adjacent intervals allowed; reject negative/nonfinite intervals",
+      "label_isolation": "labels never passed to policy/model input builder or policy input dict; used only in supervised loss/offline target/metric computation"
+    },
+    "acquisition_wrappers": {
+      "current_row_only": true,
+      "retrospective_acquisition_allowed": false,
+      "authorization_rule": "visual row t may only be authorized at event tick t before current-row access; row<event tick rejected; policy views never materialize unacquired rows",
+      "pb_n3a_modified": false
+    }
+  },
+  "groups": {
+    "G0": [
+      "sbj_1",
+      "sbj_5",
+      "sbj_9",
+      "sbj_13",
+      "sbj_17"
+    ],
+    "G1": [
+      "sbj_2",
+      "sbj_6",
+      "sbj_10",
+      "sbj_14"
+    ],
+    "G2": [
+      "sbj_3",
+      "sbj_7",
+      "sbj_11",
+      "sbj_15"
+    ],
+    "G3": [
+      "sbj_4",
+      "sbj_8",
+      "sbj_12",
+      "sbj_16"
+    ]
+  },
+  "rotations": [
+    {
+      "rotation": 0,
+      "evaluation": "G0",
+      "policy_fit": "G1",
+      "backbone_train": [
+        "G2",
+        "G3"
+      ]
+    },
+    {
+      "rotation": 1,
+      "evaluation": "G1",
+      "policy_fit": "G2",
+      "backbone_train": [
+        "G3",
+        "G0"
+      ]
+    },
+    {
+      "rotation": 2,
+      "evaluation": "G2",
+      "policy_fit": "G3",
+      "backbone_train": [
+        "G0",
+        "G1"
+      ]
+    },
+    {
+      "rotation": 3,
+      "evaluation": "G3",
+      "policy_fit": "G0",
+      "backbone_train": [
+        "G1",
+        "G2"
+      ]
+    }
+  ],
+  "seeds": [
+    2027,
+    2028,
+    2029
+  ],
+  "PB_N3C_temporal_backbone": {
+    "framework": "PyTorch 2.12.1 CUDA float32; CPU/GPU hardware and deterministic settings recorded in receipts",
+    "projections": {
+      "inertial": "Linear(600,128,bias=True) + ReLU + LayerNorm(128, eps=1e-5, elementwise_affine=True)",
+      "visual": "Linear(2048,128,bias=True) + ReLU + LayerNorm(128, eps=1e-5, elementwise_affine=True)",
+      "unobserved_visual_embedding": "exact zero tensor after projection when mask=0; visual payload never inspected on mask0 rows"
+    },
+    "gru": {
+      "type": "single-layer unidirectional GRU",
+      "input_size": 258,
+      "hidden_size": 128,
+      "bias": true,
+      "batch_first": false,
+      "input_order": [
+        "inertial_embedding_128",
+        "authorized_visual_embedding_128 (zero if mask=0)",
+        "visual_mask_binary_1",
+        "capped_age_since_visual_read_divided_by_10_1"
+      ]
+    },
+    "classifier": "Linear(128,19,bias=True) applied to GRU hidden output; class 0=null, classes 1..18 activities",
+    "age": {
+      "initial_prev_age_after_row": 10,
+      "pre_acquisition_age": "min(prev_age+1,10)",
+      "age_input_if_read": 0,
+      "age_input_if_not_read": "min(prev_age+1,10)",
+      "cap": 10,
+      "normalization": "divide by 10"
+    },
+    "standardization": {
+      "scope": "coordinate-wise mean/std over all rows of the two backbone-training groups only, separately for inertial 600-d and visual 2048-d; no policy/evaluation participants",
+      "mean_std_dtype": "float64 accumulation, float32 stored/applied",
+      "std_floor": 1e-06,
+      "clip": null,
+      "normalization_fit_leakage_control": "stats recomputed per rotation only from backbone_train participants; reused across seeds of rotation"
+    },
+    "training": {
+      "chunk_rows": 128,
+      "chunking": "chronological nonoverlapping chunks [0:128),[128:256),...; final shorter chunk included",
+      "participant_order": "shuffled only between epochs",
+      "state_rule": "zero hidden at participant start; carry h.detach() between adjacent chunks of same participant; no cross-participant state",
+      "optimizer": "AdamW(lr=1e-3, weight_decay=1e-4)",
+      "gradient_clipping_max_norm": 1.0,
+      "loss": "ordinary 19-class cross-entropy mean over chunk rows; natural log",
+      "epochs": 20,
+      "updates": "one optimizer update per chunk; final checkpoint after epoch 20; no early stopping/tuning",
+      "batch": "single participant chunk sequence (batch size 1 participant, sequence <=128)",
+      "regimes": [
+        "inertial_only",
+        "full_visual",
+        "random_offset_K2",
+        "random_offset_K3",
+        "random_offset_K5",
+        "random_offset_K10"
+      ],
+      "regime_sampling": "one regime uniformly among 6 options per participant per epoch; random-offset K selects one uniformly random visual row per complete K-row block; incomplete final block has no visual row under random-offset schedules",
+      "training_rng": "NumPy PCG64 SeedSequence([seed, rotation, 0x3C]); for each epoch draw participant permutation then one regime per participant in order; for random-offset draw offsets block-by-block uniform 0..K-1",
+      "initialization_rng": "torch.manual_seed(seed), torch.cuda.manual_seed_all(seed); deterministic model init per (rotation,seed)",
+      "determinism": "torch.use_deterministic_algorithms(True), CUBLAS_WORKSPACE_CONFIG=:4096:8, deterministic DataLoader not used; document actual hardware"
+    },
+    "evaluation_schedules": [
+      "inertial_only (mask=0 all rows)",
+      "full_visual (mask=1 all rows)"
+    ],
+    "n3c_eval_retained_rows": "all rows T_p for both schedules; no incomplete-block dropping at PB-N3C",
+    "smoke_before_full": "small technical smoke and CPU/GPU timing profile before full 12-model training; extrapolate remaining GPU/CPU usage",
+    "model_count": 12,
+    "checkpoint_private_path": "pbn3c/models/rotation{k}_seed{seed}.pt",
+    "metrics_private_path": "pbn3c/metrics/"
+  },
+  "PB_N3D_baselines": {
+    "budgets_K": [
+      2,
+      3,
+      5,
+      10
+    ],
+    "block_rule": "complete blocks begin at participant row 0; one visual acquisition per complete K-row block; retained length T_keep=floor(T_p/K)*K; trailing incomplete block rows dropped from all arms for that budget; retained rows are 0..T_keep-1",
+    "arms": {
+      "fixed_periodic_offsets": "for offset r in 0..K-1, acquire visual row b+r in each complete block b=m*K (current-row authorization at b+r); all participants use same r per arm",
+      "optimized_periodic_offset": "for each rotation,seed,K choose r in 0..K-1 minimizing participant-mean CE on policy-fit group G((k+1)%4) across offsets, where participant CE is mean CE on retained rows under fixed offset r rollout; tie lowest offset r; frozen before evaluation-group scoring",
+      "uniform_random_offset": "10 deterministic replicates per rotation,seed,K; each replicate draws one global offset r_rep uniformly from 0..K-1 via PCG64 SeedSequence([2042,rotation,seed,K]); same r_rep for all participants/eval group; schedule then fixed periodic offset r_rep",
+      "signal_change_heuristic": "sequential current-row-only controller; at each row r in block compute Euclidean difference norm of standardized current inertial row minus standardized previous row (row0 diff=0); if diff > threshold acquire current row r and stop block; otherwise if final row b+K-1 acquire final row; threshold=75th percentile of row difference norms pooled over all rows of policy-fit group (np.percentile linear) computed on policy-fit participants only",
+      "entropy_heuristic": "sequential current-row-only controller; threshold=75th percentile of per-row 19-class predictive entropy (natural log, inertial-only rollout) pooled over all rows of policy-fit group; at each row r in block evaluate candidate current-row no-visual prediction from incoming actual history; if entropy>threshold acquire current row r and use visual-at-r actual update; else process current row without visual; if final row b+K-1 acquire final row regardless; threshold uses separate inertial-only rollout over all rows of policy-fit group only"
+    },
+    "evaluation_group": "evaluation group Gk only for reported PB-N3D evaluation metrics; policy-fit only for optimization/thresholds/reference offset selection; backbone_train never used for baseline fitting",
+    "recorded_metrics": [
+      "visual_count",
+      "visual_reads_per_1000_rows",
+      "visual_acquisition_rate",
+      "CE",
+      "per_participant_19class_MacroF1",
+      "accuracy",
+      "per_class_recall_19",
+      "confusion_matrix_19x19",
+      "controller_overhead"
+    ],
+    "reference_policy_artifacts": "private frozen reference_offsets/thresholds per rotation,seed,K; hash recorded before PB-N4"
+  },
+  "PB_N4_exchange_value_learning": {
+    "training_scope": "policy-fit group G((k+1)%4) only for supervised policy training and normalization/thresholds; evaluation group Gk never used for fitting; backbone frozen per rotation,seed",
+    "reference_policy": "reference periodic rollout uses frozen optimized periodic offset r from PB-N3D for each rotation,seed,K; reference histories and reference block CE are generated under this schedule",
+    "complete_blocks_training": "for each policy-fit participant use complete K-row blocks within retained length T_keep; trailing incomplete block dropped",
+    "decision_inputs": {
+      "base_predecision_features_730": [
+        "frozen GRU state h_{b-1} (128; zeros for b=0) from incoming history",
+        "current standardized inertial features x_b (600)",
+        "previous_to_current_inertial_difference_norm (1; Euclidean norm of standardized x_b-x_{b-1}; 0.0 for b=0)",
+        "age_since_last_visual_read (1; pre-acquisition age min(prev_age+1,10), initial prev_age=10)"
+      ],
+      "candidate_features": [
+        "base_predecision_features_730",
+        "normalized_candidate_offset j/(K-1) (1)",
+        "one_hot_candidate_offset K"
+      ],
+      "forbidden_policy_inputs": [
+        "current/future visual payloads",
+        "future inertial observations",
+        "labels/annotations",
+        "future GRU states",
+        "episode/participant identifiers"
+      ],
+      "offline_only": "candidate block replay, candidate losses and Delta targets use labels only in offline supervision; policy input construction never reads labels"
+    },
+    "target": "Delta_j = CE_ref_block - CE_cand_block, block mean natural-log CE over K rows; CE_ref_block computed by replaying block from identical incoming state with offset r (mathematically identical to reference periodic rollout block); all candidates j=0..K-1 start from identical incoming GRU state/age and independently replay complete block with one current-row visual read at b+j",
+    "policies": {
+      "A_timing_only_regression": {
+        "features": [
+          "age/10",
+          "one_hot_offset_K"
+        ],
+        "estimator": "sklearn LinearRegression(fit_intercept=True) closed-form least squares",
+        "standardization": "none beyond age/10; one-hot unstandardized",
+        "deployment": "max predicted utility; reference offset r on ties then lowest index"
+      },
+      "B_ridge_utility_regression": {
+        "features": [
+          "standardized base_predecision_features_730 + normalized_offset_1 (731 continuous)",
+          "one_hot_offset_K",
+          "feature_by_offset_interactions (731 x K)"
+        ],
+        "standardization": "coordinate-wise policy-fit mean/std over training examples continuous features (731), ddof=0, std floor 1e-6, fit on policy-fit only",
+        "estimator": "sklearn Ridge(alpha=1.0, fit_intercept=True)",
+        "deployment": "max predicted utility; reference offset r on ties then lowest index"
+      },
+      "C_mlp_utility_regression": {
+        "input": "standardized continuous 731 + one_hot_offset_K",
+        "architecture": "Linear(in,128)+ReLU+Linear(128,64)+ReLU+Linear(64,1)",
+        "loss": "MSE mean",
+        "optimizer": "AdamW lr=1e-3 weight_decay=1e-4",
+        "batch_size": 256,
+        "epochs": 20,
+        "final_checkpoint": true,
+        "shuffle": "deterministic epoch shuffle via PCG64 SeedSequence([303,seed,rotation,K,2,epoch]); init torch seed from SeedSequence([304,seed,rotation,K,2])",
+        "deployment": "max predicted utility; reference offset r on ties then lowest index"
+      },
+      "D_oracle_action_imitation": {
+        "input": "standardized base_predecision_features_730 (block-level; no candidate one-hot/offset scalar)",
+        "architecture": "Linear(730,128)+ReLU+Linear(128,64)+ReLU+Linear(64,K)",
+        "loss": "K-way natural-log cross-entropy",
+        "target": "block oracle action = argmax Delta_j, ties reference offset r then lowest index",
+        "optimizer": "otherwise identical to C: AdamW lr=1e-3 weight_decay=1e-4 batch256 epochs20 final checkpoint; deterministic shuffle/init SeedSequence policy id D",
+        "deployment": "maximum class probability; ties lowest index"
+      },
+      "E_label_informed_block_oracle": {
+        "diagnostic_only": true,
+        "input_history": "own realized closed-loop history",
+        "action": "at each complete block start independently recompute candidate block CE using labels offline from own incoming state; choose argmax Delta_j, ties reference offset r then lowest index; execute and carry actual state",
+        "note": "not a global sequence upper bound"
+      }
+    },
+    "evaluation_modes": {
+      "primary": "true closed-loop rollout recomputing actual recurrent history under deployed policy; no teacher forcing",
+      "optimistic_reference_history": "diagnostic separate evaluation using reference-history incoming states/features to choose action and reference-state block replay; reported separately from closed-loop"
+    },
+    "weights_private": "policy weights/thresholds frozen before evaluation group scoring; only aggregate/anonymous results public"
+  },
+  "PB_N5_ablations": {
+    "A1_ridge_without_current_inertial_or_change": {
+      "features": "[GRU state 128, age 1, normalized offset 1]=130 continuous, one-hot K, interactions 130xK; standardized policy-fit",
+      "estimator": "same as B Ridge alpha=1 fit_intercept=True"
+    },
+    "A2_ridge_without_gru_history": {
+      "features": "[current inertial 600, diff norm 1, age 1, normalized offset 1]=603 continuous, one-hot K, interactions 603xK; standardized policy-fit",
+      "estimator": "same as B Ridge alpha=1 fit_intercept=True"
+    },
+    "A3_ridge_permuted_targets": {
+      "procedure": "same features/estimator as B; within each policy-fit participant independently permute complete-block utility vectors across blocks preserving K-vector structure; permutation RNG PCG64 SeedSequence([2043,rotation,seed,K,participant_numeric_id]); input features unchanged",
+      "evaluation": "closed-loop as B"
+    },
+    "A4_mlp_vs_imitation": "compare PB-N4 C MLP utility vs D oracle-action imitation; no new training",
+    "A5_delayed_visual_availability": {
+      "delays_rows": [
+        1,
+        2
+      ],
+      "policies": [
+        "optimized_periodic_reference",
+        "B_ridge_utility_regression"
+      ],
+      "rule": "acquisition decisions concern current rows only; decision at current row b+j triggers acquisition at current row b+j (never retrospective); delivery occurs at row b+j+delay carrying that acquired row payload; if delivery row >= T_keep (end-of-stream for budget K) delivery discarded but acquisition charged/count incremented; at delivery row visual mask=1, visual embedding uses acquired row payload, age resets to 0; other rows mask=0 age increments; record acquisitions, deliveries, discarded deliveries",
+      "evaluation": "closed-loop metrics on retained rows 0..T_keep-1"
+    },
+    "A6_history_sensitivity_ridge": {
+      "procedure": "fit first-pass B Ridge from reference-history examples on policy-fit; roll out closed-loop on policy-fit only and construct second-pass examples using deployed-policy incoming states/features and candidate replay targets; pool reference-history and deployed-policy-history examples; refit Ridge once (alpha=1 fit_intercept=True, standardization recomputed on pooled policy-fit continuous features); evaluate on evaluation group closed-loop without evaluation fitting"
+    }
+  },
+  "metrics_and_statistics": {
+    "primary_metric": "participant-mean 19-class Macro-F1 (fixed label set 0..18, zero_division=0); formula mean over classes c of 2TP_c/(2TP_c+FP_c+FN_c), class term 0 when denominator 0",
+    "secondary_metrics": [
+      "foreground Macro-F1 over classes 1..18",
+      "CE natural log",
+      "accuracy",
+      "per-class recall 19",
+      "visual read counts",
+      "visual_reads_per_1000_rows",
+      "visual_acquisition_rate",
+      "throughput/evaluation rows per second recorded privately",
+      "confusion matrices 19x19 private"
+    ],
+    "aggregation": [
+      "compute per participant/seed/arm; average seeds 2027..2029 within participant first; average 10 random-offset replicates and seeds within participant first; report each budget K and rotation separately; participant-level delta = learned minus baseline after within-participant seed/replicate averaging"
+    ],
+    "paired_bootstrap": {
+      "n_draws": 10000,
+      "rng": "NumPy PCG64 seed 2041; identical bootstrap participant-index matrix per (rotation,K) reused across arms/comparisons for pairing; percentile 2.5/97.5 linear",
+      "unit": "evaluation-group participants paired; resample n_eval participants with replacement",
+      "statistics": [
+        "mean paired delta",
+        "percentile CI",
+        "positive/negative/zero counts",
+        "raw anonymous participant-level deltas (private with IDs visible only privately)",
+        "Cohen dz = mean(delta)/sample_sd(delta,ddof=1), 0 if sd=0"
+      ]
+    },
+    "reporting": {
+      "primary_prespecified_comparators": [
+        "optimized_periodic_offset",
+        "entropy_heuristic",
+        "signal_change_heuristic"
+      ],
+      "other_prespecified_baselines": [
+        "uniform_random_offset",
+        "all_fixed_periodic_offsets"
+      ],
+      "post_hoc_best_comparator": "separately reported diagnostic selecting baseline with highest participant-mean primary metric per rotation,K; never treated as prespecified",
+      "shared_training_dependence": "flag dependence across rotations because groups rotate roles; no confirmatory significance claim",
+      "empirical_gate": null,
+      "complete_all_authorized_comparisons": true
+    }
+  },
+  "limits": {
+    "max_concurrent_gpus": 2,
+    "gpu_model": "NVIDIA A6000",
+    "total_gpu_hours": 60.0,
+    "cpu_core_hours": 120.0,
+    "dataset_transfer_bytes": 8000000000,
+    "private_storage_bytes": 30000000000,
+    "public_repo_additions_bytes": 30000000,
+    "temporary_reference_bytes": 500000000
+  },
+  "prohibited": [
+    "sbj_0 feature access",
+    "additional participants",
+    "test partitions",
+    "raw video",
+    "full archive",
+    "HMC",
+    "AVE",
+    "new datasets",
+    "external model checkpoints",
+    "foundation-model training",
+    "hyperparameter searches",
+    "TTA",
+    "literature review",
+    "subsequent unauthorized experiments",
+    "committing raw data/labels/identifiable per-participant records/embeddings/logits/model weights/credentials/caches"
+  ],
+  "tolerances": {
+    "numpy_analytical_float64_atol": 1e-10,
+    "numpy_analytical_float64_rtol": 1e-10,
+    "torch_float32_forward_atol": 1e-05,
+    "torch_float32_forward_rtol": 1e-05,
+    "require_finite": true
+  }
+}

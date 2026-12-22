@@ -1,3 +1,11 @@
+# DECISION_LOG.md — Campaign PB-N3B..PB-N5 (PB-N3B COMPLETE)
+
+## PB-D-052 — PB-N3B development cohort acquisition, wrappers and frozen campaign spec (2026-12-22T01:50:15Z)
+
+- Status `VERIFIED`: campaign config frozen before predictive scoring; sbj_3..17 inertial/I3D acquired/verified; sbj_1/2 read-only reuse; no sbj_0/test/raw/combined access; groups G0–G3 and rotations frozen; new current-row-only no-retrospective wrapper and midpoint half-open conflict-rejecting label store; PB-N3A unchanged; tests 7/7, independent replay 7/7; receipt SHA `ec62de4c...`. Historical sections below preserved.
+
+---
+
 ## PB-D-051 — PB-N3A WEAR data qualification scope and bounded acquisition
 
 - **Status:** **PB-N3A COMPLETE — `VERIFIED`** (executor-only); visual extraction-internal provenance sub-item **`UNVERIFIED`** and explicitly flagged. Start/expected HEAD `eb4a953301eec78e5f784af4cef72eded5625f99`; PB-N1/PB-N2 frozen artifacts preserved unchanged. Stop after PB-N3A; no PB-N3B.
