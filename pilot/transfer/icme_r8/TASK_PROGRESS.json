@@ -1,0 +1,79 @@
+{
+  "classifications": {
+    "MULTI-CLARID_ds005795": "PARTIALLY_QUALIFIED",
+    "NeuroBOLT": "TECHNICALLY_QUALIFIED_existing_primary_only",
+    "ds002739": "PARTIALLY_QUALIFIED"
+  },
+  "counts": {
+    "ds002739_qc_csv_rows": 96,
+    "ds002739_registration_pass": "6/6",
+    "multiclarid_registration_pass": "3/3"
+  },
+  "failed_attempts": 25,
+  "final_verification": {
+    "checks_total": 81,
+    "decision": "ICME_R8_COMPLETE_INDEPENDENTLY_VERIFIED",
+    "failures_total": 0,
+    "receipt": "ICME_R8_INDEPENDENT_VERIFICATION_RECEIPT.json"
+  },
+  "schema": "icme-r8-task-progress-v1",
+  "spec_sha256": "38269065fa16bac070bcda306601c7ab961516ddde2997f5a04195ccd13ede51",
+  "stage": "ICME-R8",
+  "starting_head": "ad272d56bdac3f2cf32b4e9fc33ffc8bb5edc9de",
+  "status": "R8_COMPLETE_INDEPENDENTLY_VERIFIED",
+  "tasks": {
+    "Task0_freeze": {
+      "source_manifest_sha256": "7c68c7333cadc4489fde6608c29ed6e234a5c347988764f7a70cb3a82948a3d6",
+      "spec_sha256": "38269065fa16bac070bcda306601c7ab961516ddde2997f5a04195ccd13ede51",
+      "status": "complete"
+    },
+    "Task1_ds002739_duplication_audit": {
+      "all_48_unique_md5": 48,
+      "artifact": "R8_TASK1_SOURCE_AUDIT.json",
+      "duplicate_size_pairs": 2,
+      "full_proof_pending_complete_acquisition": true,
+      "status": "complete"
+    },
+    "Task2_ds002739_full_eeg_acquisition_qc": {
+      "all_six_files_parsed_two_ways": true,
+      "duplicate_groups": [
+        [
+          "ds002739_pilot_B_run-01",
+          "ds002739_pilot_C_run-01"
+        ],
+        [
+          "ds002739_pilot_B_run-02",
+          "ds002739_pilot_C_run-02"
+        ]
+      ],
+      "payload_bytes": 4775772471,
+      "status": "complete"
+    },
+    "Task3_lightweight_registration_and_roi": {
+      "ds002739_pass": "6/6",
+      "multiclarid_pass": "3/3",
+      "roi_independent_recompute": "R8_ROI_INDEPENDENT_RECOMPUTE.json",
+      "status": "complete_pending_verification",
+      "synthetic_checks": 12,
+      "synthetic_failures": 0
+    },
+    "Task4_multiclarid_timing_reference": {
+      "author_preprocessed_track": "QUALIFIED_DECLARED_TRACK_LIMITATIONS",
+      "car_prospective_track": "QUALIFIED_SEPARATE_TRACK_SYNTHETIC_VERIFIED",
+      "dummy_timing": "UNRESOLVED_DOCUMENTATION_SILENT",
+      "status": "complete"
+    },
+    "Task5_readiness_resources": {
+      "artifacts": [
+        "EXTERNAL_DATASET_READINESS.csv",
+        "FULL_COHORT_RESOURCE_ESTIMATES.md",
+        "RESOURCE_LEDGER.md"
+      ],
+      "status": "complete"
+    },
+    "Task6_independent_verification": {
+      "checks_total": 81,
+      "status": "complete_verified"
+    }
+  }
+}

@@ -526,3 +526,7 @@ training or full-cohort extraction artifacts. STOP after P6-A1.
 ## ICME-R7 scripts (2026-12-21)
 
 - `pilot/transfer/icme_r7/r7_freeze.py`, `r7_synthetic_tests.py`, `r7_acquire_ds002739.py`, `r7_ds002739_analysis.py`, `r7_reports.py`, `icme_r7_independent_verify.py` — frozen source/allowlist, synthetic tests (43/0), selective bounded acquisition, independent ds002739 event/header/EEG-prefix analysis, reports/compatibility/resources and independent verification. No model fitting, ROI extraction or MULTI-CLARID BOLD processing.
+
+## ICME-R8 scripts (2026-12-21)
+
+- `pilot/transfer/icme_r8/r8_freeze.py`, `r8_task1_source_audit.py`, `r8_acquire.py`, `r8_eeg_full_qc.py`, `r8_multiclarid_reference_timing.py`, `r8_registration_common.py`, `r8_registration_synthetic_tests.py`, `r8_ds002739_registration.py`, `r8_finish_ds_resampling.py`, `r8_multiclarid_registration.py`, `r8_roi_independent_recompute.py`, `r8_reports.py`, `icme_r8_independent_verify.py` — technical recovery, MAT v5 independent parser, bounded acquisition, task-local SimpleITK registration/ROI extraction, CAR fixtures, readiness/resources and verification. No scientific model fitting/EEG-BOLD prediction.
