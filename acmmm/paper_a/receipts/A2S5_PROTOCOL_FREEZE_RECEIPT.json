@@ -1,0 +1,77 @@
+{
+  "schema_version": "paper_a_a2s5_protocol_freeze_receipt_v1",
+  "status": "A2S5_PROTOCOL_FROZEN_BEFORE_REAL_OUTCOME_SCORING",
+  "all_checks_passed": true,
+  "date": "2026-12-22",
+  "starting_head": "cb7bf98c01a6d8a2b02c934d11893f6f90b7a122",
+  "diagnostic_config_path": "acmmm/paper_a/A2S5_FROZEN_EXPERIMENT_CONFIG.json",
+  "frozen_config_sha256": "3f81caf41cce83f9fea66608f75b6d4b8b299a2a44128e59848c4331fb0503da",
+  "frozen_config_canonical_sha256": "1daed334352d1cc5d4f192a4039735e5ceaa0a774c9e233e5061c1220b15305e",
+  "selected_design": "FULL",
+  "dims": [
+    4,
+    8,
+    16,
+    32
+  ],
+  "budget_pcts": [
+    25,
+    50,
+    100
+  ],
+  "seeds": [
+    42,
+    1042,
+    2042,
+    3042,
+    4042
+  ],
+  "models": {
+    "U1": "Shared isotropic-L2 logistic on Z1 only",
+    "U2": "Shared isotropic-L2 logistic on Z2 only",
+    "A": "Shared isotropic-L2 logistic on XA",
+    "B": "Shared isotropic-L2 logistic on XB (additive+interaction with common penalty)",
+    "C": "Separate additive/interaction L2 penalties with exact C-infinity additive fallback",
+    "D": "Separate finite additive/interaction L2 penalties without infinity fallback",
+    "F": "Conventional training-only grouped-CV selection between A and B; exact reuse of selected A/B fit"
+  },
+  "split_manifest_private_sha256": "d29f15ab7752b10f4b3ddedf135addba224177be38d56d248cee79ef9f5c60ff",
+  "feature_pins": {
+    "prepared_mosi_private_sha256": "1331246b7face8eca3028b2d3569f2ab0d32009d2e96e46c7b064bb281ff5053",
+    "prepared_har_private_sha256": "0136b6deed9ff0f17131e43d2016e90438415db680b54352f2f3e1e08a1fd8a8",
+    "prepared_enrico_private_sha256": "4a68f91032609f43d4c19b1012d35cb4e157811ac64620f1b955bee987c8eb7f"
+  },
+  "runtime_projection_cpu_hours": 7.214363196405753,
+  "resource_caps": {
+    "cpu_core_hours": 48.0,
+    "gpu_hours": 4.0,
+    "gpu_count_max": 2,
+    "transfer_bytes": 2000000000,
+    "storage_bytes": 8589934592,
+    "package_installs": 0,
+    "track_subprocess_cpu": true,
+    "reserve_for_verification_and_closeout": true,
+    "stop_before_exceeding": true
+  },
+  "checks": {
+    "pin_preflight_receipt_sha256": true,
+    "pin_task1_data_audit_receipt_sha256": true,
+    "pin_task1_qualification_receipt_sha256": true,
+    "pin_enrico_feature_receipt_sha256": true,
+    "pin_split_manifest_receipt_sha256": true,
+    "pin_runtime_smoke_receipt_sha256": true,
+    "pin_prepared_mosi_private_sha256": true,
+    "pin_prepared_har_private_sha256": true,
+    "pin_prepared_enrico_private_sha256": true,
+    "pin_enrico_manifest_private_sha256": true,
+    "split_manifest_private_sha256_pin": true,
+    "runtime_smoke_full_feasible": true,
+    "full_design_frozen": true,
+    "starting_head_expected": true,
+    "no_experiment_jobs_or_results_before_freeze": true,
+    "enrico_reserve_sealed": true
+  },
+  "no_real_outcome_scored_before_freeze": true,
+  "enrico_reserve_receipt": "new reserve constructed without scoring; pilot zip unavailable; exposure uncertainty documented",
+  "stop_boundary": "STOP after A2-S5; no A2-S6 or additional data."
+}

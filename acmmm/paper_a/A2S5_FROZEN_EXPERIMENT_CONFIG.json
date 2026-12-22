@@ -1,0 +1,304 @@
+{
+  "schema_version": "paper_a_a2s5_frozen_experiment_config_v1",
+  "campaign": "A2-S5 Formal Multi-Dataset Real-World Validation",
+  "date": "2026-12-22",
+  "starting_head": "cb7bf98c01a6d8a2b02c934d11893f6f90b7a122",
+  "branch": "codex/acmmm-audit",
+  "official_synthetic_benchmark_only": false,
+  "real_dataset_scope": true,
+  "objective": "Establish whether fitted interaction reliance (L>0) can coexist with negative retrained interaction utility (U<0) under identical held-out observations across independent real multimedia development domains, and classify transfer of separate shrinkage, incremental utility, threats and publication readiness.",
+  "input_pins": {
+    "preflight_receipt_sha256": "0e3523facffe802c8428f9c352c5114f54c1f985cb6ee48d28d50899f27c1a8d",
+    "task1_data_audit_receipt_sha256": "f3cf8d4bf92a9f0381b354b5032f137ad35f45b29bb6a76e2ccdc12a454dd532",
+    "task1_qualification_receipt_sha256": "5f6fce249bab85d39d4aabc6d0cd97fc47c206e36d685ed75a86437ea89f744a",
+    "enrico_feature_receipt_sha256": "1307661ddf87978bf4bdb1a5656679ab5c4b9734b1feb11bbb17ba964b95456e",
+    "split_manifest_receipt_sha256": "49b0b30ae97e63531240c2cb6d94a29b2cf71f6b10d992b9439c0019a7d13ff5",
+    "split_manifest_private_sha256": "d29f15ab7752b10f4b3ddedf135addba224177be38d56d248cee79ef9f5c60ff",
+    "runtime_smoke_receipt_sha256": "cb3ad2667d9c13b291c4fe2b01e48cb5910aa69fac1f091fa88212cb8f7b82e0",
+    "prepared_mosi_private_sha256": "1331246b7face8eca3028b2d3569f2ab0d32009d2e96e46c7b064bb281ff5053",
+    "prepared_har_private_sha256": "0136b6deed9ff0f17131e43d2016e90438415db680b54352f2f3e1e08a1fd8a8",
+    "prepared_enrico_private_sha256": "4a68f91032609f43d4c19b1012d35cb4e157811ac64620f1b955bee987c8eb7f",
+    "enrico_manifest_private_sha256": "590678e5fa56cd1254298f848364c3509cd1cd38f1e54f2ed848899787730cff"
+  },
+  "datasets": {
+    "mosi_lv": {
+      "dataset": "CMU-MOSI",
+      "modalities": [
+        "language_text_GloVe300",
+        "vision_FACET_4.2_35"
+      ],
+      "K": 2,
+      "target": "y=1 iff continuous sentiment > 0",
+      "groups": "source videos from official train+valid; official test sealed and unscored",
+      "development_rows": 1497,
+      "development_groups": 61,
+      "sealed_rows": 686,
+      "sealed_videos": 31
+    },
+    "mosi_la": {
+      "dataset": "CMU-MOSI",
+      "modalities": [
+        "language_text_GloVe300",
+        "audio_COVAREP_74"
+      ],
+      "K": 2,
+      "target": "y=1 iff continuous sentiment > 0",
+      "groups": "source videos from official train+valid; official test sealed and unscored",
+      "development_rows": 1497,
+      "development_groups": 61,
+      "sealed_rows": 686,
+      "sealed_videos": 31
+    },
+    "enrico_sw": {
+      "dataset": "Enrico",
+      "modalities": [
+        "screenshot_ResNet18_512",
+        "wireframe_ResNet18_512"
+      ],
+      "K": 20,
+      "target": "20 design topics",
+      "groups": "connected components of metadata app_id plus exact wireframe/near-duplicate screenshot (dHash hamming<=2); reserve app/visual-disjoint, never feature-extracted or scored",
+      "development_rows": 1174,
+      "development_groups": 950,
+      "reserved_screens": 237,
+      "reserved_groups": 191
+    },
+    "har_ag": {
+      "dataset": "UCI HAR",
+      "modalities": [
+        "accelerometer_raw_144",
+        "gyroscope_raw_72"
+      ],
+      "K": 6,
+      "target": "activity 0..5",
+      "groups": "participants; official train 21 participants development, official test 9 participants sealed and unscored",
+      "development_rows": 7352,
+      "development_groups": 21,
+      "sealed_rows": 2947
+    }
+  },
+  "sealed_roles": {
+    "mosi_official_test_sealed": true,
+    "har_official_test_sealed": true,
+    "enrico_new_reserve_sealed": true,
+    "reason": "No sealed test/reserve scoring; only nested grouped development evaluation.",
+    "enrico_pilot_exposure": "PaperA_real_data_pilot.zip unavailable; new reserve constructed without outcomes; pilot exposure uncertainty documented; no confirmation claims."
+  },
+  "design": {
+    "selected_design": "FULL",
+    "runtime_smoke_projection_hours": 7.214363196405753,
+    "dims": [
+      4,
+      8,
+      16,
+      32
+    ],
+    "budget_pcts": [
+      25,
+      50,
+      100
+    ],
+    "seeds": [
+      42,
+      1042,
+      2042,
+      3042,
+      4042
+    ],
+    "outer_folds": 5,
+    "inner_folds": 3,
+    "models": {
+      "U1": "Shared isotropic-L2 logistic on Z1 only",
+      "U2": "Shared isotropic-L2 logistic on Z2 only",
+      "A": "Shared isotropic-L2 logistic on XA",
+      "B": "Shared isotropic-L2 logistic on XB (additive+interaction with common penalty)",
+      "C": "Separate additive/interaction L2 penalties with exact C-infinity additive fallback",
+      "D": "Separate finite additive/interaction L2 penalties without infinity fallback",
+      "F": "Conventional training-only grouped-CV selection between A and B; exact reuse of selected A/B fit"
+    },
+    "outer_fold_mapping": "seed list element k corresponds to outer fold k; every development group appears exactly once in an outer evaluation fold across the five folds. Repeated seeds are fold-specific, never independent replicate samples.",
+    "primary_preprocessing": "raw_centered_pca",
+    "preprocessing_definitions": {
+      "missing_values": "Non-finite raw entries retained as NaN in private features; per fit split, impute each feature by training-only median (NaN ignored; 0 if all missing). Never fit imputation on validation/evaluation.",
+      "raw_centered_pca": "Per modality block, fit sklearn PCA(n_components=d, svd_solver='full') on imputed training rows only; transform training/validation/evaluation. Centering by PCA training mean; no feature variance scaling.",
+      "block_zscore_pca": "Sensitivity preprocessing: after training-only median imputation, z-score each feature within its modality block using training mean and population std (ddof=0, floor 1e-8), then training-only PCA(n_components=d, svd_solver='full').",
+      "input_construction": "Z1 and Z2 are the d-dimensional PCA scores; XA=[Z1,Z2] (2d), Xint=outer product flattened (d*d), XB=[XA,Xint] (2d+d*d). No evaluation labels enter imputation, scaling or PCA.",
+      "pca_support": "All modality blocks have >=32 features and support d in {4,8,16,32}."
+    },
+    "lambda_grid": [
+      0.01,
+      0.1,
+      1.0,
+      10.0,
+      100.0,
+      1000.0,
+      10000.0,
+      100000.0
+    ],
+    "interaction_grid": "C: finite lambda_add x finite lambda_int (8x8) plus infinity column per lambda_add (72 candidates). D: 8x8 finite candidates only. Diagonal finite lambda_add=lambda_int reuses shared XB fit; C infinity reuses shared XA fit; off-diagonal finite pairs are separate fits (56 per inner fold).",
+    "candidate_order": "Rows lambda_add ascending; columns lambda_int ascending then infinity for C; flattened row-major argmin with first index on exact ties. F chooses A on tie.",
+    "objective_and_solver": "Reuse A2-S4 verified summed-NLL + 0.5*sum(lambda_j*||coef_j||^2) objectives with unpenalized intercepts and existing frozen solvers/fallback policies; feature coding fixed; cold-start deterministic fits; no solver/objective modification.",
+    "selection_metric": "Group-balanced mean validation NLL: within each inner-validation group compute mean NLL over its samples; selection score is the sum over inner folds of mean group NLL (all inner-validation groups appear exactly once). Selection uses inner-training-only imputation/PCA.",
+    "nested_rule": "For each outer fold and budget, selected outer-training groups are split into 3 group-disjoint inner folds; imputation/PCA and all penalties are fit/selected only on inner training groups; outer refit uses selected budget training groups only with imputation/PCA fit on those groups; outer evaluation uses held-out fold groups untouched.",
+    "budget_rule": "Budget pct of eligible outer-training groups sampled deterministically by stratified group selection preserving rare-class group coverage; frozen in private split manifest SHA d29f15...; budgets nested conceptually by fraction (separate deterministic selection per pct/fold seed).",
+    "matched_search_sensitivity": {
+      "applies": "raw_centered_pca, budget_pct=100 only, all tasks and dims and folds",
+      "matched_grid_36": "36-point log-spaced grid = 30 geomspace(0.01,100000) plus the 8 primary grid values; A_matched and B_matched selected at budget-matched 36-candidate searches; F_matched selects A_matched vs B_matched (72 union candidates, tie A); C/D retain native 72/64 candidate grids."
+    },
+    "feature_block_normalization_sensitivity": {
+      "applies": "block_zscore_pca at budget_pct=100 only, all tasks and dims and folds; full nested selection/refit pipeline rerun under z-score preprocessing."
+    }
+  },
+  "experimental_pipeline": {
+    "job_keys": "task x outer_fold x dim x budget_pct x preprocessing_variant; raw_centered_pca includes matched sensitivity at budget100; block_zscore_pca runs base models at budget100.",
+    "outer_models": [
+      "U1",
+      "U2",
+      "A",
+      "B",
+      "C",
+      "D",
+      "F"
+    ],
+    "matched_outer_models": [
+      "A_matched",
+      "B_matched",
+      "F_matched"
+    ],
+    "interaction_removal": "Without refitting, remove fitted interaction contribution from B/C/D (and B_matched in matched sensitivity); evaluate unchanged fitted additive+intercept logits on identical outer evaluation rows. For K>2 use zero-sum class-centered logit gauge for component norms; interaction removal leaves softmax predictions unchanged when interaction is zero.",
+    "reported_metrics": [
+      "NLL",
+      "balanced_accuracy",
+      "accuracy",
+      "Brier",
+      "ECE_10bin",
+      "binary_AUROC",
+      "binary_average_precision",
+      "binary_calibration_intercept_slope",
+      "coefficient_norms",
+      "effective_df",
+      "selected_penalties",
+      "parameter_count",
+      "fallback_frequency",
+      "training_and_inference_costs"
+    ],
+    "metric_definitions": {
+      "nll": "mean per-observation negative log-likelihood",
+      "brier": "binary mean((p1-y)^2); multiclass mean sum_k (p_k - 1[y=k])^2",
+      "ece_10bin": "10 equal-width bins [0,1] last inclusive; binary using p(y=1); multiclass using top-label confidence and correctness",
+      "binary_calibration": "A2-S4D frozen deterministic Newton logistic recalibration y ~ intercept + slope*logit(clip(p1,1e-12,1-1e-12)); report intercept, slope, convergence",
+      "auroc_ap": "binary AUROC (average ranks) and average precision (stepwise), only for K=2",
+      "effective_df": "Class-averaged working-weight trace(G(G+Lambda)^-1) with unpenalized intercept: for K=2 equals verified A2-S4 binary effective_df; for K>2 average Bernoulli working weights w_i = mean_k P_ik(1-P_ik) over classes used in one trace with slope penalty vector. Binary uses existing verified A2-S3R effective_df.",
+      "group_metrics": "Primary inference averages losses within independent group first (equal group weight); observation-weighted metrics reported descriptively."
+    }
+  },
+  "primary_estimands": {
+    "L_B": "Group-mean NLL(interaction-removed B) - NLL(full B); positive means fitted B relies on interaction.",
+    "U_B": "Group-mean NLL(retrained A) - NLL(full B); negative means B improves on retrained additive A.",
+    "analogous_C_D": "Same definitions for C and D (plus B_matched in matched sensitivity).",
+    "directional_disagreement": "Requires simultaneous statistical evidence L>0 and U<0; practical magnitude assessed separately using 0.005 nats threshold separately for L and U (mean L>=0.005 and mean U<=-0.005 flags; not required to label statistical evidence)."
+  },
+  "statistics": {
+    "unit": "Independent development group (source video, app/visual component, participant); paired evaluation groups share identical held-out observations across models within a cell. Repeated seeds/folds are not independent; each group is held out once per condition.",
+    "interval": "Two-sided paired Student-t interval on group-level paired differences, df=G-1, sample SD(ddof=1)/sqrt(G).",
+    "practical_threshold_nats": 0.005,
+    "families": {
+      "primary_B_reliance_utility": {
+        "cells": "4 tasks x 4 dims x 3 budgets =48",
+        "estimands": [
+          "L_B",
+          "U_B"
+        ],
+        "M": 96,
+        "adjustment": "Bonferroni two-sided familywise 95%",
+        "decision": "simultaneous statistical support iff adjusted 95% CI lower bound L_B > 0 AND adjusted 95% CI upper bound U_B < 0"
+      },
+      "secondary_C_D_reliance_utility": {
+        "cells": "48 per model x models C,D",
+        "estimands": [
+          "L_model",
+          "U_model"
+        ],
+        "M": 192,
+        "adjustment": "Bonferroni two-sided familywise 95%"
+      },
+      "secondary_C_model_contrasts": {
+        "cells": "48 x comparators A,B,D,F",
+        "contrast": "delta = NLL(comparator) - NLL(C); positive favors C",
+        "M": 192,
+        "adjustment": "Bonferroni two-sided familywise 95%"
+      },
+      "sensitivity_block_zscore_primary": {
+        "cells": "4 tasks x 4 dims at budget100 only =16",
+        "estimands": [
+          "L_B",
+          "U_B"
+        ],
+        "M": 32,
+        "adjustment": "Bonferroni two-sided familywise 95%"
+      },
+      "sensitivity_matched": {
+        "cells": "4 tasks x 4 dims at budget100 only =16",
+        "estimands": [
+          "L_Bmatched",
+          "U_Bmatched"
+        ],
+        "plus": "C vs A_matched/B_matched/F_matched deltas (comparator-C)",
+        "M": 80,
+        "adjustment": "Bonferroni two-sided familywise 95%"
+      }
+    },
+    "secondary_reporting": "All other metrics and unadjusted 95% intervals are descriptive/exploratory.",
+    "dataset_classification": {
+      "per_task": "For each dataset-task/variant, count primary cells (of 12 for primary; of 4 for budget100 sensitivities) with simultaneous adjusted support; label DIRECTIONAL_DISAGREEMENT_SUPPORTED_AT_LEAST_ONE_CELL if count>=1 else NOT_SUPPORTED; separately report practical-both count.",
+      "across_datasets": "Report count of the four dataset-tasks with >=1 supported primary cell: 4 SUPPORTED_IN_ALL_FOUR_DATASET_TASKS; 2-3 SUPPORTED_IN_MULTIPLE_DATASET_TASKS; 1 SUPPORTED_IN_ONE_DATASET_TASK; 0 NOT_SUPPORTED."
+    },
+    "no_forced_positive": true
+  },
+  "verification_requirements": {
+    "independent_zero_production_import_replay": true,
+    "independent_dataset_identity_and_feature_checks": true,
+    "independent_split_isolation_and_leakage_rejection": true,
+    "representative_independent_refits_and_selection_penalty_checks": true,
+    "prediction_interaction_removal_metric_inference_replay": true,
+    "synthetic_positive_negative_controls": true,
+    "fail_closed_tamper_controls": true,
+    "regression_tests": true,
+    "public_safe_commit": true,
+    "preserve_all_failures_superseded_receipts_logs": true
+  },
+  "resource_caps": {
+    "cpu_core_hours": 48.0,
+    "gpu_hours": 4.0,
+    "gpu_count_max": 2,
+    "transfer_bytes": 2000000000,
+    "storage_bytes": 8589934592,
+    "package_installs": 0,
+    "track_subprocess_cpu": true,
+    "reserve_for_verification_and_closeout": true,
+    "stop_before_exceeding": true
+  },
+  "prohibitions": [
+    "sealed test/reserve scoring",
+    "backbone retraining",
+    "external datasets beyond authorized three",
+    "historical protocol changes",
+    "LSMI",
+    "A2-S2 selector revival",
+    "A2-S6",
+    "unrelated branches",
+    "optimizing for positive results",
+    "removing negative datasets",
+    "retrospective progression criteria changes"
+  ],
+  "reporting_requirements": [
+    "one integrated scientific report",
+    "publication-ready comparison matrices",
+    "visualizations",
+    "classify reliance-utility disagreement across datasets",
+    "classify transfer of separate shrinkage benefits",
+    "classify incremental utility over additive and conventional CV",
+    "remaining threats to validity and publication readiness"
+  ],
+  "stop_boundary": "STOP after A2-S5; no A2-S6 or additional data."
+}

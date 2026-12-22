@@ -1,0 +1,183 @@
+{
+  "schema_version": "paper_a_a2s5_runtime_smoke_receipt_v1",
+  "status": "A2S5_RUNTIME_SMOKE_COMPLETE",
+  "date": "2026-12-22",
+  "starting_head": "cb7bf98c01a6d8a2b02c934d11893f6f90b7a122",
+  "smoke_inputs": "separate synthetic random arrays; no real features or labels used",
+  "shapes": {
+    "mosi_lv": {
+      "K": 2,
+      "n_inner": 800
+    },
+    "mosi_la": {
+      "K": 2,
+      "n_inner": 800
+    },
+    "enrico_sw": {
+      "K": 20,
+      "n_inner": 620
+    },
+    "har_ag": {
+      "K": 6,
+      "n_inner": 3900
+    }
+  },
+  "fit_times_cpu_s": {
+    "mosi_lv": {
+      "4": {
+        "shared_d": 0.0012541630000000303,
+        "shared_2d": 0.0012657220000000802,
+        "shared_full": 0.0013495119999999972,
+        "separate_full": 0.0021930039999999984
+      },
+      "8": {
+        "shared_d": 0.0013046519999999617,
+        "shared_2d": 0.0013435619999999648,
+        "shared_full": 0.001663321999999967,
+        "separate_full": 0.0034738859999999816
+      },
+      "16": {
+        "shared_d": 0.0013113029999999304,
+        "shared_2d": 0.0013063220000000264,
+        "shared_full": 0.002595155000000071,
+        "separate_full": 0.007107312000000032
+      },
+      "32": {
+        "shared_d": 0.001338891999999925,
+        "shared_2d": 0.0015600920000000684,
+        "shared_full": 0.006371749000000038,
+        "separate_full": 0.020829237000000056
+      }
+    },
+    "mosi_la": {
+      "4": {
+        "shared_d": 0.0012547230000000686,
+        "shared_2d": 0.001231992000000015,
+        "shared_full": 0.001274392000000013,
+        "separate_full": 0.002686184999999952
+      },
+      "8": {
+        "shared_d": 0.0012261620000000306,
+        "shared_2d": 0.0011484219999999823,
+        "shared_full": 0.0015798009999999918,
+        "separate_full": 0.003518193000000003
+      },
+      "16": {
+        "shared_d": 0.0013185629999999948,
+        "shared_2d": 0.0013537220000000572,
+        "shared_full": 0.00267094499999998,
+        "separate_full": 0.007633251999999979
+      },
+      "32": {
+        "shared_d": 0.0017975550000000062,
+        "shared_2d": 0.0015400039999999837,
+        "shared_full": 0.006212800000000018,
+        "separate_full": 0.019190371000000095
+      }
+    },
+    "enrico_sw": {
+      "4": {
+        "shared_d": 0.011175218000000209,
+        "shared_2d": 0.013648701000000152,
+        "shared_full": 0.028315198999999902,
+        "separate_full": 0.04798437099999986
+      },
+      "8": {
+        "shared_d": 0.009481281000000008,
+        "shared_2d": 0.015183912999999993,
+        "shared_full": 0.02991306199999988,
+        "separate_full": 0.08789715300000012
+      },
+      "16": {
+        "shared_d": 0.019102219000000087,
+        "shared_2d": 0.017770188000000076,
+        "shared_full": 0.08742875200000011,
+        "separate_full": 0.21064149899999984
+      },
+      "32": {
+        "shared_d": 0.01838071600000024,
+        "shared_2d": 0.02361033800000012,
+        "shared_full": 0.15406328899999977,
+        "separate_full": 0.6380498819999998
+      }
+    },
+    "har_ag": {
+      "4": {
+        "shared_d": 0.025819611000000187,
+        "shared_2d": 0.04804017599999977,
+        "shared_full": 0.06334473400000018,
+        "separate_full": 0.13792797100000076
+      },
+      "8": {
+        "shared_d": 0.045579196000000266,
+        "shared_2d": 0.053568955999999446,
+        "shared_full": 0.09669921800000036,
+        "separate_full": 0.2117394749999999
+      },
+      "16": {
+        "shared_d": 0.06981623700000039,
+        "shared_2d": 0.0677146070000001,
+        "shared_full": 0.3306187170000001,
+        "separate_full": 0.5000961469999998
+      },
+      "32": {
+        "shared_d": 0.07335207200000049,
+        "shared_2d": 0.09374447700000044,
+        "shared_full": 1.2501732379999986,
+        "separate_full": 3.991581868000001
+      }
+    }
+  },
+  "projection_method": "per-condition fit counts: inner 3 folds x (8 A + 8 B + 16 U + 56 C/D finite separate) + outer 6; normalization sensitivity at budget100 reruns base; matched search at budget100 adds 56 shared fits/inner fold; 10% orchestration x 1.05 solver conservative factor",
+  "projections": {
+    "full": {
+      "by_task_cpu_hours": {
+        "mosi_lv": 0.0433303593800001,
+        "mosi_la": 0.04269221013750009,
+        "enrico_sw": 1.1976340502665,
+        "har_ag": 5.930706576621753
+      },
+      "total_cpu_hours": 7.214363196405753,
+      "dims": [
+        4,
+        8,
+        16,
+        32
+      ],
+      "budget_pcts": [
+        25,
+        50,
+        100
+      ],
+      "conditions_primary": 240,
+      "conditions_norm_sensitivity": 80,
+      "conditions_matched_sensitivity": 80
+    },
+    "reduced": {
+      "by_task_cpu_hours": {
+        "mosi_lv": 0.023229162215875024,
+        "mosi_la": 0.021906240981625094,
+        "enrico_sw": 0.654424959390125,
+        "har_ag": 3.8386693896127513
+      },
+      "total_cpu_hours": 4.538229752200376,
+      "dims": [
+        8,
+        32
+      ],
+      "budget_pcts": [
+        50,
+        100
+      ],
+      "conditions_primary": 80,
+      "conditions_norm_sensitivity": 40,
+      "conditions_matched_sensitivity": 40
+    }
+  },
+  "cpu_cap_hours": 48.0,
+  "reserve_cpu_hours_for_verification_closeout": 12.0,
+  "full_feasible_with_reserve": true,
+  "selected_design": "FULL",
+  "smoke_wall_s": 20.5871000289917,
+  "smoke_cpu_s": 20.017555833
+}
