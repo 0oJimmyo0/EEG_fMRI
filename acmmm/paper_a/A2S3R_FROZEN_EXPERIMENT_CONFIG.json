@@ -1,0 +1,312 @@
+{
+  "schema_version": "paper_a_a2s3r_frozen_experiment_config_v3",
+  "stage": "A2-S3R Regularization and Interaction-Capacity Robustness",
+  "date": "2026-12-21",
+  "starting_head": "8b1946d20ba150c1dd066b6f615ceda9ba13e728",
+  "scope_preflight_sha256": "ba894c6edf110a756c9013a7faed01c551e877bb97de076bf55e3863903bab34",
+  "task1_verification_receipt_sha256": "e0c1a7342c743f4bf56ce00124d104dcc376cb24ee29d062808a713ec9894593",
+  "synthetic_only": true,
+  "prohibitions": [
+    "no real datasets/participants/benchmark payloads",
+    "no new checkpoints/backbone training",
+    "no new package installation/environment modification",
+    "no LSMI optimization/refit",
+    "no confirmation access",
+    "no selector development or revival of A2-S2 heuristic",
+    "no A2-S4 or unrelated branches",
+    "no historical protocol modification/execution",
+    "no GPU work",
+    "no post-scoring threshold changes"
+  ],
+  "historical_status_preserved": {
+    "gate_i": "GATE_I_DESCRIPTIVE_SCREENING_NOT_MET",
+    "gate_d_scientifically_established": false,
+    "a2l_final_classification": "NOT_QUALIFIED",
+    "a2m_classification": "PARTIALLY_READY",
+    "a2h_classification": "PARTIALLY_READY",
+    "a2s1_status": "A2_S1_COMPLETE_VERIFIED_STOP_AFTER_A2S1",
+    "a2s2_status": "A2_S2_COMPLETE_VERIFIED_STOP_AFTER_A2S2",
+    "a2s2_decision": "SCREENING_DOES_NOT_PROGRESS",
+    "a2s3_status": "A2_S3_COMPLETE_VERIFIED_STOP_AFTER_A2S3",
+    "a2s3_recommendation": "INFORMATION_PRESERVING_REPRESENTATION_REVERSAL_ESTABLISHED",
+    "a2s3_fixed_conclusion": "OPPOSITE_SIGNIFICANT_REVERSAL_ESTABLISHED_WITH_PRACTICAL_ADVANTAGES",
+    "a2s3_tuned_conclusion": "REVERSAL_SURVIVES_TUNED_REGULARIZATION",
+    "til2_blocked": true
+  },
+  "official_references_and_environment": {
+    "scipy_reference": "https://github.com/scipy/scipy",
+    "scipy_docs": "https://docs.scipy.org/doc/scipy-1.17.0/reference/optimize.minimize-lbfgsb.html",
+    "scipy_version": "1.17.0",
+    "sklearn_reference": "https://github.com/scikit-learn/scikit-learn",
+    "sklearn_docs": "https://scikit-learn.org/1.8/modules/generated/sklearn.linear_model.LogisticRegression.html",
+    "sklearn_version": "1.8.0",
+    "numpy_version": "2.4.2",
+    "python_version": "3.11.4",
+    "platform": "Linux-5.14.0-741.29.1.el9_9.x86_64-x86_64-QEMU_Virtual_CPU_version_2.5+-with-glibc2.37",
+    "thread_policy": "single-thread BLAS/OpenMP/MKL/NUMEXPR=1 for deterministic CPU accounting",
+    "source_notes": [
+      "SciPy minimize(method='L-BFGS-B', jac=True, options gtol/ftol/maxiter/maxls) objective+gradient API verified from official SciPy 1.17.0 docs and installed source.",
+      "scikit-learn LogisticRegression C=1/lambda, solver='lbfgs', fit_intercept=True, tol/max_iter/random_state API verified from official 1.8 docs and installed source; A2-S3 mean-NLL equivalence reused.",
+      "A2-S3 historical environment versions in its frozen config are preserved unchanged; A2-S3R records actual runtime versions above."
+    ],
+    "historical_a2s3_config_sha256": "8a6ebccf57ba865ea5a2f96074d900ccd07867fc363ffe68e44f1e21e3353248"
+  },
+  "task1_learners_and_controls": {
+    "reuse_verified_generators_and_designs": "A2-S3 base distributions, Q/P and independent generators, nested Gaussian nuisance construction, feature coding, summed NLL and evaluation loss reused unchanged.",
+    "models": {
+      "A_additive": {
+        "features": "intercept unpenalized plus slopes [Z1,Z2] (length 2d)",
+        "objective": "J_A = summed training NLL + (lambda/2)||w_add||_2^2"
+      },
+      "B_bilinear_shared": {
+        "features": "intercept unpenalized plus slopes [Z1,Z2,vec(Z1 outer Z2)] row-major cross terms (length 2d+d^2)",
+        "objective": "J_B = summed training NLL + (lambda/2)(||w_add||_2^2 + ||W_int||_F^2)"
+      },
+      "C_bilinear_separate": {
+        "features": "same as B; blocks additive=[Z1,Z2] length 2d and interaction=vec(Z1 outer Z2) length d^2",
+        "objective": "J_C = summed training NLL + (lambda_add/2)||w_add||_2^2 + (lambda_int/2)||W_int||_F^2",
+        "additive_fallback": "lambda_int=+infinity forces W_int=0 exactly and fits additive objective with lambda_add (exact A learner fallback)"
+      },
+      "common": "summed NLL, unpenalized intercept, frozen feature coding, no coordinate-wise normalization/preprocessing of inputs",
+      "parameter_counts": "A total 1+2d; B/C total 1+2d+d^2=(d+1)^2"
+    },
+    "penalty_grids": {
+      "expanded_lambda_grid_sorted": [
+        0.01,
+        0.1,
+        1.0,
+        10.0,
+        100.0,
+        1000.0,
+        10000.0,
+        100000.0
+      ],
+      "reference_a2s3_lambda_grid_sorted": [
+        0.1,
+        1.0,
+        10.0,
+        100.0
+      ],
+      "c_lambda_add_grid_sorted": [
+        0.01,
+        0.1,
+        1.0,
+        10.0,
+        100.0,
+        1000.0,
+        10000.0,
+        100000.0
+      ],
+      "c_lambda_int_grid_sorted_finite_then_infinity": [
+        0.01,
+        0.1,
+        1.0,
+        10.0,
+        100.0,
+        1000.0,
+        10000.0,
+        100000.0,
+        "inf"
+      ],
+      "c_candidate_order": "lambda_add ascending outer; lambda_int ascending finite inner with infinity last",
+      "c_candidate_count": 72,
+      "tie_breaking": "select minimum total held-out CV NLL; exact tie selects first candidate in frozen sorted order (A/B smallest lambda; C smallest lambda_add then smallest finite lambda_int before infinity)"
+    },
+    "solvers": {
+      "A_B_primary": "sklearn LogisticRegression(penalty='l2', C=1/lambda, solver='lbfgs', fit_intercept=True, tol=1e-10, max_iter=5000, random_state=0) on summed objective equivalent to (1/(lambda*n)) J",
+      "A_B_fallback": "if ConvergenceWarning or nonfinite or summed-gradient infinity-norm > 1e-4, refit same objective with frozen SciPy L-BFGS-B from zero: method='L-BFGS-B', jac=True, gtol=1e-11, ftol=0.0 (gtol-only termination), maxiter=5000, maxls=100; if that result is not valid (nonfinite or summed grad_inf>1e-4), run deterministic Newton/IRLS polish on the same exact objective from the fallback solution until grad_inf<=1e-8; validate final finite success and grad_inf<=1e-4; record every occurrence including polish iterations",
+      "C_primary": "direct SciPy L-BFGS-B on exact penalty-equivalent scalar reparameterization u_add=w_add, w_int=scale*u_int, scale=sqrt(lambda_add/lambda_int), objective sum NLL + (lambda_add/2)(||u_add||^2+||u_int||^2), analytic gradient, same gtol=1e-11, ftol=0.0 (gtol-only termination), maxiter=5000, maxls=100; recovered original coefficients and validation use exact separate-penalty objective/gradient; input features are not copied/normalized; this is a scalar solver preconditioner only",
+      "C_lambda_int_inf": "exact additive fallback through frozen A learner fitter (no interaction parameters; W_int exactly zero)",
+      "C_failures": "warm-start failure retries cold init; if cold SciPy fails, exact penalty-equivalent transformed-design sklearn LogisticRegression fallback with solver='newton-cholesky' then solver='lbfgs', tol=1e-12, max_iter=500; validate original objective/gradient; record every retry/fallback; abort if unresolved",
+      "gradient_valid_tolerance_inf_norm": 0.0001,
+      "single_class_allowed_fallback": "for single-class training/fold subset only: intercept=log((n1+1)/(n0+1)), slopes=0, converged=True recorded fallback; count by stage/family",
+      "caching": "within each draw A/B CV fold fits computed once and reused exactly for original-grid reference selection and for C lambda_int=inf (A) / lambda_int=lambda_add (B) candidate CV NLL; diagonal/infinity identities verified in Task 1",
+      "warm_starts": "C off-diagonal finite penalty pairs use snake traversal per fold from strong to weak penalties with adjacent factor<=10 moves; warm-vs-cold equivalence verified in Task 1 (objective<=1e-7, param<=1e-4, risk<=1e-5); cold retry on failure"
+    },
+    "effective_degrees_of_freedom": "trace(G (G+Lambda)^-1) with G=X_d^T W X_d, W=diag(p_i(1-p_i)), unpenalized intercept, Lambda penalty diagonal matching fitted model; C infinity uses additive design with additive penalty; computed on fitted selected full-training models",
+    "coefficient_norms": "report L2 norms of additive block [w1,w2] and interaction block vec(W) separately for selected models A/B/C",
+    "verification_evidence": "Task 1 verification receipt all checks must pass before freeze; independent replay re-verifies selected models and reduction identities"
+  },
+  "task2_prospective_experiment": {
+    "distributions": [
+      "A2S1_P_primary",
+      "A2S1_Q_primary",
+      "IND_rho0_beta1_gamma0",
+      "IND_rho0_beta1_gamma0.5",
+      "IND_rho0_beta1_gamma1"
+    ],
+    "interaction_generating_distributions": [
+      "A2S1_Q_primary",
+      "IND_rho0_beta1_gamma0.5",
+      "IND_rho0_beta1_gamma1"
+    ],
+    "additive_control_distributions": [
+      "A2S1_P_primary",
+      "IND_rho0_beta1_gamma0"
+    ],
+    "n_sizes": [
+      64,
+      256,
+      1024
+    ],
+    "dimensions": [
+      1,
+      4,
+      8,
+      16,
+      32
+    ],
+    "replicates_per_distribution_dimension_n": 50,
+    "total_scored_draws": 3750,
+    "paired_nested_design": "For each (dist,n,rep) one base sample (X1,X2,Y) and nested Gaussian nuisance matrix (31 coords/modality) generated once from fresh data seed; all d use same rows/labels and prefix eps[:,:d-1]; independent common 8192 evaluation sample shared across d/models/regimes within draw.",
+    "seeds": {
+      "data_seed_base": 2041122400,
+      "eval_seed_base": 2042122400,
+      "fold_seed_base": 2043122400,
+      "rotation_seed_base": 2044122400,
+      "pilot_seed_base": 2045122400,
+      "verification_seed_base": 2046122400,
+      "base_cell_offset_formula": "offset(dist_idx,n_idx,rep_idx)=100000*dist_idx+1000*n_idx+rep_idx; seed=base+offset; all fresh and disjoint from A2-S1/S2/S3 seed ranges",
+      "training_sampling": "same verified A2-S3 generator: rng.choice(8,size=n,p=P.reshape(-1)), decode x1_bit=idx//4,x2_bit=(idx//2)%2,y=idx%2, x_i=2bit-1; eps1=standard_normal((n,31)), eps2=standard_normal((n,31))",
+      "evaluation_sampling": "same generator with independent EVAL seed and n=8192",
+      "fold_sampling": "same stratified 3-fold assignment: per class permute indices, fold_id=rank mod 3; identical folds across all candidates/families/dimensions within base cell",
+      "rotation_matrices": "deterministic QR orthogonal Q1,Q2 per d from ROTATION_SEED_BASE+100*d and +1"
+    },
+    "evaluation": {
+      "n_eval_per_draw": 8192,
+      "common_mc_observations": "8192 independent observations per draw, common across all models/regimes/dimensions; never used for fitting/tuning/selection",
+      "loss": "per-observation Bernoulli NLL logaddexp(0,eta)-y*eta",
+      "comparison_definitions": {
+        "primary_expanded_A_vs_B": "D_AB = R_A_expanded - R_B_expanded; positive favors bilinear B, negative favors additive A",
+        "secondary_A_vs_C": "D_AC = R_A_expanded - R_C_separate; positive favors C bilinear, negative favors additive A (possible selection-induced excess risk because C contains A and B)",
+        "reference_original_A2S3_A_vs_B": "D_ref = R_A_reference - R_B_reference on same fresh draws using original A2S3 grid {0.1,1,10,100} selected by identical folds/criterion"
+      }
+    },
+    "tuning": {
+      "training_only": true,
+      "folds": 3,
+      "criterion": "fit on 2 folds, sum held-out NLL over all training observations for each candidate; minimize total CV NLL; exact tie by frozen order",
+      "primary_expanded_A": "tune lambda over expanded grid for A",
+      "primary_expanded_B": "tune lambda over expanded grid for B independently",
+      "secondary_C": "tune (lambda_add, lambda_int) over 8 x (8 finite + infinity) candidates independently for C using identical folds and candidate order",
+      "reference_A2S3": "A and B tuned over reference grid {0.1,1,10,100} using exact cached subset of expanded CV NLL arrays with identical folds on same fresh draws",
+      "refit": "refit selected penalty/penalty pair on all training observations for each family; C selected finite uses C solver, C selected infinity uses exact additive fallback"
+    },
+    "statistical_procedure": {
+      "replicates": 50,
+      "condition": "(distribution,n,d); 50 independent paired training draws each with independent 8192 evaluation sample",
+      "point_estimate": "mean over 50 draws of paired evaluation-sample mean loss difference",
+      "uncertainty_total": "for contrast per draw D_i with within-draw eval variance v_i (ddof=1): eval_var_component=mean_i(v_i)/(50*8192); across_var=sample_var_i(D_i,ddof=1)/50; train_var_component=max(across_var-eval_var_component,0); SE_total=sqrt(train_var+eval_var); report SE_eval and SE_train separately; same formula for marginal risks and reversal contrasts D_high-D_low using paired per-evaluation-observation contrasts across dimensions",
+      "multiplicity_families": "separate primary (expanded A vs B), secondary (A vs C), and reference (original A2S3 A vs B) families each with M=111 comparisons: 75 distribution x n x d level fusion advantages plus 36 reversal contrasts (3 interaction distributions x 3 n x 4 high d vs d=1)",
+      "multiplicity_M": 111,
+      "z_multiplicity_adjusted": 3.5086126359865424,
+      "z_unadjusted_95": 1.959963984540054,
+      "multiplicity_rule": "two-sided Bonferroni simultaneous 95% intervals z=norm.ppf(1-0.05/(2*111)); unadjusted intervals descriptive only",
+      "significance_and_practical_threshold": "significant directional advantage requires multiplicity-adjusted 95% CI excluding zero; practical threshold requires both directional absolute advantages >=0.005 nats",
+      "no_evaluation_informed_tuning_or_condition_selection": true,
+      "no_generalization_claim": "CIs quantify training-draw and evaluation MC uncertainty for frozen synthetic conditions only; report all nulls/controls/failures"
+    },
+    "reversal_qualification_criterion": {
+      "definition": "For a comparison family (primary, secondary, or reference): at least two distinct interaction-generating distributions each have at least one pair (same n in {64,256,1024}, d_high in {4,8,16,32} vs d=1) with: advantages D(d=1) and D(d_high) opposite signs; both family multiplicity-adjusted 95% CIs exclude zero; reversal contrast D(d_high)-D(d=1) adjusted 95% CI excludes zero in direction of reversal; and both |advantages| >=0.005 nats.",
+      "thresholds_frozen_unchanged_from_a2s3": true
+    },
+    "classification_rules_fixed_before_outcomes": {
+      "independent_flags": {
+        "P": "expanded-grid A vs expanded-grid B reversal criterion met",
+        "S": "expanded-grid A vs separately regularized C reversal criterion met",
+        "R": "original A2S3-grid A vs B reversal criterion met on these fresh paired draws"
+      },
+      "independent_comparison_labels": {
+        "primary_expanded_shared": "ROBUST_TO_EXPANDED_SHARED_REGULARIZATION if P else NOT_ROBUST_TO_EXPANDED_SHARED_REGULARIZATION",
+        "secondary_separate": "ROBUST_TO_SEPARATE_REGULARIZATION if S else NOT_ROBUST_TO_SEPARATE_REGULARIZATION"
+      },
+      "overall_classification": [
+        "if P and S: ROBUST_TO_SEPARATE_REGULARIZATION",
+        "elif P and not S: REGULARIZATION_DEPENDENT",
+        "elif (not P) and S: INCONCLUSIVE",
+        "elif (not P) and (not S) and R: REGULARIZATION_DEPENDENT",
+        "else: INCONCLUSIVE"
+      ],
+      "selection_induced_excess_risk_note": "C contains A (lambda_int=infinity) and B (equal penalties); report per-condition R_C vs R_A and selected penalties; negative D_AC (C worse than A) is selection-induced excess risk, not failure of C implementation; disappearance of reversal because C selects additive/shrunk interactions at high d is separate interaction shrinkage. Never treat disappearance as implementation failure.",
+      "residual_boundary_truncation_reporting": "report selected penalty boundary frequencies at min/max for A/B/C and reference, infinity/diagonal C selection frequencies, and per-dimension/n/distribution boundary patterns; do not alter decision thresholds for boundary reasons",
+      "no_threshold_changes_after_scoring": true
+    },
+    "rotation_invariance_subset": {
+      "cells": [
+        {
+          "distribution": "A2S1_P_primary",
+          "n": 64,
+          "d": 32
+        },
+        {
+          "distribution": "A2S1_Q_primary",
+          "n": 256,
+          "d": 8
+        },
+        {
+          "distribution": "IND_rho0_beta1_gamma0",
+          "n": 256,
+          "d": 4
+        },
+        {
+          "distribution": "IND_rho0_beta1_gamma0.5",
+          "n": 1024,
+          "d": 16
+        },
+        {
+          "distribution": "IND_rho0_beta1_gamma1",
+          "n": 256,
+          "d": 32
+        }
+      ],
+      "draws": "all 50 paired draws per frozen cell",
+      "comparisons": "fit original and rotated training data with identical frozen pipeline for A/B/C tuned; evaluate on correspondingly rotated evaluation sample; separate penalties preserve additive and interaction L2 norms",
+      "tolerances": "selected lambda/pair exact match; max abs eta diff <=1e-4; coefficient norm diff <=1e-4; additive norm diff <=1e-4; interaction norm diff <=1e-4; risk diff <=1e-6 nats; orthogonal matrix orthogonality <=1e-12"
+    },
+    "reporting_required": [
+      "primary expanded-grid A vs B, secondary A vs C, and paired original A2S3 reference: condition-level population NLL means, paired adjusted CIs, SE_train and SE_eval separately",
+      "selected penalty frequencies and boundary counts/frequencies for A/B/C/reference, including C infinity and diagonal frequencies",
+      "additive and interaction coefficient L2 norms and effective degrees of freedom per condition/model where feasible",
+      "solver convergence diagnostics, single-class and solver fallback/retry counts, failed attempts and computational costs including training/tuning/refit/evaluation/effective-df timings",
+      "reversal matrices across all distributions x n x high-d for all three comparison families including nulls",
+      "residual boundary truncation assessment and selection-induced excess risk vs population approximation distinction",
+      "all results including failures/limitations; no threshold changes after scoring"
+    ],
+    "runtime_pilot": {
+      "status": "bounded smoke runtime pilot on separate synthetic Gaussian inputs after freeze and before substantive scoring",
+      "seed_base": 2045122400,
+      "smoke_cells": [
+        {
+          "d": 1,
+          "n": 64
+        },
+        {
+          "d": 16,
+          "n": 256
+        },
+        {
+          "d": 32,
+          "n": 1024
+        }
+      ],
+      "procedure": "for each smoke cell run full primary/secondary/reference pipeline once: A/B expanded CV+refit, C full 72-candidate cv with caching/warm starts+refit, original reference selection, common 8192 evaluation, norms and effective df, measure CPU/wall/fit counts/memory; separate smoke inputs never scoring distributions/outcomes",
+      "feasibility_gate": "projected full grid + replay + tests/closeout CPU < 16.0 core-hours and projected storage < 3 GiB; else stop before scoring without design reduction"
+    }
+  },
+  "resource_scope": {
+    "cpu_core_hours_max": 16.0,
+    "gpu_hours": 0.0,
+    "new_storage_bytes_max": 3221225472,
+    "reference_source_transfer_bytes_max": 50000000,
+    "synthetic_only": true,
+    "resource_accounting_rule": "include all failed/interrupted attempts and conservative tests/replay/reports/closeout; zero GPU hours; existing local references reused (zero new reference transfer); private stage outputs external only"
+  },
+  "verification_requirements": [
+    "Task 1 verification receipt status A2S3R_TASK1_LEARNERS_VERIFIED_BEFORE_FREEZE all checks; independent replay re-verifies Task 1 artifact hashes and selected-model reduction/rotation checks.",
+    "Runtime pilot separate synthetic smoke inputs; report measured/projected feasibility before scoring.",
+    "Formal run verifies scope/config/task1 receipt hashes, full grid coverage, determinism/draw hashes, solver diagnostics, selected penalty refits, evaluation precision, rotation subset, norms/effective df, all results including nulls/failures.",
+    "Independent zero-production-import replay reconstructs distributions/seeds/draws/hashes/folds/designs, refits A/B/C models independently with SciPy, recomputes risks/aggregates/CIs/classifications/rotation/norms/effective-df checks, and rejects tampered artifacts fail-closed.",
+    "Tests Paper A complete suite, legacy acmmm tests, legacy TIL tests; public-safe scrub; resource accounting within ceilings."
+  ],
+  "stop_boundary": "STOP after A2-S3R; no A2-S4, no real data/checkpoints/packages/GPU training/LSMI/confirmation/selector development/unrelated branches/historical protocol modification."
+}

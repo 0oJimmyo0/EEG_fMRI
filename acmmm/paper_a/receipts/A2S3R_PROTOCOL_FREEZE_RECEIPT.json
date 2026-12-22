@@ -1,0 +1,146 @@
+{
+  "schema_version": "paper_a_a2s3r_protocol_freeze_receipt_v3",
+  "status": "A2S3R_TASK2_PROTOCOL_FROZEN_BEFORE_SUBSTANTIVE_SCORING",
+  "date": "2026-12-21",
+  "all_validation_checks_passed": true,
+  "validation_checks_total": 35,
+  "validation_checks_passed": 35,
+  "validation_checks": {
+    "schema_version_correct": true,
+    "synthetic_only": true,
+    "starting_head_correct": true,
+    "scope_sha_matches_common": true,
+    "task1_receipt_sha_present": true,
+    "distributions_5_exact": true,
+    "interaction_dists_3_exact": true,
+    "additive_controls_2_exact": true,
+    "dims_exact": true,
+    "n_sizes_exact": true,
+    "reps_50_total_3750": true,
+    "n_eval_8192": true,
+    "expanded_grid_exact": true,
+    "reference_grid_exact": true,
+    "c_grid_includes_inf_exact": true,
+    "c_candidate_count_72": true,
+    "c_offdiag_56_diag_8_inf_8": true,
+    "three_comparison_families_declared": true,
+    "seeds_from_common": true,
+    "seed_uniqueness_750x3": true,
+    "seed_disjoint_from_a2s1_s2_s3": true,
+    "multiplicity_111_each_family": true,
+    "multiplicity_z_computed": true,
+    "practical_threshold_0005": true,
+    "rotation_subset_5_valid": true,
+    "classification_rules_and_labels": true,
+    "selection_excess_risk_distinction": true,
+    "no_threshold_changes_clause": true,
+    "verification_controls_declared": true,
+    "runtime_pilot_declared_3_cells": true,
+    "scipy_fallback_and_c_ftol_zero_declared": true,
+    "ab_scipy_precision_newton_polish_declared": true,
+    "resource_caps_match": true,
+    "historical_a2s3_preserved": true,
+    "stop_boundary_a2s3r_only": true
+  },
+  "starting_head": "8b1946d20ba150c1dd066b6f615ceda9ba13e728",
+  "scope_preflight_sha256": "ba894c6edf110a756c9013a7faed01c551e877bb97de076bf55e3863903bab34",
+  "task1_verification_receipt_sha256": "e0c1a7342c743f4bf56ce00124d104dcc376cb24ee29d062808a713ec9894593",
+  "public_config_sha256": "9b8905755d6bd4d95ab3f0d0b38008cf6d5e493f58239f9e7c211e9a5d670e41",
+  "config_canonical_sha256": "adad3fa064f736fc03cc49545953a43196b88055a449f95cdbdf4fc64ec03f51",
+  "frozen_before_runtime_pilot_and_substantive_scoring": true,
+  "no_prospective_scoring_performed_before_freeze": true,
+  "amendment_history": {
+    "v1_to_v2": {
+      "reason": "v2 changed SciPy L-BFGS-B fallback/A-B and C primary ftol from 1e-15 to 0.0 (gtol-only termination) after formal experiment v1 failed before writing any outputs: at distribution A2S1_P_primary n=1024 rep=19 fold=2, A expanded lambda=100000, summed objective ~473 caused sklearn gradient 1.213e-4 > frozen 1e-4 and SciPy L-BFGS-B stopped prematurely at ftol relative floor with gradient 1.213e-4; ftol=0.0 converged in 12 iterations with gradient 5.85e-9.",
+      "v1_config_sha256": "b87e7bfe137b4253aa8fa876f71379e2c5648150cec048e585a1704a38f465ef",
+      "v1_freeze_receipt_sha256": "02b28ef5f29205553d96c74de92f1465592dd119d9a91d318b228f29b01595a5",
+      "v1_task1_verification_receipt_sha256": "282b2aa8cc2584c8afa5aa9230f7946fe5ea912e5397b4bf64aa1808ef1d34a2",
+      "v1_runtime_pilot_receipt_sha256": "f2216e5fa3f67322cc32f80ddd24df12ca955b97c73f17ba6f0b6eb28dc35787",
+      "scoring_outputs_written_before_amendment": false,
+      "failed_attempt_preserved_log": "logs_v1/a2s3r_experiment_failed__v0001.log"
+    },
+    "v2_to_v3": {
+      "reason": "v3 adds deterministic Newton/IRLS polish on the same exact A/B objective when the SciPy L-BFGS-B fallback itself stops at floating-point objective resolution with grad_inf slightly >1e-4 (formal experiment v2 failed before writing any outputs at a high-n extreme-lambda fold with objective ~470.6 and gradient 1.1775e-4 even with ftol=0.0; objective-level reduction became numerically zero). Newton polish does not change objective, model, thresholds, seeds, grids, tuning, multiplicity, classification rules or caps; no scoring outputs were written before amendment; Task1 verification and runtime pilot are rerun against v3 and v1/v2 artifacts/failed logs preserved externally.",
+      "v2_config_sha256": "da1a2e9fba6eeb9a4102da702e98584a012404e58ffb453453dda13d3c2fe8a7",
+      "v2_freeze_receipt_sha256": "c629dbcea9d9171f43afda1cd6499ef1f0da4feb71f7cac5956c3b29b554dc6e",
+      "v2_task1_verification_receipt_sha256": "bd6209a0724ebced44f023d978134de08a81dd0c4ae0aacaa68f1552564e8992",
+      "v2_runtime_pilot_receipt_sha256": "485749776e5efddedfd58b6c00c1dcef223fac104790695f8fc126f95d17c3bf",
+      "scoring_outputs_written_before_amendment": false,
+      "failed_attempt_preserved_log": "logs_v1/a2s3r_experiment_failed__v0002.log",
+      "preserved_copy": "freeze_v2_preserved/preserved_experiment_failed_v0002.log"
+    }
+  },
+  "historical_receipt_hashes_preserved": {
+    "A2S3_FROZEN_EXPERIMENT_CONFIG.json": "8a6ebccf57ba865ea5a2f96074d900ccd07867fc363ffe68e44f1e21e3353248",
+    "A2S3_MATH_VERIFICATION_RECEIPT.json": "780d4218d43863e1f100522ba01399be80a138564e60736b66a7dc3bcd9cf165",
+    "A2S3_LEARNER_VERIFICATION_RECEIPT.json": "079f950201669ee6645843199ceaecfa67efb6d5d03b5133319bb2f11330e0d5",
+    "A2S3_RUNTIME_PILOT_RECEIPT.json": "66e1d6daa779ff1455423e2cd91313745e5ab501f699c0c977798abad40c3680",
+    "A2S3_EXPERIMENT_RESULTS_RECEIPT.json": "8db1131a41685a3613fe81d870850ba09fbdf9068d33f38c0cb5484e71b29274",
+    "A2S3_INDEPENDENT_REPLAY_RECEIPT.json": "7a9fbdf3f5edf9c243c2c1d5afb4601355e25cfe8bb234ade0fb21c5f2578102",
+    "A2S3_RESOURCE_ACCOUNTING_RECEIPT.json": "75d39adfd54a15f1c8f2889774a0a28c2c515a952c5e272ca7b4915471ae01e7",
+    "A2S3_FINAL_VERIFICATION_RECEIPT.json": "4f33c49847c70a28b306785f0d72e977e8b2adb0728cbf88feac3071c973d589",
+    "A2S3_SCIENTIFIC_REPORT.md": "b226f3e6267b7bb8142b28f316ac113fa10115bed81f38d16e689125989fc0cc",
+    "A2S3_PROTOCOL_FREEZE_RECEIPT.json": "d9a311ba9a859e133869c491bf0eac21b5964a670332fe6d2161e5a70337d71b"
+  },
+  "summary": {
+    "distributions": [
+      "A2S1_P_primary",
+      "A2S1_Q_primary",
+      "IND_rho0_beta1_gamma0",
+      "IND_rho0_beta1_gamma0.5",
+      "IND_rho0_beta1_gamma1"
+    ],
+    "dimensions": [
+      1,
+      4,
+      8,
+      16,
+      32
+    ],
+    "n_sizes": [
+      64,
+      256,
+      1024
+    ],
+    "replicates": 50,
+    "total_scored_draws": 3750,
+    "n_eval": 8192,
+    "expanded_lambda_grid": [
+      0.01,
+      0.1,
+      1.0,
+      10.0,
+      100.0,
+      1000.0,
+      10000.0,
+      100000.0
+    ],
+    "reference_lambda_grid": [
+      0.1,
+      1.0,
+      10.0,
+      100.0
+    ],
+    "c_candidates": 72,
+    "multiplicity_comparisons_per_family": 111,
+    "rotation_subset_cells": 5,
+    "cpu_cap_hours": 16.0,
+    "gpu_cap_hours": 0.0,
+    "storage_cap_bytes": 3221225472,
+    "reference_transfer_cap_bytes": 50000000,
+    "classification_rule": [
+      "if P and S: ROBUST_TO_SEPARATE_REGULARIZATION",
+      "elif P and not S: REGULARIZATION_DEPENDENT",
+      "elif (not P) and S: INCONCLUSIVE",
+      "elif (not P) and (not S) and R: REGULARIZATION_DEPENDENT",
+      "else: INCONCLUSIVE"
+    ]
+  },
+  "resource_summary": {
+    "cpu_seconds_self": 0.698672,
+    "wall_seconds": 0.021254539489746094,
+    "gpu_hours": 0.0,
+    "synthetic_only": true
+  },
+  "stop_boundary": "STOP after A2-S3R; no A2-S4, real data, checkpoints, packages, GPU training, LSMI, confirmation, selector development or historical protocol modification."
+}
