@@ -540,3 +540,13 @@ training or full-cohort extraction artifacts. STOP after P6-A1.
 - `pilot/transfer/icme_r9/r9_ds003768_spatial_recovery.py` — existing 3 ds003768 pilots R8-style motion/registration/DiFuMo-64 ROI + independent LS recompute (SimpleITK 2.5.7 read-only task-local reuse; private outputs only).
 - `pilot/transfer/icme_r9/r9_reports.py` — generates public-safe reports/decisions CSV/resource ledger/task progress from verified JSON outputs.
 - `pilot/transfer/icme_r9/icme_r9_independent_verify.py` — independent R9 verifier (37/0 PASS): frozen hashes, recomputed MULTI timing evidence, fieldmap/spatial outputs and independent LS, B360 support recomputation, public-safety scan, resource caps. No scientific model fitting/prediction/outcomes.
+
+## ICME-R9B scripts (2026-12-22)
+
+- `pilot/transfer/icme_r9b/r9b_task1_source_audit.py`, `r9b_task1_summary.py` — metadata-only ds007216 inventory/run/timing audit and deterministic private selection/public source audit.
+- `pilot/transfer/icme_r9b/r9b_acquire.py`, `r9b_acquire_fallbacks.py` — selective public S3 acquisition with size/MD5-ETag/SHA-256 verification (pilots, remaining selected, and predeclared same-participant first fallback runs; private detailed receipts).
+- `pilot/transfer/icme_r9b/r9b_eeg_stage.py` — MNE 1.13.2 derivative/raw verification, trigger/derivative marker correspondence, 250→200 Hz resampling, artifact/neural metrics, task period/frame labels.
+- `pilot/transfer/icme_r9b/r9b_spatial_stage.py`, `r9b_update_support.py` — memory-bounded R8-style rigid motion correction, direct EPI→MNI registration, DiFuMo-64 ROI extraction + independent LS, contamination/support QC, nuisance residualization, support-mask/public pilot refresh, private analysis-ready caches.
+- `pilot/transfer/icme_r9b/r9b_cohort_finalize.py` — cohort attrition/eligibility, deterministic roles, sealed eval partition, pair-balanced nested allocation manifest and public aggregate summary + historical-only precision.
+- `pilot/transfer/icme_r9b/r9b_pilot_report.py`, `r9b_finalize_reports.py` — pilot verification report regeneration; final public-safe report, scientific decision, resource ledger and task progress.
+- `pilot/transfer/icme_r9b/r9b_independent_verify.py` — independent verifier (raw/derivative primitives, trigger mapping, cached EEG/support/nuisance/ROI LS recomputation, cohort manifests, public-safety and resources). No model fitting/extraction/prediction in R9B.

@@ -1,0 +1,59 @@
+{
+  "classification": "READY_FOR_EXTERNAL_EXPERIMENTS",
+  "failed_attempts": 12,
+  "schema": "icme-r9b-task-progress-v1",
+  "stage": "ICME-R9B",
+  "starting_head": "48a102613f086f98454b09527da31feb70041171",
+  "status": "COMPLETE",
+  "tasks": {
+    "Task1_source_feasibility": {
+      "artifact": "DS007216_SOURCE_AUDIT.json",
+      "dataset": "ds007216 v1.2.0",
+      "selected_participants": 24,
+      "selected_payload_bytes": 17428056838,
+      "status": "complete"
+    },
+    "Task2_protocol_freeze": {
+      "amendments": [
+        "PROTOCOL_AMENDMENT_V1.md",
+        "PROTOCOL_AMENDMENT_V2.md",
+        "PROTOCOL_AMENDMENT_V3.md"
+      ],
+      "artifact": "R9B_EXTERNAL_PROTOCOL_FROZEN.json",
+      "freeze_manifest": "R9B_PROTOCOL_FREEZE_MANIFEST.json",
+      "status": "complete_frozen_before_signal_payload"
+    },
+    "Task3_pilots": {
+      "both_pass": true,
+      "payload_bytes": 1351179953,
+      "pilots": [
+        "ds007216_pilot_A",
+        "ds007216_pilot_B"
+      ],
+      "report": "PILOT_TECHNICAL_VERIFICATION.md",
+      "status": "complete"
+    },
+    "Task4_cohort_preparation": {
+      "B360_eligible": 23,
+      "B360_qualified": true,
+      "B720_eligible": 17,
+      "B720_qualified": false,
+      "attrition_reason_counts": {
+        "cardiac_residual_fail": 1
+      },
+      "fallback_runs_used": 2,
+      "processed": 24,
+      "status": "complete",
+      "summary": "R9B_COHORT_PREPARATION_SUMMARY.json",
+      "untouched_evaluation_B360": 13
+    },
+    "Task5_decision": {
+      "bounded_fallback_triggered": false,
+      "classification": "READY_FOR_EXTERNAL_EXPERIMENTS",
+      "decision_json": "R9B_SCIENTIFIC_DECISION.json",
+      "fallback_note": "ds007216 B360 primary qualified; Task5 bounded dataset fallback Gallego-Rudolf/ds002725 not triggered, no additional fallback payload/metadata inspected, no author contact; predeclared same-participant run fallbacks are recorded under Task4",
+      "independent_verification_receipt": "ICME_R9B_INDEPENDENT_VERIFICATION_RECEIPT.json",
+      "status": "complete"
+    }
+  }
+}
