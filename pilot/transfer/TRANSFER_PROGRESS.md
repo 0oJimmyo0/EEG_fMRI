@@ -1638,3 +1638,7 @@ Task 0 freeze complete; E4 synthetic 49/0 + qualification 178/0 PASS; E1/E2/E3/E
 ## ICME-R2B-R4 final status (2026-12-21)
 
 E1–E7 complete and independently verified (final receipt 137/0); E4 replay 16739/0; E1/E2/E3/E5/E6 verified; figures/tables/reports/ledger/checklist/claim matrix written under `pilot/transfer/icme_internal/`. Failed attempts privately preserved/counted. STOP after E1–E7; all historical external blockers preserved.
+
+## ICME-R5 complete (2026-12-21; STOP)
+
+Adversarial audit/reporting repair complete and independently verified (93/0) under `pilot/transfer/icme_r5/`; frozen `icme_internal/` originals preserved unchanged; E6 metric agreement and E2 closure reporting corrected additively; primary-interaction robustness, E4 adversarial audit (six B−C interactions 5 negative/0 positive/1 inconclusive), error-decomposition audit and final verified claims/results documented; no new fitting/extraction/external access; all prior external blockers preserved. STOP after ICME-R5.

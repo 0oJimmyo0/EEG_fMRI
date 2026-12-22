@@ -893,3 +893,7 @@ Researcher authorized Tasks E1–E7. Task 0 froze `MASTER_FROZEN_SPEC.json`, `IC
 ## 2026-12-21 — ICME-R2B-R4 complete (E1–E7)
 
 Internal experimental evidence package completed and independently verified (137/0). E4 matched-temporal-block CPU Ridge experiment qualified (178/0) and independently replayed (16739/0) with frozen manifest unchanged; E1–E3/E5–E7 consolidated/verified; failed attempts preserved/counted; no methodology changes. All external technical blockers from ICME-R2A and prior remain preserved; STOP after E1–E7.
+
+## 2026-12-21 — ICME-R5 adversarial audit and reporting repair complete
+
+Independently audited E6 metric agreement, E2 closure/error-decomposition, primary interaction robustness, and E4 production/replay design; corrected reporting additively under `pilot/transfer/icme_r5/` while preserving frozen `icme_internal/` originals. Corrected E6 pairwise counts (all arms N3→N6 NMSE/R² 53/54, NMSE/r 37/54; N6→N9 54/54, 30/54; Arm A both 18/18, 12/18); E2 closure 5.329070518200751e-15 not 0.0; 15/15 primary Arm A interactions zero LOO reversals separate from 79/480 sensitive; E4 six B−C interactions 5 negative/0 positive/1 inconclusive; no scientific implementation defect found; design limitations/external blockers preserved. Final verifier 93/0. STOP after ICME-R5.

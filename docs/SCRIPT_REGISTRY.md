@@ -514,3 +514,7 @@ training or full-cohort extraction artifacts. STOP after P6-A1.
 ## ICME-R2B-R4 final scripts (2026-12-21)
 
 - `icme_r2b_r4_e7_figures_tables.py`, `icme_r2b_r4_e7_reports.py`, `icme_r2b_r4_independent_verify.py` — E7 outputs and final verification (137/0).
+
+## ICME-R5 audit scripts (2026-12-21)
+
+- `pilot/transfer/icme_r5/icme_r5_task1_metric_reporting.py`, `icme_r5_task2_primary_interactions.py`, `icme_r5_task3_e4_audit.py`, `icme_r5_task4_error_decomp_audit.py`, `icme_r5_task5_submission_artifacts.py`, `icme_r5_verify_all.py` — additive audits/corrections/verification (final receipt 93/0).
