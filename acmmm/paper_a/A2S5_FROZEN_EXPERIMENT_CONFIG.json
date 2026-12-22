@@ -1,5 +1,5 @@
 {
-  "schema_version": "paper_a_a2s5_frozen_experiment_config_v1",
+  "schema_version": "paper_a_a2s5_frozen_experiment_config_v2",
   "campaign": "A2-S5 Formal Multi-Dataset Real-World Validation",
   "date": "2026-12-22",
   "starting_head": "cb7bf98c01a6d8a2b02c934d11893f6f90b7a122",
@@ -12,8 +12,8 @@
     "task1_data_audit_receipt_sha256": "f3cf8d4bf92a9f0381b354b5032f137ad35f45b29bb6a76e2ccdc12a454dd532",
     "task1_qualification_receipt_sha256": "5f6fce249bab85d39d4aabc6d0cd97fc47c206e36d685ed75a86437ea89f744a",
     "enrico_feature_receipt_sha256": "1307661ddf87978bf4bdb1a5656679ab5c4b9734b1feb11bbb17ba964b95456e",
-    "split_manifest_receipt_sha256": "49b0b30ae97e63531240c2cb6d94a29b2cf71f6b10d992b9439c0019a7d13ff5",
-    "split_manifest_private_sha256": "d29f15ab7752b10f4b3ddedf135addba224177be38d56d248cee79ef9f5c60ff",
+    "split_manifest_receipt_sha256": "f9b50f3b9bc89899f2d3caa8c8bb15e82649cf2f5bf331ffcdfbb7c5b315882c",
+    "split_manifest_private_sha256": "6eab1d2e08dd10c6215c80e7a74015e6dc9e01c4251f68beb302700cc8181f91",
     "runtime_smoke_receipt_sha256": "cb3ad2667d9c13b291c4fe2b01e48cb5910aa69fac1f091fa88212cb8f7b82e0",
     "prepared_mosi_private_sha256": "1331246b7face8eca3028b2d3569f2ab0d32009d2e96e46c7b064bb281ff5053",
     "prepared_har_private_sha256": "0136b6deed9ff0f17131e43d2016e90438415db680b54352f2f3e1e08a1fd8a8",
@@ -300,5 +300,19 @@
     "classify incremental utility over additive and conventional CV",
     "remaining threats to validity and publication readiness"
   ],
-  "stop_boundary": "STOP after A2-S5; no A2-S6 or additional data."
+  "stop_boundary": "STOP after A2-S5; no A2-S6 or additional data.",
+  "amendment_history": [
+    {
+      "version": "v2",
+      "date": "2026-12-22",
+      "status": "pre_score_amendment_before_any_real_outcome_scoring",
+      "issue": "v1 frozen config selected FULL design with budgets 25/50/100 but its pinned split manifest had been generated with only reduced budgets 50/100; dry-run detected missing budget 25 before any real experiment job was run.",
+      "fix": "Regenerated deterministic split manifest and split receipt for all FULL budgets 25/50/100; all 340 split checks passed. Updated config pin. No change to dims, budgets, seeds, folds, models, grids, preprocessing, estimands, statistical families, thresholds, or cap; zero real outcomes scored under v1 or before v2.",
+      "superseded_config_sha256": "3f81caf41cce83f9fea66608f75b6d4b8b299a2a44128e59848c4331fb0503da",
+      "superseded_freeze_receipt_sha256": "2d585a6708e367c2a2cf4bbaeb2423822c79305d025721e5b6fe09bbca3476a0",
+      "superseded_split_receipt_sha256": "49b0b30ae97e63531240c2cb6d94a29b2cf71f6b10d992b9439c0019a7d13ff5",
+      "superseded_split_manifest_sha256": "d29f15ab7752b10f4b3ddedf135addba224177be38d56d248cee79ef9f5c60ff",
+      "preserved_externally_under": "superseded_v1/"
+    }
+  ]
 }

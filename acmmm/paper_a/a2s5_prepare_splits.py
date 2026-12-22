@@ -96,7 +96,7 @@ def main() -> None:
         "seeds": list(c.SEEDS),
         "outer_folds": c.OUTER_FOLDS,
         "inner_folds": c.INNER_FOLDS,
-        "budget_pcts": list(c.REDUCED_BUDGET_PCTS),
+        "budget_pcts": list(c.FULL_BUDGET_PCTS),
         "datasets": {},
     }
     checks: list[dict[str, Any]] = []
@@ -123,7 +123,7 @@ def main() -> None:
             check(f"{task}:outer_fold{fold_idx}:eval_all_classes", min(eval_cov) > 0, eval_cov)
             check(f"{task}:outer_fold{fold_idx}:train_all_classes", min(train_cov) > 0, train_cov)
             budgets: dict[str, Any] = {}
-            for pct in c.REDUCED_BUDGET_PCTS:
+            for pct in c.FULL_BUDGET_PCTS:
                 selected = sp.select_budget_groups(all_train_groups, cc, pct, prefix=f"budget|{task}|{fold_idx}", seed=seed)
                 sel_cov = _coverage_for_groups(selected, yg, K)
                 check(f"{task}:fold{fold_idx}:budget{pct}:selected_all_classes", min(sel_cov) > 0, sel_cov)
@@ -174,7 +174,7 @@ def main() -> None:
         "status": "A2S5_SPLIT_MANIFEST_COMPLETE" if all_ok else "A2S5_SPLIT_MANIFEST_FAILED",
         "all_checks_passed": bool(all_ok), "date": "2026-12-22", "starting_head": c.EXPECTED_HEAD,
         "seeds": list(c.SEEDS), "outer_folds": c.OUTER_FOLDS, "inner_folds": c.INNER_FOLDS,
-        "reduced_budget_pcts": list(c.REDUCED_BUDGET_PCTS),
+        "budget_pcts": list(c.FULL_BUDGET_PCTS),
         "private_split_manifest_sha256": c.sha_file(mp),
         "private_split_manifest_bytes": mp.stat().st_size,
         "datasets": {

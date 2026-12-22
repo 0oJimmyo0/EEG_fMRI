@@ -49,6 +49,8 @@ def main() -> None:
         "diagnostic_config_path": "acmmm/paper_a/A2S5_FROZEN_EXPERIMENT_CONFIG.json",
         "frozen_config_sha256": c.sha_file(cfg_path), "frozen_config_canonical_sha256": c.canon(cfg),
         "selected_design": cfg["design"]["selected_design"],
+        "amendment_history": cfg.get("amendment_history", []),
+        "config_version": cfg.get("schema_version"),
         "dims": cfg["design"]["dims"], "budget_pcts": cfg["design"]["budget_pcts"],
         "seeds": cfg["design"]["seeds"], "models": cfg["design"]["models"],
         "split_manifest_private_sha256": pins["split_manifest_private_sha256"],
