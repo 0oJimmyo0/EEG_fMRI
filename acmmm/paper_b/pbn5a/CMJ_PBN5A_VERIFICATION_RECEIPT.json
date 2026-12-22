@@ -1,0 +1,58 @@
+{
+  "schema": "cmj-pbn5a-verification-receipt-v1",
+  "stage": "PB-N5A \u2014 Independent implementation fidelity audit",
+  "status": "VERIFIED",
+  "final_classification": "VERIFIED",
+  "generated_utc": "2026-12-22T05:59:57Z",
+  "frozen_spec_sha256": "48ab1834493ceac57759e21f78f5c18c07f5ad0573c964da1dce751cb90c14d3",
+  "artifact_hashes": {
+    "CMJ_PBN5A_AUDIT_REPORT.md": "9ba2481a688727e7c2e1c57f29859dc10b367b8eb7eda8b84cb57331822102ab",
+    "CMJ_PBN5A_AUDIT_ROT0_SEED2027.json": "576e23314007cb1a493b1ed955909639820a22648f7fdf4e191f6a46438a266a",
+    "CMJ_PBN5A_AUDIT_ROT0_SEED2028.json": "ff0aa391681a2235a3326765548af1f04b03a37818a0c7362e7ef8adc1428324",
+    "CMJ_PBN5A_AUDIT_ROT0_SEED2029.json": "cb43b39eb990f3ae2e12420758b4c3aea511ea01a81a8bcb2a43c726b2cb9690",
+    "CMJ_PBN5A_AUDIT_ROT1_SEED2027.json": "305f69d8021b8a13c71a9c9c86e3c2b4221dcd93285740c21d6d5b260ddce4e0",
+    "CMJ_PBN5A_AUDIT_ROT1_SEED2028.json": "ea11b9b6241fb745cbed181e2864fe28e55add12453f12ca36892bd3834ca0d1",
+    "CMJ_PBN5A_AUDIT_ROT1_SEED2029.json": "2993f669785b3f61772419cfb9fdaa569dc08319785b82735ee6d4d346a0c1e0",
+    "CMJ_PBN5A_AUDIT_ROT2_SEED2027.json": "d3d58d75eb281f3c36521fa0ba030aa2df10cf5f3fc55406aace36f8b9d163b2",
+    "CMJ_PBN5A_AUDIT_ROT2_SEED2028.json": "152d804c978f8159491ccfe8a4adfb1dad60c2e309d238a4feb7af76b90c49a1",
+    "CMJ_PBN5A_AUDIT_ROT2_SEED2029.json": "9d7fb72978fc5328d46396b8f469d051444f1f03e89e8533d4fab30e5bb08fa8",
+    "CMJ_PBN5A_AUDIT_ROT3_SEED2027.json": "36f0a4800c1b1e2b59877bba60c0e3c165dee784773a750614526974684d4281",
+    "CMJ_PBN5A_AUDIT_ROT3_SEED2028.json": "950e8f0a052ac8a2fce94ada154049748eb10e37f9b504338d4f56f58d4422e4",
+    "CMJ_PBN5A_AUDIT_ROT3_SEED2029.json": "6d9b4a694c7286d43163aae7a442d3cd7e8e2d9329b8807eea01d7c7ae66c2ba",
+    "CMJ_PBN5A_F_CAMPAIGN_SPEC_FROZEN.json": "48ab1834493ceac57759e21f78f5c18c07f5ad0573c964da1dce751cb90c14d3",
+    "CMJ_PBN5A_F_CHECKLIST.json": "fca97027201e35a778b0fb013096a63f82d66fea5f42e25eab707cf0696baf1b",
+    "CMJ_PBN5A_METADATA_AUDIT_RECEIPT.json": "b4b4b97c40c4b4c0094083485cd0cb62bec52c25a407093647ef49d9b30cfe40",
+    "CMJ_PBN5A_RESULTS.json": "7afae0493e6a949d0602e8138c2e7ffc3920f2cc30198894687555e817f83d1c",
+    "aggregate_pbn5a.py": "de2d5dad8881fdef1d7a72e587c5c25a524fd7a1f7edfc8195a37ac7187793b0",
+    "independent_audit_pbn5a.py": "1903b3fec61e1350898246e969db30ee8281597d58544bb10e66ccfb8cd63e04",
+    "run_pbn5a_metadata_audit.py": "de26aa69e13ef507955e3e41338dc76c835f93438866b2770e0ad91197683f25",
+    "run_pbn5a_prod.py": "e7480e944f35787237fc8bbb2d1adb7db4e05586cfcde31e9b76724472c09f6c"
+  },
+  "checks": [
+    {
+      "id": "N5A-01",
+      "description": "metadata/provenance/randomization audit 8/8 VERIFIED",
+      "passed": true
+    },
+    {
+      "id": "N5A-02",
+      "description": "independent audit no production imports: 12/12 runs VERIFIED, 1428 trajectories bitwise 0.0 logit/action/hidden/metric error",
+      "passed": true
+    },
+    {
+      "id": "N5A-03",
+      "description": "1008 sampled candidate loss blocks independently reconstructed 0.0 max error",
+      "passed": true
+    },
+    {
+      "id": "N5A-04",
+      "description": "no implementation defect requiring repair; historical artifacts unchanged",
+      "passed": true
+    }
+  ],
+  "findings": {
+    "implementation_defects_requiring_fix": [],
+    "historical_verifiers_gap": "Prior PB-N4/PB-N5 independent replays verified saved private metrics/aggregates but did not reconstruct all policy logits/actions; PB-N5A now reconstructs trajectories bitwise (0.0 max logit/action/hidden differences) and sampled candidate losses."
+  },
+  "blockers": []
+}

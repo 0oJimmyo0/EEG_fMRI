@@ -1,0 +1,441 @@
+{
+  "schema": "cmj-pbn5a-f-campaign-spec-v1",
+  "campaign": "ACM MM 2027 Paper B PB-N5A through PB-N5F",
+  "status": "FROZEN_BEFORE_OUTCOME_SCORING",
+  "generated_utc": "2026-12-22T05:10:03Z",
+  "base_head": "24f53a9ef496481d8d44d2ad9a9ca30ea341b3d1",
+  "prior_frozen_campaign": "PB-N3B\u2013PB-N5 complete VERIFIED; preserve all frozen artifacts/results/failure evidence; PB-N1/N2/N3A accepted.",
+  "scope": "Executor-only development-only WEAR feature-allocation diagnostics and policies; reuse sbj_1..sbj_17, four rotations, seeds 2027-2029, 12 frozen backbones, standardized caches and policy artifacts; no backbone retraining, no hyperparameter tuning, no sbj_0/test/raw video/external data/literature review/PB-N6; no new baseline methods.",
+  "provenance_flags": {
+    "i3d_internal_receptive_field_verified": false,
+    "optical_flow_support_verified": false,
+    "upstream_normalization_fit_verified": false,
+    "nominal_window_end_availability_used": true,
+    "no_physical_sensing_or_energy_saving_claim": true,
+    "no_strict_end_to_end_causality_claim": true
+  },
+  "groups": {
+    "G0": [
+      "sbj_1",
+      "sbj_5",
+      "sbj_9",
+      "sbj_13",
+      "sbj_17"
+    ],
+    "G1": [
+      "sbj_2",
+      "sbj_6",
+      "sbj_10",
+      "sbj_14"
+    ],
+    "G2": [
+      "sbj_3",
+      "sbj_7",
+      "sbj_11",
+      "sbj_15"
+    ],
+    "G3": [
+      "sbj_4",
+      "sbj_8",
+      "sbj_12",
+      "sbj_16"
+    ]
+  },
+  "rotations": [
+    {
+      "rotation": 0,
+      "evaluation": "G0",
+      "policy_fit": "G1",
+      "backbone_train": [
+        "G2",
+        "G3"
+      ]
+    },
+    {
+      "rotation": 1,
+      "evaluation": "G1",
+      "policy_fit": "G2",
+      "backbone_train": [
+        "G3",
+        "G0"
+      ]
+    },
+    {
+      "rotation": 2,
+      "evaluation": "G2",
+      "policy_fit": "G3",
+      "backbone_train": [
+        "G0",
+        "G1"
+      ]
+    },
+    {
+      "rotation": 3,
+      "evaluation": "G3",
+      "policy_fit": "G0",
+      "backbone_train": [
+        "G1",
+        "G2"
+      ]
+    }
+  ],
+  "seeds": [
+    2027,
+    2028,
+    2029
+  ],
+  "budgets_N5A_to_N5C": [
+    2,
+    3,
+    5,
+    10
+  ],
+  "budgets_N5D_to_N5F": [
+    5,
+    10
+  ],
+  "labels": {
+    "classes": "0=null; 1..18=annotation label_id+1",
+    "rule": "nominal midpoint 0.5*t+0.5; half-open [start,end); conflict overlapping rejected; labels retrospective/offline only"
+  },
+  "PB_N5A": {
+    "objective": "Independent fidelity audit without importing production rollout/metric functions; audit 10 claim areas and independently replay trajectories",
+    "trajectories": [
+      "optimized_periodic_offset",
+      "B_ridge",
+      "C_mlp_utility",
+      "D_oracle_imitation"
+    ],
+    "modes": [
+      "closed_loop",
+      "optimistic_reference_history"
+    ],
+    "comparisons_against": "private saved PB-N3D/PB-N4 metrics plus newly instrumented unchanged-production rerun logits/actions saved privately; independent code must not import pbn3*/pbn4*/pbn5* production modules",
+    "audit_areas": [
+      "participant splits, training-only normalization, checkpoint provenance",
+      "temporal alignment and midpoint labels",
+      "GRU hidden-state propagation and reset",
+      "age calculation and missing-visual masking",
+      "candidate utility targets vs direct alternative rollouts",
+      "Ridge design/scaling/interactions/coefficients",
+      "MLP/imitation inputs/outputs/tie handling",
+      "closed-loop vs reference-history semantics",
+      "policy data isolation and budget accounting",
+      "randomization, permutation and delayed-delivery semantics"
+    ],
+    "sampled_block_check": {
+      "selection": "for each rotation,seed,K,policy-fit participants: first complete block, last complete block, and first 3 blocks whose start is within 1 row of an annotation-state change (boundary rows); deterministic sorted unique",
+      "compare": "production candidate losses vs independent direct alternative rollout losses and Delta_r=0"
+    },
+    "tolerances": {
+      "numpy_float64_atol": 1e-10,
+      "numpy_float64_rtol": 1e-10,
+      "torch_float32_atol": 1e-05,
+      "torch_float32_rtol": 1e-05,
+      "require_finite": true
+    }
+  },
+  "PB_N5B": {
+    "objective": "Genuine sparse execution parity: retrieve only authorised visual rows; project only authorised rows; zero embeddings unselected; preserve GRU/masks/age/action schedules; never transfer full hidden visual blocks to predictor/policy",
+    "parity_cases": {
+      "rotation": 0,
+      "seed": 2027,
+      "participant": "sbj_1",
+      "K": [
+        2,
+        3,
+        5,
+        10
+      ],
+      "schedules": [
+        "inertial_only",
+        "full_visual",
+        "optimized_periodic_offset_r",
+        "B_ridge_closed_loop",
+        "C_mlp_closed_loop",
+        "D_imitation_closed_loop"
+      ]
+    },
+    "invariance_tests": [
+      "corrupt all inaccessible visual rows with NaN and large finite values; sparse/dense logits and actions unchanged",
+      "policy action at block start computed before any current-block visual payload access; corrupt candidate current-block visual rows does not alter selected action"
+    ],
+    "benchmark": {
+      "rotation": 0,
+      "seed": 2027,
+      "participants": [
+        "sbj_1",
+        "sbj_5"
+      ],
+      "K": 5,
+      "policies": [
+        "optimized_periodic_offset_r",
+        "B_ridge_closed_loop",
+        "C_mlp_closed_loop",
+        "D_imitation_closed_loop"
+      ],
+      "warmup_trials": 5,
+      "timed_trials": 20,
+      "metric_scope": "matched GPU, synchronized CUDA events after warmup",
+      "record": [
+        "feature bytes transferred",
+        "visual projection calls/rows",
+        "controller overhead",
+        "latency mean/std/median",
+        "throughput rows/s",
+        "peak memory bytes",
+        "logits/actions parity"
+      ]
+    },
+    "interpretation_guard": "savings are cached-feature/simulation access only; no camera/video-encoder physical energy-saving claim"
+  },
+  "PB_N5C": {
+    "objective": "Temporal redundancy and utility diagnostics using existing frozen models/data",
+    "lag_rows": [
+      1,
+      2,
+      5,
+      10,
+      20,
+      40
+    ],
+    "similarity_features": "standardized private inertial/visual features per rotation; cosine similarity; zero-norm pairs excluded/undefined recorded",
+    "transition_region": "row whose nominal midpoint 0.5*t+0.5 is within 2.0 seconds (<=2.0 inclusive) of any annotation-state change time (adjacent interval label/null changes including start/end); stable-inside-activity = not transition and label>0; transition-stratum = transition rows; change norm = Euclidean norm of standardized feature difference row t vs t-1 (t>0); compare stable-inside-activity vs transition, report counts/mean/median/std/quantiles",
+    "activity_stats": "annotation count, durations, transition frequency per hour, background fraction aggregated per participant/rotation; public aggregate only",
+    "age_strata": {
+      "schedules": [
+        "optimized_periodic_offset_r_K10",
+        "B_ridge_closed_loop_K10"
+      ],
+      "age_bins": "0..10 capped rows since visual read; prediction persistence=argmax unchanged from previous row (same participant); accuracy and persistence per age bin aggregated participant-weighted"
+    },
+    "periodic_offsets": "performance of every fixed offset 0..K-1 from frozen PB-N3D private metrics for all rotation/seed/K",
+    "matched_retained_comparison": {
+      "arms": [
+        "inertial_only",
+        "full_visual",
+        "optimized_periodic_offset",
+        "uniform_random_offset"
+      ],
+      "support": "identical retained first T_keep=floor(T_p/K)*K rows per participant; inertial/full logits sliced from frozen PB-N3C private logits; periodic/random from frozen PB-N3D private metrics",
+      "report": "macro-F1-19, foreground F1, CE, accuracy by rotation/K and overall 17-participant weighted"
+    },
+    "utility_diagnostics": {
+      "targets": "reference-history candidate Delta_j on policy-fit and evaluation groups recomputed using frozen backbones/optimized periodic offsets; candidate utility variance=mean across blocks of variance of Delta_j across j (ddof=0); positive_action_frequency=fraction of blocks with max_j Delta_j>0; oracle_gain=mean over blocks max_j Delta_j (block CE diagnostic)",
+      "prediction_stats_policies": [
+        "B_ridge",
+        "C_mlp_utility"
+      ],
+      "prediction_stats": [
+        "MSE(predicted vs true candidate utility)",
+        "Spearman correlation per block across candidates (ties average; undefined if predicted or true constant)",
+        "within-block pairwise ranking accuracy over unordered candidate pairs with non-tied true utility (predicted tie counts 0.5)",
+        "top-action agreement vs oracle argmax with reference-offset tie then lowest",
+        "realized CE regret vs PB-N4 E diagnostic oracle closed-loop = CE_policy - CE_oracle_diagnostic"
+      ]
+    },
+    "stable_vs_transition_performance": {
+      "arms": [
+        "inertial_only",
+        "full_visual",
+        "optimized_periodic_offset_r",
+        "B_ridge_closed_loop",
+        "C_mlp_closed_loop",
+        "D_imitation_closed_loop"
+      ],
+      "rows_for_learned_or_periodic": "completed-block retained rows; N3C slices first T_keep rows; inert/full from N3C private logits",
+      "metrics": "macro-F1-19, foreground F1, CE, accuracy, counts per stratum"
+    },
+    "ce_correctness_association": "per evaluation block/candidate compute DeltaCE=CE_ref-CE_cand and DeltaCorrect=correct_fraction_cand-correct_fraction_ref (argmax correctness); report Pearson and Spearman correlation of paired values over blocks/candidates and sign agreement; by rotation/K"
+  },
+  "PB_N5D": {
+    "objective": "Extended-horizon supervision K={5,10}, H={1,2,4} blocks",
+    "common_support": "T_keep=floor(T_p/K)*K; common starts b multiples of K with b+4*K<=T_keep (support all four blocks); all horizons use identical common starts; H=1 reproduced historical PB-N4 target on corresponding starts",
+    "target_rule": "incoming state/age at common start b from frozen optimized periodic reference history; candidate offset j in initial block b; blocks b+1..b+H-1 follow unchanged optimized periodic offset r; recompute every GRU state/age sequentially; Delta_H=reference mean CE minus candidate mean CE over H*K rows; label offline only; visual count exactly one per K-row block in every arm",
+    "policies": {
+      "ridge": "PB-N4 B settings: standardized predecision base_pre730 + normalized initial offset j/(K-1) (731 continuous) + candidate one-hot + interactions; Ridge alpha=1 fit_intercept=True; policy-fit standardization",
+      "mlp": "PB-N4 C settings: input standardized continuous731 + one-hot; hidden128/64 ReLU; scalar MSE; AdamW lr1e-3 wd1e-4 batch256 epochs20 final checkpoint; deterministic init/shuffle SeedSequence([304/303,seed,rotation,K,50+H, policy_id 2])"
+    },
+    "training_examples": "policy-fit participants only, common starts only, all K candidate offsets; fit each H separately",
+    "evaluation": {
+      "primary": "closed-loop chronological deployment selecting one visual observation per K-row block from all complete blocks retained T_keep; no future/teacher forcing",
+      "common_support_matched": "also report metrics on identical common-support retained rows first max(0,T_keep-3*K) rows (blocks with 3 following blocks) for all H policies and frozen optimized periodic/reference controls",
+      "historical_H1_control": "PB-N4 B/C closed-loop logits sliced to identical rows",
+      "report": [
+        "utility ranking changes H1\u2192H2/H4 (Spearman/top-action agreement/sign reversal fraction across candidates and blocks)",
+        "immediate CE improvement Delta_1 vs downstream contribution Delta_H-Delta_1 means/variances",
+        "H=1/2/4 learned performance all retained and common-support matched",
+        "candidate decisions with sign reversal count/proportion"
+      ]
+    }
+  },
+  "PB_N5E": {
+    "objective": "Variable-density allocation opportunity K={5,10}",
+    "superblock": "two adjacent K-row blocks; retain complete 2K-row superblocks only: T_super=floor(T_p/(2K))*(2K); reference optimized periodic offset r; q=(r+floor(K/2)) mod K; four positions r,q,K+r,K+q; six distinct unordered pairs: restricted_family=four pairs with one in each K-row block; flexible_family=all six including both in first/second block; reference pair=(r,K+r); lexicographic candidate ordering",
+    "diagnostic_targets": "for each eval participant/rotation/seed/K and each superblock: incoming state/age from optimized periodic reference history; each candidate executes full 2K rows from identical incoming state/age with exactly two visual observations at pair positions and current-row age/mask semantics; Delta_pair=reference mean CE minus candidate mean CE over 2K rows; pair oracle argmax with reference-pair tie then lexicographically smallest pair",
+    "oracles": [
+      "reference-history restricted oracle (diagnostic)",
+      "reference-history flexible oracle (diagnostic)",
+      "separate closed-loop diagnostic rollouts restricted/flexible choosing oracle pair from own realized history (diagnostic)"
+    ],
+    "reports": [
+      "incremental oracle opportunity flexible vs restricted CE gain and macro-F1-19",
+      "proportion selecting unequal density (both observations in one K-row block), allocation direction first vs second",
+      "timing/transition dependence: superblock transition if any row in superblock is transition row; stable vs transition",
+      "per-participant comparisons private IDs, public anonymous paired summaries"
+    ],
+    "sensitivity": {
+      "sample_fraction": 0.1,
+      "rng": "fresh NumPy PCG64(2041) per rotation,seed,K over sorted (participant_num,superblock_index) list; choose ceil(0.1*N) without replacement",
+      "enumeration": "all C(2K,2) unordered pairs among 2K positions; compare full-pair oracle best-gain coverage by flexible and restricted families, choice coverage, unequal density frequency"
+    }
+  },
+  "PB_N5F": {
+    "objective": "Deployable variable-density policies K={5,10}, superblocks with exactly two visual observations",
+    "training_scope": "policy-fit participants only; superblocks complete; candidate pairs within each family; labels offline only",
+    "inputs": {
+      "base_predecision_730": [
+        "frozen preceding GRU state h_{b-1} 128",
+        "current standardized inertial 600",
+        "previous-to-current standardized inertial Euclidean diff norm 1 (0 at row0)",
+        "pre-acquisition age min(prev_age+1,10) 1"
+      ],
+      "candidate_identity": "one-hot candidate pair index (restricted 4; flexible 6; lexicographic pair order)",
+      "forbidden": [
+        "future inertial",
+        "current/future visual payload before decision",
+        "labels",
+        "future GRU states",
+        "episode identifiers"
+      ]
+    },
+    "families": {
+      "restricted": 4,
+      "flexible": 6
+    },
+    "policies": {
+      "A_timing_age_ridge": {
+        "features": [
+          "age/10",
+          "one-hot candidate pair"
+        ],
+        "estimator": "sklearn Ridge(alpha=1.0, fit_intercept=True)",
+        "standardization": "no additional standardization",
+        "deployment": "max predicted utility; reference pair on ties then lexicographic lowest"
+      },
+      "B_full_feature_ridge": {
+        "features": [
+          "policy-fit standardized base_pre730",
+          "one-hot candidate pair",
+          "base_pre730 x candidate-one-hot interactions"
+        ],
+        "estimator": "sklearn Ridge(alpha=1.0, fit_intercept=True)",
+        "standardization": "coordinate-wise policy-fit mean/std over training continuous base_pre730, ddof=0, std floor 1e-6",
+        "deployment": "max predicted utility; reference pair on ties then lexicographic lowest"
+      },
+      "C_mlp_utility": {
+        "input": "standardized base_pre730 + one-hot candidate pair",
+        "architecture": "Linear(in,128)+ReLU+Linear(128,64)+ReLU+Linear(64,1)",
+        "loss": "MSE mean",
+        "optimizer": "AdamW lr=1e-3 weight_decay=1e-4 batch256 epochs20 final checkpoint",
+        "determinism": "torch init SeedSequence([304,seed,rotation,K,family_id,2]); shuffle SeedSequence([303,seed,rotation,K,family_id,2,epoch])",
+        "deployment": "max predicted utility; reference pair on ties then lexicographic lowest"
+      },
+      "D_mlp_oracle_imitation": {
+        "input": "standardized base_pre730 block-level (no candidate identity)",
+        "architecture": "Linear(730,128)+ReLU+Linear(128,64)+ReLU+Linear(64,C)",
+        "loss": "C-way cross-entropy",
+        "target": "oracle best pair on B/C utility target vector, tie reference pair then lexicographic lowest",
+        "optimizer": "otherwise identical to C with policy_id 68",
+        "deployment": "max class probability; ties lexicographic lowest"
+      },
+      "E_permuted_utility_ridge": {
+        "procedure": "same as B but within each policy-fit participant independently permute superblock K-vector? candidate-pair utility vectors across superblocks preserving vector structure; RNG PCG64 SeedSequence([2043,seed,rotation,K,family_id,participant_num]); features unchanged"
+      },
+      "F_uniform_random_candidate": {
+        "replicates": 10,
+        "rule": "for each rotation,seed,K,family,replicate draw one candidate uniformly per superblock using PCG64 SeedSequence([2042,seed,rotation,K,family_id,replicate]) in sorted (participant_num,superblock_index) order; exactly two visual observations",
+        "note": "trained no parameters"
+      }
+    },
+    "identical_support": "all evaluated arms use first T_super=floor(T_p/(2K))*(2K) rows",
+    "comparators": [
+      "frozen optimized periodic reference",
+      "PB-N3D random-offset 10 replicates recomputed/clipped identical support",
+      "PB-N3D signal-change and entropy heuristics recomputed identical support",
+      "PB-N4 B ridge and C MLP closed-loop logits sliced identical support",
+      "restricted and flexible learned policies",
+      "N5E restricted and flexible diagnostic oracles closed-loop/reference-history"
+    ],
+    "reports": [
+      "feature-conditional benefit over timing-only and permuted controls (paired differences)",
+      "flexible-minus-restricted differences",
+      "all arms and paired bootstrap CIs"
+    ]
+  },
+  "statistics": {
+    "primary_metric": "participant-mean 19-class Macro-F1 fixed labels 0..18 zero_division=0",
+    "secondary_metrics": [
+      "foreground Macro-F1 classes 1..18",
+      "natural-log CE",
+      "accuracy",
+      "per-class recall 19",
+      "visual observation counts",
+      "throughput",
+      "controller overhead"
+    ],
+    "aggregation": "average seeds 2027-2029 within participant first; average 10 random replicates within participant first where applicable; report every rotation separately and participant-weighted overall across all 17 development participants (each participant appears in its rotation evaluation group); shared-training dependence across rotations flagged",
+    "paired_bootstrap": {
+      "n_draws": 10000,
+      "rng": "NumPy PCG64 seed 2041",
+      "rotation_specific": "fresh PCG64(2041) per (rotation,K) indices shape(10000,n_eval), shared across arms/comparisons",
+      "overall": "fresh PCG64(2041) per K indices shape(10000,17) in sorted participant order 1..17, shared across arms/comparisons",
+      "ci": "percentile 2.5/97.5 linear",
+      "report": [
+        "mean paired delta",
+        "CI",
+        "win/loss/tie counts",
+        "Cohen dz",
+        "anonymous sorted raw participant deltas public; IDs private"
+      ]
+    },
+    "no_confirmatory_significance_claim": true,
+    "no_empirical_gate": true,
+    "all_arms_reported": true
+  },
+  "limits": {
+    "max_concurrent_a6000_gpus": 2,
+    "gpu_hours": 20.0,
+    "cpu_core_hours": 60.0,
+    "additional_private_storage_bytes": 10000000000,
+    "public_additions_bytes": 20000000,
+    "temporary_public_reference_bytes": 150000000,
+    "dataset_checkpoint_acquisition_bytes": 0
+  },
+  "prohibited": [
+    "sbj_0 feature access",
+    "extra participants",
+    "raw video",
+    "HMC",
+    "AVE",
+    "external datasets",
+    "new backbones/foundation-model training",
+    "external checkpoints",
+    "literature review",
+    "hyperparameter search",
+    "PB-N6",
+    "committing private data/identifiable per-participant records/embeddings/logits/checkpoints/credentials/caches"
+  ],
+  "deliverables": {
+    "public_dirs": [
+      "acmmm/paper_b/pbn5a",
+      "pbn5b",
+      "pbn5c",
+      "pbn5d",
+      "pbn5e",
+      "pbn5f"
+    ],
+    "private_dirs": "corresponding subdirs under authorized paper-b",
+    "final": "one consolidated factual report/receipt/resource accounting for PB-N5A-F; checkpoint commits/pushes per stage; stop after PB-N5F"
+  }
+}
