@@ -1,0 +1,1439 @@
+{
+  "schema": "icme-r2a-qualification-results-v1",
+  "stage": "ICME-R2A",
+  "created_utc": "2026-12-22T00:25:17Z",
+  "frozen_config_sha256": "7f963275bedd105c18bee8d6c56c1d37de76aea3098527a1fa770a02447de5e0",
+  "preaccess_receipt_sha256": "b231ec74111ef339a0e81c460b63156a55397adff1b39abbbcfad65fb0d79c03",
+  "acquisition_receipt_sha256": "6a8356c42ff0d527234c993cd009c2058b30a00729009964a3d1e5df7733d5f5",
+  "contract_scope": "distributed author-preprocessed BrainVision only; no raw AAS/BCG reprocessing; exact historical P6 19ch order; 500->200 Hz event-preserving; 16-s pre-trigger 3200 samples/4 ordered bins; no BOLD signal analysis; header-only fMRI",
+  "dummy_documentation_search": {
+    "status": "DOCUMENTATION_SILENT",
+    "hits": [],
+    "explicit": false
+  },
+  "pilots": {
+    "pilot_A": {
+      "pilot": "pilot_A",
+      "technical_status": "TECHNICAL_NO_GO",
+      "hard_fail_gates": [
+        "support_B720"
+      ],
+      "provenance_blocked_gates": [
+        "eeg_reference_provenance",
+        "preprocessing_parameters_provenance",
+        "dummy_volume_provenance"
+      ],
+      "gates": {
+        "acquisition_integrity": {
+          "status": "PASS",
+          "detail": "local_files=17 issues=[] receipt=PASS_ACQUISITION_ALLOWLIST_ONLY",
+          "hard_fail": false,
+          "blocked": false
+        },
+        "channels_units_identity": {
+          "status": "PASS",
+          "detail": "nchan=72 ntimes=300000 sfreq=500.0 required19_present=True units_ok=True vhdr_units_ok=True vhdr_res_ok=True eeg_size_ok=True",
+          "hard_fail": false,
+          "blocked": false
+        },
+        "channel_qc": {
+          "status": "PASS",
+          "detail": "required19_all_good=True missing=[] bad=[] nonfinite=0 flatline=0 clipped_required19=0 clipped_total=0",
+          "hard_fail": false,
+          "blocked": false
+        },
+        "eeg_reference_provenance": {
+          "status": "BLOCKED_UNRESOLVED_REFERENCE",
+          "detail": "eeg.json EEGReference='Unknown'; BrainVision channel reference_fields_all_empty=True; no authoritative payload reference resolution -> BLOCKED, never automatic PASS",
+          "hard_fail": false,
+          "blocked": true
+        },
+        "preprocessing_parameters_provenance": {
+          "status": "BLOCKED_PARTIAL_DOCUMENTED_AUTHOR_PREPROCESSED_TRACK_EXACT_PARAMETERS_UNDOCUMENTED",
+          "detail": "README documents BrainVision Analyzer 2.3 MR-artifact correction, 0.3-125 Hz bandpass, downsample to 500 Hz, subsequent CWL correction; exact correction algorithm parameters/rank/order not documented; raw request-only not acquired; distributed author-preprocessed track accepted as declared but exact raw reproduction provenance remains unresolved/BLOCKED",
+          "hard_fail": false,
+          "blocked": true
+        },
+        "trigger_series": {
+          "status": "PASS",
+          "detail": "events=300 errors=[] table_errors=[] jitter_raw=0 drift_ppm=0.0 cumulative_ms=0.0 nonlinear_ms=5.6843418860808015e-11",
+          "hard_fail": false,
+          "blocked": false
+        },
+        "trigger_vmrk_consistency": {
+          "status": "PASS",
+          "detail": "events=300 vmrk_nonsegment=300 vmrk_exact_positions_match=True mne_annotations_match=True",
+          "hard_fail": false,
+          "blocked": false
+        },
+        "alignment_mapping": {
+          "status": "PASS",
+          "detail": "n_triggers=300 n_bold=300 hypothesis=H0_equal_no_discard status=MAPPING_OK_DUMMY_PROVENANCE_BLOCKED residual_ms=0.0",
+          "hard_fail": false,
+          "blocked": false
+        },
+        "dummy_volume_provenance": {
+          "status": "BLOCKED_UNRESOLVED_DOCUMENTATION_SILENT",
+          "detail": "counts triggers=300 bold=300; documentation=DOCUMENTATION_SILENT; count-consistent H0 mapping used for diagnostics but dummy-volume provenance unresolved -> BLOCKED, never automatic PASS",
+          "hard_fail": false,
+          "blocked": true
+        },
+        "resampling_event_mapping": {
+          "status": "PASS",
+          "detail": "resample={'n_in': 300000, 'n_out': 120000, 'sfreq_in': 500.0, 'sfreq_out': 200.0} finite=True mapping={'mapping_residual_ms_max': 0.0, 'target_spacing_median_samples': 400.0, 'target_spacing_jitter_max_samples': 0, 'n_target_frames': 300, 'target_last_lt_n_times': True}",
+          "hard_fail": false,
+          "blocked": false
+        },
+        "window_construction": {
+          "status": "PASS",
+          "detail": "checked_frames=292 expected=292 shape_and_finite_ok=True retained=[target-3200,target), inclusive centering 3201 samples, 4 ordered 800-sample bins",
+          "hard_fail": false,
+          "blocked": false
+        },
+        "support_B720": {
+          "status": "FAIL",
+          "detail": "requirement=240 contiguous and total; total_valid=264 longest_contiguous=159 span=[8, 166] max_possible=292 direct_outliers=2 contaminated=12",
+          "hard_fail": true,
+          "blocked": false
+        },
+        "support_B360": {
+          "status": "PASS",
+          "detail": "requirement=120 contiguous and total; total_valid=264 longest_contiguous=159 span=[8, 166]",
+          "hard_fail": false,
+          "blocked": false
+        },
+        "artifact_diagnostics": {
+          "status": "DESCRIPTIVE_ONLY",
+          "detail": "residual gradient/cardiac diagnostics using ECG/CWL/physiological channels; author preprocessed; no raw/pre-correction reference or neural truth; cannot verify neural preservation or isolate gradient/cardiac from neural signal; not used for pass/fail or timing offset",
+          "hard_fail": false,
+          "blocked": false
+        },
+        "fmri_header_geometry": {
+          "status": "PASS",
+          "detail": "shape=[80, 80, 37, 300] zooms=[3.0, 3.0, 3.299999952316284, 1.9999991655349731] orientation=['L', 'A', 'S'] TR=2 volumes=300 expected=300 slices=37 slice_timing_count=37 valid_st=True fieldmap_available=False",
+          "hard_fail": false,
+          "blocked": false
+        },
+        "anatomical_headers": {
+          "status": "PASS",
+          "detail": "T1w=[192, 256, 256] PDw=[243, 352, 352]",
+          "hard_fail": false,
+          "blocked": false
+        },
+        "fmri_preprocessing_prerequisites": {
+          "status": "BLOCKED_NOT_EXECUTED_NO_FMRIPREP_CONTAINER_LICENSE_OR_FIELDMAP",
+          "detail": "no fieldmaps in snapshot (0/670 objects); no fMRIPrep/FSL/ANTs/FreeSurfer container/binaries and FreeSurfer license absent; no fMRIPrep execution authorized in ICME-R2A; BOLD signal analysis/ROI extraction not performed; full fMRI preprocessing prerequisites BLOCKED/not executed",
+          "hard_fail": false,
+          "blocked": false
+        }
+      },
+      "eeg": {
+        "native_sfreq_hz": 500.0,
+        "n_times": 300000,
+        "duration_s": 600.0,
+        "n_channels_header": 72,
+        "n_channels_tsv": 72,
+        "n_scalp_channels": 63,
+        "required19_present_count": 19,
+        "required19_all_present": true,
+        "required19_all_good": true,
+        "required19_missing": [],
+        "required19_bad": [],
+        "n_nonfinite_channels": 0,
+        "n_flatline_channels": 0,
+        "n_clipped_channels": 0,
+        "n_clipped_required19": 0,
+        "scalp_rms_median_uv": 8.83632175438805,
+        "scalp_rms_iqr_uv": 5.719562288865378,
+        "scalp_rms_threshold_uv": 43.15369548758032,
+        "required19_rms_min_max_uv": [
+          2.588225001906495,
+          14.790136514476812
+        ],
+        "required19_std_min_uv": 2.588224332470251,
+        "eeg_json_reference": "Unknown",
+        "vhdr_channel_reference_fields_all_empty": true,
+        "units_tsv_ok": true,
+        "units_vhdr_ok": true,
+        "eeg_file_size_consistent": true,
+        "channel_names_exact_order_header_eq_tsv_eq_mne": true,
+        "clipping_rule": "rail |x|>=16380 uV or >=3 consecutive identical extreme samples >=1000 uV"
+      },
+      "synchronization": {
+        "events_tsv_scanner_count": 300,
+        "events_tsv_total_rows": 301,
+        "vmrk_nonsegment_count": 300,
+        "vmrk_positions_exact_match": true,
+        "mne_annotations_count": 300,
+        "mne_annotations_match": true,
+        "trigger_validation": {
+          "ok": true,
+          "errors": [],
+          "n_triggers": 300,
+          "median_spacing_raw_samples": 1000.0,
+          "median_spacing_tr_error_ms": 0.0,
+          "jitter_max_raw_samples": 0,
+          "clock_drift_ppm": 0.0,
+          "nonlinear_timing_residual_max_ms": 5.6843418860808015e-11,
+          "cumulative_clock_drift_ms": 0.0
+        },
+        "event_table_consistency": {
+          "ok": true,
+          "errors": [],
+          "n_events": 300,
+          "onset_sample_residual_ms_max": 0.0
+        },
+        "alignment": {
+          "mapping_ok": true,
+          "status": "MAPPING_OK_DUMMY_PROVENANCE_BLOCKED",
+          "validation": {
+            "ok": true,
+            "errors": [],
+            "n_triggers": 300,
+            "median_spacing_raw_samples": 1000.0,
+            "median_spacing_tr_error_ms": 0.0,
+            "jitter_max_raw_samples": 0,
+            "clock_drift_ppm": 0.0,
+            "nonlinear_timing_residual_max_ms": 5.6843418860808015e-11,
+            "cumulative_clock_drift_ms": 0.0
+          },
+          "hypothesis": "H0_equal_no_discard",
+          "dummy_provenance_status": "BLOCKED_UNRESOLVED_DOCUMENTATION_SILENT"
+        },
+        "alignment_mapping": {
+          "mapping_residual_ms_max": 0.0,
+          "target_spacing_median_samples": 400.0,
+          "target_spacing_jitter_max_samples": 0,
+          "effective_saved_volumes": 300,
+          "discard_bold_volumes": 0,
+          "discard_leading_triggers": 0,
+          "discard_trailing_triggers": 0
+        },
+        "dummy_documentation": {
+          "status": "DOCUMENTATION_SILENT",
+          "hits": [],
+          "explicit": false
+        },
+        "resampling": {
+          "n_in": 300000,
+          "n_out": 120000,
+          "sfreq_in": 500.0,
+          "sfreq_out": 200.0
+        },
+        "resampling_mapping": {
+          "mapping_residual_ms_max": 0.0,
+          "target_spacing_median_samples": 400.0,
+          "target_spacing_jitter_max_samples": 0,
+          "n_target_frames": 300,
+          "target_last_lt_n_times": true
+        },
+        "window_construction": {
+          "checked_frames": 292,
+          "shape_and_finite_ok": true,
+          "fail_frames": []
+        },
+        "window_expected_frames": 292,
+        "resampled_required19_shape": [
+          19,
+          120000
+        ],
+        "support": {
+          "n_frames": 300,
+          "frame_samples": 400,
+          "win_samples": 3200,
+          "n_defined_frames": 300,
+          "frame_rms_threshold_uv": 13.054636021102624,
+          "frame_rms_median_uv": 7.369549313046125,
+          "frame_rms_iqr_uv": 0.9475144513427498,
+          "direct_outlier_frame_count": 2,
+          "hrf_convolved_positive_frame_count": 12,
+          "contaminated_frame_count": 12,
+          "valid_frames_total": 264,
+          "longest_contiguous_valid_frames": 159,
+          "longest_span_inclusive": [
+            8,
+            166
+          ],
+          "b720_requirement_frames": 240,
+          "b360_requirement_frames": 120,
+          "b720_support_pass": false,
+          "b360_support_pass": true,
+          "first_possible_valid_index": 8,
+          "last_possible_valid_index": 299,
+          "max_possible_support_frames": 292
+        }
+      },
+      "artifact_diagnostics": {
+        "qrs": {
+          "status": "DIAGNOSTIC_USABLE",
+          "ok_diagnostic": true,
+          "detected_events": 658,
+          "retained_events": 639,
+          "dropped_refractory_events": 19,
+          "rr_s_min_median_max": [
+            0.316,
+            0.93,
+            2.132
+          ],
+          "average_pulse_bpm_official_detected": 65.8,
+          "retained_pulse_bpm": 63.9,
+          "ecg_channel_index": 31,
+          "average_pulse_range_bpm": [
+            40,
+            160
+          ]
+        },
+        "cardiac": {
+          "epochs_used": 638,
+          "eeg19_record_rms_uv": 9.920063996538222,
+          "eeg19_cardiac_template_rms_uv": 2.089553725828725,
+          "eeg19_cardiac_template_ratio_to_record_rms": 0.2106391376666432,
+          "cwl": {
+            "CWL1": {
+              "record_rms_uv": 13.245193432292846,
+              "cardiac_template_rms_uv": 3.216821033983464,
+              "cardiac_template_ratio_to_record_rms": 0.24286704836945575,
+              "abs_corr_with_ecg": 0.04904159554545713
+            },
+            "CWL2": {
+              "record_rms_uv": 16.339846750792763,
+              "cardiac_template_rms_uv": 3.438116901013689,
+              "cardiac_template_ratio_to_record_rms": 0.21041304447037615,
+              "abs_corr_with_ecg": 0.15682438004935534
+            },
+            "CWL3": {
+              "record_rms_uv": 20.304398265407897,
+              "cardiac_template_rms_uv": 8.213020590913521,
+              "cardiac_template_ratio_to_record_rms": 0.40449465596357226,
+              "abs_corr_with_ecg": 0.11405773757259526
+            },
+            "CWL4": {
+              "record_rms_uv": 18.651751234214938,
+              "cardiac_template_rms_uv": 5.649322667628244,
+              "cardiac_template_ratio_to_record_rms": 0.3028843027492816,
+              "abs_corr_with_ecg": 0.0015296096224917983
+            }
+          },
+          "cwl_to_ecg_abs_corr_median": 0.0815496665590262
+        },
+        "gradient_harmonic": {
+          "eeg19_median_harmonic_to_background_ratio": 11.992228501748025,
+          "eeg19_range": [
+            3.7762495722432097,
+            29.367670121923503
+          ],
+          "cwl_median_harmonic_to_background_ratio": 8.242951554300657,
+          "cwl_range": [
+            7.482814725219591,
+            9.592315561781305
+          ],
+          "limits": "descriptive only; author-preprocessed release, no raw/pre-correction reference or neural truth; cannot verify neural preservation or isolate gradient from neural/physiological signal; not used for pass/fail or timing offset"
+        },
+        "physio": {
+          "present": true,
+          "parse_ok": false,
+          "issues": [
+            "nonnumeric_or_embedded_header_rows",
+            "multiple_segments_separated_by_nonnumeric_rows",
+            "sidecar_sampling_frequency_mismatch",
+            "duplicate_numeric_segment"
+          ],
+          "reason": "nonnumeric_or_embedded_header_rows;multiple_segments_separated_by_nonnumeric_rows;sidecar_sampling_frequency_mismatch;duplicate_numeric_segment",
+          "n_nonnumeric_rows": 2,
+          "n_numeric_segments": 3,
+          "segment_summaries": [
+            {
+              "n_rows": 59564,
+              "n_columns": 3,
+              "all_finite": true,
+              "time_min_s": 0.0,
+              "time_max_s": 600.0625,
+              "median_dt_s": 0.010080645161281154,
+              "implied_sampling_hz": 99.20000000009023,
+              "time_reset_count": 0
+            },
+            {
+              "n_rows": 63470,
+              "n_columns": 3,
+              "all_finite": true,
+              "time_min_s": 0.0,
+              "time_max_s": 631.3770161290322,
+              "median_dt_s": 0.010080645161281154,
+              "implied_sampling_hz": 99.20000000009023,
+              "time_reset_count": 0
+            },
+            {
+              "n_rows": 59564,
+              "n_columns": 3,
+              "all_finite": true,
+              "time_min_s": 0.0,
+              "time_max_s": 600.0625,
+              "median_dt_s": 0.010080645161281154,
+              "implied_sampling_hz": 99.20000000009023,
+              "time_reset_count": 0
+            }
+          ],
+          "duplicate_numeric_segment": true,
+          "header_rows_preview": [
+            "time\tcardiac\trespiratory",
+            "time\tcardiac\trespiratory"
+          ],
+          "sampling_frequency_sidecar": 496.0,
+          "columns_sidecar": [
+            "time",
+            "cardiac",
+            "respiratory"
+          ],
+          "columns_match_sidecar": true,
+          "total_numeric_rows": 182598,
+          "all_numeric_finite": true,
+          "note": "BIDS physiological file parsed for descriptive diagnostics only; structural inconsistencies are reported fail-closed, not silently repaired; no timing offset optimization"
+        },
+        "limits": "descriptive only; no raw/pre-correction reference or neural truth; cannot verify neural preservation; not used for pass/fail or timing offset"
+      },
+      "fmri_headers": {
+        "bold_shape": [
+          80,
+          80,
+          37,
+          300
+        ],
+        "bold_zooms": [
+          3.0,
+          3.0,
+          3.299999952316284,
+          1.9999991655349731
+        ],
+        "bold_orientation_axcodes": [
+          "L",
+          "A",
+          "S"
+        ],
+        "bold_affine_determinant": -29.700018842888724,
+        "bold_qform_code": 1,
+        "bold_sform_code": 1,
+        "tr_sidecar_s": 2,
+        "expected_tr_s": 2.0,
+        "tr_matches_expected": true,
+        "volume_count_header": 300,
+        "expected_volume_count": 300,
+        "volume_count_matches_expected": true,
+        "slice_count": 37,
+        "slice_timing_count": 37,
+        "slice_timing_present_and_valid": true,
+        "slice_timing_s_note": "SliceTiming present per subject JSON; no slice-time correction executed",
+        "phase_encoding_direction": "j-",
+        "effective_echo_spacing_s": 0.000301238,
+        "total_readout_time_s": 0.0237978,
+        "manufacturer_model": "Achieva dStream",
+        "estimated_acquisition_duration_s": 613.893,
+        "t1w_header": {
+          "shape": [
+            192,
+            256,
+            256
+          ],
+          "zooms": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "orientation_axcodes": [
+            "R",
+            "A",
+            "S"
+          ],
+          "affine_determinant": 1.0000067677605085,
+          "qform_code": 1,
+          "sform_code": 1,
+          "header_only": true,
+          "data_array_not_loaded": true
+        },
+        "pdw_header": {
+          "shape": [
+            243,
+            352,
+            352
+          ],
+          "zooms": [
+            0.699999988079071,
+            0.6818181872367859,
+            0.6818181872367859
+          ],
+          "orientation_axcodes": [
+            "R",
+            "A",
+            "S"
+          ],
+          "affine_determinant": 0.32541394512400146,
+          "qform_code": 1,
+          "sform_code": 1,
+          "header_only": true,
+          "data_array_not_loaded": true
+        },
+        "t1w_present": true,
+        "pdw_present": true,
+        "anatomical_headers_ok": true,
+        "fieldmap_available": false,
+        "fieldmap_note": "no fmap/fieldmap entries in pinned snapshot tree (0/670 objects); no BIDS fieldmap files downloaded or available",
+        "no_fmriprep_or_difumo_derivatives_in_snapshot": true,
+        "header_only_no_signal_analysis": true
+      },
+      "fmri_preprocessing_prerequisites_status": "BLOCKED_NOT_EXECUTED_NO_FMRIPREP_CONTAINER_LICENSE_OR_FIELDMAP",
+      "per_pilot_resources": {
+        "wall_seconds": 2.6381239891052246,
+        "cpu_seconds": 2.600583598,
+        "process_max_rss_kb": 992964
+      }
+    },
+    "pilot_B": {
+      "pilot": "pilot_B",
+      "technical_status": "TECHNICAL_BLOCKED",
+      "hard_fail_gates": [],
+      "provenance_blocked_gates": [
+        "eeg_reference_provenance",
+        "preprocessing_parameters_provenance",
+        "dummy_volume_provenance"
+      ],
+      "gates": {
+        "acquisition_integrity": {
+          "status": "PASS",
+          "detail": "local_files=17 issues=[] receipt=PASS_ACQUISITION_ALLOWLIST_ONLY",
+          "hard_fail": false,
+          "blocked": false
+        },
+        "channels_units_identity": {
+          "status": "PASS",
+          "detail": "nchan=72 ntimes=300000 sfreq=500.0 required19_present=True units_ok=True vhdr_units_ok=True vhdr_res_ok=True eeg_size_ok=True",
+          "hard_fail": false,
+          "blocked": false
+        },
+        "channel_qc": {
+          "status": "PASS",
+          "detail": "required19_all_good=True missing=[] bad=[] nonfinite=0 flatline=0 clipped_required19=0 clipped_total=0",
+          "hard_fail": false,
+          "blocked": false
+        },
+        "eeg_reference_provenance": {
+          "status": "BLOCKED_UNRESOLVED_REFERENCE",
+          "detail": "eeg.json EEGReference='Unknown'; BrainVision channel reference_fields_all_empty=True; no authoritative payload reference resolution -> BLOCKED, never automatic PASS",
+          "hard_fail": false,
+          "blocked": true
+        },
+        "preprocessing_parameters_provenance": {
+          "status": "BLOCKED_PARTIAL_DOCUMENTED_AUTHOR_PREPROCESSED_TRACK_EXACT_PARAMETERS_UNDOCUMENTED",
+          "detail": "README documents BrainVision Analyzer 2.3 MR-artifact correction, 0.3-125 Hz bandpass, downsample to 500 Hz, subsequent CWL correction; exact correction algorithm parameters/rank/order not documented; raw request-only not acquired; distributed author-preprocessed track accepted as declared but exact raw reproduction provenance remains unresolved/BLOCKED",
+          "hard_fail": false,
+          "blocked": true
+        },
+        "trigger_series": {
+          "status": "PASS",
+          "detail": "events=300 errors=[] table_errors=[] jitter_raw=0 drift_ppm=0.0 cumulative_ms=0.0 nonlinear_ms=5.6843418860808015e-11",
+          "hard_fail": false,
+          "blocked": false
+        },
+        "trigger_vmrk_consistency": {
+          "status": "PASS",
+          "detail": "events=300 vmrk_nonsegment=300 vmrk_exact_positions_match=True mne_annotations_match=True",
+          "hard_fail": false,
+          "blocked": false
+        },
+        "alignment_mapping": {
+          "status": "PASS",
+          "detail": "n_triggers=300 n_bold=300 hypothesis=H0_equal_no_discard status=MAPPING_OK_DUMMY_PROVENANCE_BLOCKED residual_ms=0.0",
+          "hard_fail": false,
+          "blocked": false
+        },
+        "dummy_volume_provenance": {
+          "status": "BLOCKED_UNRESOLVED_DOCUMENTATION_SILENT",
+          "detail": "counts triggers=300 bold=300; documentation=DOCUMENTATION_SILENT; count-consistent H0 mapping used for diagnostics but dummy-volume provenance unresolved -> BLOCKED, never automatic PASS",
+          "hard_fail": false,
+          "blocked": true
+        },
+        "resampling_event_mapping": {
+          "status": "PASS",
+          "detail": "resample={'n_in': 300000, 'n_out': 120000, 'sfreq_in': 500.0, 'sfreq_out': 200.0} finite=True mapping={'mapping_residual_ms_max': 0.0, 'target_spacing_median_samples': 400.0, 'target_spacing_jitter_max_samples': 0, 'n_target_frames': 300, 'target_last_lt_n_times': True}",
+          "hard_fail": false,
+          "blocked": false
+        },
+        "window_construction": {
+          "status": "PASS",
+          "detail": "checked_frames=292 expected=292 shape_and_finite_ok=True retained=[target-3200,target), inclusive centering 3201 samples, 4 ordered 800-sample bins",
+          "hard_fail": false,
+          "blocked": false
+        },
+        "support_B720": {
+          "status": "PASS",
+          "detail": "requirement=240 contiguous and total; total_valid=292 longest_contiguous=292 span=[8, 299] max_possible=292 direct_outliers=0 contaminated=0",
+          "hard_fail": false,
+          "blocked": false
+        },
+        "support_B360": {
+          "status": "PASS",
+          "detail": "requirement=120 contiguous and total; total_valid=292 longest_contiguous=292 span=[8, 299]",
+          "hard_fail": false,
+          "blocked": false
+        },
+        "artifact_diagnostics": {
+          "status": "DESCRIPTIVE_ONLY",
+          "detail": "residual gradient/cardiac diagnostics using ECG/CWL/physiological channels; author preprocessed; no raw/pre-correction reference or neural truth; cannot verify neural preservation or isolate gradient/cardiac from neural signal; not used for pass/fail or timing offset",
+          "hard_fail": false,
+          "blocked": false
+        },
+        "fmri_header_geometry": {
+          "status": "PASS",
+          "detail": "shape=[80, 80, 37, 300] zooms=[3.0, 3.0, 3.299999952316284, 1.9999991655349731] orientation=['L', 'A', 'S'] TR=2 volumes=300 expected=300 slices=37 slice_timing_count=37 valid_st=True fieldmap_available=False",
+          "hard_fail": false,
+          "blocked": false
+        },
+        "anatomical_headers": {
+          "status": "PASS",
+          "detail": "T1w=[192, 256, 256] PDw=[243, 352, 352]",
+          "hard_fail": false,
+          "blocked": false
+        },
+        "fmri_preprocessing_prerequisites": {
+          "status": "BLOCKED_NOT_EXECUTED_NO_FMRIPREP_CONTAINER_LICENSE_OR_FIELDMAP",
+          "detail": "no fieldmaps in snapshot (0/670 objects); no fMRIPrep/FSL/ANTs/FreeSurfer container/binaries and FreeSurfer license absent; no fMRIPrep execution authorized in ICME-R2A; BOLD signal analysis/ROI extraction not performed; full fMRI preprocessing prerequisites BLOCKED/not executed",
+          "hard_fail": false,
+          "blocked": false
+        }
+      },
+      "eeg": {
+        "native_sfreq_hz": 500.0,
+        "n_times": 300000,
+        "duration_s": 600.0,
+        "n_channels_header": 72,
+        "n_channels_tsv": 72,
+        "n_scalp_channels": 63,
+        "required19_present_count": 19,
+        "required19_all_present": true,
+        "required19_all_good": true,
+        "required19_missing": [],
+        "required19_bad": [],
+        "n_nonfinite_channels": 0,
+        "n_flatline_channels": 0,
+        "n_clipped_channels": 0,
+        "n_clipped_required19": 0,
+        "scalp_rms_median_uv": 9.7720235442009,
+        "scalp_rms_iqr_uv": 4.00742774329912,
+        "scalp_rms_threshold_uv": 33.81659000399562,
+        "required19_rms_min_max_uv": [
+          3.326889317680426,
+          14.080463446955866
+        ],
+        "required19_std_min_uv": 3.326883014073638,
+        "eeg_json_reference": "Unknown",
+        "vhdr_channel_reference_fields_all_empty": true,
+        "units_tsv_ok": true,
+        "units_vhdr_ok": true,
+        "eeg_file_size_consistent": true,
+        "channel_names_exact_order_header_eq_tsv_eq_mne": true,
+        "clipping_rule": "rail |x|>=16380 uV or >=3 consecutive identical extreme samples >=1000 uV"
+      },
+      "synchronization": {
+        "events_tsv_scanner_count": 300,
+        "events_tsv_total_rows": 301,
+        "vmrk_nonsegment_count": 300,
+        "vmrk_positions_exact_match": true,
+        "mne_annotations_count": 300,
+        "mne_annotations_match": true,
+        "trigger_validation": {
+          "ok": true,
+          "errors": [],
+          "n_triggers": 300,
+          "median_spacing_raw_samples": 1000.0,
+          "median_spacing_tr_error_ms": 0.0,
+          "jitter_max_raw_samples": 0,
+          "clock_drift_ppm": 0.0,
+          "nonlinear_timing_residual_max_ms": 5.6843418860808015e-11,
+          "cumulative_clock_drift_ms": 0.0
+        },
+        "event_table_consistency": {
+          "ok": true,
+          "errors": [],
+          "n_events": 300,
+          "onset_sample_residual_ms_max": 0.0
+        },
+        "alignment": {
+          "mapping_ok": true,
+          "status": "MAPPING_OK_DUMMY_PROVENANCE_BLOCKED",
+          "validation": {
+            "ok": true,
+            "errors": [],
+            "n_triggers": 300,
+            "median_spacing_raw_samples": 1000.0,
+            "median_spacing_tr_error_ms": 0.0,
+            "jitter_max_raw_samples": 0,
+            "clock_drift_ppm": 0.0,
+            "nonlinear_timing_residual_max_ms": 5.6843418860808015e-11,
+            "cumulative_clock_drift_ms": 0.0
+          },
+          "hypothesis": "H0_equal_no_discard",
+          "dummy_provenance_status": "BLOCKED_UNRESOLVED_DOCUMENTATION_SILENT"
+        },
+        "alignment_mapping": {
+          "mapping_residual_ms_max": 0.0,
+          "target_spacing_median_samples": 400.0,
+          "target_spacing_jitter_max_samples": 0,
+          "effective_saved_volumes": 300,
+          "discard_bold_volumes": 0,
+          "discard_leading_triggers": 0,
+          "discard_trailing_triggers": 0
+        },
+        "dummy_documentation": {
+          "status": "DOCUMENTATION_SILENT",
+          "hits": [],
+          "explicit": false
+        },
+        "resampling": {
+          "n_in": 300000,
+          "n_out": 120000,
+          "sfreq_in": 500.0,
+          "sfreq_out": 200.0
+        },
+        "resampling_mapping": {
+          "mapping_residual_ms_max": 0.0,
+          "target_spacing_median_samples": 400.0,
+          "target_spacing_jitter_max_samples": 0,
+          "n_target_frames": 300,
+          "target_last_lt_n_times": true
+        },
+        "window_construction": {
+          "checked_frames": 292,
+          "shape_and_finite_ok": true,
+          "fail_frames": []
+        },
+        "window_expected_frames": 292,
+        "resampled_required19_shape": [
+          19,
+          120000
+        ],
+        "support": {
+          "n_frames": 300,
+          "frame_samples": 400,
+          "win_samples": 3200,
+          "n_defined_frames": 300,
+          "frame_rms_threshold_uv": 20.143708913748288,
+          "frame_rms_median_uv": 7.279558041036608,
+          "frame_rms_iqr_uv": 2.1440251454519466,
+          "direct_outlier_frame_count": 0,
+          "hrf_convolved_positive_frame_count": 0,
+          "contaminated_frame_count": 0,
+          "valid_frames_total": 292,
+          "longest_contiguous_valid_frames": 292,
+          "longest_span_inclusive": [
+            8,
+            299
+          ],
+          "b720_requirement_frames": 240,
+          "b360_requirement_frames": 120,
+          "b720_support_pass": true,
+          "b360_support_pass": true,
+          "first_possible_valid_index": 8,
+          "last_possible_valid_index": 299,
+          "max_possible_support_frames": 292
+        }
+      },
+      "artifact_diagnostics": {
+        "qrs": {
+          "status": "DIAGNOSTIC_USABLE",
+          "ok_diagnostic": true,
+          "detected_events": 706,
+          "retained_events": 703,
+          "dropped_refractory_events": 3,
+          "rr_s_min_median_max": [
+            0.264,
+            0.856,
+            1.842
+          ],
+          "average_pulse_bpm_official_detected": 70.6,
+          "retained_pulse_bpm": 70.3,
+          "ecg_channel_index": 31,
+          "average_pulse_range_bpm": [
+            40,
+            160
+          ]
+        },
+        "cardiac": {
+          "epochs_used": 703,
+          "eeg19_record_rms_uv": 10.120282490504318,
+          "eeg19_cardiac_template_rms_uv": 2.72408739583666,
+          "eeg19_cardiac_template_ratio_to_record_rms": 0.26917108276301804,
+          "cwl": {
+            "CWL1": {
+              "record_rms_uv": 13.549966945315509,
+              "cardiac_template_rms_uv": 4.091820502205886,
+              "cardiac_template_ratio_to_record_rms": 0.3019801095249542,
+              "abs_corr_with_ecg": 0.03128332948286969
+            },
+            "CWL2": {
+              "record_rms_uv": 17.393672247799664,
+              "cardiac_template_rms_uv": 6.269780367903368,
+              "cardiac_template_ratio_to_record_rms": 0.3604632925457422,
+              "abs_corr_with_ecg": 0.19461557802452173
+            },
+            "CWL3": {
+              "record_rms_uv": 23.054913768206983,
+              "cardiac_template_rms_uv": 9.861561202059004,
+              "cardiac_template_ratio_to_record_rms": 0.4277422722638079,
+              "abs_corr_with_ecg": 0.21594516007546985
+            },
+            "CWL4": {
+              "record_rms_uv": 16.46791011589001,
+              "cardiac_template_rms_uv": 6.278507345936646,
+              "cardiac_template_ratio_to_record_rms": 0.3812570813025307,
+              "abs_corr_with_ecg": 0.0731519979322675
+            }
+          },
+          "cwl_to_ecg_abs_corr_median": 0.13388378797839462
+        },
+        "gradient_harmonic": {
+          "eeg19_median_harmonic_to_background_ratio": 19.87906877087017,
+          "eeg19_range": [
+            8.229570106535068,
+            31.821420861109814
+          ],
+          "cwl_median_harmonic_to_background_ratio": 9.226605188838874,
+          "cwl_range": [
+            8.17438157090747,
+            13.135841278221097
+          ],
+          "limits": "descriptive only; author-preprocessed release, no raw/pre-correction reference or neural truth; cannot verify neural preservation or isolate gradient from neural/physiological signal; not used for pass/fail or timing offset"
+        },
+        "physio": {
+          "present": true,
+          "parse_ok": false,
+          "issues": [
+            "nonnumeric_or_embedded_header_rows",
+            "multiple_segments_separated_by_nonnumeric_rows",
+            "sidecar_sampling_frequency_mismatch",
+            "duplicate_numeric_segment"
+          ],
+          "reason": "nonnumeric_or_embedded_header_rows;multiple_segments_separated_by_nonnumeric_rows;sidecar_sampling_frequency_mismatch;duplicate_numeric_segment",
+          "n_nonnumeric_rows": 2,
+          "n_numeric_segments": 3,
+          "segment_summaries": [
+            {
+              "n_rows": 60182,
+              "n_columns": 3,
+              "all_finite": true,
+              "time_min_s": 0.0,
+              "time_max_s": 600.0725806451612,
+              "median_dt_s": 0.010080645161281154,
+              "implied_sampling_hz": 99.20000000009023,
+              "time_reset_count": 0
+            },
+            {
+              "n_rows": 63178,
+              "n_columns": 3,
+              "all_finite": true,
+              "time_min_s": 0.0,
+              "time_max_s": 629.8689516129032,
+              "median_dt_s": 0.010080645161281154,
+              "implied_sampling_hz": 99.20000000009023,
+              "time_reset_count": 0
+            },
+            {
+              "n_rows": 60182,
+              "n_columns": 3,
+              "all_finite": true,
+              "time_min_s": 0.0,
+              "time_max_s": 600.0725806451612,
+              "median_dt_s": 0.010080645161281154,
+              "implied_sampling_hz": 99.20000000009023,
+              "time_reset_count": 0
+            }
+          ],
+          "duplicate_numeric_segment": true,
+          "header_rows_preview": [
+            "time\tcardiac\trespiratory",
+            "time\tcardiac\trespiratory"
+          ],
+          "sampling_frequency_sidecar": 496.0,
+          "columns_sidecar": [
+            "time",
+            "cardiac",
+            "respiratory"
+          ],
+          "columns_match_sidecar": true,
+          "total_numeric_rows": 183542,
+          "all_numeric_finite": true,
+          "note": "BIDS physiological file parsed for descriptive diagnostics only; structural inconsistencies are reported fail-closed, not silently repaired; no timing offset optimization"
+        },
+        "limits": "descriptive only; no raw/pre-correction reference or neural truth; cannot verify neural preservation; not used for pass/fail or timing offset"
+      },
+      "fmri_headers": {
+        "bold_shape": [
+          80,
+          80,
+          37,
+          300
+        ],
+        "bold_zooms": [
+          3.0,
+          3.0,
+          3.299999952316284,
+          1.9999991655349731
+        ],
+        "bold_orientation_axcodes": [
+          "L",
+          "A",
+          "S"
+        ],
+        "bold_affine_determinant": -29.69998324829408,
+        "bold_qform_code": 1,
+        "bold_sform_code": 1,
+        "tr_sidecar_s": 2,
+        "expected_tr_s": 2.0,
+        "tr_matches_expected": true,
+        "volume_count_header": 300,
+        "expected_volume_count": 300,
+        "volume_count_matches_expected": true,
+        "slice_count": 37,
+        "slice_timing_count": 37,
+        "slice_timing_present_and_valid": true,
+        "slice_timing_s_note": "SliceTiming present per subject JSON; no slice-time correction executed",
+        "phase_encoding_direction": "j-",
+        "effective_echo_spacing_s": 0.000301237,
+        "total_readout_time_s": 0.0237978,
+        "manufacturer_model": "Achieva dStream",
+        "estimated_acquisition_duration_s": 613.893,
+        "t1w_header": {
+          "shape": [
+            192,
+            256,
+            256
+          ],
+          "zooms": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "orientation_axcodes": [
+            "R",
+            "A",
+            "S"
+          ],
+          "affine_determinant": 0.9999969579254616,
+          "qform_code": 1,
+          "sform_code": 1,
+          "header_only": true,
+          "data_array_not_loaded": true
+        },
+        "pdw_header": {
+          "shape": [
+            243,
+            352,
+            352
+          ],
+          "zooms": [
+            0.699999988079071,
+            0.6818181872367859,
+            0.6818181872367859
+          ],
+          "orientation_axcodes": [
+            "R",
+            "A",
+            "S"
+          ],
+          "affine_determinant": 0.3254143128352458,
+          "qform_code": 1,
+          "sform_code": 1,
+          "header_only": true,
+          "data_array_not_loaded": true
+        },
+        "t1w_present": true,
+        "pdw_present": true,
+        "anatomical_headers_ok": true,
+        "fieldmap_available": false,
+        "fieldmap_note": "no fmap/fieldmap entries in pinned snapshot tree (0/670 objects); no BIDS fieldmap files downloaded or available",
+        "no_fmriprep_or_difumo_derivatives_in_snapshot": true,
+        "header_only_no_signal_analysis": true
+      },
+      "fmri_preprocessing_prerequisites_status": "BLOCKED_NOT_EXECUTED_NO_FMRIPREP_CONTAINER_LICENSE_OR_FIELDMAP",
+      "per_pilot_resources": {
+        "wall_seconds": 2.3234965801239014,
+        "cpu_seconds": 2.310590608,
+        "process_max_rss_kb": 1092720
+      }
+    },
+    "pilot_C": {
+      "pilot": "pilot_C",
+      "technical_status": "TECHNICAL_BLOCKED",
+      "hard_fail_gates": [],
+      "provenance_blocked_gates": [
+        "eeg_reference_provenance",
+        "preprocessing_parameters_provenance",
+        "dummy_volume_provenance"
+      ],
+      "gates": {
+        "acquisition_integrity": {
+          "status": "PASS",
+          "detail": "local_files=17 issues=[] receipt=PASS_ACQUISITION_ALLOWLIST_ONLY",
+          "hard_fail": false,
+          "blocked": false
+        },
+        "channels_units_identity": {
+          "status": "PASS",
+          "detail": "nchan=72 ntimes=300000 sfreq=500.0 required19_present=True units_ok=True vhdr_units_ok=True vhdr_res_ok=True eeg_size_ok=True",
+          "hard_fail": false,
+          "blocked": false
+        },
+        "channel_qc": {
+          "status": "PASS",
+          "detail": "required19_all_good=True missing=[] bad=[] nonfinite=0 flatline=0 clipped_required19=0 clipped_total=0",
+          "hard_fail": false,
+          "blocked": false
+        },
+        "eeg_reference_provenance": {
+          "status": "BLOCKED_UNRESOLVED_REFERENCE",
+          "detail": "eeg.json EEGReference='Unknown'; BrainVision channel reference_fields_all_empty=True; no authoritative payload reference resolution -> BLOCKED, never automatic PASS",
+          "hard_fail": false,
+          "blocked": true
+        },
+        "preprocessing_parameters_provenance": {
+          "status": "BLOCKED_PARTIAL_DOCUMENTED_AUTHOR_PREPROCESSED_TRACK_EXACT_PARAMETERS_UNDOCUMENTED",
+          "detail": "README documents BrainVision Analyzer 2.3 MR-artifact correction, 0.3-125 Hz bandpass, downsample to 500 Hz, subsequent CWL correction; exact correction algorithm parameters/rank/order not documented; raw request-only not acquired; distributed author-preprocessed track accepted as declared but exact raw reproduction provenance remains unresolved/BLOCKED",
+          "hard_fail": false,
+          "blocked": true
+        },
+        "trigger_series": {
+          "status": "PASS",
+          "detail": "events=300 errors=[] table_errors=[] jitter_raw=0 drift_ppm=0.0 cumulative_ms=0.0 nonlinear_ms=5.6843418860808015e-11",
+          "hard_fail": false,
+          "blocked": false
+        },
+        "trigger_vmrk_consistency": {
+          "status": "PASS",
+          "detail": "events=300 vmrk_nonsegment=300 vmrk_exact_positions_match=True mne_annotations_match=True",
+          "hard_fail": false,
+          "blocked": false
+        },
+        "alignment_mapping": {
+          "status": "PASS",
+          "detail": "n_triggers=300 n_bold=300 hypothesis=H0_equal_no_discard status=MAPPING_OK_DUMMY_PROVENANCE_BLOCKED residual_ms=0.0",
+          "hard_fail": false,
+          "blocked": false
+        },
+        "dummy_volume_provenance": {
+          "status": "BLOCKED_UNRESOLVED_DOCUMENTATION_SILENT",
+          "detail": "counts triggers=300 bold=300; documentation=DOCUMENTATION_SILENT; count-consistent H0 mapping used for diagnostics but dummy-volume provenance unresolved -> BLOCKED, never automatic PASS",
+          "hard_fail": false,
+          "blocked": true
+        },
+        "resampling_event_mapping": {
+          "status": "PASS",
+          "detail": "resample={'n_in': 300000, 'n_out': 120000, 'sfreq_in': 500.0, 'sfreq_out': 200.0} finite=True mapping={'mapping_residual_ms_max': 0.0, 'target_spacing_median_samples': 400.0, 'target_spacing_jitter_max_samples': 0, 'n_target_frames': 300, 'target_last_lt_n_times': True}",
+          "hard_fail": false,
+          "blocked": false
+        },
+        "window_construction": {
+          "status": "PASS",
+          "detail": "checked_frames=292 expected=292 shape_and_finite_ok=True retained=[target-3200,target), inclusive centering 3201 samples, 4 ordered 800-sample bins",
+          "hard_fail": false,
+          "blocked": false
+        },
+        "support_B720": {
+          "status": "PASS",
+          "detail": "requirement=240 contiguous and total; total_valid=292 longest_contiguous=292 span=[8, 299] max_possible=292 direct_outliers=0 contaminated=0",
+          "hard_fail": false,
+          "blocked": false
+        },
+        "support_B360": {
+          "status": "PASS",
+          "detail": "requirement=120 contiguous and total; total_valid=292 longest_contiguous=292 span=[8, 299]",
+          "hard_fail": false,
+          "blocked": false
+        },
+        "artifact_diagnostics": {
+          "status": "DESCRIPTIVE_ONLY",
+          "detail": "residual gradient/cardiac diagnostics using ECG/CWL/physiological channels; author preprocessed; no raw/pre-correction reference or neural truth; cannot verify neural preservation or isolate gradient/cardiac from neural signal; not used for pass/fail or timing offset",
+          "hard_fail": false,
+          "blocked": false
+        },
+        "fmri_header_geometry": {
+          "status": "PASS",
+          "detail": "shape=[80, 80, 37, 300] zooms=[3.0, 3.0, 3.299999952316284, 1.9999991655349731] orientation=['L', 'A', 'S'] TR=2 volumes=300 expected=300 slices=37 slice_timing_count=37 valid_st=True fieldmap_available=False",
+          "hard_fail": false,
+          "blocked": false
+        },
+        "anatomical_headers": {
+          "status": "PASS",
+          "detail": "T1w=[192, 256, 256] PDw=[243, 352, 352]",
+          "hard_fail": false,
+          "blocked": false
+        },
+        "fmri_preprocessing_prerequisites": {
+          "status": "BLOCKED_NOT_EXECUTED_NO_FMRIPREP_CONTAINER_LICENSE_OR_FIELDMAP",
+          "detail": "no fieldmaps in snapshot (0/670 objects); no fMRIPrep/FSL/ANTs/FreeSurfer container/binaries and FreeSurfer license absent; no fMRIPrep execution authorized in ICME-R2A; BOLD signal analysis/ROI extraction not performed; full fMRI preprocessing prerequisites BLOCKED/not executed",
+          "hard_fail": false,
+          "blocked": false
+        }
+      },
+      "eeg": {
+        "native_sfreq_hz": 500.0,
+        "n_times": 300000,
+        "duration_s": 600.0,
+        "n_channels_header": 72,
+        "n_channels_tsv": 72,
+        "n_scalp_channels": 63,
+        "required19_present_count": 19,
+        "required19_all_present": true,
+        "required19_all_good": true,
+        "required19_missing": [],
+        "required19_bad": [],
+        "n_nonfinite_channels": 0,
+        "n_flatline_channels": 0,
+        "n_clipped_channels": 0,
+        "n_clipped_required19": 0,
+        "scalp_rms_median_uv": 11.236857921639324,
+        "scalp_rms_iqr_uv": 8.269595697449187,
+        "scalp_rms_threshold_uv": 60.85443210633444,
+        "required19_rms_min_max_uv": [
+          3.901662948594538,
+          23.54976230474364
+        ],
+        "required19_std_min_uv": 3.9016416762119834,
+        "eeg_json_reference": "Unknown",
+        "vhdr_channel_reference_fields_all_empty": true,
+        "units_tsv_ok": true,
+        "units_vhdr_ok": true,
+        "eeg_file_size_consistent": true,
+        "channel_names_exact_order_header_eq_tsv_eq_mne": true,
+        "clipping_rule": "rail |x|>=16380 uV or >=3 consecutive identical extreme samples >=1000 uV"
+      },
+      "synchronization": {
+        "events_tsv_scanner_count": 300,
+        "events_tsv_total_rows": 301,
+        "vmrk_nonsegment_count": 300,
+        "vmrk_positions_exact_match": true,
+        "mne_annotations_count": 300,
+        "mne_annotations_match": true,
+        "trigger_validation": {
+          "ok": true,
+          "errors": [],
+          "n_triggers": 300,
+          "median_spacing_raw_samples": 1000.0,
+          "median_spacing_tr_error_ms": 0.0,
+          "jitter_max_raw_samples": 0,
+          "clock_drift_ppm": 0.0,
+          "nonlinear_timing_residual_max_ms": 5.6843418860808015e-11,
+          "cumulative_clock_drift_ms": 0.0
+        },
+        "event_table_consistency": {
+          "ok": true,
+          "errors": [],
+          "n_events": 300,
+          "onset_sample_residual_ms_max": 0.0
+        },
+        "alignment": {
+          "mapping_ok": true,
+          "status": "MAPPING_OK_DUMMY_PROVENANCE_BLOCKED",
+          "validation": {
+            "ok": true,
+            "errors": [],
+            "n_triggers": 300,
+            "median_spacing_raw_samples": 1000.0,
+            "median_spacing_tr_error_ms": 0.0,
+            "jitter_max_raw_samples": 0,
+            "clock_drift_ppm": 0.0,
+            "nonlinear_timing_residual_max_ms": 5.6843418860808015e-11,
+            "cumulative_clock_drift_ms": 0.0
+          },
+          "hypothesis": "H0_equal_no_discard",
+          "dummy_provenance_status": "BLOCKED_UNRESOLVED_DOCUMENTATION_SILENT"
+        },
+        "alignment_mapping": {
+          "mapping_residual_ms_max": 0.0,
+          "target_spacing_median_samples": 400.0,
+          "target_spacing_jitter_max_samples": 0,
+          "effective_saved_volumes": 300,
+          "discard_bold_volumes": 0,
+          "discard_leading_triggers": 0,
+          "discard_trailing_triggers": 0
+        },
+        "dummy_documentation": {
+          "status": "DOCUMENTATION_SILENT",
+          "hits": [],
+          "explicit": false
+        },
+        "resampling": {
+          "n_in": 300000,
+          "n_out": 120000,
+          "sfreq_in": 500.0,
+          "sfreq_out": 200.0
+        },
+        "resampling_mapping": {
+          "mapping_residual_ms_max": 0.0,
+          "target_spacing_median_samples": 400.0,
+          "target_spacing_jitter_max_samples": 0,
+          "n_target_frames": 300,
+          "target_last_lt_n_times": true
+        },
+        "window_construction": {
+          "checked_frames": 292,
+          "shape_and_finite_ok": true,
+          "fail_frames": []
+        },
+        "window_expected_frames": 292,
+        "resampled_required19_shape": [
+          19,
+          120000
+        ],
+        "support": {
+          "n_frames": 300,
+          "frame_samples": 400,
+          "win_samples": 3200,
+          "n_defined_frames": 300,
+          "frame_rms_threshold_uv": 21.953627682155844,
+          "frame_rms_median_uv": 9.759217696724999,
+          "frame_rms_iqr_uv": 2.032401664238474,
+          "direct_outlier_frame_count": 0,
+          "hrf_convolved_positive_frame_count": 0,
+          "contaminated_frame_count": 0,
+          "valid_frames_total": 292,
+          "longest_contiguous_valid_frames": 292,
+          "longest_span_inclusive": [
+            8,
+            299
+          ],
+          "b720_requirement_frames": 240,
+          "b360_requirement_frames": 120,
+          "b720_support_pass": true,
+          "b360_support_pass": true,
+          "first_possible_valid_index": 8,
+          "last_possible_valid_index": 299,
+          "max_possible_support_frames": 292
+        }
+      },
+      "artifact_diagnostics": {
+        "qrs": {
+          "status": "DIAGNOSTIC_USABLE",
+          "ok_diagnostic": true,
+          "detected_events": 619,
+          "retained_events": 613,
+          "dropped_refractory_events": 6,
+          "rr_s_min_median_max": [
+            0.28,
+            0.98,
+            2.002
+          ],
+          "average_pulse_bpm_official_detected": 61.9,
+          "retained_pulse_bpm": 61.3,
+          "ecg_channel_index": 31,
+          "average_pulse_range_bpm": [
+            40,
+            160
+          ]
+        },
+        "cardiac": {
+          "epochs_used": 613,
+          "eeg19_record_rms_uv": 13.543442725794565,
+          "eeg19_cardiac_template_rms_uv": 4.281211687671522,
+          "eeg19_cardiac_template_ratio_to_record_rms": 0.3161095575438595,
+          "cwl": {
+            "CWL1": {
+              "record_rms_uv": 14.13694744434876,
+              "cardiac_template_rms_uv": 3.6411088461301433,
+              "cardiac_template_ratio_to_record_rms": 0.2575597639068592,
+              "abs_corr_with_ecg": 0.1285464096574766
+            },
+            "CWL2": {
+              "record_rms_uv": 12.409509642709732,
+              "cardiac_template_rms_uv": 1.9966726108091108,
+              "cardiac_template_ratio_to_record_rms": 0.16089859054036873,
+              "abs_corr_with_ecg": 0.110180507289985
+            },
+            "CWL3": {
+              "record_rms_uv": 21.566183635845753,
+              "cardiac_template_rms_uv": 6.154409249809547,
+              "cardiac_template_ratio_to_record_rms": 0.2853731264524768,
+              "abs_corr_with_ecg": 0.11354275950873023
+            },
+            "CWL4": {
+              "record_rms_uv": 26.32040076192842,
+              "cardiac_template_rms_uv": 7.942134991239104,
+              "cardiac_template_ratio_to_record_rms": 0.30174825463627203,
+              "abs_corr_with_ecg": 0.112399492645892
+            }
+          },
+          "cwl_to_ecg_abs_corr_median": 0.11297112607731111
+        },
+        "gradient_harmonic": {
+          "eeg19_median_harmonic_to_background_ratio": 17.004975815888397,
+          "eeg19_range": [
+            5.011708260461853,
+            56.15119645694131
+          ],
+          "cwl_median_harmonic_to_background_ratio": 6.597532067888599,
+          "cwl_range": [
+            5.399315352057727,
+            8.401725261679914
+          ],
+          "limits": "descriptive only; author-preprocessed release, no raw/pre-correction reference or neural truth; cannot verify neural preservation or isolate gradient from neural/physiological signal; not used for pass/fail or timing offset"
+        },
+        "physio": {
+          "present": true,
+          "parse_ok": false,
+          "issues": [
+            "nonnumeric_or_embedded_header_rows",
+            "multiple_segments_separated_by_nonnumeric_rows",
+            "sidecar_sampling_frequency_mismatch",
+            "duplicate_numeric_segment"
+          ],
+          "reason": "nonnumeric_or_embedded_header_rows;multiple_segments_separated_by_nonnumeric_rows;sidecar_sampling_frequency_mismatch;duplicate_numeric_segment",
+          "n_nonnumeric_rows": 2,
+          "n_numeric_segments": 3,
+          "segment_summaries": [
+            {
+              "n_rows": 59886,
+              "n_columns": 3,
+              "all_finite": true,
+              "time_min_s": 0.0,
+              "time_max_s": 600.0604838709677,
+              "median_dt_s": 0.010080645161281154,
+              "implied_sampling_hz": 99.20000000009023,
+              "time_reset_count": 0
+            },
+            {
+              "n_rows": 62794,
+              "n_columns": 3,
+              "all_finite": true,
+              "time_min_s": 0.0,
+              "time_max_s": 630.241935483871,
+              "median_dt_s": 0.010080645161281154,
+              "implied_sampling_hz": 99.20000000009023,
+              "time_reset_count": 0
+            },
+            {
+              "n_rows": 59886,
+              "n_columns": 3,
+              "all_finite": true,
+              "time_min_s": 0.0,
+              "time_max_s": 600.0604838709677,
+              "median_dt_s": 0.010080645161281154,
+              "implied_sampling_hz": 99.20000000009023,
+              "time_reset_count": 0
+            }
+          ],
+          "duplicate_numeric_segment": true,
+          "header_rows_preview": [
+            "time\tcardiac\trespiratory",
+            "time\tcardiac\trespiratory"
+          ],
+          "sampling_frequency_sidecar": 496.0,
+          "columns_sidecar": [
+            "time",
+            "cardiac",
+            "respiratory"
+          ],
+          "columns_match_sidecar": true,
+          "total_numeric_rows": 182566,
+          "all_numeric_finite": true,
+          "note": "BIDS physiological file parsed for descriptive diagnostics only; structural inconsistencies are reported fail-closed, not silently repaired; no timing offset optimization"
+        },
+        "limits": "descriptive only; no raw/pre-correction reference or neural truth; cannot verify neural preservation; not used for pass/fail or timing offset"
+      },
+      "fmri_headers": {
+        "bold_shape": [
+          80,
+          80,
+          37,
+          300
+        ],
+        "bold_zooms": [
+          3.0,
+          3.0,
+          3.299999952316284,
+          1.9999991655349731
+        ],
+        "bold_orientation_axcodes": [
+          "L",
+          "A",
+          "S"
+        ],
+        "bold_affine_determinant": -29.700004364025826,
+        "bold_qform_code": 1,
+        "bold_sform_code": 1,
+        "tr_sidecar_s": 2,
+        "expected_tr_s": 2.0,
+        "tr_matches_expected": true,
+        "volume_count_header": 300,
+        "expected_volume_count": 300,
+        "volume_count_matches_expected": true,
+        "slice_count": 37,
+        "slice_timing_count": 37,
+        "slice_timing_present_and_valid": true,
+        "slice_timing_s_note": "SliceTiming present per subject JSON; no slice-time correction executed",
+        "phase_encoding_direction": "j-",
+        "effective_echo_spacing_s": 0.000301238,
+        "total_readout_time_s": 0.0237978,
+        "manufacturer_model": "Achieva dStream",
+        "estimated_acquisition_duration_s": 613.893,
+        "t1w_header": {
+          "shape": [
+            192,
+            256,
+            256
+          ],
+          "zooms": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "orientation_axcodes": [
+            "R",
+            "A",
+            "S"
+          ],
+          "affine_determinant": 1.0000030244867903,
+          "qform_code": 1,
+          "sform_code": 1,
+          "header_only": true,
+          "data_array_not_loaded": true
+        },
+        "pdw_header": {
+          "shape": [
+            243,
+            352,
+            352
+          ],
+          "zooms": [
+            0.699999988079071,
+            0.6818181872367859,
+            0.6818181872367859
+          ],
+          "orientation_axcodes": [
+            "R",
+            "A",
+            "S"
+          ],
+          "affine_determinant": 0.32541260488935747,
+          "qform_code": 1,
+          "sform_code": 1,
+          "header_only": true,
+          "data_array_not_loaded": true
+        },
+        "t1w_present": true,
+        "pdw_present": true,
+        "anatomical_headers_ok": true,
+        "fieldmap_available": false,
+        "fieldmap_note": "no fmap/fieldmap entries in pinned snapshot tree (0/670 objects); no BIDS fieldmap files downloaded or available",
+        "no_fmriprep_or_difumo_derivatives_in_snapshot": true,
+        "header_only_no_signal_analysis": true
+      },
+      "fmri_preprocessing_prerequisites_status": "BLOCKED_NOT_EXECUTED_NO_FMRIPREP_CONTAINER_LICENSE_OR_FIELDMAP",
+      "per_pilot_resources": {
+        "wall_seconds": 2.1749627590179443,
+        "cpu_seconds": 2.1616774360000006,
+        "process_max_rss_kb": 1097776
+      }
+    }
+  },
+  "resource_summary": {
+    "total_wall_seconds": 7.152410268783569,
+    "total_cpu_seconds": 7.082588068,
+    "max_rss_kb": 1097776
+  }
+}
