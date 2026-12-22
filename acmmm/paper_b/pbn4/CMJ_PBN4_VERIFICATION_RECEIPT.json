@@ -1,0 +1,62 @@
+{
+  "schema": "cmj-pbn4-verification-receipt-v1",
+  "stage": "PB-N4 \u2014 Exchange-value learning",
+  "status": "VERIFIED",
+  "final_classification": "VERIFIED",
+  "generated_utc": "2026-12-22T04:00:13Z",
+  "campaign_spec_sha256": "b93368a0999071c9d165a5fad6366ef7696983266340dd12d2416d86c8904eba",
+  "code_and_artifact_hashes": {
+    "CMJ_PBN4_AGGREGATE_FAILURE_RECORD.json": "4d082b249ecd993546915fabb009885c8f2bae7caf1ce66db79055854bcae2a1",
+    "CMJ_PBN4_IMPLEMENTATION_REPORT.md": "c937447de036c85b7c1b8c99fc368691c492edfd8a0d880f38994d0f2de743e9",
+    "CMJ_PBN4_INDEPENDENT_REPLAY_RECEIPT.json": "02a6a454fa2df3ce2e02c14b0f2609f9171d90ebad4cccf1375647fb75bff946",
+    "CMJ_PBN4_RESOURCE_ACCOUNTING.json": "f4ca331eee0099bc07ae8ee8f167879e21bf5b6e983a12c3ec62bb87497b8a2e",
+    "CMJ_PBN4_RESULTS.json": "813c425adb3b2804176c4a989744352d79fa9b38c23f5d1e3e357e3b7191c48f",
+    "CMJ_PBN4_RESULTS_FAILED_V1.json": "9cb543567b98fc9e030517280e4251411ca2ebfe22c1cd060d984bb14681e229",
+    "CMJ_PBN4_RESULTS_TABLE.csv": "5fca4ed61144e2513e85260e3a2d3affc003ac9574e36b46da5f72b67ac714b6",
+    "CMJ_PBN4_UNIT_TESTS_RECEIPT.json": "bf922b39a1aa58deb53470bc7301c840f306c88892cf0c504e588465b9df7935",
+    "aggregate_pbn4.py": "c6f1f419bbaa926e85de6b107acc3cad05142f78948ee5bb6be1f6be2883a598",
+    "independent_replay_pbn4.py": "7434ca4a229aa59b9369b95d6220ccfb989502c92748e0f44132de683d2d1775",
+    "pbn4_core.py": "0d4ba2cba5fa50c39b1ea93f5e092622b0ce8fc1c3024d44923a0662605eb653",
+    "run_pbn4.py": "30cb61988739fc65f0143ac98d9edc1c2b1cb9eceae591d7886900fee7f0ad25",
+    "test_pbn4.py": "9097ef2f62717e7a368a7c1c758bf3e53d9ad87e24435445d4d93903a62a0a31",
+    "test_pbn4_schema.py": "f1b651f983b271aaed7135bb9a3d3565608fe5bf40cce27d0c8f1361e5537a50",
+    "../pbn3b/CMJ_PBN3B_CHECKLIST.json": "d325556726c1e11befd3a93600d9580b01d43cccc575d2fece3f768b707db71f"
+  },
+  "repair_record": {
+    "failed_aggregate_preserved": "CMJ_PBN4_RESULTS_FAILED_V1.json",
+    "failure_record": "CMJ_PBN4_AGGREGATE_FAILURE_RECORD.json",
+    "root_cause": "aggregate omitted campaign_spec_sha256",
+    "retraining_performed": false,
+    "methodology_changed": false
+  },
+  "checks": [
+    {
+      "id": "N4-01",
+      "description": "all 12 rotation/seed tasks completed for K=2,3,5,10 with frozen PB-N3C backbones",
+      "passed": true
+    },
+    {
+      "id": "N4-02",
+      "description": "isolated policy-fit training/eval group; candidate target/direct rollout and tie rules tested",
+      "passed": true
+    },
+    {
+      "id": "N4-03",
+      "description": "unit tests 5/5 PASSED; schema regression tests 3/3 PASSED",
+      "passed": true
+    },
+    {
+      "id": "N4-04",
+      "description": "independent replay no production imports 10/10 checks VERIFIED after aggregate schema repair",
+      "passed": true
+    },
+    {
+      "id": "N4-05",
+      "description": "public results aggregate-only; private weights/results not committed",
+      "passed": true
+    }
+  ],
+  "gpu_hours_actual": 1.3591666666666666,
+  "cpu_core_hours_actual": 1.9160149999999998,
+  "blockers": []
+}

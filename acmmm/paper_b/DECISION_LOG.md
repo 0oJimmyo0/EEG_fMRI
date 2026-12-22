@@ -1,3 +1,11 @@
+# DECISION_LOG.md — Campaign (PB-N4 COMPLETE)
+
+## PB-D-055 — PB-N4 verified after aggregate schema repair (2026-12-22T04:00:13Z)
+
+- Root cause: aggregate omitted `campaign_spec_sha256`; verifier correct. Preserved failed aggregate/failure record; added hash+schema validation/regression tests; regenerated aggregate from existing private outputs without retraining; tests 5/5 + schema 3/3; replay 10/10 VERIFIED; GPU 1.359 h, CPU 1.916 core-h.
+
+---
+
 # DECISION_LOG.md — Campaign (PB-N3D COMPLETE)
 
 ## PB-D-054 — PB-N3D matched-budget baselines completed (2026-12-22T02:23:42Z)

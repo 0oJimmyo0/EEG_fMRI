@@ -1,3 +1,9 @@
+# DATA_STORAGE_LEDGER.md — Campaign (PB-N4 COMPLETE)
+
+- **2026-12-22T04:00:13Z PB-N4:** private policies/metrics under `paper-b/pbn4` (65030359 B); no new dataset transfer; GPU 1.359 h, CPU 1.916 core-h; failed aggregate/record preserved publicly.
+
+---
+
 # DATA_STORAGE_LEDGER.md — Campaign (PB-N3D COMPLETE)
 
 - **2026-12-22T02:23:42Z PB-N3D:** baselines private metrics/params; no new dataset transfer; GPU 0.376 h, CPU 0.364 core-h; public aggregate only.

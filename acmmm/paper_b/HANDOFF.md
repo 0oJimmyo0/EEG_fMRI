@@ -1,3 +1,9 @@
+# HANDOFF.md — PB-N4 COMPLETE `VERIFIED`; PB-N5 running
+
+- **2026-12-22T04:00:13Z PB-N4 repair/complete:** aggregate schema root cause fixed, failed aggregate preserved, no retraining; tests 5/5 + schema 3/3, replay 10/10 VERIFIED; GPU 1.359 h CPU 1.916 core-h; receipt c9867ea6dd3b1602c7865e917d7fac57cbb75415b0be366faac4e7e95377e74e; PB-N5 array job 15475228 submitted.
+
+---
+
 # HANDOFF.md — PB-N3D COMPLETE `VERIFIED`; campaign continues PB-N4–PB-N5
 
 - **2026-12-22T02:23:42Z PB-N3D complete:** fixed/optimized periodic, random-offset, signal/entropy baselines; tests 5/5; independent replay 7/7 VERIFIED; frozen reference params; GPU 0.376 h CPU 0.364 core-h; receipt 13da86e7872bce308c1d2c7b93ecd458d49291ba04e1c4dd72f66214cb6dba8a. Historical below preserved.

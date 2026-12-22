@@ -1,3 +1,9 @@
+# PROGRESS_TRACKER.md — Campaign (PB-N4 complete; PB-N5 running)
+
+- **2026-12-22T04:00:13Z PB-N4:** complete `VERIFIED` after aggregate schema repair; replay 10/10; GPU 1.359 h; PB-N5 running.
+
+---
+
 # PROGRESS_TRACKER.md — Campaign (PB-N3D complete; PB-N4 in progress)
 
 - **2026-12-22T02:23:42Z PB-N3D:** complete `VERIFIED`; baselines K2/3/5/10; tests 5/5, replay 7/7; GPU 0.376 h; receipt 13da86e7872bce308c1d2c7b93ecd458d49291ba04e1c4dd72f66214cb6dba8a.
