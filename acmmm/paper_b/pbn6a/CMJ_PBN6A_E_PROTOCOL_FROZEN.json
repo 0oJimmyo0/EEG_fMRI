@@ -1,0 +1,357 @@
+{
+  "schema": "cmj-pbn6a-e-protocol-frozen-v1",
+  "campaign": "ACM MM 2027 Paper B PB-N6A through PB-N6E",
+  "status": "FROZEN_BEFORE_OUTCOME_SCORING",
+  "generated_utc": "2026-12-22T19:53:30Z",
+  "base_head": "28fb1648c7f922efda5babf15e5830081b824727",
+  "repository": "https://github.com/0oJimmyo0/EEG_FMRI",
+  "branch": "codex/acmmm-robust-fusion",
+  "authorized_worktree": "/panfs/accrepfs.vampire/data/neurogroup/mingyangjiang/EEGxPlore/eeg-fmri/.work/acmmm-robust-fusion",
+  "private_storage_root": "/panfs/accrepfs.vampire/data/neurogroup/mingyangjiang/EEGxPlore/acmmm-data/paper-b/pbn6/",
+  "authorization": "Executor-only addendum superseding PB-N5F stopping boundary only for PB-N6A-E; preserve PB-N1-PB-N5F artifacts, frozen specs, failures, splits and provenance; stop after PB-N6E.",
+  "scope_and_prohibitions": {
+    "development_only": true,
+    "participants_allowed": [
+      "sbj_1..sbj_17"
+    ],
+    "sbj_0_access": false,
+    "test_access": false,
+    "no_new_participants": true,
+    "no_external_datasets": true,
+    "no_raw_video": true,
+    "no_backbone_training": true,
+    "no_hyperparameter_search": true,
+    "no_TTA": true,
+    "no_multiple_reads_per_block": true,
+    "no_competitor_reproduction_or_equivalence_claim": true,
+    "no_confirmatory_significance_claims": true,
+    "no_research_decisions_or_recommendations": true,
+    "dataset_checkpoint_acquisition_bytes": 0
+  },
+  "frozen_dependencies": {
+    "pbn3b_campaign_spec": "acmmm/paper_b/pbn3b/CMJ_PBN3B_CAMPAIGN_SPEC_FROZEN.json",
+    "pbn3c_checkpoints": [
+      "/panfs/accrepfs.vampire/data/neurogroup/mingyangjiang/EEGxPlore/acmmm-data/paper-b/pbn3c/models/rotation{r}_seed{s}.pt"
+    ],
+    "pbn3c_standardized_cache": "/panfs/accrepfs.vampire/data/neurogroup/mingyangjiang/EEGxPlore/acmmm-data/paper-b/pbn3c/standardized/rotation{r}/",
+    "pbn3d_reference_policy_params": "/panfs/accrepfs.vampire/data/neurogroup/mingyangjiang/EEGxPlore/acmmm-data/paper-b/pbn3d/reference_policy_params.json",
+    "pbn3d_reference_policy_params_sha256": "4076393bd5662657a73aa1cf2944446a9f63bbfa82f78294e3f2df341013f7cd",
+    "pbn4_policies": "/panfs/accrepfs.vampire/data/neurogroup/mingyangjiang/EEGxPlore/acmmm-data/paper-b/pbn4/policies/rotation{r}/seed{s}/K{K}/{B_ridge,C_mlp_utility}.pt",
+    "pbn5a_campaign_spec_frozen_sha256": "48ab1834493ceac57759e21f78f5c18c07f5ad0573c964da1dce751cb90c14d3",
+    "preserve_upstream_frozen_artifacts": true
+  },
+  "authoritative_conventions": {
+    "participants": "sbj_1..sbj_17 only; T per PB-N3B EXPECTED_T",
+    "groups": {
+      "G0": [
+        "sbj_1",
+        "sbj_5",
+        "sbj_9",
+        "sbj_13",
+        "sbj_17"
+      ],
+      "G1": [
+        "sbj_2",
+        "sbj_6",
+        "sbj_10",
+        "sbj_14"
+      ],
+      "G2": [
+        "sbj_3",
+        "sbj_7",
+        "sbj_11",
+        "sbj_15"
+      ],
+      "G3": [
+        "sbj_4",
+        "sbj_8",
+        "sbj_12",
+        "sbj_16"
+      ]
+    },
+    "rotations": "PB-N3B rotations(): rotation k evaluation=G_k, policy_fit=G_(k+1)%4, backbone_train=other two groups",
+    "seeds": [
+      2027,
+      2028,
+      2029
+    ],
+    "K_campaign": [
+      5,
+      10
+    ],
+    "K_primary": 10,
+    "K_secondary": 5,
+    "K_synthetic": [
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "retained_rows": "T_keep=(T//K)*K complete non-overlapping K-row blocks from row 0; drop incomplete final block; B=T_keep//K; rows b+i for block b in {0,K,...,(B-1)K}",
+    "reference_offset": "frozen PB-N3D reference_policy_params.json entries.rotation{r}_seed{s}_K{K}.reference_offset = argmin policy-fit mean periodic CE (tie lowest offset)",
+    "reference_history": "PB-N4 build_reference_history: forward full T_keep on frozen PB-N3C checkpoint with periodic mask at reference_offset r; h_before[b] = previous row hidden (zero at b=0); prev_age_before = previous row age_after (10 at b=0); base_pre=[h_before(128), standardized inertial row b(600), diff_norm[b](1), pre_age=min(prev_age_before+1,10)(1)] (730) float32; diff_norm frozen ParticipantSlice convention float64 then cast float32, zero at row 0 else ||std_inertial[t]-std_inertial[t-1]||",
+    "candidate_rollout": "for each block and each j in 0..K-1: one visual read mask at local row j; age=PB-N4 block_age_matrix(K,prev_age_before,j) (rows<j min(prev+1+r,10), row j=0, rows>j min(r-j,10)); hidden0=h_before; float32 model forward; L_j = mean over K rows of float64 cross-entropy (-log softmax logits[label]); utilities U_j=L_r-L_j; D_ab=L_b-L_a",
+    "labels": "frozen PB-N3B midpoint half-open annotations mapped to 19-class target with 0=null; use only in diagnostics/metrics/oracle after decisions; never in deployable features/actions",
+    "model": "frozen PB-N3C TemporalBackbone checkpoints; torch.use_deterministic_algorithms(True); cudnn deterministic=True benchmark=False",
+    "evaluation_support": "complete K-row blocks from row 0 on T_keep for every arm; same n_rows, visual_count=B, one acquisition per block; participant-mean metrics after averaging seeds/repetitions within participant",
+    "history_sequences": "deployable policies start each participant with zero hidden and prev_age=10; blocks processed sequentially with actual closed-loop hidden state and prev_age_after_block(K,action)=min(K-1-action,10); no resets between blocks within participant; reset at participant boundary",
+    "floating_precision": "features computed float64 from float32 standardized cache values and float32 model hidden states; standardization/ridge/dual Gram/targets/metrics in float64; model forward float32; MLP input/target float32"
+  },
+  "feature_definitions_PBN6B": {
+    "decision_time": "Pre-read prefix for decision t (0..K-1) assuming no earlier acquisition in current block: starting hidden=h_before at block start, step model rows local r=0..t-1 with mask=0 and age input min(prev_age_before+1+r,10); h_prefix(t) is hidden before consuming row t; h_prefix(0)=h_before; current age_t=min(prev_age_before+1+t,10); current inertial row=std_inertial[b+t]; current diff_norm=diff_norm[b+t]; no visual payload used",
+    "pair_timing_coding": "continuous pair/timing identifiers q=[a/(K-1), b/(K-1), (b-a)/(K-1)] for K>1 in all E0-E4 before fit-only standardization; constant within pair model and standardized to zero; in PB-N6C omitted because timing represented by time-specific model",
+    "E0": {
+      "definition": "block_start_age + known pair/timing",
+      "columns": [
+        "pre_age_block=min(prev_age_before+1,10)",
+        "a/(K-1)",
+        "b/(K-1)",
+        "(b-a)/(K-1)"
+      ],
+      "dim": 4
+    },
+    "E1": {
+      "definition": "E0 plus PB-N4 block-start preceding GRU state, standardized block-start inertial row, block-start inertial change norm",
+      "columns": [
+        "E0(4)",
+        "h_before(128)",
+        "std_inertial[b](600)",
+        "diff_norm[b](1)"
+      ],
+      "dim": 733
+    },
+    "E2": {
+      "definition": "E1 plus current no-read preceding GRU state, current inertial row, current change norm, current age at a",
+      "pair_specific_current_index": "local t=a",
+      "columns": [
+        "E0(4)",
+        "h_before(128)",
+        "std_inertial[b](600)",
+        "diff_norm[b](1)",
+        "h_prefix(t)(128)",
+        "std_inertial[b+t](600)",
+        "diff_norm[b+t](1)",
+        "age_t=min(prev_age_before+1+t,10)(1)"
+      ],
+      "dim": 1463
+    },
+    "E2_delay": {
+      "definition": "same as E2 but appended current evidence uses local index t'=max(0,a-1) (h_prefix(t'), std_inertial[b+t'], diff_norm[b+t'], age_t')",
+      "dim": 1463
+    },
+    "E3": {
+      "definition": "E2 plus complete flattened K-row standardized inertial block",
+      "columns": [
+        "E2(1463)",
+        "std_inertial[b:b+K] flattened row-major (K*600)"
+      ],
+      "dim_K5": 4463,
+      "dim_K10": 7463
+    },
+    "E4": {
+      "definition": "E3 plus complete flattened K-row standardized visual block",
+      "columns": [
+        "E3",
+        "std_visual[b:b+K] flattened row-major (K*2048)"
+      ],
+      "dim_K5": 14703,
+      "dim_K10": 27943
+    },
+    "E5": {
+      "definition": "privileged diagnostic exact D_ab scalar only",
+      "columns": [
+        "D_ab"
+      ],
+      "dim": 1,
+      "diagnostic_only": true,
+      "deployable": false
+    },
+    "forbidden_deployable": "E3,E4,E5 never deployable arms; never passed to deployable policies"
+  },
+  "ridge_and_standardization": {
+    "fit_scope": "policy_fit participants only; held-out evaluation participants never influence scaling, thresholds, folds, coefficients or selection",
+    "standardization": "per model/evidence class continuous input columns: fit-only mean and population std (ddof=0) in float64 over pooled policy-fit training blocks of that rotation/seed/K/pair/evidence; std==0 constant columns replaced by scale 1.0; encode (x-mean)/scale; pair/timing constant columns therefore zero; intercept handles mean",
+    "ridge": "alpha=1.0, fit_intercept=True; algebraically equivalent primal or dual ridge; high-dimensional E3/E4 use cached Gram matrices and dual Cholesky solves; no dimension reduction/substitution; verify dual vs sklearn primal on small matrices within float64 tolerance",
+    "tie_rule_pair": "choose a iff predicted D_ab > 0, otherwise choose b (predicted 0 -> b)",
+    "shuffle_supervision": {
+      "applies_to": "E0,E1,E2,E2-delay,E3,E4 (E5 remains exact unshuffled diagnostic)",
+      "definition": "for each policy-fit participant separately, draw permutation perm over that participant's B_p blocks and apply to whole block candidate-loss vector L[perm] preserving all K losses and cross-pair structure; shuffled D_ab_shuf=L_shuf[:,b]-L_shuf[:,a]; features remain original blocks; evaluate against held-out true D_ab",
+      "rng_key": "np.random.default_rng(np.random.SeedSequence([6201, int(seed), int(rotation), int(K), int(participant_num)])).permutation(B_p)"
+    }
+  },
+  "PBN6B_metrics": {
+    "prediction": "D_hat_ab from ridge model; decision_a=(D_hat_ab>0)",
+    "realized_gain_relative_b": "g = D_ab if decision_a else 0",
+    "oracle_gain": "g* = max(D_ab,0) (ties D=0 ->0)",
+    "regret": "g* - g",
+    "mse": "mean((D_hat-D)^2) over blocks of participant with true held-out D_ab",
+    "pooled_within_pair_r2": "1 - sum SSE / sum((D - mean_D_within_pair)^2) over pooled pairs/blocks in participant; undefined (null) if denominator<=0 or no pairs",
+    "sign_accuracy": "mean((D_hat>0)==(D>0)) with oracle decision a iff D>0, ties D=0 count as oracle b; ties reported separately",
+    "utility_weighted_sign_accuracy": "sum(|D|*correct)/sum(|D|); undefined (null) if sum(|D|)==0",
+    "tie_reporting": "report n_blocks, count/fraction D_ab==0, count/fraction D_hat==0, undefined denominators",
+    "primary_information_comparison": "within participant average metrics uniformly over pairs (a,b) with a>0, then mean across evaluation participants; also paired participant difference E2_E1 realized gain; report E0-E5 and shuffled E0-E4",
+    "a0_control": "pairs with a=0 reported separately as information-null control",
+    "strata": [
+      "per a local decision offset",
+      "per b arrival offset",
+      "per gap b-a"
+    ],
+    "shuffled_comparison": "shuffled E0-E4 versus unshuffled E0-E4 and E2_shuffled-E1_shuffled"
+  },
+  "PBN6C_deployable_features": {
+    "E2_deployable_t_definition": "E2 features at current t dropping pair identifiers: [pre_age_block(1), h_before(128), std_inertial[b](600), diff_norm[b](1), h_prefix(t)(128), std_inertial[b+t](600), diff_norm[b+t](1), age_t=min(prev_age_before+1+t,10)(1)] total dim 1460; timing t represented by time-specific model",
+    "legal_evidence": "at decision t only previous authorized visual data via recurrent hidden state, nominal current/past inertial rows b..b+t, timing/age; no future inertial rows b+t+1.., no unacquired visual rows, no labels, no diagnostic loss/candidate arrays",
+    "separate_paths": "diagnostic counterfactual generation operates on reference history/candidate arrays; deployable execution uses PolicyFeatureBuilder/SparseVisualStore and never receives labels, L_j, D_ab, full visual blocks or diagnostic objects",
+    "C1_rolling_utility_ridge": {
+      "type": "time-specific multi-output ridge per rotation/seed/K/t=0..K-2",
+      "features": "E2_deployable at t standardized fit-only per t/model",
+      "target_at_t": "for j=t..K-2: L_j - L_{K-1}; final candidate relative loss 0 appended",
+      "decision": "append 0 for j=K-1; choose earliest argmin predicted relative loss among j=t..K-1; acquire at t iff argmin==t; otherwise reconsider at t+1 with new evidence; final t=K-1 forced acquisition",
+      "ties": "ties favor earliest offset",
+      "folds": "none/OOF not used; train all policy_fit blocks",
+      "alpha": 1.0,
+      "intercept": true
+    },
+    "C2_sequential_advantage_ridge": {
+      "type": "time-specific backward-induction ridge per rotation/seed/K/t=0..K-2; t=K-1 forced",
+      "features": "E2_deployable at t standardized fit-only per model",
+      "continuation": "J_{K-1}=K-1; for t=K-2..0 training target D_t=L_{J_{t+1}}-L_t; predict conditional D_t; acquire iff D_hat_t>0 else wait; predicted 0 waits",
+      "OOF_procedure": {
+        "folds": "policy_fit participants sorted ascending participant_num; for each p held-out fold a single auxiliary subset S=policy_fit\\{p}; fold_key=int(participant_num(p))",
+        "auxiliary_policy": "fit complete backward policy only on S using ordinary fitted backward induction within S; at each t=K-2..0 compute J_{t+1} for S blocks from already fitted suffix models/scalers (features standardized with S-only scaler; acquire iff aux prediction>0 else suffix); target D_t=L_{J_{t+1}}-L_t; fit aux model_t on S; repeat backward",
+        "held_out_target_generation": "for held-out p and each t=0..K-2, start separately at t+1 along legal no-read prefix for p block; apply aux suffix policy from S trained excluding p to obtain J_{t+1}; record J_{t+1} and paired D_t=L_{J_{t+1}}-L_t; p never enters aux scaler/model/target/preprocessing fit",
+        "final_deployment": "fit time-specific model_t and scaler_t on pooled OOF targets (features p at t, target D_t_oof) from all policy_fit participants; targets for every p generated from fold excluding p; final model used on evaluation participants",
+        "isolation_record": "private receipt records fold membership, aux dataset membership, aux scaler means/stds/params and RNG keys; held-out participant never enters its aux fit"
+      },
+      "alpha": 1.0,
+      "intercept": true,
+      "tie_rule": "acquire iff predicted D_t>0; 0 waits; final forced"
+    },
+    "C3_sequential_advantage_mlp": {
+      "type": "same backward OOF procedure and decisions as C2 using time-specific scalar MLP",
+      "architecture": "Linear(input_dim,128)-ReLU-Linear(128,64)-ReLU-Linear(64,1) PB-N4 scalar utility MLP recipe",
+      "loss": "MSE",
+      "optimizer": "AdamW lr=1e-3 weight_decay=1e-4 foreach=False",
+      "batch_size": 256,
+      "epochs": 20,
+      "early_stopping": false,
+      "input_target_dtype": "float32 standardized features and float32 target",
+      "seed_derivation": {
+        "model_init_and_cuda": "torch.manual_seed(int(np.random.SeedSequence([6304, seed, rotation, K, variant_id, t, aux_key]).generate_state(1)[0])) (and cuda.manual_seed_all same); variant_id=3 for C3; aux_key=0 for final deployment, aux_key=int(participant_num(p)) for auxiliary fold trained excluding p",
+        "epoch_permutation": "np.random.default_rng(np.random.SeedSequence([6303, seed, rotation, K, variant_id, t, aux_key, epoch])).permutation(N) for epoch 1..20; variant_id=3 for C3"
+      }
+    }
+  },
+  "PBN6D_arms_and_controls": {
+    "arms": {
+      "optimized_periodic": "fixed periodic reference_offset r on T_keep; no decisions; one read per block; visual_count=B",
+      "uniform_random_historical_10": "reuse frozen reference_policy_params uniform_random_offsets_10_replicates (10 deterministic global-offset replicates); for each rep fixed periodic_offset=M[rep] evaluated on T_keep; average replicate metrics within participant before seed averaging",
+      "entropy_heuristic": "frozen PB-N3D run_entropy_heuristic with raw participants and frozen threshold entropy_threshold_policyfit_q75; own evolving history; threshold policy-fit only",
+      "signal_change_heuristic": "frozen PB-N3D run_signal_heuristic with frozen threshold signal_threshold_policyfit_q75; own schedule",
+      "PB_N4_B_ridge": "frozen PB-N4 B_ridge policy closed-loop with frozen PB-N4 replay/history conventions",
+      "PB_N4_C_mlp": "frozen PB-N4 C_mlp_utility policy closed-loop",
+      "C1": "PB-N6C rolling utility ridge",
+      "C2": "PB-N6C sequential advantage ridge OOF backward induction; prespecified primary K10",
+      "C3": "PB-N6C sequential advantage MLP OOF backward induction",
+      "C2_E1_only": "C2 ablation refit aux+final with E1 deployable features at every t retaining time-specific timing models (dim 730+? deployable E1 without pair identifiers: pre_age_block,h_before,std_inertial[b],diff_norm[b] dim730); no current evidence",
+      "C2_no_GRU": "C2 ablation refit aux+final with all GRU state features removed from E2 Deployable at every t: [pre_age_block,std_inertial[b],diff_norm[b],std_inertial[b+t],diff_norm[b+t],age_t] dim1204",
+      "C2_delayed": "C2 ablation refit aux+final using E2-delay at every t: appended current evidence at max(0,t-1) (h_prefix, inertial row, diff, age) retaining time-specific models",
+      "C2_shuffled": "C2 ablation refit aux+final using within-participant shuffled whole-block candidate loss vectors for all participants (same seed key [6201,seed,rotation,K,participant_num], applied consistently in auxiliary fit, suffix targets and final OOF targets); features unshuffled; evaluation on true labels",
+      "myopic_ridge": "time-specific direct ridge fit on policy_fit with target L_{K-1}-L_t from E2 at t, no auxiliary/OOF continuation; acquire iff predicted>0 else wait; final forced",
+      "exact_min_block_CE_oracle": "diagnostic only label-informed closed-loop oracle on own inherited history: at each block from current actual hidden/prev_age evaluate all K candidate one-read rollouts with true block labels, choose offset minimizing exact block CE (ties earliest offset), execute, update history; never deployable"
+    },
+    "refit_rule": "every ablation refits all auxiliary/final scalers and models under its feature/target definition; features/timing/action feasibility unchanged",
+    "historical_reuse_rule": "reuse historical aggregate only after verifying exact support/configuration/seeds/prediction/metric equivalence; otherwise rerun frozen policies without tuning",
+    "diagnostic_reports": {
+      "acquisition_offset_distribution": "fraction/count of blocks at each offset 0..K-1 averaged within participant then across participants/seeds; action==K-1 fraction reported as forced_final_fraction",
+      "forced_final_fraction": "fraction of blocks whose sole acquisition offset equals K-1",
+      "candidate_value_calibration": "per queried decision record predicted scalar advantage/relative loss and posthoc realized counterfactual target computed from true block labels; report n_decisions, mean_pred, mean_real, mse, sign_agreement, acquire_decision_brier; for C1 report vector MSE of predicted remaining relative losses versus realized L_j-L_{K-1}; not used for decisions",
+      "transition_diagnostics": "posthoc labels only; transition block has at least one adjacent within-block label change exists r in 1..K-1 labels[b+r]!=labels[b+r-1]; report block-CE/row-accuracy/macro-F1_19 on rows of transition vs nontransition blocks per participant then aggregate; never enters decisions",
+      "delayed_evidence_sensitivity": "C2 vs C2_delayed macro-F1/CE participant differences, per-block action agreement fraction, offset-distribution L1 difference, forced-final difference",
+      "sparse_controller_runtime": "for deployable arms record decisions, controller_feature_time, controller_query_time, execution_time, total_wall_seconds, visual_rows_fetched (=B exactly chosen indices), visual_feature_bytes_fetched (=B*2048*4 cached float32 bytes), fetch_index_authorization exact, unacquired visual rows never read/projected; report software cached-feature accounting only, no physical energy/sensing claim"
+    }
+  },
+  "PBN6E_verification": {
+    "checker": "separate script under pbn6e/ with no imports of production policy/target/metric modules; reimplements model forward (or independent equivalent), features, losses/CE, ridge/MLP predictions, OOF targets, metrics, bootstraps and authorization checks from frozen raw/standardized inputs and recorded private parameters",
+    "full_trajectory_verification": "for each K in {5,10}, rotation 0..3, seed 2027..2029 verify at least one full evaluation trajectory per deployable/action-selecting arm: verification participant = lowest participant_num in evaluation group for that rotation; verify arms optimized_periodic, uniform_random_historical_10 replicate0 (and independent metric reconstruction of all 10 reps from stored private logits), entropy_heuristic, signal_change_heuristic, PB_N4_B_ridge, PB_N4_C_mlp, C1,C2,C3,C2_E1_only,C2_no_GRU,C2_delayed,C2_shuffled,myopic_ridge; oracle diagnostic verified from stored logits/metrics as diagnostic only",
+    "candidate_block_verification": "for each K,rotation,seed sample at least 32 unique policy-fit blocks deterministically from all policy_fit blocks across policy_fit participants using PCG64(SeedSequence([62027,6100,rotation,seed,K])) permutation/choice (all if fewer); independently regenerate reference-history incoming states, candidate loss vectors L_j, and OOF targets D_t for sampled blocks for deployable OOF arms C2,C3,C2_E1_only,C2_no_GRU,C2_delayed,C2_shuffled using recorded auxiliary parameters/scalers and raw legal inputs",
+    "invariance_checks": {
+      "future_inertial": "for sampled decisions at time t corrupt inertial rows after decision t (local r>t) and verify deployable E2 features/actions at decision t unchanged; check per sampled block/time and full trajectory decisions with corruption after each decision only affecting later decisions",
+      "unacquired_visual": "corrupt/NaN all visual rows not authorized/fetched; verify logits/actions/unacquired rows untouched and policy features invariant; visual fetch index set exactly one authorized row per block",
+      "diagnostic_unreachable": "verify deployable policy/feature objects contain no references to labels, candidate loss arrays, E3/E4/E5 diagnostic payloads, full visual blocks or other participants' data; API/module separation check plus runtime object attribute scan",
+      "sparse_read_authorization": "exact fetch indices equal chosen absolute rows, authorization mask exact, no pre-decision visual fetch, unacquired visual payload never projected/read"
+    },
+    "numerical_tolerances": {
+      "integer_action_count_parity": "exact",
+      "float32_model_feature_compatible_outputs": "atol=1e-6 rtol=1e-5 vs compatible float32 frozen/reference",
+      "float64_aggregate_metrics_and_scores": "atol=1e-10 vs production / sklearn-equivalent ridge",
+      "independent_checker_trajectory_logits": "atol=1e-5 rtol=1e-5 vs stored private logits; report max abs errors",
+      "independent_oof_target_regeneration": "atol=1e-5 rtol=1e-5 vs recorded private OOF targets; report max abs error; discrepancies investigated without loosening"
+    },
+    "statistics": {
+      "primary_metric": "participant-mean 19-class Macro-F1 under own closed-loop histories",
+      "secondary_metrics": [
+        "mean CE",
+        "accuracy",
+        "foreground_macro_f1_18",
+        "acquisition timing/offset distribution",
+        "forced_final_fraction",
+        "visual_count",
+        "controller cost",
+        "sparse feature accounting"
+      ],
+      "aggregation": "average seeds (2027-2029) and stochastic repetitions (uniform random 10 replicates) within participant first; participant-mean metrics; rotations reported separately and overall17 acknowledges shared-training dependence across rotations",
+      "paired_bootstrap": "10,000 paired participant bootstrap draws; for each comparison draw indices with fresh np.random.Generator(np.random.PCG64(62027)).integers(0,n,size=(10000,n)); resample participant paired deltas; 95% descriptive percentile interval linear interpolation; report mean, median, positive/negative/zero counts, interval; no confirmatory significance claim",
+      "primary_contrasts_K10_C2": "C2 minus each of optimized_periodic, entropy_heuristic, signal_change_heuristic, PB_N4_B_ridge, PB_N4_C_mlp, C1, C2_E1_only, C2_shuffled, myopic_ridge",
+      "all_arms": "report all arms K5 and K10 regardless outcome; include rotation-level and overall17 descriptive summaries",
+      "descriptive_screens_only": [
+        "K10 C2-periodic >=0.010 absolute Macro-F1",
+        "K10 C2 > both entropy and signal_change",
+        "K10 C2-C2_E1_only >=0.005",
+        "K10 C2 > C2_shuffled",
+        "K10 >=12/17 participants positive C2 vs periodic",
+        "K5 C2-periodic >= -0.005",
+        "positive primary E2-E1 held-out realized CE gain"
+      ],
+      "screens_policy": "tabulate descriptive researcher screens without making a research decision"
+    }
+  },
+  "resource_rules": {
+    "scheduler": "Slurm for substantial computation",
+    "max_concurrent_a6000_gpus": 2,
+    "campaign_gpu_hours_max": 16.0,
+    "campaign_cpu_core_hours_max": 100.0,
+    "new_private_storage_bytes_max": 15000000000,
+    "public_additions_bytes_max": 30000000,
+    "temporary_reference_source_bytes_max": 50000000,
+    "dataset_checkpoint_acquisition_bytes_max": 0,
+    "accounting": "all attempts including failed/cancelled/retried counted; profile representative work before full execution; stop before exceeding any cap; record job manifest/resource ledger/execution state"
+  },
+  "deliverables": {
+    "stage_dirs": [
+      "acmmm/paper_b/pbn6",
+      "acmmm/paper_b/pbn6a",
+      "acmmm/paper_b/pbn6b",
+      "acmmm/paper_b/pbn6c",
+      "acmmm/paper_b/pbn6d",
+      "acmmm/paper_b/pbn6e"
+    ],
+    "final_report": "acmmm/paper_b/PB_N6A_PB_N6E_CONSOLIDATED_FINAL_REPORT.md",
+    "final_results": "acmmm/paper_b/PB_N6A_PB_N6E_RESULTS.json",
+    "final_verification_receipt": "acmmm/paper_b/CMJ_PBN6_FINAL_VERIFICATION_RECEIPT.json",
+    "final_resource_accounting": "acmmm/paper_b/CMJ_PBN6_RESOURCE_ACCOUNTING.json",
+    "final_checklist": "acmmm/paper_b/pbn6/CMJ_PBN6_CHECKLIST.json",
+    "private_root": "/panfs/accrepfs.vampire/data/neurogroup/mingyangjiang/EEGxPlore/acmmm-data/paper-b/pbn6/"
+  },
+  "provenance_flags_preserved": {
+    "i3d_internal_receptive_field_verified": false,
+    "optical_flow_support_verified": false,
+    "upstream_normalization_fit_verified": false,
+    "nominal_window_end_availability_used": true,
+    "no_physical_sensing_or_energy_saving_claim": true,
+    "no_strict_end_to_end_causality_claim": true,
+    "development_only_shared_training_dependence_across_rotations": true,
+    "no_confirmatory_significance_claim": true
+  }
+}
