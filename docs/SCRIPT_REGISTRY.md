@@ -504,3 +504,13 @@ training or full-cohort extraction artifacts. STOP after P6-A1.
 - `icme_r2a_acquire.py` — reads private allowlist under `--private-root`, requires frozen preaccess/synthetic pass, downloads only allowlisted official OpenNeuro S3 objects, verifies size/SHA-256/MD5/ETag, writes private detailed receipt and public-safe `ICME_R2A_ACQUISITION_RECEIPT.json`.
 - `icme_r2a_qualify.py` — imports `icme_r2a_lib_v3.py`; reads only private allowlisted pilot files; writes public-safe qualification results/QC table/support table and private detailed results; no BOLD signal analysis/ROI/model/fitting/scoring/outcomes/raw reprocessing.
 - `icme_r2a_independent_verify.py` — independent recomputation of integrity, event/vmrk/alignment mapping, resampling, channel eligibility/QC, windows, contamination/support arithmetic, B360/B720 eligibility, headers, diagnostics, gate decisions, frozen hashes, allowed git changes, public safety and caps; writes `ICME_R2A_INDEPENDENT_VERIFICATION_RECEIPT.json` (106 checks/0 failures). None of these scripts authorizes any stage beyond ICME-R2A.
+
+## ICME-R2B-R4 scripts (2026-12-21)
+
+- `pilot/transfer/icme_internal/icme_r2b_r4_freeze.py` — Task 0 freeze.
+- `e4_temporal_block.py`, `e4_synthetic_tests.py`, `e4_qualification.py`, `e4_run.py`, `e4_independent_replay.py` — E4 frozen implementation, tests, qualification, production, replay.
+- `icme_r2b_r4_e1_consolidate.py`, `icme_r2b_r4_e2_error_decomp.py`, `icme_r2b_r4_e3_robustness.py`, `icme_r2b_r4_e5_readout.py`, `icme_r2b_r4_e6_efficiency.py` — E1/E2/E3/E5/E6.
+
+## ICME-R2B-R4 final scripts (2026-12-21)
+
+- `icme_r2b_r4_e7_figures_tables.py`, `icme_r2b_r4_e7_reports.py`, `icme_r2b_r4_independent_verify.py` — E7 outputs and final verification (137/0).
