@@ -1,0 +1,83 @@
+{
+  "R9B_public_freeze_and_amendment_hash_checks": {
+    "all_pass": true,
+    "checks": {
+      "dataset_pin_matches": true,
+      "original_freeze_file:DS007216_SOURCE_AUDIT.json": true,
+      "original_freeze_file:EXTERNAL_EXPERIMENT_PROTOCOL_V1.md": true,
+      "original_freeze_file:R9B_EXTERNAL_PROTOCOL_FROZEN.json": true,
+      "v1_file:PROTOCOL_AMENDMENT_V1.md": true,
+      "v1_preserves_original_manifest": true,
+      "v2_file:PROTOCOL_AMENDMENT_V2.md": true,
+      "v2_preserves_original_manifest": true,
+      "v2_preserves_v1_manifest": true,
+      "v3_file:PROTOCOL_AMENDMENT_V3.md": true,
+      "v3_preserves_original_manifest": true,
+      "v3_preserves_v2_manifest": true
+    }
+  },
+  "cache_checks_public_summary": {
+    "cache_header_shapes_ok_all_23": true,
+    "required_files_present_all_23": true,
+    "sealed_eval_signal_values_read": false,
+    "training_core_all_pass": true,
+    "training_core_checks_aggregate": {
+      "all_nuisance_rank_33": true,
+      "all_support_frames_120_valid": true,
+      "max_residual_reconstruction_abs": 0.06025134027004242,
+      "max_residual_reconstruction_rel_frob": 2.5849992012590027e-08,
+      "n": 10,
+      "residual_reconstruction_rule": "abs<=1e-6*max(1,max|raw|) and relative Frobenius<=1e-6 (float32 storage tolerance)"
+    }
+  },
+  "created_utc": "2026-12-22T22:36:34Z",
+  "dataset_pin": {
+    "commit": "b39a218f49dc980913abcb28a841987014b07832",
+    "dataset": "ds007216",
+    "doi": "10.18112/openneuro.ds007216.v1.2.0",
+    "license": "CC0",
+    "version": "1.2.0"
+  },
+  "documentation_discrepancies": [
+    {
+      "action": "No silent repair or rewriting of R9B artifacts; documented discrepancy; R10 uses actual frozen manifests unchanged.",
+      "actual_frozen_manifest": "Both public technical-pilot aliases are assigned to training_core (10-member pool), neither to untouched_evaluation (13-member sealed set); protocol sections 2/5 and R9B eligibility/sealed/allocation manifests assign roles deterministically over all 23 eligible participants.",
+      "authoritative_for_R10": "actual frozen R9B protocol sections 2/5 plus private eligibility/sealed/allocation manifests; R10 prompt also expects 23 eligible, 10 training-core, 13 untouched eval with pilots outside evaluation.",
+      "id": "R9B_FINAL_REPORT_PILOT_ALL_ROLES_OVERSTATEMENT",
+      "severity": "documentation_overstatement_no_manifest_change",
+      "written_contract": "FINAL_R9B_REPORT.md says pilots are excluded from evaluation and all roles."
+    }
+  ],
+  "manifest_and_protocol_audit_pass": true,
+  "manifest_checks": {
+    "B360_n_eligible_train_eval": [
+      23,
+      10,
+      13
+    ],
+    "B360_qualified": true,
+    "B360_support_centered_rule_all_23": true,
+    "BIBD_12_blocks_and_complements_verified": true,
+    "BIBD_pair_balance_each_pair_once_each_pid_4of12": true,
+    "counts": {
+      "B720_eligible_not_used": 17,
+      "eligible_B360": 23,
+      "pilot_aliases_in_training_core": 2,
+      "pilot_aliases_in_untouched_eval": 0,
+      "training_core": 10,
+      "untouched_evaluation": 13
+    },
+    "duplicate_processed_signal_hashes": 0,
+    "eligible_set_matches_rows": true,
+    "role_partition_disjoint": true,
+    "role_rule_verified": true,
+    "segment_offsets_lengths_nesting_verified": true,
+    "single_universal_allocation_manifest_for_all_representations": true,
+    "universe_point_mapping_verified": true,
+    "universes_10_unique_core_omissions": true
+  },
+  "schema": "r10-r9b-manifest-audit-v1",
+  "scope_note": "B360 only; B720 not used; no S1 experiment; no additional dataset; no R9B artifact modified.",
+  "sealed_eval_accessed": false,
+  "stage": "ICME-R10"
+}
