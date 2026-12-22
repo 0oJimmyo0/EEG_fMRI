@@ -1,0 +1,290 @@
+{
+  "schema_version": "paper_a_a2s4d_frozen_diagnostic_config_v1",
+  "stage": "A2-S4D",
+  "date": "2026-12-22",
+  "starting_head": "3e3f9970fe017c6893fcb17b175f780e3b831994",
+  "branch": "codex/acmmm-audit",
+  "official_synthetic_benchmark_only": true,
+  "retrospective_exploratory": true,
+  "objective": "Explain mixed A2-S4 interaction-utility findings using existing synthetic CoMM Trifeatures artifacts via bounded prediction recovery, synergy discrimination/calibration diagnostics, interaction-mechanism decomposition, and paired seed-level statistical interpretation.",
+  "input_pins": {
+    "source_frozen_config_sha256": "9884be764deaf8e1632330da9e56f45a3eccdebef64945a84264e96637883a65",
+    "source_freezing_receipt_sha256": "d7be837d4ad2bb84e9093e473107dfb58e09cbf638d4ac39d12c0a1e7d129bbb",
+    "source_task1_fidelity_receipt_sha256": "3762b541c2a9133242872c99c58400fbec55581d388c9fc5e39c32c889e46427",
+    "source_task2_verification_receipt_sha256": "bc45f52d42e6cf73300c6433ac29fe94aaeeabc975bcdece5ff2463333270f80",
+    "source_runtime_pilot_receipt_sha256": "0b126e65da62b1ba1fdb3b97053513abfc911ae495d1d64a5e579d2a56b6e655",
+    "source_experiment_results_receipt_sha256": "c173ea2b98becea96c187a7e0df4cea6d987aca4fccc145bc315a0862d29e768",
+    "source_independent_replay_receipt_sha256": "b2ce600d2354df7cc86f8dd825494967e095c23b9c2582074b537a5534dfef86",
+    "source_resource_accounting_receipt_sha256": "84100be9d01ba92d5b351a837aa4f457eeb54137586827fbe9aa4e1221bed0d8",
+    "source_final_verification_receipt_sha256": "e9660da355b03eeec31e2072b4c7661a953b834fa855b4b326ad145d9ca2e995"
+  },
+  "scope": {
+    "seeds": [42, 1042, 2042, 3042, 4042, 5042, 6042, 7042, 8042, 9042],
+    "tasks": ["synergy", "share"],
+    "dims": [8, 32],
+    "budgets": [256, 1024],
+    "condition_order": [
+      "synergy_d8_n256", "synergy_d8_n1024", "synergy_d32_n256", "synergy_d32_n1024",
+      "share_d8_n256", "share_d8_n1024", "share_d32_n256", "share_d32_n1024"
+    ],
+    "recovered_models": ["U1", "U2", "A", "B", "C", "D", "F", "A_matched", "B_matched", "F_matched"],
+    "mechanism_models": ["B", "C", "D"],
+    "synergy_diagnostic_models": ["U1", "U2", "A", "B", "C", "D", "F", "A_matched", "B_matched", "F_matched"],
+    "not_recovered": ["E1", "E4"],
+    "no_new_model_or_selector": true,
+    "no_hyperparameter_reselection": true,
+    "no_new_splits_or_regeneration": true,
+    "no_new_image_feature_extraction": true,
+    "no_new_dataset_or_weight_download": true,
+    "no_package_install": true,
+    "no_gpu": true,
+    "preserve_historical_results": true
+  },
+  "task1_recovery": {
+    "selection_source": "Frozen A2-S4 condition_selection_records; original outer selection values are copied verbatim and never recomputed or altered.",
+    "data_procedure": "Reuse existing official synthetic source images/features and exact A2-S4 outer pools, nested prefix budgets, eval pairs, task labels, and training-only outer PCA (modality-wise full-SVD PCA fit on unique source rows in the outer-training prefix). Verify seed split/label hashes, PCA hashes, and eval pair counts against the public A2-S4 experiment receipt before accepting any fit.",
+    "fit_procedure": {
+      "U1": "shared isotropic L2 logistic model on Z1 with selected lambda",
+      "U2": "shared isotropic L2 logistic model on Z2 with selected lambda",
+      "A": "shared isotropic L2 logistic model on XA=[Z1,Z2] with selected lambda",
+      "B": "shared isotropic L2 logistic model on XB=[Z1,Z2,outer] with selected lambda",
+      "C": "selected lambda_add/lambda_int: infinity lambda_int uses exact additive shared-XA fit; equal finite lambda_add=lambda_int uses digested shared-XB fit; otherwise separate additive/interaction L2 fit",
+      "D": "selected finite lambda_add/lambda_int: equal penalties use digested shared-XB fit; otherwise separate additive/interaction L2 fit",
+      "F": "reuse exact selected A or B fit without refitting",
+      "A_matched": "shared isotropic L2 logistic model on XA with selected matched-grid lambda",
+      "B_matched": "shared isotropic L2 logistic model on XB with selected matched-grid lambda",
+      "F_matched": "reuse exact selected A_matched or B_matched fit without refitting"
+    },
+    "exact_duplicate_rule": "Identical selected configurations share one fitted object within a seed/condition and are reused for F, F_matched, additive/infinity fallbacks, and equal-penalty diagonal wrappers; no duplicate stochastic fits.",
+    "prediction_storage": "Private external prediction arrays store only evaluation logits, labels, split/pair indices needed for replay, and component logits; public receipts store aggregate parity and hashes only.",
+    "parity_metrics": ["nll_mean", "brier", "accuracy", "balanced_accuracy"],
+    "parity_tolerance_abs": 1e-6,
+    "parity_requirement": "Every recovered seed-condition-model row must match the original public A2-S4 experiment receipt within the frozen absolute tolerance on all four metrics; fail closed otherwise.",
+    "additional_integrity_checks": [
+      "all 80 seed-condition selections unchanged from source receipt",
+      "all 10 seeds present and all 800 recovered model rows present",
+      "seed split/label hashes match source receipt",
+      "outer PCA hashes and unique-source counts match source receipt",
+      "no evaluation labels are used to fit PCA or models",
+      "matched-budget alternatives recovered for Task 3"
+    ]
+  },
+  "task2_synergy_diagnostics": {
+    "applicable_conditions": ["synergy_d8_n256", "synergy_d8_n1024", "synergy_d32_n256", "synergy_d32_n1024"],
+    "positive_class": 1,
+    "predicted_positive_probability": "p = sigmoid(eta) = P(y=1) for binary synergy logit eta.",
+    "prevalence": {
+      "evaluation_positive_prevalence": "mean(y_eval == 1)",
+      "training_positive_prevalence_baseline": "mean(y_outer_prefix == 1) on the same seed's outer training pairs",
+      "baseline_probability": "constant p = training_positive_prevalence_baseline",
+      "baseline_metrics": ["nll_mean", "brier", "accuracy_at_0.5", "balanced_accuracy_at_0.5"]
+    },
+    "discrimination": {
+      "auroc": "Mann-Whitney/rank AUROC for scores p and binary labels y; tied scores receive average rank and contribute 0.5.",
+      "average_precision": "Stepwise average precision: sum_n (recall_n - recall_{n-1}) * precision_n over descending score thresholds, matching standard sklearn averagePrecision definition; prevalence is the random-score AP baseline.",
+      "ap_prevalence_baseline": "positive_prevalence",
+      "ap_gain_over_prevalence": "average_precision - positive_prevalence",
+      "ap_lift_over_prevalence": "average_precision / positive_prevalence (null if prevalence == 0)",
+      "ap_normalized_gain_over_prevalence": "(average_precision - positive_prevalence) / (1 - positive_prevalence) (null if prevalence == 1)",
+      "threshold": "predict positive iff p >= 0.5; confusion counts computed on evaluation pairs",
+      "positive_class_recall": "TP/(TP+FN), 0 when TP+FN=0",
+      "specificity": "TN/(TN+FP), 0 when TN+FP=0",
+      "precision": "TP/(TP+FP), 0 when TP+FP=0",
+      "f1": "2TP/(2TP+FP+FN), 0 when denominator=0"
+    },
+    "probability_distributions": {
+      "groups": ["y=1", "y=0"],
+      "summaries": ["n", "mean", "sd_ddof1", "min", "q05", "q25", "median", "q75", "q95", "max"],
+      "quantile_method": "numpy linear interpolation (method='linear')"
+    },
+    "class_conditional_losses": {
+      "nll_definition": "negative log-likelihood contribution -[y log p + (1-y) log(1-p)] computed stably as logaddexp(0, eta) - y*eta",
+      "brier_definition": "(p - y)^2",
+      "conditional": "mean over observations in each true class y=1 and y=0",
+      "weighted_contributions": "prevalence * conditional_mean(y=1) + (1 - prevalence) * conditional_mean(y=0) = overall mean",
+      "also_report_probability_residuals": "mean predicted probability for y=1 and y=0, and signed/absolute gaps"
+    },
+    "calibration": {
+      "probability_clip_eps": 1e-12,
+      "logit": "log(clip(p,eps,1-eps)/(1-clip(p,eps,1-eps)))",
+      "recalibration_model": "unpenalized logistic regression y ~ intercept + slope * logit(p)",
+      "solver": "deterministic Newton-Raphson initialized at intercept=0, slope=1; exact gradient/Hessian; tiny Hessian diagonal jitter 1e-10 only if singular; stop when max absolute gradient <= 1e-8 or 100 iterations; record converged flag and iterations",
+      "reported": ["calibration_intercept", "calibration_slope", "converged", "iterations"],
+      "reliability_bins": "10 equal-width probability bins with edges linspace(0,1,11), lower inclusive and upper exclusive except final bin upper inclusive, matching A2-S4 ECE convention",
+      "reliability_summaries": ["ece_10bin", "mce_10bin", "mean_bin_gap", "reliability_bin_table"]
+    },
+    "within_anchor_ranking": {
+      "anchors": [
+        "modality_1_anchor: group evaluation pairs by their first image index i; within each anchor group having both y=0 and y=1, compute AUROC of p for y=1",
+        "modality_2_anchor: group evaluation pairs by their second image index j; within each anchor group having both y=0 and y=1, compute AUROC of p for y=1"
+      ],
+      "aggregation": "macro mean of per-anchor AUROCs over eligible anchors (both classes present), equal weight per eligible anchor; report eligible anchor count, total anchors, eligible pairs, and null if no eligible anchors",
+      "no_evaluation_label_tuning": true
+    },
+    "interpretation_targets": [
+      "prevalence and class imbalance",
+      "discrimination via AUROC/AP/threshold/within-anchor metrics",
+      "calibration slope/intercept and reliability",
+      "class-conditional NLL/Brier contributions"
+    ],
+    "never_optimize_threshold_or_recalibrate_on_eval": true
+  },
+  "task3_interaction_mechanism": {
+    "applies_to_conditions": "all eight seed-condition cells (synergy and share tasks)",
+    "decomposed_models": ["B", "C", "D"],
+    "component_definition": {
+      "gauge": "zero-sum class gauge: for K=2 represent raw class logits [0, scalar_component] before centering; for K>2 use fitted intercept b, additive linear predictor XA W_add, interaction linear predictor Xint W_int; subtract the across-class mean from every observation's component vector. This leaves softmax/logistic probabilities unchanged and makes component RMS comparable across binary and multiclass tasks.",
+      "shared_model_split": "for a shared fit on XB, the first 2*d coefficients are additive and the last d*d coefficients are interaction; on XA-only fits interaction is identically zero",
+      "separate_model_split": "coef_add has 2*d columns/rows and coef_int has d*d columns/rows; infinity interaction penalty gives zero interaction",
+      "full_logits": "centered intercept + centered additive + centered interaction",
+      "interaction_removed_logits": "centered intercept + centered additive, evaluated without refitting"
+    },
+    "reported_quantities": {
+      "logit_component_rms": "intercept_rms, additive_rms, interaction_rms, full_rms = sqrt(mean over evaluation observations and classes of squared centered logit component); binary scalar interaction RMS also reported as interaction_scalar_rms",
+      "interaction_rms_fraction": "interaction_rms / full_rms (0 if full_rms=0)",
+      "full_vs_interaction_removed_metrics": ["nll_mean", "brier", "accuracy", "balanced_accuracy", "ece_10bin"],
+      "synergy_extra_metrics": ["auroc", "average_precision", "positive_class_recall", "specificity", "precision", "f1"],
+      "interaction_benefit": {
+        "nll": "NLL(interaction_removed) - NLL(full); positive favors full model",
+        "brier": "Brier(interaction_removed) - Brier(full); positive favors full model",
+        "discrimination": "metric(full) - metric(interaction_removed) for AUROC/AP/accuracy/balanced_accuracy/F1/recall/specificity/precision; positive favors full model",
+        "calibration": "ECE(interaction_removed) - ECE(full); positive favors full model"
+      },
+      "selected_penalty_and_complexity": "selected lambda_add/lambda_int/family/lambda values from frozen selections; parameter_count from recovery; effective_df for synergy K=2 reproduced by the frozen A2-S4 binary effective-df function; for share K=10 effective_df is explicitly null because A2-S4 defined it only for binary.",
+      "fallback_frequencies": "counts of single-class fallbacks, solver fallbacks, solver_used categories, C infinity-additive fallback, C equal-penalty diagonal, D equal-penalty diagonal, plus recovered fit solver/fallback flags."
+    },
+    "reliance_vs_retrained_additive": {
+      "interaction_reliance": "positive NLL(interaction_removed) - NLL(full) for B, C, D means frozen full model relies on its fitted interaction component",
+      "retrained_additive_utility": "NLL of separately selected additive model A on identical eval pairs",
+      "gaps": [
+        "NLL(interaction_removed) - NLL(A)",
+        "NLL(full C) - NLL(A)",
+        "NLL(full B) - NLL(A)",
+        "NLL(full D) - NLL(A)"
+      ],
+      "principle": "Reliance is not evidence that retraining an additive model cannot achieve the same utility; compare both quantities and C against A/B/D/F and matched-budget alternatives."
+    },
+    "c_prediction_reproduction": {
+      "references": ["A (retrained additive)", "B (shared bilinear)", "F (CV selected A/B)"],
+      "distance": "max absolute class-probability difference over all evaluation observations and classes between C and reference model on the same seed/condition",
+      "exact_threshold": 1e-10,
+      "near_threshold": 1e-4,
+      "categories": [
+        "exact_additive_A: max_abs_prob_diff(C,A) <= 1e-10",
+        "exact_shared_bilinear_B: max_abs_prob_diff(C,B) <= 1e-10",
+        "exact_both: both exact bounds hold",
+        "near_not_exact: not exact, and min(diff(C,A), diff(C,B)) <= 1e-4",
+        "materially_distinct: diff(C,A) > 1e-4 and diff(C,B) > 1e-4",
+        "other_distinct: not exact and neither near nor materially distinct"
+      ],
+      "config_categories": ["C_infinity_additive_fallback", "C_equal_penalty_diagonal", "C_separate_finite_nondiagonal"],
+      "report_counts_by_task_and_condition": true
+    },
+    "computational_cost": "Use existing A2-S4 experiment timing/condition_cpu_s receipts for model-comparison cost; do not double-count shared fits reused by F, C/D wrappers, or matched models. Report A2-S4D recovery/diagnostic CPU separately."
+  },
+  "task4_statistics": {
+    "unit_of_inference": "10 independent generation seeds; evaluation pairs within a seed are averaged and never treated as independent",
+    "paired_design": "same seeds and same evaluation pairs within each task-dim-budget cell; preserve source-image dependence",
+    "interval": {
+      "mean": "arithmetic mean of 10 paired per-seed differences",
+      "sd": "sample standard deviation ddof=1 over 10 seeds",
+      "se": "sd / sqrt(10)",
+      "df": 9,
+      "unadjusted_95": "two-sided Student-t 95% interval using t.ppf(0.975,9)",
+      "adjusted": "Bonferroni two-sided 95% family-wise interval using t.ppf(1 - 0.05/(2*M_family),9) per predeclared family",
+      "no_pair_level_inference": true
+    },
+    "practical_margin_nats": 0.005,
+    "nll_contrast_convention": "delta = NLL_comparator - NLL_C; positive favors C; practical advantage requires mean delta >= 0.005 and adjusted 95% CI entirely above 0; practical disadvantage requires mean <= -0.005 and adjusted 95% CI entirely below 0; otherwise inconclusive.",
+    "mechanism_reliance_convention": "delta = NLL(interaction_removed) - NLL(full); positive means the frozen full model relies on interaction for predictive performance; practical reliance requires mean >= 0.005 and adjusted CI above 0.",
+    "primary_contrast_families": [
+      {
+        "name": "model_nll_contrasts",
+        "comparators": ["A", "B", "D", "F", "A_matched", "B_matched", "F_matched"],
+        "conditions": "all eight",
+        "metric": "paired delta NLL(comparator) - NLL(C)",
+        "M": 56,
+        "multiplicity": "Bonferroni two-sided 95% family-wise"
+      },
+      {
+        "name": "mechanism_interaction_reliance",
+        "models": ["B", "C", "D"],
+        "conditions": "all eight",
+        "metric": "paired delta NLL(interaction_removed) - NLL(full)",
+        "M": 24,
+        "multiplicity": "Bonferroni two-sided 95% family-wise"
+      },
+      {
+        "name": "synergy_discrimination_contrasts",
+        "comparators": ["A", "B", "D", "F"],
+        "conditions": "all four synergy cells",
+        "metrics": ["auroc", "average_precision"],
+        "delta": "metric(C) - metric(comparator); positive favors C",
+        "M": 32,
+        "multiplicity": "Bonferroni two-sided 95% family-wise"
+      }
+    ],
+    "secondary_metrics": "Brier, accuracy, balanced accuracy, ECE, threshold/AP/AUROC secondary contrasts, reliability, distributions, component RMS, reproduction counts and all matched alternatives are reported with unadjusted paired 95% intervals and seed means; they are descriptive/exploratory unless listed in a primary family.",
+    "equivalence": {
+      "comparisons": ["C_vs_F", "C_vs_D"],
+      "conditions": "all eight",
+      "contrast": "delta = NLL(comparator) - NLL(C)",
+      "margin_nats": 0.005,
+      "null_hypotheses": "H0_low: delta <= -0.005; H0_high: delta >= 0.005",
+      "test": "two one-sided paired t-tests (TOST) on the 10 seed differences; equivalence iff both one-sided nulls rejected, equivalently the adjusted confidence interval lies strictly inside (-0.005, +0.005)",
+      "family_M": 16,
+      "multiplicity_control": "Bonferroni across 2 comparisons x 8 conditions = 16 equivalence decisions; each one-sided test uses alpha_eq = 0.05/16 = 0.003125 and t.ppf(1 - alpha_eq, 9)",
+      "unadjusted_auxiliary": "also report unadjusted TOST at alpha=0.05 per one-sided test (90% CI, t.ppf(0.95,9)) for transparency, but primary equivalence decisions use the multiplicity-adjusted test",
+      "decision": "EQUIVALENT if adjusted TOST rejects both nulls and primary superiority contrast is not a practical advantage/disadvantage; C_SUPERIOR or COMPARATOR_SUPERIOR if corresponding primary adjusted practical advantage/disadvantage; otherwise INCONCLUSIVE",
+      "report_superiority_equivalence_separately": true
+    },
+    "evidence_policy": [
+      "Retrospective/exploratory extension because A2-S4 evaluation outcomes were already observed; no new prospective confirmation.",
+      "Do not force positive classifications; unsupported and inconclusive findings are reported as such.",
+      "Statistical significance is not practical significance; NLL claims require the frozen 0.005-nat margin where applicable.",
+      "Equivalence requires TOST rejection, not failure to reject superiority.",
+      "Never introduce a new selector or tune thresholds on evaluation labels."
+    ],
+    "target_conclusions": [
+      "synergy discrimination established or unsupported",
+      "interaction-dependent predictive improvement established or unsupported",
+      "separate shrinkage primarily protective or interaction-enhancing",
+      "C superior, equivalent or inconclusive versus conventional CV",
+      "implications for defensible ACM MM claims"
+    ]
+  },
+  "verification_requirements": {
+    "task1_independent_metric_parity": true,
+    "independent_metric_replay": true,
+    "representative_refit_parity": true,
+    "positive_controls": true,
+    "negative_controls": true,
+    "regression_tests": true,
+    "zero_production_imports_in_independent_verifier": true,
+    "public_safe_commit": true,
+    "preserve_all_failed_attempts_and_superseded_receipts": true
+  },
+  "resource_caps": {
+    "max_cpu_core_hours_including_failed_attempts": 4.0,
+    "max_gpu_hours": 0.0,
+    "max_new_storage_gib": 1.0,
+    "max_source_or_weight_transfer_bytes": 0,
+    "max_package_installs": 0,
+    "track_subprocess_cpu": true,
+    "reserve_resources_for_independent_verification_and_closeout": true
+  },
+  "prohibitions": [
+    "A2-S5",
+    "external or real data access",
+    "new dataset or weight downloads",
+    "backbone training or CoMM pretraining",
+    "LSMI",
+    "selector revival",
+    "historical protocol modification",
+    "hyperparameter reselection",
+    "image regeneration or new feature extraction",
+    "evaluation-label threshold tuning or recalibration",
+    "force positive conclusions"
+  ],
+  "stop_boundary": "STOP after A2-S4D; commit/push public-safe verified milestone and report; no A2-S5 or unrelated branches without separate explicit approval."
+}
