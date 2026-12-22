@@ -1,3 +1,9 @@
+# DATA_STORAGE_LEDGER.md — Campaign (PB-N3D COMPLETE)
+
+- **2026-12-22T02:23:42Z PB-N3D:** baselines private metrics/params; no new dataset transfer; GPU 0.376 h, CPU 0.364 core-h; public aggregate only.
+
+---
+
 # DATA_STORAGE_LEDGER.md — Campaign (PB-N3C COMPLETE)
 
 - **2026-12-22T02:05:29Z PB-N3C:** private rotation-standardized cache 4,382,182,016 B + 12 checkpoints/private logits; no new dataset transfer; GPU actual 0.143 h, CPU actual 0.130 core-h; public additions small; no private logits/weights/labels committed. Historical ledgers below preserved.

@@ -1,3 +1,9 @@
+# PROGRESS_TRACKER.md — Campaign (PB-N3D complete; PB-N4 in progress)
+
+- **2026-12-22T02:23:42Z PB-N3D:** complete `VERIFIED`; baselines K2/3/5/10; tests 5/5, replay 7/7; GPU 0.376 h; receipt 13da86e7872bce308c1d2c7b93ecd458d49291ba04e1c4dd72f66214cb6dba8a.
+
+---
+
 # PROGRESS_TRACKER.md — Campaign (PB-N3C COMPLETE `VERIFIED`; PB-N3D in progress)
 
 - **2026-12-22T02:05:29Z PB-N3C:** complete `VERIFIED`; 12 models trained/evaluated; tests 8/8, replay 7/7; GPU 0.143 h; receipt d056a6f4...; next PB-N3D.

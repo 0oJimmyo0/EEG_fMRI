@@ -1,3 +1,11 @@
+# DECISION_LOG.md — Campaign (PB-N3D COMPLETE)
+
+## PB-D-054 — PB-N3D matched-budget baselines completed (2026-12-22T02:23:42Z)
+
+- `VERIFIED`: fixed/optimized/random/signal/entropy baselines; tests 5/5; independent replay 7/7 VERIFIED; reference policy params frozen; GPU 0.376 h, CPU 0.364 core-h; receipt 13da86e7872bce308c1d2c7b93ecd458d49291ba04e1c4dd72f66214cb6dba8a.
+
+---
+
 # DECISION_LOG.md — Campaign (PB-N3C COMPLETE)
 
 ## PB-D-053 — PB-N3C temporal backbone frozen protocol completed (2026-12-22T02:05:29Z)

@@ -1,0 +1,53 @@
+{
+  "schema": "cmj-pbn3d-verification-receipt-v1",
+  "stage": "PB-N3D \u2014 Matched-budget baselines",
+  "status": "VERIFIED",
+  "final_classification": "VERIFIED",
+  "generated_utc": "2026-12-22T02:23:42Z",
+  "campaign_spec_sha256": "b93368a0999071c9d165a5fad6366ef7696983266340dd12d2416d86c8904eba",
+  "code_and_artifact_hashes": {
+    "CMJ_PBN3D_IMPLEMENTATION_REPORT.md": "1d88251c8cb0cb8c5e2f785cdeae4fe7c47ec2540056674cfa9ff8df0c7bf8d8",
+    "CMJ_PBN3D_INDEPENDENT_REPLAY_RECEIPT.json": "4ebff013111c33aab6e82334678879336c438962d6abd0eac334a65644a0ac8d",
+    "CMJ_PBN3D_REFERENCE_POLICY_PARAMS.json": "0cdd397ba73caedf999baee3580ef3b91326ec292648a8addf1d77e2ffcae169",
+    "CMJ_PBN3D_RESOURCE_ACCOUNTING.json": "c54dbb0d6633ca20e1e413576d6323e2277adc54639f91c766d80ccd8027aae7",
+    "CMJ_PBN3D_RESULTS.json": "b22fb4e3341d5fa847d81d1db6cb395d1bee27a11dbae5013747decfe51e33d3",
+    "CMJ_PBN3D_RESULTS_TABLE.csv": "87186ab1c25c07c7f36a7afc74b6547120367637d9ca04cd2c908491b3f4386f",
+    "CMJ_PBN3D_UNIT_TESTS_RECEIPT.json": "91de6e701360d55bacd97f7a8f8bd1a874886420c6d4f37d841d167a5cc77d9c",
+    "aggregate_pbn3d.py": "451997fca39a7b353820d40b9d4d9eef2376aa38b61fdd1338373794b9adaaa2",
+    "independent_replay_pbn3d.py": "44c5816fb843d9370e7098f9e2f38dcb60890542e720cf42defdad240b6cd632",
+    "pbn3d_baselines.py": "e433a5bdfe72146c41d23522c692c7f5dc77a3b960b42426f09e86aee66293e9",
+    "run_pbn3d.py": "0966867ab3f221f44110eaa94d34a3ebd32c0c28e303860dc6100175c9b3d951",
+    "test_pbn3d.py": "85bd7086e0db5f4e319c25cbf32f5f0b92327c42fe9efd254ce0cf038e5aa134",
+    "../pbn3b/CMJ_PBN3B_CHECKLIST.json": "6680ef5f230e20eee4302fbaa2b4df9fa8b82be48d7789b6e432c3ed394b94a3"
+  },
+  "checks": [
+    {
+      "id": "N3D-01",
+      "description": "fixed/optimized/random/signal/entropy arms implemented with policy-fit-only fitting/thresholds/offsets",
+      "passed": true
+    },
+    {
+      "id": "N3D-02",
+      "description": "all 12 rotation/seed baseline tasks completed with exact counts/confusion matrices/controller overhead recorded privately",
+      "passed": true
+    },
+    {
+      "id": "N3D-03",
+      "description": "unit tests 5/5 PASSED and independent replay 7/7 VERIFIED",
+      "passed": true
+    },
+    {
+      "id": "N3D-04",
+      "description": "reference offsets/thresholds/random offsets frozen and SHA-bound for PB-N4",
+      "passed": true
+    },
+    {
+      "id": "N3D-05",
+      "description": "public results aggregate-only, no per-participant records",
+      "passed": true
+    }
+  ],
+  "gpu_hours_actual": 0.3763888888888889,
+  "cpu_core_hours_actual": 0.36423999999999995,
+  "blockers": []
+}

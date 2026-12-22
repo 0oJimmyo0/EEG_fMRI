@@ -1,3 +1,9 @@
+# HANDOFF.md — PB-N3D COMPLETE `VERIFIED`; campaign continues PB-N4–PB-N5
+
+- **2026-12-22T02:23:42Z PB-N3D complete:** fixed/optimized periodic, random-offset, signal/entropy baselines; tests 5/5; independent replay 7/7 VERIFIED; frozen reference params; GPU 0.376 h CPU 0.364 core-h; receipt 13da86e7872bce308c1d2c7b93ecd458d49291ba04e1c4dd72f66214cb6dba8a. Historical below preserved.
+
+---
+
 # HANDOFF.md — PB-N3C COMPLETE `VERIFIED`; campaign continues PB-N3D–PB-N5
 
 - **2026-12-22T02:05:29Z PB-N3C complete:** PyTorch float32 temporal backbone, 12 final checkpoints, frozen 20-epoch protocol; unit tests 8/8; independent replay 7/7 `VERIFIED`; GPU actual 0.143 GPU-h, CPU actual 0.130 core-h; receipt d056a6f4...; public results aggregate-only. PB-N3A/PB-N3B records below preserved.
