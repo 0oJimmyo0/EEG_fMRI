@@ -1,3 +1,10 @@
+# DATA_STORAGE_LEDGER.md — PB-N5A–PB-N5F CAMPAIGN FINAL LEDGER
+
+
+- **2026-12-22T07:28:53Z final ledger:** PB-N5A–PB-N5F additional private storage under `paper-b/pbn5a..pbn5f` = 828,963,679 B (~0.83 GiB) of 10 GB cap (pbn5a 694,420,167; pbn5b 3,818; pbn5c 25,072,191; pbn5d 38,713,249; pbn5e 2,255,795; pbn5f 68,498,459). Dataset/checkpoint transfer 0 B; temp references 0 B; public additions 2.97 MB of 20 MB cap; GPU 3.0675 A6000 h / 20 cap; CPU conservative 24.79 core-h / 60; max concurrent GPUs 2. Historical PB-N3B–N5 ledger below preserved.
+
+---
+
 # DATA_STORAGE_LEDGER.md — PB-N3B–PB-N5 CAMPAIGN FINAL LEDGER
 
 - **2026-12-22T04:47:16Z final ledger:** cumulative campaign transfer 2,191,308,252 B (PB-N3A 268,835,228 + PB-N3B 1,922,473,024); campaign private storage under `paper-b/pbn3a..pbn5` = 6782772792 B (~6.3 GiB) of 30 GB cap; total `paper-b/` including pre-existing preserved CMJ artifacts = 34567157379 B (context only, not campaign-created). Public additions 7811285 B of 30 MB cap; temp reference material 14157590 B of 500 MB cap; GPU 3.099 h / 60; CPU job 5.001 h / conservative 5.501 / 120. Historical ledgers below preserved.

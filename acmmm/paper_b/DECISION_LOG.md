@@ -1,3 +1,12 @@
+# DECISION_LOG.md — PB-N5A–PB-N5F CAMPAIGN CLOSEOUT
+
+
+## PB-D-057 — PB-N5A–PB-N5F campaign complete (`2026-12-22T07:28:53Z`)
+
+- All six authorized stages completed and verified under frozen spec SHA `48ab1834...`; no implementation defect in frozen pipeline (PB-N5A), sparse parity confirmed (PB-N5B), temporal redundancy/utility diagnostics documented (PB-N5C), longer-horizon and variable-density opportunity small/descriptive (PB-N5D/E), deployable variable-density policies near controls (PB-N5F). Preserved corrections: PB-N5B dense projection counter/scalar bug; PB-N5C offset/float32 storage bug; PB-N5D generic H=1 target mismatch fixed to exact parity; PB-N5E verifier privacy predicate/zero-failure exit; PB-N5F duplicate comparison rows and derived visual_count. All frozen thresholds/specs unchanged; resource/accounting final; stop after PB-N5F.
+
+---
+
 # DECISION_LOG.md — PB-N3B–PB-N5 CAMPAIGN CLOSEOUT
 
 ## PB-D-056 — PB-N5 and campaign closeout completed (2026-12-22T04:47:16Z)

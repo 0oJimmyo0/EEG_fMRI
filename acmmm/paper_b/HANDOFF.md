@@ -1,3 +1,10 @@
+# HANDOFF.md — PB-N5A–PB-N5F CAMPAIGN COMPLETE `VERIFIED`; STOP AFTER PB-N5F
+
+
+- **2026-12-22T07:28:53Z final closeout:** all PB-N5A–PB-N5F stages completed and independently verified under frozen spec SHA `48ab1834...`; reports/receipts under `pbn5a/`–`pbn5f/`, consolidated report `acmmm/paper_b/PB_N5A_PB_N5F_CONSOLIDATED_FINAL_REPORT.md`, final receipt/resource `CMJ_PBN5A_F_FINAL_VERIFICATION_RECEIPT.json` / `CMJ_PBN5A_F_RESOURCE_ACCOUNTING.json`. All attempts counted: GPU 3.0675 h/20, CPU upper bound 24.79 core-h/60, max concurrent 2, private storage 828,963,679 B/10 GB, public 2.97 MB/20 MB, temp/transfer 0. PB-N1–PB-N5 preserved; worktree clean, local=remote verified. No blockers; stop after PB-N5F; no recommendations or subsequent experiments.
+
+---
+
 # HANDOFF.md — PB-N3B–PB-N5 CAMPAIGN COMPLETE `VERIFIED`; STOP AFTER PB-N5
 
 - **2026-12-22T04:47:16Z final campaign closeout:** all stages PB-N3B/N3C/N3D/N4/N5 VERIFIED; consolidated report `acmmm/paper_b/PB_N3B_PB_N5_CONSOLIDATED_FINAL_REPORT.md`; receipts under each stage; resource GPU 3.099 h, CPU conservative 5.501 core-h, transfer 2,191,308,252 B, campaign private 6782772792 B, public 7811285 B, temp 14157590 B; no unresolved blocker; historical STOP after PB-N3A superseded only for PB-N3B–PB-N5 by active authorization; STOP now after PB-N5; no recommendations.

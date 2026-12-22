@@ -1,3 +1,10 @@
+# PROGRESS_TRACKER.md — PB-N5A–PB-N5F CAMPAIGN COMPLETE `VERIFIED`
+
+
+- **2026-12-22T07:28:53Z final:** stages PB-N5A (metadata 8/8, replay 12/12, 1,428 trajectories/1,008 blocks zero error), PB-N5B (parity 24/24, replay 7/7, tests 1/1), PB-N5C (replay 8/8, tests 3/3), PB-N5D (replay 5/5, tests 3/3, H=1 parity error 0.0), PB-N5E (replay 5/5), PB-N5F (replay 5/5, 1,468 comparisons) all COMPLETED/VERIFIED. Consolidated report, final verification receipt and resource accounting produced; GPU 3.0675 h, CPU upper bound 24.79 core-h, private 828,963,679 B, public 2.97 MB, max concurrent 2; stop after PB-N5F.
+
+---
+
 # PROGRESS_TRACKER.md — PB-N3B–PB-N5 CAMPAIGN COMPLETE `VERIFIED`
 
 - **2026-12-22T04:47:16Z final:** stages PB-N3B, PB-N3C, PB-N3D, PB-N4, PB-N5 all complete/verified; unit counts 7/7, 8/8, 5/5, 5/5+3/3 schema, 3/3; replays 7/7, 7/7, 7/7, 10/10, 6/6; consolidated report and final receipts created; GPU 3.099 h, CPU conservative 5.501 core-h, transfer 2,191,308,252 B, campaign private 6782772792 B, public 7811285 B, temp 14157590 B.
