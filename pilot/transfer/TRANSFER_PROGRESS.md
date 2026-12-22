@@ -1642,3 +1642,7 @@ E1–E7 complete and independently verified (final receipt 137/0); E4 replay 167
 ## ICME-R5 complete (2026-12-21; STOP)
 
 Adversarial audit/reporting repair complete and independently verified (93/0) under `pilot/transfer/icme_r5/`; frozen `icme_internal/` originals preserved unchanged; E6 metric agreement and E2 closure reporting corrected additively; primary-interaction robustness, E4 adversarial audit (six B−C interactions 5 negative/0 positive/1 inconclusive), error-decomposition audit and final verified claims/results documented; no new fitting/extraction/external access; all prior external blockers preserved. STOP after ICME-R5.
+
+## ICME-R6 complete (2026-12-21; STOP)
+
+R6.1–R6.7 executed/independently verified under `pilot/transfer/icme_r6/`; existing P6-B1/P6-C/P6-D/E4 artifacts and existing P6-C random feature caches only; no external data/new extraction/random init/GPU; frozen originals preserved; repairs/attempts privately preserved/counted. STOP after ICME-R6.

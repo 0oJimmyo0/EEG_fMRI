@@ -518,3 +518,7 @@ training or full-cohort extraction artifacts. STOP after P6-A1.
 ## ICME-R5 audit scripts (2026-12-21)
 
 - `pilot/transfer/icme_r5/icme_r5_task1_metric_reporting.py`, `icme_r5_task2_primary_interactions.py`, `icme_r5_task3_e4_audit.py`, `icme_r5_task4_error_decomp_audit.py`, `icme_r5_task5_submission_artifacts.py`, `icme_r5_verify_all.py` — additive audits/corrections/verification (final receipt 93/0).
+
+## ICME-R6 scripts (2026-12-21)
+
+- `pilot/transfer/icme_r6/r6_freeze.py`, `r6_e4_random_common.py`, `r6_e4_random_synthetic_tests.py`, `r6_e4_random_qualification.py`, `r6_e4_random_run.py`, `r6_e4_random_replay.py`, `r6_e4_random_replay_v2.py`, `r6_existing_analyses.py`, `r6_figures_reports.py`, `icme_r6_verify_all.py` — additive R6 specification, analysis, authorized matched-random extension and independent verification.

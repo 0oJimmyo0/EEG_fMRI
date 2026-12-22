@@ -897,3 +897,7 @@ Internal experimental evidence package completed and independently verified (137
 ## 2026-12-21 — ICME-R5 adversarial audit and reporting repair complete
 
 Independently audited E6 metric agreement, E2 closure/error-decomposition, primary interaction robustness, and E4 production/replay design; corrected reporting additively under `pilot/transfer/icme_r5/` while preserving frozen `icme_internal/` originals. Corrected E6 pairwise counts (all arms N3→N6 NMSE/R² 53/54, NMSE/r 37/54; N6→N9 54/54, 30/54; Arm A both 18/18, 12/18); E2 closure 5.329070518200751e-15 not 0.0; 15/15 primary Arm A interactions zero LOO reversals separate from 79/480 sensitive; E4 six B−C interactions 5 negative/0 positive/1 inconclusive; no scientific implementation defect found; design limitations/external blockers preserved. Final verifier 93/0. STOP after ICME-R5.
+
+## 2026-12-21 — ICME-R6 complete
+
+Executed reference-sensitivity, pairwise matrix, heterogeneity, headroom and cross-contract robustness analyses plus authorized E4 matched-random extension on existing P6-C random caches. Findings: alt-reference interactions relative to C2 are mixed/small with CIs including zero for most F1/F2/M1 vs C2; M2 vs C2 and C2 vs C1 negative at selected budgets/arms; C1 dispersion effect reported symmetrically without outlier labelling; NMSE/r/R² orientations retained separately; all 5 seeds retained, J near zero/variable, no equivalence or causal/confirmatory claim. Independent replay 1971/0; final verifier pending receipt. All prior blockers/exposures/frozen artifacts preserved.
