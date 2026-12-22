@@ -1,0 +1,62 @@
+{
+  "schema": "cmj-pbn3c-verification-receipt-v1",
+  "stage": "PB-N3C \u2014 Temporal backbone",
+  "status": "VERIFIED",
+  "final_classification": "VERIFIED",
+  "generated_utc": "2026-12-22T02:05:17Z",
+  "campaign_spec_sha256": "b93368a0999071c9d165a5fad6366ef7696983266340dd12d2416d86c8904eba",
+  "code_and_artifact_hashes": {
+    "CMJ_PBN3C_IMPLEMENTATION_REPORT.md": "f11c5b64facafd46c396bad2c97cfb6a23ec3f0be738926beff90f1b74cb7eb4",
+    "CMJ_PBN3C_INDEPENDENT_REPLAY_RECEIPT.json": "50c0f1887fc05da7db1c2c36aba5ed53f327d9271bcf89377ae0cf56b71d9a2e",
+    "CMJ_PBN3C_NORMALIZATION_CACHE_RECEIPT.json": "d67a09e711f3306392ab4bcbeaf4b26612c549bcaf42e20f50b7e36efbffd833",
+    "CMJ_PBN3C_PROFILE_RECEIPT.json": "611ba82955df7d86a78b0bcc1be4232a698d9e6b432899a2aa3552b35682ccc4",
+    "CMJ_PBN3C_RESOURCE_ACCOUNTING.json": "1fab8759b8d021f8b5ffc034f10930a7e58eb5fadf416ce3310612bc0d2f2e4e",
+    "CMJ_PBN3C_RESULTS.json": "d71fb30374ad072251d7e11ad3ae08c00a06f4702a3013b94ee6e1321b2dba17",
+    "CMJ_PBN3C_RESULTS_TABLE.csv": "26bdd12c5c656d427560e6d989cc9e7c23300af542329f0805760eb0a2d703db",
+    "CMJ_PBN3C_UNIT_TESTS_RECEIPT.json": "de29087e402068f876754e055ffc835016056292052868725ac24afba15f92ab",
+    "aggregate_pbn3c.py": "29dd916063feaa1eecd2985d7be037e0fe013227e37bc684cb4fc2af41de1ee1",
+    "evaluate_pbn3c.py": "70292c4dc83e53ca23442e97accc2f2473f49ed3e04bafeddae96b36c68c53d5",
+    "independent_replay_pbn3c.py": "838e2825785e480683da89f746e84fa56165c0cb90ccc116f7b86e8c99b6cfba",
+    "pbn3c_data.py": "56450176068a793d265f4cc1f7468a6daef068067222ad81cac492358aff6a40",
+    "pbn3c_metrics.py": "cc2f90ce64a2e63fe0a969893aedb8d9f9cda55db5edb5eb32c9ed3b73569ef9",
+    "pbn3c_model.py": "5b8d222f505b2f98cfed0bbe61857bb93e4dfc991c81fa65c2c230ca14b537dd",
+    "pbn3c_rollout.py": "01a899f9d142cf309f993387a61b19cca380992fea1a7a38b43117919d4c225b",
+    "prepare_pbn3c_data.py": "2b7485ee5789b68b95e148b55a9be2d1685730a311f4c2aa58733b2ee59b600f",
+    "test_pbn3c.py": "0f8c16bd5d71e6cf1556bcdf1d0296ae5e78c63d6aee2dd738d39b20be2856e4",
+    "train_pbn3c.py": "e22f6d3082a4171812b7a528a50deebf716f0ec5c436cb35be698114b192d411",
+    "../pbn3b/CMJ_PBN3B_CHECKLIST.json": "6d69cf6849a8611beab4f19e30a31acf7279413843390c78268dd0b0efd19700"
+  },
+  "checks": [
+    {
+      "id": "N3C-01",
+      "description": "frozen protocol implementation, 12 final checkpoints, standardization scope backbone-train only",
+      "passed": true
+    },
+    {
+      "id": "N3C-02",
+      "description": "unit tests 8/8 PASSED including manual GRU float32 parity, masking invariance, recurrence, schedules, normalization, gradients",
+      "passed": true
+    },
+    {
+      "id": "N3C-03",
+      "description": "independent replay no production imports 7/7 VERIFIED, 0 failures; recomputed all eval metrics and manual GRU parity on real checkpoint",
+      "passed": true
+    },
+    {
+      "id": "N3C-04",
+      "description": "smoke/profile before full training within limits; full training/eval 12/12 completed",
+      "passed": true
+    },
+    {
+      "id": "N3C-05",
+      "description": "public results aggregate only; private checkpoints/logits/labels not committed",
+      "passed": true
+    }
+  ],
+  "gpu_hours_actual": 0.14305555555555555,
+  "cpu_core_hours_actual": 0.13046277777777776,
+  "blockers": [],
+  "provenance_flags_preserved": [
+    "I3D internal receptive field/flow support/upstream normalization fit unverified"
+  ]
+}

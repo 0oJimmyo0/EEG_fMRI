@@ -1,3 +1,9 @@
+# PROGRESS_TRACKER.md — Campaign (PB-N3C COMPLETE `VERIFIED`; PB-N3D in progress)
+
+- **2026-12-22T02:05:29Z PB-N3C:** complete `VERIFIED`; 12 models trained/evaluated; tests 8/8, replay 7/7; GPU 0.143 h; receipt d056a6f4...; next PB-N3D.
+
+---
+
 # PROGRESS_TRACKER.md — Campaign PB-N3B..PB-N5 (PB-N3B COMPLETE `VERIFIED`)
 
 - **2026-12-22T01:50:15Z PB-N3B:** complete `VERIFIED`; 30 new features acquired/verified (1,922,473,024 B), all 34 dev features verified, groups/rotations exact, current-row-only wrapper and midpoint labels tested 7/7, independent replay 7/7; receipt `ec62de4c...`. Next: PB-N3C in progress. Relevant PB-N3A/PB-N2/PB-N1 historical trackers below preserved.

@@ -1,3 +1,9 @@
+# HANDOFF.md — PB-N3C COMPLETE `VERIFIED`; campaign continues PB-N3D–PB-N5
+
+- **2026-12-22T02:05:29Z PB-N3C complete:** PyTorch float32 temporal backbone, 12 final checkpoints, frozen 20-epoch protocol; unit tests 8/8; independent replay 7/7 `VERIFIED`; GPU actual 0.143 GPU-h, CPU actual 0.130 core-h; receipt d056a6f4...; public results aggregate-only. PB-N3A/PB-N3B records below preserved.
+
+---
+
 # HANDOFF.md — PB-N3B COMPLETE `VERIFIED`; campaign continues PB-N3C–PB-N5
 
 - **2026-12-22T01:50:15Z PB-N3B complete:** campaign spec frozen SHA `b93368a0...`; acquisition manifest frozen SHA `458a9e76...`; 30 new sbj_3..17 features (1,922,473,024 B) verified, all 34 dev files verified, PB-N3A unchanged; current-row-only no-retrospective wrapper + midpoint half-open conflict-rejecting labels implemented; unit tests 7/7, independent replay 7/7 `VERIFIED`; receipt SHA `ec62de4c...`; public artifacts under `acmmm/paper_b/pbn3b/`; private receipt `pbn3b/receipts/data_verification_receipt.json`. No sbj_0 feature access. Historical PB-N3A handoff and earlier sections below preserved.

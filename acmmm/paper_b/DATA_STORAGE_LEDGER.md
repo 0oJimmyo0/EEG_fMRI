@@ -1,3 +1,9 @@
+# DATA_STORAGE_LEDGER.md — Campaign (PB-N3C COMPLETE)
+
+- **2026-12-22T02:05:29Z PB-N3C:** private rotation-standardized cache 4,382,182,016 B + 12 checkpoints/private logits; no new dataset transfer; GPU actual 0.143 h, CPU actual 0.130 core-h; public additions small; no private logits/weights/labels committed. Historical ledgers below preserved.
+
+---
+
 # DATA_STORAGE_LEDGER.md — Campaign PB-N3B..PB-N5 (PB-N3B COMPLETE `VERIFIED`)
 
 - **2026-12-22T01:50:15Z PB-N3B:** new transfer 1,922,473,024 B; cumulative PB-N3A+PB-N3B feature transfer 2,191,308,252 B (<8 GB); private root `paper-b/pbn3b/features` stores sbj_3..17 inertial/I3D (`1,922,473,024 B`); PB-N3A reused read-only unchanged; public additions under `acmmm/paper_b/pbn3b/` ~0.6 MB; no checkpoints/raw labels committed. Historical ledgers below preserved.

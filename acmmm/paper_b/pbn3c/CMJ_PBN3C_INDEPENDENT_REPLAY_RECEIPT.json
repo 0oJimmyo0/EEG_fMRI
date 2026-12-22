@@ -1,0 +1,85 @@
+{
+  "schema": "cmj-pbn3c-independent-replay-receipt-v1",
+  "stage": "PB-N3C \u2014 Temporal backbone",
+  "status": "VERIFIED",
+  "generated_utc": "2026-12-22T02:04:38Z",
+  "no_production_imports": true,
+  "artifact_hashes": {
+    "CMJ_PBN3C_RESULTS.json": "d71fb30374ad072251d7e11ad3ae08c00a06f4702a3013b94ee6e1321b2dba17",
+    "CMJ_PBN3C_RESULTS_TABLE.csv": "26bdd12c5c656d427560e6d989cc9e7c23300af542329f0805760eb0a2d703db",
+    "CMJ_PBN3C_UNIT_TESTS_RECEIPT.json": "de29087e402068f876754e055ffc835016056292052868725ac24afba15f92ab",
+    "CMJ_PBN3C_PROFILE_RECEIPT.json": "611ba82955df7d86a78b0bcc1be4232a698d9e6b432899a2aa3552b35682ccc4",
+    "CMJ_PBN3C_NORMALIZATION_CACHE_RECEIPT.json": "d67a09e711f3306392ab4bcbeaf4b26612c549bcaf42e20f50b7e36efbffd833"
+  },
+  "numeric_checks": {
+    "comparisons": 718,
+    "max_abs_error": 7.3909759521484375e-06,
+    "violations": 0,
+    "tolerances": {
+      "numpy_atol": 1e-10,
+      "numpy_rtol": 1e-10,
+      "torch_atol": 1e-05,
+      "torch_rtol": 1e-05
+    }
+  },
+  "checks_passed": 7,
+  "checks_total": 7,
+  "failure_count": 0,
+  "checks": [
+    {
+      "id": "N3C01",
+      "description": "all private eval logits independently reproduce per-participant metrics, confusion matrices and visual counts",
+      "passed": true,
+      "detail": {
+        "error": null
+      }
+    },
+    {
+      "id": "N3C02",
+      "description": "public PB-N3C aggregate results match independently recomputed metrics",
+      "passed": true,
+      "detail": {}
+    },
+    {
+      "id": "N3C03",
+      "description": "final checkpoints exist with metadata hash consistency and 20-epoch protocol",
+      "passed": true,
+      "detail": {
+        "checkpoint_sha256": "b54cb6e3a90b442830a6b10568f2a38ec656bbc2be8d52ae3ea33ac171b2ba85",
+        "updates": 7660,
+        "final_loss": 0.10794635991644715
+      }
+    },
+    {
+      "id": "N3C04",
+      "description": "manual GRU forward parity on real checkpoint rows at float32 atol/rtol 1e-5",
+      "passed": true,
+      "detail": {
+        "inertial_only": 6.884336471557617e-06,
+        "full_visual": 7.3909759521484375e-06
+      }
+    },
+    {
+      "id": "N3C05",
+      "description": "PB-N3C unit tests PASSED 8/8",
+      "passed": true,
+      "detail": {
+        "tests_run": 8
+      }
+    },
+    {
+      "id": "N3C06",
+      "description": "public results contain aggregate metrics only, no identifiable per-participant records/logits/weights",
+      "passed": true,
+      "detail": {}
+    },
+    {
+      "id": "N3C07",
+      "description": "profile receipt present and full training within resource limits",
+      "passed": true,
+      "detail": {
+        "estimated_gpu_hours": 0.3616637572710985
+      }
+    }
+  ]
+}

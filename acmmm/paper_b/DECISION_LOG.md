@@ -1,3 +1,11 @@
+# DECISION_LOG.md — Campaign (PB-N3C COMPLETE)
+
+## PB-D-053 — PB-N3C temporal backbone frozen protocol completed (2026-12-22T02:05:29Z)
+
+- `VERIFIED`: 12 final checkpoints; standardization backbone-train only; smoke/profile before full training; tests 8/8; independent replay 7/7 VERIFIED; actual GPU 0.143 h, CPU 0.130 core-h; public aggregate results; receipt SHA d056a6f4...; PB-N1/N2/N3A/PB-N3B preserved. Historical sections below preserved.
+
+---
+
 # DECISION_LOG.md — Campaign PB-N3B..PB-N5 (PB-N3B COMPLETE)
 
 ## PB-D-052 — PB-N3B development cohort acquisition, wrappers and frozen campaign spec (2026-12-22T01:50:15Z)
