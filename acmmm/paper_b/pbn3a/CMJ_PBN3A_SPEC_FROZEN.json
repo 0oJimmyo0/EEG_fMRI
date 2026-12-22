@@ -1,0 +1,308 @@
+{
+  "schema": "cmj-pbn3a-spec-v1",
+  "stage": "PB-N3A \u2014 WEAR Data and Temporal Acquisition Qualification",
+  "status": "FROZEN_BEFORE_FEATURE_PAYLOAD_DOWNLOAD",
+  "generated_utc": "2026-12-22T00:17:49Z",
+  "branch": "codex/acmmm-robust-fusion",
+  "base_head": "eb4a953301eec78e5f784af4cef72eded5625f99",
+  "scope": "Executor-only qualification of official WEAR metadata, bounded minimum processed inertial and visual features for two first-split training participants, deterministic temporal acquisition adapter, synthetic verification and independent replay. Stop after PB-N3A. No literature review, research decisions, redesign, novelty assessment, recommendations, model training, prediction scoring, policy fitting, oracle analysis, HMC, external benchmarks, raw video download, or PB-N3B execution.",
+  "preserved_prior_artifacts": {
+    "pbn1_spec_and_modules_sha256": {
+      "acmmm/paper_b/pbn1/CMJ_PBN1_SPEC_FROZEN.json": "5a51f970b5741e32b7b0fcd0d7e895cd8e4e0f4bc556d9d9cb31d545e88b4c10",
+      "acmmm/paper_b/pbn1/pbn1_schedule.py": "ae841e1c6543608b6f3c95f08b000aa07d9520aba1db4d3a7315b0a5569dc12c",
+      "acmmm/paper_b/pbn1/pbn1_history.py": "230b2a23968c26d7b4a5df9502c4dbac2fa500ecb07db1001cb32c077e473829"
+    },
+    "pbn2_spec_and_observation_sha256": {
+      "acmmm/paper_b/pbn2/CMJ_PBN2_SPEC_FROZEN.json": "52fa3f22f1b2e2312b9065e9ceb21684c46bcdd1d5636892f946a1e68aba45ae",
+      "acmmm/paper_b/pbn2/pbn2_observation.py": "7badf3fe68c4b19759cd8a9893f6875415325fee19d550cc45d16200da2fafd5"
+    },
+    "rule": "PB-N1 and PB-N2 remain byte-for-byte unchanged; PB-N3A implements a new strict adapter rather than editing PB-N2."
+  },
+  "official_reference": {
+    "repository": "https://github.com/mariusbock/wear",
+    "commit": "65cb6c4fda912dbce9b243e67d8a9bc73f4d87ba",
+    "docs": "https://mariusbock.github.io/wear/",
+    "dataset_directory_endpoint": "https://ubi29.informatik.uni-siegen.de/wear_dataset/",
+    "dataset_share_link_from_readme": "https://uni-siegen.sciebo.de/s/enHPo7HwP8RccAe",
+    "license": "CC BY-NC-SA 4.0 (noncommercial; attribution/sharealike)",
+    "access_observation": "Public Apache directory listing and per-file HTTPS GET/HEAD resolved without credentials, login or click-through agreement during PB-N3A inspection. Rights to use remain governed by CC BY-NC-SA 4.0 and institutional policy.",
+    "inspected_official_files": {
+      "README.md": "public metadata",
+      "LICENSE.md": "license",
+      "data_creation/3_create_raw_inertial_dataset.py": "raw inertial format/sync provenance",
+      "data_creation/4_create_features_and_annotations.py": "processed windowing/combined feature creation and split annotation writer",
+      "data_creation/utils.py": "sliding window, label dictionary, annotation conversion",
+      "utils/data_utils.py": "unwindow/segment-sample conversion helpers",
+      "camera_baseline/actionformer/libs/datasets/wear.py": "feature loader/temporal grid alignment",
+      "configs/main_experiments/60_frames_30_stride/*.yaml": "60-frame/30-stride main 60fps configs",
+      "configs/test_set_experiments/60_frames_30_stride/actionformer_camera.yaml": "test split selection",
+      "main.py": "split loop and label dict handling",
+      "data_creation/README.md": "I3D extraction description",
+      "docs/static/pdfs/main_paper.pdf": "official paper",
+      "supplementary_material.pdf": "official supplementary"
+    }
+  },
+  "official_dataset_facts_task1": {
+    "archive_summary": {
+      "annotations": "~14 MB; THUMOS14-style JSON per split, directories annotations/12fps,30fps,60fps",
+      "processed": "~44 GB; processed/inertial_features/50hz/{30_frames_15_stride,60_frames_30_stride,120_frames_60_stride}/sbj_0..sbj_23.npy; processed/i3d_features/60fps/{30_frames_15_stride,60_frames_30_stride,120_frames_60_stride}/sbj_0..sbj_23.npy; processed/combined_features/60fps/{...}/sbj_0..sbj_23.npy",
+      "raw": "~164 GB; raw/camera and raw/inertial; not downloaded in PB-N3A",
+      "participants_listed_in_processed": 24,
+      "participants_in_main_18_splits": 18,
+      "processed_feature_file_counts": {
+        "60_frames_30_stride_per_modality_subject_files": 24,
+        "variants": [
+          "inertial",
+          "i3d",
+          "combined"
+        ]
+      }
+    },
+    "splits_and_chronology": {
+      "annotation_family_main": "annotations/60fps/wear_split_1.json .. wear_split_18.json",
+      "main_rule": "wear_split_k has Validation={sbj_(k-1)} and Training=all other sbj_0..sbj_17; validation subject index k-1, k=1..18",
+      "first_split_file": "annotations/60fps/wear_split_1.json",
+      "first_split_validation": [
+        "sbj_0"
+      ],
+      "first_split_training_ascending": [
+        "sbj_1",
+        "sbj_2",
+        "sbj_3",
+        "sbj_4",
+        "sbj_5",
+        "sbj_6",
+        "sbj_7",
+        "sbj_8",
+        "sbj_9",
+        "sbj_10",
+        "sbj_11",
+        "sbj_12",
+        "sbj_13",
+        "sbj_14",
+        "sbj_15",
+        "sbj_16",
+        "sbj_17"
+      ],
+      "selected_training_participants_ascending": [
+        "sbj_1",
+        "sbj_2"
+      ],
+      "selection_rule": "First main split (wear_split_1.json), Training subset only, ascending numeric participant ID; exactly two participants for minimum bounded acquisition.",
+      "test_splits": "wear_test_split_1..6.json each holds Training=sbj_0..sbj_17 and Validation=sbj_(17+j), j=1..6 (sbj_18..sbj_23).",
+      "special_test_files_observed": [
+        "wear_test_0_first.json",
+        "wear_test_0_second.json",
+        "wear_test_2.json",
+        "wear_test_14_first.json",
+        "wear_test_14_second.json"
+      ],
+      "special_test_note": "Special test files were inspected only for split metadata; none of their participants or payloads are acquired in PB-N3A.",
+      "chronological_order": "Within each participant, annotations are generated sequentially from raw inertial label stream and sorted by segment start; row index t of processed features follows chronological time t (ascending window start)."
+    },
+    "annotation_schema_and_classes": {
+      "top_level_keys": [
+        "version",
+        "database",
+        "label_dict"
+      ],
+      "participant_entry_keys": [
+        "subset",
+        "duration",
+        "fps",
+        "annotations"
+      ],
+      "annotation_entry_keys": [
+        "label",
+        "segment",
+        "segment (frames)",
+        "label_id"
+      ],
+      "segment_units": "segment=[start_s,end_s] seconds; segment (frames)=[start_s*fps,end_s*fps]; fps=60 in 60fps annotations",
+      "duration_units": "seconds; computed as len(raw_inertial_rows)/50 in official writer",
+      "label_dict_ordered": {
+        "jogging": 0,
+        "jogging (rotating arms)": 1,
+        "jogging (skipping)": 2,
+        "jogging (sidesteps)": 3,
+        "jogging (butt-kicks)": 4,
+        "stretching (triceps)": 5,
+        "stretching (lunging)": 6,
+        "stretching (shoulders)": 7,
+        "stretching (hamstrings)": 8,
+        "stretching (lumbar rotation)": 9,
+        "push-ups": 10,
+        "push-ups (complex)": 11,
+        "sit-ups": 12,
+        "sit-ups (complex)": 13,
+        "burpees": 14,
+        "lunges": 15,
+        "lunges (complex)": 16,
+        "bench-dips": 17
+      },
+      "num_activity_classes": 18,
+      "background_class": "Implicit null/background: intervals not covered by an annotation are background; official writer omits 'null' annotations. Official ActionFormer config prepends the label name 'null' to labels/metadata but the JSON label_dict remains 18 activity classes with label_id 0..17.",
+      "annotation_format": "THUMOS14-style JSON database with per-participant segment list."
+    },
+    "feature_variants_and_schema": {
+      "inertial": {
+        "path_pattern": "processed/inertial_features/50hz/60_frames_30_stride/sbj_X.npy",
+        "official_config_input_dim": 600,
+        "dtype_expected": "float64",
+        "shape_rule": "[N_p,600]",
+        "construction": "official 4_create_features_and_annotations.py: read raw inertial CSV at 50Hz, 50-sample window with 50% overlap (25-sample step), drop participant-id column, transpose to 12 sensor axes x 50 samples (channel-major), flatten to 600 values per row",
+        "raw_sensor_provenance": "four Bangle.js smartwatches, four 3-axis accelerometers (12 acceleration channels), synchronized with video; raw CSVs not acquired",
+        "independent_download": true
+      },
+      "visual_i3d": {
+        "path_pattern": "processed/i3d_features/60fps/60_frames_30_stride/sbj_X.npy",
+        "official_config_input_dim": 2048,
+        "dtype_expected": "float64",
+        "shape_rule": "[N_p,2048]",
+        "construction": "precomputed two-stream I3D features; README data_creation_notes says concatenate RGB and optical-flow features giving 2048 per clip; folder/config 60_frames_30_stride with 60fps annotations implies 60-frame clips at 60FPS, 30-frame stride",
+        "model_pretraining": "two-stream I3D feature embeddings pretrained on Kinetics-400 as stated in official paper; official repository does not publish the I3D feature-extraction script or checkpoints",
+        "independent_download": true,
+        "leakage_and_causality_notes": [
+          "I3D backbone pretraining uses Kinetics-400, external to WEAR; no WEAR fine-tuning is documented in repository.",
+          "Features are offline precomputed per participant; official extraction script is not in repository, so exact internal receptive field/flow boundary beyond the declared clip is not independently verifiable.",
+          "A causal adapter must not expose a clip before its declared window end; it must flag unknown/noncausal internal support.",
+          "No normalization statistics/fit scope for I3D features is documented in inspected repository files."
+        ]
+      },
+      "combined": {
+        "path_pattern": "processed/combined_features/60fps/60_frames_30_stride/sbj_X.npy",
+        "official_config_input_dim": 2648,
+        "construction": "official writer concatenates inertial output_inertial[:len(output_i3d)] and I3D features -> 600+2048=2648",
+        "acquired_in_pbn3a": false,
+        "reason": "Combined-feature substitution prohibited; inertial and visual are acquired separately."
+      }
+    },
+    "official_loader_alignment": {
+      "actionformer_loader": "camera_baseline/actionformer/libs/datasets/wear.py: loads feats float32 cast from .npy, feat_stride, num_frames, feat_offset=0.5*num_frames/feat_stride, segments grid = segments*fps/feat_stride - feat_offset",
+      "60_frames_30_stride_values": {
+        "fps": 60,
+        "num_frames": 60,
+        "feat_stride": 30,
+        "feat_offset_grid": 1.0,
+        "grid_step_s": 0.5,
+        "window_duration_s": 1.0
+      },
+      "derived_alignment": "Feature row t is centered at t*0.5+0.5 s and corresponds to half-open clip [t*0.5, t*0.5+1.0) s. Loader segment mapping seconds*2-1 is consistent with center alignment.",
+      "inertial_windows": "Official inertial windows use 50 samples at 50Hz (1.0 s) with 25-sample overlap step -> window starts at 25*t samples = t*0.5 s and ends at (25*t+50)/50 = t*0.5+1.0 s, matching the same row grid."
+    }
+  },
+  "temporal_semantics_frozen": {
+    "feature_row_t_indexing": "zero-based chronological integer tick t=0..T_p-1 within each participant",
+    "support_interval_half_open_s": {
+      "start": "0.5*t",
+      "end": "0.5*t+1.0"
+    },
+    "earliest_availability_s": "0.5*t+1.0 (window end) only when store marks window-end provenance verified",
+    "inertial_provenance_status": "VERIFIED_BY_OFFICIAL_PREPROCESSING_CODE",
+    "visual_provenance_status": "WINDOW_BOUNDARY_VERIFIED_BY_OFFICIAL_CONFIG_AND_LOADER; OFFICIAL_I3D_EXTRACTION_SCRIPT_ABSENT; internal receptive-field/flow support and preprocessing fit scope unknown -> adapter must carry unknown_or_noncausal_support_flag=true",
+    "precomputation_vs_access_distinction": "Processed feature computation occurred offline before PB-N3A. PB-N3A models/simulates access authorization and policy visibility only; it does not control physical camera/sensor acquisition and makes no energy-saving claim.",
+    "decision_and_acquisition_timeline": {
+      "decision_tick_t": "policy view built at end-time of row t (t*0.5+1.0 s); default inertial rows 0..t are observable",
+      "visual_authorization_event": "explicit event at tick a authorizes a visual row j only if j<=a (availability at or before event time); event increments unique visual authorization count and adds visual_cost once",
+      "policy_visibility": "at decision tick t, visual row u is visible only if 0<=u<t AND an authorization event for row u occurred at event_tick < t AND supplied in payloads; current/future visual keys u>=t and unauthorized visual keys are rejected",
+      "inertial_only_default": "visual store is not read and zero visual payloads are materialized unless explicit authorization events occur"
+    }
+  },
+  "adapter_contract": {
+    "new_modules": [
+      "pbn3a_wear_data.py",
+      "pbn3a_wear_adapter.py"
+    ],
+    "independent_stores": {
+      "inertial_store": "separate participant-bound processed inertial feature store with finite validation, explicit support starts/ends, availability times, provenance flags, optional cost",
+      "visual_store": "separate participant-bound processed visual feature store with finite validation, explicit support starts/ends, availability times, provenance flags, visual cost; not read by policy view",
+      "annotations_store": "separate scoring/annotation interface loaded from annotation JSON; never passed to policy session or included in policy view; label-free policy execution enforced by API and tests"
+    },
+    "strict_policy_view": {
+      "signature_concept": "session.build_policy_view(decision_tick, payloads) using only supplied observed payloads plus known schedule/session metadata",
+      "accepted_payload_keys": "(tick_index, modality) with modality integer 0=inertial,1=visual; non-integer/bool keys rejected",
+      "inertial_rules": "0<=u<=decision_tick accepted; future u>decision_tick rejected; omitted or UNAVAILABLE sentinel -> mask 0, zeros",
+      "visual_rules": "only keys with 0<=u<decision_tick and prior explicit authorization (event_tick<decision_tick) accepted; any visual key with u>=decision_tick or not authorized is rejected before inspecting payload value; omitted or UNAVAILABLE -> mask 0, zeros",
+      "sentinel": "module-level singleton UNAVAILABLE; identity-only; never converted/inspected",
+      "no_full_stream_or_labels": "policy view API accepts no full-stream feature tensor and no labels/annotations; no unacquired visual feature is read or materialized by policy view",
+      "output": "dict with t, obs per modality (float64 [t+1,D_m]), mask per modality (int8 [t+1]), times_ticks, support_start_s/support_end_s/availability_s prefixes, costs, reference_schedule for session, provenance flags, and no labels"
+    },
+    "acquisition_session": {
+      "default_mode": "inertial_only; visual authorization requires explicit authorize_visual call",
+      "authorize_visual": "session.authorize_visual(feature_row, at_tick) validates session participant, integer indices, 0<=feature_row<T_p, feature_row<=at_tick (feature available), unique per feature_row, positive finite visual_cost; charges exactly visual_cost once and increments exact visual_count",
+      "cost_accounting": "total_visual_cost = visual_count * visual_cost; exact equality; no cost for omitted/unacquired visual rows",
+      "periodic_schedule": "periodic_visual_schedule(T,stride,phase=0): authorize row t at event tick t iff t%stride==phase; expected_count = number of t in [0,T-1] satisfying schedule; strides 2,3,5,10 mandatory synthetic checks; exact counts/cost conservation",
+      "participant_boundary": "session bound to one participant; reset/switch_participant clears masks, histories, authorization ledger, visual count and cost; cross-participant store/event access rejected; no carry-over across boundary",
+      "determinism": "same inputs/events yield byte-identical obs/mask/counts/cost state and same canonical hashes"
+    },
+    "synthetic_fixture_and_replay_requirements": {
+      "tolerance": {
+        "floating_dtype": "float64",
+        "atol": 1e-10,
+        "rtol": 1e-10,
+        "equal_nan": false
+      },
+      "tolerance_justification": "all synthetic arithmetic uses float64; half-open support/availability boundaries are exact binary multiples (0.5/1.0) and discrete counts/masks are exact; 1e-10/1e-10 matches frozen stage tolerances and is far below any semantic boundary",
+      "parity_tolerance_justification": "official preproc uses integer samples/frames and exact 60FPS/50Hz stride/window ratios; integer starts/counts must match exactly; second timestamps compared at atol=1e-10 rtol=1e-10",
+      "independent_replay": "must not import any production pbn3a/pbn1/pbn2 module; reimplement official window-start formula, support/availability, schedule counts/cost, strict view masking and rejection semantics; compare all production JSON outputs/masks/counts/cost by exact discrete checks and float64 tolerance; output receipt with checks/failures",
+      "required_checks": [
+        "official loader/preprocessing parity for window starts/counts and support/availability within frozen tolerance",
+        "chronological loading and participant isolation",
+        "future/hidden payload perturbation invariance",
+        "label isolation and absence of annotations in policy API/output",
+        "unauthorized visual payload rejection even when supplied directly, including current/future rows",
+        "sentinel never inspected",
+        "periodic visual schedules strides 2,3,5,10 with exact counts and cost accounting",
+        "budget conservation and no duplicate visual charges",
+        "participant-boundary reset of observations/masks/cost/auth ledger",
+        "deterministic repeated replay and malformed-input rejection",
+        "generalization of PB-N1 single-exchange invariants on binary visual schedules (cheap/default column unchanged, counts/cost conserved, unchanged past)"
+      ]
+    }
+  },
+  "task2_verification_requirements": {
+    "per_file": [
+      "byte size equals manifest expected size and HTTP Content-Length",
+      "SHA-256 recorded after acquisition",
+      "NumPy load with allow_pickle=False",
+      "2-D shape matches expected [N_p,C]",
+      "dtype matches expected",
+      "all values finite",
+      "participant identity bound to filename and row count/time grid"
+    ],
+    "real_data_semantics": "For acquired WEAR participants, verify support/availability timestamps against official preprocessing code and annotation duration. Do not claim physical sensor acquisition timing or energy savings; features are offline precomputed.",
+    "failure_handling": "If access/credentials/agreement/selective download fail or provenance cannot support required semantics, record blocker, preserve acquired metadata, continue synthetic adapter work, and mark affected requirements BLOCKED/UNVERIFIED rather than substituting payloads."
+  },
+  "resource_limits": {
+    "cpu_core_hours_max": 4.0,
+    "gpu_hours_max": 0.0,
+    "dataset_transfer_bytes_max": 5368709120,
+    "private_storage_bytes_max": 8589934592,
+    "temporary_public_reference_material_bytes_max": 157286400,
+    "public_repo_additions_bytes_max": 5242880
+  },
+  "private_storage_root": "/panfs/accrepfs.vampire/data/neurogroup/mingyangjiang/EEGxPlore/acmmm-data/paper-b/pbn3a/",
+  "deliverables": {
+    "spec": "CMJ_PBN3A_SPEC_FROZEN.json",
+    "acquisition_manifest": "CMJ_PBN3A_ACQUISITION_MANIFEST.json",
+    "source_provenance_matrix": "CMJ_PBN3A_SOURCE_PROVENANCE_MATRIX.json",
+    "modules": [
+      "pbn3a_wear_data.py",
+      "pbn3a_wear_adapter.py"
+    ],
+    "unit_tests": "test_pbn3a.py",
+    "independent_replay": "independent_replay.py",
+    "unit_tests_receipt": "CMJ_PBN3A_UNIT_TESTS_RECEIPT.json",
+    "independent_replay_receipt": "CMJ_PBN3A_INDEPENDENT_REPLAY_RECEIPT.json",
+    "verification_receipt": "CMJ_PBN3A_VERIFICATION_RECEIPT.json",
+    "resource_accounting": "CMJ_PBN3A_RESOURCE_ACCOUNTING.json",
+    "data_qualification_report": "CMJ_PBN3A_DATA_QUALIFICATION_REPORT.md",
+    "private_verification_receipt": "private root receipts/data_verification_receipt.json"
+  },
+  "final_statuses_allowed": [
+    "VERIFIED",
+    "FAILED",
+    "BLOCKED",
+    "UNVERIFIED"
+  ]
+}

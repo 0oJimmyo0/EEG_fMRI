@@ -1,0 +1,157 @@
+{
+  "schema": "cmj-pbn3a-acquisition-manifest-v1",
+  "stage": "PB-N3A \u2014 WEAR Data and Temporal Acquisition Qualification",
+  "status": "FROZEN_BEFORE_FEATURE_PAYLOAD_DOWNLOAD",
+  "generated_utc": "2026-12-22T00:17:49Z",
+  "frozen_before_feature_payloads": true,
+  "note": "Feature payloads (.npy) were not downloaded before this manifest and the frozen spec were written. Annotation-only metadata inspection occurred in temporary public-reference cache before freeze and was not a feature payload.",
+  "source": {
+    "base_url": "https://ubi29.informatik.uni-siegen.de/wear_dataset/",
+    "license": "CC BY-NC-SA 4.0",
+    "access": "public HTTPS directory; no credentials/login/agreement encountered; selective HEAD/GET per file verified",
+    "reference_repo": "https://github.com/mariusbock/wear",
+    "reference_commit": "65cb6c4fda912dbce9b243e67d8a9bc73f4d87ba"
+  },
+  "split_selection": {
+    "split_file": "annotations/60fps/wear_split_1.json",
+    "split_role": "first official main split",
+    "validation_participants": [
+      "sbj_0"
+    ],
+    "training_participants_ascending": [
+      "sbj_1",
+      "sbj_2",
+      "sbj_3",
+      "sbj_4",
+      "sbj_5",
+      "sbj_6",
+      "sbj_7",
+      "sbj_8",
+      "sbj_9",
+      "sbj_10",
+      "sbj_11",
+      "sbj_12",
+      "sbj_13",
+      "sbj_14",
+      "sbj_15",
+      "sbj_16",
+      "sbj_17"
+    ],
+    "selected_participants_ascending": [
+      "sbj_1",
+      "sbj_2"
+    ],
+    "selected_feature_variants": [
+      "inertial_features",
+      "i3d_features"
+    ],
+    "explicitly_excluded": [
+      "combined_features",
+      "raw/camera",
+      "raw/inertial",
+      "all other participants",
+      "validation/test participant payloads",
+      "full archive",
+      "checkpoints"
+    ]
+  },
+  "destination_private_root": "/panfs/accrepfs.vampire/data/neurogroup/mingyangjiang/EEGxPlore/acmmm-data/paper-b/pbn3a/",
+  "files": [
+    {
+      "id": "annotation_split_1_60fps",
+      "role": "official split metadata and participant annotations (separate scoring interface)",
+      "relative_path": "annotations/60fps/wear_split_1.json",
+      "url": "https://ubi29.informatik.uni-siegen.de/wear_dataset/annotations/60fps/wear_split_1.json",
+      "participant": null,
+      "modality": "annotations",
+      "expected_size_bytes": 221596,
+      "http_last_modified": "Fri, 14 Mar 2025 09:01:02 GMT",
+      "expected_sha256": "83aac59f8a86d863ccd4dc23867bed59c9f6d2f97cb030937bcd33537ad8f793",
+      "sha256_verification_phase": "reverify_after_copy"
+    },
+    {
+      "id": "inertial_sbj_1_60_30",
+      "role": "processed inertial features",
+      "relative_path": "processed/inertial_features/50hz/60_frames_30_stride/sbj_1.npy",
+      "url": "https://ubi29.informatik.uni-siegen.de/wear_dataset/processed/inertial_features/50hz/60_frames_30_stride/sbj_1.npy",
+      "participant": "sbj_1",
+      "modality": "inertial",
+      "expected_size_bytes": 26659328,
+      "http_last_modified": "Fri, 14 Mar 2025 11:36:49 GMT",
+      "expected_header_bytes": 128,
+      "expected_shape": [
+        5554,
+        600
+      ],
+      "expected_dtype": "float64",
+      "expected_sha256_pre_download": null,
+      "sha256_verification_phase": "record_after_download"
+    },
+    {
+      "id": "inertial_sbj_2_60_30",
+      "role": "processed inertial features",
+      "relative_path": "processed/inertial_features/50hz/60_frames_30_stride/sbj_2.npy",
+      "url": "https://ubi29.informatik.uni-siegen.de/wear_dataset/processed/inertial_features/50hz/60_frames_30_stride/sbj_2.npy",
+      "participant": "sbj_2",
+      "modality": "inertial",
+      "expected_size_bytes": 34204928,
+      "http_last_modified": "Fri, 14 Mar 2025 11:37:18 GMT",
+      "expected_header_bytes": 128,
+      "expected_shape": [
+        7126,
+        600
+      ],
+      "expected_dtype": "float64",
+      "expected_sha256_pre_download": null,
+      "sha256_verification_phase": "record_after_download"
+    },
+    {
+      "id": "i3d_sbj_1_60_30",
+      "role": "processed visual I3D features",
+      "relative_path": "processed/i3d_features/60fps/60_frames_30_stride/sbj_1.npy",
+      "url": "https://ubi29.informatik.uni-siegen.de/wear_dataset/processed/i3d_features/60fps/60_frames_30_stride/sbj_1.npy",
+      "participant": "sbj_1",
+      "modality": "visual",
+      "expected_size_bytes": 90996864,
+      "http_last_modified": "Fri, 14 Mar 2025 11:30:49 GMT",
+      "expected_header_bytes": 128,
+      "expected_shape": [
+        5554,
+        2048
+      ],
+      "expected_dtype": "float64",
+      "expected_sha256_pre_download": null,
+      "sha256_verification_phase": "record_after_download"
+    },
+    {
+      "id": "i3d_sbj_2_60_30",
+      "role": "processed visual I3D features",
+      "relative_path": "processed/i3d_features/60fps/60_frames_30_stride/sbj_2.npy",
+      "url": "https://ubi29.informatik.uni-siegen.de/wear_dataset/processed/i3d_features/60fps/60_frames_30_stride/sbj_2.npy",
+      "participant": "sbj_2",
+      "modality": "visual",
+      "expected_size_bytes": 116752512,
+      "http_last_modified": "Fri, 14 Mar 2025 11:32:27 GMT",
+      "expected_header_bytes": 128,
+      "expected_shape": [
+        7126,
+        2048
+      ],
+      "expected_dtype": "float64",
+      "expected_sha256_pre_download": null,
+      "sha256_verification_phase": "record_after_download"
+    }
+  ],
+  "expected_total_selected_bytes": 268835228,
+  "expected_total_feature_payload_bytes": 268613632,
+  "download_method": "bounded per-file HTTPS GET into private root only; no full archive/raw video/combined/checkpoint download",
+  "post_download_verification": [
+    "HTTP status 200 and Content-Length equals expected size",
+    "downloaded file byte size equals expected size",
+    "SHA-256 computed and recorded in private verification receipt and public verification receipt",
+    "np.load(allow_pickle=False) shape and dtype match expectations",
+    "all values finite; no NaN/Inf",
+    "participant row count matches annotation duration window formula",
+    "temporal support/availability arrays recomputed from official formula"
+  ]
+}

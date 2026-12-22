@@ -1,0 +1,301 @@
+{
+  "schema": "cmj-pbn3a-independent-replay-receipt-v1",
+  "stage": "PB-N3A \u2014 WEAR Data and Temporal Acquisition Qualification",
+  "status": "VERIFIED",
+  "final_classification": "VERIFIED",
+  "generated_utc": "2026-12-22T00:26:14Z",
+  "no_production_imports": true,
+  "artifact_hashes": {
+    "CMJ_PBN3A_SPEC_FROZEN.json": "d429e2e065b854db84d443653df702f4c2d827d7e64c5e9c93059a86314818aa",
+    "CMJ_PBN3A_ACQUISITION_MANIFEST.json": "7ee3de62fef8272ae5fd365f1d5966ccd8a272c596589954c3c00e2ce0084851",
+    "CMJ_PBN3A_SYNTHETIC_RESULTS.json": "2e718779bc78755004a3b281b78cc94564e70ef9e6c7f3432e8ab40d44df2ef5",
+    "CMJ_PBN3A_DATA_VERIFICATION_SUMMARY.json": "492fa6c2c978a63dbe030f1f4d36c4ed06035290f6639c31457ba2ef0eeeb7d5",
+    "CMJ_PBN3A_UNIT_TESTS_RECEIPT.json": "7e551bf6d35ff34b5178a2472010a3b88329983027e7706b607e01506a0d8175"
+  },
+  "tolerances": {
+    "atol": 1e-10,
+    "rtol": 1e-10,
+    "equal_nan": false
+  },
+  "numeric_checks": {
+    "comparisons": 254,
+    "elements": 2269,
+    "max_abs_error": 0.0,
+    "max_rel_error": 0.0,
+    "max_normalized_tolerance_error": 0.0,
+    "tolerance_violations": 0
+  },
+  "checks_passed": 12,
+  "checks_total": 12,
+  "failure_count": 0,
+  "checks": [
+    {
+      "id": "C01",
+      "description": "frozen spec+manifest status and preserved PB-N1/PB-N2 hashes",
+      "passed": true,
+      "detail": {
+        "prior_bad": {},
+        "spec_sha256": "d429e2e065b854db84d443653df702f4c2d827d7e64c5e9c93059a86314818aa",
+        "manifest_sha256": "7ee3de62fef8272ae5fd365f1d5966ccd8a272c596589954c3c00e2ce0084851"
+      }
+    },
+    {
+      "id": "C02",
+      "description": "bounded acquisition manifest selects only sbj_1/sbj_2 inertial+i3d files and annotation split",
+      "passed": true,
+      "detail": {
+        "expected_total_bytes": 268835228,
+        "file_count": 5
+      }
+    },
+    {
+      "id": "C03",
+      "description": "official preprocessing window starts/counts/support parity exact and uniform grid",
+      "passed": true,
+      "detail": {
+        "cases": [
+          {
+            "participant": "sbj_1",
+            "count": 5554,
+            "checks": {
+              "count_i": true,
+              "count_v": true,
+              "hash_i": true,
+              "hash_v": true,
+              "hash_st_i": true,
+              "hash_en_i": true,
+              "hash_st_v": true,
+              "hash_en_v": true
+            },
+            "uniform_ok": true,
+            "grid_ok": true
+          },
+          {
+            "participant": "sbj_2",
+            "count": 7126,
+            "checks": {
+              "count_i": true,
+              "count_v": true,
+              "hash_i": true,
+              "hash_v": true,
+              "hash_st_i": true,
+              "hash_en_i": true,
+              "hash_st_v": true,
+              "hash_en_v": true
+            },
+            "uniform_ok": true,
+            "grid_ok": true
+          },
+          {
+            "participant": "sbj_syn_1",
+            "count": 15,
+            "checks": {
+              "count_i": true,
+              "count_v": true,
+              "hash_i": true,
+              "hash_v": true,
+              "hash_st_i": true,
+              "hash_en_i": true,
+              "hash_st_v": true,
+              "hash_en_v": true
+            },
+            "uniform_ok": true,
+            "grid_ok": true
+          },
+          {
+            "participant": "sbj_syn_2",
+            "count": 8,
+            "checks": {
+              "count_i": true,
+              "count_v": true,
+              "hash_i": true,
+              "hash_v": true,
+              "hash_st_i": true,
+              "hash_en_i": true,
+              "hash_st_v": true,
+              "hash_en_v": true
+            },
+            "uniform_ok": true,
+            "grid_ok": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "C04",
+      "description": "periodic visual schedules strides 2,3,5,10 exact counts/cost/views and materialization read counts",
+      "passed": true,
+      "detail": {
+        "cases": 8,
+        "results": [
+          {
+            "participant": "sbj_syn_1",
+            "T": 17,
+            "stride": 2,
+            "count": 9,
+            "cost": 22.5,
+            "ok": true
+          },
+          {
+            "participant": "sbj_syn_1",
+            "T": 17,
+            "stride": 3,
+            "count": 6,
+            "cost": 15.0,
+            "ok": true
+          },
+          {
+            "participant": "sbj_syn_1",
+            "T": 17,
+            "stride": 5,
+            "count": 4,
+            "cost": 10.0,
+            "ok": true
+          },
+          {
+            "participant": "sbj_syn_1",
+            "T": 17,
+            "stride": 10,
+            "count": 2,
+            "cost": 5.0,
+            "ok": true
+          },
+          {
+            "participant": "sbj_syn_2",
+            "T": 10,
+            "stride": 2,
+            "count": 5,
+            "cost": 12.5,
+            "ok": true
+          },
+          {
+            "participant": "sbj_syn_2",
+            "T": 10,
+            "stride": 3,
+            "count": 4,
+            "cost": 10.0,
+            "ok": true
+          },
+          {
+            "participant": "sbj_syn_2",
+            "T": 10,
+            "stride": 5,
+            "count": 2,
+            "cost": 5.0,
+            "ok": true
+          },
+          {
+            "participant": "sbj_syn_2",
+            "T": 10,
+            "stride": 10,
+            "count": 1,
+            "cost": 2.5,
+            "ok": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "C05",
+      "description": "participant boundary reset clears authorization/cost/observations with no carry-over",
+      "passed": true,
+      "detail": {
+        "post_reset_state": {
+          "participant": "sbj_syn_2",
+          "T": 10,
+          "visual_count": 0,
+          "total_visual_cost": 0.0,
+          "authorized_rows": [],
+          "boundary_reset_count": 1
+        }
+      }
+    },
+    {
+      "id": "C06",
+      "description": "future/hidden store perturbation invariance and zero policy-view store reads",
+      "passed": true,
+      "detail": {
+        "view_masks": {
+          "inertial": [
+            1,
+            1,
+            0
+          ],
+          "visual": [
+            1,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "id": "C07",
+      "description": "deterministic replay identical masks/observations/counts/cost",
+      "passed": true,
+      "detail": {
+        "identical": true
+      }
+    },
+    {
+      "id": "C08",
+      "description": "PB-N1 single-exchange invariants on binary visual schedule independently enumerated",
+      "passed": true,
+      "detail": {
+        "valid_exchange_count": 30,
+        "chosen": [
+          1,
+          3,
+          1
+        ]
+      }
+    },
+    {
+      "id": "C09",
+      "description": "public data verification summary schema/hashes/shapes/real smoke exact counts",
+      "passed": true,
+      "detail": {
+        "file_count": 5,
+        "smoke": [
+          {
+            "participant": "sbj_1",
+            "T": 5554,
+            "authorized_count": 556,
+            "total_visual_cost": 1390.0
+          },
+          {
+            "participant": "sbj_2",
+            "T": 7126,
+            "authorized_count": 713,
+            "total_visual_cost": 1782.5
+          }
+        ]
+      }
+    },
+    {
+      "id": "C10",
+      "description": "unit tests receipt PASSED with zero failures",
+      "passed": true,
+      "detail": {
+        "tests_run": 12,
+        "tests_passed": 12
+      }
+    },
+    {
+      "id": "C11",
+      "description": "visual provenance caveat/unknown support flag present and inertial verified",
+      "passed": true,
+      "detail": {
+        "visual_unknown_flag": true
+      }
+    },
+    {
+      "id": "C12",
+      "description": "frozen contract covers unauthorized rejection, label isolation, schedules, reset, invariants",
+      "passed": true,
+      "detail": {
+        "required_checks_count": 11
+      }
+    }
+  ]
+}

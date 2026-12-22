@@ -1,0 +1,52 @@
+{
+  "schema": "cmj-pbn3a-resource-accounting-v1",
+  "stage": "PB-N3A \u2014 WEAR Data and Temporal Acquisition Qualification",
+  "generated_utc": "2026-12-22T00:26:14Z",
+  "limits": {
+    "cpu_core_hours_max": 4.0,
+    "gpu_hours_max": 0.0,
+    "dataset_transfer_bytes_max": 5368709120,
+    "private_storage_bytes_max": 8589934592,
+    "temporary_public_reference_material_bytes_max": 157286400,
+    "public_repo_additions_bytes_max": 5242880
+  },
+  "actual": {
+    "cpu_core_hours_total_conservative": 0.005,
+    "cpu_seconds_total_conservative": 18.0,
+    "cpu_components_conservative_seconds": {
+      "bounded_acquisition_two_attempts": 2.05,
+      "synthetic_results_and_debug_repeats": 0.5,
+      "data_qualification_and_repeats": 3.5,
+      "unit_test_runs_and_repeats": 1.0,
+      "independent_replay_runs_and_repeats": 0.3,
+      "shell_governance_checks_overhead": 10.65,
+      "total": 18.0,
+      "note": "Conservative envelope; final measured script CPU was acquisition 2.05 s, synthetic 0.09 s, data qualification 1.03 s, tests 0.13 s, replay 0.09 s plus documented repeated verification runs and shell overhead. Far below 4 core-hour cap."
+    },
+    "gpu_hours": 0.0,
+    "gpu_devices_used": 0,
+    "dataset_transfer_bytes": 268835228,
+    "dataset_transfer_gib": 0.2503723166882992,
+    "dataset_transfer_note": "221,596 B annotation JSON + 4 feature payloads 268,613,632 B; source HTTP public endpoint; no raw video/combined/full archive/checkpoint.",
+    "private_storage_bytes": 268840956,
+    "private_storage_gib": 0.2503776513040066,
+    "private_storage_components_bytes": {
+      "annotation_json": 221596,
+      "inertial_sbj_1": 26659328,
+      "inertial_sbj_2": 34204928,
+      "i3d_sbj_1": 90996864,
+      "i3d_sbj_2": 116752512,
+      "verification_receipt_json": 5728
+    },
+    "temporary_public_reference_material_bytes": 14033597,
+    "temporary_public_reference_material_mib": 13.3834810256958,
+    "public_pbn3a_bytes_pre_final_receipts": 273893,
+    "peak_rss_kb": 576312,
+    "slurm_jobs": 0
+  },
+  "notes": [
+    "CPU accounting is conservative and includes all local Python verification runs; no cluster/GPU jobs were submitted.",
+    "Public repository additions contain only public-safe code/spec/reports/receipts; private feature payloads and annotation JSON remain outside Git in the authorized private root.",
+    "No physical sensor/camera acquisition or energy consumption was modeled or claimed."
+  ]
+}

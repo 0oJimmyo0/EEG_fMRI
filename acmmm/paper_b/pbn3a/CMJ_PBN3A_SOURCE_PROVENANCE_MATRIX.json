@@ -1,0 +1,145 @@
+{
+  "schema": "cmj-pbn3a-source-provenance-matrix-v1",
+  "stage": "PB-N3A \u2014 WEAR Data and Temporal Acquisition Qualification",
+  "generated_utc": "2026-12-22T00:17:49Z",
+  "official_source": {
+    "repo": "https://github.com/mariusbock/wear",
+    "commit": "65cb6c4fda912dbce9b243e67d8a9bc73f4d87ba",
+    "docs": "https://mariusbock.github.io/wear/",
+    "dataset_endpoint": "https://ubi29.informatik.uni-siegen.de/wear_dataset/",
+    "license": "CC BY-NC-SA 4.0",
+    "access_status": "public HTTP directory; selective per-file HEAD/GET verified; no credentials/agreement encountered"
+  },
+  "rows": [
+    {
+      "id": "P01",
+      "claim": "Official dataset reference repository/commit and download endpoints",
+      "source": "README.md; docs project page; dataset directory redirect from https://bit.ly/wear_data",
+      "source_sha256": {
+        "README.md": "8a30014642fee57e63fb0b5086d796eb9e9f0bb19a82af4a4460c8be48e6fcc5"
+      },
+      "status": "VERIFIED",
+      "notes": "README download URL https://bit.ly/wear_dataset resolves to Siegen sciebo share; docs/download bit.ly/wear_data resolves to public Apache HTTPS directory."
+    },
+    {
+      "id": "P02",
+      "claim": "Dataset license CC BY-NC-SA 4.0 noncommercial; public access without login observed",
+      "source": "README.md; LICENSE.md; HTTP endpoint headers",
+      "source_sha256": {
+        "README.md": "8a30014642fee57e63fb0b5086d796eb9e9f0bb19a82af4a4460c8be48e6fcc5",
+        "LICENSE.md": "official LICENSE.md inspected in pinned repo"
+      },
+      "status": "VERIFIED",
+      "notes": "Rights remain governed by license/institutional policy; raw dataset not copied into public repo."
+    },
+    {
+      "id": "P03",
+      "claim": "Annotation directories 12fps/30fps/60fps; processed variants inertial/i3d/combined with 30/60/120 frame dirs and 24 subject files; raw video/inertial excluded",
+      "source": "dataset directory listings; README.md archive summary",
+      "status": "VERIFIED",
+      "notes": "Only 60_frames_30_stride selected; 24 participants present in processed files, 18 in main split files, 24 in test set."
+    },
+    {
+      "id": "P04",
+      "claim": "Official main split rule: wear_split_k validation sbj_(k-1), training remaining sbj_0..17; first split training ascending starts sbj_1, sbj_2",
+      "source": "data_creation/4_create_features_and_annotations.py; annotations/60fps/wear_split_1.json..wear_split_18.json; wear_test_split_1..6.json",
+      "source_sha256": {
+        "4_create_features_and_annotations.py": "9ed653ebb9858ce4269a644836c197b3edd1edcddb7957f3351abf994da602eb",
+        "wear_split_1.json": "83aac59f8a86d863ccd4dc23867bed59c9f6d2f97cb030937bcd33537ad8f793"
+      },
+      "status": "VERIFIED",
+      "notes": "Generated split metadata matches code; all 18 main splits and 6 test splits inspected for Task 1 only; selected participants acquired: sbj_1, sbj_2."
+    },
+    {
+      "id": "P05",
+      "claim": "Annotations are THUMOS14-style JSON with version/database/label_dict; per-participant subset/duration/fps/annotations; annotation fields label/segment/segment(frames)/label_id",
+      "source": "data_creation/4_create_features_and_annotations.py; data_creation/utils.py; annotations/60fps/wear_split_1.json",
+      "source_sha256": {
+        "4_create_features_and_annotations.py": "9ed653ebb9858ce4269a644836c197b3edd1edcddb7957f3351abf994da602eb",
+        "data_creation/utils.py": "92ff176ed28214e83398d5cfae7ef5d7826ae4a7b10a802fc8db301ac63e45e3"
+      },
+      "status": "VERIFIED",
+      "notes": "sbj_1 duration 2778.0 s, fps 60, 37 intervals; sbj_2 duration 3564.0 s, fps 60, 48 intervals."
+    },
+    {
+      "id": "P06",
+      "claim": "18 activity classes and implicit null/background with no null intervals in annotation JSON",
+      "source": "data_creation/utils.py label_dict and convert_labels_to_annotation_json; main.py label handling",
+      "source_sha256": {
+        "data_creation/utils.py": "92ff176ed28214e83398d5cfae7ef5d7826ae4a7b10a802fc8db301ac63e45e3"
+      },
+      "status": "VERIFIED",
+      "notes": "convert_labels_to_annotation_json skips act_label == 'null' or NaN; ActionFormer appends 'null' display metadata but JSON label_dict has 18 activities label_id 0..17."
+    },
+    {
+      "id": "P07",
+      "claim": "Inertial preprocessing: 50Hz, 50-sample window, 50% overlap -> 25-sample/0.5s step; official strict while curr < len(data)-win_len; flattened 12 axes x 50 samples = 600",
+      "source": "data_creation/utils.py sliding_window_samples; data_creation/4_create_features_and_annotations.py lines15-16,35-41; ActionFormer inertial config input_dim 600",
+      "source_sha256": {
+        "data_creation/utils.py": "92ff176ed28214e83398d5cfae7ef5d7826ae4a7b10a802fc8db301ac63e45e3",
+        "4_create_features_and_annotations.py": "9ed653ebb9858ce4269a644836c197b3edd1edcddb7957f3351abf994da602eb",
+        "configs/main_experiments/60_frames_30_stride/actionformer_inertial.yaml": "cd747d5f1f39c9af4b223da08cf5ef997df95ee6f892907754aa7eab1d7e3a5c"
+      },
+      "status": "VERIFIED",
+      "notes": "Verified acquired shapes (5554,600) and (7126,600), float64, finite; row counts match window formula from annotation durations."
+    },
+    {
+      "id": "P08",
+      "claim": "Visual I3D preprocessing: two-stream RGB+flow concatenated 2048-d features; 60-frame/30-stride 60fps config; clips described as 0.5/1/2 seconds in data_creation README; pretrained Kinetics-400",
+      "source": "data_creation/README.md; utils/data_utils.py; ActionFormer camera config input_dim 2048, feat_stride 30, num_frames 60, fps 60; main_paper.pdf lines924/1201; ActionFormer wear.py feat_offset",
+      "source_sha256": {
+        "utils/data_utils.py": "e75d1b07eaeea32d5bf3aee15fbf453ae777da5fdd3178681c04496db983b49f",
+        "actionformer_wear.py": "21951bf9f4a624dbbbac3fc06611de3935262b5b7acba334c0a38b017ac8b6a4",
+        "main_paper.pdf": "b13b3957cf36f9c270520efb5e1d0da8c8f2937577dc9c8b417d38bcf4dd2aed",
+        "configs/main_experiments/60_frames_30_stride/actionformer_camera.yaml": "2dc9c72f3fef7e6249cf63d426cea59ad21732de7168e5677ad6dc21de13b2b1"
+      },
+      "status": "PARTIALLY_VERIFIED_WITH_FLAGGED_UNKNOWN",
+      "notes": "Shapes (5554,2048)/(7126,2048), float64, finite and row-count alignment verified. Official feature-extraction script/checkpoint absent from repository, so internal I3D receptive field/optical-flow boundary and normalization fit scope are unknown; adapter flags unknown_or_noncausal_support=true while using official clip-window end as earliest availability."
+    },
+    {
+      "id": "P09",
+      "claim": "Combined features are concatenation of inertial 600 + I3D 2048 = 2648; not acquired",
+      "source": "data_creation/4_create_features_and_annotations.py line43; ActionFormer combined config input_dim 2648",
+      "source_sha256": {
+        "4_create_features_and_annotations.py": "9ed653ebb9858ce4269a644836c197b3edd1edcddb7957f3351abf994da602eb",
+        "configs/main_experiments/60_frames_30_stride/actionformer_combined.yaml": "b67786ce74aa8945f001cbf828e288b87e2f45beec7e9369215d8f6c0f3affa5"
+      },
+      "status": "VERIFIED",
+      "notes": "Prohibited substitution; independent inertial and I3D files acquired instead."
+    },
+    {
+      "id": "P10",
+      "claim": "Chronological feature grid/window alignment: row t corresponds to [t*0.5, t*0.5+1.0) s; loader feat_offset=1 grid step=0.5s",
+      "source": "ActionFormer wear.py feat_offset=0.5*num_frames/feat_stride; configs_main_experiments_60_frames_30_stride_actionformer_camera.yaml values; inertial official window step",
+      "source_sha256": {
+        "actionformer_wear.py": "21951bf9f4a624dbbbac3fc06611de3935262b5b7acba334c0a38b017ac8b6a4"
+      },
+      "status": "VERIFIED_WITH_VISUAL_EXTRACTION_CAVEAT",
+      "notes": "Both modalities share 1.0s support/0.5s step; earliest availability set to window end; visual internal-support uncertainty flagged per spec."
+    },
+    {
+      "id": "P11",
+      "claim": "Processed feature files independently accessible by HTTPS per participant/modality; official sizes/mtimes from HTTP HEAD and downloaded bytes",
+      "source": "dataset endpoint HEAD/GET metadata; private verification receipt",
+      "status": "VERIFIED",
+      "notes": "All 5 manifest files sizes match; SHA-256 and schema recorded after freeze in private receipt; transfer bounded to 268,835,228 bytes."
+    }
+  ],
+  "unresolved_assumptions": [
+    {
+      "id": "U1",
+      "description": "Official I3D extraction script/checkpoint and exact internal temporal receptive field/flow-boundary handling are not published in pinned repo; window-end availability is based on official config/loader and clip-window documentation, flagged in adapter metadata.",
+      "impact": "Visual earliest availability at window end is conditionally supported, not independently recomputed from raw video (raw video excluded by scope)."
+    },
+    {
+      "id": "U2",
+      "description": "Feature normalization/standardization fit scope for precomputed I3D/inertial features is not documented in inspected repository files.",
+      "impact": "Adapter preserves raw stored values; no normalization is invented."
+    },
+    {
+      "id": "U3",
+      "description": "PB-N3A models software feature access authorization only, not physical sensor/camera capture timing or energy consumption.",
+      "impact": "No physical-acquisition or energy-saving claims are made."
+    }
+  ]
+}

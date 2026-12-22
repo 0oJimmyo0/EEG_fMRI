@@ -1,3 +1,13 @@
+# DATA_STORAGE_LEDGER.md — ACM MM Paper B PB-N3A (COMPLETE — VERIFIED)
+## PB-N3A WEAR data acquisition and qualification ledger
+- **Start/expected verified remote HEAD:** `eb4a953301eec78e5f784af4cef72eded5625f99`; final closeout commit/push local=remote verified in completion response. **Scope:** executor-only official WEAR metadata/provenance record, bounded acquisition of first-split training participants `sbj_1`/`sbj_2` processed inertial+I3D features, temporal adapter, synthetic tests, independent replay; no training/scoring/policy fitting/oracle analysis/HMC/external benchmark/raw video/combined substitution/full archive/PB-N3B.
+- **Public artifacts under `acmmm/paper_b/pbn3a/`:** frozen spec SHA `d429e2e0...`, acquisition manifest SHA `7ee3de62...`, source provenance matrix, data modules/adapter, synthetic runner/results, data qualification script/summary, unit tests/receipt 12/12, independent replay/receipt 12/12 `VERIFIED`, resource accounting, verification receipt SHA `954bb07f...`, factual report; total public additions well below 5 MB; no raw participant features/annotation JSON/private manifests/credentials committed.
+- **Authorized private root (outside Git):** `268,840,956 B` (~256.3 MiB; cap 8 GiB) containing annotation JSON `221,596 B`, inertial `sbj_1`/`sbj_2` `26,659,328 B`/`34,204,928 B`, I3D `sbj_1`/`sbj_2` `90,996,864 B`/`116,752,512 B`, and `receipts/data_verification_receipt.json`; all 5 acquired files size/SHA/schema/shape/dtype/finite/participant/timestamp verified; no combined features/raw video/other participants/checkpoints.
+- **Transfer/temporary:** dataset transfer actual `268,835,228 B` (~0.2504 GiB; cap 5 GiB decimal); temp public-reference material `14,033,597 B` (~13.4 MiB; cap 150 MiB), not committed. Initial local verifier bug (np.load on JSON) occurred before feature payload download; corrected, no payload corruption/substitution; actual transfer includes annotation.
+- **Resources actual conservative:** CPU `0.005` core-h (18.0 CPU-s conservative; cap 4), GPU 0 h, no Slurm jobs, peak RSS `576,312 KB`; public PB-N3A artifacts <5 MB. **Preserved:** PB-N1/PB-N2 frozen artifacts and all historical records unchanged. **STOP after PB-N3A.**
+
+---
+
 # DATA_STORAGE_LEDGER.md — ACM MM Paper B PB-N2 (COMPLETE — IMPLEMENTATION_VERIFIED)
 ## PB-N2 controlled temporal acquisition value learnability ledger
 - **Start/expected verified remote HEAD:** `1516e9e28097eca272675159e01817f345ff1610`; final closeout commit/push local=remote verified in completion response. **Scope:** synthetic controlled implementation/scoring only; no real data, private caches, HMC, external benchmarks/downloads, neural training, TTA, additional experiments or frozen PB-N1 modifications.

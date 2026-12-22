@@ -1,0 +1,165 @@
+{
+  "schema": "cmj-pbn3a-verification-receipt-v1",
+  "stage": "PB-N3A \u2014 WEAR Data and Temporal Acquisition Qualification",
+  "status": "VERIFIED",
+  "final_classification": "VERIFIED",
+  "generated_utc": "2026-12-22T00:27:35Z",
+  "spec_sha256": "d429e2e065b854db84d443653df702f4c2d827d7e64c5e9c93059a86314818aa",
+  "manifest_sha256": "7ee3de62fef8272ae5fd365f1d5966ccd8a272c596589954c3c00e2ce0084851",
+  "code_and_artifact_hashes": {
+    "CMJ_PBN3A_SPEC_FROZEN.json": "d429e2e065b854db84d443653df702f4c2d827d7e64c5e9c93059a86314818aa",
+    "CMJ_PBN3A_ACQUISITION_MANIFEST.json": "7ee3de62fef8272ae5fd365f1d5966ccd8a272c596589954c3c00e2ce0084851",
+    "CMJ_PBN3A_SOURCE_PROVENANCE_MATRIX.json": "2746be9fb9444c902ce7d92498ee8c0bb76a03270f6c92f17b4d9195ce1727d8",
+    "pbn3a_wear_data.py": "4f0670edda909a82cba3054f89d5218e90f7b32197af2e68cba07e7d17fcfa93",
+    "pbn3a_wear_adapter.py": "f79b21c5060045ea779ac866b3d489ba01722ee17b540a4a77f0f72bf4c98d58",
+    "run_pbn3a_synthetic.py": "77b3d2d94e9985dbd8a6660b391d24831da652cc4a10bd0a09ab0b1d2f06cb88",
+    "run_pbn3a_data_qualification.py": "2d32564f08c7e98f70cc13c9ba6c67f502e3c1c5b629424a6ef133a7383637fa",
+    "test_pbn3a.py": "b14eda6725d6eced1d40360d3cbd40af1b7c261e649f6a222e8249a3e0805844",
+    "independent_replay.py": "cafdcc267b22e20d36ed0f3d637d282bc7c2b35a244244f651154b04a9d7121d",
+    "CMJ_PBN3A_SYNTHETIC_RESULTS.json": "2e718779bc78755004a3b281b78cc94564e70ef9e6c7f3432e8ab40d44df2ef5",
+    "CMJ_PBN3A_DATA_VERIFICATION_SUMMARY.json": "492fa6c2c978a63dbe030f1f4d36c4ed06035290f6639c31457ba2ef0eeeb7d5",
+    "CMJ_PBN3A_UNIT_TESTS_RECEIPT.json": "7e551bf6d35ff34b5178a2472010a3b88329983027e7706b607e01506a0d8175",
+    "CMJ_PBN3A_INDEPENDENT_REPLAY_RECEIPT.json": "51aed8505a386354bef1f12f13111167475dfe7ce1b9abb55f8737975dffbedc",
+    "CMJ_PBN3A_RESOURCE_ACCOUNTING.json": "c5ec4b86804fb1bd27cbe3ba0af075e21b0cfa76ef41bbbf629dac9f0c33fff9",
+    "CMJ_PBN3A_DATA_QUALIFICATION_REPORT.md": "fefabc360abdbe8bc01e5d562ac15d2f3e0e26ef49c7affe2e1f3e06d1acd720"
+  },
+  "pb_n1_pbn2_preserved_unchanged": true,
+  "private_data_verification_receipt_relative": "receipts/data_verification_receipt.json",
+  "private_data_verification_status": "VERIFIED",
+  "no_production_imports_in_replay": true,
+  "statuses_by_requirement": {
+    "Task1_source_metadata_and_provenance_record": "VERIFIED",
+    "Task1_subitem_I3D_internal_receptive_field_and_normalization_fit_scope": "UNVERIFIED",
+    "Task2_acquired_file_verification": "VERIFIED",
+    "Task3_temporal_acquisition_adapter": "VERIFIED",
+    "Task4_synthetic_tests_and_independent_replay": "VERIFIED",
+    "Scope_and_resource_controls": "VERIFIED"
+  },
+  "checks": [
+    {
+      "id": "V01",
+      "description": "frozen spec and acquisition manifest exist with status FROZEN_BEFORE_FEATURE_PAYLOAD_DOWNLOAD and frozen pre-download flag",
+      "passed": true,
+      "detail": {
+        "spec_sha256": "d429e2e065b854db84d443653df702f4c2d827d7e64c5e9c93059a86314818aa",
+        "manifest_sha256": "7ee3de62fef8272ae5fd365f1d5966ccd8a272c596589954c3c00e2ce0084851"
+      }
+    },
+    {
+      "id": "V02",
+      "description": "PB-N1 and PB-N2 frozen prior artifacts hashes verified unchanged by unit tests/replay",
+      "passed": true,
+      "detail": {
+        "prior_bad": {}
+      }
+    },
+    {
+      "id": "V03",
+      "description": "manifest selection is bounded to sbj_1/sbj_2 first-split training with inertial+i3d and annotation split; expected total 268,835,228 B",
+      "passed": true,
+      "detail": {
+        "selected": [
+          "sbj_1",
+          "sbj_2"
+        ],
+        "expected_total_bytes": 268835228
+      }
+    },
+    {
+      "id": "V04",
+      "description": "all 5 acquired files verified by size, SHA-256, schema/shape/dtype/finite/row-count/participant/timestamp alignment; public summary VERIFIED",
+      "passed": true,
+      "detail": {
+        "status": "VERIFIED",
+        "files": 5,
+        "adapter_real_smoke": 2
+      }
+    },
+    {
+      "id": "V05",
+      "description": "adapter implements independent stores, explicit support/availability, inertial-only default, explicit visual events, label-free strict view, participant reset, unauthorized/current/future visual rejection",
+      "passed": true,
+      "detail": {
+        "modules": [
+          "pbn3a_wear_data.py",
+          "pbn3a_wear_adapter.py"
+        ]
+      }
+    },
+    {
+      "id": "V06",
+      "description": "unit tests PASSED all 12/12 with zero failures",
+      "passed": true,
+      "detail": {
+        "tests_run": 12,
+        "tests_passed": 12,
+        "tests_failed": 0
+      }
+    },
+    {
+      "id": "V07",
+      "description": "independent replay without production imports VERIFIED 12/12 checks, failure_count 0, tolerance violations 0",
+      "passed": true,
+      "detail": {
+        "checks_passed": 12,
+        "checks_total": 12,
+        "failure_count": 0,
+        "numeric_checks": {
+          "comparisons": 254,
+          "elements": 2269,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0,
+          "max_normalized_tolerance_error": 0.0,
+          "tolerance_violations": 0
+        }
+      }
+    },
+    {
+      "id": "V08",
+      "description": "visual unknown/noncausal support flagged while inertial provenance verified; I3D internal provenance remains UNVERIFIED/unresolved assumption, no blocker to bounded scope",
+      "passed": true,
+      "detail": {
+        "visual_unknown_flag": true,
+        "inertial_verified": true
+      }
+    },
+    {
+      "id": "V09",
+      "description": "resource controls satisfied: CPU conservative 0.005 core-h <=4, GPU 0 h, transfer 268,835,228 B <=5,368,709,120 B, private 268,840,956 B <=8,589,934,592 B, temp 14,033,597 B <=157,286,400 B, public <5,242,880 B",
+      "passed": true,
+      "detail": {
+        "cpu_core_hours": 0.005,
+        "gpu_hours": 0.0,
+        "transfer_bytes": 268835228,
+        "private_bytes": 268840956,
+        "temp_bytes": 14033597
+      }
+    },
+    {
+      "id": "V10",
+      "description": "report distinguishes simulated software access vs offline feature computation vs physical sensor acquisition and makes no energy-saving claim; stop after PB-N3A",
+      "passed": true,
+      "detail": {
+        "report": "CMJ_PBN3A_DATA_QUALIFICATION_REPORT.md"
+      }
+    }
+  ],
+  "tolerances": {
+    "atol": 1e-10,
+    "rtol": 1e-10,
+    "equal_nan": false
+  },
+  "resource_actuals": {
+    "cpu_core_hours_conservative": 0.005,
+    "gpu_hours": 0.0,
+    "dataset_transfer_bytes": 268835228,
+    "private_storage_bytes": 268840956,
+    "temporary_public_reference_material_bytes": 14033597,
+    "peak_rss_kb": 576312
+  },
+  "blockers": [],
+  "unresolved_assumptions": [
+    "Official I3D extraction script/checkpoint and exact internal receptive-field/flow support and normalization fit scope are not published in pinned repo; visual window-boundary timing is supported by official config/loader while unknown/noncausal support is flagged. I3D internal provenance status: UNVERIFIED.",
+    "PB-N3A models software feature access/visibility only, not physical sensor/camera acquisition timing or energy consumption."
+  ]
+}

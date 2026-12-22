@@ -1,3 +1,19 @@
+# PROGRESS_TRACKER.md — ACM MM Paper B PB-N3A (COMPLETE — VERIFIED; STOP AFTER PB-N3A)
+
+**Stage:** PB-N3A — WEAR Data and Temporal Acquisition Qualification (executor-only)
+**Final classification:** **`VERIFIED`** (visual extraction-internal provenance sub-item `UNVERIFIED` flagged); start/expected verified HEAD `eb4a953301eec78e5f784af4cef72eded5625f99`; final closeout commit/push local=remote verified in completion response.
+| Task | Required work | Status | Evidence |
+|---|---|---|---|
+| Freeze | Freeze acquisition manifest + implementation spec before downloading feature payloads | COMPLETE | `CMJ_PBN3A_SPEC_FROZEN.json` SHA `d429e2e0...`; `CMJ_PBN3A_ACQUISITION_MANIFEST.json` SHA `7ee3de62...`; status `FROZEN_BEFORE_FEATURE_PAYLOAD_DOWNLOAD`; `.npy` payloads downloaded only afterward |
+| Task 1 | Record official endpoints/license/access/sizes/splits/chronology/annotations/classes/background/feature variants/window timing/provenance/leakage/independent accessibility | COMPLETE (with flagged unresolved sub-item) | `CMJ_PBN3A_SOURCE_PROVENANCE_MATRIX.json`; pinned WEAR commit `65cb6c4f...`; first split training ascending `sbj_1`,`sbj_2`; 18 classes + implicit null; inertial 600/I3D 2048/combined 2648 not acquired; 1.0 s window/0.5 s step; Kinetics-400 pretraining noted; I3D extraction script/checkpoint absent => internal receptive-field/normalization fit scope **UNVERIFIED/flagged** |
+| Task 2 | Bounded acquisition + verify sizes/SHA-256/schema/shapes/dtypes/finite/timestamps/participant; report blocker if access restricted | COMPLETE | Public directory access no credentials/agreement; 5 files in authorized private root; annotation 221,596 B + inertial `(5554,600)`/`(7126,600)` float64 + I3D `(5554,2048)`/`(7126,2048)` float64 all verified; `CMJ_PBN3A_DATA_VERIFICATION_SUMMARY.json` status VERIFIED; transfer 268,835,228 B |
+| Task 3 | Deterministic temporal acquisition adapter: independent stores, support/availability timestamps, separate annotations, inertial-only default, explicit visual events, exact counts/cost, participant reset, label isolation, reject unauthorized visual, flag unknown/noncausal | COMPLETE | `pbn3a_wear_data.py`, `pbn3a_wear_adapter.py`; strict view and authorization ledger tested; real smoke exact counts 556/713 and cost 1390.0/1782.5 |
+| Task 4 | Synthetic fixtures + independent replay without production imports: parity, alignment/isolation, hidden/future invariance, rejection, strides 2/3/5/10 exact counts/budget, determinism/malformed inputs, PB-N1 exchange invariants | COMPLETE | Unit tests **12/12 PASSED** (`CMJ_PBN3A_UNIT_TESTS_RECEIPT.json`); independent replay **12/12 checks `VERIFIED`, failure_count 0**, 254 comparisons/2,269 elements, max errors 0.0, violations 0 vs atol/rtol 1e-10 (`CMJ_PBN3A_INDEPENDENT_REPLAY_RECEIPT.json`) |
+| Closeout | Factual report, receipts/resource accounting, governance updates, commit/push | COMPLETE | `CMJ_PBN3A_DATA_QUALIFICATION_REPORT.md`; `CMJ_PBN3A_RESOURCE_ACCOUNTING.json`; `CMJ_PBN3A_VERIFICATION_RECEIPT.json` SHA `954bb07f...`; CPU 0.005 core-h conservative, GPU 0, transfer 268,835,228 B, private 268,840,956 B, temp 14,033,597 B, public <5 MB; final commit/push local=remote verified |
+- **Stop:** STOP after PB-N3A; no PB-N3B, research decisions, recommendations, literature review, training, scoring, policy fitting, oracle analysis, HMC/external benchmark, raw video, combined-feature substitution or frozen artifact changes. Historical trackers below preserved.
+
+---
+
 # PROGRESS_TRACKER.md — ACM MM Paper B PB-N2 (COMPLETE — IMPLEMENTATION_VERIFIED)
 
 **Stage:** PB-N2 — Controlled Temporal Acquisition Value Learnability

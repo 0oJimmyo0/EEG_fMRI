@@ -1,0 +1,216 @@
+{
+  "schema": "cmj-pbn3a-data-verification-summary-v1",
+  "stage": "PB-N3A \u2014 WEAR Data and Temporal Acquisition Qualification",
+  "generated_utc": "2026-12-22T00:26:13Z",
+  "status": "VERIFIED",
+  "manifest_sha256": "7ee3de62fef8272ae5fd365f1d5966ccd8a272c596589954c3c00e2ce0084851",
+  "private_receipt_relative": "receipts/data_verification_receipt.json",
+  "files": [
+    {
+      "id": "annotation_split_1_60fps",
+      "participant": null,
+      "modality": "annotations",
+      "dataset_relative_path": "annotations/60fps/wear_split_1.json",
+      "exists": true,
+      "size_bytes": 221596,
+      "expected_size_bytes": 221596,
+      "size_match": true,
+      "sha256": "83aac59f8a86d863ccd4dc23867bed59c9f6d2f97cb030937bcd33537ad8f793",
+      "sha256_expected_match": true,
+      "json_valid": true,
+      "top_level_keys": [
+        "database",
+        "label_dict",
+        "version"
+      ],
+      "participant_count": 18,
+      "selected_participants": {
+        "sbj_1": {
+          "subset": "Training",
+          "duration_s": 2778.0,
+          "fps": 60,
+          "annotation_count": 37,
+          "distinct_labels": 18
+        },
+        "sbj_2": {
+          "subset": "Training",
+          "duration_s": 3564.0,
+          "fps": 60,
+          "annotation_count": 48,
+          "distinct_labels": 17
+        }
+      }
+    },
+    {
+      "id": "inertial_sbj_1_60_30",
+      "participant": "sbj_1",
+      "modality": "inertial",
+      "dataset_relative_path": "processed/inertial_features/50hz/60_frames_30_stride/sbj_1.npy",
+      "exists": true,
+      "size_bytes": 26659328,
+      "expected_size_bytes": 26659328,
+      "size_match": true,
+      "sha256": "1a5e1e29d08a8f098d485cc64af78d39a753fd8bf9529a2bb34ea0ae2b8e1a8c",
+      "shape": [
+        5554,
+        600
+      ],
+      "dtype": "float64",
+      "ndim": 2,
+      "shape_match": true,
+      "dtype_match": true,
+      "finite_all": true,
+      "min": -7.993144619047618,
+      "max": 7.991851696428571,
+      "mem_bytes": 26659200,
+      "official_window_count_from_duration": 5554,
+      "row_count_matches_annotation_duration": true,
+      "uniform_support_matches_official": true
+    },
+    {
+      "id": "inertial_sbj_2_60_30",
+      "participant": "sbj_2",
+      "modality": "inertial",
+      "dataset_relative_path": "processed/inertial_features/50hz/60_frames_30_stride/sbj_2.npy",
+      "exists": true,
+      "size_bytes": 34204928,
+      "expected_size_bytes": 34204928,
+      "size_match": true,
+      "sha256": "3f6382c3c3e536d5950b9cb776790c35ed0aaf1772e3f0c7c5998eed7435c0fd",
+      "shape": [
+        7126,
+        600
+      ],
+      "dtype": "float64",
+      "ndim": 2,
+      "shape_match": true,
+      "dtype_match": true,
+      "finite_all": true,
+      "min": -7.981314857142857,
+      "max": 7.992365952380952,
+      "mem_bytes": 34204800,
+      "official_window_count_from_duration": 7126,
+      "row_count_matches_annotation_duration": true,
+      "uniform_support_matches_official": true
+    },
+    {
+      "id": "i3d_sbj_1_60_30",
+      "participant": "sbj_1",
+      "modality": "visual",
+      "dataset_relative_path": "processed/i3d_features/60fps/60_frames_30_stride/sbj_1.npy",
+      "exists": true,
+      "size_bytes": 90996864,
+      "expected_size_bytes": 90996864,
+      "size_match": true,
+      "sha256": "8186aa35852181d65f8be13ce7a1233b1841e5fab455d3975c1dd0004b1e50a4",
+      "shape": [
+        5554,
+        2048
+      ],
+      "dtype": "float64",
+      "ndim": 2,
+      "shape_match": true,
+      "dtype_match": true,
+      "finite_all": true,
+      "min": 0.0,
+      "max": 3.461610794067383,
+      "mem_bytes": 90996736,
+      "official_window_count_from_duration": 5554,
+      "row_count_matches_annotation_duration": true,
+      "uniform_support_matches_official": true
+    },
+    {
+      "id": "i3d_sbj_2_60_30",
+      "participant": "sbj_2",
+      "modality": "visual",
+      "dataset_relative_path": "processed/i3d_features/60fps/60_frames_30_stride/sbj_2.npy",
+      "exists": true,
+      "size_bytes": 116752512,
+      "expected_size_bytes": 116752512,
+      "size_match": true,
+      "sha256": "694f7f79f5c03b795702953a22487f123c1681a27fd703e1ab470e0017ba219c",
+      "shape": [
+        7126,
+        2048
+      ],
+      "dtype": "float64",
+      "ndim": 2,
+      "shape_match": true,
+      "dtype_match": true,
+      "finite_all": true,
+      "min": 0.0,
+      "max": 3.2502474784851074,
+      "mem_bytes": 116752384,
+      "official_window_count_from_duration": 7126,
+      "row_count_matches_annotation_duration": true,
+      "uniform_support_matches_official": true
+    }
+  ],
+  "adapter_real_smoke": [
+    {
+      "participant": "sbj_1",
+      "T": 5554,
+      "D_inertial": 600,
+      "D_visual": 2048,
+      "schedule_stride": 10,
+      "authorized_count": 556,
+      "expected_formula_count": 556,
+      "exact_count_match": true,
+      "total_visual_cost": 1390.0,
+      "exact_cost_match": true,
+      "smoke_tick": 3,
+      "smoke_obs_shapes": {
+        "inertial": [
+          4,
+          600
+        ],
+        "visual": [
+          4,
+          2048
+        ]
+      },
+      "smoke_mask_inertial_sum": 4,
+      "smoke_mask_visual_sum": 1,
+      "policy_view_has_no_labels": true,
+      "inertial_store_read_count_at_smoke": 4,
+      "visual_store_read_count_at_smoke": 1,
+      "visual_unknown_or_noncausal_support_flagged": true,
+      "inertial_provenance_verified": true
+    },
+    {
+      "participant": "sbj_2",
+      "T": 7126,
+      "D_inertial": 600,
+      "D_visual": 2048,
+      "schedule_stride": 10,
+      "authorized_count": 713,
+      "expected_formula_count": 713,
+      "exact_count_match": true,
+      "total_visual_cost": 1782.5,
+      "exact_cost_match": true,
+      "smoke_tick": 3,
+      "smoke_obs_shapes": {
+        "inertial": [
+          4,
+          600
+        ],
+        "visual": [
+          4,
+          2048
+        ]
+      },
+      "smoke_mask_inertial_sum": 4,
+      "smoke_mask_visual_sum": 1,
+      "policy_view_has_no_labels": true,
+      "inertial_store_read_count_at_smoke": 4,
+      "visual_store_read_count_at_smoke": 1,
+      "visual_unknown_or_noncausal_support_flagged": true,
+      "inertial_provenance_verified": true
+    }
+  ],
+  "blockers": [],
+  "unresolved_assumptions": [
+    "Official I3D extraction script is absent from pinned repo; clip window boundary verified by official config/loader while internal receptive-field/flow support flagged unknown/noncausal.",
+    "No claim is made about physical sensor/camera capture timing, feature computation latency, or energy savings."
+  ]
+}

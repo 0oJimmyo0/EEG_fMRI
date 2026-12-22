@@ -1,3 +1,13 @@
+## PB-D-051 — PB-N3A WEAR data qualification scope and bounded acquisition
+
+- **Status:** **PB-N3A COMPLETE — `VERIFIED`** (executor-only); visual extraction-internal provenance sub-item **`UNVERIFIED`** and explicitly flagged. Start/expected HEAD `eb4a953301eec78e5f784af4cef72eded5625f99`; PB-N1/PB-N2 frozen artifacts preserved unchanged. Stop after PB-N3A; no PB-N3B.
+- **Frozen before feature payloads:** `CMJ_PBN3A_SPEC_FROZEN.json` SHA `d429e2e0...` and `CMJ_PBN3A_ACQUISITION_MANIFEST.json` SHA `7ee3de62...`, status `FROZEN_BEFORE_FEATURE_PAYLOAD_DOWNLOAD`; official WEAR repo pinned `65cb6c4fda912dbce9b243e67d8a9bc73f4d87ba`; dataset public endpoint; CC BY-NC-SA 4.0; first main split training participants selected ascending `sbj_1`, `sbj_2`.
+- **Acquisition/verification:** bounded 5 files (annotation + 2 inertial + 2 I3D; no combined/raw/full archive/checkpoint) transferred 268,835,228 B into authorized private root outside Git; sizes/SHA-256/schema/shapes/dtypes/finite/participant/timestamp alignment verified; private storage 268,840,956 B.
+- **Adapter semantics:** inertial-only default; independent stores; explicit per-row half-open support `[0.5t,0.5t+1.0)` s and availability windows; separate annotation/scoring interface; explicit visual authorizations with exact counts/cost; strict label-free view rejecting unauthorized/current/future visual payloads before inspection; never materializing unacquired visual rows; participant-boundary reset. Visual earliest availability at window end conditionally supported by official config/loader with `unknown_or_noncausal_support=True`; I3D internal extraction/normalization provenance UNVERIFIED/flagged.
+- **Verification/resources:** unit tests 12/12 PASSED; independent replay no production imports 12/12 checks `VERIFIED`, failure_count 0, 254 numeric comparisons/2,269 elements, max error 0.0, tolerance violations 0; CPU conservative 0.005 core-h (cap 4), GPU 0, transfer 268,835,228 B (cap 5 GiB decimal), private 268,840,956 B (cap 8 GiB), temp public refs 14,033,597 B (<150 MiB), public additions <5 MB; verification receipt SHA `954bb07f...`; report `CMJ_PBN3A_DATA_QUALIFICATION_REPORT.md`.
+
+---
+
 # DECISION_LOG.md — ACM MM Paper B Robust Fusion (`codex/acmmm-robust-fusion`)
 
 **Branch:** `codex/acmmm-robust-fusion`
