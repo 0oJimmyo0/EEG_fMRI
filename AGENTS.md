@@ -1,5 +1,13 @@
 # EEG-fMRI repository execution rules
 
+
+## Current PB-N3B–PB-N5 campaign status (complete — VERIFIED; stop after PB-N5)
+
+- **Campaign PB-N3B–PB-N5 complete and independently verified** under frozen spec `acmmm/paper_b/pbn3b/CMJ_PBN3B_CAMPAIGN_SPEC_FROZEN.json` SHA `b93368a0999071c9d165a5fad6366ef7696983266340dd12d2416d86c8904eba`; PB-N1/PB-N2/PB-N3A accepted and unchanged. Final consolidated report `acmmm/paper_b/PB_N3B_PB_N5_CONSOLIDATED_FINAL_REPORT.md`; stage receipts `pbn3b/`–`pbn5/`; final campaign resource receipt `acmmm/paper_b/pbn5/CMJ_CAMPAIGN_RESOURCE_ACCOUNTING.json`; final campaign verification receipt `acmmm/paper_b/pbn5/CMJ_CAMPAIGN_FINAL_VERIFICATION_RECEIPT.json`.
+- **Verified stages:** PB-N3B data/splits/wrappers tests 7/7 replay 7/7; PB-N3C backbone 12 checkpoints tests 8/8 replay 7/7; PB-N3D baselines tests 5/5 replay 7/7; PB-N4 policies 12 tasks tests 5/5 + schema 3/3 replay 10/10 after preserved aggregate schema repair (no retraining); PB-N5 ablations/delays/history sensitivity tests 3/3 replay 6/6 after preserved aggregation fixes.
+- **Provenance limits:** I3D internal receptive field/optical-flow support/upstream normalization fit **UNVERIFIED** and flagged; nominal window-end availability and separate delayed deliveries 1/2 rows; no strict physical sensing, end-to-end physical causality or energy-saving claims; development-only, shared-training dependence across rotations flagged, no confirmatory significance claim.
+- **Stop/prohibited:** stop after PB-N5; no PB-N6, recommendations, literature review, research decisions, `sbj_0` feature access, test partitions, raw video, combined substitution, external checkpoints, hyperparameter search, TTA or subsequent experiments. Never commit raw data/labels/per-participant private records/embeddings/logits/model weights/credentials/caches. Historical AGENTS sections below preserved.
+
 ## Required skill activation
 
 Use $source-driven-development throughout implementation and $verification-before-completion after every implementation task. Use $systematic-debugging whenever a verification check fails or experimental results deviate from expectations.

@@ -1,3 +1,11 @@
+# DECISION_LOG.md — PB-N3B–PB-N5 CAMPAIGN CLOSEOUT
+
+## PB-D-056 — PB-N5 and campaign closeout completed (2026-12-22T04:47:16Z)
+
+- PB-N5 `VERIFIED`: ablations A1/A2/A3/A4/A5/A6 completed; unit tests 3/3; independent replay 6/6 VERIFIED; aggregation bugs fixed to frozen contract with failure record preserved; no task rerun/retraining. Campaign PB-N3B–PB-N5 complete, GPU 3.099 h, CPU conservative 5.501 core-h, transfer 2,191,308,252 B, campaign private 6782772792 B, public 7811285 B, temp 14157590 B; consolidated final report produced; stop after PB-N5. Historical logs below preserved.
+
+---
+
 # DECISION_LOG.md — Campaign (PB-N4 COMPLETE)
 
 ## PB-D-055 — PB-N4 verified after aggregate schema repair (2026-12-22T04:00:13Z)

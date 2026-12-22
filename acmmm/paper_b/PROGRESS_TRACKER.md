@@ -1,3 +1,9 @@
+# PROGRESS_TRACKER.md — PB-N3B–PB-N5 CAMPAIGN COMPLETE `VERIFIED`
+
+- **2026-12-22T04:47:16Z final:** stages PB-N3B, PB-N3C, PB-N3D, PB-N4, PB-N5 all complete/verified; unit counts 7/7, 8/8, 5/5, 5/5+3/3 schema, 3/3; replays 7/7, 7/7, 7/7, 10/10, 6/6; consolidated report and final receipts created; GPU 3.099 h, CPU conservative 5.501 core-h, transfer 2,191,308,252 B, campaign private 6782772792 B, public 7811285 B, temp 14157590 B.
+
+---
+
 # PROGRESS_TRACKER.md — Campaign (PB-N4 complete; PB-N5 running)
 
 - **2026-12-22T04:00:13Z PB-N4:** complete `VERIFIED` after aggregate schema repair; replay 10/10; GPU 1.359 h; PB-N5 running.

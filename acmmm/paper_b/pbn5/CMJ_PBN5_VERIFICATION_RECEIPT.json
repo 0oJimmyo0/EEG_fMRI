@@ -1,0 +1,66 @@
+{
+  "schema": "cmj-pbn5-verification-receipt-v1",
+  "stage": "PB-N5 \u2014 Ablations and verification",
+  "status": "VERIFIED",
+  "final_classification": "VERIFIED",
+  "generated_utc": "2026-12-22T04:47:33Z",
+  "campaign_spec_sha256": "b93368a0999071c9d165a5fad6366ef7696983266340dd12d2416d86c8904eba",
+  "code_and_artifact_hashes": {
+    "CMJ_CAMPAIGN_RESOURCE_ACCOUNTING.json": "ad132119e3635573394d99e7962a8b1bb31708cf73b16a0867d20ec34fe17da2",
+    "CMJ_PBN5_AGGREGATE_FAILURE_RECORD.json": "135a2c09fffad40fcc4611701c4b4ff1d6e75fc8b08f59e491df0c211d3bb3ba",
+    "CMJ_PBN5_IMPLEMENTATION_REPORT.md": "cb0219a0402d5b0b7ca75f1521182809f80ae0e17520cceef995d8670c5c213c",
+    "CMJ_PBN5_INDEPENDENT_REPLAY_RECEIPT.json": "213ce434cb3ddc8d79f409e57c7f587b00975bd7f7742b8789d4f430867db2b4",
+    "CMJ_PBN5_PAIRED_COMPARISONS.csv": "d70bb0340dab667b203ae6552235d64573ea8a0a6e3d491be60e3b2aea967732",
+    "CMJ_PBN5_RESOURCE_ACCOUNTING.json": "6197e05c927977bb4207a12c366996fbbe35db15f5710be49c2141a28c9a47e2",
+    "CMJ_PBN5_RESULTS.json": "98b5c4051b1e42047b5fa9fa6e198f5933add9084d2b8c48c12ed5fd5bf0904a",
+    "CMJ_PBN5_RESULTS_TABLE.csv": "16c14a08f93d64b75ce79add8b9ff100a3c75b041203a07aa8e0174d20e5c5c6",
+    "CMJ_PBN5_UNIT_TESTS_RECEIPT.json": "c310923e3d74bf710716e4defd91e671b09b45e8fa333873c0f3305cef16a0de",
+    "aggregate_pbn5.py": "d24015c86f0a02981e8e07fa7d4fd78e07906f4c5763f00af8d832260a783924",
+    "build_final_report.py": "d44649b12643983db7d64d9fe522d41628753b3c43e49ed0e2a19f0335c9cd23",
+    "independent_replay_pbn5.py": "ff4dd51783cf09f92cb0a91d4bee4553addb87072f2e6acd2ad28f5e8f4956b3",
+    "pbn5_ablations.py": "3f40cfa09cbadb40c06ee2c59227835d00838e23c1816a3fdd4252862e2bc7d1",
+    "run_pbn5.py": "8ee0c435a9c52bf317ad267e6da89350d838a746ec133a008ee6998b368c3356",
+    "test_pbn5.py": "e206df197675d13b6aa9082f667ae50321fdfdac0e90a08b0ab04d64860a518c",
+    "../PB_N3B_PB_N5_CONSOLIDATED_FINAL_REPORT.md": "09d5568099f465f4caaf8ae09a8d3877bc7a081e71d73e592ab3e38c1e71fb5b",
+    "../pbn3b/CMJ_PBN3B_CHECKLIST.json": "0b6625f71b868df11198671e601c9783290d0831499a78473b4eecee75247ac4"
+  },
+  "checks": [
+    {
+      "id": "N5-01",
+      "description": "all frozen ablations A1/A2/A3/A4/A5/A6 completed for 12 rotation/seed jobs",
+      "passed": true
+    },
+    {
+      "id": "N5-02",
+      "description": "unit tests 3/3 PASSED and independent replay no production imports 6/6 VERIFIED after aggregation contract fixes",
+      "passed": true,
+      "detail": {
+        "replay_checks": 6,
+        "replay_failures": 0,
+        "unit_tests": 3
+      }
+    },
+    {
+      "id": "N5-03",
+      "description": "delayed periodic/ridge acquisition-time charges, delivery timing, end-of-stream discard counted; history refit policy-fit only",
+      "passed": true
+    },
+    {
+      "id": "N5-04",
+      "description": "496 arm summary rows and 864 paired bootstrap comparisons computed with frozen PCG64 seed 2041 per (rotation,K); public aggregate-only",
+      "passed": true
+    },
+    {
+      "id": "N5-05",
+      "description": "aggregation failures preserved in failure record; no methodology/tolerance change or task rerun",
+      "passed": true
+    }
+  ],
+  "resource_accounting_sha256": "ad132119e3635573394d99e7962a8b1bb31708cf73b16a0867d20ec34fe17da2",
+  "blockers": [],
+  "unresolved_limitations": [
+    "I3D internal receptive field/optical-flow support/upstream normalization fit unverified (flagged)",
+    "software feature-access semantics only; no physical sensing/energy-saving claim",
+    "development-only shared-training dependence across rotations flagged; no confirmatory significance claim"
+  ]
+}

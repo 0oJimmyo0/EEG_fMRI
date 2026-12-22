@@ -1,3 +1,9 @@
+# DATA_STORAGE_LEDGER.md — PB-N3B–PB-N5 CAMPAIGN FINAL LEDGER
+
+- **2026-12-22T04:47:16Z final ledger:** cumulative campaign transfer 2,191,308,252 B (PB-N3A 268,835,228 + PB-N3B 1,922,473,024); campaign private storage under `paper-b/pbn3a..pbn5` = 6782772792 B (~6.3 GiB) of 30 GB cap; total `paper-b/` including pre-existing preserved CMJ artifacts = 34567157379 B (context only, not campaign-created). Public additions 7811285 B of 30 MB cap; temp reference material 14157590 B of 500 MB cap; GPU 3.099 h / 60; CPU job 5.001 h / conservative 5.501 / 120. Historical ledgers below preserved.
+
+---
+
 # DATA_STORAGE_LEDGER.md — Campaign (PB-N4 COMPLETE)
 
 - **2026-12-22T04:00:13Z PB-N4:** private policies/metrics under `paper-b/pbn4` (65030359 B); no new dataset transfer; GPU 1.359 h, CPU 1.916 core-h; failed aggregate/record preserved publicly.

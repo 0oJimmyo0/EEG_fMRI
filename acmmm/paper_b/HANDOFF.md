@@ -1,3 +1,9 @@
+# HANDOFF.md — PB-N3B–PB-N5 CAMPAIGN COMPLETE `VERIFIED`; STOP AFTER PB-N5
+
+- **2026-12-22T04:47:16Z final campaign closeout:** all stages PB-N3B/N3C/N3D/N4/N5 VERIFIED; consolidated report `acmmm/paper_b/PB_N3B_PB_N5_CONSOLIDATED_FINAL_REPORT.md`; receipts under each stage; resource GPU 3.099 h, CPU conservative 5.501 core-h, transfer 2,191,308,252 B, campaign private 6782772792 B, public 7811285 B, temp 14157590 B; no unresolved blocker; historical STOP after PB-N3A superseded only for PB-N3B–PB-N5 by active authorization; STOP now after PB-N5; no recommendations.
+
+---
+
 # HANDOFF.md — PB-N4 COMPLETE `VERIFIED`; PB-N5 running
 
 - **2026-12-22T04:00:13Z PB-N4 repair/complete:** aggregate schema root cause fixed, failed aggregate preserved, no retraining; tests 5/5 + schema 3/3, replay 10/10 VERIFIED; GPU 1.359 h CPU 1.916 core-h; receipt c9867ea6dd3b1602c7865e917d7fac57cbb75415b0be366faac4e7e95377e74e; PB-N5 array job 15475228 submitted.

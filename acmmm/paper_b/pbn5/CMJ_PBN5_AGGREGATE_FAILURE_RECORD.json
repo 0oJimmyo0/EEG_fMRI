@@ -1,0 +1,29 @@
+{
+  "schema": "cmj-pbn5-aggregate-failure-record-v1",
+  "stage": "PB-N5 \u2014 Ablations and verification",
+  "recorded_utc": "2026-12-22T04:45:27Z",
+  "task_outputs_preserved": true,
+  "slurm_job": 15475228,
+  "retraining_or_reevaluation_performed": false,
+  "issues": [
+    {
+      "id": "P5-AGG-01",
+      "error": "CSV DictWriter ValueError fieldnames missing mean_deliveries/mean_discarded_end_of_stream",
+      "root_cause": "arm summary CSV fieldnames taken from first row only",
+      "fix": "fieldnames set to union of row keys; extrasaction ignored"
+    },
+    {
+      "id": "P5-AGG-02",
+      "error": "duplicate arm summary rows (1880 instead of 496)",
+      "root_cause": "arm_meta accumulated across budget loops without de-duplication",
+      "fix": "sorted(set(arm_meta))"
+    },
+    {
+      "id": "P5-AGG-03",
+      "error": "bootstrap CI mismatch vs independent replay",
+      "root_cause": "aggregate bootstrap RNG initialized once per rotation instead of per (rotation,K), violating frozen per-(rotation,K) index matrix contract",
+      "fix": "PCG64(2041) initialized per (rotation,K); replay already matched frozen contract"
+    }
+  ],
+  "verification_after_fix": "independent_replay_pbn5.py VERIFIED 6/6; no methodology/tolerance change"
+}
