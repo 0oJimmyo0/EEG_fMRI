@@ -12,10 +12,10 @@
   },
   "usage": {
     "gpu_hours_all_attempts": 0.0,
-    "allocated_cpu_core_hours_all_attempts": 0.0,
-    "local_estimated_cpu_core_hours": 0.0,
+    "allocated_cpu_core_hours_all_attempts": 0.055176,
+    "local_estimated_cpu_core_hours": 0.055176,
     "new_private_storage_bytes": 0,
-    "public_additions_bytes": 0,
+    "public_additions_bytes": 172590,
     "temporary_reference_source_bytes": 46200,
     "dataset_checkpoint_acquisition_bytes": 0,
     "max_concurrent_gpus_observed": 0
@@ -29,5 +29,20 @@
   "notes": [
     "All attempts including failed/cancelled/retried counted.",
     "Slurm for substantial computation; GPU model A6000 cap 2 concurrent."
+  ],
+  "local_runs": [
+    {
+      "stage": "PB-N6A",
+      "command": "python3 acmmm/paper_b/pbn6a/test_pbn6a.py",
+      "cpu_seconds": 1.86,
+      "status": "PASSED"
+    },
+    {
+      "stage": "PB-N6A",
+      "command": "python3 acmmm/paper_b/pbn6a/verify_pbn6a.py",
+      "cpu_seconds": 111.78,
+      "status": "VERIFIED",
+      "note": "includes earlier failed verify attempts ~85 cpu-s counted"
+    }
   ]
 }
