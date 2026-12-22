@@ -414,16 +414,16 @@ def build_diagnostic_evidence(evidence: str, prefix_h: np.ndarray,
     if evidence == "E0":
         return np.concatenate([start_age, pair_cols], axis=1)
     if evidence == "E1":
-        return np.concatenate([start_age, hb, istart, dstart, pair_cols], axis=1)
+        return np.concatenate([start_age, pair_cols, hb, istart, dstart], axis=1)
     if evidence == "E2":
         cur = current_evidence_block(prefix_h, inertial_blocks, diff_norm_blocks, prev_age_before, a)
-        return np.concatenate([start_age, hb, istart, dstart, cur, pair_cols], axis=1)
+        return np.concatenate([start_age, pair_cols, hb, istart, dstart, cur], axis=1)
     if evidence == "E2_delay":
         cur = current_evidence_block(prefix_h, inertial_blocks, diff_norm_blocks, prev_age_before, max(0, a - 1))
-        return np.concatenate([start_age, hb, istart, dstart, cur, pair_cols], axis=1)
+        return np.concatenate([start_age, pair_cols, hb, istart, dstart, cur], axis=1)
     if evidence in ("E3", "E4"):
         cur = current_evidence_block(prefix_h, inertial_blocks, diff_norm_blocks, prev_age_before, a)
-        parts = [start_age, hb, istart, dstart, cur, pair_cols,
+        parts = [start_age, pair_cols, hb, istart, dstart, cur,
                  np.asarray(inertial_blocks, dtype=np.float64).reshape(B, -1)]
         if evidence == "E4":
             parts.append(np.asarray(visual_blocks, dtype=np.float64).reshape(B, -1))

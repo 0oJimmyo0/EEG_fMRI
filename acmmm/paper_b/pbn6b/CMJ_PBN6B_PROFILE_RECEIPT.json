@@ -1,0 +1,52 @@
+{
+  "schema": "cmj-pbn6b-profile-receipt-v1",
+  "device": "cuda",
+  "cuda_name": "NVIDIA RTX A6000",
+  "results": {
+    "5": {
+      "Ntr_profile": 5661,
+      "Nte_profile": 4983,
+      "ops_seconds": {
+        "std_gram_dim730": 0.19478374009486288,
+        "cholesky_Nfit": 0.1784918459597975,
+        "std_gram_inertial_flat": 0.35549723799340427,
+        "std_gram_visual_flat": 1.2079972380306572,
+        "w_flat_R_worst": 0.00956812605727464,
+        "pred_flat_R_worst": 0.008398664998821914
+      }
+    },
+    "10": {
+      "Ntr_profile": 2830,
+      "Nte_profile": 2490,
+      "ops_seconds": {
+        "std_gram_dim730": 0.02490340091753751,
+        "cholesky_Nfit": 0.02182500995695591,
+        "std_gram_inertial_flat": 0.18136465607676655,
+        "std_gram_visual_flat": 0.6144836039748043,
+        "w_flat_R_worst": 0.010706358007155359,
+        "pred_flat_R_worst": 0.008082090993411839
+      }
+    }
+  },
+  "projection": {
+    "jobs": 12,
+    "per_job_matrices_K5": {
+      "E0": 1,
+      "E1": 1,
+      "E2_and_E2delay_designs": 4,
+      "E3": 4,
+      "E4": 4,
+      "total_cholesky": 14
+    },
+    "per_job_matrices_K10": {
+      "E0": 1,
+      "E1": 1,
+      "E2_and_E2delay_designs": 9,
+      "E3": 9,
+      "E4": 9,
+      "total_cholesky": 29
+    },
+    "note": "Profile synthetic linear algebra only. Full job wall includes model forwards/candidate losses/prefix and metrics; projected order <0.5 GPU-h for 12 jobs at 2 concurrent. Recheck ledger before/during array."
+  },
+  "generated_utc": "2026-12-22T20:07:57Z"
+}

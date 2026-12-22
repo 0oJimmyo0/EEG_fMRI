@@ -1,0 +1,29 @@
+{
+  "schema": "cmj-pbn6b-independent-replay-receipt-v1",
+  "stage": "PB-N6B \u2014 Information availability diagnostics",
+  "status": "VERIFIED",
+  "no_production_policy_target_metric_imports": true,
+  "checks": {
+    "target_sign_and_candidate_loss_regeneration": true,
+    "feature_support_and_invariance": true,
+    "fold_isolation_and_block_counts": true,
+    "shuffle_key_and_permutation_reproduction": true,
+    "metrics_and_aggregates_reconstruction": true,
+    "all_failures_zero": true
+  },
+  "max_observed_errors": {
+    "candidate_loss_regeneration_max_abs_diff": 0.0,
+    "metric_and_aggregate_reconstruction_max_abs_diff": 0.0
+  },
+  "tolerances": {
+    "candidate_loss_float32_atol": 1e-06,
+    "candidate_loss_float32_rtol": 1e-05,
+    "metrics_float64_atol": 1e-10
+  },
+  "sampled_blocks_checked": 96,
+  "sampling_rng_key": "PCG64(SeedSequence([62027, 6200, rotation, seed, K])) per K/rotation/seed; 2 fit + 2 eval blocks",
+  "failure_count": 0,
+  "failure_examples_redacted_count": 0,
+  "wall_seconds": 20.851099014282227,
+  "note": "Detailed per-block checker trace (with private participant mapping) stored under private pbn6/verification/."
+}

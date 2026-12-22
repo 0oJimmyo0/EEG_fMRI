@@ -1,0 +1,51 @@
+{
+  "schema": "cmj-pbn6b-failure-record-v1",
+  "stage": "PB-N6B",
+  "generated_utc": "2026-12-22T20:27:33Z",
+  "preserved_failures": [
+    {
+      "kind": "job_failure",
+      "job_id": "15485698_0",
+      "cause": "UnboundLocalError fit_recs deleted before shuffle key loop in run_pbn6b.py",
+      "fix": "retained lightweight per-participant loss metadata before releasing feature records; reran job",
+      "tolerance_relaxed": false
+    },
+    {
+      "kind": "profile_job_failure",
+      "job_id": "15485695",
+      "cause": "profile script undefined variable Zin_e in prediction timing op",
+      "fix": "added representative eval tensors; reran profile job 15485696",
+      "tolerance_relaxed": false
+    },
+    {
+      "kind": "verifier_failure",
+      "job_id": "15485796",
+      "cause": "independent checker prev_age_before formula added +1, and eval sample local index mapping mixed global/local; candidate loss mismatch max 0.0288, 94 failures",
+      "fix": "corrected checker prev_age formula to PB-N4 age_after last row and split-local mapping; target mismatch dropped to 0.001209 but remained due batch-shape float32 difference",
+      "tolerance_relaxed": false
+    },
+    {
+      "kind": "verifier_failure",
+      "job_id": "15485836",
+      "cause": "checker recomputed candidate losses block-by-block batch1 while production used compatible batched chunk_blocks=2048 GPU forward; float32 batch-shape differences up to 1.6e-4 CE, 73 failures",
+      "fix": "checker independently recomputed full participant candidate losses with production-compatible chunk_blocks=2048 batching using independent model/implementation; max abs diff became 0.0, 0 failures (job 15485879)",
+      "tolerance_relaxed": false
+    },
+    {
+      "kind": "debug_job_failures",
+      "job_id": [
+        "15485875",
+        "15485876"
+      ],
+      "cause": "debug script /tmp path not shared across cluster node; then sys.path missing production dependency dirs",
+      "fix": "stored debug script under authorized private jobs dir with explicit dependency paths; debug evidence job 15485878 completed",
+      "tolerance_relaxed": false
+    }
+  ],
+  "final_verification_job": "15485879",
+  "final_status": "VERIFIED",
+  "final_max_abs_errors": {
+    "candidate_loss": 0.0,
+    "metrics": 0.0
+  }
+}
