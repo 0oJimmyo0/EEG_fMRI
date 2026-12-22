@@ -1,0 +1,37 @@
+{
+  "schema": "cmj-pbn5e-verification-receipt-v1",
+  "stage": "PB-N5E \u2014 Variable-density allocation opportunity",
+  "status": "VERIFIED",
+  "final_classification": "VERIFIED",
+  "generated_utc": "2026-12-22T06:56:04Z",
+  "frozen_spec_sha256": "48ab1834493ceac57759e21f78f5c18c07f5ad0573c964da1dce751cb90c14d3",
+  "artifact_hashes": {
+    "CMJ_PBN5E_INDEPENDENT_REPLAY_RECEIPT.json": "e9d67d744e55f38f8ee33d3792033d6d4074e9eede86fc3a6a0661c5c4ef2eb2",
+    "CMJ_PBN5E_REPORT.md": "9ae59bc16b7d3d57414b42acc4494c6b640cae79ee566693ac15ccbd6b8b9671",
+    "CMJ_PBN5E_RESULTS.json": "d9964b3e6f071125511ad29d58f9d9836a83bc8dfb1f3d4c2245f140a621e815",
+    "aggregate_pbn5e.py": "1ff39475596f38e909276109eb49ea7af32331d0b8818f2e84de138ae9fc2ef7",
+    "run_pbn5e.py": "b53d4b458d2c72845b704e922af15a1b1ea39de66865ddf3e1241f688089faec",
+    "verify_pbn5e.py": "90845222b7b3c3d2bccfc03326c55cb2d7eb2e8781fcdb94285286c68c6461f1"
+  },
+  "checks": [
+    {
+      "id": "N5E-01",
+      "description": "12/12 rotation/seed oracle receipts; K={5,10}; restricted 4/flexible 6 pairs and reference pair verified",
+      "passed": true
+    },
+    {
+      "id": "N5E-02",
+      "description": "independent no-production-import replay 5/5 VERIFIED; bootstrap/PCG64/sensitivity/public privacy recomputed",
+      "passed": true
+    },
+    {
+      "id": "N5E-03",
+      "description": "unit tests 3/3 PASSED (inherited PB-N5D receipt)",
+      "passed": true
+    }
+  ],
+  "notes": [
+    "Initial verifier privacy predicate false-positive on allowed raw_participant_deltas_anonymous_sorted field corrected; results unchanged. TypeError on zero-failure exit corrected."
+  ],
+  "blockers": []
+}
