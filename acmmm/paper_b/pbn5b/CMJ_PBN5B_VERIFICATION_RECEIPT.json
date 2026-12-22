@@ -1,0 +1,40 @@
+{
+  "schema": "cmj-pbn5b-verification-receipt-v1",
+  "stage": "PB-N5B \u2014 Genuine sparse visual execution audit and benchmark",
+  "status": "VERIFIED",
+  "final_classification": "VERIFIED",
+  "generated_utc": "2026-12-22T07:25:01Z",
+  "frozen_spec_sha256": "48ab1834493ceac57759e21f78f5c18c07f5ad0573c964da1dce751cb90c14d3",
+  "artifact_hashes": {
+    "CMJ_PBN5B_BENCHMARK_RESULTS.json": "be24a94935be829d763a66b7f77e8add1fd7a058a682ee8133a9dd247f92412d",
+    "CMJ_PBN5B_INDEPENDENT_REPLAY_RECEIPT.json": "2dfaaae30279e78943d065890d067ce5a227463ce829aa54ea6377a3dddf5f1b",
+    "CMJ_PBN5B_PARITY_RESULTS.json": "1bf1cc2b659ca6439e0f3aa1dede451c874643739f7122794eb5ad57a43c79a5",
+    "CMJ_PBN5B_SPARSE_EXECUTION_REPORT.md": "c88a9555a6cc71a1f525c394d0df5cae74b0165020153550fc0320ba1a997347",
+    "CMJ_PBN5B_UNIT_TESTS_RECEIPT.json": "9c7c0a849d4257b2d773a09a7a6f538509af0883935814a505712c9577eefbfd",
+    "run_pbn5b.py": "11b6eb6fae9c681da0cd28bfefed43de4a58ba0380008e32fef6482bf6593684",
+    "test_pbn5b.py": "9c5db27136a5b70994752d7ea0a8c69812e986a388360a10ff3a1863a7d56156",
+    "verify_pbn5b.py": "d899b4398fa999133eb4fc1aeb36ad69947903de4cebf6d555730cd57c39b484"
+  },
+  "checks": [
+    {
+      "id": "N5B-01",
+      "description": "24/24 parity cases VERIFIED; max logit/hidden/action/corruption diff 0",
+      "passed": true
+    },
+    {
+      "id": "N5B-02",
+      "description": "authorized fetch/project rows and no pre-decision fetch verified; matched hardware dense/sparse benchmark counts/bytes/finite metrics verified",
+      "passed": true
+    },
+    {
+      "id": "N5B-03",
+      "description": "independent no-production-import replay 7/7 VERIFIED; unit tests 1/1 PASSED",
+      "passed": true
+    }
+  ],
+  "notes": [
+    "Initial dense closed-loop projection counter bug (rows/calls reported 0) and nested scalar conversion bug corrected; jobs rerun; frozen definitions unchanged.",
+    "Cached-feature software execution only; no camera/video-encoder physical energy-saving claim."
+  ],
+  "blockers": []
+}
