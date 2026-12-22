@@ -1,0 +1,164 @@
+{
+  "schema_version": "paper_a_a2s4_protocol_freeze_receipt_v1",
+  "status": "A2S4_TASK2_PROTOCOL_FROZEN_BEFORE_PILOT_AND_EVALUATION",
+  "date": "2026-12-22",
+  "all_validation_checks_passed": true,
+  "validation_checks_total": 32,
+  "validation_checks_passed": 32,
+  "validation_checks": {
+    "schema_version_correct": true,
+    "amendment_history_v8_complete": true,
+    "starting_head_correct": true,
+    "scope_sha_matches": true,
+    "official_benchmark_only": true,
+    "task1_receipt_sha64": true,
+    "task2_receipt_sha64": true,
+    "official_commit_pinned": true,
+    "weights_sha_pinned": true,
+    "seeds_10_exact": true,
+    "tasks_4_exact": true,
+    "dims_exact": true,
+    "full_design_exact": true,
+    "reduced_design_exact": true,
+    "lambda_grid_expanded_exact": true,
+    "C_grid_72_inf_last": true,
+    "D_grid_64_finite": true,
+    "matched_grid_36": true,
+    "models_all_present": true,
+    "rank_approx_explicit": true,
+    "contrasts_6_primary": true,
+    "sensitivity_contrasts_3": true,
+    "practical_threshold_0005": true,
+    "seed_unit_10_df9": true,
+    "no_pair_independence": true,
+    "design_rule_full_threshold_20": true,
+    "design_rule_otherwise_reduced": true,
+    "pilot_smoke_cells_4": true,
+    "resource_caps_match": true,
+    "historical_a2s3r_preserved": true,
+    "no_threshold_tuning_clause": true,
+    "stop_boundary_a2s4_only": true
+  },
+  "starting_head": "002b8b2abbe4af812aa92da7eb23fe8504050d96",
+  "scope_preflight_sha256": "806d9c2ba5b91b7ca9c44c762630d9d513eba1db633537d47e7b35a20e9904ad",
+  "task1_fidelity_receipt_sha256": "3762b541c2a9133242872c99c58400fbec55581d388c9fc5e39c32c889e46427",
+  "task2_verification_receipt_sha256": "bc45f52d42e6cf73300c6433ac29fe94aaeeabc975bcdece5ff2463333270f80",
+  "public_config_sha256": "9884be764deaf8e1632330da9e56f45a3eccdebef64945a84264e96637883a65",
+  "config_canonical_sha256": "66bb266a758053598c6faa81672cef228a3c0b315393c4e502eb31d4eb64a5c2",
+  "frozen_before_runtime_pilot_and_evaluation": true,
+  "no_prospective_evaluation_outputs_before_freeze": true,
+  "historical_receipt_hashes_preserved": {
+    "A2S3_FROZEN_EXPERIMENT_CONFIG.json": "8a6ebccf57ba865ea5a2f96074d900ccd07867fc363ffe68e44f1e21e3353248",
+    "A2S3_MATH_VERIFICATION_RECEIPT.json": "780d4218d43863e1f100522ba01399be80a138564e60736b66a7dc3bcd9cf165",
+    "A2S3_LEARNER_VERIFICATION_RECEIPT.json": "079f950201669ee6645843199ceaecfa67efb6d5d03b5133319bb2f11330e0d5",
+    "A2S3_RUNTIME_PILOT_RECEIPT.json": "66e1d6daa779ff1455423e2cd91313745e5ab501f699c0c977798abad40c3680",
+    "A2S3_EXPERIMENT_RESULTS_RECEIPT.json": "8db1131a41685a3613fe81d870850ba09fbdf9068d33f38c0cb5484e71b29274",
+    "A2S3_INDEPENDENT_REPLAY_RECEIPT.json": "7a9fbdf3f5edf9c243c2c1d5afb4601355e25cfe8bb234ade0fb21c5f2578102",
+    "A2S3_RESOURCE_ACCOUNTING_RECEIPT.json": "75d39adfd54a15f1c8f2889774a0a28c2c515a952c5e272ca7b4915471ae01e7",
+    "A2S3_FINAL_VERIFICATION_RECEIPT.json": "4f33c49847c70a28b306785f0d72e977e8b2adb0728cbf88feac3071c973d589",
+    "A2S3_SCIENTIFIC_REPORT.md": "b226f3e6267b7bb8142b28f316ac113fa10115bed81f38d16e689125989fc0cc",
+    "A2S3_PROTOCOL_FREEZE_RECEIPT.json": "d9a311ba9a859e133869c491bf0eac21b5964a670332fe6d2161e5a70337d71b",
+    "A2S3R_FINAL_VERIFICATION_RECEIPT.json": "91332b8e14e5009d232674114f93245bf75f10efa7193fbb9b8cafeb77e92157"
+  },
+  "summary": {
+    "generation_seeds": [
+      42,
+      1042,
+      2042,
+      3042,
+      4042,
+      5042,
+      6042,
+      7042,
+      8042,
+      9042
+    ],
+    "full_design": {
+      "tasks": [
+        "share",
+        "unique1",
+        "unique2",
+        "synergy"
+      ],
+      "dims": [
+        8,
+        32
+      ],
+      "budgets": [
+        256,
+        1024,
+        4096
+      ],
+      "generation_seeds": [
+        42,
+        1042,
+        2042,
+        3042,
+        4042,
+        5042,
+        6042,
+        7042,
+        8042,
+        9042
+      ]
+    },
+    "reduced_design": {
+      "tasks": [
+        "synergy",
+        "share"
+      ],
+      "dims": [
+        8,
+        32
+      ],
+      "budgets": [
+        256,
+        1024
+      ],
+      "generation_seeds": [
+        42,
+        1042,
+        2042,
+        3042,
+        4042,
+        5042,
+        6042,
+        7042,
+        8042,
+        9042
+      ]
+    },
+    "design_selection_rule": "prior_task1_cpu_hours + task2_verification_cpu_hours + pilot_cpu_hours + experiment_cpu_estimate/3600 + replay_cpu_estimate/3600 + 0.5 tests/closeout; prior CPU read from finalized Task1/Task2 receipts",
+    "primary_contrasts": [
+      "C_vs_B_separate_regularization_benefit",
+      "C_vs_A_incremental_interaction_utility",
+      "C_vs_D_exact_additive_fallback_contribution",
+      "C_vs_E1_rank1_capacity_competitiveness",
+      "C_vs_E4_rank4_capacity_competitiveness",
+      "C_vs_F_conventional_selection_competitiveness"
+    ],
+    "matched_sensitivity_contrasts": [
+      "C_vs_A_matched36",
+      "C_vs_B_matched36",
+      "C_vs_F_matched72_same_total_search_as_C"
+    ],
+    "multiplicity_primary_M": 144,
+    "multiplicity_sensitivity_M": 72,
+    "practical_threshold_nats": 0.005,
+    "resource_caps": {
+      "cpu_core_hours_max": 24.0,
+      "gpu_a6000_hours_max": 2.0,
+      "max_a6000_gpus": 2,
+      "official_source_weight_transfer_bytes_max": 500000000,
+      "additional_storage_bytes_max": 5368709120,
+      "official_synthetic_benchmark_only": true,
+      "resource_accounting_rule": "include all failed/interrupted attempts and conservative tests/replay/closeout; GPU usage report actual and cap; no force-push; private raw images/features external only"
+    }
+  },
+  "resource_summary": {
+    "cpu_seconds_self": 0.525806,
+    "wall_seconds": 0.018315792083740234,
+    "gpu_hours": 0.0
+  },
+  "stop_boundary": "STOP after A2-S4; no A2-S5, external real data, backbone retraining, CoMM pretraining, LSMI, A2-S2 selector revival, confirmation access, historical protocol modification, or unrelated branches."
+}
