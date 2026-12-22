@@ -530,3 +530,13 @@ training or full-cohort extraction artifacts. STOP after P6-A1.
 ## ICME-R8 scripts (2026-12-21)
 
 - `pilot/transfer/icme_r8/r8_freeze.py`, `r8_task1_source_audit.py`, `r8_acquire.py`, `r8_eeg_full_qc.py`, `r8_multiclarid_reference_timing.py`, `r8_registration_common.py`, `r8_registration_synthetic_tests.py`, `r8_ds002739_registration.py`, `r8_finish_ds_resampling.py`, `r8_multiclarid_registration.py`, `r8_roi_independent_recompute.py`, `r8_reports.py`, `icme_r8_independent_verify.py` — technical recovery, MAT v5 independent parser, bounded acquisition, task-local SimpleITK registration/ROI extraction, CAR fixtures, readiness/resources and verification. No scientific model fitting/EEG-BOLD prediction.
+
+
+## ICME-R9 scripts (2026-12-22)
+
+- `pilot/transfer/icme_r9/r9_multi_timing_audit.py` — MULTI-CLARID existing-metadata synchronization audit (events/vmrk/BOLD/scans/physio evidence; no new payload/prediction).
+- `pilot/transfer/icme_r9/r9_fixed_projector_verify.py`, `R9_FIXED_PROJECTOR_SYNTHETIC_PROTOCOL.md`, `R9_FIXED_PROJECTOR_FROZEN_CONFIG.json`, `R9_FIXED_PROJECTOR_FREEZE_MANIFEST.json` — fresh synthetic fixed-projector BCG verification (seeds 9101–9104; stored P_A/P_M; no real data).
+- `pilot/transfer/icme_r9/r9_ds003768_fieldmap_audit.py` — existing ds003768 fieldmap/geometry audit (no SDC invention).
+- `pilot/transfer/icme_r9/r9_ds003768_spatial_recovery.py` — existing 3 ds003768 pilots R8-style motion/registration/DiFuMo-64 ROI + independent LS recompute (SimpleITK 2.5.7 read-only task-local reuse; private outputs only).
+- `pilot/transfer/icme_r9/r9_reports.py` — generates public-safe reports/decisions CSV/resource ledger/task progress from verified JSON outputs.
+- `pilot/transfer/icme_r9/icme_r9_independent_verify.py` — independent R9 verifier (37/0 PASS): frozen hashes, recomputed MULTI timing evidence, fieldmap/spatial outputs and independent LS, B360 support recomputation, public-safety scan, resource caps. No scientific model fitting/prediction/outcomes.
