@@ -522,3 +522,7 @@ training or full-cohort extraction artifacts. STOP after P6-A1.
 ## ICME-R6 scripts (2026-12-21)
 
 - `pilot/transfer/icme_r6/r6_freeze.py`, `r6_e4_random_common.py`, `r6_e4_random_synthetic_tests.py`, `r6_e4_random_qualification.py`, `r6_e4_random_run.py`, `r6_e4_random_replay.py`, `r6_e4_random_replay_v2.py`, `r6_existing_analyses.py`, `r6_figures_reports.py`, `icme_r6_verify_all.py` — additive R6 specification, analysis, authorized matched-random extension and independent verification.
+
+## ICME-R7 scripts (2026-12-21)
+
+- `pilot/transfer/icme_r7/r7_freeze.py`, `r7_synthetic_tests.py`, `r7_acquire_ds002739.py`, `r7_ds002739_analysis.py`, `r7_reports.py`, `icme_r7_independent_verify.py` — frozen source/allowlist, synthetic tests (43/0), selective bounded acquisition, independent ds002739 event/header/EEG-prefix analysis, reports/compatibility/resources and independent verification. No model fitting, ROI extraction or MULTI-CLARID BOLD processing.

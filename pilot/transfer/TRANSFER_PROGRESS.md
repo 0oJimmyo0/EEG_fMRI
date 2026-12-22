@@ -1646,3 +1646,7 @@ Adversarial audit/reporting repair complete and independently verified (93/0) un
 ## ICME-R6 complete (2026-12-21; STOP)
 
 R6.1–R6.7 executed/independently verified under `pilot/transfer/icme_r6/`; existing P6-B1/P6-C/P6-D/E4 artifacts and existing P6-C random feature caches only; no external data/new extraction/random init/GPU; frozen originals preserved; repairs/attempts privately preserved/counted. STOP after ICME-R6.
+
+## ICME-R7 complete (2026-12-21; STOP)
+
+Authorized ds002739 OpenNeuro 1.0.0 technical qualification with three aliased pilots under 2 GB selective payload cap: metadata/inventory freeze PASS; synthetic tests 43/0; event alignment PASS (stimulus/response, held-out; tconf anomaly); BOLD 771 volumes/TR2 PASS; released BOLD not MNI-space → ROI extraction blocked/not executed; bounded EEG payload leaves channel mapping/full QC unresolved; duplicate decompressed prefix anomaly; ds002739 PARTIALLY_QUALIFIED. MULTI-CLARID recovery from existing R2A assets remains BLOCKED with original verdicts preserved. NeuroBOLT primary preserved; compatibility matrix complete; failed attempts 5 counted; no new feature extraction/model fitting/BOLD processing/GPU/installs. STOP after ICME-R7.
