@@ -1,0 +1,39 @@
+{
+  "schema": "cmj-pbn5f-verification-receipt-v1",
+  "stage": "PB-N5F \u2014 Deployable variable-density policies",
+  "status": "VERIFIED",
+  "final_classification": "VERIFIED",
+  "generated_utc": "2026-12-22T07:18:25Z",
+  "frozen_spec_sha256": "48ab1834493ceac57759e21f78f5c18c07f5ad0573c964da1dce751cb90c14d3",
+  "artifact_hashes": {
+    "CMJ_PBN5F_INDEPENDENT_REPLAY_RECEIPT.json": "5d6d7371df756a8253742ce37ca63b3a95284f83fa19ab81897850341611d866",
+    "CMJ_PBN5F_REPORT.md": "f32cf4ee9c209c515491df8c198d1d19cababae7fa703a144f61dd61fb678efb",
+    "CMJ_PBN5F_RESULTS.json": "51f0e8c5400a7de24d9c61da92e78695fd168c6b8ffb047a981826dd61bc9bae",
+    "CMJ_PBN5F_RESULTS_TABLE.csv": "c2b7ba79a46acff5dd965d68f74022b87fc84c3310026f808640543ec0530b70",
+    "aggregate_pbn5f.py": "7b6b3185f04b83b31f735774798951666c7a4ef43dc84ebb0b7ebbc14d7b3feb",
+    "run_pbn5f.py": "bd3a7404fcf63982f6ea33c4c7050cb52ec0c87690cfa0a9cd4389d9aa7ae4f9",
+    "verify_pbn5f.py": "021c638384981506a419c8b69b69705480f98569989eaf46732d75b6c1053969"
+  },
+  "checks": [
+    {
+      "id": "N5F-01",
+      "description": "12/12 rotation/seed receipts; policy files/hashes and restricted 4/flexible 6 pair structures verified",
+      "passed": true
+    },
+    {
+      "id": "N5F-02",
+      "description": "independent no-production-import replay 5/5 VERIFIED; bootstrap/CI/win-loss/public privacy recomputed",
+      "passed": true
+    },
+    {
+      "id": "N5F-03",
+      "description": "unit tests 3/3 PASSED (inherited PB-N5D receipt)",
+      "passed": true
+    }
+  ],
+  "notes": [
+    "Duplicate overall flexible-minus-restricted rows removed by correcting aggregator loop indentation; deterministic aggregation regenerated 1,468 unique comparisons and reverified.",
+    "Missing visual_count in N5E comparator raw metrics derived as n_rows/K for identical-support reporting; verifier recomputes consistently."
+  ],
+  "blockers": []
+}
