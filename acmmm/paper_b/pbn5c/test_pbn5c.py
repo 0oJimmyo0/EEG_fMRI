@@ -7,7 +7,7 @@ class T(unittest.TestCase):
   age,mask=age_from_visual_positions(10,5,[0,1]); self.assertEqual(mask.tolist(),[1,0,0,0,0,0,1,0,0,0]); self.assertEqual(age.tolist(),[0,1,2,3,4,5,0,1,2,3])
  def test_metrics_perfect_and_imperfect(self):
   labels=np.array([0,1,2,2,0]); logits=np.full((5,19),-10.0); logits[np.arange(5),labels]=10.0; m=metrics(logits,labels); self.assertAlmostEqual(m['accuracy'],1.0); self.assertAlmostEqual(m['macro_f1_19'],3.0/19.0); self.assertLess(m['ce'],1e-6)
-  logits[0,1]=10.0; m2=metrics(logits,labels); self.assertAlmostEqual(m2['accuracy'],0.8); self.assertLess(m2['macro_f1_19'],1.0)
+  logits[0,1]=20.0; m2=metrics(logits,labels); self.assertAlmostEqual(m2['accuracy'],0.8); self.assertLess(m2['macro_f1_19'],1.0)
  def test_transition_windows_and_half_open_labels(self):
   ann={'sbj_1':{'duration':20.0,'intervals':[(2.0,4.0,1),(12.0,14.0,2)]}}; lab,tr=labels_and_transition('sbj_1',20,ann)
   mids=0.5*np.arange(20)+0.5
