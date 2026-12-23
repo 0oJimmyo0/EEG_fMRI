@@ -1,0 +1,96 @@
+{
+  "schema": "icme-r11c-frozen-config-v1",
+  "stage": "ICME-R11C",
+  "version": "1.0",
+  "status": "FROZEN_BEFORE_ADDITIONAL_PARTICIPANT_SIGNAL_ACCESS",
+  "created_utc": "2026-12-23T04:00:00Z",
+  "authorization": "Explicit researcher prompt ICME-R11C Final ds002725 Cohort Feasibility on codex/t0-transfer-r11b; preserve R11B NO-GO decision; no R12; no further dataset searches.",
+  "historical_r11b_decision": {
+    "status_preserved": "NO ADDITIONAL DATASET QUALIFIED",
+    "r11b_pilot_a": "PASS_EEG_STAGE_AND_SPATIAL",
+    "r11b_pilot_b": "FAIL_EEG_GATES_INPS_2.012_LT_4_AND_REQUIRED19_PZ_CHANNEL_QC",
+    "r11b_rule_reconsidered": "R11B required both pilots to pass as a conservative candidate-level progression rule; R11C is separately authorized to determine whether excluding the individually failed Pilot B and retaining verified Pilot A allows 20 eligible participants from the remaining 19 participants. R11B original artifacts/decision remain preserved unchanged."
+  },
+  "dataset": {
+    "openneuro_id": "ds002725",
+    "version": "1.0.0",
+    "snapshot_commit": "ee0e53a63685c3f9c55aedfee1a89456f64412cc",
+    "doi": "10.18112/openneuro.ds002725.v1.0.0",
+    "license": "CC0",
+    "task": "classicalMusic",
+    "framing": "task-conditioned music-listening simultaneous EEG-fMRI external extension; not resting-state"
+  },
+  "participants_and_roles": {
+    "nominal_participants": 21,
+    "pilot_B_permanently_excluded": true,
+    "excluded_pilot_count": 1,
+    "pilot_A_retained_training_only": true,
+    "pilot_A_evaluation_allowed": false,
+    "remaining_participants_to_screen": 19,
+    "processing_order_key_prefix": "icme-r11c-order|20261223|",
+    "processing_order_rule": "deterministic SHA256(prefix + participant_id) ascending over the 19 remaining participants; order frozen privately and independent of signal quality; public aliases ds002725_screen_01..19",
+    "sequential_rule": "acquire and screen one participant at a time in frozen order; at first confirmed mandatory participant-level failure independently reproduce the failure and STOP all further acquisition because 20 eligible participants become impossible",
+    "no_replacement_rule": "no replacement participants, no alternate task fallback, no pilot substitution",
+    "eligibility_requirement": {
+      "eligible_total_min": 20,
+      "eligible_composition": "retained verified Pilot A plus all 19 remaining screened participants (all must pass identical participant-level gates)",
+      "training_core_n": 10,
+      "training_core_must_include_pilot_A": true,
+      "untouched_evaluation_min": 10,
+      "if_any_remaining_fails": "20 eligible impossible; STOP acquisition; report actual passes/failure; no cohort preparation",
+      "roles_freeze_only_if_all_19_pass": "sort all 20 eligible (Pilot A + 19) by SHA256('icme-r11b-role|20261223|' + participant_id) first 10 training-core incl Pilot A, remaining 10 untouched evaluation; participant-disjoint; evaluation untouched for all fitting/scoring"
+    }
+  },
+  "technical_contract_inherited_verbatim": {
+    "reference_config": "pilot/transfer/icme_r11b/R11B_FROZEN_CONFIG.json",
+    "reference_protocol": "pilot/transfer/icme_r11b/R11B_TECHNICAL_PROTOCOL_V1.md",
+    "reference_amendments": ["R11B_PROTOCOL_AMENDMENT_V1.md", "R11B_PROTOCOL_AMENDMENT_V2.md"],
+    "thresholds_or_methods_changed": false,
+    "no_interpolation": true,
+    "no_channel_substitution": true,
+    "no_alternate_task_fallback": true,
+    "no_threshold_relaxation": true,
+    "alignment_rule": "R11B Amendment V2 edge-dummy leading artifact count rule (m=contiguous artifact-bearing leading dummy slots; nTTL code10 exact 2s; m trigger->BOLD mapping)",
+    "gradient_aas": "MNE 1.13.2 GradientRemover AAS window=(32,32), tr_tol=1 sample, 46 non-Status channels, crop [trigger[32],trigger[nTTL-32]), resample 200 Hz; gate cleaned standard19 1-15 Hz template ratio <=0.10",
+    "ecg_qrs_bcg": "MNE find_ecg_events ECG winsorized median+/-8*1.4826*MAD l_freq5 h_freq35 auto threshold 10s; refractory <0.25s retain max |5-35Hz ECG|; gates retained>=2, avg 40-160 bpm, min RR>=0.25s; MNE compute_proj_ecg SSP rank2 frozen P7A2R params; gates matched-domain template ratio<=0.30 and INPS harmonic power ratio>=4.0",
+    "channel_neural_qc": "required19 cleaned 1-15Hz finite, std>1e-9, RMS<=median+6*IQR; any bad fails; no interpolation; median cleaned std 1-500 uV; all five 1-45Hz neural bands finite positive",
+    "contamination_support": "R11B exact frame RMS median+6*IQR on standard19 1-15Hz target frames, direct outlier + nilearn spm_hrf(t_r=2.0,oversampling=50,time_length=32.0) propagation, 16-s history/target non-overlap valid-frame rule; mandatory valid contiguous B360 N3>=120 frames; B720/B1440 reported",
+    "support_mandatory_gate": {"B360_N3_frames": 120},
+    "support_reported_optional": {"B720_N3_frames": 240, "B1440_N3_frames": 480}
+  },
+  "screening_acquisition_and_gates": {
+    "task": "classicalMusic only",
+    "files_per_remaining_participant": [
+      "eeg/*_task-classicalMusic_eeg.edf (full)",
+      "eeg/*_task-classicalMusic_channels.tsv",
+      "eeg/*_task-classicalMusic_eeg.json",
+      "eeg/*_task-classicalMusic_events.tsv",
+      "eeg/*_task-classicalMusic_events.json",
+      "func/*_task-classicalMusic_bold.json",
+      "func/*_task-classicalMusic_bold.nii.gz first 16384 bytes gzip header only for volume count"
+    ],
+    "full_bold_t1w_acquisition": "deferred until all 19 remaining participants pass screening; only then complete BOLD/T1w and spatial processing (Task 3)",
+    "screening_mandatory_gates": ["source integrity", "EDF/channel/label/unit checks", "scanner TTL alignment V2", "gradient gate", "QRS gate", "BCG matched-domain and INPS gate", "required-19 channel/neural QC", "artifact contamination support valid contiguous B360 N3>=120"],
+    "failure_reproduction": "at first mandatory participant-level failure, independent reproducer rechecks failing gate from private raw/cached evidence and records receipt; implementation/download/dependency errors are distinguished from genuine participant QC failure; only verified technical defects may be repaired; participant failure is not repaired or substituted"
+  },
+  "resource_caps": {
+    "additional_payload_bytes_max": 10000000000,
+    "incremental_private_storage_bytes_max": 40000000000,
+    "cpu_core_hours_max": 50.0,
+    "concurrent_cpu_workers_max": 8,
+    "ram_gb_max": 48.0,
+    "gpu": 0
+  },
+  "boundaries": {
+    "no_additional_datasets": true,
+    "no_fitting_scoring_feature_extraction_outcome_inspection": true,
+    "no_author_contact_restricted_access": true,
+    "no_threshold_or_method_changes": true,
+    "stop_after_first_confirmed_failure": true,
+    "explicit_stop_after_ICME_R11C": true
+  },
+  "public_private_separation": {
+    "public": "aggregate/alias metrics and decisions only; no participant identifiers/private paths/hashes/caches/signals",
+    "private": "participant map, payloads, caches, per-participant receipts and reproducer details under private R11C root outside Git"
+  }
+}
