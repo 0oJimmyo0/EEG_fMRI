@@ -3,33 +3,25 @@
   "stage": "ICME-R11D",
   "branch": "codex/t0-transfer-r11b",
   "starting_head": "a5cdb158357742a48e434c9613b6ff4114c4c9e2",
-  "status": "IN_PROGRESS_TASK2_FROZEN_SYNTHETIC_PASS",
+  "status": "ICME-R11D COMPLETE \u2014 XP2 NOT QUALIFIED; STOP AT PILOTS; DS002158 METADATA-ONLY FALLBACK NOT QUALIFIED",
   "tasks": {
     "task1_audit": {
       "status": "COMPLETE_VERIFIED",
-      "payload_acquired_bytes": 0,
-      "deliverables": [
-        "R11D_TASK1_XP2_AUDIT.json",
-        "R11D_TASK1_XP2_AUDIT.md",
-        "R11D_TASK1_INDEPENDENT_VERIFICATION_RECEIPT.json"
-      ],
       "verification": {
         "status": "PASS",
         "n_checks": 36,
         "n_pass": 36
       },
       "summary": {
-        "release": "ds002338 v2.0.2 snapshot commit 35382db9635961c3d448d0e9feb8cc52bace3eb0, embedded DOI v2.0.1, CC0",
-        "participant_directories_with_data": 17,
-        "paper_reports_17_subjects": true,
-        "raw_mi_pre_present": 17,
-        "bold_mi_pre_present": 17,
-        "t1w_present": 17,
-        "author_derivative_present": 16,
+        "release": "ds002338 v2.0.2 snapshot 35382db9635961c3d448d0e9feb8cc52bace3eb0 DOI v2.0.1 CC0",
+        "participants_with_data": 17,
+        "raw_mi_pre": 17,
+        "bold_mi_pre": 17,
+        "t1w": 17,
+        "author_derivative": 16,
         "full_derivative_320s_8block": 14,
         "truncated_derivative_280s_7block": 2,
         "missing_derivative": 1,
-        "full_pool_marker_mapping_exact": 14,
         "bold_shape": [
           106,
           106,
@@ -37,18 +29,11 @@
           332
         ],
         "bold_TR_s": 1.0,
-        "tasks_with_run_count_mismatch": 4
+        "tasks_with_run_mismatch": 4
       }
     },
     "task2_freeze": {
-      "status": "COMPLETE_FROZEN_BEFORE_PILOT_SIGNAL_PAYLOAD",
-      "deliverables": [
-        "R11D_FROZEN_CONFIG.json",
-        "R11D_TECHNICAL_PROTOCOL_V1.md",
-        "R11D_FREEZE_MANIFEST.json",
-        "R11D_ROLE_FREEZE_SUMMARY.json",
-        "R11D_SYNTHETIC_QUALIFICATION_RESULTS.json"
-      ],
+      "status": "COMPLETE_FROZEN_BEFORE_PILOT_PAYLOAD",
       "synthetic_qualification": {
         "status": "PASS",
         "fixtures": 2,
@@ -57,17 +42,79 @@
           4102
         ]
       },
-      "private_order_created_before_payload": true
+      "deliverables": [
+        "R11D_FROZEN_CONFIG.json",
+        "R11D_TECHNICAL_PROTOCOL_V1.md",
+        "R11D_FREEZE_MANIFEST.json",
+        "R11D_ROLE_FREEZE_SUMMARY.json",
+        "R11D_SYNTHETIC_QUALIFICATION_RESULTS.json"
+      ]
     },
     "task3_pilots": {
-      "status": "NOT_STARTED"
+      "status": "STOPPED_PILOT_FAILURE",
+      "pilot_A": {
+        "eeg": "PASS_EEG_STAGE",
+        "spatial": "FAIL_SPATIAL_GATES",
+        "longest_support_frames": 146,
+        "spatial_epi_t1_qc": "FAIL"
+      },
+      "pilot_B": {
+        "eeg": "FAIL_EEG_GATES",
+        "failed_gates": [
+          "bcg_cross_suppression",
+          "raw_rail_bcg_and_channel_qc"
+        ],
+        "raw_own_bcg_ratio": 0.3651,
+        "raw_own_inps": 3.235,
+        "cross_bcg_ratio": 0.42244,
+        "cross_inps": 2.065,
+        "raw_bad_channels": [
+          "Fp1",
+          "Fp2"
+        ],
+        "spatial": "NOT_RUN_EEG_FAIL",
+        "failure_reproduction": "CONFIRMED_PARTICIPANT_LEVEL_FAILURE"
+      },
+      "both_pilots_required_rule": "FAILED",
+      "verification_receipt": "R11D_TASK3_INDEPENDENT_VERIFICATION_RECEIPT.json",
+      "verification": {
+        "status": "PASS",
+        "n_checks": 27,
+        "n_pass": 27
+      }
     },
     "task4_cohort": {
-      "status": "NOT_STARTED"
+      "status": "NOT_TRIGGERED_BOTH_PILOTS_FAILED",
+      "cohort_payload_acquired": false,
+      "nonpilot_aliases_acquired": 0
+    },
+    "task4_fallback_ds002158": {
+      "status": "COMPLETE_METADATA_ONLY_NOT_QUALIFIED",
+      "signal_payload_acquired": false,
+      "nominal_participants": 20,
+      "raw_main_eeg_runs": 119,
+      "raw_main_bold_runs": 118,
+      "paired_run_labels_exact": 117,
+      "T1w_nifti_images": 0,
+      "decision": "DS002158_METADATA_ONLY_REASSESSMENT_NOT_QUALIFIED_NO_SIGNAL_PAYLOAD_AUTHORIZED",
+      "deliverables": [
+        "R11D_TASK4_FALLBACK_DS002158_METADATA_REASSESSMENT.json",
+        "R11D_TASK4_FALLBACK_DS002158_METADATA_REASSESSMENT.md"
+      ]
     }
   },
-  "stop": "Explicit STOP after ICME-R11D; no R12 experiments or further dataset searches.",
+  "stop": "Explicit STOP after ICME-R11D; no R12 experiments or further dataset searches; no ds002158 signal payload without separate explicit authorization.",
   "repairs": [
-    "001_vhdr_section_parser"
-  ]
+    "001_vhdr_section_parser",
+    "002_bspline_jacobian_key_typo"
+  ],
+  "completed_utc": "2026-12-23T05:19:25Z",
+  "final_decision": "XP2_NOT_QUALIFIED_UNDER_FROZEN_R11D_PROTOCOL; STOP_AT_PILOTS; DS002158_METADATA_ONLY_REASSESSMENT_NOT_QUALIFIED",
+  "resources": {
+    "xp2_signal_payload_bytes": 691869000,
+    "r11d_private_root_bytes": 767695438,
+    "cpu_core_hours_approx": 0.1,
+    "max_workers": 8,
+    "gpu": 0
+  }
 }

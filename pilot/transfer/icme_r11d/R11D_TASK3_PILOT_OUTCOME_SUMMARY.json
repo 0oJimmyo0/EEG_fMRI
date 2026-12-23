@@ -1,0 +1,151 @@
+{
+  "cohort_payload_acquired": false,
+  "created_utc": "2026-12-23T05:13:51Z",
+  "decision": "STOP_AT_PILOTS_XP2_NOT_QUALIFIED",
+  "independent_failure_reproduction": {
+    "pilot_A": {
+      "author_qc_bad_channels": [],
+      "ecg_xcorr_lag_residual_samples": 0,
+      "independent_status": "PASS_CONTROL",
+      "raw_own_bcg_ratio": 0.2418011268199592,
+      "raw_own_inps": 15.32184412055667,
+      "raw_post_bad_channels": [],
+      "source_integrity_ok": true
+    },
+    "pilot_B": {
+      "author_pulse_basic_pass": true,
+      "author_qc_bad_channels": [],
+      "cross_bcg_inps": 2.0698848694413794,
+      "cross_bcg_ratio": 0.4247172499665906,
+      "ecg_xcorr_lag_residual_samples": 0,
+      "independent_failure_reasons": [
+        "raw_rail_own_bcg_ratio>0.30",
+        "raw_rail_own_inps<4.0",
+        "raw_rail_post_bcg_channel_qc_bad:Fp1,Fp2",
+        "author_vs_raw_pre_bcg_ratio>0.30",
+        "author_vs_raw_pre_inps<4.0"
+      ],
+      "independent_status": "CONFIRMED_PARTICIPANT_LEVEL_FAILURE",
+      "raw_own_bcg_ratio": 0.3638125762455841,
+      "raw_own_inps": 3.2437868814624204,
+      "raw_post_bad_channels": [
+        "Fp1",
+        "Fp2"
+      ],
+      "source_integrity_ok": true
+    },
+    "schema": "icme-r11d-pilot-failure-reproduction-v1",
+    "status": "CONFIRMED_PARTICIPANT_LEVEL_FAILURE"
+  },
+  "pilot_A": {
+    "alias": "ds002338_pilot_A",
+    "author_channel_bad": 0,
+    "bcg_cross_inps": 6.807519788520148,
+    "bcg_cross_ratio": 0.056676734769304675,
+    "derivative_gradient_ratio": 0.08253080507384004,
+    "eeg_gates": {
+      "author_pulse_markers": true,
+      "bcg_cross_suppression": true,
+      "channel_neural_qc_author": true,
+      "derivative_finite": true,
+      "derivative_gradient_residual": true,
+      "lowpass_50hz": true,
+      "raw_rail_all": true,
+      "source_header_format": true,
+      "support_B360_N3": true,
+      "timing_markers_bold_mapping": true
+    },
+    "eeg_status": "PASS_EEG_STAGE",
+    "raw_rail": {
+      "aas_trigger_mapping_ok": true,
+      "channel_qc_pass": true,
+      "gates": {
+        "aas_timing": true,
+        "bcg_raw_own": true,
+        "channel_neural": true,
+        "gradient": true,
+        "qrs": true,
+        "raw_rail_all_pass": true
+      },
+      "gradient_ratio": 0.012011965325453863,
+      "ok": true,
+      "qrs_gate_pass": true,
+      "qrs_retained": 311,
+      "raw_bcg_ratio": 0.2505689865437695,
+      "raw_inps": 14.029445562570574,
+      "status": "PASS_RAW_RAIL"
+    },
+    "spatial_epi_t1_nmi_final": 0.07773824764883168,
+    "spatial_epi_t1_nmi_initial": 0.11421929166036561,
+    "spatial_epi_t1_rotation_deg": 10.439428366807434,
+    "spatial_epi_t1_translation_mm": 24.119623776797035,
+    "spatial_gates": {
+      "coordinate_equivalence": true,
+      "core_pass": false,
+      "eeg_all_pass": true,
+      "epi_t1_rigid": false,
+      "motion": true,
+      "nuisance": true,
+      "restricted_coverage": true,
+      "t1_registration": true,
+      "target_ls": true
+    },
+    "spatial_independent_ls_status": "verified",
+    "spatial_motion_max_rotation_deg": 0.7695434187221512,
+    "spatial_motion_max_translation_mm": 0.6518860782006567,
+    "spatial_nuisance_rank": 59,
+    "spatial_nuisance_residual_finite": true,
+    "spatial_restricted_coverage_components_ge_0.95": 7,
+    "spatial_status": "FAIL_SPATIAL_GATES",
+    "spatial_t1_dice": 0.7931220556745182,
+    "spatial_t1_nmi_final": 0.28783283065501086,
+    "support_longest_valid_frames": 146,
+    "support_longest_valid_seconds": 146.0
+  },
+  "pilot_B": {
+    "alias": "ds002338_pilot_B",
+    "author_channel_bad": 0,
+    "bcg_cross_inps": 2.065301411663999,
+    "bcg_cross_ratio": 0.4224435615915828,
+    "derivative_gradient_ratio": 0.045460453538174184,
+    "eeg_gates": {
+      "author_pulse_markers": true,
+      "bcg_cross_suppression": false,
+      "channel_neural_qc_author": true,
+      "derivative_finite": true,
+      "derivative_gradient_residual": true,
+      "lowpass_50hz": true,
+      "raw_rail_all": false,
+      "source_header_format": true,
+      "support_B360_N3": true,
+      "timing_markers_bold_mapping": true
+    },
+    "eeg_status": "FAIL_EEG_GATES",
+    "raw_rail": {
+      "aas_trigger_mapping_ok": true,
+      "channel_qc_pass": false,
+      "gates": {
+        "aas_timing": true,
+        "bcg_raw_own": false,
+        "channel_neural": false,
+        "gradient": true,
+        "qrs": true,
+        "raw_rail_all_pass": false
+      },
+      "gradient_ratio": 0.011180531416021024,
+      "ok": false,
+      "qrs_gate_pass": true,
+      "qrs_retained": 372,
+      "raw_bcg_ratio": 0.36510012587079266,
+      "raw_inps": 3.2347017389853105,
+      "status": "FAIL_RAW_RAIL"
+    },
+    "spatial_status": "NOT_RUN_EEG_FAIL",
+    "support_longest_valid_frames": 304,
+    "support_longest_valid_seconds": 304.0
+  },
+  "schema": "icme-r11d-task3-pilots-summary-v1",
+  "stage": "ICME-R11D Task 3 pilots",
+  "stop_rule": "Both pilots had to pass every mandatory EEG and spatial/nuisance gate. Pilot B failed mandatory BCG cross-suppression/inps and raw-rail BCG/channel QC; Pilot A passed EEG but failed frozen EPI->T1 rigid spatial QC. Task 4 cohort not triggered; no non-pilot payload acquired; XP2 not qualified; metadata-only ds002158 fallback reassessment.",
+  "task4_cohort_triggered": false
+}

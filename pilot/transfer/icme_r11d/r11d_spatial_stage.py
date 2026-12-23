@@ -193,7 +193,7 @@ def main():
                  "affine_rotation_lt_45deg": bool(plaus["affine_rotation_deg"] < 45.0),
                  "affine_translation_lt_100mm": bool(plaus["affine_translation_mm"] < 100.0),
                  "bspline_max_disp_le_20mm": bool(plaus["bspline_max_displacement_mm"] <= 20.0),
-                 "bspline_jacobian_min_gt_0.1": bool(plaus["bspline_jacobian_min_det"] > 0.1)}
+                 "bspline_jacobian_min_gt_0.1": bool(plaus["bspline_jacobian_det_min"] > 0.1)}
     final_mask = rc.otsu_mask(final_t1_arr.transpose(2, 1, 0)).astype(bool)
     covs = []
     for j in range(64):

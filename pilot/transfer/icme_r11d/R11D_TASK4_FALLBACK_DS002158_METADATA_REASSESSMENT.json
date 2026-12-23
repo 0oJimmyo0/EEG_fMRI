@@ -1,0 +1,179 @@
+{
+  "anatomical_and_derivative_metadata": {
+    "T1w_conflict": "README says anatomical scans are included, but inventory contains 19 T1w JSON sidecars and 0 T1w NIfTI images",
+    "T1w_json_sidecars": 19,
+    "T1w_nifti_images": 0,
+    "eegprep_file_types": {
+      "fdt": 20,
+      "set": 20
+    },
+    "eegprep_files": 40,
+    "eegprep_official_preprocessing": "README: sliding-window MR-gradient template subtraction, TP10 BCG correction, Butterworth 4th-order zero-phase 1-10 Hz bandpass, response-locked epoching [-0.2,0.6] s, common-average reference, ICA cleaning; not continuous 200-Hz corrected EEG and not suitable for 16-s source histories or trigger-anchored trial/history reconstruction",
+    "eegprep_subjects": 20,
+    "fmriprep_file_types": {
+      ".nii": 118,
+      ".tsv": 118,
+      ".txt": 117
+    },
+    "fmriprep_files": 353,
+    "top_level_task_main_eeg_json_or_channels_tsv": 0
+  },
+  "created_utc": "2026-12-23T05:18:20Z",
+  "fallback_assessment": {
+    "blockers": [
+      "no simultaneous rest EEG (rest has BOLD only, zero rest EEG)",
+      "official eegprep derivatives are 1-10 Hz filtered, response-locked epoched, common-average/ICA processed; no official continuous trigger-resolved corrected EEG suitable for 16-s histories/standard artifact gates",
+      "raw main EEG exists (119 runs, 64 ch, 5000 Hz, standard-19 indices exact, ECG index 31) but requires new raw preprocessing/artifact/BCG/trigger QC and signal payload; fallback prohibits signal acquisition without separate authorization",
+      "raw EEG/BOLD run pairing has 2 mismatches (one extra/mislabeled raw EEG run-00, one missing main BOLD run-006): 117 exact run labels paired; cannot silently normalize participant-level pairing",
+      "T1w NIfTI images absent (only 19 T1w JSON sidecars; README-inventory conflict) -> spatial anatomical registration pipeline unavailable as released",
+      "no task-main_eeg.json or channels.tsv BIDS sidecars; raw VHDR reference fields blank; reference electrode undocumented",
+      "main task is event-related speeded discrimination/confidence with ~48 variable-trial events/run and no fixed block design; not MIpre block task",
+      "total release 459,937,925,722 B; raw main BOLD alone 43,463,682,190 B; raw main EEG 39,354,201,600 B; selective fallback signal acquisition not authorized"
+    ],
+    "decision": "DS002158_METADATA_ONLY_REASSESSMENT_NOT_QUALIFIED_NO_SIGNAL_PAYLOAD_AUTHORIZED",
+    "fallback_signal_acquisition": false,
+    "metadata_only_status": "NOT_QUALIFIED_FOR_R11D_EXTENSION_METADATA_ONLY_BLOCKERS",
+    "nominal_count": 20,
+    "required_for_future": "separate explicit authorization and protocol freeze; resolve T1w absence, reference/montage metadata, eegprep continuous derivative gap, raw EEG-BOLD pairing, and artifact/BCG preprocessing before any payload gate"
+  },
+  "main_task_event_metadata": {
+    "event_columns": [
+      "onset",
+      "duration",
+      "trial_type",
+      "response_time",
+      "dots_difference",
+      "stim_side",
+      "choice_accuracy",
+      "confidence",
+      "response_time2"
+    ],
+    "event_header_variants": 1,
+    "interpretation": "event-related active/observed decisions with response time, dots difference, stim side, choice accuracy, confidence and confidence-rating time; no MIpre-like fixed 20-s rest/task block structure; variable event timing.",
+    "raw_event_tsv_files": 119,
+    "rows_per_run_min_median_max": [
+      38,
+      48,
+      48
+    ],
+    "trial_type_counts": {
+      "act": 2459,
+      "act-bad": 398,
+      "obs": 2444,
+      "obs-bad": 401
+    }
+  },
+  "participants_and_runs": {
+    "mismatch_summary": [
+      {
+        "bold_only_run_labels": [
+          "006"
+        ],
+        "eeg_only_run_labels": [
+          "00"
+        ]
+      },
+      {
+        "bold_only_run_labels": [],
+        "eeg_only_run_labels": [
+          "006"
+        ]
+      }
+    ],
+    "nominal_participants_participants_tsv": 20,
+    "paired_run_labels_exact_sum": 117,
+    "raw_main_bold_runs": 118,
+    "raw_main_eeg_runs": 119,
+    "raw_main_events_runs": 119,
+    "rest_bold_runs": 20,
+    "rest_raw_eeg_runs": 0,
+    "runs_per_subject_bold_min_median_max": [
+      4,
+      6.0,
+      7
+    ],
+    "runs_per_subject_eeg_min_median_max": [
+      4,
+      6.0,
+      7
+    ],
+    "subject_directories": 20,
+    "subjects_with_raw_main_bold": 20,
+    "subjects_with_raw_main_eeg": 20,
+    "subjects_with_run_count_or_label_mismatch": 2
+  },
+  "private_metadata_download_audit": {
+    "allowed_metadata_suffixes": [
+      ".vhdr",
+      ".vmrk",
+      ".json",
+      ".tsv",
+      ".md/txt/README-like"
+    ],
+    "inventory_bytes": 459937925722,
+    "inventory_files": 1340,
+    "metadata_bytes_fetched": 28147796,
+    "metadata_files_fetched": 741,
+    "signal_extension_files_present_in_private_metadata": 0
+  },
+  "raw_bold_metadata": {
+    "SliceTiming_entries_counts": {
+      "64": 118
+    },
+    "TR_counts": {
+      "1.28": 118
+    },
+    "TR_values": [
+      1.28
+    ],
+    "fieldmap_files_raw": 122,
+    "fieldmap_note": "fieldmaps present; raw main BOLD and fieldmaps are signal payload not acquired in this metadata-only fallback",
+    "multiband_factor_counts": {
+      "4": 118
+    },
+    "raw_main_bold_nii_gz_runs": 118,
+    "raw_main_bold_total_bytes": 43463682190,
+    "slice_thickness_counts": {
+      "2": 118
+    }
+  },
+  "raw_eeg_metadata": {
+    "all_5000hz_sampling_interval_200us": true,
+    "all_64ch": true,
+    "all_INT16_BINARY": true,
+    "all_channel_reference_fields_blank": true,
+    "all_same_64_labels": true,
+    "ecg_channel_index": 31,
+    "ecg_index_31": true,
+    "raw_eeg_total_bytes": 39354201600,
+    "reference_resolution": "all raw VHDR channel reference fields are blank; no task-main_eeg.json or channels.tsv BIDS sidecar in release; reference electrode not documented in README/header metadata",
+    "standard19_exact_indices": true,
+    "task_structure": "main task is event-related speeded perceptual-discrimination/confidence task (active/observed decisions, variable response-locked confidence probes), not a block design; rest has BOLD only with zero rest EEG",
+    "vhdr_count": 119
+  },
+  "schema": "icme-r11d-task4-fallback-ds002158-metadata-reassessment-v1",
+  "scope_guards": {
+    "metadata_only": true,
+    "no_author_contact_or_restricted_access": true,
+    "no_fitting_prediction_outcome_or_feature_extraction": true,
+    "no_signal_payload_acquired": true,
+    "public_safe_aggregate_only": true
+  },
+  "source_revision": {
+    "bids_version": "1.1.1",
+    "commit_matches_latest_tag": true,
+    "dataset_name": "Disentangling the origins of confidence in speeded perceptual judgments through multimodal imaging",
+    "embedded_dataset_doi": "10.18112/openneuro.ds002158.v1.0.2",
+    "latest_tag": "1.0.2",
+    "license": "CC0",
+    "openneuro_id": "ds002158",
+    "snapshot_commit": "56cd59a3022ed6a402e851867d9150da26e8c028",
+    "tags_observed": [
+      "1.0.0",
+      "1.0.1",
+      "1.0.2"
+    ]
+  },
+  "stage": "ICME-R11D Task 4 fallback (after XP2 pilot/stop)",
+  "stop": "Explicit STOP after ICME-R11D; no R12 experiments or further dataset searches; no ds002158 signal payload acquisition without separate explicit authorization."
+}
