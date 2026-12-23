@@ -1,0 +1,201 @@
+{
+  "schema": "icme-r11g-frozen-config-v1",
+  "stage": "ICME-R11G",
+  "version": "1.0",
+  "status": "FROZEN_BEFORE_NEW_SIGNAL_ACCESS",
+  "created_utc": "2026-12-23T16:00:00Z",
+  "branch": "codex/t0-transfer-r11b",
+  "expected_starting_head": "52b20973b4dff7d6218b8b688c8e614689a267bf",
+  "historical_preservation": {
+    "preserve_r11b_to_r11f_unchanged": true,
+    "r11b_ds002725_decision": "NO ADDITIONAL DATASET QUALIFIED",
+    "r11c_ds002725_decision": "NO_ADDITIONAL_DATASET_QUALIFIED_STOP_AFTER_FIRST_CONFIRMED_FAILURE",
+    "r11f_ds003768_decision": "STOP_NO_GO_TASK2_SCREEN",
+    "r11f_obs3_ica_status": "SYNTHETIC_NEURAL_RETENTION_DISQUALIFIED_PRESERVED"
+  },
+  "budgets": {
+    "B360": {
+      "total_frames": 360,
+      "N3": 120,
+      "N6": 60,
+      "N9": 40,
+      "min_longest_contiguous_valid_frames": 120,
+      "inner_fit_frames": 240,
+      "inner_val_frames": 120,
+      "arm_c_target_df_rho_001": 3.6,
+      "inner_centered_rank_cap": 239,
+      "role": "priority_where_available"
+    },
+    "B270": {
+      "total_frames": 270,
+      "N3": 90,
+      "N6": 45,
+      "N9": 30,
+      "min_longest_contiguous_valid_frames": 90,
+      "inner_fit_frames": 180,
+      "inner_val_frames": 90,
+      "arm_c_target_df_rho_001": 2.7,
+      "inner_centered_rank_cap": 179,
+      "role": "intermediate_sensitivity"
+    },
+    "B180": {
+      "total_frames": 180,
+      "N3": 60,
+      "N6": 30,
+      "N9": 20,
+      "min_longest_contiguous_valid_frames": 60,
+      "inner_fit_frames": 120,
+      "inner_val_frames": 60,
+      "arm_c_target_df_rho_001": 1.8,
+      "inner_centered_rank_cap": 119,
+      "role": "common_reduced_design"
+    }
+  },
+  "budget_precedence": ["B360", "B270", "B180"],
+  "readout_contract": {
+    "reference_impl": "pilot/transfer/p6/p6b1/p6b1_fitting.py",
+    "feature_dims": {"C1": 380, "F1": 800, "F2": 800, "R1": 800, "R2": 800, "C2": 1140},
+    "n_rois": 64,
+    "inner_cv_folds": 3,
+    "arm_c_rho": 0.01,
+    "alpha_grid_extended": [1e-7, 1e-6, 1e-5, 1e-4, 1e-3, 1e-2, 1e-1, 1.0, 10.0, 100.0, 1000.0, 10000.0, 100000.0],
+    "alpha_grid_historical": [1e-7, 1e-6, 1e-5, 1e-4, 1e-3, 1e-2, 1e-1, 1.0, 10.0, 100.0, 1000.0],
+    "infeasible_optional_arms": {
+      "PCA128_at_B180": "inner centered rank cap 119 < 128",
+      "N9_in_Tier_C": "train_core 6 < 9",
+      "N9_in_Tier_D": "cross-fit train fold <= 8 < 9",
+      "disjoint_N6_complement_in_Tier_C": "train_core 6 requires nested N3 subset of N6"
+    }
+  },
+  "qualification_tiers": {
+    "A": {
+      "min_total": 20,
+      "max_total": null,
+      "train_core_target": 10,
+      "min_eval_independent": 10,
+      "universes": 10,
+      "universe_size": 9,
+      "feasible_allocations": ["N3", "N6", "N9"],
+      "disjoint_n6_complement": true,
+      "independent_eval": true,
+      "label": "full_allocation_validation"
+    },
+    "B": {
+      "min_total": 14,
+      "max_total": 19,
+      "train_core_target": 9,
+      "min_eval_independent": 5,
+      "universes": 1,
+      "universe_size": 9,
+      "feasible_allocations": ["N3", "N6", "N9"],
+      "disjoint_n6_complement": true,
+      "independent_eval": true,
+      "label": "n3_n6_n9_with_feasible_independent_eval"
+    },
+    "C": {
+      "min_total": 10,
+      "max_total": 13,
+      "train_core_target": 6,
+      "min_eval_independent": 4,
+      "universes": 1,
+      "universe_size": 6,
+      "feasible_allocations": ["N3", "N6"],
+      "disjoint_n6_complement": false,
+      "independent_eval": true,
+      "label": "n3_n6_and_readout_mechanism_validation"
+    },
+    "D": {
+      "min_total": 6,
+      "max_total": 9,
+      "train_core_target": 0,
+      "min_eval_independent": 0,
+      "universes": 0,
+      "universe_size": 0,
+      "feasible_allocations": ["cross_fit_N3", "cross_fit_N6_if_total_ge_7"],
+      "disjoint_n6_complement": false,
+      "independent_eval": false,
+      "label": "exploratory_cross_fitted_energy_null_diagnostics"
+    },
+    "NONE": {
+      "min_total": 0,
+      "max_total": 5,
+      "independent_eval": false,
+      "feasible_allocations": [],
+      "label": "no_scientific_qualification"
+    }
+  },
+  "role_hash_prefix": "icme-r11g-role|20261223|",
+  "common_eligibility_rule": "signal_integrity_pass AND spatial_core_pass AND longest_contiguous_valid_frames >= budget/3",
+  "datasets": {
+    "ds002725": {
+      "openneuro_id": "ds002725",
+      "version": "1.0.0",
+      "snapshot_commit": "ee0e53a63685c3f9c55aedfee1a89456f64412cc",
+      "doi": "10.18112/openneuro.ds002725.v1.0.0",
+      "license": "CC0",
+      "task": "classicalMusic",
+      "tr_s": 2.0,
+      "pipeline": "R11B/R11C verbatim AAS(32,32) + Amendment V2 + SSP2 BCG + channel QC + R11B spatial",
+      "thresholds_inherited_from": "pilot/transfer/icme_r11b/R11B_FROZEN_CONFIG.json",
+      "bcg_ratio_max": 0.30,
+      "bcg_inps_min": 4.0,
+      "gradient_ratio_max": 0.10,
+      "pilot_A_role": "training_only_retained",
+      "pilot_B_role": "excluded_permanently",
+      "screen_01_role": "excluded_permanently",
+      "unattempted_aliases": [
+        "ds002725_screen_02","ds002725_screen_03","ds002725_screen_04","ds002725_screen_05",
+        "ds002725_screen_06","ds002725_screen_07","ds002725_screen_08","ds002725_screen_09",
+        "ds002725_screen_10","ds002725_screen_11","ds002725_screen_12","ds002725_screen_13",
+        "ds002725_screen_14","ds002725_screen_15","ds002725_screen_16","ds002725_screen_17",
+        "ds002725_screen_18","ds002725_screen_19"
+      ],
+      "payload_projection_bytes": {
+        "eeg_screen_18_max": 3227807798,
+        "bold_t1w_18_max": 3308235884,
+        "total_18_max": 6536043682
+      }
+    },
+    "ds003768": {
+      "openneuro_id": "ds003768",
+      "version": "1.0.13",
+      "snapshot_commit": "a3b1ccbc491ab764618bda8611311eb710ebbe38",
+      "doi": "10.18112/openneuro.ds003768.v1.0.13",
+      "license": "CC0",
+      "task": "rest_run-2",
+      "tr_s": 2.1,
+      "eeg_arm": "ssp2",
+      "obs3_ica_excluded_reason": "R11F synthetic neural retention FAIL preserved",
+      "pipeline": "R11F SSP2+ICA + R11F spatial verbatim",
+      "thresholds_inherited_from": "pilot/transfer/icme_r11f/R11F_FROZEN_CONFIG.json",
+      "bcg_ratio_max": 0.30,
+      "bcg_inps_min": 4.0,
+      "gradient_ratio_max": 0.10,
+      "lowpass_ratio_max": 0.01,
+      "prior_p7a1a_pilots_excluded": 3,
+      "r11f_screened_6_role": "dev_training_only_if_qualified_never_eval",
+      "unattempted_count": 24,
+      "payload_projection_bytes": {
+        "remaining_24_max": 6732459327
+      }
+    }
+  },
+  "resource_caps": {
+    "combined_additional_payload_bytes_max": 25000000000,
+    "incremental_private_storage_bytes_max": 50000000000,
+    "cpu_core_hours_max": 150.0,
+    "max_cpu_workers": 8,
+    "ram_gb_max": 48.0,
+    "gpu": 0,
+    "combined_worst_case_payload_projection_bytes": 13268503009
+  },
+  "boundaries": {
+    "no_predictive_feature_extraction": true,
+    "no_real_model_fitting": true,
+    "no_scientific_scoring_or_outcomes": true,
+    "no_r12_changes": true,
+    "no_manuscript_drafting": true,
+    "no_r13_outcome_access": true,
+    "explicit_stop_after_icme_r11g": true
+  }
+}
