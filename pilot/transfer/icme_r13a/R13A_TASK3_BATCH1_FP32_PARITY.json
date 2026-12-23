@@ -1,0 +1,14 @@
+{
+  "schema": "icme-r13a-batch1-fp32-parity-v1",
+  "created_utc": "2026-12-23T19:53:15Z",
+  "slurm_job_id": 15496774,
+  "device": "NVIDIA RTX A6000",
+  "synthetic_batch": [8, 19, 3200],
+  "results": {
+    "F1_fp32_b1_vs_b8": {"max_abs": 1.1920928955078125e-07, "max_rel": 3.0011563012521947e-07, "std_b": 0.052213989198207855},
+    "F1_fp16_vs_fp32": {"max_abs": 0.0003612041473388672, "max_rel": 0.0009093503467738628, "std_b": 0.052213989198207855},
+    "F2_fp32_b1_vs_b8": {"max_abs": 6.67572021484375e-06, "max_rel": 6.63495654862345e-07, "std_b": 2.4922752380371094},
+    "F2_fp16_vs_fp32": {"max_abs": 0.020576119422912598, "max_rel": 0.002045047702267766, "std_b": 2.4922752380371094}
+  },
+  "interpretation": "FP32 batch-1 vs batch-8 max_rel is 3.00e-7 (F1) and 6.63e-7 (F2), confirming exact cross-sample independence and zero batch leakage. The larger absolute FP16 autocast difference on F2 (~0.017-0.021) reflects standard FP16 GEMM rounding at LaBraM's ~48x larger output scale (std=2.49 vs 0.052; max_rel=0.0020)."
+}

@@ -7,6 +7,12 @@ was deleted, moved, or modified by R0; before/after SHA-256 evidence is in
 `docs/R0_PRESERVED_ARTIFACT_HASHES.json` and
 [R0_VERIFICATION_REPORT.md](R0_VERIFICATION_REPORT.md).
 
+## ICME-R13A outcome-blind preparation & EEG feature qualification scripts (COMPLETE; 17/17 PASS; STOP after R13A)
+
+- `pilot/transfer/icme_r13a/R13A_PROTOCOL_V1.md`, `R13A_FROZEN_CONFIG.json`, `R13A_PROPOSED_R13B_ANALYSIS_CONTRACT.md` — frozen outcome-blind prep protocol and proposed (unauthorized) R13B analysis contract.
+- `pilot/transfer/icme_r13a/r13a_common.py`, `r13a_task1_roles.py`, `r13a_task2_allocations.py` — outcome-isolation EEG-only loaders, R11G switch audit & additive role lock, and `AG(2,3)` / `C(6,3)=20` deduplicated allocation builders.
+- `pilot/transfer/icme_r13a/r13a_task3_extract.py`, `r13a_task4_controls.py`, `r13a_verify_final.py` — P6-A1/P6-C/R10 EEG-only extraction (`462/462` caches), synthetic readout/control interfaces + abstract `R12GDiagnosticInterface` (`13/13 PASS`), and independent end-to-end verifier (`17/17 PASS`).
+
 ## ICME-R11G partial-coverage external qualification scripts & configs (COMPLETE; 40/40 PASS; STOP after R11G)
 
 - `pilot/transfer/icme_r11g/R11G_TECHNICAL_PROTOCOL_V1.md`, `R11G_FROZEN_CONFIG.json`, `R11G_FREEZE_MANIFEST.json` — frozen reduced-design (`B360/B270/B180`) protocol, Tier A–D rules, and SHA-256 manifest committed before acquisition (`642a4c3…`).

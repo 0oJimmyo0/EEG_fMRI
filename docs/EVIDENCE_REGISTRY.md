@@ -12,6 +12,13 @@ chronology is in [RESEARCH_HISTORY.md](RESEARCH_HISTORY.md). No entry below
 authorizes execution. Untested central hypotheses are not labelled
 scientifically rejected.
 
+## Closed technical qualification — ICME-R13A outcome-blind prep & feature qualification (2026-12-23; STOP)
+
+### E32 — ICME-R13A locked roles, allocations, 462 EEG-only feature caches, and control interfaces
+- **Label:** `CLOSED_TECHNICAL_QUALIFICATION` (outcome-blind preparation only; ZERO fMRI target access/fitting/scoring/R12G edits/R13B execution; `17/17 PASS`).
+- **Evidence:** `pilot/transfer/icme_r13a/R13A_READINESS_REPORT.md`, `R13A_PROPOSED_R13B_ANALYSIS_CONTRACT.md`, `R13A_TASK1_ROLE_AUDIT_AND_LOCK.json`, `R13A_TASK2_ALLOCATION_SUMMARY.json`, `R13A_TASK3_BATCH1_FP32_PARITY.json`, `R13A_TASK4_CONTROLS_SYNTHETIC.json`, `R13A_FINAL_INDEPENDENT_VERIFICATION_RECEIPT.json`.
+- **Key facts:** `ds003768` locked 10/12 (`B270`/`B180`, 360 `AG(2,3)` allocs/budget); `ds002725` locked 6/5 (`B360`/`B180`, 20 `N3` subsets + 2 deduplicated disjoint `N6` blocks, `p_min=0.0625`). `462/462` EEG-only caches (`repeat=0.0`; FP32 `b1 vs b8` `max_rel` `3.00e-7`/`6.63e-7`). Storage `0.156 GB`, GPU `~0.046 A6000-h`, downloads `0`.
+
 ## Closed technical qualification — ICME-R11G partial-coverage external qualification (2026-12-23; STOP)
 
 ### E31 — ICME-R11G partial-coverage qualification (`ds003768` Tier A/A/B, `ds002725` Tier C/C/C)

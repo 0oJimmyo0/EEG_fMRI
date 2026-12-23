@@ -1,0 +1,89 @@
+{
+  "schema": "icme-r13a-frozen-config-v1",
+  "stage": "ICME-R13A",
+  "version": "1.0",
+  "status": "FROZEN_OUTCOME_BLIND_PREPARATION",
+  "created_utc": "2026-12-23T19:50:00Z",
+  "branch": "codex/t0-transfer-r11b",
+  "expected_starting_head": "212c9d2e74aa8d444fa9670cf3e33ba4311030b6",
+  "datasets": {
+    "ds003768": {
+      "primary_budget": "B270",
+      "sensitivity_budget": "B180",
+      "secondary_coverage_check": "B360",
+      "role_source_r11g_budget": "B270",
+      "expected_train_core": 10,
+      "expected_dev_only": 4,
+      "expected_untouched_eval": 12,
+      "universes": 10,
+      "universe_size": 9,
+      "bibd": "AG(2,3)_12_blocks",
+      "allocations": ["N3", "N6", "N9"],
+      "tr_s": 2.1,
+      "tr_samples_200hz": 420,
+      "n_frames_total": 265,
+      "primary_support_len": 90,
+      "sensitivity_support_len": 60,
+      "eeg_arm": "ssp2",
+      "min_two_sided_signflip_p": 0.00048828125
+    },
+    "ds002725": {
+      "primary_budget": "B360",
+      "sensitivity_budget": "B180",
+      "intermediate_sensitivity": "B270",
+      "role_source_r11g_budget": "B360",
+      "expected_train_core": 6,
+      "expected_dev_only": 1,
+      "expected_untouched_eval": 5,
+      "n3_subsets": 20,
+      "n6_temporal_blocks": 2,
+      "n6_deduplication_required": true,
+      "allocations": ["N3", "N6"],
+      "n9_feasible": false,
+      "tr_s": 2.0,
+      "tr_samples_200hz": 400,
+      "n_frames_total": 866,
+      "primary_support_len": 120,
+      "sensitivity_support_len": 60,
+      "task_nuisance_columns": 55,
+      "task_nuisance_rank_observed": 53,
+      "scientific_role": "exploratory_shared_stimulus",
+      "min_two_sided_signflip_p": 0.0625
+    }
+  },
+  "representations": {
+    "core": ["C1", "C2", "F1", "F2"],
+    "random_seeds": [11, 23, 47, 89, 137],
+    "random_architectures": ["R1", "R2"],
+    "dims": {"C1": 380, "C2": 1140, "F1": 800, "F2": 800, "R1": 800, "R2": 800},
+    "channels_19": ["Fp1","Fp2","F7","F3","Fz","F4","F8","T7","C3","Cz","C4","T8","P7","P3","Pz","P4","P8","O1","O2"],
+    "history_samples": 3200,
+    "centering_samples_inclusive": 3201,
+    "highpass_hz": 0.5,
+    "sampling_hz": 200.0
+  },
+  "readout_interfaces": {
+    "alpha_grid_extended": [1e-7, 1e-6, 1e-5, 1e-4, 1e-3, 1e-2, 0.1, 1.0, 10.0, 100.0, 1000.0, 10000.0, 100000.0],
+    "alpha_grid_historical": [1e-7, 1e-6, 1e-5, 1e-4, 1e-3, 1e-2, 0.1, 1.0, 10.0, 100.0, 1000.0],
+    "arm_c_rho": 0.01,
+    "fixed_normalized_ridge_alpha": 100.0,
+    "null_predictors": ["zero", "training_mean"],
+    "r12g_diagnostic_status": "DOCUMENTED_INTERFACE_ONLY_NOT_IMPLEMENTED"
+  },
+  "resource_caps": {
+    "cpu_core_hours_max": 120.0,
+    "max_cpu_workers": 8,
+    "ram_gb_max": 48.0,
+    "gpu_a6000_hours_max": 6.0,
+    "max_gpus": 2,
+    "incremental_private_storage_bytes_max": 25000000000,
+    "new_downloads": 0
+  },
+  "boundaries": {
+    "no_fmri_target_access": true,
+    "no_real_fitting_or_scoring": true,
+    "no_r12g_modification_or_dependency": true,
+    "no_r13b_execution": true,
+    "explicit_stop_after_icme_r13a": true
+  }
+}

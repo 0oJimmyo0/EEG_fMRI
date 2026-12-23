@@ -6,6 +6,12 @@
 > log; historical entries below are preserved evidence/context, not current
 > authorization.
 
+## ICME-R13A COMPLETE (2026-12-23; explicit STOP after R13A)
+
+- Outcome-blind study preparation complete (`17/17 PASS`, `pilot/transfer/icme_r13a/R13A_READINESS_REPORT.md`); zero fMRI target access, fitting on real targets, scoring, R12G edits, downloads, or R13B execution.
+- Locked roles (zero cross-budget crossing; R11G manifests preserved): `ds003768` `B270`/`B180` 10/12 (360 `AG(2,3)` allocs/budget); `ds002725` `B360`/`B180` 6/5 (20 `N3` subsets + 2 deduplicated disjoint `N6` blocks, `p_min=0.0625`).
+- `462/462` EEG-only feature caches (`C1,C2,F1,F2,R1×5,R2×5` × 33, `repeat=0.0`, FP32 `b1 vs b8` `max_rel <= 6.63e-7`); Task 4 synthetic controls `13/13 PASS`; storage `0.156 GB`, GPU `~0.046 A6000-h`. **Explicit STOP after ICME-R13A.**
+
 ## ICME-R11G COMPLETE (2026-12-23; explicit STOP after R11G)
 
 - Partial-coverage qualification completed under unchanged technical/artifact/spatial/exposure gates (`40/40 PASS`, `pilot/transfer/icme_r11g/R11G_FINAL_REPORT.md`); all R11B–R11F decisions preserved unchanged.
