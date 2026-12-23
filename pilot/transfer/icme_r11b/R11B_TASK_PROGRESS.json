@@ -17,9 +17,25 @@
         "r11b_verify_task1.py"
       ]
     },
-    "task2_ds002725_feasibility": {"status": "NOT_STARTED"},
-    "task3_freeze_and_pilots": {"status": "NOT_STARTED"},
+    "task2_ds002725_feasibility": {
+      "status": "COMPLETE_INDEPENDENTLY_VERIFIED",
+      "decision": "CONDITIONALLY_METADATA_FEASIBLE_FOR_PILOT_GATE",
+      "verification": "pilot/transfer/icme_r11b/R11B_TASK2_INDEPENDENT_VERIFICATION_RECEIPT.json PASS 23/23",
+      "deliverables": [
+        "R11B_TASK2_DS002725_FEASIBILITY.md",
+        "R11B_DS002725_FEASIBILITY_SUMMARY.json",
+        "r11b_screen_ds002725.py",
+        "r11b_verify_task2.py"
+      ],
+      "blocking_pilot_gates": [
+        "dummy/extra volume offset and first-volume alignment from raw gradient/Status timing",
+        "gradient AAS + BCG suppression + neural preservation on real EDF",
+        "channel QC + valid contiguous B360/B720/B1440 support",
+        "R8/R9B registration/DiFuMo-64 extraction and nuisance replay"
+      ]
+    },
+    "task3_freeze_and_pilots": {"status": "NEXT"},
     "task4_conditional_cohort": {"status": "NOT_STARTED"}
   },
-  "next_action": "Task 2 ds002725 original publication/release inspection and prospective technical freeze."
+  "next_action": "Task 3 prospective technical protocol freeze before any EDF/BOLD/T1w signal payload access, then up to two deterministic classicalMusic pilots."
 }

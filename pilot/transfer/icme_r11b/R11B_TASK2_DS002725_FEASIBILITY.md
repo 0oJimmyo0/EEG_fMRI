@@ -1,0 +1,37 @@
+# ICME-R11B Task 2 — OpenNeuro ds002725 Feasibility Inspection
+
+**Stage:** ICME-R11B Task 2 (metadata/header/sidecar inspection only; no EDF signal samples or NIfTI voxel payload read)
+**Dataset pin:** OpenNeuro `ds002725` **v1.0.0**, snapshot commit `ee0e53a63685c3f9c55aedfee1a89456f64412cc`, DOI `10.18112/openneuro.ds002725.v1.0.0`, CC0; GitHub tag `1.0.0` verified at the same commit. Immediate public S3 access; no author contact or restricted application.
+**Primary publication:** Daly I. et al., *Scientific Reports* 9, 9415 (2019), DOI `10.1038/s41598-019-45105-2`, open access PMC6603018.
+**Feasibility status:** **`CONDITIONALLY_METADATA_FEASIBLE_FOR_PILOT_GATE`** — proceed to prospective Task 3 technical freeze and deterministic pilots; not yet qualified.
+
+## 1. Participants, release inventory and paired recordings
+- **21 nominal participants** (11 M / 10 F; age 20–29, mean 24.33 y), matching the primary publication.
+- **21/21 paired classicalMusic EEG EDF + BOLD recordings**; overall **105/105 paired runs** across five tasks (`classicalMusic`, `genMusic01`, `genMusic02`, `genMusic03`, `washout`), **21 T1w** structural scans, **0 fieldmap files**, **0 released EEG/imaging derivatives**.
+- Selective classicalMusic acquisition estimate: **3,759,788,048 B EDF + 3,649,140,017 B BOLD + 200,316,582 B T1w + ~3.81 MB sidecars ≈ 7.61 GB**, inside the 25 GB payload cap. Full release is 16,447,829,820 B; 1.54 GB is stimuli.
+- No deletion/missing pair in the pinned inventory; no documented prior payload access for this candidate (P7-A0 was metadata-only).
+
+## 2. EEG electrode mapping, units, reference and release format
+- All 105 EDF headers: **47 signals**, **1000 Hz**, 1-s records, identical channel label layout; first **31 EEG**, then **ECG**, **14 behavioral channels** (`ft_valance`, `ft_arousal`, `ft_x`, `ft_y`, `ft_ghostvalence`, `ft_ghostarousal`, `music`, `trialtype`, `sams_valence`, `sams_arousal`, `sams_valencert`, `sams_arousalrt`, `nback_stimuli`, `nback_keypress`), and **`Status`**.
+- All EDF channels have physical dimension **`uV`**; `eeg.json` reports `SamplingFrequency=1000`, `EEGReference="placed on FCz"`, `ECGChannelCount=1`, `EEGChannelCount=30`. The sidecar count is inconsistent with the actual EDF/channels TSV (31 EEG channels, 46 TSV rows missing the `Status` row); actual EDF labels/units are authoritative and documented.
+- **Exact standard-19 names are all present** in the 31-EEG layout. Zero-based EDF indices for frozen standard-19 order `[Fp1,Fp2,F7,F3,Fz,F4,F8,T7,C3,Cz,C4,T8,P7,P3,Pz,P4,P8,O1,O2]` are **`[0,1,10,2,16,3,11,12,4,17,5,13,14,6,18,7,15,8,9]`**. Twelve extra EEG labels are present (`Oz, FC1, FC2, CP1, CP2, FC5, FC6, CP5, CP6, TP9, TP10, POz`). Hardware reference FCz is preserved; no interpolation or re-reference is required for channel identity.
+- The paper describes 5000 Hz BrainAmp acquisition; the release EDF is 1000 Hz with behavioral/Status signals embedded. No author-preprocessed EEG derivatives are released; paper used Vision Analyzer AAS for gradient and BCG correction. Feasibility requires our frozen official MNE 1.13.2 cleaning path (`remove_fmri_gradient_artifact` / `GradientRemover` AAS, Allen et al. 2000; `find_ecg_events`; `compute_proj_ecg`) on raw EDF.
+
+## 3. TTL scanner triggers, alignment and dummy-volume status
+- `events.json` defines code **`10` = TTL pulse received from fMRI scanner**, code **`47` = TTL pulse relayed via experiment paradigm**, `1` = ExpStart, `768` = trial start, `265` = pulse artifact, `1283/1285` = ECG QRS markers. Code 10 is the scanner volume timing source; code 47 is not used for volume indexing (it has extra pulses and jitter).
+- All 105 runs have events TSV; code 10 intervals are exactly 2.0 s except two non-classical genMusic runs with long gaps. **All 21 classicalMusic runs have exact 2.0-s code-10 spacing** (`n10` 929–930; BOLD volumes 930–935; first code10 11.191–52.347 s; last 1869.191–1910.347 s; 12 trial-start markers per run).
+- **Dummy/extra-volume ambiguity:** clinical metadata only shows `nvol − n10 = 4` in 18/21 classical runs, `5` in 2/21, and `0` in 1/21. There is **no BIDS dummy-scan sidecar**. The leading-vs-trailing dummy/extra-volume position and lost-trigger explanation are **not resolvable from metadata**. A frozen pilot gate must verify alignment using the raw gradient-artifact onset/offset and/or `Status` channel timing; no outcome-based lag selection is allowed.
+
+## 4. MRI/registration/DiFuMo-64 compatibility and temporal support
+- **BOLD:** 105 runs, 104 with shape 64×64×37 and voxel 3×3×3.75 mm, TR 2.0 s; one run has 3×3×2 mm slice thickness anomaly (non-classical genMusic). All have qform_code=1, sform_code=2.
+- **T1w:** 21 scans, shape 256×256×176, voxel ~0.9766×0.9766×1.0 mm, qform_code=1, sform_code=2. **No fieldmaps** are released → no susceptibility distortion correction is possible; **no SliceTiming** sidecars → no slice-timing interpolation. R8/R9B direct EPI→MNI registration + nilearn 0.12.1 `NiftiMapsMasker` DiFuMo-64 path is a compatible candidate requiring pilot gate.
+- **Nominal temporal support:** classicalMusic runs have 930–935 volumes at TR 2.0 s, providing ≥480 frames plus 16-s pre-trigger history and AAS edge allowance under frozen windows. **B360 primary, B720/B1440 optional where post-QC contiguous support permits.** Other genMusic runs (~273–330 volumes) are not primary; washout (~32–36 volumes) is insufficient. Actual contiguous support after artifact/QC masking is a pilot gate.
+
+## 5. Task-conditioned framing, shared-stimulus confounding and frozen controls
+ds002725 is a **music-listening task-conditioned external extension**, not resting-state. All participants hear the **same classical/generated music set**, with pseudo-randomized trial order and continuous FEELTRACE affect reporting; stimulus-locked neural responses can create shared-stimulus confounding between EEG features and BOLD targets independent of individual coupling. To freeze in the Task 3 protocol for any future analysis:
+- **Nuisance controls:** trial-start/type and music-piece block regressors convolved with SPM double-gamma/HRF + temporal derivative (32-s kernel), FEELTRACE valence/arousal report channels where estimable, R8/R9B six rigid motion parameters + first derivatives + squares, run intercept/linear/quadratic trends, and reporting-only/music-only contrast indicators. Nuisance is fitted on target side without EEG features/outcomes.
+- **Temporal-specificity controls:** (i) within-run cyclic shifts of EEG/history relative to BOLD preserving trial/music block timing and autocorrelation; (ii) cross-participant stimulus-matched null pairing that preserves shared stimulus timing but breaks individual EEG–BOLD coupling; (iii) stimulus/trial-order-only predictor baseline; no post-outcome lag/offset selection. Primary evaluation remains participant-disjoint and never pools participants as independent n beyond participant-level inference.
+- **Disclosure:** task-only music/behavioral states; no rest baseline; shared music stimuli; no fieldmap/SDC; 1000-Hz release EDF; authors' raw original was 5000 Hz.
+
+## 6. Decision
+`CONDITIONALLY_METADATA_FEASIBLE_FOR_PILOT_GATE`. Proceed to Task 3: freeze full technical/eligibility/alignment/artifact/role/fallback protocol **before** any EDF/BOLD/T1w signal payload access, then execute up to two deterministic classicalMusic technical pilots. No scientific prediction, representation extraction or outcome inspection.

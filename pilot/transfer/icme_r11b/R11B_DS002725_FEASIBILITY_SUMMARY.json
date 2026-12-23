@@ -1,0 +1,297 @@
+{
+  "artifact_processing_feasibility": {
+    "authors_paper": "raw 5000 Hz original; Vision Analyzer AAS gradient+BCG correction, cleaned EEG not released",
+    "gradient_and_bcg_feasible": "plausible but unverified on real data; requires frozen pilot gates for gradient template residual, ECG QRS detection, BCG suppression, neural preservation and channel QC",
+    "official_reference_available": "MNE-Python 1.13.2 task-local install; mne.preprocessing.remove_fmri_gradient_artifact/GradientRemover AAS (Allen et al. 2000), find_ecg_events, compute_proj_ecg; source hash matches prior P7A2 manifest",
+    "release_format": "raw EDF 1000 Hz, 31 EEG+ECG+behavior+Status; no EEG derivatives"
+  },
+  "classification": {
+    "blocking_questions_for_pilots": [
+      "dummy/extra BOLD volume offset and exact first-volume alignment verified from raw gradient artifact/Status timing",
+      "gradient AAS and BCG suppression + neural preservation on real EDF",
+      "channel QC + contiguous B360/B720 support",
+      "R8/R9B registration/DiFuMo-64 extraction and nuisance replay"
+    ],
+    "decision": "Proceed to Task 3 prospective technical freeze and up to two deterministic classicalMusic pilots; no scientific prediction/outcome inspection.",
+    "status": "CONDITIONALLY_METADATA_FEASIBLE_FOR_PILOT_GATE"
+  },
+  "created_utc": "2026-12-23T02:42:50Z",
+  "dataset": "OpenNeuro ds002725 v1.0.0 (Daly et al. 2019 joint EEG-fMRI affective music listening)",
+  "edf_headers": {
+    "all_1000hz": true,
+    "all_1s_records": true,
+    "all_47_signals": true,
+    "behavioral_channels": 14,
+    "channels_tsv_row_counts": {
+      "46": 105
+    },
+    "ecg_index_zero_based": 31,
+    "eeg_count_first31": 31,
+    "eeg_json_sidecar_values": [
+      [
+        1000,
+        30,
+        1,
+        "placed on FCz"
+      ]
+    ],
+    "extra_eeg_labels": [
+      "Oz",
+      "FC1",
+      "FC2",
+      "CP1",
+      "CP2",
+      "FC5",
+      "FC6",
+      "CP5",
+      "CP6",
+      "TP9",
+      "TP10",
+      "POz"
+    ],
+    "labels_first31_eeg_then_ecg_behavior_status": [
+      "Fp1",
+      "Fp2",
+      "F3",
+      "F4",
+      "C3",
+      "C4",
+      "P3",
+      "P4",
+      "O1",
+      "O2",
+      "F7",
+      "F8",
+      "T7",
+      "T8",
+      "P7",
+      "P8",
+      "Fz",
+      "Cz",
+      "Pz",
+      "Oz",
+      "FC1",
+      "FC2",
+      "CP1",
+      "CP2",
+      "FC5",
+      "FC6",
+      "CP5",
+      "CP6",
+      "TP9",
+      "TP10",
+      "POz",
+      "ECG",
+      "...",
+      "nback_keypress",
+      "Status"
+    ],
+    "n": 105,
+    "physical_dimensions_uV_all_channels": true,
+    "reference_sidecar": "placed on FCz (hardware reference; no Cz/FCz data channel remapping required; 31 EEG channels retained relative to FCz)",
+    "sidecar_count_inconsistency": "eeg.json says EEGChannelCount=30 but channels.tsv has 46 rows and EDF has 31 EEG + ECG + 14 behavior + Status=47 signals",
+    "single_label_layout": true,
+    "standard19_edf_zero_based_indices": [
+      0,
+      1,
+      10,
+      2,
+      16,
+      3,
+      11,
+      12,
+      4,
+      17,
+      5,
+      13,
+      14,
+      6,
+      18,
+      7,
+      15,
+      8,
+      9
+    ],
+    "standard19_names_present_exact": true,
+    "status_channel_present_all": true
+  },
+  "inventory": {
+    "derivative_files": 0,
+    "fieldmap_files": 0,
+    "paired_subject_task_counts": {
+      "bold.nii.gz": {
+        "per_pair_distribution": {
+          "1": 105
+        },
+        "total": 105
+      },
+      "eeg.edf": {
+        "per_pair_distribution": {
+          "1": 105
+        },
+        "total": 105
+      }
+    },
+    "t1w_per_subject_distribution": {
+      "1": 21
+    },
+    "task_counts": {
+      "classicalMusic": 21,
+      "genMusic01": 21,
+      "genMusic02": 21,
+      "genMusic03": 21,
+      "washout": 21
+    }
+  },
+  "mri_headers": {
+    "bold_n": 105,
+    "bold_qform_sform_counts": {
+      "(1, 2)": 105
+    },
+    "bold_shapes_dims": {
+      "((64, 64, 37), (3.0, 3.0, 2.0, 2.0))": 1,
+      "((64, 64, 37), (3.0, 3.0, 3.75, 2.0))": 104
+    },
+    "bold_tr_s_values": [
+      2.0
+    ],
+    "difumo64_compatibility": "compatible candidate via R8/R9B direct EPI->MNI registration + nilearn 0.12.1 NiftiMapsMasker DiFuMo-64; pilot registration/ROI gate required",
+    "fieldmaps": "none released; no susceptibility-distortion correction possible without external data; disclose limitation",
+    "slice_timing": "no SliceTiming in release sidecars; no slice-timing interpolation in frozen R8/R9B path",
+    "t1w_n": 21,
+    "t1w_qform_sform_counts": {
+      "(1, 2)": 21
+    },
+    "t1w_shape_counts": {
+      "(256, 256, 176)": 21
+    },
+    "t1w_zoom_counts": {
+      "(0.9766, 0.9766, 1.0)": 21
+    }
+  },
+  "participants": {
+    "age_max": 29,
+    "age_mean": 24.333,
+    "age_min": 20,
+    "nominal": 21,
+    "sex_counts": {
+      "F": 10,
+      "M": 11
+    }
+  },
+  "release_pin": {
+    "access": "public S3/GitHub; no author contact or restricted application",
+    "dataset_id": "ds002725",
+    "doi": "10.18112/openneuro.ds002725.v1.0.0",
+    "github_tag_verified": "1.0.0",
+    "license": "CC0",
+    "primary_publication": "Daly et al. Sci Rep 9, 9415 (2019), DOI 10.1038/s41598-019-45105-2, PMC6603018",
+    "provider": "OpenNeuro",
+    "snapshot_commit": "ee0e53a63685c3f9c55aedfee1a89456f64412cc",
+    "version": "1.0.0"
+  },
+  "schema": "icme-r11b-ds002725-feasibility-v1",
+  "scope_guards": {
+    "no_author_contact": true,
+    "no_outcome_or_prediction": true,
+    "no_restricted_access": true,
+    "no_signal_payload_read": true
+  },
+  "selective_payload_and_resources": {
+    "cohort_estimate": "21 subjects classical selective ~7.61 GB (<25 GB cap); full release 16.45 GB if ever required",
+    "cpu_storage_feasibility": "projected within 100 CPU-h / 60 GB private storage using <=8 workers (<=4 while R11 concurrent); benchmark in first pilot",
+    "payload_estimates_bytes": {
+      "all_bold_bytes": 7074124658,
+      "all_eeg_bytes": 7628356240,
+      "all_sidecar_metadata_bytes": 3808964,
+      "classical_bold_bytes": 3649140017,
+      "classical_edf_bytes": 3759788048,
+      "classical_selective_edf_bold_t1w_sidecars_bytes": 7613053611,
+      "full_release_bytes": 16447829820,
+      "stimuli_bytes": 1541186547,
+      "t1w_bytes": 200316582
+    },
+    "pilots_estimate": "2 subjects x classical EDF+BOLD+T1w+metadata ~0.73 GB plus shared metadata"
+  },
+  "stage": "ICME-R11B Task2",
+  "synchronization": {
+    "all_105_event_files": true,
+    "classical_code10_spacing_exact_2s_all": true,
+    "classical_first10_range_s": [
+      11.191,
+      52.347
+    ],
+    "classical_last10_range_s": [
+      1869.191,
+      1910.347
+    ],
+    "classical_n10_minmax": [
+      929,
+      930
+    ],
+    "classical_nvol_minmax": [
+      930,
+      935
+    ],
+    "classical_nvol_minus_n10_counts": {
+      "0": 1,
+      "4": 18,
+      "5": 2
+    },
+    "classical_runs": 21,
+    "classical_trial_starts_per_run": {
+      "12": 21
+    },
+    "code10_spacing_runs_not_exact_2s_by_task": {
+      "genMusic01": 2
+    },
+    "dummy_volume_status": "UNRESOLVED_FROM_METADATA_ONLY; 18/21 classical runs have nvol=n10+4, 2 have +5, 1 has 0; leading vs trailing dummy/extra-volume position and lost-trigger explanation require pilot gradient-artifact/Status-channel timing verification; no dummy sidecar exists",
+    "ecg_codes": [
+      "1283",
+      "1285"
+    ],
+    "event_code_definitions": {
+      "1": "ExpStart",
+      "10": "TTL",
+      "1283": "ecg:Q-wave-onset, QRS-onset",
+      "1285": "ecg:S-wave-onset, S-wave-peak",
+      "265": "Artifact:pulse",
+      "34053": "unused",
+      "47": "TTL-relay",
+      "768": "Trial start"
+    },
+    "exp_start_code": "1",
+    "first_volume_alignment_status": "ttl_event_spacing_verified; absolute volume0-to-EEG mapping and dummy offset prospective pilot gate (frozen rule, no outcome selection)",
+    "pulse_artifact_code": "265",
+    "scanner_ttl_code": "10",
+    "trial_start_code": "768",
+    "ttl_relay_code": "47",
+    "ttl_relay_not_used_for_volume_index": true
+  },
+  "task_conditioned_framing": {
+    "future_evaluation": "task-conditioned only; not uninterrupted resting-state replication",
+    "nuisance_controls_to_freeze": [
+      "trial-type / trial-start block regressors + SPM HRF and derivatives",
+      "music-piece/trial nuisance and continuous FEELTRACE valence/arousal report channels (if used)",
+      "six R8/R9B motion parameters + derivatives + squares",
+      "run intercept/linear/quadratic trends",
+      "probe-free / reporting-only control contrast where estimable"
+    ],
+    "shared_stimulus_confounding": "all participants hear the same classical/generated music set; music-evoked BOLD and EEG share stimulus-driven variance; trial order pseudo-randomized; no independent resting baseline",
+    "temporal_specificity_controls_to_freeze": [
+      "within-run cyclic EEG/history shifts preserving trial/music block timing and autocorrelation",
+      "cross-participant stimulus-matched null pairing preserving shared music/stimulus timing while breaking individual EEG-BOLD coupling",
+      "stimulus/trial-order-only baseline predictor",
+      "no outcome-based lag/offset selection"
+    ],
+    "type": "music-listening task-conditioned external extension (not resting-state)"
+  },
+  "temporal_support_nominal": {
+    "B360_B720_B1440_nominal": "classical run 930-935 volumes at TR2.0 provides >=480 frames plus 16-s history and AAS edge allowance; B360 primary, B720/B1440 optional where post-QC contiguous support permits; actual support requires pilot/cohort QC",
+    "classical_volumes_range": [
+      930,
+      935
+    ],
+    "other_tasks": "genMusic runs ~273-330 volumes support B360/B720 nominally but are not primary; washout ~32-36 volumes insufficient; classicalMusic prioritized as predeclared"
+  }
+}
