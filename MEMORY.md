@@ -1,6 +1,11 @@
-# MEMORY.md — EEG-fMRI Transfer Track (`codex/t0-transfer`)
+# MEMORY.md — EEG-fMRI Transfer Track (`codex/t0-transfer`; R11B worktree `codex/t0-transfer-r11b`)
 
 Concise working memory only. Authoritative: [CURRENT_STAGE.md](CURRENT_STAGE.md); details: [docs/EVIDENCE_REGISTRY.md](docs/EVIDENCE_REGISTRY.md), [docs/RESEARCH_HISTORY.md](docs/RESEARCH_HISTORY.md), [docs/SCRIPT_REGISTRY.md](docs/SCRIPT_REGISTRY.md), [pilot/transfer/TRANSFER_PROGRESS.md](pilot/transfer/TRANSFER_PROGRESS.md), [PROJECT_SCOPE.md](PROJECT_SCOPE.md), [AGENTS.md](AGENTS.md). Every session/compaction read CURRENT_STAGE.md and activate `source-driven-development`, `verification-before-completion`, `systematic-debugging`.
+
+## 0. Current stage — ICME-R11B Third Independent Dataset Qualification (IN PROGRESS)
+- Worktree `.work/t0-transfer-r11b`, branch `codex/t0-transfer-r11b`, verified base HEAD `2dc07b088c270f14a543bfa918c0cc53ed22fe08`; R11 concurrent worktree/jobs untouched.
+- **Task 1 Gallego-Rudolf Mendeley v2 screening CLOSED:** `TECHNICAL_NO_GO_SCREENING_BLOCKERS` — 160 embedded EEGLAB `.set` headers all have 0 events/0 urevents; generic E1..E32+ECG with GSN-HydroCel-32 loc file (36 lines) and reference-only Cz, no exact standard-19 data set; only 19 session-1 simultaneous resting BOLD participants; licence v2 CC BY vs embedded PDDL v1/DOI v1 conflict. Public deliverables under `pilot/transfer/icme_r11b/`; independent verifier PASS 27/27; no Gallego signal payload acquired.
+- **Next:** Task 2 ds002725 `ClassicalMusic` priority feasibility; then prospective freeze before pilots. Resources so far ≤0.081 GB payload / ~0.35 GB private storage / <0.2 CPU-h / GPU 0.
 
 ## 1. Current stage — ICME-R10 complete (STOP after R10)
 
