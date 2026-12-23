@@ -300,3 +300,61 @@ def channel_qc(eeg200_uv, sfreq, cfg):
             "channel_rms_min_median_max": [float(np.min(rms)), med, float(np.max(rms))],
             "rms_threshold": thr, "bands_unfiltered_1_45": bands, "median_unfiltered_std_uv": med_std,
             "neural_gate_pass": neural_ok, "eeg15_uv": eeg15}
+
+def edge_dummy_alignment_v2(raw_std19_uv, fs, trig_samples, bold_nvol, cfg):
+    """Amendment V2 alignment: count artifact-bearing leading dummy volumes at record edge.
+    Frozen 0.1-s first-difference block RMS p; central median+6*IQR threshold; volume is
+    artifact-bearing if fraction of blocks > threshold is >=0.25. Requires contiguous suffix
+    immediately before first TTL; m = artifact-bearing leading count; trailing = d - m.
+    """
+    x = np.asarray(raw_std19_uv, dtype=np.float64)
+    if x.ndim != 2 or x.shape[0] != 19: raise ValueError("raw std19 shape")
+    fs = float(fs); block = int(round(0.1 * fs)); n = x.shape[1]; nb = n // block
+    blocks = x[:, :nb * block].reshape(19, nb, block)
+    d1 = np.diff(blocks, axis=2)
+    p = np.median(np.sqrt(np.mean(d1 ** 2, axis=2)), axis=0)
+    cent = p[nb // 4: nb - nb // 4]
+    med = float(np.median(cent)); iqr = float(np.percentile(cent, 75) - np.percentile(cent, 25))
+    thr = med + 6.0 * iqr
+    n10 = len(trig_samples); d = int(bold_nvol) - n10
+    max_d = int(cfg["alignment_and_dummy_contract"]["volume_count"]["max_extra_volumes_d"])
+    if d < 0 or d > max_d:
+        return {"ok": False, "status": "FAIL_EXTRA_VOLUME_COUNT", "d": d, "n_ttl": n10, "bold_nvol": int(bold_nvol),
+                "central_median": med, "central_iqr": iqr, "edge_threshold": thr}
+    t_first = float(trig_samples[0]) / fs; TR = 2.0
+    # evaluate leading volume slots 1..max(d+2,1) but only need 1..d
+    slots = []
+    for k in range(1, max(d, 1) + 1):
+        t0 = t_first - k * TR; t1 = t_first - (k - 1) * TR
+        i0 = int(round(t0 / 0.1)); i1 = int(round(t1 / 0.1))
+        if i0 < 0 or i1 > nb:
+            slots.append({"k_before_first": k, "t0_s": t0, "t1_s": t1, "fraction_high": None, "artifact_bearing": False, "out_of_range": True})
+            continue
+        frac = float(np.mean(p[i0:i1] > thr))
+        slots.append({"k_before_first": k, "t0_s": t0, "t1_s": t1, "fraction_high": frac, "artifact_bearing": bool(frac >= 0.25)})
+    if d == 0:
+        any_art = any(bool(s["artifact_bearing"]) for s in slots)
+        if any_art:
+            return {"ok": False, "status": "FAIL_UNEXPECTED_LEADING_ARTIFACT_WITH_D0", "d": 0, "n_ttl": n10,
+                    "bold_nvol": int(bold_nvol), "central_median": med, "central_iqr": iqr, "edge_threshold": thr, "leading_slots": slots}
+        m = 0; trail = 0
+    else:
+        # require contiguous artifact suffix immediately before first TTL: slots 1..m true then rest false
+        flags = [bool(s["artifact_bearing"]) for s in slots]
+        m = 0
+        while m < len(flags) and flags[m]: m += 1
+        if m == 0:
+            return {"ok": False, "status": "FAIL_NO_LEADING_ARTIFACT_DUMMY", "d": d, "n_ttl": n10, "bold_nvol": int(bold_nvol),
+                    "central_median": med, "central_iqr": iqr, "edge_threshold": thr, "leading_slots": slots}
+        if any(flags[m:]):
+            return {"ok": False, "status": "FAIL_NONCONTIGUOUS_LEADING_ARTIFACT", "d": d, "n_ttl": n10, "bold_nvol": int(bold_nvol),
+                    "central_median": med, "central_iqr": iqr, "edge_threshold": thr, "leading_slots": slots}
+        if m > d:
+            return {"ok": False, "status": "FAIL_LEADING_ARTIFACT_EXCEEDS_D", "d": d, "m_leading": m, "n_ttl": n10, "bold_nvol": int(bold_nvol),
+                    "central_median": med, "central_iqr": iqr, "edge_threshold": thr, "leading_slots": slots}
+        trail = d - m
+    return {"ok": True, "status": "PASS_UNIQUE_ALIGNMENT_V2", "rule": "edge_artifact_leading_dummy_count_v2",
+            "central_median": med, "central_iqr": iqr, "edge_threshold": thr, "leading_slots": slots,
+            "d": d, "n_ttl": int(n10), "bold_nvol": int(bold_nvol), "m_leading": int(m), "d_trailing": int(trail),
+            "analyzed_bold_volume_indices": [int(m), int(m + n10 - 1)], "effective_analyzed_volumes": int(n10),
+            "final_trigger_to_bold_rule": "trigger k -> BOLD volume m+k for k=0..n_ttl-1; trailing/extra volumes outside range excluded"}

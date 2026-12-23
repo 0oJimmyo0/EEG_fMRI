@@ -39,4 +39,9 @@ def check_freeze():
         got = sha256_file(p)
         if got != expected:
             raise RuntimeError(f"FROZEN_FILE_HASH_MISMATCH {rel} {got} != {expected}")
+    for rel, meta in man.get("amendments", {}).items():
+        p = HERE / rel
+        got = sha256_file(p)
+        if got != meta["sha256"]:
+            raise RuntimeError(f"AMENDMENT_HASH_MISMATCH {rel} {got} != {meta['sha256']}")
     return cfg, man
