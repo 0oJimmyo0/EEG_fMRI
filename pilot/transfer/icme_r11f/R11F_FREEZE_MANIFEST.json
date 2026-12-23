@@ -1,0 +1,35 @@
+{
+  "schema": "icme-r11f-freeze-manifest-v1",
+  "status": "FROZEN_BEFORE_NEW_SIGNAL_ACCESS",
+  "created_utc": "2026-12-23T00:00:00Z",
+  "frozen_files": {
+    "pilot/transfer/icme_r11f/R11F_FROZEN_CONFIG.json": "f6df30795d6b31326048ebb3d5bce92d01c05156e694c2c9b5564e7700ff6999",
+    "pilot/transfer/icme_r11f/R11F_TECHNICAL_PROTOCOL_V1.md": "4b58dd7fdf5c75992837c70fd99a13e535760ad3a6859f565ecc848f2492281c",
+    "pilot/transfer/icme_r11f/r11f_common.py": "f44a6dac453a100564797d1f2f5d72cba603d3a849eafb244c1a72286bb5bf26",
+    "pilot/transfer/icme_r11f/r11f_prepare_allowlist.py": "c94d0c9e6b9ebb77f58a4c4403e2e5c98e6a1f5605670b06c8182143137b0cb4",
+    "pilot/transfer/icme_r11f/r11f_fetch_payload.py": "ccc410157bc744c803eff8577b74a9e5820de3e1a5ba8c527d5ccff544dc01e7",
+    "pilot/transfer/icme_r11f/r11f_eeg_lib.py": "99943f1f9b45a57557af10d5c69242e804c47d87a6c7b67a2fe8d81798e9f9bc",
+    "pilot/transfer/icme_r11f/r11f_eeg_stage.py": "5bcec18145da4d6a8e988e21e2ce442bf466dcfe41b0a660a2c86c5e69ff7937",
+    "pilot/transfer/icme_r11f/r11f_synthetic.py": "da509519607f1b98d070a1ad172b944f947fc9e9dfeb5a5adfb13b8bb3ec582c",
+    "pilot/transfer/icme_r11f/r11f_spatial_stage.py": "36b0bd0816807854f3754a8a192945b4c6c0612b0b91711401991428d17adf0f",
+    "pilot/transfer/icme_r11f/r11f_aggregate.py": "29efdd0a87130e18188e551ffa10df30da8d8b6a5db7fbc4ff3c7c0b439b63a9"
+  },
+  "note": "Frozen before synthetic qualification and any new run-2 signal payload; no participant IDs/private checksums in public manifest.",
+  "repair_records": [
+    {
+      "id": "pre_payload_001_version_note",
+      "reason": "record actual spatial env nilearn0.12.0/nibabel5.3.2/SimpleITK2.5.7 and runtime_versions output after exposed-pilot registration qualification; no protocol/threshold/method change; original config/protocol/spatial script archived in private attempts",
+      "before_new_signal_payload": true
+    },
+    {
+      "id": "repair001_vhdr_comment_parser",
+      "reason": "parse_vhdr captured VHDR comment line starting ; Ch<Channel number>=... as first channel; fixed parser to skip ; comments and accept only ChN channel lines; no signal result computed before repair; no protocol/threshold change; original preserved in attempts_r11f_eeg_lib_v1_before_repair001.py and private attempts",
+      "before_signal_result": true
+    },
+    {
+      "id": "repair002_eeg_stage_numpy_import",
+      "reason": "r11f_eeg_stage.py omitted numpy import used when saving private npz; all six aliases failed at save before public result; fixed import only, no method/threshold change; original preserved in attempts_r11f_eeg_stage_v1_before_repair002.py",
+      "before_public_result": true
+    }
+  ]
+}

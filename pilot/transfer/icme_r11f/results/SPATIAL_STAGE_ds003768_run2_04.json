@@ -1,0 +1,191 @@
+{
+  "alias": "ds003768_run2_04",
+  "all_spatial_core_pass": true,
+  "anatomy_checks": {
+    "fieldmap_echo_number": 2,
+    "fieldmap_echo_time_s": 0.00738,
+    "fieldmap_finite": true,
+    "fieldmap_matches_bold_grid": true,
+    "fieldmap_shape": [
+      80,
+      80,
+      35
+    ],
+    "fieldmap_tr_s": 0.4,
+    "fieldmap_zooms": [
+      3.0,
+      3.0,
+      4.000002861022949
+    ],
+    "sdc_status": "not applied: released fieldmap JSON is EchoNumber 2 only with no Units/phase-difference/B0 companion; not established as SDC-usable",
+    "slice_timing_status": "not interpolated: SliceTiming present but R8/R9B/ICME direct spatial path preserves volume timing; disclosed limitation",
+    "t1_finite": true,
+    "t1_nonzero_fraction": 0.7261617183685303,
+    "t1_shape": [
+      192,
+      256,
+      256
+    ],
+    "t1_te_s": 0.00228,
+    "t1_tr_s": 2.3,
+    "t1_zooms": [
+      0.9999985098838806,
+      1.0,
+      1.0
+    ]
+  },
+  "arms": {
+    "obs3": {
+      "all_pass": true,
+      "eeg_all_eeg_pass": true,
+      "spatial_core_pass": true,
+      "support": true
+    },
+    "ssp2": {
+      "all_pass": false,
+      "eeg_all_eeg_pass": false,
+      "spatial_core_pass": true,
+      "support": false
+    }
+  },
+  "independent_ls_recompute": {
+    "finite_recomputed": true,
+    "max_abs_diff": 163.27852469612844,
+    "method": "pinv(Mmask_crop) @ Y_mask",
+    "recomputed_shape": [
+      265,
+      64
+    ],
+    "relative_frobenius_diff": 1.2356960446762564e-05,
+    "scale_aware_abs_tolerance": 2347.882,
+    "status": "verified",
+    "union_mask_voxels": 131238
+  },
+  "motion_qc": {
+    "all_pass": true,
+    "checks": {
+      "all_transforms_finite": true,
+      "at_least_95pct_no_degradation": true,
+      "max_rotation_lt_10deg": true,
+      "max_translation_lt_10mm": true
+    },
+    "elapsed_seconds": 82.68222713470459,
+    "finite": true,
+    "fraction_volumes_corr_not_degraded_gt_0.02": 1.0,
+    "max_rotation_deg": 0.5391901810153699,
+    "max_translation_mm": 0.7891152384408148,
+    "n_volumes": 265
+  },
+  "nuisance_summary": {
+    "closure_max_abs": 0.0,
+    "column_groups": [
+      "motion24",
+      "trend3"
+    ],
+    "columns": 27,
+    "fit": "OLS target-side only; no task/behavioral channels in rest release",
+    "n_frames": 265,
+    "rank": 27,
+    "residual_finite": true,
+    "singular_values_min_max": [
+      4.730811886727765e-06,
+      18.28060961704361
+    ],
+    "variance_explained_fraction": 0.4754416187300202
+  },
+  "registration_qc": {
+    "all_pass": true,
+    "atlas_coverage": {
+      "every_map_ge1_valid_voxel": true,
+      "median_ge_0.5": true,
+      "median_positive_weight_coverage": 0.9999694190609998,
+      "min_coverage": 0.6897359366665167
+    },
+    "brain_mask_dice": 0.9470410129369667,
+    "checks": {
+      "affine_det_in_0.25_4": true,
+      "affine_rotation_lt_45deg": true,
+      "affine_translation_lt_100mm": true,
+      "brain_mask_dice_ge_0.35": true,
+      "bspline_jacobian_min_gt_0.1": true,
+      "bspline_max_disp_le_20mm": true,
+      "nmi_final_ge_affine_minus_1e-4": true,
+      "nmi_final_gt_pre": true
+    },
+    "nmi_affine": 0.2684401445883543,
+    "nmi_final": 0.28157595517823414,
+    "nmi_pre_identity": 0.11717615375273832,
+    "plausibility": {
+      "affine_determinant": 0.6942366090746196,
+      "affine_matrix": [
+        [
+          0.8915195164423242,
+          -0.013786426528113219,
+          -0.013522134309037653
+        ],
+        [
+          0.02579614921981339,
+          0.9075943498661938,
+          0.2569292687843879
+        ],
+        [
+          0.010434473319687401,
+          -0.22146609792639013,
+          0.794743415822491
+        ]
+      ],
+      "affine_polar_rotation_matrix": [
+        [
+          0.9996635606454638,
+          -0.019299418678633527,
+          -0.01732910719859506
+        ],
+        [
+          0.023268210468303366,
+          0.96247767738643,
+          0.2703614449481021
+        ],
+        [
+          0.011461060127070492,
+          -0.270673702031597,
+          0.962602924953625
+        ]
+      ],
+      "affine_rotation_deg": 15.767542866469778,
+      "affine_singular_values": [
+        0.9439171675697129,
+        0.8914496994212227,
+        0.8250433795736541
+      ],
+      "affine_translation_mm": 34.03638638163476,
+      "bspline_jacobian_det_max": 1.2214496175311647,
+      "bspline_jacobian_det_min": 0.9280569486919978,
+      "bspline_jacobian_points_checked": 1872,
+      "bspline_max_displacement_mm": 7.276721011703432
+    }
+  },
+  "roi_metrics": {
+    "composite_transform_order_verified": true,
+    "coordinate_equivalence_max_abs_inbounds": 0.0,
+    "extraction_seconds": 5.249254941940308,
+    "finite": true,
+    "mapped_outside_native_fov_mask_fraction": 0.0,
+    "max": 2347882.0,
+    "min": 872257.625,
+    "shape": [
+      265,
+      64
+    ],
+    "std_max": 18227.49517099193,
+    "std_min": 4125.555081404799,
+    "zero_variance_rois": 0
+  },
+  "runtime_versions": {
+    "SimpleITK": "2.5.7",
+    "nibabel": "5.3.2",
+    "nilearn": "0.12.0"
+  },
+  "stage": "task2_screen",
+  "status": "PASS_SPATIAL_STAGE",
+  "wall_seconds": 125.7
+}

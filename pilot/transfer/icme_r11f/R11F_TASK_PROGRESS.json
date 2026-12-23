@@ -1,0 +1,64 @@
+{
+  "schema": "icme-r11f-task-progress-v1",
+  "stage": "ICME-R11F",
+  "branch": "codex/t0-transfer-r11b",
+  "starting_head": "087a85c1f56a4913edcd4a285d7ee8280c7bc31b",
+  "status": "COMPLETE_STOP_NO_GO_TASK2_SCREEN",
+  "tasks": {
+    "task1_protocol_freeze": {
+      "status": "COMPLETE_FROZEN_BEFORE_NEW_SIGNAL",
+      "deliverables": [
+        "R11F_FROZEN_CONFIG.json",
+        "R11F_TECHNICAL_PROTOCOL_V1.md",
+        "R11F_FREEZE_MANIFEST.json",
+        "R11F_TASK1_SELECTION_AND_ALLOWLIST_SUMMARY.json",
+        "R11F_SYNTHETIC_QUALIFICATION_RESULTS.json"
+      ],
+      "unexposed_rest_run2_participants": 30,
+      "prior_exposed_pilots_excluded": 3,
+      "screen_aliases": 6,
+      "continuation_aliases": 24,
+      "preflight_task2_payload_bytes": 1677616016,
+      "preflight_all30_unique_payload_bytes": 8410069838,
+      "synthetic_obs3_pass": false,
+      "synthetic_ssp2_pass": true,
+      "repairs": ["001_vhdr_comment_parser", "002_eeg_stage_numpy_import"],
+      "pre_payload_version_note": "spatial nilearn0.12.0/nibabel5.3.2/SimpleITK2.5.7 recorded; no method/threshold change"
+    },
+    "task2_six_participant_screen": {
+      "status": "COMPLETE_STOP_NO_GO",
+      "deliverables": [
+        "R11F_TASK2_SCREEN_RESULTS.json",
+        "R11F_TASK2_SCREEN_REPORT.md",
+        "results/EEG_STAGE_*.json",
+        "results/SPATIAL_STAGE_*.json"
+      ],
+      "payload_objects": 58,
+      "payload_bytes": 1677616016,
+      "n_screened": 6,
+      "spatial_core_pass": 6,
+      "obs3_real_pass_count": 3,
+      "ssp2_real_pass_count": 2,
+      "common_real_pass_count": 2,
+      "obs3_qualified_pass_count": 0,
+      "ssp2_qualified_pass_count": 2,
+      "common_qualified_pass_count": 0,
+      "progression_decision": "STOP_NO_GO_TASK2_SCREEN",
+      "continuation_authorized": false,
+      "note": "OBS3 real 3/6 but existing synthetic neural-retention gate FAIL (broadband 0.587/0.646, alpha 0.257/0.343); SSP2 synthetic-qualified but real 2/6<3; no threshold relaxation."
+    },
+    "task3_conditional_cohort": {
+      "status": "NOT_TRIGGERED_TASK2_NO_GO",
+      "remaining_24_payload_bytes_acquired": 0,
+      "cohort_caches": 0,
+      "eligibility_manifests": 0,
+      "frozen_roles": 0,
+      "qualification_tier": "NOT_REACHED_NO_GO_AT_TASK2; Tier_A/B/C not assigned",
+      "note": "No further participant acquisition; six-screen private caches/receipts remain isolated; no scientific prediction/outcome inspection."
+    }
+  },
+  "final_verification": "R11F_FINAL_INDEPENDENT_VERIFICATION_RECEIPT.json",
+  "resource_ledger": "R11F_RESOURCE_LEDGER.md",
+  "final_report": "R11F_FINAL_REPORT.md",
+  "stop": "Explicit STOP after ICME-R11F; no additional dataset searches/R12."
+}

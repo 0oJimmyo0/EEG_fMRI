@@ -1,0 +1,24 @@
+# ICME-R11F Final Report — ds003768 Rest Run-2 Prospective Qualification
+
+**Final decision:** **`NO-GO_TASK2_SCREEN; STOP AFTER ICME-R11F`** (`STOP_NO_GO_TASK2_SCREEN`). **No independent primary or supplementary methodological validation cohort was qualified under the frozen gates.**
+
+## Task 1 — Protocol/selection freeze before new signal access
+- Froze `R11F_TECHNICAL_PROTOCOL_V1.md`, `R11F_FROZEN_CONFIG.json`, `R11F_FREEZE_MANIFEST.json` and all executable/public scripts before new run-2 signal payload; all six prior exposed P7A1A pilot participants excluded completely from new cohort; 30 unexposed participants rest **run-2 only** ordered deterministically (`SHA256("icme-r11f-screen|20261223|"+participant_id)`); first six screen aliases `ds003768_run2_01..06`; remaining 24 continuation aliases `07..30` frozen but **not acquired**.
+- Preflight exact allowlist: Task2 six screen **58 objects / 1,677,616,016 B**; all-30 unique **8,410,069,838 B** (<25 GB); no signal payload downloaded before freeze. Public selection summary contains aliases/counts only; exact IDs/checksums remain private.
+- Pre-payload qualifications: synthetic seeds 7101/7102 OBS3+ICA **neural-retention FAIL** (preserved) vs SSP2+ICA **PASS**; spatial implementation check on already-exposed P7A1A pilot only confirmed direct mean-EPI→MNI registration PASS (not new cohort data). Recorded actual spatial environment nilearn0.12.0/nibabel5.3.2/SimpleITK2.5.7. Repairs 001 VHDR comment parser and 002 missing numpy import in EEG stage preserved as failed attempts before public results; no methodology/threshold changes.
+
+## Task 2 — Initial six screen result
+- Selective acquisition PASS exact allowlist **58 objects / 1,677,616,016 B**; both frozen EEG arms (`OBS3+ICA` primary/source-derived and `SSP2+ICA` sensitivity) applied independently; spatial feasibility run for all six.
+- **Spatial:** 6/6 spatial core PASS: motion QC, direct mean analyzed-EPI→MNI R8/R9B registration, full DiFuMo-64 ROI extraction with independent direct-LS verified, resting motion24+trend3 nuisance rank27 finite/closure pass; BOLD shape [80,80,35,286], analyzed interior volumes 10..274 (265), TR2.1; T1w/fieldmap geometry finite/checked. No SDC (released fieldmap EchoNumber-2 only lacking units/phase-pair) and no slice-timing interpolation; disclosed limitations.
+- **OBS3+ICA:** real-data gates pass **3/6** (aliases 02,04,06); failures alias01 BCG INPS 3.90<4.0; alias03 BCG INPS 2.64 & support96<120; alias05 BCG INPS 2.69 & support66<120. **Existing synthetic neural-retention gate FAILED** (broadband 0.587/0.646, alpha 0.257/0.343; synthetic support 69/95): under frozen protocol OBS3 is reported but not synthetic-qualified, so qualified progression count **0/6**.
+- **SSP2+ICA:** real-data gates pass **2/6** (aliases 02,06); failures alias01 BCG ratio0.357>0.30; alias03 cleaned Fp1/Fp2 channel QC; alias04 support110<120; alias05 support94<120. Synthetic-qualified **PASS** both seeds; qualified progression count **2/6 (<3)**.
+- **Common real passing cohort:** 2/6 (aliases 02,06); common synthetic-qualified cohort 0/6. Wilson 95% CI yield: SSP2 0.333 [0.097,0.700], projected 30-total point 10.0 range4.3–18.8; OBS3 real 0.50 [0.188,0.812] point15 range7.5–22.5 but synthetic-disqualified. Under frozen progression rule neither synthetic-qualified arm reaches **≥3/6** → **STOP_NO_GO_TASK2_SCREEN**.
+- **Pipeline-specific eligibility / common cohort / tier:** OBS3 qualified-eligible 0/6, SSP2 qualified-eligible 2/6, common qualified 0/6, common real 2/6; **Tier A/B/C not reached** (Task3 continuation not authorized/triggered; below-10/no-go threshold applies to Task2 progression stop). No cohort caches, eligibility manifests or frozen roles prepared; no participant-specific selection or threshold relaxation.
+
+## Task 3 — Not triggered
+No remaining-24 acquisition, no additional processing/caches/manifests/roles; zero additional payload. Existing six-screen private caches/receipts remain isolated under R11F private root; no scientific prediction/representation extraction/outcome inspection.
+
+## Resources, limitations and verification
+- Payload **1,677,616,016 B** (<25 GB); remaining24/all30 not acquired. Incremental private storage **3,137,929,236 B** (~3.14 GB, <50 GB). CPU conservative ~0.6 core-hours (<120); max 4 concurrent CPU workers (≤8), RAM <8 GB, GPU 0. See `R11F_RESOURCE_LEDGER.md`.
+- Limitations: only six screened; rest run-2 only; synthetic OBS3 neural attenuation preserved; SSP2 2/6 real and common 2/6; failure modes include BCG suppression/INPS, channel QC, and B360 support; no SDC/phase-pair fieldmap, no slice-timing interpolation, no WM/CSF/global/physiological confounds; direct EPI→MNI with T1w geometry checked only. No methodological validation claim.
+- Independent final verification receipt `R11F_FINAL_INDEPENDENT_VERIFICATION_RECEIPT.json`: **PASS 37/37**. Explicit **STOP after ICME-R11F; no additional dataset searches/R12**.

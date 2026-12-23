@@ -1,0 +1,9 @@
+# ICME-R11F Repair / Failed-Attempt Record
+
+All originals/private copies preserved; no gate threshold, method or protocol relaxation.
+
+1. **Repair 001 — VHDR comment parser** (`r11f_eeg_lib.py`, before any result): first Task2 EEG execution failed because `parse_vhdr` captured the `[Channel Infos]` comment line (`; Each entry: Ch<Channel number>=...`) as channel name `<Name>`, shifting label/index mapping. Fixed to skip `;` comments and accept only `ChN=` entries. Original preserved at `attempts_r11f_eeg_lib_v1_before_repair001.py` and private attempts. No signal result was produced/saved.
+2. **Repair 002 — missing numpy import in EEG stage** (`r11f_eeg_stage.py`, before public results): worker executed EEG processing then failed at `np.savez_compressed` because `numpy` was not imported in wrapper; original preserved at `attempts_r11f_eeg_stage_v1_before_repair002.py`; fixed import only. No public result written; rerun completed all six aliases deterministically.
+3. **Pre-payload version note:** after exposed-pilot spatial implementation check, recorded actual task-local spatial environment nilearn 0.12.0/nibabel 5.3.2/SimpleITK 2.5.7 and added runtime version output; original config/protocol/spatial script and manifest archived in private attempts under `pre_payload_version_note_v1`; no protocol/method/threshold change before new signal access.
+4. **Preserved scientific qualification failure:** OBS3+ICA failed synthetic neural-retention gate (broadband 0.587/0.646, alpha 0.257/0.343) and synthetic support B360 (69/95 frames); not corrected/relaxed. SSP2+ICA passed synthetic retention; five spatial/artifact/channel/support screen failures across arms preserved in Task2 public results; no post-hoc threshold/rule tuning.
+5. **No post-screen repairs** were made; Task3 continuation not triggered (`STOP_NO_GO_TASK2_SCREEN`).

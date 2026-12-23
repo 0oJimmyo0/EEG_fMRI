@@ -1,0 +1,318 @@
+{
+  "schema": "icme-r11f-ds003768-run2-frozen-config-v1",
+  "stage": "ICME-R11F ds003768 prospective run-2 qualification",
+  "status": "FROZEN_BEFORE_NEW_SIGNAL_ACCESS",
+  "created_utc": "2026-12-23T00:00:00Z",
+  "dataset": {
+    "openneuro_id": "ds003768",
+    "tag": "1.0.13",
+    "snapshot_commit": "a3b1ccbc491ab764618bda8611311eb710ebbe38",
+    "doi": "10.18112/openneuro.ds003768.v1.0.13",
+    "license": "CC0",
+    "paper_cited_version": "1.0.0"
+  },
+  "resource_caps": {
+    "additional_payload_bytes_max": 25000000000,
+    "incremental_private_storage_bytes_max": 50000000000,
+    "cpu_core_hours_max": 120.0,
+    "concurrent_workers_max": 8,
+    "ram_gb_max": 48.0,
+    "gpu": 0
+  },
+  "candidate_pool": {
+    "all_release_participants": 33,
+    "prior_exposed_pilots_excluded": 3,
+    "unexposed_rest_run2_participants": 30,
+    "run": "rest run-2 exclusively for all participants",
+    "selection_rule": "sort unexposed participant IDs by SHA256(\"icme-r11f-screen|20261223|\"+participant_id) ascending; first six = Task2 screen aliases; remaining 24 = frozen continuation order",
+    "exposure_rule": "all three prior P7A1A exposed pilot participants are excluded from the new cohort completely; screened six are technical-screen exposed and may only enter training-core, never untouched evaluation; continuation eligible participants are untouched-evaluation candidates",
+    "allowlist": {
+      "per_participant_objects": 9,
+      "root_metadata_objects": 4,
+      "root_metadata": [
+        "CHANGES",
+        "README",
+        "dataset_description.json",
+        "task-rest_eeg.json"
+      ],
+      "per_participant": [
+        "eeg task-rest_run-2 .eeg/.vhdr/.vmrk",
+        "func task-rest_run-2 bold .nii.gz/.json",
+        "anat T1w .nii.gz/.json",
+        "sourcedata/fMRI_field_map/Sub-XX/anat fieldmap .nii/.json"
+      ],
+      "task2_six_payload_bytes_expected": 1677616016,
+      "all30_unique_payload_bytes_expected": 8410069838,
+      "task3_remaining24_payload_bytes_expected": 6732459327
+    }
+  },
+  "eeg": {
+    "channel_contract": "target standard19 contract: Fp1,Fp2,F7,F3,Fz,F4,F8,T7,C3,Cz,C4,T8,P7,P3,Pz,P4,P8,O1,O2; common20 standard19+Oz retained internally for R11E source-derived OBS3/source compatibility and explicit channel QC; raw 32 channels 30 EEG+EOG+ECG, 5000 Hz INT16, 0.5 uV/LSB, raw labels order fixed",
+    "standard19_zero_based_indices": [
+      0,
+      1,
+      10,
+      2,
+      16,
+      3,
+      11,
+      12,
+      4,
+      17,
+      5,
+      13,
+      14,
+      6,
+      18,
+      7,
+      15,
+      8,
+      9
+    ],
+    "common20_indices": [
+      0,
+      1,
+      10,
+      2,
+      16,
+      3,
+      11,
+      12,
+      4,
+      17,
+      5,
+      13,
+      14,
+      6,
+      18,
+      7,
+      15,
+      8,
+      9,
+      19
+    ],
+    "gradient_aas": {
+      "window": [
+        10,
+        11
+      ],
+      "neighbour_epochs": 21,
+      "tr_tol_samples_raw": 10,
+      "crop": "[trigger[10],trigger[n-11]) exclusive; first10/last11 volumes invalid",
+      "resampler": "MNE Raw.resample(500 Hz, fft, npad=auto, window=auto, pad=auto, n_jobs=1) then 500->200 Hz same"
+    },
+    "sync_timing": {
+      "r128": "Response,R128 marker VMRK 1-based Position -> zero-based Position-1; count==BOLD_nvol==286; strictly increasing; exactly TR=2.1 s, raw spacing 10500 samples +/-1; complete final TR interval; all markers within raw recording",
+      "mapped_spacing_200hz": "420 samples +/-1; mapping max residual <=2.5 ms"
+    },
+    "ecg_qrs": {
+      "refractory_s": 0.25,
+      "min_rr_s": 0.25,
+      "average_pulse_bpm_range": [
+        40.0,
+        160.0
+      ],
+      "implementation": "MNE find_ecg_events l_freq=5 h_freq=35 tstart=0 filter_length=10s qrs_threshold=auto reject_by_annotation=False; ECG winsorized median +/-8*1.4826*MAD; refractory cluster retain max |5-35Hz ECG|"
+    },
+    "obs3_params": {
+      "implementation": "MNE apply_pca_obs",
+      "n_components": 3,
+      "picks": "common20",
+      "note": "R11E source-derived OBS3+ICA primary; prior Task2 synthetic neural-retention limitation preserved; R11E code version v4 mapping uses STD19+Oz order"
+    },
+    "ssp2_params": {
+      "implementation": "MNE compute_proj_ecg",
+      "n_eeg": 2,
+      "tmin": -0.2,
+      "tmax": 0.4,
+      "l_freq": 1.0,
+      "h_freq": 35.0,
+      "ecg_l_freq": 5.0,
+      "ecg_h_freq": 35.0,
+      "average": true,
+      "avg_ref": false,
+      "no_proj": true,
+      "reject": null,
+      "filter_length": "10s",
+      "n_jobs": 1
+    },
+    "harmonization": "average reference over common20 after BCG branch; 0.5-45 Hz 4th-order zero-phase Butterworth (scipy sosfiltfilt); retain standard19 cache array; no interpolation/clipping/scaling",
+    "ica": {
+      "implementation": "MNE FastICA",
+      "n_components": 0.99,
+      "method": "fastica",
+      "random_state": 20261223,
+      "max_iter": "auto",
+      "fit_channels": "common20 post-BCG/average-ref/0.5-45Hz",
+      "cardiac_rule": "max |corr(IC source, filtered ECG)| >=0.80 remove at most one highest component",
+      "ocular_rule": "max |corr(IC source, filtered real EOG channel)| >=0.85 remove at most one distinct highest component",
+      "max_total_removed": 2
+    },
+    "gates": {
+      "gradient_template_ratio_max": 0.1,
+      "bcg_post_over_pre_ratio_max": 0.3,
+      "bcg_inps_min": 4.0,
+      "lowpass_ratio_max": 0.01,
+      "channel_qc": "raw common20 finite/nonflat std>1e-9 uV; standard19 finite/nonflat; cleaned common20 1-15Hz RMS<=median+6*IQR required_good and neural_gate_pass; cleaned standard19 1-15Hz RMS<=median+6*IQR required_good and neural_gate_pass; standard19 five bands delta/theta/alpha/beta/gamma finite positive; median unfiltered std 1-500 uV",
+      "support_B360": {
+        "N3_frames": 120,
+        "N6_frames": 60,
+        "N9_frames": 40
+      },
+      "support_B720_optional": {
+        "N3_frames": 240,
+        "N6_frames": 120,
+        "N9_frames": 80
+      },
+      "support_rule": "standard19 1-15Hz frame RMS; frame interval [trigger_k,trigger_k+TR), 16-s history [trigger_k-16s,trigger_k); threshold median+6*IQR; SPM HRF t_r=2.1 oversampling50 time_length32 propagation; no concatenation; target/history non-overlap; longest contiguous valid frames; B360 N3>=120 mandatory; B720 report only"
+    },
+    "neural_retention": {
+      "gate": "existing synthetic neural-retention slopes: broadband and 9-11?/alpha 0.85-1.15; per-run standard19 five-band finite positive + median std gate",
+      "synthetic_thresholds": [
+        0.85,
+        1.15
+      ],
+      "no_threshold_relaxation": true
+    }
+  },
+  "synthetic": {
+    "seeds": [
+      7101,
+      7102
+    ],
+    "fixture": "deterministic 32-channel BrainVision INT16 5000Hz, known neural broadband+alpha truth, gradient bursts, BCG rank3, ECG QRS, noise; both OBS3+ICA and SSP2+ICA arms",
+    "rule": "arm synthetic qualification requires all frozen EEG gates and broadband/alpha neural-retention slopes 0.85-1.15 on both seeds; an arm failing synthetic retention remains reported as parallel real-data sensitivity/primary per explicit task but cannot count toward progression/tier qualification; no threshold relaxation"
+  },
+  "spatial": {
+    "analyzed_bold_start_zero_based": 10,
+    "n_analyzed_frames": 265,
+    "tr_s": 2.1,
+    "bold_expected_shape": [
+      80,
+      80,
+      35,
+      286
+    ],
+    "no_sdc": true,
+    "no_slice_timing_interpolation": true,
+    "sdc_reason": "released fieldmap JSON EchoNumber 2 only, no Units/phase-difference/B0 companion; not established SDC-usable",
+    "slice_timing_reason": "SliceTiming present but direct R8/R9B/R11B path preserves volume timing; disclosed",
+    "motion_correction": {
+      "implementation": "SimpleITK 2.5.7",
+      "type": "rigid volume-to-first-analyzed-volume",
+      "seed": 20261222,
+      "sampling_percentage": 0.2,
+      "shrink_factors": [
+        2,
+        1
+      ],
+      "smoothing_sigmas": [
+        1.0,
+        0.0
+      ],
+      "learning_rate": 1.0,
+      "min_step": 0.0001,
+      "iterations": 100,
+      "metric": "corr"
+    },
+    "motion_qc": {
+      "max_rotation_deg": 10.0,
+      "max_translation_mm": 10.0,
+      "fraction_not_degraded_corr_gt_0.02_min": 0.95
+    },
+    "registration": {
+      "implementation": "SimpleITK 2.5.7 via frozen R8 registration_common; direct mean analyzed EPI -> frozen MNI152 2009c sym T1 2mm DiFuMo grid",
+      "seed": 20261221,
+      "sampling": 0.2,
+      "rigid_shrink": [
+        4,
+        2,
+        1
+      ],
+      "rigid_smooth": [
+        2.0,
+        1.0,
+        0.0
+      ],
+      "rigid_lr": 2.0,
+      "rigid_iters": 200,
+      "affine_shrink": [
+        4,
+        2,
+        1
+      ],
+      "affine_smooth": [
+        2.0,
+        1.0,
+        0.0
+      ],
+      "affine_lr": 1.0,
+      "affine_iters": 200,
+      "bspline_domain_spacing_mm": 60.0,
+      "bspline_shrink": [
+        2,
+        1
+      ],
+      "bspline_smooth": [
+        1.0,
+        0.0
+      ],
+      "bspline_max_iters": 5
+    },
+    "registration_qc": {
+      "nmi_final_gt_pre": true,
+      "nmi_final_ge_affine_minus_1e-4": true,
+      "brain_mask_dice_min": 0.35,
+      "affine_det_range": [
+        0.25,
+        4.0
+      ],
+      "affine_rotation_deg_max": 45.0,
+      "affine_translation_mm_max": 100.0,
+      "bspline_max_displacement_mm_max": 20.0,
+      "bspline_jacobian_det_min": 0.1,
+      "atlas_every_map_min_voxels": 1,
+      "atlas_median_positive_coverage_min": 0.5
+    },
+    "difumo64": {
+      "atlas_relative": "runs/p4-external-validation/assets/difumo/difumo_atlases/64/2mm/maps.nii.gz",
+      "implementation": "nilearn 0.12.0 task-local spatial env (nibabel 5.3.2, SimpleITK 2.5.7); NiftiMapsMasker allow_overlap=True standardize=False standardize_confounds=True detrend=False high_variance_confounds=False resampling_target=data",
+      "output_finite": true,
+      "zero_variance_rois_max": 0,
+      "independent_ls_relative_frobenius_max": 0.0001,
+      "independent_ls_max_abs_over_max_abs_saved_max": 0.001,
+      "coordinate_equivalence_max_abs": 0.001
+    },
+    "nuisance": {
+      "columns": 27,
+      "groups": [
+        "motion6+derivatives+squares+squared_derivatives=24",
+        "intercept+linear+quadratic=3"
+      ],
+      "fit": "target-side OLS on 64 DiFuMo targets; no EEG features/outcomes; no task/behavioral channels in rest release; motion parameters from analyzed 265 interior volumes",
+      "residual_finite": true,
+      "rank_min": 20,
+      "closure_max_abs": 1e-06
+    }
+  },
+  "task2_progression": {
+    "screened_participants": 6,
+    "rule": "apply both arms independently; participant real-pass requires all frozen EEG gates + spatial gates; arm qualified-pass additionally requires synthetic neural-retention qualification; if either synthetic-qualified arm has >=3/6 qualified passes, continue Task3 under frozen specification; else stop expansion NO-GO; no participant-specific pipeline selection or threshold relaxation; report each arm and common passing cohort; Wilson 95% CI projected yield reported"
+  },
+  "task3_roles_and_tiers": {
+    "tier_A": ">=20 eligible; 10 training-core + >=10 untouched evaluation participant-disjoint; training-core includes eligible screen aliases (screen exposed) plus deterministic continuation fill by SHA256(\"icme-r11f-role-core|20261223|\"+participant_id); remaining eligible continuation are untouched evaluation",
+    "tier_B": "14-19 eligible; justified participant-disjoint outer CV: 5 balanced folds sorted by SHA256(\"icme-r11f-tier-b-fold-order|20261223|\"+participant_id) and assigned round-robin; screen exposure disclosed; no untouched-evaluation claim",
+    "tier_C": "10-13 eligible; exploratory only with feasible reduced allocation: 3 balanced participant-disjoint outer CV folds sorted by SHA256(\"icme-r11f-tier-c-fold-order|20261223|\"+participant_id), B360 N3/N6 primary, N9 report-only, B720 not primary, no confirmatory/untouched claim",
+    "below_10": "NO-GO",
+    "role_rule": "roles/tiers computed separately for each synthetic-qualified pipeline passing set and common passing set; no participant-specific pipeline selection; screen aliases never untouched evaluation; outcomes remain sealed; no prediction/representation extraction"
+  },
+  "stop": "Explicit STOP after ICME-R11F; no further dataset searches/R12.",
+  "environment_note": {
+    "eeg_stage": "p4-external Python: MNE 1.13.2, nilearn 0.12.1, nibabel 5.5.0",
+    "spatial_stage": "neurobolt-f1a Python3.9 + local SimpleITK 2.5.7: nilearn 0.12.0, nibabel 5.3.2"
+  },
+  "pre_payload_notes": {
+    "spatial_implementation_qualification": "existing exposed P7A1A pilot_A (run-1) mean-EPI direct MNI registration PASS (NMI 0.1635->0.2640, Dice 0.9307, all registration checks true); no new cohort signal used",
+    "version_correction": "recorded actual task-local spatial nilearn 0.12.0/nibabel 5.3.2 after implementation check; no method/threshold/gate change"
+  }
+}

@@ -12,6 +12,15 @@ chronology is in [RESEARCH_HISTORY.md](RESEARCH_HISTORY.md). No entry below
 authorizes execution. Untested central hypotheses are not labelled
 scientifically rejected.
 
+## Closed technical qualification — ICME-R11F ds003768 run-2 Task2 screen (2026-12-23; STOP)
+
+### E30 — ICME-R11F ds003768 rest run-2 prospective qualification no-go at Task2 screen
+- **Label:** `CLOSED_TECHNICAL_QUALIFICATION` (prospectively frozen technical screen only; decision `STOP_NO_GO_TASK2_SCREEN; STOP AFTER ICME-R11F`; no scientific outcome inspection/prediction/representation extraction/validation claim).
+- **Task1 freeze:** 30 unexposed participants rest run-2 only, 3 prior exposed P7A1A pilots excluded completely; deterministic SHA256 screen order first six aliases + 24 continuation frozen; preflight six payload 1,677,616,016 B / all30 unique 8,410,069,838 B (<25 GB); synthetic seeds 7101/7102 OBS3 neural-retention FAIL (broadband 0.587/0.646, alpha 0.257/0.343; support 69/95) preserved, SSP2 PASS (0.9988/0.9948, 1.0241/1.0231); repairs 001/002 preserved; spatial implementation check on exposed P7A1A pilot PASS (NMI 0.1635→0.2640, Dice 0.9307).
+- **Task2 result:** acquisition exact 58 objects / 1,677,616,016 B; spatial core 6/6 PASS (motion/direct mean-EPI→MNI/full DiFuMo64 LS/nuisance rank27; T1w/fieldmap checked; no SDC due EchoNumber2-only fieldmap; no slice-timing interpolation). OBS3 real gates 3/6 (aliases 02,04,06) but synthetic neural-retention disqualification gives qualified 0/6; SSP2 real 2/6 (02,06; failures BCG ratio 0.357/channel Fp1+Fp2/support 110/94<120) qualified2/6<3; common real2/6, common qualified0/6; Wilson CI reported. **NO-GO at Task2; Task3 not triggered; zero remaining-24 payload/caches/manifests/roles; Tier A/B/C not reached.**
+- **Resources/verification:** payload 1,677,616,016 B; private storage 3,137,929,236 B; CPU ~0.6 core-h; ≤4 CPU workers/≤8 network; RAM <8 GB; GPU0; final independent verification PASS 37/37.
+- **Supports / does not support:** supports technical non-qualification of ds003768 run-2 under frozen gates and preservation of exposures/repairs/resources; does not support any independent validation cohort, threshold relaxation, further participant acquisition or additional dataset search.
+
 ## Closed technical qualification — ICME-R11E literature-driven independent dataset recovery (2026-12-23; STOP)
 
 ### E29 — ICME-R11E source audit, ds002158 pilots, ds003768 exposed-pilot comparison, ds002725 provenance and tier freeze
