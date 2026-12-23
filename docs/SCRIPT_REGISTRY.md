@@ -550,3 +550,18 @@ training or full-cohort extraction artifacts. STOP after P6-A1.
 - `pilot/transfer/icme_r9b/r9b_cohort_finalize.py` — cohort attrition/eligibility, deterministic roles, sealed eval partition, pair-balanced nested allocation manifest and public aggregate summary + historical-only precision.
 - `pilot/transfer/icme_r9b/r9b_pilot_report.py`, `r9b_finalize_reports.py` — pilot verification report regeneration; final public-safe report, scientific decision, resource ledger and task progress.
 - `pilot/transfer/icme_r9b/r9b_independent_verify.py` — independent verifier (raw/derivative primitives, trigger mapping, cached EEG/support/nuisance/ROI LS recomputation, cohort manifests, public-safety and resources). No model fitting/extraction/prediction in R9B.
+
+
+## ICME-R10 scripts (2026-12-22)
+
+- `pilot/transfer/icme_r10/r10_task1_audit.py` — audits R9B freeze/amendment hashes, roles, allocations, BICD/manifest rules, support centering and caches; records documentation discrepancy without rewriting R9B.
+- `pilot/transfer/icme_r10/r10_common.py` — shared constants/helpers; model identities/checkpoint hashes/random-seed state fingerprints; environment/path resolution; no participant identifiers in public files.
+- `pilot/transfer/icme_r10/r10_extract.py` — R9B-cache Track-A high-pass + 16-s centered-wave feature extraction for C1/C2/F1/F2/R1/R2, deterministic repeat checks, metadata/shape/finite guards.
+- `pilot/transfer/icme_r10/r10_readout_lib.py` — production B360 allocation/segment builder, P6-B1 Ridge/SVD/alpha-selection/Arm C primitives adapter, common-reference metrics and decomposition.
+- `pilot/transfer/icme_r10/r10_run_matrix.py` — immutable private prediction-shard runner for main and temporal-shift conditions; validates freeze, allocation identities, closure, finite/shape and record grid.
+- `pilot/transfer/icme_r10/r10_stats.py` — frozen participant-level paired-t/bootstrap/sign-flip/Holm inference and classification rules.
+- `pilot/transfer/icme_r10/r10_analyze.py` — full scoring/analysis, absolute/G/I/J/N6/reference/random/LOO/shift/nuisance/period/cross-dataset aggregates and public-safe summaries.
+- `pilot/transfer/icme_r10/r10_synthetic_tests.py` — synthetic CPU/GPU fixtures for math, Ridge parity, metrics, isolation, model identities and deterministic feature shapes.
+- `pilot/transfer/icme_r10/r10_freeze.py` — pre-outcome protocol/config/script/dependency freeze manifest and preaccess receipt.
+- `pilot/transfer/icme_r10/r10_independent_verify.py` — independent verifier (no production metric/stat imports): frozen hashes/exposure chronology, 322 feature cache/reconstruction, 42-case readout/prediction replay, full 25,200-record recomputation, public aggregate/classification/control/public-safety/resource checks.
+- `pilot/transfer/icme_r10/r10_reports.py` — public-safe final report/decision/CSV/resource-ledger/task-progress generator.

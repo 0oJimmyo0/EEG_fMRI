@@ -1,37 +1,109 @@
 {
+  "classifications": {
+    "C1_baseline_dependence": "REFERENCE_INCONCLUSIVE",
+    "absolute_predictive_validity": "INCONCLUSIVE",
+    "cross_condition_generalization": "LIMITED_TO_FRAGMENTED_QUASI_REST_CROSS_CONDITION_EXTENSION",
+    "implementation_correctness": "PASS_INDEPENDENTLY_VERIFIED",
+    "pretraining_specific_attribution_F1_primary": "CONTRADICTORY_OPPOSITE_DIRECTION",
+    "pretraining_specific_attribution_F2_secondary": "SUPPORTED_PRETRAINING_SPECIFIC_ALLOCATION_GAIN",
+    "pretraining_specific_attribution_overall": "CONTRADICTORY_OPPOSITE_DIRECTION",
+    "representation_dependent_allocation_replication": "CONTRADICTORY_OPPOSITE_DIRECTION"
+  },
+  "pre_outcome_freeze_commit": "168fb8edad33afd6e9383396147d912bba546a4d",
+  "resources": {
+    "all_caps_pass": true,
+    "cpu_core_hours_conservative": 2.69347581593898,
+    "cpu_worker_cpu_seconds_sum": 2976.343615591999,
+    "failed_attempts_preserved": 4,
+    "gpu_hours_measured": 0.05126622103338983,
+    "max_concurrent_cpu_workers": 8,
+    "max_recorded_rss_gb": 2.182758331298828,
+    "new_participant_payload_bytes": 0,
+    "private_storage_bytes": 10363791639,
+    "resource_events": 24,
+    "wall_x_workers_upper_est_seconds": 6527.504289347329
+  },
+  "resume_checkpoint_head": "168fb8edad33afd6e9383396147d912bba546a4d",
   "schema": "icme-r10-task-progress-v1",
   "stage": "ICME-R10",
   "starting_head": "12559abefedff85a364c05bf10e3a18ac554478b",
-  "status": "PRE_OUTCOME_FROZEN",
+  "status": "COMPLETE_INDEPENDENTLY_VERIFIED",
+  "stop": "STOP after ICME-R10",
   "tasks": {
-    "Task1_protocol_freeze": {
+    "Task1_scientific_protocol_freeze": {
       "audit": "R9B_MANIFEST_AUDIT.md",
-      "config": "R10_FROZEN_CONFIG.json",
       "manifest": "R10_PROTOCOL_FREEZE_MANIFEST.json",
+      "pre_outcome_commit": "168fb8edad33afd6e9383396147d912bba546a4d",
       "protocol": "R10_EXTERNAL_PROTOCOL_V1.md",
-      "status": "complete_pre_outcome"
+      "status": "complete"
     },
     "Task2_representation_implementation": {
-      "extraction_scripts": "r10_extract.py",
-      "preoutcome_receipt": "PREOUTCOME_VERIFICATION_RECEIPT.json",
-      "status": "complete_pre_outcome"
+      "features_verified": 322,
+      "independent_feature_reconstruction_max_abs_diff": 0.0,
+      "representations": [
+        "C1",
+        "C2",
+        "F1",
+        "F2",
+        "R1",
+        "R2"
+      ],
+      "status": "complete"
     },
-    "Task3_readout_statistics_verification": {
-      "status": "complete_pre_outcome",
-      "synthetic_tests": "PREOUTCOME_VERIFICATION_RECEIPT.json"
+    "Task3_readout_statistical_verification": {
+      "max_prediction_abs_diff": 2.9802322387695312e-08,
+      "readout_replay_cases": 42,
+      "status": "complete",
+      "synthetic_cpu": "26/26",
+      "synthetic_gpu": "25/25"
     },
     "Task4_external_experiments": {
-      "status": "pending_after_pre_outcome_push"
+      "allocations": [
+        "N3",
+        "N6",
+        "N9"
+      ],
+      "arms": [
+        "A",
+        "H",
+        "C"
+      ],
+      "budget": "B360 only",
+      "main_records": 15120,
+      "main_shards": 140,
+      "random_seeds": 5,
+      "representations": 6,
+      "status": "complete"
     },
     "Task5_robustness_controls": {
-      "status": "pending_after_pre_outcome_push"
+      "controls": [
+        "temporal_shift",
+        "period_composition",
+        "nuisance_only",
+        "decomposition_calibration",
+        "reference_sensitivity",
+        "matched_random",
+        "LOO"
+      ],
+      "shift30_records": 5040,
+      "shift30_shards": 140,
+      "shift60_records": 5040,
+      "shift60_shards": 140,
+      "status": "complete"
     },
     "Task6_participant_statistics": {
-      "status": "pending_after_pre_outcome_push"
+      "independent_unit": "evaluation participant n=13",
+      "primary_procedure": "two-sided paired t + 95% t CI; 10,000 bootstrap seed 20261222; exact 2^13 sign-flip diagnostic",
+      "secondary_multiplicity": "Holm over 6 predeclared contrasts",
+      "status": "complete"
     },
     "Task7_independent_verification": {
-      "status": "pending_after_pre_outcome_push"
+      "n_checks": 100,
+      "n_failed": 0,
+      "n_passed": 100,
+      "receipt": "ICME_R10_INDEPENDENT_VERIFICATION_RECEIPT.json",
+      "status": "PASS"
     }
   },
-  "updated_utc": "2026-12-22T22:54:15Z"
+  "updated_utc": "2026-12-23T00:07:41Z"
 }
