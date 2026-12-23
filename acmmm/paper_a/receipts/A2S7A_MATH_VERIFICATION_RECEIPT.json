@@ -1,0 +1,399 @@
+{
+  "schema_version": "paper_a_a2s7a_math_verification_receipt_v1",
+  "status": "A2S7A_MATH_VERIFIED",
+  "date": "2026-12-23",
+  "starting_head": "c729d1bccb979b62d05e856f87cb82afaafefc95",
+  "official_emap": {
+    "commit": "b14bed3dbb4b2bba417fa4974f113506e596483c",
+    "sha256": "7596430f0e66883bde53310c8c85ca15809abfdaa5e2f99db638248ebc82014e",
+    "reference_file": "EMAP_EMNLP2020/emap.py"
+  },
+  "checks_total": 20,
+  "checks_passed": 20,
+  "all_checks_passed": true,
+  "checks": [
+    {
+      "check": "official_emap_file_hash_pinned",
+      "passed": true,
+      "detail": {
+        "sha256": "7596430f0e66883bde53310c8c85ca15809abfdaa5e2f99db638248ebc82014e"
+      }
+    },
+    {
+      "check": "official_emap_matches_matrix_definition_exhaustive",
+      "passed": true,
+      "detail": {
+        "examples": 12,
+        "max_abs_diff": 0.0
+      }
+    },
+    {
+      "check": "product_marginal_bilinear_closed_form_exhaustive",
+      "passed": true,
+      "detail": {
+        "examples": 12,
+        "max_abs_diff": 1.7763568394002505e-15
+      }
+    },
+    {
+      "check": "uncentered_coefficient_deletion_requires_intercept_shift",
+      "passed": true,
+      "detail": {
+        "max_abs_diff": 1.7763568394002505e-15
+      }
+    },
+    {
+      "check": "joint_product_projection_difference_formula",
+      "passed": true,
+      "detail": {
+        "full_rank_errors": [
+          6.217248937900877e-15,
+          4.884981308350689e-15
+        ],
+        "rank_deficient": {
+          "max_abs_error": 3.552713678800501e-15,
+          "rank": 5,
+          "slope_norm": 0.9583685664197059,
+          "Eh_norm": 0.07122016840529444
+        }
+      }
+    },
+    {
+      "check": "negative_control_omitting_joint_slope_correction_fails",
+      "passed": true,
+      "detail": {
+        "slope_correction_max_abs": 30.522921781739015
+      }
+    },
+    {
+      "check": "independent_modalities_centered_bilinear_has_no_projection_difference",
+      "passed": true,
+      "detail": {
+        "max_abs_error": 2.14064876935538e-15,
+        "rank": 4,
+        "slope_norm": 1.1316993474494503e-16,
+        "Eh_norm": 4.9065389333867974e-18
+      }
+    },
+    {
+      "check": "counterexample_exact_support_unbounded_product_reliance_fixed_utility",
+      "passed": true,
+      "detail": {
+        "t": 0.2,
+        "c_values": [
+          0.5,
+          2.0,
+          10.0,
+          100.0,
+          1000.0
+        ],
+        "L_values": [
+          0.0062163750869353995,
+          0.35483874114448244,
+          4.201916580680458,
+          49.201861130618404,
+          499.2018611306184
+        ],
+        "U_values": [
+          -0.004991688821646467,
+          -0.004991688821646467,
+          -0.004991688821646467,
+          -0.004991688821646467,
+          -0.004991688821646467
+        ],
+        "f_nll_fixed": 0.6981388693815918,
+        "A_nll": 0.6931471805599453,
+        "asymptotic_slope_L_vs_c": 0.5
+      }
+    },
+    {
+      "check": "full_support_p_exact_convergence_regimes",
+      "passed": true,
+      "detail": {
+        "p=0.05": {
+          "L": 449.2417680740875,
+          "asymptotic": 449.2417680740875,
+          "residual": 0.0,
+          "expected_sign": "positive"
+        },
+        "p=0.25": {
+          "L": 249.40139584796378,
+          "asymptotic": 249.4013958479638,
+          "residual": 2.842170943040401e-14,
+          "expected_sign": "positive"
+        },
+        "p=0.4": {
+          "L": 99.52111667837102,
+          "asymptotic": 99.52111667837102,
+          "residual": 0.0,
+          "expected_sign": "positive"
+        },
+        "p=0.5": {
+          "L": -0.39906943469080147,
+          "finite_limit": -0.39906943469079587,
+          "residual": 5.6066262743570405e-15,
+          "expected_sign": "finite"
+        },
+        "p=0.6": {
+          "L": -100.31925554775262,
+          "asymptotic": -100.3192555477526,
+          "residual": 1.4210854715202004e-14,
+          "expected_sign": "negative"
+        }
+      }
+    },
+    {
+      "check": "rare_mismatch_joint_limit_fixed_utility_when_pc_finite",
+      "passed": true,
+      "detail": [
+        {
+          "lambda": 0.0,
+          "c": 10000.0,
+          "p": 0.0,
+          "L": 4999.201861130618,
+          "U": -0.004991688821646467,
+          "U_limit": -0.004991688821646467,
+          "U_residual": 0.0
+        },
+        {
+          "lambda": 0.1,
+          "c": 10000.0,
+          "p": 1e-05,
+          "L": 4999.101869112007,
+          "U": -0.1049837074329526,
+          "U_limit": -0.10499168882164647,
+          "U_residual": 7.981388693872882e-06
+        },
+        {
+          "lambda": 1.0,
+          "c": 10000.0,
+          "p": 0.0001,
+          "L": 4998.201940944506,
+          "U": -1.0049118749347081,
+          "U_limit": -1.0049916888216464,
+          "U_residual": 7.981388693822922e-05
+        }
+      ]
+    },
+    {
+      "check": "negative_control_independent_support_boundary_p_half_not_unbounded",
+      "passed": true,
+      "detail": {
+        "p": 0.5,
+        "c": 1000.0,
+        "L": -0.39906943469080147,
+        "limit": -0.39906943469079587
+      }
+    },
+    {
+      "check": "monte_carlo_verification_full_support_counterexample",
+      "passed": true,
+      "detail": {
+        "n": 200000,
+        "L_mc": 1.513348141160665,
+        "L_exact": 1.5211166808885443,
+        "U_mc": -7.672516680796889,
+        "U_exact": -7.685736141069009
+      }
+    },
+    {
+      "check": "nested_logistic_forward_KL_equals_supervised_when_teacher_unpenalized_on_student_features",
+      "passed": true,
+      "detail": {
+        "teacher_nested_score_max": 3.0187998645292424e-07,
+        "max_param_diff": 6.248388501051139e-09,
+        "student_ridge": 0.5,
+        "teacher_penalty_nested": 0.0
+      }
+    },
+    {
+      "check": "teacher_penalizing_only_extra_features_preserves_nested_equivalence",
+      "passed": true,
+      "detail": {
+        "teacher_nested_score_max": 1.2055628229035165e-07,
+        "max_param_diff": 2.0434777203703902e-09
+      }
+    },
+    {
+      "check": "teacher_ridge_creates_nonzero_score_correction",
+      "passed": true,
+      "detail": {
+        "uncorrected_KL_vs_supervised_param_diff": 0.019519234970168164,
+        "teacher_nested_ridge_score_max": 0.7143424055273104,
+        "teacher_foc_residual": 1.2073430513681593e-07,
+        "score_relation_residual": 7.105427357601002e-15,
+        "corrected_KL_vs_supervised_param_diff": 7.109648259007173e-09
+      }
+    },
+    {
+      "check": "different_student_penalties_break_exact_KL_supervised_coincidence",
+      "passed": true,
+      "detail": {
+        "common_stationarity_condition_residual": 0.3913417076877165
+      }
+    },
+    {
+      "check": "ridge_stationarity_relation_requires_zero_residual_for_coincidence",
+      "passed": true,
+      "detail": {
+        "necessary_condition_residual": 1.105684148536767
+      }
+    },
+    {
+      "check": "logit_MSE_projection_is_distinct_from_forward_KL_projection",
+      "passed": true,
+      "detail": {
+        "max_abs_probability_diff": 0.25357816794754073
+      }
+    },
+    {
+      "check": "nonlinear_additive_student_breaks_KL_supervised_equivalence",
+      "passed": true,
+      "detail": {
+        "max_abs_probability_diff": 0.68003485190138,
+        "sup_grad_inf": 0.00010670048715766007,
+        "kl_grad_inf": 0.03892309136221728
+      }
+    },
+    {
+      "check": "nonstationary_teacher_breaks_KL_supervised_equivalence",
+      "passed": true,
+      "detail": {
+        "max_abs_probability_diff": 0.25474930227150927,
+        "teacher_B_nested_score_max": 10.220933062681569
+      }
+    }
+  ],
+  "failed_conjectures": [
+    {
+      "conjecture": "Unbounded product-marginal reliance under fixed observed-support predictions and fixed utility extends to every full-support rare-mismatch mixture.",
+      "counterexample": "At p=1/2 (independent support) L is bounded (finite negative limit as |c|->infinity); for p>1/2 L diverges to -infinity; for fixed p>0, NLL(f)->infinity so utility is not fixed; fixed utility with p->0 requires p(c)c->finite, not merely p->0.",
+      "evidence": {
+        "p_half_L": -0.39906943469080147,
+        "asymptotic": {
+          "p=0.05": {
+            "L": 449.2417680740875,
+            "asymptotic": 449.2417680740875,
+            "residual": 0.0,
+            "expected_sign": "positive"
+          },
+          "p=0.25": {
+            "L": 249.40139584796378,
+            "asymptotic": 249.4013958479638,
+            "residual": 2.842170943040401e-14,
+            "expected_sign": "positive"
+          },
+          "p=0.4": {
+            "L": 99.52111667837102,
+            "asymptotic": 99.52111667837102,
+            "residual": 0.0,
+            "expected_sign": "positive"
+          },
+          "p=0.5": {
+            "L": -0.39906943469080147,
+            "finite_limit": -0.39906943469079587,
+            "residual": 5.6066262743570405e-15,
+            "expected_sign": "finite"
+          },
+          "p=0.6": {
+            "L": -100.31925554775262,
+            "asymptotic": -100.3192555477526,
+            "residual": 1.4210854715202004e-14,
+            "expected_sign": "negative"
+          }
+        },
+        "joint_limits": [
+          {
+            "lambda": 0.0,
+            "c": 10000.0,
+            "p": 0.0,
+            "L": 4999.201861130618,
+            "U": -0.004991688821646467,
+            "U_limit": -0.004991688821646467,
+            "U_residual": 0.0
+          },
+          {
+            "lambda": 0.1,
+            "c": 10000.0,
+            "p": 1e-05,
+            "L": 4999.101869112007,
+            "U": -0.1049837074329526,
+            "U_limit": -0.10499168882164647,
+            "U_residual": 7.981388693872882e-06
+          },
+          {
+            "lambda": 1.0,
+            "c": 10000.0,
+            "p": 0.0001,
+            "L": 4998.201940944506,
+            "U": -1.0049118749347081,
+            "U_limit": -1.0049916888216464,
+            "U_residual": 7.981388693822922e-05
+          }
+        ]
+      }
+    },
+    {
+      "conjecture": "Product-marginal EMAP equals the joint-distribution additive projection for dependent modalities.",
+      "counterexample": "Counterexample and empirical moment identity show difference E[h]+X^T Sigma^dagger E[Xh], generally nonzero; only an intercept shift in the diagonal-support example.",
+      "evidence": {
+        "counterexample_L_values": [
+          0.0062163750869353995,
+          0.35483874114448244,
+          4.201916580680458,
+          49.201861130618404,
+          499.2018611306184
+        ],
+        "rank_deficient_formula_error": 3.552713678800501e-15
+      }
+    },
+    {
+      "conjecture": "Forward-KL projection onto a nested logistic additive student equals supervised additive retraining even with teacher ridge on nested features.",
+      "counterexample": "Teacher ridge adds score term -lambda_T w_T in sum_i(p_f-y)x; uncorrected KL and supervised solutions differ. Exact coincidence requires lambda_T w_T + (lambda_S-lambda_K) v = 0; with equal student penalties this requires lambda_T w_T=0. Corrected KL with linear term sum_j (sum_i(p_f-y)x_j) v_j restores the supervised fit.",
+      "evidence": {
+        "uncorrected_param_diff": 0.019519234970168164,
+        "corrected_param_diff": 7.109648259007173e-09,
+        "teacher_nested_score_max": 0.7143424055273104,
+        "score_relation_residual": 7.105427357601002e-15
+      }
+    },
+    {
+      "conjecture": "The exact KL/supervised coincidence extends to nonlinear additive students, nonstationary teachers, or logit-MSE distillation.",
+      "counterexample": "Nonlinear tanh additive student, teacher trained on a different sample, and logit-MSE projection each produce non-negligible probability/logit differences from supervised additive retraining; teacher score cancellation requires nested logistic features and same-sample teacher stationarity.",
+      "evidence": {
+        "nonlinear_prob_diff": 0.68003485190138,
+        "nonstationary_prob_diff": 0.25474930227150927,
+        "logit_MSE_vs_KL_prob_diff": 0.25357816794754073
+      }
+    },
+    {
+      "conjecture": "The joint-product identity requires positive-definite covariance; rank deficiency invalidates it.",
+      "counterexample": "Moore-Penrose inverse handles rank deficiency: E[Xh] lies in range(Sigma), and prediction differences are unchanged by nullspace components. Verified with duplicated cross-block coordinates.",
+      "evidence": {
+        "rank_deficient": {
+          "max_abs_error": 3.552713678800501e-15,
+          "rank": 5,
+          "slope_norm": 0.9583685664197059,
+          "Eh_norm": 0.07122016840529444
+        }
+      }
+    }
+  ],
+  "mathematical_results": {
+    "1_bilinear_function_class": "A2-S6A historical B, A2-S6B LRTF and MIF are affine+bilinear functions of the supplied modality PCA features: eta_k(z1,z2)=b_k+a1_k^T z1+a2_k^T z2+z1^T W_k z2. LRTF factors and MIF matrix output introduce no hidden nonlinearity; they are factorized bilinear function classes, not general nonlinear interaction models. Effective coefficients are recovered and verified in the separate mechanism execution.",
+    "2_joint_minus_product": "For centered X=[X1;X2] with covariance Sigma and h_k=X1^T W_k X2, joint L2 additive projection minus product-marginal projection is E[h_k]+X^T Sigma^dagger E[X h_k] per output component (plus centered-gauge projection in multiclass). Intercept shift is E[h]; slope correction is Sigma^dagger E[Xh]; both vanish under independent centered modalities. Rank deficiency uses Moore-Penrose inverse because E[Xh] is orthogonal to null(Sigma).",
+    "3_interaction_counterexample": "On balanced X1=X2 in +/-1 with independent balanced labels, f=t+c(X1X2-1) is constant t on support; product-marginal EMAP is t-c while f NLL=ell(t) and retrained additive NLL=log 2, so L=ell(t-c)-ell(t)->+infinity for any fixed t!=0 while U=log2-ell(t)<0 is fixed. Full-support p-mismatch extension gives L_p=(1-2p)c/2-(1-p)(t/2+ell(t))+o(1) as c->+infinity: +infinity only for p<1/2, -infinity for p>1/2, finite at p=1/2; fixed utility additionally requires p(c)c->finite as p->0. Detailed assumptions/limitations are in the appendix/report.",
+    "4_forward_KL_and_ridge": "Let p_f be a softmax teacher with feature map phi containing the additive student features psi. On the same sample, if teacher penalized MLE has ridge lambda_T and student KL/supervised penalties lambda_K/lambda_S, teacher FOC gives sum_i(p_f-y)psi=-lambda_T w_T. Student KL FOC is sum_i(p_v-p_f)psi+lambda_K v=0; supervised FOC is sum_i(p_v-y)psi+lambda_S v=0. Hence equality requires lambda_T w_T+(lambda_S-lambda_K)v=0. If lambda_T=0 on nested features and lambda_K=lambda_S, the minimizers coincide exactly (finite sample). If teacher ridge is nonzero and student penalties equal, add linear score correction -sum_{j,k} lambda_T_j w_T,jk v_jk to the KL objective. Results need not extend to nonlinear-in-parameters students, nonstationary teachers, or logit-MSE/KL-distillation objectives.",
+    "scope": "Restricted additive/product-marginal projections within supplied feature space; not unrestricted functional ANOVA (Lengerich et al. AISTATS 2020) or general projection predictive inference (Catalina et al. AISTATS 2022)."
+  },
+  "definitions": {
+    "ell": "balanced binary average NLL at scalar logit s: log(2 cosh(s/2)) = 0.5 log(1+e^-s)+0.5 log(1+e^s)",
+    "L": "NLL(P f)-NLL(f); U=NLL(A)-NLL(f); G=NLL(P f)-NLL(A)"
+  },
+  "timing": {
+    "math_verify_cpu_s": 1.8693769999999998,
+    "math_verify_wall_s": 3.5919272899627686
+  },
+  "stop_boundary": "Task 1 gate only; A2-S7A retrospective empirical audit follows after protocol freeze; stop after A2-S7A.",
+  "public_safe_redaction_note": "Local private filesystem path metadata was removed; status, checks, hashes, and numerical content unchanged."
+}
