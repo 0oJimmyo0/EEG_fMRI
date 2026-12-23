@@ -2,7 +2,13 @@
 
 Concise working memory only. Authoritative: [CURRENT_STAGE.md](CURRENT_STAGE.md); details: [docs/EVIDENCE_REGISTRY.md](docs/EVIDENCE_REGISTRY.md), [docs/RESEARCH_HISTORY.md](docs/RESEARCH_HISTORY.md), [docs/SCRIPT_REGISTRY.md](docs/SCRIPT_REGISTRY.md), [pilot/transfer/TRANSFER_PROGRESS.md](pilot/transfer/TRANSFER_PROGRESS.md), [PROJECT_SCOPE.md](PROJECT_SCOPE.md), [AGENTS.md](AGENTS.md). Every session/compaction read CURRENT_STAGE.md and activate `source-driven-development`, `verification-before-completion`, `systematic-debugging`.
 
-## 0. Current stage — ICME-R13A COMPLETE (Outcome-blind prep ready, 462/462 caches, 17/17 PASS; explicit STOP after R13A)
+## 0. Current stage — ICME-R13A2 COMPLETE (Contract V2 refined, 22/22 PASS; explicit STOP after R13A2)
+- Worktree `.work/t0-transfer-r11b`, start HEAD `1b96a1d…`; R13A & R11B–R11G preserved byte-identically; **ZERO** real fMRI target access/fitting/scoring/R12G edits/R13B execution.
+- **Temporal shift fix:** `B180 k=60` confirmed identity; `S=90 k=60 ≡ -30`. Frozen nonzero shifts: `ds003768 B270` 30/45, `B180` 15/30; `ds002725 B360` 30/60, `B180` 15/30 (eval-only vs full-refit distinguished).
+- **`ds002725` stimulus audit:** Paper confirms pseudo-randomized order; `code 768` max diff `67.573 s`, no piece IDs, `ALL 11 B360` global intersection `0` frames → cross-participant stimulus-aligned & leave-one-complete-trial inside 120 frames classified `INFEASIBLE`; leave-one-segment (`4×30`/`2×30`) + 55-col/rank-53 nuisance feasible.
+- **Contract V2 (`R13A2_PROPOSED_R13B_CONTRACT_V2.md`):** Primary two-sided **`D = I_A(F1 vs C1) - I_C(F1 vs C1)`** on `ds003768 B270` (`n=12`); overlap quantified (`ds003768` `N3` `1.000`, `N6` `0.780`, `N9` `0.493`; `ds002725` all `1.000`); `R12GDiagnosticInterface` unbound. Synthetic replay **`22/22 PASS`**; CPU `<0.02 core-h`, GPU `0`, private `0 B`. **Explicit STOP after ICME-R13A2.**
+
+## 0-preserved. Prior stage — ICME-R13A COMPLETE (Outcome-blind prep ready, 462/462 caches, 17/17 PASS; explicit STOP after R13A)
 - Worktree `.work/t0-transfer-r11b`, start HEAD `212c9d2…`; R11B–R11G preserved byte-identically; **ZERO** fMRI target access, fitting on real targets, scoring, R12G edits/dependencies, downloads, or R13B execution.
 - **Roles (zero cross-budget crossing; original R11G manifests preserved, switches audited):** `ds003768` locked **`B270`/`B180` 10 train (4 dev) / 12 eval** (B360 coverage 7/10); `ds002725` locked **`B360`/`B180` 6 train (Pilot A) / 5 eval** (`p_min=0.0625`, exploratory).
 - **Allocations:** `ds003768` exact `AG(2,3)` 10 LOO universes × 12 blocks × 3 arms = **360/budget** (`B270`: 90/45/30; `B180`: 60/30/20 nested). `ds002725` all **`C(6,3)=20`** `N3` subsets + **2 disjoint deduplicated canonical `N6` blocks** (`B360`: 120/60; `B180`: 60/30 nested; `N9` infeasible).

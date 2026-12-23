@@ -7,6 +7,11 @@ was deleted, moved, or modified by R0; before/after SHA-256 evidence is in
 `docs/R0_PRESERVED_ARTIFACT_HASHES.json` and
 [R0_VERIFICATION_REPORT.md](R0_VERIFICATION_REPORT.md).
 
+## ICME-R13A2 outcome-blind contract refinement & synthetic replay (COMPLETE; 22/22 PASS; STOP after R13A2)
+
+- `pilot/transfer/icme_r13a2/R13A2_PROPOSED_R13B_CONTRACT_V2.md`, `R13A2_VERIFICATION_REPORT.md` — additive proposed R13B contract V2 (`D = I_A - I_C`), support-compatible shift table, `ds002725` stimulus-order infeasibility documentation, and nested-support vs allocation-overlap disclosure.
+- `pilot/transfer/icme_r13a2/r13a2_audit_and_replay.py` — complete metadata/shift/overlap audit and synthetic replay of `D`, closure, `N6` deduplication invariance, and `p_min=0.0625` (`22/22 PASS`).
+
 ## ICME-R13A outcome-blind preparation & EEG feature qualification scripts (COMPLETE; 17/17 PASS; STOP after R13A)
 
 - `pilot/transfer/icme_r13a/R13A_PROTOCOL_V1.md`, `R13A_FROZEN_CONFIG.json`, `R13A_PROPOSED_R13B_ANALYSIS_CONTRACT.md` — frozen outcome-blind prep protocol and proposed (unauthorized) R13B analysis contract.

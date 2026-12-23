@@ -6,6 +6,11 @@
 > log; historical entries below are preserved evidence/context, not current
 > authorization.
 
+## ICME-R13A2 COMPLETE (2026-12-23; explicit STOP after R13A2)
+
+- Outcome-blind proposed R13B contract V2 complete (`22/22 PASS`, `pilot/transfer/icme_r13a2/R13A2_VERIFICATION_REPORT.md`); zero real target access/R12G edits/R13B execution.
+- Resolved `B180 k=60` identity shift (`ds003768 B270`: 30/45, `B180`: 15/30; `ds002725 B360`: 30/60, `B180`: 15/30); documented `ds002725` pseudo-randomized trial order (`67.573 s` diff, 0-frame `B360` overlap → cross-participant stimulus-aligned infeasible); proposed primary **`D = I_A(F1 vs C1) - I_C(F1 vs C1)`**; quantified allocation overlap (`ds003768` `N3` `1.000`, `N6` `0.780`, `N9` `0.493`); `R12GDiagnosticInterface` unbound. **Explicit STOP after ICME-R13A2.**
+
 ## ICME-R13A COMPLETE (2026-12-23; explicit STOP after R13A)
 
 - Outcome-blind study preparation complete (`17/17 PASS`, `pilot/transfer/icme_r13a/R13A_READINESS_REPORT.md`); zero fMRI target access, fitting on real targets, scoring, R12G edits, downloads, or R13B execution.

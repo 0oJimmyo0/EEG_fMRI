@@ -12,6 +12,13 @@ chronology is in [RESEARCH_HISTORY.md](RESEARCH_HISTORY.md). No entry below
 authorizes execution. Untested central hypotheses are not labelled
 scientifically rejected.
 
+## Closed technical qualification — ICME-R13A2 contract refinement (2026-12-23; STOP)
+
+### E33 — ICME-R13A2 outcome-blind proposed R13B contract V2 & control feasibility audit
+- **Label:** `CLOSED_TECHNICAL_QUALIFICATION` (strictly outcome-blind; `22/22 PASS`; ZERO real target access/R12G edits/R13B execution).
+- **Evidence:** `pilot/transfer/icme_r13a2/R13A2_PROPOSED_R13B_CONTRACT_V2.md`, `R13A2_VERIFICATION_REPORT.md`, `R13A2_AUDIT_AND_SYNTHETIC_RECEIPT.json`.
+- **Key facts:** Fixed `B180 k=60` identity shift; documented `ds002725` pseudo-randomized trial order (`code 768` max diff `67.573 s`, 0-frame `B360` common support → cross-participant stimulus-aligned infeasible); proposed primary **`D = I_A(F1 vs C1) - I_C(F1 vs C1)`** (`ds003768 B270`, `n=12`); quantified nested support vs `N6`/`N9` allocation overlap; `R12GDiagnosticInterface` unbound.
+
 ## Closed technical qualification — ICME-R13A outcome-blind prep & feature qualification (2026-12-23; STOP)
 
 ### E32 — ICME-R13A locked roles, allocations, 462 EEG-only feature caches, and control interfaces
