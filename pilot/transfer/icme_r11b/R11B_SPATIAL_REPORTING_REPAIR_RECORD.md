@@ -1,0 +1,5 @@
+# ICME-R11B Spatial Reporting Repair Record
+
+**Date:** 2026-12-23. **Scope:** pilot `ds002725_pilot_A` spatial public/private JSON reporting fields only.
+**Defect found during verification:** nuisance-matrix construction reused variable `nvol` for the 866 interior cropped frames, overwriting the outer 930 analyzed-BOLD-volume count in the reporting dictionary. Underlying processing used `n_volumes=930` for motion correction (motion params shape 930×6) and `n_frames=866` for support/nuisance/ROI caches (targets 866×64, nuisance 866×55, support 866); only reported labels `n_volumes_analyzed=866` and `analyzed_bold_volume_range=[3,868]` were wrong.
+**Repair:** spatial script variable separated (`nf`) for future runs; private pre-repair metrics preserved under private attempts; public/private reporting fields corrected to `n_volumes_analyzed=930`, `n_interior_frames=866`, `analyzed_bold_volume_range=[3,932]`. No signal processing, cache values, gate outcomes or thresholds changed. Independent verifier rechecks shapes and values.

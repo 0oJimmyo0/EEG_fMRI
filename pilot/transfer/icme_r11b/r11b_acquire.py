@@ -74,7 +74,7 @@ def main():
     outp = rdir / f"R11B_{args.scope.upper()}_ACQUISITION_PRIVATE.json"
     outp.write_text(json.dumps(receipt, indent=2) + "\n")
     pub = {"scope": args.scope, "aliases": {a: {"n_files": v["n_files"], "bytes": v["bytes"]} for a, v in receipt["by_alias"].items()},
-           "total_bytes": total, "wall_seconds": receipt["wall_seconds"], "checks": "size+MD5(ETag)+SHA256 verified; exact file count 9/alias"}
+           "total_bytes": total, "wall_seconds": receipt["wall_seconds"], "checks": "size+MD5(ETag)+SHA256 verified; exact file count 8/alias (Amendment V1)"}
     (HERE / f"R11B_{args.scope.upper()}_ACQUISITION_SUMMARY.json").write_text(json.dumps(pub, indent=2) + "\n")
     print(json.dumps(pub, indent=1))
 if __name__ == "__main__":

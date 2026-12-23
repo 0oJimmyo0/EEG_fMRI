@@ -5,37 +5,38 @@
   "worktree": ".work/t0-transfer-r11b",
   "base_head": "2dc07b088c270f14a543bfa918c0cc53ed22fe08",
   "authorization": "Explicit researcher prompt ICME-R11B Third Independent Dataset Qualification (resumed); Tasks 1-4 sequential; STOP after one dataset qualifies.",
+  "status": "ICME-R11B COMPLETE — NO ADDITIONAL DATASET QUALIFIED; STOP AFTER ICME-R11B",
   "tasks": {
     "task1_gallego_screening": {
       "status": "COMPLETE_INDEPENDENTLY_VERIFIED",
       "decision": "TECHNICAL_NO_GO_SCREENING_BLOCKERS",
       "verification": "pilot/transfer/icme_r11b/R11B_TASK1_INDEPENDENT_VERIFICATION_RECEIPT.json PASS 27/27",
-      "deliverables": [
-        "R11B_TASK1_GALLEGO_SCREENING.md",
-        "R11B_GALLEGO_SCREENING_SUMMARY.json",
-        "r11b_screen_gallego.py",
-        "r11b_verify_task1.py"
-      ]
+      "deliverables": ["R11B_TASK1_GALLEGO_SCREENING.md", "R11B_GALLEGO_SCREENING_SUMMARY.json", "r11b_screen_gallego.py", "r11b_verify_task1.py"]
     },
     "task2_ds002725_feasibility": {
       "status": "COMPLETE_INDEPENDENTLY_VERIFIED",
       "decision": "CONDITIONALLY_METADATA_FEASIBLE_FOR_PILOT_GATE",
       "verification": "pilot/transfer/icme_r11b/R11B_TASK2_INDEPENDENT_VERIFICATION_RECEIPT.json PASS 23/23",
-      "deliverables": [
-        "R11B_TASK2_DS002725_FEASIBILITY.md",
-        "R11B_DS002725_FEASIBILITY_SUMMARY.json",
-        "r11b_screen_ds002725.py",
-        "r11b_verify_task2.py"
-      ],
-      "blocking_pilot_gates": [
-        "dummy/extra volume offset and first-volume alignment from raw gradient/Status timing",
-        "gradient AAS + BCG suppression + neural preservation on real EDF",
-        "channel QC + valid contiguous B360/B720/B1440 support",
-        "R8/R9B registration/DiFuMo-64 extraction and nuisance replay"
-      ]
+      "deliverables": ["R11B_TASK2_DS002725_FEASIBILITY.md", "R11B_DS002725_FEASIBILITY_SUMMARY.json", "r11b_screen_ds002725.py", "r11b_verify_task2.py"]
     },
-    "task3_freeze_and_pilots": {"status": "NEXT"},
-    "task4_conditional_cohort": {"status": "NOT_STARTED"}
+    "task3_freeze_and_pilots": {
+      "status": "COMPLETE_PILOT_GATES_FAILED_CANDIDATE_NOT_QUALIFIED",
+      "decision": "ds002725 pilot B FAIL_EEG_GATES (INPS 2.01<4.0; required-19 Pz channel QC fail); pilot A PASS_EEG_STAGE and PASS spatial; frozen rule both pilots must pass; no Task4 cohort",
+      "protocol_freeze": "R11B_FROZEN_CONFIG.json + R11B_TECHNICAL_PROTOCOL_V1.md + Amendment V1 + Amendment V2 (all hashes verified)",
+      "synthetic_pre_pilot": "R11B_SYNTHETIC_QUALIFICATION_RESULTS.json PASS 2/2; R11B_AMENDMENT_V2_ALIGNMENT_SYNTHETIC_CHECK.json PASS",
+      "pilots": {
+        "ds002725_pilot_A": {"eeg_stage": "PASS_EEG_STAGE", "spatial_stage": "PASS", "longest_valid_frames": 334, "B360_N3": true, "B720_N3": true, "B1440_N3": false},
+        "ds002725_pilot_B": {"eeg_stage": "FAIL_EEG_GATES", "failed_gates": ["bcg_inps_2.012_lt_4.0", "required19_channel_qc_1_bad_Pz"], "spatial_stage": "NOT_RUN_EEG_GATE_FAIL"}
+      },
+      "deliverables": ["R11B_TECHNICAL_PROTOCOL_V1.md", "R11B_FROZEN_CONFIG.json", "R11B_FREEZE_MANIFEST.json", "R11B_PROTOCOL_AMENDMENT_V1.md", "R11B_PROTOCOL_AMENDMENT_V2.md", "R11B_SYNTHETIC_QUALIFICATION_RESULTS.json", "R11B_PILOTS_ACQUISITION_SUMMARY.json", "pilot_results/EEG_STAGE_ds002725_pilot_A.json", "pilot_results/EEG_STAGE_ds002725_pilot_B.json", "pilot_results/EEG_STAGE_ds002725_pilot_A_V1_ALIGNMENT_FAILED.json", "pilot_results/SPATIAL_STAGE_ds002725_pilot_A.json", "R11B_SPATIAL_REPORTING_REPAIR_RECORD.md", "r11b_common.py", "r11b_acquire.py", "r11b_eeg_lib.py", "r11b_synthetic_tests.py", "r11b_eeg_stage.py", "r11b_spatial_stage.py"]
+    },
+    "task4_conditional_cohort": {
+      "status": "NOT_TRIGGERED_NO_DATASET_QUALIFIED",
+      "decision": "NO ADDITIONAL DATASET QUALIFIED",
+      "fallback_assessment": "ds002338 XP2: 17 nominal participants (<20 target), 85 raw EEG/BOLD runs with 4/17 run-count mismatches and author derivatives 84; smaller-cohort feasibility only, not primary qualified; no signal payload acquired",
+      "deliverables": ["R11B_DS002338_SMALLER_COHORT_FEASIBILITY.json", "R11B_TASK4_FALLBACK_AND_SMALLER_COHORT.md", "R11B_FINAL_INDEPENDENT_VERIFICATION_RECEIPT.json"]
+    }
   },
-  "next_action": "Task 3 prospective technical protocol freeze before any EDF/BOLD/T1w signal payload access, then up to two deterministic classicalMusic pilots."
+  "independent_verification": {"status": "PASS", "n_checks": 45, "n_failed": 0, "receipt": "R11B_FINAL_INDEPENDENT_VERIFICATION_RECEIPT.json"},
+  "stop": "Explicit STOP after ICME-R11B; no R12 execution."
 }

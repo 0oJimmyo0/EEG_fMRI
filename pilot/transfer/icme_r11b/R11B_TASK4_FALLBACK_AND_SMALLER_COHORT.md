@@ -1,0 +1,25 @@
+# ICME-R11B — ds002725 Pilot Outcome, Fallback Assessment and Smaller-Cohort Feasibility
+
+**Stage:** ICME-R11B Task 3/4 closeout. **Decision:** **NO ADDITIONAL DATASET QUALIFIED UNDER FROZEN PRIMARY CONTRACT.** STOP after ICME-R11B.
+
+## 1. ds002725 technical pilots (classicalMusic, deterministic)
+- **Pilot selection:** deterministic `SHA256("icme-r11b-pilot|20261223|" + participant_id)` first two; private map, public aliases `ds002725_pilot_A/B`; pilots permanently excluded from evaluation and training-only if eligible.
+- **Alignment Amendment V2:** frozen V1 whole-record gradient envelope failed on pilot A because released EDF interior triggered volumes are already substantially gradient-suppressed (200 Hz resampled raw 1–15 Hz TR-template ratios ~0.122/0.033 for A/B) while uncorrected gradient artifact appears only on **3 leading dummy volumes** before first TTL; V1 failure preserved. Amendment V2 edge-dummy rule gives unique `m_leading=3`, `d=4` (`d_trailing=1`) for both pilots; analyzed BOLD volume mapping `3..932` (930 volumes), extra leading/trailing volumes excluded.
+- **Pilot A (EEG stage): `PASS_EEG_STAGE`** — TTL 930, exact 2.0-s spacing; MNE 1.13.2 AAS window(32,32) crop 866 triggers, trigger mapping 0.0 ms residual; gradient 1–15 Hz template ratio **0.00281 ≤0.10**; QRS 1897 retained (67.4 bpm, min RR 0.555 s); BCG matched-domain residual **0.25897 ≤0.30**, INPS **7.15 ≥4.0**; channel QC 0 bad; median cleaned std 7.01 µV; neural gates pass. Alpha-overlap report ratio 0.092 (<0.75 flagged; disclosed as report-only overlap/adverse risk, not a frozen hard gate).
+- **Pilot B (EEG stage): `FAIL_EEG_GATES`** — synchronization/alignment and gradient pass (template ratio **0.00359 ≤0.10**), QRS gate pass (1663 detected / 1606 retained after 57 refractory dedup; 53.8 bpm; min RR 0.25 s), BCG matched-domain residual **0.26709 ≤0.30**, but **INPS harmonic ratio 2.012 < 4.0 (FAIL)** and **required-19 channel QC FAIL (1 bad channel: Pz)** — raw Pz std ~1299.6 µV; cleaned Pz std 147.4 µV vs median 6.5 µV, RMS threshold 35.1 µV; no interpolation permitted. Neural bands finite/positive and unit plausibility pass; `eeg_all_pass=false`.
+- **Pilot disposition:** both pilots had to pass every mandatory gate under the frozen protocol; pilot B failed mandatory BCG-suppression and channel-integrity gates → **ds002725 NOT QUALIFIED**. Evidence preserved; no replacement pilots, no gate relaxation, no threshold tuning; no Task 4 ds002725 cohort acquisition.
+
+## 2. ds002338 (XP2) fallback — smaller-cohort feasibility only
+- Public metadata/header inspection only (no signal payload): OpenNeuro ds002338 latest snapshot **v2.0.2** commit `35382db9…`, embedded DOI `10.18112/openneuro.ds002338.v2.0.1`, **CC0**.
+- **17 participant directories with data** (< frozen ≥20 eligible target), 85 raw 64-ch 5000-Hz BrainVision runs, 85 BOLD runs (106×106×16×332, TR 1.0 s, SliceTiming present), 17 T1w, 84 author-preprocessed `eeg_pp` derivatives (64 ch, 200 Hz, MR/BCG correction; 4/17 subjects have run-count mismatches; 13 have exact 5 BOLD + 5 derivative runs).
+- Standard-19 exact names present in raw label order; **README states FCz reference/AFz ground while VHDR reference field is blank (sidecar inconsistency)** (requires explicit verification); task is motor-imagery/neurofeedback 20-s rest/task blocks, not resting-state. Maximum nominal participants 17 cannot satisfy ≥20 eligible and 10 training-core + ≥10 untouched evaluation; classified **`SMALLER_COHORT_FEASIBILITY_ONLY_NOT_PRIMARY_QUALIFIED`**. No pilot payload, no Task4 cohort.
+
+## 3. Other accessible alternatives checked and disposition
+- Systematic OpenNeuro EEG+MRI search (488 EEG datasets) and targeted Mendeley/Zenodo/Figshare/EBRAINS checks were screened in prior P7-A0 and R11B records: EBRAINS 50-participant cohort requires DUA/application (not immediately accessible); ds003768 preserved P7-A1a `TECHNICAL_NO_GO`; ds005795 dummy-volume timing blocked; ds006040 exposure/sealed restricted; NeuroBOLT/ds007216 already used or isolated; ds007181 separate MRI/PSG; ds006525 EEG+structural only; ds005345/ds004718/ds004796/ds006576/ds006110 not documented simultaneous same-session standard-19; ds003505 separate MRI; smaller/sleep/task-only datasets <20 or lacking standard-19/usable derivatives. No further immediately accessible credible ≥20 simultaneous dataset qualifies under existing gates.
+
+## 4. Final status
+- **Qualified additional dataset:** **NONE**.
+- **Actual eligibility:** ds002725 pilot A passes EEG gates; pilot B fails mandatory gates; no ds002725 eligibility/role manifests or Task4 cohort prepared. ds002338 smaller-cohort feasibility only (17<20).
+- **Remaining blockers:** ds002725 pilot B cardiac INPS/channel integrity; ds002338 nominal size/reference/run completeness; other candidates restricted or non-simultaneous/non-standard19.
+- **Privacy/resources:** public aggregate/alias metrics only; no raw payload/private paths/identifiers committed. All payload only in private R11B root. Failed alignment attempt and Amendment V2 preserved transparently.
+- **STOP after ICME-R11B; no R12 execution.**

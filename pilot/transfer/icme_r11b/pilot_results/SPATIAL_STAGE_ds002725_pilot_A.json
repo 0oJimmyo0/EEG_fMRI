@@ -1,0 +1,189 @@
+{
+  "alias": "ds002725_pilot_A",
+  "all_pass": true,
+  "analyzed_bold_volume_range": [
+    3,
+    932
+  ],
+  "composite_check": true,
+  "contaminated_frames": 24,
+  "coordinate_check_max_abs": 0.0,
+  "direct_outlier_frames": 4,
+  "independent_ls_recompute": {
+    "finite_recomputed": true,
+    "max_abs_diff": 155.42263255943544,
+    "method": "pinv(Mmask_crop) @ Y_mask direct LS on saved mask-voxel matrix",
+    "recomputed_shape": [
+      866,
+      64
+    ],
+    "relative_frobenius_diff": 1.2288741130022522e-05,
+    "scale_aware_abs_tolerance": 2336.149,
+    "status": "verified",
+    "union_mask_voxels": 131238
+  },
+  "motion_checks": {
+    "all_transforms_finite": true,
+    "at_least_95pct_no_degradation": true,
+    "max_rotation_lt_10deg": true,
+    "max_translation_lt_10mm": true
+  },
+  "motion_qc": {
+    "all_pass": true,
+    "elapsed_seconds": 223.9991376399994,
+    "finite": true,
+    "fraction_volumes_corr_not_degraded_gt_0.02": 1.0,
+    "max_rotation_deg": 4.002555658741127,
+    "max_translation_mm": 2.868707924503505,
+    "memory_note": "per-volume rigid transforms + running mean; no full corrected 4D array held in memory",
+    "n_volumes": 930
+  },
+  "n_interior_frames": 866,
+  "n_volumes_analyzed": 930,
+  "nuisance_summary": {
+    "column_groups": [
+      "trial_hrf_td_24",
+      "behavior4",
+      "motion24",
+      "trend3"
+    ],
+    "columns": 55,
+    "n_frames": 866,
+    "rank": 53,
+    "residual_finite": true,
+    "variance_explained_fraction": 0.7708506660441659
+  },
+  "registration_qc": {
+    "all_pass": true,
+    "atlas_coverage": {
+      "every_map_ge1_valid_voxel": true,
+      "median_ge_0.5": true,
+      "median_positive_weight_coverage": 0.9971162589466881,
+      "min_coverage": 0.5524313997868676
+    },
+    "brain_mask_dice": 0.9455819815846538,
+    "checks": {
+      "affine_det_in_0.25_4": true,
+      "affine_rotation_lt_45deg": true,
+      "affine_translation_lt_100mm": true,
+      "brain_mask_dice_ge_0.35": true,
+      "bspline_jacobian_min_gt_0.1": true,
+      "bspline_max_disp_le_20mm": true,
+      "nmi_final_ge_affine_minus_1e-4": true,
+      "nmi_final_gt_pre": true
+    },
+    "nmi_affine": 0.24862474628395204,
+    "nmi_final": 0.2562615022701061,
+    "nmi_pre_identity": 0.07900864246521483,
+    "plausibility": {
+      "affine_determinant": 0.6029309717151886,
+      "affine_matrix": [
+        [
+          0.8614692250807144,
+          0.0055442624262049215,
+          -0.07895368017972651
+        ],
+        [
+          0.03155089567475471,
+          0.8675146814583912,
+          0.18449930912584306
+        ],
+        [
+          0.07772778524477512,
+          -0.2521416585834722,
+          0.7452517624064461
+        ]
+      ],
+      "affine_polar_rotation_matrix": [
+        [
+          0.9950681530242151,
+          -0.003503729961403976,
+          -0.09913170387587927
+        ],
+        [
+          0.029331912082289177,
+          0.965076976631658,
+          0.2603191658504904
+        ],
+        [
+          0.0947576370039604,
+          -0.26194303398230656,
+          0.9604201357622457
+        ]
+      ],
+      "affine_rotation_deg": 16.202269768548344,
+      "affine_singular_values": [
+        0.9066824590365874,
+        0.8642327063690943,
+        0.7694522639723018
+      ],
+      "affine_translation_mm": 42.33926764310359,
+      "bspline_jacobian_det_max": 1.2039279644875032,
+      "bspline_jacobian_det_min": 0.885664726937935,
+      "bspline_jacobian_points_checked": 1872,
+      "bspline_max_displacement_mm": 6.444645997827517
+    }
+  },
+  "reporting_repair": "Reporting fields corrected after local variable overwrite; underlying outputs unchanged (930 motion volumes, 866 interior frames).",
+  "roi_metrics": {
+    "composite_transform_order_verified": true,
+    "coordinate_equivalence_max_abs_inbounds": 0.0,
+    "crop_bbox": [
+      [
+        13,
+        83
+      ],
+      [
+        13,
+        101
+      ],
+      [
+        20,
+        81
+      ]
+    ],
+    "extraction_seconds": 13.774161338806152,
+    "finite": true,
+    "mapped_outside_native_fov_mask_fraction": 0.0,
+    "max": 2336149.0,
+    "min": 850001.9375,
+    "shape": [
+      866,
+      64
+    ],
+    "std_max": 31996.76904042727,
+    "std_min": 9113.05180616905,
+    "zero_variance_rois": 0
+  },
+  "support_primary": {
+    "B1440": {
+      "N3_480": false,
+      "N6_240": true,
+      "N9_160": true
+    },
+    "B360": {
+      "N3_120": true,
+      "N6_60": true,
+      "N9_40": true
+    },
+    "B720": {
+      "N3_240": true,
+      "N6_120": true,
+      "N9_80": true
+    },
+    "invalid_frames_by_reason": {
+      "contaminated_history_overlap": 52,
+      "contaminated_target_overlap": 24,
+      "outside_run_or_insufficient_16s_history": 8,
+      "target_frame_contaminated": 24
+    },
+    "longest_contiguous_valid_frames": 334,
+    "longest_contiguous_valid_span_inclusive": [
+      8,
+      341
+    ],
+    "n_frames_total": 866,
+    "valid_frames_total": 802
+  },
+  "wall_seconds": 275.82635402679443
+}
