@@ -1,0 +1,6 @@
+# ICME-R11B Protocol Amendment V1 — Release Inventory Correction (Before Signal Payload)
+
+**Date:** 2026-12-23. **Applies to:** frozen `R11B_FROZEN_CONFIG.json` / `R11B_TECHNICAL_PROTOCOL_V1.md` hashes preserved byte-identically.
+**Trigger:** Public release inventory inspection (metadata only, before any EDF/BOLD/T1w signal payload acquisition) confirmed OpenNeuro ds002725 v1.0.0 contains **one anatomical file per participant (`sub-XX_T1w.nii.gz`) and no T1w JSON sidecar**. The frozen selective-file pattern mistakenly listed `anat/*_T1w.json`, giving 9 expected files per participant while only **8** existing release files match the frozen selection intent.
+**Correction:** Acquisition allowlist for each selected participant consists of the **8 existing public files**: `eeg/*_task-classicalMusic_{channels.tsv,eeg.edf,eeg.json,events.json,events.tsv}`, `func/*_task-classicalMusic_{bold.json,bold.nii.gz}`, `anat/*_T1w.nii.gz`. Root metadata files remain as frozen. Any other missing/extra file stops acquisition.
+**Unchanged:** all methodology, alignment/dummy rules, thresholds, task/framing, eligibility, pilot/role rules, resources and no-signal-payload-before-qualification requirements. No signal payload was accessed before this amendment. Original frozen files and manifest hashes remain intact; this amendment and its hash are added to the manifest.
