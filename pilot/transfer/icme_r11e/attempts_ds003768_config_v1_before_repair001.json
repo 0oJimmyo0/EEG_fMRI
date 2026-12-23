@@ -1,0 +1,31 @@
+{
+  "schema": "icme-r11e-ds003768-exposed-pilot-recovery-config-v1",
+  "stage": "ICME-R11E Task3 ds003768 recovery evaluation",
+  "status": "PROSPECTIVE_EVALUATION_OF_EXISTING_EXPOSED_PILOTS",
+  "dataset": {
+    "openneuro_id": "ds003768",
+    "provider_latest_tag": "1.0.13",
+    "provider_commit": "a3b1ccbc491ab764618bda8611311eb710ebbe38",
+    "paper_cites_version": "1.0.0",
+    "role": "existing three exposed P7A1A rest-run-1 technical pilots reuse only",
+    "exposure": "pilot_A/B/C permanently technical-pilot exposed; never untouched evaluation"
+  },
+  "arms": {
+    "obs3": "NeuroSync-Bench source-derived raw branch: AAS21 window(10,11) at5000Hz, resample, QRS, MNE apply_pca_obs n_components=3 on common20, average reference over common20, 0.5-45Hz 4th-order zero-phase, ICA automatic cardiac/ocular removal using real ECG/EOG channels (cardiac corr>=0.80 cap1; ocular corr>=0.85 cap1 distinct; total<=2)",
+    "ssp2": "historical validated BCG alternative under same AAS21/resample/filter/ICA: MNE compute_proj_ecg rank-2 SSP instead of OBS3; used to separate preprocessing quality from OBS neural-loss risk"
+  },
+  "channel_set": "common 20 (standard19 + Oz) for source compatibility; all standard19 exact present; ECG/EOG references provided",
+  "gates": {
+    "gradient_template_ratio_max": 0.1,
+    "bcg_post_over_pre_ratio_max": 0.3,
+    "bcg_inps_min": 4.0,
+    "qrs_gate": true,
+    "channel_qc": "common20 1-15Hz RMS<=median+6*IQR finite/nonflat",
+    "neural_bands": "5 bands finite positive",
+    "support_B360_N3_frames": 120,
+    "support_B720_N3_frames_report": 240
+  },
+  "diagnostic_rule": "P7A2R combined neural-retention metrics confounded by per-condition SSP projector re-estimation; not used as verified fixed-projector evidence. Real exposed-pilot evaluation reports artifact/QRS/channel/support gates separately; flatline/channel integrity classified as participant/channel diagnostic defect separate from preprocessing/OBS/ICA quality.",
+  "alternative_runs": "metadata-only investigation of prospectively predefinable alternative resting runs; no new signal acquisition without Task5 authorization; preserve all exposure",
+  "no_new_signal_payload": true
+}

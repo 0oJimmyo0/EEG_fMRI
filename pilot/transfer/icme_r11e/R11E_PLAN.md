@@ -2,6 +2,8 @@
 
 **Authorization:** explicit ICME-R11E prompt on branch `codex/t0-transfer-r11b`, starting HEAD `8fdff2ca35aba89ab5a8147ae96bb3812f54fa69`; preserve R11B/C/D NO-GO decisions/exposures; additive protocols only; explicit STOP after R11E.
 
+**Final outcome (complete):** `NO ADDITIONAL DATASET QUALIFIED; STOP AFTER ICME-R11E`; see `R11E_FINAL_REPORT.md`, `R11E_TASK_PROGRESS.json`, `R11E_RESOURCE_LEDGER.md` and final independent receipt. Task1 verified source audit; Task2 ds002158 both pilots failed frozen gates; Task3 ds003768 no single arm passed all exposed pilots; Task4 ds002725 raw EDF retains artifacts/no double-correction recovery; Task5 no tier triggered/zero cohort caches.
+
 ## Tasks
 1. **Task 1 source audit:** complete/verified (`R11E_TASK1_SOURCE_AUDIT.*`); official NeuroSync-Bench code/config/timing/candidate definitions unavailable; source pipeline and historical differences recorded before any new signal execution.
 2. **Task 2 ds002158 priority recovery:** reconcile TR1.28 vs historical TR2.0; audit raw VHDR/VMRK R128, continuous EEG timing/reference, raw-vs-BOLD run pairing; verify fMRIPrep normalized BOLD derivatives/transforms/confounds availability despite missing T1; never use response-epoched EEG for 16-s histories; freeze source-backed continuous protocol and acquire only two deterministic pilots after metadata + synthetic gates.

@@ -12,6 +12,17 @@ chronology is in [RESEARCH_HISTORY.md](RESEARCH_HISTORY.md). No entry below
 authorizes execution. Untested central hypotheses are not labelled
 scientifically rejected.
 
+## Closed technical qualification — ICME-R11E literature-driven independent dataset recovery (2026-12-23; STOP)
+
+### E29 — ICME-R11E source audit, ds002158 pilots, ds003768 exposed-pilot comparison, ds002725 provenance and tier freeze
+- **Label:** `CLOSED_TECHNICAL_QUALIFICATION` (bounded technical qualification only; decision `NO ADDITIONAL DATASET QUALIFIED; STOP AFTER ICME-R11E`; no scientific outcome inspection, predictive modeling, feature extraction, manuscript or R12).
+- **Task 1:** complete Dec 2026 NeuroSync-Bench preprint/appendices source audit (`R11E_TASK1_SOURCE_AUDIT.*`, independent PASS 16/16); official code/config/versioned releases/timing tables/candidate definitions unavailable; source-derived approximation recorded.
+- **Task 2 ds002158:** reconciled TR 1.28 s across 118/118 BOLD headers; strict metadata 111 runs/20 participants; reference provenance unresolved (average reference disclosed); fMRIPrep preproc available but transforms/confound TSV/WM/CSF/cosine absent (only 6-col headmove disclosure); frozen protocol + synthetic PASS 2/2; two selective pilots (7,021,891,552 B) both `FAIL_EEG_GATES` (Pilot A channel_neural Fp2 RMS 11.42>9.62 µV; Pilot B BCG 0.33888>0.30, INPS 4.227); post-pilot BOLD diagnostic failed full DiFuMo64 coverage 0.9001<1.0; no cohort.
+- **Task 3 ds003768:** reuse three exposed P7A1A pilots; source-derived OBS3+ICA passed pilot_A only (gradient 0.08769, BCG 0.16402, INPS 4.514, support 168); SSP2+ICA passed pilot_C only (0.04164/0.16307/10.190, support 136); pilot_B raw flat T8 diagnostic defect + BCG/support failures; P7 historical failed all; repairs v1–v3 preserved (SSP reject=None, branch dispatch, channel label mapping); exposed status preserved; metadata-only alternative rest run-2 policy predeclared; not qualified.
+- **Task 4 ds002725:** paper describes 5000 Hz raw + Vision Analyzer AAS/BCG/CAR/SOBI, provider OpenNeuro v1.0.0 has 1000 Hz EDF with no documented preprocessing/derivatives; exact R11B/C replay matched stored metrics (max rel diff 0.0); independent raw diagnostics show retained gradient/BCG artifacts (unfiltered gradient ratios 0.569/0.203/0.364; raw BCG fractions 0.887/0.160/0.409; harmonize-only proxy fails); double-correction hypothesis unsupported; no source-supported recovery; no further acquisition.
+- **Task 5/resources:** Tier A/B/C frozen before cohort acquisition; all `NOT_TRIGGERED_UNQUALIFIED`, zero cohort payload/caches/manifests. Payload 7,021,891,552 B (<35 GB); private storage 7,360,736,605 B (<65 GB); CPU ~0.4 core-h (<180); GPU0; final independent verification PASS 32/32.
+- **Supports / does not support:** supports technical non-qualification of all attempted datasets and preservation of exposures/protocols; does not support any external-dataset qualification, scientific outcome claim, threshold relaxation or further acquisition.
+
 ## Active supporting evidence — P6-D-A mechanistic/normalization-sensitivity synthesis (same-cohort discovery; 2026-12-21)
 
 ### E28 — P6-D-A amended transductive/UBM-alternative sensitivity and Task-1 mechanistic diagnostics

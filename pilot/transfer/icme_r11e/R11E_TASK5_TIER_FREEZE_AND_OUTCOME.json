@@ -1,0 +1,47 @@
+{
+  "schema": "icme-r11e-task5-tier-freeze-and-outcome-v1",
+  "status": "TIERS_FROZEN_BEFORE_COHORT_ACQUISITION; NO_TIER_TRIGGERED; ZERO_COHORT_CACHES",
+  "created_utc": "2026-12-23T00:00:00Z",
+  "tier_definitions_frozen": {
+    "Tier_A": {
+      "requirement": "Original protocol: >=20 eligible independent participants; 10 training-core + >=10 untouched evaluation; participant-disjoint; full common B360 N3/N6/N9 contract; timing/artifact/neural/synchronization/leakage gates unchanged.",
+      "authorized_acquisition": "only after all mandatory dataset/pilot technical gates pass"
+    },
+    "Tier_B": {
+      "requirement": "Smaller independent participant-disjoint cohort with justified evaluation scope; common B360 N3/N6/N9 contract; C1/C2/F1 and readout comparisons predeclared; no threshold relaxation.",
+      "authorized_acquisition": "only after all mandatory dataset/pilot technical gates pass and Tier A unavailable for a source-justified reason"
+    },
+    "Tier_C": {
+      "requirement": "Explicitly exploratory restricted-mechanism evidence with justified scope and uncertainty; no untouched-evaluation or confirmatory claim; all technical/leakage/exposure controls preserved.",
+      "authorized_acquisition": "only for a bounded technical question permitted by the frozen gates"
+    }
+  },
+  "technical_gate_outcome_by_dataset": {
+    "ds002158": {
+      "pass": false,
+      "reason": "Both deterministic pilots failed frozen EEG gates (Pilot A channel/neural; Pilot B BCG post/pre ratio 0.33888>0.30); post-pilot BOLD diagnostic also failed full DiFuMo coverage; no cohort acquisition."
+    },
+    "ds003768": {
+      "pass": false,
+      "reason": "Exposed pilots only: OBS3 passed 1/3 (pilot_A) while SSP2 passed 1/3 (pilot_C); pilot_B has raw flat T8 diagnostic defect plus BCG/support failure; neither arm passes all three; no new payload/cohort acquisition; exposed pilots permanently ineligible for untouched evaluation."
+    },
+    "ds002725": {
+      "pass": false,
+      "reason": "Task4 replay confirmed R11B/C results and raw released EDF retains gradient/BCG artifacts (no double-correction recovery); R11C confirmed screen_01 participant-level failure capping eligible below 20; no further participant acquisition authorized."
+    }
+  },
+  "cohort_acquisition_performed": false,
+  "new_signal_payload_bytes_task5": 0,
+  "private_verified_caches_prepared": {
+    "cohort_caches": 0,
+    "analysis_ready_cohort_manifests": 0,
+    "existing_exposed_pilot_caches_preserved_only": true,
+    "note": "No cohort cache or frozen cohort manifest is prepared because no dataset passed the mandatory technical gates; private pilot caches remain under existing isolated R11E/R11B roots and are not committed."
+  },
+  "tier_authorization": {
+    "Tier_A": "NOT_TRIGGERED_UNQUALIFIED",
+    "Tier_B": "NOT_TRIGGERED_UNQUALIFIED",
+    "Tier_C": "NOT_TRIGGERED_UNQUALIFIED"
+  },
+  "stop": "Explicit STOP after ICME-R11E; no R12/further participant acquisition"
+}

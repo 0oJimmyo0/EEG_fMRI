@@ -1,0 +1,500 @@
+{
+  "schema": "icme-r11e-ds003768-exposed-pilot-evaluation-v2",
+  "created_utc": "2026-12-23T06:55:04Z",
+  "data_source": "existing P7A1A exposed pilots (no new signal payload)",
+  "exposure_status": "pilot_A/B/C are technical-pilot exposed permanently ineligible for untouched evaluation",
+  "repair_note": "v2 repairs two evaluation defects in v1 (preserved attempts): SSP2 comparator omitted reject=None causing MNE default 50uV epoch rejection to drop all ECG epochs (zero projectors), now reject=None matching Task2 frozen SSP2; raw pre-correction flatline/nonfinite channel integrity added as mandatory channel gate component so average reference cannot hide a flat raw channel. No frozen threshold relaxed; raw integrity strengthens the gate.",
+  "p7_historical": {
+    "all_runs_support_gate_pass": false,
+    "cardiac_evoked_template_rms_ratio_summary": {
+      "min": 0.5086331542728404,
+      "median": 0.5800758312097299,
+      "max": 0.647812763563518
+    },
+    "inps_summary": {
+      "min": 2.1369438262402403,
+      "median": 2.452148769333806,
+      "max": 2.7111534542818094
+    },
+    "longest_contiguous_valid_frames_by_run": {
+      "pilot_A": 115,
+      "pilot_B": 0,
+      "pilot_C": 238
+    },
+    "bad_channel_counts": [
+      0,
+      1,
+      0
+    ],
+    "historical_method": "MNE 1.13.2 GradientRemover window(4,4), OBS-like/SSP rank1 ECG+EOG SSP; real pilots exposed"
+  },
+  "evaluation": {
+    "pilot_A": {
+      "obs3": {
+        "arm": "obs3",
+        "raw_integrity": {
+          "finite": true,
+          "min_std_uv": 185.94546621367502,
+          "n_flat_channels": 0,
+          "flat_channel_names": [],
+          "pass": true
+        },
+        "gradient": {
+          "n_epochs": 265,
+          "template_rms": 0.7959110234129675,
+          "signal_rms": 9.076657380871191,
+          "ratio": 0.08768767950747247,
+          "pass": true
+        },
+        "bcg": {
+          "pre_template_rms": 19.418070483566304,
+          "post_template_rms": 3.1849670984339347,
+          "ratio": 0.16402078162860736,
+          "inps": 4.5139089937680374,
+          "ratio_pass": true,
+          "inps_pass": true,
+          "n_epochs": 489
+        },
+        "qrs": {
+          "n_detected": 499,
+          "n_retained": 490,
+          "bpm": 51.9480519480519,
+          "min_rr": 0.41500000000002046,
+          "pass": true
+        },
+        "ssp_n_projs": null,
+        "ica": {
+          "n_components": 15,
+          "removed": [],
+          "detail": {},
+          "max_ecg_corr": 0.07039622423803994,
+          "max_eog_corr": 0.27363382405342207
+        },
+        "qc": {
+          "required20_good": true,
+          "required19_good": true,
+          "bad_channels": [],
+          "n_bad": 0,
+          "rms_threshold": 41.1702898491382,
+          "median_std": 11.346758501722373,
+          "bands_1_45": {
+            "delta": 73.49805457771524,
+            "theta": 69.81188006346078,
+            "alpha": 19.7545400664458,
+            "beta": 39.364173637126356,
+            "gamma": 20.229619204024594
+          },
+          "neural_bands_ok": true
+        },
+        "support": {
+          "n_frames_total": 265,
+          "valid_total": 243,
+          "longest_contiguous_valid_frames": 168,
+          "longest_seconds": 352.8,
+          "direct_outliers": 2,
+          "contaminated": 6,
+          "B360_N3": true,
+          "B720_N3": false
+        },
+        "gates": {
+          "aas_timing": true,
+          "qrs": true,
+          "gradient": true,
+          "bcg": true,
+          "channel": true,
+          "support_B360": true
+        },
+        "all_pass": true
+      },
+      "ssp2": {
+        "arm": "ssp2",
+        "raw_integrity": {
+          "finite": true,
+          "min_std_uv": 185.94546621367502,
+          "n_flat_channels": 0,
+          "flat_channel_names": [],
+          "pass": true
+        },
+        "gradient": {
+          "n_epochs": 265,
+          "template_rms": 0.058825775069456625,
+          "signal_rms": 6.264544538369089,
+          "ratio": 0.009390271664469853,
+          "pass": true
+        },
+        "bcg": {
+          "pre_template_rms": 19.418070483566304,
+          "post_template_rms": 2.8666612545188497,
+          "ratio": 0.14762853275998417,
+          "inps": 7.853684603578239,
+          "ratio_pass": true,
+          "inps_pass": true,
+          "n_epochs": 489
+        },
+        "qrs": {
+          "n_detected": 499,
+          "n_retained": 490,
+          "bpm": 51.9480519480519,
+          "min_rr": 0.41500000000002046,
+          "pass": true
+        },
+        "ssp_n_projs": 2,
+        "ica": {
+          "n_components": 13,
+          "removed": [],
+          "detail": {},
+          "max_ecg_corr": 0.1423045947988762,
+          "max_eog_corr": 0.4448709462900563
+        },
+        "qc": {
+          "required20_good": true,
+          "required19_good": true,
+          "bad_channels": [],
+          "n_bad": 0,
+          "rms_threshold": 21.646028760878487,
+          "median_std": 6.894660834227188,
+          "bands_1_45": {
+            "delta": 76.60924754067331,
+            "theta": 15.856550330422355,
+            "alpha": 7.896543680905465,
+            "beta": 19.847721237282435,
+            "gamma": 9.577223429237389
+          },
+          "neural_bands_ok": true
+        },
+        "support": {
+          "n_frames_total": 265,
+          "valid_total": 215,
+          "longest_contiguous_valid_frames": 109,
+          "longest_seconds": 228.9,
+          "direct_outliers": 3,
+          "contaminated": 18,
+          "B360_N3": false,
+          "B720_N3": false
+        },
+        "gates": {
+          "aas_timing": true,
+          "qrs": true,
+          "gradient": true,
+          "bcg": true,
+          "channel": true,
+          "support_B360": false
+        },
+        "all_pass": false
+      }
+    },
+    "pilot_B": {
+      "obs3": {
+        "arm": "obs3",
+        "raw_integrity": {
+          "finite": true,
+          "min_std_uv": 0.0,
+          "n_flat_channels": 1,
+          "flat_channel_names": [
+            "F8"
+          ],
+          "pass": false
+        },
+        "gradient": {
+          "n_epochs": 265,
+          "template_rms": 0.9596871154121336,
+          "signal_rms": 15.852511023449283,
+          "ratio": 0.0605384922295622,
+          "pass": true
+        },
+        "bcg": {
+          "pre_template_rms": 11.965044437830006,
+          "post_template_rms": 2.145563142244487,
+          "ratio": 0.179319279037597,
+          "inps": 3.377534236913055,
+          "ratio_pass": true,
+          "inps_pass": false,
+          "n_epochs": 552
+        },
+        "qrs": {
+          "n_detected": 581,
+          "n_retained": 552,
+          "bpm": 57.41626794258442,
+          "min_rr": 0.2950000000000159,
+          "pass": true
+        },
+        "ssp_n_projs": null,
+        "ica": {
+          "n_components": 13,
+          "removed": [],
+          "detail": {},
+          "max_ecg_corr": 0.10224192249171654,
+          "max_eog_corr": 0.6232893577569258
+        },
+        "qc": {
+          "required20_good": true,
+          "required19_good": true,
+          "bad_channels": [],
+          "n_bad": 0,
+          "rms_threshold": 66.84359366867501,
+          "median_std": 16.25337943328341,
+          "bands_1_45": {
+            "delta": 246.46330439138902,
+            "theta": 182.5417645412649,
+            "alpha": 82.44408668924336,
+            "beta": 70.19284324252853,
+            "gamma": 9.984279723308262
+          },
+          "neural_bands_ok": true
+        },
+        "support": {
+          "n_frames_total": 265,
+          "valid_total": 184,
+          "longest_contiguous_valid_frames": 65,
+          "longest_seconds": 136.5,
+          "direct_outliers": 7,
+          "contaminated": 33,
+          "B360_N3": false,
+          "B720_N3": false
+        },
+        "gates": {
+          "aas_timing": true,
+          "qrs": true,
+          "gradient": true,
+          "bcg": false,
+          "channel": false,
+          "support_B360": false
+        },
+        "all_pass": false
+      },
+      "ssp2": {
+        "arm": "ssp2",
+        "raw_integrity": {
+          "finite": true,
+          "min_std_uv": 0.0,
+          "n_flat_channels": 1,
+          "flat_channel_names": [
+            "F8"
+          ],
+          "pass": false
+        },
+        "gradient": {
+          "n_epochs": 265,
+          "template_rms": 0.048833212063915624,
+          "signal_rms": 9.000252757012463,
+          "ratio": 0.00542576007388989,
+          "pass": true
+        },
+        "bcg": {
+          "pre_template_rms": 11.965044437830006,
+          "post_template_rms": 1.8764222043414325,
+          "ratio": 0.15682534353225874,
+          "inps": 9.459144712597174,
+          "ratio_pass": true,
+          "inps_pass": true,
+          "n_epochs": 552
+        },
+        "qrs": {
+          "n_detected": 581,
+          "n_retained": 552,
+          "bpm": 57.41626794258442,
+          "min_rr": 0.2950000000000159,
+          "pass": true
+        },
+        "ssp_n_projs": 2,
+        "ica": {
+          "n_components": 11,
+          "removed": [],
+          "detail": {},
+          "max_ecg_corr": 0.3737019292717567,
+          "max_eog_corr": 0.738533470935467
+        },
+        "qc": {
+          "required20_good": true,
+          "required19_good": true,
+          "bad_channels": [],
+          "n_bad": 0,
+          "rms_threshold": 24.080269760683713,
+          "median_std": 8.059008019003546,
+          "bands_1_45": {
+            "delta": 114.40350162847885,
+            "theta": 50.4980895557307,
+            "alpha": 17.64920692566,
+            "beta": 13.9380995548502,
+            "gamma": 2.6787433985931837
+          },
+          "neural_bands_ok": true
+        },
+        "support": {
+          "n_frames_total": 265,
+          "valid_total": 172,
+          "longest_contiguous_valid_frames": 65,
+          "longest_seconds": 136.5,
+          "direct_outliers": 9,
+          "contaminated": 37,
+          "B360_N3": false,
+          "B720_N3": false
+        },
+        "gates": {
+          "aas_timing": true,
+          "qrs": true,
+          "gradient": true,
+          "bcg": true,
+          "channel": false,
+          "support_B360": false
+        },
+        "all_pass": false
+      }
+    },
+    "pilot_C": {
+      "obs3": {
+        "arm": "obs3",
+        "raw_integrity": {
+          "finite": true,
+          "min_std_uv": 295.8290256257737,
+          "n_flat_channels": 0,
+          "flat_channel_names": [],
+          "pass": true
+        },
+        "gradient": {
+          "n_epochs": 265,
+          "template_rms": 0.7749966393854442,
+          "signal_rms": 16.9523004456363,
+          "ratio": 0.04571631100278997,
+          "pass": true
+        },
+        "bcg": {
+          "pre_template_rms": 11.2829986159376,
+          "post_template_rms": 1.9679970603186718,
+          "ratio": 0.17442145721251906,
+          "inps": 2.4558448548690484,
+          "ratio_pass": true,
+          "inps_pass": false,
+          "n_epochs": 817
+        },
+        "qrs": {
+          "n_detected": 828,
+          "n_retained": 817,
+          "bpm": 92.3076923076915,
+          "min_rr": 0.2899999999999636,
+          "pass": true
+        },
+        "ssp_n_projs": null,
+        "ica": {
+          "n_components": 14,
+          "removed": [],
+          "detail": {},
+          "max_ecg_corr": 0.1947126830317158,
+          "max_eog_corr": 0.5096111754592637
+        },
+        "qc": {
+          "required20_good": true,
+          "required19_good": true,
+          "bad_channels": [],
+          "n_bad": 0,
+          "rms_threshold": 72.47689174749738,
+          "median_std": 20.745329655191693,
+          "bands_1_45": {
+            "delta": 244.64125424470458,
+            "theta": 184.72777667656504,
+            "alpha": 66.26187731679582,
+            "beta": 87.75246840935945,
+            "gamma": 28.021823054402745
+          },
+          "neural_bands_ok": true
+        },
+        "support": {
+          "n_frames_total": 265,
+          "valid_total": 181,
+          "longest_contiguous_valid_frames": 136,
+          "longest_seconds": 285.6,
+          "direct_outliers": 6,
+          "contaminated": 36,
+          "B360_N3": true,
+          "B720_N3": false
+        },
+        "gates": {
+          "aas_timing": true,
+          "qrs": true,
+          "gradient": true,
+          "bcg": false,
+          "channel": true,
+          "support_B360": true
+        },
+        "all_pass": false
+      },
+      "ssp2": {
+        "arm": "ssp2",
+        "raw_integrity": {
+          "finite": true,
+          "min_std_uv": 295.8290256257737,
+          "n_flat_channels": 0,
+          "flat_channel_names": [],
+          "pass": true
+        },
+        "gradient": {
+          "n_epochs": 265,
+          "template_rms": 0.4250543788778447,
+          "signal_rms": 10.207636926020342,
+          "ratio": 0.0416408206873362,
+          "pass": true
+        },
+        "bcg": {
+          "pre_template_rms": 11.2829986159376,
+          "post_template_rms": 1.8398676091842068,
+          "ratio": 0.16306548213037395,
+          "inps": 10.19020515026388,
+          "ratio_pass": true,
+          "inps_pass": true,
+          "n_epochs": 817
+        },
+        "qrs": {
+          "n_detected": 828,
+          "n_retained": 817,
+          "bpm": 92.3076923076915,
+          "min_rr": 0.2899999999999636,
+          "pass": true
+        },
+        "ssp_n_projs": 2,
+        "ica": {
+          "n_components": 11,
+          "removed": [],
+          "detail": {},
+          "max_ecg_corr": 0.44495646922078874,
+          "max_eog_corr": 0.3487271908940605
+        },
+        "qc": {
+          "required20_good": true,
+          "required19_good": true,
+          "bad_channels": [],
+          "n_bad": 0,
+          "rms_threshold": 38.58520662574793,
+          "median_std": 11.156181914721266,
+          "bands_1_45": {
+            "delta": 58.857393263685154,
+            "theta": 48.303047320992235,
+            "alpha": 21.832912977905984,
+            "beta": 19.108731705835723,
+            "gamma": 8.189960502295053
+          },
+          "neural_bands_ok": true
+        },
+        "support": {
+          "n_frames_total": 265,
+          "valid_total": 209,
+          "longest_contiguous_valid_frames": 136,
+          "longest_seconds": 285.6,
+          "direct_outliers": 4,
+          "contaminated": 24,
+          "B360_N3": true,
+          "B720_N3": false
+        },
+        "gates": {
+          "aas_timing": true,
+          "qrs": true,
+          "gradient": true,
+          "bcg": true,
+          "channel": true,
+          "support_B360": true
+        },
+        "all_pass": true
+      }
+    }
+  },
+  "fixed_projector_note": "P7A2R combined neural-retention numbers re-estimated SSP projectors separately per condition and are not used as verified neural preservation; this evaluation reports artifact/QRS/channel/support gates separately and does not claim real-data neural ground-truth preservation. Preprocessing quality vs diagnostic defects separated: flatline/channel integrity is a diagnostic participant/channel defect; BCG/gradient/support are preprocessing/eligibility gates."
+}

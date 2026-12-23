@@ -28,7 +28,7 @@ def main():
  add("json_has_three_lead_datasets",[x["dataset"] for x in d["paper_pipeline"]["datasets_in_scope_for_R11E_leads"]]==["ds002158","ds003768","ds002725"])
  add("json_historical_comparison_covers_dimensions",len(d["historical_implementation_comparison"])>=7 and {"gradient artifact correction","BCG correction","ICA","channel selection / reference","trigger mapping / timing","fMRI derivatives / confounds","atlas / ROI extraction"}<=set(x["dimension"] for x in d["historical_implementation_comparison"]))
  add("md_has_discrepancies_and_no_signal_guard", "TR 1.28" in md and "double correction" in md.lower() and "no neural signal" in md.lower())
- add("public_no_ids_or_private_paths", re.search(r"sub-\d+|/panfs/|jiangm5|icme-r11[abcd]-internal",json.dumps(d)+md) is None)
+ add("public_no_ids_or_private_paths", re.search(r"sub-\d+|panfs|jiangm5|icme-r11[abcd]-internal",json.dumps(d)+md) is None)
  npass=sum(1 for c in checks if c["pass"])
  rec={"schema":"icme-r11e-task1-independent-verification-receipt-v1","stage":"ICME-R11E Task 1","created_utc":time.strftime("%Y-%m-%dT%H:%M:%SZ",time.gmtime()),"status":"PASS" if npass==len(checks) else "FAIL","n_checks":len(checks),"n_pass":npass,"n_fail":len(checks)-npass,"checks":checks,"public_artifact_sha256":{"r11e_verify_task1.py":sha(HERE/"r11e_verify_task1.py"),"R11E_TASK1_SOURCE_AUDIT.json":sha(HERE/"R11E_TASK1_SOURCE_AUDIT.json"),"R11E_TASK1_SOURCE_AUDIT.md":sha(HERE/"R11E_TASK1_SOURCE_AUDIT.md")},"guard":"no neural signal payload used"}
  (HERE/"R11E_TASK1_INDEPENDENT_VERIFICATION_RECEIPT.json").write_text(json.dumps(rec,indent=2,sort_keys=True)+"\n")

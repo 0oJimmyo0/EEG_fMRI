@@ -5,11 +5,23 @@
     "pilot/transfer/icme_r11e/R11E_DS002158_TECHNICAL_PROTOCOL_V1.md": "31c9636c58f3921dcf09f49099f6a24b9a83ba4f511f49ac6074885c4c637baf"
   },
   "notes": "Config/protocol/scripts frozen before ds002158 pilot signal payload; metadata audit/order created from public metadata; final synthetic PASS 2/2; OBS3 development rejection recorded; no participant signal executed before this freeze.",
+  "repairs": [
+    {
+      "current_sha256": "2f521bb3d4a6e084cdfd5d4c47c8155bf6eb445a653335fecf6b2a2b2cc007b5",
+      "id": "001_bold_headmove_shape_tuple",
+      "reason": "tuple-vs-list comparison bug in process_bold headmove shape check caught before BOLD diagnostic; fixed shape tuple check only, no protocol/gate change"
+    },
+    {
+      "id": "002_atlas_path_sanitize",
+      "reason": "replaced hard-coded shared-environment atlas path with behavior-identical relative/env path resolution in r11e_ds002158_bold.py for public-safety; original pre-sanitize script preserved under private attempts; no protocol/gate/algorithm change",
+      "current_sha256": "1614e7b33014771ed58a76488d591e571af849f10b39b57c6b51e83199aa1c0e"
+    }
+  ],
   "schema": "icme-r11e-ds002158-freeze-manifest-v1",
   "script_hashes": {
     "pilot/transfer/icme_r11e/r11e_common.py": "6c295ccf4e74b057128db24404e1872a3e8945621906901557d53fc3868b62cb",
     "pilot/transfer/icme_r11e/r11e_ds002158_acquire.py": "2658af3e2e5f2394ba5fb4ae4e79d5ec6e185d5c33f1650d3a9db317b252a604",
-    "pilot/transfer/icme_r11e/r11e_ds002158_bold.py": "faff4c01e2f9f9464baf2f1128ebe84ef9563f7b25e6ab8881cf7186666d2fe7",
+    "pilot/transfer/icme_r11e/r11e_ds002158_bold.py": "1614e7b33014771ed58a76488d591e571af849f10b39b57c6b51e83199aa1c0e",
     "pilot/transfer/icme_r11e/r11e_ds002158_lib.py": "398456d7b82554d9cef6213c9484b039bd6fa42ff37a5cd8adf41f2f9fd39ae9",
     "pilot/transfer/icme_r11e/r11e_ds002158_make_order.py": "a5a544bac7a94c60569adff74cb26aeb6c0288eff75aba64933887245ac6a92c",
     "pilot/transfer/icme_r11e/r11e_ds002158_metadata_audit.py": "3a54ddc57bc3da5932cbcbf8f303b10d89ca927a2e141b22ae99bc1e0bcae2c3",

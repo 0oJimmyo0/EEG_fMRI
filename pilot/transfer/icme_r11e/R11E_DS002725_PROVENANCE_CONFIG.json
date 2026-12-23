@@ -1,0 +1,52 @@
+{
+  "schema": "icme-r11e-ds002725-provenance-audit-config-v1",
+  "stage": "ICME-R11E Task4 ds002725 distributed-EDF provenance and double-correction audit",
+  "status": "FROZEN_BEFORE_INDEPENDENT_RAW_SIGNAL_DIAGNOSTIC",
+  "created_utc": "2026-12-23T00:00:00Z",
+  "dataset": {
+    "openneuro_id": "ds002725",
+    "version": "1.0.0",
+    "commit": "ee0e53a63685c3f9c55aedfee1a89456f64412cc",
+    "doi": "10.18112/openneuro.ds002725.v1.0.0",
+    "license": "CC0",
+    "primary_publication": "Daly et al. Scientific Reports 9, 9415 (2019), DOI 10.1038/s41598-019-45105-2",
+    "task": "classicalMusic",
+    "release_format": "47-signal EDF, 1000 Hz, physical dimension uV; 31 EEG + ECG + 14 behavioral + Status; hardware reference FCz per eeg.json",
+    "source_provenance_status": "paper reports 5000 Hz acquisition and Vision Analyzer AAS/BCG + CAR + SOBI visual-IC preprocessing; paper Data Availability says available from corresponding author on request; OpenNeuro README/CHANGES do not document EEG preprocessing; BIDS eeg.json SoftwareFilters='n/a'; released code/load_EEG-fMRI.m loads local author cleaned .gdf and does not contain the cleaning implementation; no cleaned EEG derivatives released"
+  },
+  "inputs_reuse_only": {
+    "aliases": [
+      "ds002725_pilot_A",
+      "ds002725_pilot_B",
+      "ds002725_screen_01"
+    ],
+    "source": "existing R11B/R11C private payloads and public result records; no new participant payload acquisition in Task4",
+    "exposure": "pilot_A/B and screen_01 are previously exposed technical pilots/screens; preserve permanently ineligible for untouched evaluation",
+    "no_new_signal_payload": true
+  },
+  "frozen_arms": {
+    "raw_native_1000hz": "raw released EDF standard19+ECG at 1000 Hz, hardware FCz preserved; no gradient AAS, no BCG SSP, no ICA, no average reference; only metric-specific 1-15 Hz / 1-35 Hz filtering",
+    "aas_only_200hz": "exact R11B/C MNE 1.13.2 GradientRemover window(32,32), tr_tol=1 sample on all 46 non-Status channels, interior crop [trigger[32],trigger[nTTL-32]), MNE FFT resample 200 Hz; no SSP/ICA",
+    "aas_plus_ssp2_200hz_replay": "exact R11B/C pipeline replay: AAS then MNE find_ecg_events + compute_proj_ecg SSP rank-2 (reject=None) on 31 EEG+ECG, retain standard19; compare stored R11B/C metrics",
+    "harmonize_only_200hz": "source-derived NeuroSync-style harmonize-only approximation: raw standard19+ECG -> MNE FFT resample 1000->200 Hz -> average reference over standard19 -> 0.5-45 Hz 4th-order zero-phase Butterworth; NO gradient/BCG/ICA correction"
+  },
+  "frozen_diagnostics": {
+    "gradient_template_ratio": "frac_template_ratio: 1-15 Hz standard19; centers at scanner TTL R128-like TTL code 10 times; pre=0.0 s post=TR=2.0 s; template RMS / signal RMS",
+    "gradient_artifact_present": "raw_native_1000hz 1-15 Hz gradient template ratio > 0.10 (same threshold as frozen artifact acceptance gate)",
+    "raw_bcg_template": "1-35 Hz standard19; MNE find_ecg_events QRS times from raw ECG; pre=0.2 s post=0.4 s around QRS; raw_bcg_template_fraction = template RMS / signal RMS",
+    "raw_bcg_artifact_present": "raw_bcg_template_fraction > 0.05 (predeclared diagnostic threshold; continuous value also reported)",
+    "double_correction_supported_per_run": "only if raw gradient artifact absent AND raw BCG artifact absent under the two criteria above; then applying additional AAS/BCG would be double correction",
+    "double_correction_not_supported": "raw gradient artifact present and/or raw BCG artifact present; additional correction is single correction of still-present artifact, not double correction",
+    "mixed_or_ambiguous": "any discordance across runs or between gradient/BCG states; no recovery authorization",
+    "dataset_source_supported_recovery": "requires concordant double_correction_not_supported across all three reused runs AND replay validation of R11B/C historical metrics; otherwise no further participant acquisition is authorized",
+    "no_gate_relaxation": "all historical R11B/C artifact/neural gates, thresholds and exposure status preserved; Task4 adds provenance diagnostics only"
+  },
+  "resource_caps": {
+    "additional_payload_bytes_max": 35000000000,
+    "incremental_private_storage_bytes_max": 65000000000,
+    "cpu_core_hours_max": 180.0,
+    "concurrent_cpu_workers_max": 8,
+    "ram_gb_max": 48.0,
+    "gpu": 0
+  }
+}

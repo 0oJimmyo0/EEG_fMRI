@@ -7,8 +7,9 @@ from scipy import signal
 from nilearn.image import resample_to_img
 from nilearn.maskers import NiftiMapsMasker
 from nilearn.glm.first_level import spm_hrf
+import os
 from pathlib import Path
-ATLAS=Path('/panfs/accrepfs.vampire/data/neurogroup/mingyangjiang/EEGxPlore/eeg-fmri/.work/runs/p4-external-validation/assets/difumo/difumo_atlases/64/2mm/maps.nii.gz')
+ATLAS=Path(os.environ.get('ICME_R11E_DIFUMO64_ATLAS', Path(__file__).resolve().parents[4] / 'runs/p4-external-validation/assets/difumo/difumo_atlases/64/2mm/maps.nii.gz'))
 CFG_TR=1.28
 
 def process_bold(preproc_path,events_path,headmove_path,nvol,cfg):
@@ -66,7 +67,7 @@ def process_bold(preproc_path,events_path,headmove_path,nvol,cfg):
  # motion
  hm=np.loadtxt(str(headmove_path),dtype=np.float64)
  if hm.ndim==1: hm=hm[None,:]
- if hm.shape!=[nvol,6]: raise RuntimeError(f'headmove shape {hm.shape} vs {nvol},6')
+ if tuple(hm.shape)!=(nvol,6): raise RuntimeError(f'headmove shape {hm.shape} vs {nvol},6')
  mp=hm[start:end,:].copy(); dmp=np.vstack([np.zeros((1,6)),np.diff(mp,axis=0)])
  for arr in [mp,dmp,mp**2,dmp**2]:
   for j in range(6): cols.append(np.asarray(arr[:,j],dtype=np.float64))

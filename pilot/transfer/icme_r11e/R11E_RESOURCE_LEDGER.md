@@ -1,0 +1,12 @@
+# ICME-R11E Resource Ledger
+
+**R11E caps:** cumulative additional payload ≤35 GB; incremental private storage ≤65 GB; CPU ≤180 core-hours; ≤8 concurrent CPU workers; RAM ≤48 GB; GPU 0. Preserve R11B/R11C/R11D artifacts byte-identically; no author contact/restricted access/new credentials/outcome inspection/predictive modeling.
+
+## Final accounting (ICME-R11E complete; explicit STOP)
+- **Cumulative additional payload:** **7,021,891,552 B** (~7.02 GB) = ds002158 Pilot A **3,521,878,597 B** (8 files) + Pilot B **3,500,012,955 B** (8 files). No other dataset/cohort payload acquired. Within 35 GB.
+- **Metadata/source downloads:** ~30 MB total private R11E metadata/papers/sources (including official paper/source/OpenReview/arXiv metadata, ds002158 provider headers/sidecars); no signal-extension payload outside the two pilots. No ds003768/ds002725 new payload (existing exposed payload/caches reused read-only).
+- **Incremental R11E private storage:** **7,360,736,605 B** (~7.37 GB) under isolated R11E private root (payload 7.02 GB, metadata 28.6 MB, papers/sources 1.97 MB, outputs/wrappers 25.5 MB, attempts/failed evaluations 282.8 MB, receipts ~44 KB). Below 65 GB; prior R11B (~1.91 GB), R11C additions, R11D (~0.77 GB) private roots untouched.
+- **CPU:** conservative **~0.4 core-hours** (<180): ds002158 pilot EEG stages ~140 s wall; post-pilot BOLD diagnostic ~93 s; Task3 v1–v4 evaluation attempts plus final v4 ~6–8 min total; Task4 replay/raw diagnostics ~252 s; synthetic/verification/metadata parse <2 min; 1 CPU worker for signal jobs (max 8 network threads for downloads). GPU 0.
+- **RAM:** <8 GB observed conservative (<48 GB; peak Task4 raw EDF replay/diagnostics under few GB). **Workers:** ≤8 network workers during payload fetch; 1 CPU worker per signal stage; no concurrent R11 jobs touched.
+- **Failed/repair attempts preserved:** Task2 bold headmove tuple assertion repair (pre-diagnostic; original under `attempts_bold_v1_before_repair001.py`); Task3 v1 SSP2 `reject=None` omission, v2 branch dispatch typo, v3 channel label/index mismatch — all preserved under `pilot/transfer/icme_r11e/attempts_ds003768_*` and private `attempts/ds003768/`, no threshold/gate relaxation; final v4 exact label assertion. Task4 frozen protocol/results no repair.
+- **Public-safety:** public artifacts contain alias/aggregate metrics only; no participant identifiers, raw signals, private paths/hashes, predictions or credentials committed. Explicit STOP after ICME-R11E.

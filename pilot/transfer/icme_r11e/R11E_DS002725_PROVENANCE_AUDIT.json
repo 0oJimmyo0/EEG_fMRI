@@ -1,0 +1,710 @@
+{
+  "schema": "icme-r11e-ds002725-provenance-audit-v1",
+  "stage": "ICME-R11E Task4 ds002725 provenance / double-correction audit",
+  "created_utc": "2026-12-23T07:08:33Z",
+  "dataset": {
+    "openneuro_id": "ds002725",
+    "version": "1.0.0",
+    "commit": "ee0e53a63685c3f9c55aedfee1a89456f64412cc",
+    "doi": "10.18112/openneuro.ds002725.v1.0.0",
+    "license": "CC0",
+    "primary_publication": "Daly et al. Scientific Reports 9, 9415 (2019), DOI 10.1038/s41598-019-45105-2",
+    "task": "classicalMusic",
+    "release_format": "47-signal EDF, 1000 Hz, physical dimension uV; 31 EEG + ECG + 14 behavioral + Status; hardware reference FCz per eeg.json",
+    "source_provenance_status": "paper reports 5000 Hz acquisition and Vision Analyzer AAS/BCG + CAR + SOBI visual-IC preprocessing; paper Data Availability says available from corresponding author on request; OpenNeuro README/CHANGES do not document EEG preprocessing; BIDS eeg.json SoftwareFilters='n/a'; released code/load_EEG-fMRI.m loads local author cleaned .gdf and does not contain the cleaning implementation; no cleaned EEG derivatives released"
+  },
+  "evidence_scope": "existing exposed R11B/C R11E-reused payloads only; no new participant signal acquisition; no outcome inspection",
+  "source_audit_summary": {
+    "paper_preprocessing_text": "paper reports 5000 Hz recording without filtering, FCz reference, Vision Analyzer AAS for gradient and BCG, CAR, SOBI visual IC removal; Data Availability says available from corresponding author on reasonable request",
+    "provider_documentation": "OpenNeuro v1.0.0 README/CHANGES/dataset_description do not document EEG preprocessing; BIDS _eeg.json SoftwareFilters=n/a; EDF prefilter fields NaN; physical units uV; released code/load_EEG-fMRI.m loads local author cleaned .gdf but does not contain cleaning implementation; no cleaned EEG derivatives released",
+    "software_availability": "BrainVision Vision Analyzer / SOBI implementation not task-local; MNE 1.13.2 official GradientRemover/find_ecg_events/compute_proj_ecg used as project-compatible implementations for replay and independent raw diagnostics"
+  },
+  "frozen_config_sha256": "778611a113bcfe27dd9a0ad509f00a3efbc922054251fdf5c666ae860e20a141",
+  "results": {
+    "ds002725_pilot_A": {
+      "alias": "ds002725_pilot_A",
+      "role": "R11B technical pilot exposed; permanently excluded from untouched evaluation",
+      "edf": {
+        "n_channels": 47,
+        "sfreq_hz": 1000.0,
+        "n_times": 1898000,
+        "n_ttl_code10": 930,
+        "ttl_spacing_s_unique": [
+          2.0
+        ],
+        "std19_labels_and_indices_exact": true,
+        "finite": true
+      },
+      "raw_native_1000hz": {
+        "gradient_unfiltered_template": {
+          "n_epochs": 930,
+          "template_rms": 29.69837855362471,
+          "signal_rms": 52.20026074987003,
+          "ratio": 0.568931613118401
+        },
+        "gradient_1_15hz_template": {
+          "n_epochs": 930,
+          "template_rms": 3.1506656550153003,
+          "signal_rms": 25.966352192933922,
+          "ratio": 0.12133647543580162
+        },
+        "bcg_1_35hz_template": {
+          "n_epochs": 2015,
+          "template_rms": 23.89697749597184,
+          "signal_rms": 26.928150008913818,
+          "ratio": 0.887434802912989
+        },
+        "bcg_template_over_signal_fraction": 0.887434802912989,
+        "qrs": {
+          "n_detected": 2017,
+          "n_retained": 2016,
+          "n_dropped_refractory": 1,
+          "average_pulse_bpm": 67.2645739910317,
+          "min_rr_s": 0.39800000000013824,
+          "winsor_median_uv": 2353.2097692835882,
+          "winsor_mad_uv": 234.12229159990875,
+          "winsor_limit_uv": 2776.8776762081975
+        }
+      },
+      "aas_only_200hz": {
+        "gradient_1_15hz_template": {
+          "n_epochs": 866,
+          "template_rms": 0.08235355122619395,
+          "signal_rms": 25.82722446786714,
+          "ratio": 0.003188633425502375
+        },
+        "bcg_1_35hz_template": {
+          "n_epochs": 1897,
+          "template_rms": 23.904435928727292,
+          "signal_rms": 25.998298073820603,
+          "ratio": 0.9194615686323806
+        },
+        "bcg_template_over_signal_fraction": 0.9194615686323806,
+        "aas": {
+          "window": [
+            32,
+            32
+          ],
+          "n_triggers_input": 930,
+          "n_triggers_kept": 866,
+          "crop_start_sample_raw": 79680,
+          "crop_end_sample_raw_exclusive": 1811680,
+          "crop_duration_s": 1732.0,
+          "target_sfreq_hz": 200.0,
+          "n_times_200": 346400,
+          "trigger_mapping_max_residual_ms": 0.0,
+          "trigger_spacing_max_jitter_samples_200hz": 0,
+          "trigger_mapping_ok": true
+        }
+      },
+      "aas_plus_ssp2_replay": {
+        "gradient_1_15hz_template": {
+          "n_epochs": 866,
+          "template_rms": 0.02880939171133392,
+          "signal_rms": 10.254147735020577,
+          "ratio": 0.0028095354636780163
+        },
+        "bcg": {
+          "pre_template": {
+            "n_epochs": 1897,
+            "template_rms": 23.904435928727292,
+            "signal_rms": 25.998298073820603,
+            "ratio": 0.9194615686323806
+          },
+          "post_template": {
+            "n_epochs": 1897,
+            "template_rms": 6.19041536745445,
+            "signal_rms": 10.391203597800237,
+            "ratio": 0.5957361251939023
+          },
+          "matched_domain_template_residual_ratio": 0.2589651304013864,
+          "inps_harmonic_power_ratio": 7.1498184085798,
+          "heart_rate_hz_estimate": 1.1235955056179947,
+          "alpha_power_ratio_post_over_pre_report_only": 0.09217072305492688,
+          "matched_domain_pass": true,
+          "inps_pass": true,
+          "overlap_alpha_adverse_report_only": true
+        },
+        "qrs": {
+          "ok": true,
+          "n_detected": 1897,
+          "n_retained": 1897,
+          "n_dropped_refractory": 0,
+          "average_pulse_bpm": 67.41573033707968,
+          "min_rr_s": 0.5549999999999926,
+          "qrs_gate_pass": true,
+          "projector_count": 2,
+          "ecg_winsor_median_uv": -13.771446636966534,
+          "ecg_winsor_mad_uv": 155.8613924106882,
+          "ecg_winsor_limit": 1848.6408031046906
+        },
+        "channel_qc": {
+          "required19_good": true,
+          "n_bad_channels": 0,
+          "channel_std_min_median_max": [
+            3.0181960877024614,
+            6.5807987766853655,
+            21.044056169041923
+          ],
+          "channel_rms_min_median_max": [
+            3.018196245904944,
+            6.580798882653468,
+            21.04405624424214
+          ],
+          "rms_threshold": 47.35096987664883,
+          "bands_unfiltered_1_45": {
+            "delta": 141.59389583381076,
+            "theta": 33.820465674760605,
+            "alpha": 15.87288374625751,
+            "beta": 11.953194536789399,
+            "gamma": 0.6234705186905302
+          },
+          "median_unfiltered_std_uv": 7.010687391100424,
+          "neural_gate_pass": true
+        },
+        "replay_comparison": {
+          "gradient_clean_ratio": {
+            "stored": 0.0028095354636780163,
+            "replay": 0.0028095354636780163,
+            "abs_diff": 0.0,
+            "rel_diff": 0.0
+          },
+          "bcg_ratio": {
+            "stored": 0.2589651304013864,
+            "replay": 0.2589651304013864,
+            "abs_diff": 0.0,
+            "rel_diff": 0.0
+          },
+          "bcg_inps": {
+            "stored": 7.1498184085798,
+            "replay": 7.1498184085798,
+            "abs_diff": 0.0,
+            "rel_diff": 0.0
+          },
+          "bcg_pre_template_rms": {
+            "stored": 23.904435928727292,
+            "replay": 23.904435928727292,
+            "abs_diff": 0.0,
+            "rel_diff": 0.0
+          },
+          "bcg_post_template_rms": {
+            "stored": 6.19041536745445,
+            "replay": 6.19041536745445,
+            "abs_diff": 0.0,
+            "rel_diff": 0.0
+          }
+        },
+        "replay_max_rel_diff": 0.0,
+        "replay_qrs_match": true,
+        "replay_qc_match": true,
+        "replay_ok": true
+      },
+      "harmonize_only_200hz": {
+        "gradient_1_15hz_template": {
+          "n_epochs": 930,
+          "template_rms": 2.953333133164442,
+          "signal_rms": 23.419580552173414,
+          "ratio": 0.12610529580515323
+        },
+        "bcg_1_35hz_template": {
+          "n_epochs": 2015,
+          "template_rms": 22.47984813910323,
+          "signal_rms": 24.28371786491008,
+          "ratio": 0.9257169048066796
+        },
+        "bcg_template_over_signal_fraction": 0.9257169048066796,
+        "channel_qc": {
+          "required19_good": true,
+          "n_bad_channels": 0,
+          "channel_std_min_median_max": [
+            11.749220458240252,
+            19.21233534146532,
+            38.194612918913435
+          ],
+          "channel_rms_min_median_max": [
+            11.749220463652371,
+            19.212335342146464,
+            38.19461295584161
+          ],
+          "rms_threshold": 114.63477432158619,
+          "bands_unfiltered_1_45": {
+            "delta": 531.2435446609377,
+            "theta": 389.44256495592634,
+            "alpha": 105.22744694430776,
+            "beta": 118.40765801790457,
+            "gamma": 3.746949031597329
+          },
+          "median_unfiltered_std_uv": 20.963423463863784,
+          "neural_gate_pass": true
+        },
+        "trigger_mapping_spacing_jitter_samples": 0,
+        "artifact_proxy_pass": false
+      },
+      "frozen_classification": {
+        "raw_gradient_artifact_present_gt_0.10": true,
+        "raw_bcg_artifact_present_gt_0.05": true,
+        "classification": "double_correction_not_supported_both_artifacts_present_in_raw_edf",
+        "double_correction_supported": false
+      },
+      "wall_seconds": 83.9
+    },
+    "ds002725_pilot_B": {
+      "alias": "ds002725_pilot_B",
+      "role": "R11B technical pilot exposed; permanently excluded from untouched evaluation",
+      "edf": {
+        "n_channels": 47,
+        "sfreq_hz": 1000.0,
+        "n_times": 1897000,
+        "n_ttl_code10": 930,
+        "ttl_spacing_s_unique": [
+          2.0
+        ],
+        "std19_labels_and_indices_exact": true,
+        "finite": true
+      },
+      "raw_native_1000hz": {
+        "gradient_unfiltered_template": {
+          "n_epochs": 930,
+          "template_rms": 63.414181891388324,
+          "signal_rms": 312.04111823105416,
+          "ratio": 0.20322380028273268
+        },
+        "gradient_1_15hz_template": {
+          "n_epochs": 930,
+          "template_rms": 1.8580915953213901,
+          "signal_rms": 56.215719350567056,
+          "ratio": 0.03305288301540959
+        },
+        "bcg_1_35hz_template": {
+          "n_epochs": 1734,
+          "template_rms": 9.901052063523652,
+          "signal_rms": 61.873716826455286,
+          "ratio": 0.16002032157360666
+        },
+        "bcg_template_over_signal_fraction": 0.16002032157360666,
+        "qrs": {
+          "n_detected": 2067,
+          "n_retained": 1735,
+          "n_dropped_refractory": 332,
+          "average_pulse_bpm": 58.365758754862675,
+          "min_rr_s": 0.25,
+          "winsor_median_uv": 2399.470230716411,
+          "winsor_mad_uv": 3169.9365992217904,
+          "winsor_limit_uv": 37597.984016049806
+        }
+      },
+      "aas_only_200hz": {
+        "gradient_1_15hz_template": {
+          "n_epochs": 866,
+          "template_rms": 0.10248242280305912,
+          "signal_rms": 30.38592879519799,
+          "ratio": 0.0033726934428693466
+        },
+        "bcg_1_35hz_template": {
+          "n_epochs": 1606,
+          "template_rms": 10.575569117562551,
+          "signal_rms": 35.12726520047649,
+          "ratio": 0.30106440274260515
+        },
+        "bcg_template_over_signal_fraction": 0.30106440274260515,
+        "aas": {
+          "window": [
+            32,
+            32
+          ],
+          "n_triggers_input": 930,
+          "n_triggers_kept": 866,
+          "crop_start_sample_raw": 78278,
+          "crop_end_sample_raw_exclusive": 1810278,
+          "crop_duration_s": 1732.0,
+          "target_sfreq_hz": 200.0,
+          "n_times_200": 346400,
+          "trigger_mapping_max_residual_ms": 0.0,
+          "trigger_spacing_max_jitter_samples_200hz": 0,
+          "trigger_mapping_ok": true
+        }
+      },
+      "aas_plus_ssp2_replay": {
+        "gradient_1_15hz_template": {
+          "n_epochs": 866,
+          "template_rms": 0.08632074596770585,
+          "signal_rms": 24.057257753673344,
+          "ratio": 0.003588137386711309
+        },
+        "bcg": {
+          "pre_template": {
+            "n_epochs": 1606,
+            "template_rms": 10.575569117562551,
+            "signal_rms": 35.12726520047649,
+            "ratio": 0.30106440274260515
+          },
+          "post_template": {
+            "n_epochs": 1606,
+            "template_rms": 2.824646387294268,
+            "signal_rms": 29.727894712681326,
+            "ratio": 0.0950166977713807
+          },
+          "matched_domain_template_residual_ratio": 0.26709166720904476,
+          "inps_harmonic_power_ratio": 2.0123773639447293,
+          "heart_rate_hz_estimate": 0.8968609865472608,
+          "alpha_power_ratio_post_over_pre_report_only": 0.32375559614468036,
+          "matched_domain_pass": true,
+          "inps_pass": false,
+          "overlap_alpha_adverse_report_only": true
+        },
+        "qrs": {
+          "ok": true,
+          "n_detected": 1663,
+          "n_retained": 1606,
+          "n_dropped_refractory": 57,
+          "average_pulse_bpm": 53.81165919283565,
+          "min_rr_s": 0.25,
+          "qrs_gate_pass": true,
+          "projector_count": 2,
+          "ecg_winsor_median_uv": -47.64681692932881,
+          "ecg_winsor_mad_uv": 168.86823280140294,
+          "ecg_winsor_limit": 2002.9123356108798
+        },
+        "channel_qc": {
+          "required19_good": false,
+          "n_bad_channels": 1,
+          "channel_std_min_median_max": [
+            3.1793869132464425,
+            6.515341103297323,
+            97.28321637302233
+          ],
+          "channel_rms_min_median_max": [
+            3.1793869805446024,
+            6.515341124557107,
+            97.28321699246283
+          ],
+          "rms_threshold": 35.14345204097617,
+          "bands_unfiltered_1_45": {
+            "delta": 778.16544946912,
+            "theta": 64.68988776376229,
+            "alpha": 33.20605724099647,
+            "beta": 617.9126565230475,
+            "gamma": 20.296642237592188
+          },
+          "median_unfiltered_std_uv": 7.390982688923707,
+          "neural_gate_pass": true
+        },
+        "replay_comparison": {
+          "gradient_clean_ratio": {
+            "stored": 0.003588137386711309,
+            "replay": 0.003588137386711309,
+            "abs_diff": 0.0,
+            "rel_diff": 0.0
+          },
+          "bcg_ratio": {
+            "stored": 0.26709166720904476,
+            "replay": 0.26709166720904476,
+            "abs_diff": 0.0,
+            "rel_diff": 0.0
+          },
+          "bcg_inps": {
+            "stored": 2.0123773639447293,
+            "replay": 2.0123773639447293,
+            "abs_diff": 0.0,
+            "rel_diff": 0.0
+          },
+          "bcg_pre_template_rms": {
+            "stored": 10.575569117562551,
+            "replay": 10.575569117562551,
+            "abs_diff": 0.0,
+            "rel_diff": 0.0
+          },
+          "bcg_post_template_rms": {
+            "stored": 2.824646387294268,
+            "replay": 2.824646387294268,
+            "abs_diff": 0.0,
+            "rel_diff": 0.0
+          }
+        },
+        "replay_max_rel_diff": 0.0,
+        "replay_qrs_match": true,
+        "replay_qc_match": true,
+        "replay_ok": true
+      },
+      "harmonize_only_200hz": {
+        "gradient_1_15hz_template": {
+          "n_epochs": 930,
+          "template_rms": 1.7181881833479522,
+          "signal_rms": 47.84337401911449,
+          "ratio": 0.03591277201021604
+        },
+        "bcg_1_35hz_template": {
+          "n_epochs": 1734,
+          "template_rms": 9.475745247248767,
+          "signal_rms": 53.77247339999091,
+          "ratio": 0.17621925584048675
+        },
+        "bcg_template_over_signal_fraction": 0.17621925584048675,
+        "channel_qc": {
+          "required19_good": false,
+          "n_bad_channels": 1,
+          "channel_std_min_median_max": [
+            14.332797687034422,
+            26.287734940904695,
+            176.8098196677382
+          ],
+          "channel_rms_min_median_max": [
+            14.332798449545349,
+            26.287735053288753,
+            176.80982068780366
+          ],
+          "rms_threshold": 95.19608726131533,
+          "bands_unfiltered_1_45": {
+            "delta": 3403.645272695935,
+            "theta": 594.0375832296279,
+            "alpha": 162.21527604934403,
+            "beta": 1252.2304460793534,
+            "gamma": 50.80079074637293
+          },
+          "median_unfiltered_std_uv": 29.71166197573366,
+          "neural_gate_pass": true
+        },
+        "trigger_mapping_spacing_jitter_samples": 0,
+        "artifact_proxy_pass": false
+      },
+      "frozen_classification": {
+        "raw_gradient_artifact_present_gt_0.10": false,
+        "raw_bcg_artifact_present_gt_0.05": true,
+        "classification": "mixed_or_ambiguous_single_artifact_present",
+        "double_correction_supported": false
+      },
+      "wall_seconds": 83.0
+    },
+    "ds002725_screen_01": {
+      "alias": "ds002725_screen_01",
+      "role": "R11C exposed screen failure; preserved, not eligible as untouched evaluation",
+      "edf": {
+        "n_channels": 47,
+        "sfreq_hz": 1000.0,
+        "n_times": 1883000,
+        "n_ttl_code10": 930,
+        "ttl_spacing_s_unique": [
+          2.0
+        ],
+        "std19_labels_and_indices_exact": true,
+        "finite": true
+      },
+      "raw_native_1000hz": {
+        "gradient_unfiltered_template": {
+          "n_epochs": 930,
+          "template_rms": 81.47149924617648,
+          "signal_rms": 223.7090480219944,
+          "ratio": 0.36418508757932067
+        },
+        "gradient_1_15hz_template": {
+          "n_epochs": 930,
+          "template_rms": 2.070036121838217,
+          "signal_rms": 58.173935024287424,
+          "ratio": 0.035583567124589106
+        },
+        "bcg_1_35hz_template": {
+          "n_epochs": 36,
+          "template_rms": 63.79415769335895,
+          "signal_rms": 156.10141406138382,
+          "ratio": 0.4086712351514839
+        },
+        "bcg_template_over_signal_fraction": 0.4086712351514839,
+        "qrs": {
+          "n_detected": 39,
+          "n_retained": 37,
+          "n_dropped_refractory": 2,
+          "average_pulse_bpm": 9.861122524447426,
+          "min_rr_s": 0.35199999999999854,
+          "winsor_median_uv": -28431.915663385975,
+          "winsor_mad_uv": 809.7698634317567,
+          "winsor_limit_uv": 9604.518396191379
+        }
+      },
+      "aas_only_200hz": {
+        "gradient_1_15hz_template": {
+          "n_epochs": 866,
+          "template_rms": 0.40934343498506803,
+          "signal_rms": 56.31594075250167,
+          "ratio": 0.007268695675067528
+        },
+        "bcg_1_35hz_template": {
+          "n_epochs": 1850,
+          "template_rms": 2.4858044688987317,
+          "signal_rms": 111.67595537408815,
+          "ratio": 0.0222590839771361
+        },
+        "bcg_template_over_signal_fraction": 0.0222590839771361,
+        "aas": {
+          "window": [
+            32,
+            32
+          ],
+          "n_triggers_input": 930,
+          "n_triggers_kept": 866,
+          "crop_start_sample_raw": 77652,
+          "crop_end_sample_raw_exclusive": 1809652,
+          "crop_duration_s": 1732.0,
+          "target_sfreq_hz": 200.0,
+          "n_times_200": 346400,
+          "trigger_mapping_max_residual_ms": 0.0,
+          "trigger_spacing_max_jitter_samples_200hz": 0,
+          "trigger_mapping_ok": true
+        }
+      },
+      "aas_plus_ssp2_replay": {
+        "gradient_1_15hz_template": {
+          "n_epochs": 866,
+          "template_rms": 0.32583182892039797,
+          "signal_rms": 40.49047849780675,
+          "ratio": 0.008047122212646791
+        },
+        "bcg": {
+          "pre_template": {
+            "n_epochs": 1850,
+            "template_rms": 2.4858044688987317,
+            "signal_rms": 111.67595537408815,
+            "ratio": 0.0222590839771361
+          },
+          "post_template": {
+            "n_epochs": 1850,
+            "template_rms": 1.3234339793794996,
+            "signal_rms": 75.63479249007179,
+            "ratio": 0.01749768771499202
+          },
+          "matched_domain_template_residual_ratio": 0.5323966530504353,
+          "inps_harmonic_power_ratio": 2.0116382659638194,
+          "heart_rate_hz_estimate": 1.2269938650306782,
+          "alpha_power_ratio_post_over_pre_report_only": 0.5590657629745648,
+          "matched_domain_pass": false,
+          "inps_pass": false,
+          "overlap_alpha_adverse_report_only": true
+        },
+        "qrs": {
+          "ok": true,
+          "n_detected": 2020,
+          "n_retained": 1850,
+          "n_dropped_refractory": 170,
+          "average_pulse_bpm": 73.61963190184069,
+          "min_rr_s": 0.25,
+          "qrs_gate_pass": true,
+          "projector_count": 2,
+          "ecg_winsor_median_uv": -5.275764247857678,
+          "ecg_winsor_mad_uv": 99.97325044751663,
+          "ecg_winsor_limit": 1185.7627289079053
+        },
+        "channel_qc": {
+          "required19_good": true,
+          "n_bad_channels": 0,
+          "channel_std_min_median_max": [
+            11.962950277295096,
+            31.295197737485342,
+            97.93292906590968
+          ],
+          "channel_rms_min_median_max": [
+            11.962950812445216,
+            31.29519779761718,
+            97.93294988847276
+          ],
+          "rms_threshold": 189.34120862124624,
+          "bands_unfiltered_1_45": {
+            "delta": 2140.5793721481245,
+            "theta": 369.7600154185342,
+            "alpha": 257.03305388342824,
+            "beta": 8262.837962744677,
+            "gamma": 140.44810899550532
+          },
+          "median_unfiltered_std_uv": 44.39810196458164,
+          "neural_gate_pass": true
+        },
+        "replay_comparison": {
+          "gradient_clean_ratio": {
+            "stored": 0.008047122212646791,
+            "replay": 0.008047122212646791,
+            "abs_diff": 0.0,
+            "rel_diff": 0.0
+          },
+          "bcg_ratio": {
+            "stored": 0.5323966530504353,
+            "replay": 0.5323966530504353,
+            "abs_diff": 0.0,
+            "rel_diff": 0.0
+          },
+          "bcg_inps": {
+            "stored": 2.0116382659638194,
+            "replay": 2.0116382659638194,
+            "abs_diff": 0.0,
+            "rel_diff": 0.0
+          },
+          "bcg_pre_template_rms": {
+            "stored": 2.4858044688987317,
+            "replay": 2.4858044688987317,
+            "abs_diff": 0.0,
+            "rel_diff": 0.0
+          },
+          "bcg_post_template_rms": {
+            "stored": 1.3234339793794996,
+            "replay": 1.3234339793794996,
+            "abs_diff": 0.0,
+            "rel_diff": 0.0
+          }
+        },
+        "replay_max_rel_diff": 0.0,
+        "replay_qrs_match": true,
+        "replay_qc_match": true,
+        "replay_ok": true
+      },
+      "harmonize_only_200hz": {
+        "gradient_1_15hz_template": {
+          "n_epochs": 930,
+          "template_rms": 1.787895850425036,
+          "signal_rms": 47.056477894797275,
+          "ratio": 0.037994680656341935
+        },
+        "bcg_1_35hz_template": {
+          "n_epochs": 36,
+          "template_rms": 57.4560425891733,
+          "signal_rms": 148.21115417370993,
+          "ratio": 0.38766341784122615
+        },
+        "bcg_template_over_signal_fraction": 0.38766341784122615,
+        "channel_qc": {
+          "required19_good": true,
+          "n_bad_channels": 0,
+          "channel_std_min_median_max": [
+            22.390301324753835,
+            45.20165327637838,
+            109.45216146772736
+          ],
+          "channel_rms_min_median_max": [
+            22.390302698099585,
+            45.201653612484705,
+            109.45216365363594
+          ],
+          "rms_threshold": 192.134047010479,
+          "bands_unfiltered_1_45": {
+            "delta": 2846.1212801657043,
+            "theta": 593.1270870155013,
+            "alpha": 342.29895637770557,
+            "beta": 39349.43517917966,
+            "gamma": 879.6750756762282
+          },
+          "median_unfiltered_std_uv": 57.881689902969676,
+          "neural_gate_pass": true
+        },
+        "trigger_mapping_spacing_jitter_samples": 0,
+        "artifact_proxy_pass": false
+      },
+      "frozen_classification": {
+        "raw_gradient_artifact_present_gt_0.10": false,
+        "raw_bcg_artifact_present_gt_0.05": true,
+        "classification": "mixed_or_ambiguous_single_artifact_present",
+        "double_correction_supported": false
+      },
+      "wall_seconds": 84.8
+    }
+  },
+  "dataset_classification": "MIXED_OR_UNRESOLVED_PROVENANCE",
+  "replay_all_ok": true,
+  "further_participant_acquisition_authorized": false,
+  "authorization_reason": "Raw released EDF retains gradient and BCG artifacts (double-correction hypothesis unsupported) and R11C already confirmed a participant-level BCG-screen failure capping total eligible participants below cohort requirement; no source-supported provenance recovery is established. Task5 gates are not passed."
+}

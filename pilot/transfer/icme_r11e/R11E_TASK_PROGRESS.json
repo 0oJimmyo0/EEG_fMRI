@@ -3,7 +3,7 @@
   "stage": "ICME-R11E",
   "branch": "codex/t0-transfer-r11b",
   "starting_head": "8fdff2ca35aba89ab5a8147ae96bb3812f54fa69",
-  "status": "IN_PROGRESS_TASK1_AND_TASK2_FROZEN",
+  "status": "COMPLETE_NO_ADDITIONAL_DATASET_QUALIFIED_STOP_AFTER_R11E",
   "tasks": {
     "task1_source_audit": {
       "status": "COMPLETE_VERIFIED",
@@ -17,10 +17,11 @@
         "R11E_TASK1_SOURCE_AUDIT.md",
         "R11E_TASK1_INDEPENDENT_VERIFICATION_RECEIPT.json"
       ],
+      "finding": "Complete preprint/appendices read; official NeuroSync-Bench code/config/timing tables/candidate definitions unavailable; source-derived approximation documented; no official-code claim.",
       "signal_payload_processed": false
     },
     "task2_ds002158_recovery": {
-      "status": "FROZEN_SYNTHETIC_PASS_AWAITING_PILOTS",
+      "status": "COMPLETE_FAIL_PILOT_GATES_NOT_QUALIFIED",
       "deliverables": [
         "R11E_TASK2_DS002158_METADATA_AUDIT.json",
         "R11E_TASK2_DS002158_METADATA_AUDIT.md",
@@ -28,7 +29,13 @@
         "R11E_DS002158_TECHNICAL_PROTOCOL_V1.md",
         "R11E_DS002158_FREEZE_MANIFEST.json",
         "R11E_DS002158_PILOT_ORDER_SUMMARY.json",
-        "R11E_DS002158_SYNTHETIC_QUALIFICATION_RESULTS.json"
+        "R11E_DS002158_SYNTHETIC_QUALIFICATION_RESULTS.json",
+        "R11E_TASK2_DS002158_PILOT_OUTCOME.md",
+        "R11E_TASK2_DS002158_BOLD_DIAGNOSTIC.json",
+        "results/DS002158_ACQUIRE_ds002158_pilot_A.json",
+        "results/DS002158_ACQUIRE_ds002158_pilot_B.json",
+        "results/DS002158_STAGE_ds002158_pilot_A.json",
+        "results/DS002158_STAGE_ds002158_pilot_B.json"
       ],
       "synthetic": {
         "status": "PASS",
@@ -37,17 +44,77 @@
           5101,
           5102
         ]
-      }
+      },
+      "tr_s": 1.28,
+      "pilot_A": {
+        "status": "FAIL_EEG_GATES",
+        "failure": "channel_neural=false (Fp2 RMS 11.42 > 9.62 uV threshold); all other EEG gates true"
+      },
+      "pilot_B": {
+        "status": "FAIL_EEG_GATES",
+        "failure": "bcg=false (matched-domain ratio 0.33888 > 0.30; INPS 4.227 pass); all other EEG gates true"
+      },
+      "bold_diagnostic": {
+        "diagnostic_only": true,
+        "status": "FAIL_FULL_DIFUMO_COVERAGE",
+        "coverage_min": 0.9001181295092818,
+        "independent_ls_verified": true,
+        "nuisance_rank": 35
+      },
+      "payload_bytes": 7021891552,
+      "cohort_authorized": false
     },
     "task3_ds003768_recovery": {
-      "status": "NOT_STARTED"
+      "status": "COMPLETE_NOT_QUALIFIED_EXPOSED_PILOTS_PRESERVED",
+      "deliverables": [
+        "R11E_DS003768_FROZEN_CONFIG.json",
+        "R11E_DS003768_FREEZE_MANIFEST.json",
+        "R11E_DS003768_EXPOSED_PILOT_EVALUATION.json",
+        "R11E_TASK3_DS003768_RECOVERY_REPORT.md",
+        "R11E_TASK3_DS003768_ALTERNATIVE_RUN_POLICY.json",
+        "r11e_ds003768_evaluate.py"
+      ],
+      "obs3_pass_count": 1,
+      "ssp2_pass_count": 1,
+      "result_summary": "OBS3 passes pilot_A only; SSP2 passes pilot_C only; pilot_B raw flat T8 diagnostic defect plus BCG/support failure; no arm passes all three; no new signal payload.",
+      "repairs_preserved": [
+        "v1 SSP reject=None omission",
+        "v2 branch dispatch typo",
+        "v3 channel label/index mismatch"
+      ],
+      "cohort_authorized": false
     },
     "task4_ds002725_provenance": {
-      "status": "NOT_STARTED"
+      "status": "COMPLETE_NO_DOUBLE_CORRECTION_NO_RECOVERY",
+      "deliverables": [
+        "R11E_DS002725_PROVENANCE_CONFIG.json",
+        "R11E_DS002725_PROVENANCE_PROTOCOL_V1.md",
+        "R11E_DS002725_PROVENANCE_FREEZE_MANIFEST.json",
+        "R11E_DS002725_PROVENANCE_AUDIT.json",
+        "R11E_TASK4_DS002725_PROVENANCE_AUDIT.md",
+        "r11e_ds002725_provenance_audit.py",
+        "R11E_TASK4_DS002725_PROVENANCE_INTERPRETATION.json"
+      ],
+      "replay_all_ok": true,
+      "raw_edf_state": "raw released EDF retains gradient and BCG artifacts (unfiltered gradient ratios 0.569/0.203/0.364; raw BCG fractions 0.887/0.160/0.409; harmonize-only proxy fails); historical AAS+SSP is single correction, double-correction hypothesis unsupported.",
+      "further_participant_acquisition_authorized": false
     },
     "task5_cohort_preparation": {
-      "status": "NOT_STARTED"
+      "status": "COMPLETE_TIERS_FROZEN_NO_TIER_TRIGGERED",
+      "deliverables": [
+        "R11E_TASK5_TIER_FREEZE_AND_OUTCOME.json",
+        "R11E_TASK5_COHORT_PREPARATION_NO_GO.md"
+      ],
+      "tier_A": "NOT_TRIGGERED_UNQUALIFIED",
+      "tier_B": "NOT_TRIGGERED_UNQUALIFIED",
+      "tier_C": "NOT_TRIGGERED_UNQUALIFIED",
+      "cohort_payload_bytes": 0,
+      "cohort_caches": 0,
+      "cohort_manifests": 0
     }
   },
-  "stop": "Explicit STOP after ICME-R11E."
+  "final_verification": "R11E_FINAL_INDEPENDENT_VERIFICATION_RECEIPT.json",
+  "resource_ledger": "R11E_RESOURCE_LEDGER.md",
+  "final_report": "R11E_FINAL_REPORT.md",
+  "stop": "Explicit STOP after ICME-R11E; no R12/further participant acquisition."
 }
