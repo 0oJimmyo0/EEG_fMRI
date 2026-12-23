@@ -1,0 +1,440 @@
+{
+  "schema": "icme-r11d-frozen-config-v1",
+  "stage": "ICME-R11D",
+  "version": "1.0",
+  "status": "FROZEN_BEFORE_PILOT_SIGNAL_PAYLOAD_ACCESS",
+  "created_utc": "2026-12-23T04:40:00Z",
+  "authorization": "Separately authorized ICME-R11D smaller-cohort, task-conditioned, restricted-brain-coverage extension on OpenNeuro ds002338 (XP2), focused on MIpre, using codex/t0-transfer-r11b; preserve R11B/R11C records and decisions; explicit STOP after R11D.",
+  "dataset": {
+    "openneuro_id": "ds002338",
+    "release_label": "XP2",
+    "latest_tag": "2.0.2",
+    "snapshot_commit": "35382db9635961c3d448d0e9feb8cc52bace3eb0",
+    "doi": "10.18112/openneuro.ds002338.v2.0.1",
+    "license": "CC0",
+    "task": "MIpre",
+    "framing": "motor-imagery task-conditioned simultaneous EEG-fMRI; smaller-cohort extension with restricted superior-brain BOLD coverage; not resting-state; active neurofeedback runs excluded; MIpost not primary and not acquired in R11D",
+    "official_paper": "Lioi et al. 2020 Scientific Data, DOI 10.1038/s41597-020-0498-3, PMCID PMC7287136",
+    "release_resolution": "17 released participant directories; official paper reports 17 XP2 subjects (~26 GB); README historical 16-subject line retained; participants.tsv 23 nominal rows"
+  },
+  "participant_pool_and_roles": {
+    "metadata_audit_snapshot": "R11D_TASK1_XP2_AUDIT.json",
+    "released_directories": 17,
+    "primary_candidate_pool": "full author-preprocessed MIpre derivative only: 64 channels, 200 Hz, 64000 samples = 320 s, 8 rest + 8 task 20-s blocks, 320 R128 markers, exact raw marker mapping, plus raw MIpre EEG, BOLD NIfTI and T1w present",
+    "primary_candidate_pool_n": 14,
+    "excluded_before_signal_payload": "3 artist/participant directories with incomplete author MIpre derivative: 1 missing derivative and 2 truncated 280-s / 7-block derivatives; no raw re-preprocessing or substitution; excluded from primary eligibility and pilot selection",
+    "pilot_selection_key_prefix": "icme-r11d-pilot|20261223|",
+    "pilot_count": 2,
+    "pilot_rule": "sort the 14 full-derivative candidates by SHA256(prefix + participant_id) ascending; first two = private pilots A/B, public aliases ds002338_pilot_A and ds002338_pilot_B; pilots may train only and are permanently excluded from evaluation",
+    "nonpilot_candidate_count": 12,
+    "candidate_alias_rule": "remaining 12 sorted by SHA256('icme-r11d-eval-order|20261223|' + participant_id) ascending; private map to public aliases ds002338_eval_01..12",
+    "eligibility_requirement": {
+      "eligible_total_min": 14,
+      "nonpilot_evaluation_min": 12,
+      "all_14_required": true,
+      "pilot_failure_rule": "both pilots must pass every mandatory EEG and spatial gate; any pilot failure stops Task 4 cohort acquisition and makes >=14 impossible; preserve evidence, report XP2 unqualified, then metadata-only ds002158 fallback reassessment without signal acquisition",
+      "cohort_failure_rule": "all 12 non-pilot candidates must pass every mandatory EEG and spatial gate; any failure makes eligible<14 and non-pilot evaluation<12; no replacement, no post-outcome exclusion, no threshold relaxation",
+      "roles_if_all_14_eligible": "2 pilots training-only, never evaluation; 12 non-pilot participants form untouched evaluation set; participant-disjoint outer CV training universe for held-out evaluation participant e = other 13 eligible participants; deterministic 10-person training core = first 10 by SHA256('icme-r11d-train-core|20261223|' + participant_id) over those 13, always excluding e; pilots may appear only in training cores; all normalization/selection/fitting (future authorized stage only) uses only the 10-person training core",
+      "no_scientific_execution": "no feature extraction, prediction, model fitting or outcome inspection in R11D"
+    },
+    "fallback": {
+      "if_xp2_not_qualified": "metadata-only reassessment of ds002158 main-task runs; no fallback signal acquisition without separate explicit authorization",
+      "ds002158_signal_acquisition_allowed": false
+    }
+  },
+  "resource_caps": {
+    "additional_payload_bytes_max": 20000000000,
+    "incremental_private_storage_bytes_max": 45000000000,
+    "cpu_core_hours_max": 100.0,
+    "concurrent_cpu_workers_max": 8,
+    "ram_gb_max": 48.0,
+    "gpu": 0
+  },
+  "acquisition": {
+    "selective_per_participant_files": [
+      "eeg/*_task-MIpre_eeg.eeg",
+      "eeg/*_task-MIpre_eeg.vhdr",
+      "eeg/*_task-MIpre_eeg.vmrk",
+      "derivatives/*/eeg_pp/d_*_task-MIpre_eeg_pp.dat",
+      "derivatives/*/eeg_pp/d_*_task-MIpre_eeg_pp.vhdr",
+      "derivatives/*/eeg_pp/d_*_task-MIpre_eeg_pp.vmrk",
+      "func/*_task-MIpre_bold.nii.gz",
+      "func/*_task-MIpre_bold.json",
+      "anat/*_T1w.nii.gz",
+      "anat/*_T1w.json"
+    ],
+    "shared_root_metadata": [
+      "task-MIpre_events.tsv",
+      "task-MIpre_bold.json",
+      "task-MIpre_eeg.json",
+      "task-MIpre_channels.tsv"
+    ],
+    "verify_size_md5_etag_sha256": true,
+    "pilot_scope_first": "acquire only two pilots; acquire 12 cohort candidates only if both pilots pass all mandatory EEG and spatial gates",
+    "no_author_contact_or_restricted_access": true
+  },
+  "eeg_contract": {
+    "analysis_signal": "author-preprocessed corrected derivative eeg_pp (BrainVision Analyzer II: MR Correction/BCG Correction/Cut start end) after independent verification against raw timing/signal and official preprocessing; no raw replacement or re-reference",
+    "raw_format": "BrainVision v1.0, 64 channels, 5000 Hz, INT_16, 0.5 uV resolution, 63 EEG + ECG at 0-based channel index 31",
+    "raw_checks": "64 labels/order exact; standard-19 indices [0,1,10,2,16,3,11,12,4,17,5,13,14,6,18,7,15,8,9]; all raw/derivative VHDR channel reference fields blank; README/paper/task JSON agree hardware reference FCz, AFz ground; preserve FCz, no re-reference",
+    "derivative_format": "BrainVision v2.0, 64 channels, 200 Hz (SamplingInterval=5000 us), IEEE_FLOAT_32 MULTIPLEXED, 64000 points = 320 s; 63 EEG + ECG index 31; exact labels/std19 indices; finite values; units uV",
+    "protocol_grid": {
+      "derivative_start": "sample 0 = first S99 marker = protocol rest-block start; no participant with missing/truncated derivative enters primary pool",
+      "block_duration_s": 20.0,
+      "rest_blocks": 8,
+      "task_blocks": 8,
+      "rest_block_markers_nominal_samples_200hz": "8000*b for b=0..7 (marker pos 1+8000*b)",
+      "task_block_markers_nominal_samples_200hz": "(20+40*b)*200 for b=0..7 (marker pos 1+...)",
+      "marker_selection_tolerance_samples_200hz": 10,
+      "raw_nominal_marker_selection_tolerance_samples_5000hz": 250,
+      "raw_marker_mapping_rule": "exact one-to-one marker position mapping for S99, S2 and R128 under a single raw crop origin within +/-100 samples of the first raw S99; exact multiset equality verifies timing to <=5 ms derivative sample resolution",
+      "R128_requirement": "derivative has exactly 320 R128 markers with consecutive spacing exactly 200 samples (1.0 s at 200 Hz); all inside crop; phase consistent with 1-s scanner volume grid; protocol/events rule maps BOLD volume 2+j to derivative target frame [j*200,(j+1)*200), j=0..319",
+      "BOLD_protocol_mapping": "BOLD 332 volumes TR 1.0 s; first two TRs discarded per README and BIDS task events onset=2.0 s; analyzed volumes 2..321 (320 volumes = 320 s); extra trailing 10 volumes excluded; verify BOLD shape [106,106,16,332], TR 1.0, SliceTiming len 16, events exact 16 alternating 20-s blocks (Rest at 2+40b s, Task-MI at 22+40b s), and derivative duration = n_analyzed_BOLD*TR; do not infer from equal counts alone"
+    },
+    "derivative_mandatory_gates": [
+      "source integrity + header/format/channel/std19/ECG index",
+      "marker timing/crop mapping exact and block schedule/BOLD duration mapping",
+      "finite signal and 50 Hz low-pass verification: Welch high-band 55-95 Hz power / 1-45 Hz power <= 0.01 on standard19",
+      "author Pulse Artifact R marker basic gate: count >= 200, median HR 40-160 bpm, minimum RR >= 0.25 s",
+      "gradient residual template ratio <= 0.10 on derivative standard19 1-15 Hz using R128-aligned complete 1-s epochs (template RMS / signal RMS)",
+      "BCG suppression cross-verification vs raw rail: 1-35 Hz QRS-template residual ratio (author derivative / raw rail pre-BCG) <= 0.30 and INPS harmonic power ratio (raw rail pre-BCG / author derivative) >= 4.0 using raw-rail QRS times mapped to derivative time base within 2.5 ms",
+      "channel/neural QC identical R11B: standard19 1-15 Hz finite, std>1e-9 uV, channel RMS <= median+6*IQR; any bad channel fails; no interpolation; median unfiltered std 1-500 uV; all five 1-45 Hz neural bands finite/positive",
+      "contamination/support mandatory B360 N3 >= 120 contiguous valid frames"
+    ],
+    "raw_verification_rail_contract": {
+      "purpose": "independent raw-signal verification of timing/artifact suppression before trusting author derivative; no replacement of author derivative for analysis",
+      "channels": "raw first 32 channels = 31 EEG + ECG; standard19 subset; 5000 Hz",
+      "gradient_aas": "MNE-Python 1.13.2 GradientRemover AAS window=(32,32), tr_tol=1 sample, all 32 channels; complete-volume R128 triggers only (drop trailing trigger if trigger+5000 exceeds raw samples); crop to corrected interior [trigger[32], trigger[n-32]) exclusive; resample to 200 Hz with MNE Raw.resample(fft,npad=auto,window=auto,pad=auto,n_jobs=1); trigger mapping residual <=2.5 ms and spacing 200+/-1 samples",
+      "ecg_qrs_bcg": "reuse frozen R11B primitives and thresholds: winsorized median +/-8*1.4826*MAD ECG; MNE find_ecg_events 5-35 Hz auto threshold 10 s; refractory <0.25 s retain max |5-35 Hz ECG|; gates retained>=2, mean 40-160 bpm, min RR>=0.25 s; MNE compute_proj_ecg rank-2 SSP frozen parameters; applied to 31 EEG; retained standard19",
+      "gradient_gate": "cleaned standard19 1-15 Hz 1-s TR-locked template RMS / signal RMS <= 0.10",
+      "bcg_gates": "raw-rail matched-domain post/pre QRS-template residual ratio <=0.30 and INPS harmonic power ratio >=4.0 on 1-35 Hz standard19",
+      "channel_neural_qc": "identical R11B channel/neural QC on raw-rail cleaned standard19",
+      "raw_rail_gates_mandatory": [
+        "source/channel/complete-trigger integrity",
+        "AAS resample trigger timing",
+        "gradient ratio <=0.10",
+        "QRS gate",
+        "raw own BCG ratio <=0.30 and INPS >=4.0",
+        "channel/neural QC"
+      ]
+    }
+  },
+  "gradient_aas": {
+    "implementation": "MNE-Python 1.13.2 mne.preprocessing._fmri_gradient.GradientRemover",
+    "window": [
+      32,
+      32
+    ],
+    "tr_tol_samples_raw": 1,
+    "gate_gradient_template_residual_ratio_max": 0.1
+  },
+  "ecg_qrs_bcg": {
+    "qrs_implementation": "MNE-Python 1.13.2 mne.preprocessing.find_ecg_events",
+    "ecg_channel": "ECG",
+    "ecg_winsorization": "median +/- 8 * 1.4826 * MAD on gradient-corrected raw-rail ECG",
+    "qrs_params": {
+      "tstart": 0.0,
+      "l_freq": 5.0,
+      "h_freq": 35.0,
+      "qrs_threshold": "auto",
+      "filter_length": "10s",
+      "reject_by_annotation": false
+    },
+    "refractory_dedup_s": 0.25,
+    "qrs_gates": {
+      "min_retained_beats": 2,
+      "average_pulse_bpm_range": [
+        40.0,
+        160.0
+      ],
+      "min_rr_s": 0.25
+    },
+    "bcg_implementation": "MNE-Python 1.13.2 mne.preprocessing.compute_proj_ecg SSP spatial projector",
+    "bcg_params": {
+      "n_eeg": 2,
+      "tmin": -0.2,
+      "tmax": 0.4,
+      "l_freq": 1.0,
+      "h_freq": 35.0,
+      "ecg_l_freq": 5.0,
+      "ecg_h_freq": 35.0,
+      "average": true,
+      "avg_ref": false,
+      "no_proj": true,
+      "reject": null,
+      "filter_length": "10s",
+      "n_jobs": 1
+    },
+    "bcg_output": "apply rank-2 SSP projectors to 31-EEG subset; select standard19; behavior absent in XP2",
+    "gates": {
+      "matched_domain_qrs_template_residual_ratio_max": 0.3,
+      "inps_harmonic_power_ratio_min": 4.0
+    },
+    "matched_domain_definition": "standard19 1-35 Hz zero-phase filters, QRS epochs [-0.2,0.4] s, template RMS residual / pre-template RMS; cross-verification uses raw-rail pre-BCG template as denominator and author derivative post as numerator",
+    "inps_definition": "sum Welch PSD at HR multiples 1-5 (+/-25% bands) pre/post across standard19; >=4.0 required",
+    "overlap_alpha_report": "8-12 Hz power ratio report-only; <0.75 flagged adverse"
+  },
+  "channel_and_neural_qc": {
+    "bandpass_qc_hz": [
+      1.0,
+      15.0
+    ],
+    "channel_qc": "standard19 1-15 Hz: finite, std>1e-9 uV, RMS <= median+6*IQR; any bad channel fails run; no interpolation",
+    "unit_plausibility_median_std_uv_range": [
+      1.0,
+      500.0
+    ],
+    "neural_bands_hz": {
+      "delta": [
+        1,
+        4
+      ],
+      "theta": [
+        4,
+        8
+      ],
+      "alpha": [
+        8,
+        12
+      ],
+      "beta": [
+        12,
+        30
+      ],
+      "gamma": [
+        30,
+        45
+      ]
+    },
+    "neural_gates": "all 5 band powers finite and >0; median unfiltered std in [1,500] uV",
+    "lowpass_qc": {
+      "band_signal_hz": [
+        1.0,
+        45.0
+      ],
+      "band_stop_hz": [
+        55.0,
+        95.0
+      ],
+      "max_stop_over_signal_power_ratio": 0.01
+    }
+  },
+  "contamination_and_support": {
+    "TR_s": 1.0,
+    "target_frame_samples_200hz": 200,
+    "history_samples_200hz": 3200,
+    "history_seconds": 16.0,
+    "frame_grid": "frame j = [j*200, (j+1)*200) for j=0..319 on derivative/analyzed-BOLD protocol grid; history = [j*200-3200, j*200); no concatenation",
+    "frame_rms": "mean across standard19 of sample RMS in 1-15 Hz author-derivative frame interval",
+    "outlier_threshold": "median+6*IQR across defined frames",
+    "hrf_propagation": "nilearn spm_hrf(t_r=1.0, oversampling=50, time_length=32.0, onset=0.0) causally convolved with direct binary outlier frames",
+    "contaminated_frames": "direct OR HRF-propagated",
+    "valid_frame": "sync/markers pass AND channel QC pass AND full target+16-s history inside 320-s run AND target frame not contaminated AND neither target nor history interval overlaps any contaminated frame interval",
+    "contiguous_support": "longest consecutive valid frame run",
+    "mandatory_support_gate": {
+      "B360_N3_frames": 120,
+      "duration_seconds_of_N3_120_frames_at_TR1": 120.0
+    },
+    "reported_optional_support": {
+      "B360_N6_frames": 60,
+      "B360_N9_frames": 40,
+      "B720_N3_frames": 240,
+      "B720_N6_frames": 120,
+      "B720_N9_frames": 80,
+      "B1440_N3_frames": 480,
+      "B1440_N6_frames": 240,
+      "B1440_N9_frames": 160
+    },
+    "duration_matched_sensitivity_report_only": {
+      "R11B_B360_equivalent_frames_at_TR1": 720,
+      "R11B_N3_120_frames_duration_equivalent_frames_at_TR1": 240,
+      "note": "R11B TR was 2.0 s; R11D TR is 1.0 s. Do not treat equal frame counts as equal durations. Primary gate remains B360 N3>=120 frames (120 s at TR1); report separately whether contiguous support reaches the duration-matched 240-frame = 240-s threshold and the 720-frame B360-equivalent window."
+    }
+  },
+  "bold_spatial_pipeline": {
+    "input_and_trim": "BOLD NIfTI [106,106,16,332], TR=1.0 s; trim to analyzed volumes 2..321 (320 volumes) before motion correction; trailing volumes 322..331 excluded",
+    "no_fieldmaps": true,
+    "registration_strategy": "T1w full-brain to frozen MNI152 2mm DiFuMo-grid template using R8/R9B SimpleITK 2.5.7 rigid+affine+B-spline; then mean motion-corrected EPI to native T1w using identity-initialized rigid MI in shared scanner-coordinate world (fixes partial-FOV direct-EPI moment-init failure risk); compose transforms for MNI->native EPI resampling; no slice-timing interpolation and no SDC (frozen limitations; SliceTiming present but BOLD volume timing preserved)",
+    "motion_correction": {
+      "implementation": "SimpleITK 2.5.7",
+      "type": "rigid volume-to-first-analyzed-volume (volume index 2)",
+      "seed": 20261222,
+      "sampling_percentage": 20,
+      "shrink_factors": [
+        2,
+        1
+      ],
+      "smoothing_sigmas": [
+        1.0,
+        0.0
+      ],
+      "learning_rate": 1.0,
+      "min_step": 0.0001,
+      "iterations": 100,
+      "metric": "correlation"
+    },
+    "motion_qc": {
+      "max_rotation_deg": 10.0,
+      "max_translation_mm": 10.0,
+      "fraction_not_degraded_corr_gt_0.02_min": 0.95,
+      "all_transforms_finite": true
+    },
+    "t1_registration": {
+      "fixed_template": "runs/icme-r8-internal/outputs/registration/ds002739/fixed_mni152_2009c_sym_t1_2mm_difumo_grid.nii.gz",
+      "implementation": "R8/R9B SimpleITK 2.5.7 rigid+affine+early-stopped B-spline",
+      "rigid": {
+        "seed": 20261221,
+        "sampling": 0.2,
+        "shrink": [
+          4,
+          2,
+          1
+        ],
+        "smooth": [
+          2.0,
+          1.0,
+          0.0
+        ],
+        "lr": 2.0,
+        "iters": 200,
+        "metric": "mi",
+        "moments": true
+      },
+      "affine": {
+        "seed": 20261221,
+        "sampling": 0.2,
+        "shrink": [
+          4,
+          2,
+          1
+        ],
+        "smooth": [
+          2.0,
+          1.0,
+          0.0
+        ],
+        "lr": 1.0,
+        "iters": 200,
+        "metric": "mi"
+      },
+      "bspline": {
+        "seed": 20261221,
+        "sampling": 0.2,
+        "domain_spacing_mm": 60.0,
+        "shrink": [
+          2,
+          1
+        ],
+        "smooth": [
+          1.0,
+          0.0
+        ],
+        "max_iters": 5
+      },
+      "qc": "R8/R9B thresholds: NMI improvement, brain mask Dice>=0.35, affine det in [0.25,4], rotation<45 deg, translation<100 mm, B-spline max displacement<=20 mm, Jacobian min>0.1, atlas coverage median>=0.50 and every DiFuMo64 map >=1 valid voxel"
+    },
+    "epi_to_t1_rigid": {
+      "initialization": "identity in shared native scanner world coordinates",
+      "seed": 20261222,
+      "sampling": 0.2,
+      "shrink": [
+        4,
+        2,
+        1
+      ],
+      "smooth": [
+        2.0,
+        1.0,
+        0.0
+      ],
+      "lr": 2.0,
+      "min_step": 0.0001,
+      "iters": 200,
+      "metric": "mi",
+      "qc": "finite result; normalized MI final > identity initial; rotation <10 deg; translation <20 mm"
+    },
+    "composite_transform_qc": "explicit SimpleITK composite point equivalence check and map_coordinates vs SimpleITK resample coordinate equivalence max abs <1e-3 on analyzed volume 0 inside native FOV; no zero-filled missing anatomy",
+    "restricted_motor_difumo_targets": {
+      "atlas": "runs/p4-external-validation/assets/difumo/difumo_atlases/64/2mm/maps.nii.gz",
+      "candidate_component_ids_1based": [
+        10,
+        12,
+        17,
+        28,
+        34,
+        44,
+        50,
+        63
+      ],
+      "candidate_labels": {
+        "10": "Superior parts of Postcentral and Precentral gyri (SomMotA)",
+        "12": "Paracentral gyrus RH (SomMotA)",
+        "17": "Superior frontal gyrus medial / pre-SMA-associated (overlaps canonical preSMA seed; atlas geometry)",
+        "28": "Paracentral lobule (SomMotA)",
+        "34": "Precentral gyrus medial (SomMotA)",
+        "44": "Paracentral lobule superior (SomMotA)",
+        "50": "Postcentral gyrus LH (SomMotA)",
+        "63": "Central sulcus (SomMotA; >=95% positive weight superior z>=30 mm)"
+      },
+      "predeclaration_rule": "candidate list derived before signal access solely from DiFuMo64 atlas geometry and labels: all SomMot-network components with >=95% positive atlas weight at MNI z>=30 mm, plus medial superior frontal component 17 with >=10% positive weight within canonical preSMA seed sphere radius 8 mm; outcome-free",
+      "no_zero_fill": "extraction mask is restricted to crop-atlas support AND native EPI in-bounds mapping; voxels outside native EPI FOV are excluded, never zero-filled; final common mask is intersection of all eligible participants' in-FOV candidate support",
+      "coverage_rule": "component coverage fraction = sum positive atlas weight inside valid covered/brain mask / total positive atlas weight; require >=0.95",
+      "min_participant_covered_components": 4,
+      "min_common_covered_components": 4,
+      "pilot_spatial_gate": "motion QC pass + T1/EPI registration QC pass + coordinate equivalence pass + at least 4 candidate motor components with coverage >=0.95 in pilot FOV + finite candidate target extraction + independent LS replay + nuisance residualization",
+      "cohort_spatial_gate": "same per participant; after all 14 eligible participants, final common support mask and common target subset = candidate components with common-mask coverage >=0.95 in all 14; require at least 4 components; final targets residualized on frozen nuisance with LS replay verified; no outcome-based target selection",
+      "extraction_and_ls": "nilearn 0.12.0 NiftiMapsMasker(allow_overlap=True, standardize=False, standardize_confounds=True, detrend=False, high_variance_confounds=False, resampling_target='data') restricted to valid covered mask; independent direct pinv(Mmask) @ Y_mask relative Frobenius diff <=1e-4 and max abs <=1e-3*max|saved|; all selected targets finite, nonzero variance; zero-variance ROI count must be 0"
+    },
+    "nuisance_and_temporal_controls": {
+      "TR_s": 1.0,
+      "block_events": "16 events from root task-MIpre_events.tsv (8 Rest + 8 Task-MI blocks, duration 20 s, BIDS onsets 2+40b / 22+40b s); convert to protocol time by subtracting 2.0 s; 16 disjoint block boxcars [onset,onset+20) convolved with nilearn spm_hrf(t_r=1.0,oversampling=50,time_length=32.0,onset=0.0) and normalized temporal derivative = 32 columns",
+      "motion": "6 rigid motion parameters + first derivatives + squares + squared derivatives = 24 columns",
+      "trend": "intercept + linear + quadratic frame trend = 3 columns",
+      "behavioral_channels": "none in XP2 (64-channel EEG+ECG only); disclosed; no ft_* behavioral nuisance",
+      "total_columns_nominal": 59,
+      "fit": "OLS residualization of extracted restricted targets on nuisance matrix fit target-side without EEG features/outcomes; require residual finite, closure, rank>=40, record rank/condition/variance explained; no feature/outcome use",
+      "future_temporal_specificity_controls": [
+        "within-run cyclic shifts of EEG history/target timing at 30 and 60 frames (=30/60 s at TR1) preserving task-block nuisance timing and autocorrelation; no outcome-based shift selection",
+        "cross-participant shared task-block matched null preserving common MIpre protocol block timing while breaking individual EEG-BOLD coupling",
+        "task-block-only baseline predictor",
+        "no lag/offset hyperparameter selection using outcomes"
+      ],
+      "future_stage_boundary": "no prediction/representation/fitting/scoring in R11D"
+    },
+    "runtime_environment": {
+      "spatial_stage": "Python 3.9 (neurobolt-f1a) + SimpleITK 2.5.7 (task-local R8 module) + nibabel 5.3.2 + nilearn 0.12.0 + numpy 1.24.3 + scipy 1.13.1",
+      "eeg_stage": "Python 3.11 (p4-external) + task-local MNE-Python 1.13.2 + nilearn 0.12.1 (spm_hrf) + nibabel 5.5.0 + numpy 2.4.2 + scipy 1.17.0",
+      "note": "SimpleITK 2.5.7 available as cp39 build; spatial nilearn 0.12.0 vs EEG nilearn 0.12.1 differ only patch-level for frozen NiftiMapsMasker/spm_hrf API use; actual versions recorded."
+    }
+  },
+  "mandatory_gate_summary": {
+    "eeg": [
+      "source integrity",
+      "header/format/channel/std19/reference",
+      "timing/crop/block/BOLD mapping",
+      "50 Hz low-pass",
+      "author pulse markers",
+      "gradient residual<=0.10",
+      "BCG cross ratio<=0.30 and INPS>=4.0",
+      "raw rail AAS+QRS+BCG+gradient+channel QC",
+      "channel/neural QC",
+      "support B360 N3>=120 frames"
+    ],
+    "spatial": [
+      "motion QC",
+      "T1w MNI registration QC",
+      "EPI-T1 identity-init rigid QC",
+      "composite/coordinate equivalence",
+      ">=4 candidate motor DiFuMo components coverage>=0.95 per participant",
+      "independent LS replay",
+      "nuisance residualization finite/rank>=40",
+      "after cohort: >=4 common motor components coverage>=0.95 across all 14"
+    ],
+    "final_qualification": "all 14 primary candidates pass every mandatory EEG+spatial+nuisance gate; 2 pilots training-only + 12 untouched non-pilot evaluation; common restricted motor target subset >=4; otherwise XP2 not qualified; metadata-only ds002158 fallback only"
+  },
+  "public_private_separation": {
+    "public": "aggregate/alias metrics, decisions, resource ledgers, public-safe scripts/receipts only; no participant identifiers, raw signals, private paths/hashes/caches, predictions or credentials",
+    "private": "participant maps, payloads, caches, per-participant manifests, checksums/receipts and trial-level artifacts under private R11D root outside Git"
+  },
+  "stop": "Explicit STOP after ICME-R11D; no R12 experiments or further dataset searches."
+}
