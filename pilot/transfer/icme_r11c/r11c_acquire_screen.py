@@ -28,11 +28,13 @@ def main():
     sub=order["participant_by_public_alias"][alias]; pos=order["public_alias_by_participant"][sub]
     inv=json.loads((PRIV/"metadata/ds002725/ds002725_inventory.json").read_text())
     by={x["key"]:x for x in inv}
-    want_suffix=["_task-classicalMusic_eeg.edf","_task-classicalMusic_channels.tsv","_task-classicalMusic_eeg.json","_task-classicalMusic_events.tsv","_task-classicalMusic_events.json","_task-classicalMusic_bold.json"]
+    want_eeg_suffix=["_task-classicalMusic_eeg.edf","_task-classicalMusic_channels.tsv","_task-classicalMusic_eeg.json","_task-classicalMusic_events.tsv","_task-classicalMusic_events.json"]
     selected=[]
     for x in inv:
         k=x["key"]
-        if k.startswith(f"ds002725/{sub}/") and any(k.endswith(s) for s in want_suffix): selected.append(x)
+        if not k.startswith(f"ds002725/{sub}/"): continue
+        if "/eeg/" in k and any(k.endswith(s) for s in want_eeg_suffix): selected.append(x)
+        elif "/func/" in k and k.endswith("_task-classicalMusic_bold.json"): selected.append(x)
     bold_full=[x for x in inv if x["key"].startswith(f"ds002725/{sub}/func/") and x["key"].endswith("_task-classicalMusic_bold.nii.gz")]
     if len(selected)!=6 or len(bold_full)!=1:
         raise RuntimeError(f"selected count unexpected {len(selected)} {len(bold_full)}")

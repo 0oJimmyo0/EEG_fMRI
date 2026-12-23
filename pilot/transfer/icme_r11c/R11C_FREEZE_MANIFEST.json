@@ -8,7 +8,7 @@
     "pilot/transfer/icme_r11c/R11C_TECHNICAL_PROTOCOL_V1.md": "178cb784a2914a7e61d3a5ac702bb9e585dd7a85aa7c52a59a35a6916db34ef2"
   },
   "r11c_script_hashes": {
-    "pilot/transfer/icme_r11c/r11c_acquire_screen.py": "0fee1327d5fd7c39519d53f2176c606f434e10db364672d5ce6b9530dc4ae4a5",
+    "pilot/transfer/icme_r11c/r11c_acquire_screen.py": "017151f775d431491d813ee4ef58e4a6ff4911d3da89ec36f0ac100d2803246f",
     "pilot/transfer/icme_r11c/r11c_screen_eeg.py": "408fabbcaaa358a17ecb70dd62f335f87de4592ad9a63fc2e6d928a2be597351"
   },
   "inherited_r11b_hashes": {
@@ -21,5 +21,14 @@
     "pilot/transfer/icme_r11b/r11b_eeg_stage.py": "e8e41a96c09aba013d0f75bb6106c7c80bb67d9e301dd5a2ab387a1fb3a92a72"
   },
   "wrapper_verification_receipt": "13e8d858f96e6a30fa79b95973d82fb12783ac5c80f6a0227d555b019f8d6626",
-  "notes": "R11C frozen before additional participant signal access; inherited R11B thresholds unchanged; wrapper verified exact on existing Pilot A payload."
+  "notes": "R11C frozen before additional participant signal access; inherited R11B thresholds unchanged; wrapper verified exact on existing Pilot A payload.",
+  "script_repairs": {
+    "001_r11c_acquire_screen_selector": {
+      "original_script": "attempts/r11c_acquire_screen_v1_original.py",
+      "original_hash": "0fee1327d5fd7c39519d53f2176c606f434e10db364672d5ce6b9530dc4ae4a5",
+      "current_script": "r11c_acquire_screen.py",
+      "current_hash": "017151f775d431491d813ee4ef58e4a6ff4911d3da89ec36f0ac100d2803246f",
+      "reason": "exclude func/*_events.tsv from primary screening allowlist; no participant payload acquired before repair"
+    }
+  }
 }
