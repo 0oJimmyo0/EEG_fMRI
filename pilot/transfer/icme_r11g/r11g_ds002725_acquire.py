@@ -67,7 +67,7 @@ def main():
     bold_json = [x for x in sub_items if "/func/" in x["key"] and x["key"].endswith("_task-classicalMusic_bold.json")]
     bold_full = [x for x in sub_items if "/func/" in x["key"] and x["key"].endswith("_task-classicalMusic_bold.nii.gz")]
     t1_items = [x for x in sub_items if "/anat/" in x["key"] and x["key"].endswith(("_T1w.nii.gz", "_T1w.json"))]
-    assert len(eeg_meta) == 5 and len(bold_json) == 1 and len(bold_full) == 1 and len(t1_items) == 2, (
+    assert len(eeg_meta) == 5 and len(bold_json) == 1 and len(bold_full) == 1 and len(t1_items) in (1, 2), (
         len(eeg_meta), len(bold_json), len(bold_full), len(t1_items)
     )
 

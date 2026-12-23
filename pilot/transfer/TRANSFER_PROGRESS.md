@@ -6,6 +6,13 @@
 > log; historical entries below are preserved evidence/context, not current
 > authorization.
 
+## ICME-R11G COMPLETE (2026-12-23; explicit STOP after R11G)
+
+- Partial-coverage qualification completed under unchanged technical/artifact/spatial/exposure gates (`40/40 PASS`, `pilot/transfer/icme_r11g/R11G_FINAL_REPORT.md`); all R11B–R11F decisions preserved unchanged.
+- `ds003768` run-2 (`SSP2+ICA` only): **Tier A** at `B270`/`B180` (`K=22`: `train=10, eval=12`, 10 LOO univ, `N3/N6/N9`), **Tier B** at `B360` (`K=17`: `train=9, eval=8`, 1 univ, `N3/N6/N9`).
+- `ds002725` ClassicalMusic: **Tier C** at `B360`/`B270`/`B180` (`K=11`: `train=6` incl Pilot A, `eval=5`, nested `N3⊂N6`, `N9` infeasible, `p_min=0.0625`, shared-stimulus controls required).
+- Resources: payload `11.99 GB` / 25 GB; private `18.66 GB` / 50 GB; CPU ~4.78 alloc core-h / 150; max 8 workers; RAM 44 GB / 48; GPU 0. Zero predictive modeling or outcome access. **Explicit STOP after ICME-R11G.**
+
 ## Current Research Objective (R0 consolidated, 2026-12-18)
 
 **More Subjects or More Samples? Representation-Dependent Supervision

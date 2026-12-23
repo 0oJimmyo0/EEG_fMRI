@@ -12,6 +12,13 @@ chronology is in [RESEARCH_HISTORY.md](RESEARCH_HISTORY.md). No entry below
 authorizes execution. Untested central hypotheses are not labelled
 scientifically rejected.
 
+## Closed technical qualification — ICME-R11G partial-coverage external qualification (2026-12-23; STOP)
+
+### E31 — ICME-R11G partial-coverage qualification (`ds003768` Tier A/A/B, `ds002725` Tier C/C/C)
+- **Label:** `CLOSED_TECHNICAL_QUALIFICATION` (prospectively frozen reduced-design campaign; pre-acquisition freeze `642a4c3…`; zero predictive modeling, feature extraction, or outcome access; R11B–R11F decisions preserved unchanged).
+- **Evidence:** `pilot/transfer/icme_r11g/R11G_FINAL_REPORT.md`, `R11G_FEASIBILITY_SUMMARY.json`, `R11G_RESOURCE_LEDGER.md`, `R11G_FINAL_INDEPENDENT_VERIFICATION_RECEIPT.json` (`40/40 PASS`).
+- **Key counts:** `ds003768` run-2 (`SSP2+ICA` only): `B270`/`B180` **22 Tier A (`train=10, eval=12`)**, `B360` **17 Tier B (`train=9, eval=8`)**. `ds002725` ClassicalMusic: `B360`/`B270`/`B180` **11 Tier C (`train=6, eval=5`, `N9` infeasible, `p_min=0.0625`, shared-stimulus controls required)**. Payload `11.99 GB`, private `18.66 GB`, CPU ~4.78 alloc core-h, GPU 0.
+
 ## Closed technical qualification — ICME-R11F ds003768 run-2 Task2 screen (2026-12-23; STOP)
 
 ### E30 — ICME-R11F ds003768 rest run-2 prospective qualification no-go at Task2 screen

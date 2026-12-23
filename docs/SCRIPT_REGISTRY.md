@@ -7,6 +7,14 @@ was deleted, moved, or modified by R0; before/after SHA-256 evidence is in
 `docs/R0_PRESERVED_ARTIFACT_HASHES.json` and
 [R0_VERIFICATION_REPORT.md](R0_VERIFICATION_REPORT.md).
 
+## ICME-R11G partial-coverage external qualification scripts & configs (COMPLETE; 40/40 PASS; STOP after R11G)
+
+- `pilot/transfer/icme_r11g/R11G_TECHNICAL_PROTOCOL_V1.md`, `R11G_FROZEN_CONFIG.json`, `R11G_FREEZE_MANIFEST.json` — frozen reduced-design (`B360/B270/B180`) protocol, Tier A–D rules, and SHA-256 manifest committed before acquisition (`642a4c3…`).
+- `pilot/transfer/icme_r11g/r11g_common.py`, `r11g_math_synthetic.py`, `r11g_freeze.py` — tier/role engine, P6-B1 readout synthetic feasibility (`48/48 PASS`), and freeze generator.
+- `pilot/transfer/icme_r11g/r11g_ds002725_acquire.py`, `r11g_ds002725_screen_eeg.py`, `r11g_ds002725_spatial.py` — selective acquirer (Repair 001 archived in `attempts/`), R11B EEG wrapper (`Pilot A` exact match), and R11B spatial wrapper.
+- `pilot/transfer/icme_r11g/r11g_ds003768_audit6.py`, `r11g_fetch_ds003768_parallel.py`, `r11g_ds003768_run2_wrapper.py` — R11F 6-alias dev audit, resumable 8-worker allowlist fetcher, and `SSP2+ICA`-only EEG/spatial wrapper (`run2_02` exact match).
+- `pilot/transfer/icme_r11g/r11g_aggregate_and_prepare.py`, `r11g_verify_final.py` — role/eligibility manifest generator and independent end-to-end verifier (`40/40 PASS`).
+
 ## P6-D-A amended mechanistic/normalization-sensitivity artifacts (COMPLETE; independently replayed PASS; STOP after P6-D; P7 NOT AUTHORIZED)
 
 - `pilot/transfer/p6/p6d/P6DA_FROZEN_CONFIG.json` — frozen amendment A1–A3 config (SHA-256 `ffae21913da637da48822d0f45faf3dc9c1819b22f17b94f7e6f492c9247706b`), task definitions/verification tolerances, resource caps and deliverables.
