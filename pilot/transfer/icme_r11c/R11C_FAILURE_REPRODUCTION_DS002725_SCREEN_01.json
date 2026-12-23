@@ -1,0 +1,50 @@
+{
+  "schema": "icme-r11c-failure-reproduction-v1",
+  "stage": "ICME-R11C Task2",
+  "created_utc": "2026-12-23T03:53:35Z",
+  "alias": "ds002725_screen_01",
+  "public_position": "ds002725_screen_01",
+  "status": "CONFIRMED_PARTICIPANT_LEVEL_FAILURE",
+  "checks": {
+    "acquisition_source_hashes_verified": true,
+    "not_implementation_runtime_error": true,
+    "alignment_pass": true,
+    "gradient_pass": true,
+    "qrs_pass": true,
+    "channel_neural_pass": true,
+    "support_B360_pass": true,
+    "bcg_gate_failed": true,
+    "independent_filtered_bcg_ratio_fails_gt030": true,
+    "independent_unfiltered_bcg_ratio_fails_gt030": true,
+    "independent_inps_fails_lt4": true,
+    "independent_unfiltered_inps_fails_lt4": true
+  },
+  "frozen_gate_values": {
+    "matched_domain_template_residual_ratio": 0.5323966530504353,
+    "inps_harmonic_power_ratio": 2.0116382659638194,
+    "thresholds": {
+      "matched_domain_max": 0.3,
+      "inps_min": 4.0
+    }
+  },
+  "independent_scipy_recomputation": {
+    "filtered_1_35_template_residual_ratio": 0.4781593006074039,
+    "unfiltered_template_residual_ratio": 0.5552562990188338,
+    "filtered_inps_harmonic_power_ratio": 2.007915084339124,
+    "unfiltered_inps_harmonic_power_ratio": 1.9295249858237724,
+    "hr_hz_used": 1.2269938650306782,
+    "n_qrs_used": [
+      1850,
+      1850
+    ]
+  },
+  "context": {
+    "n_qrs_retained": 1850,
+    "average_pulse_bpm": 73.61963190184069,
+    "median_cleaned_std_uv": 44.39810200415569,
+    "median_1_15hz_rms_uv": 31.295197774516545,
+    "failed_gate_classification": "genuine_participant_level_BCG_suppression_failure_not_download_or_implementation_defect"
+  },
+  "decision": "STOP all further R11C acquisition; 20 eligible participants now impossible under frozen contract",
+  "wall_seconds": 1.4114429950714111
+}
