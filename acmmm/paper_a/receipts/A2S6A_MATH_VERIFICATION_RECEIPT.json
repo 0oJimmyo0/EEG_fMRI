@@ -1,0 +1,95 @@
+{
+  "schema_version": "paper_a_a2s6a_math_verification_receipt_v1",
+  "status": "A2S6A_MATH_VERIFIED",
+  "date": "2026-12-23",
+  "starting_head": "1a3a87bdd94a89f04502c5c1fff504246f47ba00",
+  "official_emap": {
+    "repo": "https://github.com/jmhessel/EMAP_EMNLP2020/tree/b14bed3dbb4b2bba417fa4974f113506e596483c",
+    "commit": "b14bed3dbb4b2bba417fa4974f113506e596483c",
+    "emap_py_sha256": "7596430f0e66883bde53310c8c85ca15809abfdaa5e2f99db638248ebc82014e"
+  },
+  "checks_total": 9,
+  "checks_passed": 9,
+  "all_checks_passed": true,
+  "checks": [
+    {
+      "check": "official_emap_hash_pinned",
+      "passed": true,
+      "detail": {
+        "sha256": "7596430f0e66883bde53310c8c85ca15809abfdaa5e2f99db638248ebc82014e"
+      }
+    },
+    {
+      "check": "official_emap_matches_independent_matrix_formula_arbitrary_logits",
+      "passed": true,
+      "detail": {
+        "max_abs_diff": 0.0
+      }
+    },
+    {
+      "check": "official_emap_matches_bilinear_closed_form_exhaustive",
+      "passed": true,
+      "detail": {
+        "examples": 54,
+        "max_abs_diff": 3.552713678800501e-15
+      }
+    },
+    {
+      "check": "product_marginal_emap_equals_centered_coefficient_deletion",
+      "passed": true,
+      "detail": {
+        "examples": 54,
+        "max_abs_diff": 3.552713678800501e-15
+      }
+    },
+    {
+      "check": "emap_minus_uncentered_coefficient_deletion_exact_linear_correction",
+      "passed": true,
+      "detail": {
+        "max_abs_diff": 2.6645352591003757e-15
+      }
+    },
+    {
+      "check": "training_reference_zero_mean_equals_coefficient_deletion",
+      "passed": true,
+      "detail": {
+        "max_abs_diff": 8.881784197001252e-16
+      }
+    },
+    {
+      "check": "arbitrary_centering_coefficient_deletion_equals_product_marginal_emap",
+      "passed": true,
+      "detail": {
+        "examples": 16,
+        "max_abs_diff": 3.552713678800501e-14
+      }
+    },
+    {
+      "check": "official_known_worked_example",
+      "passed": true,
+      "detail": {
+        "output": [
+          -0.7999999999999999,
+          2.1,
+          0.5000000000000001
+        ]
+      }
+    },
+    {
+      "check": "nonzero_centering_difference_is_generally_nonzero",
+      "passed": true,
+      "detail": {
+        "max_abs_diff": 2.4081250000000005
+      }
+    }
+  ],
+  "formulas": {
+    "frozen_bilinear": "eta(z1,z2)=b+a1^T z1+a2^T z2+z1^T W z2",
+    "product_marginal_emap": "eta_EMAP(z1,z2)=b+a1^T z1+a2^T z2+(W m2)^T z1+(W^T m1)^T z2-m1^T W m2",
+    "centered_coefficient_deletion": "In coordinates x1=z1-c1, x2=z2-c2, eta_c=b_c+a1c^T x1+a2c^T x2+x1^T W x2; dropping W gives exactly eta_EMAP with reference means (c1,c2).",
+    "uncentered_difference": "eta_EMAP(0,0?) - eta_coefdel = (W m2)^T z1+(W^T m1)^T z2-m1^T W m2 for zero uncentered additive base.",
+    "zero_mean_identity": "When the reference marginal means are zero (training-centered PCA scores), product-marginal EMAP equals uncentered coefficient deletion exactly.",
+    "scope": "These identities are exact for the frozen bilinear B/C/D additive-model family. They are restricted additive projections, not unrestricted functional ANOVA decompositions (Lengerich et al., AISTATS 2020, PMLR 108:2402-2412)."
+  },
+  "stop_boundary": "STOP after A2-S6A; no A2-S6B."
+}

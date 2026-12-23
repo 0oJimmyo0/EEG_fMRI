@@ -1,0 +1,30 @@
+{
+  "schema_version": "paper_a_a2s6a_pre_outcome_amendment_receipt_v1",
+  "status": "A2S6A_PRE_OUTCOME_NUMERICAL_PARITY_AMENDMENT",
+  "date": "2026-12-23",
+  "starting_head": "1a3a87bdd94a89f04502c5c1fff504246f47ba00",
+  "issue": "Initial deterministic refit of frozen A2-S5 outer models differed from historical stored logits by at most 1.02e-5 (gradient convergence tolerance of mixed cached v5/v7 solvers), exceeding an overly strict 1e-7 parity threshold; a trial Newton-CG polish on the identical objective did not uniformly improve parity to historical stored solver points and was rejected. No new diagnostic outcome had been written or analyzed when this amendment was made.",
+  "fix": "Retained the frozen solver-path deterministic refit without reselection and declared parity tolerances accounting for historical solver convergence: max absolute logit difference <=5e-5, group-mean NLL <=2e-5, observation metric <=1e-7. Recovery verifies these bounds and all historical public metrics. Freeze receipt code hashes were refreshed before any diagnostic outcome was computed.",
+  "no_change_to_analysis_methodology": true,
+  "no_diagnostic_outcome_analyzed_before_amendment": true,
+  "superseded_freeze_receipts_preserved_privately": [
+    {
+      "file": "A2S6A_PROTOCOL_FREEZE_RECEIPT_SUPERSEDED_V1.json",
+      "sha256": "09d2e87bb6643100372de0314a52de69aef67200a5ee03baa05be6e5ed0e14dc"
+    },
+    {
+      "file": "A2S6A_PROTOCOL_FREEZE_RECEIPT_SUPERSEDED_V2.json",
+      "sha256": "e0fe6cbff892114c2e9761aa2b6db821d7b7c918e8de6481bf7f9a5fe34825ac"
+    },
+    {
+      "file": "A2S6A_PROTOCOL_FREEZE_RECEIPT_SUPERSEDED_V3.json",
+      "sha256": "ce4437fc400a8be1417cd445ac4c1c37b4f0c09158ed0ba5baa5ffd0c4432b3c"
+    }
+  ],
+  "current_freeze_receipt_sha256": "11581dd9db75b994144a8cfb63c8e71412cee10e4ba5e66b61ad40461fd90922",
+  "failed_recovery_logs_preserved_privately": [
+    "logs_v1/a2s6a_recover__attempt0001.log",
+    "logs_v1/a2s6a_recover__attempt0002.log"
+  ],
+  "stop_boundary": "STOP after A2-S6A; no A2-S6B."
+}

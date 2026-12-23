@@ -1,0 +1,116 @@
+{
+  "schema_version": "paper_a_a2s6a_erratum_audit_receipt_v1",
+  "status": "A2S6A_ERRATUM_AUDITED",
+  "date": "2026-12-23",
+  "starting_head": "1a3a87bdd94a89f04502c5c1fff504246f47ba00",
+  "erratum_path": "acmmm/paper_a/A2S6A_A2S5_REPORTING_ERRATUM.md",
+  "erratum_sha256": "b48474362eb812ad68333fc0acd254175b354c6d4befb6f82a32192ad14e05e6",
+  "historical_artifacts": {
+    "a2s5_config": {
+      "sha256": "ffaccd57571fcbf1419626ffb23b5d685ba96da9c12d9d6f9c6177beba654100",
+      "matches_pin": true
+    },
+    "a2s5_report": {
+      "sha256": "f95fbcb9f52b164876b03c100f6c990495aa2ce92c037b9f7522ad3d760f60d5",
+      "matches_pin": true
+    },
+    "a2s5_results_receipt": {
+      "sha256": "0ff4cd267931e1b585bea47c4130f674d89c3b8893e8965ea32bed31bd7d383c",
+      "matches_pin": true
+    },
+    "a2s5_freeze_receipt": {
+      "sha256": "bf73c29bb10d1356911d6a25771710ee704b0217b3d4d65f1f6c39a5ae15cc35",
+      "matches_pin": true
+    },
+    "a2s5_independent_receipt": {
+      "sha256": "9c7ad03b5643369bcd727b20371fc4adffe90544a949a1b9b7ac812e0572111d",
+      "matches_pin": true
+    },
+    "a2s5_final_receipt": {
+      "sha256": "545e03acb13bb4906989bb3a625d73fd2be91183a865618db5a192f79b65ede2",
+      "matches_pin": true
+    }
+  },
+  "incorrect_sign_prose_occurrences": [
+    {
+      "artifact": "a2s5_config",
+      "path": "acmmm/paper_a/A2S5_FROZEN_EXPERIMENT_CONFIG.json",
+      "line": 195,
+      "pattern": "negative means B improves on retrained additive A",
+      "text": "    \"U_B\": \"Group-mean NLL(retrained A) - NLL(full B); negative means B improves on retrained additive A.\",",
+      "status": "INCORRECT_SIGN_PROSE_CORRECTED_IN_ERRATUM"
+    },
+    {
+      "artifact": "a2s5_report",
+      "path": "acmmm/paper_a/A2S5_SCIENTIFIC_REPORT.md",
+      "line": 9,
+      "pattern": "negative = B improves over retrained additive A",
+      "text": "- **Core estimands:** `L_B = NLL(interaction-removed B) - NLL(B)` (positive = fitted reliance); `U_B = NLL(retrained A) - NLL(B)` (negative = B improves over retrained additive A). Inference uses paired independent development groups (source videos for MOSI, app/visual components for Enrico, participants for HAR), never treating folds/seeds or overlapping windows as independent.",
+      "status": "INCORRECT_SIGN_PROSE_CORRECTED_IN_ERRATUM"
+    },
+    {
+      "artifact": "a2s5_report",
+      "path": "acmmm/paper_a/A2S5_SCIENTIFIC_REPORT.md",
+      "line": 65,
+      "pattern": "negative U_B means B outperforms retrained additive A",
+      "text": "Positive L_B means removing fitted B interaction worsens NLL (reliance); negative U_B means B outperforms retrained additive A (positive retrained utility). Simultaneous statistical evidence requires the multiplicity-adjusted 95% CI for L_B entirely above 0 and for U_B entirely below 0; practical magnitude is reported separately using \u00b10.005 nats.",
+      "status": "INCORRECT_SIGN_PROSE_CORRECTED_IN_ERRATUM"
+    },
+    {
+      "artifact": "a2s5_write_report",
+      "path": "acmmm/paper_a/a2s5_write_report.py",
+      "line": 87,
+      "pattern": "negative = B improves over retrained additive A",
+      "text": "        \"`U_B = NLL(retrained A) - NLL(B)` (negative = B improves over retrained additive A). \"",
+      "status": "INCORRECT_SIGN_PROSE_CORRECTED_IN_ERRATUM"
+    },
+    {
+      "artifact": "a2s5_write_report",
+      "path": "acmmm/paper_a/a2s5_write_report.py",
+      "line": 134,
+      "pattern": "negative U_B means B outperforms retrained additive A",
+      "text": "    add(\"\\nPositive L_B means removing fitted B interaction worsens NLL (reliance); negative U_B means B outperforms retrained additive A (positive retrained utility). \"",
+      "status": "INCORRECT_SIGN_PROSE_CORRECTED_IN_ERRATUM"
+    }
+  ],
+  "clarifying_occurrences": [
+    {
+      "artifact": "a2s5_report",
+      "line": 254,
+      "status": "AMBIGUOUS_SIGN_PHRASE_CLARIFIED_IN_ERRATUM",
+      "text": "U_B = NLL(A) - NLL(B) directly quantifies B's incremental value over retrained additive A"
+    },
+    {
+      "artifact": "a2s5_config",
+      "line": 9,
+      "status": "AMBIGUOUS_OBJECTIVE_PHRASE_CLARIFIED_IN_ERRATUM",
+      "text": "negative retrained interaction utility (U<0)"
+    }
+  ],
+  "code_checks": {
+    "a2s5_analyze_practical_negative_uses_U_le_minus_margin": true,
+    "a2s5_analyze_simultaneous_uses_U_upper_below_zero": true,
+    "a2s5_independent_replays_same_sign_rule": true,
+    "a2s5_visualize_uses_negative_U_axis_consistent": true,
+    "a2s5_report_decision_counts_unchanged": true
+  },
+  "erratum_checks": {
+    "states_correct_U_definition": true,
+    "mentions_all_wrong_occurrences": true,
+    "historical_artifacts_preserved_statement": true,
+    "mentions_numerical_counts_unchanged": true
+  },
+  "checks_total": 5,
+  "checks_passed": 5,
+  "all_checks_passed": true,
+  "checks": {
+    "historical_public_hashes_unchanged": true,
+    "wrong_prose_occurrences_found_and_catalogued": true,
+    "all_code_sign_rules_numerically_correct": true,
+    "erratum_contents_complete": true,
+    "erratum_present": true
+  },
+  "numerical_results_changed": false,
+  "classification_counts_changed": false,
+  "stop_boundary": "STOP after A2-S6A; no A2-S6B, extra data, sealed scoring, training, or historical protocol modification without separate approval."
+}

@@ -1,0 +1,170 @@
+{
+  "schema_version": "paper_a_a2s6a_frozen_analysis_config_v1",
+  "campaign": "A2-S6A Reporting Correction and Interaction-Diagnostic Generalization",
+  "date": "2026-12-23",
+  "starting_head": "1a3a87bdd94a89f04502c5c1fff504246f47ba00",
+  "branch": "codex/acmmm-audit",
+  "objective": "Determine whether A2-S5 reliance-utility directional disagreement in frozen B models survives alternative interaction definitions / additive projections at development budget 100% across all four dataset-tasks and d in {8,32}, while correcting A2-S5 sign reporting through a versioned erratum without changing historical numerical results.",
+  "input_pins": {
+    "a2s5_frozen_config_sha256": "ffaccd57571fcbf1419626ffb23b5d685ba96da9c12d9d6f9c6177beba654100",
+    "a2s5_protocol_freeze_receipt_sha256": "bf73c29bb10d1356911d6a25771710ee704b0217b3d4d65f1f6c39a5ae15cc35",
+    "a2s5_experiment_results_receipt_sha256": "0ff4cd267931e1b585bea47c4130f674d89c3b8893e8965ea32bed31bd7d383c",
+    "a2s5_scientific_report_sha256": "f95fbcb9f52b164876b03c100f6c990495aa2ce92c037b9f7522ad3d760f60d5",
+    "a2s5_independent_verification_receipt_sha256": "9c7ad03b5643369bcd727b20371fc4adffe90544a949a1b9b7ac812e0572111d",
+    "a2s5_final_verification_receipt_sha256": "545e03acb13bb4906989bb3a625d73fd2be91183a865618db5a192f79b65ede2",
+    "a2s5_split_manifest_private_sha256": "6eab1d2e08dd10c6215c80e7a74015e6dc9e01c4251f68beb302700cc8181f91",
+    "a2s5_prepared_mosi_private_sha256": "1331246b7face8eca3028b2d3569f2ab0d32009d2e96e46c7b064bb281ff5053",
+    "a2s5_prepared_enrico_private_sha256": "4a68f91032609f43d4c19b1012d35cb4e157811ac64620f1b955bee987c8eb7f",
+    "a2s5_prepared_har_private_sha256": "e493ba123a3c4b190d58f17d498b3bcea9704b5f785868ef756da8e74a9e41b7",
+    "emap_repo_commit": "b14bed3dbb4b2bba417fa4974f113506e596483c",
+    "emap_py_sha256": "7596430f0e66883bde53310c8c85ca15809abfdaa5e2f99db638248ebc82014e",
+    "emap_readme_sha256": "e2553723062ac0c3e5ff64e5bb2dacd66d54f29183ddae2686c3c8fc3862f0a6",
+    "lengerich_functional_anova_url": "https://proceedings.mlr.press/v108/lengerich20a.html"
+  },
+  "erratum_contract": {
+    "historical_artifacts_immutable": true,
+    "affected_targets": [
+      "A2S5_SCIENTIFIC_REPORT.md",
+      "A2S5_FROZEN_EXPERIMENT_CONFIG.json",
+      "a2s5_write_report.py",
+      "a2s5_visualize.py",
+      "A2S5_EXPERIMENT_RESULTS_RECEIPT.json"
+    ],
+    "correct_definition": "U = NLL(A) - NLL(B) for B models; U > 0 means B has lower NLL than retrained additive A (B outperforms A; positive incremental utility of B), and U < 0 means A has lower NLL than B (additive A outperforms B; negative incremental utility of B). The same sign rule applies to C/D/matched analog U=NLL(A)-NLL(model).",
+    "unchanged_numeric_rule": "Historical A2S5 L_B, U_B, CIs, decisions, counts and receipts are unchanged; the versioned erratum corrects prose/sign interpretation only.",
+    "required_audit": "Enumerate every A2S5 prose/code/config/figure occurrence interpreting U, classify as correct, incorrect, or clarifying, and correct wrong interpretation through the versioned erratum without editing historical files."
+  },
+  "design": {
+    "dataset_tasks": [
+      "mosi_lv",
+      "mosi_la",
+      "enrico_sw",
+      "har_ag"
+    ],
+    "dims": [
+      8,
+      32
+    ],
+    "budget_pcts": [
+      100
+    ],
+    "outer_folds": 5,
+    "seeds": [
+      42,
+      1042,
+      2042,
+      3042,
+      4042
+    ],
+    "preprocessing": "raw_centered_pca",
+    "frozen_model": "B",
+    "retrained_additive_model": "A",
+    "recovery": "Deterministically refit selected A and B configurations from frozen A2S5 outer job metadata using the frozen selected penalties and frozen outer-training features; no hyperparameter reselection. Verify maximum absolute eta and no-interaction eta differences versus stored frozen predictions before diagnostic use.",
+    "groups": "Same independent development groups as A2S5 (MOSI source videos, Enrico app/visual components, HAR participants), pooled out-of-fold; each group evaluated once per cell.",
+    "sealed_roles": "Official MOSI/HAR test sets and Enrico reserve remain sealed and unscored."
+  },
+  "diagnostics": {
+    "D0_historical_coefficient_deletion": {
+      "definition": "For frozen bilinear B eta(z1,z2)=b+a1^T z1+a2^T z2+z1^T W z2, set interaction coefficient W=0 and retain uncentered additive coefficients/intercept: eta_D0=b+a1^T z1+a2^T z2. Equals historical A2S5 noint_eta__B.",
+      "intended_scope": "Historical A2S5 interaction reliance definition."
+    },
+    "D1_official_product_marginal_EMAP": {
+      "definition": "For each outer fold, apply official Hessel-Lee EMAP projection to the frozen bilinear logit function using the outer-evaluation input marginals: eta_D1(z1,z2)=b+a1^T z1+a2^T z2+(W m2_eval)^T z1+(W^T m1_eval)^T z2-m1_eval^T W m2_eval, where m1_eval,m2_eval are unweighted feature means over that fold's held-out outer-evaluation rows. For K>2 apply per logit class. Equivalent to running official emap.py on all evaluation input pairings of the bilinear function.",
+      "reference": "https://github.com/jmhessel/EMAP_EMNLP2020/tree/b14bed3dbb4b2bba417fa4974f113506e596483c (emap.py) with Lengerich et al. functional ANOVA context https://proceedings.mlr.press/v108/lengerich20a.html"
+    },
+    "D2_training_reference_product_marginal": {
+      "definition": "Same product-marginal EMAP formula using the outer-training feature means m1_train,m2_train as reference marginals; because training-only PCA score standardization gives training means numerically zero, this is expected algebraically equal to D0 and is treated as a centering/identity check, not as independent evidence.",
+      "equivalence_tolerance": 1e-08
+    },
+    "D3_joint_distribution_least_squares_additive_projection": {
+      "definition": "For each outer fold, fit ordinary least squares additive projection eta_D3(z1,z2)=c+a1_d3^T z1+a2_d3^T z2 to the frozen bilinear B logits on outer-training observations only: solve min over (c,a1_d3,a2_d3) of sum over outer-training rows ||eta_D3(z1_i,z2_i)-eta_B(z1_i,z2_i)||_2^2 with design [1,Z1_train,Z2_train]. Evaluate on outer-evaluation inputs with frozen fold parameters; no evaluation labels or evaluation rows enter fitting.",
+      "scope_note": "Restricted linear additive projection onto the original additive feature space, distinct from unrestricted functional ANOVA decomposition."
+    },
+    "algebraic_status": "D0 and D2 are algebraically equivalent under the frozen zero-training-mean standardization and are not counted as independent diagnostics. Distinct evidence families are D0/D2, D1, and D3. All projections are restricted additive projections/coefficient deletion for the frozen bilinear family, not unrestricted functional ANOVA."
+  },
+  "estimands_and_inference": {
+    "full_reference": "Frozen B full logits and frozen retrained additive A logits from A2S5 outer job arrays.",
+    "reliance_L_diag": "Per independent group, L_diag = NLL(eta_Ddiag) - NLL(eta_Bfull); positive means the additive diagnostic projection/removal worsens NLL relative to frozen B (fitted reliance under that diagnostic).",
+    "retrained_utility_U": "Per group U = NLL(eta_A) - NLL(eta_Bfull); identical across diagnostics; U>0 means B improves over A and U<0 means A outperforms B. Directional-disagreement criterion unchanged numerically: L_diag>0 and U<0.",
+    "projection_disagreement": "Per group pairwise diagnostic loss contrast DeltaL(a-b) = NLL(eta_Da)-NLL(eta_Db) = L_Da-L_Db; positive means diagnostic a projects to worse held-out NLL than diagnostic b. Also report descriptive logit RMS/max-abs projection differences.",
+    "centering_sensitivity": "Report exact relationship formula, empirical D2-D0 identity, and empirical D1-D0 difference (evaluation-reference vs training/zero centering), including maximum absolute logit difference and group-level reliance differences.",
+    "practical_margin_nats": 0.005,
+    "families": {
+      "primary_D1_official_EMAP_B": {
+        "cells": "4 tasks x 2 dims = 8 at budget 100%",
+        "estimands": [
+          "L_D1",
+          "U"
+        ],
+        "M": 16,
+        "adjustment": "Bonferroni two-sided familywise 95%",
+        "decision": "simultaneous directional-disagreement support iff adjusted 95% CI lower bound L_D1>0 AND adjusted 95% CI upper bound U<0; practical-both additionally requires L_D1 mean>=0.005 and U mean<=-0.005"
+      },
+      "secondary_D0_historical_coefficient_deletion": {
+        "cells": "8; D2 training-reference EMAP is identical to D0 and not separately tested",
+        "estimands": [
+          "L_D0",
+          "U"
+        ],
+        "M": 16,
+        "adjustment": "Bonferroni two-sided familywise 95%",
+        "decision": "same simultaneous statistical and practical criteria"
+      },
+      "secondary_D3_joint_LS": {
+        "cells": "8",
+        "estimands": [
+          "L_D3",
+          "U"
+        ],
+        "M": 16,
+        "adjustment": "Bonferroni two-sided familywise 95%",
+        "decision": "same simultaneous statistical and practical criteria"
+      },
+      "projection_disagreement_pairwise": {
+        "cells": "3 distinct diagnostic pairs (D1-D0, D3-D0, D3-D1) x 8 cells = 24",
+        "estimands": [
+          "DeltaL_pair"
+        ],
+        "M": 24,
+        "adjustment": "Bonferroni two-sided familywise 95%",
+        "practical_margin": "|observed mean DeltaL| >= 0.005 nats and adjusted CI excludes 0"
+      }
+    },
+    "classifications": {
+      "per_diagnostic_task": "For each distinct diagnostic D0/D1/D3, count of 8 cells per task? Count the 2 cells per task (d=8,32) with simultaneous support; label DIRECTIONAL_DISAGREEMENT_SUPPORTED_AT_LEAST_ONE_CELL if count>=1 else NOT_SUPPORTED.",
+      "across_datasets": "For each diagnostic report count of four dataset-tasks with >=1 supported cell: 4 SUPPORTED_IN_ALL_FOUR_DATASET_TASKS; 2-3 SUPPORTED_IN_MULTIPLE_DATASET_TASKS; 1 SUPPORTED_IN_ONE_DATASET_TASK; 0 NOT_SUPPORTED.",
+      "cross_diagnostic_survival": "Per cell: support under D0, D1, D3 separately. Label SURVIVES_ALL_THREE_DISTINCT_DIAGNOSTICS only if all three simultaneously supported; SURVIVES_OFFICIAL_EMAP_AND_COEFFICIENT_DELETION if D0 and D1 only; etc. D2 never contributes an independent vote. Negative/inconclusive cells retained; failure to reject is not equivalence.",
+      "reporting": "All primary, secondary, negative, inconclusive and sensitivity outcomes reported; extensions exploratory; no post-outcome methodology change."
+    }
+  },
+  "verification_requirements": {
+    "erratum_audit_complete": true,
+    "official_emap_algebra_exhaustive_synthetic_check": true,
+    "arbitrary_centering_identity_check": true,
+    "frozen_recovery_eta_metric_parity_all_40_fold_cells": true,
+    "independent_zero_production_import_replay": true,
+    "independent_representative_fits": true,
+    "positive_and_negative_directional_controls": true,
+    "projection_controls_and_tamper_detection": true,
+    "leakage_controls": "Verify split/group isolation, training-only recovery/preprocessing, joint-LS uses outer-training observations only, evaluation labels do not affect projections, and tampered split/projection/decision checks fail closed."
+  },
+  "resource_caps": {
+    "cpu_core_hours": 12.0,
+    "gpu_hours": 0.0,
+    "gpu_count_max": 0,
+    "transfer_bytes": 100000000,
+    "storage_bytes": 2147483648,
+    "package_installs": 0
+  },
+  "prohibitions": [
+    "sealed test/reserve scoring",
+    "new datasets beyond frozen A2S5 development features",
+    "backbone training",
+    "A2-S6B",
+    "historical A2S5 numeric result changes",
+    "unrelated branches",
+    "package installs",
+    "post-outcome methodology changes"
+  ],
+  "stop_boundary": "STOP after A2-S6A; no A2-S6B, extra data, sealed scoring, training, or historical protocol modification without separate approval."
+}

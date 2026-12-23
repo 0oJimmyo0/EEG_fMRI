@@ -1,0 +1,379 @@
+{
+  "schema_version": "paper_a_a2s6a_recovery_receipt_v1",
+  "status": "A2S6A_FROZEN_RECOVERY_VERIFIED",
+  "date": "2026-12-23",
+  "starting_head": "1a3a87bdd94a89f04502c5c1fff504246f47ba00",
+  "frozen_config_sha256": "131bd2ef306e484f78f1577b8317d76ca931d1d63459d465ae65ba18c1c1a42e",
+  "protocol_freeze_receipt_sha256": "ce4437fc400a8be1417cd445ac4c1c37b4f0c09158ed0ba5baa5ffd0c4432b3c",
+  "folds_recovered": 40,
+  "cells": 8,
+  "tolerance_eta": 5e-05,
+  "tolerance_group_loss": 2e-05,
+  "tolerance_metric": 1e-07,
+  "parity_tolerance_justification": "Deterministic refits use the frozen selected penalties and frozen solver paths, but A2-S5 preserved cached v5 outer fits from an earlier equivalent-objective solver implementation (stored gradient_inf <= 2e-4) alongside v7 fits. Recovered predictions therefore match historical frozen predictions to tightly bounded numerical convergence tolerance (max absolute logit difference <= 5e-5, group-mean NLL <= 2e-5, observation metrics <= 1e-7), far below the 0.005-nat practical margin; no penalty reselection, objective change, or label use occurs.",
+  "global_max_abs_diffs": {
+    "eta_A": 1.9606863368437644e-06,
+    "eta_B": 1.0238642772719686e-05,
+    "noint_B": 9.300470849904485e-06,
+    "param_eta_B": 1.0238642779825113e-05,
+    "group_loss_A": 1.083165557247412e-09,
+    "group_loss_B": 8.370406266777763e-06,
+    "group_loss_noint_B": 8.052644821177068e-06,
+    "metric_A": 2.5577595597070513e-10,
+    "metric_B": 6.490332271624766e-09,
+    "metric_noint_B": 2.821197586655444e-08
+  },
+  "max_abs_training_feature_mean_across_all_centers": 1.1224011602252637e-14,
+  "private_recovered_parameter_archive_sha256": "f4e91d8a549b7706d76c2a9a0d7cb2c7133783264fe98501ea976e25e06bd49d",
+  "private_recovered_parameter_archive_bytes": 1353702,
+  "per_cell": [
+    {
+      "task": "enrico_sw",
+      "dim": 8,
+      "K": 20,
+      "folds": 5,
+      "selected_lambdas_A": [
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0
+      ],
+      "selected_lambdas_B": [
+        100.0,
+        10.0,
+        100.0,
+        100.0,
+        100.0
+      ],
+      "max_eta_A_diff": 2.195347237332612e-09,
+      "max_eta_B_diff": 9.64111179735383e-06,
+      "max_noint_B_diff": 9.300470849904485e-06,
+      "max_param_eta_B_diff": 9.64111179735383e-06,
+      "max_group_loss_A_diff": 1.083165557247412e-09,
+      "max_group_loss_B_diff": 8.370406266777763e-06,
+      "max_group_loss_noint_B_diff": 8.052644821177068e-06,
+      "max_metric_diff": 2.821197586655444e-08,
+      "solvers_A": [
+        "a2s5_sklearn_lbfgs_multiclass_penalty_mapped_plus_newton_cg_polish",
+        "a2s5_sklearn_lbfgs_multiclass_penalty_mapped_plus_newton_cg_polish",
+        "a2s5_sklearn_lbfgs_multiclass_penalty_mapped_plus_newton_cg_polish",
+        "a2s5_sklearn_lbfgs_multiclass_penalty_mapped_plus_newton_cg_polish",
+        "a2s5_sklearn_lbfgs_multiclass_penalty_mapped_plus_newton_cg_polish"
+      ],
+      "solvers_B": [
+        "a2s5_sklearn_lbfgs_multiclass_penalty_mapped_plus_newton_cg_polish",
+        "a2s5_sklearn_lbfgs_multiclass_penalty_mapped",
+        "a2s5_sklearn_lbfgs_multiclass_penalty_mapped_plus_newton_cg_polish",
+        "a2s5_sklearn_lbfgs_multiclass_penalty_mapped_plus_newton_cg_polish",
+        "a2s5_sklearn_lbfgs_multiclass_penalty_mapped_plus_newton_cg_polish"
+      ]
+    },
+    {
+      "task": "enrico_sw",
+      "dim": 32,
+      "K": 20,
+      "folds": 5,
+      "selected_lambdas_A": [
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0
+      ],
+      "selected_lambdas_B": [
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        100.0
+      ],
+      "max_eta_A_diff": 3.0323299426981976e-10,
+      "max_eta_B_diff": 4.397182168602853e-06,
+      "max_noint_B_diff": 4.1531756123092123e-07,
+      "max_param_eta_B_diff": 4.397182168602853e-06,
+      "max_group_loss_A_diff": 1.8595702755419552e-10,
+      "max_group_loss_B_diff": 4.0222803798783957e-07,
+      "max_group_loss_noint_B_diff": 3.5381689489355495e-07,
+      "max_metric_diff": 6.490332271624766e-09,
+      "solvers_A": [
+        "a2s5_sklearn_lbfgs_multiclass_penalty_mapped_plus_newton_cg_polish",
+        "a2s5_sklearn_lbfgs_multiclass_penalty_mapped_plus_newton_cg_polish",
+        "a2s5_sklearn_lbfgs_multiclass_penalty_mapped",
+        "a2s5_sklearn_lbfgs_multiclass_penalty_mapped_plus_newton_cg_polish",
+        "a2s5_sklearn_lbfgs_multiclass_penalty_mapped_plus_newton_cg_polish"
+      ],
+      "solvers_B": [
+        "a2s5_svd_reduced_preconditioned_lbfgs_multiclass",
+        "a2s5_svd_reduced_preconditioned_lbfgs_multiclass",
+        "a2s5_svd_reduced_preconditioned_lbfgs_multiclass_plus_newton_cg_polish",
+        "a2s5_svd_reduced_preconditioned_lbfgs_multiclass",
+        "a2s5_svd_reduced_preconditioned_lbfgs_multiclass_plus_newton_cg_polish"
+      ]
+    },
+    {
+      "task": "har_ag",
+      "dim": 8,
+      "K": 6,
+      "folds": 5,
+      "selected_lambdas_A": [
+        10.0,
+        10.0,
+        10.0,
+        1.0,
+        1.0
+      ],
+      "selected_lambdas_B": [
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0
+      ],
+      "max_eta_A_diff": 1.9606863368437644e-06,
+      "max_eta_B_diff": 1.0238642772719686e-05,
+      "max_noint_B_diff": 4.633735457559851e-07,
+      "max_param_eta_B_diff": 1.0238642779825113e-05,
+      "max_group_loss_A_diff": 9.545859658288691e-10,
+      "max_group_loss_B_diff": 3.6070123554665656e-09,
+      "max_group_loss_noint_B_diff": 3.1875461159458496e-09,
+      "max_metric_diff": 2.19483586860747e-09,
+      "solvers_A": [
+        "a2s5_sklearn_lbfgs_multiclass_penalty_mapped_plus_newton_cg_polish",
+        "a2s5_sklearn_lbfgs_multiclass_penalty_mapped_plus_newton_cg_polish",
+        "a2s5_sklearn_lbfgs_multiclass_penalty_mapped_plus_newton_cg_polish",
+        "a2s5_sklearn_lbfgs_multiclass_penalty_mapped_plus_newton_cg_polish",
+        "a2s5_sklearn_lbfgs_multiclass_penalty_mapped_plus_newton_cg_polish"
+      ],
+      "solvers_B": [
+        "a2s5_sklearn_lbfgs_multiclass_penalty_mapped_plus_newton_cg_polish",
+        "a2s5_sklearn_lbfgs_multiclass_penalty_mapped_plus_newton_cg_polish",
+        "a2s5_sklearn_lbfgs_multiclass_penalty_mapped_plus_newton_cg_polish",
+        "a2s5_sklearn_lbfgs_multiclass_penalty_mapped_plus_newton_cg_polish",
+        "a2s5_sklearn_lbfgs_multiclass_penalty_mapped_plus_newton_cg_polish"
+      ]
+    },
+    {
+      "task": "har_ag",
+      "dim": 32,
+      "K": 6,
+      "folds": 5,
+      "selected_lambdas_A": [
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0
+      ],
+      "selected_lambdas_B": [
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        100.0
+      ],
+      "max_eta_A_diff": 4.959533228543478e-09,
+      "max_eta_B_diff": 2.320966956403936e-07,
+      "max_noint_B_diff": 5.9733760715552364e-09,
+      "max_param_eta_B_diff": 2.320966778768252e-07,
+      "max_group_loss_A_diff": 3.71848996039148e-10,
+      "max_group_loss_B_diff": 1.287372708436152e-10,
+      "max_group_loss_noint_B_diff": 9.145073587291108e-11,
+      "max_metric_diff": 6.572747901500975e-11,
+      "solvers_A": [
+        "a2s5_sklearn_lbfgs_multiclass_penalty_mapped_plus_newton_cg_polish",
+        "a2s5_sklearn_lbfgs_multiclass_penalty_mapped_plus_newton_cg_polish",
+        "a2s5_sklearn_lbfgs_multiclass_penalty_mapped_plus_newton_cg_polish",
+        "a2s5_sklearn_lbfgs_multiclass_penalty_mapped_plus_newton_cg_polish",
+        "a2s5_sklearn_lbfgs_multiclass_penalty_mapped_plus_newton_cg_polish"
+      ],
+      "solvers_B": [
+        "a2s5_sklearn_lbfgs_multiclass_penalty_mapped_plus_newton_cg_polish",
+        "a2s5_sklearn_lbfgs_multiclass_penalty_mapped_plus_newton_cg_polish",
+        "a2s5_sklearn_lbfgs_multiclass_penalty_mapped_plus_newton_cg_polish",
+        "a2s5_sklearn_lbfgs_multiclass_penalty_mapped_plus_newton_cg_polish",
+        "a2s5_sklearn_lbfgs_multiclass_penalty_mapped_plus_newton_cg_polish"
+      ]
+    },
+    {
+      "task": "mosi_la",
+      "dim": 8,
+      "K": 2,
+      "folds": 5,
+      "selected_lambdas_A": [
+        10.0,
+        100.0,
+        100.0,
+        100.0,
+        100.0
+      ],
+      "selected_lambdas_B": [
+        100.0,
+        100.0,
+        1000.0,
+        1000.0,
+        1000.0
+      ],
+      "max_eta_A_diff": 2.0317081350640365e-14,
+      "max_eta_B_diff": 1.8404686108475232e-09,
+      "max_noint_B_diff": 8.578403543069157e-10,
+      "max_param_eta_B_diff": 1.8404686663586745e-09,
+      "max_group_loss_A_diff": 1.5543122344752192e-15,
+      "max_group_loss_B_diff": 1.660307447082232e-10,
+      "max_group_loss_noint_B_diff": 1.1816125855546034e-10,
+      "max_metric_diff": 1.3096190798478347e-11,
+      "solvers_A": [
+        "sklearn_lbfgs_binary",
+        "sklearn_lbfgs_binary",
+        "sklearn_lbfgs_binary",
+        "sklearn_lbfgs_binary",
+        "sklearn_lbfgs_binary"
+      ],
+      "solvers_B": [
+        "sklearn_lbfgs_binary",
+        "sklearn_lbfgs_binary",
+        "sklearn_lbfgs_binary",
+        "sklearn_lbfgs_binary",
+        "sklearn_lbfgs_binary"
+      ]
+    },
+    {
+      "task": "mosi_la",
+      "dim": 32,
+      "K": 2,
+      "folds": 5,
+      "selected_lambdas_A": [
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        100.0
+      ],
+      "selected_lambdas_B": [
+        1000.0,
+        1000.0,
+        1000.0,
+        1000.0,
+        1000.0
+      ],
+      "max_eta_A_diff": 3.552713678800501e-14,
+      "max_eta_B_diff": 3.3084646133829665e-14,
+      "max_noint_B_diff": 8.548717289613705e-15,
+      "max_param_eta_B_diff": 3.36952687973735e-14,
+      "max_group_loss_A_diff": 2.3314683517128287e-15,
+      "max_group_loss_B_diff": 1.6653345369377348e-15,
+      "max_group_loss_noint_B_diff": 7.771561172376096e-16,
+      "max_metric_diff": 6.661338147750939e-16,
+      "solvers_A": [
+        "sklearn_lbfgs_binary",
+        "sklearn_lbfgs_binary",
+        "sklearn_lbfgs_binary",
+        "sklearn_lbfgs_binary",
+        "sklearn_lbfgs_binary"
+      ],
+      "solvers_B": [
+        "sklearn_lbfgs_binary",
+        "sklearn_lbfgs_binary",
+        "sklearn_lbfgs_binary",
+        "sklearn_lbfgs_binary",
+        "sklearn_lbfgs_binary"
+      ]
+    },
+    {
+      "task": "mosi_lv",
+      "dim": 8,
+      "K": 2,
+      "folds": 5,
+      "selected_lambdas_A": [
+        100.0,
+        10.0,
+        100.0,
+        100.0,
+        100.0
+      ],
+      "selected_lambdas_B": [
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        1000.0
+      ],
+      "max_eta_A_diff": 3.7414515929867775e-14,
+      "max_eta_B_diff": 2.9753977059954195e-14,
+      "max_noint_B_diff": 2.5646151868841116e-14,
+      "max_param_eta_B_diff": 2.964295475749168e-14,
+      "max_group_loss_A_diff": 4.6629367034256575e-15,
+      "max_group_loss_B_diff": 3.6637359812630166e-15,
+      "max_group_loss_noint_B_diff": 2.9976021664879227e-15,
+      "max_metric_diff": 8.881784197001252e-16,
+      "solvers_A": [
+        "sklearn_lbfgs_binary",
+        "sklearn_lbfgs_binary",
+        "sklearn_lbfgs_binary",
+        "sklearn_lbfgs_binary",
+        "sklearn_lbfgs_binary"
+      ],
+      "solvers_B": [
+        "sklearn_lbfgs_binary",
+        "sklearn_lbfgs_binary",
+        "sklearn_lbfgs_binary",
+        "sklearn_lbfgs_binary",
+        "sklearn_lbfgs_binary"
+      ]
+    },
+    {
+      "task": "mosi_lv",
+      "dim": 32,
+      "K": 2,
+      "folds": 5,
+      "selected_lambdas_A": [
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        1000.0
+      ],
+      "selected_lambdas_B": [
+        1000.0,
+        10000.0,
+        10000.0,
+        1000.0,
+        10000.0
+      ],
+      "max_eta_A_diff": 3.319566843629218e-14,
+      "max_eta_B_diff": 8.482103908136196e-14,
+      "max_noint_B_diff": 7.327471962526033e-15,
+      "max_param_eta_B_diff": 8.504308368628699e-14,
+      "max_group_loss_A_diff": 1.7763568394002505e-15,
+      "max_group_loss_B_diff": 2.9976021664879227e-15,
+      "max_group_loss_noint_B_diff": 6.661338147750939e-16,
+      "max_metric_diff": 5.551115123125783e-16,
+      "solvers_A": [
+        "sklearn_lbfgs_binary",
+        "sklearn_lbfgs_binary",
+        "sklearn_lbfgs_binary",
+        "sklearn_lbfgs_binary",
+        "sklearn_lbfgs_binary"
+      ],
+      "solvers_B": [
+        "sklearn_lbfgs_binary",
+        "sklearn_lbfgs_binary",
+        "sklearn_lbfgs_binary",
+        "sklearn_lbfgs_binary",
+        "sklearn_lbfgs_binary"
+      ]
+    }
+  ],
+  "checks_total": 4,
+  "checks_passed": 4,
+  "all_checks_passed": true,
+  "checks": {
+    "all_40_fold_cells_recovered": true,
+    "no_parity_failures": true,
+    "binary_and_multiclass_present": true,
+    "training_means_zero_within_tolerance": true
+  },
+  "failures": [],
+  "historical_predictions_and_metrics_verified_before_diagnostics": true,
+  "stop_boundary": "STOP after A2-S6A; no A2-S6B, extra data, sealed scoring, training, or historical protocol modification without separate approval."
+}

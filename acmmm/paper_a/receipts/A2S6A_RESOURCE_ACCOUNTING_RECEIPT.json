@@ -1,0 +1,50 @@
+{
+  "schema_version": "paper_a_a2s6a_resource_accounting_receipt_v1",
+  "status": "A2S6A_ALL_AUTHORIZED_CAPS_WITHIN",
+  "all_caps_within": true,
+  "date": "2026-12-23",
+  "starting_head": "1a3a87bdd94a89f04502c5c1fff504246f47ba00",
+  "attempts_manifest_sha256": "892da16aa05767d59e4d72b97f71321df81bdd0fc5016c544f3809f77e95bb86",
+  "attempts_count": 20,
+  "failed_attempts_count": 5,
+  "failed_attempt_labels": [
+    "a2s6a_diagnostics",
+    "a2s6a_erratum_audit",
+    "a2s6a_recover",
+    "a2s6a_write_report"
+  ],
+  "cpu_seconds": {
+    "attempted_ledger_cpu_s": 276.19824600000004,
+    "pre_attempt_overhead_estimate_s": 120.0,
+    "accounting_script_self_cpu_s": 0.024928,
+    "total_cpu_s": 396.22317400000003,
+    "total_cpu_hours": 0.11006199277777778,
+    "cap_cpu_hours": 12.0,
+    "headroom_cpu_hours": 11.889938007222222
+  },
+  "gpu_hours": 0.0,
+  "gpu_cap_hours": 0.0,
+  "transfer_bytes": 41234,
+  "transfer_cap_bytes": 100000000,
+  "storage": {
+    "external_stage_bytes": 10163322,
+    "external_stage_files": 62,
+    "public_A2S6A_bytes": 533617,
+    "public_A2S6A_files": 30,
+    "new_storage_bytes_total": 10696939,
+    "new_storage_gib_total": 0.009962300769984722,
+    "storage_cap_gib": 2.0
+  },
+  "checks": {
+    "cpu_within_12h": true,
+    "gpu_zero": true,
+    "transfer_within_100mb": true,
+    "storage_within_2gib": true,
+    "all_failed_attempts_counted": true,
+    "all_attempt_logs_preserved": true
+  },
+  "all_checks_within": true,
+  "superseded_public_receipt_preserved_privately": "A2S6A_RESOURCE_ACCOUNTING_RECEIPT_SUPERSEDED_V1.json",
+  "notes": "CPU total combines logged subprocess attempts, conservative manual development/exploration overhead, and accounting self CPU; reference transfer is conservative full file-byte count of the pinned official EMAP repository in the external stage; no GPU used; failed/canceled attempts counted with logs preserved.",
+  "stop_boundary": "STOP after A2-S6A; no A2-S6B."
+}
