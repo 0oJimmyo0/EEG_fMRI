@@ -1,0 +1,402 @@
+{
+  "change_control": "Any future modification requires a new contract version and independent verification; R12G synthetic criteria remain the qualification basis; no ds007216 outcome tuning.",
+  "classifications": {
+    "adaptive_surrogate_validity": "ADAPTIVE_SURROGATE_NOT_VALID",
+    "fixed_arm_analytical_validity": "FIXED_ARM_ANALYTICAL_VALID_WITH_ORACLE_TRUE_COVARIANCE_FIXED_V_DENOMINATOR",
+    "known_signal_discrimination": "KNOWN_SIGNAL_DISCRIMINATION_NOT_VALID",
+    "primary_prospective_diagnostic": "NO_QUALIFIED_PRIMARY_PROSPECTIVE_DIAGNOSTIC",
+    "random_denominator_validity": "RANDOM_DENOMINATOR_VALID_FIXED_ARMS_ONLY_PHASE;ADAPTIVE_ARM_NOT_VALID",
+    "small_cohort_applicability": "SMALL_COHORT_B270_B360_NOT_RELIABLE",
+    "strict_train_only_cv_validity": "STRICT_TRAINONLY_CV_NOT_VALID_IN_DOMAIN",
+    "training_covariance_estimation_validity": "TRAIN_COV_NOT_VALID_IN_DOMAIN",
+    "unlabeled_evaluation_geometry_conditional_validity": "UNLABELED_EVAL_GEOMETRY_CONDITIONAL_VALID_ONLY_FOR_ORACLE_FIXED_ARMS_FIXED_V_TRAIN_COVARIANCE_ESTIMATORS_FAILED_IN_DOMAIN",
+    "unsupported_methods_and_prohibited_claims": {
+      "methods_not_qualified": [
+        "iid_proxy (fixed-arm baseline not valid in-domain/correlated targets)",
+        "ar1_cov_train (failed DGP(s): distribution_shift,ma2,participant_hetero; distribution_shift_valid=False)",
+        "emp_taper_cov_train (failed DGP(s): distribution_shift,participant_hetero; distribution_shift_valid=False)",
+        "strict train-only CV (in-domain criterion not met; iid zero-error baseline degenerate and participant heterogeneity fails)",
+        "parametric surrogate full fixed+random-V null qualification",
+        "parametric known-signal qualification",
+        "parametric B270/B360 small-cohort reliability",
+        "phase surrogate full fixed+random-V null qualification",
+        "phase known-signal qualification",
+        "phase B270/B360 small-cohort reliability"
+      ],
+      "prohibited_claims": [
+        "No claim that fixed-denominator analytical formulas are exact under estimated/random training-derived common-reference V.",
+        "No claim that i.i.d. proxy is valid under correlated/heterogeneous/shifted targets.",
+        "No claim that adaptive Ridge plug-in fixed-operator moments are exact; Arm A inference requires full inner-CV surrogate refitting.",
+        "No claim that strict train-only CV intervals target outer evaluation-participant NMSE; their estimand is inner-CV energy interaction.",
+        "No claim that unlabeled-evaluation-geometry diagnostics are target-free or use evaluation outcomes.",
+        "No claim that phase surrogates preserve exact linear-edge/autocovariance or nonlinear structure beyond shared-phase spectra/circular ROI covariance.",
+        "No claim of causal mediation or neural alignment from any synthetic/ds007216 null rejection.",
+        "No use of ds007216 outcomes to tune R12G diagnostic parameters; no new mitigation search.",
+        "No R13 execution, no manuscript, no R11G/dataset access, no participant data acquisition."
+      ]
+    }
+  },
+  "contract_version": "R12G-DIAGNOSTIC-CONTRACT-V1",
+  "created_utc": "2026-12-23T22:29:41Z",
+  "deterministic_fixtures": "R12G_DETERMINISTIC_FIXTURES.json",
+  "final_decision": "R12G_NO_QUALIFIED_PRIMARY_PROSPECTIVE_DIAGNOSTIC",
+  "primary_prospective_diagnostic": "NO_QUALIFIED_PRIMARY_PROSPECTIVE_DIAGNOSTIC",
+  "qualified_diagnostics": {
+    "parametric": false,
+    "phase": false
+  },
+  "reference_implementation": "r12g_reference_diagnostic.py",
+  "reference_tests_status": "PASS",
+  "schema": "icme-r12g-diagnostic-contract-v1",
+  "stage": "ICME-R12G",
+  "starting_head": "9f5045be1da3481dc4f3bee420976c4720f21239",
+  "supported_interface": {
+    "adaptive_rule": "Every surrogate draw must refit Arm A inner CV penalty selection; plug-in selected-penalty fixed-operator moments are outcome-dependent and not qualified.",
+    "components": [
+      "energy_nmse",
+      "alignment_nmse",
+      "nmse"
+    ],
+    "fixed_denominator_diagnostics": [
+      "oracle_cov (benchmark)",
+      "ar1_cov_train",
+      "emp_taper_cov_train",
+      "iid_proxy",
+      "strict train-only CV"
+    ],
+    "full_pipeline_surrogates": [
+      "parametric_cov_surrogate",
+      "phase_randomized_surrogate"
+    ],
+    "inputs": [
+      "synthetic or caller-supplied numeric feature arrays per representation/evaluation participant",
+      "target arrays training/evaluation (no identifiers required)",
+      "allocation manifest with participant subsets, offsets, segment length, participant-grouped inner folds",
+      "common-reference V (fixed or training-derived) and readout arms"
+    ],
+    "random_denominator_rule": "Recompute V per surrogate/test draw from that draw's training target pool; fixed-V analytical moments are not exact for random denominators.",
+    "readouts": [
+      "A_tuned_ridge (full inner participant-grouped 3-fold CV over 13-point extended grid)",
+      "fixed_df_0.01",
+      "fixed_norm_100"
+    ],
+    "reporting_requirements": [
+      "observed interaction",
+      "surrogate null mean/variance/central interval",
+      "two-sided add-one p-value",
+      "conditional coverage",
+      "matched conditional variance ratio",
+      "design-cluster uncertainty (bootstrap over independent designs)"
+    ]
+  },
+  "task2a_labels": {
+    "oracle_fixed_arm_valid": true,
+    "strict_cv_labels": {
+      "ar1_cv": {
+        "distribution_shift_valid": true,
+        "in_domain_valid": false,
+        "label": "STRICT_TRAINONLY_CV_NOT_VALID_IN_DOMAIN",
+        "pass_by_dgp": {
+          "ar1": true,
+          "distribution_shift": true,
+          "iid": false,
+          "ma2": false,
+          "participant_hetero": false
+        }
+      },
+      "emp_cv": {
+        "distribution_shift_valid": true,
+        "in_domain_valid": false,
+        "label": "STRICT_TRAINONLY_CV_NOT_VALID_IN_DOMAIN",
+        "pass_by_dgp": {
+          "ar1": true,
+          "distribution_shift": true,
+          "iid": false,
+          "ma2": true,
+          "participant_hetero": false
+        }
+      }
+    },
+    "training_covariance_labels": {
+      "ar1_cov_train": {
+        "distribution_shift_valid": false,
+        "in_domain_pass_by_dgp": {
+          "ar1": true,
+          "distribution_shift": false,
+          "iid": true,
+          "ma2": false,
+          "participant_hetero": false
+        },
+        "in_domain_valid": false,
+        "label": "TRAIN_COV_NOT_VALID_IN_DOMAIN"
+      },
+      "emp_taper_cov_train": {
+        "distribution_shift_valid": false,
+        "in_domain_pass_by_dgp": {
+          "ar1": true,
+          "distribution_shift": false,
+          "iid": true,
+          "ma2": true,
+          "participant_hetero": false
+        },
+        "in_domain_valid": false,
+        "label": "TRAIN_COV_NOT_VALID_IN_DOMAIN"
+      }
+    }
+  },
+  "task2b_labels": {
+    "parametric": {
+      "adaptive_arm_all_pass": false,
+      "adaptive_surrogate_valid": false,
+      "failure_cells": [
+        "fixed|iid|A_tuned_ridge|energy",
+        "fixed|iid|A_tuned_ridge|total",
+        "fixed|ar1|A_tuned_ridge|total",
+        "fixed|ar1|fixed_df_0.01|energy",
+        "fixed|ma2|A_tuned_ridge|energy",
+        "fixed|ma2|A_tuned_ridge|alignment",
+        "fixed|ma2|A_tuned_ridge|total",
+        "fixed|participant_hetero|A_tuned_ridge|energy",
+        "fixed|participant_hetero|A_tuned_ridge|total",
+        "fixed|participant_hetero|fixed_df_0.01|energy",
+        "fixed|participant_hetero|fixed_df_0.01|total",
+        "fixed|participant_hetero|fixed_norm_100|energy",
+        "fixed|participant_hetero|fixed_norm_100|total",
+        "fixed|distribution_shift|A_tuned_ridge|energy",
+        "fixed|distribution_shift|A_tuned_ridge|alignment",
+        "fixed|distribution_shift|A_tuned_ridge|total",
+        "fixed|distribution_shift|fixed_df_0.01|energy",
+        "fixed|distribution_shift|fixed_df_0.01|alignment",
+        "fixed|distribution_shift|fixed_df_0.01|total",
+        "fixed|distribution_shift|fixed_norm_100|alignment",
+        "fixed|distribution_shift|fixed_norm_100|total",
+        "rand|iid|A_tuned_ridge|energy",
+        "rand|iid|A_tuned_ridge|total",
+        "rand|ar1|fixed_norm_100|energy",
+        "rand|ma2|A_tuned_ridge|energy",
+        "rand|ma2|A_tuned_ridge|alignment",
+        "rand|ma2|A_tuned_ridge|total",
+        "rand|participant_hetero|A_tuned_ridge|energy",
+        "rand|participant_hetero|A_tuned_ridge|total",
+        "rand|participant_hetero|fixed_df_0.01|energy",
+        "rand|participant_hetero|fixed_df_0.01|total",
+        "rand|participant_hetero|fixed_norm_100|energy",
+        "rand|participant_hetero|fixed_norm_100|total",
+        "rand|distribution_shift|A_tuned_ridge|energy",
+        "rand|distribution_shift|A_tuned_ridge|alignment",
+        "rand|distribution_shift|A_tuned_ridge|total",
+        "rand|distribution_shift|fixed_df_0.01|energy",
+        "rand|distribution_shift|fixed_df_0.01|alignment",
+        "rand|distribution_shift|fixed_df_0.01|total",
+        "rand|distribution_shift|fixed_norm_100|alignment",
+        "rand|distribution_shift|fixed_norm_100|total"
+      ],
+      "fixed_arms_only_all_pass": false,
+      "fixed_v_mode_all_pass": false,
+      "full_qualification": false,
+      "label": "SURROGATE_NOT_QUALIFIED",
+      "random_denominator_valid": false,
+      "random_v_mode_all_pass": false
+    },
+    "phase": {
+      "adaptive_arm_all_pass": false,
+      "adaptive_surrogate_valid": false,
+      "failure_cells": [
+        "fixed|iid|A_tuned_ridge|energy",
+        "fixed|iid|A_tuned_ridge|total",
+        "fixed|ar1|A_tuned_ridge|total",
+        "fixed|ma2|A_tuned_ridge|energy",
+        "fixed|ma2|A_tuned_ridge|total",
+        "fixed|distribution_shift|A_tuned_ridge|energy",
+        "fixed|distribution_shift|A_tuned_ridge|total",
+        "rand|iid|A_tuned_ridge|energy",
+        "rand|iid|A_tuned_ridge|total",
+        "rand|ar1|A_tuned_ridge|total",
+        "rand|ma2|A_tuned_ridge|energy",
+        "rand|ma2|A_tuned_ridge|total",
+        "rand|distribution_shift|A_tuned_ridge|energy",
+        "rand|distribution_shift|A_tuned_ridge|total"
+      ],
+      "fixed_arms_only_all_pass": true,
+      "fixed_v_mode_all_pass": false,
+      "full_qualification": false,
+      "label": "SURROGATE_NOT_QUALIFIED",
+      "random_denominator_valid": false,
+      "random_v_mode_all_pass": false
+    }
+  },
+  "task2c_labels": {
+    "parametric": {
+      "direction_accuracies_moderate": [
+        0.9111111111111111,
+        0.8722222222222222,
+        0.9,
+        0.8777777777777778
+      ],
+      "direction_accuracy_pass": true,
+      "label": "KNOWN_SIGNAL_DISCRIMINATION_NOT_VALID",
+      "low_snr_descriptive_power": {
+        "benefit_neg_snr0p25|A_tuned_ridge": 0.9611111111111109,
+        "benefit_neg_snr0p25|fixed_df_0.01": 0.5777777777777778,
+        "benefit_pos_snr0p25|A_tuned_ridge": 0.9277777777777777,
+        "benefit_pos_snr0p25|fixed_df_0.01": 0.5277777777777778
+      },
+      "moderate_snr_power_pass": false,
+      "no_benefit_control_pass": true,
+      "qualified": false
+    },
+    "phase": {
+      "direction_accuracies_moderate": [
+        0.9111111111111111,
+        0.8722222222222222,
+        0.9,
+        0.8777777777777778
+      ],
+      "direction_accuracy_pass": true,
+      "label": "KNOWN_SIGNAL_DISCRIMINATION_NOT_VALID",
+      "low_snr_descriptive_power": {
+        "benefit_neg_snr0p25|A_tuned_ridge": 0.9277777777777777,
+        "benefit_neg_snr0p25|fixed_df_0.01": 0.49444444444444435,
+        "benefit_pos_snr0p25|A_tuned_ridge": 0.8333333333333333,
+        "benefit_pos_snr0p25|fixed_df_0.01": 0.4
+      },
+      "moderate_snr_power_pass": false,
+      "no_benefit_control_pass": true,
+      "qualified": false
+    }
+  },
+  "task3_labels": {
+    "parametric|B270": {
+      "cross_energy_total_pass": true,
+      "failure_cells_sample": [
+        "fixed|primary|A_tuned_ridge|energy",
+        "fixed|primary|A_tuned_ridge|total",
+        "rand|primary|A_tuned_ridge|energy",
+        "rand|primary|A_tuned_ridge|total"
+      ],
+      "label": "SMALL_COHORT_NOT_RELIABLE",
+      "n_fail_cells_all": 4,
+      "primary_energy_total_all_arms_both_vmodes_pass": false
+    },
+    "parametric|B270_B180": {
+      "cross_energy_total_pass": false,
+      "failure_cells_sample": [
+        "fixed|cross|fixed_df_0.01|energy"
+      ],
+      "label": "SMALL_COHORT_RELIABLE",
+      "n_fail_cells_all": 1,
+      "primary_energy_total_all_arms_both_vmodes_pass": true
+    },
+    "parametric|B360_B180": {
+      "cross_energy_total_pass": null,
+      "failure_cells_sample": [
+        "fixed|primary|A_tuned_ridge|energy",
+        "fixed|primary|A_tuned_ridge|total",
+        "rand|primary|A_tuned_ridge|energy",
+        "rand|primary|A_tuned_ridge|total"
+      ],
+      "label": "SMALL_COHORT_NOT_RELIABLE",
+      "n_fail_cells_all": 4,
+      "primary_energy_total_all_arms_both_vmodes_pass": false
+    },
+    "parametric|B360_small": {
+      "cross_energy_total_pass": null,
+      "failure_cells_sample": [
+        "fixed|primary|A_tuned_ridge|alignment",
+        "fixed|primary|fixed_df_0.01|energy",
+        "fixed|primary|fixed_norm_100|energy",
+        "rand|primary|A_tuned_ridge|alignment",
+        "rand|primary|fixed_df_0.01|energy",
+        "rand|primary|fixed_norm_100|energy"
+      ],
+      "label": "SMALL_COHORT_NOT_RELIABLE",
+      "n_fail_cells_all": 6,
+      "primary_energy_total_all_arms_both_vmodes_pass": false
+    },
+    "parametric|aggregate": {
+      "b180_sensitivity_reliable": false,
+      "b270_and_b360_small_reliable": false,
+      "small_cohort_label": "SMALL_COHORT_LIMITED"
+    },
+    "phase|B270": {
+      "cross_energy_total_pass": false,
+      "failure_cells_sample": [
+        "fixed|primary|A_tuned_ridge|energy",
+        "fixed|primary|A_tuned_ridge|total",
+        "fixed|cross|A_tuned_ridge|total",
+        "rand|primary|A_tuned_ridge|energy",
+        "rand|primary|A_tuned_ridge|total",
+        "rand|cross|A_tuned_ridge|total"
+      ],
+      "label": "SMALL_COHORT_NOT_RELIABLE",
+      "n_fail_cells_all": 6,
+      "primary_energy_total_all_arms_both_vmodes_pass": false
+    },
+    "phase|B270_B180": {
+      "cross_energy_total_pass": false,
+      "failure_cells_sample": [
+        "fixed|cross|fixed_df_0.01|energy",
+        "fixed|cross|fixed_norm_100|energy",
+        "rand|cross|fixed_df_0.01|energy",
+        "rand|cross|fixed_norm_100|energy"
+      ],
+      "label": "SMALL_COHORT_RELIABLE",
+      "n_fail_cells_all": 4,
+      "primary_energy_total_all_arms_both_vmodes_pass": true
+    },
+    "phase|B360_B180": {
+      "cross_energy_total_pass": null,
+      "failure_cells_sample": [
+        "fixed|primary|A_tuned_ridge|energy",
+        "fixed|primary|A_tuned_ridge|total",
+        "rand|primary|A_tuned_ridge|energy",
+        "rand|primary|A_tuned_ridge|total"
+      ],
+      "label": "SMALL_COHORT_NOT_RELIABLE",
+      "n_fail_cells_all": 4,
+      "primary_energy_total_all_arms_both_vmodes_pass": false
+    },
+    "phase|B360_small": {
+      "cross_energy_total_pass": null,
+      "failure_cells_sample": [
+        "fixed|primary|A_tuned_ridge|alignment",
+        "rand|primary|A_tuned_ridge|alignment",
+        "rand|primary|fixed_df_0.01|energy",
+        "rand|primary|fixed_norm_100|energy"
+      ],
+      "label": "SMALL_COHORT_NOT_RELIABLE",
+      "n_fail_cells_all": 4,
+      "primary_energy_total_all_arms_both_vmodes_pass": false
+    },
+    "phase|aggregate": {
+      "b180_sensitivity_reliable": false,
+      "b270_and_b360_small_reliable": false,
+      "small_cohort_label": "SMALL_COHORT_LIMITED"
+    }
+  },
+  "unsupported_methods_and_prohibited_claims": {
+    "methods_not_qualified": [
+      "iid_proxy (fixed-arm baseline not valid in-domain/correlated targets)",
+      "ar1_cov_train (failed DGP(s): distribution_shift,ma2,participant_hetero; distribution_shift_valid=False)",
+      "emp_taper_cov_train (failed DGP(s): distribution_shift,participant_hetero; distribution_shift_valid=False)",
+      "strict train-only CV (in-domain criterion not met; iid zero-error baseline degenerate and participant heterogeneity fails)",
+      "parametric surrogate full fixed+random-V null qualification",
+      "parametric known-signal qualification",
+      "parametric B270/B360 small-cohort reliability",
+      "phase surrogate full fixed+random-V null qualification",
+      "phase known-signal qualification",
+      "phase B270/B360 small-cohort reliability"
+    ],
+    "prohibited_claims": [
+      "No claim that fixed-denominator analytical formulas are exact under estimated/random training-derived common-reference V.",
+      "No claim that i.i.d. proxy is valid under correlated/heterogeneous/shifted targets.",
+      "No claim that adaptive Ridge plug-in fixed-operator moments are exact; Arm A inference requires full inner-CV surrogate refitting.",
+      "No claim that strict train-only CV intervals target outer evaluation-participant NMSE; their estimand is inner-CV energy interaction.",
+      "No claim that unlabeled-evaluation-geometry diagnostics are target-free or use evaluation outcomes.",
+      "No claim that phase surrogates preserve exact linear-edge/autocovariance or nonlinear structure beyond shared-phase spectra/circular ROI covariance.",
+      "No claim of causal mediation or neural alignment from any synthetic/ds007216 null rejection.",
+      "No use of ds007216 outcomes to tune R12G diagnostic parameters; no new mitigation search.",
+      "No R13 execution, no manuscript, no R11G/dataset access, no participant data acquisition."
+    ]
+  }
+}

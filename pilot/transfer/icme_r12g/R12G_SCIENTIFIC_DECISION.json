@@ -1,0 +1,111 @@
+{
+  "classifications": {
+    "adaptive_surrogate_validity": "ADAPTIVE_SURROGATE_NOT_VALID",
+    "fixed_arm_analytical_validity": "FIXED_ARM_ANALYTICAL_VALID_WITH_ORACLE_TRUE_COVARIANCE_FIXED_V_DENOMINATOR",
+    "known_signal_discrimination": "KNOWN_SIGNAL_DISCRIMINATION_NOT_VALID",
+    "primary_prospective_diagnostic": "NO_QUALIFIED_PRIMARY_PROSPECTIVE_DIAGNOSTIC",
+    "random_denominator_validity": "RANDOM_DENOMINATOR_VALID_FIXED_ARMS_ONLY_PHASE;ADAPTIVE_ARM_NOT_VALID",
+    "small_cohort_applicability": "SMALL_COHORT_B270_B360_NOT_RELIABLE",
+    "strict_train_only_cv_validity": "STRICT_TRAINONLY_CV_NOT_VALID_IN_DOMAIN",
+    "training_covariance_estimation_validity": "TRAIN_COV_NOT_VALID_IN_DOMAIN",
+    "unlabeled_evaluation_geometry_conditional_validity": "UNLABELED_EVAL_GEOMETRY_CONDITIONAL_VALID_ONLY_FOR_ORACLE_FIXED_ARMS_FIXED_V_TRAIN_COVARIANCE_ESTIMATORS_FAILED_IN_DOMAIN",
+    "unsupported_methods_and_prohibited_claims": {
+      "methods_not_qualified": [
+        "iid_proxy (fixed-arm baseline not valid in-domain/correlated targets)",
+        "ar1_cov_train (failed DGP(s): distribution_shift,ma2,participant_hetero; distribution_shift_valid=False)",
+        "emp_taper_cov_train (failed DGP(s): distribution_shift,participant_hetero; distribution_shift_valid=False)",
+        "strict train-only CV (in-domain criterion not met; iid zero-error baseline degenerate and participant heterogeneity fails)",
+        "parametric surrogate full fixed+random-V null qualification",
+        "parametric known-signal qualification",
+        "parametric B270/B360 small-cohort reliability",
+        "phase surrogate full fixed+random-V null qualification",
+        "phase known-signal qualification",
+        "phase B270/B360 small-cohort reliability"
+      ],
+      "prohibited_claims": [
+        "No claim that fixed-denominator analytical formulas are exact under estimated/random training-derived common-reference V.",
+        "No claim that i.i.d. proxy is valid under correlated/heterogeneous/shifted targets.",
+        "No claim that adaptive Ridge plug-in fixed-operator moments are exact; Arm A inference requires full inner-CV surrogate refitting.",
+        "No claim that strict train-only CV intervals target outer evaluation-participant NMSE; their estimand is inner-CV energy interaction.",
+        "No claim that unlabeled-evaluation-geometry diagnostics are target-free or use evaluation outcomes.",
+        "No claim that phase surrogates preserve exact linear-edge/autocovariance or nonlinear structure beyond shared-phase spectra/circular ROI covariance.",
+        "No claim of causal mediation or neural alignment from any synthetic/ds007216 null rejection.",
+        "No use of ds007216 outcomes to tune R12G diagnostic parameters; no new mitigation search.",
+        "No R13 execution, no manuscript, no R11G/dataset access, no participant data acquisition."
+      ]
+    }
+  },
+  "created_utc": "2026-12-23T22:29:36Z",
+  "final_decision": "R12G_NO_QUALIFIED_PRIMARY_PROSPECTIVE_DIAGNOSTIC",
+  "method_assessments": {
+    "parametric": {
+      "adaptive_arm_all_pass": false,
+      "adaptive_surrogate_valid": false,
+      "failure_cells_n": 41,
+      "failure_cells_sample": [
+        "fixed|iid|A_tuned_ridge|energy",
+        "fixed|iid|A_tuned_ridge|total",
+        "fixed|ar1|A_tuned_ridge|total",
+        "fixed|ar1|fixed_df_0.01|energy",
+        "fixed|ma2|A_tuned_ridge|energy",
+        "fixed|ma2|A_tuned_ridge|alignment",
+        "fixed|ma2|A_tuned_ridge|total",
+        "fixed|participant_hetero|A_tuned_ridge|energy",
+        "fixed|participant_hetero|A_tuned_ridge|total",
+        "fixed|participant_hetero|fixed_df_0.01|energy",
+        "fixed|participant_hetero|fixed_df_0.01|total",
+        "fixed|participant_hetero|fixed_norm_100|energy"
+      ],
+      "fixed_arms_only_all_pass_fixed_and_random_V": false,
+      "fixed_v_mode_all_pass": false,
+      "full_qualified_fixed_and_random_V": false,
+      "known_signal_qualified": false,
+      "random_denominator_valid": false,
+      "small_cohort_b180_sensitivity": false,
+      "small_cohort_b270_b360": false
+    },
+    "phase": {
+      "adaptive_arm_all_pass": false,
+      "adaptive_surrogate_valid": false,
+      "failure_cells_n": 14,
+      "failure_cells_sample": [
+        "fixed|iid|A_tuned_ridge|energy",
+        "fixed|iid|A_tuned_ridge|total",
+        "fixed|ar1|A_tuned_ridge|total",
+        "fixed|ma2|A_tuned_ridge|energy",
+        "fixed|ma2|A_tuned_ridge|total",
+        "fixed|distribution_shift|A_tuned_ridge|energy",
+        "fixed|distribution_shift|A_tuned_ridge|total",
+        "rand|iid|A_tuned_ridge|energy",
+        "rand|iid|A_tuned_ridge|total",
+        "rand|ar1|A_tuned_ridge|total",
+        "rand|ma2|A_tuned_ridge|energy",
+        "rand|ma2|A_tuned_ridge|total"
+      ],
+      "fixed_arms_only_all_pass_fixed_and_random_V": true,
+      "fixed_v_mode_all_pass": false,
+      "full_qualified_fixed_and_random_V": false,
+      "known_signal_qualified": false,
+      "random_denominator_valid": false,
+      "small_cohort_b180_sensitivity": false,
+      "small_cohort_b270_b360": false
+    }
+  },
+  "no_manuscript_drafting": true,
+  "no_new_mitigation_search": true,
+  "no_new_participant_data": true,
+  "no_r11g_access": true,
+  "no_r13_execution": true,
+  "preserved_prior_classifications": {
+    "R12F_SURROGATE": "SURROGATE_NULL_MISCALIBRATED (preserved; Task1 clarifies criterion mismatch + residual underdispersion)",
+    "R12F_retrospective": "RETRO_OBSERVED_EXCEEDS_SURROGATE_NULL_ARM_A_TOTAL_ENERGY_ONLY_FIXED_ARMS_NO_EXCEEDANCE (preserved, exploratory)",
+    "R12F_shared_manifest": "SHARED_MANIFEST_SENSITIVE (preserved)",
+    "R12IIDProxy": "RETRO_DIAGNOSTIC_NOT_SUPPORTED (preserved)",
+    "R12NEC": "NOT_SUPPORTED (failed control/preservation preserved)"
+  },
+  "prior_artifacts_unchanged": true,
+  "schema": "icme-r12g-scientific-decision-v1",
+  "stage": "ICME-R12G",
+  "starting_head": "9f5045be1da3481dc4f3bee420976c4720f21239",
+  "stop_after": "ICME-R12G"
+}
