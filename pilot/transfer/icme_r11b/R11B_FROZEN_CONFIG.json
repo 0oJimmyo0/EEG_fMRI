@@ -1,0 +1,188 @@
+{
+  "schema": "icme-r11b-frozen-config-v1",
+  "stage": "ICME-R11B",
+  "version": "1.0",
+  "status": "FROZEN_BEFORE_PILOT_SIGNAL_PAYLOAD_ACCESS",
+  "created_utc": "2026-12-23T02:55:00Z",
+  "dataset": {
+    "openneuro_id": "ds002725",
+    "version": "1.0.0",
+    "snapshot_commit": "ee0e53a63685c3f9c55aedfee1a89456f64412cc",
+    "doi": "10.18112/openneuro.ds002725.v1.0.0",
+    "license": "CC0",
+    "task": "classicalMusic",
+    "scope": "task-conditioned music-listening simultaneous EEG-fMRI external extension; not resting-state",
+    "selective_s3_prefix": "ds002725/"
+  },
+  "resource_caps": {
+    "additional_payload_bytes_max": 25000000000,
+    "incremental_private_storage_bytes_max": 60000000000,
+    "cpu_core_hours_max": 100.0,
+    "concurrent_cpu_workers_max": 8,
+    "concurrent_workers_while_r11_active_max": 4,
+    "ram_gb_max": 48.0,
+    "gpu": 0
+  },
+  "roles_and_pilots": {
+    "pilot_selection_key_prefix": "icme-r11b-pilot|20261223|",
+    "pilot_count": 2,
+    "pilot_public_aliases": ["ds002725_pilot_A", "ds002725_pilot_B"],
+    "pilot_role_rule": "pilots are permanently excluded from evaluation; may enter training-core only if prospectively declared here and otherwise eligible; require both pilots pass all mandatory gates before Task 4 automatic cohort preparation",
+    "pilot_failure_rule": "any mandatory pilot gate failure stops ds002725 qualification; preserve evidence; no replacement pilots; assess ds002338 and other immediately accessible alternatives separately",
+    "cohort_role_selection_key_prefix": "icme-r11b-role|20261223|",
+    "cohort_training_core_n": 10,
+    "cohort_untouched_evaluation_min": 10,
+    "cohort_eligible_total_min": 20,
+    "cohort_role_rule": "after eligibility freeze sort eligible participants by SHA256(role_prefix + participant_id); first 10 = training-core (pilots included only if eligible); remaining = untouched evaluation; participant-disjoint; evaluation sealed and excluded from all normalization/alpha selection/mapping/fitting",
+    "smaller_cohort_rule": "if eligible <20 or untouched evaluation <10, report smaller-cohort feasibility separately and do not claim primary cohort qualification or relax gates"
+  },
+  "acquisition_manifest_policy": {
+    "selective_files_per_subject": [
+      "eeg/*_task-classicalMusic_eeg.edf",
+      "eeg/*_task-classicalMusic_eeg.json",
+      "eeg/*_task-classicalMusic_channels.tsv",
+      "eeg/*_task-classicalMusic_events.tsv",
+      "eeg/*_task-classicalMusic_events.json",
+      "func/*_task-classicalMusic_bold.nii.gz",
+      "func/*_task-classicalMusic_bold.json",
+      "anat/*_T1w.nii.gz",
+      "anat/*_T1w.json"
+    ],
+    "root_metadata": ["dataset_description.json", "participants.tsv", "participants.json", "README"],
+    "verify_size_etag_sha256": true,
+    "stimuli_wav_acquisition": false,
+    "stimuli_limitation": "acoustic WAV files are not acquired; nuisance uses trial timing, behavioral channels and motion; acoustic-feature analysis is out of scope"
+  },
+  "eeg_contract": {
+    "raw_format": "OpenNeuro EDF 47 signals at 1000 Hz, physical dimension uV, 1-s records",
+    "edf_standard19_zero_based_indices": [0,1,10,2,16,3,11,12,4,17,5,13,14,6,18,7,15,8,9],
+    "standard19_order": ["Fp1","Fp2","F7","F3","Fz","F4","F8","T7","C3","Cz","C4","T8","P7","P3","Pz","P4","P8","O1","O2"],
+    "reference": "hardware reference FCz preserved; no re-reference/average reference; no interpolation",
+    "units": "uV verified from EDF physical dimension uV and MNE read_raw_edf conversion; finite residual",
+    "raw_channels_used_for_gradient_aas": "all 46 non-Status channels (31 EEG + ECG + 14 behavioral); Status channel excluded from AAS and inspected read-only for timing corroboration",
+    "downstream_eeg_channels": "standard19 only; ECG/behavior retained privately for QC/nuisance only",
+    "output_sampling_hz": 200.0,
+    "resample": {"implementation": "mne.io.Raw.resample", "method": "fft", "npad": "auto", "window": "auto", "pad": "auto", "n_jobs": 1, "trigger_mapping_residual_ms_max": 2.5},
+    "target_frame_samples_200hz": 400,
+    "history_seconds": 16.0,
+    "history_samples_200hz": 3200
+  },
+  "alignment_and_dummy_contract": {
+    "scanner_ttl_event_code": "10",
+    "forbidden_alignment_sources": ["code 47 relay", "outcome/prediction", "post-hoc lag selection"],
+    "trigger_validation": {
+      "unique_strictly_increasing": true,
+      "min_ttl_count_classical": 900,
+      "spacing_samples_at_1000hz": 2000,
+      "spacing_tolerance_samples": 1,
+      "within_edf_duration": true
+    },
+    "volume_count": {
+      "max_extra_volumes_d": 5,
+      "rule": "d = bold_nvol - n_ttl; require 0 <= d <= 5; d extra BOLD volumes lack TTL triggers; leading/trailing split determined by gradient envelope",
+      "effective_analyzed_volumes": "n_ttl volumes mapped to BOLD volume indices m..m+n_ttl-1; extra leading m and trailing d-m volumes excluded from all target extraction/analysis"
+    },
+    "gradient_envelope_alignment": {
+      "implementation": "raw standard19 EDF samples before AAS; per-0.1-s block median across 19 channels of RMS of first difference",
+      "baseline": "median of block values in first 0.5 s and last 0.5 s of EDF",
+      "central": "median of block values in central 50% of EDF",
+      "threshold": "sqrt(baseline * central)",
+      "active_merge_gap_s": 0.5,
+      "scan_segment": "longest contiguous active segment after gap merge; must cover central region",
+      "hypotheses": "for m in 0..d: scan onset = first_ttl - m*TR, scan end = last_ttl + TR + (d-m)*TR",
+      "tolerance_s": 0.5,
+      "duration_tolerance_s": 0.5,
+      "require_unique_m": true,
+      "ambiguous_or_inconsistent_action": "FAIL_ALIGNMENT_AMBIGUOUS_OR_INCONSISTENT; no mapping permitted"
+    }
+  },
+  "gradient_aas": {
+    "implementation": "MNE-Python 1.13.2 mne.preprocessing._fmri_gradient.GradientRemover / remove_fmri_gradient_artifact AAS (Allen et al. 2000)",
+    "method": "AAS",
+    "window": [32, 32],
+    "tr_tol_samples_raw": 1,
+    "applied_at_hz": 1000.0,
+    "edge_rule": "MNE GradientRemover leaves first/last 32 TRs uncorrected; crop to corrected interior from trigger[32] inclusive to trigger[n_ttl-32] exclusive; no concatenation; downstream resampling/BCG/QC/support inside cropped interior",
+    "gate_gradient_template_residual_ratio_max": 0.10,
+    "gate_domain": "cleaned standard19 200 Hz 1-15 Hz filtered; TR-locked window [t_k,t_k+400) template RMS / signal RMS"
+  },
+  "ecg_qrs_bcg": {
+    "qrs_implementation": "MNE-Python 1.13.2 mne.preprocessing.find_ecg_events",
+    "ecg_channel": "ECG",
+    "ecg_winsorization": "median +/- 8 * 1.4826 * MAD on gradient-corrected cropped resampled ECG for QRS detection only",
+    "qrs_params": {"tstart": 0.0, "l_freq": 5.0, "h_freq": 35.0, "qrs_threshold": "auto", "filter_length": "10s", "reject_by_annotation": false},
+    "refractory_dedup_s": 0.25,
+    "refractory_rule": "cluster detections with inter-event interval <0.25 s; retain event with largest absolute 5-35 Hz filtered ECG amplitude",
+    "qrs_gates": {"min_retained_beats": 2, "average_pulse_bpm_range": [40.0, 160.0], "min_rr_s": 0.25},
+    "bcg_implementation": "MNE-Python 1.13.2 mne.preprocessing.compute_proj_ecg SSP spatial projector",
+    "bcg_params": {"n_eeg": 2, "tmin": -0.2, "tmax": 0.4, "l_freq": 1.0, "h_freq": 35.0, "ecg_l_freq": 5.0, "ecg_h_freq": 35.0, "average": true, "avg_ref": false, "no_proj": true, "reject": null, "filter_length": "10s", "n_jobs": 1},
+    "bcg_output": "apply rank-2 SSP projectors to 31-EEG subset; select standard19; behavior channels not BCG-projected",
+    "gates": {"matched_domain_qrs_template_residual_ratio_max": 0.30, "inps_harmonic_power_ratio_min": 4.0},
+    "matched_domain_definition": "standard19 cleaned before/after BCG, 1-35 Hz zero-phase FIR, QRS epochs [-0.2,0.4] s, template RMS residual / pre-BCG template RMS",
+    "inps_definition": "sum Welch PSD at HR multiples 1-5 (+/-25% bands) pre/post across standard19; >=4.0 required",
+    "overlap_alpha_report": "8-12 Hz power ratio post/pre descriptive; <0.75 flags overlap-adverse risk"
+  },
+  "channel_and_neural_qc": {
+    "bandpass_qc_hz": [1.0, 15.0],
+    "channel_qc": "standard19 cleaned 200 Hz 1-15 Hz: finite, std>1e-9 uV, RMS <= median+6*IQR; any bad channel fails run; no interpolation",
+    "unit_plausibility_median_std_uv_range": [1.0, 500.0],
+    "neural_bands_hz": {"delta": [1,4], "theta": [4,8], "alpha": [8,12], "beta": [12,30], "gamma": [30,45]},
+    "neural_gates": "all 5 band powers finite and >0; median unfiltered cleaned std in [1,500] uV; report alpha fraction and raw-vs-cleaned descriptive only"
+  },
+  "contamination_and_support": {
+    "frame_intervals": "target frame k = [t_k, t_k+400) at 200 Hz; history = [t_k-3200, t_k); TR 2.0 s",
+    "frame_rms": "mean across 19 channels of sample RMS in 1-15 Hz cleaned EEG frame interval",
+    "outlier_threshold": "median+6*IQR across defined frames; direct binary outlier frames at frame sampling",
+    "hrf_propagation": "nilearn 0.12.1 spm_hrf(t_r=2.0, oversampling=50, time_length=32.0, onset=0.0), causally convolved with direct binary outlier frames; conv>0 propagated contaminated frames",
+    "contaminated_frames": "direct OR HRF-propagated",
+    "valid_frame": "sync passes AND channel QC passes AND full target and 16-s history inside cropped corrected run AND target frame not contaminated AND neither target nor history interval overlaps any contaminated frame interval",
+    "contiguous_support": "longest consecutive valid frame run",
+    "mandatory_pilot_support": {"B360_N3_frames": 120},
+    "reported_optional_support": {"B720_N3_frames": 240, "B1440_N3_frames": 480},
+    "no_concatenation": true
+  },
+  "synthetic_qualification_pre_pilot": {
+    "required_before_signal_pilots": true,
+    "seeds": [3101, 3102],
+    "gates": {"gradient_template_residual_ratio_max": 0.10, "bcg_template_residual_ratio_max": 0.30, "inps_harmonic_power_ratio_min": 4.0, "narrowband_neural_retention_range": [0.95, 1.05], "broadband_neural_retention_range": [0.90, 1.05]},
+    "failure_action": "do not acquire signal payload; preserve attempt; report blocker"
+  },
+  "spatial_pipeline": {
+    "motion_correction": {"implementation": "SimpleITK 2.5.7", "type": "rigid volume-to-first-analyzed-volume", "seed": 20261222, "sampling_percentage": 20, "shrink_factors": [2,1], "smoothing_sigmas": [1,0], "learning_rate": 1.0, "min_step": 0.0001, "iterations": 100, "metric": "correlation"},
+    "motion_qc": {"max_rotation_deg": 10.0, "max_translation_mm": 10.0, "fraction_not_degraded_corr_gt_0.02_min": 0.95},
+    "registration": {"implementation": "SimpleITK 2.5.7 + frozen R8 registration_common", "target": "runs/icme-r8-internal/outputs/registration/ds002739/fixed_mni152_2009c_sym_t1_2mm_difumo_grid.nii.gz", "stages": "rigid+affine+early-stopped B-spline as R9B", "seed": 20261221, "sampling_percentage": 20, "sdc": "none (no fieldmaps released)", "slice_timing": "none (no SliceTiming released)"},
+    "registration_qc": "R9B frozen thresholds: NMI improvement, brain Dice>=0.35, affine det in [0.25,4], rotation<45deg, translation<100mm, B-spline max displacement<=20mm, Jacobian min>0.1, atlas coverage median>=0.50 and every map>=1 voxel",
+    "difumo64": {"atlas": "runs/p4-external-validation/assets/difumo/difumo_atlases/64/2mm/maps.nii.gz", "implementation": "nilearn 0.12.1 NiftiMapsMasker(allow_overlap=True, standardize=False, standardize_confounds=True, detrend=False, high_variance_confounds=False, resampling_target='data')", "output_finite": true, "zero_variance_rois_max": 0, "independent_ls_relative_frobenius_max": 0.0001, "independent_ls_max_abs_over_max_abs_saved_max": 0.001, "coordinate_equivalence_max": 0.001}
+  },
+  "nuisance_and_shared_stimulus_controls": {
+    "task_conditioned_disclosure": "all participants hear the same music stimuli; shared-stimulus confounding controlled by frozen nuisance and temporal-specificity nulls; task-conditioned extension not resting-state",
+    "nuisance_matrix": {
+      "trial_blocks": "12 trial starts from code 768 per classical run; boxcars from start_i to start_{i+1} (last to run end) convolved with nilearn spm_hrf(t_r=2.0,oversampling=50,time_length=32.0) and its temporal derivative (24 columns)",
+      "behavioral": "cleaned behavioral channels ft_valance, ft_arousal, ft_x, ft_y sampled at frame times standardized/centered (4 columns if finite; nonfinite columns fail freeze validation)",
+      "motion": "6 rigid motion parameters + first derivatives + squares + squared derivatives (24 columns)",
+      "trend": "intercept + linear + quadratic frame trend (3 columns)",
+      "fit": "OLS residualization of all 64 DiFuMo targets on nuisance matrix fit target-side without EEG features/outcomes; record rank/conditioning/R2/residual closure"
+    },
+    "temporal_specificity_controls": [
+      "within-run cyclic shifts of EEG history/target-feature timing at 30 and 60 frames preserving trial nuisance timing and autocorrelation; no re-selection",
+      "cross-participant stimulus-matched null pairing preserving trial/music block timing while breaking individual EEG-BOLD coupling, evaluated only in future authorized scientific stage",
+      "stimulus/trial-order-only baseline predictor",
+      "no lag/offset hyperparameter selection using outcomes"
+    ],
+    "future_stage_boundary": "no prediction/fitting/scoring/representation extraction in ICME-R11B"
+  },
+  "pilot_mandatory_gates": [
+    "source/checksum/size identity",
+    "alignment/dummy verification unique hypothesis",
+    "EDF channel/label/unit/reference and trigger validation",
+    "gradient AAS template residual <=0.10",
+    "QRS gates and BCG template residual <=0.30 and INPS >=4.0",
+    "channel QC required19 good and neural band gates",
+    "valid contiguous support >=120 frames (B360 N3); B720/B1440 reported",
+    "motion/registration/DiFuMo-64 independent LS replay and nuisance processing"
+  ],
+  "public_private_separation": {
+    "public": "aggregate counts, alias-level metrics, status/decision, resource ledger, no participant IDs/private paths/hashes/caches",
+    "private": "participant maps, raw payloads, caches, per-participant manifests, checksums/receipts and trial-level artifacts"
+  }
+}
