@@ -9,11 +9,14 @@ public aggregates are emitted by the analysis/report scripts.
 from __future__ import annotations
 
 import os
+import pathlib
 for _k in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS", "NUMEXPR_NUM_THREADS"):
     os.environ.setdefault(_k, "1")
-os.environ.setdefault("ICME_R10_PRIVATE_ROOT", "/panfs/accrepfs.vampire/data/neurogroup/mingyangjiang/EEGxPlore/eeg-fmri/.work/runs/icme-r10-internal")
-os.environ.setdefault("ICME_R11_PRIVATE_ROOT", "/panfs/accrepfs.vampire/data/neurogroup/mingyangjiang/EEGxPlore/eeg-fmri/.work/runs/icme-r11-internal")
-os.environ.setdefault("ICME_R9B_PRIVATE_ROOT", "/panfs/accrepfs.vampire/data/neurogroup/mingyangjiang/EEGxPlore/eeg-fmri/.work/runs/icme-r9b-internal")
+# Resolve read-only private inputs relative to the authorized worktree; no literal private paths.
+_WORK = pathlib.Path(__file__).resolve().parent.parents[2].parent
+os.environ.setdefault("ICME_R10_PRIVATE_ROOT", str(_WORK / "runs/icme-r10-internal"))
+os.environ.setdefault("ICME_R11_PRIVATE_ROOT", str(_WORK / "runs/icme-r11-internal"))
+os.environ.setdefault("ICME_R9B_PRIVATE_ROOT", str(_WORK / "runs/icme-r9b-internal"))
 
 import json
 import math

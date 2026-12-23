@@ -572,3 +572,9 @@ training or full-cohort extraction artifacts. STOP after P6-A1.
 
 - Frozen pre-diagnostic: `pilot/transfer/icme_r11/r11_common.py`, `r11_task1_audit.py`, `r11_engine.py`, `r11_sweep.py`, `r11_controls.py`, `r11_synthetic_tests.py`, `r11_freeze.py` (manifest-locked before new diagnostics; `R11_PROTOCOL.md`, `R11_FROZEN_CONFIG.json`, audit/synthetic receipt).
 - Additive post-freeze analysis/verification/reporting: `r11_analyze.py` (sweep summaries/CSVs/closure), `r11_controls_analyze.py` (controls/decomposition/J attribution), `r11_independent_verify.py` (fresh independent replay/statistics/public safety/resources; PASS 746/746), `r11_decide.py` (frozen classification application), `r11_figures.py`, `r11_reports.py`, `R11_TECHNICAL_NOTES.md`, `R11_RESOURCE_LEDGER.md`. All public-safe; no private payload/IDs/paths/hashes.
+
+
+## ICME-R12 scripts (2026-12-23)
+
+- Frozen pre-execution: `pilot/transfer/icme_r12/r12_common.py`, `r12_engine.py`, `r12_derive_verify.py`, `r12_synthetic.py`, `r12_synthetic_tests.py`, `r12_retrospective.py` (amended V1 path-relative resolution before R12E; original manifest preserved), `r12_freeze.py`; docs/config/freeze manifest `R12_PROTOCOL.md`, `R12_FROZEN_CONFIG.json`, `R12_PROTOCOL_FREEZE_MANIFEST.json`, `R12_FREEZE_AMENDMENT_V1.md/.json`.
+- Additive post-freeze analysis/verification/reporting: `r12_synthetic_analyze.py` (synthetic aggregation/decision inputs), `r12_coverage.py` (predeclared fixed-design coverage fixture), `r12_retrospective_analyze.py` (frozen-cache validation/real inference), `r12_decide.py`, `r12_figures.py`, `r12_resource_ledger.py`, `r12_independent_verify.py` (fresh independent derivation/replay/summary/safety/resource verification; PASS 75/75), `R12_TECHNICAL_NOTES.md`, `R12_RESOURCE_LEDGER.md`; all public-safe, no private payload/IDs/paths/hashes.
