@@ -1,0 +1,276 @@
+{
+  "created_utc": "2026-12-23T06:09:14Z",
+  "historical_implementation_comparison": [
+    {
+      "NeuroSync_Bench": "sliding-template AAS 21 neighbouring epochs on raw datasets; no correction for ds002725/ds002739 (harmonized only); partial for ds006033; paper notes residual gradient in ds002158/ds003768/ds006033",
+      "dimension": "gradient artifact correction",
+      "historical_P7A1A_ds003768": "MNE GradientRemover AAS window=(4,4), all32 channels at native5000 Hz, edge TRs invalid, no gradient replacement",
+      "historical_P7A2R_v2": "MNE GradientRemover (32,32) selected on synthetic/gradient AAS; protocol not executed on real payload",
+      "historical_R11B_C": "MNE 1.13.2 GradientRemover AAS window=(32,32), tr_tol=1, all non-Status channels, native 1000 Hz, crop [32,n-32), resample200; applied to ds002725 EDF assumed raw",
+      "historical_R11D_XP2": "author BrainVision Analyzer 21-interval sliding average derivative preferred; independent raw verification rail GradientRemover(32,32)",
+      "implication": "window/neighbor count and input artifact state differ materially; ds002725 double-correction provenance must be audited; ds003768 P7A1A (4,4) should be retested under 21-neighbour/NeuroSync-style and/or 32-window with explicit residual audit"
+    },
+    {
+      "NeuroSync_Bench": "optimal basis set (OBS) 3 components for raw full branch; none for harmonized ds002725/ds002739; ds006033 cardiac skipped",
+      "dimension": "BCG correction",
+      "historical_P7A1A_ds003768": "MNE apply_pca_obs n_components=4 (PCA-OBS; synthetic v1 failed neural retention; V2 protocol replacement not re-authorized post-payload); decision table cites rank-1 compute_proj_ecg SSP residual failure on real pilots",
+      "historical_P7A2R_v2": "frozen ssp_rank2 compute_proj_ecg synthetic protocol; no real data",
+      "historical_R11B_C": "MNE compute_proj_ecg SSP rank2; gates post/pre ratio<=0.30 and INPS>=4.0",
+      "implication": "OBS3 vs PCA-OBS4 vs SSP-rank2 are distinct; ds003768 recovery must test OBS3/ICA neural preservation and artifact suppression; ds002725 provenance governs whether any BCG correction is warranted"
+    },
+    {
+      "NeuroSync_Bench": "automatic removal of cardiac and ocular ICA components in raw branch",
+      "dimension": "ICA",
+      "historical_P7_A2P_A2R": "EOG SSP and ECG SSP/OBS synthetic; no automatic ICA removal executed on real payload",
+      "historical_R11B_C_R11D": "no ICA; SSP/qrs gates only; R11D author derivative already filtered/BCG-corrected",
+      "implication": "ICA is new relative to historical EEG-fMRI pipeline; requires independent neural-retention and source/component audit"
+    },
+    {
+      "NeuroSync_Bench": "20 channels including Oz: Fp1,Fp2,F3,F4,C3,C4,P3,P4,O1,O2,F7,F8,T7,T8,P7,P8,Fz,Cz,Pz,Oz; average reference; units uV robust scale; clip\u00b115",
+      "dimension": "channel selection / reference",
+      "historical_P7A1A_ds003768": "30 EEG + EOG+ECG raw, required19 exact names preserved; no re-reference; hardware FCz",
+      "historical_R11B_C_R11D": "standard-19 indexing/order [0,1,10,2,16,3,11,12,4,17,5,13,14,6,18,7,15,8,9]; hardware FCz preserved; no average reference/interpolation; R11D author derivative 64ch -> standard19",
+      "implication": "20-channel average-reference harmonization changes montage/reference and channel count vs standard19 protocol; R11E must freeze whether compatibility is evaluated on common19 with explicit projection relative to hardware reference or a separately justified 20-channel harmonization; cannot silently equate."
+    },
+    {
+      "NeuroSync_Bench": "per-volume marker i->volume i; R128 annotations ds002158/ds003768; TTL in events.tsv ds002725; tolerances/tables; slice reference + slice mean; gap/extra handling; lagged alpha-BOLD check",
+      "dimension": "trigger mapping / timing",
+      "historical_P7A1A_ds003768": "R128 expected ~286 markers at 10500 samples (TR2.1), raw BOLD volume count; bad marker/2000? support failure; no trigger/clock fixed across runs",
+      "historical_R11B_C": "ds002725 events code10 TTL exact2s, 930/932 volumes, Amendment V2 edge-dummy leading m=3/d=4; 16-s history support B360 frames at TR2",
+      "historical_R11D_XP2": "MIpre R128 derivative markers spacing200 samples; BOLD first2 TRs discarded by README/events; derivative frame j maps volume2+j; TR1; 16-s history",
+      "implication": "clock rule must be independently revalidated from raw markers and BOLD volume counts; marker-count equality does not establish correct marker identity; simultaneous handling of slice reference and no slice-timing correction differs from R11D protocol."
+    },
+    {
+      "NeuroSync_Bench": "fMRIPrep24.1.1 MNI152NLin2009cAsym2mm; no slice time/fieldmap-less SDC; nilearn maskers; confounds 24 motion + cosine highpass + WM/CSF; 0.008Hz highpass at native TR; interpolate2s grid; zscore; zero OOF masked",
+      "dimension": "fMRI derivatives / confounds",
+      "historical_R8_R11B_R11D": "direct EPI->MNI (R11B) or T1->MNI + identity-init EPI->T1 composite (R11D, which failed EPI->T1 rigid QC on Pilot A); SimpleITK direct resampling; DiFuMo64 or restricted motor subset; no zero-fill; no fMRIPrep; task nuisance with HRF/motion/trend",
+      "implication": "ds002158 fMRIPrep preproc.nii exists but transform/confound TSV files appear absent in release inventory; must verify usability and define frozen fallback or blocker; zero-fill OOF rule must not be adopted for R11E"
+    },
+    {
+      "NeuroSync_Bench": "default Schaefer400+TianS3 450 labels; also A424, DiFuMo64 maps, Schaefer1000, Brainnetome246; no smoothing/detrending at extraction; validity masks; AUROC retrieval benchmark",
+      "dimension": "atlas / ROI extraction",
+      "historical_R11B_R11D": "DiFuMo64 maps (R8/R11B) or restricted outcome-free motor DiFuMo subset {10,12,17,28,34,44,50,63} with coverage>=0.95 and common mask/no zero-fill (R11D)",
+      "implication": "R11E cohort tiers can prioritize restricted/defined target sets with complete support; paper's zero-filled OOF convention must be rejected; atlas choice is not evidence of dataset qualification"
+    }
+  ],
+  "next_tasks": [
+    "Task2 ds002158 priority recovery with raw continuous EEG + fMRIPrep derivative availability/timing audit; no response-epoched EEG for 16-s histories",
+    "Task3 ds003768 recovery reusing exposed pilots and comparing source-derived NeuroSync OBS3/ICA approach against P7 preprocessing",
+    "Task4 ds002725 provenance audit and double-correction test",
+    "Task5 conditional cohort preparation only after technical gates"
+  ],
+  "official_implementation_status": {
+    "consequence": "Task 1 comparison uses only the paper/appendices and official third-party library documentation; any experimental pipeline in R11E must be independently implemented and frozen as a source-derived approximation, explicitly not claimed to be the unavailable official NeuroSync-Bench implementation.",
+    "evidence": "No code/data/repository URL occurs in the complete PDF, TeX source, bibliography, or arXiv abstract page. GitHub repository search for NeuroSync-Bench/NeuroSync Bench EEG fMRI/2612.10634 returned 0 repositories on 2026-12-23.",
+    "paper_statement": "Code, timing tables, and candidate definitions will be released.",
+    "released": false,
+    "unavailable_components": [
+      "official pipeline package/source code",
+      "versioned code release/tag/commit",
+      "configuration file/default policy entries",
+      "timing tables",
+      "candidate definitions",
+      "processed benchmark arrays",
+      "exact environment/container image",
+      "foundation-model token caches"
+    ]
+  },
+  "paper_pipeline": {
+    "EEG_branch": {
+      "harmonization": "detect/convert units to uV using median robust channel SD; average reference over 20 channels; 0.5\u201345 Hz fourth-order zero-phase Butterworth; resample 200 Hz polyphase; divide by median robust channel SD per run; clip \u00b115.",
+      "harmonize_only_datasets": [
+        "ds002725",
+        "ds002739"
+      ],
+      "harmonize_only_rule": "authors' artifact cleaning kept; no additional gradient/BCG/ICA cleaning; only harmonized.",
+      "partial_dataset": {
+        "ds006033": "authors' pulse-artifact correction kept; cardiac steps skipped; remaining steps applied."
+      },
+      "raw_full_datasets": [
+        "ds002158",
+        "ds002336",
+        "ds003768",
+        "ds006040",
+        "ds007216"
+      ],
+      "residual_gradient_note": "paper reports TR-periodic gradient residue remains in ds002158, ds003768 and ds006033, attributed to correction templates built from markers whose period differs from TR.",
+      "steps": "sliding-template average artifact subtraction with 21 neighbouring epochs (Allen et al. 2000), 0.1\u2013100 Hz filtering, optimal-basis-set BCG correction with 3 components (Niazy et al. 2005), average reference, ICA automatic removal of cardiac and ocular components, resample to 500 Hz, select common 20 channels (Fp1,Fp2,F3,F4,C3,C4,P3,P4,O1,O2,F7,F8,T7,T8,P7,P8,Fz,Cz,Pz,Oz)."
+    },
+    "clock_alignment": {
+      "markers_minus_volumes": {
+        "ds002158": "0",
+        "ds002725": "-6 to +2",
+        "ds003768": "0",
+        "others": "ds002336 -5..+1; ds006040 -1..+2; ds007216 -2..+2; ds006033 +10/+11"
+      },
+      "principle": "one scanner marker emitted once per volume gives acquisition onset; marker i gives volume i; marker-minus-volume tolerance 5 (15 ds006033, 6 ds002725); gaps filled only if integer multiple of TR within 0.25TR; extras/remaining handling documented.",
+      "slice_reference_s": {
+        "ds002158": 0.59,
+        "ds002336": 0.972,
+        "ds002725": "TR/2",
+        "ds002739": "TR/2",
+        "ds003768": 1.01,
+        "ds006033": 0.973,
+        "ds007216": 0.953
+      },
+      "validation": "lagged alpha-power/global-BOLD correlation over -30..+30 s; clock trough expected around 6-8 s; ds002725/ds006033 marker mismatch uncertain.",
+      "volume_markers": {
+        "ds002158": "R128 annotation",
+        "ds002725": "TTL code in events.tsv",
+        "ds002739": "stimulus clock (no volume marker)",
+        "ds003768": "R128 annotation"
+      }
+    },
+    "datasets_in_scope_for_R11E_leads": [
+      {
+        "dataset": "ds002158",
+        "paper_EEG_branch": "full",
+        "paper_EEG_recordings": 117,
+        "paper_ROI_runs": 136,
+        "paper_TR_s": 1.28,
+        "paper_distributed_EEG": "raw",
+        "paper_fMRI_branch": "fMRIPrep",
+        "paper_hours": 15.1,
+        "paper_role": "simultaneous perceptual decision",
+        "paper_runs_included": 114,
+        "paper_subjects": 20,
+        "paper_timing": "R128; marker-volume 0; slice ref 0.590 s",
+        "paper_version": "1.0.2"
+      },
+      {
+        "dataset": "ds003768",
+        "paper_EEG_branch": "full",
+        "paper_EEG_recordings": 254,
+        "paper_ROI_runs": 255,
+        "paper_TR_s": 2.1,
+        "paper_distributed_EEG": "raw",
+        "paper_fMRI_branch": "fMRIPrep",
+        "paper_hours": 57.0,
+        "paper_role": "simultaneous rest/sleep",
+        "paper_runs_included": 250,
+        "paper_subjects": 33,
+        "paper_timing": "R128; marker-volume 0; slice ref 1.010 s",
+        "paper_version": "1.0.0"
+      },
+      {
+        "dataset": "ds002725",
+        "paper_EEG_branch": "harmonize only",
+        "paper_EEG_recordings": 105,
+        "paper_ROI_runs": 104,
+        "paper_TR_s": 2.0,
+        "paper_distributed_EEG": "artifact-corrected",
+        "paper_fMRI_branch": "fMRIPrep",
+        "paper_hours": 20.8,
+        "paper_role": "simultaneous affective music",
+        "paper_runs_included": 102,
+        "paper_subjects": 21,
+        "paper_timing": "TTL code in events.tsv; marker-volume -6..+2; slice ref TR/2; uncertain offset",
+        "paper_version": "1.0.0"
+      }
+    ],
+    "design": "16 OpenNeuro EEG-fMRI accessions (8 simultaneous, 8 weakly paired); seven-stage single-config pipeline (inspect, inventory, bids, fmriprep, eeg, roi, atlas); source-aware EEG branch; leakage-aware same-run retrieval benchmark; humans/conditions/seed controls.",
+    "excluded_corpus_entry_relevant": "ds002338 (XP2) excluded by NeuroSync-Bench because ROI series had zero variance in all fMRI runs; consistent with R11D no-go, not a recovery lead.",
+    "fMRI_branch": "fMRIPrep 24.1.1, MNI152NLin2009cAsym 2 mm, no surface reconstruction, no slice-timing correction, no fieldmap-less distortion correction; ds002739 author-preprocessed BOLD used directly with no confound regression. ROI extraction: nilearn label/maps maskers resampled to BOLD grid, no smoothing/detrend/standardization; confound strategy {motion, high-pass, WM/CSF}: 24 motion parameters, discrete-cosine high-pass, mean WM+CSF. ROI series: mean removal, 0.008 Hz zero-phase second-order Butterworth high-pass at native TR, linear interpolation to 2 s grid from volume-0 reference time, z-score per run; out-of-FOV ROIs set to zero with validity mask (models receive zeros)."
+  },
+  "primary_source": {
+    "artifacts": [
+      {
+        "bytes": 42948,
+        "name": "arXiv abstract HTML",
+        "sha256": "40c20d9d71b0158f6838aa3bd35138984f33fbb54ebfa380339e0fd30c226eda",
+        "url": "https://arxiv.org/abs/2612.10634"
+      },
+      {
+        "bytes": 756315,
+        "name": "arXiv PDF",
+        "sha256": "417b0b3b8dac8d3ebfa989b17a20231240ba2f8ac61a810bb4697f5a5d7fc539",
+        "url": "https://arxiv.org/pdf/2612.10634"
+      },
+      {
+        "bytes": 426298,
+        "name": "arXiv source archive",
+        "sha256": "3da6c6a5a1dac6c0290c7c6328d78ad55e0489a0dcda64dc020cff44e388eca8",
+        "url": "https://arxiv.org/e-print/2612.10634"
+      },
+      {
+        "bytes": 104027,
+        "name": "main.tex extracted from source archive",
+        "sha256": "dde470fd18c487f955db55972fae1b48f660b987f6661429753929c4c8bc7fdc",
+        "url": "https://arxiv.org/e-print/2612.10634"
+      },
+      {
+        "bytes": 27785,
+        "name": "main.bib extracted from source archive",
+        "sha256": "cf968614b87fc5495fa32b6042faae8bfc690a6bb66fd0627e6d78546182b9e7",
+        "url": "https://arxiv.org/e-print/2612.10634"
+      },
+      {
+        "bytes": 163188,
+        "name": "pdftotext complete preprint+appendices",
+        "sha256": "b640c078d172ffbaa0039e02b964a52c71c1013140b1b5a308948a01907625ee",
+        "url": "https://arxiv.org/pdf/2612.10634"
+      }
+    ],
+    "arxiv_pdf_url": "https://arxiv.org/pdf/2612.10634",
+    "arxiv_source_url": "https://arxiv.org/e-print/2612.10634",
+    "arxiv_url": "https://arxiv.org/abs/2612.10634",
+    "citation": "Kim, D., Oh, G., Chung, H., & Kim, B.-H. NeuroSync-Bench: A Leakage-Aware Benchmark for Simultaneous EEG-fMRI Representation Learning. arXiv:2612.10634v1 [q-bio.NC], submitted 2026-12-07.",
+    "doi": "https://doi.org/10.48550/arXiv.2612.10634",
+    "read_scope": "complete main text, tables, references and all appendices (corpus, pipeline, EEG preprocessing, clock alignment, retrieval protocol, model details, foundation models, additional results, implementation/reproducibility)."
+  },
+  "provider_release_cross_checks": {
+    "ds002158": {
+      "R11D_inventory": {
+        "T1w_json": 19,
+        "T1w_nifti": 0,
+        "bytes": 459937925722,
+        "eegprep_fdt_set": 40,
+        "files": 1340,
+        "fmriprep_events_tsv": 118,
+        "fmriprep_headmove_txt": 117,
+        "fmriprep_preproc_nii": 118,
+        "raw_events": 119,
+        "raw_main_BOLD_runs": 118,
+        "raw_main_EEG_runs": 119,
+        "raw_rest_BOLD_runs": 20
+      },
+      "agrees_paper_version": true,
+      "commit": "56cd59a3022ed6a402e851867d9150da26e8c028",
+      "historical_TR_conflict": "P7A0 matrix recorded main-task TR 2.0 s; actual subject-level BOLD JSON sidecars all TR 1.28 s (118/118) and paper reports 1.28 s.",
+      "provider_latest_tag": "1.0.2"
+    },
+    "ds002725": {
+      "agrees_paper_version": true,
+      "commit": "ee0e53a63685c3f9c55aedfee1a89456f64412cc",
+      "note": "R11B inventory 21 participants,105/105 paired runs; NeuroSync included102+2 marker mismatch+1 no EEG/events.",
+      "provider_latest_tag": "1.0.0"
+    },
+    "ds003768": {
+      "agrees_paper_version": false,
+      "commit": "a3b1ccbc491ab764618bda8611311eb710ebbe38",
+      "note": "provider has tags 1.0.0..1.0.13; P7A1A exposed pilots pinned v1.0.13 commit a3b1...; paper may have used an earlier release/label; counts must be verified against actual pinned provider release.",
+      "paper_cites": "v1.0.0",
+      "provider_latest_tag": "1.0.13"
+    }
+  },
+  "schema": "icme-r11e-task1-source-audit-v1",
+  "scope_guards": {
+    "metadata_and_public_literature_only": true,
+    "no_author_contact_or_restricted_access": true,
+    "no_fitting_prediction_or_outcome_inspection": true,
+    "no_neural_signal_payload_processed_or_acquired_in_task1": true,
+    "public_safe_aggregate_sources_only": true
+  },
+  "source_discrepancies_and_open_questions": [
+    "Official NeuroSync-Bench code/config/release unavailable; paper says will be released.",
+    "Paper cites ds003768 v1.0.0 but provider latest tag is v1.0.13 and prior exposed P7A1A pilots pinned v1.0.13; release-specific counts must be verified.",
+    "Paper cites ds002158 TR1.28 and provider sidecars all show1.28, contradicting historical P7A0 matrix entry TR2.0.",
+    "Paper labels ds002725 artifact-corrected/harmonize-only, whereas R11B/C treated its EDF as raw and applied gradient/BCG correction; provenance/double-correction audit is mandatory.",
+    "Paper's ds002158/ds003768 residual-gradient note (template built from markers whose period differs from TR) must be checked against actual raw markers and signal spectra; marker count equality alone is insufficient.",
+    "Paper's fMRIPrep pipeline expects motion/cosine/WM/CSF confounds, but ds002158 S3 inventory shows only preproc.nii, events.tsv and headmove.txt under derivatives/fmriprep (no confounds/transforms); must verify whether this is a release limitation.",
+    "Paper's out-of-FOV zero-filled ROI convention conflicts with R11E no-zero-filled-anatomy requirement.",
+    "NeuroSync-Bench excludes ds002338 XP2 due zero ROI variance; R11D already found XP2 unqualified; no recovery lead."
+  ],
+  "stage": "ICME-R11E Task 1 \u2014 new primary-source investigation",
+  "stop": "Explicit STOP after ICME-R11E; no external scientific experiment or manuscript drafting."
+}
