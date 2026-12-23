@@ -1,0 +1,383 @@
+{
+  "schema_version": "paper_a_a2s7b_math_verification_receipt_v1",
+  "status": "A2S7B_MATH_VERIFIED",
+  "date": "2026-12-23",
+  "starting_head": "fef4a64c1cf198f3e583415f1ddefa0ada0eb904",
+  "official_emap": {
+    "commit": "b14bed3dbb4b2bba417fa4974f113506e596483c",
+    "reference_file": "EMAP_EMNLP2020/emap.py",
+    "sha256": "7596430f0e66883bde53310c8c85ca15809abfdaa5e2f99db638248ebc82014e"
+  },
+  "checks_total": 10,
+  "checks_passed": 10,
+  "all_checks_passed": true,
+  "checks": [
+    {
+      "check": "official_emap_pin_and_grid_parity",
+      "passed": true,
+      "detail": {
+        "sha256": "7596430f0e66883bde53310c8c85ca15809abfdaa5e2f99db638248ebc82014e",
+        "max_abs_diff": 0.0
+      }
+    },
+    {
+      "check": "proposed_distribution_full_support_fixed_marginals_zero_correlation",
+      "passed": true,
+      "detail": {
+        "theta_grid": [
+          -1.4,
+          -1.35,
+          -1.0,
+          -0.5,
+          0.0,
+          0.5,
+          1.0,
+          1.35,
+          1.4
+        ],
+        "min_probability": 0.011111111111111127,
+        "max_marginal_or_norm_error": 2.220446049250313e-16,
+        "max_abs_E_XZ": 1.3877787807814457e-17,
+        "max_abs_E_X2Z_minus_2theta_over_9": 5.551115123125783e-17
+      }
+    },
+    {
+      "check": "proposed_distribution_boundary_strict_theta_lt_1p5",
+      "passed": true,
+      "detail": {
+        "min_prob_theta_1.5": 0.0,
+        "min_prob_theta_1.6": -0.011111111111111108
+      }
+    },
+    {
+      "check": "product_emap_and_joint_projection_formulas_exact",
+      "passed": true,
+      "detail": {
+        "max_product_emap_abs": 0.0,
+        "max_joint_ls_coefficient_error": 2.220446049250313e-16
+      }
+    },
+    {
+      "check": "exact_population_risk_formulas_verified_exhaustively",
+      "passed": true,
+      "detail": {
+        "n_parameter_combinations": 448,
+        "max_abs_risk_error": 4.440892098500626e-16
+      }
+    },
+    {
+      "check": "proposed_point_beta1_theta1p35_gamma1p5_exact_values",
+      "passed": true,
+      "detail": {
+        "beta": 1.0,
+        "theta": 1.35,
+        "gamma": 1.5,
+        "NLL_f": 0.6779511756740373,
+        "NLL_D2": 0.6931471805599453,
+        "NLL_D3": 0.6146093479935253,
+        "NLL_A_oracle_additive": 0.547750102648173,
+        "D3_intercept": 0.0,
+        "D3_slope_X": 0.45,
+        "D3_slope_Z": 0.0,
+        "L_D2": 0.015196004885907999,
+        "L_D3": -0.063341827680512,
+        "U": -0.13020107302586426,
+        "G_D2": 0.14539707791177225,
+        "G_D3": 0.06685924534535226,
+        "D3_minus_D2_risk": -0.07853783256642,
+        "E_XZ": 0.0,
+        "E_X2Z": 0.30000000000000004
+      }
+    },
+    {
+      "check": "parameter_region_scan_and_L_D2_analytic_threshold",
+      "passed": true,
+      "detail": {
+        "region_counts": {
+          "grid_beta_theta_gamma": {},
+          "strict_D2_pos_D3_neg": 15552,
+          "practical_D2_pos_D3_neg": 9332,
+          "strict_D2_neg_D3_pos": 0,
+          "total": 169275
+        },
+        "L_D2_threshold_checks": [
+          {
+            "beta": 1.0,
+            "gamma": 1.5,
+            "theta_threshold_L_D2_pos": 1.1346740619517228,
+            "L_at_threshold": 0.0,
+            "L_slightly_below": -0.0007057210582080975
+          },
+          {
+            "beta": 0.5,
+            "gamma": 1.5,
+            "theta_threshold_L_D2_pos": 0.584363151425967,
+            "L_at_threshold": 0.0,
+            "L_slightly_below": -0.00035286052910404875
+          },
+          {
+            "beta": 1.0,
+            "gamma": 2.5,
+            "theta_threshold_L_D2_pos": 0.8495826252004117,
+            "L_at_threshold": 0.0,
+            "L_slightly_below": -0.0009425373777305762
+          }
+        ]
+      }
+    },
+    {
+      "check": "boundary_cases_no_reversal_at_theta0_beta0_gamma0_negative_theta",
+      "passed": true,
+      "detail": {
+        "theta0_beta1_gamma1.5": {
+          "NLL_f": 0.7732235185321303,
+          "L_D2": -0.08007633797218505,
+          "L_D3": -0.08007633797218505,
+          "strict_reversal": false
+        },
+        "beta0_gamma1.5": {
+          "NLL_f": 0.6931471805599453,
+          "L_D2": 0.0,
+          "L_D3": 0.0,
+          "strict_reversal": false
+        },
+        "gamma0_beta1_theta1.35": {
+          "NLL_f": 0.7732235185321303,
+          "L_D2": -0.08007633797218505,
+          "L_D3": -0.06334182768051189,
+          "strict_reversal": false
+        },
+        "theta_neg1.35_beta1_gamma1.5": {
+          "NLL_f": 0.8684958613902235,
+          "L_D2": -0.17534868083027821,
+          "L_D3": -0.063341827680512,
+          "strict_reversal": false
+        },
+        "theta1.4_beta1_gamma1.5": {
+          "NLL_f": 0.6744225703829967,
+          "L_D2": 0.01872461017694871,
+          "L_D3": -0.062090515420255565,
+          "strict_reversal": true
+        }
+      }
+    },
+    {
+      "check": "generalized_distribution_moment_identities",
+      "passed": true,
+      "detail": {
+        "max_abs_error": 5.551115123125783e-17,
+        "family": "P_{a,b}(x,z)=[1+z(a x+b(x^2-2/3))]/6"
+      }
+    },
+    {
+      "check": "population_optimal_additive_and_bilinear_verification_proposed_point",
+      "passed": true,
+      "detail": {
+        "A_star_coeff": [
+          -5.928996069067497e-16,
+          1.4999999999999991,
+          -1.3165622297129755e-16
+        ],
+        "B_star_coeff": [
+          3.3555868147343644e-15,
+          1.5000000000078813,
+          -3.934425568729565e-15,
+          2.3077207552543036e-13
+        ],
+        "A_star_grad_inf": 1.0107655453358196e-16,
+        "B_star_grad_inf": 7.939542541931151e-13,
+        "NLL_A_star_fit": 0.547750102648173,
+        "NLL_B_star_fit": 0.547750102648173,
+        "NLL_A_star_exact": 0.547750102648173,
+        "NLL_B_star_true_logit": 0.6779511756740373
+      }
+    }
+  ],
+  "proposed_check": {
+    "beta": 1.0,
+    "theta": 1.35,
+    "gamma": 1.5,
+    "NLL_f": 0.6779511756740373,
+    "NLL_D2": 0.6931471805599453,
+    "NLL_D3": 0.6146093479935253,
+    "NLL_A_oracle_additive": 0.547750102648173,
+    "D3_intercept": 0.0,
+    "D3_slope_X": 0.45,
+    "D3_slope_Z": 0.0,
+    "L_D2": 0.015196004885907999,
+    "L_D3": -0.063341827680512,
+    "U": -0.13020107302586426,
+    "G_D2": 0.14539707791177225,
+    "G_D3": 0.06685924534535226,
+    "D3_minus_D2_risk": -0.07853783256642,
+    "E_XZ": 0.0,
+    "E_X2Z": 0.30000000000000004
+  },
+  "parameter_region_summary": {
+    "region_counts": {
+      "grid_beta_theta_gamma": {},
+      "strict_D2_pos_D3_neg": 15552,
+      "practical_D2_pos_D3_neg": 9332,
+      "strict_D2_neg_D3_pos": 0,
+      "total": 169275
+    },
+    "grid_note": "beta in [-3,3] 61 pts x theta in (-1.5,1.5) 75 pts x gamma in [-3,3] 37 pts",
+    "L_D2_positive_condition": "for beta,gamma>0: theta > 6*ln(cosh(beta/2))/(beta*tanh(gamma/2)); otherwise sign follows exact formula",
+    "L_D3_negative_condition": "exact condition C(gamma,beta*theta/3) < (3/2)*ln(2 cosh(beta/2)) - (beta*theta/6)*tanh(gamma/2), equivalently L_D3<0",
+    "symmetry": "R_f, R_D3, L_D2, L_D3 depend on beta*theta together with |beta|; flipping both beta and theta leaves them unchanged."
+  },
+  "boundary_cases": {
+    "theta0_beta1_gamma1.5": {
+      "NLL_f": 0.7732235185321303,
+      "L_D2": -0.08007633797218505,
+      "L_D3": -0.08007633797218505,
+      "strict_reversal": false
+    },
+    "beta0_gamma1.5": {
+      "NLL_f": 0.6931471805599453,
+      "L_D2": 0.0,
+      "L_D3": 0.0,
+      "strict_reversal": false
+    },
+    "gamma0_beta1_theta1.35": {
+      "NLL_f": 0.7732235185321303,
+      "L_D2": -0.08007633797218505,
+      "L_D3": -0.06334182768051189,
+      "strict_reversal": false
+    },
+    "theta_neg1.35_beta1_gamma1.5": {
+      "NLL_f": 0.8684958613902235,
+      "L_D2": -0.17534868083027821,
+      "L_D3": -0.063341827680512,
+      "strict_reversal": false
+    },
+    "theta1.4_beta1_gamma1.5": {
+      "NLL_f": 0.6744225703829967,
+      "L_D2": 0.01872461017694871,
+      "L_D3": -0.062090515420255565,
+      "strict_reversal": true
+    }
+  },
+  "failed_conjectures": [
+    {
+      "conjecture": "Fixed uniform marginals and zero linear correlation E[XZ]=0 imply zero product-marginal/joint projection discrepancy or no diagnostic sign reversal.",
+      "counterexample": "The proposed distribution has E[XZ]=0 and full support yet E[X^2 Z]=2 theta/9 != 0, giving joint LS projection beta theta X/3 and a sign reversal at beta=1, theta=1.35, gamma=1.5.",
+      "evidence": {
+        "beta": 1.0,
+        "theta": 1.35,
+        "gamma": 1.5,
+        "NLL_f": 0.6779511756740373,
+        "NLL_D2": 0.6931471805599453,
+        "NLL_D3": 0.6146093479935253,
+        "NLL_A_oracle_additive": 0.547750102648173,
+        "D3_intercept": 0.0,
+        "D3_slope_X": 0.45,
+        "D3_slope_Z": 0.0,
+        "L_D2": 0.015196004885907999,
+        "L_D3": -0.063341827680512,
+        "U": -0.13020107302586426,
+        "G_D2": 0.14539707791177225,
+        "G_D3": 0.06685924534535226,
+        "D3_minus_D2_risk": -0.07853783256642,
+        "E_XZ": 0.0,
+        "E_X2Z": 0.30000000000000004
+      }
+    },
+    {
+      "conjecture": "The mixed-third-moment mechanism produces a D2-to-D3 sign reversal for all nonzero theta, beta, gamma.",
+      "counterexample": "The sign depends on the product beta*theta, gamma, and magnitude; boundary cases theta=0, beta=0, gamma=0, or theta<0 do not show the stated positivity pattern, and L_D2>0 requires an explicit magnitude threshold.",
+      "evidence": {
+        "region_counts": {
+          "grid_beta_theta_gamma": {},
+          "strict_D2_pos_D3_neg": 15552,
+          "practical_D2_pos_D3_neg": 9332,
+          "strict_D2_neg_D3_pos": 0,
+          "total": 169275
+        },
+        "boundary_cases": {
+          "theta0_beta1_gamma1.5": {
+            "NLL_f": 0.7732235185321303,
+            "L_D2": -0.08007633797218505,
+            "L_D3": -0.08007633797218505,
+            "strict_reversal": false
+          },
+          "beta0_gamma1.5": {
+            "NLL_f": 0.6931471805599453,
+            "L_D2": 0.0,
+            "L_D3": 0.0,
+            "strict_reversal": false
+          },
+          "gamma0_beta1_theta1.35": {
+            "NLL_f": 0.7732235185321303,
+            "L_D2": -0.08007633797218505,
+            "L_D3": -0.06334182768051189,
+            "strict_reversal": false
+          },
+          "theta_neg1.35_beta1_gamma1.5": {
+            "NLL_f": 0.8684958613902235,
+            "L_D2": -0.17534868083027821,
+            "L_D3": -0.063341827680512,
+            "strict_reversal": false
+          },
+          "theta1.4_beta1_gamma1.5": {
+            "NLL_f": 0.6744225703829967,
+            "L_D2": 0.01872461017694871,
+            "L_D3": -0.062090515420255565,
+            "strict_reversal": true
+          }
+        }
+      }
+    },
+    {
+      "conjecture": "A joint linear projection D3 of the teacher equals supervised additive retraining or is always predictively better than both f and D2.",
+      "counterexample": "D3 is a least-squares logit projection, not risk minimization: at the proposed point NLL(D3)=0.6146 > NLL(A*)=0.5478 (G_D3=+0.0669), and parameter regions exist where L_D3>0 (projection worsens over f) and where D3 is worse than D2.",
+      "evidence": {
+        "proposed": {
+          "beta": 1.0,
+          "theta": 1.35,
+          "gamma": 1.5,
+          "NLL_f": 0.6779511756740373,
+          "NLL_D2": 0.6931471805599453,
+          "NLL_D3": 0.6146093479935253,
+          "NLL_A_oracle_additive": 0.547750102648173,
+          "D3_intercept": 0.0,
+          "D3_slope_X": 0.45,
+          "D3_slope_Z": 0.0,
+          "L_D2": 0.015196004885907999,
+          "L_D3": -0.063341827680512,
+          "U": -0.13020107302586426,
+          "G_D2": 0.14539707791177225,
+          "G_D3": 0.06685924534535226,
+          "D3_minus_D2_risk": -0.07853783256642,
+          "E_XZ": 0.0,
+          "E_X2Z": 0.30000000000000004
+        },
+        "region_counts": {
+          "grid_beta_theta_gamma": {},
+          "strict_D2_pos_D3_neg": 15552,
+          "practical_D2_pos_D3_neg": 9332,
+          "strict_D2_neg_D3_pos": 0,
+          "total": 169275
+        }
+      }
+    },
+    {
+      "conjecture": "Finite-sample risk ordering is determined by logit projection geometry alone.",
+      "counterexample": "Logit LS projection differs from logistic risk projection; population risk uses sigmoid nonlinearity and true labels, so logit discrepancies and predictive-risk discrepancies must be evaluated separately (deferred to Tasks 2-3 protocol).",
+      "evidence": {
+        "D3_vs_oracle_gap": 0.06685924534535226
+      }
+    }
+  ],
+  "assumptions_and_limits": [
+    "Discrete finite-support distribution on six cells with strict full support |theta|<1.5; boundary theta=1.5 sets one cell probability to zero and |theta|>1.5 is invalid.",
+    "f=beta X Z is a fixed scalar-logit binary teacher; ground-truth labels follow sigmoid(gamma X); D2 is product-marginal EMAP under uniform marginals; D3 is exact population least-squares projection onto [1,X,Z]; A* is the population-optimal additive logistic predictor on [1,X,Z] (equal to gamma X here).",
+    "L=NLL(D2)-NLL(f); U=NLL(A*)-NLL(f); G=NLL(P)-NLL(A*)=L-U. Fixed teachers, population-optimal predictors, and finite-sample fitted learners are distinct estimands and are not conflated.",
+    "The construction is a synthetic diagnostic showing mixed-third-moment projection geometry; it is not evidence about real datasets or a claim of unverified novelty. It extends the A2-S7A joint/product moment identity and is related to product-marginal EMAP (Hessel & Lee) and functional ANOVA scope boundaries (Lengerich et al.)."
+  ],
+  "timing": {
+    "math_verify_cpu_s": 0.7240759999999999,
+    "math_verify_wall_s": 0.8690793514251709
+  },
+  "stop_boundary": "Task 1 gate only; Task 2 protocol freeze and synthetic experiments follow; STOP after A2-S7B."
+}
