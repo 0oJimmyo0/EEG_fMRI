@@ -1,9 +1,12 @@
 {
-  "created_utc": "2026-12-23T01:23:38Z",
+  "no_r12_or_manuscript_drafting": true,
+  "pre_diagnostic_freeze_commit": "42ea1460a30ffb351b6bb4f637d91935c0e8a56f",
+  "r10_frozen_artifacts_preserved": true,
   "schema": "icme-r11-task-progress-v1",
   "stage": "ICME-R11",
   "starting_head": "2dc07b088c270f14a543bfa918c0cc53ed22fe08",
-  "status": "PRE_DIAGNOSTIC_FROZEN",
+  "status": "COMPLETE_STOP_AFTER_ICME_R11",
+  "stop_after": "ICME-R11",
   "tasks": {
     "Task1_interpretation_and_reversal_audit": {
       "artifacts": [
@@ -13,13 +16,54 @@
       "status": "complete"
     },
     "Task2_readout_sweep": {
-      "status": "frozen_pending_execution"
+      "artifacts": [
+        "R11_SWEEP_ANALYSIS_SUMMARY.json",
+        "R11_SWEEP_ABSOLUTE_PERFORMANCE.csv",
+        "R11_SWEEP_INTERACTIONS.csv",
+        "R11_SWEEP_DIAGNOSTICS.csv"
+      ],
+      "n_allocations_per_rho": 5040,
+      "n_rho": 5,
+      "n_shards": 140,
+      "status": "complete"
     },
     "Task3_decomposition_controls": {
-      "status": "frozen_pending_execution"
+      "artifacts": [
+        "R11_CONTROLS_ANALYSIS_SUMMARY.json",
+        "R11_EVAL_SHIFT_CURVES.csv",
+        "R11_TRAIN_EVAL_SHIFT_CURVES.csv",
+        "R11_PARTICIPANT_SHIFT_CONTROLS.csv",
+        "R11_SYNTHETIC_NULL_CONTROLS.csv",
+        "R11_KNOWN_SIGNAL_CONTROLS.csv",
+        "R11_READOUT_DIFFERENCE_DECOMPOSITION.csv"
+      ],
+      "modes": [
+        "eval_shift",
+        "train_eval_new",
+        "pshift",
+        "synth_null",
+        "known_signal"
+      ],
+      "n_shards_per_mode": 140,
+      "status": "complete"
     },
-    "Task4_independent_verification": {
-      "status": "pending"
+    "Task4_independent_verification_and_reporting": {
+      "artifacts": [
+        "R11_INDEPENDENT_VERIFICATION_RECEIPT.json",
+        "R11_SCIENTIFIC_DECISION.json",
+        "FINAL_R11_REPORT.md",
+        "R11_FIG_readout_sweep.png",
+        "R11_FIG_absolute_nmse.png",
+        "R11_FIG_temporal_controls.png",
+        "R11_FIG_decomposition.png",
+        "R11_RESOURCE_LEDGER.md",
+        "R11_TECHNICAL_NOTES.md"
+      ],
+      "n_checks": 746,
+      "n_failed": 0,
+      "status": "complete",
+      "verification_status": "PASS"
     }
-  }
+  },
+  "updated_utc": "2026-12-23T03:31:42Z"
 }

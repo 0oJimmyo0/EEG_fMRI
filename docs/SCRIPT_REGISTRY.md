@@ -567,3 +567,8 @@ training or full-cohort extraction artifacts. STOP after P6-A1.
 - `pilot/transfer/icme_r10/r10_reports.py` — public-safe final report/decision/CSV/resource-ledger/task-progress generator.
 
 - `pilot/transfer/icme_r10/r10_stats_v2.py`, `r10_analyze_v2.py`, `R10_REPAIR_RECORD.md` — versioned repair 005 fixing bootstrap percentile indexing (`x[boot_idx].mean`) while preserving frozen originals, point estimates, t/sign-flip/Holm tests and classifications.
+
+## ICME-R11 scripts (2026-12-23)
+
+- Frozen pre-diagnostic: `pilot/transfer/icme_r11/r11_common.py`, `r11_task1_audit.py`, `r11_engine.py`, `r11_sweep.py`, `r11_controls.py`, `r11_synthetic_tests.py`, `r11_freeze.py` (manifest-locked before new diagnostics; `R11_PROTOCOL.md`, `R11_FROZEN_CONFIG.json`, audit/synthetic receipt).
+- Additive post-freeze analysis/verification/reporting: `r11_analyze.py` (sweep summaries/CSVs/closure), `r11_controls_analyze.py` (controls/decomposition/J attribution), `r11_independent_verify.py` (fresh independent replay/statistics/public safety/resources; PASS 746/746), `r11_decide.py` (frozen classification application), `r11_figures.py`, `r11_reports.py`, `R11_TECHNICAL_NOTES.md`, `R11_RESOURCE_LEDGER.md`. All public-safe; no private payload/IDs/paths/hashes.
