@@ -3,14 +3,14 @@
   "stage": "ICME-R11E",
   "branch": "codex/t0-transfer-r11b",
   "starting_head": "8fdff2ca35aba89ab5a8147ae96bb3812f54fa69",
-  "status": "IN_PROGRESS_TASK1_COMPLETE",
+  "status": "IN_PROGRESS_TASK1_AND_TASK2_FROZEN",
   "tasks": {
     "task1_source_audit": {
       "status": "COMPLETE_VERIFIED",
       "verification": {
         "status": "PASS",
-        "n_checks": 19,
-        "n_pass": 19
+        "n_checks": 16,
+        "n_pass": 16
       },
       "deliverables": [
         "R11E_TASK1_SOURCE_AUDIT.json",
@@ -20,7 +20,24 @@
       "signal_payload_processed": false
     },
     "task2_ds002158_recovery": {
-      "status": "NOT_STARTED"
+      "status": "FROZEN_SYNTHETIC_PASS_AWAITING_PILOTS",
+      "deliverables": [
+        "R11E_TASK2_DS002158_METADATA_AUDIT.json",
+        "R11E_TASK2_DS002158_METADATA_AUDIT.md",
+        "R11E_DS002158_FROZEN_CONFIG.json",
+        "R11E_DS002158_TECHNICAL_PROTOCOL_V1.md",
+        "R11E_DS002158_FREEZE_MANIFEST.json",
+        "R11E_DS002158_PILOT_ORDER_SUMMARY.json",
+        "R11E_DS002158_SYNTHETIC_QUALIFICATION_RESULTS.json"
+      ],
+      "synthetic": {
+        "status": "PASS",
+        "fixtures": 2,
+        "seeds": [
+          5101,
+          5102
+        ]
+      }
     },
     "task3_ds003768_recovery": {
       "status": "NOT_STARTED"

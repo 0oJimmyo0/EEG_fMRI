@@ -1,0 +1,5 @@
+# ICME-R11E ds002158 Pre-Freeze Development Record
+
+- Metadata audit completed before signal payload: TR=1.28 s confirmed; strict metadata pool 111 main runs/20 participants; fMRIPrep normalized preproc.nii present (121×145×121 1.5 mm) but no transform/confound TSV; 6-column headmove proxy; T1w NIfTI absent; reference provenance unresolved (VHDR blank/no eeg.json/README).
+- Initial pre-freeze synthetic development used MNE `apply_pca_obs(n_components=3)` (NeuroSync-style OBS3 approximation). On deterministic synthetic fixture it reduced neural retention (broadband slope ~0.66, alpha slope ~0.47, below 0.85–1.15 target) while artifact gates passed; this matches historical P7A1A OBS4 neural-preservation concern.
+- Therefore, before freezing any protocol or acquiring participant signal data, protocol selects official MNE 1.13.2 `compute_proj_ecg` **SSP rank-2** (same validated primitive as R11B/R11D; source-backed) with AAS21 + ICA. Final frozen synthetic qualification PASS 2/2 seeds (5101, 5102) for gradient/QRS/BCG-ratio/INPS/channel-QC/support/B360/neural-retention gates. OBS3 rejected and recorded; no participant payload viewed prior to freeze.
