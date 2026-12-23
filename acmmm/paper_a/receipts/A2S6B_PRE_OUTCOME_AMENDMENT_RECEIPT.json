@@ -1,0 +1,50 @@
+{
+  "schema_version": "paper_a_a2s6b_pre_outcome_amendment_receipt_v1",
+  "status": "A2S6B_PRE_OUTCOME_IMPLEMENTATION_AMENDMENT_VERIFIED",
+  "date": "2026-12-23",
+  "starting_head": "92c76d52518dffee9996c3ab4593c1cae3a484af",
+  "issue": "Initial frozen training attempt (attempt 2) exposed that official MultiBench LowRankTensorFusion stores fusion_weights/fusion_bias/factors as unregistered Tensor/non-parameter attributes on CUDA under PyTorch 2.12; A2-S6B's initial adapter registered only factors, leaving fusion weights unregistered/frozen and parameter count below frozen budget. Training was canceled immediately after partial outputs, before any projection or statistical outcome analysis; partial outputs quarantined externally under superseded_bug_v1/ and logs preserved. Initial training attempt 1 also failed before model creation due config key lookup (init_seeds nested under design); fixed and freeze receipt refreshed pre-outcome.",
+  "fix": "LRTFAdapter now re-registers value-identical nn.Parameter objects for factors, fusion_weights and fusion_bias on the same official module without changing forward math, and build_model asserts exact parameter counts against frozen capacity table on CPU and CUDA. GPU smoke verified all architectures/specs state keys, counts and finite forward; synthetic controls re-run after fix; freeze receipt v3 records current code/config hashes before fresh training run. No model selection, architecture class, capacity target, optimizer, projections, statistical families, thresholds or config values changed.",
+  "no_projection_or_statistical_outcome_analyzed_before_amendment": true,
+  "training_restarted_from_clean_caches": true,
+  "quarantined_partial_outputs_location": "external_stage/superseded_bug_v1/ (never used in final results)",
+  "preserved_failed_logs": [
+    {
+      "name": "logs_v1/a2s6b_train__attempt0001.log",
+      "sha256": "0f9997d2f532855b70b3be6bd9bb91082ca3b4dc8f005fcef554d7f2e68e32af"
+    },
+    {
+      "name": "logs_v1/a2s6b_train__attempt0002.log",
+      "sha256": "4893705ebf75940e0a583bd44f877464ff3ee97661157a46c0fdbfe67de27374"
+    },
+    {
+      "name": "logs_v1/a2s6b_gpu_smoke__attempt0001.log",
+      "sha256": "85d578a6fadff0fab03fc9e02fe50f80fc06df6e589ceec0fc32a6b7c12e3517"
+    },
+    {
+      "name": "logs_v1/a2s6b_synthetic_controls__attempt0001.log",
+      "sha256": "66d540762c12297017a2ef8096fa3a57c7f7dc6ab8fc604525b22ff81b310f6b"
+    },
+    {
+      "name": "logs_v1/a2s6b_synthetic_controls__attempt0002.log",
+      "sha256": "171c152830cd39f1a83ef944be393ee03f84efd860d85f35866f05deb3b7b967"
+    },
+    {
+      "name": "logs_v1/a2s6b_synthetic_controls__attempt0003.log",
+      "sha256": "ec48e35ffb70b631bdb281e5be9d43b9aad604e4e63f1909862a3228b261e00b"
+    }
+  ],
+  "superseded_private_freeze_receipts": [
+    {
+      "file": "A2S6B_PROTOCOL_FREEZE_RECEIPT_SUPERSEDED_V1.json",
+      "sha256": "76b77181579707b2a3dd44d573a728263efb8ca06f821c807ec03b8fd090a567"
+    },
+    {
+      "file": "A2S6B_PROTOCOL_FREEZE_RECEIPT_SUPERSEDED_V2.json",
+      "sha256": "c9abb96df5533a8598e751e1f39b5b697abb24cb2b390d6dec3633e68d828681"
+    }
+  ],
+  "current_freeze_receipt_sha256": "6f7919f90a23584305c0852903a5edafdf76b07e5aed33bfeac36918598cee52",
+  "private_quarantine_manifest_sha256": "5e9a9228f7a23bd09a7b7c424418cc89442f7743f4d643befdf65829b3d8e507",
+  "stop_boundary": "STOP after A2-S6B; no A2-S7."
+}

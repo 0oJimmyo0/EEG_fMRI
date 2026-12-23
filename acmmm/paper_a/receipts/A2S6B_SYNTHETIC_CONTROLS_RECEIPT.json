@@ -1,0 +1,275 @@
+{
+  "schema_version": "paper_a_a2s6b_synthetic_controls_receipt_v1",
+  "status": "A2S6B_SYNTHETIC_CONTROLS_PASSED",
+  "date": "2026-12-23",
+  "starting_head": "92c76d52518dffee9996c3ab4593c1cae3a484af",
+  "frozen_config_sha256": "697b5e2711a6f78ae6d88c4e4e330bc7e11174ab3d9e78fed2381130b84eb9cb",
+  "checks_total": 9,
+  "checks_passed": 9,
+  "all_checks_passed": true,
+  "checks": [
+    {
+      "check": "official_LRTF_forward_parity_identical_parameters",
+      "passed": true,
+      "detail": {
+        "max_abs_diff": 0.0,
+        "output_shape": [
+          7,
+          3
+        ],
+        "official_factor_type": "Parameter",
+        "adapter_factor_type": "Parameter",
+        "adapter_parameter_count": 165
+      }
+    },
+    {
+      "check": "official_MIF_forward_parity_identical_parameters",
+      "passed": true,
+      "detail": {
+        "max_abs_diff": 0.0,
+        "output_shape": [
+          7,
+          3
+        ],
+        "adapter_parameter_count": 339
+      }
+    },
+    {
+      "check": "official_EMAP_arbitrary_logit_formula_parity",
+      "passed": true,
+      "detail": {
+        "max_abs_diff": 0.0
+      }
+    },
+    {
+      "check": "chunked_EMAP_exact_parity_against_brute_product",
+      "passed": true,
+      "detail": {
+        "max_abs_diff": 2.8379468469674762e-08
+      }
+    },
+    {
+      "check": "synthetic_additive_learned_by_ADD_and_CONCAT",
+      "passed": true,
+      "detail": [
+        {
+          "arch": "ADD",
+          "seed": 42,
+          "first_train_loss": 0.8138312697410583,
+          "final_train_loss": 0.23849794268608093,
+          "test_nll": 0.36080349865335787,
+          "test_accuracy": 0.822,
+          "params": 268
+        },
+        {
+          "arch": "CONCAT",
+          "seed": 42,
+          "first_train_loss": 0.6842281818389893,
+          "final_train_loss": 0.21226997673511505,
+          "test_nll": 0.4165686507143353,
+          "test_accuracy": 0.806,
+          "params": 268
+        }
+      ]
+    },
+    {
+      "check": "synthetic_XOR_ADD_fails_interaction_architectures_learn",
+      "passed": true,
+      "detail": {
+        "ADD": {
+          "acc_mean": 0.496,
+          "nll_mean": 0.8646391340868425
+        },
+        "CONCAT": {
+          "acc_mean": 0.952,
+          "nll_mean": 0.1140131191234196
+        },
+        "LRTF": {
+          "acc_mean": 0.968,
+          "nll_mean": 0.25751803598974093
+        },
+        "MIF": {
+          "acc_mean": 0.9446666666666665,
+          "nll_mean": 0.13621565367063995
+        }
+      }
+    },
+    {
+      "check": "synthetic_convergence_finite_decreasing",
+      "passed": true,
+      "detail": {
+        "n_runs": 14
+      }
+    },
+    {
+      "check": "preprocessing_train_features_invariant_to_eval_outliers",
+      "passed": true,
+      "detail": {
+        "max_abs_train_shift": 0.0
+      }
+    },
+    {
+      "check": "frozen_split_group_isolation",
+      "passed": true,
+      "detail": []
+    }
+  ],
+  "additive_results": [
+    {
+      "arch": "ADD",
+      "seed": 42,
+      "first_train_loss": 0.8138312697410583,
+      "final_train_loss": 0.23849794268608093,
+      "test_nll": 0.36080349865335787,
+      "test_accuracy": 0.822,
+      "params": 268
+    },
+    {
+      "arch": "CONCAT",
+      "seed": 42,
+      "first_train_loss": 0.6842281818389893,
+      "final_train_loss": 0.21226997673511505,
+      "test_nll": 0.4165686507143353,
+      "test_accuracy": 0.806,
+      "params": 268
+    }
+  ],
+  "xor_results": [
+    {
+      "arch": "ADD",
+      "seed": 42,
+      "first_train_loss": 0.842599093914032,
+      "final_train_loss": 0.57896888256073,
+      "test_nll": 0.8176753632297619,
+      "test_accuracy": 0.494,
+      "params": 268
+    },
+    {
+      "arch": "ADD",
+      "seed": 1042,
+      "first_train_loss": 0.7356817126274109,
+      "final_train_loss": 0.5850178599357605,
+      "test_nll": 0.822301640430227,
+      "test_accuracy": 0.512,
+      "params": 268
+    },
+    {
+      "arch": "ADD",
+      "seed": 2042,
+      "first_train_loss": 0.7107431888580322,
+      "final_train_loss": 0.5486829280853271,
+      "test_nll": 0.9539403986005387,
+      "test_accuracy": 0.482,
+      "params": 268
+    },
+    {
+      "arch": "CONCAT",
+      "seed": 42,
+      "first_train_loss": 0.7220463752746582,
+      "final_train_loss": 0.01642468199133873,
+      "test_nll": 0.11382339152502774,
+      "test_accuracy": 0.948,
+      "params": 268
+    },
+    {
+      "arch": "CONCAT",
+      "seed": 1042,
+      "first_train_loss": 0.6940654516220093,
+      "final_train_loss": 0.020703794434666634,
+      "test_nll": 0.09698335944526168,
+      "test_accuracy": 0.962,
+      "params": 268
+    },
+    {
+      "arch": "CONCAT",
+      "seed": 2042,
+      "first_train_loss": 0.7122650742530823,
+      "final_train_loss": 0.015714097768068314,
+      "test_nll": 0.1312326063999694,
+      "test_accuracy": 0.946,
+      "params": 268
+    },
+    {
+      "arch": "LRTF",
+      "seed": 42,
+      "first_train_loss": 0.6984190940856934,
+      "final_train_loss": 0.003591311862692237,
+      "test_nll": 0.2156181137591478,
+      "test_accuracy": 0.968,
+      "params": 276
+    },
+    {
+      "arch": "LRTF",
+      "seed": 1042,
+      "first_train_loss": 0.7303014993667603,
+      "final_train_loss": 0.0010446043452247977,
+      "test_nll": 0.3000945179066209,
+      "test_accuracy": 0.968,
+      "params": 276
+    },
+    {
+      "arch": "LRTF",
+      "seed": 2042,
+      "first_train_loss": 0.6942741870880127,
+      "final_train_loss": 0.002052856842055917,
+      "test_nll": 0.25684147630345405,
+      "test_accuracy": 0.968,
+      "params": 276
+    },
+    {
+      "arch": "MIF",
+      "seed": 42,
+      "first_train_loss": 0.9343852400779724,
+      "final_train_loss": 0.07535722106695175,
+      "test_nll": 0.13170232306703947,
+      "test_accuracy": 0.948,
+      "params": 251
+    },
+    {
+      "arch": "MIF",
+      "seed": 1042,
+      "first_train_loss": 1.2802741527557373,
+      "final_train_loss": 0.09226053953170776,
+      "test_nll": 0.14599280478939164,
+      "test_accuracy": 0.938,
+      "params": 251
+    },
+    {
+      "arch": "MIF",
+      "seed": 2042,
+      "first_train_loss": 0.9709122776985168,
+      "final_train_loss": 0.07458129525184631,
+      "test_nll": 0.13095183315548878,
+      "test_accuracy": 0.948,
+      "params": 251
+    }
+  ],
+  "xor_by_arch": {
+    "ADD": {
+      "accuracy_mean": 0.496,
+      "accuracy_sd": 0.015099668870541512,
+      "nll_mean": 0.8646391340868425,
+      "nll_sd": 0.07737174867477621
+    },
+    "CONCAT": {
+      "accuracy_mean": 0.952,
+      "accuracy_sd": 0.008717797887081356,
+      "nll_mean": 0.1140131191234196,
+      "nll_sd": 0.01712541172241802
+    },
+    "LRTF": {
+      "accuracy_mean": 0.968,
+      "accuracy_sd": 0.0,
+      "nll_mean": 0.25751803598974093,
+      "nll_sd": 0.042242265732067845
+    },
+    "MIF": {
+      "accuracy_mean": 0.9446666666666665,
+      "accuracy_sd": 0.005773502691896263,
+      "nll_mean": 0.13621565367063995,
+      "nll_sd": 0.008475572061873772
+    }
+  },
+  "wall_s": 15.765900135040283,
+  "notes": "Synthetic controls use no real development outcomes; XOR/additive labels are synthetic. Official reference classes imported from the pinned vendored common_fusions source; factor-registration adaptation verified forward parity."
+}

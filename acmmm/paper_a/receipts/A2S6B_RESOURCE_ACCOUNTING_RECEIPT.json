@@ -1,0 +1,59 @@
+{
+  "schema_version": "paper_a_a2s6b_resource_accounting_receipt_v1",
+  "status": "A2S6B_ALL_AUTHORIZED_CAPS_WITHIN",
+  "all_caps_within": true,
+  "date": "2026-12-23",
+  "starting_head": "92c76d52518dffee9996c3ab4593c1cae3a484af",
+  "attempts_manifest_sha256": "10466f091b89406f1952bc63a46dd07a24932d2c88cae47d25487a319ab94fc0",
+  "attempts_count": 31,
+  "failed_attempts_count": 13,
+  "failed_attempt_labels": [
+    "a2s6b_analyze",
+    "a2s6b_gpu_smoke",
+    "a2s6b_independent_verification",
+    "a2s6b_profile",
+    "a2s6b_synthetic_controls",
+    "a2s6b_train",
+    "a2s6b_write_report"
+  ],
+  "cpu_core_hours": {
+    "allocated_cpu_core_seconds": 10738.992290973663,
+    "accounting_script_self_cpu_s": 0.134878,
+    "total_cpu_core_seconds": 10739.127168973664,
+    "total_cpu_core_hours": 2.983090880270462,
+    "cap_cpu_core_hours": 24.0,
+    "headroom_cpu_core_hours": 21.016909119729537,
+    "accounting_method": "conservative allocated CPU-core wall time (cores requested x wall) for each logged attempt plus accounting self; upper bound on actual CPU use"
+  },
+  "gpu_hours": 0.7389610564046436,
+  "gpu_cap_hours": 12.0,
+  "max_gpus_per_attempt": 1,
+  "gpu_max_allowed": 2,
+  "gpu_accounting_method": "conservative wall time x allocated GPU count for each logged srun attempt including queue/launch wait",
+  "transfer_bytes": 109664,
+  "transfer_cap_bytes": 200000000,
+  "official_reference_bytes": 92150,
+  "vendored_official_file_bytes": 17514,
+  "new_network_transfer_bytes": 0,
+  "storage": {
+    "external_stage_bytes": 72130474,
+    "external_stage_files": 5405,
+    "public_A2S6B_bytes": 2321693,
+    "public_A2S6B_files": 35,
+    "new_storage_bytes_total": 74452167,
+    "new_storage_gib_total": 0.06933898385614157,
+    "storage_cap_gib": 4.0
+  },
+  "checks": {
+    "cpu_core_hours_within_24": true,
+    "gpu_hours_within_12": true,
+    "max_gpus_within_2": true,
+    "transfer_within_200mb": true,
+    "storage_within_4gib": true,
+    "all_failures_counted": true,
+    "all_attempt_logs_preserved": true
+  },
+  "superseded_public_receipt_preserved_privately": "A2S6B_RESOURCE_ACCOUNTING_RECEIPT_SUPERSEDED_V1.json",
+  "notes": "Counts failed/canceled attempts and preserves all logs; GPU-hours conservative wall*allocated GPUs; CPU-core-hours conservative allocated cores*wall; official source reference was reused from existing pinned clone (0 new network transfer) with exact files copied/vendored and hashed.",
+  "stop_boundary": "STOP after A2-S6B; no A2-S7."
+}

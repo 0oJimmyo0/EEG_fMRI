@@ -1,0 +1,63 @@
+{
+  "schema_version": "paper_a_a2s6b_projection_computation_receipt_v1",
+  "status": "A2S6B_PROJECTIONS_COMPUTED",
+  "date": "2026-12-23",
+  "starting_head": "92c76d52518dffee9996c3ab4593c1cae3a484af",
+  "frozen_config_sha256": "697b5e2711a6f78ae6d88c4e4e330bc7e11174ab3d9e78fed2381130b84eb9cb",
+  "protocol_freeze_receipt_sha256": "6f7919f90a23584305c0852903a5edafdf76b07e5aed33bfeac36918598cee52",
+  "training_receipt_sha256": "6e2df512f64a09e2e02f6fa4658bce8eb38d66f9e44136352710e45a8c6eac9f",
+  "cases": 480,
+  "expected_cases": 480,
+  "resumed_cases": 0,
+  "projections": [
+    "D1",
+    "D2",
+    "D3",
+    "D4"
+  ],
+  "full_models": [
+    "ADD",
+    "CONCAT",
+    "LRTF",
+    "MIF"
+  ],
+  "emap_method": "exact exhaustive chunked product-marginal EMAP; no sampling or approximation",
+  "emap_max_pairs_per_chunk": 131072,
+  "emap_pair_forwards_total": 7766486160,
+  "cross_pair_mode": "cyclic_half_roll_of_sorted_eval_rows",
+  "max_abs_teacher_logit_parity": 0.0,
+  "max_abs_ADD_D1_minus_teacher": 5.443665386906105e-06,
+  "max_abs_ADD_D2_minus_teacher": 3.304382431679187e-06,
+  "d4_architecture": "ADD (two modality MLPs width h_add=30, ReLU, summed logits, same as retrained additive class)",
+  "d4_training_uses_labels": false,
+  "d4_selected_hp_counts": {
+    "ADD|lr=0.01|wd=0.0001": 76,
+    "CONCAT|lr=0.01|wd=0": 54,
+    "LRTF|lr=0.01|wd=0.0001": 75,
+    "MIF|lr=0.001|wd=0": 17,
+    "ADD|lr=0.01|wd=0": 44,
+    "CONCAT|lr=0.01|wd=0.0001": 66,
+    "MIF|lr=0.001|wd=0.0001": 22,
+    "LRTF|lr=0.001|wd=0.0001": 7,
+    "LRTF|lr=0.001|wd=0": 6,
+    "LRTF|lr=0.01|wd=0": 32,
+    "MIF|lr=0.01|wd=0.0001": 48,
+    "MIF|lr=0.01|wd=0": 33
+  },
+  "d4_models": 480,
+  "private_case_manifest_sha256": "55146b014802f4ea3cb14e9d25def34950d60549edb52c27264a94871f6b41eb",
+  "all_checks_passed": true,
+  "checks": {
+    "all_cases_complete": true,
+    "all_d4_models_saved": true,
+    "teacher_logits_parity": true,
+    "add_EMAP_identity_D1": true,
+    "add_EMAP_identity_D2": true,
+    "d4_no_labels": true
+  },
+  "timing": {
+    "projection_script_wall_s": 1759.3983750343323,
+    "device": "cuda:0"
+  },
+  "stop_boundary": "STOP after A2-S6B; no A2-S7, sealed evaluation, new datasets, training/backbone pretraining, LSMI, selector revival, or historical protocol modification without separate explicit approval."
+}

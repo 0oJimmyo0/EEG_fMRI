@@ -1,0 +1,580 @@
+{
+  "schema_version": "paper_a_a2s6b_frozen_experiment_config_v1",
+  "campaign": "A2-S6B Neural Architecture and Projection Generalization",
+  "date": "2026-12-23",
+  "starting_head": "92c76d52518dffee9996c3ab4593c1cae3a484af",
+  "branch": "codex/acmmm-audit",
+  "objective": "Determine whether reliance-utility disagreement (L>0,U<0) and projection-versus-retraining gaps (G=L-U) generalize beyond bilinear logistic regression to established neural fusion architectures across four frozen A2-S5 real development dataset-tasks at d=32 primary and d=8 sensitivity, budget 100%, with three independent initialization seeds per outer fold. Development-only exploratory research; no sealed scoring.",
+  "input_pins": {
+    "a2s5_frozen_config_sha256": "ffaccd57571fcbf1419626ffb23b5d685ba96da9c12d9d6f9c6177beba654100",
+    "a2s5_protocol_freeze_receipt_sha256": "bf73c29bb10d1356911d6a25771710ee704b0217b3d4d65f1f6c39a5ae15cc35",
+    "a2s5_experiment_results_receipt_sha256": "0ff4cd267931e1b585bea47c4130f674d89c3b8893e8965ea32bed31bd7d383c",
+    "a2s5_split_manifest_private_sha256": "6eab1d2e08dd10c6215c80e7a74015e6dc9e01c4251f68beb302700cc8181f91",
+    "a2s5_prepared_mosi_private_sha256": "1331246b7face8eca3028b2d3569f2ab0d32009d2e96e46c7b064bb281ff5053",
+    "a2s5_prepared_enrico_private_sha256": "4a68f91032609f43d4c19b1012d35cb4e157811ac64620f1b955bee987c8eb7f",
+    "a2s5_prepared_har_private_sha256": "e493ba123a3c4b190d58f17d498b3bcea9704b5f785868ef756da8e74a9e41b7",
+    "a2s6a_frozen_config_sha256": "131bd2ef306e484f78f1577b8317d76ca931d1d63459d465ae65ba18c1c1a42e",
+    "a2s6a_final_verification_receipt_sha256": "f8ee709666750879503258942ce74ccd5c0445d28fd97af7b1ef26b30b6b22b8",
+    "a2s6a_errata_sha256": "b48474362eb812ad68333fc0acd254175b354c6d4befb6f82a32192ad14e05e6",
+    "multibench_commit": "49f9be224f342de005b7f001281f33df4301eb22",
+    "multibench_common_fusions_sha256": "f2ac6316a519cb8d2de98db5d3af0180e3899a6480fb948272f08b126ffcd1fb",
+    "multibench_readme_sha256": "ba2ba92a18b7c82ab8501e4d94c5b5f436b9ce782debcecc09cfdc2940fa8a28",
+    "multibench_license_sha256": "cb232c55f33ab8b9e789df8627c7adb637f62b0825349970e620e62986cdb833",
+    "emap_commit": "b14bed3dbb4b2bba417fa4974f113506e596483c",
+    "emap_py_sha256": "7596430f0e66883bde53310c8c85ca15809abfdaa5e2f99db638248ebc82014e",
+    "emap_readme_sha256": "e2553723062ac0c3e5ff64e5bb2dacd66d54f29183ddae2686c3c8fc3862f0a6",
+    "lengerich_functional_anova_url": "https://proceedings.mlr.press/v108/lengerich20a.html"
+  },
+  "official_references": {
+    "multibench": {
+      "url": "https://github.com/pliang279/MultiBench/tree/49f9be224f342de005b7f001281f33df4301eb22",
+      "file": "fusions/common_fusions.py",
+      "adapted_classes": [
+        "LowRankTensorFusion",
+        "MultiplicativeInteractions2Modal"
+      ],
+      "adaptation_notes": "Official LowRankTensorFusion stores factors in a plain Python list as unregistered Tensors on PyTorch 2.x; A2-S6B wraps identical value tensors as registered nn.Parameters on the same official module without changing forward math, and appends a linear K-logit head. Official MultiplicativeInteractions2Modal is used unmodified for two-modality matrix fusion and appended with a linear K-logit head. Forward parity against unmodified official classes with identical parameters is verified."
+    },
+    "emap": {
+      "url": "https://github.com/jmhessel/EMAP_EMNLP2020/tree/b14bed3dbb4b2bba417fa4974f113506e596483c",
+      "use": "official evaluation-reference product-marginal EMAP semantics verified by exhaustive synthetic parity; large folds use exact closed-form chunked averages without sampling/approximation."
+    },
+    "functional_anova_context": "https://proceedings.mlr.press/v108/lengerich20a.html"
+  },
+  "datasets": {
+    "mosi_lv": {
+      "K": 2,
+      "modalities": [
+        "language_text_GloVe300",
+        "vision_FACET4.2_35"
+      ],
+      "development_rows": 1497,
+      "development_groups": 61,
+      "sealed_official_test": "686 rows/31 videos unscored"
+    },
+    "mosi_la": {
+      "K": 2,
+      "modalities": [
+        "language_text_GloVe300",
+        "audio_COVAREP74"
+      ],
+      "development_rows": 1497,
+      "development_groups": 61,
+      "sealed_official_test": "same official test unscored"
+    },
+    "enrico_sw": {
+      "K": 20,
+      "modalities": [
+        "screenshot_ResNet18_512",
+        "wireframe_ResNet18_512"
+      ],
+      "development_rows": 1174,
+      "development_groups": 950,
+      "sealed_reserve": "237 screens/191 groups constructed features not extracted unscored"
+    },
+    "har_ag": {
+      "K": 6,
+      "modalities": [
+        "accelerometer_raw_features144",
+        "gyroscope_raw_features72"
+      ],
+      "development_rows": 7352,
+      "development_groups": 21,
+      "sealed_official_test": "2947 rows/9 participants unscored"
+    }
+  },
+  "design": {
+    "tasks": [
+      "mosi_lv",
+      "mosi_la",
+      "enrico_sw",
+      "har_ag"
+    ],
+    "primary_dim": 32,
+    "sensitivity_dim": 8,
+    "dims": [
+      32,
+      8
+    ],
+    "budget_pct": 100,
+    "outer_folds": 5,
+    "init_seeds": [
+      42,
+      1042,
+      2042
+    ],
+    "inner_folds": 3,
+    "preprocessing": "raw_centered_pca identical to frozen A2-S5: training-only median imputation, full-SVD PCA to dim per modality, then training-only population-std score standardization; inner selection fits preprocessing on inner-training groups only; outer refit fits preprocessing on outer-training budget100 groups only; outer evaluation untouched.",
+    "group_inference": "Independent development groups as A2-S5 (MOSI source videos, Enrico app/visual components, HAR participants); pooled out-of-fold predictions; per group average losses within group and across the 3 initialization seeds; paired group-level Student-t intervals with Bonferroni multiplicity adjustment; repeated folds/seeds are not treated as independent units.",
+    "gauge": "All K-class logits are centered to zero mean across classes per sample before storage, projection, and metric use; additive/EMAP/projection operations apply on this zero-mean logit gauge.",
+    "logit_and_projection_gauge_note": "For K=2 centered two-logit vectors [-eta/2,+eta/2] represent the same binary logistic model as scalar eta; softmax cross-entropy and NLL are identical."
+  },
+  "architectures": {
+    "definition": "One hidden layer ReLU MLP with linear K-logit output for U1/U2/ADD/CONCAT; ADD has separate modality MLPs with summed logits; CONCAT maps concatenated [Z1,Z2]; LRTF and MIF wrap official MultiBench fusion modules plus linear K-logit head. All modalities receive dim-dimensional frozen PCA scores.",
+    "models": [
+      "U1",
+      "U2",
+      "ADD",
+      "CONCAT",
+      "LRTF",
+      "MIF"
+    ],
+    "roles": {
+      "U1": "unimodal modality-1 MLP",
+      "U2": "unimodal modality-2 MLP",
+      "ADD": "nonlinear additive separate modality MLPs summed logits (retrained additive baseline)",
+      "CONCAT": "capacity-matched concatenation MLP",
+      "LRTF": "official LowRankTensorFusion + linear head (registered-factor adaptation)",
+      "MIF": "official MultiplicativeInteractions2Modal matrix fusion + linear head"
+    },
+    "target_budget": "ADD two modality MLPs each d->30->K is target parameter budget; all other architectures selected to nearest achievable parameter count (deterministic tie smallest); h_add=30 fixed for both dims.",
+    "architecture_specs": {
+      "d32_K2": {
+        "d": 32,
+        "K": 2,
+        "h_add": 30,
+        "target_params_ADD": 2104,
+        "widths": {
+          "U1": {
+            "hidden": 60,
+            "params": 2102
+          },
+          "U2": {
+            "hidden": 60,
+            "params": 2102
+          },
+          "ADD": {
+            "hidden": 30,
+            "params": 2104
+          },
+          "CONCAT": {
+            "hidden": 31,
+            "params": 2079
+          },
+          "LRTF": {
+            "rank": 1,
+            "output_dim": 30,
+            "params": 2073
+          },
+          "MIF": {
+            "output_dim": 2,
+            "params": 2184
+          }
+        },
+        "relative_param_deviation": {
+          "U1": -0.0009505703422053232,
+          "U2": -0.0009505703422053232,
+          "ADD": 0.0,
+          "CONCAT": -0.01188212927756654,
+          "LRTF": -0.014733840304182509,
+          "MIF": 0.03802281368821293
+        }
+      },
+      "d32_K20": {
+        "d": 32,
+        "K": 20,
+        "h_add": 30,
+        "target_params_ADD": 3220,
+        "widths": {
+          "U1": {
+            "hidden": 60,
+            "params": 3200
+          },
+          "U2": {
+            "hidden": 60,
+            "params": 3200
+          },
+          "ADD": {
+            "hidden": 30,
+            "params": 3220
+          },
+          "CONCAT": {
+            "hidden": 38,
+            "params": 3250
+          },
+          "LRTF": {
+            "rank": 2,
+            "output_dim": 21,
+            "params": 3235
+          },
+          "MIF": {
+            "output_dim": 3,
+            "params": 3347
+          }
+        },
+        "relative_param_deviation": {
+          "U1": -0.006211180124223602,
+          "U2": -0.006211180124223602,
+          "ADD": 0.0,
+          "CONCAT": 0.009316770186335404,
+          "LRTF": 0.004658385093167702,
+          "MIF": 0.03944099378881988
+        }
+      },
+      "d32_K6": {
+        "d": 32,
+        "K": 6,
+        "h_add": 30,
+        "target_params_ADD": 2352,
+        "widths": {
+          "U1": {
+            "hidden": 60,
+            "params": 2346
+          },
+          "U2": {
+            "hidden": 60,
+            "params": 2346
+          },
+          "ADD": {
+            "hidden": 30,
+            "params": 2352
+          },
+          "CONCAT": {
+            "hidden": 33,
+            "params": 2349
+          },
+          "LRTF": {
+            "rank": 1,
+            "output_dim": 32,
+            "params": 2343
+          },
+          "MIF": {
+            "output_dim": 2,
+            "params": 2196
+          }
+        },
+        "relative_param_deviation": {
+          "U1": -0.002551020408163265,
+          "U2": -0.002551020408163265,
+          "ADD": 0.0,
+          "CONCAT": -0.0012755102040816326,
+          "LRTF": -0.003826530612244898,
+          "MIF": -0.0663265306122449
+        }
+      },
+      "d8_K2": {
+        "d": 8,
+        "K": 2,
+        "h_add": 30,
+        "target_params_ADD": 664,
+        "widths": {
+          "U1": {
+            "hidden": 60,
+            "params": 662
+          },
+          "U2": {
+            "hidden": 60,
+            "params": 662
+          },
+          "ADD": {
+            "hidden": 30,
+            "params": 664
+          },
+          "CONCAT": {
+            "hidden": 35,
+            "params": 667
+          },
+          "LRTF": {
+            "rank": 2,
+            "output_dim": 17,
+            "params": 667
+          },
+          "MIF": {
+            "output_dim": 8,
+            "params": 666
+          }
+        },
+        "relative_param_deviation": {
+          "U1": -0.0030120481927710845,
+          "U2": -0.0030120481927710845,
+          "ADD": 0.0,
+          "CONCAT": 0.004518072289156626,
+          "LRTF": 0.004518072289156626,
+          "MIF": 0.0030120481927710845
+        }
+      },
+      "d8_K20": {
+        "d": 8,
+        "K": 20,
+        "h_add": 30,
+        "target_params_ADD": 1780,
+        "widths": {
+          "U1": {
+            "hidden": 61,
+            "params": 1789
+          },
+          "U2": {
+            "hidden": 61,
+            "params": 1789
+          },
+          "ADD": {
+            "hidden": 30,
+            "params": 1780
+          },
+          "CONCAT": {
+            "hidden": 48,
+            "params": 1796
+          },
+          "LRTF": {
+            "rank": 1,
+            "output_dim": 45,
+            "params": 1776
+          },
+          "MIF": {
+            "output_dim": 17,
+            "params": 1737
+          }
+        },
+        "relative_param_deviation": {
+          "U1": 0.0050561797752808986,
+          "U2": 0.0050561797752808986,
+          "ADD": 0.0,
+          "CONCAT": 0.008988764044943821,
+          "LRTF": -0.0022471910112359553,
+          "MIF": -0.024157303370786518
+        }
+      },
+      "d8_K6": {
+        "d": 8,
+        "K": 6,
+        "h_add": 30,
+        "target_params_ADD": 912,
+        "widths": {
+          "U1": {
+            "hidden": 60,
+            "params": 906
+          },
+          "U2": {
+            "hidden": 60,
+            "params": 906
+          },
+          "ADD": {
+            "hidden": 30,
+            "params": 912
+          },
+          "CONCAT": {
+            "hidden": 39,
+            "params": 903
+          },
+          "LRTF": {
+            "rank": 2,
+            "output_dim": 21,
+            "params": 911
+          },
+          "MIF": {
+            "output_dim": 10,
+            "params": 876
+          }
+        },
+        "relative_param_deviation": {
+          "U1": -0.006578947368421052,
+          "U2": -0.006578947368421052,
+          "ADD": 0.0,
+          "CONCAT": -0.009868421052631578,
+          "LRTF": -0.0010964912280701754,
+          "MIF": -0.039473684210526314
+        }
+      }
+    },
+    "max_relative_param_deviation": 0.0663265306122449,
+    "initialization": "torch.manual_seed(seed) before constructing each model; PyTorch default Linear init for our MLPs; official module initializers unchanged for LRTF/MIF; deterministic cuDNN/BLAS settings; no dropout/batch norm; full-batch AdamW.",
+    "convergence_and_capacity_checks": "Synthetic additive and XOR controls, official-reference forward parity, initialization seed variability, finite training loss convergence and capacity deviations are reported; parameter counts verified against formulas."
+  },
+  "training": {
+    "optimizer": "AdamW full-batch gradient steps; no data augmentation, no class weighting, standard mean cross-entropy on training rows.",
+    "hp_grid": [
+      [
+        0.01,
+        0.0
+      ],
+      [
+        0.01,
+        0.0001
+      ],
+      [
+        0.001,
+        0.0
+      ],
+      [
+        0.001,
+        0.0001
+      ]
+    ],
+    "hp_grid_axis": "[learning_rate, weight_decay]",
+    "max_epochs": 240,
+    "early_stop_patience": 30,
+    "inner_selection_seed": 20261223,
+    "inner_selection_metric": "group-balanced validation NLL (mean over inner-validation groups of within-group mean observation NLL); same grid (4 configurations x 3 inner folds) for every architecture, cell and fold; mean of 3 inner-fold best-validation NLL selects configuration; selected outer epochs = rounded mean of 3 inner-fold best epochs (>=1); inner fit uses inner-training groups only for imputation/PCA and inner-validation groups only for early stopping.",
+    "outer_refit": "Selected (learning_rate, weight_decay, epochs) refit from scratch on all budget100 outer-training groups with three independent initialization seeds (42,1042,2042). No outer validation labels used for selection/early stopping; outer evaluation rows never enter preprocessing or training.",
+    "d4_projection_training": {
+      "architecture": "same ADD class as retrained additive baseline (d->30->K separate modality MLPs, ReLU, summed logits)",
+      "objective": "mean squared error to zero-mean-centered frozen teacher logits on outer-training observations only; no labels used anywhere in D4 fitting or early stopping",
+      "search": "same 4x[learning_rate,weight_decay] grid and 3 inner folds; early stopping metric group-balanced validation MSE to frozen teacher logits; selected epochs=rounded mean inner-fold best epochs; canonical inner seed; outer refit with outer initialization seed",
+      "initialization": "one D4 fit per frozen teacher instance using the matching outer seed"
+    }
+  },
+  "projections": {
+    "D1": {
+      "name": "official evaluation-reference product-marginal EMAP",
+      "definition": "for each outer fold, EMAP projection of frozen neural logits using outer-evaluation input marginals: t1(z1_i)=mean_j f(z1_i,Z2_eval_j), t2(z2_i)=mean_k f(Z1_eval_k,z2_i), const=double mean over eval pairs; projected logits=t1+t2-const with zero-mean gauge.",
+      "method": "exact chunked exhaustive pair averaging; max 131072 pairs per forward chunk; no sampling/approximation",
+      "reference": "https://github.com/jmhessel/EMAP_EMNLP2020/tree/b14bed3dbb4b2bba417fa4974f113506e596483c"
+    },
+    "D2": {
+      "name": "training-reference product-marginal EMAP",
+      "definition": "same product-marginal EMAP formula using outer-training observation marginals as reference distribution, evaluated on outer-evaluation inputs; exact chunked exhaustive pair averaging, no sampling/approximation.",
+      "reference": "same official EMAP functional form with training-reference marginal distribution"
+    },
+    "D3": {
+      "name": "joint-distribution linear additive logit projection",
+      "definition": "ordinary least squares fit of additive linear logits [1,Z1,Z2] to frozen centered teacher logits on all budget100 outer-training observations only; applied to outer-evaluation features; no labels/eval rows used in fit."
+    },
+    "D4": {
+      "name": "joint-distribution nonlinear additive logit projection",
+      "definition": "fit nonlinear additive MLP (same architecture class as ADD retrained baseline) by MSE to frozen centered teacher logits on outer-training observations only using D4 training protocol; applied to outer-evaluation features; no labels/eval rows used in fit."
+    },
+    "scope_restriction": "D1-D4 are restricted additive/product-marginal projections of frozen neural predictors, not unrestricted functional ANOVA decompositions (Lengerich et al., AISTATS 2020); D4 is logit distillation from frozen teacher, distinct from supervised additive retraining.",
+    "exact_no_approximation_declaration": true
+  },
+  "estimands_and_inference": {
+    "per_group": "For group g, condition c in {FULL,D1,D2,D3,D4}, seed s, compute mean NLL over group's held-out rows; seed-averaged loss l_bar(c,g)=mean_s l(c,g,s).",
+    "L": {
+      "formula": "L_{f,P,g} = l_bar(P f,g) - l_bar(f,g); positive means frozen predictor f relies on interaction/functionality removed by projection P (projection worsens NLL)."
+    },
+    "U": {
+      "formula": "U_{f,g} = l_bar(ADD_retrained,g) - l_bar(f,g); U>0 favors neural predictor f over retrained additive MLP; U<0 means retrained additive MLP ADD outperforms f (negative incremental utility of f relative to additive retraining)."
+    },
+    "G": {
+      "formula": "G_{f,P,g} = l_bar(P f,g) - l_bar(ADD_retrained,g) = L_{f,P,g} - U_{f,g}; positive G means projection P of f has higher NLL than supervised additive retraining ADD (positive projection-retraining gap; additive retraining better than projection); negative G means projection better than retrained additive. Direct paired group-level inference for G is used; verify G=L-U identity numerically."
+    },
+    "practical_margin_nats": 0.005,
+    "families": {
+      "primary_simultaneous_neural_d32": {
+        "archs": [
+          "CONCAT",
+          "LRTF",
+          "MIF"
+        ],
+        "projections": [
+          "D1",
+          "D2",
+          "D3",
+          "D4"
+        ],
+        "tasks": 4,
+        "cells": "3x4x4=48 cells; L and U estimands -> M=96",
+        "M": 96,
+        "adjustment": "Bonferroni two-sided 95%",
+        "decision": "simultaneous directional-disagreement support iff adjusted 95% CI lower bound L>0 AND adjusted 95% CI upper bound U<0; practical-both additionally requires L mean>=0.005 and U mean<=-0.005 nats"
+      },
+      "G_positive_neural_d32": {
+        "archs": [
+          "CONCAT",
+          "LRTF",
+          "MIF"
+        ],
+        "projections": [
+          "D1",
+          "D2",
+          "D3",
+          "D4"
+        ],
+        "tasks": 4,
+        "M": 48,
+        "adjustment": "Bonferroni two-sided 95%",
+        "decisions": "practical positive projection gap iff G mean>=0.005 and adjusted lower>0; practical negative iff G mean<=-0.005 and adjusted upper<0; else inconclusive"
+      },
+      "projection_D4_gap_contrast_d32": {
+        "archs": [
+          "CONCAT",
+          "LRTF",
+          "MIF"
+        ],
+        "tasks": 4,
+        "pairs": [
+          [
+            "D4",
+            "D1"
+          ],
+          [
+            "D4",
+            "D3"
+          ]
+        ],
+        "M": 24,
+        "adjustment": "Bonferroni two-sided 95%",
+        "contrast": "DeltaG = G_D4 - G_P = L_D4 - L_P = NLL(P(D4)f)-NLL(P(P)f); negative means D4 reduces projection gap relative to P",
+        "decisions": "D4 practical gap reduction iff mean<=-0.005 and adjusted upper<0; D4 practical gap increase iff mean>=0.005 and adjusted lower>0; else inconclusive"
+      },
+      "sensitivity_d8": {
+        "note": "identical three families analyzed on d=8 with same M=96/48/24 separately; explicitly exploratory sensitivity, not primary"
+      },
+      "supplemental_ADD_control": {
+        "note": "ADD full predictor projections D1-D4 and U=0 reported descriptively as additive control with adjusted M=16 per family (4 tasks x 4 projections) but excluded from primary directional-disagreement family; ADD D1/D2 identity with ADD function is checked as numerical control."
+      }
+    },
+    "classifications": {
+      "per_cell": {
+        "label": "supported if simultaneous L>0 & U<0; practical-both separately recorded (mean L>=0.005 & mean U<=-0.005)."
+      },
+      "architecture_survival_d32": "Count distinct interaction architectures with >=1 supported d32 primary cell (any projection/task): 3=SURVIVES_IN_ALL_THREE_NEURAL_ARCHITECTURES; 2=SURVIVES_IN_TWO_OF_THREE_NEURAL_ARCHITECTURES; 1=SURVIVES_IN_ONE_NEURAL_ARCHITECTURE; 0=NOT_SUPPORTED_IN_ANY_NEURAL_ARCHITECTURE.",
+      "dataset_transfer_d32": "Count distinct tasks with >=1 supported d32 primary cell: 4=SUPPORTED_IN_ALL_FOUR_DATASET_TASKS; 2-3=SUPPORTED_IN_MULTIPLE_DATASET_TASKS; 1=SUPPORTED_IN_ONE_DATASET_TASK; 0=NOT_SUPPORTED.",
+      "projection_survival_d32": "Count distinct projections with >=1 supported d32 primary cell: 4=SURVIVES_ALL_FOUR_PROJECTIONS; 2-3=MULTIPLE_PROJECTIONS; 1=ONE_PROJECTION; 0=NOT_SUPPORTED.",
+      "G_classification": "Report per arch/projection/task whether G is practically positive/negative/inconclusive and counts; no equivalence claim from failure to reject.",
+      "D4_reduction_classification": "Report count of (arch,task) pairs with D4 practical gap reduction vs D1 and vs D3; retain increases/inconclusive."
+    },
+    "descriptive_only": {
+      "seed_variation": "initialization seed SD of pooled OOF NLL/metrics reported descriptively, not as independent replicates",
+      "cross_pair_support": "Observed versus crossed evaluation pairs: deterministic cyclic half-roll permutation of sorted outer-evaluation rows pairs z1_i with z2_(i+n/2 mod n); group-balanced NLL crossed-minus-observed and accuracy/balanced-accuracy changes reported descriptively; no causal claim.",
+      "training_modality_dependence": "Training-only canonical correlation between standardized outer-training modality PCA scores: singular values of Z1_tr^T Z2_tr / n_tr; report top canonical correlation and mean squared canonical correlation per cell averaged over folds; no evaluation labels or features used.",
+      "projection_reconstruction": "Evaluation-set reconstruction RMS/max-abs logit error of each projection vs frozen teacher on centered logits, descriptive."
+    }
+  },
+  "verification_requirements": {
+    "pre_freeze_synthetic_profile": true,
+    "official_multibench_reference_forward_parity": true,
+    "official_emap_exhaustive_parity_and_chunking_check": true,
+    "synthetic_additive_and_xor_controls": true,
+    "convergence_and_initialization_sensitivity_checks": true,
+    "leakage_prevention_and_group_split_checks": true,
+    "independent_replay_of_inference_and_G_identity": true,
+    "independent_representative_projection_and_model_fit_checks": true,
+    "positive_negative_and_tamper_controls": true,
+    "failed_attempts_logged_and_preserved": true
+  },
+  "resource_caps": {
+    "cpu_core_hours": 24.0,
+    "gpu_hours": 12.0,
+    "gpu_count_max": 2,
+    "transfer_bytes": 200000000,
+    "storage_bytes": 4294967296,
+    "package_installs": 0
+  },
+  "prohibitions": [
+    "sealed evaluation",
+    "new datasets/backbone retraining/pretraining",
+    "LSMI/selector revival",
+    "historical A2-S5/A2-S6A result changes",
+    "A2-S7",
+    "unrelated branches",
+    "package installs",
+    "post-outcome methodology changes"
+  ],
+  "stop_boundary": "STOP after A2-S6B; no A2-S7, sealed evaluation, new datasets, training/backbone pretraining, LSMI, selector revival, or historical protocol modification without separate explicit approval.",
+  "runtime_estimates": {
+    "source_profile_log_sha256": "35970fecd400462cfed2168ea36328371a38cda6fa62975b06fc029e181b84fc",
+    "profile_device": "NVIDIA RTX A6000",
+    "profile_pair_forward_pairs_per_sec_min": 79683994.35992579,
+    "profile_pair_forward_pairs_per_sec_max": 242311271.98871648,
+    "profile_mean_full_batch_epoch_s_small_datasets": 0.0008843690156936646,
+    "estimated_exact_EMAP_pair_forwards": 7189463760,
+    "estimated_emap_gpu_seconds": 180.44938177987933,
+    "estimated_supervised_training_gpu_seconds": 1375.370693206787,
+    "estimated_d4_training_gpu_seconds": 2445.1034545898438,
+    "estimated_total_training_projection_gpu_hours": 1.1113676471045861,
+    "planned_gpu_budget": 12.0,
+    "planned_cpu_budget": 24.0,
+    "reserve_for_verification_and_closeout_gpu_hours": 6.0,
+    "note": "Conservative upper estimate from synthetic pre-freeze profile and worst-case early stopping epochs; actual run resumes cached cases and records wall*GPU conservatively."
+  }
+}

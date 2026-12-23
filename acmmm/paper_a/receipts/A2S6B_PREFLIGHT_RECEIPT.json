@@ -1,0 +1,77 @@
+{
+  "schema_version": "paper_a_a2s6b_preflight_receipt_v1",
+  "status": "A2S6B_PREFLIGHT_PASS",
+  "date": "2026-12-23",
+  "starting_head": "92c76d52518dffee9996c3ab4593c1cae3a484af",
+  "branch": "codex/acmmm-audit",
+  "frozen_config_sha256": "697b5e2711a6f78ae6d88c4e4e330bc7e11174ab3d9e78fed2381130b84eb9cb",
+  "checks_total": 15,
+  "checks_passed": 15,
+  "all_checks_passed": true,
+  "checks": {
+    "starting_head_matches": true,
+    "tracked_inputs_clean": true,
+    "branch_matches": true,
+    "config_schema_v1": true,
+    "expected_head_in_config": true,
+    "a2s5_a2s6a_public_pins_match": true,
+    "a2s5_private_pins_match": true,
+    "official_multibench_pinned": true,
+    "official_emap_pinned": true,
+    "reference_transfer_within_200mb": true,
+    "no_a2s6b_training_or_outcomes_before_preflight": true,
+    "resource_caps_configured": true,
+    "runtime_estimates_present": true,
+    "profile_log_present": true,
+    "stage_dirs_present": true
+  },
+  "pin_checks": {
+    "a2s5_frozen_config_sha256": true,
+    "a2s5_protocol_freeze_receipt_sha256": true,
+    "a2s5_experiment_results_receipt_sha256": true,
+    "a2s6a_frozen_config_sha256": true,
+    "a2s6a_final_verification_receipt_sha256": true,
+    "a2s6a_errata_sha256": true
+  },
+  "private_pin_checks": {
+    "a2s5_split_manifest_private_sha256": true,
+    "a2s5_prepared_mosi_private_sha256": true,
+    "a2s5_prepared_enrico_private_sha256": true,
+    "a2s5_prepared_har_private_sha256": true
+  },
+  "official_references": {
+    "multibench_commit": "49f9be224f342de005b7f001281f33df4301eb22",
+    "multibench_url": "https://github.com/pliang279/MultiBench/tree/49f9be224f342de005b7f001281f33df4301eb22",
+    "multibench_common_fusions_sha256": "f2ac6316a519cb8d2de98db5d3af0180e3899a6480fb948272f08b126ffcd1fb",
+    "emap_commit": "b14bed3dbb4b2bba417fa4974f113506e596483c",
+    "emap_py_sha256": "7596430f0e66883bde53310c8c85ca15809abfdaa5e2f99db638248ebc82014e",
+    "lengerich_url": "https://proceedings.mlr.press/v108/lengerich20a.html",
+    "conservative_reference_bytes": 58832,
+    "new_network_transfer_bytes": 0
+  },
+  "runtime_estimates": {
+    "source_profile_log_sha256": "35970fecd400462cfed2168ea36328371a38cda6fa62975b06fc029e181b84fc",
+    "profile_device": "NVIDIA RTX A6000",
+    "profile_pair_forward_pairs_per_sec_min": 79683994.35992579,
+    "profile_pair_forward_pairs_per_sec_max": 242311271.98871648,
+    "profile_mean_full_batch_epoch_s_small_datasets": 0.0008843690156936646,
+    "estimated_exact_EMAP_pair_forwards": 7189463760,
+    "estimated_emap_gpu_seconds": 180.44938177987933,
+    "estimated_supervised_training_gpu_seconds": 1375.370693206787,
+    "estimated_d4_training_gpu_seconds": 2445.1034545898438,
+    "estimated_total_training_projection_gpu_hours": 1.1113676471045861,
+    "planned_gpu_budget": 12.0,
+    "planned_cpu_budget": 24.0,
+    "reserve_for_verification_and_closeout_gpu_hours": 6.0,
+    "note": "Conservative upper estimate from synthetic pre-freeze profile and worst-case early stopping epochs; actual run resumes cached cases and records wall*GPU conservatively."
+  },
+  "resource_caps": {
+    "cpu_core_hours": 24.0,
+    "gpu_hours": 12.0,
+    "gpu_count_max": 2,
+    "transfer_bytes": 200000000,
+    "storage_bytes": 4294967296,
+    "package_installs": 0
+  },
+  "stop_boundary": "STOP after A2-S6B; no A2-S7, sealed evaluation, new datasets, training/backbone pretraining, LSMI, selector revival, or historical protocol modification without separate explicit approval."
+}
