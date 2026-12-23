@@ -88,7 +88,7 @@ Absolute NMSE (historical vs R10): C1 N3 1.0004 vs 0.9751; C1 N9 0.9866 vs 0.977
 
 ## 6. Participant heterogeneity, calibration and stability
 
-Primary F1-vs-C1 participant values: median 0.004925, range [0.000067, 0.008220], negative/positive 0/13; bootstrap 95% CI [0.016383, 0.037564]; evaluation leave-one-participant-out mean range [0.004176, 0.004855], reversals 0.
+Primary F1-vs-C1 participant values: median 0.004925, range [0.000067, 0.008220], negative/positive 0/13; bootstrap 95% CI [0.003020, 0.005890]; evaluation leave-one-participant-out mean range [0.004176, 0.004855], reversals 0.
 
 | Contrast | Training-universe mean range | Leave-one-universe-out range | Max LOO change |
 |---|---|---|---|
@@ -106,7 +106,7 @@ Inference is conditional on the frozen 10-participant training core and 10 overl
 
 - `ICME_R10_INDEPENDENT_VERIFICATION_RECEIPT.json`: **PASS** — **100/100 checks, 0 failures**. Independent feature reconstruction max diff: conventional C1/C2 exact 0.0 (training-core and evaluation representatives); neural F1/F2/all 10 random seeds exact 0.0 on sealed evaluation representative. Readout/prediction replay: 42 cases (14 reps × N3/N6/N9 × Arms A/H/C), max prediction diff `2.980e-08`; max selected-alpha diff `0.000e+00`.
 - Numerical closure addendum `R10_NUMERICAL_CLOSURE_ADDENDUM_V1.md`: max absolute closure `0.000137329` and max relative closure `2.502e-15`; original 1e-8 absolute check not applicable at raw-BOLD target variance ~8e9; scale-aware rule PASS; no metric/estimate change.
-- Resources (verifier receipt): additional payload **0 B** (R9B caches reused read-only); incremental R10 private storage **10,363,791,639 B** (10.364 GB <30 GB); logged resource-event GPU **0.0513 GPU-h**, plus all smoke/debug/verification GPU jobs conservative total <0.20 GPU-h (<12); CPU conservative **2.693 CPU-h** (<150); max recorded RSS **2.18 GB** (<64); max workers **8** (≤8); failed/debug attempts preserved **4** (private `attempts/`, no methodology change); 0 new installs/downloads/checkpoints.
+- Resources (verifier receipt): additional payload **0 B** (R9B caches reused read-only); incremental R10 private storage **10,365,665,229 B** (10.366 GB <30 GB); logged resource-event GPU **0.0513 GPU-h**, plus all smoke/debug/verification GPU jobs conservative total <0.30 GPU-h (<12); CPU conservative **2.720 CPU-h** (<150); max recorded RSS **2.18 GB** (<64); max workers **8** (≤8); failed/debug attempts preserved **5** (private `attempts/`, no methodology change); 0 new installs/downloads/checkpoints.
 
 ## 8. Scientific classifications and remaining reviewer risks
 
@@ -118,5 +118,7 @@ Inference is conditional on the frozen 10-participant training core and 10 overl
 6. **Cross-condition generalization:** limited to fragmented/quasi-rest ExperienceSampling external extension; not uninterrupted resting-state replication; no SDC/slice-timing; conditional on frozen training core/draws; n=13.
 
 **Key reviewer risks:** (i) shift60 temporal-shift null is negative significant, weakening clean-null specificity; (ii) absolute performance is INCONCLUSIVE and does not beat null predictors; (iii) F1 primary interaction is contradictory to the historical direction; (iv) frozen C1-baseline label `REFERENCE_INCONCLUSIVE` reflects a predeclared negative-only reference-robust label, not C1 dependence; (v) F2 secondary matched-random gain is supported only as secondary; (vi) closure tolerance scale clarification retained openly.
+
+- **Versioned repair 005 (bootstrap indexing):** A post-observation audit found the percentile bootstrap used integer-index dot values instead of participant resampling (`x[boot_idx].mean`); point estimates, paired-t CIs/p, exact sign-flip, Holm and all classifications were unaffected. Original frozen `r10_stats.py`/`r10_analyze.py` remain byte-identical; corrected `r10_stats_v2.py`/`r10_analyze_v2.py` reran the affected bootstrap intervals; old outputs and public commit `556e0c9…` preserved. See `R10_REPAIR_RECORD.md`.
 
 **STOP after ICME-R10.** No R11, exploratory analyses, additional datasets, manuscripts or post-outcome methodology changes.

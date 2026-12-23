@@ -33,7 +33,7 @@ def ci(x, n=5):
 
 def write_csv(path: pathlib.Path, rows: list[dict[str, Any]], fields: list[str]):
     with path.open("w", newline="") as fh:
-        w = csv.DictWriter(fh, fieldnames=fields, extrasaction="ignore")
+        w = csv.DictWriter(fh, fieldnames=fields, extrasaction="ignore", lineterminator="\n")
         w.writeheader(); w.writerows(rows)
 
 
@@ -98,7 +98,7 @@ def main():
                 "p_two_sided_t": s["p_two_sided_t"], "signflip_two_sided_p": s["signflip_two_sided_p"],
                 "bootstrap_ci_low": s["ci95_bootstrap_percentile"][0],
                 "bootstrap_ci_high": s["ci95_bootstrap_percentile"][1],
-                "negative_count": s["negative_count"], "positive_count": s["positive_count"], "holm_p": "",
+                "negative_count": s["negative_count"], "positive_count": s["positive_count"], "holm_p": "NA",
             })
     for ct in ("N3-N6", "N6-N9"):
         for rep in ("C1", "C2", "F1", "F2", "R1", "R2"):
@@ -112,7 +112,7 @@ def main():
                     "p_two_sided_t": s["p_two_sided_t"], "signflip_two_sided_p": s["signflip_two_sided_p"],
                     "bootstrap_ci_low": s["ci95_bootstrap_percentile"][0],
                     "bootstrap_ci_high": s["ci95_bootstrap_percentile"][1],
-                    "negative_count": s["negative_count"], "positive_count": s["positive_count"], "holm_p": "",
+                    "negative_count": s["negative_count"], "positive_count": s["positive_count"], "holm_p": "NA",
                 })
     write_csv(HERE / "R10_INTERACTION_SUMMARY.csv", inter_rows,
               ["family", "contrast", "arm", "contrast_type", "metric", "mean", "median", "sd_sample",
@@ -185,6 +185,10 @@ def main():
                 "label": "LIMITED_TO_FRAGMENTED_QUASI_REST_CROSS_CONDITION_EXTENSION",
                 "limitations": cls["cross_condition_generalization_limitations"],
             },
+        },
+        "versioned_repair_005": {
+            "file": "R10_REPAIR_RECORD.md",
+            "summary": "Fixed bootstrap percentile resampling indexing (x[boot_idx].mean); original frozen stats/analyze files preserved; point estimates, t/sign-flip/Holm/classifications unchanged.",
         },
         "primary_result": {"contrast": "I_F1_vs_C1 Arm A B360 N3-N9 common-reference NMSE", **pub["primary_inference"]},
         "key_secondary_results": pub["key_secondary_inference"],
@@ -343,7 +347,7 @@ def main():
       + f"{ver['readout_and_prediction_replay']['max_prediction_abs_diff']:.3e}`; max selected-alpha diff `"
       + f"{ver['readout_and_prediction_replay']['max_alpha_normalized_abs_diff']:.3e}`.\n")
     A(f"- Numerical closure addendum `R10_NUMERICAL_CLOSURE_ADDENDUM_V1.md`: max absolute closure `{ver['independent_scoring']['closure_abs_max']:.6g}` and max relative closure `{ver['independent_scoring']['closure_rel_max']:.3e}`; original 1e-8 absolute check not applicable at raw-BOLD target variance ~8e9; scale-aware rule PASS; no metric/estimate change.\n")
-    A(f"- Resources (verifier receipt): additional payload **0 B** (R9B caches reused read-only); incremental R10 private storage **{resources['private_storage_bytes']:,} B** ({resources['private_storage_bytes']/1e9:.3f} GB <30 GB); logged resource-event GPU **{resources['gpu_hours_measured']:.4f} GPU-h**, plus all smoke/debug/verification GPU jobs conservative total <0.20 GPU-h (<12); CPU conservative **{resources['cpu_core_hours_conservative']:.3f} CPU-h** (<150); max recorded RSS **{resources['max_recorded_rss_gb']:.2f} GB** (<64); max workers **{resources['max_concurrent_cpu_workers']}** (≤8); failed/debug attempts preserved **{resources['failed_attempts_preserved']}** (private `attempts/`, no methodology change); 0 new installs/downloads/checkpoints.\n\n")
+    A(f"- Resources (verifier receipt): additional payload **0 B** (R9B caches reused read-only); incremental R10 private storage **{resources['private_storage_bytes']:,} B** ({resources['private_storage_bytes']/1e9:.3f} GB <30 GB); logged resource-event GPU **{resources['gpu_hours_measured']:.4f} GPU-h**, plus all smoke/debug/verification GPU jobs conservative total <0.30 GPU-h (<12); CPU conservative **{resources['cpu_core_hours_conservative']:.3f} CPU-h** (<150); max recorded RSS **{resources['max_recorded_rss_gb']:.2f} GB** (<64); max workers **{resources['max_concurrent_cpu_workers']}** (≤8); failed/debug attempts preserved **{resources['failed_attempts_preserved']}** (private `attempts/`, no methodology change); 0 new installs/downloads/checkpoints.\n\n")
     A("## 8. Scientific classifications and remaining reviewer risks\n\n")
     A("1. **Implementation correctness:** `" + impl_status + "`.\n")
     A("2. **Absolute predictive validity:** `" + cls["absolute_predictive_validity"]["label"] + "`.\n")
@@ -352,6 +356,7 @@ def main():
     A("5. **Pretraining-specific attribution:** F1 primary `" + cls["pretraining_specific_attribution_F1_primary"]["label"] + "`; F2 secondary `" + cls["pretraining_specific_attribution_F2_secondary"]["label"] + "`; overall follows primary F1 `" + cls["pretraining_specific_attribution_overall"]["label"] + "`. No F1 pretraining-specific benefit; F2 secondary signal does not override primary.\n")
     A("6. **Cross-condition generalization:** limited to fragmented/quasi-rest ExperienceSampling external extension; not uninterrupted resting-state replication; no SDC/slice-timing; conditional on frozen training core/draws; n=13.\n")
     A("\n**Key reviewer risks:** (i) shift60 temporal-shift null is negative significant, weakening clean-null specificity; (ii) absolute performance is INCONCLUSIVE and does not beat null predictors; (iii) F1 primary interaction is contradictory to the historical direction; (iv) frozen C1-baseline label `REFERENCE_INCONCLUSIVE` reflects a predeclared negative-only reference-robust label, not C1 dependence; (v) F2 secondary matched-random gain is supported only as secondary; (vi) closure tolerance scale clarification retained openly.\n\n")
+    A("- **Versioned repair 005 (bootstrap indexing):** A post-observation audit found the percentile bootstrap used integer-index dot values instead of participant resampling (`x[boot_idx].mean`); point estimates, paired-t CIs/p, exact sign-flip, Holm and all classifications were unaffected. Original frozen `r10_stats.py`/`r10_analyze.py` remain byte-identical; corrected `r10_stats_v2.py`/`r10_analyze_v2.py` reran the affected bootstrap intervals; old outputs and public commit `556e0c9…` preserved. See `R10_REPAIR_RECORD.md`.\n\n")
     A("**STOP after ICME-R10.** No R11, exploratory analyses, additional datasets, manuscripts or post-outcome methodology changes.\n")
     (HERE / "FINAL_R10_REPORT.md").write_text("".join(lines), encoding="utf-8")
     # ---------------- resource ledger ----------------
@@ -361,7 +366,7 @@ def main():
         "| Resource | Cap | Measured usage | Status |\n|---|---|---|---|\n",
         f"| Additional participant payload | 0 B allowed | **0 B** (R9B caches reused read-only; no acquisition, no new checkpoints) | PASS |\n",
         f"| Incremental R10 private storage | ≤30 GB | **{resources['private_storage_bytes']:,} B** ({resources['private_storage_bytes']/1e9:.3f} GB decimal) | PASS |\n",
-        f"| GPU (A6000) | ≤12 GPU-h, ≤2 concurrent | logged workload events **{resources['gpu_hours_measured']:.4f} GPU-h**; all smoke/synthetic/debug/verifier GPU job wall total conservative <0.20 GPU-h; max concurrency 2 | PASS |\n",
+        f"| GPU (A6000) | ≤12 GPU-h, ≤2 concurrent | logged workload events **{resources['gpu_hours_measured']:.4f} GPU-h**; all smoke/synthetic/debug/verifier GPU job wall total conservative <0.30 GPU-h; max concurrency 2 | PASS |\n",
         f"| CPU | ≤150 core-h | conservative **{resources['cpu_core_hours_conservative']:.3f} CPU-h** (measured worker sum + wall×workers upper estimate) | PASS |\n",
         f"| RAM | ≤64 GB | max recorded RSS **{resources['max_recorded_rss_gb']:.3f} GB**; 8-worker shard RSS observed well below cap | PASS |\n",
         f"| Concurrent CPU workers | ≤8 | max **{resources['max_concurrent_cpu_workers']}** | PASS |\n",
@@ -369,6 +374,7 @@ def main():
         "| Downloads/installs/shared env edits | 0 | **0** new installs/downloads/checkpoints; existing local pinned deps/checkpoints only | PASS |\n\n",
         "- Main matrix: 140 shards / 15,120 records, wall 276.4 s, 8 workers; shift30: 140 shards / 5,040 records, wall 246.4 s; shift60: 140 shards / 5,040 records, wall 253.0 s; analysis 108.1 s; independent verifier 118.7 s (GPU feature replay).\n",
         "- All 322 feature caches verified; independent feature reconstruction exact (0.0 max diff) for C1/C2 representatives and all 14 neural representations on sealed evaluation representative; 42 readout replay cases max prediction diff 3e-8.\n",
+        "- Versioned repair 005 corrected bootstrap percentile indexing only (`x[boot_idx].mean`); frozen originals preserved, point estimates/t/sign-flip/Holm/classifications unchanged; see `R10_REPAIR_RECORD.md`; old public commit 556e0c9… preserved.\n",
         "- No new participant payload; prior roots read-only; pre-outcome freeze commit `" + pre_commit + "` remains ancestor of final HEAD.\n",
     ]
     (HERE / "RESOURCE_LEDGER.md").write_text("".join(ledger), encoding="utf-8")

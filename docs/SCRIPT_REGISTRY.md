@@ -565,3 +565,5 @@ training or full-cohort extraction artifacts. STOP after P6-A1.
 - `pilot/transfer/icme_r10/r10_freeze.py` — pre-outcome protocol/config/script/dependency freeze manifest and preaccess receipt.
 - `pilot/transfer/icme_r10/r10_independent_verify.py` — independent verifier (no production metric/stat imports): frozen hashes/exposure chronology, 322 feature cache/reconstruction, 42-case readout/prediction replay, full 25,200-record recomputation, public aggregate/classification/control/public-safety/resource checks.
 - `pilot/transfer/icme_r10/r10_reports.py` — public-safe final report/decision/CSV/resource-ledger/task-progress generator.
+
+- `pilot/transfer/icme_r10/r10_stats_v2.py`, `r10_analyze_v2.py`, `R10_REPAIR_RECORD.md` — versioned repair 005 fixing bootstrap percentile indexing (`x[boot_idx].mean`) while preserving frozen originals, point estimates, t/sign-flip/Holm tests and classifications.

@@ -188,7 +188,7 @@ def infer(v: np.ndarray) -> dict[str, Any]:
         t = 0.0 if m == 0 else (math.inf if m > 0 else -math.inf)
         p = 1.0 if m == 0 else 0.0
         ci = [m, m]
-    bm = BOOT @ x / 13.0
+    bm = x[BOOT].mean(axis=1)
     bci = [float(np.percentile(bm, 2.5)), float(np.percentile(bm, 97.5))]
     fl = SIGNS @ x / 13.0
     tol = 1e-12 * max(1.0, abs(m))
