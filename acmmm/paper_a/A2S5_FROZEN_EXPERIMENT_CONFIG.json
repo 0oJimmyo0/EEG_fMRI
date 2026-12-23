@@ -1,5 +1,5 @@
 {
-  "schema_version": "paper_a_a2s5_frozen_experiment_config_v2",
+  "schema_version": "paper_a_a2s5_frozen_experiment_config_v7",
   "campaign": "A2-S5 Formal Multi-Dataset Real-World Validation",
   "date": "2026-12-22",
   "starting_head": "cb7bf98c01a6d8a2b02c934d11893f6f90b7a122",
@@ -9,16 +9,17 @@
   "objective": "Establish whether fitted interaction reliance (L>0) can coexist with negative retrained interaction utility (U<0) under identical held-out observations across independent real multimedia development domains, and classify transfer of separate shrinkage, incremental utility, threats and publication readiness.",
   "input_pins": {
     "preflight_receipt_sha256": "0e3523facffe802c8428f9c352c5114f54c1f985cb6ee48d28d50899f27c1a8d",
-    "task1_data_audit_receipt_sha256": "f3cf8d4bf92a9f0381b354b5032f137ad35f45b29bb6a76e2ccdc12a454dd532",
-    "task1_qualification_receipt_sha256": "5f6fce249bab85d39d4aabc6d0cd97fc47c206e36d685ed75a86437ea89f744a",
+    "task1_data_audit_receipt_sha256": "4a30500964d26e6d71028a55f03597db1aebf9ae2465122e9575a0c7a06e5ee8",
+    "task1_qualification_receipt_sha256": "ce08428064a0c2c58c703b5d2e0581301bf8dd44ba6921827384f7390de86c82",
     "enrico_feature_receipt_sha256": "1307661ddf87978bf4bdb1a5656679ab5c4b9734b1feb11bbb17ba964b95456e",
     "split_manifest_receipt_sha256": "f9b50f3b9bc89899f2d3caa8c8bb15e82649cf2f5bf331ffcdfbb7c5b315882c",
     "split_manifest_private_sha256": "6eab1d2e08dd10c6215c80e7a74015e6dc9e01c4251f68beb302700cc8181f91",
     "runtime_smoke_receipt_sha256": "cb3ad2667d9c13b291c4fe2b01e48cb5910aa69fac1f091fa88212cb8f7b82e0",
     "prepared_mosi_private_sha256": "1331246b7face8eca3028b2d3569f2ab0d32009d2e96e46c7b064bb281ff5053",
-    "prepared_har_private_sha256": "0136b6deed9ff0f17131e43d2016e90438415db680b54352f2f3e1e08a1fd8a8",
+    "prepared_har_private_sha256": "e493ba123a3c4b190d58f17d498b3bcea9704b5f785868ef756da8e74a9e41b7",
     "prepared_enrico_private_sha256": "4a68f91032609f43d4c19b1012d35cb4e157811ac64620f1b955bee987c8eb7f",
-    "enrico_manifest_private_sha256": "590678e5fa56cd1254298f848364c3509cd1cd38f1e54f2ed848899787730cff"
+    "enrico_manifest_private_sha256": "590678e5fa56cd1254298f848364c3509cd1cd38f1e54f2ed848899787730cff",
+    "runtime_reassessment_receipt_sha256": "deeb1b156e55b0827631d42cfd5cef0124fc65c33b887455b58bec3bb4dad22c"
   },
   "datasets": {
     "mosi_lv": {
@@ -85,16 +86,12 @@
     "enrico_pilot_exposure": "PaperA_real_data_pilot.zip unavailable; new reserve constructed without outcomes; pilot exposure uncertainty documented; no confirmation claims."
   },
   "design": {
-    "selected_design": "FULL",
-    "runtime_smoke_projection_hours": 7.214363196405753,
+    "selected_design": "REDUCED",
     "dims": [
-      4,
       8,
-      16,
       32
     ],
     "budget_pcts": [
-      25,
       50,
       100
     ],
@@ -120,10 +117,10 @@
     "primary_preprocessing": "raw_centered_pca",
     "preprocessing_definitions": {
       "missing_values": "Non-finite raw entries retained as NaN in private features; per fit split, impute each feature by training-only median (NaN ignored; 0 if all missing). Never fit imputation on validation/evaluation.",
-      "raw_centered_pca": "Per modality block, fit sklearn PCA(n_components=d, svd_solver='full') on imputed training rows only; transform training/validation/evaluation. Centering by PCA training mean; no feature variance scaling.",
-      "block_zscore_pca": "Sensitivity preprocessing: after training-only median imputation, z-score each feature within its modality block using training mean and population std (ddof=0, floor 1e-8), then training-only PCA(n_components=d, svd_solver='full').",
+      "raw_centered_pca": "Per modality block, fit sklearn PCA(n_components=d, svd_solver=full) on imputed training rows only; transform train/validation/evaluation; then divide each PCA score by its training-set population standard deviation (ddof=0, floor 1e-8) before constructing XA/Xint/XB. This PCA-score standardization (whitened PC coordinates) is fit on training only and preserves the learned PCA subspace; it improves numerical conditioning of interaction features while defining the L2 penalty in standardized PC-score coordinates.",
+      "block_zscore_pca": "Sensitivity preprocessing: training-only median imputation; z-score each raw feature within its modality block using training mean and population std (ddof=0, floor 1e-8); fit training-only PCA(n_components=d, svd_solver=full); then standardize each PCA score to unit training variance (ddof=0, floor 1e-8) before constructing XA/Xint/XB.",
       "input_construction": "Z1 and Z2 are the d-dimensional PCA scores; XA=[Z1,Z2] (2d), Xint=outer product flattened (d*d), XB=[XA,Xint] (2d+d*d). No evaluation labels enter imputation, scaling or PCA.",
-      "pca_support": "All modality blocks have >=32 features and support d in {4,8,16,32}."
+      "pca_support": "All modality blocks support d in {8,32}; training-only PC score standardization applies to both primary and sensitivity preprocessing variants."
     },
     "lambda_grid": [
       0.01,
@@ -137,7 +134,7 @@
     ],
     "interaction_grid": "C: finite lambda_add x finite lambda_int (8x8) plus infinity column per lambda_add (72 candidates). D: 8x8 finite candidates only. Diagonal finite lambda_add=lambda_int reuses shared XB fit; C infinity reuses shared XA fit; off-diagonal finite pairs are separate fits (56 per inner fold).",
     "candidate_order": "Rows lambda_add ascending; columns lambda_int ascending then infinity for C; flattened row-major argmin with first index on exact ties. F chooses A on tie.",
-    "objective_and_solver": "Reuse A2-S4 verified summed-NLL + 0.5*sum(lambda_j*||coef_j||^2) objectives with unpenalized intercepts and existing frozen solvers/fallback policies; feature coding fixed; cold-start deterministic fits; no solver/objective modification.",
+    "objective_and_solver": "Unchanged frozen objective: summed NLL + 0.5*sum_j lambda_j ||coef_j||^2 with unpenalized intercepts, on the frozen feature/design definitions. Binary K=2 reuses the verified A2-S3R/A2-S4 binary solver and numerical fallback policies unchanged. Multiclass K>2 when p<=n primary path uses deterministic sklearn LogisticRegression(solver=lbfgs, fit_intercept=True, tol=1e-8, max_iter=800): for uniform per-feature penalty lam it sets C=1/lam on X; for general per-feature penalty pen_j it solves with C=1 on F=X/sqrt(pen), which is an exact invertible reparameterization U=sqrt(pen)*W of the identical objective. When p>n, an exact row-space SVD reduction is used: Q=X/sqrt(pen)=U S V^T, W=(V C)/sqrt(pen), so XW=U S C and 0.5*sum_j pen_j||W_j||^2=0.5||C||^2; the identical convex objective is solved in r<=n dimensions by deterministic diagonally preconditioned scipy L-BFGS-B (max 800 iters, maxcor 20) followed by bounded matrix-free damped Newton-CG polish (rtol 1e-3, maxcg 200, up to 50 steps, target min(3e-6,5e-5/max_sqrt_pen)). For both paths, if the original-coordinate gradient infinity norm exceeds 1e-5 the bounded Newton-CG polish is applied (rtol 1e-3, maxcg 80, up to 8 steps, target 3e-6); solutions require original gradient infinity norm <=2e-4; otherwise the existing deterministic diagonally scaled scipy L-BFGS multiclass fallback is invoked. No objective, penalty grid, preprocessing, design, estimand, threshold or statistical rule changed in v7; numerical solver implementation only.",
     "selection_metric": "Group-balanced mean validation NLL: within each inner-validation group compute mean NLL over its samples; selection score is the sum over inner folds of mean group NLL (all inner-validation groups appear exactly once). Selection uses inner-training-only imputation/PCA.",
     "nested_rule": "For each outer fold and budget, selected outer-training groups are split into 3 group-disjoint inner folds; imputation/PCA and all penalties are fit/selected only on inner training groups; outer refit uses selected budget training groups only with imputation/PCA fit on those groups; outer evaluation uses held-out fold groups untouched.",
     "budget_rule": "Budget pct of eligible outer-training groups sampled deterministically by stratified group selection preserving rare-class group coverage; frozen in private split manifest SHA d29f15...; budgets nested conceptually by fraction (separate deterministic selection per pct/fold seed).",
@@ -147,7 +144,8 @@
     },
     "feature_block_normalization_sensitivity": {
       "applies": "block_zscore_pca at budget_pct=100 only, all tasks and dims and folds; full nested selection/refit pipeline rerun under z-score preprocessing."
-    }
+    },
+    "original_smoke_full_projection_hours": 7.214363196405753
   },
   "experimental_pipeline": {
     "job_keys": "task x outer_fold x dim x budget_pct x preprocessing_variant; raw_centered_pca includes matched sensitivity at budget100; block_zscore_pca runs base models at budget100.",
@@ -204,47 +202,47 @@
     "practical_threshold_nats": 0.005,
     "families": {
       "primary_B_reliance_utility": {
-        "cells": "4 tasks x 4 dims x 3 budgets =48",
-        "estimands": [
-          "L_B",
-          "U_B"
-        ],
-        "M": 96,
-        "adjustment": "Bonferroni two-sided familywise 95%",
-        "decision": "simultaneous statistical support iff adjusted 95% CI lower bound L_B > 0 AND adjusted 95% CI upper bound U_B < 0"
-      },
-      "secondary_C_D_reliance_utility": {
-        "cells": "48 per model x models C,D",
-        "estimands": [
-          "L_model",
-          "U_model"
-        ],
-        "M": 192,
-        "adjustment": "Bonferroni two-sided familywise 95%"
-      },
-      "secondary_C_model_contrasts": {
-        "cells": "48 x comparators A,B,D,F",
-        "contrast": "delta = NLL(comparator) - NLL(C); positive favors C",
-        "M": 192,
-        "adjustment": "Bonferroni two-sided familywise 95%"
-      },
-      "sensitivity_block_zscore_primary": {
-        "cells": "4 tasks x 4 dims at budget100 only =16",
+        "cells": "4 tasks x 2 dims x 2 budgets =16",
         "estimands": [
           "L_B",
           "U_B"
         ],
         "M": 32,
+        "adjustment": "Bonferroni two-sided familywise 95%",
+        "decision": "simultaneous statistical support iff adjusted 95% CI lower bound L_B > 0 AND adjusted 95% CI upper bound U_B < 0"
+      },
+      "secondary_C_D_reliance_utility": {
+        "cells": "16 per model x models C,D",
+        "estimands": [
+          "L_model",
+          "U_model"
+        ],
+        "M": 64,
+        "adjustment": "Bonferroni two-sided familywise 95%"
+      },
+      "secondary_C_model_contrasts": {
+        "cells": "16 x comparators A,B,D,F",
+        "contrast": "delta = NLL(comparator) - NLL(C); positive favors C",
+        "M": 64,
+        "adjustment": "Bonferroni two-sided familywise 95%"
+      },
+      "sensitivity_block_zscore_primary": {
+        "cells": "4 tasks x 2 dims at budget100 only =8",
+        "estimands": [
+          "L_B",
+          "U_B"
+        ],
+        "M": 16,
         "adjustment": "Bonferroni two-sided familywise 95%"
       },
       "sensitivity_matched": {
-        "cells": "4 tasks x 4 dims at budget100 only =16",
+        "cells": "4 tasks x 2 dims at budget100 only =8",
         "estimands": [
           "L_Bmatched",
           "U_Bmatched"
         ],
         "plus": "C vs A_matched/B_matched/F_matched deltas (comparator-C)",
-        "M": 80,
+        "M": 40,
         "adjustment": "Bonferroni two-sided familywise 95%"
       }
     },
@@ -313,6 +311,83 @@
       "superseded_split_receipt_sha256": "49b0b30ae97e63531240c2cb6d94a29b2cf71f6b10d992b9439c0019a7d13ff5",
       "superseded_split_manifest_sha256": "d29f15ab7752b10f4b3ddedf135addba224177be38d56d248cee79ef9f5c60ff",
       "preserved_externally_under": "superseded_v1/"
+    },
+    {
+      "version": "v3",
+      "date": "2026-12-22",
+      "status": "pre_analysis_solver_robustness_amendment_after_preserved_numerical_failures",
+      "issue": "Existing A2-S4 verified solvers raised convergence/gradient exceptions on real development features during partial execution: binary Newton polish / scipy fallback slightly above 1e-4 gradient tolerance (e.g. 1.26e-4, 2.10e-4) and multiclass L-BFGS iteration limit with gradient 1.3e-4 to 2.6e-3. Failed job logs preserved; completed job outputs cached and retained. No scientific results were analyzed before this amendment.",
+      "fix": "Added deterministic column-scaled direct L-BFGS numerical fallback on the identical summed-NLL + 0.5*lambda||coef||^2 objective, invoked only when the existing verified solver raises a convergence/gradient exception; fallback records solver type and gradient/objective; existing solver outputs unchanged. No change to model definitions, preprocessing, grids, design, splits, estimands, multiplicity, thresholds, or caps.",
+      "completed_preserved_jobs_at_amendment": 153,
+      "preserved_failed_job_logs_at_amendment": 7,
+      "outcomes_analyzed_before_amendment": false,
+      "superseded_config_sha256": "ef3fbf5556e7bc16862bb1c5673b0d2cc6ec96dbdbea2905614e0096b2206a2d",
+      "superseded_freeze_receipt_sha256": "bde042a93d4d970804dc6d21bfb5dab8cc8d6a70e10136757110798164be179a",
+      "preserved_externally_under": "superseded_v2/"
+    },
+    {
+      "version": "v4",
+      "date": "2026-12-22",
+      "status": "pre_analysis_runtime_scope_solver_and_feature_quality_amendment",
+      "issues": [
+        "Actual real-data solver runtime was far above synthetic smoke projection (MOSI binary completed ~4.6 CPU-hours; multiclass Enrico/HAR fits required seconds to tens of seconds per fit because of conditioning and expanded grid), so executing the FULL 4x3 dim/budget grid plus sensitivities would not fit comfortably with required verification/closeout reserve.",
+        "UCI HAR raw-feature autocorrelation was numerically unstable on near-constant gravity axes (ac1/ac2 divided by variance floor1e-12, producing values up to 5.8e5); corrected to scale-invariant correlation clipped to [-1,1] before any HAR outcome job was run.",
+        "Existing multiclass L-BFGS/SVD solvers hit convergence limits on real data; an acceptance-aware deterministic multiclass L-BFGS+Newton-CG path on the identical objective with scaled fallback was added; existing binary solver and robust fallback retained."
+      ],
+      "actions": [
+        "Freeze prioritized REDUCED design: all four dataset-tasks, dims={8,32}, budgets={50,100}% of eligible development-training groups, five prespecified fold seeds, all seven primary models; matched-search and feature-block z-score sensitivities at budget100 remain included.",
+        "Regenerated UCI HAR development features with bounded normalized autocorrelation; updated Task1 audit/qualification receipts and feature pins; old HAR feature file and old receipts preserved externally under superseded_v3/.",
+        "Installed deterministic acceptance-aware multiclass solver wrapper (identical objective; existing verified tolerances/fallback diagnostics retained) in experiment code.",
+        "Updated predeclared family sizes for reduced design: primary M=32, secondary C/D M=64, C contrasts M=64, norm sensitivity M=16, matched sensitivity M=40."
+      ],
+      "no_scientific_outcome_analysis_before_amendment": true,
+      "completed_preserved_jobs_at_amendment": 153,
+      "preserved_failed_logs_at_amendment": 8,
+      "superseded_v3_config_sha256": "38788078ea417d487ef02c37477890095fa8b502282e94887a2c35e8c526a776",
+      "superseded_v3_freeze_receipt_sha256": "efcfe88d19be1c0d72185a1dbe38ed56f8b2556a4d1fab60acb28ed2ddf6dd6b",
+      "superseded_task1_audit_sha256": "f3cf8d4bf92a9f0381b354b5032f137ad35f45b29bb6a76e2ccdc12a454dd532",
+      "superseded_task1_qualification_sha256": "5f6fce249bab85d39d4aabc6d0cd97fc47c206e36d685ed75a86437ea89f744a",
+      "superseded_har_feature_sha256": "0136b6deed9ff0f17131e43d2016e90438415db680b54352f2f3e1e08a1fd8a8",
+      "preserved_externally_under": "superseded_v3/"
+    },
+    {
+      "version": "v5",
+      "date": "2026-12-22",
+      "status": "pre_analysis_preprocessing_conditioning_amendment",
+      "issue": "Unstandardized PCA scores (training std up to ~6 and modality-dependent interaction-feature scales up to ~30-50) caused severe numerical ill-conditioning in real-data multiclass fits, multiple solver convergence failures/very slow fits, and invalid wall-time projection. No scientific outcomes were analyzed.",
+      "fix": "Standardize each PCA score to unit training variance (training-only ddof=0, floor1e-8) within each modality block before building additive/interaction designs, for both primary and block-zscore preprocessing variants; this preserves the trained PCA subspace and penalty semantics in whitened PC coordinates. Old job outputs moved to superseded_v4/jobs_preserved and are not used in final inference; all reduced-design jobs will be re-executed under this frozen preprocessing.",
+      "no_change_to_models_objectives_grids_design_statistics_or_caps": true,
+      "no_scientific_outcome_analysis_before_amendment": true,
+      "superseded_v4_config_sha256": "5023bc57a3aa22e15bb2779c17b31415e358a47fc8ca276e9c5f137a3bd3a6d0",
+      "superseded_v4_freeze_receipt_sha256": "c6a76676adea4d94dc294e7cd87b58296c3cdd14035272a1bd947e83d3c1e3e2",
+      "preserved_externally_under": "superseded_v4/"
+    },
+    {
+      "version": "v6",
+      "date": "2026-12-22",
+      "status": "pre_analysis_multiclass_solver_implementation_conditioning_amendment",
+      "issue": "After the v5 PCA-score standardization, real-data multiclass fits still hit costly Newton-CG polish / repeated L-BFGS work, making remaining HAR/Enrico d32 nested fits impractically slow (observed partial d32 jobs ~700-1000 CPU seconds each) even though the objective is unchanged.",
+      "fix": "Installed deterministic sklearn L-BFGS multiclass primary path using an exact penalty rescaling (no objective or estimand change), with bounded deterministic Newton-CG residual polish on the identical objective and the existing scaled scipy fallback retained. For uniform penalties uses C=1/lam on X; for per-feature penalties solves C=1 on X/sqrt(pen_j). No preprocessing/design/grid/threshold change.",
+      "no_scientific_outcome_analysis_before_amendment": true,
+      "completed_v5_jobs_preserved": 85,
+      "preserved_v5_jobs_reason": "All 85 completed v5 jobs used the frozen v5 preprocessing and exactly the same convex objective with tightly converged outputs (gradient tolerance <=1e-4 or documented fallback); solver implementation change does not alter the target optimum, so completed outputs remain valid and are not overwritten.",
+      "preserved_failed_logs_count": 12,
+      "superseded_v5_config_sha256": "17e646e6be0a234bda1e722910017b5ab54acefcba64d9722be337370c396f7b",
+      "superseded_v5_freeze_receipt_sha256": "43be62c72c7569a248344b7fe5241dda8c720ac3c162161f97edc85174566dbc",
+      "preserved_externally_under": "superseded_v5/"
+    },
+    {
+      "version": "v7",
+      "date": "2026-12-22",
+      "status": "pre_analysis_highdimensional_reduced_multiclass_solver_amendment",
+      "issue": "On high-dimensional p>n multiclass inner folds (Enrico d32 n~365-629, p=1088, K=20) with weak L2 penalties, primal L-BFGS/Newton-CG converges slowly because the condition number is dominated by feature-space scaling; a test of v6 code showed ~24s fallback fits and the v6 experiment attempt was canceled with zero newly completed jobs (85 cached v5 jobs preserved).",
+      "fix": "Added exact row-space SVD reduction Q=X/sqrt(pen)=U S V^T, W=(V C)/sqrt(pen), reducing p>n multiclass fits to r<=n dimensions with identical objective and unit penalty, solved deterministically by preconditioned L-BFGS-B plus bounded Newton-CG polish and mapped back with original-gradient acceptance <=2e-4. Existing p<=n sklearn exact-rescaling path and scaled fallback retained.",
+      "no_scientific_outcome_analysis_before_amendment": true,
+      "completed_jobs_preserved": 85,
+      "v6_canceled_attempt_new_jobs_completed": 0,
+      "superseded_v6_config_sha256": "9e35e4032634aa53e842daa3e52657fbbf7734848c5035d5dfb9417818722077",
+      "superseded_v6_freeze_receipt_sha256": "4309be579ad592d00bf68fc9d6351adc87af349d0b97ea16511a5e0e9c814a52",
+      "preserved_externally_under": "superseded_v6/"
     }
   ]
 }

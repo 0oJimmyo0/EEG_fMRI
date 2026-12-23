@@ -246,9 +246,14 @@ def _sensor_channel_features(x: np.ndarray) -> tuple[np.ndarray, list[str]]:
     iqr = q75 - q25; rms = np.sqrt(np.mean(x * x, axis=1)); energy = np.mean(x * x, axis=1)
     mad = np.mean(np.abs(x - mean[:, None]), axis=1)
     zcr = np.mean((x[:, :-1] * x[:, 1:]) < 0, axis=1)
-    var = x.var(axis=1) + 1e-12
-    ac1 = np.mean(x[:, :-1] * x[:, 1:], axis=1) / var
-    ac2 = np.mean(x[:, :-2] * x[:, 2:], axis=1) / var
+    # Scale-invariant bounded autocorrelation; avoids division by tiny variance
+    # on near-constant gravity axes and is clipped to the mathematical range [-1,1].
+    a1 = x[:, :-1]; b1 = x[:, 1:]
+    den1 = np.sqrt(np.sum(a1 * a1, axis=1) * np.sum(b1 * b1, axis=1)) + 1e-12
+    ac1 = np.clip(np.sum(a1 * b1, axis=1) / den1, -1.0, 1.0)
+    a2 = x[:, :-2]; b2 = x[:, 2:]
+    den2 = np.sqrt(np.sum(a2 * a2, axis=1) * np.sum(b2 * b2, axis=1)) + 1e-12
+    ac2 = np.clip(np.sum(a2 * b2, axis=1) / den2, -1.0, 1.0)
     sk = skew(x, axis=1); ku = kurtosis(x, axis=1)
     F = np.fft.rfft(x, axis=1); power = (np.abs(F) ** 2) / float(L)
     freqs = np.fft.rfftfreq(L, d=1.0 / 50.0)

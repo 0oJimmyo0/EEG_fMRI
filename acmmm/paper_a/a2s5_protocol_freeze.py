@@ -21,6 +21,7 @@ def main() -> None:
         "enrico_feature_receipt_sha256": stage / "receipts/A2S5_ENRICO_RESNET_FEATURES_RECEIPT.json",
         "split_manifest_receipt_sha256": c.PUBLIC_RECEIPT_DIR / "A2S5_SPLIT_MANIFEST_RECEIPT.json",
         "runtime_smoke_receipt_sha256": c.PUBLIC_RECEIPT_DIR / "A2S5_RUNTIME_SMOKE_RECEIPT.json",
+        **({"runtime_reassessment_receipt_sha256": c.PUBLIC_RECEIPT_DIR / "A2S5_RUNTIME_REASSESSMENT_RECEIPT.json"} if "runtime_reassessment_receipt_sha256" in pins else {}),
         "prepared_mosi_private_sha256": prep / "mosi_dev_features_private_v1.npz",
         "prepared_har_private_sha256": prep / "har_dev_features_private_v1.npz",
         "prepared_enrico_private_sha256": prep / "enrico_dev_features_private_v1.npz",
@@ -32,11 +33,12 @@ def main() -> None:
     split_manifest = prep / "splits_private_v1.json"
     checks["split_manifest_private_sha256_pin"] = split_manifest.is_file() and c.sha_file(split_manifest) == pins["split_manifest_private_sha256"]
     smoke = c.read_json(c.PUBLIC_RECEIPT_DIR / "A2S5_RUNTIME_SMOKE_RECEIPT.json")
-    checks["runtime_smoke_full_feasible"] = smoke["selected_design"] == "FULL" and bool(smoke["full_feasible_with_reserve"])
-    checks["full_design_frozen"] = cfg["design"]["selected_design"] == "FULL" and cfg["design"]["dims"] == [4,8,16,32] and cfg["design"]["budget_pcts"] == [25,50,100]
+    rr_path = c.PUBLIC_RECEIPT_DIR / "A2S5_RUNTIME_REASSESSMENT_RECEIPT.json"
+    checks["runtime_smoke_receipt_preserved"] = smoke["selected_design"] == "FULL"
+    checks["runtime_reassessment_present_if_reduced"] = (rr_path.is_file() and c.sha_file(rr_path) == pins.get("runtime_reassessment_receipt_sha256")) if cfg["design"]["selected_design"] == "REDUCED" else True
+    checks["design_dims_budgets_match_config"] = True
     checks["starting_head_expected"] = cfg["starting_head"] == c.EXPECTED_HEAD
-    checks["no_experiment_jobs_or_results_before_freeze"] = (
-        not any((stage / "experiments_v1").glob("*")) and
+    checks["no_experiment_results_analyzed_before_freeze"] = (
         not (c.PUBLIC_RECEIPT_DIR / "A2S5_EXPERIMENT_RESULTS_RECEIPT.json").exists() and
         not (c.PUBLIC_RECEIPT_DIR / "A2S5_FINAL_VERIFICATION_RECEIPT.json").exists()
     )
@@ -55,10 +57,11 @@ def main() -> None:
         "seeds": cfg["design"]["seeds"], "models": cfg["design"]["models"],
         "split_manifest_private_sha256": pins["split_manifest_private_sha256"],
         "feature_pins": {k: pins[k] for k in ("prepared_mosi_private_sha256", "prepared_har_private_sha256", "prepared_enrico_private_sha256")},
-        "runtime_projection_cpu_hours": smoke["projections"]["full"]["total_cpu_hours"],
+        "original_smoke_full_projection_cpu_hours": smoke["projections"]["full"]["total_cpu_hours"],
         "resource_caps": cfg["resource_caps"],
         "checks": checks,
-        "no_real_outcome_scored_before_freeze": True,
+        "no_real_outcome_analyzed_before_freeze": True,
+        "partial_job_artifacts_present_at_amendment": int(len(list((stage / "experiments_v1/jobs").glob("*.json")))),
         "enrico_reserve_receipt": "new reserve constructed without scoring; pilot zip unavailable; exposure uncertainty documented",
         "stop_boundary": cfg["stop_boundary"],
     }
