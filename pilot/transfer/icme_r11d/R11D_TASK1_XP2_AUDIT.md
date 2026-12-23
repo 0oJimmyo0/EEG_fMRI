@@ -1,6 +1,6 @@
 # ICME-R11D Task 1 — XP2 (OpenNeuro ds002338) Public-Metadata Audit
 
-**Created (UTC):** 2026-12-23T04:34:01Z  
+**Created (UTC):** 2026-12-23T04:58:23Z  
 **Scope:** public metadata/header inspection only; no XP2 signal payload acquired; no author contact; no restricted access; no feature extraction, fitting, prediction or outcome inspection.
 
 ## Source release and participant count
@@ -36,6 +36,7 @@
 - `14_full_author_derivative_candidates`: **True**
 - `full_pool_mapping_exact_all`: **True**
 - `full_pool_std19_exact_all`: **True**
+- `derivative_labels_match_raw_16`: **True**
 - `full_pool_BOLD_header_consistent`: **True**
 - `task_schedule_exact`: **True**
 - `paper_reports_17_XP2_subjects`: **True**

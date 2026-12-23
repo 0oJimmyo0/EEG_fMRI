@@ -43,8 +43,13 @@ def parse_vhdr(p):
         return m.group(1).strip() if m else None
 
     labels, resolutions, units = [], [], []
+    section = None
     for line in t.splitlines():
-        if re.match(r"^Ch\d+=", line):
+        st = line.strip()
+        if st.startswith("[") and st.endswith("]"):
+            section = st
+            continue
+        if section == "[Channel Infos]" and re.match(r"^Ch\d+=", line):
             parts = line.split("=", 1)[1].split(",")
             labels.append(parts[0].strip() if len(parts) > 0 else "")
             resolutions.append(parts[2].strip() if len(parts) > 2 else "")

@@ -47,7 +47,15 @@ def vmrk(p):
 
 def vhdr(p):
     t = pathlib.Path(p).read_text(errors="ignore")
-    labels = [l.split("=", 1)[1].split(",")[0].strip() for l in t.splitlines() if re.match(r"^Ch\d+=", l)]
+    labels = []
+    section = None
+    for line in t.splitlines():
+        st = line.strip()
+        if st.startswith("[") and st.endswith("]"):
+            section = st
+            continue
+        if section == "[Channel Infos]" and re.match(r"^Ch\d+=", line):
+            labels.append(line.split("=", 1)[1].split(",")[0].strip())
     npts = re.search(r"DataPoints=(\d+)", t)
     nch = re.search(r"NumberOfChannels=(\d+)", t)
     samp = re.search(r"SamplingInterval=([0-9.]+)", t)
@@ -101,7 +109,7 @@ def main():
     for b in range(8):
         exp.append((2.0 + 40 * b, 20.0, "Rest")); exp.append((22.0 + 40 * b, 20.0, "Task-MI"))
     add("task_events_exact_16_blocks", events == exp)
-    full = 0; trunc = 0; miss = 0; raw_present = 0; bold_present = 0; t1_present = 0
+    full = 0; trunc = 0; miss = 0; raw_present = 0; bold_present = 0; t1_present = 0; deriv_labels_match = 0
     mapping_ok = 0; expected_full = 0; expected_trunc = 0; std_ok = 0; spacing_ok = 0; nominal_block_ok = 0
     bold_shapes = set(); bold_zooms = set(); t1_shapes = set(); t1_zooms = set(); trs = set()
     anom_missing_s99 = 0; anom_spurious = 0; max_spurious = 0
@@ -131,6 +139,7 @@ def main():
                 anom_spurious += 1; max_spurious = max(max_spurious, sp)
         if dv.exists():
             hd = vhdr(dv)
+            deriv_labels_match += int(len(hd["labels"]) == 64 and hd["labels"] == labels)
             dmr = vmrk(dm)
             R = [p for t, d, p in dmr if d == "R128"]; S99 = [p for t, d, p in dmr if d == "S 99"]; S2 = [p for t, d, p in dmr if d == "S  2"]
             spacing_ok += int(len(R) > 1 and set(b - a for a, b in zip(R, R[1:])) == {200})
@@ -177,6 +186,7 @@ def main():
     add("2_truncated_280s_derivatives", trunc == 2)
     add("all_14_full_marker_mapping_exact", mapping_ok >= 14)
     add("std19_and_ecg31_exact_all_17", std_ok == 17)
+    add("derivative_labels_match_raw_all_16", deriv_labels_match == 16)
     add("derivative_R128_spacing_200_all_16", spacing_ok == 16)
     add("derivative_block_markers_nominal_all_16", nominal_block_ok == 16)
     add("marker_anomaly_two_missing_first_S99", anom_missing_s99 == 2)
@@ -193,7 +203,7 @@ def main():
         pub["inventory"]["total_files"] == 1006 and pub["inventory"]["total_bytes"] == 27802574001)
     add("public_json_paper_facts", pub["paper"]["reports_xp2_17_subjects"] and pub["paper"]["reports_xp2_about_26_gb"] and
         pub["paper"]["reports_fcz_reference_afz_ground"] and pub["paper"]["reports_64_channel_extended_10_20"])
-    add("public_json_audit_checks_all_true", all(pub["audit_checks"].values()))
+    add("public_json_audit_checks_all_true", all(pub["audit_checks"].values()) and pub["headers_and_sequences"].get("derivative_labels_match_raw_count") == 16)
     # privacy / public-safe content scan
     private_re = re.compile(r"sub-xp\d+|/panfs/|jiangm5|icme-r11[abcd]-internal|\.work/")
     blob = json.dumps(pub) + "\n" + pub_md

@@ -15,11 +15,22 @@
   "script_hashes": {
     "pilot/transfer/icme_r11d/r11d_acquire.py": "4c98a79a87dc4a1d8b58051b6b517e423e67d3483c0cbed91f5cbd4f4219f0e6",
     "pilot/transfer/icme_r11d/r11d_common.py": "6a1c246a5f765138c2397f24a734f9c310eda4754cecfaf10cd94f5c6400ff92",
-    "pilot/transfer/icme_r11d/r11d_eeg_lib.py": "65845e67babdb4bab32894782a27619899e7e190f259cb18203bdaa11b782dbd",
+    "pilot/transfer/icme_r11d/r11d_eeg_lib.py": "ec5845bba60e5cd7a28bad595aa9de213469d1f7b8058035c9df01229710b379",
     "pilot/transfer/icme_r11d/r11d_eeg_stage.py": "2b7634a6f2c20541aacd61d4ae52205d5cd2f71c4623989a6ff27316f82cd82e",
     "pilot/transfer/icme_r11d/r11d_make_order.py": "c5eb1201dfefb9ee7ade4d21b64f9f7ef71c48c7e1f6382ecbd4fda03c49559e",
     "pilot/transfer/icme_r11d/r11d_spatial_stage.py": "69acead45017721cd2bd11ba410389df7e8355c9c25213f875d8757c63e06104",
     "pilot/transfer/icme_r11d/r11d_synthetic_tests.py": "2e951101326c2e29ad26dd67acea77f9ca294d8db876d13907177221d82a56ac"
+  },
+  "script_repairs": {
+    "001_vhdr_section_parser": {
+      "current_eeg_lib_sha256": "ec5845bba60e5cd7a28bad595aa9de213469d1f7b8058035c9df01229710b379",
+      "original_scripts_preserved": [
+        "pilot/transfer/icme_r11d/attempts/r11d_eeg_lib_v1_before_parser_repair.py",
+        "pilot/transfer/icme_r11d/attempts/r11d_task1_audit_v1_before_parser_repair.py",
+        "pilot/transfer/icme_r11d/attempts/r11d_verify_task1_v1_before_parser_repair.py"
+      ],
+      "reason": "VHDR parser included [Coordinates] ChN lines as channel labels (derivative 128 labels); restricted labels to [Channel Infos] section. No protocol/config/threshold change."
+    }
   },
   "stage": "ICME-R11D Task2",
   "status": "FROZEN_BEFORE_PILOT_SIGNAL_PAYLOAD_ACCESS",

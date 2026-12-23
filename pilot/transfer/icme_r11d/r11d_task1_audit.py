@@ -57,8 +57,13 @@ def parse_vhdr(p):
         return m.group(1).strip() if m else None
 
     labels, refs, resolutions, units = [], [], [], []
+    section = None
     for line in t.splitlines():
-        if re.match(r"^Ch\d+=", line):
+        st = line.strip()
+        if st.startswith("[") and st.endswith("]"):
+            section = st
+            continue
+        if section == "[Channel Infos]" and re.match(r"^Ch\d+=", line):
             parts = line.split("=", 1)[1].split(",")
             labels.append(parts[0].strip() if len(parts) > 0 else "")
             refs.append(parts[1].strip() if len(parts) > 1 else "")
@@ -467,6 +472,7 @@ def main():
         "14_full_author_derivative_candidates": bool(len(full) == 14),
         "full_pool_mapping_exact_all": bool(public["mi_pre_availability"]["full_derivative_marker_mapping_exact_count"] == 14),
         "full_pool_std19_exact_all": bool(public["mi_pre_availability"]["full_derivative_std19_exact_count"] == 14),
+        "derivative_labels_match_raw_16": bool(public["headers_and_sequences"]["derivative_labels_match_raw_count"] == 16),
         "full_pool_BOLD_header_consistent": bool(set(map(tuple, public["headers_and_sequences"]["bold_shape_unique"])) == {(106, 106, 16, 332)} and
                                                   set(public["headers_and_sequences"]["bold_TR_unique"]) == {1} and
                                                   public["headers_and_sequences"]["bold_slice_timing_present_all"]),
