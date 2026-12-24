@@ -2,7 +2,14 @@
 
 Concise working memory only. Authoritative: [CURRENT_STAGE.md](CURRENT_STAGE.md); details: [docs/EVIDENCE_REGISTRY.md](docs/EVIDENCE_REGISTRY.md), [docs/RESEARCH_HISTORY.md](docs/RESEARCH_HISTORY.md), [docs/SCRIPT_REGISTRY.md](docs/SCRIPT_REGISTRY.md), [pilot/transfer/TRANSFER_PROGRESS.md](pilot/transfer/TRANSFER_PROGRESS.md), [PROJECT_SCOPE.md](PROJECT_SCOPE.md), [AGENTS.md](AGENTS.md). Every session/compaction read CURRENT_STAGE.md and activate `source-driven-development`, `verification-before-completion`, `systematic-debugging`.
 
-## 0. Current stage — ICME-R13C COMPLETE (Full independent replay 4.44e-16, R11 energy+align mechanism, regret=0; explicit STOP after R13C)
+## 0. Current stage — ICME-R13D COMPLETE (All 4 anchors exact, mean-error = eval feature shift, regret=0; 9/9 PASS; explicit STOP after R13D)
+- Worktree `.work/t0-transfer-r11b`, start HEAD `01a84db…`; R13B/C preserved byte-identically; retrospective only, zero R12H access.
+- **Task 1 (Prediction-mean attribution):** All 4 `D_centered` anchors exact (`ds003768 B270=-0.000657`, `B180=-0.001463`, `ds002725 B360=-0.006034`, `B180=+0.004080`); `max_ident_rel=1.48e-15`. **`y_tr² = 0.000000` everywhere** — `D_mean_error` is driven by **eval feature-distribution shift acting through `beta` (`(Z̄_eval β)²/V`)**.
+- **Task 2 (Centering sensitivity):** `ds003768 B270`: `orig=+0.001711 (p=0.022)`, `train_centered_zero_intercept=+0.001673 (p=0.005)`, `eval_centered_scoring=-0.000657 (p=0.125)`, `part_centered_transductive=-0.000066 (p=0.947, gesvd_fb=4)`. Non-deployable `eval_centered_scoring` flips *R*² weakly positive (`+0.0028` to `+0.0038`).
+- **Task 3 (Ranking reliability, `A vs C`):** `absNMSE`/`absR` rankings robust (`tau_b=0.60–1.00`); `G` rankings fragile (`ds002725 B360`: `tau_b=-0.600`, `noC1=-0.800`, `12/15` revs; `ds003768`: `0` revs `>=0.002`).
+- **Task 4 (Full `N3/N6/N9` regret):** `max_cross_protocol_regret=0.000000` (`N3` min everywhere). Task 5 **`9/9 PASS`**. CPU `~1.65 core-h`/100, RAM `0.47 GB`/48, GPU `0`, private `<50 KB`/10 GB. **Explicit STOP after ICME-R13D.**
+
+## 0-preserved. Prior stage — ICME-R13C COMPLETE (Full independent replay 4.44e-16, R11 energy+align mechanism, regret=0; explicit STOP after R13C)
 - Worktree `.work/t0-transfer-r11b`, start HEAD `af6a3fe…`; all R13B results/v1 receipt preserved byte-identically; retrospective only, zero R12H access.
 - **Task 1 (Expanded independent replay):** Standalone `sklearn` SVD Ridge + CV/bisection (`480` outer fits + `1,440` inner folds on `ds003768 B270` + full `ds002725` canonical `N6` dedup): `all_pass=True`, **`max_nmse_diff=4.44e-16`**, `max_alpha_diff=2.84e-13`, `max_df_diff=4.44e-15`, `worst_bsc_rel=2.03e-15`, `worst_r11_rel=7.00e-16`.
 - **Task 2 (R11 energy vs align):** `ds003768 B270` `D=+0.001711 = E(+0.003191 [mean=+0.002361, var=+0.000830]) - A(+0.001480 [cov=+0.001487])` (74% of `E` is mean/intercept!). `B180` `D=-0.000607 = E(+0.000884) - A(+0.001491)`. `ds002725 B360` `D=-0.005871 = E(+0.004294) - A(+0.010165)` (`A_cov=+0.008796`).
