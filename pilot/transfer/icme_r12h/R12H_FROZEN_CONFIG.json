@@ -1,0 +1,806 @@
+{
+  "alpha_grid": [
+    1e-07,
+    1e-06,
+    1e-05,
+    0.0001,
+    0.001,
+    0.01,
+    0.1,
+    1.0,
+    10.0,
+    100.0,
+    1000.0,
+    10000.0,
+    100000.0
+  ],
+  "alpha_grid_hist": [
+    1e-07,
+    1e-06,
+    1e-05,
+    0.0001,
+    0.001,
+    0.01,
+    0.1,
+    1.0,
+    10.0,
+    100.0,
+    1000.0
+  ],
+  "arms": [
+    "A",
+    "H",
+    "C_rho0.01",
+    "fixed_norm100",
+    "CV_1SE"
+  ],
+  "caps": {
+    "additional_private_storage_bytes_max": 12000000000,
+    "cpu_core_hours_max": 150.0,
+    "downloads_bytes_max": 0,
+    "gpu_a6000_hours_max": 0.0,
+    "max_concurrent_cpu_workers": 8,
+    "new_participant_payload_bytes": 0,
+    "ram_gb_max": 48.0
+  },
+  "classification": {
+    "FINITE_REVERSAL_RATE_MIN": 0.1,
+    "USEFUL_MIN_CELLS": 2,
+    "labels": [
+      "INCONCLUSIVE_NO_DEMONSTRABLY_USEFUL_CELLS",
+      "REVERSALS_WEAK_SIGNAL_RESTRICTED",
+      "REVERSALS_TEACHER_DEPENDENT",
+      "REVERSALS_PERSIST_UNDER_USEFUL_PREDICTION",
+      "INCONCLUSIVE_MIXED_OR_LOW_PERSISTENCE",
+      "INCONCLUSIVE_NO_EXPECTED_READOUT_REVERSALS"
+    ]
+  },
+  "conditions": [
+    {
+      "c_e": 1.0,
+      "c_s": 0.0,
+      "mapping": "shared",
+      "name": "null_correlated",
+      "primary": true,
+      "residual": "correlated",
+      "snr": 0.0,
+      "snr_stratum": "null",
+      "teacher": null
+    },
+    {
+      "c_e": 0.9534625892455924,
+      "c_s": 0.30151134457776363,
+      "mapping": "shared",
+      "name": "common_balanced|shared|correlated|weak",
+      "primary": true,
+      "residual": "correlated",
+      "snr": 0.1,
+      "snr_stratum": "weak",
+      "teacher": "common_balanced"
+    },
+    {
+      "c_e": 0.816496580927726,
+      "c_s": 0.5773502691896257,
+      "mapping": "shared",
+      "name": "common_balanced|shared|correlated|moderate",
+      "primary": true,
+      "residual": "correlated",
+      "snr": 0.5,
+      "snr_stratum": "moderate",
+      "teacher": "common_balanced"
+    },
+    {
+      "c_e": 0.5773502691896257,
+      "c_s": 0.816496580927726,
+      "mapping": "shared",
+      "name": "common_balanced|shared|correlated|strong",
+      "primary": true,
+      "residual": "correlated",
+      "snr": 2.0,
+      "snr_stratum": "strong",
+      "teacher": "common_balanced"
+    },
+    {
+      "c_e": 0.9534625892455924,
+      "c_s": 0.30151134457776363,
+      "mapping": "shared",
+      "name": "C1_planted|shared|correlated|weak",
+      "primary": true,
+      "residual": "correlated",
+      "snr": 0.1,
+      "snr_stratum": "weak",
+      "teacher": "C1_planted"
+    },
+    {
+      "c_e": 0.816496580927726,
+      "c_s": 0.5773502691896257,
+      "mapping": "shared",
+      "name": "C1_planted|shared|correlated|moderate",
+      "primary": true,
+      "residual": "correlated",
+      "snr": 0.5,
+      "snr_stratum": "moderate",
+      "teacher": "C1_planted"
+    },
+    {
+      "c_e": 0.5773502691896257,
+      "c_s": 0.816496580927726,
+      "mapping": "shared",
+      "name": "C1_planted|shared|correlated|strong",
+      "primary": true,
+      "residual": "correlated",
+      "snr": 2.0,
+      "snr_stratum": "strong",
+      "teacher": "C1_planted"
+    },
+    {
+      "c_e": 0.9534625892455924,
+      "c_s": 0.30151134457776363,
+      "mapping": "shared",
+      "name": "F1_planted|shared|correlated|weak",
+      "primary": true,
+      "residual": "correlated",
+      "snr": 0.1,
+      "snr_stratum": "weak",
+      "teacher": "F1_planted"
+    },
+    {
+      "c_e": 0.816496580927726,
+      "c_s": 0.5773502691896257,
+      "mapping": "shared",
+      "name": "F1_planted|shared|correlated|moderate",
+      "primary": true,
+      "residual": "correlated",
+      "snr": 0.5,
+      "snr_stratum": "moderate",
+      "teacher": "F1_planted"
+    },
+    {
+      "c_e": 0.5773502691896257,
+      "c_s": 0.816496580927726,
+      "mapping": "shared",
+      "name": "F1_planted|shared|correlated|strong",
+      "primary": true,
+      "residual": "correlated",
+      "snr": 2.0,
+      "snr_stratum": "strong",
+      "teacher": "F1_planted"
+    },
+    {
+      "c_e": 1.0,
+      "c_s": 0.0,
+      "mapping": "shared",
+      "name": "null_iid",
+      "primary": false,
+      "residual": "iid",
+      "snr": 0.0,
+      "snr_stratum": "null",
+      "teacher": null
+    },
+    {
+      "c_e": 0.9534625892455924,
+      "c_s": 0.30151134457776363,
+      "mapping": "participant_varying",
+      "name": "common_balanced|participant_varying|correlated|weak",
+      "primary": false,
+      "residual": "correlated",
+      "snr": 0.1,
+      "snr_stratum": "weak",
+      "teacher": "common_balanced"
+    },
+    {
+      "c_e": 0.816496580927726,
+      "c_s": 0.5773502691896257,
+      "mapping": "participant_varying",
+      "name": "common_balanced|participant_varying|correlated|moderate",
+      "primary": false,
+      "residual": "correlated",
+      "snr": 0.5,
+      "snr_stratum": "moderate",
+      "teacher": "common_balanced"
+    },
+    {
+      "c_e": 0.5773502691896257,
+      "c_s": 0.816496580927726,
+      "mapping": "participant_varying",
+      "name": "common_balanced|participant_varying|correlated|strong",
+      "primary": false,
+      "residual": "correlated",
+      "snr": 2.0,
+      "snr_stratum": "strong",
+      "teacher": "common_balanced"
+    },
+    {
+      "c_e": 0.9534625892455924,
+      "c_s": 0.30151134457776363,
+      "mapping": "participant_varying",
+      "name": "C1_planted|participant_varying|correlated|weak",
+      "primary": false,
+      "residual": "correlated",
+      "snr": 0.1,
+      "snr_stratum": "weak",
+      "teacher": "C1_planted"
+    },
+    {
+      "c_e": 0.816496580927726,
+      "c_s": 0.5773502691896257,
+      "mapping": "participant_varying",
+      "name": "C1_planted|participant_varying|correlated|moderate",
+      "primary": false,
+      "residual": "correlated",
+      "snr": 0.5,
+      "snr_stratum": "moderate",
+      "teacher": "C1_planted"
+    },
+    {
+      "c_e": 0.5773502691896257,
+      "c_s": 0.816496580927726,
+      "mapping": "participant_varying",
+      "name": "C1_planted|participant_varying|correlated|strong",
+      "primary": false,
+      "residual": "correlated",
+      "snr": 2.0,
+      "snr_stratum": "strong",
+      "teacher": "C1_planted"
+    },
+    {
+      "c_e": 0.9534625892455924,
+      "c_s": 0.30151134457776363,
+      "mapping": "participant_varying",
+      "name": "F1_planted|participant_varying|correlated|weak",
+      "primary": false,
+      "residual": "correlated",
+      "snr": 0.1,
+      "snr_stratum": "weak",
+      "teacher": "F1_planted"
+    },
+    {
+      "c_e": 0.816496580927726,
+      "c_s": 0.5773502691896257,
+      "mapping": "participant_varying",
+      "name": "F1_planted|participant_varying|correlated|moderate",
+      "primary": false,
+      "residual": "correlated",
+      "snr": 0.5,
+      "snr_stratum": "moderate",
+      "teacher": "F1_planted"
+    },
+    {
+      "c_e": 0.5773502691896257,
+      "c_s": 0.816496580927726,
+      "mapping": "participant_varying",
+      "name": "F1_planted|participant_varying|correlated|strong",
+      "primary": false,
+      "residual": "correlated",
+      "snr": 2.0,
+      "snr_stratum": "strong",
+      "teacher": "F1_planted"
+    },
+    {
+      "c_e": 0.9534625892455924,
+      "c_s": 0.30151134457776363,
+      "mapping": "shared",
+      "name": "common_balanced|shared|iid|weak",
+      "primary": false,
+      "residual": "iid",
+      "snr": 0.1,
+      "snr_stratum": "weak",
+      "teacher": "common_balanced"
+    },
+    {
+      "c_e": 0.816496580927726,
+      "c_s": 0.5773502691896257,
+      "mapping": "shared",
+      "name": "common_balanced|shared|iid|moderate",
+      "primary": false,
+      "residual": "iid",
+      "snr": 0.5,
+      "snr_stratum": "moderate",
+      "teacher": "common_balanced"
+    },
+    {
+      "c_e": 0.5773502691896257,
+      "c_s": 0.816496580927726,
+      "mapping": "shared",
+      "name": "common_balanced|shared|iid|strong",
+      "primary": false,
+      "residual": "iid",
+      "snr": 2.0,
+      "snr_stratum": "strong",
+      "teacher": "common_balanced"
+    },
+    {
+      "c_e": 0.9534625892455924,
+      "c_s": 0.30151134457776363,
+      "mapping": "shared",
+      "name": "C1_planted|shared|iid|weak",
+      "primary": false,
+      "residual": "iid",
+      "snr": 0.1,
+      "snr_stratum": "weak",
+      "teacher": "C1_planted"
+    },
+    {
+      "c_e": 0.816496580927726,
+      "c_s": 0.5773502691896257,
+      "mapping": "shared",
+      "name": "C1_planted|shared|iid|moderate",
+      "primary": false,
+      "residual": "iid",
+      "snr": 0.5,
+      "snr_stratum": "moderate",
+      "teacher": "C1_planted"
+    },
+    {
+      "c_e": 0.5773502691896257,
+      "c_s": 0.816496580927726,
+      "mapping": "shared",
+      "name": "C1_planted|shared|iid|strong",
+      "primary": false,
+      "residual": "iid",
+      "snr": 2.0,
+      "snr_stratum": "strong",
+      "teacher": "C1_planted"
+    },
+    {
+      "c_e": 0.9534625892455924,
+      "c_s": 0.30151134457776363,
+      "mapping": "shared",
+      "name": "F1_planted|shared|iid|weak",
+      "primary": false,
+      "residual": "iid",
+      "snr": 0.1,
+      "snr_stratum": "weak",
+      "teacher": "F1_planted"
+    },
+    {
+      "c_e": 0.816496580927726,
+      "c_s": 0.5773502691896257,
+      "mapping": "shared",
+      "name": "F1_planted|shared|iid|moderate",
+      "primary": false,
+      "residual": "iid",
+      "snr": 0.5,
+      "snr_stratum": "moderate",
+      "teacher": "F1_planted"
+    },
+    {
+      "c_e": 0.5773502691896257,
+      "c_s": 0.816496580927726,
+      "mapping": "shared",
+      "name": "F1_planted|shared|iid|strong",
+      "primary": false,
+      "residual": "iid",
+      "snr": 2.0,
+      "snr_stratum": "strong",
+      "teacher": "F1_planted"
+    },
+    {
+      "c_e": 0.9534625892455924,
+      "c_s": 0.30151134457776363,
+      "mapping": "participant_varying",
+      "name": "common_balanced|participant_varying|iid|weak",
+      "primary": false,
+      "residual": "iid",
+      "snr": 0.1,
+      "snr_stratum": "weak",
+      "teacher": "common_balanced"
+    },
+    {
+      "c_e": 0.816496580927726,
+      "c_s": 0.5773502691896257,
+      "mapping": "participant_varying",
+      "name": "common_balanced|participant_varying|iid|moderate",
+      "primary": false,
+      "residual": "iid",
+      "snr": 0.5,
+      "snr_stratum": "moderate",
+      "teacher": "common_balanced"
+    },
+    {
+      "c_e": 0.5773502691896257,
+      "c_s": 0.816496580927726,
+      "mapping": "participant_varying",
+      "name": "common_balanced|participant_varying|iid|strong",
+      "primary": false,
+      "residual": "iid",
+      "snr": 2.0,
+      "snr_stratum": "strong",
+      "teacher": "common_balanced"
+    },
+    {
+      "c_e": 0.9534625892455924,
+      "c_s": 0.30151134457776363,
+      "mapping": "participant_varying",
+      "name": "C1_planted|participant_varying|iid|weak",
+      "primary": false,
+      "residual": "iid",
+      "snr": 0.1,
+      "snr_stratum": "weak",
+      "teacher": "C1_planted"
+    },
+    {
+      "c_e": 0.816496580927726,
+      "c_s": 0.5773502691896257,
+      "mapping": "participant_varying",
+      "name": "C1_planted|participant_varying|iid|moderate",
+      "primary": false,
+      "residual": "iid",
+      "snr": 0.5,
+      "snr_stratum": "moderate",
+      "teacher": "C1_planted"
+    },
+    {
+      "c_e": 0.5773502691896257,
+      "c_s": 0.816496580927726,
+      "mapping": "participant_varying",
+      "name": "C1_planted|participant_varying|iid|strong",
+      "primary": false,
+      "residual": "iid",
+      "snr": 2.0,
+      "snr_stratum": "strong",
+      "teacher": "C1_planted"
+    },
+    {
+      "c_e": 0.9534625892455924,
+      "c_s": 0.30151134457776363,
+      "mapping": "participant_varying",
+      "name": "F1_planted|participant_varying|iid|weak",
+      "primary": false,
+      "residual": "iid",
+      "snr": 0.1,
+      "snr_stratum": "weak",
+      "teacher": "F1_planted"
+    },
+    {
+      "c_e": 0.816496580927726,
+      "c_s": 0.5773502691896257,
+      "mapping": "participant_varying",
+      "name": "F1_planted|participant_varying|iid|moderate",
+      "primary": false,
+      "residual": "iid",
+      "snr": 0.5,
+      "snr_stratum": "moderate",
+      "teacher": "F1_planted"
+    },
+    {
+      "c_e": 0.5773502691896257,
+      "c_s": 0.816496580927726,
+      "mapping": "participant_varying",
+      "name": "F1_planted|participant_varying|iid|strong",
+      "primary": false,
+      "residual": "iid",
+      "snr": 2.0,
+      "snr_stratum": "strong",
+      "teacher": "F1_planted"
+    }
+  ],
+  "config_version": "R12H-FROZEN-CONFIG-V1",
+  "data_scope": {
+    "authorized_inputs": "existing frozen R10 ds007216 C1/C2/F1/F2 EEG feature caches + frozen R10 B360 roles/allocations; read-only; no real target arrays loaded for simulation",
+    "no_downloads": true,
+    "no_gpu": true,
+    "no_manuscript": true,
+    "no_new_participant_data": true,
+    "no_r13_or_neurobolt": true
+  },
+  "decomposition": "nmse = zero_nmse + energy_nmse + alignment_nmse; G=NMSE_N3-NMSE_N9; I_{F1-C1}=G_F1-G_C1; D_{a,b}=NMSE_a-NMSE_b; zero cancels in G/I/D and G/I/D=energy+alignment",
+  "dependency_files": [
+    "pilot/transfer/icme_r10/r10_common.py",
+    "pilot/transfer/icme_r10/r10_readout_lib.py",
+    "pilot/transfer/p6/p6b1/p6b1_fitting.py",
+    "pilot/transfer/icme_r11/r11_common.py",
+    "pilot/transfer/icme_r11/r11_engine.py",
+    "pilot/transfer/icme_r12g/R12G_PROTOCOL_FREEZE_MANIFEST.json",
+    "pilot/transfer/icme_r12g/R12G_SCIENTIFIC_DECISION.json",
+    "pilot/transfer/icme_r12g/R12G_INDEPENDENT_VERIFICATION_RECEIPT.json",
+    "pilot/transfer/icme_r12f/R12F_PROTOCOL.md",
+    "pilot/transfer/icme_r12f/R12F_FROZEN_CONFIG.json",
+    "pilot/transfer/icme_r12/R12_PROTOCOL.md",
+    "pilot/transfer/icme_r12/R12_SCIENTIFIC_DECISION.json"
+  ],
+  "dimensions": {
+    "allocations": 360,
+    "draws_per_universe": 12,
+    "evaluation": 13,
+    "frames": 120,
+    "labels": [
+      "N3",
+      "N6",
+      "N9"
+    ],
+    "participants": 23,
+    "rois": 64,
+    "training_core": 10,
+    "universes": 10
+  },
+  "draw_counts": {
+    "D_primary": 500,
+    "D_reference": 200,
+    "D_sensitivity": 100,
+    "bootstrap_reps": 2000,
+    "bootstrap_seed": 20261225
+  },
+  "expected_reversal_rule": {
+    "bootstrap_ci": "paired bootstrap 95% CI of mean per-draw (G_a-G_b) excludes 0",
+    "bootstrap_reps": 2000,
+    "bootstrap_seed": 20261225,
+    "sign_condition": "sign(G_a) != sign(G_b)"
+  },
+  "fixed_df_rho": 0.01,
+  "fixed_norm_alpha": 100.0,
+  "frozen_code_files": [
+    "r12h_common.py",
+    "r12h_generator.py",
+    "r12h_engine.py",
+    "r12h_sim.py",
+    "r12h_task1_audit.py",
+    "r12h_deterministic_tests.py",
+    "r12h_precision_projection.py",
+    "r12h_freeze.py"
+  ],
+  "frozen_document_files": [
+    "R12H_PROTOCOL.md",
+    "R12H_TASK1_TEACHER_AUDIT.json",
+    "R12H_TASK1_TEACHER_AUDIT.md",
+    "R12H_DETERMINISTIC_TESTS.json",
+    "R12H_PRECISION_RUNTIME_PROJECTION.json",
+    "R12H_PRECISION_RUNTIME_PROJECTION.md"
+  ],
+  "generator": {
+    "corr_phi": 0.6,
+    "corr_roi_rho": 0.4,
+    "residual_normalization": "per-draw global unit RMS over 23x120x64",
+    "seed_rule": "SHA-256-derived 63-bit seeds with frozen prefix and condition/draw labels",
+    "signal_normalization": "global unit RMS over 23x120x64; feature-only standardization all 23x120 rows ddof=0 then per-participant temporal demeaning",
+    "snr_definition": "nominal coefficient-squared ratio c_s^2/c_e^2 with c_s=sqrt(SNR/(1+SNR)), c_e=1/sqrt(1+SNR); no per-draw orthogonalization",
+    "teacher_k": 4,
+    "varying_eta": 0.5
+  },
+  "grids": {
+    "primary": {
+      "conditions": [
+        "null_correlated",
+        "common_balanced|shared|correlated|weak",
+        "common_balanced|shared|correlated|moderate",
+        "common_balanced|shared|correlated|strong",
+        "C1_planted|shared|correlated|weak",
+        "C1_planted|shared|correlated|moderate",
+        "C1_planted|shared|correlated|strong",
+        "F1_planted|shared|correlated|weak",
+        "F1_planted|shared|correlated|moderate",
+        "F1_planted|shared|correlated|strong"
+      ],
+      "draws": 500,
+      "reps": [
+        "C1",
+        "F1"
+      ],
+      "residual_namespace": "test"
+    },
+    "reference": {
+      "conditions": [
+        "null_correlated",
+        "common_balanced|shared|correlated|weak",
+        "common_balanced|shared|correlated|moderate",
+        "common_balanced|shared|correlated|strong",
+        "C1_planted|shared|correlated|weak",
+        "C1_planted|shared|correlated|moderate",
+        "C1_planted|shared|correlated|strong",
+        "F1_planted|shared|correlated|weak",
+        "F1_planted|shared|correlated|moderate",
+        "F1_planted|shared|correlated|strong"
+      ],
+      "draws": 200,
+      "reps": [
+        "C1",
+        "F1"
+      ],
+      "residual_namespace": "reference"
+    },
+    "sensitivity_mechanism": {
+      "conditions": [
+        "null_iid",
+        "common_balanced|participant_varying|correlated|weak",
+        "common_balanced|participant_varying|correlated|moderate",
+        "common_balanced|participant_varying|correlated|strong",
+        "C1_planted|participant_varying|correlated|weak",
+        "C1_planted|participant_varying|correlated|moderate",
+        "C1_planted|participant_varying|correlated|strong",
+        "F1_planted|participant_varying|correlated|weak",
+        "F1_planted|participant_varying|correlated|moderate",
+        "F1_planted|participant_varying|correlated|strong",
+        "common_balanced|shared|iid|weak",
+        "common_balanced|shared|iid|moderate",
+        "common_balanced|shared|iid|strong",
+        "C1_planted|shared|iid|weak",
+        "C1_planted|shared|iid|moderate",
+        "C1_planted|shared|iid|strong",
+        "F1_planted|shared|iid|weak",
+        "F1_planted|shared|iid|moderate",
+        "F1_planted|shared|iid|strong",
+        "common_balanced|participant_varying|iid|weak",
+        "common_balanced|participant_varying|iid|moderate",
+        "common_balanced|participant_varying|iid|strong",
+        "C1_planted|participant_varying|iid|weak",
+        "C1_planted|participant_varying|iid|moderate",
+        "C1_planted|participant_varying|iid|strong",
+        "F1_planted|participant_varying|iid|weak",
+        "F1_planted|participant_varying|iid|moderate",
+        "F1_planted|participant_varying|iid|strong"
+      ],
+      "draws": 100,
+      "reps": [
+        "C1",
+        "F1"
+      ],
+      "residual_namespace": "test"
+    },
+    "sensitivity_rep": {
+      "conditions": [
+        "null_correlated",
+        "common_balanced|shared|correlated|weak",
+        "common_balanced|shared|correlated|moderate",
+        "common_balanced|shared|correlated|strong",
+        "C1_planted|shared|correlated|weak",
+        "C1_planted|shared|correlated|moderate",
+        "C1_planted|shared|correlated|strong",
+        "F1_planted|shared|correlated|weak",
+        "F1_planted|shared|correlated|moderate",
+        "F1_planted|shared|correlated|strong"
+      ],
+      "draws": 100,
+      "reps": [
+        "C2",
+        "F2"
+      ],
+      "residual_namespace": "test"
+    }
+  },
+  "mappings": [
+    "shared",
+    "participant_varying"
+  ],
+  "metrics": [
+    "nmse",
+    "raw_mse",
+    "energy_nmse",
+    "alignment_nmse",
+    "zero_nmse",
+    "trainmean_nmse",
+    "improvement_zero",
+    "improvement_trainmean",
+    "pearson_r",
+    "r2_eval",
+    "delta_nmse"
+  ],
+  "primary_condition_names": [
+    "null_correlated",
+    "common_balanced|shared|correlated|weak",
+    "common_balanced|shared|correlated|moderate",
+    "common_balanced|shared|correlated|strong",
+    "C1_planted|shared|correlated|weak",
+    "C1_planted|shared|correlated|moderate",
+    "C1_planted|shared|correlated|strong",
+    "F1_planted|shared|correlated|weak",
+    "F1_planted|shared|correlated|moderate",
+    "F1_planted|shared|correlated|strong"
+  ],
+  "primary_readout_pair": [
+    "A",
+    "C_rho0.01"
+  ],
+  "prior_preservation": [
+    "SURROGATE_NULL_MISCALIBRATED",
+    "R12G_NO_QUALIFIED_PRIMARY_PROSPECTIVE_DIAGNOSTIC",
+    "R12/R12F/R12G negative classifications and frozen artifacts",
+    "no R13/NeuroBOLT/R11G access"
+  ],
+  "protocol_version": "R12H-PROTOCOL-V1",
+  "readout_definitions": {
+    "A": "13-point extended alpha grid inner 3-fold participant-grouped CV mean loss argmin (lowest alpha tie) + outer refit",
+    "CV_1SE": "13-point inner 3-fold participant-grouped CV; best alpha argmin mean loss; SE_best = sample SD(ddof=1) of 3 fold losses at best / sqrt(3); select largest grid alpha with mean_loss <= best_mean + SE_best",
+    "C_rho0.01": "fixed effective df target rho*n_train with rho=.01 via 300-step bisection on outer singular values, outer refit",
+    "H": "Arm A inner fold curves restricted to historical first 11 grid points + outer refit",
+    "fixed_norm100": "fixed normalized penalty alpha_norm=100.0 (alpha_actual=100*n_train)"
+  },
+  "readout_pairs": [
+    [
+      "A",
+      "C_rho0.01"
+    ],
+    [
+      "A",
+      "fixed_norm100"
+    ],
+    [
+      "A",
+      "CV_1SE"
+    ],
+    [
+      "C_rho0.01",
+      "fixed_norm100"
+    ],
+    [
+      "C_rho0.01",
+      "CV_1SE"
+    ],
+    [
+      "fixed_norm100",
+      "CV_1SE"
+    ]
+  ],
+  "reps": {
+    "all": [
+      "C1",
+      "C2",
+      "F1",
+      "F2"
+    ],
+    "primary": [
+      "C1",
+      "F1"
+    ],
+    "sensitivity": [
+      "C2",
+      "F2"
+    ]
+  },
+  "residual_types": [
+    "correlated",
+    "iid"
+  ],
+  "schema": "icme-r12h-frozen-config-v1",
+  "sensitivity_condition_names": [
+    "null_iid",
+    "common_balanced|participant_varying|correlated|weak",
+    "common_balanced|participant_varying|correlated|moderate",
+    "common_balanced|participant_varying|correlated|strong",
+    "C1_planted|participant_varying|correlated|weak",
+    "C1_planted|participant_varying|correlated|moderate",
+    "C1_planted|participant_varying|correlated|strong",
+    "F1_planted|participant_varying|correlated|weak",
+    "F1_planted|participant_varying|correlated|moderate",
+    "F1_planted|participant_varying|correlated|strong",
+    "common_balanced|shared|iid|weak",
+    "common_balanced|shared|iid|moderate",
+    "common_balanced|shared|iid|strong",
+    "C1_planted|shared|iid|weak",
+    "C1_planted|shared|iid|moderate",
+    "C1_planted|shared|iid|strong",
+    "F1_planted|shared|iid|weak",
+    "F1_planted|shared|iid|moderate",
+    "F1_planted|shared|iid|strong",
+    "common_balanced|participant_varying|iid|weak",
+    "common_balanced|participant_varying|iid|moderate",
+    "common_balanced|participant_varying|iid|strong",
+    "C1_planted|participant_varying|iid|weak",
+    "C1_planted|participant_varying|iid|moderate",
+    "C1_planted|participant_varying|iid|strong",
+    "F1_planted|participant_varying|iid|weak",
+    "F1_planted|participant_varying|iid|moderate",
+    "F1_planted|participant_varying|iid|strong"
+  ],
+  "snr_levels": {
+    "moderate": 0.5,
+    "null": 0.0,
+    "strong": 2.0,
+    "weak": 0.1
+  },
+  "snr_strata": [
+    "weak",
+    "moderate",
+    "strong"
+  ],
+  "stage": "ICME-R12H",
+  "starting_head": "f2b946698dbbae72943090e103f6dae51f090f07",
+  "teachers": [
+    "common_balanced",
+    "C1_planted",
+    "F1_planted"
+  ],
+  "usefulness_rule": {
+    "ci_z": 1.959963984540054,
+    "criteria": "mean improvement_zero and improvement_trainmean >0 with 95% MC CI lower>0; mean pearson_r>0; mean r2_eval>0; pooled equally over N3/N6/N9 labels per draw"
+  }
+}
