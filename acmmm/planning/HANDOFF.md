@@ -1,6 +1,10 @@
 # ACM MM NeuroPlatonic handoff
 
-## Latest checkpoint — Paper A A2-S7D COMPLETE — CROSS-MODAL RELATIONSHIP LEARNABILITY AND SUPERVISION AUDIT, STOP AFTER A2-S7D (2026-12-24)
+## Latest checkpoint — Paper A A2-S7D-R COMPLETE — INDEPENDENT AUDIT, SUPERVISION LEDGER, AND NEURAL REPLAY, STOP AFTER A2-S7D-R (2026-12-24)
+
+Worktree `.work/acmmm-audit`, branch `codex/acmmm-audit`, starting HEAD `ae0f6563042f107dc62957b24989962270d2365b`. **Status `A2_S7DR_COMPLETE_VERIFIED_STOP_AFTER_A2S7DR`.** Historical A2-S7D/R2 verified byte-identical; zero-import verifier **7/7 passed**; 12/12 neural replays **`0.0` NLL diff**; exhaustive nonlinear EMAP **`3.62e-7`**; strictly nested Regime D `≤0.0015` nats at `n=1024/4096`; supervision ledger reports total unique pairs (`4,088.5`/`7,128.7`/`19,204.9`, 0 overlap); all 3 joint-positive cells beating `PREV` invariant under `M=48/192`; `E_BILINEAR` beats 7/8 expressive neural models at `d32 n=4096`; `RES` diagnostic refutes permanent zero-init trap. GPU `0.044` h. **Artifacts:** `A2S7DR_AUDIT_REPORT.md`, `A2S7DR_FROZEN_AUDIT_CONFIG.json`, `receipts/A2S7DR_*.json`, `a2s7dr_*.py`. **Exact next action: STOP after A2-S7D-R.**
+
+## Previous checkpoint — Paper A A2-S7D COMPLETE — CROSS-MODAL RELATIONSHIP LEARNABILITY AND SUPERVISION AUDIT, STOP AFTER A2-S7D (2026-12-24)
 
 Worktree `.work/acmmm-audit`, branch `codex/acmmm-audit`, starting HEAD `76a8e718793b48162ce4b53ac44558c9fe59f906`; final closeout commit/push on `codex/acmmm-audit` (**verify local/remote HEAD and clean worktree**). **Status `A2_S7D_COMPLETE_VERIFIED_STOP_AFTER_A2S7D`; STOP after A2-S7D.** Frozen config `df7e29a56bf4fbd4585e24c4a306d0b13e32e23f7a1cc2a1a3f564644d31bb92`; Task 2 10/10 seeds (Regimes A–E, nested `{256,1024,4096}`, `d32` vs `raw`); Task 3 120/120 expressive neural cases (2× A6000 GPU, `natural` + `balanced_prior_corrected`, 3 init seeds, exact D1/D2 EMAP); Task 5 independent zero-import verification **8/8 passed**; resources CPU `4.2847/24.0` core-h, GPU `1.7450/10.0` A6000 h, storage `0.0067/4.0` GiB, transfer `0/100` MB, `10` attempts (`3` failed preserved).
 

@@ -1,0 +1,81 @@
+{
+  "branch": "codex/acmmm-audit",
+  "campaign": "A2-S7D-R Independent Fidelity, Supervision-Budget and Inference Audit",
+  "date": "2026-12-24",
+  "multiplicity_sensitivities": {
+    "retro_e_bilin_vs_neural": {
+      "M": 24,
+      "archs": [
+        "CONCAT",
+        "RES",
+        "LRTF",
+        "MIF"
+      ],
+      "d32_budgets": [
+        256,
+        1024,
+        4096
+      ],
+      "regimes": [
+        "natural",
+        "balanced_prior_corrected"
+      ]
+    },
+    "task2": {
+      "actual_reported": 72,
+      "conservative_M": 72,
+      "historical_M": 24
+    },
+    "task3_emap": {
+      "actual_G": 96,
+      "actual_L": 96,
+      "combined_M": 192,
+      "historical_M": 48,
+      "separate_M": 96
+    },
+    "task3_utility": {
+      "actual_reported": 48,
+      "conservative_M": 48,
+      "historical_M": 24
+    }
+  },
+  "numerical_tolerances": {
+    "alpha": 0.05,
+    "emap_exhaustive_max_abs": 1e-05,
+    "inference_reconstruction_max_abs": 1e-12,
+    "neural_replay_cpu_vs_gpu_note": "A2-S7D trained on A6000 CUDA without saving state_dict; deterministic replay verified with exact same seed/code/data on GPU/CPU",
+    "neural_replay_nll_max_abs": 0.005,
+    "practical_margin_nats": 0.005
+  },
+  "official_reference_pins": {
+    "CoMM": "f1fc87f889892ac6d61ee31659e0f1c46c249d58",
+    "EMAP": "b14bed3dbb4b2bba417fa4974f113506e596483c",
+    "MultiBench": "49f9be224f342de005b7f001281f33df4301eb22"
+  },
+  "preserved_historical_pins": {
+    "acmmm/paper_a/A2S7CR2_FROZEN_EXPERIMENT_CONFIG.json": "addc327a060446e064612879f88aa2801921f7c88c1267d5cead436e97b78b6d",
+    "acmmm/paper_a/A2S7D_FROZEN_EXPERIMENT_CONFIG.json": "df7e29a56bf4fbd4585e24c4a306d0b13e32e23f7a1cc2a1a3f564644d31bb92",
+    "acmmm/paper_a/A2S7D_SCIENTIFIC_REPORT.md": "4c1eb6d72871957414c04ee5e1a466a0b7e10bed81d4ffee1a0dc55479ab853f",
+    "acmmm/paper_a/a2s7d_common.py": "20cc9eef280727ddf81cb5e27d3d06a68327f496f432c8e7968edbee177763d3",
+    "acmmm/paper_a/a2s7d_data.py": "9d3abaacd5b9d1d9f58bee5651703071db9ae47c7921c9d82b582c060f6dd2cd",
+    "acmmm/paper_a/a2s7d_independent_verification.py": "2118cbf09ebd6f455ce2e027be8dd13c27a6974df2a55626d512aebf2926e491",
+    "acmmm/paper_a/a2s7d_metrics.py": "911c494166334506b756be56968398bdbb298aca5a9b0272274aac232387621d",
+    "acmmm/paper_a/a2s7d_models.py": "54afdb232957ed399b0ea6a8333c98513ed3ddda27e9d99c2e6407466e35e8b7",
+    "acmmm/paper_a/a2s7d_task2_supervision.py": "013a97e2adee6409acb49761b097eb3b7311f2083d5bdc0e87a08b94ac04f9c9",
+    "acmmm/paper_a/a2s7d_task3_train.py": "c462d96628d39e5bffe3226ed591f7a0d4cac4eb3a176b56fe13e7ce95beadd7",
+    "acmmm/paper_a/a2s7d_task4_eval.py": "dbb7ef7bce9b4be295b171a68a316d20a971f830fbd924923f69609e05e8e482",
+    "acmmm/paper_a/receipts/A2S7D_INDEPENDENT_VERIFICATION_RECEIPT.json": "adaa701003f4be7f4385278d405da0c454b5a9daa1b8beee372f5fc7c911faf4",
+    "acmmm/paper_a/receipts/A2S7D_SCIENTIFIC_RESULTS_RECEIPT.json": "9a91eedfd00c11e460e02b187e1d93c4a3f2c387e20e702595a1f026ce6edc73",
+    "acmmm/paper_a/receipts/A2S7D_TASK1_QUALIFICATION_RECEIPT.json": "12b37dc9db088d2bb9f50680a7272a829353e5662e0d337ab894ec0c199a5295"
+  },
+  "resource_caps": {
+    "cpu_core_hours": 24.0,
+    "gpu_count_max": 2,
+    "gpu_hours": 8.0,
+    "new_storage_bytes": 4294967296,
+    "official_reference_transfer_bytes": 100000000,
+    "package_installs": 0
+  },
+  "stage": "/panfs/accrepfs.vampire/data/neurogroup/mingyangjiang/EEGxPlore/acmmm-data/paper_a-a2s7dr",
+  "starting_head": "68dbe2aefc8313f417c0de6230d9377deb9ec58e"
+}
