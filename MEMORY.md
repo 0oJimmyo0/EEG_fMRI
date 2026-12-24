@@ -2,7 +2,14 @@
 
 Concise working memory only. Authoritative: [CURRENT_STAGE.md](CURRENT_STAGE.md); details: [docs/EVIDENCE_REGISTRY.md](docs/EVIDENCE_REGISTRY.md), [docs/RESEARCH_HISTORY.md](docs/RESEARCH_HISTORY.md), [docs/SCRIPT_REGISTRY.md](docs/SCRIPT_REGISTRY.md), [pilot/transfer/TRANSFER_PROGRESS.md](pilot/transfer/TRANSFER_PROGRESS.md), [PROJECT_SCOPE.md](PROJECT_SCOPE.md), [AGENTS.md](AGENTS.md). Every session/compaction read CURRENT_STAGE.md and activate `source-driven-development`, `verification-before-completion`, `systematic-debugging`.
 
-## 0. Current stage — ICME-R13A2 COMPLETE (Contract V2 refined, 22/22 PASS; explicit STOP after R13A2)
+## 0. Current stage — ICME-R13B COMPLETE (Primary D=+0.001711 p=0.022, NON-specific under controls, B180 null; 10/10 v2 replay PASS; explicit STOP after R13B)
+- Worktree `.work/t0-transfer-r11b`, start HEAD `6f0f5b3…`; pre-outcome freeze pushed at `3bf8b23…` BEFORE any real target access; R11B–R13A2 preserved; R12G read-only (`f2b9466…`, unbound).
+- **`ds003768 B270` primary (`n=12`):** `D = +0.001711` (`95% t-CI [+0.000298, +0.003124]`, `t=+2.666`, **`p=0.02196`**, `sf_p=0.01465`, LOO `12/12`); `I_A(F1-C1)=+0.001946` (Holm `p=0.02928`), `I_C=+0.000235` (no sign reversal). **CRITICAL:** All 5 shifted/mismatched controls also yield significant positive `D` (`+0.00104` to `+0.00338`, `p<=0.0199`) despite `r~0` → **NOT temporally specific**. Eval *R*² negative everywhere; `N9` worse than `zero`.
+- **`ds003768 B180` sensitivity (`n=12`):** `D = -0.000607` (`p=0.5178`, `sf_p=0.6084`) — budget-sensitive/null.
+- **`ds002725` exploratory (`n=5`, `p_min=0.0625`):** `B360` `D=-0.005871` (`sf_p=0.0625`, `5/5` neg, flips positive under shifts/mismatch); `B180` `D=+0.005404` (`sf_p=0.3125`).
+- **Verification & resources:** v1 preserved (`6/10`, abs `1e-10` vs raw BOLD MSE `~3.8e7–1.4e8`); v2 **`10/10 PASS`** (`max_rel_closure=2.95e-15`). CPU `~2.04 core-h`/180, RAM `0.60 GB`/48, GPU `0`, private `3.16 MB`/25 GB, downloads `0`. **Explicit STOP after ICME-R13B.**
+
+## 0-preserved. Prior stage — ICME-R13A2 COMPLETE (Contract V2 refined, 22/22 PASS; explicit STOP after R13A2)
 - Worktree `.work/t0-transfer-r11b`, start HEAD `1b96a1d…`; R13A & R11B–R11G preserved byte-identically; **ZERO** real fMRI target access/fitting/scoring/R12G edits/R13B execution.
 - **Temporal shift fix:** `B180 k=60` confirmed identity; `S=90 k=60 ≡ -30`. Frozen nonzero shifts: `ds003768 B270` 30/45, `B180` 15/30; `ds002725 B360` 30/60, `B180` 15/30 (eval-only vs full-refit distinguished).
 - **`ds002725` stimulus audit:** Paper confirms pseudo-randomized order; `code 768` max diff `67.573 s`, no piece IDs, `ALL 11 B360` global intersection `0` frames → cross-participant stimulus-aligned & leave-one-complete-trial inside 120 frames classified `INFEASIBLE`; leave-one-segment (`4×30`/`2×30`) + 55-col/rank-53 nuisance feasible.
