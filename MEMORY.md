@@ -2,7 +2,19 @@
 
 Concise working memory. Authoritative: [CURRENT_STAGE.md](CURRENT_STAGE.md); registries: [docs/EVIDENCE_REGISTRY.md](docs/EVIDENCE_REGISTRY.md), [docs/SCRIPT_REGISTRY.md](docs/SCRIPT_REGISTRY.md), [docs/RESEARCH_HISTORY.md](docs/RESEARCH_HISTORY.md), [PROJECT_SCOPE.md](PROJECT_SCOPE.md), [AGENTS.md](AGENTS.md). Every session/compaction read CURRENT_STAGE.md and activate `source-driven-development`, `verification-before-completion`, `systematic-debugging` (plus `execution-efficiency` as applicable).
 
-## 1. Current stage — ICME-R15A COMPLETE (publication evidence consolidation & 6-page feasibility; STOP after R15A)
+## 1. Current stage — ICME-R15B COMPLETE (real-data ds007216 decision audit & R15A errata; STOP after R15B)
+
+- Repo `https://github.com/0oJimmyo0/EEG_FMRI`, branch `codex/t0-transfer`, PR #3. Starting verified HEAD `3b34b5b77b5bc3933f569467364637ef2ce94763`. Read-only external ref `codex/t0-transfer-r11b@47f8bbe467dbe1e321363976159354eef9cc1f6d`. All historical R10–R15A files preserved byte-identically.
+- **R15A Errata (`pilot/transfer/icme_r15b/R15B_R15A_ERRATUM.md`):** reconstructed **147** rows (`R15B_COMPLETE_REAL_DATA_INVENTORY.csv`: all `54` R10 model cells + `90` R11 sweep cells + `3` NeuroBOLT rows). Zero regret (`R13D`) covers `ds003768`/`ds002725` ONLY; `ds007216` `A/C` preferences are `C1 N3/N6, C2 N3/N6, F1 N9/N3, F2 N3/N3, R1 N6/N6, R2 N6/N6`.
+- **Key `ds007216` findings (`FINAL_R15B_REPORT.md`, 14 cached reps × 360 B360 allocs × 5 arms in exact float64):**
+  - R10 reproduction: `max_abs_nmse_diff = 5.56e-12`, `primary_F1_vs_C1_diff = 7.35e-12`, `max_closure = 2.66e-15`, `max_r_invar = 9.30e-16`.
+  - **Usefulness (`0/90` across all 3 modes):** `orig=0/90`, `P_offset=0/90`, `P_c=0/90`.
+  - **`F1 A vs C_rho0.01`:** `orig` `diff=+0.00433` (`p=5.80e-5`, `N9/N3`, `tempE=+0.00376`, `meanE=+0.00138`); `P_offset` `diff=+0.00300` (`p=7.16e-4`, `N9/N3` persists, `A` stability `0.91->0.46`); `P_c` `diff=+0.00300` (`N9/N3`).
+  - **`F1 A vs CV_1SE`:** `orig` `diff=+0.00390` (`p=1.22e-5`, `N9/N6`); `P_offset` `diff=+0.00233` (`p=7.57e-4`, `N9/N6` persists); `P_c` `diff=+0.00233` (`N9/N3`). Under `P_offset`, `C1`/`C2` converge across `A/H/C/fixed100` to `N3`.
+  - **Metric sensitivity (`orig`, 30 cells):** all 3 agree `6/30`; `NMSE vs r` disagree `20/30`; `NMSE vs R2` disagree `4/30`.
+- **Verification (`R15B_VERIFICATION_RECEIPT.json`):** standalone `sklearn` **PASS 12/12** (`nmse_diff=0.00e+00`, `max g0_rel=8.51e-17`, `max pred_rel=2.34e-16`; scale-aware rel tol `<=1e-12` disclosed for raw-BOLD scale `~1e5`). Resources: CPU `~0.50/40 core-h`, workers `1/6`, RAM `<2/16 GB`, GPU `0`, storage `<0.01/4 GB`, downloads `0`. **STOP after ICME-R15B.**
+
+### Historical R15A completion (preserved)
 
 - Repo `https://github.com/0oJimmyo0/EEG_FMRI`, branch `codex/t0-transfer`, PR #3. Pinned sources: `codex/t0-transfer@7210eac12dd880afbc5846a43cc972481a172a84` + read-only immutable git objects from `codex/t0-transfer-r11b@47f8bbe467dbe1e321363976159354eef9cc1f6d`. No external worktree entry, no merge, no private caches, no new experiments.
 - **68-participant qualifier (`FOUR_DATASET_EVIDENCE_MATRIX.csv`):** `12` (`NeuroBOLT B360 LOO`, `+10` closed dev/test = `22`) + `23` (`ds007216`: `10+13`) + `22` (`ds003768`: `10+12`, overlapping `B270`/`B180`) + `11` (`ds002725`: `6+5`, overlapping `B360`/`B180`, `N3/N6` only) = **`68`** active-design participants (`78` total project cohort; `30` untouched external eval). **Never pooled.** Synthetic `R12H/R12I/R12I-V` reuses `ds007216` geometry only (`+0` participants).
