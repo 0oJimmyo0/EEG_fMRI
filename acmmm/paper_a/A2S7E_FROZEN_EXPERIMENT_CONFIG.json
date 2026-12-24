@@ -1,0 +1,113 @@
+{
+  "alpha": 0.05,
+  "branch": "codex/acmmm-audit",
+  "campaign": "A2-S7E Strict-Budget Interaction Learning and Mechanism Study",
+  "crossing_edge_rule": "exclude any pair with one endpoint in fold f and one outside from inner fold f train & val; retain for outer refit on all B pairs",
+  "date": "2026-12-24",
+  "dim": 32,
+  "emap_budgets_prespecified": [
+    512,
+    2048,
+    8192
+  ],
+  "generation_seeds": [
+    42,
+    1042,
+    2042,
+    3042,
+    4042,
+    5042,
+    6042,
+    7042,
+    8042,
+    9042
+  ],
+  "grids": {
+    "bilin_lam_grid": [
+      0.1,
+      1.0,
+      10.0,
+      100.0,
+      1000.0
+    ],
+    "bilin_sep_add_grid": [
+      1.0,
+      10.0,
+      100.0
+    ],
+    "bilin_sep_int_grid": [
+      0.1,
+      1.0,
+      10.0,
+      100.0
+    ],
+    "factor_lam_grid": [
+      0.01,
+      0.1,
+      1.0,
+      10.0
+    ],
+    "neural_hp_grid": [
+      [
+        0.003,
+        0.0001
+      ],
+      [
+        0.003,
+        0.01
+      ],
+      [
+        0.001,
+        0.0001
+      ],
+      [
+        0.001,
+        0.01
+      ]
+    ],
+    "rank_values": [
+      2,
+      4,
+      8,
+      16
+    ]
+  },
+  "init_seeds": [
+    42,
+    1042,
+    2042
+  ],
+  "inner_folds": 3,
+  "min_fold_pos": 2,
+  "official_reference_pins": {
+    "CoMM": "f1fc87f889892ac6d61ee31659e0f1c46c249d58",
+    "EMAP": "b14bed3dbb4b2bba417fa4974f113506e596483c",
+    "MultiBench": "49f9be224f342de005b7f001281f33df4301eb22"
+  },
+  "practical_margin_nats": 0.005,
+  "regularization_distinction": "BILIN_FULL_CVX/BILIN_GRAD use Frobenius penalty (lam/2)(||w1||^2+||w2||^2+||W||_F^2); factorized models use factor-norm penalty (lam/2)(||w1||^2+||w2||^2+||U||_F^2+||V||_F^2), equivalent to nuclear norm lam*||W||_* at global optimum, NOT Frobenius.",
+  "rep_diag_budgets_prespecified": [
+    1024,
+    4096,
+    8192
+  ],
+  "resource_caps": {
+    "cpu_core_hours": 32.0,
+    "gpu_count_max": 2,
+    "gpu_hours": 12.0,
+    "new_storage_bytes": 6442450944,
+    "official_reference_transfer_bytes": 100000000,
+    "package_installs": 0
+  },
+  "sparse_fold_fallback": "if 0 inner folds eligible, use fixed middle regularization (lam=10.0, lr=1e-3, wd=1e-4, epochs=15)",
+  "stage": "/panfs/accrepfs.vampire/data/neurogroup/mingyangjiang/EEGxPlore/acmmm-data/paper_a-a2s7e",
+  "starting_head": "31eeb46267506e8f5fc0a1f09d59c467816b6fd2",
+  "strict_budgets": [
+    256,
+    512,
+    1024,
+    2048,
+    4096,
+    8192
+  ]
+}

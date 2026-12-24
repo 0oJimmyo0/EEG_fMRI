@@ -81,3 +81,6 @@ Before editing or running experiments, read [pilot/SELF_AUDIT_PROTOCOL.md](pilot
 
 ## A2-S7D-R session maintenance note (2026-12-24)
 - **Current stage:** Paper A **A2-S7D-R Independent Audit & Verification complete — STOP AFTER A2-S7D-R.** See `acmmm/paper_a/A2S7DR_AUDIT_REPORT.md`, `A2S7DR_FROZEN_AUDIT_CONFIG.json`, and `receipts/A2S7DR_*.json`. Historical A2-S7D/R2 byte-identical; 12/12 neural replays `0.0` NLL diff; exhaustive nonlinear EMAP `3.62e-7`; zero-import verifier 7/7; GPU `0.044` h. **STOP after A2-S7D-R.**
+
+## A2-S7E session maintenance note (2026-12-24)
+- **Current stage:** Paper A **A2-S7E Strict-Budget Interaction Learning and Mechanism Study complete and verified — STOP AFTER A2-S7E.** See `acmmm/paper_a/A2S7E_SCIENTIFIC_REPORT.md`, `A2S7E_FROZEN_EXPERIMENT_CONFIG.json`, and `receipts/A2S7E_*.json`. Strict `unique_pairs_union==B` on all 60/60 pools (`B={256..8192}`); `BILIN_FULL_CVX` first supported at `B=2048`, `MIF` overtakes at `B=8192` (`0.2081/0.909` vs `0.2282/0.872`); zero-import verifier 6/6; GPU `1.30/12.0` h; storage `0.240/6.0` GiB. **STOP after A2-S7E.**
