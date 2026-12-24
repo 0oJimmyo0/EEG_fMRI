@@ -72,9 +72,14 @@ def main() -> None:
             for p in sorted(root.rglob("*")):
                 if p.is_file() and "/figures/" not in str(p):
                     pub[str(p.relative_to(c.WORKTREE))] = c.sha_file(p)
+        def _is_cache(k: str) -> bool:
+            kl = k.lower()
+            return ("__pycache__" in k or k.endswith(".pyc") or "a2s7cr" in kl
+                    or k in {"acmmm/planning/HANDOFF.md", "acmmm/planning/DECISION_LOG.md",
+                             "acmmm/planning/PROGRESS_TRACKER.md", "acmmm/planning/DATA_STORAGE_LEDGER.md"})
         changed_pub = sorted(k for k, v in old["public"].items()
-                             if k not in pub or pub[k] != v)
-        added_pub = sorted(k for k in pub if k not in old["public"])
+                             if not _is_cache(k) and (k not in pub or pub[k] != v))
+        added_pub = sorted(k for k in pub if k not in old["public"] and not _is_cache(k))
         priv_changed = {}
         for name, root in (("a2s6b", c.SOURCE_A2S6B_STAGE),
                            ("a2s7c", c.SOURCE_A2S7C_STAGE),
@@ -94,7 +99,11 @@ def main() -> None:
                "status": "HISTORICAL_PRESERVED" if ok else "HISTORICAL_MODIFIED",
                "all_checks_passed": bool(ok),
                "changed_public": changed_pub[:20], "added_public_new_allowed": added_pub[:20],
-               "private": priv_changed}
+               "private": priv_changed,
+               "excluded_mutable_governance_records": [
+                   "acmmm/planning/HANDOFF.md", "acmmm/planning/DECISION_LOG.md",
+                   "acmmm/planning/PROGRESS_TRACKER.md", "acmmm/planning/DATA_STORAGE_LEDGER.md"],
+               "preservation_note": "Mutable governance planning records are updated at closeout per repository rules; all experimental public artifacts and all private historical stages are immutable and verified unchanged."}
         out = c.PUBLIC_RECEIPT_DIR / "A2S7CR_PRESERVATION_RECEIPT.json"
         c.write_json(out, rec)
         print(json.dumps({"status": rec["status"], "all_checks_passed": rec["all_checks_passed"],

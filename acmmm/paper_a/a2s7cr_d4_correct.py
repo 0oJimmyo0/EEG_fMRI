@@ -50,6 +50,25 @@ def _valid_meta(meta_path: Path, weight_path: Path, key: str) -> bool:
             and m.get("weight_sha256") == c.sha_file(weight_path))
 
 
+def _outputs_valid(stage: Path, part: str, key: str) -> bool:
+    base = stage / (f"{part}_v2")
+    wp = base / "models_d4_v2" / f"{key}.pt"
+    mp = base / "d4_meta_v2" / f"{key}__d4.json"
+    cp = base / "projection_cases_v2" / f"{key}.npz"
+    pp = base / "projection_meta_v2" / f"{key}.json"
+    if not (wp.is_file() and mp.is_file() and cp.is_file() and pp.is_file()):
+        return False
+    try:
+        m = c.read_json(mp); pm = c.read_json(pp)
+    except Exception:
+        return False
+    return (m.get("status") == "complete" and m.get("correction_version") == CORRECTION_VERSION
+            and m.get("key") == key and m.get("weight_sha256") == c.sha_file(wp)
+            and pm.get("correction_version") == CORRECTION_VERSION
+            and pm.get("case_sha256") == c.sha_file(cp)
+            and pm.get("d4_weight_sha256") == m.get("weight_sha256"))
+
+
 def _select_and_refit_a2s6b(spec: dict, teacher, outer: dict, inner: list[dict],
                             key: str, outer_seed: int, cfg: dict, device,
                             d4_dir: Path, meta_dir: Path, a2s6b_train, a2s6b_models,
@@ -220,15 +239,21 @@ def run_a2s6b(stage: Path, device, shard: tuple[int, int] | None) -> dict:
     raw_case_dir = c.SOURCE_A2S6B_STAGE / "experiments_v1/projection_cases"
     raw_meta_dir = c.SOURCE_A2S6B_STAGE / "experiments_v1/projection_meta"
     init_seeds = [int(x) for x in cfg["design"]["init_seeds"]]
+    all_keys6 = [f"{t}__d{d}__f{f}__s{se}__{a}" for t in A2S6B_TASKS for d in A2S6B_DIMS
+                 for f in range(5) for a in A2S6B_ARCHS for se in init_seeds]
+    target_keys = set(all_keys6)
+    if ONLY_KEYS:
+        target_keys &= set(ONLY_KEYS)
+    if shard is not None:
+        target_keys &= set(all_keys6[shard[0]::shard[1]])
     done = 0; skipped = 0
-    pos = 0
     for task in A2S6B_TASKS:
         d = core6.load_task_data(task); K = int(d["K"])
         X1, X2 = d["X1"], d["X2"]; gs_all = d["groups"].astype(str)
         for dim in A2S6B_DIMS:
             spec = cfg["architectures"]["architecture_specs"][f"d{dim}_K{K}"]
             for fold in range(5):
-                if ONLY_KEYS and not any(k.startswith(f"{task}__d{dim}__f{fold}__") for k in ONLY_KEYS):
+                if not any(k.startswith(f"{task}__d{dim}__f{fold}__") for k in target_keys):
                     continue
                 sf = splits["datasets"][task]["outer_folds"][fold]
                 tr_idx, ev_idx, inner_splits = core6.fold_indices(d, sf)
@@ -254,13 +279,8 @@ def run_a2s6b(stage: Path, device, shard: tuple[int, int] | None) -> dict:
                 for arch in A2S6B_ARCHS:
                     for seed in init_seeds:
                         key = f"{task}__d{dim}__f{fold}__s{seed}__{arch}"
-                        if ONLY_KEYS and key not in ONLY_KEYS:
-                            pos += 1
+                        if key not in target_keys:
                             continue
-                        if shard is not None and (pos % shard[1]) != shard[0]:
-                            pos += 1
-                            continue
-                        pos += 1
                         teacher_cpu = torch.device("cpu")
                         teacher, _spec, _ = core.load_a2s6b_teacher(
                             task, dim, fold, arch, seed, teacher_cpu, spec=spec)
@@ -344,13 +364,25 @@ def run_a2s7c(stage: Path, device, shard: tuple[int, int] | None) -> dict:
     raw_case_dir = c.SOURCE_A2S7C_STAGE / "experiments_v1/projection_cases"
     raw_pmeta_dir = c.SOURCE_A2S7C_STAGE / "projection_meta_v1"
     init_seeds = [int(x) for x in cfg["design"]["init_seeds"]]
-    done = 0; cached_n = 0; pos = 0
+    all_keys7 = ([f"s5__{t}__f{f}__{a}__s{se}" for t in A2S5_TASKS for f in range(5)
+                  for a in A2S7C_ARCHS for se in init_seeds] +
+                 [f"cm__{t}__seed{gs}__{a}__s{se}" for gs in COMM_SEEDS for t in COMM_TASKS
+                  for a in A2S7C_ARCHS for se in init_seeds])
+    target_keys = set(all_keys7)
+    if ONLY_KEYS:
+        target_keys &= set(ONLY_KEYS)
+    if shard is not None:
+        target_keys &= set(all_keys7[shard[0]::shard[1]])
+    done = 0; cached_n = 0
     # ---- A2-S5 instances ----
     for task in A2S5_TASKS:
         d = core7.load_a2s5_task(task); K = int(d["K"])
         X1, X2 = d["X1"], d["X2"]; gs_all = d["groups"].astype(str)
         for fold in range(5):
-            if ONLY_KEYS and not any(k.startswith(f"s5__{task}__f{fold}__") for k in ONLY_KEYS):
+            if not any(k.startswith(f"s5__{task}__f{fold}__") for k in target_keys):
+                continue
+            fold_keys = [f"s5__{task}__f{fold}__{a}__s{se}" for a in A2S7C_ARCHS for se in init_seeds]
+            if all((k not in target_keys) or _outputs_valid(stage, "a2s7c", k) for k in fold_keys):
                 continue
             sf = splits["datasets"][task]["outer_folds"][fold]
             tr_idx, ev_idx, inner_splits = core7.a2s5_fold_indices(d, sf, c7.A2S5_BUDGET)
@@ -374,11 +406,11 @@ def run_a2s7c(stage: Path, device, shard: tuple[int, int] | None) -> dict:
             for arch in A2S7C_ARCHS:
                 for seed in init_seeds:
                     key = f"{iid}__{arch}__s{seed}"
-                    if ONLY_KEYS and key not in ONLY_KEYS:
-                        pos += 1; continue
-                    if shard is not None and (pos % shard[1]) != shard[0]:
-                        pos += 1; continue
-                    pos += 1
+                    if key not in target_keys:
+                        continue
+                    if _outputs_valid(stage, "a2s7c", key):
+                        done += 1; cached_n += 1
+                        continue
                     teacher_cpu = torch.device("cpu")
                     teacher, _ = core.load_a2s7c_teacher(iid, arch, seed, teacher_cpu, K, spec=spec)
                     tgt_outer_tr = core.forward_centered_a2s7c(
@@ -395,7 +427,9 @@ def run_a2s7c(stage: Path, device, shard: tuple[int, int] | None) -> dict:
         print(json.dumps({"a2s7c_a2s5_corrected": task, "done": done}), flush=True)
     # ---- CoMM instances ----
     for gen_seed in COMM_SEEDS:
-        if ONLY_KEYS and not any(("seed" + str(gen_seed) + "__") in k for k in ONLY_KEYS):
+        seed_keys = [f"cm__{t}__seed{gen_seed}__{a}__s{se}" for t in COMM_TASKS
+                     for a in A2S7C_ARCHS for se in init_seeds]
+        if not any(k in target_keys and not _outputs_valid(stage, "a2s7c", k) for k in seed_keys):
             continue
         sd = core.load_comm_seed_objects(gen_seed, 1024)
         bundle = core.comm_seed_corrected_bundle(gen_seed, 32, 1024, sd=sd)
@@ -417,11 +451,11 @@ def run_a2s7c(stage: Path, device, shard: tuple[int, int] | None) -> dict:
             for arch in A2S7C_ARCHS:
                 for seed in init_seeds:
                     key = f"{iid}__{arch}__s{seed}"
-                    if ONLY_KEYS and key not in ONLY_KEYS:
-                        pos += 1; continue
-                    if shard is not None and (pos % shard[1]) != shard[0]:
-                        pos += 1; continue
-                    pos += 1
+                    if key not in target_keys:
+                        continue
+                    if _outputs_valid(stage, "a2s7c", key):
+                        done += 1; cached_n += 1
+                        continue
                     teacher_cpu = torch.device("cpu")
                     teacher, _ = core.load_a2s7c_teacher(iid, arch, seed, teacher_cpu, K, spec=spec)
                     tgt_outer_tr = core.forward_centered_a2s7c(teacher, Z1tr_o, Z2tr_o, teacher_cpu)
