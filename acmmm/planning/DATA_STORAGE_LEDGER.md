@@ -186,3 +186,7 @@
 
 ## A2-S7C-R new storage accounting (2026-12-24)
 - New private stage `paper_a-a2s7cr` (corrected D4 v2 models/metas/cases, audit/task3 outputs, manifests, logs, verification shards): **0.38398 GiB** (within <=3 GiB new storage cap); public audit additions are source docs/scripts/receipts only; no raw data, features, model weights, private predictions or logs committed. Historical stages `paper_a-a2s6b`, `paper_a-a2s7c`, `paper_a-a2s7a` unchanged (exact manifest digests verified).
+
+
+## A2-S7C-R2 new storage accounting (2026-12-24)
+- New private stage `paper_a-a2s7cr2` (corrected CoMM selection records/controls, 420 outer models/logits/metas, 420 D1-D4-v2 cases/models, probe caches, audit/verification logs): **0.3600 GiB** (within <=4 GiB new storage cap); public R2 reports/scripts/receipts are public-safe source/JSON only. Historical stages `paper_a-a2s6b`, `paper_a-a2s7c`, `paper_a-a2s7a`, `paper_a-a2s7cr` verified unchanged byte-identical (`A2S7CR2_PRESERVATION_RECEIPT.json`).
