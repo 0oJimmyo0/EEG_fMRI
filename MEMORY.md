@@ -2,7 +2,15 @@
 
 Concise working memory. Authoritative: [CURRENT_STAGE.md](CURRENT_STAGE.md); registries: [docs/EVIDENCE_REGISTRY.md](docs/EVIDENCE_REGISTRY.md), [docs/SCRIPT_REGISTRY.md](docs/SCRIPT_REGISTRY.md), [docs/RESEARCH_HISTORY.md](docs/RESEARCH_HISTORY.md), [PROJECT_SCOPE.md](PROJECT_SCOPE.md), [AGENTS.md](AGENTS.md). Every session/compaction read CURRENT_STAGE.md and activate `source-driven-development`, `verification-before-completion`, `systematic-debugging` (plus `execution-efficiency` as applicable).
 
-## 1. Current stage — ICME-R12I-V COMPLETE (independent verification & stringent usefulness; STOP after R12I-V)
+## 1. Current stage — ICME-R15A COMPLETE (publication evidence consolidation & 6-page feasibility; STOP after R15A)
+
+- Repo `https://github.com/0oJimmyo0/EEG_FMRI`, branch `codex/t0-transfer`, PR #3. Pinned sources: `codex/t0-transfer@7210eac12dd880afbc5846a43cc972481a172a84` + read-only immutable git objects from `codex/t0-transfer-r11b@47f8bbe467dbe1e321363976159354eef9cc1f6d`. No external worktree entry, no merge, no private caches, no new experiments.
+- **68-participant qualifier (`FOUR_DATASET_EVIDENCE_MATRIX.csv`):** `12` (`NeuroBOLT B360 LOO`, `+10` closed dev/test = `22`) + `23` (`ds007216`: `10+13`) + `22` (`ds003768`: `10+12`, overlapping `B270`/`B180`) + `11` (`ds002725`: `6+5`, overlapping `B360`/`B180`, `N3/N6` only) = **`68`** active-design participants (`78` total project cohort; `30` untouched external eval). **Never pooled.** Synthetic `R12H/R12I/R12I-V` reuses `ds007216` geometry only (`+0` participants).
+- **Real-data usefulness (`REAL_DATA_USEFULNESS_INVENTORY.csv`):** **0** existing real-data configurations support demonstrably useful deployable prediction across competing readouts and allocations.
+- **Verification (`R15A_VERIFICATION_RECEIPT.json`):** independent aggregate-only checker **PASS 11/11** directly against immutable git CSV/JSON objects.
+- **Six-page feasibility (`FIGURE_TABLE_PLAN.md`, `REVIEWER_RISK_REGISTER.md`):** **VIABLE as a 6-page methodological warning paper** (`3` tables + `3` figures + `3.15` pp text = `6.00` pp). New experiment essential **only** if claiming real-world optimal allocation (`R1`). Resources: CPU `<0.02/5 core-h`, workers `1/2`, RAM `<0.5/4 GB`, GPU `0`, storage `<0.01/1 GB`, downloads `0`. **STOP after ICME-R15A.**
+
+### Historical R12I-V completion (preserved)
 
 - Repo `https://github.com/0oJimmyo0/EEG_FMRI`, branch `codex/t0-transfer`, PR #3. Starting verified HEAD `284223fb2e91c9557a8640db3e4e178ff00916fe`. Historical R10–R12I artifacts preserved unmodified.
 - **Verification erratum (`pilot/transfer/icme_r12i_v/R12I_V_VERIFICATION_ERRATUM.md`):** `r12i_gamma_verify.py` grouped shifts by `(rep, alloc_index, condition, draw)` (cross-arm only). Fixed in `r12i_v_verify.py` (`R12I_V_STANDALONE_VERIFICATION_RECEIPT.json`): **PASS 16/16** (`cross_arm` `4` groups `0.00e+00`, explicit matched `C1/F1` `cross_rep` `5` pairs `0.00e+00`, `gamma=0` vs `P_offset` `3.33e-15`, `gamma=1` vs `P` `0.00e+00`, `pred_prod_diff` `3.55e-15`, `f32_nmse_diff` `5.56e-08`).
