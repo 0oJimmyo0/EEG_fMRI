@@ -2,7 +2,14 @@
 
 Concise working memory. Authoritative: [CURRENT_STAGE.md](CURRENT_STAGE.md); registries: [docs/EVIDENCE_REGISTRY.md](docs/EVIDENCE_REGISTRY.md), [docs/SCRIPT_REGISTRY.md](docs/SCRIPT_REGISTRY.md), [docs/RESEARCH_HISTORY.md](docs/RESEARCH_HISTORY.md), [PROJECT_SCOPE.md](PROJECT_SCOPE.md), [AGENTS.md](AGENTS.md). Every session/compaction read CURRENT_STAGE.md and activate `source-driven-development`, `verification-before-completion`, `systematic-debugging` (plus `execution-efficiency` as applicable).
 
-## 1. Current stage — ICME-R15B COMPLETE (real-data ds007216 decision audit & R15A errata; STOP after R15B)
+## 1. Current stage — ICME-R15B-V COMPLETE (inventory repair, alpha_records verify & CV_1SE intercept diagnostic; STOP after R15B-V)
+
+- Repo `https://github.com/0oJimmyo0/EEG_FMRI`, branch `codex/t0-transfer`, PR #3. Starting verified HEAD `e44a977b812bcbe5e28fb662bc54e115561ede61`. All historical R10–R15B files preserved byte-identically; additive erratum `pilot/transfer/icme_r15b_v/R15BV_ERRATUM.md`.
+- **Repaired 4-dataset inventory (`R15BV_REPAIRED_COMPLETE_INVENTORY.csv`):** fixed `"train_mean"` key (`0.9734006330177846`) and `R13D` nested JSON path (`results[ds][budget]["orig_intercept"]["F1_N3_{A,C}_abs"]`): **245 rows, 0 blanks** (`ds007216=234`, `ds003768=4`, `ds002725=4`, `NeuroBOLT=3`).
+- **Independent verification (`R15BV_VERIFICATION_RECEIPT.json`):** standalone `sklearn` CV selection vs **actual saved production `alpha_records`**: **PASS 12/12, `max_rel_diff=6.28e-16`**. Reconfirmed `F1` prefs `A=N9, C_rho0.01=N3, CV_1SE=N6`; metric sens (`orig`, 30 cells) `all3=6/30, NMSE vs r=20/30, NMSE vs R2=4/30`; positive point means (`of 90`): `orig (1,0)`, `offset (8,0)`, `pc (71,0)`.
+- **`CV_1SE` intercept/shrinkage smoking gun (`R15BV_F1_READOUT_TABLE.csv`):** **`CV_1SE` selects `alpha_norm=1e5` in `100.0%` of allocations across ALL 6 representations** (`F1 CV_1SE G=-0.001718` vs `G_alloc_trainmean=-0.001719`, `G_excess=+0.000001, p=0.481`, `pref=N6/N9`). `G_alloc_trainmean` cancels identically (`0.00e+00`) across readouts. Resources: CPU `~0.03/15 core-h`, workers `1/4`, RAM `<2/8 GB`, GPU `0`, storage `0/2 GB`, downloads `0`. **STOP after ICME-R15B-V.**
+
+### Historical R15B completion (preserved)
 
 - Repo `https://github.com/0oJimmyo0/EEG_FMRI`, branch `codex/t0-transfer`, PR #3. Starting verified HEAD `3b34b5b77b5bc3933f569467364637ef2ce94763`. Read-only external ref `codex/t0-transfer-r11b@47f8bbe467dbe1e321363976159354eef9cc1f6d`. All historical R10–R15A files preserved byte-identically.
 - **R15A Errata (`pilot/transfer/icme_r15b/R15B_R15A_ERRATUM.md`):** reconstructed **147** rows (`R15B_COMPLETE_REAL_DATA_INVENTORY.csv`: all `54` R10 model cells + `90` R11 sweep cells + `3` NeuroBOLT rows). Zero regret (`R13D`) covers `ds003768`/`ds002725` ONLY; `ds007216` `A/C` preferences are `C1 N3/N6, C2 N3/N6, F1 N9/N3, F2 N3/N3, R1 N6/N6, R2 N6/N6`.
