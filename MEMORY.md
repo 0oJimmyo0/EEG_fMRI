@@ -2,7 +2,13 @@
 
 Concise working memory only. Authoritative: [CURRENT_STAGE.md](CURRENT_STAGE.md); details: [docs/EVIDENCE_REGISTRY.md](docs/EVIDENCE_REGISTRY.md), [docs/RESEARCH_HISTORY.md](docs/RESEARCH_HISTORY.md), [docs/SCRIPT_REGISTRY.md](docs/SCRIPT_REGISTRY.md), [pilot/transfer/TRANSFER_PROGRESS.md](pilot/transfer/TRANSFER_PROGRESS.md), [PROJECT_SCOPE.md](PROJECT_SCOPE.md), [AGENTS.md](AGENTS.md). Every session/compaction read CURRENT_STAGE.md and activate `source-driven-development`, `verification-before-completion`, `systematic-debugging`.
 
-## 0. Current stage — ICME-R14B2 COMPLETE (15/15 PASS; exact offset-energy invariance; R13D/R14B identity confirmed; explicit STOP after R14B2)
+## 0. Current stage — ICME-R14B3 COMPLETE (6/6 PASS; R1 captures 79–82% of curvature; R14B2 refit erratum; explicit STOP after R14B3)
+- Worktree `.work/t0-transfer-r11b`, start HEAD `21fc8a3…`; all R13B–R14B2 preserved byte-identically; retrospective only, zero R12H/NeuroBOLT access.
+- **Task 1 (Curvature source):** `ds003768 B270` `c_D=+0.002322` (`12/12` pos, Holm-4 `1.19e-5`) driven **69% by negative `I_c_C=-0.001601`** (`p=0.00013`) vs `I_c_A=+0.000722`.
+- **Task 2 (Specificity):** Random **`R1_mean` captures `79%` (`B270`) and `82%` (`B180`)** of `F1-C1` curvature; `C2` captures `51%` (`B270`). Residual `F1-R1_mean` modest on `B270` (`+0.000491`, `h2=0.0215`), non-significant on other 3 designs (`h2=0.12–0.31`).
+- **Task 3 (3-way refit attribution & R14B2 erratum):** On `ds003768 B270`, **94% of `D(2)-D(1)` divergence (`+0.005385` of `+0.005730`, `A-B`, `p=1.27e-5`) comes from refitting `beta` at *fixed* `gamma=1` penalty**, NOT penalty reselection (`B-C=+0.000346`, `p=0.716`). On `B180`, `B-C` dominates `D(1)-D(0)` (`+0.005856`, `p=0.0021`). CPU `~0.47 core-h`/50, RAM `0.45 GB`/8, GPU `0`, private `1.5 KB`/3 GB. **Explicit STOP after R14B3.**
+
+## 0-preserved. Prior stage — ICME-R14B2 COMPLETE (15/15 PASS; exact offset-energy invariance; R13D/R14B identity confirmed; explicit STOP after R14B2)
 - Worktree `.work/t0-transfer-r11b`, start HEAD `3416a22…`; all R13B–R14B preserved byte-identically; retrospective only, zero R12H access.
 - **Analytical invariance & permutation sweep (`15/15 PASS`):** Exact `D(pi) = D_cent + E_offset_inv + mean(M[e,pi(e)])`; `ds002725` exact `120`/`44` (`anal_diff=0.00e+00`/`8.67e-19`); `ds003768` `10k` MC (`ds003768 B270`: `D_id=+0.001711`, perm mean `+0.001833`, `id-mean=-0.000122`, `p_ge=0.642`). Identity `D` sits near center of every permutation distribution (descriptive; no equivalence claim).
 - **Correction:** R14B `fixed_eval_only D(1)-D(0)` is algebraically **identical** to R13D `D_mean_error` (`<=1e-13`) — **NOT** independent confirmations.
