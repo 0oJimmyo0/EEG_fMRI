@@ -1,0 +1,104 @@
+{
+  "schema": "icme-r13b-frozen-config-v1",
+  "stage": "ICME-R13B",
+  "version": "1.0",
+  "status": "PRE_OUTCOME_FROZEN",
+  "base_contract": "pilot/transfer/icme_r13a2/R13A2_PROPOSED_R13B_CONTRACT_V2.md",
+  "starting_head": "6f0f5b3c2291122a66e8a4b69a81c62f3fb22ba2",
+  "branch": "codex/t0-transfer-r11b",
+  "r12g_reference_commit": "f2b946698dbbae72943090e103f6dae51f090f07",
+  "r12g_final_decision": "NO_QUALIFIED_PRIMARY_PROSPECTIVE_DIAGNOSTIC",
+  "r12g_interface_status": "UNBOUND_PENDING_INDEPENDENT_R12G_FINALIZATION",
+  "interpretation_clarifications": [
+    "D_measures_readout_protocol_dependence_cannot_isolate_adaptive_selection_from_achieved_complexity",
+    "eval_only_cyclic_shifts_preserve_prediction_energy_full_refits_need_not",
+    "participant_level_inference_conditional_on_observed_training_cohort_and_allocation_design",
+    "B180_is_sensitivity_with_partially_overlapping_ds003768_allocations",
+    "ds002725_is_exploratory_cannot_establish_stimulus_specific_cross_participant_alignment"
+  ],
+  "representations": {
+    "core": ["C1", "C2", "F1", "F2"],
+    "random_architectures": ["R1", "R2"],
+    "random_seeds": [11, 23, 47, 89, 137],
+    "all_14": [
+      "C1", "C2", "F1", "F2",
+      "R1_seed11", "R1_seed23", "R1_seed47", "R1_seed89", "R1_seed137",
+      "R2_seed11", "R2_seed23", "R2_seed47", "R2_seed89", "R2_seed137"
+    ]
+  },
+  "readouts": {
+    "all": ["A", "H", "C", "R100", "zero", "train_mean"],
+    "alpha_grid_extended": [1e-7, 1e-6, 1e-5, 1e-4, 1e-3, 1e-2, 0.1, 1.0, 10.0, 100.0, 1000.0, 10000.0, 100000.0],
+    "alpha_grid_historical": [1e-7, 1e-6, 1e-5, 1e-4, 1e-3, 1e-2, 0.1, 1.0, 10.0, 100.0, 1000.0],
+    "arm_c_rho": 0.01,
+    "arm_c_bisection_iters": 300,
+    "fixed_normalized_ridge_alpha": 100.0
+  },
+  "inference": {
+    "alpha": 0.05,
+    "two_sided": true,
+    "bootstrap_replicates": 10000,
+    "bootstrap_seed": 20261223,
+    "primary_contrast_id": "D_A_minus_C_F1_vs_C1",
+    "holm_secondary_family": [
+      "I_A_F1_vs_C1",
+      "I_C_F1_vs_C1",
+      "I_A_F2_vs_C1",
+      "I_A_F1_vs_C2",
+      "J_A_F1_vs_R1_mean",
+      "J_A_F2_vs_R2_mean"
+    ]
+  },
+  "datasets": {
+    "ds003768": {
+      "role": "prospective_primary",
+      "primary_budget": "B270",
+      "sensitivity_budget": "B180",
+      "b360_expansion_authorized": false,
+      "n_train": 10,
+      "n_dev_only_in_train": 4,
+      "n_eval": 12,
+      "n_universes": 10,
+      "n_draws_per_universe": 12,
+      "support_len": {"B270": 90, "B180": 60},
+      "tr_s": 2.1,
+      "cyclic_shifts_frames": {"B270": [30, 45], "B180": [15, 30]},
+      "gain_definition": "NMSE_N3 - NMSE_N9",
+      "min_exact_signflip_p_two_sided": 0.00048828125,
+      "controls_reps": ["C1", "C2", "F1", "F2"]
+    },
+    "ds002725": {
+      "role": "exploratory_extension",
+      "budgets": ["B360", "B180"],
+      "n_train": 6,
+      "n_dev_only_in_train": 1,
+      "n_eval": 5,
+      "n_n3_subsets": 20,
+      "n_canonical_n6_blocks": 2,
+      "n9_feasible": false,
+      "support_len": {"B360": 120, "B180": 60},
+      "tr_s": 2.0,
+      "cyclic_shifts_frames": {"B360": [30, 60], "B180": [15, 30]},
+      "leave_one_segment_size": 30,
+      "leave_one_segment_count": {"B360": 4, "B180": 2},
+      "gain_definition": "mean20_NMSE_N3 - mean2_NMSE_N6",
+      "min_exact_signflip_p_two_sided": 0.0625,
+      "controls_reps": ["C1", "C2", "F1", "F2"],
+      "cross_participant_stimulus_aligned_feasible": false,
+      "leave_one_complete_trial_feasible": false
+    }
+  },
+  "numerical_tolerances": {
+    "sklearn_ridge_max_abs_diff": 1e-10,
+    "energy_closure_max_abs": 1e-10,
+    "arm_c_df_rel_err_max": 1e-6
+  },
+  "resource_caps": {
+    "cpu_core_hours_max": 180.0,
+    "max_concurrent_workers": 8,
+    "ram_gb_max": 48.0,
+    "gpu_count": 0,
+    "incremental_private_storage_gb_max": 25.0,
+    "new_downloads": 0
+  }
+}
