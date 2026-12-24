@@ -1,0 +1,131 @@
+{
+  "schema_version": "paper_a_a2s7c_math_verification_receipt_v1",
+  "status": "A2S7C_MATH_VERIFIED",
+  "date": "2026-12-23",
+  "starting_head": "01634a8aca5cb04c590392a5b5c1e50e30bd708a",
+  "all_checks_passed": true,
+  "checks": {
+    "oracle_additive_bound_verified": true,
+    "finite_sample_caveat_detected": true,
+    "finite_sample_sample_oracle_bound_verified": true,
+    "kl_decomposition_identity_verified": true,
+    "kl_nonnegative_and_identity_residual": true,
+    "group_identity_verified": true,
+    "onehot_group_estimator_unbiased": true,
+    "emap_additive_projection_in_class": true,
+    "official_emap_source_hash_verified": true,
+    "official_emap_parity_verified": true
+  },
+  "details": {
+    "oracle": {
+      "max_oracle_inequality_violation": 0.0,
+      "n_oracle_projection_checks": 12,
+      "oracle_inequality_holds": true,
+      "finite_sample_draws": 60,
+      "fitted_add_reversal_draws_L_below_Uhat": 53,
+      "finite_sample_L_below_Uhat_detected": true,
+      "max_sample_oracle_bound_violation": 0.0,
+      "sample_oracle_bound_holds": true,
+      "examples": [
+        {
+          "prob": 0,
+          "draw": 0,
+          "L_emp": -0.04217410182854664,
+          "U_hat": 5.945050512200036,
+          "U_oracle_sample": -1.9289153729574782,
+          "L_below_U_hat": true
+        },
+        {
+          "prob": 0,
+          "draw": 1,
+          "L_emp": -0.10365212646755673,
+          "U_hat": 0.72852467831817,
+          "U_oracle_sample": -1.7677900794151273,
+          "L_below_U_hat": true
+        },
+        {
+          "prob": 0,
+          "draw": 2,
+          "L_emp": -0.14014437425226323,
+          "U_hat": 6.629591030203578,
+          "U_oracle_sample": -1.758620570711399,
+          "L_below_U_hat": true
+        },
+        {
+          "prob": 0,
+          "draw": 3,
+          "L_emp": 0.2079362509357523,
+          "U_hat": 12.64982768000893,
+          "U_oracle_sample": -1.19545254880245,
+          "L_below_U_hat": true
+        },
+        {
+          "prob": 0,
+          "draw": 4,
+          "L_emp": -0.08120969322121718,
+          "U_hat": 1.3148399478409307,
+          "U_oracle_sample": -1.0607790475777281,
+          "L_below_U_hat": true
+        },
+        {
+          "prob": 1,
+          "draw": 0,
+          "L_emp": 0.0554479141684312,
+          "U_hat": 4.911254741793667,
+          "U_oracle_sample": -2.006737351501849,
+          "L_below_U_hat": true
+        },
+        {
+          "prob": 1,
+          "draw": 1,
+          "L_emp": 0.2872356269450911,
+          "U_hat": 2.0800621262090395,
+          "U_oracle_sample": -1.185315369434055,
+          "L_below_U_hat": true
+        },
+        {
+          "prob": 1,
+          "draw": 2,
+          "L_emp": 0.2353397037515792,
+          "U_hat": 0.5755084735624096,
+          "U_oracle_sample": -0.813499949878135,
+          "L_below_U_hat": true
+        }
+      ]
+    },
+    "kl": {
+      "max_per_observation_identity_residual": 1.7763568394002505e-15,
+      "min_kl_value": 1.475339107329045e-06,
+      "n_random_identity_checks": 36,
+      "group_identity_max_residual": 2.220446049250313e-16,
+      "onehot_estimator_max_abs_z": 1.5809368702916693,
+      "onehot_estimator_monte_carlo_reps": 4000,
+      "onehot_estimator_unbiased": true,
+      "opposing_components_example": {
+        "kl": 1.7667348422107871,
+        "alignment": -5.670121704488802,
+        "risk_difference": -3.9033868622780155,
+        "identity_residual": 0.0
+      },
+      "components_separated_kl_nonnegative": true
+    },
+    "emap": {
+      "emap_grid_zero_mixed_difference_max_abs": 4.440892098500626e-16,
+      "emap_is_additive": true,
+      "official_emap_file_sha256": "7596430f0e66883bde53310c8c85ca15809abfdaa5e2f99db638248ebc82014e",
+      "official_emap_sha_matches_pin": true,
+      "official_emap_parity_max_abs": 0.0,
+      "official_emap_parity_ok": true
+    }
+  },
+  "theorem_statement": {
+    "oracle_bound": "If Pf lies in the additive comparator class C and A*=argmin_{a in C} R(a), then L_P=R(Pf)-R(f) >= R(A*)-R(f)=U_oracle; finite-sample fitted ADD_hat need not satisfy L_P>=U_hat.",
+    "kl_decomposition": "R(g)-R(f)=E[KL(p_f||p_g)]+E[(p_f-q)^T(g-f)]; group sample average with one-hot held-out labels is unbiased for the alignment term; KL distortion is nonnegative and label-free.",
+    "novelty_scope": "Standard oracle risk inequality and softmax KL decomposition applied to A2-S7 definitions; no novel theorem claimed."
+  },
+  "timing": {
+    "math_verify_cpu_s": 56.03418,
+    "math_verify_wall_s": 14.535439014434814
+  },
+  "stop_boundary": "STOP after A2-S7C; no sealed evaluation or additional experiments."
+}

@@ -1,0 +1,633 @@
+{
+  "schema_version": "paper_a_a2s7c_frozen_experiment_config_v1",
+  "campaign": "A2-S7C Matched Nonlinear Fusion and Teacher-Quality Validation",
+  "date": "2026-12-23",
+  "starting_head": "01634a8aca5cb04c590392a5b5c1e50e30bd708a",
+  "branch": "codex/acmmm-audit",
+  "objective": "Determine whether projection-dependent interaction conclusions (L=NLL(Pf)-NLL(f), U=NLL(ADD)-NLL(f), G=L-U) persist in genuinely nonlinear, competitive multimodal models with matched nonlinear modality encoders across two qualified CoMM conditions and four qualified A2-S5 real development dataset-tasks, separating interaction effects from teacher misspecification, optimization failure, calibration and projection discrepancy. Development-only exploratory research; no sealed evaluation.",
+  "input_pins": {
+    "preflight_receipt_sha256": "396fc682d1d3301b6942793995c091273033b1732cbe49a1f2205a7ff5447705",
+    "math_verification_receipt_sha256": "0bcc0a8a619b6b36cfc8b44f734cf9483f02eca927de9db51a11f020a596d209",
+    "architecture_controls_receipt_sha256": "4b471875350d86ed0184e7dff9529641528e4ed21ddfe224203e5c88bb09e177",
+    "blind_pilot_receipt_sha256": "d0d9b9046fca387fb0c62a0ff309f038a366456989642f098bd6305cf73dbd6e",
+    "public_A2S4_FROZEN_EXPERIMENT_CONFIG.json": "9884be764deaf8e1632330da9e56f45a3eccdebef64945a84264e96637883a65",
+    "public_A2S5_FROZEN_EXPERIMENT_CONFIG.json": "ffaccd57571fcbf1419626ffb23b5d685ba96da9c12d9d6f9c6177beba654100",
+    "public_A2S6B_FROZEN_EXPERIMENT_CONFIG.json": "697b5e2711a6f78ae6d88c4e4e330bc7e11174ab3d9e78fed2381130b84eb9cb",
+    "public_A2S7A_FROZEN_ANALYSIS_CONFIG.json": "01be9d6ecaecdd0e112808da070ac81b58bb369f3c8827b030a09b55c58715ba",
+    "public_A2S7B_FROZEN_EXPERIMENT_CONFIG.json": "d21ae303c263ad0f0201fb42bdee157c01cb82df8135efe04f5486b99b8ce447",
+    "public_A2S7B_SCIENTIFIC_REPORT.md": "61a5f2661b564005bf4dd098ffbc072db6f4e81be91f2d2ba53303ad59aee208",
+    "public_receipts__A2S7B_FINAL_VERIFICATION_RECEIPT.json": "9e0dbb13f20e4f768e9a5a0803204d66b09e92771c661825e1fd8c5cd7e2b138",
+    "a2s5_split_manifest_private_sha256": "6eab1d2e08dd10c6215c80e7a74015e6dc9e01c4251f68beb302700cc8181f91",
+    "a2s5_prepared_mosi_private_sha256": "1331246b7face8eca3028b2d3569f2ab0d32009d2e96e46c7b064bb281ff5053",
+    "a2s5_prepared_enrico_private_sha256": "4a68f91032609f43d4c19b1012d35cb4e157811ac64620f1b955bee987c8eb7f",
+    "a2s5_prepared_har_private_sha256": "e493ba123a3c4b190d58f17d498b3bcea9704b5f785868ef756da8e74a9e41b7"
+  },
+  "official_references": {
+    "emap": {
+      "commit": "b14bed3dbb4b2bba417fa4974f113506e596483c",
+      "url": "https://github.com/jmhessel/EMAP_EMNLP2020",
+      "file": "EMAP_EMNLP2020/emap.py",
+      "sha256": "7596430f0e66883bde53310c8c85ca15809abfdaa5e2f99db638248ebc82014e",
+      "local_reuse": true
+    },
+    "multibench": {
+      "commit": "49f9be224f342de005b7f001281f33df4301eb22",
+      "url": "https://github.com/pliang279/MultiBench/tree/49f9be224f342de005b7f001281f33df4301eb22",
+      "file": "MultiBench_fusion_reference/fusions/common_fusions.py",
+      "sha256": "f2ac6316a519cb8d2de98db5d3af0180e3899a6480fb948272f08b126ffcd1fb",
+      "adapted_public_module": "a2s6b_official_common_fusions.py",
+      "local_reuse": true,
+      "classes": [
+        "LowRankTensorFusion",
+        "MultiplicativeInteractions2Modal"
+      ]
+    },
+    "comm": {
+      "commit": "f1fc87f889892ac6d61ee31659e0f1c46c249d58",
+      "url": "https://github.com/Duplums/CoMM",
+      "data": "existing A2-S4 cached ResNet-18 pooled 512-d features and official development metadata only; no new extraction or backbone training",
+      "tasks": [
+        "comm_share",
+        "comm_synergy"
+      ]
+    }
+  },
+  "design": {
+    "tasks": [
+      "comm_share",
+      "comm_synergy",
+      "mosi_lv",
+      "mosi_la",
+      "enrico_sw",
+      "har_ag"
+    ],
+    "domains": {
+      "a2s5": [
+        "mosi_lv",
+        "mosi_la",
+        "enrico_sw",
+        "har_ag"
+      ],
+      "comm": [
+        "comm_share",
+        "comm_synergy"
+      ]
+    },
+    "primary_dim": 32,
+    "a2s5_outer_folds": 5,
+    "a2s5_budget_pct": 100,
+    "comm_budget_pairs": 1024,
+    "comm_generation_seeds": [
+      42,
+      1042,
+      2042,
+      3042,
+      4042,
+      5042,
+      6042,
+      7042,
+      8042,
+      9042
+    ],
+    "init_seeds": [
+      42,
+      1042,
+      2042
+    ],
+    "inner_folds": 3,
+    "a2s5_preprocessing": "exact A2-S5 frozen raw_centered_pca: training-only median imputation, full-SVD PCA to dim=32 per modality, training-only population-std PCA-score standardization; inner folds fit on inner training groups only; outer refit on budget100 outer training groups only; outer evaluation rows untouched.",
+    "a2s5_group_inference": "independent development groups per A2-S5 (MOSI source videos, Enrico components, HAR participants); pooled out-of-fold predictions; group mean losses; group paired inference; folds/init seeds are not independent units.",
+    "comm_preprocessing": "exact A2-S4 cached-feature PCA: per modality full-SVD PCA to dim=32 fit on unique source images in the current training pair prefix only (outer pairs or inner fold train pairs); evaluation features transformed with that training-only PCA; no new feature extraction.",
+    "comm_inference": "10 independent dataset-generation seeds are the paired independent units; evaluation pairs sharing source images are never treated as independent; per-seed mean NLL over all allowed unbiased ordered shape-matched test pairs; source-combo-disjoint historical inner 3-fold pools used for tuning.",
+    "gauge": "all K-class logits are zero-mean centered per sample before storage, projection and metric use.",
+    "computed_comm_labels": "share = paired shape class (K=10); synergy = official-cached-compatible texture-to-color pair relation (K=2)."
+  },
+  "architectures": {
+    "encoder": {
+      "class": "ModalityEncoder",
+      "spec": "Linear(d,11) -> GELU -> Linear(11,11)",
+      "width": 11,
+      "matched_across_all_architectures": true,
+      "params_per_encoder": 495
+    },
+    "U1": "single modality-1 nonlinear encoder + linear K-logit head; modality-2 ignored exactly",
+    "U2": "single modality-2 nonlinear encoder + linear K-logit head; modality-1 ignored exactly",
+    "ADD": "two matched modality encoders + separate linear K-logit heads, summed",
+    "CONCAT": "two matched modality encoders + nonlinear fusion MLP Linear(22,h)->GELU->Linear(h,K)",
+    "RES": "ADD logits + nonlinear interaction residual MLP Linear(22,h_r)->GELU->Linear(h_r,K) with final residual layer zero-initialized; exact zero-residual additive fallback at initialization and whenever residual final layer is zero",
+    "LRTF": "two matched modality encoders + official MultiBench LowRankTensorFusion([11,11],output_dim,rank,flatten=True) + linear K-logit head",
+    "MIF": "two matched modality encoders + official MultiBench MultiplicativeInteractions2Modal([11,11],output_dim,'matrix') + linear K-logit head",
+    "capacity_matching": "same encoder width 11 across all archs; CONCAT/LRTF/MIF fusion sizes and RES residual width chosen deterministically to match ADD total parameters where feasible within 10% (RES largest residual width <=110% of ADD)",
+    "architecture_specs": {
+      "d32_K2": {
+        "d": 32,
+        "K": 2,
+        "encoder_width": 11,
+        "encoder_layers": "Linear(d,h)->GELU->Linear(h,h)",
+        "encoder_params": 495,
+        "readout_params": 24,
+        "target_params_ADD": 1038,
+        "widths": {
+          "U1": {
+            "hidden": 11
+          },
+          "U2": {
+            "hidden": 11
+          },
+          "ADD": {
+            "hidden": 11
+          },
+          "CONCAT": {
+            "hidden": 2
+          },
+          "RES": {
+            "hidden": 11,
+            "residual_hidden": 4
+          },
+          "LRTF": {
+            "rank": 2,
+            "output_dim": 1
+          },
+          "MIF": {
+            "output_dim": 1
+          }
+        },
+        "params": {
+          "U1": 519,
+          "U2": 519,
+          "ADD": 1038,
+          "CONCAT": 1042,
+          "RES": 1140,
+          "LRTF": 1045,
+          "MIF": 1138
+        },
+        "relative_param_deviation": {
+          "U1": -0.5,
+          "U2": -0.5,
+          "ADD": 0.0,
+          "CONCAT": 0.0038535645472061657,
+          "RES": 0.09826589595375723,
+          "LRTF": 0.00674373795761079,
+          "MIF": 0.09633911368015415
+        }
+      },
+      "d32_K6": {
+        "d": 32,
+        "K": 6,
+        "encoder_width": 11,
+        "encoder_layers": "Linear(d,h)->GELU->Linear(h,h)",
+        "encoder_params": 495,
+        "readout_params": 72,
+        "target_params_ADD": 1134,
+        "widths": {
+          "U1": {
+            "hidden": 11
+          },
+          "U2": {
+            "hidden": 11
+          },
+          "ADD": {
+            "hidden": 11
+          },
+          "CONCAT": {
+            "hidden": 5
+          },
+          "RES": {
+            "hidden": 11,
+            "residual_hidden": 3
+          },
+          "LRTF": {
+            "rank": 5,
+            "output_dim": 1
+          },
+          "MIF": {
+            "output_dim": 1
+          }
+        },
+        "params": {
+          "U1": 567,
+          "U2": 567,
+          "ADD": 1134,
+          "CONCAT": 1141,
+          "RES": 1227,
+          "LRTF": 1128,
+          "MIF": 1146
+        },
+        "relative_param_deviation": {
+          "U1": -0.5,
+          "U2": -0.5,
+          "ADD": 0.0,
+          "CONCAT": 0.006172839506172839,
+          "RES": 0.082010582010582,
+          "LRTF": -0.005291005291005291,
+          "MIF": 0.010582010582010581
+        }
+      },
+      "d32_K10": {
+        "d": 32,
+        "K": 10,
+        "encoder_width": 11,
+        "encoder_layers": "Linear(d,h)->GELU->Linear(h,h)",
+        "encoder_params": 495,
+        "readout_params": 120,
+        "target_params_ADD": 1230,
+        "widths": {
+          "U1": {
+            "hidden": 11
+          },
+          "U2": {
+            "hidden": 11
+          },
+          "ADD": {
+            "hidden": 11
+          },
+          "CONCAT": {
+            "hidden": 7
+          },
+          "RES": {
+            "hidden": 11,
+            "residual_hidden": 3
+          },
+          "LRTF": {
+            "rank": 2,
+            "output_dim": 4
+          },
+          "MIF": {
+            "output_dim": 1
+          }
+        },
+        "params": {
+          "U1": 615,
+          "U2": 615,
+          "ADD": 1230,
+          "CONCAT": 1231,
+          "RES": 1339,
+          "LRTF": 1238,
+          "MIF": 1154
+        },
+        "relative_param_deviation": {
+          "U1": -0.5,
+          "U2": -0.5,
+          "ADD": 0.0,
+          "CONCAT": 0.0008130081300813008,
+          "RES": 0.0886178861788618,
+          "LRTF": 0.0065040650406504065,
+          "MIF": -0.061788617886178863
+        }
+      },
+      "d32_K20": {
+        "d": 32,
+        "K": 20,
+        "encoder_width": 11,
+        "encoder_layers": "Linear(d,h)->GELU->Linear(h,h)",
+        "encoder_params": 495,
+        "readout_params": 240,
+        "target_params_ADD": 1470,
+        "widths": {
+          "U1": {
+            "hidden": 11
+          },
+          "U2": {
+            "hidden": 11
+          },
+          "ADD": {
+            "hidden": 11
+          },
+          "CONCAT": {
+            "hidden": 11
+          },
+          "RES": {
+            "hidden": 11,
+            "residual_hidden": 2
+          },
+          "LRTF": {
+            "rank": 3,
+            "output_dim": 5
+          },
+          "MIF": {
+            "output_dim": 3
+          }
+        },
+        "params": {
+          "U1": 735,
+          "U2": 735,
+          "ADD": 1470,
+          "CONCAT": 1483,
+          "RES": 1576,
+          "LRTF": 1478,
+          "MIF": 1502
+        },
+        "relative_param_deviation": {
+          "U1": -0.5,
+          "U2": -0.5,
+          "ADD": 0.0,
+          "CONCAT": 0.008843537414965987,
+          "RES": 0.07210884353741497,
+          "LRTF": 0.005442176870748299,
+          "MIF": 0.021768707482993196
+        }
+      }
+    }
+  },
+  "training": {
+    "optimizer": "AdamW full-batch gradient steps; no augmentation, no class weighting; standard mean cross-entropy on training rows",
+    "hp_grid": [
+      [
+        0.01,
+        0.0
+      ],
+      [
+        0.01,
+        0.0001
+      ],
+      [
+        0.001,
+        0.0
+      ],
+      [
+        0.001,
+        0.0001
+      ]
+    ],
+    "hp_grid_axis": "[learning_rate, weight_decay]",
+    "max_epochs": 240,
+    "early_stop_patience": 30,
+    "inner_selection_seed": 20261223,
+    "inner_selection_metric_a2s5": "group-balanced validation NLL (mean over validation groups of within-group mean NLL)",
+    "inner_selection_metric_comm": "mean validation NLL over all validation pairs in the source-combo-disjoint historical inner fold",
+    "selection_rule": "same 4 configs x 3 inner folds for every architecture/instance; mean of inner-fold best validation NLL selects config; selected outer epochs = rounded mean of inner-fold best epochs (>=1); strict improvement tolerance 1e-12",
+    "outer_refit": "selected (lr, wd, epochs) refit from scratch on all outer training observations with three independent initialization seeds 42,1042,2042; outer evaluation never used for selection or early stopping",
+    "d4_projection_training": {
+      "architecture": "ADD architecture class with matched encoders; MSE to zero-mean-centered frozen teacher logits on outer-training observations only",
+      "search": "same 4 hp grid and 3 inner folds; early stopping metric group-balanced inner-validation MSE (A2-S5) or mean inner-validation MSE over pairs (CoMM) to frozen teacher logits; selected epochs=rounded mean inner-fold best epochs; outer refit with matching outer init seed",
+      "no_labels": true
+    }
+  },
+  "projections": {
+    "D1": {
+      "name": "evaluation-reference product-marginal EMAP",
+      "definition": "t1(z1_i)=E_{p2_eval}[f(z1_i,Z2)], t2(z2_i)=E_{p1_eval}[f(Z1,z2_i)], const=E_{p1_eval}E_{p2_eval}[f(Z1,Z2)], projected logits=t1+t2-const centered; empirical evaluation marginals over held-out observations",
+      "method": "exact exhaustive weighted-unique product-marginal averaging; max 131072 pairs per forward chunk; no sampling/approximation",
+      "reference": "https://github.com/jmhessel/EMAP_EMNLP2020"
+    },
+    "D2": {
+      "name": "training-reference product-marginal EMAP",
+      "definition": "same EMAP formula using outer-training empirical input marginals as reference and evaluating on outer-evaluation inputs",
+      "method": "exact exhaustive weighted-unique product-marginal averaging; no sampling/approximation"
+    },
+    "D3": {
+      "name": "training-joint linear additive logit projection",
+      "definition": "ordinary least-squares fit of [1,Z1,Z2] to frozen centered teacher logits on outer-training observations only; applied to outer-evaluation features; no labels or evaluation rows used in fit",
+      "method": "numpy.linalg.lstsq exact linear least squares"
+    },
+    "D4": {
+      "name": "training-joint nonlinear ADD-class logit distillation",
+      "definition": "matched nonlinear ADD architecture fit by MSE to frozen centered teacher logits on outer-training observations only; training features and frozen teacher logits only; no labels or evaluation rows used",
+      "method": "nested training-only 4x hp grid and 3-fold early stopping as d4_projection_training"
+    }
+  },
+  "estimands_and_inference": {
+    "per_unit": "A2-S5: independent development group g, mean NLL over group held-out rows, averaged over 3 init seeds; CoMM: independent generation seed s, mean NLL over all allowed eval pairs, averaged over 3 init seeds",
+    "L": {
+      "formula": "L_{f,P,u}=NLL(P f,u)-NLL(f,u); positive means projection removes functional dependence used by frozen predictor f"
+    },
+    "U": {
+      "formula": "U_{f,u}=NLL(ADD_retrained,u)-NLL(f,u); negative means retrained matched additive model beats f"
+    },
+    "G": {
+      "formula": "G_{f,P,u}=NLL(P f,u)-NLL(ADD_retrained,u)=L-U; positive means projection worse than additive retraining"
+    },
+    "KL_decomposition": {
+      "identity": "NLL(Pf,u)-NLL(f,u) = mean KL(p_f||p_Pf) + mean (p_f-e_y)^T(Pf-f)",
+      "terms": "predictive distortion (KL, label-free nonnegative) separated from teacher-error alignment (unbiased group-level one-hot estimator on frozen held-out predictions)"
+    },
+    "practical_margin_nats": 0.005,
+    "families": {
+      "primary_simultaneous_disagreement_M192": {
+        "tasks": [
+          "comm_share",
+          "comm_synergy",
+          "mosi_lv",
+          "mosi_la",
+          "enrico_sw",
+          "har_ag"
+        ],
+        "archs": [
+          "CONCAT",
+          "RES",
+          "LRTF",
+          "MIF"
+        ],
+        "projections": [
+          "D1",
+          "D2",
+          "D3",
+          "D4"
+        ],
+        "cells": "6 tasks x 4 interaction archs x 4 projections = 96 cells; L and U estimands -> M=192",
+        "adjustment": "Bonferroni two-sided 95% t intervals",
+        "decision": "strict simultaneous disagreement supported iff adjusted 95% CI lower bound of L > 0 AND adjusted 95% CI upper bound of U < 0; practical-both additionally iff mean L >= 0.005 and mean U <= -0.005 nats; opposite direction reported; otherwise inconclusive/negative retained"
+      },
+      "primary_projection_retraining_gap_M96": {
+        "tasks": [
+          "comm_share",
+          "comm_synergy",
+          "mosi_lv",
+          "mosi_la",
+          "enrico_sw",
+          "har_ag"
+        ],
+        "archs": [
+          "CONCAT",
+          "RES",
+          "LRTF",
+          "MIF"
+        ],
+        "projections": [
+          "D1",
+          "D2",
+          "D3",
+          "D4"
+        ],
+        "M": 96,
+        "decision": "practical positive gap iff mean G >= 0.005 and adjusted lower > 0; practical negative iff mean G <= -0.005 and adjusted upper < 0; else inconclusive"
+      },
+      "d4_gap_contrasts_M72": {
+        "tasks": [
+          "comm_share",
+          "comm_synergy",
+          "mosi_lv",
+          "mosi_la",
+          "enrico_sw",
+          "har_ag"
+        ],
+        "archs": [
+          "CONCAT",
+          "RES",
+          "LRTF",
+          "MIF"
+        ],
+        "pairs": [
+          [
+            "D4",
+            "D1"
+          ],
+          [
+            "D4",
+            "D2"
+          ],
+          [
+            "D4",
+            "D3"
+          ]
+        ],
+        "M": 72,
+        "contrast": "delta=NLL(D4)-NLL(P)=G_D4-G_P; negative means D4 reduces projection gap relative to P",
+        "decision": "D4 practical gap reduction iff mean <= -0.005 and adjusted upper < 0; practical gap increase iff mean >= 0.005 and adjusted lower > 0; else inconclusive"
+      },
+      "kl_components_M192": {
+        "tasks": [
+          "comm_share",
+          "comm_synergy",
+          "mosi_lv",
+          "mosi_la",
+          "enrico_sw",
+          "har_ag"
+        ],
+        "archs": [
+          "CONCAT",
+          "RES",
+          "LRTF",
+          "MIF"
+        ],
+        "projections": [
+          "D1",
+          "D2",
+          "D3",
+          "D4"
+        ],
+        "components": [
+          "KL_distortion",
+          "teacher_error_alignment"
+        ],
+        "M": 192,
+        "note": "each component exact partition of L; exploratory component-level CIs use Bonferroni M=192"
+      },
+      "teacher_quality_strata_exploratory_M384": {
+        "tasks": [
+          "comm_share",
+          "comm_synergy",
+          "mosi_lv",
+          "mosi_la",
+          "enrico_sw",
+          "har_ag"
+        ],
+        "archs": [
+          "CONCAT",
+          "RES",
+          "LRTF",
+          "MIF"
+        ],
+        "projections": [
+          "D1",
+          "D2",
+          "D3",
+          "D4"
+        ],
+        "strata": [
+          "competitive",
+          "noncompetitive",
+          "stable",
+          "unstable"
+        ],
+        "M": 384,
+        "decision": "same directional rules applied within training-only-validation strata; explicitly exploratory secondary analysis; all units retained in primary analysis without outcome-based exclusion"
+      }
+    },
+    "control_architectures": {
+      "archs": [
+        "U1",
+        "U2",
+        "ADD"
+      ],
+      "tier": "descriptive exploratory unadjusted CIs; ADD projections and U=0 identity reported as additive controls; U1/U2 unimodal controls excluded from primary interaction family"
+    },
+    "unit_level_reversals": "raw counts of units with L>0 and U<0, and opposite sign; projection pairing is not independent across cells",
+    "negative_inconclusive_retention": "all cells and strata reported; failure to reject is not equivalence; no outcome-based exclusions"
+  },
+  "teacher_quality": {
+    "source": "training-only inner-CV validation records at selected hyperparameters and epochs; no evaluation outcomes used",
+    "val_metric": "A2-S5 group-balanced inner-validation NLL; CoMM mean inner-validation NLL over validation pairs",
+    "competitive": "mean inner-CV validation NLL of teacher f <= mean inner-CV validation NLL of matched ADD comparator on same instance (+1e-12 tie tolerance)",
+    "unstable": "range of inner-CV best validation NLL across the 3 inner folds > 0.01 nats OR any inner-fold selected best epoch >= max_epochs - 1 (239)",
+    "strata": "marginal competitive/noncompetitive and stable/unstable flags; evaluated descriptively; no outcome-based exclusion"
+  },
+  "verification_requirements": {
+    "math": [
+      "oracle L_P>=U_oracle when Pf in additive comparator class",
+      "finite-sample caveat for fitted ADD",
+      "KL risk decomposition identity",
+      "unbiased one-hot group-level estimator",
+      "EMAP additivity and official-source parity"
+    ],
+    "architecture_controls": [
+      "parameter registration",
+      "optimizer coverage",
+      "forward manual parity all archs",
+      "finite-difference gradient parity",
+      "feature isolation",
+      "encoder capacity matching",
+      "exact RES zero-residual fallback",
+      "genuine nonlinear interaction expressiveness including synthetic XOR",
+      "deterministic training/early stopping"
+    ],
+    "blind_pilot": "synthetic outcome-blind runtime/profile pilot before freeze; projected GPU/CPU/storage within caps",
+    "independent_verification": [
+      "zero production A2-S7C imports",
+      "receipt/config/official pin checks",
+      "representative independent CPU refits and projection recomputation across domains",
+      "official MultiBench LRTF/MIF parity and EMAP parity",
+      "metric reconstruction from stored logits",
+      "KL decomposition identity replication",
+      "split positive/negative synthetic controls",
+      "leakage/tamper rejection controls",
+      "regression tests"
+    ],
+    "artifacts": [
+      "public scientific report",
+      "mathematical appendix",
+      "aggregate tables",
+      "vector PDF figures",
+      "frozen config",
+      "receipts and resource ledger",
+      "regression tests"
+    ]
+  },
+  "resource_caps": {
+    "cpu_core_hours": 24.0,
+    "gpu_hours": 12.0,
+    "gpu_count_max": 2,
+    "transfer_bytes": 200000000,
+    "storage_bytes": 4294967296,
+    "package_installs": 0
+  },
+  "prohibitions": [
+    "sealed evaluation or reserve access",
+    "new datasets or new feature extraction",
+    "backbone training/retraining",
+    "package installs",
+    "historical protocol/result modification",
+    "force-push",
+    "unrelated branches",
+    "A2-S7D or manuscript preparation"
+  ],
+  "stop_boundary": "STOP after A2-S7C; no sealed evaluation, reserve access, additional experiments, new data/backbones, or manuscript preparation without separate explicit approval.",
+  "runtime_estimates": {
+    "source_pilot_receipt_sha256": "d0d9b9046fca387fb0c62a0ff309f038a366456989642f098bd6305cf73dbd6e",
+    "projected_worst_case_gpu_hours": 1.3851153024873777,
+    "projected_cpu_core_hours": 3.2702306049747554,
+    "projected_storage_gib": 0.35800864920020103,
+    "pilot_device": "cuda:0",
+    "note": "worst-case all fits 240 epochs, all rows unique; actual accounting from logged attempts"
+  }
+}

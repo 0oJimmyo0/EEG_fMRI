@@ -1,0 +1,103 @@
+{
+  "schema_version": "paper_a_a2s7c_blind_pilot_receipt_v1",
+  "status": "A2S7C_BLIND_PILOT_COMPLETED",
+  "date": "2026-12-23",
+  "starting_head": "01634a8aca5cb04c590392a5b5c1e50e30bd708a",
+  "device": "cuda:0",
+  "cuda_available": true,
+  "torch_version": "2.12.1",
+  "numpy_version": "2.4.2",
+  "all_checks_passed": true,
+  "checks": {
+    "smoke_checks_passed": true,
+    "projected_worst_case_gpu_within_cap": true,
+    "projected_cpu_within_cap": true,
+    "projected_storage_within_cap": true,
+    "no_real_outcomes_used": true
+  },
+  "smoke": {
+    "train_U1": true,
+    "train_U2": true,
+    "train_ADD": true,
+    "train_CONCAT": true,
+    "train_RES": true,
+    "train_LRTF": true,
+    "train_MIF": true,
+    "train_d4": true,
+    "emap_weighted_vs_full_max_abs": 2.86325295417722e-09,
+    "emap_smoke_ok": true,
+    "all_smoke_ok": true
+  },
+  "epoch_seconds_by_shape_arch": {
+    "mosi": {
+      "U1": 0.0010612010955810547,
+      "U2": 0.0007901986440022787,
+      "ADD": 0.001130819320678711,
+      "CONCAT": 0.0011623700459798176,
+      "RES": 0.001797040303548177,
+      "LRTF": 0.0017235279083251953,
+      "MIF": 0.001537322998046875,
+      "D4_ADD": 0.001199483871459961
+    },
+    "enrico": {
+      "U1": 0.000766913096110026,
+      "U2": 0.0007501443227132162,
+      "ADD": 0.0011200110117594402,
+      "CONCAT": 0.0011487007141113281,
+      "RES": 0.0017944971720377605,
+      "LRTF": 0.001828591028849284,
+      "MIF": 0.001525561014811198,
+      "D4_ADD": 0.0011896292368570964
+    },
+    "har": {
+      "U1": 0.0007905960083007812,
+      "U2": 0.0008053779602050781,
+      "ADD": 0.0011371771494547527,
+      "CONCAT": 0.001176595687866211,
+      "RES": 0.0018475850423177083,
+      "LRTF": 0.0017555554707845051,
+      "MIF": 0.0015952587127685547,
+      "D4_ADD": 0.0012297630310058594
+    },
+    "comm_share": {
+      "U1": 0.0007588068644205729,
+      "U2": 0.0007436275482177734,
+      "ADD": 0.0011064211527506511,
+      "CONCAT": 0.001144091288248698,
+      "RES": 0.0017937819163004558,
+      "LRTF": 0.0018188158671061199,
+      "MIF": 0.0015249252319335938,
+      "D4_ADD": 0.0011780261993408203
+    }
+  },
+  "emap_pair_throughput_pairs_per_s": {
+    "U1": 173315199.83858764,
+    "U2": 234938382.0034188,
+    "ADD": 126905774.21237303,
+    "CONCAT": 120878587.0466139,
+    "RES": 64014417.08057755,
+    "LRTF": 80514911.23140012,
+    "MIF": 118024004.69901246
+  },
+  "projection_pair_forwards_estimated": 63427183911,
+  "projection_time_estimated_s": 568.0655368000189,
+  "supervised_time_worst_case_s": 1296.1692810058594,
+  "d4_time_worst_case_s": 3122.1802711486816,
+  "projected_worst_case_gpu_hours": 1.3851153024873777,
+  "projected_cpu_core_hours": 3.2702306049747554,
+  "projected_storage_bytes": 384408860,
+  "projected_storage_gib": 0.35800864920020103,
+  "storage_breakdown_bytes": {
+    "supervised_models": 3389820,
+    "d4_models": 3870720,
+    "supervised_logits": 49524720,
+    "projection_cases_logits": 247623600,
+    "reserve": 80000000
+  },
+  "timing": {
+    "pilot_cpu_s": 4.259812,
+    "pilot_wall_s": 62.277591943740845
+  },
+  "note": "Worst-case projection assumes every fit runs 240 epochs and every row unique; no real labels or outcomes were evaluated.",
+  "stop_boundary": "STOP after A2-S7C; no sealed evaluation or additional experiments."
+}
