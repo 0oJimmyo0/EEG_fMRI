@@ -1,0 +1,258 @@
+{
+  "alpha": 0.05,
+  "branch": "codex/acmmm-audit",
+  "budgets": [
+    256,
+    1024,
+    4096
+  ],
+  "campaign": "A2-S7D Cross-Modal Relationship Learnability and Supervision Audit",
+  "cv_folds": 3,
+  "data_qualification_summary": {
+    "all_prefixes_exact": true,
+    "all_source_disjoint": true,
+    "n_seeds": 10,
+    "total_eval_pairs": 41182
+  },
+  "date": "2026-12-24",
+  "feat_bilin_lam_grid": [
+    0.01,
+    0.1,
+    1.0,
+    10.0,
+    100.0,
+    1000.0
+  ],
+  "gap_definition": "G = L - U = NLL(EMAP projected) - NLL(matched ADD)",
+  "generation_seeds": [
+    42,
+    1042,
+    2042,
+    3042,
+    4042,
+    5042,
+    6042,
+    7042,
+    8042,
+    9042
+  ],
+  "init_seeds": [
+    42,
+    1042,
+    2042
+  ],
+  "multiplicity_families": {
+    "representation_capacity_contrasts": 24,
+    "task2_primary_contrasts": 24,
+    "task3_emap_reliance_gap": 48,
+    "task3_primary_utility": 24
+  },
+  "official_reference_pins": {
+    "CoMM": "f1fc87f889892ac6d61ee31659e0f1c46c249d58",
+    "EMAP": "b14bed3dbb4b2bba417fa4974f113506e596483c",
+    "MultiBench": "49f9be224f342de005b7f001281f33df4301eb22"
+  },
+  "practical_margin_nats": 0.005,
+  "primary_dim": 32,
+  "primary_utility_definition": "U = NLL(matched ADD) - NLL(interaction model); positive favors interaction",
+  "probe_c_grid": [
+    0.001,
+    0.01,
+    0.1,
+    1.0,
+    10.0
+  ],
+  "rel_c_grid": [
+    0.01,
+    0.1,
+    1.0,
+    10.0,
+    100.0
+  ],
+  "reliance_definition": "L = NLL(EMAP projected) - NLL(full model)",
+  "resource_caps": {
+    "cpu_core_hours": 24.0,
+    "gpu_count_max": 2,
+    "gpu_hours": 10.0,
+    "new_storage_bytes": 4294967296,
+    "official_reference_transfer_bytes": 100000000,
+    "package_installs": 0
+  },
+  "spaces": [
+    "d32",
+    "raw"
+  ],
+  "stage": "/panfs/accrepfs.vampire/data/neurogroup/mingyangjiang/EEGxPlore/acmmm-data/paper_a-a2s7d",
+  "starting_head": "76a8e718793b48162ce4b53ac44558c9fe59f906",
+  "task2_supervision_regimes": {
+    "A": "Ground-truth attributes + official permutation rule (0 pair labels)",
+    "B": "Ground-truth attributes + learned 10x10 bilinear logistic table (pair labels only; no permutation exposed); matched B_ADD; separate structural-prior sensitivity B_PERM_PRIOR",
+    "C": "Source-disjoint cross-fitted predicted attributes + official permutation rule (4,800 image-attribute labels, 0 pair labels for rule)",
+    "D": "Source-disjoint cross-fitted predicted attributes + learned expected-bilinear logistic table (attribute labels + pair labels; no permutation exposed); matched D_ADD; separate structural-prior sensitivity D_PERM_PRIOR",
+    "E": "Cached features + pair-label-only fusion (feature bilinear logistic reference + Task 3 neural models)"
+  },
+  "task3_expressive": {
+    "archs": [
+      "U1",
+      "U2",
+      "ADD",
+      "CONCAT",
+      "RES",
+      "LRTF",
+      "MIF"
+    ],
+    "batch_size": 256,
+    "early_stop_patience": 30,
+    "hp_grid": [
+      [
+        0.003,
+        0.0001
+      ],
+      [
+        0.003,
+        0.01
+      ],
+      [
+        0.001,
+        0.0001
+      ],
+      [
+        0.001,
+        0.01
+      ]
+    ],
+    "max_epochs": 200,
+    "param_counts": {
+      "d32": {
+        "ADD": 13316,
+        "CONCAT": 46338,
+        "LRTF": 79730,
+        "MIF": 80690,
+        "RES": 46598,
+        "U1": 6658,
+        "U2": 6658
+      },
+      "raw": {
+        "ADD": 74756,
+        "CONCAT": 107778,
+        "LRTF": 141170,
+        "MIF": 142130,
+        "RES": 108038,
+        "U1": 37378,
+        "U2": 37378
+      }
+    },
+    "prior_correction_formula": "logit_1_eval = logit_1_raw - log(w_pos / w_neg) where w_pos = n_neg / n_pos, w_neg = 1.0",
+    "regimes": [
+      "natural",
+      "balanced_prior_corrected"
+    ],
+    "specs": {
+      "d32": {
+        "K": 2,
+        "d": 32,
+        "effective_rank_bounds": {
+          "CONCAT_hidden": 128,
+          "LRTF_factor_rank": 16,
+          "LRTF_output_dim": 32,
+          "MIF_bilinear_output_dim": 16,
+          "RES_residual_hidden": 128,
+          "centered_binary_logit_rank": 1
+        },
+        "encoder_type": "Linear(d,H)->LayerNorm->GELU->Linear(H,H)->LayerNorm->GELU",
+        "encoder_width": 64,
+        "fusion_dims": {
+          "ADD": 128,
+          "CONCAT": 128,
+          "LRTF": 32,
+          "MIF": 16,
+          "RES": 128,
+          "U1": 64,
+          "U2": 64
+        },
+        "regime": "expressive",
+        "widths": {
+          "ADD": {
+            "hidden": 64
+          },
+          "CONCAT": {
+            "fuse_hidden": 128,
+            "hidden": 64
+          },
+          "LRTF": {
+            "hidden": 64,
+            "output_dim": 32,
+            "rank": 16
+          },
+          "MIF": {
+            "hidden": 64,
+            "output_dim": 16
+          },
+          "RES": {
+            "hidden": 64,
+            "residual_hidden": 128
+          },
+          "U1": {
+            "hidden": 64
+          },
+          "U2": {
+            "hidden": 64
+          }
+        }
+      },
+      "raw": {
+        "K": 2,
+        "d": 512,
+        "effective_rank_bounds": {
+          "CONCAT_hidden": 128,
+          "LRTF_factor_rank": 16,
+          "LRTF_output_dim": 32,
+          "MIF_bilinear_output_dim": 16,
+          "RES_residual_hidden": 128,
+          "centered_binary_logit_rank": 1
+        },
+        "encoder_type": "Linear(d,H)->LayerNorm->GELU->Linear(H,H)->LayerNorm->GELU",
+        "encoder_width": 64,
+        "fusion_dims": {
+          "ADD": 128,
+          "CONCAT": 128,
+          "LRTF": 32,
+          "MIF": 16,
+          "RES": 128,
+          "U1": 64,
+          "U2": 64
+        },
+        "regime": "expressive",
+        "widths": {
+          "ADD": {
+            "hidden": 64
+          },
+          "CONCAT": {
+            "fuse_hidden": 128,
+            "hidden": 64
+          },
+          "LRTF": {
+            "hidden": 64,
+            "output_dim": 32,
+            "rank": 16
+          },
+          "MIF": {
+            "hidden": 64,
+            "output_dim": 16
+          },
+          "RES": {
+            "hidden": 64,
+            "residual_hidden": 128
+          },
+          "U1": {
+            "hidden": 64
+          },
+          "U2": {
+            "hidden": 64
+          }
+        }
+      }
+    }
+  },
+  "val_pairs_per_fold": 1024
+}

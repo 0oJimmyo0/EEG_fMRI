@@ -1,6 +1,13 @@
 # ACM MM NeuroPlatonic handoff
 
-## Latest checkpoint — Paper A A2-S7C-R2 COMPLETE — CoMM SUPERVISED CORRECTION AND SYNERGY QUALIFICATION, STOP AFTER A2-S7C-R2 (2026-12-24)
+## Latest checkpoint — Paper A A2-S7D COMPLETE — CROSS-MODAL RELATIONSHIP LEARNABILITY AND SUPERVISION AUDIT, STOP AFTER A2-S7D (2026-12-24)
+
+Worktree `.work/acmmm-audit`, branch `codex/acmmm-audit`, starting HEAD `76a8e718793b48162ce4b53ac44558c9fe59f906`; final closeout commit/push on `codex/acmmm-audit` (**verify local/remote HEAD and clean worktree**). **Status `A2_S7D_COMPLETE_VERIFIED_STOP_AFTER_A2S7D`; STOP after A2-S7D.** Frozen config `df7e29a56bf4fbd4585e24c4a306d0b13e32e23f7a1cc2a1a3f564644d31bb92`; Task 2 10/10 seeds (Regimes A–E, nested `{256,1024,4096}`, `d32` vs `raw`); Task 3 120/120 expressive neural cases (2× A6000 GPU, `natural` + `balanced_prior_corrected`, 3 init seeds, exact D1/D2 EMAP); Task 5 independent zero-import verification **8/8 passed**; resources CPU `4.2847/24.0` core-h, GPU `1.7450/10.0` A6000 h, storage `0.0067/4.0` GiB, transfer `0/100` MB, `10` attempts (`3` failed preserved).
+
+- **Artifacts:** `acmmm/paper_a/A2S7D_SCIENTIFIC_REPORT.md`, `A2S7D_FROZEN_EXPERIMENT_CONFIG.json`, `receipts/A2S7D_*.json`, scripts `a2s7d_*.py`, test `acmmm/tests/test_a2s7d_audit.py`. Private stage `paper_a-a2s7d` outside Git.
+- **Exact next action:** **STOP after A2-S7D.** No A2-S7E, additional datasets, sealed/reserve access, package installs, historical modification, ICME execution, or manuscript preparation without separate explicit approval.
+
+## Previous checkpoint — Paper A A2-S7C-R2 COMPLETE — CoMM SUPERVISED CORRECTION AND SYNERGY QUALIFICATION, STOP AFTER A2-S7C-R2 (2026-12-24)
 
 Worktree `.work/acmmm-audit`, branch `codex/acmmm-audit`, starting HEAD `36c85dcee5d827bf2f20429374c756605971b89d`; final closeout commit/push on `codex/acmmm-audit` (**verify local/remote HEAD and clean worktree**). **Status `A2_S7CR2_COMPLETE_VERIFIED_STOP_AFTER_A2S7CR2`; STOP after A2-S7C-R2.** Frozen config `addc327a...`/freeze `ed7c4edc...`; Task1 preprocessing qualification 0 parity + sentinel controls; source scan 0 other defects; selection gate 140 exposed, U1 0/20 invariant, 120 non-U1 changed; 420 corrected outer models + 420 D1-D4-v2 cases; A2-S7C strict/practical-both 12→16/96, opposite 0, G positive 47, D4 contrasts 7 reductions/3→5 increases; 10 primary cell/4 contrast/14 teacher-quality rows changed; non-CoMM unchanged 0.0; synergy oracle exact, raw/d32 attribute probes high, relational predictor 0.968/0.910 bacc, corrected S7C 0 supported cells NOT_ESTABLISHED; MIF K20 bound prose corrected to 4; independent verification 11/11; regression 177/177; resource `A2S7CR2_RESOURCES_WITHIN_CAPS` CPU 1.1351/24 core-h, GPU 0/8 h, storage 0.3600/4 GiB, transfer 0/100 MB, 55 attempts/13 failed preserved.
 
