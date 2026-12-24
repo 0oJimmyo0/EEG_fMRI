@@ -2,7 +2,13 @@
 
 Concise working memory. Authoritative: [CURRENT_STAGE.md](CURRENT_STAGE.md); registries: [docs/EVIDENCE_REGISTRY.md](docs/EVIDENCE_REGISTRY.md), [docs/SCRIPT_REGISTRY.md](docs/SCRIPT_REGISTRY.md), [docs/RESEARCH_HISTORY.md](docs/RESEARCH_HISTORY.md), [PROJECT_SCOPE.md](PROJECT_SCOPE.md), [AGENTS.md](AGENTS.md). Every session/compaction read CURRENT_STAGE.md and activate `source-driven-development`, `verification-before-completion`, `systematic-debugging` (plus `execution-efficiency` as applicable).
 
-## 1. Current stage — ICME-R16A COMPLETE (`MANUSCRIPT_EVIDENCE_READY_WITH_EXCLUSIONS`; STOP after R16A)
+## 1. Current stage — ICME-R16B COMPLETE (publication figures, booktabs tables & source-label erratum; STOP after R16B)
+
+- Repo `https://github.com/0oJimmyo0/EEG_FMRI`, branch `codex/t0-transfer`, PR #3. Starting verified HEAD `6e4f2f9910a4063c2dc3766b111adcb6c79ba087`. Read-only external ref `codex/t0-transfer-r11b@47f8bbe467dbe1e321363976159354eef9cc1f6d`. All R10–R16A artifacts preserved byte-identically.
+- **Additive erratum (`pilot/transfer/icme_r16b/R16B_SOURCE_LABEL_ERRATUM.md`):** corrected R16A `TABLE2` external `D` estimand to `[G_A(F1)-G_A(C1)]-[G_C(F1)-G_C(C1)]`, preserved `ds003768 B270` prospective primary status (`R13B`), restored `NeuroBOLT B360` / `R11` / `B180` rows, preserved exact `ds002725 B360` sign-flip `p=0.0625`, completed `TABLE1` readout/exposure columns, extracted verbatim `R16B_DS003768_B270_D_GAMMA.csv`.
+- **Publication assets (`pilot/transfer/icme_r16b/`):** 3 IEEE double-column vector PDFs (`DejaVuSans` CID TrueType embedded, zero Type 3) + 300-DPI PNGs + `R16B_VISUAL_REVIEW_SHEET.png` + `R16B_FIGURES_LATEX.tex` + booktabs LaTeX tables (`TABLE1`, `TABLE2`, `TABLE_COMBINED_COMPACT`). **Source-to-render verify (`R16B_SOURCE_TO_RENDER_RECEIPT.json`): PASS `6/6` (`max_err <= 4.15e-16`).** Resources: CPU `0.01/3.0` core-h, RAM `~0.4/8 GB`, GPU `0`, storage `~2.5/300 MB`, downloads `0`. **STOP after ICME-R16B.**
+
+### Historical R16A completion (preserved)
 
 - Repo `https://github.com/0oJimmyo0/EEG_FMRI`, branch `codex/t0-transfer`, PR #3. Starting verified HEAD `ded5743c3a5ca839b1875820fc289f2ab81c4203`. Read-only external ref `codex/t0-transfer-r11b@47f8bbe467dbe1e321363976159354eef9cc1f6d`. All historical R10–R15B-V files preserved byte-identically.
 - **Exhaustive replay (`pilot/transfer/icme_r16a/R16A_REPLAY_RECEIPT.json`):** **PASS `9/9`, `693/693` rows, `0` mismatches** (`max_abs <= 6.11e-16` vs R15B/R15B-V, `5.56e-12` vs historical R10 CSV; standalone Holm step-down since `statsmodels` not installed). Preserved R15B-V sampled penalty-selection verify (`12/12 PASS`, NOT claimed exhaustive `25,200` CV refit).
