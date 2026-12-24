@@ -1,0 +1,192 @@
+{
+  "branch": "codex/acmmm-audit",
+  "campaign": "A2-S7C-R2 CoMM Supervised Correction and Synergy Qualification",
+  "confirmed_historical_defect": {
+    "affected_stage": "A2-S7C CoMM supervised inner selection (140 records = 2 tasks x 10 seeds x 7 architectures) and dependent CoMM outer models/projections/strata/analyses",
+    "corrected_expression": "pf['Z2_train_all'][p_va[:, 1]]",
+    "file": "a2s7c_core.py",
+    "historical_code": "'Z2_val': pf['Z1_train_all'][p_va[:, 1]]",
+    "line_expected": 88,
+    "negative_control": "U1 ignores modality 2; corrected vs same-platform buggy-control U1 selection must be identical (0 changed records), while U1 remains an exposed record."
+  },
+  "date": "2026-12-24",
+  "deliverables": [
+    "A2S7CR2_RETROSPECTIVE_PROTOCOL_FREEZE.md",
+    "A2S7CR2_FROZEN_EXPERIMENT_CONFIG.json",
+    "A2S7CR2_COMM_CORRECTION_ERRATUM.md",
+    "A2S7CR2_CORRECTED_SCIENTIFIC_REPORT.md",
+    "A2S7CR2_SYNERGY_QUALIFICATION_REPORT.md",
+    "A2S7CR2_AGGREGATE_TABLES.md",
+    "A2S7CR2_*_RECEIPT.json"
+  ],
+  "numerical_tolerances": {
+    "bootstrap_or_t_inference_alpha": 0.05,
+    "exact_hash_for_preserved_artifacts": true,
+    "feature_parity_max_abs": 1e-10,
+    "independent_d4_refit_logit_max_abs": 0.005,
+    "independent_selection_metric_abs": 1e-05,
+    "independent_supervised_refit_logit_max_abs": 0.005,
+    "kl_identity_max_abs": 1e-10,
+    "same_platform_u1_selection_exact": true,
+    "target_parity_max_abs": 2e-05
+  },
+  "official_reference_pins": {
+    "CoMM": {
+      "commit": "f1fc87f889892ac6d61ee31659e0f1c46c249d58",
+      "local_ref": "paper_a-a2s4/refs/CoMM",
+      "url": "https://github.com/Duplums/CoMM"
+    },
+    "EMAP": {
+      "commit": "b14bed3dbb4b2bba417fa4974f113506e596483c",
+      "file": "emap.py",
+      "sha256": "7596430f0e66883bde53310c8c85ca15809abfdaa5e2f99db638248ebc82014e",
+      "url": "https://github.com/jmhessel/EMAP_EMNLP2020"
+    },
+    "MultiBench": {
+      "commit": "49f9be224f342de005b7f001281f33df4301eb22",
+      "file": "fusions/common_fusions.py",
+      "sha256": "f2ac6316a519cb8d2de98db5d3af0180e3899a6480fb948272f08b126ffcd1fb",
+      "url": "https://github.com/pliang279/MultiBench"
+    }
+  },
+  "pre_inspection_pins": {
+    "acmmm/paper_a/A2S7CR_D4_CORRECTION_ERRATUM.md": "a384fb752c1543ff75dbdf03e206471c8017764b188a14cea9480446fbbbed7c",
+    "acmmm/paper_a/A2S7CR_FROZEN_AUDIT_CONFIG.json": "13697a880e4a545e94d1a91d54e4a0caac22f7dbce26a33ffe37d30395a1970e",
+    "acmmm/paper_a/A2S7CR_HISTORICAL_VS_CORRECTED_TABLES.md": "4df09bca734475611b96e27472a0101046fdb158da455c8a5a54b44e353bc983",
+    "acmmm/paper_a/A2S7CR_IMPLEMENTATION_AUDIT.md": "48e9902fbf9f1ef7a093579b25315ee43a95c886ec264ac948068faea1cf7987",
+    "acmmm/paper_a/A2S7CR_SCIENTIFIC_VALIDITY_REPORT.md": "a46a551491dcb17cb333df4ede19f8aa85e98fcf0181910082dc3c6b24ef1259",
+    "acmmm/paper_a/A2S7C_AGGREGATE_TABLES.md": "94381499c6819eccd18b1a7e071a8ed6c8ebfd6dfcf7ed2aed52dd3d22832eaa",
+    "acmmm/paper_a/A2S7C_FROZEN_EXPERIMENT_CONFIG.json": "d824c2351c24b1b0a41c778bcd71efaa7b57508098f827b42e6fac18cbadd78e",
+    "acmmm/paper_a/A2S7C_MATHEMATICAL_APPENDIX.md": "e98cf37e193ed1870dad7f1b20e55ea5b938848cf735ad7051fc8ed3abbce88e",
+    "acmmm/paper_a/A2S7C_SCIENTIFIC_REPORT.md": "bd7579e4c6911cbf60c6460e21b56b8cbdf3149a803d5024d53d03eb7337da02",
+    "acmmm/paper_a/a2s4_common.py": "9df6b00026c7e222e55dbe3ff3f4b42794b7cba809c96f374569b21e7b1475e9",
+    "acmmm/paper_a/a2s4_pipeline.py": "ad9cf5d850776d5f2039fc7317c67cf3e7e95b869e5c298c256281d82bdd9c8a",
+    "acmmm/paper_a/a2s4_trifeatures.py": "d04bcedfcdffbf8ba04e31acb36d39ad34f1dbc8cf4d86318da734c1a946ecc2",
+    "acmmm/paper_a/a2s7c_analyze.py": "18815416fb80839304ada0051f9361c1222fea0b96b3d1a12b2260d16f7fc199",
+    "acmmm/paper_a/a2s7c_common.py": "848c80fa1171f4300907242391cb482ede57febc1ca80e0a8d2657ad19b51b70",
+    "acmmm/paper_a/a2s7c_core.py": "b017ad26f42318281fbe82de5c40c57752c3ee11e9cefb4cd75ff8e80efa3e6f",
+    "acmmm/paper_a/a2s7c_independent_verification.py": "0292acc3ce098e84006c18dee48cacdeb651314f93e9a93547373122dc140731",
+    "acmmm/paper_a/a2s7c_models.py": "bf464dc98014cd03403741e023b19c579682a6032df3686e9dae97c082e2b3af",
+    "acmmm/paper_a/a2s7c_project.py": "ea08915b627ea3761f8e40ce63cf59c9d7274b3cab175d761e2fb90cfff624d6",
+    "acmmm/paper_a/a2s7c_train.py": "2d9198a0c782a8227aaae890617d6e1d81831262c07f04d7acd6acdd96e5869d",
+    "acmmm/paper_a/a2s7cr_common.py": "1ef9f9ac7eb7ce0c7a350642d205c8e3230a9873fb84892cfa20bf59838dc83d",
+    "acmmm/paper_a/a2s7cr_core.py": "df6cac110cb7f211e065a942c15e76ae03bfbf3f49170e0ccbfdd39c13e71467",
+    "acmmm/paper_a/a2s7cr_d4_correct.py": "32503bf61e56139bab5d2228c36293e8d75c38d09b90f1a68d15b4ee3e245537",
+    "acmmm/paper_a/receipts/A2S7CR_CORRECTED_A2S7C_STATISTICAL_RESULTS_RECEIPT.json": "ebdc0634c4e9eb8873b6c889f5878618d04f0d83f2aa90dca5078ff2774aac75",
+    "acmmm/paper_a/receipts/A2S7CR_INDEPENDENT_VERIFICATION_RECEIPT.json": "95c3311ad810e9a2891ff32366ef5ca087184658538bfafa50eb4cf62dcd75ad",
+    "acmmm/paper_a/receipts/A2S7C_ARCHITECTURE_TRAINING_RECEIPT.json": "69b574bed40c4d11a870f6114b00cda5f16257b81645aec52af19b4572ba2018",
+    "acmmm/paper_a/receipts/A2S7C_PROJECTION_COMPUTATION_RECEIPT.json": "16fd3b25d57063518b23817c82bf3aaa4f0b0447bac59997cf6a1ea7b9a36f68",
+    "acmmm/paper_a/receipts/A2S7C_STATISTICAL_RESULTS_RECEIPT.json": "34abae3fff77b2ddc3e764a8d93f2fa96a6743389ebc59da30a9c3847bb24a91"
+  },
+  "preservation": {
+    "historical_stages": [
+      "paper_a-a2s6b",
+      "paper_a-a2s7c",
+      "paper_a-a2s7a",
+      "paper_a-a2s7cr"
+    ],
+    "new_public_prefix": "A2S7CR2_",
+    "new_stage": "paper_a-a2s7cr2"
+  },
+  "protocol": {
+    "corrected_preprocessing": "new additive module a2s7cr2_comm_v2.load_comm_seed_data_v2 identical to historical loader except inner `Z2_val = pf['Z2_train_all'][p_va[:, 1]]`; no historical file modified",
+    "dependent_projections": {
+      "D1": "exact weighted-unique evaluation-reference product-marginal EMAP on corrected teacher logits",
+      "D2": "exact weighted-unique training-reference product-marginal EMAP",
+      "D3": "OLS linear additive projection on outer training coordinates/logits",
+      "D4": "D4-v2: matched ADD-class distillation with frozen corrected teacher; inner targets in outer-frame teacher coordinate system for inner source pairs; student inputs corrected inner-fold coordinates (fixed modality-2 validation basis); same 4x3 grid/early stopping/outer refit; label-free"
+    },
+    "device_determinism": "corrected supervised selection/refit and D4-v2 refits run on CPU with torch.set_num_threads(1), deterministic settings; same-platform historical-buggy baseline selection control run for all 140 records to separate defect effect from platform drift",
+    "downstream": "recompute all 420 CoMM cases FULL,D1,D2,D3,D4 and D3 coef; combine with unchanged A2-S7CR non-CoMM cases; rebuild metrics,L,U,G,KL,teacher-quality flags,strata,contrasts,classifications,inference",
+    "selection_replay": {
+      "outer_models": 420,
+      "outer_refit": "selected lr/wd/epochs from scratch for 3 init seeds on outer training pairs only",
+      "same_platform_control": "run identical selection code with historical buggy loader (Z1 basis for Z2_val); corrected vs control difference isolates defect exposure; U1 must show 0 changes",
+      "selection_metric_share": "group-balanced validation NLL (CoMM inner val codes one per pair -> mean pair NLL)",
+      "selection_metric_synergy": "mean validation NLL over all validation pairs",
+      "selection_records": 140,
+      "selection_rule": "mean of 3 inner-fold best validation NLL across 4 hp configs; strict improvement tolerance 1e-12; selected outer epochs=rounded mean of inner-fold best epochs >=1"
+    },
+    "unchanged": [
+      "CoMM cached features and source metadata (A2-S4)",
+      "10 generation seeds (42..9042)",
+      "budget 1024 pairs",
+      "split/pair pools/folds",
+      "share K=10 and synergy K=2 labels",
+      "architectures U1,U2,ADD,CONCAT,RES,LRTF,MIF",
+      "encoder width 11",
+      "4-point hp grid ((1e-2,0),(1e-2,1e-4),(1e-3,0),(1e-3,1e-4))",
+      "AdamW full-batch",
+      "max_epochs 240",
+      "early_stop_patience 30",
+      "inner_selection_seed 20261223",
+      "init seeds (42,1042,2042)",
+      "outer refit 3 init seeds",
+      "D4-v2 outer-coordinate teacher target correction and fixed inner student modality-2 basis",
+      "multiplicity families M=192(L/U),96(G),72(D4 contrasts),384(strata)",
+      "practical margin 0.005 nats"
+    ]
+  },
+  "resources": {
+    "cpu_core_hours": 24.0,
+    "gpu_count_max": 2,
+    "gpu_hours": 8.0,
+    "new_storage_bytes": 4294967296,
+    "official_reference_transfer_bytes": 100000000,
+    "package_installs": 0
+  },
+  "schema_version": "paper_a_a2s7cr2_frozen_experiment_config_v1",
+  "scope": "Correct A2-S7C CoMM supervised modality-2 validation PCA defect and reconstruct all dependent results; cached-feature attribute-probe synergy diagnostics only. No other real-data training, new datasets, feature extraction, backbone training, architecture redesign, sealed access, package installs, ICME execution or historical modification.",
+  "starting_head": "36c85dcee5d827bf2f20429374c756605971b89d",
+  "task3_diagnostics": {
+    "attribute_relational_predictor": {
+      "evaluation": "all allowed eval pairs per seed; metrics: prevalence, per-class recall, balanced accuracy, AUROC, AUPRC, calibration intercept/slope (logistic calibration on p), NLL (clip 1e-12), predicted-positive rate, Brier/ECE",
+      "hard_rule": "argmax predicted texture_i and predicted color_j; yhat=1 iff (argmax_texture, argmax_color) in official relation",
+      "soft_probability": "sum over t P_texture(t|image_i)*P_color(perm[t]|image_j), probabilities from independently trained attribute probes"
+    },
+    "attributes": {
+      "primary": [
+        "texture (first slot)",
+        "color (second slot)"
+      ],
+      "secondary": [
+        "shape"
+      ]
+    },
+    "features": {
+      "historical_d32": "historical outer-fold modality-wise PCA d=32 fit on unique source images in outer training pair prefix (pca1 for first-slot texture, pca2 for second-slot color); train/test transformed by the same training-only PCA",
+      "raw_pre_pca": "cached ResNet-18 ImageNet1K pooled 512-d train/test features per generation seed"
+    },
+    "oracle": {
+      "checks": "source-attribute oracle reconstruction must match cached task labels exactly (100% on all allowed eval pairs all seeds); deterministic oracle score y; clipped NLL epsilon=1e-12",
+      "rule": "official CoMM relation: y=1 iff (texture_i,color_j) in {(t, perm_seed[t]) for t=0..9}; perm_seed=default_rng(seed).permutation(10)"
+    },
+    "predeclared_qualitative_criteria": {
+      "inconclusive_preserved": "all crosses-zero CIs reported as inconclusive; no causal claims from descriptive differences",
+      "oracle_label_reconstruction_required": "exact 100% label agreement",
+      "pca_loss_evidence": "paired raw-minus-d32 balanced accuracy difference 95% CI lower bound > 0 for texture or color",
+      "relational_probe_evidence": "probe-based relational predictor balanced accuracy/AUROC 95% CI lower bound > 0.50 or AUPRC > training prevalence on paired seed interval",
+      "representation_evidence": "raw pre-PCA attribute probe balanced accuracy 95% CI lower bound > 0.10 chance",
+      "s7c_positive_utility_supported": "at least one primary interaction architecture x condition has paired NLL improvement vs prevalence baseline with 95% CI upper < 0 AND AUROC paired/one-sample 95% CI lower > 0.50 AND balanced accuracy > 0.50 supported"
+    },
+    "prevalence_baseline": "training-only outer-pair positive prevalence per seed as constant probability; hard majority prediction for recall/predicted-positive rate",
+    "probe": {
+      "C_grid": [
+        0.001,
+        0.01,
+        0.1,
+        1.0
+      ],
+      "final_fit": "fit on all 2400 official training source images with selected C; evaluate only official 200 test source images (source-disjoint; no test labels in selection/standardization/PCA)",
+      "model": "L2-regularized multinomial logistic regression (sklearn LogisticRegression, lbfgs, multinomial) on training-standardized features; intercept fitted",
+      "selection": "official train-image 3-fold source-combo-disjoint CV (make_source_combo_folds), choose C minimizing mean multiclass log loss; tie -> smaller C",
+      "standardization": "training-image column mean and population std (ddof=0, floor 1e-8) only"
+    },
+    "uncertainty": "paired t 95% CIs across 10 independent generation seeds for paired diagnostic differences (model-baseline, raw-d32 probe, relational-baseline); exploratory diagnostic family, no change to frozen S7C primary multiplicity"
+  },
+  "task4_checks": {
+    "mif_k20_correction": "A2-S7C MIF K=20 fusion output_dim=3 => centered-logit rank upper bound min(3+1,19)=4, not 2; only MIF K=2,6,10 have scalar output_dim=1; binary K=2 scalar fusion bound min(2,1)=1 is not a multiclass bottleneck",
+    "preserve_specs": true,
+    "report_strata_empty_insufficient_separately": true
+  }
+}
