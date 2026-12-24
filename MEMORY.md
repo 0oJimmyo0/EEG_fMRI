@@ -2,7 +2,14 @@
 
 Concise working memory only. Authoritative: [CURRENT_STAGE.md](CURRENT_STAGE.md); details: [docs/EVIDENCE_REGISTRY.md](docs/EVIDENCE_REGISTRY.md), [docs/RESEARCH_HISTORY.md](docs/RESEARCH_HISTORY.md), [docs/SCRIPT_REGISTRY.md](docs/SCRIPT_REGISTRY.md), [pilot/transfer/TRANSFER_PROGRESS.md](pilot/transfer/TRANSFER_PROGRESS.md), [PROJECT_SCOPE.md](PROJECT_SCOPE.md), [AGENTS.md](AGENTS.md). Every session/compaction read CURRENT_STAGE.md and activate `source-driven-development`, `verification-before-completion`, `systematic-debugging`.
 
-## 0. Current stage — ICME-R13B COMPLETE (Primary D=+0.001711 p=0.022, NON-specific under controls, B180 null; 10/10 v2 replay PASS; explicit STOP after R13B)
+## 0. Current stage — ICME-R13C COMPLETE (Full independent replay 4.44e-16, R11 energy+align mechanism, regret=0; explicit STOP after R13C)
+- Worktree `.work/t0-transfer-r11b`, start HEAD `af6a3fe…`; all R13B results/v1 receipt preserved byte-identically; retrospective only, zero R12H access.
+- **Task 1 (Expanded independent replay):** Standalone `sklearn` SVD Ridge + CV/bisection (`480` outer fits + `1,440` inner folds on `ds003768 B270` + full `ds002725` canonical `N6` dedup): `all_pass=True`, **`max_nmse_diff=4.44e-16`**, `max_alpha_diff=2.84e-13`, `max_df_diff=4.44e-15`, `worst_bsc_rel=2.03e-15`, `worst_r11_rel=7.00e-16`.
+- **Task 2 (R11 energy vs align):** `ds003768 B270` `D=+0.001711 = E(+0.003191 [mean=+0.002361, var=+0.000830]) - A(+0.001480 [cov=+0.001487])` (74% of `E` is mean/intercept!). `B180` `D=-0.000607 = E(+0.000884) - A(+0.001491)`. `ds002725 B360` `D=-0.005871 = E(+0.004294) - A(+0.010165)` (`A_cov=+0.008796`).
+- **Task 3 (Paired `D_orig - D_ctrl` & stability):** `ds003768 B270` none Holm-significant (`0.109–0.844`); `9/10` universes pos (`71/120` draws). `ds002725 B360` `eval_shift_k30` Holm `p=0.0173` (`sf_p=0.0625`).
+- **Task 4 (Acquisition consequences):** `0` sign disagreements / `0.000000` regret (`N3` preferred everywhere), but representation *rankings* flip sharply (`ds002725 B360` `F1` #1 under `A/H`, #6 under `C/R100`). CPU `~0.61 core-h`/100, RAM `0.45 GB`/48, GPU `0`, private `0.37 MB`/10 GB. **Explicit STOP after ICME-R13C.**
+
+## 0-preserved. Prior stage — ICME-R13B COMPLETE (Primary D=+0.001711 p=0.022, NON-specific under controls, B180 null; 10/10 v2 replay PASS; explicit STOP after R13B)
 - Worktree `.work/t0-transfer-r11b`, start HEAD `6f0f5b3…`; pre-outcome freeze pushed at `3bf8b23…` BEFORE any real target access; R11B–R13A2 preserved; R12G read-only (`f2b9466…`, unbound).
 - **`ds003768 B270` primary (`n=12`):** `D = +0.001711` (`95% t-CI [+0.000298, +0.003124]`, `t=+2.666`, **`p=0.02196`**, `sf_p=0.01465`, LOO `12/12`); `I_A(F1-C1)=+0.001946` (Holm `p=0.02928`), `I_C=+0.000235` (no sign reversal). **CRITICAL:** All 5 shifted/mismatched controls also yield significant positive `D` (`+0.00104` to `+0.00338`, `p<=0.0199`) despite `r~0` → **NOT temporally specific**. Eval *R*² negative everywhere; `N9` worse than `zero`.
 - **`ds003768 B180` sensitivity (`n=12`):** `D = -0.000607` (`p=0.5178`, `sf_p=0.6084`) — budget-sensitive/null.
