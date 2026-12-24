@@ -2,7 +2,12 @@
 
 Concise working memory only. Authoritative: [CURRENT_STAGE.md](CURRENT_STAGE.md); details: [docs/EVIDENCE_REGISTRY.md](docs/EVIDENCE_REGISTRY.md), [docs/RESEARCH_HISTORY.md](docs/RESEARCH_HISTORY.md), [docs/SCRIPT_REGISTRY.md](docs/SCRIPT_REGISTRY.md), [pilot/transfer/TRANSFER_PROGRESS.md](pilot/transfer/TRANSFER_PROGRESS.md), [PROJECT_SCOPE.md](PROJECT_SCOPE.md), [AGENTS.md](AGENTS.md). Every session/compaction read CURRENT_STAGE.md and activate `source-driven-development`, `verification-before-completion`, `systematic-debugging`.
 
-## 0. Current stage — ICME-R14B3 COMPLETE (6/6 PASS; R1 captures 79–82% of curvature; R14B2 refit erratum; explicit STOP after R14B3)
+## 0. Current stage — ICME-R14B3-V COMPLETE (5/5 PASS; 96-cell indep sklearn replay 4.44e-16; real gamma=0 fallback 1.78e-13; explicit STOP)
+- Worktree `.work/t0-transfer-r11b`, start HEAD `430825d…`; all R13B–R14B3 preserved byte-identically; zero R12H/NeuroBOLT/R14C access.
+- **Independent replay (`5/5 PASS`, `wall_s=56.37`):** `96` representative cells (`4` designs × `F1/C1` × `N3/Nhi` × `A/C` × `gamma={0,1,2}` × modes `A/B/C`) with standalone `sklearn` SVD Ridge + CV + matched-df bisection: **`max_nmse_diff=4.44e-16`**, `max_pred_diff=5.46e-12`, `max_alpha_diff=3.41e-13`, `max_df_diff=2.66e-15`.
+- **Centering, fallback & closures:** Outer vs inner origin `max_val_pred_diff=1.76e-12`; real `gamma=0` SVD fallback (`C1 u=2 d=1 N9 f=0`) `gesvd` vs normal eq `1.78e-13`; all R14B3 closures `<=1.30e-18`, R14B parity `2.22e-16`; public-safety `0` hits. Clarified fixed-penalty refitting alters scaling+geometry; percentages are descriptive contrast ratios. CPU `~0.016 core-h`/15, RAM `0.29 GB`/8, GPU `0`, private `<5 KB`/1 GB. **Explicit STOP after R14B3-V.**
+
+## 0-preserved. Prior stage — ICME-R14B3 COMPLETE (6/6 PASS; R1 captures 79–82% of curvature; R14B2 refit erratum; explicit STOP after R14B3)
 - Worktree `.work/t0-transfer-r11b`, start HEAD `21fc8a3…`; all R13B–R14B2 preserved byte-identically; retrospective only, zero R12H/NeuroBOLT access.
 - **Task 1 (Curvature source):** `ds003768 B270` `c_D=+0.002322` (`12/12` pos, Holm-4 `1.19e-5`) driven **69% by negative `I_c_C=-0.001601`** (`p=0.00013`) vs `I_c_A=+0.000722`.
 - **Task 2 (Specificity):** Random **`R1_mean` captures `79%` (`B270`) and `82%` (`B180`)** of `F1-C1` curvature; `C2` captures `51%` (`B270`). Residual `F1-R1_mean` modest on `B270` (`+0.000491`, `h2=0.0215`), non-significant on other 3 designs (`h2=0.12–0.31`).
