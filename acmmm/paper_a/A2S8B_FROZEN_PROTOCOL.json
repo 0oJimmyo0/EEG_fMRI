@@ -1,0 +1,71 @@
+{
+  "schema_version": "paper_a_a2s8b_frozen_protocol_v1",
+  "status": "FROZEN_BEFORE_REAL_DATA_OUTCOMES",
+  "date": "2026-12-25",
+  "branch": "codex/acmmm-audit",
+  "starting_head": "8b29443c90c8354129b66d07db217283c2513769",
+  "nested_splits_private_sha256": "bcbc63efcb4eb9e69355dd72a7afcdf9336c148345c5b1cf61735796df1c9f84",
+  "tasks": ["enrico_sw", "har_ag", "mosi_lv", "mosi_la"],
+  "task_K": {"enrico_sw": 20, "har_ag": 6, "mosi_lv": 2, "mosi_la": 2},
+  "practical_margins_nats": {"enrico_sw": 0.015, "har_ag": 0.010, "mosi_lv": 0.005, "mosi_la": 0.005},
+  "design": {
+    "dim": 32,
+    "outer_folds": 5,
+    "inner_folds": 3,
+    "budget_pcts": [25, 50, 100],
+    "orderings": [0, 1, 2],
+    "share_100pct_across_orderings": true,
+    "label_blind_ordering": true,
+    "mosi_lv_la_shared_partitions": true,
+    "init_seeds": [42, 1042, 2042]
+  },
+  "models": [
+    "PREV (Laplace alpha=1.0 over K classes)",
+    "U1_LIN",
+    "U2_LIN",
+    "LIN_ADD",
+    "EXT_SUM_CVX (logspace(-2,6,17), sum-loss, mean-scale conditioning)",
+    "MEAN_FULL_CVX (logspace(-4,3,15), mean-loss)",
+    "NL_ADD_SINGLE (3-init avg metrics)",
+    "NL_ADD_ENS3 (3-init avg logits)",
+    "MIF_SINGLE (3-init avg metrics)",
+    "MIF_ENS3 (3-init avg logits)"
+  ],
+  "neural_recipe": {
+    "architecture": "S7E expressive NeuralFusion (h=64, hf=128, mif_out=16; K-class head)",
+    "hp_grid": [[3e-3, 1e-4], [3e-3, 1e-2], [1e-3, 1e-4], [1e-3, 1e-2]],
+    "max_epochs": 150,
+    "patience": 25,
+    "batch_size": "min(256, n)",
+    "selection_metric": "group-balanced mean validation NLL"
+  },
+  "numerical_tolerances": {
+    "cvx_scale_aware_grad_tol": 1e-6,
+    "allow_unconverged_selection": false
+  },
+  "primary_estimands_and_families": {
+    "unit": "independent outer source group (aggregated over init seeds and 3 nested orderings before inference)",
+    "alpha": 0.05,
+    "primary_family_per_task": [
+      "delta(B) = group_NLL(EXT_SUM_CVX) - group_NLL(MIF_SINGLE) for B in {25, 50, 100}",
+      "Delta = delta(100) - delta(25)"
+    ],
+    "secondary_families": [
+      "adjacent_delta_contrasts",
+      "MEAN_FULL_CVX_vs_MIF_SINGLE",
+      "ensemble_delta_vs_MIF_ENS3",
+      "U_CVX, U_MIF, U_ENS, V_model",
+      "ensemble_specific_advantage = [R(MIF_SINGLE)-R(MIF_ENS3)] - [R(NL_ADD_SINGLE)-R(NL_ADD_ENS3)]",
+      "calibration_TEMP_and_SHRINK_sensitivity"
+    ]
+  },
+  "resource_caps": {
+    "cpu_core_hours": 60.0,
+    "gpu_hours": 12.0,
+    "gpu_count_max": 2,
+    "ram_gib_max": 64,
+    "new_storage_gib": 6.0,
+    "transfer_mb": 0,
+    "package_installs": 0
+  }
+}
