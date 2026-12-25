@@ -1,0 +1,118 @@
+{
+  "schema_version": "paper_a_a2s8c_frozen_protocol_v1",
+  "status": "FROZEN_RETROSPECTIVE_CORRECTION_PROTOCOL_BEFORE_NEW_OUTCOMES",
+  "retrospective_status": "RETROSPECTIVE relative to completed A2-S8B real-data outcomes; frozen prior to any A2-S8C Gate 1-4 recomputation.",
+  "date": "2026-12-25",
+  "branch": "codex/acmmm-audit",
+  "starting_head": "a06869d91f0436fd47bd4ace5387f02cd44fc0b1",
+  "official_references": {
+    "MultiBench": {
+      "url": "https://github.com/pliang279/MultiBench",
+      "commit": "49f9be224f342de005b7f001281f33df4301eb22"
+    },
+    "EMAP": {
+      "url": "https://github.com/jmhessel/EMAP_EMNLP2020",
+      "commit": "b14bed3dbb4b2bba417fa4974f113506e596483c"
+    },
+    "CoMM": {
+      "url": "https://github.com/Duplums/CoMM",
+      "commit": "f1fc87f889892ac6d61ee31659e0f1c46c249d58"
+    },
+    "ensemble_theory": {
+      "url": "https://www.jmlr.org/papers/v24/23-0041.html",
+      "role": "Established KL/ambiguity decomposition for cross-entropy ensembles (not claimed as a novel theorem)"
+    }
+  },
+  "historical_hashes_sha256": {
+    "nested_splits_private_v1.json": "bcbc63efcb4eb9e69355dd72a7afcdf9336c148345c5b1cf61735796df1c9f84",
+    "A2S8B_FROZEN_PROTOCOL.json": "af457d20b8416af5dd51c00738b7fea76d884f9e53c80697dd2f49d85d6930a2",
+    "A2S8B_LEARNING_CURVES.csv": "aaa32e7b7c680953b32337a668308e8da067ccf1ac5b2cd7090577c094d5eaf5",
+    "A2S8B_SCIENTIFIC_RESULTS_RECEIPT.json": "ae2a02b546aff82b4655ccf8c2abfc19492f62ab97dcda7169a4c4a6f42e2ed5",
+    "A2S8B_GATE3_CALIBRATION_RECEIPT.json": "de1cc2111af3dc569fcb1982ae31e66b14430cd23b4451c104f39045d353c4dd",
+    "A2S8B_INDEPENDENT_VERIFICATION_RECEIPT.json": "7529a9f6020815b16e275e6ef6b863d670faa47b66de932c40b41c2d338d8fa5"
+  },
+  "tasks": ["enrico_sw", "har_ag", "mosi_lv", "mosi_la"],
+  "task_K": {"enrico_sw": 20, "har_ag": 6, "mosi_lv": 2, "mosi_la": 2},
+  "dataset_cohort_note": "Four modality tasks across three distinct datasets (mosi_lv and mosi_la share identical cohort/examples/groups/outer/inner partitions).",
+  "practical_margins_nats": {"enrico_sw": 0.015, "har_ag": 0.010, "mosi_lv": 0.005, "mosi_la": 0.005},
+  "design": {
+    "dim": 32,
+    "outer_folds": 5,
+    "inner_folds": 3,
+    "budget_pcts": [25, 50, 100],
+    "orderings": [0, 1, 2],
+    "share_100pct_across_orderings": true,
+    "label_blind_ordering": true,
+    "init_seeds": [42, 1042, 2042],
+    "selection_metric": "group-balanced mean validation NLL"
+  },
+  "gate1_intercept_regularization": {
+    "problem": "Historical unpenalized softmax intercepts have no finite optimum when a training class is absent (52/135 Enrico inner folds).",
+    "formulation": "mean_i CE(b + W x_i, y_i) + 0.5 * lam_b * ||b||_2^2 + 0.5 * lam_add * (||w1||_F^2 + ||w2||_F^2) + 0.5 * lam_int * ||W_int||_F^2",
+    "gauge_property": "Shift invariance of CE plus strict convexity of 0.5 * lam_b * ||b||_2^2 enforces sum_k b_k = 0 uniquely at optimality, including for absent classes.",
+    "primary_lam_b": 1e-4,
+    "sensitivity_lam_b": [1e-6, 1e-4, 1e-2],
+    "applied_consistently_to": ["U1_LIN_REG", "U2_LIN_REG", "LIN_ADD_REG", "EXT_SUM_CVX_REG", "MEAN_FULL_CVX_REG", "MEAN_SEP_FINITE", "MEAN_SEP_WITH_INF"]
+  },
+  "gate2_interaction_regularization": {
+    "models": [
+      "A: LIN_ADD_REG (exact lam_int = +inf boundary)",
+      "B: MEAN_FULL_CVX_REG (tied lam_add = lam_int on logspace(-4,3,15))",
+      "C: MEAN_SEP_FINITE (8x10 log grid + all 15 tied grid pairs)",
+      "D: MEAN_SEP_WITH_INF (MEAN_SEP_FINITE union exact ADD boundary lam_int = +inf)"
+    ],
+    "tied_lam_grid_15": [1e-4, 3.1622776601683795e-4, 1e-3, 3.1622776601683795e-3, 1e-2, 3.1622776601683795e-2, 1e-1, 3.1622776601683795e-1, 1.0, 3.1622776601683795, 10.0, 31.622776601683793, 100.0, 316.2277660168379, 1000.0],
+    "sep_lam_add_grid_8": [1e-4, 1e-3, 1e-2, 1e-1, 1.0, 10.0, 100.0, 1000.0],
+    "sep_lam_int_grid_10": [1e-4, 1e-3, 1e-2, 1e-1, 1.0, 10.0, 100.0, 1000.0, 10000.0, 100000.0],
+    "include_all_tied_pairs": true,
+    "include_exact_add_boundary_inf": true,
+    "allow_unconverged_selection": false,
+    "allow_silent_middle_grid_fallback": false,
+    "tie_break": "deterministic: smaller validation NLL (tol 1e-12), then larger lam_int, then larger lam_add"
+  },
+  "gate3_ensemble_and_calibration": {
+    "kl_identity": "J(z_1..S, y) = mean_s CE(z_s, y) - CE(mean_s z_s, y) = mean_s KL(softmax(mean_s z_s) || softmax(z_s))",
+    "u_ens_identity": "U_ENS = U_SINGLE + J_MIF - J_ADD",
+    "calibration_methods": ["ORIG", "TEMP (scalar multiclass)", "SHRINK (prevalence-centered alpha in [0,1])"],
+    "nested_orderings": [0, 1, 2],
+    "reuse_valid_ord0_artifacts": true,
+    "share_100pct_across_orderings": true
+  },
+  "gate4_emap": {
+    "budget_pct": 100,
+    "ordering": 0,
+    "outer_folds": [0, 1, 2, 3, 4],
+    "models": ["MIF_SINGLE", "MIF_ENS3", "NL_ADD_SINGLE (additive identity control)"],
+    "references": ["D1 (outer-train reference)", "D2 (outer-eval reference)"],
+    "joint_reporting": ["L_D1", "L_D2", "U_SINGLE", "U_ENS", "V", "J"],
+    "caveat": "Product-marginal EMAP evaluates unsupported cross-modal combinations; L > 0 does not imply U > 0."
+  },
+  "numerical_tolerances": {
+    "cvx_scale_aware_grad_tol": 1e-6,
+    "svd_vs_full_obj_tol": 1e-9,
+    "permutation_invariance_tol": 1e-7,
+    "add_boundary_equiv_tol": 1e-8,
+    "kl_identity_tol": 1e-12,
+    "emap_add_identity_tol": 1e-5,
+    "prediction_reconstruction_tol": 1e-10
+  },
+  "statistical_families": {
+    "unit": "independent outer source group (averaging ordering and init repetitions within group)",
+    "alpha": 0.05,
+    "family_gate0_matched_U": "M=36 (4 tasks x 3 budgets x {CVX, MIF_SINGLE, MIF_ENS3})",
+    "family_gate2_regularization_U": "M=36 (4 tasks x 3 budgets x {MEAN_FULL_CVX_REG, MEAN_SEP_FINITE, MEAN_SEP_WITH_INF})",
+    "family_gate2_primary_Delta": "M=4 per comparator (delta(100)-delta(25) across 4 tasks)",
+    "family_gate3_calibrated_U": "M=24 (4 tasks x {TEMP, SHRINK} x {CVX, MIF_SINGLE, MIF_ENS3} at b=100%)"
+  },
+  "resource_caps": {
+    "cpu_core_hours": 80.0,
+    "cpu_workers_max": 20,
+    "gpu_hours": 8.0,
+    "gpu_concurrent_max": 2,
+    "ram_gib_max": 64,
+    "new_storage_gib": 5.0,
+    "reference_transfer_mb": 20,
+    "package_installs": 0,
+    "dataset_downloads": 0
+  }
+}
