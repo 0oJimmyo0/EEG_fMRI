@@ -1,0 +1,69 @@
+{
+  "schema_version": "paper_a_a2s8b_proposed_protocol_v1",
+  "status": "PROPOSED_NOT_EXECUTED_REQUIRES_SEPARATE_APPROVAL",
+  "date": "2026-12-25",
+  "central_question": "How does supervision budget change the predictive utility of explicit convex bilinear interactions versus learned multiplicative fusion (MIF) on real-world multimedia benchmarks?",
+  "primary_estimand": {
+    "definition": "delta(B) = group_mean_NLL(CVX, B) - group_mean_NLL(MIF, B); primary budget-interaction contrast Delta(B_low -> B_high) = delta(B_high) - delta(B_low)",
+    "separate_metrics_reported": [
+      "absolute endpoint superiority (delta(B_high))",
+      "discrimination (AUROC / AUPRC for binary; macro-F1 / top-1 bAcc for multiclass)",
+      "proper-score utility (NLL, Brier)",
+      "calibration (T, alpha, intercept, slope with explicit convergence status)",
+      "ensemble gain (MIF_SINGLE - MIF_ENS3 and NL_ADD_SINGLE - NL_ADD_ENS3)"
+    ]
+  },
+  "benchmarks_tiered": {
+    "tier1_existing_zero_download": [
+      {"id": "enrico_sw", "role": "primary", "groups": 950, "budgets_pct": [25, 50, 100], "practical_margin_nats": 0.015},
+      {"id": "har_ag", "role": "primary", "groups": 21, "budgets_pct": [25, 50, 100], "practical_margin_nats": 0.010},
+      {"id": "mosi_lv_la", "role": "negative_control", "groups": 61, "budgets_pct": [25, 50, 100], "practical_margin_nats": 0.005}
+    ],
+    "tier2_optional_external_after_separate_transfer_auth": [
+      {"id": "cmu_mosei", "role": "primary_scaleup", "groups": 1000, "budgets_pairs": [256, 512, 1024, 2048, 4096, 8192], "practical_margin_nats": 0.005},
+      {"id": "ur_funny", "role": "secondary_balanced_binary", "groups": 1741, "budgets_pairs": [256, 512, 1024, 2048, 4096, 8192], "practical_margin_nats": 0.005}
+    ]
+  },
+  "models": [
+    "PREV",
+    "U1_LIN",
+    "U2_LIN",
+    "MEAN_LIN_ADD",
+    "NL_ADD_SINGLE",
+    "NL_ADD_ENS3",
+    "EXT_SUM_CVX (converged 4-stage recovery)",
+    "MEAN_FULL_CVX (converged 4-stage recovery)",
+    "MIF_SINGLE (3 init seeds averaged within outer fold/group)",
+    "MIF_ENS3 (3-init logit ensemble)",
+    "OPTIONAL_CONCAT",
+    "OPTIONAL_LRTF"
+  ],
+  "strict_nesting_and_calibration": {
+    "preprocessing": "Training-only median imputation + PCA(d=32, svd_solver='full') + training-only PC standardization",
+    "total_label_accounting": "Exact union of pairs/groups accessed for PCA, HP selection, early stopping, calibration, and refit recorded per budget",
+    "calibration": "Genuinely nested 3x2 group-disjoint OOF calibration for ORIG/TEMP/SHRINK/LOGISTIC; matched single-init and ENS3 estimands; explicit FALLBACK_NESTED_INFEASIBLE when sparse",
+    "frozen_representation_policy": "Reuse verified frozen features/checkpoints only; NO backbone fine-tuning or retraining"
+  },
+  "inference": {
+    "statistical_unit": "Independent development group (app/visual component, participant, video/speaker)",
+    "interval": "Two-sided paired Student-t interval (df = G - 1) with Bonferroni over explicit prospectively frozen family list",
+    "decision_criteria": {
+      "crossover_not_assumed": true,
+      "preserve_null_and_opposite_direction": true,
+      "budget_interaction_supported": "adj 95% CI for Delta(B_low -> B_high) excludes 0 and |mean| >= practical_margin",
+      "endpoint_superiority_supported": "adj 95% CI for delta(B_high) excludes 0 and |mean| >= practical_margin"
+    }
+  },
+  "independent_verification_plan": {
+    "zero_production_imports": true,
+    "reconstruct_full_nested_cvx_and_representative_mif": true,
+    "verify_temp_shrink_and_logistic_calibration_from_saved_oof_logits": true,
+    "verify_nl_add_ens3_matched_control": true,
+    "tamper_injections": ["corrupted_label", "corrupted_pca", "corrupted_coef", "corrupted_hp", "cross_group_leak", "divergent_calibrator"]
+  },
+  "resource_estimates": {
+    "tier1_existing_only": {"cpu_core_hours": 10.0, "gpu_a6000_hours": 3.5, "storage_gib": 1.0, "transfer_mb": 0},
+    "tier2_with_mosei_and_urfunny": {"cpu_core_hours": 20.0, "gpu_a6000_hours": 6.0, "storage_gib": 6.0, "transfer_gb": 4.0}
+  },
+  "stop_boundary": "NO execution authorized in A2-S8A; requires explicit researcher approval before launching A2-S8B."
+}
