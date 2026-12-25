@@ -1,3 +1,10 @@
+## Latest: ICME-R17B COMPLETE — Adversarial Review & SPS Template Verified (2026-12-25)
+- Branch `codex/t0-transfer` (PR #3); verified official SPS `ieeeconf.cls` V1.1 archive at `04d2932` (`76058c01…` / `77950d4b…`).
+- 4 reviews + 10-item claim audit + P0/P1/P2 revision plan under `paper/icme2027/review_r17b/`. Key catches: **P0-1** `V_{u,r}` "9 participants" excludes `ds002725` (`6`); **P0-2** migrate to official `ieeeconf.cls`; **P1-1** Table 2 per-seed prefs; **confirmed** `0/120` rows across all 4 reps × 5 arms prefer `N9`.
+- **STOP after ICME-R17B.**
+
+---
+
 ## Latest: ICME-R17A-R COMPLETE (2026-12-25)
 - Branch `codex/t0-transfer` (PR #3); parent `20d52af`.
 - **Official SPS `ieeeconf.cls` blocker:** Overleaf `xdqvgfmfghwj` requires interactive browser download (`/download` 404); `IEEEtran.cls` used solely as interim harness (NOT SPS compliant).

@@ -1,3 +1,12 @@
+# ICME-R17B COMPLETE — Independent Adversarial Scientific Review & Official SPS Template Verified (STOP after ICME-R17B)
+
+**Completion record (2026-12-25):** executed review-only `ICME-R17B` on `codex/t0-transfer` (PR #3; FF to `04d2932e763f316b631d29b94c509c77849a5220`, external immutable `codex/t0-transfer-r11b@47f8bbe467dbe1e321363976159354eef9cc1f6d`).
+- **Official SPS template archive verified:** `paper/icme2027/template/IEEE_Signal_Processing_Society_Conference___Workshop_Template.zip` (`SHA-256: 76058c01…`); unpacked `ieeeconf.cls` V1.1 verified in `paper/icme2027/template_unpacked/` (`77950d4b…`). Previous template blocker is now **RESOLVED** for R17C.
+- **Deliverables (`paper/icme2027/review_r17b/`):** 4 adversarial reviews (`R1: Weak Reject/Borderline`, `R2: Borderline Accept`, `R3: Weak Accept`, `AC: Borderline / R&R ready`), `CLAIM_DISCREPANCY_LEDGER.md` (10/10 audited), `NOVELTY_AND_CITATION_AUDIT.md`, `PRIORITIZED_REVISION_PLAN.md` (P0: `V_{u,r}` 9-vs-6 scope + SPS migration; P1: Table 2 per-seed prefs + synthetic benchmark paragraph + `0/30`/`0/120` denom + unadjusted Table 3 note; P2: BibTeX casing & definitions).
+- **Zero manuscript or experimental modifications.** **STOP after ICME-R17B.**
+
+---
+
 # ICME-R17A-R COMPLETE — Statistical Audit, External Evidence & SPS Template Access Blocker Documented (STOP after ICME-R17A-R)
 
 **Completion record (2026-12-25):** executed `ICME-R17A-R` on `codex/t0-transfer` (PR #3; parent `20d52af`, external immutable `codex/t0-transfer-r11b@47f8bbe467dbe1e321363976159354eef9cc1f6d`).
