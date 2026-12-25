@@ -1,3 +1,11 @@
+## Latest: ICME-R17D COMPLETE — Final Submission-Ready SPS Draft (2026-12-25)
+- Branch `codex/t0-transfer` (PR #3); parent `e56aee0`.
+- **13 verified primary bibliography entries** (Bomatter & Gouk **NeurIPS 2025**, **UnEBOLT**, **NeuroSync-Bench**, **NEST**, **DiFuMo**, **EEG scaling laws**).
+- Official unmodified SPS `ieeeconf.cls` V1.1 (`doubleanonymous`, line numbers): **5 pages, US Letter, 139-word abstract, 0 warnings, 0 Type 3 fonts**. Fresh peer review **Weak Accept / Accept (Submission-Ready)**.
+- **STOP after ICME-R17D.**
+
+---
+
 ## Latest: ICME-R17C COMPLETE — Official SPS Anonymous Draft Ready (2026-12-25)
 - Branch `codex/t0-transfer` (PR #3); parent `f1eaa59`.
 - Built `paper/icme2027/main_anonymous_icme2027.pdf` on **official unmodified SPS `ieeeconf.cls` V1.1** (`doubleanonymous`, line numbers): **5 pages, US Letter, 139-word abstract, 0 warnings, 0 Type 3 fonts**.

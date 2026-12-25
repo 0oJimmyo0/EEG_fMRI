@@ -1,3 +1,14 @@
+# ICME-R17D COMPLETE — Literature Repair (13 Verified Refs), Scientific Precision & SPS Layout Refinement (STOP after ICME-R17D)
+
+**Completion record (2026-12-25):** executed `ICME-R17D` on `codex/t0-transfer` (PR #3; parent `e56aee0`).
+- **Literature repaired (`R17D_LITERATURE_AUDIT.md`):** 8 → **13 primary-source-verified entries** (10 peer-reviewed + 3 arXiv preprints; Bomatter & Gouk fixed to **NeurIPS 2025**; added **UnEBOLT**, **NeuroSync-Bench**, **NEST**, **DiFuMo**, **EEG scaling laws**; NeuroBOLT ROI-specific 7-region scope corrected).
+- **Scientific precision & layout (`R17D_SCIENTIFIC_CORRECTIONS.md`, `R17D_LAYOUT_VERIFICATION.md`):** strict reversal `G_a G_b < 0` & `N_a* != N_b*`; realistic AI-use disclosure; redundant Table 2 strings removed (cross-ref Fig. 1C); `31/36` & `23/36` moved to supplement; RQ1 leads with `91.3%` bootstrap vs `0/3` CV-only / `0/3` alloc-only / `0/3` joint; figures placed near Results.
+- **Official SPS build:** `paper/icme2027/main_anonymous_icme2027.pdf` (**5 pages**, US Letter, **139-word abstract**, line numbers, `Author: Author names withheld for review`, **0 warnings, 0 Type 3 fonts**).
+- **Fresh peer review (`PEER_REVIEW_R17D.md`):** **Weak Accept / Accept (Submission-Ready).**
+- **STOP after ICME-R17D.** No R17E execution or experimental expansion.
+
+---
+
 # ICME-R17C COMPLETE — Official SPS `ieeeconf.cls` V1.1 Migration & All R17B Revisions (STOP after ICME-R17C)
 
 **Completion record (2026-12-25):** executed `ICME-R17C` on `codex/t0-transfer` (PR #3; parent `f1eaa59`).
