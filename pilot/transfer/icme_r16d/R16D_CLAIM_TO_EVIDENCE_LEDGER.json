@@ -1,0 +1,97 @@
+{
+  "claims": [
+    {
+      "claim_id": "C01_primary_ds003768_B270",
+      "denominator": "n=12 eval participants, B270 (N3/N6/N9)",
+      "estimand": "D = [G_A(F1)-G_C(F1)] - [G_A(C1)-G_C(C1)]",
+      "evidence_role": "prospective primary external validation",
+      "permitted_wording": "Readout-dependent interaction D reproduced prospectively on ds003768 B270.",
+      "population": "ds003768 resting run-2, 10 train / 12 untouched eval",
+      "source_ref": "codex/t0-transfer-r11b@47f8bbe467dbe1e321363976159354eef9cc1f6d",
+      "value": "prospective primary D > 0 (external immutable)",
+      "verification_coverage": "immutable external verified (R13B/R13C)"
+    },
+    {
+      "claim_id": "C02_ds007216_hist_single_seed",
+      "denominator": "n=13 eval, single design seed 20261222",
+      "estimand": "F1 A-C G diff & D(F1 vs C1, A vs C)",
+      "evidence_role": "historical single-seed reference (conditional)",
+      "permitted_wording": "Single-seed ds007216 reference yields F1 A=N9, C=N3, CV-1SE=N6; not robust to allocation re-draws.",
+      "population": "ds007216 v1.2.0 B360, 10 train core / 13 eval",
+      "source_ref": "codex/t0-transfer@a825302:pilot/transfer/icme_r16c_audit/R16C_AUDIT_REPLAY_RECEIPT.json",
+      "value": "A-C=+0.004332; D=+0.008403",
+      "verification_coverage": "exhaustive 3,600/3,600 F1/C1 alpha + 210/210 sklearn"
+    },
+    {
+      "claim_id": "C03_ds007216_faithful_3seed_sensitivity",
+      "denominator": "n=13 eval (averaged across 3 matched seeds within participant)",
+      "estimand": "F1 A-C G diff & D under faithful nested R9B generator (seeds 42,1024,3407)",
+      "evidence_role": "retrospective faithful three-seed design sensitivity",
+      "permitted_wording": "Original single-seed contrast magnitude/sign is NOT robust across alternative valid nested AG(2,3) allocations.",
+      "population": "ds007216 v1.2.0 B360, fixed 10 train / 13 eval",
+      "source_ref": "codex/t0-transfer@1d173e9:pilot/transfer/icme_r16cr/R16CR_SUMMARY.json",
+      "uncertainty": "joint D 95% CI [-0.000710, +0.003784], p=0.162",
+      "value": "alloc_only: A-C=-0.001240, D=+0.000168; joint: A-C=+0.000124, D=+0.001537",
+      "verification_coverage": "EXHAUSTIVE 21,600/21,600 F1/C1 alpha + 4,680/4,680 pm_nmse (0.00e+00)"
+    },
+    {
+      "claim_id": "C04_temporal_null_delta_D_decomposition",
+      "denominator": "6/6 D increases; 4/6 signed F1 increases; 4/6 abs F1 increases; 6/6 C1 decreases; 6/6 prefs persist",
+      "estimand": "delta_D = D_restricted - D_orig = delta_F1 - delta_C1",
+      "evidence_role": "exploratory temporal-null mechanism attribution",
+      "permitted_wording": "D increases in 6/6 shifted runs, driven descriptively (~89% in joint average) by C1 DeltaG decreases rather than uniform F1 increases.",
+      "population": "ds007216 B360 corrected faithful designs (6 seed x cond runs)",
+      "source_ref": "pilot/transfer/icme_r16d/R16D_DELTA_D_DECOMPOSITION.csv",
+      "value": "joint mean: delta_D=+0.001402, delta_F1=+0.000154, delta_C1=-0.001248 (descriptive C1 share 89.0%)",
+      "verification_coverage": "exact algebraic identity <= 1e-13 across all 6 runs"
+    },
+    {
+      "claim_id": "C05_usefulness_coverage",
+      "denominator": "90 historical cells; 360 corrected seeded cells",
+      "estimand": "4-criteria complete predictive usefulness & beats-zero point estimate",
+      "evidence_role": "absolute usefulness control",
+      "permitted_wording": "All displayed historical and seeded ds007216 configurations underperform the zero predictor in complete usefulness (0/90, 0/360).",
+      "population": "ds007216 B360",
+      "source_ref": "pilot/transfer/icme_r16d/R16D_SEEDED_USEFULNESS.csv",
+      "value": "historical: 0/90 complete, 1/90 beats zero; faithful 3-seed: 0/360 complete, 0/360 beats zero",
+      "verification_coverage": "exhaustive checkpoint replay"
+    },
+    {
+      "claim_id": "C06_synthetic_useful_reversals",
+      "denominator": "6 pairs / 3 distinct teacher-SNR settings",
+      "estimand": "Stringent useful reversals across 6 pairs from 3 distinct synthetic settings",
+      "evidence_role": "synthetic existence proof of useful readout-induced reversals",
+      "permitted_wording": "Useful readout-induced reversals occur even when models beat zero, demonstrated across 6 pairs from 3 distinct settings.",
+      "population": "synthetic benchmark (R12I-V)",
+      "source_ref": "pilot/transfer/icme_r16a/FIG3_SYNTHETIC_REVERSALS_REGRET.csv",
+      "value": "6 reversal pairs from 3 distinct synthetic settings",
+      "verification_coverage": "verified R12I-V + R16A replay"
+    },
+    {
+      "claim_id": "C07_exclusions_and_negative_findings",
+      "denominator": "N/A",
+      "estimand": "Scope boundaries & negative mitigation result",
+      "evidence_role": "explicit scope exclusion",
+      "permitted_wording": "Preserve separate cohort reporting, negative R12G qualification, and conditional n=13 ds007216 inference.",
+      "population": "all 4 real cohorts + R12G mitigation search",
+      "source_ref": "codex/t0-transfer-r11b@47f8bbe467dbe1e321363976159354eef9cc1f6d",
+      "value": "NO_QUALIFIED_PRIMARY_PROSPECTIVE_DIAGNOSTIC (R12G); no universal pretraining/acquisition advantage; no pooling across 4 heterogeneous cohorts",
+      "verification_coverage": "frozen immutable record"
+    }
+  ],
+  "classification": "MANUSCRIPT_READY_WITH_EXCLUSIONS",
+  "created_utc": "2026-12-25T06:43:12Z",
+  "historical_random_init_seeds": [
+    11,
+    23,
+    47,
+    89,
+    137
+  ],
+  "master_seeds": [
+    42,
+    1024,
+    3407
+  ],
+  "schema": "icme-r16d-final-claim-to-evidence-ledger-v1"
+}

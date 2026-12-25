@@ -1,3 +1,10 @@
+## Latest: ICME-R16D COMPLETE (`MANUSCRIPT_READY_WITH_EXCLUSIONS`, 2026-12-25)
+- Branch `codex/t0-transfer` (PR #3); Gate A `a825302`, Gate B `8cda491`, R16C-S `dae97e7`, R16C-R `1d173e9`.
+- Exhaustive independent verification: **`21,600/21,600` `F1/C1` penalties (`0` mm)**, **`4,680/4,680` participant NMSE (`0.00e+00`)**. Exact counts: `D` up `6/6`, signed `F1` up `4/6`, `|F1|` up `4/6`, `C1` down `6/6`, prefs persist `6/6`; joint `delta_D=+0.001402`, `delta_F1=+0.000154`, `delta_C1=-0.001248` (`89.0%` descriptive `C1` share). Usefulness `0/360` seeded (`0/90` hist.).
+- Publication PDFs/tables/ledger under `pilot/transfer/icme_r16d/`. **STOP after ICME-R16D.**
+
+---
+
 ## Latest Verified Campaign: ICME-R16C-AUDIT → R16C → R16C-S → R16C-R (2026-12-25)
 - Branch `codex/t0-transfer` (PR #3); Gate A `a825302`, Gate B `8cda491`, R16C-S `dae97e7`, R16C-R final closeout commit follows.
 - **Key verified conclusion:** The non-temporal prediction-energy/offset **mechanism** (`D` persists/increases and preferred labels remain identical when temporal covariance is removed) generalizes across **6/6** historically faithful nested R9B seeded runs (`k=0 → full_circ → k=9..111`). However, the **magnitude and sign** of the original single-seed `20261222` `ds007216 B360` contrast (`F1 A-C = +0.004332`, `D = +0.008403`, `N9/N3/N6`) are **NOT robust** to valid AG(2,3) allocation re-draws (`alloc_only_historical`: `A-C = -0.001240`, `D = +0.000168` n.s.; `joint_historical`: `A-C = +0.000124` n.s., `D = +0.001537` n.s.).

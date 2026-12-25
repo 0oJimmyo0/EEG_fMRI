@@ -1,3 +1,13 @@
+# ICME-R16D COMPLETE — Final Evidence Verification, Claim Correction & Publication Consolidation (`MANUSCRIPT_READY_WITH_EXCLUSIONS`; STOP after ICME-R16D)
+
+**Completion record (2026-12-25):** executed `ICME-R16D` on `codex/t0-transfer` (PR #3; parent `1d173e9`, external immutable `codex/t0-transfer-r11b@47f8bbe467dbe1e321363976159354eef9cc1f6d`).
+- **Exhaustive verification (`R16D_INDEPENDENT_VERIFICATION_RECEIPT.json`):** standalone `StandardScaler` + `scipy.linalg.svd` reference (`0` production helper imports): **`21,600/21,600` `F1/C1` penalty entries (`0` mismatches)**, **`4,680/4,680` participant-level NMSE cells across all 24 checkpoints (`max_abs_diff = 0.00e+00`)**, `1,080/1,080` reconstructed allocations, exact `delta_D = delta_F1 - delta_C1` identity (`<= 1e-13`).
+- **Claim erratum & exact counts (`R16D_CLAIM_ERRATUM.md`):** `D` increases `6/6`; signed `DeltaG_F1` increases `4/6` (not `6/6`); `|DeltaG_F1|` increases `4/6`; `DeltaG_C1` decreases `6/6`; original expected-loss preferred labels persist `6/6`. Joint 3-seed average: `delta_D = +0.001402`, `delta_F1 = +0.000154`, `delta_C1 = -0.001248` (descriptive signed `C1` share `89.0%`). Seeded usefulness: **`0/360`** beats zero, **`0/360`** complete (historical: `1/90`, `0/90`).
+- **Publication assets (`pilot/transfer/icme_r16d/`):** 3 IEEE double-column vector PDFs (`515.52 x 169.2 pts`, CID TrueType embedded, zero Type 3, zero internal stage codes) + 300-DPI PNGs + `R16D_VISUAL_REVIEW_SHEET.png` + booktabs LaTeX tables (`TABLE1`, `TABLE2`, `TABLE_COMBINED_COMPACT`) + `R16D_FIGURES_LATEX.tex` + `R16D_CLAIM_TO_EVIDENCE_LEDGER.json`.
+- **STOP after ICME-R16D.** No manuscript drafting or additional scientific experiments.
+
+---
+
 # ICME-R16C-R COMPLETE — Historical Allocation-Protocol Fidelity Repair & Temporal-Null Generalization (STOP after ICME-R16C-R)
 
 **Completion record (2026-12-25):** executed `ICME-R16C-AUDIT` (`a825302`), `ICME-R16C` (`8cda491`), `ICME-R16C-S` (`dae97e7`), and `ICME-R16C-R` on `codex/t0-transfer` (PR #3; immutable external ref `codex/t0-transfer-r11b@47f8bbe467dbe1e321363976159354eef9cc1f6d`). All historical R9B–R16C-S artifacts preserved unchanged.
