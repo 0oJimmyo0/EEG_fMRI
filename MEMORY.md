@@ -1,3 +1,11 @@
+## Latest Verified Campaign: ICME-R16C-AUDIT → R16C → R16C-S → R16C-R (2026-12-25)
+- Branch `codex/t0-transfer` (PR #3); Gate A `a825302`, Gate B `8cda491`, R16C-S `dae97e7`, R16C-R final closeout commit follows.
+- **Key verified conclusion:** The non-temporal prediction-energy/offset **mechanism** (`D` persists/increases and preferred labels remain identical when temporal covariance is removed) generalizes across **6/6** historically faithful nested R9B seeded runs (`k=0 → full_circ → k=9..111`). However, the **magnitude and sign** of the original single-seed `20261222` `ds007216 B360` contrast (`F1 A-C = +0.004332`, `D = +0.008403`, `N9/N3/N6`) are **NOT robust** to valid AG(2,3) allocation re-draws (`alloc_only_historical`: `A-C = -0.001240`, `D = +0.000168` n.s.; `joint_historical`: `A-C = +0.000124` n.s., `D = +0.001537` n.s.).
+- **Independent verification:** `1,080/1,080` faithful seeded allocations, `24/24` standalone `sklearn` fits, `sum_err = 0.00e+00`, `fft_err = 5.55e-16`.
+- **STOP after ICME-R16C-R.**
+
+---
+
 # MEMORY.md — EEG-fMRI Transfer Track (`codex/t0-transfer`)
 
 Concise working memory. Authoritative: [CURRENT_STAGE.md](CURRENT_STAGE.md); registries: [docs/EVIDENCE_REGISTRY.md](docs/EVIDENCE_REGISTRY.md), [docs/SCRIPT_REGISTRY.md](docs/SCRIPT_REGISTRY.md), [docs/RESEARCH_HISTORY.md](docs/RESEARCH_HISTORY.md), [PROJECT_SCOPE.md](PROJECT_SCOPE.md), [AGENTS.md](AGENTS.md). Every session/compaction read CURRENT_STAGE.md and activate `source-driven-development`, `verification-before-completion`, `systematic-debugging` (plus `execution-efficiency` as applicable).
