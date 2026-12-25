@@ -1,0 +1,57 @@
+{
+  "schema": "icme-r16c-audit-frozen-contract-v1",
+  "created_utc": "2026-12-25T05:20:00Z",
+  "branch": "codex/t0-transfer",
+  "starting_head": "2b720fcb236c514de41f723c04f7b511b6ce861e",
+  "external_immutable_ref": "codex/t0-transfer-r11b@47f8bbe467dbe1e321363976159354eef9cc1f6d",
+  "environment": {
+    "python": "3.11.5",
+    "numpy": "2.4.2",
+    "scipy": "1.17.0",
+    "sklearn": "1.8.0",
+    "statsmodels": "not_installed_direct_holm_bonferroni_verified",
+    "numerical_precision": "float64_cpu_reference"
+  },
+  "master_seeds": [42, 1024, 3407],
+  "preserved_historical_random_init_seeds": [11, 23, 47, 89, 137],
+  "preserved_bootstrap_reproduction_seed": 20261225,
+  "rng_derivation": "SHA-256('icme-r16c-v1|<master_seed>|<task_parts>') -> SeedSequence -> numpy default_rng (no Python hash())",
+  "primary_dataset": "ds007216 v1.2.0 B360 (10 train core / 13 disjoint eval, 10 universes, 12 draws/universe, 360 allocations)",
+  "representations": {
+    "primary": ["F1", "C1"],
+    "secondary": ["F2", "C2"],
+    "random_controls_5seed_each": ["R1", "R2"]
+  },
+  "readouts": ["A", "H", "C_rho0.01", "fixed_norm100", "CV_1SE"],
+  "primary_comparison": "F1 A vs C_rho0.01, N3/N6/N9 (G = NMSE_N3 - NMSE_N9; positive G favors N9)",
+  "stage2_temporal_controls": {
+    "full_circular_shifts": "k in 0..119 (T=120 contiguous frames for all 13 eval participants)",
+    "eeg_history_exclusion_frames": 8,
+    "eeg_history_exclusion_note": "16 s / 2.0 s TR = 8 frames; exclude min(k, T-k) <= 8 symmetrically",
+    "restricted_nontrivial_shifts": "k in 9..111 (103 shifts)",
+    "joint_randomized_draws_per_seed": 10000,
+    "randomized_master_seeds": [42, 1024, 3407],
+    "no_penalty_reselection": true
+  },
+  "stage3_design_robustness": {
+    "cv_only": "Hold original 360 allocations fixed; vary 3-fold participant-grouped inner CV with master seeds [42,1024,3407]; N3 has 1 canonical partition (invariant), N6 has 15, N9 has 280",
+    "alloc_only": "3 new balanced AG(2,3) B360 manifests from master seeds [42,1024,3407]; original inner-CV rule",
+    "joint_3seed": "Each seed pairs its own balanced allocation manifest with its own seeded inner CV (NO Cartesian product, NO averaging CV curves, NO best-seed selection)",
+    "primary_inference": "Average within each of the n=13 evaluation participants across matched seeds before paired inference"
+  },
+  "tolerances": {
+    "alpha_rel_tol": 1e-9,
+    "pred_rel_tol": 1e-12,
+    "nmse_abs_tol": 1e-11,
+    "closure_abs_tol": 1e-12,
+    "fft_vs_roll_rel_tol": 1e-11
+  },
+  "resource_ceilings": {
+    "cpu_core_hours_max": 300,
+    "concurrent_cpu_workers_max": 24,
+    "ram_gb_max": 96,
+    "gpu_hours_max": 20,
+    "incremental_private_storage_gb_max": 50,
+    "downloads": 0
+  }
+}
