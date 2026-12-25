@@ -59,7 +59,7 @@ def _select_cvx_inner(
     return best_lam, n_unconv
 
 
-def run_cvx(tasks: tuple[str, ...]) -> None:
+def run_cvx(tasks: tuple[str, ...], folds: tuple[int, ...] | None = None) -> None:
     t0 = time.time()
     priv = c.read_json(c.stage() / "manifests_v1/nested_splits_private_v1.json")["datasets"]
     out_root = c.stage() / "runs_cvx_v1"
@@ -74,6 +74,8 @@ def run_cvx(tasks: tuple[str, ...]) -> None:
 
         for fobj in ds_m["outer_folds"]:
             f = int(fobj["fold"])
+            if folds is not None and f not in folds:
+                continue
             ev_r = np.array([i for g in fobj["eval_groups"] for i in g_to_rows[g]], dtype=np.int64)
             y_ev, g_ev = y[ev_r], groups[ev_r]
 
@@ -320,9 +322,11 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--mode", choices=("cvx", "neural"), required=True)
     ap.add_argument("--tasks", nargs="*", default=list(c.TASKS))
+    ap.add_argument("--folds", type=int, nargs="*", default=None)
     args = ap.parse_args()
+    folds = tuple(args.folds) if args.folds is not None else None
     if args.mode == "cvx":
-        run_cvx(tuple(args.tasks))
+        run_cvx(tuple(args.tasks), folds)
     else:
         run_neural(tuple(args.tasks))
 
