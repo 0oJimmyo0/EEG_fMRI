@@ -1,3 +1,11 @@
+## Latest: ICME-R17A COMPLETE — First Anonymous IEEE ICME 2027 Draft (2026-12-25)
+- Branch `codex/t0-transfer` (PR #3); parent `976aa00`.
+- Installed pinned Markdown-only skills (`ml-paper-writing`, `scientific-writing`, `peer-review`) + custom `icme-scientific-writing`.
+- Built `paper/icme2027/main_anonymous_icme2027.pdf`: **5 pages**, US Letter, anonymous, **0 warnings, 0 Type 3 fonts**, 8 verified BibTeX refs, 3 refined vector PDF figures. Independent critical review in `PEER_REVIEW_R17A.md`.
+- **STOP after ICME-R17A.**
+
+---
+
 ## Latest: ICME-R16D COMPLETE (`MANUSCRIPT_READY_WITH_EXCLUSIONS`, 2026-12-25)
 - Branch `codex/t0-transfer` (PR #3); Gate A `a825302`, Gate B `8cda491`, R16C-S `dae97e7`, R16C-R `1d173e9`.
 - Exhaustive independent verification: **`21,600/21,600` `F1/C1` penalties (`0` mm)**, **`4,680/4,680` participant NMSE (`0.00e+00`)**. Exact counts: `D` up `6/6`, signed `F1` up `4/6`, `|F1|` up `4/6`, `C1` down `6/6`, prefs persist `6/6`; joint `delta_D=+0.001402`, `delta_F1=+0.000154`, `delta_C1=-0.001248` (`89.0%` descriptive `C1` share). Usefulness `0/360` seeded (`0/90` hist.).

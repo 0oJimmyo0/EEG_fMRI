@@ -1,3 +1,14 @@
+# ICME-R17A COMPLETE — Writing Skills, Evidence-Grounded Manuscript & First Anonymous Draft (STOP after ICME-R17A)
+
+**Completion record (2026-12-25):** executed `ICME-R17A` on `codex/t0-transfer` (PR #3; parent `976aa00`, external immutable `codex/t0-transfer-r11b@47f8bbe467dbe1e321363976159354eef9cc1f6d`).
+- **Skills installed (Markdown-only, MIT, SHA-256 recorded in `paper/icme2027/SKILL_PROVENANCE.json`):** `ml-paper-writing`, `scientific-writing`, `peer-review`, plus custom `icme-scientific-writing`.
+- **Manuscript built:** `paper/icme2027/main_anonymous_icme2027.pdf` (**5 pages**, US Letter, 10-pt main text, `Anonymous ICME Submission`, **0 warnings, 0 overfull hboxes, 0 undefined refs, 0 Type 3 fonts**, abstract 158 words). Official `IEEEtran.cls`/`IEEEtran.bst` from CTAN.
+- **Refined figures (Gate 4):** `fig1_stability_vs_design`, `fig2_temporal_and_delta_d`, `fig3_synthetic_reversals` (vector PDFs, CID TrueType embedded, zero Type 3, `CV-1SE` label bug fixed, percentage regret, categorical preferred-allocation matrix).
+- **Peer review pass (Gate 6):** `paper/icme2027/PEER_REVIEW_R17A.md` (4 major, 3 minor notes; zero methodology changes).
+- **STOP after ICME-R17A.** No R17B, new experiments, external upload, or submission.
+
+---
+
 # ICME-R16D COMPLETE — Final Evidence Verification, Claim Correction & Publication Consolidation (`MANUSCRIPT_READY_WITH_EXCLUSIONS`; STOP after ICME-R16D)
 
 **Completion record (2026-12-25):** executed `ICME-R16D` on `codex/t0-transfer` (PR #3; parent `1d173e9`, external immutable `codex/t0-transfer-r11b@47f8bbe467dbe1e321363976159354eef9cc1f6d`).
