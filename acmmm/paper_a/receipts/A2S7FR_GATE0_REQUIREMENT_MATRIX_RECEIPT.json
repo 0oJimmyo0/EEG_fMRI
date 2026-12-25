@@ -1,0 +1,144 @@
+{
+  "all_preserved_hashes_match": true,
+  "date": "2026-12-24",
+  "elapsed_s": 0.028163671493530273,
+  "n_preserved_files": 21,
+  "requirement_matrix": [
+    {
+      "category": "protocol_freeze",
+      "evidence": "No A2S7F_FROZEN_EXPERIMENT_CONFIG.json exists in git commit 1fa83f4; no pre-outcome freeze commit between 95af95b and 1fa83f4.",
+      "id": "REQ-01",
+      "requirement": "Freeze and commit protocol, historical hashes, hypothesis families, selection rules, tolerances before outcome analysis.",
+      "s7f_status": "NOT_MET",
+      "s7fr_action": "Retrospectively frozen and committed A2S7FR_FROZEN_AUDIT_CONFIG.json at 6157b37 before A2-S7F-R outcome analysis."
+    },
+    {
+      "category": "historical_preservation",
+      "evidence": "All 21/21 pinned S7E & S7F files match SHA-256 (True).",
+      "id": "REQ-02",
+      "requirement": "Preserve historical S7E/S7C-R2/S7D/S7D-R artifacts byte-identically.",
+      "s7f_status": "MET",
+      "s7fr_action": "Preserved byte-identically; all corrections written under versioned a2s7fr_* / A2S7FR_* / paper_a-a2s7fr."
+    },
+    {
+      "category": "gate0_calibration",
+      "evidence": "A2S7F_GATE0_AUDIT_RECEIPT.json confirmed 37/105 |mean slope|>1e6; recomputed 360/360 .npz (CONVERGED, max NLL diff 1.11e-16) and 24 .pt (5.21e-9).",
+      "id": "REQ-03",
+      "requirement": "Confirm 37/105 divergent S7E slopes and recompute stable float64 calibration.",
+      "s7f_status": "MET",
+      "s7fr_action": "Retained as verified historical Gate 0 finding."
+    },
+    {
+      "category": "gate0_optimization",
+      "evidence": "a2s7f_gate0_audit.py checked 60/60 cases and B in {512,2048,8192} seed 42; constant-LR Adam(5e-2) did not converge at lam=1000 (obj_gap 49.8-181.6). Did not also run a converged step-size schedule (e.g. lr=1e-3 or L-BFGS-B cross-check).",
+      "id": "REQ-04",
+      "requirement": "Recompute real-data CVX vs Adam objective, gradient norm, matrix diff, and converged Adam check.",
+      "s7f_status": "PARTIAL",
+      "s7fr_action": "Documented in erratum; Gate 1 independently cross-checks convex solutions with multi-solver cascade (L-BFGS-B / warm L-BFGS-B / trust-ncg)."
+    },
+    {
+      "category": "gate1_convergence",
+      "evidence": "A2S7F_GATE1_REG_RECEIPT.json recorded total 3362 unconverged candidate-fold fits ({'PREV': 0, 'SUM_LIN_ADD': 13, 'MEAN_LIN_ADD': 3, 'HIST_SUM_CVX': 233, 'EXT_SUM_CVX': 594, 'MEAN_FULL_CVX': 305, 'MEAN_SEP_CVX_15': 515, 'MEAN_SEP_CVX_30': 1699}); a2s7f_gate1_reg.py:select_and_refit still allowed unconverged candidates to win selection.",
+      "id": "REQ-05",
+      "requirement": "Record candidate convergence status and never silently accept unconverged fits.",
+      "s7f_status": "NOT_MET",
+      "s7fr_action": "Gate 1 retries all affected candidates with scale-aware tolerance and multi-solver recovery; allow_unconverged_selection=False."
+    },
+    {
+      "category": "gate1_sep_grid",
+      "evidence": "MEAN_SEP_ADD_GRID=(1e-3..10) x MEAN_SEP_INT_GRID=(1e-3..100) omits 1e-4, 1e3, and half-decade points from MEAN_FULL_LAM_GRID=logspace(-4,3,15).",
+      "id": "REQ-06",
+      "requirement": "Separate regularization grid must include all tied candidates from full grid.",
+      "s7f_status": "NOT_MET",
+      "s7fr_action": "Added MEAN_SEP_TIED_SUPERSET (71 unique pairs strictly containing all 15 tied MEAN_FULL_LAM_GRID candidates) alongside historical sensitivity."
+    },
+    {
+      "category": "gate2_nesting",
+      "evidence": "Gate 1 saved OOF logits only for the winning (la,li) chosen on all inner folds; Gate 2 MIF reused S7E selected (lr,wd,epochs) from all inner folds.",
+      "id": "REQ-07",
+      "requirement": "Genuinely source-disjoint nested OOF calibration; no indirect HP/epoch-selection leakage.",
+      "s7f_status": "NOT_MET",
+      "s7fr_action": "Gate 2 executes strictly nested 3-outer x 2-inner source-combo-disjoint calibration where calibration fold f is excluded from PCA, HP selection, early stopping, and fitting."
+    },
+    {
+      "category": "gate2_mif_estimand",
+      "evidence": "a2s7f_gate2_calib.py generated single-init (seed 42) OOF logits and applied them to calibrate the 3-init logit ensemble evaluation logits.",
+      "id": "REQ-08",
+      "requirement": "Match calibration and evaluation estimands for MIF.",
+      "s7f_status": "NOT_MET",
+      "s7fr_action": "Gate 2 evaluates MIF_SINGLE (per-init OOF -> same-init eval, averaged over 3 inits) and MIF_ENS3 (3-init OOF mean logit -> 3-init eval mean logit) separately."
+    },
+    {
+      "category": "gate3_comparators",
+      "evidence": "a2s7f_gate3_analyze.py tested H3 only on MEAN_FULL_CVX vs MIF_ENS3 (omitting EXT_SUM_CVX and MIF_SINGLE) and used MEAN_LIN_ADD with M=6 for MIF first-supported budget.",
+      "id": "REQ-09",
+      "requirement": "Compare MIF against both strengthened CVX variants and matched ADD controls.",
+      "s7f_status": "PARTIAL",
+      "s7fr_action": "Gate 3 evaluates all {EXT_SUM_CVX, MEAN_FULL_CVX} x {MIF_SINGLE, MIF_ENS3} contrasts and uses matched NL_ADD for MIF vs MEAN_LIN_ADD for linear/bilinear."
+    },
+    {
+      "category": "gate4_independent_verification",
+      "evidence": "a2s7f_independent_verification.py read cached Gate 0/1/2/3 receipt summaries instead of reconstructing from raw features/pools or injecting corrupted inputs.",
+      "id": "REQ-10",
+      "requirement": "Standalone zero-import verifier reconstructing pools, PCA, selection, CVX/MIF fits, calibration, metrics, and rejecting injected tampers.",
+      "s7f_status": "NOT_MET",
+      "s7fr_action": "a2s7fr_independent_verification.py independently reconstructs pools, PCA, selection, CVX/MIF fits, calibration, metrics/CIs, and asserts rejection of 6 injected corruptions."
+    },
+    {
+      "category": "planning_ledgers",
+      "evidence": "Commit 1fa83f4 updated MEMORY.md, AGENTS.md, HANDOFF.md, DECISION_LOG.md, but did not update PROGRESS_TRACKER.md or DATA_STORAGE_LEDGER.md.",
+      "id": "REQ-11",
+      "requirement": "Maintain HANDOFF, DECISION_LOG, PROGRESS_TRACKER, DATA_STORAGE_LEDGER.",
+      "s7f_status": "PARTIAL",
+      "s7fr_action": "A2-S7F-R updates all six planning/memory files consistently."
+    },
+    {
+      "category": "environment_diagnosis",
+      "evidence": "Login-node CVMFS exhibited transient I/O stall/error ('/cvmfs/soft.computecanada.ca/gentoo/2023/x86-64-v3/usr/bin/ls: Input/output error'). Compute nodes via Slurm (batch/batch_gpu) are healthy and idle.",
+      "id": "REQ-12",
+      "requirement": "Diagnose previous hanging torch import with bounded timeout.",
+      "s7f_status": "RESOLVED_IN_S7FR",
+      "s7fr_action": "Run heavy Python/SciPy/PyTorch gates cleanly via Slurm sbatch jobs with logging."
+    }
+  ],
+  "requirement_status_counts": {
+    "MET": 2,
+    "NOT_MET": 6,
+    "PARTIAL": 3,
+    "RESOLVED_IN_S7FR": 1
+  },
+  "s7f_gate1_max_outer_grad_by_model": {
+    "EXT_SUM_CVX": 0.019505755838256533,
+    "HIST_SUM_CVX": 0.010931419541146958,
+    "MEAN_FULL_CVX": 6.159822799620747e-06,
+    "MEAN_LIN_ADD": 2.591648400293231e-06,
+    "MEAN_SEP_CVX_15": 7.895826385420981e-06,
+    "MEAN_SEP_CVX_30": 3.8062145466706554e-06,
+    "SUM_LIN_ADD": 0.007180080318239135
+  },
+  "s7f_gate1_outer_cases_checked": 60,
+  "s7f_gate1_outer_converged_false_count": 0,
+  "s7f_gate1_unconverged_by_budget": {
+    "1024": 341,
+    "2048": 437,
+    "256": 207,
+    "4096": 928,
+    "512": 321,
+    "8192": 1128
+  },
+  "s7f_gate1_unconverged_by_model": {
+    "EXT_SUM_CVX": 594,
+    "HIST_SUM_CVX": 233,
+    "MEAN_FULL_CVX": 305,
+    "MEAN_LIN_ADD": 3,
+    "MEAN_SEP_CVX_15": 515,
+    "MEAN_SEP_CVX_30": 1699,
+    "PREV": 0,
+    "SUM_LIN_ADD": 13
+  },
+  "s7f_gate1_unconverged_total": 3362,
+  "schema_version": "paper_a_a2s7fr_gate0_v1",
+  "starting_head": "1fa83f480ea3209b84a86c645ed144c8bb669799",
+  "status": "A2S7FR_GATE0_COMPLETE",
+  "verified_s7f_parent_head": "95af95b78e91dd192bc555bb3868bfe63f63d2ed"
+}

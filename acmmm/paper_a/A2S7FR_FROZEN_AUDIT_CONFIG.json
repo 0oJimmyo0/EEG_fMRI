@@ -28,11 +28,11 @@
     "acmmm/paper_a/A2S7D_FROZEN_EXPERIMENT_CONFIG.json": "df7e29a56bf4fbd4585e24c4a306d0b13e32e23f7a1cc2a1a3f564644d31bb92",
     "acmmm/paper_a/A2S7DR_FROZEN_AUDIT_CONFIG.json": "44596d93a15ed9e2b1bbc0a42e43c4730b3f834452e77d76a99ce4019d63782a",
     "acmmm/paper_a/A2S7E_FROZEN_EXPERIMENT_CONFIG.json": "544bcccb06d7b8c4a3b6fda706c78907cf5d93d32b386fbe01a33cd941ecd4e6",
-    "acmmm/paper_a/A2S7E_SCIENTIFIC_REPORT.md": "496b72c4a4e961bac413e61c5806ff7ef3103735b08ba8e7af475ac006dddc8",
+    "acmmm/paper_a/A2S7E_SCIENTIFIC_REPORT.md": "496b72c47a4e961bac413e61c5806ff7ef3103735b08ba8e7af475ac006dddc8",
     "acmmm/paper_a/receipts/A2S7E_GATE0_AUDIT_RECEIPT.json": "0cf497ecd948e4cd9312e11843fe54ca7c0f8f7272292b7842426b8c10f16f51",
     "acmmm/paper_a/receipts/A2S7E_GATE1_QUALIFICATION_RECEIPT.json": "3ee90962abdc1724774837150e7290a6c9d03df5688608e684c206df0de1b3c6",
     "acmmm/paper_a/receipts/A2S7E_SCIENTIFIC_RESULTS_RECEIPT.json": "59686ed30e295133a40348b38aedcb89248e6737a76a5dc127a1b6ab174e8e24",
-    "acmmm/paper_a/receipts/A2S7E_INDEPENDENT_VERIFICATION_RECEIPT.json": "4164603797445f6d08a9124c94e15c6a681711545b2ec3cfcfa04291174e8e24",
+    "acmmm/paper_a/receipts/A2S7E_INDEPENDENT_VERIFICATION_RECEIPT.json": "4164603797445f6d08a9124c94e15c6a681711545b2ec3cfcfa0429112711762",
     "acmmm/paper_a/A2S7F_SCIENTIFIC_REPORT.md": "1ef2b7340511a1b7d14aa775ee388204ee5c91438ffb43f2f06b719abfa9d40c",
     "acmmm/paper_a/a2s7f_common.py": "69e7968d9e49d830f487bd9b4107c8fa692f259ec2e8b4e2e4c3943b22b870d6",
     "acmmm/paper_a/a2s7f_gate0_audit.py": "86c0cfb40b0bc9bcd5488efc6991ebb47bd1c84ed044aad38914386becd71c74",
@@ -63,17 +63,39 @@
   },
   "data_scope": {
     "benchmark": "CoMM/Trifeatures cached ResNet-18 pooled features (paper_a-a2s4)",
-    "seeds": [42, 1042, 2042, 3042, 4042, 5042, 6042, 7042, 8042, 9042],
-    "budgets": [256, 512, 1024, 2048, 4096, 8192],
-    "init_seeds": [42, 1042, 2042],
+    "seeds": [
+      42,
+      1042,
+      2042,
+      3042,
+      4042,
+      5042,
+      6042,
+      7042,
+      8042,
+      9042
+    ],
+    "budgets": [
+      256,
+      512,
+      1024,
+      2048,
+      4096,
+      8192
+    ],
+    "init_seeds": [
+      42,
+      1042,
+      2042
+    ],
     "dim": 32,
     "inner_folds": 3,
     "min_fold_pos": 2,
     "strict_union_le_B": true
   },
   "gate1_convex_recovery": {
-    "scale_aware_grad_tol_mean": 1e-7,
-    "scale_aware_grad_tol_sum_normalized": 1e-7,
+    "scale_aware_grad_tol_mean": 1e-07,
+    "scale_aware_grad_tol_sum_normalized": 1e-07,
     "solvers": [
       "L-BFGS-B(maxiter=2000,maxcor=20,ftol=1e-14,gtol=1e-8)",
       "L-BFGS-B_warm(maxiter=5000,maxcor=50,ftol=0.0,gtol=1e-9)",
@@ -81,14 +103,20 @@
     ],
     "allow_unconverged_selection": false,
     "grids": {
-      "HIST_SUM_LAM_GRID": [0.1, 1.0, 10.0, 100.0, 1000.0],
+      "HIST_SUM_LAM_GRID": [
+        0.1,
+        1.0,
+        10.0,
+        100.0,
+        1000.0
+      ],
       "EXT_SUM_LAM_GRID": "logspace(-2, 6, 17)",
       "MEAN_FULL_LAM_GRID": "logspace(-4, 3, 15)",
       "MEAN_SEP_TIED_SUPERSET_GRID": "union(product(logspace(-4, 3, 8), logspace(-4, 3, 8)), tied(MEAN_FULL_LAM_GRID))",
       "MEAN_SEP_CVX_15_MATCHED": "product([1e-2, 1e-1, 1.0], [1e-2, 1e-1, 1.0, 10.0, 100.0])",
       "MEAN_SEP_CVX_30_HISTORICAL": "product([1e-3, 1e-2, 1e-1, 1.0, 10.0], [1e-3, 1e-2, 1e-1, 1.0, 10.0, 100.0])"
     },
-    "sum_mean_equiv_tol": 1e-7
+    "sum_mean_equiv_tol": 1e-07
   },
   "gate2_nested_calibration": {
     "models": [
@@ -98,12 +126,21 @@
       "MIF_SINGLE",
       "MIF_ENS3"
     ],
-    "calibrators": ["ORIG", "TEMP", "SHRINK", "LOGISTIC"],
+    "calibrators": [
+      "ORIG",
+      "TEMP",
+      "SHRINK",
+      "LOGISTIC"
+    ],
     "nested_outer_folds": 3,
     "nested_inner_folds_inside_D_minus_f": 2,
     "fallback_when_nested_inner_infeasible": {
       "cvx": "median_candidate_of_grid",
-      "mif": {"lr": 1e-3, "wd": 1e-4, "epochs": 30},
+      "mif": {
+        "lr": 0.001,
+        "wd": 0.0001,
+        "epochs": 30
+      },
       "logistic_unidentifiable": "FALLBACK_SHRINKAGE"
     },
     "mif_estimand_matching": {
@@ -118,17 +155,35 @@
     "practical_margin_nats": 0.005,
     "multiplicity": "Bonferroni over explicit enumerated hypothesis list (M derived automatically)",
     "comparators_for_first_supported_budget": {
-      "linear_bilinear_cvx": ["PREV", "MEAN_LIN_ADD"],
-      "MIF_SINGLE": ["PREV", "NL_ADD_S7E_SINGLE_MEAN"],
-      "MIF_ENS3": ["PREV", "NL_ADD_S7E_SINGLE_MEAN"]
+      "linear_bilinear_cvx": [
+        "PREV",
+        "MEAN_LIN_ADD"
+      ],
+      "MIF_SINGLE": [
+        "PREV",
+        "NL_ADD_S7E_SINGLE_MEAN"
+      ],
+      "MIF_ENS3": [
+        "PREV",
+        "NL_ADD_S7E_SINGLE_MEAN"
+      ]
     }
   },
   "gate4_independent_verification": {
     "zero_production_imports": true,
     "representative_cases": [
-      {"budget": 512, "seed": 42},
-      {"budget": 4096, "seed": 42},
-      {"budget": 8192, "seed": 42}
+      {
+        "budget": 512,
+        "seed": 42
+      },
+      {
+        "budget": 4096,
+        "seed": 42
+      },
+      {
+        "budget": 8192,
+        "seed": 42
+      }
     ],
     "required_tamper_injections": [
       "corrupted_label",
@@ -139,10 +194,10 @@
       "invalid_divergent_calibration"
     ],
     "tolerances": {
-      "cvx_param_abs": 1e-5,
-      "cvx_nll_abs": 1e-6,
+      "cvx_param_abs": 1e-05,
+      "cvx_nll_abs": 1e-06,
       "metric_reconstruction_abs": 1e-12,
-      "mif_replay_nll_abs": 1e-5
+      "mif_replay_nll_abs": 1e-05
     }
   }
 }

@@ -1,6 +1,7 @@
 # ACM MM 2027 — Data & Artifact Storage Ledger (Public-Safe)
 
-**Last updated:** 2026-12-19  
+**Last updated:** 2026-12-24 (A2-S7F-R closeout)  
+- **A2-S7F-R private stage** (`paper_a-a2s7fr`, outside Git): `43,087,349` bytes (`0.0401 / 4.0000` GiB cap); `0` new participant data, `0 / 100` MB transfer, `0` installs. Historical `paper_a-a2s7e` and `paper_a-a2s7f` preserved byte-identically.
 **Scope:** Public-safe inventory of ACM MM datasets, spatial assets, checkpoints, derived feature caches, and stage-private environments. Participant-level filenames, private storage paths, and participant IDs are kept in private receipts outside Git.
 
 ---
