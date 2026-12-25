@@ -1,3 +1,13 @@
+# ICME-R17C COMPLETE — Official SPS `ieeeconf.cls` V1.1 Migration & All R17B Revisions (STOP after ICME-R17C)
+
+**Completion record (2026-12-25):** executed `ICME-R17C` on `codex/t0-transfer` (PR #3; parent `f1eaa59`).
+- **Official SPS template:** migrated cleanly to unmodified `\documentclass[10pt,doubleanonymous]{ieeeconf}` (`ieeeconf.cls` V1.1 `77950d4b…` from tracked ZIP `76058c01…`). **ZERO warnings, ZERO Type 3 fonts, 5 pages, US Letter, 139-word abstract, automatic line numbers, `Author: Author names withheld for review`.**
+- **All R17B P0/P1/P2 items resolved (`R17C_REVISION_LEDGER.md`):** `V_{u,r}` cohort scope (`9` vs `6`), explicit decision-metric distinctions, exact two-sided min `p_sf` (`2/8192`, `2/4096`, `2/32`), expanded synthetic benchmark (`120→9/20/27→6/11/16`, max regret `5.75%`), Table 2 explicit per-seed prefs (`s42: N6/N3/N3; 1024: N3/N3/N3; 3407: N3/N3/N6`), Table 3 unadjusted diagnostic note, circular-shift confound caveat, `CV-1SE` saturation, protected BibTeX acronyms.
+- **Fresh peer review (`PEER_REVIEW_R17C.md`):** **Weak Accept / Ready for Author Final Check.**
+- **STOP after ICME-R17C.** No R17D, new experiments, or conference submission.
+
+---
+
 # ICME-R17B COMPLETE — Independent Adversarial Scientific Review & Official SPS Template Verified (STOP after ICME-R17B)
 
 **Completion record (2026-12-25):** executed review-only `ICME-R17B` on `codex/t0-transfer` (PR #3; FF to `04d2932e763f316b631d29b94c509c77849a5220`, external immutable `codex/t0-transfer-r11b@47f8bbe467dbe1e321363976159354eef9cc1f6d`).

@@ -1,3 +1,11 @@
+## Latest: ICME-R17C COMPLETE — Official SPS Anonymous Draft Ready (2026-12-25)
+- Branch `codex/t0-transfer` (PR #3); parent `f1eaa59`.
+- Built `paper/icme2027/main_anonymous_icme2027.pdf` on **official unmodified SPS `ieeeconf.cls` V1.1** (`doubleanonymous`, line numbers): **5 pages, US Letter, 139-word abstract, 0 warnings, 0 Type 3 fonts**.
+- All R17B P0/P1/P2 fixes applied (`R17C_REVISION_LEDGER.md`); fresh peer review **Weak Accept / Ready for Author Final Check** (`PEER_REVIEW_R17C.md`).
+- **STOP after ICME-R17C.**
+
+---
+
 ## Latest: ICME-R17B COMPLETE — Adversarial Review & SPS Template Verified (2026-12-25)
 - Branch `codex/t0-transfer` (PR #3); verified official SPS `ieeeconf.cls` V1.1 archive at `04d2932` (`76058c01…` / `77950d4b…`).
 - 4 reviews + 10-item claim audit + P0/P1/P2 revision plan under `paper/icme2027/review_r17b/`. Key catches: **P0-1** `V_{u,r}` "9 participants" excludes `ds002725` (`6`); **P0-2** migrate to official `ieeeconf.cls`; **P1-1** Table 2 per-seed prefs; **confirmed** `0/120` rows across all 4 reps × 5 arms prefer `N9`.

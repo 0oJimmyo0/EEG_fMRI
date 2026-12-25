@@ -1,20 +1,13 @@
-\documentclass[10pt,conference,letterpaper]{IEEEtran}
+\documentclass[10pt,doubleanonymous]{ieeeconf}
+
 \usepackage{amsmath,amssymb}
 \usepackage{graphicx}
 \usepackage{booktabs}
-\usepackage{url}
-\usepackage[hidelinks]{hyperref}
 
-\hypersetup{
-  pdfauthor={Anonymous ICME Submission},
-  pdftitle={When Readouts Disagree: Auditing Supervision Allocation in EEG-to-fMRI Prediction},
-  pdfsubject={},
-  pdfkeywords={}
-}
+\title{When Readouts Disagree: Auditing Supervision Allocation in EEG-to-fMRI Prediction}
 
-\title{When Readouts Disagree: Auditing Supervision Allocation\\in EEG-to-fMRI Prediction}
-
-\author{\IEEEauthorblockN{Anonymous ICME Submission}}
+\addauthor{Anonymous ICME Submission}{1}
+\addaffiliation{1}{Withheld for double-anonymous review}
 
 \begin{document}
 \maketitle
@@ -28,91 +21,83 @@ EEG-to-fMRI prediction, supervision allocation, linear readout, Ridge regulariza
 \end{IEEEkeywords}
 
 \section{Introduction}
-Cross-modal prediction from scalp electroencephalography (EEG) to blood-oxygen-level-dependent (BOLD) functional MRI (fMRI) provides a non-invasive route to estimating hemodynamic dynamics from portable sensors~\cite{li2024neurobolt}. Operating under a fixed total supervision budget $B$ (total paired EEG--fMRI observations, distinct from financial or scanner-time costs), practitioners must decide whether to allocate observations to fewer participants with longer recordings (e.g., $N=3$, $L=120$ observations each) or more participants with shorter recordings (e.g., $N=9$, $L=40$ observations each).
+Cross-modal prediction from scalp electroencephalography (EEG) to blood-oxygen-level-dependent (BOLD) functional MRI (fMRI) estimates hemodynamic dynamics from portable sensors~\cite{li2024neurobolt}. Operating under a fixed supervision budget of $B=360$ paired EEG--fMRI observations (distinct from scanner-time or financial cost), practitioners must choose whether to allocate observations as $3 \times 120$, $6 \times 60$, or $9 \times 40$ (participants $\times$ observations per participant).
 
-Recent neuroimaging scaling studies examine breadth-versus-depth trade-offs~\cite{ooi2025longer,bomatter2024limited}, yet EEG-to-fMRI benchmarks typically report results from a single linear readout protocol when comparing pretrained foundation models~\cite{wang2025cbramod,jiang2024labram} with conventional spectral features. Because frozen linear probing is sensitive to regularization strength and shrinkage~\cite{hoerl1970ridge}, apparent allocation preferences can reflect readout protocol choices and non-temporal prediction-energy terms rather than genuine EEG--fMRI temporal correspondence.
+Recent neuroimaging scaling studies examine breadth-versus-depth trade-offs~\cite{ooi2025longer,bomatter2024limited}, yet EEG-to-fMRI benchmarks typically evaluate a single linear readout protocol when comparing pretrained foundation encoders~\cite{wang2025cbramod,jiang2024labram} with conventional spectral features. Because frozen linear probing is sensitive to regularization strength and shrinkage~\cite{hoerl1970ridge}, apparent allocation preferences can reflect readout choices and non-temporal prediction-energy terms rather than intact EEG--fMRI temporal correspondence.
 
-We audit fixed-budget supervision allocation across four heterogeneous, non-pooled real EEG--fMRI cohorts and a controlled synthetic benchmark around three research questions:
+We audit fixed-budget supervision allocation across four heterogeneous, non-pooled real cohorts and a controlled synthetic benchmark around three research questions:
 \begin{itemize}
   \item \textbf{RQ1 (Stability):} How stable are allocation preferences across linear readouts, evaluation-participant resampling, and alternative balanced training designs?
   \item \textbf{RQ2 (Temporal specificity):} Do readout-dependent allocation contrasts require intact EEG--fMRI temporal correspondence?
-  \item \textbf{RQ3 (Useful reversals):} Can readout-induced allocation disagreement and regret persist when predictors genuinely outperform trivial baselines?
+  \item \textbf{RQ3 (Useful reversals):} Can useful predictors disagree on allocation and incur substantial directional regret?
 \end{itemize}
 
-Our contributions are: (1) a common-reference evaluation protocol separating endpoint allocation gain, readout disagreement, representation interaction, directional regret, and predictive usefulness; (2) evidence that evaluation-participant bootstrap stability ($91.3\%$) can coexist with complete loss of preference under three faithful nested balanced training-design re-draws; (3) prospective external evidence ($n=12$) confirming a positive readout-dependent interaction without a preference reversal, alongside exact circular-shift controls showing that interaction increases in $6/6$ corrected design-seed runs despite near-zero temporal correlation; and (4) controlled synthetic existence evidence that useful readout-induced reversals incur directional relative regret reaching $5.75\%$.
+Rather than claiming novelty for standard loss decompositions or Ridge sensitivity, we provide an empirical audit showing that (1) evaluation-participant bootstrap stability conditional on one training design ($91.3\%$) can coexist with $0/30$ ($F_1$) and $0/120$ (all four representations and five readouts) $N_9$ selections across alternative balanced nested designs; (2) a prospective external cohort ($n=12$) confirms a positive readout-by-representation interaction without an allocation reversal, while restricted circular shifts increase interaction $D$ in $6/6$ design-seed runs despite near-zero temporal correlation; and (3) controlled synthetic benchmarks demonstrate useful readout-induced reversals with directional relative regret reaching $5.75\%$.
 
 \section{Related Work}
-\textbf{Scaling and participant diversity.} In brain-wide association studies, Ooi et al.~\cite{ooi2025longer} show that total scan duration governs phenotypic prediction accuracy, with longer scans improving cost-effectiveness over ultra-short cohorts. In EEG decoding, Bomatter and Gouk~\cite{bomatter2024limited} show how limited participant diversity constrains cross-subject generalization. Our audit complements these studies by asking whether empirical allocation conclusions in EEG-to-fMRI regression remain invariant to readout regularization and training-design realizations, rather than assuming a single benchmark ranking recovers the optimal collection strategy.
+\textbf{Scaling and participant diversity.} In brain-wide association studies, Ooi et al.~\cite{ooi2025longer} show that total scan duration governs phenotypic prediction accuracy, with longer scans improving cost-effectiveness over ultra-short cohorts. In EEG decoding, Bomatter and Gouk~\cite{bomatter2024limited} show how limited participant diversity constrains cross-subject generalization. Our work complements these studies by auditing whether empirical allocation decisions in EEG-to-fMRI regression remain stable across linear readout protocols and training-design realizations.
 
-\textbf{EEG foundation models and EEG-to-fMRI.} NeuroBOLT~\cite{li2024neurobolt} maps scalp EEG to whole-brain BOLD signals using multi-scale spectral representations paired with the pretrained LaBraM encoder~\cite{jiang2024labram}. CBraMod~\cite{wang2025cbramod} introduces criss-cross spatial--temporal attention for generic EEG decoding. We compare frozen CBraMod ($F_1$), frozen LaBraM ($F_2$), architecture-matched random encoders ($R_1, R_2$; five initialization seeds each where cached), and conventional band-power features ($C_1, C_2$) under identical Ridge readout pipelines~\cite{pedregosa2011scikit}.
+\textbf{EEG foundation models and EEG-to-fMRI.} NeuroBOLT~\cite{li2024neurobolt} maps scalp EEG to whole-brain BOLD signals using multi-scale spectral features paired with the pretrained LaBraM encoder~\cite{jiang2024labram}. CBraMod~\cite{wang2025cbramod} introduces criss-cross spatial--temporal attention for generic EEG decoding. We compare frozen CBraMod ($F_1$), frozen LaBraM ($F_2$), architecture-matched random encoders ($R_1, R_2$; five initialization seeds each where cached), and conventional band-power features ($C_1$: 380 dims; $C_2$: 1140 dims) under identical Ridge pipelines~\cite{pedregosa2011scikit}.
 
-\textbf{Regularization and evaluation sensitivity.} Ridge regression~\cite{hoerl1970ridge} controls variance through its penalty parameter $\alpha$. In high-dimensional low-SNR regimes, data-adaptive cross-validation can produce markedly different effective degrees of freedom ($\mathrm{df}$) and prediction energy than fixed-$\mathrm{df}$ or one-standard-error rules, creating protocol-dependent rankings even on identical training and evaluation observations.
+\textbf{Regularization and linear-probe sensitivity.} Ridge regression~\cite{hoerl1970ridge} balances variance and bias through penalty $\alpha$. In high-dimensional low-SNR regimes, data-adaptive cross-validation can produce markedly different effective degrees of freedom ($\mathrm{df}$) and prediction energy than fixed-$\mathrm{df}$ or one-standard-error rules, creating protocol-dependent rankings even on identical training and evaluation observations.
 
 \section{Evaluation Framework}
 \subsection{Common-Reference Normalization and Usefulness}
-For each training universe $u$ of nine eligible training participants, let $V_{u,r}$ denote the variance of the training-universe target BOLD signal in region of interest (ROI) $r \in \{1,\dots,64\}$ ($\mathrm{ddof}=0$). No evaluation target enters fitting, feature standardization, penalty selection, or $V_{u,r}$. For evaluation participant $p$ with target $Y_{p,t,r}$ and prediction $P_{p,t,r}$ over $T$ contiguous frames, the common-reference normalized mean squared error (NMSE) is
+Target BOLD signals are extracted into 64 regions of interest (ROIs) from the DiFuMo-64 probabilistic atlas at one repetition time (TR) per observation. For each training universe $u$ (comprising nine eligible training participants for ds007216 and ds003768, and six for ds002725), let $V_{u,r}$ be the training-universe target variance in ROI $r \in \{1,\dots,64\}$ ($\mathrm{ddof}=0$). No evaluation target enters fitting, feature standardization, penalty selection, or $V_{u,r}$. For evaluation participant $p$ with target $Y_{p,t,r}$ and prediction $P_{p,t,r}$ over $T$ contiguous frames,
 \begin{equation}
   \mathrm{NMSE}_p = \frac{1}{64} \sum_{r=1}^{64} \frac{\frac{1}{T}\sum_{t=1}^{T}(Y_{p,t,r} - P_{p,t,r})^2}{V_{u,r}}.
 \end{equation}
-Lower NMSE is better. Predictions are evaluated against both the zero predictor ($P \equiv 0$) and the allocation-specific training-target mean ($\bar{Y}_{\mathrm{tr}}$). A configuration satisfies \emph{complete predictive usefulness} only if the lower 95\% participant-level confidence bounds for improvement over both zero and $\bar{Y}_{\mathrm{tr}}$ exceed zero, while mean temporal Pearson correlation $r$ and evaluation $R^2$ are both positive.
+Predictions are compared against both the zero predictor ($P \equiv 0$) and the allocation-specific training-target mean ($\bar{Y}_{\mathrm{tr}}$). Both real and synthetic configurations satisfy \emph{complete predictive usefulness} only if the lower 95\% participant-level confidence bounds for improvement over zero and over $\bar{Y}_{\mathrm{tr}}$ exceed zero, while mean temporal Pearson correlation $r$ and evaluation $R^2$ are both positive.
 
-\subsection{Allocation Gain, Interaction, and Regret}
-Let $\mathrm{NMSE}(a, N_k)$ denote participant-averaged NMSE for readout $a$ under allocation $N_k$. We define the endpoint gain
-\begin{equation}
-  G_a = \mathrm{NMSE}(a, N_3) - \mathrm{NMSE}(a, N_9),
-\end{equation}
-so $G_a > 0$ favors breadth ($N_9$) and $G_a < 0$ favors depth ($N_3$). For the two-arm music cohort lacking $N_9$, $N_6$ replaces $N_9$. For readouts $A$ (adaptive CV) and $C$ (matched effective $\mathrm{df}$), let $\Delta G_m = G_A(m) - G_C(m)$ for representation $m$, and define the readout-by-representation interaction
-\begin{equation}
-  D = \Delta G_{F_1} - \Delta G_{C_1}.
-\end{equation}
-We distinguish \emph{interaction} ($D$), \emph{preference} ($\arg\min_{N_k} \mathrm{NMSE}$), \emph{reversal} (opposite preference or sign of $G$), and \emph{directional relative regret}: if readout $a$ selects $N_a^*$ and readout $b$ selects $N_b^*$, choosing $N_a^*$ under readout $b$ incurs regret $(\mathrm{NMSE}(b, N_a^*) - \mathrm{NMSE}(b, N_b^*)) / \mathrm{NMSE}(b, N_b^*)$.
-
-\subsection{Readout Protocols and Temporal Controls}
-All readouts apply training-only z-score standardization ($\mathrm{ddof}=0$, constant columns scaled by 1) and SVD-based Ridge regression~\cite{pedregosa2011scikit} with an unpenalized intercept and penalty $\alpha_{\mathrm{actual}} = \alpha_{\mathrm{norm}} \cdot n_{\mathrm{fit}}$. Five protocols are evaluated on identical allocations:
+\subsection{Decision Metrics and Distinctions}
+Let $\mathrm{NMSE}(a, N_k)$ denote participant-averaged NMSE for readout $a$ under allocation $N_k$. We define five distinct quantities:
 \begin{itemize}
-  \item \textbf{Adaptive CV ($A$):} three-fold participant-grouped inner CV over a 13-point log grid $\alpha_{\mathrm{norm}} \in [10^{-7}, 10^{5}]$.
-  \item \textbf{Historical CV ($H$):} identical inner CV restricted to the first 11 grid points ($[10^{-7}, 10^{3}]$).
-  \item \textbf{Matched df ($C$):} $\alpha_{\mathrm{norm}}$ bisected so feature effective $\mathrm{df} = \sum_j s_j^2 / (s_j^2 + \alpha_{\mathrm{actual}}) = 0.01\,n_{\mathrm{train}}$ (3.6 at $B=360$).
-  \item \textbf{Fixed penalty ($F_{100}$):} fixed $\alpha_{\mathrm{norm}} = 100$.
-  \item \textbf{One-SE rule (CV-1SE):} largest $\alpha_{\mathrm{norm}}$ whose mean inner-CV loss lies within one standard error of the minimum.
+  \item \textbf{Endpoint gain:} $G_a = \mathrm{NMSE}(a, N_3) - \mathrm{NMSE}(a, N_9)$ ($G_a > 0$ favors breadth $N_9$; for ds002725, $N_6$ replaces $N_9$).
+  \item \textbf{Allocation preference:} $N_a^* = \arg\min_{N_k} \mathrm{NMSE}(a, N_k)$.
+  \item \textbf{Disagreement and strict reversal:} readouts $a,b$ \emph{disagree} when $N_a^* \neq N_b^*$, and exhibit a \emph{strict endpoint reversal} when $\mathrm{sign}(G_a) \neq \mathrm{sign}(G_b)$ and $N_a^* \neq N_b^*$.
+  \item \textbf{Readout--representation interaction:} $D = \Delta G_{F_1} - \Delta G_{C_1}$, where $\Delta G_m = G_A(m) - G_C(m)$. Note that $D > 0$ does \emph{not} imply a preference reversal.
+  \item \textbf{Directional relative regret:} choosing $N_a^*$ under readout $b$'s loss incurs $(\mathrm{NMSE}(b, N_a^*) - \mathrm{NMSE}(b, N_b^*)) / \mathrm{NMSE}(b, N_b^*)$.
 \end{itemize}
 
-To evaluate temporal specificity without penalty reselection, we apply exact within-participant circular shifts $k \in \{0,\dots,T-1\}$ via FFT cross-correlation. Under uniform full circular shifts,
+\subsection{Readout Protocols and Temporal Controls}
+All readouts apply training-only z-score standardization ($\mathrm{ddof}=0$, constant columns scaled by 1) and SVD-based Ridge regression~\cite{pedregosa2011scikit} with unpenalized intercept and penalty $\alpha_{\mathrm{actual}} = \alpha_{\mathrm{norm}} \cdot n_{\mathrm{fit}}$: (1) \textbf{Adaptive CV ($A$)}: 3-fold participant-grouped inner CV over 13 log-spaced $\alpha_{\mathrm{norm}} \in [10^{-7}, 10^5]$; (2) \textbf{Historical CV ($H$)}: first 11 grid points ($[10^{-7}, 10^3]$); (3) \textbf{Matched df ($C$)}: bisected so feature effective $\mathrm{df} = 0.01\,n_{\mathrm{train}}$ ($3.6$ at $B=360$); (4) \textbf{Fixed penalty ($F_{100}$)}: $\alpha_{\mathrm{norm}}=100$; (5) \textbf{CV-1SE}: largest $\alpha_{\mathrm{norm}}$ within one standard error of minimum mean CV loss.
+
+To probe temporal specificity without penalty reselection, we apply exact within-participant circular shifts $k \in \{0,\dots,T-1\}$ via FFT cross-correlation. Under uniform full circular shifts,
 \begin{equation}
-  \mathbb{E}_k[\mathrm{MSE}] = (\bar{P} - \bar{Y})^2 + \mathrm{Var}(P) + \mathrm{Var}(Y),
+  \mathbb{E}_k[\mathrm{MSE}] = (\bar{P} - \bar{Y})^2 + \mathrm{Var}(P) + \mathrm{Var}(Y).
 \end{equation}
-preserving prediction energy and intercept terms exactly. We also evaluate restricted nontrivial shifts excluding the $\pm 16$\,s EEG history window ($k \in \{9,\dots,111\}$ at $T=120$, 103 shifts) and decompose the shift-induced interaction change as $\delta D = D_{\mathrm{shift}} - D_{\mathrm{orig}} = \delta F_1 - \delta C_1$, where $\delta m = \Delta G_{m,\mathrm{shift}} - \Delta G_{m,\mathrm{orig}}$.
+We also evaluate restricted nontrivial shifts excluding the $\pm 16$\,s EEG history window ($k \in \{9,\dots,111\}$ at $T=120$, 103 shifts) and decompose $\delta D = D_{\mathrm{shift}} - D_{\mathrm{orig}} = \delta F_1 - \delta C_1$. Because circular shifts preserve prediction energy, intercept terms, and autocorrelation spectrum by construction, they cannot rule out slow physiological drift or residual non-neural artifacts.
 
 \section{Experimental Design}
 \begin{table*}[t]
 \centering
-\caption{Summary of the four heterogeneous, non-pooled real EEG--fMRI cohorts, experimental roles, supervision budgets, and key findings. Original directional replication failed on ds007216; $D>0$ replicated prospectively on ds003768 B270 without a preference reversal.}
+\caption{Summary of the four heterogeneous, non-pooled real EEG--fMRI cohorts, experimental roles, preprocessing scope, budgets, and key findings. Original directional replication failed on ds007216; $D>0$ replicated prospectively on ds003768 B270 without a reversal.}
 \label{tab:cohorts}
 \footnotesize
-\setlength{\tabcolsep}{5pt}
-\begin{tabular}{@{}p{2.9cm}p{3.0cm}p{2.5cm}p{3.0cm}p{4.8cm}@{}}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}p{2.9cm}p{2.9cm}p{2.4cm}p{2.7cm}p{4.9cm}@{}}
 \toprule
 Cohort & Evidence Role & Train / Eval ($n$) & Budget \& Arms & Key Finding \\
 \midrule
-VU Resting (NeuroBOLT) & Historical discovery (LOO) & 12 LOO (10 closed) & B360; N3/N6/N9 & Readout-dependent $G$ in discovery \\
-ds007216 (quasi-rest) & Historical ref.\ + 3-seed audit & 10 core / 13 eval & B360; N3/N6/N9 & Failed orig.\ dir.\ repl.; 0/90 useful \\
-ds003768 (rest run-2) & Prospective primary external & 10 train / 12 eval & B270 (B180 sens.) & Primary $D=+0.00171$ ($p_{\mathrm{sf}}=0.015$); no reversal \\
-ds002725 (music) & Exploratory extension & 6 train / 5 eval & B360/B180; N3/N6 & Exploratory; min.\ exact sign-flip $p=0.0625$ \\
+VU Resting (NeuroBOLT) & Discovery (LOO) & 12 LOO (10 closed) & B360; N3/N6/N9 & Readout-dependent $G$ in discovery \\
+ds007216 (quasi-rest) & Historical + 3-seed audit & 10 core / 13 eval & B360; N3/N6/N9 & Failed orig.\ dir.\ repl.; 0/90 useful \\
+ds003768 (rest run-2) & Prospective primary & 10 train / 12 eval & B270 (B180 sens.) & $D=+0.00171$ ($p_{\mathrm{sf}}=0.015$); no reversal \\
+ds002725 (music) & Exploratory ext. & 6 train / 5 eval & B360/B180; N3/N6 & Shared-stimulus; min.\ $p_{\mathrm{sf}}=0.0625$ \\
 \bottomrule
 \end{tabular}
 \end{table*}
 
-\textbf{Cohorts and non-pooling policy.} Table~\ref{tab:cohorts} summarizes the four real simultaneous EEG--fMRI cohorts, which differ in task, TR, preprocessing, and size and are never pooled. On ds007216 ($10$ training-core / $13$ disjoint evaluation participants, all $23/23$ contiguous 120-frame supports), we use 10 leave-one-training-core-out nine-participant universes and 12 balanced affine-plane $\mathrm{AG}(2,3)$ draws per universe (360 allocations, $120$ per label).
+\textbf{Cohorts and preprocessing.} Table~\ref{tab:cohorts} summarizes the four real simultaneous EEG--fMRI cohorts, which differ in task, TR, preprocessing, and size and are never pooled. All cohorts use standard-19 EEG channels (200\,Hz, 16\,s histories), gradient/BCG artifact removal, quality-gated DiFuMo-64 targets, and nuisance regression. On ds007216 (quasi-rest with intermittent probes; 10 training-core / 13 disjoint evaluation participants, all 23/23 contiguous 120-frame supports), we use 10 leave-one-training-core-out nine-participant universes and 12 balanced affine-plane $\mathrm{AG}(2,3)$ draws per universe (360 allocations, 120 per label).
 
-\textbf{Faithful nested sampling and three-seed robustness.} The historical allocation generator assigns one normalized temporal coordinate shared across $N_6$ and $N_9$, preserving $100.0\%$ nesting of $N_9$ inside $N_6$ ($\mathrm{corr}=0.9998$). Replacing only the allocation seed with master seeds $\{42, 1024, 3407\}$ preserves exact nesting across all three seeded manifests (detailed hashing and verification procedures are deferred to the supplement). We evaluate \emph{CV-only} (original allocations, seeded inner CV), \emph{allocation-only nested} (faithful seeded manifests, historical inner CV), and \emph{joint nested} (faithful seeded manifests, seeded inner CV). Earlier independent-window draws ($\mathrm{corr}=0.01\text{--}0.06$, $23.8\%\text{--}27.9\%$ nesting) are kept separate as a secondary sensitivity and are not treated as the primary faithful three-seed experiment.
+\textbf{Nested sampling and three-seed robustness.} The original allocation protocol shares one normalized temporal coordinate across $N_6$ and $N_9$, preserving $100.0\%$ nesting of $N_9$ inside $N_6$ ($\mathrm{corr}=0.9998$). Re-seeding only the allocation coordinate with master seeds $\{42, 1024, 3407\}$ preserves exact nesting across all three manifests. We evaluate \emph{CV-only} (original allocations, seeded inner CV), \emph{allocation-only nested} (re-seeded nested manifests, original inner CV), and \emph{joint nested} (re-seeded nested manifests and seeded inner CV). Earlier independent-window draws ($\mathrm{corr}=0.01\text{--}0.06$, $23.8\%\text{--}27.9\%$ nesting) remain separate in the registry.
 
-\textbf{Statistical inference.} Participant-level inference averages across the three matched seeds \emph{within} each evaluation participant before computing two-sided paired-$t$ 95\% confidence intervals ($p_t$) and exact sign-flip $p$-values ($p_{\mathrm{sf}}$, $2^{13}=8192$ for ds007216, $2^{12}=4096$ for ds003768). Both $p_t$ and $p_{\mathrm{sf}}$ are reported explicitly; between-seed SD is always separated from participant uncertainty. Secondary families apply Holm's step-down adjustment~\cite{holm1979simple}.
+\textbf{Statistical inference.} Participant-level inference averages across the three matched seeds \emph{within} each evaluation participant before two-sided paired-$t$ 95\% CIs ($p_t$) and exact sign-flip tests ($p_{\mathrm{sf}}$). Exact two-sided minimum attainable $p_{\mathrm{sf}}$ values are $2/8192$ ($n=13$), $2/4096$ ($n=12$), and $2/32=0.0625$ ($n=5$). Between-seed SD is reported separately from participant uncertainty. Secondary families use Holm adjustment~\cite{holm1979simple}; negative-control diagnostics are unadjusted.
 
-\textbf{Synthetic reversal benchmark.} To test RQ3 when predictors genuinely beat zero, we evaluate six stringent useful reversal pairs drawn from three distinct synthetic teacher--SNR settings (existence evidence, not independent population replications).
+\textbf{Synthetic reversal benchmark.} To evaluate RQ3 when predictors genuinely beat zero, we construct synthetic BOLD targets directly on the empirical ds007216 EEG feature geometry using planted linear teachers (both shared common-balanced and $F_1$-planted mappings) across SNR strata with additive residual structure. Candidate readout pairs are screened identically under the four-criterion complete-usefulness gate across all allocations ($N_3, N_6, N_9$). Across $120$ candidate pairs per variant, the original variant yields $9$ useful pairs and $6$ reversals (from three distinct settings: \emph{common-balanced/strong}, \emph{$F_1$-planted/moderate}, and \emph{$F_1$-planted/strong}; $5$ involve $F_1$-planted teachers). Feature-offset removal yields $20$ useful pairs and $11$ reversals; prediction centering yields $27$ useful pairs, $16$ reversals, and $17$ disagreements. These are controlled existence results, not independent population replications.
 
 \section{Results}
 \subsection{RQ1: Bootstrap Stability vs.\ Training-Design Sensitivity}
-On the single historical ds007216 reference ($B=360$, $n=13$), frozen CBraMod ($F_1$) yields competing optima across readouts (Fig.~\ref{fig:stability}A): Adaptive CV prefers $N_9$ ($G=+0.00219$), matched $\mathrm{df}$ prefers $N_3$ ($G=-0.00215$), and CV-1SE prefers $N_6$ ($G=-0.00172$, selecting $\alpha_{\mathrm{norm}}=10^5$ in $100\%$ of allocations with mean $\mathrm{df}=0.0080$). All three readouts underperform zero in mean NMSE ($0.9751\text{--}0.9805$ vs.\ $0.9734$), with $0/90$ cells passing complete usefulness and only $1/90$ beating zero at point estimate.
+On the single historical ds007216 reference ($B=360$, $n=13$), frozen CBraMod ($F_1$) yields competing optima across readouts (Fig.~\ref{fig:stability}A): Adaptive CV prefers $N_9$ ($G=+0.00219$), matched $\mathrm{df}$ prefers $N_3$ ($G=-0.00215$), and CV-1SE prefers $N_6$ ($G=-0.00172$, saturating at $\alpha_{\mathrm{norm}}=10^5$ in $100\%$ of allocations with mean $\mathrm{df}=0.0080$). All three readouts underperform zero in mean NMSE ($0.9751\text{--}0.9805$ vs.\ $0.9734$), with $0/90$ cells passing complete usefulness and only $1/90$ beating zero at point estimate.
 
 \begin{figure*}[t]
 \centering
@@ -121,41 +106,41 @@ On the single historical ds007216 reference ($B=360$, $n=13$), frozen CBraMod ($
 \label{fig:stability}
 \end{figure*}
 
-Under evaluation-participant bootstrap resampling ($10{,}000$ replicates), the historical Adaptive $N_9$ choice appears stable ($91.3\%$; joint $P(A=N_9, C=N_3)=71.7\%$, $P(A\neq C)=92.4\%$, $P(A=N_9, C=N_3, \text{CV-1SE}=N_6)=32.1\%$). Table~\ref{tab:robustness} and Fig.~\ref{fig:stability}B--C reveal substantial training-design sensitivity:
+Under evaluation-participant bootstrap resampling ($10{,}000$ replicates), Adaptive $N_9$ appears stable ($91.3\%$; joint $P(A=N_9, C=N_3)=71.7\%$, $P(A\neq C)=92.4\%$, $P(A=N_9, C=N_3, \text{CV-1SE}=N_6)=32.1\%$). Table~\ref{tab:robustness} and Fig.~\ref{fig:stability}B--C expose substantial training-design sensitivity:
 \begin{itemize}
-  \item \textbf{CV-only} (3 seeded CV splits): $\Delta G_{A-C}=+0.00233$ ($p_t=2.7\times 10^{-4}$, $p_{\mathrm{sf}}=2.4\times 10^{-4}$), and Adaptive CV shifts from $N_9$ to $N_6$ on $3/3$ seeds.
-  \item \textbf{Allocation-only nested} (3 faithful manifests, original CV): $\Delta G_{A-C}$ \emph{reverses sign} to $-0.00124$ ($p_t=0.0048$, $p_{\mathrm{sf}}=0.0012$, seed SD $0.00064$), and $D=+0.00017$ (95\% CI $[-0.00224,+0.00257]$, $p_t=0.881$, $p_{\mathrm{sf}}=0.882$).
-  \item \textbf{Joint nested} (3 faithful manifests + seeded CV): $\Delta G_{A-C}=+0.00012$ ($p_t=0.561$, $p_{\mathrm{sf}}=0.560$, seed SD $0.00111$) and $D=+0.00154$ (95\% CI $[-0.00071,+0.00378]$, $p_t=0.162$, $p_{\mathrm{sf}}=0.160$).
+  \item \textbf{CV-only} (3 seeded CV splits): $\Delta G_{A-C}=+0.00233$ ($p_t=2.7\times 10^{-4}$, $p_{\mathrm{sf}}=2.4\times 10^{-4}$); Adaptive CV shifts to $N_6$ on $3/3$ seeds while CV-1SE remains $N_6$ ($G=-0.00172$) on $3/3$ seeds.
+  \item \textbf{Allocation-only nested} (3 nested manifests, original CV): $\Delta G_{A-C}$ reverses sign to $-0.00124$ ($p_t=0.0048$, $p_{\mathrm{sf}}=0.0012$, seed SD $0.00064$); $D=+0.00017$ (95\% CI $[-0.00224,+0.00257]$, $p_t=0.881$, $p_{\mathrm{sf}}=0.882$).
+  \item \textbf{Joint nested} (3 nested manifests + seeded CV): $\Delta G_{A-C}=+0.00012$ ($p_t=0.561$, $p_{\mathrm{sf}}=0.560$, seed SD $0.00111$); $D=+0.00154$ (95\% CI $[-0.00071,+0.00378]$, $p_t=0.162$, $p_{\mathrm{sf}}=0.160$).
 \end{itemize}
-Crucially, $N_9$ is \emph{never} preferred by any readout on any faithful design seed ($0/3$). Across all $360$ corrected seeded cells, $0/360$ beat zero at point estimate and $0/360$ pass complete usefulness.
+Crucially, $N_9$ is never selected across $0/30$ $F_1$ rows or $0/120$ dependent configurations spanning all four representations ($C_1, C_2, F_1, F_2$), five readouts, two conditions, and three design seeds. Across all $360$ seeded cells, $0/360$ beat zero at point estimate and $0/360$ pass complete usefulness. Note that CV-1SE yields identical $G$ across allocation-only and joint nested runs on every seed ($-0.00170, -0.00256, -0.00168$), consistent with boundary saturation at $\alpha_{\mathrm{norm}}=10^5$.
 
 \begin{table*}[t]
 \centering
-\caption{Design sensitivity of frozen CBraMod ($F_1$) vs.\ band-power ($C_1$) on ds007216 B360 ($n=13$ evaluation participants). Participant 95\% CIs and paired-$t$ / exact sign-flip $p$-values are reported separately from between-seed SD.}
+\caption{Design sensitivity of frozen CBraMod ($F_1$) vs.\ band-power ($C_1$) on ds007216 B360 ($n=13$). Participant 95\% CIs and paired-$t$ / exact sign-flip $p$-values are separate from between-seed SD. Per-seed preferences list Adaptive / Matched-df / CV-1SE explicitly.}
 \label{tab:robustness}
 \footnotesize
-\setlength{\tabcolsep}{5.5pt}
-\begin{tabular}{@{}lrrrrrl@{}}
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}lrrrrrp{3.8cm}@{}}
 \toprule
-Design & $\Delta G_{A-C}$ & Seed SD & $D$ (mean, 95\% CI) & $p_t$ ($D$) & $p_{\mathrm{sf}}$ ($D$) & Prefs (A / C / CV-1SE) \\
+Design & $\Delta G_{A-C}$ & Seed SD & $D$ (mean, 95\% CI) & $p_t$ ($D$) & $p_{\mathrm{sf}}$ ($D$) & Per-seed Prefs (A / C / CV-1SE) \\
 \midrule
-Historical (1 seed) & $+0.00433$ & --- & $+0.00840$ [$+0.00553,+0.01128$] & $3.5\times 10^{-5}$ & --- & N9 / N3 / N6 \\
-CV-only (3 seeds) & $+0.00233$ & $0.00135$ & $+0.00618$ [$+0.00352,+0.00883$] & $2.8\times 10^{-4}$ & $2.4\times 10^{-4}$ & N6 / N3 / N6 (3/3) \\
-Alloc-only nested (3) & $-0.00124$ & $0.00064$ & $+0.00017$ [$-0.00224,+0.00257$] & $0.881$ & $0.882$ & N3 / N3 / N3--N6 (2/3) \\
-Joint nested (3) & $+0.00012$ & $0.00111$ & $+0.00154$ [$-0.00071,+0.00378$] & $0.162$ & $0.160$ & N3 / N3 / N3--N6 (2/3) \\
+Historical (1 seed) & $+0.00433$ & --- & $+0.00840$ [$+0.00553,+0.01128$] & $3.5\times 10^{-5}$ & --- & 20261222: N9/N3/N6 \\
+CV-only (3 seeds) & $+0.00233$ & $0.00135$ & $+0.00618$ [$+0.00352,+0.00883$] & $2.8\times 10^{-4}$ & $2.4\times 10^{-4}$ & s42/1024/3407: N6/N3/N6 \\
+Alloc-only nested (3) & $-0.00124$ & $0.00064$ & $+0.00017$ [$-0.00224,+0.00257$] & $0.881$ & $0.882$ & s42: N6/N3/N3; 1024: N3/N3/N3; 3407: N3/N3/N6 \\
+Joint nested (3) & $+0.00012$ & $0.00111$ & $+0.00154$ [$-0.00071,+0.00378$] & $0.162$ & $0.160$ & s42: N6/N3/N3; 1024: N3/N3/N3; 3407: N3/N3/N6 \\
 \bottomrule
 \end{tabular}
 \end{table*}
 
 \subsection{Prospective External Validation (ds003768)}
-On the separate prospective primary external cohort (ds003768 resting run-2, $B=270$, $10$ training / $12$ untouched evaluation participants), the prespecified readout-by-representation interaction was positive: $D=+0.001711$ (95\% CI $[+0.000298,+0.003124]$, $p_t=0.02196$, exact sign-flip $p_{\mathrm{sf}}=0.01465$, $9/12$ positive participant contrasts). However, no allocation sign reversal occurred (\emph{interaction $\neq$ reversal}). Under the overlapping $B=180$ sensitivity (identical participant roles), $D=-0.000607$ (95\% CI $[-0.002606,+0.001392]$, $p_t=0.518$, $p_{\mathrm{sf}}=0.608$, $6/12$ positive). Across all five frozen ds003768 B270 negative controls (Table~\ref{tab:external_controls}), $D$ remained positive ($+0.00104$ to $+0.00338$), reinforcing that the interaction does not require intact temporal alignment or matched participant identity. On the exploratory music cohort (ds002725, $B=360/180$, $6$ training / $5$ evaluation, $N_3/N_6$ only), the minimum attainable exact two-sided sign-flip $p$-value is $0.0625$, and no allocation disagreement was established across the four historical ds003768/ds002725 designs.
+On the separate prospective primary external cohort (ds003768 resting run-2, $B=270$, $10$ training / $12$ untouched evaluation participants), the prespecified readout-by-representation interaction was positive: $D=+0.001711$ (95\% CI $[+0.000298,+0.003124]$, $p_t=0.02196$, exact sign-flip $p_{\mathrm{sf}}=0.01465$, $9/12$ positive contrasts). No allocation sign reversal occurred (\emph{interaction $\neq$ reversal}). Under the overlapping $B=180$ sensitivity (identical participant roles), $D=-0.000607$ (95\% CI $[-0.002606,+0.001392]$, $p_t=0.518$, $p_{\mathrm{sf}}=0.608$, $6/12$ positive), illustrating sensitivity to shorter observation windows. Across all five frozen ds003768 B270 negative controls (Table~\ref{tab:external_controls}, unadjusted diagnostics), $D$ remained positive ($+0.00104$ to $+0.00338$). On the exploratory shared-stimulus music cohort (ds002725, $B=360/180$, $6$ training / $5$ evaluation, $N_3/N_6$ only), minimum attainable two-sided $p_{\mathrm{sf}}=0.0625$, and no allocation disagreement was established across the four historical ds003768/ds002725 designs.
 
 \begin{table}[t]
 \centering
-\caption{Prospective ds003768 B270 ($n=12$) primary interaction $D$ and five temporal/mismatch controls.}
+\caption{Prospective ds003768 B270 ($n=12$) primary interaction $D$ and five temporal/mismatch controls. Control $p$-values are unadjusted negative-control diagnostics (distinct from Holm-adjusted secondary families).}
 \label{tab:external_controls}
 \footnotesize
-\setlength{\tabcolsep}{2.4pt}
+\setlength{\tabcolsep}{2.2pt}
 \begin{tabular}{@{}lrrrl@{}}
 \toprule
 Condition & $D$ & 95\% CI & $p_t / p_{\mathrm{sf}}$ & Pos. \\
@@ -172,31 +157,31 @@ Identity mism. & $+.00317$ & $[+.00167,+.00467]$ & $.0007/.0010$ & 11/12 \\
 \end{table}
 
 \subsection{RQ2: Temporal Specificity and \texorpdfstring{$\delta D$}{delta D} Decomposition}
-On the historical ds007216 reference, exact circular shifts reproduce the exploratory arithmetic ($31/36$ $G$ differences preserve direction, $23/36$ increase in magnitude, $6/6$ $A$-vs-$C$ magnitudes increase). Interaction $D$ rises from $+0.00840$ ($k=0$) to $+0.00997$ (full circular) and $+0.01005$ (restricted $k=9\dots 111$, excluding $\pm 16$\,s EEG history), while preferred labels persist ($N_9/N_3/N_6$).
+On the historical ds007216 reference, exact circular shifts reproduce the exploratory counts ($31/36$ $G$ differences preserve direction, $23/36$ increase in magnitude, $6/6$ $A$-vs-$C$ magnitudes increase). Interaction $D$ rises from $+0.00840$ ($k=0$) to $+0.00997$ (full circular) and $+0.01005$ (restricted $k=9\dots 111$), while preferred labels persist ($N_9/N_3/N_6$).
 
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\textwidth]{figures/fig2_temporal_and_delta_d.pdf}
-\caption{Temporal correspondence under restricted circular shifts ($k=9\dots 111$) across all six corrected design-seed runs on ds007216 B360 (dependent combinations of 2 conditions $\times$ 3 seeds). (A) Adaptive CBraMod $N_3$ temporal Pearson correlation before and after shifting. (B) Paired interaction $D$ increases in $6/6$ runs. (C) Joint three-seed participant-averaged decomposition $\delta D = \delta F_1 - \delta C_1$ with 95\% participant CIs crossing zero (descriptive contribution, not causal attribution).}
+\caption{Temporal correspondence under restricted circular shifts ($k=9\dots 111$) across all six corrected design-seed runs on ds007216 B360 (dependent combinations sharing the same $n=13$ evaluation participants). (A) Adaptive CBraMod $N_3$ temporal Pearson correlation before and after shifting. (B) Paired interaction $D$ increases in $6/6$ runs. (C) Joint three-seed participant-averaged decomposition $\delta D = \delta F_1 - \delta C_1$ with 95\% participant CIs crossing zero (descriptive contribution, not causal attribution).}
 \label{fig:temporal}
 \end{figure*}
 
-Across the six corrected faithful design-seed runs (Fig.~\ref{fig:temporal}), Adaptive CBraMod $N_3$ temporal Pearson $r$ drops from $\approx 0.019$ to $\approx 0.0004$ under restricted shifts, yet original expected-loss preferred labels persist in $6/6$ runs. The component counts are asymmetric: $D$ increases in $\mathbf{6/6}$ runs; signed $\Delta G_{F_1}$ increases in $\mathbf{4/6}$ runs (not $6/6$); $|\Delta G_{F_1}|$ increases in $\mathbf{4/6}$ runs; and $\Delta G_{C_1}$ decreases in $\mathbf{6/6}$ runs. Under $\delta D = \delta F_1 - \delta C_1$, the joint three-seed participant-averaged changes are $\delta D=+0.001402$, $\delta F_1=+0.000154$, and $\delta C_1=-0.001248$ (Fig.~\ref{fig:temporal}C; 95\% CIs cross zero for $\delta F_1$ and $\delta D$). Thus, the apparent rise in $D$ under disrupted temporal correspondence is driven descriptively ($89.0\%$) by changes in the conventional band-power baseline $C_1$ rather than uniform increases in CBraMod. Individual-shift preference frequencies remain variable across randomized joint shifts.
+Across the six dependent design-seed runs (Fig.~\ref{fig:temporal}), Adaptive CBraMod $N_3$ temporal Pearson $r$ drops from $\approx 0.019$ to $\approx 0.0004$ under restricted shifts, yet original expected-loss preferred labels persist in $6/6$ runs. Component counts are asymmetric: $D$ increases in $\mathbf{6/6}$ runs; signed $\Delta G_{F_1}$ increases in $\mathbf{4/6}$ runs; $|\Delta G_{F_1}|$ increases in $\mathbf{4/6}$ runs; and $\Delta G_{C_1}$ decreases in $\mathbf{6/6}$ runs. Under $\delta D = \delta F_1 - \delta C_1$, the joint three-seed participant-averaged changes are $\delta D=+0.001402$, $\delta F_1=+0.000154$, and $\delta C_1=-0.001248$ (Fig.~\ref{fig:temporal}C; 95\% CIs cross zero for $\delta F_1$ and $\delta D$). Thus, the shift-induced rise in $D$ is driven descriptively ($89.0\%$) by decreases in the conventional band-power baseline $C_1$ rather than uniform increases in CBraMod. Individual-shift preference frequencies remain variable across randomized joint shifts.
 
 \subsection{RQ3: Useful Reversals in Controlled Synthetic Regimes}
-Because real-data usefulness on ds007216 is weak ($0/90$ historical, $0/360$ seeded complete usefulness), real data alone cannot establish whether readout-induced reversals occur between genuinely useful predictors. Figure~\ref{fig:synthetic} summarizes six stringent useful reversal pairs from three distinct synthetic teacher--SNR settings. Directional relative regret reaches $5.75\%$. Two of the six pairs are explicitly offset-dependent (collapsing after removing participant feature offsets), whereas four persist under temporal signal. These pairs provide existence evidence, not six independent population replications.
+Figure~\ref{fig:synthetic} summarizes the six stringent useful reversal pairs from three distinct synthetic teacher--SNR settings (out of $120$ candidate pairs and $9$ useful pairs). Directional relative regret reaches $5.75\%$. Two reversals disappear after feature-offset removal (explicitly labeled \emph{offset-dependent}), while four survive both feature-offset removal and prediction centering.
 
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\textwidth]{figures/fig3_synthetic_reversals.pdf}
-\caption{Controlled synthetic existence evidence for useful readout-induced allocation reversals across six pairs from three distinct teacher--SNR settings. (A) Absolute gain difference $|G_a - G_b|$ before and after removing participant offsets; the two offset-dependent pairs are explicitly labeled. (B) Directional relative regret versus the optimal allocation under each readout (in percent).}
+\caption{Controlled synthetic existence evidence for useful readout-induced allocation reversals across six pairs from three distinct teacher--SNR settings ($120$ candidates, $9$ useful, $6$ reversals). (A) Absolute gain difference $|G_a - G_b|$ before and after feature-offset removal; the two offset-dependent pairs are explicitly labeled. (B) Directional relative regret versus the optimal allocation under each readout (in percent; maximum $5.75\%$).}
 \label{fig:synthetic}
 \end{figure*}
 
 \section{Discussion and Conclusion}
-Our audit yields three practical guidelines for EEG-to-fMRI benchmarking. First, \emph{report training-design sensitivity alongside participant bootstrap stability}: on ds007216, $91.3\%$ bootstrap retention coexisted with $0/3$ $N_9$ preference across every faithful nested re-draw. Second, \emph{pair interaction tests with component-level temporal controls}: $D$ increased in $6/6$ shifted runs primarily via decreases in $\Delta G_{C_1}$ ($\delta C_1=-0.001248$), not uniform increases in $F_1$. Third, \emph{separate interaction from preference reversal and report absolute usefulness}: prospective ds003768 B270 confirmed $D>0$ without an allocation reversal, and weak real-data prediction warrants caution against over-interpreting rankings over trivial baselines.
+Our audit yields three practical guidelines for EEG-to-fMRI benchmarking: (1) \emph{report training-design sensitivity alongside participant bootstrap stability}—$91.3\%$ bootstrap retention on ds007216 coexisted with $0/30$ $F_1$ and $0/120$ total $N_9$ selections under nested re-draws; (2) \emph{pair interaction tests with component-level temporal controls}—$D$ rose in $6/6$ shifted runs primarily via decreases in $\Delta G_{C_1}$ ($\delta C_1=-0.001248$), not uniform increases in $F_1$; and (3) \emph{separate interaction from preference reversal and report absolute usefulness}—prospective ds003768 B270 confirmed $D>0$ without an allocation reversal, and weak real-data prediction warrants caution against over-interpreting rankings over trivial baselines.
 
-\textbf{Limitations.} All ds007216 inference is conditional on the fixed $10$ training-core and $13$ evaluation participants ($n=13$). A prior prospective covariance-aware mitigation diagnostic failed qualification and is not claimed as a remedy. We make no universal claim regarding optimal participant-versus-duration allocation or foundation-model pretraining advantage.
+\textbf{Limitations.} All ds007216 inference is conditional on the fixed 10 training-core and 13 evaluation participants ($n=13$), and three design seeds characterize sensitivity rather than precise distribution quantiles. A prior prospective covariance-aware mitigation diagnostic failed qualification and is not claimed as a remedy. We make no universal claim regarding optimal participant-versus-duration allocation or foundation-model pretraining advantage.
 
 \section*{Generative AI Use Disclosure}
 An AI coding and writing assistant was used solely to assist with software audit verification, LaTeX formatting, figure rendering, and editorial drafting under researcher direction. All scientific claims, citations, equations, and numerical values were independently verified against authoritative primary records. No external manuscript uploads or unauthorized data transfers were performed.
