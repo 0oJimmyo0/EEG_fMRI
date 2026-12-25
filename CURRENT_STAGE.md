@@ -1,3 +1,14 @@
+# ICME-R17A-R COMPLETE — Statistical Audit, External Evidence & SPS Template Access Blocker Documented (STOP after ICME-R17A-R)
+
+**Completion record (2026-12-25):** executed `ICME-R17A-R` on `codex/t0-transfer` (PR #3; parent `20d52af`, external immutable `codex/t0-transfer-r11b@47f8bbe467dbe1e321363976159354eef9cc1f6d`).
+- **Official SPS `ieeeconf.cls` blocker (`R17AR_TEMPLATE_COMPLIANCE.md`):** `https://bit.ly/SPSpapertemplate` → Overleaf `xdqvgfmfghwj` requires interactive browser `.zip` download (`/download` HTTP 404). **NOT** claimed as SPS compliant; `IEEEtran.cls` marked strictly as interim build harness. Updated `icme-scientific-writing` skill to prevent future silent substitution.
+- **Statistical audit (`R17AR_STATISTICAL_REPORTING_AUDIT.md`):** fixed `p_t` vs `p_sf` mismatch; both paired-$t$ and exact sign-flip $p$-values reported everywhere.
+- **External evidence:** added quantitative `ds003768 B270` primary (`D=+0.001711`, CI `[+0.000298,+0.003124]`, `p_t=0.02196`, `p_sf=0.01465`, `9/12` pos, no reversal), `B180` sensitivity (`D=-0.000607`), and all 5 frozen controls (`Table 3`).
+- **Build:** **5 pages**, US Letter, **139-word abstract**, **0 `\resizebox`**, **0 Type 3 fonts**, **0 warnings**. Fresh peer review in `PEER_REVIEW_R17AR.md`.
+- **STOP after ICME-R17A-R.**
+
+---
+
 # ICME-R17A COMPLETE — Writing Skills, Evidence-Grounded Manuscript & First Anonymous Draft (STOP after ICME-R17A)
 
 **Completion record (2026-12-25):** executed `ICME-R17A` on `codex/t0-transfer` (PR #3; parent `976aa00`, external immutable `codex/t0-transfer-r11b@47f8bbe467dbe1e321363976159354eef9cc1f6d`).

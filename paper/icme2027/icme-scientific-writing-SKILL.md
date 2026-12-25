@@ -19,7 +19,10 @@ description: Project-specific scientific writing, evidence provenance, and ICME 
 - Omit internal stage codes, repository paths, and private identifiers from all manuscript prose, figures, tables, and captions.
 
 ## IEEE ICME 2027 Compliance
-- Exactly 6 pages maximum including references; US Letter; 10-pt main text; IEEE two-column conference layout.
+- **CRITICAL TEMPLATE RULE:** Must use the authentic official IEEE SPS `ieeeconf.cls` (`\documentclass[10pt,doubleanonymous]{ieeeconf}`) from `https://bit.ly/SPSpapertemplate` (Overleaf `xdqvgfmfghwj`). NEVER silently substitute `IEEEtran.cls` or claim SPS compliance with `IEEEtran.cls`.
+- Exactly 6 pages maximum including references; US Letter; 10-pt main text; two-column conference layout.
 - Anonymous submission: remove author names, affiliations, funding, and identifying self-references.
-- Abstract: ~100–150 words.
-- Include unnumbered Generative AI Use Disclosure before References if required by IEEE/SPS guidance (anonymized).
+- Abstract: ~100–150 words (target 125–145).
+- Do NOT use `\resizebox` to shrink table typography; use native template font sizes.
+- Always report both paired-$t$ (`p_t`) and exact sign-flip (`p_sf`) $p$-values explicitly when both are computed; never conflate them.
+- Include unnumbered Generative AI Use Disclosure before References (anonymized).

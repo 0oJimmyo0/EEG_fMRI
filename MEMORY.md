@@ -1,3 +1,11 @@
+## Latest: ICME-R17A-R COMPLETE (2026-12-25)
+- Branch `codex/t0-transfer` (PR #3); parent `20d52af`.
+- **Official SPS `ieeeconf.cls` blocker:** Overleaf `xdqvgfmfghwj` requires interactive browser download (`/download` 404); `IEEEtran.cls` used solely as interim harness (NOT SPS compliant).
+- Fixed `p_t`/`p_sf` mismatch; added `ds003768 B270` (`D=+0.001711`, `p_t=0.02196`, `p_sf=0.01465`, `9/12` pos) + `B180` (`-0.000607`) + 5 controls; removed all `\resizebox`; **139-word abstract, 5 pages, 0 Type 3**.
+- **STOP after ICME-R17A-R.**
+
+---
+
 ## Latest: ICME-R17A COMPLETE — First Anonymous IEEE ICME 2027 Draft (2026-12-25)
 - Branch `codex/t0-transfer` (PR #3); parent `976aa00`.
 - Installed pinned Markdown-only skills (`ml-paper-writing`, `scientific-writing`, `peer-review`) + custom `icme-scientific-writing`.
