@@ -193,3 +193,6 @@
 
 ## A2-S7C-R2 new storage accounting (2026-12-24)
 - New private stage `paper_a-a2s7cr2` (corrected CoMM selection records/controls, 420 outer models/logits/metas, 420 D1-D4-v2 cases/models, probe caches, audit/verification logs): **0.3600 GiB** (within <=4 GiB new storage cap); public R2 reports/scripts/receipts are public-safe source/JSON only. Historical stages `paper_a-a2s6b`, `paper_a-a2s7c`, `paper_a-a2s7a`, `paper_a-a2s7cr` verified unchanged byte-identical (`A2S7CR2_PRESERVATION_RECEIPT.json`).
+
+## A2-S8C new storage accounting (2026-12-25)
+- New private stage `paper_a-a2s8c` (`runs_cvx_v1` 140 cases, `calib_cvx_v1` 80 cases, `calib_neural_v1` 80 cases, sbatch scripts, logs): **38,607,616 B (0.0360 GiB)** (within `<=5.0 GiB` cap). Zero dataset downloads, zero reference transfers, zero package installs; historical `paper_a-a2s8b` stage verified byte-identical.
