@@ -1,3 +1,12 @@
+## Latest: ICME-R18 COMPLETE — Manuscript Rewrite & Data-Figure Redesign (2026-12-25)
+- Branch `codex/t0-transfer` (PR #3); parent `e7a74bd`.
+- Redesigned `fig1`, `fig2`, `fig3` via `render_r18_figures.py` (`render_r17a_figures.py` preserved): shaded unuseful regime, dot-and-mean strip plot, ordered N3/N6/N9 matrix, 4-term energy breakdown + shifted `r` badge, shaded `D>0` slopegraph, shared-y signed diverging dumbbell plot.
+- Rewrote title/abstract (`139`w)/intro with three-gate audit framing, added Pearson `r` unanimity (`N3>N6>N9`) & 4-term energy link, renamed `C_{rho=0.01}` -> `C_df`, cleaned Tables 1-2.
+- Clean-built **5-page main PDF** (`349K`, 1 full page headroom for future workflow Fig. 1) + **3-page supplement PDF** (`206K`) + **888K ZIP**: **0 warnings/errors/overfull, 0 Type 3, 0 hygiene hits**.
+- **STOP after ICME-R18.**
+
+---
+
 ## Latest: ICME-R17E COMPLETE — Final Polish & Anonymous Supplement (2026-12-25)
 - Branch `codex/t0-transfer` (PR #3); parent `4ea1af4`.
 - Fixed literal `**` in `main.tex` (line 109), updated Ooi et al. (2025) (`Nature` 644(8077):731-740, DOI `10.1038/s41586-025-09250-1`), added synthetic teacher equation & `2x10x6=120` derivation, fixed `Table S5` -> `Table S4`.

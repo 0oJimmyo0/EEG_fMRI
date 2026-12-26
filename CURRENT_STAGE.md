@@ -1,3 +1,10 @@
+## Current Stage: ICME-R18 COMPLETE (2026-12-25)
+- **Status:** `COMPLETE — READY_FOR_REVIEW_BEFORE_WORKFLOW_FIG1` (**Explicit STOP after ICME-R18**)
+- **Deliverables:** `paper/icme2027/render_r18_figures.py`, redesigned `figures/fig{1,2,3}*.{pdf,png}`, `R18_VISUAL_REVIEW_SHEET.png`, `main_anonymous_icme2027.pdf` (5p, 139w abstract), `supplement_anonymous_icme2027.pdf` (3p), `supplement_anonymous_icme2027.zip` (888K), `R18_VERIFICATION_LEDGER.md`, `FINAL_R18_REPORT.md`.
+- **Verification:** Unmodified official SPS `ieeeconf.cls` V1.1 (`77950d4b...`); 0 warnings/errors/overfull; 0 Type 3 fonts; 0 unembedded fonts; 0 hygiene hits.
+
+---
+
 ## Current Stage: ICME-R17E COMPLETE (2026-12-25)
 - **Status:** `COMPLETE — SUBMISSION_READY_WITH_DISCLOSED_LIMITATIONS` (**Explicit STOP after ICME-R17E**)
 - **Deliverables:** `paper/icme2027/main_anonymous_icme2027.pdf` (5p, 139-word abstract), `paper/icme2027/supplement_anonymous_icme2027.pdf` (3p), `paper/icme2027/supplement_anonymous_icme2027.zip` (719K), `PEER_REVIEW_R17E.md`, `R17E_VERIFICATION_LEDGER.md`, `FINAL_R17E_REPORT.md`.

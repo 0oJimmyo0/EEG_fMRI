@@ -8,7 +8,7 @@
 \renewcommand{\thetable}{S\arabic{table}}
 \renewcommand{\thefigure}{S\arabic{figure}}
 
-\title{Supplementary Material: When Readouts Disagree: Auditing Supervision Allocation in EEG-to-fMRI Prediction}
+\title{Supplementary Material: When Linear Probes Disagree: Auditing Data-Allocation Reliability in Cross-Modal EEG-to-fMRI Translation}
 
 \addauthor{Anonymous ICME Submission}{1}
 \addaffiliation{1}{Withheld for double-anonymous review}
@@ -52,7 +52,7 @@ All five linear readouts use training-only z-score standardization ($\mathrm{ddo
 \begin{itemize}
   \item \textbf{Adaptive CV ($A$):} 3-fold participant-grouped inner CV over 13 log-spaced $\alpha_{\mathrm{norm}} \in [10^{-7}, 10^5]$.
   \item \textbf{Historical CV ($H$):} Same inner CV restricted to the first 11 grid points ($[10^{-7}, 10^3]$).
-  \item \textbf{Matched df ($C_{\rho=0.01}$):} Penalty bisected to feature effective degrees of freedom $\mathrm{df} = 0.01\,n_{\mathrm{train}}$ ($3.6$ at $B=360$).
+  \item \textbf{Matched df ($C_{\mathrm{df}}$):} Penalty bisected to feature effective degrees of freedom $\mathrm{df} = 0.01\,n_{\mathrm{train}}$ ($3.6$ at $B=360$).
   \item \textbf{Fixed penalty ($F_{100}$):} Fixed $\alpha_{\mathrm{norm}} = 100$.
   \item \textbf{CV-1SE:} Largest $\alpha_{\mathrm{norm}}$ within one standard error of the minimum inner-CV loss.
 \end{itemize}
@@ -70,7 +70,7 @@ Table~\ref{tab:supp_designs} compares all six ds007216 B360 design variants, sep
 \toprule
 Design Variant & $\Delta G_{F_1,A-C}$ (mean) & $D$ (mean) & Per-Seed Preferred Labels \\
 \midrule
-Original R9B (seed $20261222$) & $+0.00433$ & $+0.00840$ & N9/N3/N6 \\
+Original historical ref. (seed $20261222$) & $+0.00433$ & $+0.00840$ & N9/N3/N6 \\
 CV-only (3 seeds) & $+0.00233$ & $+0.00618$ & s42: N6/N3;\ s1024: N6/N3;\ s3407: N6/N3 \\
 Alloc.-only indep.\ window (3 seeds) & $-0.00072$ & $+0.00168$ & s42: N3/N3;\ s1024: N6/N3;\ s3407: N3/N3 \\
 Joint indep.\ window (3 seeds) & $-0.00088$ & $+0.00148$ & s42: N3/N3;\ s1024: N6/N3;\ s3407: N6/N3 \\
@@ -111,7 +111,7 @@ Joint & 3407 & $+0.00049$ & $+0.00139$ & $+0.00090$ $[-0.00072,+0.00252]$ & $+0.
 \section{Synthetic Benchmark and Six Stringent Reversals}
 Using empirical ds007216 EEG feature matrices ($23 \times 120$), each teacher selects $k=4$ standardized, temporally demeaned features per representation mapped to $64$ ROIs via fixed SHA-256-seeded linear weights, normalized to global unit RMS ($S$). Residuals $E$ are globally unit-RMS draws with separable AR(1) temporal ($\phi=0.6$) and equicorrelated ROI ($\rho=0.4$) covariance (correlated) or i.i.d.\ Gaussian draws. Targets combine $Y = c_s S + c_e E$ with $c_s = \sqrt{\mathrm{SNR}/(1+\mathrm{SNR})}$, $c_e = \sqrt{1/(1+\mathrm{SNR})}$, and $\mathrm{SNR} \in \{0.0, 0.1, 0.5, 2.0\}$ (null, weak, moderate, strong).
 
-The $120$ candidate pair cells per intervention variant equal $2$ primary representations ($F_1, C_1$) $\times$ $10$ primary shared-mapping correlated conditions ($1$ null $+$ $3$ teachers $\times$ $3$ SNR strata) $\times$ $6$ readout pairs ($\binom{4}{2}=6$ among $A, C_{\rho=0.01}, F_{100}, \text{CV-1SE}$; excluding $H$). Table~\ref{tab:supp_reversals} lists all $6$ stringent useful reversal pairs in the original variant (all in $F_1$, shared mapping, correlated residuals; $5$ with $F_1$-planted teachers; $2$ offset-dependent, $4$ persisting after both feature-offset removal and prediction centering).
+The $120$ candidate pair cells per intervention variant equal $2$ primary representations ($F_1, C_1$) $\times$ $10$ primary shared-mapping correlated conditions ($1$ null $+$ $3$ teachers $\times$ $3$ SNR strata) $\times$ $6$ readout pairs ($\binom{4}{2}=6$ among $A, C_{\mathrm{df}}, F_{100}, \text{CV-1SE}$; excluding $H$). Table~\ref{tab:supp_reversals} lists all $6$ stringent useful reversal pairs in the original variant (all in $F_1$, shared mapping, correlated residuals; $5$ with $F_1$-planted teachers; $2$ offset-dependent, $4$ persisting after both feature-offset removal and prediction centering).
 
 \begin{table*}[t]
 \centering
@@ -125,9 +125,9 @@ Teacher & SNR & Readout Pair & Mechanism Class & $G_a$ & $G_b$ & Prefs ($a/b$) &
 \midrule
 common\_balanced & strong & $A$ vs.\ $F_{100}$ & temporal\_persistence & $+0.0165$ & $-0.0016$ & N9/N3 & Yes / Yes & $1.70\%$ \\
 $F_1$\_planted & moderate & $A$ vs.\ $F_{100}$ & temporal\_persistence & $+0.0200$ & $-0.0026$ & N9/N3 & Yes / Yes & $2.07\%$ \\
-$F_1$\_planted & strong & $A$ vs.\ $C_{\rho=0.01}$ & feature\_offset\_dep. & $+0.0134$ & $-0.0055$ & N6/N3 & No / No & $1.87\%$ \\
+$F_1$\_planted & strong & $A$ vs.\ $C_{\mathrm{df}}$ & feature\_offset\_dep. & $+0.0134$ & $-0.0055$ & N6/N3 & No / No & $1.87\%$ \\
 $F_1$\_planted & strong & $A$ vs.\ $F_{100}$ & feature\_offset\_dep. & $+0.0134$ & $-0.0058$ & N6/N3 & No / No & $1.87\%$ \\
-$F_1$\_planted & strong & $C_{\rho=0.01}$ vs.\ CV-1SE & temporal\_persistence & $-0.0055$ & $+0.0461$ & N3/N6 & Yes / Yes & $5.75\%$ \\
+$F_1$\_planted & strong & $C_{\mathrm{df}}$ vs.\ CV-1SE & temporal\_persistence & $-0.0055$ & $+0.0461$ & N3/N6 & Yes / Yes & $5.75\%$ \\
 $F_1$\_planted & strong & $F_{100}$ vs.\ CV-1SE & temporal\_persistence & $-0.0058$ & $+0.0461$ & N3/N6 & Yes / Yes & $5.75\%$ \\
 \bottomrule
 \end{tabular}
