@@ -1,0 +1,66 @@
+{
+  "schema_version": "paper_a_a3_4r_frozen_protocol_v1",
+  "status": "FROZEN_BEFORE_NEW_OUTCOMES",
+  "date": "2026-12-26",
+  "branch": "codex/acmmm-audit",
+  "starting_head": "8370066625e8f8b33a340ce431a78ace386aa624",
+  "SEEDS": [42, 1027, 3407, 67, 666],
+  "comm_pool_map": {
+    "42": "seed42",
+    "1027": "seed1042",
+    "3407": "seed2042",
+    "67": "seed3042",
+    "666": "seed4042"
+  },
+  "official_references": {
+    "SynIB": {"url": "https://github.com/kkontras/SynIB", "commit": "3f3d3b86b7487a51175fe362e3b911ddd4c06e16"},
+    "CoMM": {"url": "https://github.com/Duplums/CoMM", "commit": "f1fc87f889892ac6d61ee31659e0f1c46c249d58"},
+    "PID": {"url": "https://github.com/pliang279/PID", "commit": "a4d9eef88a389da8ac75bd6376c76404988332d0"}
+  },
+  "gate1_statistical_audit": {
+    "target": "All 420 saved A3-4 .npz outputs",
+    "checks": ["independent temp refit (xatol=1e-10)", "raw/cal D_arch, U_A, U_B, M_A, M_B, D_mask", "direct INTACT_L2 contrasts", "per-mapping, LOMO, LOSO sensitivity"]
+  },
+  "gate2_penalty_boundary_correction": {
+    "expanded_penalty_grid": [0.0001, 0.001, 0.01, 0.1, 1.0, 10.0],
+    "lr_grid": [1e-3, 3e-3],
+    "methods": ["MASKED_GKL", "INTACT_GKL", "INTACT_L2"],
+    "cremad": {"budget": "B_full", "mappings": ["G0_valence_arousal", "G1_approach_withdraw", "G2_valence_split_alt"], "tasks": ["Task_A", "Task_B"], "n_cells": 90},
+    "comm": {
+      "budgets": ["B1026", "B8190"],
+      "mappings": ["M0_contig", "M1_strided"],
+      "tasks": ["Task_A", "Task_B"],
+      "val_split": "Strictly image-disjoint val_sel vs val_cal (union of validation image IDs partitioned 50/50 deterministically; zero source-image overlap within OR across modalities!)",
+      "n_cells": 120
+    },
+    "p_destroy": 0.20,
+    "max_epochs": 100,
+    "patience": 20,
+    "batch_size": 256,
+    "wd": 1e-4,
+    "note": "Do NOT expand grid adaptively after observing evaluation outcomes."
+  },
+  "gate3_representation_noise_pilot": {
+    "domain": "CoMM frozen embeddings (seed42..seed4042)",
+    "budget": "B8190",
+    "mappings": ["M0_contig", "M1_strided"],
+    "tasks": ["Task_A", "Task_B"],
+    "models": ["NL_ADD", "CONCAT"],
+    "noise_sigmas_std_units": [0.0, 0.5, 1.0, 1.5, 2.0],
+    "corruption_rule": "Independent i.i.d. Gaussian noise N(0, sigma^2) added in train-standardized feature units to fit, val_sel, and eval features identically using reproducible per-seed RNG streams. Keep clean pairs, labels, and split identities fixed.",
+    "n_cells": 200
+  },
+  "inference": {
+    "cremad_unit": "14 unseen development_assess speakers (df=13)",
+    "comm_unit": "5 paired generation pools SEEDS=[42,1027,3407,67,666] (df=4)",
+    "margin_nats": 0.01,
+    "alpha": 0.05
+  },
+  "resource_caps": {
+    "cpu_core_hours": 60.0,
+    "a6000_gpu_hours": 10.0,
+    "max_concurrent_gpus": 2,
+    "ram_gib": 64.0,
+    "storage_gib": 5.0
+  }
+}
