@@ -1,0 +1,285 @@
+{
+  "schema": "cmj-pbasy-final-verification-receipt-v1",
+  "generated_utc": "2026-12-26T20:46:21Z",
+  "campaign": "ACM MM 2027 Paper B PB-ASY0-PB-ASY1 Replay-Free Asynchronous Multimodal Perception",
+  "stage_status": {
+    "PB-ASY0": "VERIFIED",
+    "PB-ASY1": "VERIFIED",
+    "campaign": "COMPLETE_VERIFIED"
+  },
+  "protocol_sha256": "8260604a1549ca76a9104708468df55e5c46cfcebe11fc61dd51ce3b01f223a5",
+  "base_head": "746c447d09f8c399f467fab255603631665c5117",
+  "protocol_freeze_commit": "0374cdf",
+  "historical_evidence_preserved": [
+    "PB-N1 through PB-L1"
+  ],
+  "PB_ASY0": {
+    "status": "VERIFIED",
+    "chronological_float64_max_abs": 1.343092304040283e-13,
+    "chronological_float32_max_abs": 2.2088600401537484e-07,
+    "violations": 0,
+    "gradient_parity_max_abs": 4.163336344337e-17,
+    "edge_cases_passed": true,
+    "corruption_invariance": true,
+    "independent_verifier_status": "VERIFIED",
+    "independent_float64_violations": 0,
+    "independent_float32_violations": 0
+  },
+  "PB_ASY1": {
+    "status": "VERIFIED",
+    "checks_passed": 12,
+    "checks_total": 12,
+    "failure_count": 0,
+    "max_errors": {
+      "stored_logit_metric_reconstruction_max_abs": 0.0,
+      "independent_rep_logits_max_abs": 0.0,
+      "independent_m5_vs_m7_max_abs": 3.0517578125e-05,
+      "independent_corruption_invariance_max_abs": 0.0,
+      "benchmark_reconstruction_max_abs": 0.0,
+      "public_aggregate_reconstruction_max_abs": 0.0
+    },
+    "coverage": {
+      "representative_trajectories": 140,
+      "arms": 7,
+      "regimes": 7,
+      "seeds": 5,
+      "rotations": 4,
+      "eval_metric_reconstructions": 4165,
+      "checkpoint_count": 100
+    },
+    "precheck_status": "PASSED",
+    "precheck_tests_passed": 5,
+    "checkpoint_count": 100,
+    "evaluation_configs": 140,
+    "evaluation_metric_reconstructions": 4165,
+    "failure_history_preserved": "acmmm/paper_b/pbasy1/CMJ_PBASY1_CHECKER_FAILURE_RECORD.json",
+    "tolerance_relaxation": false
+  },
+  "resource_accounting": {
+    "schema": "cmj-pbasy-resource-accounting-v1",
+    "generated_utc": "2026-12-26T20:46:21Z",
+    "campaign": "PB-ASY0-PB-ASY1 Replay-Free Asynchronous Multimodal Perception",
+    "protocol_sha256": "8260604a1549ca76a9104708468df55e5c46cfcebe11fc61dd51ce3b01f223a5",
+    "gpu_hours_a6000": {
+      "total": 1.418333,
+      "cap": 10.0,
+      "utilization_fraction": 0.141833,
+      "max_concurrent_campaign": 2,
+      "max_concurrent_cap": 2,
+      "breakdown": {
+        "profile_15533380": 0.004444,
+        "training_array_15533395_20_tasks": 1.021944,
+        "eval_array_15533882_20_tasks": 0.089444,
+        "benchmark_array_15533883_20_tasks": 0.169444,
+        "verify_failed_15534011": 0.005278,
+        "verify_failed_15534031": 0.054444,
+        "debug_failed_15534041": 0.000278,
+        "debug_cancelled_15534042": 0.0,
+        "debug_cancelled_15534060": 0.009722,
+        "debug_gpu_15534071": 0.001667,
+        "verify_final_15534085": 0.061667
+      }
+    },
+    "cpu_core_hours": {
+      "total": 5.723333,
+      "cap": 60.0,
+      "utilization_fraction": 0.095389,
+      "slurm_allocated": 5.673333,
+      "local_conservative": 0.05,
+      "breakdown": {
+        "profile_15533380": 0.017778,
+        "training_15533395": 4.087778,
+        "eval_15533882": 0.357778,
+        "bench_15533883": 0.677778,
+        "verify_failed1": 0.021111,
+        "verify_failed2": 0.217778,
+        "debug_jobs": 0.046667,
+        "verify_final": 0.246667,
+        "local_conservative": 0.05
+      },
+      "notes": "All Slurm attempts including failed/cancelled/debug counted from sacct elapsed*allocated CPUs; local CPU includes ASY0 production/independent checks, prechecks/unit tests, aggregation and debug scripts (conservative 0.05 core-h)."
+    },
+    "new_private_storage_bytes": 2110019992,
+    "new_private_storage_cap": 10000000000,
+    "private_utilization_fraction": 0.211002,
+    "downloads_bytes": 0,
+    "downloads_cap": 0,
+    "reference_source_bytes_transient": 28484,
+    "reference_source_bytes_cap": 50000000,
+    "public_additions_bytes_estimate": 3940623,
+    "public_additions_cap": 20000000,
+    "attempts": [
+      {
+        "job_id": "15533380",
+        "name": "pbasy-prof",
+        "state": "COMPLETED",
+        "gpus": 1,
+        "cpus": 4,
+        "elapsed_seconds": 16,
+        "gpu_hours": 0.004444,
+        "cpu_core_hours": 0.017778
+      },
+      {
+        "job_id": "15533395",
+        "name": "pbasy-train",
+        "state": "COMPLETED",
+        "array_tasks": 20,
+        "gpus_per_task": 1,
+        "cpus_per_task": 4,
+        "elapsed_seconds_sum": 3679,
+        "gpu_hours": 1.021944,
+        "cpu_core_hours": 4.087778
+      },
+      {
+        "job_id": "15533882",
+        "name": "pbasy-eval",
+        "state": "COMPLETED",
+        "array_tasks": 20,
+        "gpus_per_task": 1,
+        "cpus_per_task": 4,
+        "elapsed_seconds_sum": 322,
+        "gpu_hours": 0.089444,
+        "cpu_core_hours": 0.357778
+      },
+      {
+        "job_id": "15533883",
+        "name": "pbasy-bench",
+        "state": "COMPLETED",
+        "array_tasks": 20,
+        "gpus_per_task": 1,
+        "cpus_per_task": 4,
+        "elapsed_seconds_sum": 610,
+        "gpu_hours": 0.169444,
+        "cpu_core_hours": 0.677778
+      },
+      {
+        "job_id": "15534011",
+        "name": "pbasy-verify",
+        "state": "FAILED",
+        "gpus": 1,
+        "cpus": 4,
+        "elapsed_seconds": 19,
+        "gpu_hours": 0.005278,
+        "cpu_core_hours": 0.021111,
+        "note": "device-index checker bug"
+      },
+      {
+        "job_id": "15534031",
+        "name": "pbasy-verify",
+        "state": "FAILED",
+        "gpus": 1,
+        "cpus": 4,
+        "elapsed_seconds": 196,
+        "gpu_hours": 0.054444,
+        "cpu_core_hours": 0.217778,
+        "note": "checker logic/nondeterminism; no tolerance relaxation"
+      },
+      {
+        "job_id": "15534041",
+        "name": "pbasy-dbg",
+        "state": "FAILED",
+        "gpus": 1,
+        "cpus": 4,
+        "elapsed_seconds": 1,
+        "gpu_hours": 0.000278,
+        "cpu_core_hours": 0.001111,
+        "note": "bad /tmp path"
+      },
+      {
+        "job_id": "15534042",
+        "name": "pbasy-dbg",
+        "state": "CANCELLED",
+        "gpus": 1,
+        "cpus": 0,
+        "elapsed_seconds": 0,
+        "gpu_hours": 0.0,
+        "cpu_core_hours": 0.0
+      },
+      {
+        "job_id": "15534060",
+        "name": "pbasy-dbgrep",
+        "state": "CANCELLED",
+        "gpus": 1,
+        "cpus": 4,
+        "elapsed_seconds": 35,
+        "gpu_hours": 0.009722,
+        "cpu_core_hours": 0.038889
+      },
+      {
+        "job_id": "15534071",
+        "name": "pbasy-dbggpu",
+        "state": "COMPLETED",
+        "gpus": 1,
+        "cpus": 4,
+        "elapsed_seconds": 6,
+        "gpu_hours": 0.001667,
+        "cpu_core_hours": 0.006667,
+        "note": "deterministic GPU debug confirmed exact 0.0"
+      },
+      {
+        "job_id": "15534085",
+        "name": "pbasy-verify",
+        "state": "COMPLETED",
+        "gpus": 1,
+        "cpus": 4,
+        "elapsed_seconds": 222,
+        "gpu_hours": 0.061667,
+        "cpu_core_hours": 0.246667,
+        "note": "final VERIFIED 12/12"
+      },
+      {
+        "name": "local_CPU_ASY0_prechecks_aggregation_debug",
+        "state": "COMPLETED",
+        "gpu_hours": 0.0,
+        "cpu_core_hours_conservative": 0.05
+      }
+    ],
+    "accounting_note": "All attempts including failed/cancelled/debug jobs counted; profile before full; synthetic delivery delays distinct from measured A6000 execution overhead; no downloads; private payloads under authorized pbasy private root only.",
+    "public_additions_utilization_fraction": 0.197031
+  },
+  "public_hygiene": {
+    "no_private_payloads_committed": true,
+    "no_participant_ids_in_public_machine_results": true,
+    "no_labels_tensors_weights_logits_credentials_logs_committed": true,
+    "private_root_untracked": true,
+    "public_additions_bytes_measured": 3940623,
+    "public_additions_cap_bytes": 20000000
+  },
+  "file_sha256": {
+    "protocol": "8260604a1549ca76a9104708468df55e5c46cfcebe11fc61dd51ce3b01f223a5",
+    "source_correspondence": "91783c30a3811bfdee182f24f818e8105c4d11b1e8db200c1774cc60bdbf9cd5",
+    "profile_receipt": "c4e299ba51b1a87a984976809a3a127e8d53b74fbe3dcbb7616151891928c503",
+    "checklist": "434847239fe8142f6accb9253741e582f56ee81212281e49f7f40e8076272781",
+    "execution_state": "90979c2345ca33acc4b3ce3ea284f26d8ea147677607f814ab19391d8b8af432",
+    "job_manifest": "ddcacbcc858fbd984180c72395cb8f677abef74cd7f515f4da36bb5a47752b93",
+    "resource_ledger": "5cdd18f7b3fd6d2a2315b7cd948e353e8ebc62ae580a58776b72686a61d8fc19",
+    "progress_record": "b5420e88f87cba922b1963cdb92b6647208d6c12a0f906d81ef577fb2a9b7582",
+    "asy0_results": "4c37b90e60309a42d925b61922505d5828f955b2dbba28d6c0f27c342714c377",
+    "asy0_report": "0d450aae5c54e9728d367d0dcf17f242aeabc00b3fc84f9a797e78a7dfb3aaa0",
+    "asy0_independent_receipt": "aeb9cd0a232b1b2ebdb0bdab114d64a4292c9dab5c1d9b2c48d074929a5e5833",
+    "asy1_precheck_receipt": "aa3e76fc879969abd4f3337e018b3476576716bd53950fc72c37c2c226c62f03",
+    "asy1_results": "102abd336efe64cffa43316e10a658df40ec5f1092a38eca16f7c80d3c319e30",
+    "asy1_report": "fc787d40a795843c116b8126d521d30963f02e7f1086ad27669ec74c9692f268",
+    "asy1_independent_receipt": "d4033c9973ed3afaed713111c8dcfc4f456abc8071be4e16abe933c42bb51de2",
+    "asy1_checker_failure_record": "5588aa5120e9412fa0033a1573f45c05cec1af5cccceeb13c53d5f9ea982c8e4",
+    "public_results": "fa7791dbf32013c180f62866fa35cd009eae4ea8b1f655d89f14f589cc792b16",
+    "comparison_csv": "ba1deb2227a2af856968fcc6cab2f36fea3f6386d18c73ff55d569453f5499a4",
+    "consolidated_report": "fc34708ca5be172588a27ff90c48e4796c4b9db661b23ca3380bce00c3194cde",
+    "resource_accounting": "a056bcabbde68c2c133925109594006c1eaa843cefc16b064b47cf5db3731536",
+    "progress_tracker": "eedc695393905b92e3bb04e3a0db1d512a0aa749d71ed2c35a4e28ad9b871f36",
+    "memory": "db78bfac1bbac2c60f6cfbfa09ee4da2d010e41fa47a4fe51914b55007e0b461",
+    "agents": "7ae535155ce993830574dd63ced034d03a791300645eff4d593c92f0197ed666"
+  },
+  "deliverables": {
+    "consolidated_report": "acmmm/paper_b/PB_ASY0_PB_ASY1_CONSOLIDATED_FINAL_REPORT.md",
+    "results": "acmmm/paper_b/PB_ASY0_PB_ASY1_RESULTS.json",
+    "comparison_csv": "acmmm/paper_b/CMJ_PBASY1_COMPARISON_TABLE.csv",
+    "resource_accounting": "acmmm/paper_b/CMJ_PBASY_RESOURCE_ACCOUNTING.json",
+    "independent_receipts": [
+      "acmmm/paper_b/pbasy0/CMJ_PBASY0_INDEPENDENT_VERIFICATION_RECEIPT.json",
+      "acmmm/paper_b/pbasy1/CMJ_PBASY1_INDEPENDENT_VERIFICATION_RECEIPT.json"
+    ]
+  },
+  "final_git_closeout": "Final commit/push and remote HEAD equality verified in completion response; public tree public-safe only.",
+  "stop": "STOP AFTER PB-ASY1; no ASY2, external acquisition, architecture search, hyperparameter tuning, test access or subsequent experiments."
+}

@@ -1,11 +1,208 @@
 {
   "schema": "cmj-pbasy-execution-state-v1",
-  "updated_utc": "2026-12-26T19:36:49Z",
+  "updated_utc": "2026-12-26T20:45:23Z",
   "stage": "PB-ASY1",
-  "status": "TRAINING_IN_PROGRESS",
+  "status": "COMPLETE_VERIFIED_PENDING_FINAL_COMMIT_PUSH",
   "base_head": "746c447d09f8c399f467fab255603631665c5117",
   "protocol_sha256": "8260604a1549ca76a9104708468df55e5c46cfcebe11fc61dd51ce3b01f223a5",
-  "next_action": "Await training array 15533395 completion (100 checkpoints), then launch eval and benchmark arrays (max 2 concurrent A6000), aggregate, run independent checker, closeout.",
+  "next_action": "Final commit/push public-safe report/results/receipts/governance; verify remote HEAD equals local HEAD; STOP after PB-ASY1.",
   "ASY0_status": "VERIFIED",
-  "blockers": []
+  "ASY1_status": "COMPLETE_VERIFIED_PENDING_FINAL_COMMIT_PUSH",
+  "independent_checker": {
+    "status": "VERIFIED",
+    "checks_passed": 12,
+    "checks_total": 12,
+    "failure_count": 0
+  },
+  "blockers": [],
+  "resources": {
+    "schema": "cmj-pbasy-resource-accounting-v1",
+    "generated_utc": "2026-12-26T20:45:23Z",
+    "campaign": "PB-ASY0-PB-ASY1 Replay-Free Asynchronous Multimodal Perception",
+    "protocol_sha256": "8260604a1549ca76a9104708468df55e5c46cfcebe11fc61dd51ce3b01f223a5",
+    "gpu_hours_a6000": {
+      "total": 1.418333,
+      "cap": 10.0,
+      "utilization_fraction": 0.141833,
+      "max_concurrent_campaign": 2,
+      "max_concurrent_cap": 2,
+      "breakdown": {
+        "profile_15533380": 0.004444,
+        "training_array_15533395_20_tasks": 1.021944,
+        "eval_array_15533882_20_tasks": 0.089444,
+        "benchmark_array_15533883_20_tasks": 0.169444,
+        "verify_failed_15534011": 0.005278,
+        "verify_failed_15534031": 0.054444,
+        "debug_failed_15534041": 0.000278,
+        "debug_cancelled_15534042": 0.0,
+        "debug_cancelled_15534060": 0.009722,
+        "debug_gpu_15534071": 0.001667,
+        "verify_final_15534085": 0.061667
+      }
+    },
+    "cpu_core_hours": {
+      "total": 5.723333,
+      "cap": 60.0,
+      "utilization_fraction": 0.095389,
+      "slurm_allocated": 5.673333,
+      "local_conservative": 0.05,
+      "breakdown": {
+        "profile_15533380": 0.017778,
+        "training_15533395": 4.087778,
+        "eval_15533882": 0.357778,
+        "bench_15533883": 0.677778,
+        "verify_failed1": 0.021111,
+        "verify_failed2": 0.217778,
+        "debug_jobs": 0.046667,
+        "verify_final": 0.246667,
+        "local_conservative": 0.05
+      },
+      "notes": "All Slurm attempts including failed/cancelled/debug counted from sacct elapsed*allocated CPUs; local CPU includes ASY0 production/independent checks, prechecks/unit tests, aggregation and debug scripts (conservative 0.05 core-h)."
+    },
+    "new_private_storage_bytes": 2110019992,
+    "new_private_storage_cap": 10000000000,
+    "private_utilization_fraction": 0.211002,
+    "downloads_bytes": 0,
+    "downloads_cap": 0,
+    "reference_source_bytes_transient": 28484,
+    "reference_source_bytes_cap": 50000000,
+    "public_additions_bytes_estimate": 0,
+    "public_additions_cap": 20000000,
+    "attempts": [
+      {
+        "job_id": "15533380",
+        "name": "pbasy-prof",
+        "state": "COMPLETED",
+        "gpus": 1,
+        "cpus": 4,
+        "elapsed_seconds": 16,
+        "gpu_hours": 0.004444,
+        "cpu_core_hours": 0.017778
+      },
+      {
+        "job_id": "15533395",
+        "name": "pbasy-train",
+        "state": "COMPLETED",
+        "array_tasks": 20,
+        "gpus_per_task": 1,
+        "cpus_per_task": 4,
+        "elapsed_seconds_sum": 3679,
+        "gpu_hours": 1.021944,
+        "cpu_core_hours": 4.087778
+      },
+      {
+        "job_id": "15533882",
+        "name": "pbasy-eval",
+        "state": "COMPLETED",
+        "array_tasks": 20,
+        "gpus_per_task": 1,
+        "cpus_per_task": 4,
+        "elapsed_seconds_sum": 322,
+        "gpu_hours": 0.089444,
+        "cpu_core_hours": 0.357778
+      },
+      {
+        "job_id": "15533883",
+        "name": "pbasy-bench",
+        "state": "COMPLETED",
+        "array_tasks": 20,
+        "gpus_per_task": 1,
+        "cpus_per_task": 4,
+        "elapsed_seconds_sum": 610,
+        "gpu_hours": 0.169444,
+        "cpu_core_hours": 0.677778
+      },
+      {
+        "job_id": "15534011",
+        "name": "pbasy-verify",
+        "state": "FAILED",
+        "gpus": 1,
+        "cpus": 4,
+        "elapsed_seconds": 19,
+        "gpu_hours": 0.005278,
+        "cpu_core_hours": 0.021111,
+        "note": "device-index checker bug"
+      },
+      {
+        "job_id": "15534031",
+        "name": "pbasy-verify",
+        "state": "FAILED",
+        "gpus": 1,
+        "cpus": 4,
+        "elapsed_seconds": 196,
+        "gpu_hours": 0.054444,
+        "cpu_core_hours": 0.217778,
+        "note": "checker logic/nondeterminism; no tolerance relaxation"
+      },
+      {
+        "job_id": "15534041",
+        "name": "pbasy-dbg",
+        "state": "FAILED",
+        "gpus": 1,
+        "cpus": 4,
+        "elapsed_seconds": 1,
+        "gpu_hours": 0.000278,
+        "cpu_core_hours": 0.001111,
+        "note": "bad /tmp path"
+      },
+      {
+        "job_id": "15534042",
+        "name": "pbasy-dbg",
+        "state": "CANCELLED",
+        "gpus": 1,
+        "cpus": 0,
+        "elapsed_seconds": 0,
+        "gpu_hours": 0.0,
+        "cpu_core_hours": 0.0
+      },
+      {
+        "job_id": "15534060",
+        "name": "pbasy-dbgrep",
+        "state": "CANCELLED",
+        "gpus": 1,
+        "cpus": 4,
+        "elapsed_seconds": 35,
+        "gpu_hours": 0.009722,
+        "cpu_core_hours": 0.038889
+      },
+      {
+        "job_id": "15534071",
+        "name": "pbasy-dbggpu",
+        "state": "COMPLETED",
+        "gpus": 1,
+        "cpus": 4,
+        "elapsed_seconds": 6,
+        "gpu_hours": 0.001667,
+        "cpu_core_hours": 0.006667,
+        "note": "deterministic GPU debug confirmed exact 0.0"
+      },
+      {
+        "job_id": "15534085",
+        "name": "pbasy-verify",
+        "state": "COMPLETED",
+        "gpus": 1,
+        "cpus": 4,
+        "elapsed_seconds": 222,
+        "gpu_hours": 0.061667,
+        "cpu_core_hours": 0.246667,
+        "note": "final VERIFIED 12/12"
+      },
+      {
+        "name": "local_CPU_ASY0_prechecks_aggregation_debug",
+        "state": "COMPLETED",
+        "gpu_hours": 0.0,
+        "cpu_core_hours_conservative": 0.05
+      }
+    ],
+    "accounting_note": "All attempts including failed/cancelled/debug jobs counted; profile before full; synthetic delivery delays distinct from measured A6000 execution overhead; no downloads; private payloads under authorized pbasy private root only."
+  },
+  "private_root": "/panfs/accrepfs.vampire/data/neurogroup/mingyangjiang/EEGxPlore/acmmm-data/paper-b/pbasy/",
+  "final_deliverables": [
+    "acmmm/paper_b/PB_ASY0_PB_ASY1_CONSOLIDATED_FINAL_REPORT.md",
+    "acmmm/paper_b/PB_ASY0_PB_ASY1_RESULTS.json",
+    "acmmm/paper_b/CMJ_PBASY1_COMPARISON_TABLE.csv",
+    "acmmm/paper_b/CMJ_PBASY_FINAL_VERIFICATION_RECEIPT.json",
+    "acmmm/paper_b/CMJ_PBASY_RESOURCE_ACCOUNTING.json",
+    "acmmm/paper_b/pbasy/CMJ_PBASY_CHECKLIST.json"
+  ]
 }

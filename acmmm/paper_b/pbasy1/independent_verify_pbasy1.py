@@ -50,6 +50,9 @@ def main():
     ap.add_argument("--device", default="cuda")
     args = ap.parse_args()
     torch.set_num_threads(4)
+    torch.use_deterministic_algorithms(True)
+    torch.backends.cuda.matmul.allow_tf32 = False
+    torch.backends.cudnn.allow_tf32 = False
     if torch.backends.cudnn.is_available():
         torch.backends.cudnn.deterministic = True; torch.backends.cudnn.benchmark = False
     device = torch.device(args.device if (torch.cuda.is_available() or args.device == "cpu") else "cpu")
@@ -84,7 +87,7 @@ def main():
                 if meta.get("protocol_sha256") != ic.PROTOCOL_SHA: ck_ok = False
                 if int(meta.get("method", -1)) != method or int(meta.get("rotation", -1)) != r or int(meta.get("seed", -1)) != seed: ck_ok = False
                 if int(meta.get("epochs", -1)) != 20 or int(meta.get("seed", -1)) != seed: ck_ok = False
-                if sorted(meta.get("backbone_train_participants", [])) != all_train: ck_ok = False
+                if sorted(meta.get("backbone_train_participants", []), key=ic.pnum) != all_train: ck_ok = False
                 if set(meta.get("backbone_train_participants", [])) & (eval_ids | fit_ids): ck_ok = False
                 exp_updates = 20 * sum(int(math.ceil(ic.EXPECTED_T[ic.pnum(x)] / 128.0)) for x in all_train)
                 if int(meta.get("updates", -1)) != exp_updates: ck_ok = False
@@ -357,7 +360,7 @@ def main():
                         agg_ok = False; continue
                     dv = np.asarray(diffs, dtype=np.float64)
                     for g, e in ((float(np.mean(dv)), st.get("mean_difference")),
-                                 (float(np.mean(dv > 0)), st.get("positive_count"))):
+                                 (int(np.count_nonzero(dv > 0)), st.get("positive_count"))):
                         if e is None or not plain_close(g, e):
                             agg_ok = False
                             if len(agg_bad) < 5: agg_bad.append(("pair", reg, key, mk, g, e))

@@ -1,0 +1,50 @@
+{
+  "schema": "cmj-pbasy1-checker-failure-record-v1",
+  "generated_utc": "2026-12-26T20:45:23Z",
+  "stage": "PB-ASY1 verification",
+  "attempts": [
+    {
+      "attempt": 1,
+      "job_id": "15534011",
+      "status": "FAILED",
+      "failure": "independent checker device-index bug: CPU visual tensor index_select with CUDA index in own_core",
+      "resolution": "moved origin index to CPU before visual index_select; rerun",
+      "private_log": "pbasy/jobs/verify_pbasy1_failed_device_idx.log"
+    },
+    {
+      "attempt": 2,
+      "job_id": "15534031",
+      "status": "FAILED",
+      "checks_passed": 9,
+      "checks_total": 12,
+      "failure_count": 3,
+      "failures": [
+        "checkpoint backbone_train comparison used lexical instead of participant-number ordering",
+        "representative independent logits tolerance failed because checker did not enable deterministic GPU algorithms/cuDNN deterministic as production did",
+        "public pairwise positive_count compared fraction instead of integer count"
+      ],
+      "resolution": "checker logic bugs fixed (numeric-order compare; integer count); checker set torch.use_deterministic_algorithms(True), cuDNN deterministic=True, benchmark=False, TF32 disabled matching production; no production outputs or tolerances changed.",
+      "private_log": "pbasy/jobs/verify_pbasy1_failed_nd_ckpt_v2.log"
+    },
+    {
+      "attempt": 3,
+      "job_id": "15534085",
+      "status": "VERIFIED",
+      "checks_passed": 12,
+      "checks_total": 12,
+      "failure_count": 0,
+      "max_errors": {
+        "stored_logit_metric_reconstruction_max_abs": 0.0,
+        "independent_rep_logits_max_abs": 0.0,
+        "independent_m5_vs_m7_max_abs": 3.0517578125e-05,
+        "independent_corruption_invariance_max_abs": 0.0,
+        "benchmark_reconstruction_max_abs": 0.0,
+        "public_aggregate_reconstruction_max_abs": 0.0
+      },
+      "private_log": "pbasy/jobs/verify_pbasy1.log"
+    }
+  ],
+  "final_status": "VERIFIED",
+  "tolerance_relaxation": false,
+  "notes": "All failures preserved privately and reported; final independent representative logits/statistics exact 0.0; method5 vs method7 max abs 3.0518e-5 within frozen float32 tolerance; corruption/benchmark/public aggregate reconstruction 0.0."
+}

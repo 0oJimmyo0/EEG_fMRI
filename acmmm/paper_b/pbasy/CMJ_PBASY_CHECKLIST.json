@@ -1,6 +1,6 @@
 {
   "schema": "cmj-pbasy-checklist-v1",
-  "generated_utc": "2026-12-26T19:36:49Z",
+  "generated_utc": "2026-12-26T20:45:23Z",
   "campaign": "PB-ASY0-PB-ASY1 Replay-Free Asynchronous Multimodal Perception",
   "base_head": "746c447d09f8c399f467fab255603631665c5117",
   "protocol_sha256": "8260604a1549ca76a9104708468df55e5c46cfcebe11fc61dd51ce3b01f223a5",
@@ -13,38 +13,43 @@
     },
     "source_reference_inspection": {
       "status": "COMPLETE",
-      "evidence": "CMJ_PBASY_SOURCE_CORRESPONDENCE.md; full commit hashes recorded"
+      "evidence": "CMJ_PBASY_SOURCE_CORRESPONDENCE.md complete hashes"
     },
     "ASY0_mathematical_synthetic": {
       "status": "VERIFIED",
-      "evidence": "pbasy0 results/independent receipt 0 violations"
+      "evidence": "pbasy0 results + independent receipt 0 violations; gradients ~1e-16"
     },
     "PRECHECK_short_sequence_gradient": {
       "status": "PASSED",
-      "evidence": "pbasy1/CMJ_PBASY1_PRECHECK_RECEIPT.json"
+      "evidence": "pbasy1/CMJ_PBASY1_PRECHECK_RECEIPT.json 5/5 tests; grad ~1e-16; chunks/transport checked"
     },
     "profile_before_full": {
       "status": "COMPLETE",
-      "evidence": "pbasy/CMJ_PBASY_PROFILE_RECEIPT.json job 15533380; conservative total 1.42 GPU-h < 10"
+      "evidence": "pbasy/CMJ_PBASY_PROFILE_RECEIPT.json job 15533380; projected 1.42 GPU-h <10"
     },
     "training_100_checkpoints": {
-      "status": "IN_PROGRESS",
-      "evidence": "Slurm array 15533395"
+      "status": "COMPLETE_VERIFIED",
+      "evidence": "job 15533395 20 tasks COMPLETED 3679s total; 100 checkpoints metadata/hashes/recipe/splits verified independently"
     },
     "evaluation_all_regimes": {
-      "status": "PENDING"
+      "status": "COMPLETE_VERIFIED",
+      "evidence": "job 15533882 20 tasks COMPLETED 322s total; 140 eval config JSONs/logit npz; 4165 stored metric reconstructions exact"
     },
     "benchmark_streaming_replay": {
-      "status": "PENDING"
+      "status": "COMPLETE_VERIFIED",
+      "evidence": "job 15533883 20 tasks COMPLETED 610s; latency samples/quantiles/throughput/replay recomputed exact"
     },
     "aggregation_public_results": {
-      "status": "PENDING"
+      "status": "COMPLETE_VERIFIED",
+      "evidence": "PB_ASY0_PB_ASY1_RESULTS.json; pbasy1/CMJ_PBASY1_RESULTS.json; CMJ_PBASY1_COMPARISON_TABLE.csv; public aggregates reconstructed exact"
     },
     "independent_verification_ASY1": {
-      "status": "PENDING"
+      "status": "VERIFIED",
+      "evidence": "pbasy1/CMJ_PBASY1_INDEPENDENT_VERIFICATION_RECEIPT.json 12/12 checks, failure_count 0; 140 representative trajectories x7 arms exact; corruption0; benchmark/agg0; failure history CMJ_PBASY1_CHECKER_FAILURE_RECORD.json"
     },
     "consolidated_report_closeout": {
-      "status": "PENDING"
+      "status": "COMPLETE",
+      "evidence": "final report/results/verification/resource receipts written; commit/push remote equality verified in completion response"
     }
   },
   "resource_checklist": {
@@ -57,5 +62,5 @@
     "reference_max_bytes": 50000000,
     "downloads_max_bytes": 0
   },
-  "final_deliverables_status": "IN_PROGRESS"
+  "final_deliverables_status": "COMPLETE_VERIFIED"
 }

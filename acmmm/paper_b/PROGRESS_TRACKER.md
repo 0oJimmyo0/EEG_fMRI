@@ -1,4 +1,16 @@
 ---
+# PROGRESS_TRACKER.md — ACM MM Paper B PB-ASY0–PB-ASY1 (COMPLETE — VERIFIED)
+**Stage:** PB-ASY0 mathematical/synthetic verification; PB-ASY1 replay-free asynchronous multimodal WEAR feasibility
+**Status:** **COMPLETE_VERIFIED**; protocol SHA `8260604a1549ca76a9104708468df55e5c46cfcebe11fc61dd51ce3b01f223a5` frozen before scoring; base HEAD `746c447d09f8c399f467fab255603631665c5117`.
+| Task | Required work | Status | Evidence |
+|---|---|---|---|
+| Protocol/reference/ASY0 | Freeze protocol; inspect official references; verify recurrence equivalence/edges/gradients/corruption/runtime-memory | COMPLETE | Protocol commit `0374cdf`; source correspondence; PB-ASY0 results + independent receipt VERIFIED, zero violations |
+| Prechecks/profile | Differentiable short-sequence equivalence, truncated chunk semantics; A6000 profile before full | COMPLETE | Precheck 5/5 PASSED grad ~1e-16; profile job 15533380 16s projected 1.42 GPU-h <10 |
+| PB-ASY1 production | Train 100 checkpoints; evaluate 7 arms ×7 regimes; benchmark streaming/replay; aggregate public results/CSV | COMPLETE | Training 15533395 20 tasks 3679s; eval 15533882 20 tasks 322s (140 configs/4165 metric reconstructions); bench 15533883 20 tasks 610s; public results/CSV/report |
+| Independent verification | No production imports; 140 representative trajectories; arrival ledgers/state corrections/counts/no-leakage/corruption; benchmark/aggregate metrics | COMPLETE | Final `CMJ_PBASY1_INDEPENDENT_VERIFICATION_RECEIPT.json` VERIFIED 12/12 failure_count 0; logits 0.0, m5-vs-m7 3.05e-5, corruption/bench/agg 0.0; failures preserved, no tolerance relaxation |
+| Closeout/resources | Report/results/table/receipts/accounting/checklist/state/memory/AGENTS/progress/commit-push remote equality | COMPLETE | GPU 1.418333/10 h, max concurrent 2/2; CPU 5.723333/60 core-h; private 2,110,019,992/10 GB; downloads 0; ref 28,484 B; public <20 MB; stop after PB-ASY1 |
+---
+---
 # PROGRESS_TRACKER.md — ACM MM Paper B PB-L1 (COMPLETE — VERIFIED)
 **Stage:** PB-L1 Evidence Lifetime Feasibility (L1A matched counterfactual replay, L1B predictability/practical retention, L1C independent verification)
 **Status:** **PB-L1 COMPLETE_VERIFIED**; protocol SHA `1d18eea1c7894af9e91994349147269b69055a116010211dc9dca104ac3eb901` frozen before scoring; base HEAD `d286488207781ac8354f17acdaf7fadfcdccd27e`.

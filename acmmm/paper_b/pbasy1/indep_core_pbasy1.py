@@ -309,7 +309,7 @@ def own_infer(method, models, inertial, visual, delays, device, chunk=128):
                         pa[int(s)] = int(s + ds)
                 state["pending_arrival"] = pa; state["start"] = a
                 def vis_get(origins_np):
-                    idx = torch.as_tensor(np.asarray(origins_np, dtype=np.int64), dtype=torch.long, device=device)
+                    idx = torch.as_tensor(np.asarray(origins_np, dtype=np.int64), dtype=torch.long)
                     return m.visual_proj(visual.index_select(0, idx).to(device))
                 xemb = m.inertial_proj(inertial[a:b].to(device))
                 lg, ns, aux = own_correctable_chunk(core, xemb, vis_get, o_arr, t_loc, state,
