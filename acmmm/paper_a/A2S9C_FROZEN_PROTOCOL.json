@@ -1,0 +1,118 @@
+{
+  "schema_version": "paper_a_a2s9c_frozen_protocol_v1",
+  "status": "FROZEN_BEFORE_OUTCOMES",
+  "date": "2026-12-25",
+  "branch": "codex/acmmm-audit",
+  "starting_head": "1beecd012833acc62b924bf82880834fe59dae57",
+  "scope": "A2-S9C S9B correction, support-aware identification theory, adversarial novelty audit, and controlled synthetic falsification only.",
+  "official_references": {
+    "MultiBench": {
+      "url": "https://github.com/pliang279/MultiBench",
+      "commit": "49f9be224f342de005b7f001281f33df4301eb22"
+    },
+    "EMAP": {
+      "url": "https://github.com/jmhessel/EMAP_EMNLP2020",
+      "commit": "b14bed3dbb4b2bba417fa4974f113506e596483c"
+    },
+    "CoMM": {
+      "url": "https://github.com/Duplums/CoMM",
+      "commit": "f1fc87f889892ac6d61ee31659e0f1c46c249d58"
+    }
+  },
+  "historical_preservation": {
+    "do_not_modify": [
+      "acmmm/paper_a/A2S9B_FROZEN_PROTOCOL.json",
+      "acmmm/paper_a/A2S9B_SCIENTIFIC_REPORT.md",
+      "acmmm/paper_a/a2s9b_experiment.py",
+      "acmmm/paper_a/receipts/A2S9B_SYNTHETIC_RESULTS_RECEIPT.json"
+    ]
+  },
+  "gate1_s9b_correction": {
+    "scenarios": [
+      "S1_linear_additive_truth_and_pred",
+      "S2_nonlinear_additive_misspec_space",
+      "S3_useful_int_obscured_by_add_error",
+      "S4_spurious_interaction",
+      "S5_reversed_interaction",
+      "S6_overscaled_interaction",
+      "S7_additive_perturbation_invariance",
+      "S8_correlated_modalities_rho0p8",
+      "S9_limited_support_missing_corner"
+    ],
+    "s9_expected_population_emap_formula": "Pf(X,Z) = 1.5*X + 0.2*Z + 0.8*((X+Z)/3 - 1/9)",
+    "s9_expected_population_L_approx": 0.048459,
+    "simulation_design": {
+      "seed_master": 20260925,
+      "n_reps": 50,
+      "n_train": 250,
+      "n_val": 250,
+      "n_eval": 1000,
+      "lam_grid": [0.0, 1e-4, 1e-3, 1e-2, 1e-1, 1.0, 10.0],
+      "alpha_sign_tol": 1e-6,
+      "invariance_tol": 1e-10,
+      "ftol": 0.0,
+      "gtol": 1e-11,
+      "maxiter": 400
+    },
+    "required_distinctions": [
+      "population_EMAP_vs_empirical_reference_EMAP_vs_coefficient_deletion",
+      "restricted_linear_oracle_T_vs_unrestricted_additive_population_T",
+      "positive_point_estimate_rate_vs_statistical_false_positive_rate",
+      "paired_uncertainty_for_RMSE_comparisons"
+    ],
+    "independent_verifier": "acmmm/paper_a/a2s9c_verify.py (zero production imports)"
+  },
+  "gate2_support_aware_theory": {
+    "theorems_to_verify": [
+      "additivity_iff_all_alternating_cycle_contrasts_vanish",
+      "interaction_space_dimension_eq_E_minus_V_plus_components",
+      "forest_support_implies_all_observed_logits_additive",
+      "weighted_on_support_additive_projection_and_residual_orthogonality",
+      "conditions_for_zero_population_profiled_utility_T",
+      "off_support_extensions_preserving_observed_risk_and_T_changing_EMAP_L",
+      "sharp_bounded_logit_sensitivity_bounds_and_sign_change_condition"
+    ],
+    "independent_implementations": [
+      "graph_spanning_tree_cycle_basis",
+      "linear_algebra_incidence_laplacian",
+      "direct_enumeration_and_optimization"
+    ]
+  },
+  "gate4_controlled_falsification": {
+    "regimes": [
+      "full_cartesian_support",
+      "missing_corners_and_forests",
+      "sparse_support_with_cycles",
+      "correlated_full_support_modalities",
+      "distinct_off_support_extensions_identical_observed_models",
+      "continuous_unique_observations_nonlinear_additive_truth"
+    ],
+    "diagnostics_compared": [
+      "L_EMAP_pop",
+      "L_EMAP_emp",
+      "L_coef_del",
+      "T_lin_oracle",
+      "T_add_unrestricted",
+      "h_G_on_support_residual"
+    ]
+  },
+  "resource_caps": {
+    "cpu_core_hours": 16.0,
+    "ram_gib": 16.0,
+    "storage_gib": 1.0,
+    "gpu_hours": 0.0,
+    "package_installs": 0,
+    "dataset_downloads": 0,
+    "private_data_access": 0
+  },
+  "prohibited_actions": [
+    "real_data_access",
+    "sealed_evaluation",
+    "neural_training",
+    "manuscript_preparation",
+    "icme_work",
+    "paper_b_work",
+    "force_push",
+    "modifying_s9b_artifacts"
+  ]
+}

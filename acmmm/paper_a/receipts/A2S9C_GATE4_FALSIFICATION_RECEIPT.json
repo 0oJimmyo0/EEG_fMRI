@@ -1,0 +1,79 @@
+{
+  "all_checks_passed": true,
+  "checks": {
+    "regime1_full_support_positive_T": true,
+    "regime2_s9_forest_T_zero_L_pos": true,
+    "regime3_3x3_cycle_dim_3_positive_T": true,
+    "regime4_corr_full_support_L_gt_T": true,
+    "regime5_sign_flip_achieved": true,
+    "regime6_matching_beta1_zero_and_linear_T_false_pos": true
+  },
+  "regimes": {
+    "1_full_cartesian_2x2": {
+      "L_EMAP_pop": 0.07108250939296878,
+      "T_add_unrestricted": 0.06591492931100573,
+      "T_lin_oracle": 0.06591492931100573,
+      "cyclomatic_dim": 1,
+      "h_G_norm": 0.8,
+      "verdict": "FULL_SUPPORT_IDENTIFIED_ALL_DIAGNOSTICS_AGREE"
+    },
+    "2_missing_corner_forest_S9": {
+      "L_EMAP_pop": 0.048458693920866325,
+      "L_coef_del": 0.057265004427876076,
+      "T_add_unrestricted": 0.0,
+      "T_lin_oracle": 0.0,
+      "cyclomatic_dim": 0,
+      "h_G_norm": 5.733167046599011e-16,
+      "verdict": "FOREST_NON_IDENTIFIABLE_EMAP_FALSE_POSITIVE"
+    },
+    "3_sparse_with_cycles_3x3_minus_corner": {
+      "L_EMAP_pop_zero_fill": 0.0278456335705084,
+      "L_sharp_bounds_M4": [
+        0.018384202446137143,
+        0.10250054380995754
+      ],
+      "T_add_unrestricted": 0.016715793514322508,
+      "T_lin_oracle": 0.022885992006699718,
+      "cyclomatic_dim": 3,
+      "h_G_norm": 0.4209364560120684,
+      "verdict": "CYCLE_SUPPORT_IDENTIFIES_T_ADD_WHILE_L_DEPENDS_ON_OFF_SUPPORT"
+    },
+    "4_correlated_full_support_2x2": {
+      "L_EMAP_pop": 0.06232909036270906,
+      "T_add_unrestricted": 0.02627360432373338,
+      "T_lin_oracle": 0.02627360432373338,
+      "cyclomatic_dim": 1,
+      "h_G_norm": 0.48,
+      "verdict": "FULL_SUPPORT_CORRELATED_HIGH_EMAP_VS_SMALLER_ON_SUPPORT_T"
+    },
+    "5_distinct_off_support_extensions_S9": {
+      "M6_L_max": 0.36007659969077044,
+      "M6_L_min": -0.0029559265359903053,
+      "M6_arg_max": [
+        6.0
+      ],
+      "M6_arg_min": [
+        -5.120203484453857
+      ],
+      "T_add_invariant": 0.0,
+      "T_lin_invariant": 0.0,
+      "observed_R_f": 0.6730515780331503,
+      "sign_flip_achieved": true,
+      "verdict": "IDENTICAL_OBSERVED_MODEL_OPPOSITE_EMAP_SIGNS"
+    },
+    "6_continuous_unique_nonlinear_additive_S2": {
+      "L_EMAP_pop_exact": 0.0,
+      "T_add_unrestricted_population": 0.0,
+      "T_lin_oracle_misspec": 0.025620797355304425,
+      "components": 40,
+      "cyclomatic_dim": 0,
+      "h_G_empirical_matching_norm": 5.566100255150393e-16,
+      "n_edges": 40,
+      "n_unique_obs": 40,
+      "n_vertices": 80,
+      "verdict": "CONTINUOUS_UNIQUE_MATCHING_BETA1_ZERO_DISCRETE_GRAPH_VACUOUS"
+    }
+  },
+  "schema_version": "paper_a_a2s9c_gate4_v1",
+  "status": "GATE4_VERIFIED"
+}
