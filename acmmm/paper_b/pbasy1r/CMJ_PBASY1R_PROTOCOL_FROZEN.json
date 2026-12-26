@@ -1,0 +1,271 @@
+{
+  "schema": "cmj-pbasy1r-protocol-v1",
+  "campaign": "ACM MM 2027 Paper B PB-ASY1R Correctability versus Predictive Capacity",
+  "status": "FROZEN_BEFORE_SCORING",
+  "generated_utc": "2026-12-26T21:14:53Z",
+  "base_head": "1fb117fe773365cd1df9ad3007837528ac4c85db",
+  "branch": "codex/acmmm-robust-fusion",
+  "repository": "https://github.com/0oJimmyo0/EEG_FMRI",
+  "authorized_worktree": "/panfs/accrepfs.vampire/data/neurogroup/mingyangjiang/EEGxPlore/eeg-fmri/.work/acmmm-robust-fusion",
+  "private_storage_root": "/panfs/accrepfs.vampire/data/neurogroup/mingyangjiang/EEGxPlore/acmmm-data/paper-b/pbasy1r/",
+  "public_root": "acmmm/paper_b/pbasy1r/",
+  "scope_and_prohibitions": {
+    "executor_only": true,
+    "preserve_asy0_asy1_and_all_historical_evidence_read_only": true,
+    "no_literature_review_or_methodology_redesign": true,
+    "no_research_decisions_or_recommendations": true,
+    "no_asy2_or_subsequent_experiments": true,
+    "no_external_expansion": true,
+    "no_sealed_test_or_sbj_0_access": true,
+    "no_dataset_checkpoint_downloads": true,
+    "no_hyperparameter_tuning_or_architecture_search": true,
+    "no_new_reference_source_fetch": true,
+    "stop_after": "PB-ASY1R",
+    "claims": "Descriptive only; synthetic delivery delays distinguished from measured A6000 execution overhead; no physical sensing, energy-saving, end-to-end real-time/causality, confirmatory-significance, competitor-equivalence or publication-success claims; development-only shared-training dependence acknowledged.",
+    "provenance_flags_preserved": {
+      "i3d_internal_receptive_field_verified": false,
+      "optical_flow_support_verified": false,
+      "upstream_normalization_fit_verified": false,
+      "nominal_window_end_availability_used": true,
+      "no_physical_sensing_or_energy_saving_claim": true,
+      "no_strict_end_to_end_causality_claim": true,
+      "shared_training_dependence_across_rotations_acknowledged": true,
+      "no_confirmatory_significance_claim": true
+    }
+  },
+  "frozen_dependencies_official_references": {
+    "asy0_asy1_protocol": "acmmm/paper_b/pbasy/CMJ_PBASY_PROTOCOL_FROZEN.json SHA 8260604a1549ca76a9104708468df55e5c46cfcebe11fc61dd51ce3b01f223a5",
+    "asy_source_correspondence": "acmmm/paper_b/pbasy/CMJ_PBASY_SOURCE_CORRESPONDENCE.md (reuse exact pins: S5 3c18fdb6b06414da35e77b94b9cd855f6a95ef17; Mamba e9594ce1c732d97440f0332fdc43170a2294dbfa; MiniROAD 8307131c1304952d786116ed477c267320ad58f1; WEAR 65cb6c4fda912dbce9b243e67d8a9bc73f4d87ba)",
+    "old_private_evidence_read_only": "/panfs/accrepfs.vampire/data/neurogroup/mingyangjiang/EEGxPlore/acmmm-data/paper-b/pbasy/ (checkpoints, eval logits/metrics, benchmarks, receipts; read-only, not copied)",
+    "pbn3b_data": "acmmm/paper_b/pbn3b/pbn3b_data.py expected HEAD 1fb117f",
+    "pbn3c_preprocessing_and_standardized_caches": "acmmm/paper_b/pbn3c/* read-only",
+    "public_rules": "No new downloads; reuse authorized caches sbj_1..17 only."
+  },
+  "authoritative_data_and_recipe": {
+    "participants": [
+      "sbj_1",
+      "sbj_2",
+      "sbj_3",
+      "sbj_4",
+      "sbj_5",
+      "sbj_6",
+      "sbj_7",
+      "sbj_8",
+      "sbj_9",
+      "sbj_10",
+      "sbj_11",
+      "sbj_12",
+      "sbj_13",
+      "sbj_14",
+      "sbj_15",
+      "sbj_16",
+      "sbj_17"
+    ],
+    "groups": {
+      "G0": [
+        "sbj_1",
+        "sbj_5",
+        "sbj_9",
+        "sbj_13",
+        "sbj_17"
+      ],
+      "G1": [
+        "sbj_2",
+        "sbj_6",
+        "sbj_10",
+        "sbj_14"
+      ],
+      "G2": [
+        "sbj_3",
+        "sbj_7",
+        "sbj_11",
+        "sbj_15"
+      ],
+      "G3": [
+        "sbj_4",
+        "sbj_8",
+        "sbj_12",
+        "sbj_16"
+      ]
+    },
+    "rotations": "PB-N3B: rotation r evaluation=G_r, policy_fit=G_(r+1)%4, backbone_train=other two groups",
+    "seeds": [
+      42,
+      1027,
+      3407,
+      67,
+      666
+    ],
+    "preprocessing": "Frozen PB-N3C standardized float32 caches per rotation; PB-N3B midpoint labels classes0..18; full T rows",
+    "train_eval_isolation": "Train only original backbone_train groups; policy_fit untouched; evaluate only original G_r groups; no sbj_0/test.",
+    "optimizer_recipe": "Same as ASY1/PB-N3C: AdamW lr=1e-3 weight_decay=1e-4 foreach=False; 20 fixed epochs; per-epoch participant order RNG PCG64 SeedSequence([seed,rotation,0x3C]); chunks128 rows with carried hidden/state detached; mean cross_entropy over chunk rows; grad clip norm1.0; one optimizer step per chunk; deterministic algorithms/cuDNN/TF32 disabled; torch.manual_seed(seed)/cuda seed/np seed(seed) before model init; no validation/early stopping/tuning.",
+    "iid_training_delays": "Methods R1,R2,R3 and original M3,M4,M5 use identical IID uniform integer [0,8] delays per row from PCG64 Generator(SeedSequence([9100,seed,rotation,epoch,participant_num])).integers(0,9,size=T).",
+    "zero_delay_training": "R4,R5,R6 trained exclusively with all-zero delay array every row (synchronous visual current row; zero delay).",
+    "pending_and_truncation": "Correctable methods (M5,R1,R2,R4,R5) preserve pending c_s/P_s caches and transport recurrence across chunk boundaries; all carried state/caches detached at chunk boundary with explicit truncated-gradient semantics. Arrival methods (M3,M4,R3,R6) read visual rows only at delivery arrival. No expensive-modality feedback into correctable recurrence c_t/a_t/P_t."
+  },
+  "task1_matched_architecture_diagnosis": {
+    "recovered_historical_arms": {
+      "M2": {
+        "name": "synchronous_multimodal_gru",
+        "source": "old private checkpoints method2_rotation*_seed*.pt read-only",
+        "old_eval": "old private eval JSON/logits read-only"
+      },
+      "M3": {
+        "name": "arrival_time_gru",
+        "source": "old private checkpoints method3 read-only"
+      },
+      "M4": {
+        "name": "delay_conditioned_gru",
+        "source": "old private checkpoints method4 read-only"
+      },
+      "M5": {
+        "name": "timestamp_correctable",
+        "source": "old private checkpoints method5 read-only"
+      }
+    },
+    "historical_parity_requirements": [
+      "Verify old M2/M3/M4/M5 checkpoint hashes/meta/protocol/epochs/parameter counts unchanged read-only",
+      "For all 20 rotation/seed and 7 regimes verify old eval logits npz sha256 matches stored eval JSON; reconstruct M2/M3/M4/M5 per-participant metrics from stored logits and match stored eval JSON within float64 atol=1e-10",
+      "Verify old arrival ledgers/equal availability/trace hashes present; record parity maxima; preserve old artifacts unchanged"
+    ],
+    "new_arms": {
+      "R1": {
+        "base": "M5 recurrence and projections unchanged (c_t=GRU(inertial_proj(inertial_t)), a_t=0.01+0.98*sigmoid(W_a c_t), P_t cumulative log a, b_s=tanh(W_b[c_s;visual_proj(visual_s)]), m_t=a_t*m_{t-1}+sum_arrivals exp(P_t-P_s)b_s; transport and causal access preserved)",
+        "readout": "u=LayerNorm(c_t), v=LayerNorm(m_t) (affine LayerNorm eps=1e-5 each); Linear(256,128,bias=True)->GELU(approximate=none)->Linear(128,19,bias=True) on [u;v]; no unused output layer",
+        "training_delay": "original ASY1 IID uniform [0,8] identical schedules"
+      },
+      "R2": {
+        "base": "same M5 recurrence/transport as R1",
+        "readout": "u=LayerNorm(c_t), v=LayerNorm(m_t) (affine LayerNorm eps=1e-5 each); Linear(384,128,bias=True)->GELU(approximate=none)->Linear(128,19,bias=True) on [u;v;u*v] (elementwise product)",
+        "training_delay": "original ASY1 IID uniform [0,8] identical schedules",
+        "role": "PRIMARY new candidate"
+      },
+      "R3": {
+        "base": "original M4 delay-conditioned GRU arrival inputs unchanged: [inertial_proj(inertial_t), sum_{s arriving at t} visual_proj(visual_s), arrival_count, mean_delay/8]; sum/count/mean zero when no arrivals; input dim258; hidden dim128",
+        "readout": "LayerNorm(hidden_t) affine eps=1e-5; Linear(128,128,bias=True)->GELU(approximate=none)->Linear(128,19,bias=True); no extra feedback to arrival features",
+        "training_delay": "original ASY1 IID uniform [0,8] identical schedules"
+      },
+      "R4": {
+        "base": "original M5 architecture and readout exactly (W_o Linear256->19 on [c;m]); transport equations preserved",
+        "training_delay": "zero delay only (d_t=0 every row)"
+      },
+      "R5": {
+        "base": "R2 architecture exactly (readout interaction on [u;v;u*v])",
+        "training_delay": "zero delay only (d_t=0 every row)"
+      },
+      "R6": {
+        "base": "original M4 architecture exactly (classifier Linear128->19 on hidden without new readout)",
+        "training_delay": "zero delay only (d_t=0 every row)"
+      }
+    },
+    "parameter_counts": "Report exact parameter counts for M2,M3,M4,M5,R1-R6 and training/runtime costs.",
+    "evaluation_regimes": {
+      "all_original": [
+        "fixed0",
+        "fixed1",
+        "fixed2",
+        "fixed4",
+        "fixed8",
+        "iid_uniform_0_8",
+        "correlated_0_8"
+      ],
+      "primary_regime": "fixed4",
+      "applicable_arms": "Recovered M2/M3/M4/M5 and new R1/R2/R3 on all 7 regimes; zero-delay-only R4/R5/R6 on fixed0 only. Original ASY1 evaluation delay traces identical across arms/seeds and read-only cache; no test/policy fit use.",
+      "metrics": "primary participant-mean 19-class Macro-F1; secondary CE, accuracy, transition F1 (19-class Macro-F1 on rows t>=1 where label_t != label_{t-1}; None if none); participant consistency; original ASY1 paired descriptive bootstrap: average 5 seeds within participant first, paired differences, median, positive/negative/zero participant counts, 10,000 participant resamples PCG64 SeedSequence([42]) shared indices sorted participant_num, 95% percentile linear CI, anonymous sorted paired deltas. All applicable arms/regimes/metics reported descriptively; no confirmatory significance claim."
+    },
+    "contrasts": {
+      "primary": [
+        "R2-M4 at fixed4",
+        "R2-R3 at fixed4"
+      ],
+      "secondary": [
+        "R2-M5",
+        "R2-R1",
+        "R1-M5",
+        "R5-R6",
+        "R4-R6",
+        "matched zero-delay mixed-training penalties: M5-R4, R2-R5, M4-R6 at fixed0"
+      ],
+      "report_all_pairs": "Aggregate additionally computes all unordered applicable-arm-pair paired descriptive contrasts per regime and performance metric; no selection/gate."
+    }
+  },
+  "task2_optimized_bounded_suffix_replay": {
+    "models": [
+      "M5",
+      "R2"
+    ],
+    "algorithm": {
+      "max_delay_bound": 8,
+      "semantics": "Exact chronological replay at deadline T using exactly observations with arrival s+d_s<=T inserted at original timestamps s; previously emitted deadlines never revised; no unavailable/pending visual payload access.",
+      "cache_state": "Ring cache of length D+1=9: chronological replay memory state immediately before earliest affected timestamp (slots indexed row mod 9) plus causal a scalars, delivered b vectors, and pending c_s/P_s for observations awaiting delivery (max 8). Cache state immediately before earliest affected timestamp s_min-1; on arrivals at T (origins A_T) set s_min=min A_T, update b for newly delivered origins using cached c_s/P_s and delivered visual row only, then replay affected suffix rows s_min..T using cached a_u and stored delivered b_u (zero for not-yet-delivered observations) applying m_u=a_u*m_{u-1}+b_u; emit logits from readout(c_T,m_T). If no arrivals at T, apply single causal step m_T=a_T*m_{T-1}. State/cache updated so next deadline valid; pending caches deleted on arrival; apply each observation exactly once; no future/unavailable reads.",
+      "outputs": "logits parity with online correction method5/R2 and literal chronological replay within frozen float32 tolerance atol=1e-5 rtol=1e-4."
+    },
+    "verification": "Independent checker implements its own bounded-suffix replay, literal chronological replay and online correction from scratch and verifies parity under every original 7 delay regimes for every rotation/seed representative trajectory M5/R2 (140*2 trajectories) plus synthetic timestamp/corruption tests; preserves ASY0/1 frozen tolerances.",
+    "benchmark": {
+      "arms": [
+        "M4",
+        "R3",
+        "M5",
+        "R2",
+        "bounded_suffix_replay_M5",
+        "bounded_suffix_replay_R2"
+      ],
+      "deadlines_and_inputs": "Same original 7 delay regimes, representative evaluation participant=lowest participant_num in rotation G_r, all 4 rotations x5 seeds; cached standardized feature arrays in host memory; batch-one row-by-row streaming; identical deadline rows; warm-up64 rows then timed rows64..1087 (1024 updates) with state continuing from row0; host->device cached feature I/O and logits output included; torch.cuda.synchronize per update on identical A6000 hardware.",
+      "reported_metrics": [
+        "latency mean/P50/P95/P99 ms per update",
+        "throughput updates/sec",
+        "peak CUDA allocated bytes",
+        "model parameter bytes",
+        "cache overhead bytes (analytic plus measured allocation; online M5/R2 pending c/P cache; bounded replay ring/a/b/pending c/P cache; M4/R3 extra model cache 0)",
+        "replayed rows total/mean/max/distribution for bounded replay (suffix rows including current per deadline; no arrivals counts 1 causal step)",
+        "correction cost: for M5/R2 measured mean/P50 latency overhead of full online streaming minus matched same-model same-deadlines streaming with visual arrival processing/correction disabled (no-arrival timing pass); arrival event count; for M4/R3/R4-R6 correction cost NA/0",
+        "bounded replay vs online latency/throughput ratio; no full-prefix-only speed claims; synthetic delays distinguished from measured execution overhead"
+      ],
+      "profile_before_full": true
+    }
+  },
+  "task3_independent_verification": {
+    "checker": "Separate new checker under acmmm/paper_b/pbasy1r/ with no imports of production model/recurrence/metric modules (old or new); independently implements architectures M2,M3,M4,M5,R1-R6, data/labels/delays, online correction, bounded suffix replay, literal chronological replay, metrics/bootstrap and timing aggregation.",
+    "required_checks": [
+      "Reconstruct representative full trajectories (lowest participant_num evaluation participant) for every arm/rotation/seed/applicable regime: M2,M3,M4,M5,R1,R2,R3 x140 + R4,R5,R6 x20 = 1040 trajectories; independent logits parity vs stored production within float32 atol=1e-5 rtol=1e-4",
+      "Verify gradients on synthetic sequences for R1,R2,R3 (and recurrence/transport/bounded-suffix components) against differentiable chronological replay/reference; timestamp semantics, exact arrival ledgers/counts/identical traces/equal availability, no unavailable payload access",
+      "Verify corruption invariance future inertial/pending/missing visual across applicable arms/regimes; readout independence: correctable recurrence c_t/a_t/P_t/m_t unaffected by readout parameter changes and no expensive-modality feedback into recurrence; bounded replay/literal replay/online correction parity",
+      "Verify checkpoint recipes, 120 new checkpoint hashes/metadata/epochs/updates/splits/delay-training regime and preserved old 100 checkpoints/historical M2-M5 parity; parameter counts",
+      "Verify paired metrics and public aggregates/CIs/counts and benchmark quantiles/throughput/memory/cache/replayed-rows/correction-cost summaries reconstructed from stored private artifacts within float64 atol=1e-10; counts exact; public privacy no participant IDs in machine results",
+      "Preserve failed evidence; no tolerance relaxation"
+    ],
+    "tolerances": {
+      "float32_logits_atol": 1e-05,
+      "float32_logits_rtol": 0.0001,
+      "float64_metrics_aggregates_atol": 1e-10,
+      "counts_exact": true
+    }
+  },
+  "resource_rules": {
+    "scheduler": "Slurm for substantial computation; profile representative training/eval/benchmark before full execution",
+    "max_concurrent_a6000_gpus": 2,
+    "campaign_gpu_hours_max": 5.0,
+    "campaign_cpu_core_hours_max": 40.0,
+    "new_private_storage_bytes_max": 6000000000,
+    "public_additions_bytes_max": 15000000,
+    "dataset_checkpoint_downloads_bytes_max": 0,
+    "new_reference_source_bytes_max": 0,
+    "accounting": "all attempts including failed/cancelled/retried counted; record job manifest, resumable state, resource ledger; stop before exceeding caps"
+  },
+  "deliverables": {
+    "protocol": "acmmm/paper_b/pbasy1r/CMJ_PBASY1R_PROTOCOL_FROZEN.json",
+    "stage_dir": "acmmm/paper_b/pbasy1r",
+    "final_report": "acmmm/paper_b/PB_ASY1R_CONSOLIDATED_FINAL_REPORT.md",
+    "final_results": "acmmm/paper_b/PB_ASY1R_RESULTS.json",
+    "comparison_csv": "acmmm/paper_b/CMJ_PBASY1R_COMPARISON_TABLE.csv",
+    "final_verification_receipt": "acmmm/paper_b/CMJ_PBASY1R_FINAL_VERIFICATION_RECEIPT.json",
+    "final_resource_accounting": "acmmm/paper_b/CMJ_PBASY1R_RESOURCE_ACCOUNTING.json",
+    "final_checklist": "acmmm/paper_b/pbasy1r/CMJ_PBASY1R_CHECKLIST.json",
+    "job_manifest": "acmmm/paper_b/pbasy1r/CMJ_PBASY1R_JOB_MANIFEST.json",
+    "resource_ledger": "acmmm/paper_b/pbasy1r/CMJ_PBASY1R_RESOURCE_LEDGER.json",
+    "execution_state": "acmmm/paper_b/pbasy1r/CMJ_PBASY1R_EXECUTION_STATE.json",
+    "progress_record": "acmmm/paper_b/pbasy1r/CMJ_PBASY1R_PROGRESS_RECORD.md",
+    "memory": "MEMORY.md (~1500-2500 tokens)",
+    "governance": "AGENTS.md and acmmm/paper_b/PROGRESS_TRACKER.md updated"
+  }
+}
