@@ -1,0 +1,43 @@
+{
+  "schema_version": "paper_a_a3_1_frozen_protocol_v1",
+  "status": "FROZEN_BEFORE_NEW_NUMERICAL_OUTCOMES",
+  "date": "2026-12-25",
+  "branch": "codex/acmmm-audit",
+  "starting_head": "62aa9afaedd7e09a1b16de815da5e3ccfab08d5b",
+  "prior_exposure": {
+    "supplied_constructions": "Task A and Task B 3x3 balanced matrices were explicitly supplied in the A3-1 prompt."
+  },
+  "official_references": {
+    "MultiBench": {"url": "https://github.com/pliang279/MultiBench", "commit": "49f9be224f342de005b7f001281f33df4301eb22"},
+    "EMAP": {"url": "https://github.com/jmhessel/EMAP_EMNLP2020", "commit": "b14bed3dbb4b2bba417fa4974f113506e596483c"},
+    "CoMM": {"url": "https://github.com/Duplums/CoMM", "commit": "f1fc87f889892ac6d61ee31659e0f1c46c249d58"},
+    "PID": {"url": "https://github.com/pliang279/PID", "commit": "a4d9eef88a389da8ac75bd6376c76404988332d0"},
+    "SynIB": {"url": "https://github.com/kkontras/SynIB", "commit": "3f3d3b86b7487a51175fe362e3b911ddd4c06e16", "paper": "arXiv:2606.09853"}
+  },
+  "gate1_a3p_audit": {
+    "expected_crema_closed_form_t50_nll_approx": 6.20e-45,
+    "method": "stable log1p(sum_{k!=y} exp(logit[k]-logit[y])) + independent mpmath 80-digit precision"
+  },
+  "gate2_matched_pair": {
+    "Task_A": [[2, 2, 1], [2, 1, 0], [1, 0, 0]],
+    "Task_B": [[2, 2, 1], [2, 1, 0], [0, 0, 1]],
+    "support": "uniform 3x3",
+    "target_classes": 3,
+    "prevalence": [0.3333333333333333, 0.3333333333333333, 0.3333333333333333]
+  },
+  "gate3_enumeration": {
+    "total_balanced_3x3_3class_maps": 1680,
+    "symmetry_group": "S3_row x S3_col x S3_label x Z2_transpose (order 432)",
+    "imbalance_weights_tested": ["uniform", "skew_class0_half"],
+    "noise_eps_tested": [0.0, 0.05, 0.15, 0.30]
+  },
+  "resource_caps": {
+    "cpu_core_hours": 16.0,
+    "ram_gib": 16.0,
+    "storage_gib": 1.0,
+    "gpu_hours": 0.0,
+    "package_installs": 0,
+    "dataset_downloads": 0,
+    "private_data_access": 0
+  }
+}

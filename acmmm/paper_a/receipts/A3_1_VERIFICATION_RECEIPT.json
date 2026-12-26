@@ -1,0 +1,641 @@
+{
+  "date": "2026-12-25",
+  "elapsed_s": 8.781646728515625,
+  "gate1_a3p_audit": {
+    "all_passed": true,
+    "crema_closed_form_nll_audit": {
+      "expected_approx_6p20e-45": true,
+      "mpmath_80dps_t50": 6.200126626701394e-45,
+      "naive_logsumexp_t50": 6.156471780812094e-196,
+      "rel_err_stable_vs_mpmath": 0.0,
+      "stable_log1p_t50": 6.200126626701394e-45
+    },
+    "historical_lp_recertifications": [
+      {
+        "certificate_type": "PRIMAL_MARGIN_SOLUTION",
+        "feasible": true,
+        "min_margin": 1.0,
+        "n_cells": 14,
+        "n_cls": 7,
+        "n_constraints": 84,
+        "n_vars": 84,
+        "n_x": 6,
+        "n_z": 6,
+        "name": "CREMA_D_irony_14cell_contradiction_map",
+        "nll_stable_by_scale": {
+          "t=1": 0.987389159347955,
+          "t=10": 0.00019131009597282955,
+          "t=50": 8.128302930705082e-22
+        },
+        "primal_verified": true
+      },
+      {
+        "certificate_type": "PRIMAL_MARGIN_SOLUTION",
+        "feasible": true,
+        "min_margin": 1.0,
+        "n_cells": 36,
+        "n_cls": 7,
+        "n_constraints": 216,
+        "n_vars": 84,
+        "n_x": 6,
+        "n_z": 6,
+        "name": "CREMA_D_irony_full_36cell_cartesian",
+        "nll_stable_by_scale": {
+          "t=1": 0.6130602672407737,
+          "t=10": 8.322959807074382e-05,
+          "t=50": 3.536041387933849e-22
+        },
+        "primal_verified": true
+      },
+      {
+        "certificate_type": "DUAL_FARKAS_INFEASIBILITY",
+        "farkas_AT_mu_inf": 0.0,
+        "farkas_min_mu": 0.25,
+        "farkas_sum_mu": 1.0,
+        "farkas_support_size": 4,
+        "farkas_verified": true,
+        "feasible": false,
+        "n_cells": 4,
+        "n_cls": 2,
+        "n_constraints": 4,
+        "n_vars": 8,
+        "n_x": 2,
+        "n_z": 2,
+        "name": "Binary_XOR_full_2x2"
+      },
+      {
+        "certificate_type": "PRIMAL_MARGIN_SOLUTION",
+        "feasible": true,
+        "min_margin": 1.0,
+        "n_cells": 3,
+        "n_cls": 2,
+        "n_constraints": 3,
+        "n_vars": 8,
+        "n_x": 2,
+        "n_z": 2,
+        "name": "Binary_XOR_missing_corner_3cell",
+        "nll_stable_by_scale": {
+          "t=1": 0.31326168751822286,
+          "t=10": 4.539889921686465e-05,
+          "t=50": 1.9287498479639178e-22
+        },
+        "primal_verified": true
+      },
+      {
+        "certificate_type": "DUAL_FARKAS_INFEASIBILITY",
+        "farkas_AT_mu_inf": 0.0,
+        "farkas_min_mu": 0.0,
+        "farkas_sum_mu": 1.0,
+        "farkas_support_size": 20,
+        "farkas_verified": true,
+        "feasible": false,
+        "n_cells": 100,
+        "n_cls": 2,
+        "n_constraints": 100,
+        "n_vars": 40,
+        "n_x": 10,
+        "n_z": 10,
+        "name": "CoMM_trifeatures_synergy_10x10_binary_match"
+      },
+      {
+        "certificate_type": "PRIMAL_MARGIN_SOLUTION",
+        "feasible": true,
+        "min_margin": 1.0,
+        "n_cells": 100,
+        "n_cls": 10,
+        "n_constraints": 900,
+        "n_vars": 200,
+        "n_x": 10,
+        "n_z": 10,
+        "name": "CoMM_trifeatures_share_10x10_10class",
+        "nll_stable_by_scale": {
+          "t=1": 1.4611501717344755,
+          "t=10": 0.00040851591387271256,
+          "t=50": 1.735874863167526e-21
+        },
+        "primal_verified": true
+      }
+    ],
+    "status": "GATE1_VERIFIED"
+  },
+  "gate2_matched_pair": {
+    "all_passed": true,
+    "checks": {
+      "both_unimodal_bayes_acc_5_9": true,
+      "identical_prevalence": true,
+      "matched_unimodal_entropy_and_mi": true,
+      "pid_identities_hold": true,
+      "task_A_strictly_additive": true,
+      "task_B_embedded_2x2_xor": true,
+      "task_B_infeasible_farkas_verified": true,
+      "task_B_min_additive_nll_strictly_positive": true
+    },
+    "embedded_xor_submatrix_B": [
+      [
+        1,
+        0
+      ],
+      [
+        0,
+        1
+      ]
+    ],
+    "grad_nll_B": 2.4379485583092553e-09,
+    "lp_A": {
+      "a_mat": [
+        [
+          -4.0,
+          -1.0,
+          0.0
+        ],
+        [
+          -1.0,
+          0.0,
+          -1.0
+        ],
+        [
+          1.0,
+          0.0,
+          -3.0
+        ]
+      ],
+      "b_mat": [
+        [
+          -4.0,
+          -2.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          4.0,
+          2.0,
+          0.0
+        ]
+      ],
+      "certificate_type": "PRIMAL_MARGIN_SOLUTION",
+      "feasible": true,
+      "min_margin": 1.0,
+      "n_cells": 9,
+      "n_cls": 3,
+      "n_constraints": 18,
+      "n_vars": 18,
+      "n_x": 3,
+      "n_z": 3,
+      "name": "Task_A",
+      "nll_stable_by_scale": {
+        "t=1": 0.33982204599564964,
+        "t=10": 5.044253438404016e-05,
+        "t=50": 2.1430553866265753e-22
+      },
+      "primal_verified": true
+    },
+    "lp_B": {
+      "certificate_type": "DUAL_FARKAS_INFEASIBILITY",
+      "farkas_AT_mu_inf": 0.0,
+      "farkas_min_mu": 0.0,
+      "farkas_sum_mu": 1.0,
+      "farkas_support_size": 4,
+      "farkas_verified": true,
+      "feasible": false,
+      "n_cells": 9,
+      "n_cls": 3,
+      "n_constraints": 18,
+      "n_vars": 18,
+      "n_x": 3,
+      "n_z": 3,
+      "name": "Task_B"
+    },
+    "max_additive_correct_A": 9,
+    "max_additive_correct_B": 8,
+    "min_add_nll_A": 5.572628778180742e-12,
+    "min_add_nll_B": 0.30806541358219736,
+    "pid_A": {
+      "I_joint": 1.0986122886681096,
+      "I_qstar": 0.30806541358873807,
+      "I_x1_y": 0.3080654135821979,
+      "I_x2_y": 0.3080654135821979,
+      "R": 0.30806541357565775,
+      "S": 0.7905468750793715,
+      "U1": 6.5401573046131034e-12,
+      "U2": 6.5401573046131034e-12,
+      "fw_gap": 6.540250208366732e-12,
+      "fw_iters": 3,
+      "marginal_eq_err": 1.3877787807814457e-17,
+      "pid_sum_err": 0.0
+    },
+    "pid_B": {
+      "I_joint": 1.0986122886681096,
+      "I_qstar": 0.5783754856623218,
+      "I_x1_y": 0.3080654135821979,
+      "I_x2_y": 0.3080654135821979,
+      "R": 0.03775534150207405,
+      "S": 0.5202368030057878,
+      "U1": 0.27031007208012386,
+      "U2": 0.27031007208012386,
+      "fw_gap": 1.0837126804275066e-06,
+      "fw_iters": 500,
+      "marginal_eq_err": 2.220446049250313e-16,
+      "pid_sum_err": 0.0
+    },
+    "pid_diff_B_minus_A": {
+      "R": -0.2703100720735837,
+      "S": -0.2703100720735837,
+      "U1": 0.2703100720735837,
+      "U2": 0.2703100720735837
+    },
+    "stats_A": {
+      "H_y": 1.0986122886681096,
+      "H_y_given_x1": 0.7905468750859117,
+      "H_y_given_x2": 0.7905468750859117,
+      "I_joint_y": 1.0986122886681096,
+      "I_x1_y": 0.30806541358219786,
+      "I_x2_y": 0.30806541358219786,
+      "bayes_acc_x1": 0.5555555555555556,
+      "bayes_acc_x2": 0.5555555555555556,
+      "prevalence": [
+        0.3333333333333333,
+        0.3333333333333333,
+        0.3333333333333333
+      ]
+    },
+    "stats_B": {
+      "H_y": 1.0986122886681096,
+      "H_y_given_x1": 0.7905468750859117,
+      "H_y_given_x2": 0.7905468750859117,
+      "I_joint_y": 1.0986122886681096,
+      "I_x1_y": 0.30806541358219786,
+      "I_x2_y": 0.30806541358219786,
+      "bayes_acc_x1": 0.5555555555555556,
+      "bayes_acc_x2": 0.5555555555555556,
+      "prevalence": [
+        0.3333333333333333,
+        0.3333333333333333,
+        0.3333333333333333
+      ]
+    },
+    "status": "GATE2_VERIFIED"
+  },
+  "gate3_enumeration": {
+    "catalog": [
+      {
+        "H_y_given_xi_pair": [
+          0.0,
+          1.0986122887
+        ],
+        "bayes_acc_pair": [
+          0.3333333333,
+          1.0
+        ],
+        "feasible": true,
+        "matrix": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            1
+          ],
+          [
+            2,
+            2,
+            2
+          ]
+        ],
+        "min_add_nll": 0.0,
+        "orbit_size": 12
+      },
+      {
+        "H_y_given_xi_pair": [
+          0.4243427789,
+          0.7905468751
+        ],
+        "bayes_acc_pair": [
+          0.5555555556,
+          0.7777777778
+        ],
+        "feasible": true,
+        "matrix": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            2
+          ],
+          [
+            1,
+            2,
+            2
+          ]
+        ],
+        "min_add_nll": 0.0,
+        "orbit_size": 216
+      },
+      {
+        "H_y_given_xi_pair": [
+          0.4243427789,
+          1.0986122887
+        ],
+        "bayes_acc_pair": [
+          0.3333333333,
+          0.7777777778
+        ],
+        "feasible": false,
+        "matrix": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            2
+          ],
+          [
+            2,
+            2,
+            1
+          ]
+        ],
+        "min_add_nll": 0.4243427788632098,
+        "orbit_size": 108
+      },
+      {
+        "H_y_given_xi_pair": [
+          0.7905468751,
+          0.7905468751
+        ],
+        "bayes_acc_pair": [
+          0.5555555556,
+          0.5555555556
+        ],
+        "feasible": true,
+        "matrix": [
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            1,
+            2
+          ],
+          [
+            1,
+            2,
+            2
+          ]
+        ],
+        "min_add_nll": 0.0,
+        "orbit_size": 108
+      },
+      {
+        "H_y_given_xi_pair": [
+          0.6365141683,
+          0.7905468751
+        ],
+        "bayes_acc_pair": [
+          0.5555555556,
+          0.6666666667
+        ],
+        "feasible": true,
+        "matrix": [
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            1,
+            2
+          ],
+          [
+            2,
+            1,
+            2
+          ]
+        ],
+        "min_add_nll": 0.0,
+        "orbit_size": 432
+      },
+      {
+        "H_y_given_xi_pair": [
+          0.7905468751,
+          0.7905468751
+        ],
+        "bayes_acc_pair": [
+          0.5555555556,
+          0.5555555556
+        ],
+        "feasible": false,
+        "matrix": [
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            1,
+            2
+          ],
+          [
+            2,
+            2,
+            1
+          ]
+        ],
+        "min_add_nll": 0.30806541358280093,
+        "orbit_size": 432
+      },
+      {
+        "H_y_given_xi_pair": [
+          0.6365141683,
+          0.6365141683
+        ],
+        "bayes_acc_pair": [
+          0.6666666667,
+          0.6666666667
+        ],
+        "feasible": true,
+        "matrix": [
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            2,
+            2
+          ],
+          [
+            1,
+            2,
+            1
+          ]
+        ],
+        "min_add_nll": 0.0,
+        "orbit_size": 72
+      },
+      {
+        "H_y_given_xi_pair": [
+          0.6365141683,
+          1.0986122887
+        ],
+        "bayes_acc_pair": [
+          0.3333333333,
+          0.6666666667
+        ],
+        "feasible": false,
+        "matrix": [
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            1,
+            1,
+            2
+          ],
+          [
+            2,
+            2,
+            0
+          ]
+        ],
+        "min_add_nll": 0.6365141682948133,
+        "orbit_size": 72
+      },
+      {
+        "H_y_given_xi_pair": [
+          0.7905468751,
+          1.0986122887
+        ],
+        "bayes_acc_pair": [
+          0.3333333333,
+          0.5555555556
+        ],
+        "feasible": false,
+        "matrix": [
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            1,
+            2,
+            0
+          ],
+          [
+            2,
+            1,
+            2
+          ]
+        ],
+        "min_add_nll": 0.7905468750859118,
+        "orbit_size": 216
+      },
+      {
+        "H_y_given_xi_pair": [
+          1.0986122887,
+          1.0986122887
+        ],
+        "bayes_acc_pair": [
+          0.3333333333,
+          0.3333333333
+        ],
+        "feasible": false,
+        "matrix": [
+          [
+            0,
+            1,
+            2
+          ],
+          [
+            1,
+            2,
+            0
+          ],
+          [
+            2,
+            0,
+            1
+          ]
+        ],
+        "min_add_nll": 1.0986122886681098,
+        "orbit_size": 12
+      }
+    ],
+    "matched_profiles": [
+      {
+        "n_feasible_classes": 1,
+        "n_infeasible_classes": 1,
+        "profile": {
+          "H_y_given_xi_pair": [
+            0.7905468751,
+            0.7905468751
+          ],
+          "bayes_acc_pair": [
+            0.5555555556,
+            0.5555555556
+          ]
+        }
+      }
+    ],
+    "n_feasible_classes": 5,
+    "n_inequivalent_classes": 10,
+    "n_infeasible_classes": 5,
+    "n_matched_profiles": 1,
+    "noise_robustness": [
+      {
+        "H_joint_A": 0.0,
+        "H_joint_B": 0.0,
+        "eps": 0.0,
+        "excess_add_A": 5.572628778180742e-12,
+        "excess_add_B": 0.30806541358219813
+      },
+      {
+        "H_joint_A": 0.31088002831026157,
+        "H_joint_B": 0.3113321248362988,
+        "eps": 0.05,
+        "excess_add_A": 0.08657162440650384,
+        "excess_add_B": 0.24469879005918205
+      },
+      {
+        "H_joint_A": 0.648116955433915,
+        "H_joint_B": 0.6484479372066332,
+        "eps": 0.15,
+        "excess_add_A": 0.07639262388030066,
+        "excess_add_B": 0.1283635263828754
+      },
+      {
+        "H_joint_A": 0.918488609312476,
+        "H_joint_B": 0.9184004820961286,
+        "eps": 0.3,
+        "excess_add_A": 0.025692595177290056,
+        "excess_add_B": 0.034945196131277334
+      }
+    ],
+    "skew_class0_half_nll_A": 2.0719426174764523e-12,
+    "skew_class0_half_nll_B": 0.2163573254705047,
+    "total_balanced_maps": 1680
+  },
+  "schema_version": "paper_a_a3_1_verification_v1",
+  "status": "A3_1_ALL_VERIFIED"
+}
