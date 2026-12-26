@@ -1,3 +1,10 @@
+## Current Stage: ICME-R18X-V COMPLETE (2026-12-26)
+- **Status:** `PASS_WITH_DISCLOSED_C1_BUDGET_CAP` (**Explicit STOP after ICME-R18X-V**)
+- **Deliverables:** `pilot/transfer/icme_r18xv/{R18XV_SYNTHETIC_PARITY_LEDGER,R18XV_EXP2_GLOBAL_PARITY,R18XV_REAL_DATA_AUDIT,R18XV_RESOURCE_LEDGER,R18XV_INDEPENDENT_VERIFICATION_RECEIPT}.json`, `{R18XV_SYNTHETIC_METRIC_MATCHED,R18XV_PER_ROI_SYNTHETIC_MATCHED_F1,R18XV_TOPK_FULL_EXPORT,R18XV_PROMOTION_MATRIX}.csv`, `{R18XV_DISCREPANCY_LEDGER,FINAL_R18XV_REPORT}.md`, `{r18xv_exp2_matched,r18xv_exp2_fast,r18xv_topk_full_export}.py`.
+- **Verification:** Exp 1 vs `R12I-V` `0.000e+00`; Exp 2 smoke vs `r12h_engine` `4.441e-16`; `roi_only=True` vs `all6` `0.0`; `F1` global parity `2.23e-10..5.81e-10`; real `41/41/82` (`0` `N9`), `0.004668->0.000050`, `topk` `4.441e-16` (`pt=183/768`, `ci95=0/768`). Cumulative CPU **`94.79 / 100.00` core-h**, `0` GPU. `paper/icme2027/main.tex` untouched.
+
+---
+
 ## Current Stage: ICME-R18X-R COMPLETE (2026-12-26)
 - **Status:** `COMPLETE_WITH_DISCLOSED_R12IV_RESIDUAL_7.945e-04` (**Explicit STOP after ICME-R18X-R**)
 - **Deliverables:** repaired `pilot/transfer/icme_r18x/{R18X_PER_ROI_DS007216,R18X_SYNTHETIC_PEARSON_R_CHECK,R18X_PER_ROI_SYNTHETIC}.csv`, `r18x_exp1_p3_full500.py`, `r18x_exp2_p2_full200.py`, `R18X_INDEPENDENT_VERIFICATION_RECEIPT.json`, `R18X_RESOURCE_LEDGER.json`, `FINAL_R18X_REPORT.md`.

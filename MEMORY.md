@@ -1,3 +1,13 @@
+## Latest: ICME-R18X-V COMPLETE — Synthetic Parity Resolved & Extensions Verified (2026-12-26)
+- Branch `codex/t0-transfer` (PR #3); parent `742288f`. `paper/icme2027/main.tex` untouched.
+- **Parity root causes resolved:** Exp 1 `7.945e-04 -> 0.000e+00` (`500 test` vs `200 ref` mismatch fixed; `0.000e+00` vs `R12I-V`); Exp 2 `F1` `A_global 2.02e-03 -> 2.49e-10`, `CV_1SE_global 1.05e-02 -> 2.23e-10` (`V_ch -> yvar_fit` + exact `<=` 1-SE + `float64` SVD; smoke vs `r12h_engine` `4.441e-16`; `roi_only=True` exact `0.0` vs `all6`); `R12I` `~1e-10` floor explained by `repaired_v2` `float32` (`1.34e-07` closure).
+- **Verified matched extensions:** `F1` Pearson-`r` `6/18` strict, `4/8` useful pass `boot2000` (`3/6` orig `R12I-V`, `2/6` `pref!=pref`, max `1.95%`); `F1` per-ROI `orig 7/7 boot (4.52%)`, `offset 8/8 (2.40%)`, `pc 12/12 (2.74%)`. `C1` per-ROI budget-capped cleanly (`1/12` useful global arms, `0` pairs).
+- **Real-data verified:** `41/120`, `41/120`, `82/120`, `0` `N9` prefs (`0.000e+00` vs `R16CR`); Pearson `|D^(r)|` restricted-shift expectation `0.004668 -> 0.000050` (`98.94%`); per-ROI `ds007216` `0/48`, `F1 A_ROI=N3 4/4`; top-`k` `4.441e-16` vs `R18X`, `pt=183/768`, **`ci95=0/768`**, `complete_useful=0/768` (discloses 9-participant universe-level ranking).
+- **Resources:** **`94.79 / 100.00` CPU core-h** (incl. `15532190 TIMEOUT` `58.54h` + `15534242` budget stop `35.09h`), `0` GPU, `0` downloads. Status: **`PASS_WITH_DISCLOSED_C1_BUDGET_CAP`**.
+- **Explicit STOP after ICME-R18X-V.**
+
+---
+
 ## Latest: ICME-R18X-R COMPLETE — Repaired Full-Draw Parity, C1 `pm_zero` Fix & Dual-Gram Verification (2026-12-26)
 - Branch `codex/t0-transfer` (PR #3); parent `bcf3cb7`. `paper/icme2027/main.tex` untouched pending researcher approval.
 - **Task 1 (`C1` `pm_zero` fix):** `16/16` rows in `R18X_PER_ROI_DS007216.csv` have `zero_nmse_N3 == 0.973361`; `beats_zero=0/48`, `complete_useful=0/48`.
