@@ -1,0 +1,73 @@
+{
+  "schema_version": "paper_a_a3_2r_frozen_protocol_v1",
+  "status": "FROZEN_BEFORE_NEW_OUTCOMES",
+  "date": "2026-12-26",
+  "branch": "codex/acmmm-audit",
+  "starting_head": "cdcf5a4941aa720a2cc1af50623aae951dd4a139",
+  "official_references": {
+    "CoMM": {"url": "https://github.com/Duplums/CoMM", "commit": "f1fc87f889892ac6d61ee31659e0f1c46c249d58"},
+    "MultiBench": {"url": "https://github.com/pliang279/MultiBench", "commit": "49f9be224f342de005b7f001281f33df4301eb22"},
+    "PID": {"url": "https://github.com/pliang279/PID", "commit": "a4d9eef88a389da8ac75bd6376c76404988332d0"},
+    "SynIB": {"url": "https://github.com/kkontras/SynIB", "commit": "3f3d3b86b7487a51175fe362e3b911ddd4c06e16"}
+  },
+  "historical_preservation": {
+    "do_not_modify": [
+      "acmmm/paper_a/A3_2_FROZEN_PROTOCOL.json",
+      "acmmm/paper_a/A3_2_SCIENTIFIC_REPORT.md",
+      "acmmm/paper_a/a3_2_run.py",
+      "acmmm/paper_a/a3_2_verify.py",
+      "acmmm/paper_a/receipts/A3_2_GATE1_2_PREP_RECEIPT.json",
+      "acmmm/paper_a/receipts/A3_2_GATE3_RESULTS_RECEIPT.json",
+      "acmmm/paper_a/receipts/A3_2_GATE4_INDEPENDENT_VERIFICATION_RECEIPT.json"
+    ]
+  },
+  "corrections": {
+    "primary_mode": "perm_no_self (randomly permute pairs independently inside each 3x3 cell BEFORE nested prefix selection; exclude identical-image pairs i == j in fit, val, and eval)",
+    "sensitivity_mode": "perm_only on original 5 seeds x M0_contig (randomly permute inside each cell BEFORE prefix selection, allowing i == j, to isolate prefix-order vs self-pair effects)",
+    "terminology": "MIF_CUSTOM denotes custom [z1, z2, z1*z2] MLP (distinct from official MultiBench MultiplicativeInteractions2Modal)"
+  },
+  "data_cohorts": {
+    "original_5_seeds": [42, 1042, 2042, 3042, 4042],
+    "new_replication_5_seeds": [5042, 6042, 7042, 8042, 9042],
+    "all_10_seeds": [42, 1042, 2042, 3042, 4042, 5042, 6042, 7042, 8042, 9042]
+  },
+  "mappings": {
+    "M0_contig": {"dropped_category": 9, "bin_map": {"0": 0, "1": 0, "2": 0, "3": 1, "4": 1, "5": 1, "6": 2, "7": 2, "8": 2}},
+    "M1_strided": {"dropped_category": 4, "bin_map": {"0": 0, "3": 0, "7": 0, "1": 1, "5": 1, "8": 1, "2": 2, "6": 2, "9": 2}}
+  },
+  "tasks": {
+    "Task_A": [[2, 2, 1], [2, 1, 0], [1, 0, 0]],
+    "Task_B": [[2, 2, 1], [2, 1, 0], [0, 0, 1]]
+  },
+  "budgets": {
+    "B1026": 114,
+    "B4095": 455,
+    "B8190": 910,
+    "val_per_cell": 100,
+    "eval_per_cell": 200
+  },
+  "models": ["U1", "U2", "LIN_ADD", "NL_ADD", "CONCAT", "MIF_CUSTOM"],
+  "training_recipe": {
+    "optimizer": "AdamW",
+    "lr_grid": [1e-3, 3e-3],
+    "wd_grid": [1e-4, 1e-2],
+    "lin_add_lam_grid": [1e-3, 1e-2, 1e-1, 1.0, 10.0],
+    "batch_size": 256,
+    "max_epochs": 100,
+    "patience": 20,
+    "init_seeds": [0, 1]
+  },
+  "inference": {
+    "primary_estimand": "D = [NLL(NL_ADD) - NLL(MIF_CUSTOM)]_B - [NLL(NL_ADD) - NLL(MIF_CUSTOM)]_A at B8190",
+    "direct_budget_contrasts": ["D(B8190) - D(B1026)", "D(B4095) - D(B1026)", "D(B8190) - D(B4095)"],
+    "cohort_reporting": ["original_5_seeds (df=4)", "new_replication_5_seeds (df=4)", "all_10_seeds (df=9)"],
+    "practical_margin_nats": 0.02
+  },
+  "resource_caps": {
+    "cpu_core_hours": 40.0,
+    "a6000_gpu_hours": 6.0,
+    "max_concurrent_gpus": 2,
+    "ram_gib": 64.0,
+    "storage_gib": 5.0
+  }
+}
