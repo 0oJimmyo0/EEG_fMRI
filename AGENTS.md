@@ -120,3 +120,6 @@ Before editing or running experiments, read [pilot/SELF_AUDIT_PROTOCOL.md](pilot
 
 ## A3-2R session maintenance note (2026-12-26)
 - Current stage: **Paper A A3-2R Sampling Correction & 10-Seed Robustness Replication complete and verified — STOP AFTER A3-2R.** Verdict: **`SELECTIVITY_ROBUST`**. See `acmmm/paper_a/A3_2R_SCIENTIFIC_REPORT.md`, `A3_2R_ERRATUM.md`, `A3_2R_FROZEN_PROTOCOL.json`, `a3_2r_run.py`, `a3_2r_verify.py`, and `receipts/A3_2R_*.json` (`1,650` `.npz`; `1.100/6.0` A6000 GPU-h; zero-import verifier `5/5`, `max_metric_err=2.22e-16`, `max_ci_err=5.55e-17`, tamper rejected). **STOP after A3-2R.**
+
+## A3-3A session maintenance note (2026-12-26)
+- Current stage: **Paper A A3-3A SynIB Interaction-Selectivity Evaluation complete and verified — STOP AFTER A3-3A.** Classification: **`GENERIC_REGULARIZATION_GAIN` + `HIGHER_PID_TASK_PREFERENCE`**. See `acmmm/paper_a/A3_3A_SCIENTIFIC_REPORT.md`, `A3_3A_FROZEN_PROTOCOL.json`, `a3_3a_run.py`, `a3_3a_verify.py`, and `receipts/A3_3A_*.json` (`1,200` `.npz`; `4.089/12.0` A6000 GPU-h; Gate 1 fidelity `5/5`; Gate 3 zero-import verifier `3/3`, `max_metric_err=2.98e-16`, `max_ci_err=5.55e-17`, tamper rejected). **STOP after A3-3A.**
