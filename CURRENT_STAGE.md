@@ -1,3 +1,11 @@
+## Current Stage: ICME-R18X-R COMPLETE (2026-12-26)
+- **Status:** `COMPLETE_WITH_DISCLOSED_R12IV_RESIDUAL_7.945e-04` (**Explicit STOP after ICME-R18X-R**)
+- **Deliverables:** repaired `pilot/transfer/icme_r18x/{R18X_PER_ROI_DS007216,R18X_SYNTHETIC_PEARSON_R_CHECK,R18X_PER_ROI_SYNTHETIC}.csv`, `r18x_exp1_p3_full500.py`, `r18x_exp2_p2_full200.py`, `R18X_INDEPENDENT_VERIFICATION_RECEIPT.json`, `R18X_RESOURCE_LEDGER.json`, `FINAL_R18X_REPORT.md`.
+- **Verification:** real-data `F1/C1` SVD rel `6.27e-15`/`2.61e-14`, Gram rel `2.55e-13`/`7.87e-12` (`PASS`); `c1_pm_zero_fix` `16/16` `0.973361` (`PASS`); `delta_D_ROI` `2.17e-19` (`PASS`); top-k leakage `0/5760` (`PASS`); safety `0` hits (`PASS`); `r12iv_synthetic_parity` `7.945e-04` (`FAIL_DIFF_7.945e-04`, honestly disclosed; `overall_status: CHECK_REQUIRED`; all `6/6` original NMSE reversals reproduced in sign/preference). `paper/icme2027/main.tex` untouched.
+- **Slurm jobs (all exit `0:0`, 0 GPU):** `15531678` (Task 2, `D_PRIMARY=500`, `00:31:52`, `MaxRSS 7.48 GB`), `15531322` (Task 3, `D_REFERENCE=200`, `00:57:10`, `MaxRSS 6.98 GB`).
+
+---
+
 ## Current Stage: ICME-R18X COMPLETE (2026-12-25)
 - **Status:** `COMPLETE — AWAITING_RESEARCHER_APPROVAL_TO_PROMOTE_TO_PAPER` (**Explicit STOP after ICME-R18X**)
 - **Deliverables:** `pilot/transfer/icme_r18x/{R18X_CROSS_COHORT_AND_REP_SUMMARY,R18X_NESTED_METRIC_SENSITIVITY,R18X_NESTED_SHIFT_R_CHECK,R18X_SYNTHETIC_PEARSON_R_CHECK,R18X_PER_ROI_DS007216,R18X_PER_ROI_DS007216_INTERACTION,R18X_PER_ROI_SYNTHETIC,R18X_TOPK_ROI_USEFULNESS}.csv`, `R18X_TOPK_LEAKAGE_AUDIT.json`, `R18X_INDEPENDENT_VERIFICATION_RECEIPT.json`, `R18X_RESOURCE_LEDGER.json`, `FINAL_R18X_REPORT.md`.

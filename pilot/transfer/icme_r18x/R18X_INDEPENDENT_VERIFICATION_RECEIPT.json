@@ -1,14 +1,41 @@
 {
-  "created_utc": "2026-12-26T02:47:13Z",
-  "sklearn_per_roi_parity": {
-    "max_abs_diff": 1.3766765505351941e-14,
-    "n_rois_checked": 64,
+  "created_utc": "2026-12-26T16:09:31Z",
+  "real_data_per_roi_parity": {
+    "F1": {
+      "d": 800,
+      "n_train": 360,
+      "n_rois": 64,
+      "svd_vs_sklearn_abs": 9.837094694375992e-09,
+      "svd_vs_sklearn_rel": 6.267150999360992e-15,
+      "gram_vs_sklearn_abs": 4.0081795305013657e-07,
+      "gram_vs_sklearn_rel": 2.553585904236674e-13,
+      "note": "Gram squares condition number at alpha=1e-5; full-draw synthetic scripts upgraded to SVD.",
+      "status": "PASS"
+    },
+    "C1": {
+      "d": 380,
+      "n_train": 360,
+      "n_rois": 64,
+      "svd_vs_sklearn_abs": 9.790528565645218e-08,
+      "svd_vs_sklearn_rel": 2.614620124402999e-14,
+      "gram_vs_sklearn_abs": 2.9486138373613358e-05,
+      "gram_vs_sklearn_rel": 7.874452361347077e-12,
+      "note": "Gram squares condition number at alpha=1e-5; full-draw synthetic scripts upgraded to SVD.",
+      "status": "PASS"
+    },
+    "status": "PASS"
+  },
+  "c1_pm_zero_fix": {
+    "n_rows": 16,
+    "min_zero_nmse_N3": 0.9733608064056306,
+    "max_zero_nmse_N3": 0.9733608064056306,
     "status": "PASS"
   },
   "r12iv_synthetic_parity": {
-    "max_abs_diff": 0.011600245004798393,
+    "max_abs_diff": 0.0007945406285221335,
     "n_pairs_checked": 6,
-    "status": "WARN_DIFF_1.160e-02"
+    "n_draws": 500,
+    "status": "FAIL_DIFF_7.945e-04"
   },
   "delta_d_roi_identity": {
     "max_err": 2.168404344971009e-19,
@@ -33,6 +60,6 @@
     "hits": 0,
     "status": "PASS"
   },
-  "wall_s": 3.3773348331451416,
+  "wall_s": 11.037267923355103,
   "overall_status": "CHECK_REQUIRED"
 }

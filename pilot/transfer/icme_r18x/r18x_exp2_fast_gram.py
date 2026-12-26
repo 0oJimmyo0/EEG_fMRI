@@ -238,8 +238,7 @@ def _part1_real_ds007216() -> None:
 
                 zero_p = np.mean(Y2 / V2, axis=1)
                 tm_p = np.mean((Y2 - 2.0 * yb * Y1 + yb * yb) / V2, axis=1)
-                if rep == "F1":
-                    pm_zero[li] += zero_p / 120.0
+                pm_zero[li] += zero_p / 120.0
 
                 for ai, avec in enumerate((a_roi, a_1se_roi, a_c_vec)):
                     P_flat = np.empty((nP * T_FRAMES, N_ROI), dtype=np.float64)
@@ -492,7 +491,8 @@ def _part2_synthetic_per_roi() -> None:
 
 def main() -> int:
     _part1_real_ds007216()
-    _part2_synthetic_per_roi()
+    if "--part1-only" not in sys.argv:
+        _part2_synthetic_per_roi()
     return 0
 
 

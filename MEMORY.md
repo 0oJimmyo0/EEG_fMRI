@@ -1,3 +1,13 @@
+## Latest: ICME-R18X-R COMPLETE — Repaired Full-Draw Parity, C1 `pm_zero` Fix & Dual-Gram Verification (2026-12-26)
+- Branch `codex/t0-transfer` (PR #3); parent `bcf3cb7`. `paper/icme2027/main.tex` untouched pending researcher approval.
+- **Task 1 (`C1` `pm_zero` fix):** `16/16` rows in `R18X_PER_ROI_DS007216.csv` have `zero_nmse_N3 == 0.973361`; `beats_zero=0/48`, `complete_useful=0/48`.
+- **Task 2 (Exact `D_PRIMARY=500` draws, Slurm `15531678`, `31:52`, 20 CPUs, 0 GPU):** exact SVD + `yvar_fit` inner-CV denom; `11/18` NMSE strict reversals (`6/6` orig `R12I-V` reproduced) vs `5/18` Pearson-`r` strict reversals (`1/6` orig `R12I-V`: `F1_planted/moderate A` vs `F100`, `N6/N3`, regret `0.84%/1.65%`; max `r` regret `1.99%`).
+- **Task 3 (Exact `D_REFERENCE=200` disjoint draws, Slurm `15531322`, `57:10`, 20 CPUs, 0 GPU):** exact SVD + `t.ppf(0.975, df=199)`; `orig` `13` (`7` ROI-`alpha`, max `4.52%`), `offset` `11` (`7`, max `2.40%`), `pc` `35` (`21`, max `2.74%`).
+- **Verify (`R18X_INDEPENDENT_VERIFICATION_RECEIPT.json`):** `overall_status: CHECK_REQUIRED` — real-data `F1/C1` SVD rel `6.27e-15`/`2.61e-14`, Gram rel `2.55e-13`/`7.87e-12` (**PASS**), `c1_pm_zero_fix` (**PASS**), `delta_D_ROI` `2.17e-19` (**PASS**), top-k leakage `0/5760` (**PASS**), safety `0` hits (**PASS**); `r12iv_synthetic_parity` `max_abs_diff=7.945e-04` (`FAIL_DIFF_7.945e-04`, down 15x from `0.0116`, **honestly disclosed**; single-draw vs `r12h_engine` is `0.0`).
+- **Explicit STOP after ICME-R18X-R.**
+
+---
+
 ## Latest: ICME-R18X COMPLETE — Reviewer-Driven Diagnostic Ablations (2026-12-25)
 - Branch `codex/t0-transfer` (PR #3); parent `0539dcd`. `paper/icme2027/main.tex` untouched pending researcher approval.
 - **Exp 1 (Metric sensitivity):** 3-seed nested `NMSE vs r = 41/120`; restricted shifts collapse `D^(r)` by **98.9%** (`0.004668 -> 0.000050`), yet synthetic useful reversals persist under `r` (`4/18` pairs, `1/6` original `R12I-V`, 25 exact draws).

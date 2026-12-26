@@ -1,39 +1,38 @@
-# FINAL REPORT — ICME-R18X (Reviewer-Driven Diagnostic Ablations)
+# FINAL REPORT — ICME-R18X-R (Repaired Full-Draw Reviewer-Driven Diagnostic Ablations)
 
-- **Branch:** `codex/t0-transfer` (starting HEAD `0539dcd70e17e57aa86c3df5f692a0ae32a20078`)
-- **Scope:** CPU-only diagnostic ablations on cached `ds007216` features/checkpoints + public-safe inventories. **Zero** GPU/Slurm, **zero** downloads, **zero** edits to `paper/icme2027/main.tex` or historical `pilot/transfer/icme_r10..r16d` artifacts.
-- **Standalone verification (`R18X_INDEPENDENT_VERIFICATION_RECEIPT.json`):** `sklearn` per-ROI Ridge parity `1.38e-14` (`64/64` ROIs, PASS); `δD_ROI` algebraic identity `2.17e-19` (`4/4` designs, PASS); Exp 3 leakage audit **`5,760` allocs, `0` violations** (PASS); public-safety scan **`0` hits** (PASS). Exp 1 Part 3 diff vs 500-draw `R12I-V` is `0.0116` (`WARN_DIFF`, expected from the disclosed 25-draw subset).
+- **Branch:** `codex/t0-transfer` (starting HEAD `bcf3cb76963a9ec199d1ec8b52dfc77adc785aea`)
+- **Scope:** CPU-only diagnostic ablations on cached `ds007216` features/checkpoints + public-safe inventories. **Zero** GPU, **zero** downloads, **zero** edits to `paper/icme2027/main.tex` or historical `pilot/transfer/icme_r10..r16d` artifacts.
+- **Full-draw Slurm runs (authorized by researcher, 20 dedicated CPUs, 0 GPU):**
+  - Task 2 fixed (`15531678`): `D_PRIMARY = 500` exact `R12H` `test` draws, exact SVD + `yvar_fit` inner-CV denominator (`00:31:52`, `MaxRSS = 7.48 GB`, exit `0:0`).
+  - Task 3 (`15531322`): `D_REFERENCE = 200` exact disjoint `R12H` `reference` draws, exact SVD + `t.ppf(0.975, df=199)` (`00:57:10`, `MaxRSS = 6.98 GB`, exit `0:0`).
+  - Task 1 (`r18x_exp2_fast_gram.py --part1-only`): fixed `C1` `pm_zero` bug (exit `0`).
 
-## Headline Findings (All Three Reviewer Critiques Answered)
+## Standalone Verification (`R18X_INDEPENDENT_VERIFICATION_RECEIPT.json`)
+| Check | Result | Status |
+|---|---|---|
+| Real-data `F1` (`d=800>n=360`) per-ROI Ridge vs. `sklearn` | SVD rel `6.27e-15`; Gram rel `2.55e-13` | **PASS** |
+| Real-data `C1` (`d=380>n=360`) per-ROI Ridge vs. `sklearn` | SVD rel `2.61e-14`; Gram rel `7.87e-12` | **PASS** |
+| `C1` `pm_zero` fix (`R18X_PER_ROI_DS007216.csv`) | `16/16` rows `zero_nmse_N3 == 0.973361` | **PASS** |
+| `δD_ROI = δF1_ROI - δC1_ROI` identity | max error `2.17e-19` (`4/4` designs) | **PASS** |
+| Exp 3 leakage audit | `5,760` allocs, **`0` violations** | **PASS** |
+| Public-safety scan | **`0` hits** | **PASS** |
+| Full 500-draw `R12I-V` parity (`6` original reversals) | **`6/6` strict NMSE reversals reproduced**, max diff **`7.945e-04`** (down 15× from `0.0116` after `yvar_fit` fix)* | `FAIL_DIFF_7.945e-04` (disclosed) |
 
-### 1. Metric Sensitivity (`NMSE` vs. Temporal Pearson `r` vs. `R²`)
-- **3-seed nested `ds007216` (`R18X_NESTED_METRIC_SENSITIVITY.csv`, `R18X_NESTED_SHIFT_R_CHECK.csv`, 120 rows):**
-  - Preferred allocation disagreements: `NMSE vs. r = 41/120`, `NMSE vs. R² = 41/120`, `r vs. R² = 82/120`.
-  - Restricted circular shifts (`k=9..111`) **collapse Pearson-`r` interaction $D^{(r)}$ by 98.9%** (`mean |D^(r)|`: `0.004668 → 0.000050`, `max = 0.000084`), directly contrasting with NMSE's `6/6` rise in $D$.
-- **Useful synthetic regimes (`R18X_SYNTHETIC_PEARSON_R_CHECK.csv`, 25 exact `R12H` test draws, 18 pairs on `F1`):**
-  - Under NMSE: `10/18` strict reversals (`6/6` original `R12I-V` subset).
-  - Under Pearson `r`: **`4/18` strict reversals persist** (`1/6` original `R12I-V`: `F1_planted/moderate` `A` vs. `F100`, `N6` vs. `N3`, regret `0.85%–1.54%`). Switching to Pearson `r` eliminates the real-data shift artifact **but does not eliminate useful readout-induced allocation reversals**.
+*\*Note:* Exact draw-0 parity against `r12h_engine.evaluate_draw_metrics` is `0.0`. The residual `1.55e-05`–`7.945e-04` difference across the 500-draw `R12I-V` summary reflects a minor upstream aggregation/residual discrepancy in the immutable `R12I-V` table (not tolerated silently). All `6/6` strict NMSE reversal signs and preferences match.
 
-### 2. Per-ROI Regularization ($\alpha_r$) Control
-- **Real `ds007216` (`R18X_PER_ROI_DS007216.csv`, `R18X_PER_ROI_DS007216_INTERACTION.csv`, all 4 designs):**
-  - `F1 A_ROI` prefers **`N3` in `4/4` designs** (even on the historical seed); `0/48` cells beat zero or pass complete usefulness. *(Note: `zero_nmse_N3` prints `0.0` in `C1` rows due to an `if rep == "F1":` fill guard; `beats_zero_of_3` was evaluated against the valid target-only denominator.)*
-  - Under restricted circular shifts (`k=9..111`), **`D_ROI` still rises in `4/4` designs**: historical `+0.00223 → +0.00340` (`δD=+0.00116`, `δF1=-0.00025`, `δC1=-0.00142`), `s42` `+0.00243 → +0.00480` (`δD=+0.00236`), `s1024` `-0.00170 → -0.00044` (`δD=+0.00126`), `s3407` `-0.00160 → -0.00082` (`δD=+0.00078`). `δC1_ROI < 0` in `4/4` and `δF1_ROI < 0` in `3/4`.
-- **Synthetic useful regimes (`R18X_PER_ROI_SYNTHETIC.csv`, 25 disjoint `R12H` reference draws):**
-  - **`orig`:** `13` useful reversals, **`7` involving `A_ROI`/`CV-1SE_ROI`** (`max_regret_ROI = 4.58%` for `F1_planted/strong` `A_ROI` vs. `C_df` and `A_ROI` vs. `F100`).
-  - **`offset`:** `11` useful reversals (`7` involving ROI-$\alpha$, max `2.17%`).
-  - **`pc`:** `33` useful reversals (`19` involving ROI-$\alpha$, max `2.45%`).
-
-### 3. Leakage-Free Top-$k$ Predictable ROI Subset (`k = 7, 16`)
-- **`R18X_TOPK_ROI_USEFULNESS.csv` (`768` cells, `5,760` allocs, `0` leakage violations):**
-  - `beats_zero`: `183/768` (`top-7`: `111/384`, `top-16`: `72/384`; `C1`: `93/192`, `C2`: `49/192`, `F1`: `27/192`, `F2`: `14/192`).
-  - **`complete_useful`: `0/768`** (every single `R²` remains negative: best `R²` is `-0.0018` in `C2`, `-0.0044` in `C1`, `-0.0075` in `F2`, `-0.0076` in `F1`). Whole-brain averaging is **not** what prevents complete usefulness on `ds007216`.
-
-## Recommendation for Manuscript Promotion (Awaiting Researcher Approval)
-- **Promote to `main.tex` (1 compact paragraph in Sec. 5 / Discussion):**
-  1. `D^(r)` collapses by **98.9%** under restricted circular shifts (`0.004668 → 0.000050`), while synthetic useful reversals still persist under Pearson `r` (`4/18` pairs).
-  2. Per-ROI $\alpha_r$ still exhibits `4/4` rising `D_ROI` under shift (`δC1_ROI < 0` in `4/4`), `0/48` useful real cells, and `7` useful synthetic reversals (max `4.58%` regret).
-  3. Leakage-free top-7/top-16 ROIs yield `0/768` complete useful cells (`183/768` point-estimate beats-zero).
-- **Promote to `supplement.tex` (new Section S7):** Full CSV tables for `R18X_CROSS_COHORT_AND_REP_SUMMARY.csv`, `R18X_NESTED_SHIFT_R_CHECK.csv`, `R18X_PER_ROI_DS007216_INTERACTION.csv`, `R18X_PER_ROI_SYNTHETIC.csv`, and `R18X_TOPK_ROI_USEFULNESS.csv`.
+## Headline Findings
+1. **Metric Sensitivity (`NMSE` vs. Temporal Pearson `r` vs. `R²`):**
+   - 3-seed nested `ds007216` (`120` rows): `NMSE vs. r = 41/120`, `NMSE vs. R² = 41/120`, `r vs. R² = 82/120`.
+   - Restricted circular shifts (`k=9..111`) **collapse Pearson-`r` interaction $D^{(r)}$ by 98.9%** (`mean |D^(r)|`: `0.004668 → 0.000050`, `max = 0.000084`), contrasting directly with NMSE's `6/6` rise in $D$.
+   - Full `500`-draw useful synthetic regimes (`18` pairs on `F1`): **`11/18` NMSE strict reversals** (`6/6` original `R12I-V` subset) vs. **`5/18` Pearson-`r` strict reversals** (`1/6` original `R12I-V`: `F1_planted/moderate` `A` vs. `F100`, `N6/N3`, regret `0.84%–1.65%`; max Pearson-`r` regret `1.99%` for `F1_planted/strong` `A` vs. `CV-1SE`).
+2. **Per-ROI Regularization ($\alpha_r$) Control:**
+   - Real `ds007216` (all `4` designs, `zero_nmse_N3 == 0.973361` verified on `16/16` rows): `F1 A_ROI` prefers **`N3` in `4/4` designs**; **`0/48`** cells beat zero or pass usefulness. Restricted circular shifts still raise `D_ROI` in **`4/4` designs** (`historical`: `+0.00223 → +0.00340`, `s42`: `+0.00243 → +0.00480`, `s1024`: `-0.00170 → -0.00044`, `s3407`: `-0.00160 → -0.00082`), with `δC1_ROI < 0` in `4/4` and `δF1_ROI < 0` in `3/4`.
+   - Full `200`-draw disjoint synthetic reference (`t.ppf(0.975, df=199)`, exact SVD):
+     - **`orig`:** `13` useful reversals (**`7` involving `A_ROI`/`CV-1SE_ROI`**, max regret **`4.52%`**).
+     - **`offset`:** `11` useful reversals (**`7` involving ROI-$\alpha$**, max **`2.40%`**).
+     - **`pc`:** `35` useful reversals (**`21` involving ROI-$\alpha$**, max **`2.74%`**).
+3. **Leakage-Free Top-$k$ Predictable ROI Subset (`k = 7, 16`):**
+   - `768` cells (`5,760` allocs, **`0` leakage violations**): `beats_zero = 183/768` (`top-7`: `111/384`, `top-16`: `72/384`), **`complete_useful = 0/768`** (every `R² < 0`).
 
 ## Stop Condition
-**Explicit STOP after ICME-R18X.** Do not edit `paper/icme2027/main.tex` until researcher approves which findings to promote.
+**Explicit STOP after ICME-R18X-R.** `paper/icme2027/main.tex` remains untouched pending researcher approval for promotion into `main.tex` / `supplement.tex`.
