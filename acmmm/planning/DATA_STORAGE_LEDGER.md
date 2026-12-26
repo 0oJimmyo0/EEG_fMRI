@@ -196,3 +196,6 @@
 
 ## A2-S8C new storage accounting (2026-12-25)
 - New private stage `paper_a-a2s8c` (`runs_cvx_v1` 140 cases, `calib_cvx_v1` 80 cases, `calib_neural_v1` 80 cases, sbatch scripts, logs): **38,607,616 B (0.0360 GiB)** (within `<=5.0 GiB` cap). Zero dataset downloads, zero reference transfers, zero package installs; historical `paper_a-a2s8b` stage verified byte-identical.
+
+## A2-S9A new storage accounting (2026-12-25)
+- Public-only math/literature/synthetic deliverables under `acmmm/paper_a/` (`A2S9A_*`, `a2s9a_verify.py`, receipt): `<0.1 MiB` (within `<=1.0 GiB` cap). Zero private storage, zero GPU, zero downloads, zero installs.

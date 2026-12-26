@@ -1,0 +1,122 @@
+{
+  "all_checks_passed": true,
+  "alpha_scale_curve": {
+    "T_alpha_1": 0.04023804810154552,
+    "T_alpha_star_grid": 0.04053875143497132,
+    "T_prime_0_err": 2.2248300424188017e-11,
+    "T_prime_0_exact": 0.09500000000000007,
+    "T_prime_0_fd": 0.09499999997775177,
+    "alpha_star_grid": 1.1500000000000001,
+    "is_concave": true,
+    "max_second_diff": -1.641085896886274e-05
+  },
+  "checks": {
+    "alpha_curve_concave_and_envelope_exact": true,
+    "exact_kl_and_decomp_identities": true,
+    "exposed_T_a023_exact_match": true,
+    "exposed_T_a0_exact_match": true,
+    "exposed_V_minus_U_matches_R0_minus_RA": true,
+    "non_identifiability_same_UV_different_T": true,
+    "oracle_counterexample_T_pos_U_neg": true,
+    "regularization_breaks_shift_invariance": true,
+    "shift_invariance_unregularized": true
+  },
+  "date": "2026-12-25",
+  "elapsed_s": 0.3711235523223877,
+  "exposed_examples": {
+    "a=0.0": {
+      "E_A": 0.0,
+      "E_Pf": 0.15274937533076705,
+      "E_f": 0.10204943521563814,
+      "L": 0.04100349149699023,
+      "T": -0.009696448618138676,
+      "T_kl": -0.009696448618138745,
+      "U": -0.11174588383377682,
+      "V": -0.05277733898603709,
+      "ip_term": 0.09500000000000003,
+      "kl_identity_err": 6.938893903907228e-17,
+      "kl_term": 0.10469644861813877,
+      "l_decomp_err": 0.0,
+      "max_grad_norm": 5.620504062164855e-16,
+      "solver_agreement_err": 1.1102230246251565e-16,
+      "u_decomp_err": 0.0
+    },
+    "a=0.23": {
+      "E_A": 0.12867224889029516,
+      "E_Pf": 0.2814216242210621,
+      "E_f": 0.2806561808256175,
+      "L": 0.04100349149699012,
+      "T": 0.04023804810154552,
+      "T_kl": 0.04023804810154596,
+      "U": -0.11174588383377682,
+      "V": -0.0527773389860372,
+      "ip_term": 0.09500000000000007,
+      "kl_identity_err": 4.371503159461554e-16,
+      "kl_term": 0.05476195189845411,
+      "l_decomp_err": 0.0,
+      "max_grad_norm": 3.2990043336011965e-10,
+      "solver_agreement_err": 1.6653345369377348e-16,
+      "u_decomp_err": 0.0
+    }
+  },
+  "exposed_luv_discrepancy": {
+    "diff_computed_minus_prompt": {
+      "L": 0.02551149149699023,
+      "U": -0.07899888383377682,
+      "V": -0.07899833898603709
+    },
+    "exact_computed_luv_for_f_2X_plus_XZ": {
+      "L": 0.04100349149699023,
+      "U": -0.11174588383377682,
+      "V": -0.05277733898603709
+    },
+    "note": "Exact T(a=0)=-0.009696, T(a=0.23)=+0.040238, and V-U=R(0)-R(A)=0.058969 ALL match the prompt to 6 decimal places. Only the unshifted R(f) differs (exact f=2X+XZ gives R(f)=0.745925, L=+0.041003, U=-0.111746, V=-0.052777), indicating the prompt's approximate L/U/V likely came from a different additive offset of f (which leaves T invariant!) or a typo in the draft table.",
+    "prompt_approx_luv": {
+      "L": 0.015492,
+      "U": -0.032747,
+      "V": 0.026221
+    }
+  },
+  "n_checks": 9,
+  "n_passed": 9,
+  "non_identifiability_witness": {
+    "additive_bad_f": {
+      "E_f": 0.24041813272408896,
+      "T": -1.1102230246251565e-16,
+      "U": -0.24041813272408907,
+      "V": -0.0527773389860543
+    },
+    "oracle_f": {
+      "E_f": 0.2806561808256175,
+      "T": 0.04023804810154552,
+      "U": -0.24041813272407198,
+      "V": -0.0527773389860372
+    },
+    "s_star": 1.8213735598704517
+  },
+  "oracle_counterexample": {
+    "E_A": 0.0,
+    "E_Pf": 0.2814216242210621,
+    "E_f": 0.2806561808256175,
+    "L": 0.04100349149699012,
+    "T": 0.04023804810154552,
+    "T_kl": 0.04023804810154596,
+    "U": -0.24041813272407198,
+    "V": -0.0527773389860372,
+    "ip_term": 0.09500000000000007,
+    "kl_identity_err": 4.371503159461554e-16,
+    "kl_term": 0.05476195189845411,
+    "l_decomp_err": 0.0,
+    "max_grad_norm": 3.2990043336011965e-10,
+    "solver_agreement_err": 1.6653345369377348e-16,
+    "u_decomp_err": 0.0
+  },
+  "regularization_failure_witness": {
+    "kl_identity_residual": 0.0626405988478001,
+    "lam": 0.5,
+    "shift_violation": 0.16784878131382064
+  },
+  "schema_version": "paper_a_a2s9a_verification_v1",
+  "shift_invariance_err": 2.7755575615628914e-16,
+  "status": "A2S9A_VERIFIED"
+}

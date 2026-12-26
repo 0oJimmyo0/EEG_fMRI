@@ -1,0 +1,29 @@
+{
+  "schema_version": "paper_a_a2s9a_frozen_assumptions_v1",
+  "status": "FROZEN_BEFORE_SYNTHETIC_VERIFICATION",
+  "date": "2026-12-25",
+  "branch": "codex/acmmm-audit",
+  "starting_head": "40396cd208db07be6e64df34b28a043b40374605",
+  "prior_exposure_note": "The supplied 2-bit XOR/linear example (P(Y=1|X,Z)=0.5+0.17X+aZ+0.095XZ, a in {0,0.23}, f=2X+XZ, Pf=2X, A=log(0.67/0.33)X) was previously exposed in the prompt and is used strictly for exact reproduction & verification, NOT as discovery evidence.",
+  "official_references": {
+    "MultiBench": {"url": "https://github.com/pliang279/MultiBench", "commit": "49f9be224f342de005b7f001281f33df4301eb22"},
+    "EMAP": {"url": "https://github.com/jmhessel/EMAP_EMNLP2020", "commit": "b14bed3dbb4b2bba417fa4974f113506e596483c"},
+    "CoMM": {"url": "https://github.com/Duplums/CoMM", "commit": "f1fc87f889892ac6d61ee31659e0f1c46c249d58"}
+  },
+  "tolerances": {
+    "solver_agreement_tol": 1e-11,
+    "first_order_grad_tol": 1e-12,
+    "kl_identity_tol": 1e-12,
+    "shift_invariance_tol": 1e-11,
+    "decomposition_identity_tol": 1e-12,
+    "alpha_fd_derivative_tol": 1e-7
+  },
+  "resource_caps": {
+    "cpu_core_hours": 8.0,
+    "ram_gib": 16.0,
+    "storage_gib": 1.0,
+    "gpu_hours": 0.0,
+    "package_installs": 0,
+    "dataset_downloads": 0
+  }
+}
