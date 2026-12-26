@@ -1,0 +1,343 @@
+{
+  "feature_provenance_summary": {
+    "checkpoint_seed": 0,
+    "clean_unseen_encoder_roles": [
+      "source_assess",
+      "development_assess"
+    ],
+    "encoder_training_roles": [
+      "source_train",
+      "source_select"
+    ],
+    "feature_dim": 512,
+    "note": "Audio_ResNet (val acc 56.85%) and Video_ResNet (val acc 57.32%) were trained on 6-class base emotions using source_train (2,753) and source_select (628). Only source_assess (661, ~10-11 spks) and development_assess (878, 14 spks) are completely unseen by the frozen encoders!",
+    "top_keys": [
+      "confirmation_or_test_accessed",
+      "cpu_seconds_children",
+      "cpu_seconds_self",
+      "date",
+      "environment",
+      "full_role_media_private_sha256",
+      "full_role_media_receipt_sha256",
+      "gpu_hours_accounting_note",
+      "job",
+      "no_readout_fit_scoring_calibration_pid_lsmi_or_assessment_metrics",
+      "peak_allocated_bytes",
+      "peak_reserved_bytes",
+      "protocol_role_manifest_sha256",
+      "results",
+      "roles",
+      "row_mapping_private",
+      "schema_version",
+      "source_hashes",
+      "status",
+      "training_verification_receipt_sha256",
+      "wall_seconds"
+    ]
+  },
+  "limitations": [
+    "Only 14 validation speakers (878 clips) in development_assess and ~661 clips in source_assess are unseen by the frozen 6-class Audio_ResNet/Video_ResNet encoders.",
+    "source_train (2,753) and source_select (628) were directly supervised on the 6 base emotion attributes used to construct Task A/B labels (encoder-training overlap if reused as fusion train/val!).",
+    "Existing frozen 6-class encoder accuracy is modest (~56.8% audio / ~57.3% video on source_select), far noisier than CoMM raw attribute recoverability (95.3-99.3%), creating representation-noise attenuation of the B-A interaction gap (cf. A3-1 noise analysis).",
+    "Without clip reuse across pairs, max uniform 3x3 counts are small (~500-720 pairs in unseen roles); synthetic cross-speaker pairing inside each role scales pair counts quadratically (with strong clip-reuse dependence requiring speaker-cluster inference).",
+    "Official alpha_1.0 acquired donor graph forms a single connected component of all 63 train speakers (A1-E0); synthetic role-local pairing must be explicitly distinguished from naturally occurring ironic pairs."
+  ],
+  "mapping_capacity": {
+    "G0_valence_arousal": {
+      "desc": "0: Positive/Neutral (NEU,HAP), 1: High-arousal Negative (FEA,ANG), 2: Low-arousal Negative (SAD,DIS)",
+      "roles": {
+        "development_assess": {
+          "bin_counts": [
+            338,
+            276,
+            264
+          ],
+          "max_uniform_cart_per_cell_with_reuse": 69696,
+          "max_uniform_cart_total_with_reuse": 627264,
+          "max_uniform_noreuse_per_cell": 88,
+          "max_uniform_noreuse_total": 792,
+          "min_bin_clips": 264
+        },
+        "source_assess": {
+          "bin_counts": [
+            253,
+            210,
+            198
+          ],
+          "max_uniform_cart_per_cell_with_reuse": 39204,
+          "max_uniform_cart_total_with_reuse": 352836,
+          "max_uniform_noreuse_per_cell": 66,
+          "max_uniform_noreuse_total": 594,
+          "min_bin_clips": 198
+        },
+        "source_select": {
+          "bin_counts": [
+            236,
+            209,
+            183
+          ],
+          "max_uniform_cart_per_cell_with_reuse": 33489,
+          "max_uniform_cart_total_with_reuse": 301401,
+          "max_uniform_noreuse_per_cell": 61,
+          "max_uniform_noreuse_total": 549,
+          "min_bin_clips": 183
+        },
+        "source_train": {
+          "bin_counts": [
+            1053,
+            887,
+            813
+          ],
+          "max_uniform_cart_per_cell_with_reuse": 660969,
+          "max_uniform_cart_total_with_reuse": 5948721,
+          "max_uniform_noreuse_per_cell": 271,
+          "max_uniform_noreuse_total": 2439,
+          "min_bin_clips": 813
+        }
+      }
+    },
+    "G1_approach_withdraw": {
+      "desc": "0: Neutral/Avoidant (NEU,DIS), 1: Approach (HAP,ANG), 2: Distress/Withdraw (SAD,FEA)",
+      "roles": {
+        "development_assess": {
+          "bin_counts": [
+            302,
+            326,
+            250
+          ],
+          "max_uniform_cart_per_cell_with_reuse": 62500,
+          "max_uniform_cart_total_with_reuse": 562500,
+          "max_uniform_noreuse_per_cell": 83,
+          "max_uniform_noreuse_total": 747,
+          "min_bin_clips": 250
+        },
+        "source_assess": {
+          "bin_counts": [
+            222,
+            253,
+            186
+          ],
+          "max_uniform_cart_per_cell_with_reuse": 34596,
+          "max_uniform_cart_total_with_reuse": 311364,
+          "max_uniform_noreuse_per_cell": 62,
+          "max_uniform_noreuse_total": 558,
+          "min_bin_clips": 186
+        },
+        "source_select": {
+          "bin_counts": [
+            202,
+            234,
+            192
+          ],
+          "max_uniform_cart_per_cell_with_reuse": 36864,
+          "max_uniform_cart_total_with_reuse": 331776,
+          "max_uniform_noreuse_per_cell": 64,
+          "max_uniform_noreuse_total": 576,
+          "min_bin_clips": 192
+        },
+        "source_train": {
+          "bin_counts": [
+            903,
+            1034,
+            816
+          ],
+          "max_uniform_cart_per_cell_with_reuse": 665856,
+          "max_uniform_cart_total_with_reuse": 5992704,
+          "max_uniform_noreuse_per_cell": 272,
+          "max_uniform_noreuse_total": 2448,
+          "min_bin_clips": 816
+        }
+      }
+    },
+    "G2_valence_split_alt": {
+      "desc": "0: Neutral/Sad (NEU,SAD), 1: Happy/Fear (HAP,FEA), 2: Disgust/Anger (DIS,ANG)",
+      "roles": {
+        "development_assess": {
+          "bin_counts": [
+            262,
+            326,
+            290
+          ],
+          "max_uniform_cart_per_cell_with_reuse": 68644,
+          "max_uniform_cart_total_with_reuse": 617796,
+          "max_uniform_noreuse_per_cell": 87,
+          "max_uniform_noreuse_total": 783,
+          "min_bin_clips": 262
+        },
+        "source_assess": {
+          "bin_counts": [
+            208,
+            231,
+            222
+          ],
+          "max_uniform_cart_per_cell_with_reuse": 43264,
+          "max_uniform_cart_total_with_reuse": 389376,
+          "max_uniform_noreuse_per_cell": 69,
+          "max_uniform_noreuse_total": 621,
+          "min_bin_clips": 208
+        },
+        "source_select": {
+          "bin_counts": [
+            197,
+            231,
+            200
+          ],
+          "max_uniform_cart_per_cell_with_reuse": 38809,
+          "max_uniform_cart_total_with_reuse": 349281,
+          "max_uniform_noreuse_per_cell": 65,
+          "max_uniform_noreuse_total": 585,
+          "min_bin_clips": 197
+        },
+        "source_train": {
+          "bin_counts": [
+            870,
+            999,
+            884
+          ],
+          "max_uniform_cart_per_cell_with_reuse": 756900,
+          "max_uniform_cart_total_with_reuse": 6812100,
+          "max_uniform_noreuse_per_cell": 290,
+          "max_uniform_noreuse_total": 2610,
+          "min_bin_clips": 870
+        }
+      }
+    }
+  },
+  "metadata_summary": {
+    "n_rows": 4921,
+    "official_split_counts": {
+      "train": 4043,
+      "validation": 878
+    },
+    "official_split_speaker_overlap": 0,
+    "official_split_speakers": {
+      "train": 63,
+      "validation": 14
+    }
+  },
+  "outcome_blind": true,
+  "proposed_minimal_a3_4": {
+    "mappings": [
+      "G0_valence_arousal",
+      "G1_approach_withdraw",
+      "G2_valence_split_alt"
+    ],
+    "models": [
+      "NL_ADD",
+      "CONCAT",
+      "MASKED_GKL",
+      "INTACT_GKL",
+      "INTACT_L2"
+    ],
+    "note": "Use strictly speaker-disjoint role splits with encoder-unseen evaluation (development_assess) and report encoder-training-overlap caveat for any fusion training drawn from source_train/source_select; alternatively regenerate generic pretrained (non-emotion-supervised) frozen AV embeddings before A3-4 if strict zero-overlap is required.",
+    "seeds": [
+      42,
+      1027,
+      3407,
+      67,
+      666
+    ],
+    "status": "PROPOSED_ONLY_NOT_EXECUTED",
+    "tasks": [
+      "Task_A (LP-feasible)",
+      "Task_B (LP-infeasible)"
+    ]
+  },
+  "protocol_r_keys": [
+    "absent_test_parquet_not_acquired",
+    "all_original_audio_complete",
+    "excluded_row_metadata_private",
+    "manifest_rows_hash",
+    "missing_audio_acquisition_public_receipt_sha256",
+    "missing_audio_manifest_sha256",
+    "official_donor_algorithm",
+    "partition_algorithm",
+    "protocol",
+    "provider_parquet_identity",
+    "quality_rule",
+    "role_summary",
+    "rows",
+    "schema_version",
+    "speaker_roles_private",
+    "total_rows"
+  ],
+  "role_speaker_overlaps": {
+    "source_assess_vs_development_assess_audio": 0,
+    "source_assess_vs_development_assess_video": 0,
+    "source_select_vs_development_assess_audio": 0,
+    "source_select_vs_development_assess_video": 0,
+    "source_select_vs_source_assess_audio": 0,
+    "source_select_vs_source_assess_video": 0,
+    "source_train_vs_development_assess_audio": 0,
+    "source_train_vs_development_assess_video": 0,
+    "source_train_vs_source_assess_audio": 0,
+    "source_train_vs_source_assess_video": 0,
+    "source_train_vs_source_select_audio": 0,
+    "source_train_vs_source_select_video": 0
+  },
+  "roles": {
+    "development_assess": {
+      "base_emotion_counts": {
+        "ANG": 138,
+        "DIS": 152,
+        "FEA": 138,
+        "HAP": 188,
+        "NEU": 150,
+        "SAD": 112
+      },
+      "n_clips": 878,
+      "n_donor_edges_within_role": 146,
+      "n_unique_audio_speakers": 14,
+      "n_unique_video_speakers": 14,
+      "trained_6class_encoder_on_role": false
+    },
+    "source_assess": {
+      "base_emotion_counts": {
+        "ANG": 116,
+        "DIS": 106,
+        "FEA": 94,
+        "HAP": 137,
+        "NEU": 116,
+        "SAD": 92
+      },
+      "n_clips": 661,
+      "n_donor_edges_within_role": 110,
+      "n_unique_audio_speakers": 10,
+      "n_unique_video_speakers": 10,
+      "trained_6class_encoder_on_role": false
+    },
+    "source_select": {
+      "base_emotion_counts": {
+        "ANG": 106,
+        "DIS": 94,
+        "FEA": 103,
+        "HAP": 128,
+        "NEU": 108,
+        "SAD": 89
+      },
+      "n_clips": 628,
+      "n_donor_edges_within_role": 105,
+      "n_unique_audio_speakers": 10,
+      "n_unique_video_speakers": 10,
+      "trained_6class_encoder_on_role": true
+    },
+    "source_train": {
+      "base_emotion_counts": {
+        "ANG": 461,
+        "DIS": 423,
+        "FEA": 426,
+        "HAP": 573,
+        "NEU": 480,
+        "SAD": 390
+      },
+      "n_clips": 2753,
+      "n_donor_edges_within_role": 459,
+      "n_unique_audio_speakers": 43,
+      "n_unique_video_speakers": 43,
+      "trained_6class_encoder_on_role": true
+    }
+  },
+  "schema_version": "paper_a_a3_3b_r_gate3_cremad_readiness_v1",
+  "status": "A3_3B_R_GATE3_COMPLETE_OUTCOME_BLIND",
+  "verdict": "CREMAD_READY_WITH_LIMITATIONS"
+}
