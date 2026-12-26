@@ -199,3 +199,6 @@
 
 ## A2-S9A new storage accounting (2026-12-25)
 - Public-only math/literature/synthetic deliverables under `acmmm/paper_a/` (`A2S9A_*`, `a2s9a_verify.py`, receipt): `<0.1 MiB` (within `<=1.0 GiB` cap). Zero private storage, zero GPU, zero downloads, zero installs.
+
+## A2-S9B new storage accounting (2026-12-25)
+- Public-only theory/synthetic/feasibility deliverables under `acmmm/paper_a/` (`A2S9B_*`, `a2s9b_experiment.py`, receipt): `<0.1 MiB` (within `<=2.0 GiB` cap). Zero private storage, zero GPU, zero downloads, zero installs.

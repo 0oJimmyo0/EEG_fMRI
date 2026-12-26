@@ -1,0 +1,54 @@
+{
+  "schema_version": "paper_a_a2s9b_frozen_protocol_v1",
+  "status": "FROZEN_BEFORE_SYNTHETIC_OUTCOMES",
+  "date": "2026-12-25",
+  "branch": "codex/acmmm-audit",
+  "starting_head": "65869bbf7e961ba2e8d8ccb67c5c499082b73787",
+  "s9a_clarification": {
+    "prior_prompt_f": "1.4X + XZ (yields L=+0.015492, U=-0.032747, V=+0.026221)",
+    "s9a_evaluated_f": "2.0X + XZ (yields L=+0.041003, U=-0.111746, V=-0.052777)",
+    "invariance_note": "Both share identical T(a=0)=-0.009696 and T(a=0.23)=+0.040238 because they differ by 0.6X in span{1,X,Z}."
+  },
+  "official_references": {
+    "MultiBench": {"url": "https://github.com/pliang279/MultiBench", "commit": "49f9be224f342de005b7f001281f33df4301eb22"},
+    "EMAP": {"url": "https://github.com/jmhessel/EMAP_EMNLP2020", "commit": "b14bed3dbb4b2bba417fa4974f113506e596483c"},
+    "CoMM": {"url": "https://github.com/Duplums/CoMM", "commit": "f1fc87f889892ac6d61ee31659e0f1c46c249d58"}
+  },
+  "methods_compared": [
+    "L_EMAP (conventional EMAP reliance R(Pf)-R(f))",
+    "U_ADD (independently fitted additive utility R(a0)-R(f))",
+    "T_ORD_REG (S9A ordinary regularized offset fitting: R(a0)-R(f+af))",
+    "T_RES_REG (proposed residualized regularized fitting: h_f=f-Pf, R(a0)-R(h_f+ah))",
+    "T_ORACLE (unregularized population T when well-defined)"
+  ],
+  "scenarios": [
+    "S1_linear_additive_truth_and_pred",
+    "S2_nonlinear_additive_misspec_space",
+    "S3_useful_int_obscured_by_add_error",
+    "S4_spurious_interaction",
+    "S5_reversed_interaction",
+    "S6_overscaled_interaction",
+    "S7_additive_perturbation_invariance",
+    "S8_correlated_modalities_rho0p8",
+    "S9_limited_support_missing_corner"
+  ],
+  "simulation_design": {
+    "seed_master": 20260925,
+    "n_reps": 50,
+    "n_train": 250,
+    "n_val": 250,
+    "n_eval": 1000,
+    "lam_grid": [0.0, 1e-4, 1e-3, 1e-2, 1e-1, 1.0, 10.0],
+    "alpha_sign_tol": 1e-6,
+    "invariance_tol": 1e-10
+  },
+  "resource_caps": {
+    "cpu_core_hours": 24.0,
+    "ram_gib": 24.0,
+    "storage_gib": 2.0,
+    "gpu_hours": 0.0,
+    "private_data_access": 0,
+    "package_installs": 0,
+    "dataset_downloads": 0
+  }
+}

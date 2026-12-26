@@ -102,3 +102,6 @@ Before editing or running experiments, read [pilot/SELF_AUDIT_PROTOCOL.md](pilot
 
 ## A2-S9A session maintenance note (2026-12-25)
 - Current stage: **Paper A A2-S9A Interaction Utility Identification & Novelty Qualification complete and verified — STOP AFTER A2-S9A.** Classification: **`PROMISING_WITH_UNRESOLVED_GAPS`**. See `acmmm/paper_a/A2S9A_QUALIFICATION_REPORT.md`, `A2S9A_FROZEN_ASSUMPTIONS.json`, `a2s9a_verify.py`, and `receipts/A2S9A_SYNTHETIC_VERIFICATION_RECEIPT.json` (`9/9` passed; `0` GPU, `0` private data). **STOP after A2-S9A.**
+
+## A2-S9B session maintenance note (2026-12-25)
+- Current stage: **Paper A A2-S9B Shift-Invariant Regularized Interaction Auditing complete and verified — STOP AFTER A2-S9B.** Classification: **`USEFUL_DIAGNOSTIC_WITH_LIMITED_NOVELTY`**. See `acmmm/paper_a/A2S9B_SCIENTIFIC_REPORT.md`, `A2S9B_FROZEN_PROTOCOL.json`, `a2s9b_experiment.py`, and `receipts/A2S9B_SYNTHETIC_RESULTS_RECEIPT.json` (`7/7` identities; `9` scenarios × `50` reps; `0` GPU, `0` private data). **STOP after A2-S9B.**

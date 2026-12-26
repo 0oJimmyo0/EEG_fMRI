@@ -656,3 +656,9 @@ TIL-0 (`Transportable Interaction Learning: Benchmark and Implementation Qualifi
 - **Artifacts:** `acmmm/paper_a/A2S9A_QUALIFICATION_REPORT.md`, `A2S9A_FROZEN_ASSUMPTIONS.json`, `a2s9a_verify.py`, `receipts/A2S9A_SYNTHETIC_VERIFICATION_RECEIPT.json` (`9/9`).
 - **Key findings:** `T(f;A)` is mathematically equivalent to GLM offset deviance reduction / Csiszár I-projection; genuine contribution is framing the post-hoc excess-risk separation `U = T + E_A - E_f` vs `EMAP` reliance `L`. Verified exact `T(a=0)=-0.009696`, `T(a=0.23)=+0.040238`, oracle counterexample (`T=+0.040238 > 0`, `U_oracle=-0.240418 < 0`), non-identifiability witness, regularization shift-invariance failure, and concavity/envelope of `T(alpha)`. Documented exact `R(f)` offset discrepancy vs prompt approx `L/U/V`.
 - **Resources:** `<0.01` CPU core-h, `0` GPU, `<1 MiB` public files, `0` private data accessed. **STOP after A2-S9A.**
+
+## Latest checkpoint — Paper A A2-S9B completed and verified (2026-12-25)
+- **Status:** `A2_S9B_COMPLETE_VERIFIED_STOP_AFTER_A2S9B`; classification **`USEFUL_DIAGNOSTIC_WITH_LIMITED_NOVELTY`**.
+- **Artifacts:** `acmmm/paper_a/A2S9B_SCIENTIFIC_REPORT.md`, `A2S9B_FROZEN_PROTOCOL.json`, `a2s9b_experiment.py`, `receipts/A2S9B_SYNTHETIC_RESULTS_RECEIPT.json` (`7/7` identities; `9` scenarios × `50` paired reps).
+- **Key findings:** Verified S9A clarification (`f=1.4X+XZ` vs `f=2X+XZ` share identical `T`). Residualized `T_RES_REG` (`h_f=f-Pf`) restores exact shift invariance (`1.11e-16` vs `T_ORD 0.0466`) and exact zero on additive predictors (`0.0` vs `T_ORD -0.1447`) under `lam>0`; beats `T_ORD` RMSE on `S1,S3,S7,S8,S9` (`S9`: `T_RES=0.0` vs `L_EMAP=+0.0597` `100%` FP). Crucial `S2` caveat: misspecified linear `A` mistakes nonlinear additive effects for interaction (`T_RES=+0.0595` vs `L_EMAP=0.0`).
+- **Resources:** `<0.02` CPU core-h, `0` GPU, `<1 MiB` public files, `0` private data accessed. **STOP after A2-S9B.**
