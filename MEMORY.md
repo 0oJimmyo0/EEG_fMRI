@@ -1,3 +1,11 @@
+## Latest: ICME-R17E COMPLETE — Final Polish & Anonymous Supplement (2026-12-25)
+- Branch `codex/t0-transfer` (PR #3); parent `4ea1af4`.
+- Fixed literal `**` in `main.tex` (line 109), updated Ooi et al. (2025) (`Nature` 644(8077):731-740, DOI `10.1038/s41586-025-09250-1`), added synthetic teacher equation & `2x10x6=120` derivation, fixed `Table S5` -> `Table S4`.
+- Built **5-page main PDF** (`308K`, 139-word abstract) + **3-page anonymous supplement PDF** (`206K`) + **719K public-safe ZIP** on unmodified official SPS `ieeeconf.cls` V1.1 (`doubleanonymous`): **0 warnings/errors/overfull, 0 Type 3, 0 literal `**`**.
+- **STOP after ICME-R17E.**
+
+---
+
 ## Latest: ICME-R17D COMPLETE — Final Submission-Ready SPS Draft (2026-12-25)
 - Branch `codex/t0-transfer` (PR #3); parent `e56aee0`.
 - **13 verified primary bibliography entries** (Bomatter & Gouk **NeurIPS 2025**, **UnEBOLT**, **NeuroSync-Bench**, **NEST**, **DiFuMo**, **EEG scaling laws**).

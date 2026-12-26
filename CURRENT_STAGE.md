@@ -1,3 +1,10 @@
+## Current Stage: ICME-R17E COMPLETE (2026-12-25)
+- **Status:** `COMPLETE — SUBMISSION_READY_WITH_DISCLOSED_LIMITATIONS` (**Explicit STOP after ICME-R17E**)
+- **Deliverables:** `paper/icme2027/main_anonymous_icme2027.pdf` (5p, 139-word abstract), `paper/icme2027/supplement_anonymous_icme2027.pdf` (3p), `paper/icme2027/supplement_anonymous_icme2027.zip` (719K), `PEER_REVIEW_R17E.md`, `R17E_VERIFICATION_LEDGER.md`, `FINAL_R17E_REPORT.md`.
+- **Verification:** Unmodified official SPS `ieeeconf.cls` V1.1 (`77950d4b...`); 0 warnings/errors/overfull; 0 Type 3 fonts; 0 unembedded fonts; 0 literal `**`; `Table S4` cross-ref verified.
+
+---
+
 # ICME-R17D COMPLETE — Literature Repair (13 Verified Refs), Scientific Precision & SPS Layout Refinement (STOP after ICME-R17D)
 
 **Completion record (2026-12-25):** executed `ICME-R17D` on `codex/t0-transfer` (PR #3; parent `e56aee0`).
