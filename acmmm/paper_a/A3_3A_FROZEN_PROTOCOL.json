@@ -1,0 +1,71 @@
+{
+  "schema_version": "paper_a_a3_3a_frozen_protocol_v1",
+  "status": "FROZEN_BEFORE_OUTCOMES",
+  "date": "2026-12-26",
+  "branch": "codex/acmmm-audit",
+  "starting_head": "18cb2f95e6bd404f801facd0507dfcf6f83c5d76",
+  "official_references": {
+    "SynIB": {"url": "https://github.com/kkontras/SynIB", "commit": "3f3d3b86b7487a51175fe362e3b911ddd4c06e16", "paper": "arXiv:2606.09853"},
+    "CoMM": {"url": "https://github.com/Duplums/CoMM", "commit": "f1fc87f889892ac6d61ee31659e0f1c46c249d58"},
+    "MultiBench": {"url": "https://github.com/pliang279/MultiBench", "commit": "49f9be224f342de005b7f001281f33df4301eb22"}
+  },
+  "source_discrepancies_documented": [
+    {
+      "id": "SYNIB_DISC_1_FILL_STRATEGY",
+      "file": "src/synib/models/vlm/synib_mask_model.py:723-726",
+      "detail": "Even when perturb.fill='ema' is configured, get_random_mask_multiclass comments out noise_fn(z, ema) and uses batch permutation eps = z[torch.randperm(z.size(0))]."
+    },
+    {
+      "id": "SYNIB_DISC_2_ANCHOR_INDEXING",
+      "file": "src/synib/models/vlm/synib_mask_model.py:1299-1300",
+      "detail": "In FusionIBModel_Mask_U, pred_randmask0 (z1 clean, z2 masked) is anchored to uni_pred_2.detach(), and pred_randmask1 (z1 masked, z2 clean) is anchored to uni_pred_1.detach(). We reproduce this exact official indexing in SYNIB_RAND_U."
+    }
+  ],
+  "methods": [
+    "VANILLA (architecture-identical CONCAT, pure supervised CE)",
+    "SYNIB_RAND_GAUSS (official random-mask SynIB, synergy_type=gaussian, p_destroy=0.20, batch-perm fill, Gaussian KL on masked branches)",
+    "SYNIB_RAND_U (official random-mask SynIB_U, synergy_type=unimodal_anchor, p_destroy=0.20, batch-perm fill, F.kl_div forward KL toward detached uni head)",
+    "CTRL_MASK_CE (ordinary random-modality batch-perm feature masking p=0.20 with supervised CE, zero KL)",
+    "CTRL_CONF_PEN (intact-input Gaussian KL confidence penalty, zero masking)"
+  ],
+  "data_and_manifests": {
+    "source": "acmmm-data/paper_a-a3_2r/manifests/perm_no_self_seed{S}_{M}.npz",
+    "seeds": [42, 1042, 2042, 3042, 4042, 5042, 6042, 7042, 8042, 9042],
+    "mappings": ["M0_contig", "M1_strided"],
+    "budgets": ["B1026", "B4095", "B8190"],
+    "tasks": ["Task_A", "Task_B"],
+    "init_seeds": [0, 1],
+    "known_exposure": "A3-2R results on these exact manifests are known (SELECTIVITY_ROBUST, CONCAT D=+0.2290 at B8190)."
+  },
+  "training_recipe": {
+    "architecture": "A3-2R CONCAT (2-layer GELU encoders 512->64->64, concat 128->64->3; LayerNorm on z1,z2 as in official SynIB _get_features)",
+    "optimizer": "AdamW",
+    "lr_grid": [1e-3, 3e-3],
+    "wd": 1e-4,
+    "penalty_grid": {
+      "VANILLA": [0.0],
+      "SYNIB_RAND_GAUSS": [0.01, 0.1, 1.0],
+      "SYNIB_RAND_U": [0.01, 0.1, 1.0],
+      "CTRL_MASK_CE": [0.1, 0.5, 1.0],
+      "CTRL_CONF_PEN": [0.01, 0.1, 1.0]
+    },
+    "p_destroy": 0.20,
+    "batch_size": 256,
+    "max_epochs": 100,
+    "patience": 20
+  },
+  "inference": {
+    "estimands": "G_A = NLL(VANILLA)_A - NLL(M)_A, G_B = NLL(VANILLA)_B - NLL(M)_B, D_syn = G_B - G_A",
+    "primary": "B1026 D_syn and absolute G_B for SYNIB_RAND_GAUSS (and SYNIB_RAND_U secondary)",
+    "independent_unit": "10 paired data seeds (mappings and init seeds averaged within seed; df=9)",
+    "practical_margin_nats": 0.01,
+    "multiplicity": "Bonferroni across M=6 primary/key contrasts (2 SynIB variants x 3 budgets) for reporting"
+  },
+  "resource_caps": {
+    "cpu_core_hours": 60.0,
+    "a6000_gpu_hours": 12.0,
+    "max_concurrent_gpus": 2,
+    "ram_gib": 64.0,
+    "storage_gib": 6.0
+  }
+}
