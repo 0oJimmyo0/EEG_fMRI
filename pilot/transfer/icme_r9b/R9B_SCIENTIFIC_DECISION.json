@@ -1,0 +1,71 @@
+{
+  "actual_eligibility": {
+    "B360_primary": {
+      "N3_N6_N9_frames_per_participant": [
+        120,
+        60,
+        40
+      ],
+      "eligible_participants": 23,
+      "qualified": true,
+      "support_frames_required": 120,
+      "training_core": 10,
+      "untouched_evaluation": 13
+    },
+    "B720_secondary": {
+      "N3_N6_N9_frames_per_participant": [
+        240,
+        120,
+        80
+      ],
+      "eligible_participants": 17,
+      "qualified": false,
+      "support_frames_required": 240,
+      "training_core": 8,
+      "untouched_evaluation": 9
+    },
+    "S1_fixation_only_sensitivity": {
+      "B360_eligible_count_arith": 0,
+      "B720_eligible_count_arith": 0,
+      "longest_contiguous_range": [
+        20,
+        30
+      ]
+    }
+  },
+  "classification": "READY_FOR_EXTERNAL_EXPERIMENTS",
+  "created_utc": "2026-12-22T22:13:11Z",
+  "dataset": "ds007216 v1.2.0 (commit b39a218f49dc980913abcb28a841987014b07832, CC0)",
+  "independent_verification": {
+    "n_checks": 51,
+    "n_failed": 0,
+    "n_passed": 51,
+    "status": "PASS"
+  },
+  "predictive_experiment_budget_scope": "B360 primary only; B720 secondary not qualified (17 eligible <20 and 9 eval <10 at final count check)",
+  "proceed_to_predictive_experiments": true,
+  "recommended_minimal_R10": {
+    "design": "10 participant-disjoint training-core leave-one-out universes; 12 prespecified pair-balanced AG(2,3) draws; untouched evaluation group sealed and excluded from normalization/alpha selection/mapping/fitting; common-reference NMSE primary with absolute and G/I orientation diagnostics if later authorized; probe-related S1 only descriptive unless separate protocol qualifies.",
+    "primary_budget": "B360: N3=120 vs N9=40 frames/participant, total 360 per condition; N6=60 separate sensitivity",
+    "representations": "Smallest contrast from existing frozen contracts: conventional C2 band-power/covariance vs frozen CBraMod with matched-random CBraMod control (optionally C1/LaBraM secondary); no new representation training/checkpoint access in R9B.",
+    "resource_note": "Use private analysis-ready caches already prepared; R10 must freeze its own protocol/resource plan and obtain any required checkpoint/extraction authorization; no outcome access before role/target freeze.",
+    "secondary_budget": "B720: N3=240 vs N9=80 frames/participant, total 720; NOT qualified (17 eligible, 9 eval) \u2014 do not run B720 secondary",
+    "title": "Two-dataset ICME external cross-condition transport experiment using ds007216 ES caches"
+  },
+  "schema": "r9b-scientific-decision-v1",
+  "scientific_framing": "Explicitly labeled prospective cross-condition external extension using fragmented/quasi-rest ExperienceSampling recordings; NOT uninterrupted resting-state replication; GradCPT excluded.",
+  "stage": "ICME-R9B",
+  "technical_failures_and_limitations": [
+    "ExperienceSampling recordings are fragmented/quasi-rest with intermittent probes; not uninterrupted resting-state replication.",
+    "Bergen/CWreg derivative preprocessing algorithm/units/reference undocumented in release; empirically verified only by frozen checks with disclosed limitations.",
+    "No susceptibility distortion correction or slice-timing interpolation in R9B pipeline; raw BOLD only, no fMRI derivatives.",
+    "24 nominal participants leaves limited attrition margin; T1w only session-001; one selected run with missing preproc report (independently verified).",
+    "Public reports contain aggregate/pilot-alias metrics only; per-participant manifests/sealed evaluation partition remain private.",
+    "B720 secondary is NOT qualified: 17 eligible (8 training-core, 9 untouched evaluation), below target >=20 and >=10 eval; only B360 primary has sufficient eligible/untouched evaluation participants (23 eligible, 13 untouched eval).",
+    "Probe-free fixation-only S1 longest contiguous support is only ~20-30 frames across processed runs and never reaches B360 N3=120; primary ES condition necessarily includes intermittent probe periods with frozen target-side task nuisance residualization.",
+    "Raw-vs-derivative neural-preservation metric failed as originally frozen because raw signals are artifact-dominated; versioned Amendment V1 replaced it with derivative integrity and artifact-reduction gates; Amendments V2 direct trigger mapping and V3 ECG winsorization repairs are transparently documented; original negative/pre-repair values preserved.",
+    "One participant remained unresolved after predeclared fallback due cardiac residual ratio >0.30; two participants were recovered via predeclared fallback first runs; final B360 attrition 1/24.",
+    "No scientific model fitting, representation extraction, EEG-BOLD prediction, outcome access, checkpoint access or manuscript drafting was performed in R9B."
+  ],
+  "untouched_evaluation_participants_B360": 13
+}

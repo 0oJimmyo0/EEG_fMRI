@@ -1,5 +1,9 @@
 # UnEBOLT pilot — next sequential baseline (Dec 12)
 
+> **R0 historical label (2026-12-18):** Historical sequential-baseline prompt,
+> not current authorization/scope. See `../CURRENT_STAGE.md`,
+> `../PROJECT_SCOPE.md`, `../docs/LEGACY_INDEX.md`.
+
 NeuroBOLT four-person bridge and twelve-person diagnostic are complete; see BASELINE_NEUROBOLT_SCALING_REPORT.md (ee65e9d). Do not run an eight-person point now. The scan-macro native Thalamus gap to published performance fell from .154 to .095; the .059 improvement closes ~38% of the numerical gap, not a causal decomposition. Same-cohort participant-macro r rose .277 to .334 (5/5 improved); conventional MSE-selected spectral .289 to .297 and frozen LaBraM .272 to .279. Single subset/seed, changed validation folds and steps, one ROI, reused dev. Exact paper split remains blocked.
 
 ## Current batch: UnEBOLT only, first historical four-person draw

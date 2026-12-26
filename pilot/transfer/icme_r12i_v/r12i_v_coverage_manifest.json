@@ -1,0 +1,38 @@
+{
+  "schema": "icme-r12i-v-coverage-manifest-v1",
+  "frozen_before_execution": true,
+  "starting_head": "284223fb2e91c9557a8640db3e4e178ff00916fe",
+  "description": "ICME-R12I-V frozen verification coverage manifest covering explicit matched C1/F1 cross-rep cancellation, cross-arm cancellation, N3/N6/N9, all 5 readouts, balanced strong, planted controls, null, both draw namespaces, and direct gamma=0/1 feature-space intervention.",
+  "tolerances": {
+    "gamma0_vs_P_offset_max_abs_diff": 1e-12,
+    "gamma1_vs_P_orig_max_abs_diff": 1e-12,
+    "shift_identity_diff": 1e-12,
+    "cross_arm_shift_cancel_diff": 1e-15,
+    "cross_rep_shift_cancel_diff": 1e-15,
+    "mean_energy_closure": 1e-12,
+    "mean_align_closure": 1e-12,
+    "offset_closure": 1e-12,
+    "r2_offset_formula_diff": 1e-12,
+    "alpha_diff_prod_f64": 1e-6,
+    "df_diff_prod_f64": 1e-6,
+    "f32_nmse_diff_vs_f64": 2e-5
+  },
+  "planned_cases": [
+    {"id": "MATCH_CB_S_F1_A_ref_N9", "grid": "reference", "namespace": "reference", "rep": "F1", "alloc_index": 26, "expected_label": "N9", "condition": "common_balanced|shared|correlated|strong", "draw": 7, "arm": "A"},
+    {"id": "MATCH_CB_S_C1_A_ref_N9", "grid": "reference", "namespace": "reference", "rep": "C1", "alloc_index": 26, "expected_label": "N9", "condition": "common_balanced|shared|correlated|strong", "draw": 7, "arm": "A"},
+    {"id": "MATCH_CB_S_F1_C_ref_N9", "grid": "reference", "namespace": "reference", "rep": "F1", "alloc_index": 26, "expected_label": "N9", "condition": "common_balanced|shared|correlated|strong", "draw": 7, "arm": "C_rho0.01"},
+    {"id": "MATCH_CB_S_C1_C_ref_N9", "grid": "reference", "namespace": "reference", "rep": "C1", "alloc_index": 26, "expected_label": "N9", "condition": "common_balanced|shared|correlated|strong", "draw": 7, "arm": "C_rho0.01"},
+    {"id": "MATCH_CB_S_F1_A_test_N3", "grid": "primary", "namespace": "test", "rep": "F1", "alloc_index": 0, "expected_label": "N3", "condition": "common_balanced|shared|correlated|strong", "draw": 0, "arm": "A"},
+    {"id": "MATCH_CB_S_C1_A_test_N3", "grid": "primary", "namespace": "test", "rep": "C1", "alloc_index": 0, "expected_label": "N3", "condition": "common_balanced|shared|correlated|strong", "draw": 0, "arm": "A"},
+    {"id": "MATCH_CB_S_F1_C_test_N3", "grid": "primary", "namespace": "test", "rep": "F1", "alloc_index": 0, "expected_label": "N3", "condition": "common_balanced|shared|correlated|strong", "draw": 0, "arm": "C_rho0.01"},
+    {"id": "MATCH_CB_S_F1_fixed_test_N3", "grid": "primary", "namespace": "test", "rep": "F1", "alloc_index": 0, "expected_label": "N3", "condition": "common_balanced|shared|correlated|strong", "draw": 0, "arm": "fixed_norm100"},
+    {"id": "MATCH_CB_S_F1_H_test_N6", "grid": "primary", "namespace": "test", "rep": "F1", "alloc_index": 13, "expected_label": "N6", "condition": "common_balanced|shared|correlated|strong", "draw": 3, "arm": "H"},
+    {"id": "MATCH_F1P_S_F1_A_ref_N6", "grid": "reference", "namespace": "reference", "rep": "F1", "alloc_index": 13, "expected_label": "N6", "condition": "F1_planted|shared|correlated|strong", "draw": 5, "arm": "A"},
+    {"id": "MATCH_F1P_S_C1_A_ref_N6", "grid": "reference", "namespace": "reference", "rep": "C1", "alloc_index": 13, "expected_label": "N6", "condition": "F1_planted|shared|correlated|strong", "draw": 5, "arm": "A"},
+    {"id": "MATCH_F1P_S_F1_CV1SE_ref_N6", "grid": "reference", "namespace": "reference", "rep": "F1", "alloc_index": 13, "expected_label": "N6", "condition": "F1_planted|shared|correlated|strong", "draw": 5, "arm": "CV_1SE"},
+    {"id": "MATCH_C1P_S_C1_fixed_test_N6", "grid": "primary", "namespace": "test", "rep": "C1", "alloc_index": 16, "expected_label": "N6", "condition": "C1_planted|shared|correlated|strong", "draw": 11, "arm": "fixed_norm100"},
+    {"id": "MATCH_NULL_C1_H_test_N3", "grid": "primary", "namespace": "test", "rep": "C1", "alloc_index": 3, "expected_label": "N3", "condition": "null_correlated", "draw": 2, "arm": "H"},
+    {"id": "MATCH_NULL_F1_H_test_N3", "grid": "primary", "namespace": "test", "rep": "F1", "alloc_index": 3, "expected_label": "N3", "condition": "null_correlated", "draw": 2, "arm": "H"},
+    {"id": "MATCH_NULL_F1_C_ref_N9", "grid": "reference", "namespace": "reference", "rep": "F1", "alloc_index": 29, "expected_label": "N9", "condition": "null_correlated", "draw": 9, "arm": "C_rho0.01"}
+  ]
+}

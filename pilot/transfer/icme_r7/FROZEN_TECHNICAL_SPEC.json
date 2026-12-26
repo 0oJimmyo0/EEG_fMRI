@@ -1,0 +1,155 @@
+{
+  "common_readiness_targets": {
+    "allocations": {
+      "N3": 3,
+      "N6": 6,
+      "N9": 9
+    },
+    "attrition_note": "Exposed technical pilots remain excluded permanently from untouched evaluation; passing pilots do not establish cohort eligibility.",
+    "budgets_frames": {
+      "B1440": 480,
+      "B360": 120,
+      "B720": 240
+    },
+    "min_eligible_participants_target": 20,
+    "min_untouched_eval_participants_target": 10,
+    "participant_disjoint": true,
+    "representations": [
+      "C1_bandpower",
+      "C2_bandpower_covariance",
+      "covariance_only",
+      "CBraMod_frozen",
+      "LaBraM_frozen"
+    ],
+    "targets": "DiFuMo-64"
+  },
+  "datasets": {
+    "NeuroBOLT": {
+      "new_experiments_authorized": false,
+      "role": "existing verified primary cohort; preserved"
+    },
+    "ds002739": {
+      "acquisition": {
+        "mode": "full BOLD/events/electrode; bounded ranges only for EEG_data",
+        "payload_cap_bytes": 2000000000,
+        "protocol_payload_budget_bytes": 1900000000
+      },
+      "alignment_protocol": {
+        "clock_mapping_estimation": "Fit clock offset/slope using EEG event timestamps vs BOLD event onsets for declared event correspondences (stimulus onsets as primary); no EEG-BOLD prediction performance used.",
+        "clock_validation": "Held-out event types or held-out contiguous subsets; report offset, drift/slope, residual distribution, unmatched/missing events, volume-index convention.",
+        "eeg_native_fs_hz": 1000,
+        "eeg_resample_target_hz": 200,
+        "matlab_indexing": "MATLAB 1-based event/sample columns converted explicitly by subtracting 1 only when converting to 0-based samples; preserve original values in audit.",
+        "resample_antialias": "deterministic anti-aliased polyphase/FIR decimation (5:1), preserve event timestamps in seconds",
+        "support_rule": "Support counts are contiguous covered frames from trigger/event-aligned segment(s) only; disconnected segments are never concatenated silently. Report B360/B720/B1440 x N3/N6/N9 per session for both readout arithmetic and contiguous availability.",
+        "window_rule": "Historical 16-s EEG windows (3200 samples at 200 Hz; inclusive 3201 centering rule documented), four ordered bins; windows valid only when fully supported by contiguous acquisition/events."
+      },
+      "commit": "f71dbc400bbbfb803e5330ec8673ef77e5909fb7",
+      "exposure": "NO_DOCUMENTED_ACM_MM_EXPOSURE at metadata stage; eligibility unverified; absence is not guarantee",
+      "license": "CC0",
+      "qc_criteria": {
+        "bold_hard_gates": [
+          "header loads",
+          "volume count finite and documented vs 771 retained",
+          "TR == 2.0 s or documented",
+          "affine/orientation parseable",
+          "MNI/atlas-space status evidenced rather than assumed from text; registration outcome checked only if supported",
+          "DiFuMo-64 extraction finite and geometry verified if timing/spatial gates pass"
+        ],
+        "classification_vocabulary": [
+          "TECHNICALLY_QUALIFIED",
+          "PARTIALLY_QUALIFIED",
+          "BLOCKED"
+        ],
+        "eeg_hard_gates": [
+          "native fs parsed == 1000 Hz or documented otherwise",
+          "finite sample inspection chunks",
+          "excludedchannels semantics parsed",
+          "exact 19-channel availability after per-subject excluded-channel handling with physically justified mapping; no silent aliasing",
+          "continuous support computed without silent concatenation",
+          "event clock mapping estimated from events only and validated held-out"
+        ]
+      },
+      "role": "task-based transportability candidate; technical pilots permanently excluded from untouched evaluation",
+      "selected_subjects": [
+        "pilot_A",
+        "pilot_B",
+        "pilot_C"
+      ],
+      "selection_rule": "Lexicographically first three metadata-complete subjects, represented publicly as pilot_A/B/C; actual labels in private alias map outside Git.",
+      "stop_rules": [
+        "Do not infer temporal alignment from predictive performance.",
+        "Preserve unresolved ambiguity as blocked.",
+        "No association/model fitting/scoring on ds002739 in R7.",
+        "No raw re-preprocessing of already processed BOLD without source justification."
+      ],
+      "version": "1.0.0"
+    },
+    "ds005795": {
+      "constraints": [
+        "No new participants",
+        "No new fMRI container installs or shared environment changes",
+        "No MULTI-CLARID BOLD processing in R7",
+        "No FreeSurfer requirement unless scientifically necessary"
+      ],
+      "r2a_status_preserved": true,
+      "recovery_questions": [
+        "dummy-volume timing",
+        "prospective common-average reference defensibility given distributed reference/channel info",
+        "author-preprocessed EEG documented independent processing track with residual QC",
+        "public preprocessed BOLD derivatives",
+        "lightweight established fMRI pipeline using existing local tools/assets"
+      ],
+      "role": "MULTI-CLARID resting-state reduced-budget replication candidate; reuse existing R2A three technical pilots only"
+    }
+  },
+  "freeze_repairs": [
+    {
+      "repair": "source_manifest sha updated after EEG_events acquisition_mode classification repair; protocol/caps/QC unchanged",
+      "source_manifest_sha256": "49fe2a6f6b86478f125f760eb1b93eaaec66b5483ca53cd92518e2e240cbf950",
+      "utc": "2026-12-22T05:09:13Z"
+    },
+    {
+      "repair": "public-safety alias redaction; source_manifest_sha256 updated; protocol/caps/QC unchanged",
+      "source_manifest_sha256": "47005f451bea8d5fc8a00381db0d79a45d5912e218eb35651e3f129f77dbb973",
+      "utc": "2026-12-22T05:16:58Z"
+    },
+    {
+      "repair": "removed remaining accession labels from repair-history path lists; source_manifest_sha256 updated; protocol/caps/QC unchanged",
+      "source_manifest_sha256": "60ed642b01d2e91c1d68aa5cd80f9cdd47e6ae03fcd5251bdbe6f30517cda234",
+      "utc": "2026-12-22T05:17:41Z"
+    }
+  ],
+  "frozen_utc": "2026-12-22T05:05:48Z",
+  "resource_caps": {
+    "cpu_cores": 12,
+    "cpu_hours_cumulative": 24,
+    "ds002739_payload_bytes": 2000000000,
+    "gpu": 0,
+    "incremental_private_storage_bytes": 8000000000,
+    "public_metadata_bytes": 500000000,
+    "ram_gb": 32
+  },
+  "schema": "icme-r7-frozen-technical-spec-v1",
+  "source_manifest_sha256": "60ed642b01d2e91c1d68aa5cd80f9cdd47e6ae03fcd5251bdbe6f30517cda234",
+  "stage": "ICME-R7",
+  "starting_head": "544d0742aa86a2171c9ce3636b3491ae1b8b6845",
+  "target": "IEEE ICME 2027 three-dataset technical expansion; STOP after R7 technical qualification/recovery assessment",
+  "verification_and_governance": {
+    "commit_public_safe_only": true,
+    "independent_recompute_required": true,
+    "required_deliverables": [
+      "FROZEN_TECHNICAL_SPEC.json",
+      "SOURCE_MANIFEST.json",
+      "DS002739_ACQUISITION_RECEIPT.json",
+      "DS002739_TECHNICAL_QC.csv",
+      "EVENT_ALIGNMENT_AUDIT.md",
+      "ROI_EXTRACTION_AUDIT.md",
+      "MULTICLARID_RECOVERY.md",
+      "THREE_DATASET_COMPATIBILITY.csv",
+      "RESOURCE_ESTIMATES.md",
+      "TASK_PROGRESS.json"
+    ],
+    "synthetic_tests_before_payload": true
+  }
+}

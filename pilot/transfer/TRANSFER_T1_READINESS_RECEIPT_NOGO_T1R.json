@@ -1,0 +1,90 @@
+{
+  "schema": "eeg-fmri.transfer.t1-readiness.v1",
+  "stage": "T1-R",
+  "status": "preparation_verified_execution_blocked",
+  "t1e_decision": "NO-GO",
+  "decision_reason": "The complete frozen search is not demonstrated feasible within the eight allocated CPU-hour limit; the full real-feature-dimension grid exceeded the 30-minute profiling bound without a complete artifact. No scientific fitting was performed.",
+  "integrity_preflight": {
+    "dataset": "NeuroBOLT",
+    "revision": "dcec0d2c7fb2e8902b54f5b0245e847667937ea4",
+    "role": "training-only",
+    "historical_role_manifest_sha256": "dc542c4fd490ddb9304e3060a8611cabe709d2770369dbe9fcfdd4e1dc9bc120",
+    "expected_participants": 12,
+    "expected_scans": 15,
+    "frames_per_scan": 567,
+    "evaluation_frames": 501,
+    "roi_count": 64,
+    "base_feature_family_count": 5,
+    "private_manifest_written_and_permission_restricted": true,
+    "private_manifest_digest_in_public_receipt": false,
+    "development_signal_arrays_opened": false,
+    "locked_test_signal_arrays_opened": false,
+    "predictive_fit_using_observed_bold": false
+  },
+  "implementation_identity": {
+    "config_sha256": "3ab01950044268c0966d788c511bd6df06ef80bd22303a788ced8bce513d7126",
+    "source_sha256": "1f1165d40b717005807c79ec8bfa10b7a61f9b183375cf1c86820294332329c6",
+    "test_sha256": {
+      "test_core.py": "be1b72a6a5897264e54029a83a21cd992787997c0fb2cdefeaa1f7119e2fc814",
+      "test_t1r.py": "a8fca6c0c85de289bf98c8104418c06fe612909352a4afac8f827672fde31e87"
+    },
+    "source_inputs": [
+      "core.py",
+      "runner.py",
+      "data.py",
+      "archive.py",
+      "verify_archive.py",
+      "execute_real.py",
+      "t1_execute.sbatch"
+    ],
+    "dependency_sha256": "30490fbae2c3d30304ce7598db32ebc8ae66d12e6c2f5a266b57f5b28869488e",
+    "dependency_identity": {
+      "python": "3.11.5",
+      "numpy": "2.4.2+computecanada",
+      "scipy": "1.17.0+computecanada",
+      "scikit_learn": "1.8.0+computecanada",
+      "threadpoolctl": "3.6.0+computecanada",
+      "himalaya": "0.4.11 source checkout",
+      "himalaya_commit": "8d7a5218081c611ca56687f5d9e466845005744e",
+      "numerical_threads": 1,
+      "cuda_visible": false
+    },
+    "official_neurobolt_commit": "b51b966516a9b0c0a87e6ee6a7b997101a443394"
+  },
+  "verification": {
+    "test_command": "python -m unittest test_core test_t1r -v",
+    "test_count": 38,
+    "test_result": "PASS",
+    "test_elapsed_seconds": 117.623,
+    "py_compile": "PASS",
+    "slurm_script_syntax": "PASS",
+    "reference_ridge_max_abs_prediction_difference": 5.284661597215745e-14,
+    "himalaya_subset_max_abs_candidate_score_difference": 5.826450433232822e-13,
+    "himalaya_subset_selected_candidate_parity": true,
+    "full_synthetic_multi_scan_archive_replay_and_resume": "PASS"
+  },
+  "resource_profile": {
+    "profile_inputs": "authorized training feature matrices; independent seeded synthetic targets only",
+    "measured_profile_cpu_seconds": 382.271,
+    "measured_profile_wall_seconds": 381.208,
+    "peak_resident_memory_mib": 2127.832,
+    "gpu_hours": 0,
+    "full_grid_profile": "TIMED_OUT at 1800 seconds; no complete profile artifact accepted",
+    "t1r_cpu_equivalent_hours_estimate": 0.9,
+    "t1r_cpu_cap_hours": 2,
+    "t1r_temporary_storage_cap_gib": 0.5,
+    "private_run_directory_size_bytes_approx": 1363149
+  },
+  "environment_warning": {
+    "lmod_check_vm_warning_observed": true,
+    "batch_probe_exit_code": 0,
+    "tested_environment_disposition": "nonfatal for isolated imports, package origins, pinned Himalaya and one-thread BLAS/OpenMP probe",
+    "global_cluster_configuration_modified": false
+  },
+  "authorization": {
+    "t1e_authorization_created": false,
+    "t1e_job_submitted": false,
+    "gpu_used": false,
+    "development_or_locked_test_evaluation": false
+  }
+}

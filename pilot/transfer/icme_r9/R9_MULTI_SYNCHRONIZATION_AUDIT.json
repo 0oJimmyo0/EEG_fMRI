@@ -1,0 +1,435 @@
+{
+  "author_clarification_request_unsent": {
+    "questions": [
+      "For each resting-state run, how many dummy/pre-roll/equilbrium volumes were acquired before the first retained BOLD volume, and how many post-scan volumes were discarded?",
+      "Do the 300 Scanner markers in each BrainVision .vmrk and the 300-volume BOLD NIfTI map 1:1 to the same physical acquisitions after discarding dummy volumes, or were any leading/trailing triggers or volumes removed before export?",
+      "Can you provide the exact acquisition start/stop timestamps (with sub-second resolution and date) for each EEG and BOLD run, or raw scanner/trigger logs, to independently determine the EEG\u2013BOLD clock offset?",
+      "Why does task-rest_bold.json report EstimatedAcquisitionDuration=613.893 s while 300 volumes at TR=2.0 s span 600 s? Does this include dummy volumes or a sidecar derivation artefact?",
+      "Why are func/*_events.tsv and eeg/*_events.tsv byte-identical (including sample fields) across all subjects, and what was the provenance/export pipeline for these event tables and Scanner markers?",
+      "What is the exact BIDS/sidecar provenance of task-rest_physio.tsv.gz (repeated concatenated headers, three blocks, sampling interval versus 496 Hz sidecar) and can a clean trigger/clock reference be provided?",
+      "If a prospective analysis uses 63-scalp CAR, 500->200 Hz resampling and a 16-s BOLD frame grid, what exact EEG sample/trigger corresponds to BOLD volume index 0 and to each retained volume?"
+    ],
+    "status": "PREPARED_NOT_SENT",
+    "subject": "Request for authoritative acquisition timing and discard-volume documentation for ds005795 resting-state EEG-fMRI",
+    "to": "MULTI-CLARID data provider / corresponding authors (OpenNeuro ds005795 v1.0.0 CC0 release)"
+  },
+  "created_utc": "2026-12-22T14:50:58Z",
+  "dataset": "ds005795",
+  "decision": "TASK1_SYNCHRONIZATION_INDEFENSIBLE_STOP_MULTI_EXPANSION",
+  "gate": {
+    "authoritative_local_docs_dummy_hits": {},
+    "bold_estimated_duration_mismatch_consistent_with_extra_TRs": true,
+    "bold_estimated_duration_nominal_mismatch_s": 13.893000000000029,
+    "documented_dummy_discard_or_offset_convention": false,
+    "events_tsv_byte_identical_across_subjects_and_modalities": true,
+    "identical_exported_events_alone_prove_synchronization": false,
+    "independent_cross_modal_timing_source": false,
+    "physio_sidecar_contains_repeated_concatenated_headers_and_sampling_anomaly": true,
+    "readme_dummy_discard_mentions": {
+      "discard": false,
+      "dummy": false,
+      "equilibr": false,
+      "pre-roll": false,
+      "steady state": false
+    },
+    "readme_trigger_synchronization_claim": true,
+    "scanner_trigger_positions_identical_across_pilots": true,
+    "scans_tsv_acq_time_all_zero_deidentified": true,
+    "synchronization_contract_scientifically_defensible": false,
+    "trigger_count_equals_bold_volume_count": true,
+    "vmrk_marker_tables_identical_across_pilots": true
+  },
+  "pilot_records": {
+    "multiclarid_pilot_A": {
+      "aliases": {
+        "source_pilot": "pilot_A"
+      },
+      "bold": {
+        "acquisition_number": 5,
+        "acquisition_time_sidecar": "13:42:50.330000",
+        "duration_formula_299tr_plus_last_slice_s": 599.9459459459459,
+        "duration_minus_nominal_s": 13.893000000000029,
+        "estimated_acquisition_duration_s": 613.893,
+        "implied_extra_tr_equivalents": 6.9465000000000146,
+        "n_volumes": 300,
+        "no_discard_volume_metadata": true,
+        "nominal_n_volumes_x_tr_s": 600.0,
+        "shape": [
+          80,
+          80,
+          37,
+          300
+        ],
+        "tr_s": 2.0,
+        "zooms": [
+          3.0,
+          3.0,
+          3.299999952316284,
+          1.9999991655349731
+        ]
+      },
+      "events_tsv": {
+        "eeg_rows": 301,
+        "eeg_sha256": "b16df4f26c15b2caad2f5f997035f1ae32461d649385f3c28d6149274938a31c",
+        "func_rows": 301,
+        "func_sha256": "b16df4f26c15b2caad2f5f997035f1ae32461d649385f3c28d6149274938a31c",
+        "identical": true,
+        "identical_rows": true,
+        "onset_first_last": [
+          0.0,
+          598.0
+        ],
+        "sample_first_last": [
+          1,
+          299001
+        ],
+        "trial_types": {
+          "New Segment": 1,
+          "Scanner": 300
+        }
+      },
+      "physio": {
+        "blocks": [
+          {
+            "max_dt": 0.04032258064518146,
+            "median_dt": 0.010080645161281154,
+            "min_dt": 0.0020161290321993874,
+            "n_after_600s": 0,
+            "n_rows": 59564,
+            "t0": 0.0,
+            "t1": 600.0625
+          },
+          {
+            "max_dt": 0.04032258064512462,
+            "median_dt": 0.010080645161281154,
+            "min_dt": 0.0020161290321993874,
+            "n_after_600s": 3154,
+            "n_rows": 63470,
+            "t0": 0.0,
+            "t1": 631.3770161290322
+          },
+          {
+            "max_dt": 0.04032258064518146,
+            "median_dt": 0.010080645161281154,
+            "min_dt": 0.0020161290321993874,
+            "n_after_600s": 0,
+            "n_rows": 59564,
+            "t0": 0.0,
+            "t1": 600.0625
+          }
+        ],
+        "concatenated_repeated_headers": true,
+        "n_blocks": 3,
+        "sidecar_sampling_frequency_hz": 496.0
+      },
+      "scans_tsv": {
+        "acq_times": [
+          "1970-01-01T00:00:00.000000",
+          "1970-01-01T00:00:00.000000",
+          "1970-01-01T00:00:00.000000"
+        ],
+        "all_zero_1970": true
+      },
+      "vhdr": {
+        "binary_format": "INT_16",
+        "data_points": "300000",
+        "eeg_size_bytes": 43200000,
+        "expected_int16_bytes_72ch_300000samples": 43200000,
+        "n_channels": "72",
+        "sampling_hz_from_interval": 500.0,
+        "sampling_interval_us": "2000"
+      },
+      "vmrk": {
+        "n_markers": 301,
+        "new_segment": {
+          "ch": 1,
+          "desc": "",
+          "sample": 1,
+          "size": 0,
+          "type": "New Segment"
+        },
+        "normalized_marker_hash": "bc0daa97b4f198f0c21b828243d4a48a614611145a279fdaa6988f5b5d60862d",
+        "scanner_count": 300,
+        "scanner_first_last_sample": [
+          1,
+          299001
+        ],
+        "scanner_positions_equal_events_tsv_samples": true,
+        "scanner_step_samples_unique": [
+          1000
+        ],
+        "type_counts": {
+          "New Segment": 1,
+          "Scanner": 300
+        }
+      }
+    },
+    "multiclarid_pilot_B": {
+      "aliases": {
+        "source_pilot": "pilot_B"
+      },
+      "bold": {
+        "acquisition_number": 5,
+        "acquisition_time_sidecar": "10:42:6.650000",
+        "duration_formula_299tr_plus_last_slice_s": 599.9459459459459,
+        "duration_minus_nominal_s": 13.893000000000029,
+        "estimated_acquisition_duration_s": 613.893,
+        "implied_extra_tr_equivalents": 6.9465000000000146,
+        "n_volumes": 300,
+        "no_discard_volume_metadata": true,
+        "nominal_n_volumes_x_tr_s": 600.0,
+        "shape": [
+          80,
+          80,
+          37,
+          300
+        ],
+        "tr_s": 2.0,
+        "zooms": [
+          3.0,
+          3.0,
+          3.299999952316284,
+          1.9999991655349731
+        ]
+      },
+      "events_tsv": {
+        "eeg_rows": 301,
+        "eeg_sha256": "b16df4f26c15b2caad2f5f997035f1ae32461d649385f3c28d6149274938a31c",
+        "func_rows": 301,
+        "func_sha256": "b16df4f26c15b2caad2f5f997035f1ae32461d649385f3c28d6149274938a31c",
+        "identical": true,
+        "identical_rows": true,
+        "onset_first_last": [
+          0.0,
+          598.0
+        ],
+        "sample_first_last": [
+          1,
+          299001
+        ],
+        "trial_types": {
+          "New Segment": 1,
+          "Scanner": 300
+        }
+      },
+      "physio": {
+        "blocks": [
+          {
+            "max_dt": 0.04032258064512462,
+            "median_dt": 0.010080645161281154,
+            "min_dt": 0.0020161290321993874,
+            "n_after_600s": 0,
+            "n_rows": 60182,
+            "t0": 0.0,
+            "t1": 600.0725806451612
+          },
+          {
+            "max_dt": 0.040322580645238304,
+            "median_dt": 0.010080645161281154,
+            "min_dt": 0.0020161290321993874,
+            "n_after_600s": 2966,
+            "n_rows": 63178,
+            "t0": 0.0,
+            "t1": 629.8689516129032
+          },
+          {
+            "max_dt": 0.04032258064512462,
+            "median_dt": 0.010080645161281154,
+            "min_dt": 0.0020161290321993874,
+            "n_after_600s": 0,
+            "n_rows": 60182,
+            "t0": 0.0,
+            "t1": 600.0725806451612
+          }
+        ],
+        "concatenated_repeated_headers": true,
+        "n_blocks": 3,
+        "sidecar_sampling_frequency_hz": 496.0
+      },
+      "scans_tsv": {
+        "acq_times": [
+          "1970-01-01T00:00:00.000000",
+          "1970-01-01T00:00:00.000000",
+          "1970-01-01T00:00:00.000000"
+        ],
+        "all_zero_1970": true
+      },
+      "vhdr": {
+        "binary_format": "INT_16",
+        "data_points": "300000",
+        "eeg_size_bytes": 43200000,
+        "expected_int16_bytes_72ch_300000samples": 43200000,
+        "n_channels": "72",
+        "sampling_hz_from_interval": 500.0,
+        "sampling_interval_us": "2000"
+      },
+      "vmrk": {
+        "n_markers": 301,
+        "new_segment": {
+          "ch": 1,
+          "desc": "",
+          "sample": 1,
+          "size": 0,
+          "type": "New Segment"
+        },
+        "normalized_marker_hash": "bc0daa97b4f198f0c21b828243d4a48a614611145a279fdaa6988f5b5d60862d",
+        "scanner_count": 300,
+        "scanner_first_last_sample": [
+          1,
+          299001
+        ],
+        "scanner_positions_equal_events_tsv_samples": true,
+        "scanner_step_samples_unique": [
+          1000
+        ],
+        "type_counts": {
+          "New Segment": 1,
+          "Scanner": 300
+        }
+      }
+    },
+    "multiclarid_pilot_C": {
+      "aliases": {
+        "source_pilot": "pilot_C"
+      },
+      "bold": {
+        "acquisition_number": 5,
+        "acquisition_time_sidecar": "14:40:28.690000",
+        "duration_formula_299tr_plus_last_slice_s": 599.9459459459459,
+        "duration_minus_nominal_s": 13.893000000000029,
+        "estimated_acquisition_duration_s": 613.893,
+        "implied_extra_tr_equivalents": 6.9465000000000146,
+        "n_volumes": 300,
+        "no_discard_volume_metadata": true,
+        "nominal_n_volumes_x_tr_s": 600.0,
+        "shape": [
+          80,
+          80,
+          37,
+          300
+        ],
+        "tr_s": 2.0,
+        "zooms": [
+          3.0,
+          3.0,
+          3.299999952316284,
+          1.9999991655349731
+        ]
+      },
+      "events_tsv": {
+        "eeg_rows": 301,
+        "eeg_sha256": "b16df4f26c15b2caad2f5f997035f1ae32461d649385f3c28d6149274938a31c",
+        "func_rows": 301,
+        "func_sha256": "b16df4f26c15b2caad2f5f997035f1ae32461d649385f3c28d6149274938a31c",
+        "identical": true,
+        "identical_rows": true,
+        "onset_first_last": [
+          0.0,
+          598.0
+        ],
+        "sample_first_last": [
+          1,
+          299001
+        ],
+        "trial_types": {
+          "New Segment": 1,
+          "Scanner": 300
+        }
+      },
+      "physio": {
+        "blocks": [
+          {
+            "max_dt": 0.038306451612868386,
+            "median_dt": 0.010080645161281154,
+            "min_dt": 0.0020161290321993874,
+            "n_after_600s": 0,
+            "n_rows": 59886,
+            "t0": 0.0,
+            "t1": 600.0604838709677
+          },
+          {
+            "max_dt": 0.03830645161292523,
+            "median_dt": 0.010080645161281154,
+            "min_dt": 0.0020161290321993874,
+            "n_after_600s": 3043,
+            "n_rows": 62794,
+            "t0": 0.0,
+            "t1": 630.241935483871
+          },
+          {
+            "max_dt": 0.038306451612868386,
+            "median_dt": 0.010080645161281154,
+            "min_dt": 0.0020161290321993874,
+            "n_after_600s": 0,
+            "n_rows": 59886,
+            "t0": 0.0,
+            "t1": 600.0604838709677
+          }
+        ],
+        "concatenated_repeated_headers": true,
+        "n_blocks": 3,
+        "sidecar_sampling_frequency_hz": 496.0
+      },
+      "scans_tsv": {
+        "acq_times": [
+          "1970-01-01T00:00:00.000000",
+          "1970-01-01T00:00:00.000000",
+          "1970-01-01T00:00:00.000000",
+          "1970-01-01T00:00:00.000000"
+        ],
+        "all_zero_1970": true
+      },
+      "vhdr": {
+        "binary_format": "INT_16",
+        "data_points": "300000",
+        "eeg_size_bytes": 43200000,
+        "expected_int16_bytes_72ch_300000samples": 43200000,
+        "n_channels": "72",
+        "sampling_hz_from_interval": 500.0,
+        "sampling_interval_us": "2000"
+      },
+      "vmrk": {
+        "n_markers": 301,
+        "new_segment": {
+          "ch": 1,
+          "desc": "",
+          "sample": 1,
+          "size": 0,
+          "type": "New Segment"
+        },
+        "normalized_marker_hash": "bc0daa97b4f198f0c21b828243d4a48a614611145a279fdaa6988f5b5d60862d",
+        "scanner_count": 300,
+        "scanner_first_last_sample": [
+          1,
+          299001
+        ],
+        "scanner_positions_equal_events_tsv_samples": true,
+        "scanner_step_samples_unique": [
+          1000
+        ],
+        "type_counts": {
+          "New Segment": 1,
+          "Scanner": 300
+        }
+      }
+    }
+  },
+  "release": "OpenNeuro v1.0.0",
+  "root_metadata_files": [
+    "CHANGES",
+    "README",
+    "dataset_description.json",
+    "participants.json",
+    "participants.tsv",
+    "physio.json",
+    "scans.json",
+    "task-rest_bold.json",
+    "task-rest_events.json"
+  ],
+  "runtime_wall_seconds": 1.2901968955993652,
+  "schema": "icme-r9-multi-synchronization-audit-v1",
+  "scope": "Existing three R2A technical pilots metadata/events/headers only; no new payload; no EEG-BOLD prediction/offset selection.",
+  "task2_freeze_executed": false,
+  "task3_acquisition_executed": false,
+  "task3_status_note": "Task 2/3 not executed because Task 1 synchronization gate failed; no new MULTI participant acquisition or cohort processing authorized/performed."
+}

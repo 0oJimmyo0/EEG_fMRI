@@ -1,5 +1,9 @@
 # ICME 2027 — expanded experimental design (proposed, Dec 11, 2026)
 
+> **R0 historical label (2026-12-18):** Historical experiment inventory, not
+> active specification or authorization. Current scope `../PROJECT_SCOPE.md`,
+> authorization `../CURRENT_STAGE.md`, legacy index `../docs/LEGACY_INDEX.md`.
+
 This is the active ICME experiment specification, subordinate to the [publication calendar](PUBLICATION_ROADMAP.md) and [baseline fidelity gate](BASELINE_FIDELITY.md). No new runs completed. All existing results are exploratory. Preserve five locked test participants; expanded paired budgets, external datasets, and final test access require explicit approval. Commit public-safe code/aggregate documentation after each milestone; keep private artifacts local. Use December 29 as internal submission deadline (official regular paper date Dec 30).
 
 **Current override:** [BASELINE_FIRST_WORKFLOW.md](BASELINE_FIRST_WORKFLOW.md) supersedes the earlier simultaneous experiment schedule. Run only the NeuroBOLT bridge first, then review each next baseline, freeze matched controls and diagnose before any proposed method or additional budget. This document remains an experiment inventory and publication-scale reference, not a command to launch all arms.

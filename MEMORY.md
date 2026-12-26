@@ -1,0 +1,168 @@
+## Latest: ICME-R18X COMPLETE — Reviewer-Driven Diagnostic Ablations (2026-12-25)
+- Branch `codex/t0-transfer` (PR #3); parent `0539dcd`. `paper/icme2027/main.tex` untouched pending researcher approval.
+- **Exp 1 (Metric sensitivity):** 3-seed nested `NMSE vs r = 41/120`; restricted shifts collapse `D^(r)` by **98.9%** (`0.004668 -> 0.000050`), yet synthetic useful reversals persist under `r` (`4/18` pairs, `1/6` original `R12I-V`, 25 exact draws).
+- **Exp 2 (Per-ROI `alpha_r`):** Real `ds007216` `F1 A_ROI` prefers `N3` in `4/4` designs (`0/48` useful); `D_ROI` still rises in `4/4` shifted designs (`delta_C1_ROI < 0` in `4/4`, `delta_F1_ROI < 0` in `3/4`). Synthetic useful reversals persist (`7` orig max `4.58%`, `7` offset, `19` pc; 25 ref draws).
+- **Exp 3 (Leakage-free top-7/16 ROIs):** `5,760` allocs, `0` leakage violations; `beats_zero=183/768`, **`complete_useful=0/768`** (all `R^2 < 0`).
+- **Verify:** `sklearn` per-ROI parity `1.38e-14`, `delta_D_ROI` identity `2.17e-19`, safety scan `0` hits.
+- **STOP after ICME-R18X.**
+
+---
+
+## Latest: ICME-R18 COMPLETE — Manuscript Rewrite & Data-Figure Redesign (2026-12-25)
+- Branch `codex/t0-transfer` (PR #3); parent `e7a74bd`.
+- Redesigned `fig1`, `fig2`, `fig3` via `render_r18_figures.py` (`render_r17a_figures.py` preserved): shaded unuseful regime, dot-and-mean strip plot, ordered N3/N6/N9 matrix, 4-term energy breakdown + shifted `r` badge, shaded `D>0` slopegraph, shared-y signed diverging dumbbell plot.
+- Rewrote title/abstract (`139`w)/intro with three-gate audit framing, added Pearson `r` unanimity (`N3>N6>N9`) & 4-term energy link, renamed `C_{rho=0.01}` -> `C_df`, cleaned Tables 1-2.
+- Clean-built **5-page main PDF** (`349K`, 1 full page headroom for future workflow Fig. 1) + **3-page supplement PDF** (`206K`) + **888K ZIP**: **0 warnings/errors/overfull, 0 Type 3, 0 hygiene hits**.
+- **STOP after ICME-R18.**
+
+---
+
+## Latest: ICME-R17E COMPLETE — Final Polish & Anonymous Supplement (2026-12-25)
+- Branch `codex/t0-transfer` (PR #3); parent `4ea1af4`.
+- Fixed literal `**` in `main.tex` (line 109), updated Ooi et al. (2025) (`Nature` 644(8077):731-740, DOI `10.1038/s41586-025-09250-1`), added synthetic teacher equation & `2x10x6=120` derivation, fixed `Table S5` -> `Table S4`.
+- Built **5-page main PDF** (`308K`, 139-word abstract) + **3-page anonymous supplement PDF** (`206K`) + **719K public-safe ZIP** on unmodified official SPS `ieeeconf.cls` V1.1 (`doubleanonymous`): **0 warnings/errors/overfull, 0 Type 3, 0 literal `**`**.
+- **STOP after ICME-R17E.**
+
+---
+
+## Latest: ICME-R17D COMPLETE — Final Submission-Ready SPS Draft (2026-12-25)
+- Branch `codex/t0-transfer` (PR #3); parent `e56aee0`.
+- **13 verified primary bibliography entries** (Bomatter & Gouk **NeurIPS 2025**, **UnEBOLT**, **NeuroSync-Bench**, **NEST**, **DiFuMo**, **EEG scaling laws**).
+- Official unmodified SPS `ieeeconf.cls` V1.1 (`doubleanonymous`, line numbers): **5 pages, US Letter, 139-word abstract, 0 warnings, 0 Type 3 fonts**. Fresh peer review **Weak Accept / Accept (Submission-Ready)**.
+- **STOP after ICME-R17D.**
+
+---
+
+## Latest: ICME-R17C COMPLETE — Official SPS Anonymous Draft Ready (2026-12-25)
+- Branch `codex/t0-transfer` (PR #3); parent `f1eaa59`.
+- Built `paper/icme2027/main_anonymous_icme2027.pdf` on **official unmodified SPS `ieeeconf.cls` V1.1** (`doubleanonymous`, line numbers): **5 pages, US Letter, 139-word abstract, 0 warnings, 0 Type 3 fonts**.
+- All R17B P0/P1/P2 fixes applied (`R17C_REVISION_LEDGER.md`); fresh peer review **Weak Accept / Ready for Author Final Check** (`PEER_REVIEW_R17C.md`).
+- **STOP after ICME-R17C.**
+
+---
+
+## Latest: ICME-R17B COMPLETE — Adversarial Review & SPS Template Verified (2026-12-25)
+- Branch `codex/t0-transfer` (PR #3); verified official SPS `ieeeconf.cls` V1.1 archive at `04d2932` (`76058c01…` / `77950d4b…`).
+- 4 reviews + 10-item claim audit + P0/P1/P2 revision plan under `paper/icme2027/review_r17b/`. Key catches: **P0-1** `V_{u,r}` "9 participants" excludes `ds002725` (`6`); **P0-2** migrate to official `ieeeconf.cls`; **P1-1** Table 2 per-seed prefs; **confirmed** `0/120` rows across all 4 reps × 5 arms prefer `N9`.
+- **STOP after ICME-R17B.**
+
+---
+
+## Latest: ICME-R17A-R COMPLETE (2026-12-25)
+- Branch `codex/t0-transfer` (PR #3); parent `20d52af`.
+- **Official SPS `ieeeconf.cls` blocker:** Overleaf `xdqvgfmfghwj` requires interactive browser download (`/download` 404); `IEEEtran.cls` used solely as interim harness (NOT SPS compliant).
+- Fixed `p_t`/`p_sf` mismatch; added `ds003768 B270` (`D=+0.001711`, `p_t=0.02196`, `p_sf=0.01465`, `9/12` pos) + `B180` (`-0.000607`) + 5 controls; removed all `\resizebox`; **139-word abstract, 5 pages, 0 Type 3**.
+- **STOP after ICME-R17A-R.**
+
+---
+
+## Latest: ICME-R17A COMPLETE — First Anonymous IEEE ICME 2027 Draft (2026-12-25)
+- Branch `codex/t0-transfer` (PR #3); parent `976aa00`.
+- Installed pinned Markdown-only skills (`ml-paper-writing`, `scientific-writing`, `peer-review`) + custom `icme-scientific-writing`.
+- Built `paper/icme2027/main_anonymous_icme2027.pdf`: **5 pages**, US Letter, anonymous, **0 warnings, 0 Type 3 fonts**, 8 verified BibTeX refs, 3 refined vector PDF figures. Independent critical review in `PEER_REVIEW_R17A.md`.
+- **STOP after ICME-R17A.**
+
+---
+
+## Latest: ICME-R16D COMPLETE (`MANUSCRIPT_READY_WITH_EXCLUSIONS`, 2026-12-25)
+- Branch `codex/t0-transfer` (PR #3); Gate A `a825302`, Gate B `8cda491`, R16C-S `dae97e7`, R16C-R `1d173e9`.
+- Exhaustive independent verification: **`21,600/21,600` `F1/C1` penalties (`0` mm)**, **`4,680/4,680` participant NMSE (`0.00e+00`)**. Exact counts: `D` up `6/6`, signed `F1` up `4/6`, `|F1|` up `4/6`, `C1` down `6/6`, prefs persist `6/6`; joint `delta_D=+0.001402`, `delta_F1=+0.000154`, `delta_C1=-0.001248` (`89.0%` descriptive `C1` share). Usefulness `0/360` seeded (`0/90` hist.).
+- Publication PDFs/tables/ledger under `pilot/transfer/icme_r16d/`. **STOP after ICME-R16D.**
+
+---
+
+## Latest Verified Campaign: ICME-R16C-AUDIT → R16C → R16C-S → R16C-R (2026-12-25)
+- Branch `codex/t0-transfer` (PR #3); Gate A `a825302`, Gate B `8cda491`, R16C-S `dae97e7`, R16C-R final closeout commit follows.
+- **Key verified conclusion:** The non-temporal prediction-energy/offset **mechanism** (`D` persists/increases and preferred labels remain identical when temporal covariance is removed) generalizes across **6/6** historically faithful nested R9B seeded runs (`k=0 → full_circ → k=9..111`). However, the **magnitude and sign** of the original single-seed `20261222` `ds007216 B360` contrast (`F1 A-C = +0.004332`, `D = +0.008403`, `N9/N3/N6`) are **NOT robust** to valid AG(2,3) allocation re-draws (`alloc_only_historical`: `A-C = -0.001240`, `D = +0.000168` n.s.; `joint_historical`: `A-C = +0.000124` n.s., `D = +0.001537` n.s.).
+- **Independent verification:** `1,080/1,080` faithful seeded allocations, `24/24` standalone `sklearn` fits, `sum_err = 0.00e+00`, `fft_err = 5.55e-16`.
+- **STOP after ICME-R16C-R.**
+
+---
+
+# MEMORY.md — EEG-fMRI Transfer Track (`codex/t0-transfer`)
+
+Concise working memory. Authoritative: [CURRENT_STAGE.md](CURRENT_STAGE.md); registries: [docs/EVIDENCE_REGISTRY.md](docs/EVIDENCE_REGISTRY.md), [docs/SCRIPT_REGISTRY.md](docs/SCRIPT_REGISTRY.md), [docs/RESEARCH_HISTORY.md](docs/RESEARCH_HISTORY.md), [PROJECT_SCOPE.md](PROJECT_SCOPE.md), [AGENTS.md](AGENTS.md). Every session/compaction read CURRENT_STAGE.md and activate `source-driven-development`, `verification-before-completion`, `systematic-debugging` (plus `execution-efficiency` as applicable).
+
+## 1. Current stage — ICME-R16B COMPLETE (publication figures, booktabs tables & source-label erratum; STOP after R16B)
+
+- Repo `https://github.com/0oJimmyo0/EEG_FMRI`, branch `codex/t0-transfer`, PR #3. Starting verified HEAD `6e4f2f9910a4063c2dc3766b111adcb6c79ba087`. Read-only external ref `codex/t0-transfer-r11b@47f8bbe467dbe1e321363976159354eef9cc1f6d`. All R10–R16A artifacts preserved byte-identically.
+- **Additive erratum (`pilot/transfer/icme_r16b/R16B_SOURCE_LABEL_ERRATUM.md`):** corrected R16A `TABLE2` external `D` estimand to `[G_A(F1)-G_A(C1)]-[G_C(F1)-G_C(C1)]`, preserved `ds003768 B270` prospective primary status (`R13B`), restored `NeuroBOLT B360` / `R11` / `B180` rows, preserved exact `ds002725 B360` sign-flip `p=0.0625`, completed `TABLE1` readout/exposure columns, extracted verbatim `R16B_DS003768_B270_D_GAMMA.csv`.
+- **Publication assets (`pilot/transfer/icme_r16b/`):** 3 IEEE double-column vector PDFs (`DejaVuSans` CID TrueType embedded, zero Type 3) + 300-DPI PNGs + `R16B_VISUAL_REVIEW_SHEET.png` + `R16B_FIGURES_LATEX.tex` + booktabs LaTeX tables (`TABLE1`, `TABLE2`, `TABLE_COMBINED_COMPACT`). **Source-to-render verify (`R16B_SOURCE_TO_RENDER_RECEIPT.json`): PASS `6/6` (`max_err <= 4.15e-16`).** Resources: CPU `0.01/3.0` core-h, RAM `~0.4/8 GB`, GPU `0`, storage `~2.5/300 MB`, downloads `0`. **STOP after ICME-R16B.**
+
+### Historical R16A completion (preserved)
+
+- Repo `https://github.com/0oJimmyo0/EEG_FMRI`, branch `codex/t0-transfer`, PR #3. Starting verified HEAD `ded5743c3a5ca839b1875820fc289f2ab81c4203`. Read-only external ref `codex/t0-transfer-r11b@47f8bbe467dbe1e321363976159354eef9cc1f6d`. All historical R10–R15B-V files preserved byte-identically.
+- **Exhaustive replay (`pilot/transfer/icme_r16a/R16A_REPLAY_RECEIPT.json`):** **PASS `9/9`, `693/693` rows, `0` mismatches** (`max_abs <= 6.11e-16` vs R15B/R15B-V, `5.56e-12` vs historical R10 CSV; standalone Holm step-down since `statsmodels` not installed). Preserved R15B-V sampled penalty-selection verify (`12/12 PASS`, NOT claimed exhaustive `25,200` CV refit).
+- **Complete shrinkage & effective `df` (`R16A_SHRINKAGE_DF_SUMMARY.json`):** `25,200` entries (`14 reps × 5 arms × 3 labels × 120 allocs`), independent direct linear-algebra `df` check **PASS `54/54` (`max_rel=9.13e-16`)**, intercept equality `2.22e-16`, common-baseline cancellation `60/60` (`0.00e+00`). **`CV_1SE` hits `alpha_norm=1e5` in `100.0%` of allocations across ALL 14 reps × 3 labels (`max_df=0.011394`)**; `F1` mean `df`: `A={2.907,2.830,2.348}`, `C={3.600,3.600,3.600}`, `CV_1SE={0.00800,0.00800,0.00800}`.
+- **Evidence freeze & tidy CSVs:** `R16A_CLAIM_TO_EVIDENCE_LEDGER.{json,md}` (`7` claim areas + `245`-row audit: `209` unique keys, `36` exact duplicates, `54` conceptual R10/R15B overlaps, `0` blanks), `FIG1_F1_ALLOC_CURVES.csv`, `FIG2_OFFSET_AND_SHRINKAGE.csv`, `FIG2B_F1_4TERM_DECOMP.csv`, `FIG3_SYNTHETIC_REVERSALS_REGRET.csv`, `TABLE1_COHORT_DESIGN.csv`, `TABLE2_CROSS_DATASET_FINDINGS.csv`, `R16A_FIGURE_SPEC_AND_EXCLUSIONS.md`, `R16A_FINAL_RECEIPT.json`. Resources: CPU `0.13/15.0` core-h, workers `1/4`, RAM `~0.5/8 GB`, GPU `0`, storage `0/2 GB`, downloads `0`. **STOP after ICME-R16A.**
+
+### Historical R15B-V completion (preserved)
+
+- Repo `https://github.com/0oJimmyo0/EEG_FMRI`, branch `codex/t0-transfer`, PR #3. Starting verified HEAD `e44a977b812bcbe5e28fb662bc54e115561ede61`. All historical R10–R15B files preserved byte-identically; additive erratum `pilot/transfer/icme_r15b_v/R15BV_ERRATUM.md`.
+- **Repaired 4-dataset inventory (`R15BV_REPAIRED_COMPLETE_INVENTORY.csv`):** fixed `"train_mean"` key (`0.9734006330177846`) and `R13D` nested JSON path (`results[ds][budget]["orig_intercept"]["F1_N3_{A,C}_abs"]`): **245 rows, 0 blanks** (`ds007216=234`, `ds003768=4`, `ds002725=4`, `NeuroBOLT=3`).
+- **Independent verification (`R15BV_VERIFICATION_RECEIPT.json`):** standalone `sklearn` CV selection vs **actual saved production `alpha_records`**: **PASS 12/12, `max_rel_diff=6.28e-16`**. Reconfirmed `F1` prefs `A=N9, C_rho0.01=N3, CV_1SE=N6`; metric sens (`orig`, 30 cells) `all3=6/30, NMSE vs r=20/30, NMSE vs R2=4/30`; positive point means (`of 90`): `orig (1,0)`, `offset (8,0)`, `pc (71,0)`.
+- **`CV_1SE` intercept/shrinkage smoking gun (`R15BV_F1_READOUT_TABLE.csv`):** **`CV_1SE` selects `alpha_norm=1e5` in `100.0%` of allocations across ALL 6 representations** (`F1 CV_1SE G=-0.001718` vs `G_alloc_trainmean=-0.001719`, `G_excess=+0.000001, p=0.481`, `pref=N6/N9`). `G_alloc_trainmean` cancels identically (`0.00e+00`) across readouts. Resources: CPU `~0.03/15 core-h`, workers `1/4`, RAM `<2/8 GB`, GPU `0`, storage `0/2 GB`, downloads `0`. **STOP after ICME-R15B-V.**
+
+### Historical R15B completion (preserved)
+
+- Repo `https://github.com/0oJimmyo0/EEG_FMRI`, branch `codex/t0-transfer`, PR #3. Starting verified HEAD `3b34b5b77b5bc3933f569467364637ef2ce94763`. Read-only external ref `codex/t0-transfer-r11b@47f8bbe467dbe1e321363976159354eef9cc1f6d`. All historical R10–R15A files preserved byte-identically.
+- **R15A Errata (`pilot/transfer/icme_r15b/R15B_R15A_ERRATUM.md`):** reconstructed **147** rows (`R15B_COMPLETE_REAL_DATA_INVENTORY.csv`: all `54` R10 model cells + `90` R11 sweep cells + `3` NeuroBOLT rows). Zero regret (`R13D`) covers `ds003768`/`ds002725` ONLY; `ds007216` `A/C` preferences are `C1 N3/N6, C2 N3/N6, F1 N9/N3, F2 N3/N3, R1 N6/N6, R2 N6/N6`.
+- **Key `ds007216` findings (`FINAL_R15B_REPORT.md`, 14 cached reps × 360 B360 allocs × 5 arms in exact float64):**
+  - R10 reproduction: `max_abs_nmse_diff = 5.56e-12`, `primary_F1_vs_C1_diff = 7.35e-12`, `max_closure = 2.66e-15`, `max_r_invar = 9.30e-16`.
+  - **Usefulness (`0/90` across all 3 modes):** `orig=0/90`, `P_offset=0/90`, `P_c=0/90`.
+  - **`F1 A vs C_rho0.01`:** `orig` `diff=+0.00433` (`p=5.80e-5`, `N9/N3`, `tempE=+0.00376`, `meanE=+0.00138`); `P_offset` `diff=+0.00300` (`p=7.16e-4`, `N9/N3` persists, `A` stability `0.91->0.46`); `P_c` `diff=+0.00300` (`N9/N3`).
+  - **`F1 A vs CV_1SE`:** `orig` `diff=+0.00390` (`p=1.22e-5`, `N9/N6`); `P_offset` `diff=+0.00233` (`p=7.57e-4`, `N9/N6` persists); `P_c` `diff=+0.00233` (`N9/N3`). Under `P_offset`, `C1`/`C2` converge across `A/H/C/fixed100` to `N3`.
+  - **Metric sensitivity (`orig`, 30 cells):** all 3 agree `6/30`; `NMSE vs r` disagree `20/30`; `NMSE vs R2` disagree `4/30`.
+- **Verification (`R15B_VERIFICATION_RECEIPT.json`):** standalone `sklearn` **PASS 12/12** (`nmse_diff=0.00e+00`, `max g0_rel=8.51e-17`, `max pred_rel=2.34e-16`; scale-aware rel tol `<=1e-12` disclosed for raw-BOLD scale `~1e5`). Resources: CPU `~0.50/40 core-h`, workers `1/6`, RAM `<2/16 GB`, GPU `0`, storage `<0.01/4 GB`, downloads `0`. **STOP after ICME-R15B.**
+
+### Historical R15A completion (preserved)
+
+- Repo `https://github.com/0oJimmyo0/EEG_FMRI`, branch `codex/t0-transfer`, PR #3. Pinned sources: `codex/t0-transfer@7210eac12dd880afbc5846a43cc972481a172a84` + read-only immutable git objects from `codex/t0-transfer-r11b@47f8bbe467dbe1e321363976159354eef9cc1f6d`. No external worktree entry, no merge, no private caches, no new experiments.
+- **68-participant qualifier (`FOUR_DATASET_EVIDENCE_MATRIX.csv`):** `12` (`NeuroBOLT B360 LOO`, `+10` closed dev/test = `22`) + `23` (`ds007216`: `10+13`) + `22` (`ds003768`: `10+12`, overlapping `B270`/`B180`) + `11` (`ds002725`: `6+5`, overlapping `B360`/`B180`, `N3/N6` only) = **`68`** active-design participants (`78` total project cohort; `30` untouched external eval). **Never pooled.** Synthetic `R12H/R12I/R12I-V` reuses `ds007216` geometry only (`+0` participants).
+- **Real-data usefulness (`REAL_DATA_USEFULNESS_INVENTORY.csv`):** **0** existing real-data configurations support demonstrably useful deployable prediction across competing readouts and allocations.
+- **Verification (`R15A_VERIFICATION_RECEIPT.json`):** independent aggregate-only checker **PASS 11/11** directly against immutable git CSV/JSON objects.
+- **Six-page feasibility (`FIGURE_TABLE_PLAN.md`, `REVIEWER_RISK_REGISTER.md`):** **VIABLE as a 6-page methodological warning paper** (`3` tables + `3` figures + `3.15` pp text = `6.00` pp). New experiment essential **only** if claiming real-world optimal allocation (`R1`). Resources: CPU `<0.02/5 core-h`, workers `1/2`, RAM `<0.5/4 GB`, GPU `0`, storage `<0.01/1 GB`, downloads `0`. **STOP after ICME-R15A.**
+
+### Historical R12I-V completion (preserved)
+
+- Repo `https://github.com/0oJimmyo0/EEG_FMRI`, branch `codex/t0-transfer`, PR #3. Starting verified HEAD `284223fb2e91c9557a8640db3e4e178ff00916fe`. Historical R10–R12I artifacts preserved unmodified.
+- **Verification erratum (`pilot/transfer/icme_r12i_v/R12I_V_VERIFICATION_ERRATUM.md`):** `r12i_gamma_verify.py` grouped shifts by `(rep, alloc_index, condition, draw)` (cross-arm only). Fixed in `r12i_v_verify.py` (`R12I_V_STANDALONE_VERIFICATION_RECEIPT.json`): **PASS 16/16** (`cross_arm` `4` groups `0.00e+00`, explicit matched `C1/F1` `cross_rep` `5` pairs `0.00e+00`, `gamma=0` vs `P_offset` `3.33e-15`, `gamma=1` vs `P` `0.00e+00`, `pred_prod_diff` `3.55e-15`, `f32_nmse_diff` `5.56e-08`).
+- **Independent 120-cell replay (`R12I_V_SUMMARY.json`):** `rows=120, mismatches=0, max_diff=0.00e+00`, shared identical-index bootstrap sensitivity **`0` flips**.
+- **Stringent usefulness (exact match):** `orig` **9 pairs / 6 reversals / 6 disagreements**; `P_offset` **20 / 11 / 11**; `P_c` **27 / 16 / 17**. Original 6 stringent reversals arise from **3 distinct `teacher×rep×SNR` settings**: `2` `feature_offset_dependent` (`F1 | F1_planted strong` `A vs C`, `A vs fixed`), `4` `temporal_persistence` (including `F1 | common_balanced strong A vs fixed_norm100`, `pref=N9/N3`, `fixed` margin `0.00008`, `rel_min` regret `0.0016/0.0170`). `F1 | common_balanced strong C_rho0.01` fails `r2_pass` at `N9` specifically (`-0.00095 [-0.00118, -0.00073]`).
+- **`D_interaction` / curvature heterogeneity:** `D_int` `8+ / 2−` (`C1_planted mod/str` negative); `feat_offset_sq` `6+ / 4−`. Resources: CPU `~0.04/20 core-h`, workers `1/4`, RAM `<2/16 GB`, GPU `0`, storage `0/2 GB`, downloads `0`. **STOP after ICME-R12I-V.**
+
+### Historical R12I completion (preserved)
+
+- Repo `https://github.com/0oJimmyo0/EEG_FMRI`, branch `codex/t0-transfer`, PR #3. Starting verified HEAD `54dacd8d6acb7d308dfb12ebdca4a4ccb2a6be51`; 0B + Task 0 correction commit `2c295f7d053ef45922c193e4fca9425987c618ae`. Historical R12H/R12H-R and 0B audit outputs preserved unmodified; additive erratum `pilot/transfer/icme_r12i_audit/R12I_0B_INTERVENTION_ERRATUM.md` distinguishes 0B prediction centering (`Pc = P - P1`) from the approved intercept-preserving intervention (`P_offset = P - P1 + Ybar_train`, allocation-specific training-target mean).
+- **Task 0/4 standalone `sklearn` verification (`R12I_STANDALONE_VERIFICATION_RECEIPT.json`):** **PASS 15/15** (`planned=15, executed=15, independently_compared=15, skipped=0, failed=0`); direct feature-space `gamma=0` vs `P_offset` max diff `3.55e-15`; `gamma=1` vs `P` `0.00e+00`; shift identity diff `3.16e-16`; cross-arm/cross-rep shift cancellation `0.00e+00`; mean-energy/alignment sub-closures `6.94e-18`/`2.71e-19`.
+- **Task 1–3 key results (`FINAL_R12I_REPORT.md`):**
+  - Allocation-specific usefulness (primary test draws `D=500`, frozen thresholds/baselines): `orig` pooled `21` (`N3=17,N6=21,N9=19`, `both_ep=15`, `all3=15`, pairs `16/9/9`); `P_offset` pooled `29` (`N3=29,N6=29,N9=27`, `both_ep=27`, `all3=27`, pairs `25/20/20`); `P_c` pooled `32` (`N3=31,N6=32,N9=32`, `both_ep=31`, `all3=31`, pairs `30/27/27`). All **14** newly useful `P_c` pairs changed exclusively via `r2_pass: 0->1` (`9` also useful under `P_offset`).
+  - Across **120** primary reference pair cells (`D=200`): expected endpoint reversals `orig=46`, `P_offset=24` (`persists=20, disappears=26, emerges=4, absent=70`), `P_c=38`; 3-label disagreements `orig=51`, `P_offset=28`, `P_c=43`; jointly useful expected reversals (pooled) `orig=11`, `P_offset=13`, `P_c=18`.
+  - **Original 11 useful expected-risk reversals:** **`feature_offset_dependent` (2/11)** — `F1 | F1_planted strong` `A vs C_rho0.01` and `A vs fixed_norm100` (under `P_offset`, `A` flips `N6->N3`, eliminating both endpoint reversal and 3-label disagreement; finite reversal rate `1.000->0.076`); **`survives_offset_and_prediction_centering` (9/11)** — including both `F1 | common_balanced strong` cells (`A vs C_rho0.01`, `A vs fixed_norm100`, `N9 vs N3`, finite rate `1.000`).
+  - Sensitivity grids (456 rows, `D=100` test-only) reported descriptively with no independent-reference claims.
+- **Resources (cumulative including 0B):** CPU **0.997/60 core-h**, max workers **2/8**, RAM **~2/48 GB**, GPU **0**, private storage **~0.12/8 GB**, downloads **0 B**.
+- **STOP after ICME-R12I.** No real fMRI outcomes, NeuroBOLT, R13/R14 branch access, new teachers, datasets, mitigation search, architectures or manuscript drafting.
+
+### Historical R12H-R completion (preserved)
+
+- Repo `https://github.com/0oJimmyo0/EEG_FMRI`, branch `codex/t0-transfer`, PR #3. Starting verified HEAD for R12H-R `67df88057db83ab56236402409a565d902c0b23f`; original R12H freeze commit `67df880`; repair audit/v1 freeze commit `bcfafd7`; v2 executor commit `e64a6c7`. Public-safe deliverables under `pilot/transfer/icme_r12h/`; original frozen R12H files/hashes and original 245 C1 `sim_tasks` outputs preserved untouched/quarantined.
+- **Confirmed defect/repair:** frozen `r12h_sim.py::_run_task` copied shared primary rows 1–9 into correlated participant-varying sensitivity destination rows 1–9 instead of source rows 10–18; sentinel/direct audit `R12H_R_DEFECT_AUDIT.json` **PASS 15/15**, mapping audit 116 grid-rep-condition rows/18 affected. Repair v1 explicit source/destination rows (`R12H_R_REPAIR_MANIFEST.json`), partial 321 verified tasks preserved; v2 exact-equivalent algebraic metric executor (`R12H_R_REPAIR_V2_MANIFEST.json`, `R12H_R_V2_PARITY_TEST.json` **PASS**: full heavy task max metric diff `2.98e-8`, alpha diff `0`, closure `4.44e-16`) hard-linked verified v1 tasks and completed all 1,440 repaired tasks (0 errors, closure ≤6.7e-16). Original frozen protocol/code/hashes unchanged; no seeds/teachers/grids/thresholds/classification rules changed.
+- **Task 1–4 results:** Task1 teacher audit **PASS 98/98**; deterministic tests **PASS 25/25**. Frozen grids completed (primary C1/F1 D=500; sensitivity reps C2/F2 D=100; sensitivity mechanisms C1/F1 D=100; reference expected-risk C1/F1 D=200). Frozen classification/final decision **`REVERSALS_PERSIST_UNDER_USEFUL_PREDICTION`** (`R12H_SCIENTIFIC_DECISION.json`): 21/100 primary condition×rep×arm useful cells (A/H/C/fixed 5 each, CV_1SE 1; strong 18, moderate 3; null/weak 0); 16 jointly useful readout-pair cells; 46 expected reversals on independent reference draws (11 jointly useful, 35 non-useful/weak); primary pair A vs C 12 expected reversals, mean finite sign reversal rate 0.4898; useful reversals include F1 common_balanced strong A vs C (finite 0.996) and A vs fixed_norm100 (0.930), satisfying frozen persistence rule. Primary A−C frozen readout contrast pooled mean `−0.013643` (energy `+0.019614`, alignment `−0.033256`). Mean regret over reference cells a→b `0.002021`/b→a `0.004290`; 51/120 preferred-label mismatches.
+- **Additive interpretation audit (separate from frozen classification):** real-study `D_interaction=(G_F1,A−G_C1,A)−(G_F1,C_rho0.01−G_C1,C_rho0.01)` (distinct from frozen `D_{a,b}=NMSE_a−NMSE_b`); primary mean `−0.002887` (energy `−0.005361`, alignment `+0.002474`; 10/10 condition 95% CIs exclude 0, 8/10 positive, 1/10 joint-useful all four cells); reference mean `−0.002922` (10/10 CIs exclude 0, 1/10 joint-useful). All six prespecified classification pairs, teacher construction vs equal recoverability, and conditional MC vs participant generalization explicitly distinguished (`R12H_R_INTERACTION_AUDIT.csv/.json`).
+- **Verification/resources:** independent verifier **PASS 47/47, 0 failures** (`R12H_INDEPENDENT_VERIFICATION_RECEIPT.json`); 10 direct production-path replays max metric diff `5.75e-8`, alpha diff `4.84e-6`; all 1,440 task structural/count/label/alpha checks, frozen/repair hashes, aggregate/classification recomputation, privacy/public-safety passed. Conservative CPU **14.999/150 core-h** (repaired worker 4.932 + prior attempt bounds 8.565 + prep/analysis allowance 1.5), max workers 8, single-worker max RSS 1.383 GB (<48; 8-worker sum ~11 GB), private storage **3.288/12 GB** (includes quarantined originals/hardlink conservative double-count), GPU 0, downloads/new data/checkpoints 0.
+- **STOP after ICME-R12H-R.** No R13/R14 execution, manuscript drafting, new mitigation search, NeuroBOLT/R11G/dataset-branch access or new participant data.
+
+### Historical R12G completion (preserved)
+
+- R12G final decision **`R12G_NO_QUALIFIED_PRIMARY_PROSPECTIVE_DIAGNOSTIC`**; Task1 audit clarified R12F variance-ratio criterion mismatch (E_X[Var|X] vs pooled Var(I)) plus residual surrogate under-dispersion; Task2 oracle fixed-V fixed-arm analytical moments valid, train-estimated covariance/strict train-only CV/parametric+phase surrogates not qualified in-domain; Task2-C moderate-SNR known-signal power failed; Task3 B270/B360-small not reliable; contract/reference/fixtures delivered; independent verification PASS 57/57; CPU 17.502 core-h, storage 0.063 GB. All R12/R12F negative labels preserved: `SURROGATE_NULL_MISCALIBRATED`, R12 NEC `NOT_SUPPORTED`, i.i.d. proxy `RETRO_DIAGNOSTIC_NOT_SUPPORTED`, `SHARED_MANIFEST_SENSITIVE`.
+
+## 2. Historical R10–R12F and earlier (preserved; read CURRENT_STAGE for full detail)
+
+- **R12F:** `COVARIANCE_AWARE_NULL_DIAGNOSTICS_SUPPORTED_IN_NULL_VALIDATION_SURROGATE_MISCALIBRATED`; shared-manifest sensitive; oracle/trained covariance/participant-t diagnostics; exploratory Arm A-only retrospective exceedance; verifier PASS 62/62.
+- **R12:** prediction-energy theory/counterexamples and synthetic tests; NEC control/i.i.d. proxy not supported; retrospective ds007216 Arm A F1−C1 +0.004487 vs fixed-df −0.003916/fixed-norm −0.004014; final `PREDICTION_ENERGY_THEORY_ESTABLISHED_CONTROL_AND_RETROSPECTIVE_IID_PROXY_NOT_SUPPORTED`; verifier PASS 75/75.
+- **R11:** retrospective allocation/readout audit; paired A−C +0.008403 supported; absolute validity inconclusive; energy-dominated; final `VIABLE_METHODOLOGICAL_WARNING_PAPER`; verifier PASS 746/746.
+- **R10:** prospective ds007216 replication; Arm A F1−C1 +0.004487 contradictory vs NeuroBOLT negative, absolute validity inconclusive, verifier PASS 100/100; **earlier P1–P9/R0–R9B** decisions/exposures/blockers preserved (locked test EXPOSED/closed, development CLOSED, ds003768/NATVIEW restrictions, ACM MM isolation, no new data/checkpoints).
+
+## 3. Guardrails
+
+Never commit raw/private data, participant identifiers, individual predictions, credentials, private paths/hashes/caches or checkpoints; public aggregates/docs/code/receipts only; preserve frozen artifacts and negative chronological findings; count all attempts/resources; no cross-worktree modification, force-push, history rewrite or automatic progression; new stages require explicit researcher authorization and fresh freeze/verification; **STOP after ICME-R12H-R**.

@@ -1,4 +1,8 @@
 # ICML 2027 — proposed research repositioning: transferable partial alignment
+
+> **R0 historical label (2026-12-18):** Deferred/proposed partial-alignment
+> direction, not current primary ICME/ICML scope or authorization. See
+> `../PROJECT_SCOPE.md`, `../CURRENT_STAGE.md`, `../docs/LEGACY_INDEX.md`.
 Date Dec 13, 2026. Reviewed main 4ae2401ef9528e240709fb8e1f4fb9441612cae7. Proposed venue switch only, not authorization to execute, abandon ICME, install/download, or unlock data. Verified P0 remains frozen; F1a blocked by README dependency resolution; recover with F1_ENVIRONMENT_RECOVERY_PLAN.md only if approved. No new experiments.
 
 ## Scientific question

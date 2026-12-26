@@ -1,0 +1,230 @@
+{
+  "created_utc": "2026-12-25T05:19:00Z",
+  "manifest_and_variance_audit": {
+    "ag23_all_pairs_freq_exactly_1": true,
+    "common_ref_var_max": 26194095686.244507,
+    "common_ref_var_min": 2102598559.6750226,
+    "eval_n": 13,
+    "inner_var_in_all_finite_and_positive": true,
+    "inner_var_in_max": 68370197776.10287,
+    "inner_var_in_min": 642130632.5110818,
+    "label_counts": {
+      "N3": 120,
+      "N6": 120,
+      "N9": 120
+    },
+    "n_allocations_total": 360,
+    "n_common_ref_vars_checked": 10,
+    "n_inner_folds_checked": 1080,
+    "n_inner_var_in_values_checked": 69120,
+    "n_universes": 10,
+    "r10_superset_bug_impact_on_historical_manifests": "NONE \u2014 all 360 historical allocations pass strict issubset check",
+    "r15b_unchecked_var_in_impact_on_historical_folds": "NONE \u2014 all 1080 inner folds x 64 ROIs = 69120 variances finite and strictly > 1e-12",
+    "support_contiguity": {
+      "eval_max_run_lengths": [
+        120,
+        120,
+        120,
+        120,
+        120,
+        120,
+        120,
+        120,
+        120,
+        120,
+        120,
+        120,
+        120
+      ],
+      "eval_n_gaps": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "eval_n_runs": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "n_discontig_segments_N3": 0,
+      "n_discontig_segments_N6": 0,
+      "n_discontig_segments_N9": 0,
+      "n_eval_contiguous": 13,
+      "n_eval_fragmented": 0,
+      "n_participants_fragmented": 0,
+      "n_participants_fully_contiguous": 23,
+      "n_participants_total": 23,
+      "n_total_segments_across_360_allocs": 2160
+    },
+    "train_core_n": 10,
+    "train_eval_disjoint": true
+  },
+  "schema": "icme-r16c-audit-tasks2-4-v1",
+  "status": "PASS",
+  "unit_tests": [
+    {
+      "caught": "ValueError",
+      "detail": "allocation contains 1 out-of-universe participant(s)",
+      "status": "PASS",
+      "test": "partial_out_of_universe_rejected"
+    },
+    {
+      "caught": "ValueError",
+      "detail": "train/eval participant overlap detected (count=1)",
+      "status": "PASS",
+      "test": "train_eval_overlap_rejected"
+    },
+    {
+      "caught": "ValueError",
+      "detail": "duplicate participant in allocation",
+      "status": "PASS",
+      "test": "duplicate_participant_rejected"
+    },
+    {
+      "caught": "ValueError",
+      "detail": "N6 must be the exact universe complement of N3",
+      "status": "PASS",
+      "test": "bad_n6_complement_rejected"
+    },
+    {
+      "caught": "ValueError",
+      "detail": "allocation global frame indices do not match support slice",
+      "status": "PASS",
+      "test": "mismatched_frame_index_rejected"
+    },
+    {
+      "caught": "ValueError",
+      "detail": "temporal discontinuity detected (1 gap(s))",
+      "status": "PASS",
+      "test": "temporal_discontinuity_rejected"
+    },
+    {
+      "caught": "ValueError",
+      "detail": "var: 1 ROI(s) have variance <= 1e-12 (min=0.000e+00)",
+      "status": "PASS",
+      "test": "zero_roi_var_rejected"
+    },
+    {
+      "caught": "ValueError",
+      "detail": "var: non-finite variance detected",
+      "status": "PASS",
+      "test": "nonfinite_roi_var_rejected"
+    },
+    {
+      "caught": "ValueError",
+      "detail": "empty CV folds",
+      "status": "PASS",
+      "test": "empty_cv_folds_rejected"
+    },
+    {
+      "caught": "ValueError",
+      "detail": "missing 1 verification case(s)",
+      "status": "PASS",
+      "test": "missing_verification_case_rejected"
+    },
+    {
+      "caught": "ValueError",
+      "detail": "empty expected verification set",
+      "status": "PASS",
+      "test": "empty_verification_group_rejected"
+    },
+    {
+      "caught": "ValueError",
+      "detail": "empty p-value sequence",
+      "status": "PASS",
+      "test": "empty_holm_group_rejected"
+    },
+    {
+      "caught": "ValueError",
+      "detail": "duplicate seed detected",
+      "status": "PASS",
+      "test": "duplicate_seed_rejected"
+    },
+    {
+      "caught": "ValueError",
+      "detail": "duplicate CV partition detected",
+      "status": "PASS",
+      "test": "duplicate_partition_rejected"
+    },
+    {
+      "caught": "ValueError",
+      "detail": "checkpoint value mismatch for a: max=1.000e-01",
+      "status": "PASS",
+      "test": "resume_mismatch_rejected"
+    },
+    {
+      "max_abs_diff": 3.552713678800501e-15,
+      "status": "PASS",
+      "test": "collinear_constant_rank_deficient_ridge_parity"
+    },
+    {
+      "max_abs_diff": 0.0,
+      "status": "PASS",
+      "test": "intercept_only_null_exact"
+    },
+    {
+      "max_abs_diff": 0.3465872928593958,
+      "status": "PASS",
+      "test": "wrong_alpha_norm_detectable"
+    },
+    {
+      "argmin": 1,
+      "cv1se_idx": 3,
+      "status": "PASS",
+      "test": "grid_tie_and_cv1se_boundary"
+    },
+    {
+      "G": 0.030000000000000027,
+      "status": "PASS",
+      "test": "metric_orientation_G_positive_favors_N9"
+    },
+    {
+      "status": "PASS",
+      "test": "resume_parity_positive"
+    },
+    {
+      "max_closure": 4.440892098500626e-16,
+      "status": "PASS",
+      "test": "four_term_decomp_closure"
+    },
+    {
+      "new_issubset_caught": true,
+      "old_strict_superset_missed": true,
+      "status": "PASS",
+      "test": "r10_superset_bug_confirmed_and_fixed"
+    },
+    {
+      "explicit_seeds_42_vs_1024_differ": true,
+      "historical_invariant_to_global_seed": true,
+      "status": "PASS",
+      "test": "inner_fold_global_seed_invariance_and_explicit_seed_variation"
+    },
+    {
+      "status": "PASS",
+      "test": "sha256_rng_deterministic"
+    }
+  ],
+  "unit_tests_failed": 0,
+  "unit_tests_total": 25,
+  "wall_s": 1.0773770809173584
+}

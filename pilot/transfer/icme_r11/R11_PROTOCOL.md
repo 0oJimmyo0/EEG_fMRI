@@ -1,0 +1,52 @@
+# ICME-R11 Frozen Protocol — Allocation Validity and Readout Mechanism Audit
+
+**Stage:** ICME-R11 (retrospective exploratory mechanistic audit). **Starting verified HEAD:** `2dc07b088c270f14a543bfa918c0cc53ed22fe08` on `codex/t0-transfer`, PR #3.
+**Data scope:** frozen ds007216 v1.2.0 B360 caches/allocations and R10 private predictions read-only; public NeuroBOLT B360 aggregates only; no new participant data, datasets, downloads, checkpoints, architectures, training or ACM MM access.
+
+## 1. Task 1 semantic correction and cross-dataset verification
+
+- Audit definitions from frozen R10 protocol/report:
+  - `G_r = NMSE_r(N3) − NMSE_r(N9)`; NMSE lower is better, so **G > 0 means N9 improves performance** (lower NMSE than N3).
+  - `I_r(ref) = G_r − G_ref`; **I > 0 means representation r has greater N9/diversity gain than reference**.
+  - `J_G = G_pretrained − mean_seed G_random`; **J_G > 0 means pretrained has greater N9/diversity gain than matched random**.
+- Additive correction only: frozen R10 protocol/config/report/decision remain byte-unchanged; R10 levels, signs, p-values and frozen classification labels are preserved. R11 records corrected semantic interpretation (including the reversed R10 verbal G/I/J sign statements and the consequences for interpreting R10 F1/F2 attribution).
+- Recompute R10 Arm A/H/C F1-vs-C1 interactions from private R10 participant arrays; verify historical NeuroBOLT Arm A/H/C values from public P6-B1 result JSON; verify cross-dataset comparability (matched B360/readout/draw contracts vs differing cohorts/training design/ES residualization/target scale; no formal between-dataset test).
+- Compute paired ds007216 Arm A-minus-C interaction difference per evaluation participant (`D_p=I_A,p−I_C,p`, n=13) plus H−C and A−H contrasts; paired-t CI/bootstrap/sign-flip.
+
+## 2. Readout mechanism sweep
+
+- Reuse frozen R10 B360 allocations (10 LOO training universes ×12 AG(2,3) draws ×N3/N6/N9=360 states) and all 322 feature caches read-only for 14 individual representations: C1,C2,F1,F2 and five seeds each of R1 (random CBraMod) and R2 (random LaBraM).
+- Freeze fixed effective-df sweep **rho ∈ {0.005, 0.01, 0.02, 0.05, 0.10}**, target effective df = rho × n_fit (n_fit=360), 300-step bisection on fitting-partition standardized singular values, intercept excluded, no inner alpha selection. Rho=0.01 is cross-checked against R10 Arm C predictions; all other four values are new private predictions.
+- For every representation × rho × allocation, compute evaluation common-reference NMSE, raw MSE, Pearson r, evaluation R², prediction variance, target variance, calibration slope/intercept, signed bias; readout regularization diagnostics (alpha normalized/actual, target/achieved effective df, df/n_fit, positive design rank, min/max singular, condition number); training common-reference NMSE on allocated training frames using the same universe common-reference variance and evaluation-minus-training gap.
+- No outcome-based selection of preferred complexity; all rho values reported. Primary mechanistic focus is F1-vs-C1 and readout-dependence of the cross-dataset reversal; J matched-random contrasts use seeds averaged within participant first (n=13 participant independent unit).
+
+## 3. Error decomposition and temporal/synthetic controls
+
+- **Exact error decomposition:** per evaluation participant/universe/ROI, with common-reference variance `V_{u,r}`,
+  - `MSE(y,p) − MSE(y,0) = E[p²] − 2E[yp]`;
+  - normalizing by V gives `delta_NMSE = energy_NMSE + alignment_NMSE`, where `energy_NMSE=mean_ROI(E[p²]/V)` and `alignment_NMSE=mean_ROI(−2E[yp]/V)`.
+  - Thus `G = G_energy + G_alignment` and `I = I_energy + I_alignment` exactly; closure verified per scan/ROI and after participant/universe/draw aggregation. Decompose R11 sweep readout differences and R10 Arm A/C differences.
+- **Control A — evaluation-only temporal-shift curves:** training features unshifted; evaluation features cyclically shifted within each participant's 120-frame support by offsets `K ∈ {0,10,20,30,40,50,60}` frames. Readouts: Arm A adaptive primary and fixed-df rho=0.01; all 14 representations/360 allocations/universe/draws; K=0 must reproduce aligned R10 results. No refitting across K beyond the trained models.
+- **Control B — training-and-evaluation temporal shifts with refitting:** cyclic same-K shift of all participants' support features before allocation/refit; offsets `K ∈ {0,15,30,45,60}`; Arm A primary all 14 representations. K=0,30,60 reuse frozen R10 main/shift30/shift60 predictions; K=15,45 are new refits. Verify K=30/60 match R10 shift results.
+- **Control C — independent participant-specific temporal offsets:** 5 frozen draws (`r=0..4`, seed 20261223); each participant p gets deterministic offset `uint64(sha256('r11-pshift|20261223|r|p')) mod 120`, applied cyclically to that participant's features (training and evaluation) before allocation; Arm A primary refit for 14 representations ×10 universes ×12 draws ×3 N; targets/allocations unchanged.
+- **Control D — synthetic null targets:** 10 draws (`d=0..9`, seed 20261223); for each participant, preserve real mean, circular per-ROI power spectrum/temporal autocovariance and lag-0 cross-ROI covariance exactly via multivariate Fourier phase randomization: independent random phase per non-DC/non-Nyquist frequency shared across all 64 ROIs, Hermitian real inverse FFT; finite-sample linear edge autocorrelation deviation is quantified and disclosed as a temporal-null limitation. Evaluate Arm A primary and fixed-df rho=0.01 for all 14 representations on each draw; compare observed/null G/I/J distributions, MC mean/SD/quantiles, empirical p and significant-interaction frequency.
+- **Control E — synthetic known-signal positive controls:** deterministic planted linear signal + realistic phase-randomized residual noise, for two families: C1-planted (rank-4 deterministic fixed mapping from four predeclared C1 columns) and F1-planted (rank-4 mapping from four predeclared F1 columns), three frozen generator seeds per family (`C1_planted`: 4101,4102,4103; `F1_planted`: 5101,5102,5103). Planted signal scaled to RMS equal to phase-randomized residual noise so expected maximum predictable fraction ~0.5; evaluate Arm A primary + fixed rho=0.01 across all 14 representations; verify positive predictive detection (NMSE<1 / positive r) and readout recovery without selecting readout based on outcome.
+- No control may be used to select timing, rho, representation, hyperparameters or final reporting choices. No S1/B720 relaxation, no new data, no NeuroBOLT participant access.
+
+## 4. Statistics and classifications (n=13 evaluation participants)
+
+- Independent unit: evaluation participant (n=13). Average sweeps/controls over 10 universes and 12 draws within participant; average random seeds within participant first. Draws, universes, seeds, frames and ROIs never inflate n.
+- Inference: participant-level two-sided paired t/95% CI; percentile bootstrap 10,000 seed 20261222 using corrected resampling `x[boot_idx].mean`; exact two-sided sign-flip over 2^13 assignments as diagnostic; Monte Carlo control intervals described by replicate mean/SD/2.5–97.5 percentiles and empirical add-one p where relevant. Training-core conditional uncertainty only.
+- R11 is exploratory/mechanistic; no confirmatory gate or outcome-dependent rescue.
+- **Predeclared Task4 classifications:**
+  1. Numerical/semantic correctness: `PASS` only after fresh independent replay of representative fixed-df solutions/predictions/decompositions/controls/statistics and frozen-hash/resource/public-safety checks; else `TECHNICALLY_INVALID`.
+  2. Readout-dependent reversal: supported if paired ds007216 Arm A-minus-C F1-vs-C1 interaction difference is positive with 95% t CI excluding zero and the fixed-df rho sweep preserves/matches the Arm C fixed-complexity contrast (descriptive); evidence is reported as `READOUT_DEPENDENCE_SUPPORTED`/`INCONCLUSIVE`/`NOT_SUPPORTED`.
+  3. Absolute predictive validity (Arm A and fixed rho=.01, C1/F1 N3/N9): `SUPPORTED` only if mean common-reference NMSE<1, 95% CI upper<1 and paired difference vs both zero/training-mean nulls <0 with CI upper<0; `INCONCLUSIVE` if point NMSE<1 or null advantage but criteria incomplete; else `NOT_SUPPORTED`.
+  4. Temporal specificity: `SUPPORTED` if observed primary Arm A F1-vs-C1 interaction falls outside the 95% synthetic-null range (empirical two-sided p<=0.05) AND evaluation-only/train+eval shift/participant-specific-offset controls do not reproduce the same aligned association (primary interaction sign/magnitude attenuates); otherwise `ESTIMATION_VARIANCE_OR_NONSPECIFIC`/`INCONCLUSIVE`. Observed null overlap is explicitly reported.
+  5. Estimation-variance vs predictive explanation: compare interaction energy/alignment decomposition and null interactions; classify `ALIGNMENT_SUPPORTED` if the alignment component has same sign as interaction and 95% t CI excludes zero and both null/shift controls overlap observed, else `ESTIMATION_VARIANCE_DOMINATED_OR_INCONCLUSIVE`.
+  6. Pretraining attribution (corrected semantics): J_G>0 means pretrained greater diversity gain than random; report F1 vs R1 and F2 vs R2 across readouts with direct participant-level CIs; `SUPPORTED` if sign-supported J_G with 95% CI excluding zero after Holm over two architecture families at primary Arm A, otherwise `INCONCLUSIVE`/`CONTRADICTORY`.
+  7. Methodological contribution / ICME viability: `VIABLE_POSITIVE_REPLICATION_CLAIM` only if absolute validity SUPPORTED and temporal specificity SUPPORTED and readout-robust same-sign interaction across all rho; `VIABLE_METHODOLOGICAL_WARNING_PAPER` if readout dependence, non-specific/null overlap, or estimation-variance decomposition is established without positive replication; `NOT_VIABLE` otherwise. No manuscript drafting or R12.
+
+## 5. Resource plan
+
+Cumulative R11 caps: CPU ≤100 core-hours, RAM ≤48 GB, max 8 concurrent CPU workers, additional private storage ≤15 GB, GPU ≤1 A6000-hour if necessary (not planned; CPU-only), no downloads/new data/checkpoints/architectures. R10 caches and R11 sweep/control outputs private outside Git; public only aggregate tables/figures/receipts. Projected R11 additional private storage ~8.2 GB (four new sweep prediction values plus compact control metric arrays), well below 15 GB; projected CPU <20 core-hours; failures/debug attempts preserved and counted.

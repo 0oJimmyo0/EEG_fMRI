@@ -1,0 +1,129 @@
+{
+  "authorization": {
+    "caps": {
+      "containers": 0,
+      "cpu_cores_max": 16,
+      "cpu_hours_max": 32,
+      "downloads": 0,
+      "gpu_hours": 0,
+      "incremental_private_storage_bytes_max": 5000000000,
+      "neural_training": 0,
+      "new_feature_extraction": 0,
+      "ram_gb_max": 32
+    },
+    "preserved": [
+      "development CLOSED",
+      "former locked test EXPOSED/unavailable; P5 public aggregates only",
+      "existing discovery training-role data only; no external datasets/restricted outcomes",
+      "frozen icme_internal and icme_r5 artifacts preserved"
+    ],
+    "scope": "New CPU Ridge fitting only on existing verified P6-C random CBraMod/LaBraM feature caches; exact frozen E4 B720 allocations, conditions A/B/C, 4 outer folds, 12 draws, Arms A/C, scaling, inner validation, 19ch contracts and common-reference denominators; no new random initialization/feature extraction."
+  },
+  "bindings": {
+    "e4_public_manifest_path": "pilot/transfer/icme_internal/ICME_R2B_R4_E4_ALLOCATIONS.json",
+    "e4_public_manifest_sha256": "17184cc752cac0f672ed276eb2448e1511d8db7371a5ad29a942199331ec8264",
+    "e4_temporal_block_sha256": "3a8e688a8214d10a6e2b6b179a54e8fa2fcfc01ca950eb3cfd3af57d2b22247f",
+    "implementation_sha256": {
+      "r6_e4_random_common.py": "35d38c5585fa21af6a63ba204e07fa8186d8d62dec21b53b6062d8acaba92c0c",
+      "r6_e4_random_qualification.py": "2a3fff44c1a17facecd6589639960f241da5cb2e8e09eac9b33bd77f17d83669",
+      "r6_e4_random_replay.py": "3618b32b86a431441776e39209efc9ef8bb475b401949e46b6f8aa1eb39483a5",
+      "r6_e4_random_run.py": "d4c0b6e6acde789732741b783de817de24cb7da0b1a1a6af474b05307e941952",
+      "r6_e4_random_synthetic_tests.py": "c3a28387ec6510ee5ba4bca41c3c1e83ffed088dce0ef53eaee4f4c89e3fc194",
+      "r6_freeze.py": "5aa5a4f5d5723504b23dad5dfad04d7aa48b419503da985b1dcd5b525fd67828"
+    },
+    "p6b1_common_sha256": "89cf8588ed2e38f8ba7121cb1c8248a713e7e88caea79afe2a240bbb85a43f22",
+    "p6b1_fitting_sha256": "690e3366eeee060c010549e84a490d63414399c8c0958ba2fff8faf500f20008",
+    "p6b1_targets_sha256": "aafc323d1ad67e21429afea3930975f953876f31a68c58dd830929b739e51163",
+    "private_input_manifest_not_public": true,
+    "r6_manifest_path": "pilot/transfer/icme_r6/R6_E4_RANDOM_MANIFEST.json",
+    "r6_manifest_sha256": "8603ad184e53a3a747e06636e4b83daf4c2d48d97a03a6138cb629ee707a82d5"
+  },
+  "design": {
+    "J_definition": "J = G_pretrained - mean_seed(G_random), seeds averaged within participant first; B-C primary, A-B/A-C J supplementary",
+    "architectures": [
+      "F1",
+      "F2"
+    ],
+    "arms": {
+      "A": "E4 nested-alpha extended 13-grid",
+      "C": "E4 fixed effective-df rho=0.01 target 7.2"
+    },
+    "bootstrap": {
+      "resamples": 10000,
+      "seed": 20261223,
+      "unit": "participant cluster descriptive; sorted participant values as E4"
+    },
+    "conditions": {
+      "A": "3 participants x1 contiguous 240-frame block",
+      "B": "3 participants x3 separated early/middle/late 80-frame blocks",
+      "C": "9 participants x1 80-frame block balanced rotation"
+    },
+    "encoders": [
+      "F1_random_seed11",
+      "F1_random_seed23",
+      "F1_random_seed47",
+      "F1_random_seed89",
+      "F1_random_seed137",
+      "F2_random_seed11",
+      "F2_random_seed23",
+      "F2_random_seed47",
+      "F2_random_seed89",
+      "F2_random_seed137"
+    ],
+    "feature_cache_contract": "existing P6-C p6c-random-feature-cache-v1, 501x800 float32, support frames 33..533, target-free metadata, 15 training-role scan aliases",
+    "primary_G_for_E4": "matched-block B-C gain G_r = NMSE_B - NMSE_C (positive means C lower NMSE)",
+    "random_vs_reference_interactions": "I_random,ref = G_B-C_random - G_B-C_ref for ref in {C1,C2}",
+    "reuse_e4_manifest_exact": true,
+    "scaling_validation_scoring": "exact frozen E4 / P6-B1 train-only scaling, participant-grouped 3-fold inner validation, common-reference evaluator-only Var_{fold,r} ddof=0, participant-macro ROI-macro NMSE",
+    "seeds": [
+      11,
+      23,
+      47,
+      89,
+      137
+    ]
+  },
+  "frozen_date_utc": "2026-12-21",
+  "gates": {
+    "independent_replay_required_before_final_claims": true,
+    "production_must_refuse_without_gate": true,
+    "qualification_receipt": "R6_E4_RANDOM_QUALIFICATION_RECEIPT.json",
+    "required_qualification_decision": "R6_E4_RANDOM_QUALIFICATION_PASS",
+    "synthetic_report": "R6_E4_RANDOM_SYNTHETIC_TEST_REPORT.json"
+  },
+  "numerical_tolerances": {
+    "achieved_df_abs": 1e-08,
+    "allocation_exact": "720 frames/condition; exact frozen E4 slots/blocks",
+    "arm_C_alpha_normalized_rel": 1e-07,
+    "arm_C_target_df_abs": 1e-08,
+    "arm_C_target_rel": 1e-06,
+    "historical_P6C_prediction_abs": 1e-05,
+    "historical_P6C_prediction_rel": 1e-05,
+    "inner_curve_abs": 1e-06,
+    "metric_abs": 1e-08,
+    "public_summary_abs": 1e-08,
+    "selected_alpha_A": "exact equality",
+    "sklearn_prediction_abs": 1e-05,
+    "sklearn_prediction_rel": 1e-05
+  },
+  "public_private_boundary": {
+    "private_only": "feature/target/prediction caches, private binding, per-record meta/predictions, private paths/hashes",
+    "public": "aggregate/summaries, manifests with encoder IDs/seeds and E4 allocation IDs (no participant/scan IDs), code, receipts without private paths/hashes"
+  },
+  "resource_plan": {
+    "cores_max_session": 16,
+    "count_failed_attempts_and_verification": true,
+    "estimated_analysis_cpu_core_hours": "<0.2",
+    "estimated_incremental_private_storage_bytes": "1.4e9-2.5e9",
+    "estimated_production_cpu_core_hours": "0.3-0.7",
+    "estimated_public_artifacts_bytes": "<50e6",
+    "estimated_replay_cpu_core_hours": "0.3-0.7",
+    "workers_max": 8
+  },
+  "schema": "icme-r6-e4-random-frozen-config-v1",
+  "stage": "ICME-R6",
+  "starting_head": "e1f991258b8abcd5335c81493b05450167948ef6",
+  "status": "FROZEN_BEFORE_QUALIFICATION_AND_PRODUCTION_FITTING",
+  "task": "R6.6",
+  "title": "E4 matched-temporal-block matched-random extension on existing P6-C random CBraMod/LaBraM caches"
+}

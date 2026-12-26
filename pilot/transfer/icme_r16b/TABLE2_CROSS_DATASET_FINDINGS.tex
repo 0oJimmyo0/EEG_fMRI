@@ -1,0 +1,23 @@
+% ICME-R16B Table 2 (booktabs-compatible; IEEE ICME 2027)
+\begin{table*}[t]
+\centering
+\caption{Cross-dataset supervision-allocation findings distinguishing prospective primary tests, retrospective audits, overlapping secondary budgets, exploratory small-$n$ cohorts, and synthetic controls. $G = \mathrm{NMSE}(N_3) - \mathrm{NMSE}(N_9)$ (positive favors $N_9$); $I_r = G_r(F_1) - G_r(C_1)$; $D = [G_A(F_1) - G_A(C_1)] - [G_C(F_1) - G_C(C_1)]$.}
+\label{tab:findings}
+\footnotesize
+\begin{tabular}{@{}p{2.1cm}p{2.8cm}p{3.0cm}p{2.3cm}p{3.2cm}p{2.8cm}@{}}
+\toprule
+Dataset / Budget & Role / Status & Estimand & Estimate & Uncertainty & Direction / Caveat \\
+\midrule
+NeuroBOLT B360 & Historical discovery (LOO, n=12) & I\_A(F1-C1) / I\_C(F1-C1) & -0.011639 / -0.003929 & Public aggregate only (R11 comparison) & Negative (opposite to R10 Arm A) \\
+ds007216 B360 & Prospective ext. (R10, n=13) & I\_A(F1-C1) = G\_A(F1) - G\_A(C1) & +0.004487 & 95\% CI [+0.002819, +0.006155], p\_t=7.72e-05 & 13/13 pos; failed dir. repl. vs NeuroBOLT \\
+ds007216 B360 & Retro audit (R11, n=13) & D = I\_A(F1-C1) - I\_C(F1-C1) & +0.008403 & 95\% CI [+0.005530, +0.011275], p\_t=3.54e-5, p\_sf=2.44e-4 & 13/13 pos; I\_C=-0.003916 (rho=0.01) \\
+ds007216 B360 & Retro audit (R15B/B-V, n=13) & F1 G\_A - G\_C (orig) / G\_A - G\_CV1SE & +0.004332 / +0.003904 & Holm-6=3.48e-04 / 7.30e-05 & Prefs A=N9, C=N3, CV1SE=N6 (100\% 1e5); 0/90 useful \\
+ds003768 B270 & Prospective primary (R13B, n=12) & D = [G\_A(F1)-G\_A(C1)] - [G\_C(F1)-G\_C(C1)] & +0.001711 & 95\% CI [+0.000298, +0.003124], p\_t=0.0220, p\_sf=0.0146 & 9/12 pos, LOO 12/12; shifted ctrls also +D; R2<=0 \\
+ds003768 B270 & Retro mechanism (R13D/R14B3, n=12) & D\_mean\_err / D\_centered / c\_D & +0.002368 / -0.000657 / +0.002322 & c\_D Holm-4=1.19e-5 (12/12 pos); R1\_mean 79\% of F1-C1 & Not F1-specific; 69\% c\_D from neg I\_c\_C \\
+ds003768 B180 & Secondary overlapping (R13B, n=12) & D = [G\_A(F1)-G\_A(C1)] - [G\_C(F1)-G\_C(C1)] & -0.000607 & 95\% CI [-0.002606, +0.001392], p\_t=0.5178, p\_sf=0.6084 & Null/reversed; shares eval12 with B270 \\
+ds002725 B360 & Exploratory small-n (R13B, n=5, N3-N6) & D = [G\_A(F1)-G\_A(C1)] - [G\_C(F1)-G\_C(C1)] & -0.005871 & p\_t=0.1542, exact sign-flip p=0.0625 (floor) & 5/5 neg; no N9; exploratory only \\
+ds002725 B180 & Exploratory small-n (R13B, n=5, N3-N6) & D = [G\_A(F1)-G\_A(C1)] - [G\_C(F1)-G\_C(C1)] & +0.005404 & p\_t=0.3314, exact sign-flip p=0.3125 & 4/5 pos; shares eval5 with B360; no N9 \\
+Synthetic B360 & Controlled simulation (R12I-V) & Stringent pairs / reversals (orig / off / pc) & 9/6 ; 20/11 ; 27/16 & orig 6 from 3 distinct teacher x rep x SNR settings & 2 offset-dep, 4 temporal; zero real fMRI \\
+\bottomrule
+\end{tabular}
+\end{table*}

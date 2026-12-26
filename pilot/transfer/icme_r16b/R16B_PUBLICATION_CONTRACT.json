@@ -1,0 +1,56 @@
+{
+  "base_commit_local": "6e4f2f9910a4063c2dc3766b111adcb6c79ba087",
+  "created_utc": "2026-12-24T20:57:38Z",
+  "estimand_definitions": {
+    "D": "[G_A(F1) - G_A(C1)] - [G_C(F1) - G_C(C1)] (readout x representation interaction)",
+    "G": "NMSE(N3) - NMSE(N9); positive favors N9 (more participants), negative favors N3 (more time/participant)",
+    "I_r": "G_r(F1) - G_r(C1) within a single readout r",
+    "excess_nmse": "NMSE(model) - NMSE(allocated_training_mean)",
+    "pairwise_G_diff": "G_a(rep) - G_b(rep) within a single representation",
+    "synthetic_rel_regret_pct": "100 * (NMSE(selected) - min(NMSE)) / min(NMSE)"
+  },
+  "external_readonly_ref": "codex/t0-transfer-r11b@47f8bbe467dbe1e321363976159354eef9cc1f6d",
+  "figures": {
+    "FIG1": {
+      "dataset": "ds007216 B360 F1 orig",
+      "height_in": 2.9,
+      "layout": "2-panel double-column (IEEE ICME)",
+      "width_in": 7.16
+    },
+    "FIG2": {
+      "datasets": "Panels A-B: ds007216 B360 F1; Panel C: ds003768 B270 R14B fixed_eval_only",
+      "height_in": 2.8,
+      "layout": "3-panel double-column (IEEE ICME)",
+      "width_in": 7.16
+    },
+    "FIG3": {
+      "dataset": "Synthetic R12I-V (ds007216 geom. only)",
+      "height_in": 3.0,
+      "layout": "2-panel double-column (IEEE ICME)",
+      "width_in": 7.16
+    }
+  },
+  "schema": "icme-r16b-publication-contract-v1",
+  "source_sha256": {
+    "R12IV_SUMMARY": "feac7b36c201d6ff67c7684ce1e850e5fe5eef62c6b56b61f42df3395aafe00c",
+    "R16A_F1_EXCESS": "4aa3dc4914a911b65e525dd59a66b21a0f97f6a7e12271ce378ad2081885892c",
+    "R16A_FIG1": "4b0a266a063fe7e7ff0e57b11b0de83b70540b1b9fcd0edb33046c6f562343c2",
+    "R16A_FIG2": "be648ae61d7fb02227128d4bbe94e38833e18eccd840683101233fef2b7bd609",
+    "R16A_FIG2B": "220a9e46f25ea2f13e8d3e150459024e940269dbd7d5044c641b23275e30a7a4",
+    "R16A_FIG3": "8960109fdb2abd46aac0196e2ed9dd204fc9d4da72609377727ab2ca3ee902f0"
+  },
+  "target_venue": "IEEE ICME 2027 Main Track (6 pages)",
+  "tolerances": {
+    "decomp_closure_abs_tol": 1e-12,
+    "regret_pct_abs_tol": 1e-10,
+    "source_to_csv_abs_tol": 1e-12
+  },
+  "visual_conventions": {
+    "dpi_png": 300,
+    "markers": "Distinct shapes for grayscale readability (o, s, ^, D, v)",
+    "min_font_pt": 7.5,
+    "palette": "Okabe-Ito colorblind-safe",
+    "pdf_fonttype": 42,
+    "target_font_pt": 8.0
+  }
+}

@@ -1,0 +1,241 @@
+{
+  "schema": "p6b1-full-config-v1",
+  "stage": "P6-B1",
+  "phase": "FULL_SCIENTIFIC_EXECUTION_TASKS_0_4",
+  "title": "Full P6-B1 multi-representation discovery-cohort execution under approved amended protocol",
+  "status": "FULL_P6B1_AUTHORIZED_STOP_AFTER_P6B1_P6C_D_P7_NOT_AUTHORIZED",
+  "created_date_utc": "2026-12-20",
+  "starting_commit": "bee91aeaa7e256851127a02051bd0956c0e09bf9",
+  "authorization": {
+    "basis": "researcher P6-B1 full execution prompt; verified SMOKE_GATE_PASS accepted; explicit stage transition recorded in CURRENT_STAGE.md before full real-data access",
+    "scope": "Tasks 0-4 full P6-B1 only: fresh full-run pre-access freeze; complete feature caches for 15 authorized training-role scans; exact full scientific matrix; independent complete-matrix replay; scientific analysis/closeout and proposed P6-C scope (not executed); STOP after full P6-B1",
+    "p6_c_p6_d_p7_authorized": false,
+    "smoke_usage_included_in_caps": true,
+    "cumulative_resource_caps": {
+      "cpu_core_hours": 24.0,
+      "gpu_hours_a6000": 6.0,
+      "max_concurrent_a6000_gpus": 1,
+      "gpu_job_walltime_minutes": 30,
+      "peak_private_storage_bytes": 40000000000,
+      "new_payload_checkpoint_source_dependency_download_bytes": 0,
+      "neural_training_or_finetuning": false,
+      "shared_environment_modifications": 0,
+      "acmmm_modification": false,
+      "all_smoke_failed_and_replay_attempts_counted": true
+    },
+    "stop_rule": "STOP after full P6-B1 closeout; no P6-C/P6-D/P7 execution; if projected/actual cumulative usage exceeds caps stop and request new authorization."
+  },
+  "bindings": {
+    "p6b0a_config_path": "pilot/transfer/p6/p6b0-amendment/P6B0A_FROZEN_CONFIG.json",
+    "p6b0a_config_sha256": "94118b5733d1aa03c431898f80f2f19630c9e77dbc62718316bf26e98a95cb75",
+    "p6b0a_resource_ledger_path": "pilot/transfer/p6/p6b0-amendment/P6B0A_RESOURCE_LEDGER.json",
+    "p6b0a_resource_ledger_sha256": "582805335c0c55e5f56f682aa9569a84604bff7bb3a3384795420cf0b04484f0",
+    "unchanged_allocation_manifest_path": "pilot/transfer/p6/p6b0/P6B0_ALLOCATION_MANIFEST.json",
+    "unchanged_allocation_manifest_sha256": "692ff8d12b58274d1e4c2ac905ab1c0bd8f951e79edae36676e0f6f7ae44215b",
+    "p6b1_smoke_config_sha256": "5877eff773b5bbb6aa0bb39c2e228de0762d500c760a5e9698d0413878d93ade",
+    "p6b1_smoke_gate_receipt_sha256": "c7653dee9706f674a12c774855d34e31334990743ae0f5a27350408103c6f4bc",
+    "accepted_smoke_gate_decision": "SMOKE_GATE_PASS",
+    "preserved_historical_artifacts": "all P1-P7-A1a and P6-B0/P6-B0-R/P6-B0-A/P6-B1 smoke artifacts preserved byte-identically; existing private runs/caches/checkpoints/raw data read-only",
+    "source_checkpoint_environment_reuse": "existing P6-A1 isolated environments/sources/checkpoints reused read-only with fresh preaccess identity verification; zero downloads/shared-env edits"
+  },
+  "role_and_exposure_guards": {
+    "allowed_cohort": "existing 12-participant/15-training-scan NeuroBOLT discovery cohort only",
+    "allowed_role": "training role only",
+    "development_partition": "CLOSED; never read/used/selected",
+    "former_locked_test_partition": "EXPOSED and unavailable; never read/used/independent confirmation",
+    "acmmm_isolation": "ACM MM sealed/reserved data/artifacts isolated; no modification/transfer",
+    "p7_a1a_decision": "TECHNICAL_NO_GO; P7-A1a-R/P7-A1b deferred without permanent ds003768 retirement",
+    "blocked_families": {
+      "F3_EEGPT": "blocked conditional technical gate",
+      "F4_REVE": "blocked conditional technical gate/license"
+    },
+    "extraction_target_free": true,
+    "target_access_scope": "training-role targets of 12 discovery participants/15 scans only for authorized scientific fitting/scoring/evaluation and independent replay; target arrays not committed; no development/exposed-test target access",
+    "public_privacy": "public artifacts contain no participant/scan identifiers, raw signals, individual predictions, target arrays, private paths/hashes, credentials or checkpoints; private caches/artifacts/predictions/logs stay outside Git",
+    "fail_closed_on": [
+      "unauthorized/wrong-role/dev/exposed-test scan",
+      "missing/stale/invalid config/code/source/checkpoint/environment/feature/target/predeclaration/receipt hash",
+      "missing/duplicate/nonfinite/out-of-support feature/target or incomplete cache",
+      "role guard failure",
+      "reference-variance leakage into fitting/selection/scaling/PCA/df",
+      "tolerance failure, cap exceedance, or outcome-dependent tuning/exclusion"
+    ]
+  },
+  "preserved_methodology": {
+    "primary_methodology_unchanged": "P6-B0/P6-B0-A preserved sections unchanged; unchanged 432 allocations/100 inner partition definitions; no outcome-dependent tuning/exclusions/tolerance relaxation",
+    "amendment_A1_decision_rule": "Remove formal significance/FWER gates; DISCOVERY_COHORT_SUPPORTED_EXPLORATORY per representation iff I_r(B1440)<=-0.01 (inclusive), I_r(B720)<0 (strict), >=9/12 strictly negative B1440 participant interactions, all four B1440 outer-fold mean interactions strictly negative, and no technical invalidation; all 10 primary contrasts/all controls retained; exact 2^12 sign-flip and Holm only assumption-conditional exploratory diagnostics not gates; no confirmatory/FWER-control/post-hoc rescue claims.",
+    "amendment_A2_calibration": "64-frame off-support calibration intervention removed entirely with no 52-frame substitute; P6-D not authorized; primary P6-B1 501-frame methodology unchanged.",
+    "amendment_A3_resources_counts": {
+      "outer_fit_configurations": 20736,
+      "inner_fit_partitions": 34992,
+      "ridge_solves_or_equivalent": 475632,
+      "base_reference": {
+        "outer_fit_configurations": 17280,
+        "inner_fit_partitions": 29808,
+        "ridge_solves_or_equivalent": 404784
+      },
+      "bridge_component": {
+        "outer_fit_configurations": 3456,
+        "inner_fit_partitions": 5184,
+        "ridge_solves_or_equivalent": 70848
+      }
+    },
+    "amendment_A4_claims": "primary contrasts compare bundled representation-family pipelines; pretraining-specific claims restricted to F1/F2 architecture-matched P6-C controls only subject to technical qualification/separate authorization; preserved UBM/Brain-OF/preprocessing/licensing/overlap/external limits; same-cohort discovery evidence only, no confirmatory/FWER/causal/external claim"
+  },
+  "full_matrix_scope": {
+    "cohort": "12 discovery participants/15 training-role scans",
+    "manifest": "unchanged P6B0_ALLOCATION_MANIFEST.json SHA-256 692ff8d12b58274d1e4c2ac905ab1c0bd8f951e79edae36676e0f6f7ae44215b",
+    "allocations": 432,
+    "unique_inner_partitions": 100,
+    "budgets": [
+      1440,
+      720,
+      360
+    ],
+    "n_participants": [
+      3,
+      6,
+      9
+    ],
+    "primary_ordered_19ch_families": [
+      "C1",
+      "C2",
+      "F1",
+      "F2",
+      "M1",
+      "M2"
+    ],
+    "supporting_global_native_19ch_families": [
+      "C1",
+      "C2",
+      "F1",
+      "F2",
+      "M1"
+    ],
+    "historical_26ch_bridge_families": [
+      "C1",
+      "C2",
+      "F1",
+      "F2"
+    ],
+    "arms": {
+      "primary_ordered": [
+        "A",
+        "H",
+        "C"
+      ],
+      "global_native": [
+        "A",
+        "C"
+      ],
+      "pca_controls": [
+        "A"
+      ],
+      "historical_26ch_bridge": [
+        "A",
+        "C"
+      ]
+    },
+    "pca_ranks": [
+      64,
+      128
+    ],
+    "pca_scope": "six primary ordered/native 19ch families only",
+    "alpha_grid_extended": [
+      1e-07,
+      1e-06,
+      1e-05,
+      0.0001,
+      0.001,
+      0.01,
+      0.1,
+      1.0,
+      10.0,
+      100.0,
+      1000.0,
+      10000.0,
+      100000.0
+    ],
+    "alpha_grid_historical": [
+      1e-07,
+      1e-06,
+      1e-05,
+      0.0001,
+      0.001,
+      0.01,
+      0.1,
+      1.0,
+      10.0,
+      100.0,
+      1000.0
+    ],
+    "fixed_df_rho": 0.01,
+    "expected_counts": {
+      "outer_fit_configurations": 20736,
+      "inner_fit_partitions": 34992,
+      "ridge_solves_or_equivalent": 475632,
+      "total_prediction_conditions": 5184
+    }
+  },
+  "verification_tolerances": {
+    "source": "P6-B0-A smoke gate numeric tolerances frozen; metric/aggregation replay tolerances predeclared here before full execution",
+    "coefficient_max_abs": 1e-06,
+    "intercept_max_abs": 1e-08,
+    "prediction_max_abs": 1e-05,
+    "prediction_max_rel": 1e-05,
+    "selection_curve_max_abs": 1e-06,
+    "selected_alpha": "exact equality",
+    "achieved_df_max_abs": 1e-08,
+    "arm_c_target_df_max_rel": 1e-06,
+    "alpha_normalized_max_rel": 1e-07,
+    "pca_explained_variance_ratio_max_abs": 1e-10,
+    "pca_prediction_max_abs": 1e-05,
+    "scaler_mean_max_abs": 1e-10,
+    "scaler_scale_max_abs": 1e-10,
+    "common_reference_counterfactual_fit_change_max_abs": 1e-12,
+    "metric_abs_tol": 1e-08,
+    "metric_rel_tol": 1e-08,
+    "participant_values_abs_tol": 1e-08,
+    "aggregation_tol": 1e-10,
+    "decision_classification": "exact label equality",
+    "signflip_p_abs_tol": 1e-12,
+    "bootstrap_interval_abs_tol": 1e-12
+  },
+  "artifact_layout": {
+    "private_root_env": "P6B1_PRIVATE_ROOT",
+    "feature_cache_relative": "full/features/{scan_alias}/{job}.npz with sidecar meta",
+    "artifact_store_relative": "full/artifacts/{variant_task}/u{universe}.bin + .index.json",
+    "prediction_store_relative": "full/predictions/{variant_task}/u{universe}.bin + .index.json",
+    "production_results_private_relative": "full/results/production_run_private.json",
+    "production_scoring_private_relative": "full/results/scoring_results_private.json",
+    "independent_replay_private_relative": "full/replay/independent_replay_private.json",
+    "public_artifacts_dir": "pilot/transfer/p6/p6b1/",
+    "private_artifacts_not_in_git": true
+  },
+  "execution_requirements": {
+    "fresh_full_preaccess_freeze_required_before_full_access": true,
+    "full_cache_validation_before_fitting": true,
+    "representative_larger_budget_and_N6_N9_verification_before_scaling": true,
+    "verify_predictions_and_partition_identities_before_outer_held_scoring": true,
+    "independent_complete_matrix_replay_required_before_scientific_interpretation": true,
+    "no_partial_scientific_claims_before_complete_replay_pass": true,
+    "must_use_svd_reuse_across_alpha_candidates": true,
+    "preserve_all_failed_attempts_and_count_resources": true
+  },
+  "deliverables": {
+    "full_config": "P6B1_FULL_CONFIG.json",
+    "full_preaccess_freeze": "P6B1_FULL_PREACCESS_FREEZE.json",
+    "full_cache_report": "P6B1_FULL_CACHE_VERIFICATION_REPORT.md",
+    "full_cache_receipt": "P6B1_FULL_CACHE_VERIFICATION_RECEIPT.json",
+    "full_pilot_verification_report": "P6B1_FULL_PILOT_VERIFICATION_REPORT.md",
+    "full_pilot_verification_receipt": "P6B1_FULL_PILOT_VERIFICATION_RECEIPT.json",
+    "full_execution_report": "P6B1_FULL_EXECUTION_REPORT.md",
+    "full_execution_receipt": "P6B1_FULL_EXECUTION_RECEIPT.json",
+    "independent_replay_report": "P6B1_INDEPENDENT_REPLAY_REPORT.md",
+    "independent_replay_receipt": "P6B1_INDEPENDENT_REPLAY_RECEIPT.json",
+    "scientific_results_json": "P6B1_SCIENTIFIC_RESULTS.json",
+    "scientific_decision_report": "P6B1_SCIENTIFIC_DECISION.md",
+    "resource_ledger_full": "P6B1_FULL_RESOURCE_LEDGER.md",
+    "p6c_proposal": "P6B1_P6C_SCOPE_PROPOSAL.md"
+  }
+}

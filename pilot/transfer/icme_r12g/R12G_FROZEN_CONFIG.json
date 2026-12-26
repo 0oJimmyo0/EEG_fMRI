@@ -1,0 +1,107 @@
+{
+  "schema": "icme-r12g-frozen-config-v1",
+  "stage": "ICME-R12G",
+  "starting_head": "9f5045be1da3481dc4f3bee420976c4720f21239",
+  "authorization": "Explicit researcher prompt 2026-12-23: ICME-R12G only; STOP after R12G; preserve all prior classifications including failed NEC, failed i.i.d. proxy and SURROGATE_NULL_MISCALIBRATED; no new mitigation search, participant data, checkpoints, existing evaluation-outcome optimization, R11G access/worktree, manuscript, R13 execution or further methodological search; CPU<=120 core-hours, workers<=8, RAM<=48GB, GPU 0, private storage<=12GB.",
+  "data_scope": {
+    "task1": "existing public R12/R12F protocols, derivations, source reviews, implementations, technical notes, final reports, receipts and public R12F surrogate calibration CSV/JSON only",
+    "task2": "controlled synthetic Gaussian features/targets only; no participant or ds007216 outcomes",
+    "task3": "synthetic features/targets only for B270/B360-small/B180 designs; no R11G data/worktree and no dataset branch modification",
+    "task4": "synthetic fixtures and reference implementation; no new participant data"
+  },
+  "constants": {
+    "frames": 120,
+    "q_rois": 64,
+    "r12f_train_pool": 9,
+    "r12f_eval_participants": 13,
+    "task2_scenarios": ["iid", "ar1", "ma2", "participant_hetero", "distribution_shift"],
+    "task2_feature_specs": ["iso_p800", "pl_p800"],
+    "task2_pair": ["pl_p800", "iso_p800"],
+    "task2_arms": ["A_tuned_ridge", "fixed_df_0.01", "fixed_norm_100"],
+    "task2_fixed_arms": ["fixed_df_0.01", "fixed_norm_100"],
+    "task2_analytic_reps": 600,
+    "task2_nested_designs": 150,
+    "task2_nested_h_test": 4,
+    "task2_nested_total_test_draws": 600,
+    "task2_nested_s_surrogate": 99,
+    "task2_known_designs": 60,
+    "task2_known_h_test": 3,
+    "task2_known_s_surrogate": 79,
+    "task2_known_snrs": [0.25, 1.0],
+    "task2_known_types": ["benefit_pos", "benefit_neg", "no_benefit"],
+    "task2_known_dgp": "ar1_phi_0.7",
+    "taper_k": 20,
+    "ar_clip": 0.98,
+    "bootstrap_seed": 20261224,
+    "bootstrap_replicates": 2000,
+    "task3_d_sim": 80,
+    "task3_h_test": 2,
+    "task3_s_surrogate": 49,
+    "task3_configs": {
+      "B270": {"budget": 270, "universe_pool": 10, "universe_n": 9, "eval_n": 12, "allocs": {"N3": 90, "N6": 45, "N9": 30}, "primary_contrast": ["N3", "N9"], "cross_contrast": ["N3", "N6"]},
+      "B360_small": {"budget": 360, "universe_pool": 6, "universe_n": 6, "eval_n": 5, "allocs": {"N3": 120, "N6": 60}, "primary_contrast": ["N3", "N6"], "cross_contrast": null},
+      "B270_B180": {"budget": 180, "universe_pool": 10, "universe_n": 9, "eval_n": 12, "allocs": {"N3": 60, "N6": 30, "N9": 20}, "primary_contrast": ["N3", "N9"], "cross_contrast": ["N3", "N6"]},
+      "B360_B180": {"budget": 180, "universe_pool": 6, "universe_n": 6, "eval_n": 5, "allocs": {"N3": 60, "N6": 30}, "primary_contrast": ["N3", "N6"], "cross_contrast": null}
+    }
+  },
+  "seed_schemes": {
+    "task2_analytic": "manifest r12g-manifest|rep; features r12g-feat|scenario|rep; targets r12g-target|dgp|rep",
+    "task2_nested": "manifest r12g-nest-manifest|design; features r12g-nest-feat|scenario|design; reference r12g-nest-ref|dgp|design; test r12g-nest-test|dgp|design|h; parametric source r12g-nest-param|dgp|design; phase r12g-nest-phase|dgp|design|s",
+    "task2_known": "manifest r12g-known-manifest|design; features r12g-known-feat|scenario|design; signal r12g-known-signal|design; ref r12g-known-ref|condition|design; test r12g-known-test|condition|design|h; param r12g-known-param|condition|design; phase r12g-known-phase|condition|design|s",
+    "task3": "manifest r12g-t3-manifest|config|design|universe with separate offset/fold hashes; features r12g-t3-feat|config|scenario|design; ref r12g-t3-ref|config|design; test r12g-t3-test|config|design|h; param r12g-t3-param|config|design; phase r12g-t3-phase|config|design|s"
+  },
+  "estimands": {
+    "E_X_Var_I_given_X": "mean over design/contrast strata of conditional target-sampling variance Var(I|X)",
+    "Var_X_E_I_given_X": "variance across design/contrast strata of conditional mean E(I|X)",
+    "Var_I": "total variance of pooled test draws including between-design conditional-mean variation",
+    "frozen_ratio": "mean conditional surrogate variance / pooled test variance (preserved as original R12F ratio)",
+    "matched_conditional_variance_ratio": "mean_d(surr_var_d) / mean_{d,h}((I_test - surr_mean_d)^2)",
+    "scaled_conditional_mean_bias": "|mean_{d,h}(I_test - surr_mean_d)| / sd_pooled(I_test)",
+    "design_level_inference": "design-cluster bootstrap over independent designs (seed 20261224, 2000 replicates) for nested coverage/rejection/bias/variance; binomial and design-cluster SE reported"
+  },
+  "frozen_success_criteria": {
+    "task2_analytic_oracle": "per DGP/arm for energy and total: |mean(mu_hat-tau)|/rms(tau)<=0.02 (or abs<=1e-8), median var_hat/var_oracle in [0.85,1.15], normal 95% predictive coverage in [0.90,0.98], rejection@.05 in [0.015,0.085]",
+    "task2_analytic_train_cov": "for ar1_cov_train and emp_taper_cov_train on in-domain DGPs iid/ar1/ma2/participant_hetero and both fixed arms, energy+total: normalized |mean bias|<=0.05 (or abs<=1e-8), Spearman>=0.85, median var ratio in [0.5,2.0], predictive coverage in [0.85,0.98]; distribution_shift classified separately by same rule",
+    "task2_strict_cv": "for ar1_cv and emp_cv on in-domain DGPs and both fixed arms: MAE vs oracle_cv <=0.5*iid_cv MAE and CV coverage in [0.85,0.98]; distribution_shift classified separately by same rule",
+    "task2_surrogate": "for each method, DGP (5), arm (3), component (energy/alignment/total), V mode (fixed/random): 95% coverage in [0.90,0.985], tail rejection@.05 in [0.015,0.085], tail rejection@.10 in [0.05,0.16], scaled mean bias<=0.10, matched conditional variance ratio in [0.80,1.25]; adaptive surrogate valid requires Arm A pass; random-denominator valid requires random-V mode pass; full qualification requires all three arms",
+    "task2_known": "no_benefit rejection@.05<=0.10; at SNR=1.0 for both benefit_pos and benefit_neg: total-interaction power>=0.80 for Arm A and fixed_df_0.01; fixed-arm directional accuracy>=0.80 against per-design true oracle shift sign; SNR=0.25 descriptive only",
+    "task3_structural": "R12G_TASK3_STRUCTURAL_CHECKS.json MUST PASS all checks",
+    "task3_small_cohort": "B270 and B360_small primary contrast, both V modes, energy+total, all 3 arms: 95% coverage in [0.85,0.99], tail rejection@.05 in [0.005,0.12], scaled mean bias<=0.15, matched conditional variance ratio in [0.65,1.35]; B180 sensitivity same thresholds reported/classified separately",
+    "task4_primary_selection": "primary prospective diagnostic must pass Task2 surrogate (all arms, 5 DGPs, both V modes, all components), Task2 known-signal, Task3 structural + B270 & B360_small small-cohort reliability; among qualified full-pipeline surrogates prefer phase-randomized surrogate, else parametric covariance surrogate, else NO_QUALIFIED_PRIMARY_PROSPECTIVE_DIAGNOSTIC"
+  },
+  "resource_caps": {
+    "cpu_core_hours_max": 120.0,
+    "max_concurrent_cpu_workers": 8,
+    "ram_gb_max": 48.0,
+    "gpu_a6000_hours_max": 0.0,
+    "additional_private_storage_bytes_max": 12000000000,
+    "no_new_participant_data_or_checkpoints_or_downloads": true,
+    "no_r11g_worktree_or_data_access": true,
+    "no_manuscript_or_existing_outcome_optimization": true
+  },
+  "frozen_code_files": [
+    "r12g_common.py", "r12g_engine.py", "r12g_dgp.py", "r12g_surrogate_core.py",
+    "r12g_task1_audit.py", "r12g_derive_verify.py", "r12g_t2_analytic.py",
+    "r12g_t2_surrogate.py", "r12g_t2_known.py", "r12g_task3_sim.py",
+    "r12g_task3_structural.py", "r12g_precision_projection.py", "r12g_freeze.py"
+  ],
+  "frozen_document_files": [
+    "R12G_PROTOCOL.md", "R12G_TASK1_STATISTICAL_AUDIT.md",
+    "R12G_TASK1_LITERATURE_MATRIX.csv", "R12G_TASK1_LITERATURE_MATRIX.json",
+    "R12G_TASK1_AUDIT.json", "R12G_DERIVATION_VERIFICATION.json",
+    "R12G_TASK3_STRUCTURAL_CHECKS.json", "R12G_PRECISION_RUNTIME_PROJECTION.json"
+  ],
+  "dependency_files": [
+    "pilot/transfer/icme_r12/R12_PROTOCOL.md",
+    "pilot/transfer/icme_r12/R12B_DERIVATION_VERIFICATION.json",
+    "pilot/transfer/icme_r12/R12_INDEPENDENT_VERIFICATION_RECEIPT.json",
+    "pilot/transfer/icme_r12f/R12F_PROTOCOL.md",
+    "pilot/transfer/icme_r12f/R12F_FROZEN_CONFIG.json",
+    "pilot/transfer/icme_r12f/R12F_PROTOCOL_FREEZE_MANIFEST.json",
+    "pilot/transfer/icme_r12f/R12F_INDEPENDENT_VERIFICATION_RECEIPT.json"
+  ],
+  "pre_freeze_deterministic_checks": {
+    "derivation_verification": {"receipt": "R12G_DERIVATION_VERIFICATION.json", "status": "PASS", "n_checks": 39, "n_failures": 0},
+    "task3_structural": {"receipt": "R12G_TASK3_STRUCTURAL_CHECKS.json", "status": "PASS", "n_checks": 48, "n_failures": 0}
+  }
+}

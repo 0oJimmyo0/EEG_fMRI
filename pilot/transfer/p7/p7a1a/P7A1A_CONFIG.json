@@ -1,0 +1,225 @@
+{
+  "schema": "p7a1a-frozen-config-v1",
+  "stage": "P7-A1a",
+  "title": "Bounded three-participant ds003768 preprocessing and synchronization technical pilot",
+  "protocol_filename": "P7A1A_FROZEN_PROTOCOL.md",
+  "frozen_before_payload_access": true,
+  "frozen_date_utc": "2026-12-20",
+  "authorization": {
+    "option": "Option B reduced-budget independent resting-state replication; P7-A1a bounded three-participant technical pilot only",
+    "preferred_external_budget": "B720",
+    "supporting_budget": "B360",
+    "full_cohort_436_objects_authorized": false,
+    "scientific_prediction_experiment_authorized": false,
+    "payload_transfer_cap_bytes_decimal": 2000000000,
+    "source_dependency_transfer_cap_bytes_decimal": 2000000000,
+    "peak_new_private_storage_cap_bytes_decimal": 20000000000,
+    "cpu_core_hours_cap": 24.0,
+    "gpu_hours_cap": 0.0,
+    "model_checkpoint_downloads_cap": 0,
+    "isolated_task_local_environment_only": true,
+    "shared_environment_modification_authorized": false
+  },
+  "dataset_pin": {
+    "id": "ds003768",
+    "provider": "OpenNeuro",
+    "tag": "1.0.13",
+    "snapshot_commit": "a3b1ccbc491ab764618bda8611311eb710ebbe38",
+    "doi": "10.18112/openneuro.ds003768.v1.0.13",
+    "license": "CC0",
+    "url": "https://openneuro.org/datasets/ds003768/versions/1.0.13",
+    "root_metadata_files": ["README", "CHANGES", "dataset_description.json", "task-rest_eeg.json"]
+  },
+  "pilot_selection": {
+    "rule": "Sort the 33 pinned-manifest participant IDs present in the snapshot; order ascending by SHA-256 of the UTF-8 string 'p7a1a-pilot|20261220|' + participant_id; select the first 3 distinct participants; select rest run-1 for each participant (one resting-state run per participant).",
+    "seed_payload_prefix": "p7a1a-pilot|20261220|",
+    "n_participants": 3,
+    "runs_per_participant": 1,
+    "run": "run-1",
+    "metadata_only_no_signal_or_outcome_selection": true,
+    "participant_ids_in_public_artifacts": false,
+    "private_allowlist_filename": "receipts/private_allowlist.json",
+    "exposure_role": "technical-pilot exposed; permanently ineligible for untouched external evaluation; may later be considered for training core only under frozen eligibility rules",
+    "selected_participant_count": 3
+  },
+  "acquisition_allowlist_contract": {
+    "object_count": 31,
+    "total_bytes_decimal": 836738141,
+    "per_participant_object_count": 9,
+    "per_participant_objects": [
+      "eeg rest run-1 .eeg/.vhdr/.vmrk (3 objects)",
+      "func rest run-1 bold .nii.gz/.json (2 objects)",
+      "anat T1w .nii.gz/.json (2 objects)",
+      "sourcedata fieldmap .nii/.json (2 objects)"
+    ],
+    "root_metadata_object_count": 4,
+    "private_allowlist_frozen_before_transfer": true,
+    "checksum_expectations": {
+      "annexed_payload_objects": "expected MD5 and exact byte size from pinned repository annex pointer at snapshot commit; verified before/after transfer",
+      "non_annexed_small_metadata": "expected SHA-256 from raw-GitHub content at exact snapshot commit and exact canonical byte size; verified before/after transfer"
+    },
+    "excluded_categories": [
+      "sleep runs",
+      "eye-tracking data",
+      "sourcedata/fMRI_processed_file_1",
+      "unrelated participants",
+      "full derivatives",
+      "full 436-object rest cohort",
+      "checkpoints"
+    ]
+  },
+  "environment_pin": {
+    "task_local_path_private": "env/mne113",
+    "python": "3.11.5",
+    "packages": {
+      "mne": "1.13.2",
+      "numpy": "2.4.2",
+      "scipy": "1.17.1",
+      "scikit-learn": "1.8.0",
+      "nibabel": "5.5.0",
+      "nilearn": "0.12.1",
+      "joblib": "1.6.0",
+      "matplotlib": "3.11.1",
+      "pandas": "3.0.5"
+    },
+    "environment_disk_usage_bytes_apparent_approx": 456373194,
+    "environment_disk_usage_du_block_note": "1.3 GiB allocated reported by du -sh; apparent byte sum 456,373,194 B; below 2 GB source/dependency cap under either accounting",
+    "source_archives_private_bytes_approx": 23401
+  },
+  "eeg_processing": {
+    "source": "MNE-Python 1.13.2 official implementations; AMRI/Liu-2012 source audited but not executed because MATLAB/EEGLAB/runica/MEX unavailable",
+    "channel_layout_expected": ["Fp1", "Fp2", "F3", "F4", "C3", "C4", "P3", "P4", "O1", "O2", "F7", "F8", "T7", "T8", "P7", "P8", "Fz", "Cz", "Pz", "Oz", "FC1", "FC2", "CP1", "CP2", "FC5", "FC6", "CP5", "CP6", "TP9", "TP10", "EOG", "ECG"],
+    "required_19_channels": ["Fp1", "Fp2", "F7", "F3", "Fz", "F4", "F8", "T7", "C3", "Cz", "C4", "T8", "P7", "P3", "Pz", "P4", "P8", "O1", "O2"],
+    "native_sampling_hz": 5000.0,
+    "target_sampling_hz": 200.0,
+    "internal_units": "MNE SI Volts; reports/diagnostics converted once to microvolts (V*1e6); no double scaling",
+    "no_reference_change": true,
+    "no_missing_channel_interpolation": true,
+    "steps": [
+      {
+        "order": 1,
+        "name": "read_and_audit",
+        "function": "mne.io.read_raw_brainvision",
+        "checks": ["vrhm sampling interval 200us=5000Hz", "32 exact channels 30 EEG+EOG+ECG", "INT_16", "resolution 0.5uV/LSB", "finite raw data", "FCz reference sidecar", "recording length and file-size sample consistency"]
+      },
+      {
+        "order": 2,
+        "name": "r128_marker_extraction",
+        "rule": "MNE BrainVision marker parser; zero-based sample = vmrk Position - 1; direct vmrk cross-check; count/spacing/jitter/discontinuity audit vs expected 286 markers and BOLD volume count"
+      },
+      {
+        "order": 3,
+        "name": "gradient_artifact_correction",
+        "function": "mne.preprocessing.remove_fmri_gradient_artifact",
+        "method": "AAS (Allen et al. 2000)",
+        "parameters": {"window": [4, 4], "tr_tol": 1, "picks": null, "method": "AAS", "copy": true},
+        "parameter_justification": "MNE 1.13.2 defaults window=(4,4) and tr_tol=0; tr_tol=1 sample is minimal integer tolerance for metadata-only observed one-sample spacing jitter (10499 vs 10500 at 5000 Hz).",
+        "edge_rule": "MNE GradientRemover returns zero template for TR index n < 4 or n >= n_tr - 4; first 4 and last 4 TR intervals are invalid for target support; any 16-s window overlapping uncorrected edge samples is invalid."
+      },
+      {
+        "order": 4,
+        "name": "anti_aliased_resample_5000_to_200",
+        "function": "mne.io.Raw.resample",
+        "parameters": {"sfreq": 200.0, "npad": "auto", "window": "auto", "pad": "auto", "method": "fft", "n_jobs": 1},
+        "trigger_mapping": "original trigger time seconds ((Position-1)/5000) mapped to target sample round(t*200); verify residual <=2.5 ms and spacing consistency; no outcome-dependent offset",
+        "synthetic_acceptance": {"passband_hz": 10.0, "stopband_hz": 150.0, "passband_amplitude_error_max": 0.01, "aliased_stopband_to_passband_amplitude_ratio_max": 0.001, "repeat_bitwise_identical": true}
+      },
+      {
+        "order": 5,
+        "name": "ecg_qrs_detection",
+        "function": "mne.preprocessing.find_ecg_events",
+        "parameters": {"event_id": 999, "ch_name": "ECG", "tstart": 0.0, "l_freq": 5.0, "h_freq": 35.0, "qrs_threshold": "auto", "filter_length": "10s", "return_ecg": false, "reject_by_annotation": false},
+        "acceptance": {"average_pulse_bpm_range": [40.0, 160.0], "min_events": 2}
+      },
+      {
+        "order": 6,
+        "name": "bcg_artifact_correction",
+        "function": "mne.preprocessing.apply_pca_obs",
+        "method": "PCA-OBS (Niazy et al. 2005; MNE 1.13.2 official adapted cardiac-artifact implementation)",
+        "parameters": {"picks": "all_30_EEG_names", "qrs_times": "detected_QRS_event_times_seconds", "n_components": 4, "n_jobs": 1, "copy": true},
+        "notes": "MNE _pca_obs mean-centers each channel; EOG/ECG preserved; no optional pre-highpass applied; full-record basis dependency recorded."
+      },
+      {
+        "order": 7,
+        "name": "ocular_artifact_handling",
+        "function": "mne.preprocessing.compute_proj_eog",
+        "parameters": {"ch_name": "EOG", "n_eeg": 1, "avg_ref": false, "no_proj": true, "l_freq": 1.0, "h_freq": 35.0, "eog_l_freq": 1.0, "eog_h_freq": 10.0, "average": true, "filter_length": "10s", "reject": null, "n_jobs": 1, "copy": true},
+        "apply_rule": "apply returned EOG SSP projector(s) to EEG on a copy without average-reference change; if no projector estimated record explicitly rather than custom filter",
+        "synthetic_acceptance": {"blink_variance_reduction_min": 0.90, "non_eog_neural_tone_retention_min": 0.95}
+      },
+      {
+        "order": 8,
+        "name": "bad_channel_qc",
+        "immutable_rule": "on corrected full record per 30 EEG channel: non-finite sample OR constant/flatline std <= 1e-9 uV OR channel RMS > median(channel RMS)+6*IQR(channel RMS) => bad; all required 19 exact names must not be bad; no interpolation",
+        "source_rationale": "Devore & Farnum 2005 robust median+6*IQR outlier criterion as adapted by Gu et al. NeuroImage 2022; transparently adapted to channel RMS"
+      },
+      {
+        "order": 9,
+        "name": "bad_interval_motion_contamination_qc",
+        "immutable_rule": "MNE zero-phase FIR 1-15 Hz on 30 EEG; samplewise RMS across channels; average per TR frame [trigger_k, trigger_k+2.1s) giving 286 amplitudes; threshold median+6*IQR; direct outlier binary; convolve binary frames with nilearn.glm.first_level.spm_hrf(t_r=2.1, oversampling=50, time_length=32.0, onset=0.0) summed into TR bins and normalized; contaminated = direct OR convolved>0; target frame invalid if target frame contaminated or 16-s pre-trigger window overlaps any contaminated frame interval",
+        "source_rationale": "Gu et al. NeuroImage 2022/Falahpour et al. 2018 motion-contamination rule; robust threshold median+6*IQR (Devore & Farnum 2005)"
+      },
+      {
+        "order": 10,
+        "name": "unit_validation_and_output",
+        "rule": "synthetic V->uV conversion relative error <1e-9; private cleaned 200Hz EEG stored in uV without extra model scaling; no model extraction"
+      }
+    ],
+    "synthetic_fixtures_frozen": {
+      "gradient_aas": {"artifact_residual_rms_ratio_max": 0.05, "neural_tone_retention_min": 0.95},
+      "bcg_obs": {"cardiac_template_residual_rms_ratio_max": 0.25, "neural_tone_retention_min": 0.95},
+      "qrs_detection": {"count_tolerance_beats": 2, "average_pulse_relative_tolerance": 0.05},
+      "eog_ssp": {"blink_variance_reduction_min": 0.90, "non_eog_neural_tone_retention_min": 0.95},
+      "resample": {"passband_hz": 10.0, "stopband_hz": 150.0, "passband_amplitude_error_max": 0.01, "aliased_stopband_to_passband_amplitude_ratio_max": 0.001, "repeat_bitwise_identical": true},
+      "unit_scaling": {"relative_error_max": 1e-9},
+      "spatial_transform": {"synthetic_blob_centroid_displacement_error_max_voxels": 1.0},
+      "difumo64_extraction_semantics": {"ordered_columns": 64, "synthetic_recovery_relative_error_max": 1e-4}
+    },
+    "real_data_acceptance": {
+      "gradient_locked_template_rms_ratio_post_over_pre_max": 0.10,
+      "cardiac_locked_evoked_template_rms_ratio_post_over_pre_max": 0.30,
+      "neural_retention_evidence": "synthetic fixtures >=95% tone retention plus real-data non-flatline/nonzero physiological variance and required19 channel QC; no indiscriminate attenuation allowed",
+      "required_19_all_present_not_bad": true,
+      "finite_after_each_step": true,
+      "cardiac_metric_definition": "MNE example epoch interval baseline [-0.4,-0.3]s, epoch [-0.4,0.6]s around detected QRS; RMS across time/channels of baseline-corrected average cardiac-locked EEG template; ratio post-BCG / pre-BCG <=0.30; secondary exploratory INPS at heart-rate harmonics up to 5th harmonic reported"
+    }
+  },
+  "synchronization_and_support": {
+    "expected_r128_count_metadata": 286,
+    "expected_tr_seconds": 2.1,
+    "expected_spacing_samples_5000hz": 10500,
+    "spacing_jitter_tolerance_samples_5000hz": 1,
+    "target_time_mapping_residual_max_ms": 2.5,
+    "unique_one_to_one_mapping_required": true,
+    "no_outcome_based_offset_selection": true,
+    "dummy_volume_rule": "record documented provenance; do not invent dummy discard; if R128 count equals NIfTI volume count and mapping unique, use one-to-one order with no dummy discard and document limitation; if mismatch/ambiguity fail synchronization gate",
+    "target_window_seconds": 16.0,
+    "target_window_samples_200hz": 3200,
+    "gradient_edge_excluded_trs_each_side": 4,
+    "evaluated_budgets": {
+      "B720": {"N3": 240, "N6": 120, "N9": 80},
+      "B360": {"N3": 120, "N6": 60, "N9": 40},
+      "B1440": {"N3": 480, "N6": 240, "N9": 160, "N3_note": "remains infeasible: max 286 rest triggers <480"}
+    },
+    "support_acceptance": {"longest_contiguous_valid_frames_min_each_pilot_run": 240, "total_valid_frames_min_each_pilot_run": 240},
+    "no_concatenation": true
+  },
+  "fmri_feasibility": {
+    "pinned_path_candidate": "fMRIPrep 23.0.1 official BIDS App (FSL/ANTs/FreeSurfer); source authors NeuroImage 2022 used 1000 Functional Connectomes scripts + FSL/AFNI (not publicly commit-pinned)",
+    "full_real_fmri_preprocessing_authorized_within_caps": false,
+    "reason": "No task-local fMRIPrep/FSL/ANTs/FreeSurfer container/binaries in isolated environment; container transfer exceeds <=2 GB source/dependency cap; full motion/registration/SDC would exceed authorized resource envelope. Report measured partial feasibility, not silent simplification.",
+    "authorized_actual_checks": ["NIfTI header/data geometry", "shape/dtype/voxel sizes/finite/coverage/intensity range", "affine/qform/sform/orientation/determinant", "TR/volume count vs R128", "T1w geometry/affine/orientation", "fieldmap JSON echo/TR/geometry and NIfTI shape/affine/value range/compatibility", "no real ROI time-series generation and no EEG-BOLD association"],
+    "synthetic_fixtures": ["nibabel/nilearn spatial transform translation/rotation centroid recovery <=1 voxel and identity preservation", "official nilearn fetch_atlas_difumo(64,2mm) + NiftiMapsMasker ordered 64-ROI synthetic recovery <=1e-4"],
+    "full_pipeline_resource_gap_note": "Future target-generation authorization needs task-local pinned fMRIPrep/FSL container/environment, fieldmap/SDC qualification, full motion correction/registration/confound extraction, and fresh resource caps."
+  },
+  "decision_rule": {
+    "TECHNICAL_NO_GO": "any hard immutable acquisition/channel/unit/synthetic/artifact/synchronization/support/resource/public-safety failure",
+    "PILOT_TECHNICALLY_QUALIFIED_FOR_COHORT_GATE": "all hard criteria pass including full real fMRI preprocessing technical qualification executed within authorized caps",
+    "PARTIAL_TECHNICAL_QUALIFICATION": "no hard failure in acquisition/EEG/synchronization/support/synthetic checks, but full real fMRI preprocessing (motion/registration/fieldmap/SDC) not executed within authorized resource limits or another explicitly recorded non-hard qualification item incomplete with measured feasibility and additional work documented",
+    "note": "Three pilot participants do not establish cohort-wide eligibility; no stage after P7-A1a is authorized automatically."
+  },
+  "public_private_boundary": {
+    "public_artifacts_exclude": ["participant identifiers", "object-specific private allowlist paths", "private allowlist hashes", "raw signal values", "raw image arrays", "individual QC artifacts", "private absolute paths", "credentials", "checkpoints"],
+    "pilot_role_record": "technical-pilot exposed; permanently ineligible for untouched external evaluation; may later be training core under frozen eligibility rules"
+  }
+}

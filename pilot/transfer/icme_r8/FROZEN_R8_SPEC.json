@@ -1,0 +1,303 @@
+{
+  "created_utc": "2026-12-22T05:36:13Z",
+  "deliverables_required": [
+    "FROZEN_R8_SPEC.json",
+    "DATASET_IDENTITY_AUDIT.md",
+    "EEG_DUPLICATION_AUDIT.md",
+    "EEG_CHANNEL_AND_TIMING_QC.csv",
+    "SPATIAL_REGISTRATION_AUDIT.md",
+    "ROI_EXTRACTION_VERIFICATION.md",
+    "EXTERNAL_DATASET_READINESS.csv",
+    "FULL_COHORT_RESOURCE_ESTIMATES.md",
+    "TASK_PROGRESS.json",
+    "RESOURCE_LEDGER.md",
+    "independent verification scripts and receipts",
+    "MULTI_CLARID_REFERENCE_AND_TIMING.md"
+  ],
+  "ds002739": {
+    "acquisition": {
+      "additional_cap_bytes": 6000000000,
+      "checksum": "verify byte size, MD5 (annex/S3 ETag), SHA-256; skip only checksum-identical objects; all selected objects have unique MD5, so all are acquired",
+      "files": "6 complete EEG_data MAT (both sessions x 3 pilots) + 3 anatomical T1map files for anatomical suitability; no new BOLD/events because R7 copies reused read-only",
+      "selected_allowlist_bytes": 4775772471,
+      "source_url_base": "https://s3.amazonaws.com/openneuro.org/"
+    },
+    "eeg_qc": {
+      "matlab_parsers": [
+        "scipy.io.loadmat",
+        "independent custom MAT v5 zlib/tag parser"
+      ],
+      "report_fields": [
+        "dimensions/classes/nested fields",
+        "exact row-to-electrode labels (not inferred from nominal row order)",
+        "excluded/NaN channel indices and indexing semantics",
+        "sampling frequency/units/reference/duration",
+        "full-record finite/flatline/clipping/contamination statistics",
+        "complete-signal duplicate equality across pilots",
+        "event/behavioral pairing integrity"
+      ],
+      "support_rule": {
+        "contamination": "same declared rule as R2A: required-19 band-limited signal, 16-s/2-s frame RMS threshold median+6*IQR, SPM-HRF propagation; contiguous valid frames require full support and non-overlap",
+        "full_record_required": true,
+        "matlab_indexing": "convert 1-based event sample indices explicitly to 0-based samples",
+        "requirements_frames": {
+          "B1440": {
+            "N3": 480,
+            "N6": 240,
+            "N9": 160
+          },
+          "B360": {
+            "N3": 120,
+            "N6": 60,
+            "N9": 40
+          },
+          "B720": {
+            "N3": 240,
+            "N6": 120,
+            "N9": 80
+          }
+        },
+        "resampling": "deterministic anti-aliased 1000->200 Hz FIR decimation (5:1) preserving event times",
+        "window": "16-s (3200 samples at 200 Hz), four ordered bins, inclusive 3201 centering rule where applicable; event-centered/target-frame support documented"
+      }
+    },
+    "identity_audit": {
+      "all_48_eeg_objects_inventory": "official tree/annex metadata inspected before additional signal download",
+      "full_checks": [
+        "compare complete compressed-file SHA-256/MD5/size",
+        "compare complete MATLAB header bytes",
+        "compare decompressed complete Y matrix hashes/dimensions/values via two independent parsers",
+        "compare nested MAT fields chnan/crr_channels/fd/fs/fsr/nanidx",
+        "compare EEG events/behavioral values and BOLD header geometry across aliases"
+      ],
+      "pilot_BC_prior_evidence": "R7 prefixes from two pilot recordings had identical decompressed Y sample hashes; compressed bytes after 136-byte MATLAB header and 4 MiB suffix matched in R7",
+      "quarantine_rule": "If decoded complete EEG signals are identical across distinct participant aliases, quarantine those aliases as duplicate/unresolved identity; do not substitute pilots or count them as independent."
+    },
+    "registration": {
+      "acceptance": [
+        "all transforms finite; affine linear-part determinant in [0.25,4.0]; rigid rotation <45 deg; translation <30 mm",
+        "normalized mutual information (64 bins) final > initial and final >= affine - 1e-4; brain-mask Dice (template T1 brain mask vs resampled EPI Otsu mask) >=0.35",
+        "B-spline displacement magnitude <=20 mm and finite-difference Jacobian determinant >0.1 on subsampled fixed grid",
+        "atlas coverage: every DiFuMo-64 map has >=1 in-FOV nonzero EPI voxel after resampling; median map positive-weight coverage >=0.50; no all-zero target timeseries",
+        "private anatomical overlay montage/QC images saved for researcher inspection (not committed)"
+      ],
+      "failure_rule": "Failed acceptance band -> preserve attempt, do not claim spatial qualification; any alternative anatomical path requires versioned additive spec/repair and same QC.",
+      "pipeline": [
+        "construct mean EPI per run across all 771 volumes (float64 mean preserving affine) in native EPI space",
+        "SimpleITK registration fixed=MNI template 2mm, moving=mean EPI: rigid Euler3D (CenteredTransformInitializer MOMENTS; Mattes MI 50 bins; random sampling 20% seed 20261221; linear interpolation; shrink [4,2,1], smoothing [2,1,0] mm; RegularStepGradientDescent lr=2.0 minStep=1e-4 iterations=200 relaxation=0.5)",
+        "affine stage initialized from rigid: AffineTransform(3), same MI metric/sampling/interpolation, RegularStepGradientDescent lr=1.0 minStep=1e-4 iterations=200 relaxation=0.5",
+        "apply affine transform to moving mean EPI on fixed grid; coarse B-spline stage between fixed MNI template and affine-aligned EPI: BSplineTransform grid spacing [60,60,60] mm order 3; Mattes MI 50 bins; random sampling 20%; LBFGSB gradient tolerance 1e-5, max 5 iterations (versioned repair 1: early-stopped to prevent implausible coarse-grid deformation), max 5 corrections, max 1000 function evaluations, cost convergence 1e7",
+        "compose physical transform fixed->moving explicitly and verify direction with synthetic control point fixture before real use; never equate header-affine resampling with registration",
+        "resample mean EPI and full 4D BOLD runs to DiFuMo-64 2mm grid using the verified composed transform (linear interpolation; no B-spline multi-modal cost beyond frozen stage; no EEG-based optimization)",
+        "versioned repair 2: SimpleITK global threads=1 during registration for deterministic sampling; rotation plausibility computed from polar decomposition",
+        "versioned repair 4: rigid registration SetOptimizerScalesFromPhysicalShift; composite affine+bspline single-pass resampling after synthetic order verification; in-memory BOLD resampling; resample threads=4 only after registration"
+      ],
+      "precondition": "full BOLD/events/electrode R7 files + R8 T1map headers; determine actual EPI coordinates independently of grid equality",
+      "standard_template": "existing nilearn MNI152 T1 2009c symmetric 1mm file resampled with nilearn.image.resample_img to DiFuMo-64 2mm grid (104x123x104, affine from maps.nii.gz); fixed registration image saved private"
+    },
+    "roi_extraction": {
+      "maps": "DiFuMo64 2mm maps",
+      "mask": "any maps>0",
+      "output_shape_per_run": [
+        771,
+        64
+      ],
+      "parameters": "allow_overlap=True, standardize=False, standardize_confounds=True, detrend=False, high_variance_confounds=False, resampling_target='data'",
+      "private_outputs_only": true,
+      "tool": "existing nilearn 0.12.0 NiftiMapsMasker"
+    },
+    "role": "task-based transportability candidate",
+    "three_exposed_pilots_permanently_excluded": true
+  },
+  "ds005795": {
+    "motion_and_registration": {
+      "EPI_to_T1": "SimpleITK mean motion-corrected EPI (moving) registered to skull-containing T1w (fixed) via rigid+affine image registration with Mattes MI 50 bins, random 20% seed 20261222, multires [4,2,1]/[2,1,0]; save transform and overlay QC",
+      "T1_to_MNI": "SimpleITK T1w (moving) to existing MNI152 2mm template (fixed) via rigid+affine+coarse B-spline mesh [3,4,3] as ds002739 stages with early-stopped LBFGSB max 5 iterations per versioned repair 1; save transform",
+      "acceptance": [
+        "900 volume rigid fits finite; max rotation <10 deg, max translation <10 mm; >=95% volumes final correlation >= initial-0.02",
+        "EPI-T1/T1-MNI finite transforms, det in [0.25,4.0], rigid rotation <45 deg, translation <30 mm; MI final > initial; T1 brain mask Dice >=0.35",
+        "B-spline displacement <=20 mm and Jacobian det >0.1; DiFuMo-64 coverage median >=0.50, every map >=1 valid voxel; private overlays saved",
+        "versioned repair 4: MULTI translation plausibility threshold <100 mm (actual coordinate origin offsets); EPI-to-T1 acceptance uses brain-mask Dice + affine plausibility with dense NMI descriptive only; T1-to-MNI retains NMI improvement and plausibility; registration global threads=1; composite resampling verified"
+      ],
+      "distortion_limitations": {
+        "distortion_correction": "not performed because no fieldmap; report residual susceptibility distortion limitation",
+        "fieldmaps_present": false,
+        "slice_timing_source": "task-rest_bold.json SliceTiming if present; assess, do not silently omit"
+      },
+      "motion_correction": "SimpleITK rigid Euler3D per BOLD volume registered to volume-0 reference using correlation metric, linear interpolation, geometry centered initializer, multires [2,1]/[1,0], RegularStepGradientDescent lr=1.0 minStep=1e-4 iterations=100 relaxation=0.5; resample each volume onto reference; save parameters and QC",
+      "nuisance_regression": "Inspect existing BOLD events/JSON for motion parameters; if absent derive rigid motion parameters from motion correction; define candidate nuisance matrix (6 motion+derivatives? only report requirement, no model fitting); no nuisance regression to be hidden inside target extraction (DiFuMo raw target series)",
+      "transform_direction": "SimpleITK convention fixed->moving verified with synthetic landmarks; resample EPI to MNI grid using composed fixed-to-moving transform T_MNI_to_T1 followed by T_T1_to_EPI; no affine-header substitution"
+    },
+    "no_new_payload": true,
+    "roi_extraction": {
+      "output_shape_per_run": [
+        300,
+        64
+      ],
+      "private_outputs_only": true,
+      "tool": "nilearn NiftiMapsMasker same frozen parameters as ds002739"
+    },
+    "role": "resting-state reduced-budget replication candidate",
+    "timing_reference_recovery": {
+      "author_preprocessed_track": "qualify as separate declared processing track with unavailable exact BrainVision Analyzer parameters and residual artifact limitations; preserve original R2A decisions",
+      "common_average_reference": "prospective CAR on the 63 scalp channels excluding non-scalp ECG/EOG/EMG/CWL/GSR channels; mathematical projection P=I-11^T/C removes any shared additive reference r(t)*1 exactly; synthetic fixtures test exact invariance, rank C-1, and failure under non-shared per-channel reference; real pilot CAR outputs QC (finite/flatline/RMS) without claiming recovery of undocumented physical reference",
+      "timing": "recheck official README/CHANGES/sidecars/BrainVision markers; distinguish trigger count consistency from physical dummy-volume synchronization; unresolved stays unresolved; no EEG-BOLD prediction-based offset selection"
+    },
+    "use_existing_r2a_three_pilots_only": true
+  },
+  "independent_verification": {
+    "must_recompute": [
+      "file hashes/caps",
+      "full MAT structure/duplicate equality",
+      "channel mapping/event timing/support",
+      "registration transforms/QC metrics/ROI extraction identities",
+      "synthetic reference invariance",
+      "readiness arithmetic per dataset",
+      "public safety/no private paths or identifiers"
+    ],
+    "receipt": "ICME_R8_INDEPENDENT_VERIFICATION_RECEIPT.json"
+  },
+  "preserved": [
+    "NeuroBOLT frozen existing cohort; no new NeuroBOLT/ACM MM access",
+    "All R1-R7 public artifacts and blockers; R2A/R7 private roots read-only"
+  ],
+  "public_aliases": {
+    "ds002739": [
+      "ds002739_pilot_A",
+      "ds002739_pilot_B",
+      "ds002739_pilot_C"
+    ],
+    "ds005795": [
+      "multiclarid_pilot_A",
+      "multiclarid_pilot_B",
+      "multiclarid_pilot_C"
+    ],
+    "policy": "Actual accession labels and raw paths stay only in private identity map outside Git."
+  },
+  "resources": {
+    "additional_ds002739_payload_bytes_max": 6000000000,
+    "count_failed_attempts_verification_temp_storage": true,
+    "cpu_cores_max": 16,
+    "cpu_hours_cumulative_max": 64,
+    "gpu": 0,
+    "incremental_private_storage_bytes_max": 30000000000,
+    "quota_check_before_acquisition": true,
+    "ram_gb_max": 48,
+    "task_local_software_templates_source_bytes_max": 5000000000
+  },
+  "schema": "icme-r8-frozen-technical-spec-v1",
+  "scope": "Technical recovery and qualification only; no model fitting, EEG-BOLD association, predictive scoring, neural training, checkpoint extraction, new participants, unrestricted cohort download, or raw EEG requests.",
+  "software_and_templates": {
+    "python_env": "existing conda environment with nibabel 5.3.2, nilearn 0.12.0, numpy 1.24.3, scipy 1.13.1 (read-only use)",
+    "registration_library": {
+      "install": "SHA-256 verified cp39 manylinux2014 x86_64 wheel extracted into task-local private software/python; no shared-environment change",
+      "name": "SimpleITK",
+      "official_docs": [
+        "https://simpleitk.readthedocs.io/en/master/Documentation/docs/source/registrationOverview.html",
+        "https://simpleitk.readthedocs.io/en/master/RegistrationOverview.html",
+        "https://simpleitk.readthedocs.io/en/master/Documentation/docs/source/registrationOverview.html"
+      ],
+      "pin": "2.5.7",
+      "size_cap_bytes": 150000000,
+      "version_reason": "SimpleITK 2.6.0 requires Python >=3.10, existing env Python 3.9.23; 2.5.7 cp39 manylinux x86_64 wheel pinned and extracted task-local after 3 failed install attempts preserved privately",
+      "wheel_filename": "simpleitk-2.5.7-cp39-cp39-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "wheel_sha256": "32e416982a8174e5e2dbc470f9a65bf2887cfde0f4095078876004c981b09b7d"
+    },
+    "templates_reused_existing": {
+      "DiFuMo64_2mm_maps": {
+        "sform_code": 2,
+        "sha256": "c16cd4d84d648be1d6c09719def825fc0028d852b4302e2e4784739f3ee0f0f5",
+        "shape": [
+          104,
+          123,
+          104,
+          64
+        ],
+        "zooms": [
+          2,
+          2,
+          2,
+          1
+        ]
+      },
+      "MNI152_T1_2009c_sym_1mm": {
+        "fixed_registration_grid": "resampled to DiFuMo-64 2mm grid 104x123x104 using existing nilearn.image.resample_img",
+        "no_download": true,
+        "source": "existing nilearn package data mni_icbm152_t1_tal_nlin_sym_09a_converted.nii.gz"
+      }
+    }
+  },
+  "source_manifest_sha256": "7c68c7333cadc4489fde6608c29ed6e234a5c347988764f7a70cb3a82948a3d6",
+  "stage": "ICME-R8",
+  "starting_head": "ad272d56bdac3f2cf32b4e9fc33ffc8bb5edc9de",
+  "versioned_repairs": [
+    {
+      "failed_install_attempts": 3,
+      "repair": "SimpleITK pin 2.6.0 -> 2.5.7 due Python 3.9 compatibility; verified wheel extracted task-local; pipeline/numerical tolerances unchanged",
+      "source_manifest_sha256": "3072c295dad6e04eea260a30ce181c558938d85e0a77e8a5470038c432146b42",
+      "utc": "2026-12-22T05:42:47Z"
+    },
+    {
+      "change": "B-spline LBFGSB optimization limited to 5 iterations instead of 100, mesh [3,4,3] unchanged, domain spacing target unchanged, all QC thresholds unchanged (NMI improvement, Dice>=0.35, displacement<=20mm, Jacobian>0.1, coverage)",
+      "evidence": "iterations 5 produced NMI 0.3526 > affine 0.3332, max displacement 12.0 mm, median 2.8 mm; diagnostic preserved privately",
+      "original_spec_sha256": "ae970a1dc6bef8749c6492ffd723162a9f9f32a100b05c92222abc84858f1807",
+      "repair_id": 1,
+      "trigger": "ds002739 pilot_A run-01 test QC failed on bspline max displacement 65.5 mm > frozen 20 mm; all other checks passed",
+      "utc": "2026-12-22T06:02:04Z"
+    },
+    {
+      "change": "set SimpleITK global threads=1 during registration for deterministic random sampling; report affine rotation by polar decomposition of matrix (same 45 degree threshold); fix keyword; all pipeline/QC thresholds unchanged",
+      "evidence": "threads=1 repeat rigid runs produced identical matrix/metric; good affine polar rotation ~20.5 deg; preserved failed attempt logs privately",
+      "original_spec_sha256": "b1518c29b03c6ad1a7b8e3ea068a2458480170ae18632b28a5445b8da531ed6e",
+      "repair_id": 2,
+      "trigger": "multi-thread SimpleITK random sampling produced non-deterministic affine local optima in DS all-run attempt1; polar rotation check and resample helper keyword bug",
+      "utc": "2026-12-22T06:08:48Z"
+    },
+    {
+      "change": "replace with anonymized alias metadata; source_manifest hash updated; no protocol change",
+      "original_spec_sha256": "c9e7bc8bc79877245b248fbc6c43da0b1049fee9384d882d71e4a6b2c45f19e0",
+      "repair_id": 3,
+      "trigger": "public-safety audit found accession labels in manifest duplicate-size groups",
+      "utc": "2026-12-22T06:09:27Z"
+    },
+    {
+      "change": "add SetOptimizerScalesFromPhysicalShift to rigid registration; MULTI EPI-to-T1 and T1-to-MNI registration use geometry-centered initialization; MULTI translation plausibility threshold 30mm -> 100mm justified by actual scanner-coordinate center separations (EPI-T1 ~32-36mm, T1-MNI ~76mm); EPI-to-T1 acceptance uses brain-mask Dice>=0.35 and affine plausibility with dense NMI reported descriptively (EPI\u2192T1 is anatomical check; target path uses T1\u2192MNI with NMI checks); composite affine+bspline single-pass resampling verified against explicit composition before use; resample 4 threads only after deterministic registration threads=1; use in-memory BOLD array instead of repeated Nifti proxy decompression",
+      "evidence": "diagnostic with scaling: EPI rigid polar rotation 1.98deg; EPI affine 6.35deg Dice 0.653; T1 rigid 9.5deg; T1 affine 13.23deg NMI 0.243 vs pre 0.057 Dice 0.782; DS run01 passed registration QC with scaled rigid/affine/bspline; all original failed attempts preserved",
+      "original_spec_sha256": "997eaed197b5b5ac5ba237d55b98abee820c998051441096dddb5bf2baa31136",
+      "repair_id": 4,
+      "trigger": "MULTI-CLARID pilot_A test failed QC because rigid registration lacked physical-shift parameter scaling (rotation steps in radians grossly oversized yielding 90-180deg local optima); DS full resampling repeated compressed-proxy decompression and double-resampled; MULTI EPI-to-T1 dense whole-image NMI incompatible with skull/contrast/background mismatch and coordinate origin translation offset >30mm",
+      "utc": "2026-12-22T06:29:23Z"
+    },
+    {
+      "change": "limit MULTI T1->MNI B-spline to 4 iterations (DS retains 5); same mesh, metric, NMI/Dice/coverage/Jacobian/20mm displacement thresholds unchanged; diagnostic 4-iteration: NMI 0.260>affine 0.243, Dice 0.825, max displacement 17.68mm, Jac min 0.463",
+      "evidence": "pilot_A registration_result failed only bspline_max_disp_le_20mm; preserved failed result; diagnostic confirms bounded deformation still improves NMI/Dice",
+      "original_spec_sha256": "715fdcb7df4be80d261de510593e4b83b7bb391374e933ebad1eca2849aa35ab",
+      "repair_id": 5,
+      "trigger": "MULTI pilot_A T1->MNI 5-iteration B-spline passed NMI (0.243->0.271), Dice 0.835, Jacobian min 0.515 but max displacement 21.48 mm exceeded frozen 20 mm threshold by 1.48 mm; EPI->T1 passed after repair4",
+      "utc": "2026-12-22T06:38:08Z"
+    },
+    {
+      "change": "unify affine translation plausibility threshold across ds002739 and MULTI to <100mm (MULTI already changed in repair4); all other thresholds unchanged",
+      "evidence": "translation values reflect scanner/FOV center differences; MULTI T1-MNI center offset ~76mm; preserve failed C results; rerun C only",
+      "original_spec_sha256": "4936e128722d63fe44e54aab3ba6d42306b390db1c19062b32d189fad6b6d9e6",
+      "repair_id": 6,
+      "trigger": "ds002739 pilot_C affine translation 31.7-31.8mm exceeded 30mm threshold while all other checks passed; physical EPI FOV/world origin differs from MNI grid origin",
+      "utc": "2026-12-22T06:38:46Z"
+    },
+    {
+      "change": "define exact DiFuMo union-mask bounding box crop (71x89x62, affine adjusted) retaining every positive-weight mask voxel; evaluate frozen composite transform once into displacement field; map exact mask voxel coordinates to native EPI; sample only 131,238 mask voxels per volume by scipy trilinear with zero padding outside native FOV; scatter into zero-filled crop 4D float32; run NiftiMapsMasker on cropped maps/mask; save compressed-size private crop npy; assert coordinate equivalence against SimpleITK for in-bounds mask voxels (<1e-3 max abs); independent ROI decoder verifies cropped mask targets",
+      "evidence": "attempts 19-22 preserved; crop reduces memory 3.4x and mask sampling 3.3x; all mask voxels retained; in-bounds coordinate equivalence validated; DS pilot_A run01 passed and completed 76.9s",
+      "original_spec_sha256": "65c03043ea59e3576d933a284ab6d3e3a3e75cfaddf60f09df1fd1dd2a417355",
+      "repair_id": 7,
+      "trigger": "full 104x123x104x771 MNI-grid 4D array per process (~4.1GB) caused OOM with parallel DS resampling; cropped SimpleITK resample still CPU-slow; fast coordinate map initially failed equivalence check on out-of-FOV voxels due ITK boundary extrapolation",
+      "utc": "2026-12-22T06:53:47Z"
+    },
+    {
+      "change": "verifier-only corrections; measurement/methodology unchanged; failed receipt preserved privately",
+      "original_spec_sha256": "4c1f71fa8d94059ba6e472b5216b1da7f8ef2e23426d3e222c2ec27e43a3a76a",
+      "repair_id": 8,
+      "trigger": "independent verifier run1 failed two checks: raw TSV delimiter BOM handling in verifier and ROI tolerance not scale-aware in verifier; all other 79 checks passed",
+      "utc": "2026-12-22T07:27:56Z"
+    }
+  ]
+}

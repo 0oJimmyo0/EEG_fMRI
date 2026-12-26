@@ -1,0 +1,149 @@
+\documentclass[10pt,doubleanonymous]{ieeeconf}
+
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+
+\renewcommand{\thesection}{S\arabic{section}}
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\thefigure}{S\arabic{figure}}
+
+\title{Supplementary Material: When Linear Probes Disagree: Auditing Data-Allocation Reliability in Cross-Modal EEG-to-fMRI Translation}
+
+\addauthor{Anonymous ICME Submission}{1}
+\addaffiliation{1}{Withheld for double-anonymous review}
+
+\begin{document}
+\maketitle
+
+This anonymous supplement provides extended methodological details, complete per-seed and temporal-control tables, synthetic benchmark specifications, and independent verification receipts supporting the main manuscript. All values are reproduced strictly from verified, public-safe aggregate records with no new experimental runs, private-cache access, or participant identifiers.
+
+\section{Extended Cohort and Preprocessing Contracts}
+All four real EEG--fMRI cohorts are analyzed separately under a strict non-pooling policy. Every cohort uses the standard-19 10--20 EEG channel montage resampled to $200$\,Hz with $16$\,s causal/aligned histories ending at each fMRI volume, paired with 64-region functional ROI targets extracted from the DiFuMo-64 atlas at one repetition time (TR) per observation. Dataset-specific artifact attenuation (gradient and ballistocardiogram suppression tailored to each acquisition protocol), quality-gated contiguous support verification, and nuisance regression precede feature extraction.
+
+\begin{table}[h]
+\centering
+\caption{Summary of cohort roles, training/evaluation splits, eligible frame budgets, and inference resolution.}
+\label{tab:supp_cohorts}
+\footnotesize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}p{2.05cm}p{1.65cm}p{1.45cm}p{1.2cm}p{1.3cm}@{}}
+\toprule
+Cohort & Role & Split & Budget & Min.\ $p_{\mathrm{sf}}$ \\
+\midrule
+VU Resting & Discovery & 12 LOO & B360 & --- \\
+ds007216 & Hist.\ + 3-seed & 10 / 13 & B360 & $2/8192$ \\
+ds003768 & Prosp.\ prim. & 10 / 12 & B270/180 & $2/4096$ \\
+ds002725 & Expl.\ ext. & 6 / 5 & B360/180 & $0.0625$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+On \textbf{ds007216} (quasi-resting with intermittent probes), all $23/23$ participants ($10$ training-core, $13$ disjoint evaluation) provide contiguous $120$-frame supports. On \textbf{ds003768} (resting run-2), $10$ training participants and $12$ untouched evaluation participants support primary $B=270$ ($N_3=90$, $N_6=45$, $N_9=30$ frames/participant) and overlapping sensitivity $B=180$ ($60/30/20$) under identical roles. On \textbf{ds002725} (shared-stimulus music listening), $6$ training and $5$ untouched evaluation participants support exploratory $N_3/N_6$ comparisons at $B=360$ ($120/60$) and $B=180$ ($60/30$). Common-reference normalization divides each ROI MSE by the training-universe target variance $V_{u,r}$ ($\mathrm{ddof}=0$) computed over $9$ eligible training participants for ds007216/ds003768 and $6$ for ds002725; no evaluation target enters fitting, feature scaling, penalty selection, or $V_{u,r}$.
+
+\section{Allocation Generators and Readout Definitions}
+On ds007216, we construct $10$ leave-one-training-core-out nine-participant universes and $12$ balanced affine-plane $\mathrm{AG}(2,3)$ allocation draws per universe ($360$ allocations total, $120$ each for $N_3, N_6, N_9$). For a given universe $u$, draw $d$, and participant $\mathrm{pid}$, the historical nested generator draws a single normalized start coordinate
+\begin{equation}
+  q = \mathrm{uint64}\!\left(\mathrm{SHA256}(\text{seed}\mid u\mid d\mid \mathrm{pid})_{[:8]}\right) / 2^{64},
+\end{equation}
+setting $N_3$ offset to $0$ and $N_6/N_9$ offsets to $\lfloor q (120 - L + 1)\rfloor$. Sharing $q$ induces exact nesting ($100.0\%$) and $\mathrm{corr}=0.9998$ across $N_6$ and $N_9$, reproducing all $360/360$ historical allocations under seed $20261222$. Re-seeding only the allocation coordinate with master seeds $\{42, 1024, 3407\}$ preserves exact nesting. By contrast, an earlier independent-window sensitivity sampled separate offsets per arm ($\mathrm{corr}=0.01\text{--}0.06$, $23.8\%\text{--}27.9\%$ nesting) and is reported separately in Table~\ref{tab:supp_designs}.
+
+All five linear readouts use training-only z-score standardization ($\mathrm{ddof}=0$, constant columns scaled by $1$), SVD-based Ridge regression with unpenalized intercept, and $\alpha_{\mathrm{actual}} = \alpha_{\mathrm{norm}} \cdot n_{\mathrm{fit}}$:
+\begin{itemize}
+  \item \textbf{Adaptive CV ($A$):} 3-fold participant-grouped inner CV over 13 log-spaced $\alpha_{\mathrm{norm}} \in [10^{-7}, 10^5]$.
+  \item \textbf{Historical CV ($H$):} Same inner CV restricted to the first 11 grid points ($[10^{-7}, 10^3]$).
+  \item \textbf{Matched df ($C_{\mathrm{df}}$):} Penalty bisected to feature effective degrees of freedom $\mathrm{df} = 0.01\,n_{\mathrm{train}}$ ($3.6$ at $B=360$).
+  \item \textbf{Fixed penalty ($F_{100}$):} Fixed $\alpha_{\mathrm{norm}} = 100$.
+  \item \textbf{CV-1SE:} Largest $\alpha_{\mathrm{norm}}$ within one standard error of the minimum inner-CV loss.
+\end{itemize}
+
+\section{Design Comparison and Per-Seed Robustness}
+Table~\ref{tab:supp_designs} compares all six ds007216 B360 design variants, separating the historical nested protocol from the earlier independent-window sensitivity. Under the historical nested protocol, $N_9$ is never selected by Adaptive CV in any CV-only ($0/3$), allocation-only ($0/3$), or joint ($0/3$) seed, nor in any of the $120$ dependent rows ($C_1, C_2, F_1, F_2 \times 5$ readouts $\times 2$ conditions $\times 3$ seeds). Across all $360$ seeded cells, $0/360$ pass complete predictive usefulness and $0/360$ beat zero at point estimate.
+
+\begin{table*}[t]
+\centering
+\caption{Comparison of all ds007216 B360 ($n=13$) design variants for frozen CBraMod ($F_1$) and interaction $D = \Delta G_{F_1} - \Delta G_{C_1}$. Preferences list $A/C$ (independent-window) or $A/C/\text{CV-1SE}$ (nested) per seed.}
+\label{tab:supp_designs}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrl@{}}
+\toprule
+Design Variant & $\Delta G_{F_1,A-C}$ (mean) & $D$ (mean) & Per-Seed Preferred Labels \\
+\midrule
+Original historical ref. (seed $20261222$) & $+0.00433$ & $+0.00840$ & N9/N3/N6 \\
+CV-only (3 seeds) & $+0.00233$ & $+0.00618$ & s42: N6/N3;\ s1024: N6/N3;\ s3407: N6/N3 \\
+Alloc.-only indep.\ window (3 seeds) & $-0.00072$ & $+0.00168$ & s42: N3/N3;\ s1024: N6/N3;\ s3407: N3/N3 \\
+Joint indep.\ window (3 seeds) & $-0.00088$ & $+0.00148$ & s42: N3/N3;\ s1024: N6/N3;\ s3407: N6/N3 \\
+Alloc.-only nested (3 seeds) & $-0.00124$ & $+0.00017$ & s42: N6/N3/N3;\ s1024: N3/N3/N3;\ s3407: N3/N3/N6 \\
+Joint nested (3 seeds) & $+0.00012$ & $+0.00154$ & s42: N6/N3/N3;\ s1024: N3/N3/N3;\ s3407: N3/N3/N6 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\section{Extended Temporal Controls and \texorpdfstring{$\delta D$}{delta D} Decomposition}
+Table~\ref{tab:supp_temporal} reports the complete per-seed restricted circular-shift ($k \in \{9,\dots,111\}$ at $T=120$, excluding the $\pm 16$\,s EEG history window) decomposition $\delta D = D_{\mathrm{shift}} - D_{\mathrm{orig}} = \delta F_1 - \delta C_1$ across all six dependent nested design-seed runs. On the historical reference, $\delta D = +0.001646$ ($\delta F_1 = +0.000806$, $\delta C_1 = -0.000840$). Pooled across three matched seeds within participant:
+\begin{itemize}
+  \item \textbf{Allocation-only nested:} $\delta D = +0.001391$ (95\% CI $[-0.000242,+0.003023]$), $\delta F_1 = +0.000110$ ($[-0.000323,+0.000542]$), $\delta C_1 = -0.001281$ ($[-0.002909,+0.000346]$); descriptive signed $C_1$ share $92.1\%$.
+  \item \textbf{Joint nested:} $\delta D = +0.001402$ (95\% CI $[-0.000371,+0.003176]$), $\delta F_1 = +0.000154$ ($[-0.000282,+0.000590]$), $\delta C_1 = -0.001248$ ($[-0.002820,+0.000323]$); descriptive signed $C_1$ share $89.0\%$.
+\end{itemize}
+In all $6/6$ runs, $D$ increases, $\Delta G_{C_1}$ decreases, and expected-loss preferred labels persist identically. Signed $\Delta G_{F_1}$ and $|\Delta G_{F_1}|$ each increase in $4/6$ runs.
+
+\begin{table*}[t]
+\centering
+\caption{Per-seed restricted circular-shift ($k=9\dots 111$) decomposition $\delta D = \delta F_1 - \delta C_1$ on ds007216 B360 ($n=13$). All 6/6 expected-loss preferred label triples ($A/C/\text{CV-1SE}$) persist identically under restriction.}
+\label{tab:supp_temporal}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lrrrrrll@{}}
+\toprule
+Condition & Seed & $D_{\mathrm{orig}}$ & $D_{\mathrm{restr}}$ & $\delta D$ (95\% CI) & $\delta F_1$ & $\delta C_1$ & Prefs (orig $\to$ restr) \\
+\midrule
+Alloc.-only & 42 & $-0.00086$ & $+0.00034$ & $+0.00120$ $[-0.00033,+0.00273]$ & $+0.00020$ & $-0.00100$ & N6/N3/N3 $\to$ N6/N3/N3 \\
+Alloc.-only & 1024 & $+0.00180$ & $+0.00345$ & $+0.00166$ $[-0.00014,+0.00345]$ & $-0.00002$ & $-0.00168$ & N3/N3/N3 $\to$ N3/N3/N3 \\
+Alloc.-only & 3407 & $-0.00043$ & $+0.00089$ & $+0.00132$ $[-0.00029,+0.00293]$ & $+0.00015$ & $-0.00117$ & N3/N3/N6 $\to$ N3/N3/N6 \\
+Joint & 42 & $+0.00225$ & $+0.00418$ & $+0.00192$ $[-0.00024,+0.00409]$ & $+0.00048$ & $-0.00144$ & N6/N3/N3 $\to$ N6/N3/N3 \\
+Joint & 1024 & $+0.00187$ & $+0.00325$ & $+0.00138$ $[-0.00032,+0.00308]$ & $-0.00018$ & $-0.00156$ & N3/N3/N3 $\to$ N3/N3/N3 \\
+Joint & 3407 & $+0.00049$ & $+0.00139$ & $+0.00090$ $[-0.00072,+0.00252]$ & $+0.00016$ & $-0.00074$ & N3/N3/N6 $\to$ N3/N3/N6 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\section{Synthetic Benchmark and Six Stringent Reversals}
+Using empirical ds007216 EEG feature matrices ($23 \times 120$), each teacher selects $k=4$ standardized, temporally demeaned features per representation mapped to $64$ ROIs via fixed SHA-256-seeded linear weights, normalized to global unit RMS ($S$). Residuals $E$ are globally unit-RMS draws with separable AR(1) temporal ($\phi=0.6$) and equicorrelated ROI ($\rho=0.4$) covariance (correlated) or i.i.d.\ Gaussian draws. Targets combine $Y = c_s S + c_e E$ with $c_s = \sqrt{\mathrm{SNR}/(1+\mathrm{SNR})}$, $c_e = \sqrt{1/(1+\mathrm{SNR})}$, and $\mathrm{SNR} \in \{0.0, 0.1, 0.5, 2.0\}$ (null, weak, moderate, strong).
+
+The $120$ candidate pair cells per intervention variant equal $2$ primary representations ($F_1, C_1$) $\times$ $10$ primary shared-mapping correlated conditions ($1$ null $+$ $3$ teachers $\times$ $3$ SNR strata) $\times$ $6$ readout pairs ($\binom{4}{2}=6$ among $A, C_{\mathrm{df}}, F_{100}, \text{CV-1SE}$; excluding $H$). Table~\ref{tab:supp_reversals} lists all $6$ stringent useful reversal pairs in the original variant (all in $F_1$, shared mapping, correlated residuals; $5$ with $F_1$-planted teachers; $2$ offset-dependent, $4$ persisting after both feature-offset removal and prediction centering).
+
+\begin{table*}[t]
+\centering
+\caption{All six original stringent useful synthetic reversal pairs (all $F_1$, shared mapping, correlated residuals) from $120$ candidates ($9$ useful). Regret reports $\max(\mathrm{rel\_min}_{a,b}, \mathrm{rel\_min}_{b,a})$ in percent.}
+\label{tab:supp_reversals}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}llllrrccr@{}}
+\toprule
+Teacher & SNR & Readout Pair & Mechanism Class & $G_a$ & $G_b$ & Prefs ($a/b$) & Off./PC Surv.? & Max Regret \\
+\midrule
+common\_balanced & strong & $A$ vs.\ $F_{100}$ & temporal\_persistence & $+0.0165$ & $-0.0016$ & N9/N3 & Yes / Yes & $1.70\%$ \\
+$F_1$\_planted & moderate & $A$ vs.\ $F_{100}$ & temporal\_persistence & $+0.0200$ & $-0.0026$ & N9/N3 & Yes / Yes & $2.07\%$ \\
+$F_1$\_planted & strong & $A$ vs.\ $C_{\mathrm{df}}$ & feature\_offset\_dep. & $+0.0134$ & $-0.0055$ & N6/N3 & No / No & $1.87\%$ \\
+$F_1$\_planted & strong & $A$ vs.\ $F_{100}$ & feature\_offset\_dep. & $+0.0134$ & $-0.0058$ & N6/N3 & No / No & $1.87\%$ \\
+$F_1$\_planted & strong & $C_{\mathrm{df}}$ vs.\ CV-1SE & temporal\_persistence & $-0.0055$ & $+0.0461$ & N3/N6 & Yes / Yes & $5.75\%$ \\
+$F_1$\_planted & strong & $F_{100}$ vs.\ CV-1SE & temporal\_persistence & $-0.0058$ & $+0.0461$ & N3/N6 & Yes / Yes & $5.75\%$ \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+Under feature-offset removal, $20$ of $120$ pairs pass stringent usefulness ($11$ reversals, $11$ disagreements). Under prediction centering, $27$ pass stringent usefulness ($16$ reversals, $17$ disagreements).
+
+\section{Reproducibility and Independent Verification}
+Independent reference implementations (bypassing production fitting helpers) verified:
+\begin{itemize}
+  \item \textbf{Exhaustive penalty selection:} $21{,}600 / 21{,}600$ primary $F_1/C_1$ penalty entries matched ($0$ mismatches, max relative diff $0.0$).
+  \item \textbf{Participant NMSE cells:} $4{,}680 / 4{,}680$ cells matched ($0.00\times 10^0$ max absolute diff).
+  \item \textbf{Per-seed CSV and $\delta D$ identity:} $240 / 240$ cells matched ($0.0$ max diff); $\delta D = \delta F_1 - \delta C_1$ identity max error $0.0$.
+  \item \textbf{Synthetic replay:} $120 / 120$ cells replayed with $0.0$ max numeric diff and exact stringent count match.
+  \item \textbf{Prior negative mitigation:} A separate prospective covariance-aware diagnostic campaign failed qualification (no qualified primary prospective diagnostic) and remains unbound; no mitigation method is claimed.
+\end{itemize}
+Both the main manuscript and this supplement compile from a clean checkout using the unmodified official IEEE Signal Processing Society template archive (\texttt{ieeeconf.cls} V1.1, \texttt{doubleanonymous} mode).
+
+\end{document}

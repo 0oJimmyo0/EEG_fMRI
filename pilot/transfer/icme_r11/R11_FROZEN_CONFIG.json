@@ -1,0 +1,203 @@
+{
+  "created_utc": "2026-12-23T01:23:38Z",
+  "diagnostic_code_files": [
+    "r11_common.py",
+    "r11_task1_audit.py",
+    "r11_engine.py",
+    "r11_sweep.py",
+    "r11_controls.py",
+    "r11_synthetic_tests.py",
+    "r11_freeze.py"
+  ],
+  "frozen_r10_artifacts_preserved": true,
+  "resource_caps": {
+    "additional_private_storage_bytes_max": 15000000000,
+    "cpu_core_hours_max": 100.0,
+    "gpu_a6000_hours_max": 1.0,
+    "max_concurrent_cpu_workers": 8,
+    "no_new_downloads_or_datasets_or_checkpoints": true,
+    "ram_gb_max": 48.0
+  },
+  "schema": "r11-frozen-config-v1",
+  "scope": "Retrospective exploratory allocation validity and readout mechanism audit on frozen ds007216 B360 caches/allocations and public NeuroBOLT aggregates; no new datasets/payload/checkpoints/models.",
+  "stage": "ICME-R11",
+  "starting_head": "2dc07b088c270f14a543bfa918c0cc53ed22fe08",
+  "statistics": {
+    "MC_uncertainty": "replicate mean/SD/2.5-97.5 percentiles; empirical add-one two-sided p where comparing observed to null or known controls",
+    "classifications": {
+      "ICME_viability": "VIABLE_POSITIVE_REPLICATION_CLAIM only if absolute validity SUPPORTED and temporal specificity SUPPORTED and readout-robust same-sign interaction across all rho; VIABLE_METHODOLOGICAL_WARNING_PAPER if readout dependence/non-specificity/estimation variance established without positive replication; NOT_VIABLE otherwise",
+      "absolute_predictive_validity": "SUPPORTED iff Arm A and fixed rho=.01 C1/F1 N3/N9 have mean NMSE<1, CI upper<1 and beat both zero/train-mean nulls with 95% CI; INCONCLUSIVE if partial; else NOT_SUPPORTED",
+      "estimation_variance_vs_prediction": "ALIGNMENT_SUPPORTED if alignment component has same sign as interaction, 95% t CI excludes zero, and null/shift controls overlap observed; else ESTIMATION_VARIANCE_DOMINATED_OR_INCONCLUSIVE",
+      "numerical_semantic_correctness": "PASS only after independent replay; else TECHNICALLY_INVALID",
+      "pretraining_attribution": "corrected J>0 means pretrained greater diversity gain than random; report F1/R1 and F2/R2 across readouts; SUPPORTED if positive-sign CI excludes zero after Holm over two families at primary Arm A",
+      "readout_dependent_reversal": "READOUT_DEPENDENCE_SUPPORTED if ds007216 paired A-C interaction difference >0 with 95% t CI excluding 0 and rho sweep reports fixed-complexity contrast; else INCONCLUSIVE/NOT_SUPPORTED",
+      "temporal_specificity": "SUPPORTED iff observed primary Arm A F1-vs-C1 interaction is outside synthetic-null 95% interval (empirical two-sided p<=0.05) and eval-only/train+eval/participant-specific controls attenuate/do not reproduce aligned association; else ESTIMATION_VARIANCE_OR_NONSPECIFIC/INCONCLUSIVE"
+    },
+    "hierarchy": "average over 10 universes and 12 draws; random seeds averaged within participant first",
+    "independent_unit": "evaluation participant n=13",
+    "primary_inference": "two-sided paired t 95% CI; percentile bootstrap 10,000 seed 20261222 corrected x[boot_idx]; exact 2^13 two-sided sign-flip diagnostic",
+    "training_conditional_only": true
+  },
+  "task1": {
+    "audit_outputs": [
+      "R11_TASK1_AUDIT.json",
+      "R11_R10_INTERPRETATION_CORRECTION.md"
+    ],
+    "definitions": {
+      "G": "NMSE(N3)-NMSE(N9); >0 means N9 improves",
+      "I": "G_r-G_ref; >0 means r has greater N9/diversity gain than ref",
+      "J": "G_pretrained-mean_seed(G_random); >0 means pretrained has greater N9/diversity gain than random"
+    },
+    "paired_A_minus_C": "participant-level I_A,p - I_C,p for F1-vs-C1 (n=13), plus H-C and A-H descriptive"
+  },
+  "task2_sweep": {
+    "allocations": "frozen R10 B360 10 universes x12 draws x N3/N6/N9",
+    "diagnostics": [
+      "selected_alpha_normalized",
+      "alpha_actual",
+      "target_df",
+      "achieved_df",
+      "achieved_df_fraction",
+      "n_fit_rows",
+      "design_rank",
+      "n_features",
+      "min_singular_positive",
+      "max_singular",
+      "cond_ratio"
+    ],
+    "metrics": [
+      "common_reference_nmse",
+      "raw_mse",
+      "pearson_r",
+      "r2_eval",
+      "bias_signed",
+      "prediction_variance",
+      "target_variance",
+      "calibration_slope",
+      "calibration_intercept",
+      "energy_nmse",
+      "alignment_nmse",
+      "delta_nmse",
+      "zero_nmse",
+      "train_common_reference_nmse",
+      "eval_minus_train_gap"
+    ],
+    "no_outcome_based_rho_selection": true,
+    "reporting_representations": [
+      "C1",
+      "C2",
+      "F1",
+      "F2",
+      "R1",
+      "R2"
+    ],
+    "representations": [
+      "C1",
+      "C2",
+      "F1",
+      "F2",
+      "R1_seed11",
+      "R1_seed23",
+      "R1_seed47",
+      "R1_seed89",
+      "R1_seed137",
+      "R2_seed11",
+      "R2_seed23",
+      "R2_seed47",
+      "R2_seed89",
+      "R2_seed137"
+    ],
+    "rho_0.01_reuse_crosscheck": "R10 Arm C predictions read-only; R11 recomputes all rho metrics; new predictions stored only for non-0.01 rhos",
+    "rho_grid": [
+      0.005,
+      0.01,
+      0.02,
+      0.05,
+      0.1
+    ]
+  },
+  "task3_controls": {
+    "error_decomposition": "MSE(y,p)-MSE(y,0)=E[p\u00b2]-2E[yp]; NMSE-normalized delta=energy+alignment; G/I/J component closure exact",
+    "eval_shift": {
+      "arms": [
+        "A",
+        "C_rho0.01"
+      ],
+      "eval_cyclic_within_120_support": true,
+      "offsets_frames": [
+        0,
+        10,
+        20,
+        30,
+        40,
+        50,
+        60
+      ],
+      "training_unshifted": true
+    },
+    "known_signal": {
+      "arms": [
+        "A",
+        "C_rho0.01"
+      ],
+      "common_reference_variance_recomputed_from_synthetic_targets": true,
+      "families": {
+        "C1_planted": "rank-4 linear map of 4 deterministic selected C1 columns (seed-chosen) common across participants + phase-randomized real-target residual noise scaled so signal RMS=2x noise RMS",
+        "F1_planted": "same using F1 columns/features"
+      },
+      "seeds": {
+        "C1_planted": [
+          4101,
+          4102,
+          4103
+        ],
+        "F1_planted": [
+          5101,
+          5102,
+          5103
+        ]
+      }
+    },
+    "participant_specific_offsets": {
+      "arms": [
+        "A"
+      ],
+      "both_training_and_eval_features_shifted_per_participant": true,
+      "draws": 5,
+      "formula": "uint64(sha256('r11-pshift|20261223|draw|private_participant_id')) mod 120",
+      "seed": 20261223
+    },
+    "synthetic_null": {
+      "arms": [
+        "A",
+        "C_rho0.01"
+      ],
+      "common_reference_variance_recomputed_from_synthetic_targets": true,
+      "draws": 10,
+      "generator": "multivariate Fourier phase randomization shared phase per non-DC/non-Nyquist frequency across 64 ROIs; exact circular temporal/ROI covariance and mean preservation; finite-sample linear edge deviation quantified",
+      "seed": 20261223
+    },
+    "train_eval_shifts_refit": {
+      "all_participant_features_shifted": true,
+      "arms": [
+        "A"
+      ],
+      "new_offsets": [
+        15,
+        45
+      ],
+      "offsets_frames": [
+        0,
+        15,
+        30,
+        45,
+        60
+      ],
+      "reused_r10_offsets": [
+        0,
+        30,
+        60
+      ]
+    }
+  }
+}

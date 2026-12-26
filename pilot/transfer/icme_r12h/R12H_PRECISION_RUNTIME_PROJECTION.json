@@ -1,0 +1,61 @@
+{
+  "caps": {
+    "additional_private_storage_bytes_max": 12000000000,
+    "cpu_core_hours_max": 150.0,
+    "downloads_bytes_max": 0,
+    "gpu_a6000_hours_max": 0.0,
+    "max_concurrent_cpu_workers": 8,
+    "new_participant_payload_bytes": 0,
+    "ram_gb_max": 48.0
+  },
+  "config": {
+    "D_primary": 500,
+    "D_reference": 200,
+    "D_sensitivity": 100,
+    "bootstrap_reps": 2000,
+    "primary_conditions": 10,
+    "primary_reps": [
+      "C1",
+      "F1"
+    ],
+    "sensitivity_conditions": 28,
+    "sensitivity_reps": [
+      "C2",
+      "F2"
+    ]
+  },
+  "created_utc": "2026-12-24T03:08:25Z",
+  "measured_benchmark_one_allocation": {
+    "per_draw_active10_s": 0.0737787164999999,
+    "per_draw_active19_s": 0.10765446199999995,
+    "per_draw_iid19_s": 0.10710781950000003,
+    "precomp_heavy_s": 0.7960785489999999,
+    "precomp_light_s": 0.7832668090000001
+  },
+  "precision_rationale": {
+    "paired_arm_differences": "paired over identical target draws; MC SE computed from paired per-draw differences",
+    "primary_condition_mean_mc_se_relative_sd": 0.0447,
+    "primary_sufficient": true,
+    "reference_condition_mean_mc_se_relative_sd": 0.0707,
+    "sensitivity_condition_mean_mc_se_relative_sd": 0.1,
+    "sensitivity_disclosure": "sensitivity grids use D=100 independent draws (predeclared lower precision) to fit the 150 core-hour and bounded-wall budget; primary grids use D=500."
+  },
+  "projection": {
+    "heavy_task_s": 66.53953659899994,
+    "light_task_s": 8.16113845899999,
+    "n_heavy_tasks": 720,
+    "n_light_tasks": 720,
+    "prep_analysis_verifier_allowance_core_hours": 2.0,
+    "projected_downloads_bytes": 0,
+    "projected_gpu_hours": 0.0,
+    "projected_peak_ram_gb_per_worker_conservative": 1.5,
+    "projected_peak_ram_gb_total_workers_conservative": 12.0,
+    "projected_private_storage_gb": 2.01624,
+    "total_core_hours_projected_conservative": 16.94013501159999,
+    "wall_hours_projected_8_workers": 2.1175168764499985,
+    "worker_core_hours_projected": 14.940135011599988
+  },
+  "schema": "icme-r12h-precision-runtime-projection-v1",
+  "stage": "ICME-R12H",
+  "within_caps": true
+}

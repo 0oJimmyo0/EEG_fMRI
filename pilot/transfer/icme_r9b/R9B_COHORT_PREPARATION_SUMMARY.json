@@ -1,0 +1,105 @@
+{
+  "attrition_reason_counts": {
+    "cardiac_residual_fail": 1
+  },
+  "created_utc": "2026-12-22T22:13:11Z",
+  "dataset": "ds007216 v1.2.0 CC0",
+  "eligibility": {
+    "B360_primary": {
+      "N3_N6_N9_frames_per_participant": [
+        120,
+        60,
+        40
+      ],
+      "eligible_participants": 23,
+      "qualified": true,
+      "support_frames_required": 120,
+      "training_core": 10,
+      "untouched_evaluation": 13
+    },
+    "B720_secondary": {
+      "N3_N6_N9_frames_per_participant": [
+        240,
+        120,
+        80
+      ],
+      "eligible_participants": 17,
+      "qualified": false,
+      "support_frames_required": 240,
+      "training_core": 8,
+      "untouched_evaluation": 9
+    },
+    "S1_fixation_only_sensitivity": {
+      "B360_eligible_count_arith": 0,
+      "B720_eligible_count_arith": 0,
+      "longest_contiguous_range": [
+        20,
+        30
+      ]
+    }
+  },
+  "limitations": [
+    "ExperienceSampling recordings are fragmented/quasi-rest with intermittent probes; not uninterrupted resting-state replication.",
+    "Bergen/CWreg derivative preprocessing algorithm/units/reference undocumented in release; empirically verified only by frozen checks with disclosed limitations.",
+    "No susceptibility distortion correction or slice-timing interpolation in R9B pipeline; raw BOLD only, no fMRI derivatives.",
+    "24 nominal participants leaves limited attrition margin; T1w only session-001; one selected run with missing preproc report (independently verified).",
+    "Public reports contain aggregate/pilot-alias metrics only; per-participant manifests/sealed evaluation partition remain private."
+  ],
+  "participants": {
+    "duplicate_processed_signal_hashes": 0,
+    "fallback_used_count": 2,
+    "nominal": 24,
+    "pilot_aliases": [
+      "ds007216_pilot_A",
+      "ds007216_pilot_B"
+    ],
+    "processed": 24,
+    "role_split_rule": "sort eligible participants by sha256('r9b-role|20261222|'+private_participant_id); first 10 = training_core; remaining = untouched_evaluation",
+    "roles": {
+      "training_core": 10,
+      "untouched_evaluation": 13
+    },
+    "selected_one_run_each": 24
+  },
+  "predicted_statistical_precision_historical_only": {
+    "P6B1_primary_C2_A_B360": {
+      "historical_aggregate_sd_sample": 0.01665516701776288,
+      "historical_n_participants": 12.0,
+      "note": "historical aggregate statistics only; no R9B outcomes used; projection is planning precision not a new effect claim",
+      "projected_95ci_half_width_normal_t": 0.010064616699652649,
+      "projected_mde_80pct_power_approx": 0.01409547145175485,
+      "projected_n_eval": 13,
+      "projected_se_of_paired_contrast": 0.004619312206458517
+    },
+    "P6B1_primary_C2_A_B720": {
+      "historical_aggregate_sd_sample": 0.04278096272861552,
+      "historical_n_participants": 12.0,
+      "note": "historical aggregate statistics only; no R9B outcomes used; projection is planning precision not a new effect claim",
+      "projected_95ci_half_width_normal_t": 0.032884358986734225,
+      "projected_mde_80pct_power_approx": 0.04556020876321621,
+      "projected_n_eval": 9,
+      "projected_se_of_paired_contrast": 0.014260320909538507
+    }
+  },
+  "runtime_wall_seconds": 0.705564022064209,
+  "schema": "r9b-cohort-preparation-summary-v1",
+  "scope": "Existing selected cohort; ExperienceSampling fragmented/quasi-rest cross-condition extension; GradCPT excluded; no prediction outcomes used",
+  "stage": "ICME-R9B",
+  "support": {
+    "S1_fixation_only_longest_min_median_max": [
+      20,
+      26.5,
+      30
+    ],
+    "longest_contiguous_valid_frames_min_median_max": [
+      134,
+      306.5,
+      403
+    ],
+    "valid_frames_total_min_median_max": [
+      250,
+      310.0,
+      403
+    ]
+  }
+}

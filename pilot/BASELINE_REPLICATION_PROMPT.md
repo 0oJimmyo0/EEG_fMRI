@@ -1,5 +1,9 @@
 # ICME — official-code-first baseline replication
 
+> **R0 historical label (2026-12-18):** Historical "this batch: NeuroBOLT
+> only" prompt, not current authorization. See `../CURRENT_STAGE.md`,
+> `../PROJECT_SCOPE.md`, `../docs/LEGACY_INDEX.md`; do not execute as a batch.
+
 Read BASELINE_FIRST_WORKFLOW.md, BASELINE_FIDELITY.md, ICME_POST_PILOT_PLAN.md and ICME_PILOT_REPORT.md. Establish reliable published baselines before developing a new method. This batch: **NeuroBOLT only**. Preserve the existing four-person calibration draws, five locked test participants/eight scans and previous results. No new model, expanded budget, dataset processing or preprocessing search.
 
 ## Resume after data audit (54d0028)

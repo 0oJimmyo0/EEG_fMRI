@@ -1,0 +1,96 @@
+{
+  "affected_scope": {
+    "affected_alpha_values_full_grid": 3240000,
+    "affected_metric_values_full_grid": 35640000,
+    "allocations_per_rep": 360,
+    "arms": [
+      "A",
+      "H",
+      "C_rho0.01",
+      "fixed_norm100",
+      "CV_1SE"
+    ],
+    "conditions": [
+      "common_balanced|participant_varying|correlated|weak",
+      "common_balanced|participant_varying|correlated|moderate",
+      "common_balanced|participant_varying|correlated|strong",
+      "C1_planted|participant_varying|correlated|weak",
+      "C1_planted|participant_varying|correlated|moderate",
+      "C1_planted|participant_varying|correlated|strong",
+      "F1_planted|participant_varying|correlated|weak",
+      "F1_planted|participant_varying|correlated|moderate",
+      "F1_planted|participant_varying|correlated|strong"
+    ],
+    "destination_rows": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "draws_per_condition": 100,
+    "existing_c1_affected_alpha_values": 1102500,
+    "existing_c1_affected_metric_values": 12127500,
+    "existing_c1_files_affected": 245,
+    "expected_source_rows_combined_active": [
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18
+    ],
+    "grids": [
+      "sensitivity_mechanism"
+    ],
+    "metrics_per_arm": 11,
+    "n_conditions": 9,
+    "reps": [
+      "C1",
+      "F1"
+    ],
+    "reusable_unaffected_parts": [
+      "All C1/F1 primary grid rows (10 conditions, 500 draws, all arms/metrics/alphas)",
+      "All C1/F1 reference grid rows (10 conditions, 200 reference draws)",
+      "All C1/F1 sensitivity_mechanism iid rows (19 conditions, 100 draws)",
+      "All C1/F1 sensitivity_mechanism row 0 null_iid",
+      "All C2/F2 sensitivity_rep grids (not yet executed; to be run by repaired code)",
+      "All allocation labels/universes and counts"
+    ]
+  },
+  "created_utc": "2026-12-24T04:25:50Z",
+  "defect": "r12h_sim.py::_run_task sensitivity superrow source/destination index confusion",
+  "frozen_before_repair_execution": true,
+  "original_frozen_files_and_dependencies_verified_unchanged": true,
+  "original_r12h_freeze_manifest_sha256": "198d1589096bb08cdb231e6ffe8a8e048b85bc2ab23c02081c8e9b7d3de5d6e1",
+  "pre_execution_audit": {
+    "defect_audit": "PASS",
+    "n_checks": 15,
+    "n_pass": 15
+  },
+  "repair_contract": {
+    "aggregation": "regenerate all aggregates/per-draw label means from repaired tasks, preserving original task outputs separately",
+    "new_outputs_root": "private repaired_v1/tasks, repaired_v1/aggregates, repaired_v1/per_draw",
+    "preserve_original": "original frozen protocol/code/hashes and sim_tasks directory untouched",
+    "recompute_scope_existing_c1": "recompute true correlated participant-varying sensitivity rows only with identical frozen seeds/inputs; copy all unaffected arrays unchanged after parity audit",
+    "recompute_scope_missing": "run versioned repaired full task execution for missing C1 indices 245-359, all F1, all C2/F2 using identical frozen seeds/inputs and explicit source/destination row separation"
+  },
+  "repair_files_sha256": {
+    "R12H_R_CONDITION_MAPPING_AUDIT.csv": "1ac7a848d74f06928bae259d72eee994463a7435ed8912b78bc83ac5526d40b3",
+    "R12H_R_DEFECT_AUDIT.json": "e51fbb845857a5a6d77d05e6bc838e9bf7a4ce75550ece714c55ed0407e6228f",
+    "R12H_R_DEFECT_AUDIT.md": "94d73cca516e78f34130de2fe53542a84cf89e7069ad5a1d46a4d47ff6a47b9a",
+    "R12H_R_REPAIR_PROTOCOL.md": "d844101b65c2f50237dbfc1b905f2f64db3499c78d7076e3e87cbc4f00998f3f",
+    "r12h_repair_audit.py": "483fa546c648193b5460a71328d1a18abd048851c1d570e1b5e036e931c5a3b2",
+    "r12h_sim_repair_v1.py": "72bb02883e086c3d1eea473e7c5526b3f85f961daa1c669f0bba4e2cbfdf1bd6"
+  },
+  "schema": "icme-r12h-r-repair-manifest-v1",
+  "stage": "ICME-R12H-R",
+  "starting_head": "67df88057db83ab56236402409a565d902c0b23f"
+}
