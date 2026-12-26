@@ -1,0 +1,122 @@
+{
+  "schema": "cmj-pbl1-execution-state-v1",
+  "updated_utc": "2026-12-26T18:33:17Z",
+  "stage": "PB-L1",
+  "status": "COMPLETE_VERIFIED",
+  "base_head": "d286488207781ac8354f17acdaf7fadfcdccd27e",
+  "protocol_file": "acmmm/paper_b/pbl1/CMJ_PBL1_PROTOCOL_FROZEN.json",
+  "protocol_sha256": "1d18eea1c7894af9e91994349147269b69055a116010211dc9dca104ac3eb901",
+  "next_action": "STOP after PB-L1C; final commit/push and remote equality verified in completion response (no further action).",
+  "blockers": [],
+  "unit_tests": {
+    "pbl1": "7/7 PASSED",
+    "pbl1c_independent_core": "3/3 PASSED"
+  },
+  "independent_checker": {
+    "status": "VERIFIED",
+    "checks_passed": 369,
+    "checks_total": 369,
+    "failure_count": 0,
+    "failure_history": "CMJ_PBL1C_CHECKER_FAILURE_RECORD.json"
+  },
+  "resources": {
+    "schema": "cmj-pbl1-resource-accounting-v1",
+    "generated_utc": "2026-12-26T18:32:34Z",
+    "campaign": "PB-L1 Evidence Lifetime Feasibility",
+    "protocol_sha256": "1d18eea1c7894af9e91994349147269b69055a116010211dc9dca104ac3eb901",
+    "gpu_hours_a6000": {
+      "total": 0.109722,
+      "cap": 4.0,
+      "utilization_fraction": 0.027431,
+      "breakdown": {
+        "profile_job_15532665": 0.018611,
+        "gpu_benchmark_attempt_15532776": 0.006111,
+        "final_node_job_15532845": 0.085
+      },
+      "max_concurrent_a6000_campaign": 1,
+      "max_concurrent_cap": 2
+    },
+    "cpu_core_hours": {
+      "slurm_allocated": 3.821111,
+      "local_conservative": 0.2505,
+      "total": 4.071611,
+      "cap": 40.0,
+      "utilization_fraction": 0.10179,
+      "breakdown": {
+        "slurm_profile_15532665": 0.074444,
+        "slurm_cpu_array_15532745_12_tasks": 2.34,
+        "slurm_gpu_benchmark_15532776": 0.024444,
+        "slurm_final_node_15532845": 1.36,
+        "local_conservative_all_debug_tests_failed_checker_aggregates": 0.2505
+      },
+      "notes": "All attempts including failed/retried counted; local CPU includes 232.08 CPU-seconds first failed checker run plus conservative estimate for unit tests/dry runs/aggregates (0.25 core-h total local)."
+    },
+    "new_private_storage_bytes": 589352063,
+    "new_private_storage_cap": 8000000000,
+    "private_utilization_fraction": 0.073669,
+    "downloads_bytes": 0,
+    "downloads_cap": 0,
+    "public_additions_bytes_estimate": 0,
+    "public_additions_cap": 15000000,
+    "attempts": [
+      {
+        "job_id": "15532665",
+        "name": "pbl1-prof",
+        "state": "COMPLETED",
+        "gpus": 1,
+        "cpus": 4,
+        "elapsed_seconds": 67,
+        "gpu_hours": 0.018611,
+        "cpu_core_hours": 0.074444
+      },
+      {
+        "job_id": "15532745",
+        "name": "pbl1-cpuprod",
+        "state": "COMPLETED",
+        "array_tasks": 12,
+        "gpus": 0,
+        "cpus_per_task": 4,
+        "elapsed_seconds_sum": 2106,
+        "gpu_hours": 0.0,
+        "cpu_core_hours": 2.34
+      },
+      {
+        "job_id": "15532776",
+        "name": "pbl1-gpu-bench",
+        "state": "COMPLETED",
+        "gpus": 1,
+        "cpus": 4,
+        "elapsed_seconds": 22,
+        "gpu_hours": 0.006111,
+        "cpu_core_hours": 0.024444
+      },
+      {
+        "job_id": "15532845",
+        "name": "pbl1-final-node",
+        "state": "COMPLETED",
+        "gpus": 1,
+        "cpus": 16,
+        "elapsed_seconds": 306,
+        "gpu_hours": 0.085,
+        "cpu_core_hours": 1.36
+      },
+      {
+        "name": "local_CPU_verification_and_profiling",
+        "state": "COMPLETED",
+        "gpu_hours": 0.0,
+        "cpu_core_hours_conservative": 0.2505,
+        "notes": "includes first failed checker 0.0645 core-h and tests/dry runs/aggregates"
+      }
+    ],
+    "accounting_note": "GPU benchmark/checker outputs final from single-node job 15532845; earlier CPU array and benchmark jobs counted as attempts though final configs/benchmarks overwritten with same-node verified run. No tolerances relaxed; no private payloads committed."
+  },
+  "private_root": "/panfs/accrepfs.vampire/data/neurogroup/mingyangjiang/EEGxPlore/acmmm-data/paper-b/pbl1/",
+  "final_deliverables": [
+    "acmmm/paper_b/PB_L1_CONSOLIDATED_FINAL_REPORT.md",
+    "acmmm/paper_b/PB_L1_RESULTS.json",
+    "acmmm/paper_b/CMJ_PBL1_COMPARISON_TABLE.csv",
+    "acmmm/paper_b/CMJ_PBL1_RESOURCE_ACCOUNTING.json",
+    "acmmm/paper_b/CMJ_PBL1_FINAL_VERIFICATION_RECEIPT.json",
+    "acmmm/paper_b/pbl1/CMJ_PBL1_CHECKLIST.json"
+  ]
+}

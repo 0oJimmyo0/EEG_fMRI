@@ -1,0 +1,36 @@
+{
+  "schema": "cmj-pbl1-profile-receipt-v1",
+  "generated_utc": "2026-12-26T18:17:12Z",
+  "protocol_sha256": "1d18eea1c7894af9e91994349147269b69055a116010211dc9dca104ac3eb901",
+  "profile_config": {
+    "rotation": 0,
+    "backbone_seed": 2027,
+    "K": 10,
+    "evaluation_participant_count": 1,
+    "policy_fit_participant_count": 1,
+    "participant_ids_withheld_in_public_receipt": true
+  },
+  "profile_elapsed_seconds": 63.81459143618122,
+  "profile_replay_rows": 12670,
+  "campaign_expected_replay_rows": 2481060,
+  "conservative_time_scale_factor_rows": 195.82162588792423,
+  "profile_peak_cuda_allocated_bytes": 67108864,
+  "profile_runs": 28,
+  "profile_replay_parity": {
+    "evaluation_participant": {
+      "max_abs": 0.0,
+      "max_rel": 0.0,
+      "tolerance_violations": 0,
+      "n_compared": 5548
+    },
+    "policy_fit_participant": {
+      "max_abs": 0.0,
+      "max_rel": 0.0,
+      "tolerance_violations": 0,
+      "n_compared": 7118
+    }
+  },
+  "projected_full_replay_policy_seconds_conservative": 12496.277050406612,
+  "projected_full_gpu_hours_conservative_at_1gpu": 3.4711880695573925,
+  "notes": "Profile uses same production code path on one eval + one policy-fit participant; conservative row scaling is a planning upper bound only. Full Slurm jobs use 12 rotation/seed tasks with 2 concurrent A6000 max."
+}

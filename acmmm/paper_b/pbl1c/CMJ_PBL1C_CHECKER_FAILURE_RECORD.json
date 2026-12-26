@@ -1,0 +1,20 @@
+{
+  "schema": "cmj-pbl1c-checker-failure-record-v1",
+  "generated_utc": "2026-12-26T18:22:00Z",
+  "stage": "PB-L1C",
+  "attempt": "first independent checker run (local CPU)",
+  "status": "FAILED",
+  "checks_passed": 296,
+  "checks_total": 369,
+  "failure_count": 73,
+  "failure_categories": [
+    "representative/sampled independent logits/Delta/features exceeded strict float32 tolerance at near-zero logits: max independent_plus_logits_max_abs 9.54e-6; independent_minus_logits_max_abs 1.24e-5; independent_delta_max_abs 1.26e-5; P_plus_historical_parity_max_abs 9.54e-6",
+    "AUROC recomputation max_abs 8.80e-4 from tiny cross-node CPU float differences reordering near-tied scores",
+    "1 action threshold mismatch from cross-node numerical differences"
+  ],
+  "root_cause": "Production CPU artifacts were produced on Slurm compute nodes with different CPU/BLAS reduction order than the login-node checker; local same-node production vs checker diagnostics were exact 0.0. This was not a methodology or implementation logic error and tolerances were not relaxed.",
+  "resolution": "Reran complete production + A6000 benchmark + aggregation + checker in single Slurm job 15532845 on one node/environment (same thread env OMP/MKL/OPENBLAS/NUMEXPR=4, torch threads=4). Final checker VERIFIED 369/369, failure_count 0, all independent logits/Delta/features/actions/errors 0.0; historical PB-N3D metric diff 5.83e-7 within tolerance; public aggregate reconstruction 4.16e-17.",
+  "private_log": "pbl1/verification/PBL1C_FIRST_CHECKER_FAILURE.log",
+  "final_receipt": "acmmm/paper_b/pbl1c/CMJ_PBL1C_INDEPENDENT_VERIFICATION_RECEIPT.json",
+  "no_tolerance_relaxation": true
+}

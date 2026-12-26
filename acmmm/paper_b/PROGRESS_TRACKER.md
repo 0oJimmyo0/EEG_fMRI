@@ -1,3 +1,14 @@
+---
+# PROGRESS_TRACKER.md — ACM MM Paper B PB-L1 (COMPLETE — VERIFIED)
+**Stage:** PB-L1 Evidence Lifetime Feasibility (L1A matched counterfactual replay, L1B predictability/practical retention, L1C independent verification)
+**Status:** **PB-L1 COMPLETE_VERIFIED**; protocol SHA `1d18eea1c7894af9e91994349147269b69055a116010211dc9dca104ac3eb901` frozen before scoring; base HEAD `d286488207781ac8354f17acdaf7fadfcdccd27e`.
+| Task | Required work | Status | Evidence |
+|---|---|---|---|
+| Protocol/implementation | Freeze protocol before scoring; implement replay/branches/Delta/features/policy arms/aggregation/independent checker | COMPLETE | Protocol frozen commit `1c90363`; unit tests pbl1 7/7, pbl1c core 3/3; A6000 profile job 15532665 elapsed 67s parity max_abs 0.0 |
+| L1A/L1B production | 24 rotation/seed/K configs; policy-fit-only fit/disjoint eval; A6000 benchmark; public aggregation | COMPLETE | final same-node job 15532845; `PB_L1_RESULTS.json`, `pbl1a/CMJ_PBL1A_RESULTS.json`, `pbl1b/CMJ_PBL1B_RESULTS.json`, `CMJ_PBL1_COMPARISON_TABLE.csv`; primary K10 C ridge−always P+ Macro-F1 -0.000853 CI [-0.001466,-0.000120], 3/17 positive (negative primary) |
+| L1C independent verification | No production imports; representative full trajectories + 32 sampled episodes per config; exact actions/counts; corruption invariance; float64 metric reconstruction | COMPLETE | `pbl1c/CMJ_PBL1C_INDEPENDENT_VERIFICATION_RECEIPT.json` VERIFIED 369/369, failure_count 0; all logits/Delta/features/actions/metrics errors 0.0; failure history preserved, no tolerance relaxation |
+| Closeout/resources | Consolidated report, receipts, accounting, memory/AGENTS/progress, commit/push remote equality | COMPLETE | `PB_L1_CONSOLIDATED_FINAL_REPORT.md`, `CMJ_PBL1_FINAL_VERIFICATION_RECEIPT.json`, `CMJ_PBL1_RESOURCE_ACCOUNTING.json`, checklist/state/manifest/ledger; GPU 0.1097/4 h, CPU 4.0716/40 core-h, private 589,352,063 B/8 GB, downloads 0; stop after PB-L1C |
+---
 # PROGRESS_TRACKER.md — PB-N5A–PB-N5F CAMPAIGN COMPLETE `VERIFIED`
 
 

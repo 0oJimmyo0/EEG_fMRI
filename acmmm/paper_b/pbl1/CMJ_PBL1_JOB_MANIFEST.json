@@ -1,0 +1,74 @@
+{
+  "schema": "cmj-pbl1-job-manifest-v1",
+  "generated_utc": "2026-12-26T18:32:34Z",
+  "jobs": [
+    {
+      "job_id": "15532665",
+      "job_name": "pbl1-prof",
+      "stage": "PB-L1-profile",
+      "status": "COMPLETED",
+      "elapsed_seconds": 67,
+      "cpus": 4,
+      "gpus": 1,
+      "gpu_type": "nvidia_rtx_a6000",
+      "exit": "0:0",
+      "note": "A6000 profile before full execution; max_abs parity 0.0; peak CUDA 67,108,864 B"
+    },
+    {
+      "job_id": "15532745",
+      "job_name": "pbl1-cpuprod",
+      "stage": "PB-L1-production-CPU-attempt",
+      "status": "COMPLETED",
+      "array": "0-11%4",
+      "array_tasks": 12,
+      "elapsed_seconds_by_task": [
+        191,
+        218,
+        263,
+        151,
+        121,
+        110,
+        190,
+        131,
+        254,
+        128,
+        225,
+        144
+      ],
+      "cpus_per_task": 4,
+      "gpus": 0,
+      "exit": "0:0",
+      "note": "CPU fallback while A6000 QOS occupied; later final verified run on single A6000 node to align checker numerics"
+    },
+    {
+      "job_id": "15532776",
+      "job_name": "pbl1-gpu-bench",
+      "stage": "PB-L1-A6000-benchmark-attempt",
+      "status": "COMPLETED",
+      "elapsed_seconds": 22,
+      "cpus": 4,
+      "gpus": 1,
+      "gpu_type": "nvidia_rtx_a6000",
+      "exit": "0:0",
+      "note": "A6000 latency/memory update attempt; overwritten by final single-node benchmark pass"
+    },
+    {
+      "job_id": "15532845",
+      "job_name": "pbl1-final-node",
+      "stage": "PB-L1-final-production+benchmark+aggregation+verification",
+      "status": "COMPLETED",
+      "elapsed_seconds": 306,
+      "cpus": 16,
+      "gpus": 1,
+      "gpu_type": "nvidia_rtx_a6000",
+      "exit": "0:0",
+      "note": "Same-node 24-config production, A6000 benchmark pass, aggregation, independent checker VERIFIED 369/369"
+    },
+    {
+      "name": "local_failed_checker_attempt",
+      "stage": "PB-L1C-first-checker-attempt",
+      "status": "FAILED",
+      "note": "296/369 checks, 73 failures from cross-node CPU numerical mismatch; preserved in CMJ_PBL1C_CHECKER_FAILURE_RECORD.json; resolved same-node rerun without tolerance relaxation"
+    }
+  ]
+}
