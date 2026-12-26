@@ -756,6 +756,14 @@ def main():
                 allowed = [set() for _ in range(T)]
                 for o, a in zip(sched["origins"].tolist(), sched["arrivals"].tolist()):
                     allowed[int(a)].add(int(o))
+                tcut = T // 2
+                arr_map_cfg = {int(o): int(a) for o, a in zip(sched["origins"], sched["arrivals"])}
+                pend_idx_cfg = [s for s in range(T) if arr_map_cfg.get(s, T + 1) > tcut]
+                inert_cpu_c = inert_cpu.clone(); inert_cpu_c[tcut + 1:] += 1e4
+                vis_cpu_m2 = vis_cpu.clone(); vis_cpu_m2[tcut + 1:] += 7777.0
+                vis_cpu_pend = vis_cpu.clone()
+                if pend_idx_cfg:
+                    vis_cpu_pend[torch.as_tensor(pend_idx_cfg, dtype=torch.long)] += 7777.0
                 for arm in eligible:
                     lg_t, led_own = ic.own_infer(arm, models, inert_cpu, vis_cpu, delays, device)
                     own_np = lg_t.detach().cpu().numpy().astype(np.float32)
@@ -772,21 +780,12 @@ def main():
                     if int(led_own["n_arrivals"]) != int(sched["n_arrivals"]) or int(led_own["visual_rows_read"]) != int(sched["n_arrivals"]):
                         rep_ok = False; rep_bad.append("own ledger mismatch")
                     rep_count += 1
-                    # corruption invariance
-                    tcut = T // 2
-                    inert_c = inert_cpu.clone(); inert_c[tcut + 1:] += 1e4
-                    lg_x, _ = ic.own_infer(arm, models, inert_c, vis_cpu, delays, device)
+                    # corruption invariance (reuse perturbed tensors; full-length inference)
+                    lg_x, _ = ic.own_infer(arm, models, inert_cpu_c, vis_cpu, delays, device)
                     dx = float(np.max(np.abs(lg_x[:tcut + 1].detach().cpu().numpy().astype(np.float64)
                                             - own_np[:tcut + 1].astype(np.float64))))
-                    vis_c = vis_cpu.clone()
-                    if arm == "M2":
-                        vis_c[tcut + 1:] += 7777.0
-                    else:
-                        arr_map = {int(o): int(a) for o, a in zip(sched["origins"], sched["arrivals"])}
-                        pend_idx = [s for s in range(T) if arr_map.get(s, T + 1) > tcut]
-                        if pend_idx:
-                            vis_c[torch.as_tensor(pend_idx, dtype=torch.long)] += 7777.0
-                    lg_v, _ = ic.own_infer(arm, models, inert_cpu, vis_c, delays, device)
+                    vis_pert = vis_cpu_m2 if arm == "M2" else vis_cpu_pend
+                    lg_v, _ = ic.own_infer(arm, models, inert_cpu, vis_pert, delays, device)
                     dv = float(np.max(np.abs(lg_v[:tcut + 1].detach().cpu().numpy().astype(np.float64)
                                             - own_np[:tcut + 1].astype(np.float64))))
                     corr_max = max(corr_max, dx, dv)

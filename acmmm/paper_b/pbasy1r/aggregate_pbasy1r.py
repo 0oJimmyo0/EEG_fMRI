@@ -30,7 +30,7 @@ from pbasy1r_common import (  # noqa: E402
     PROTOCOL_SHA256, REGIMES, SEEDS, TRAIN_DELAY, verify_protocol,
 )
 
-PUBLIC_ROOT = os.path.abspath(os.path.join(PB, "..", ".."))
+PUBLIC_ROOT = PB
 OLD_ARM_MAP = {"M2": "2", "M3": "3", "M4": "4", "M5": "5"}
 ARM_NAMES = {
     "M2": "synchronous_multimodal_gru_privileged",
