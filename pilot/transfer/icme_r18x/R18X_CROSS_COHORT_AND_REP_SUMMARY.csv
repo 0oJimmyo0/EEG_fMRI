@@ -1,0 +1,18 @@
+section,dataset,budget,representation,mean_nmse_F1_A_N3,zero_nmse,beats_zero_point,mean_r_F1_A_N3,useful_pass_rate,interaction_D,notes
+cohort,VU_Resting_NeuroBOLT,B360,F1_vs_C1,0.9934,UNAVAILABLE,UNAVAILABLE,UNAVAILABLE,UNAVAILABLE,UNAVAILABLE,"Discovery cohort (12 LOO, 10 held-out); aggregate historical record only"
+cohort,ds007216,B360_hist,F1_A,0.980473,0.973361,1/90 (all hist. R15B cells),0.018753,0/90,+0.008403 (single seed 20261222),10 core / 13 eval; single-seed historical reference
+cohort,ds007216,B360_3seed_joint,F1_A,see_nested_table,0.973361,0/360,see_nested_table,0/360,"+0.001537 (95% CI [-0.000710,+0.003784])",10 core / 13 eval; 3-seed faithful nested design audit
+cohort,ds003768,B270,F1_A,0.927663,UNAVAILABLE_IN_R13D_JSON,FAIL_NEG_DEPLOYABLE_R2,0.090657,0/4 (F1 A/C orig intercept),"+0.001711 (p_t=0.02196, p_sf=0.01465)",10 train / 12 untouched eval; prospective primary; no reversal
+cohort,ds003768,B180,F1_A,0.952008,UNAVAILABLE_IN_R13D_JSON,FAIL_NEG_DEPLOYABLE_R2,0.098036,0/4 (F1 A/C orig intercept),"-0.000607 (p_t=0.5178, p_sf=0.6084)",Overlapping sensitivity; identical roles
+cohort,ds002725,B360,F1_A,1.999138,UNAVAILABLE_IN_R13D_JSON,FAIL_NEG_DEPLOYABLE_R2,0.065383,0/4 (F1 A/C orig intercept),exploratory (min p_sf=0.0625),6 train / 5 eval; N3/N6 shared-stimulus
+cohort,ds002725,B180,F1_A,2.066871,UNAVAILABLE_IN_R13D_JSON,FAIL_NEG_DEPLOYABLE_R2,0.069645,0/4 (F1 A/C orig intercept),exploratory (min p_sf=0.0625),6 train / 5 eval; N3/N6 sensitivity
+rep_ds007216_hist,ds007216,B360_hist,C1,0.975838,0.973361,0/3 (A),0.058805,0/3 (A),A_nmse=N3/C_nmse=N6; A_r=N3/C_r=N3,Mean across N3/N6/N9 for A (historical R15B)
+rep_ds007216_hist,ds007216,B360_hist,C2,0.976575,0.973361,0/3 (A),0.050138,0/3 (A),A_nmse=N3/C_nmse=N6; A_r=N3/C_r=N3,Mean across N3/N6/N9 for A (historical R15B)
+rep_ds007216_hist,ds007216,B360_hist,F1,0.979316,0.973361,0/3 (A),0.014264,0/3 (A),A_nmse=N9/C_nmse=N3; A_r=N3/C_r=N3,Mean across N3/N6/N9 for A (historical R15B)
+rep_ds007216_hist,ds007216,B360_hist,F2,0.978444,0.973361,0/3 (A),0.017351,0/3 (A),A_nmse=N3/C_nmse=N3; A_r=N3/C_r=N3,Mean across N3/N6/N9 for A (historical R15B)
+rep_ds007216_hist,ds007216,B360_hist,R1,0.976787,0.973361,0/3 (A),0.021079,0/3 (A),A_nmse=N6/C_nmse=N6; A_r=N9/C_r=N9,Mean across N3/N6/N9 for A (historical R15B)
+rep_ds007216_hist,ds007216,B360_hist,R2,0.975547,0.973361,0/3 (A),0.048163,0/3 (A),A_nmse=N6/C_nmse=N6; A_r=N9/C_r=N9,Mean across N3/N6/N9 for A (historical R15B)
+rep_ds007216_3seed_joint,ds007216,B360_3seed_joint,C1,0.976375,0.973361,0/9,0.064028,0/9,"A_prefs=N6,N3,N6; C_prefs=N6,N6,N6","3-seed joint nested mean across seeds 42,1024,3407"
+rep_ds007216_3seed_joint,ds007216,B360_3seed_joint,C2,0.975421,0.973361,0/9,0.058530,0/9,"A_prefs=N3,N3,N3; C_prefs=N3,N3,N3","3-seed joint nested mean across seeds 42,1024,3407"
+rep_ds007216_3seed_joint,ds007216,B360_3seed_joint,F1,0.977476,0.973361,0/9,0.018787,0/9,"A_prefs=N6,N3,N3; C_prefs=N3,N3,N3","3-seed joint nested mean across seeds 42,1024,3407"
+rep_ds007216_3seed_joint,ds007216,B360_3seed_joint,F2,0.975973,0.973361,0/9,0.026327,0/9,"A_prefs=N3,N3,N3; C_prefs=N3,N3,N3","3-seed joint nested mean across seeds 42,1024,3407"

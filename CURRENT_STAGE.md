@@ -1,3 +1,10 @@
+## Current Stage: ICME-R18X COMPLETE (2026-12-25)
+- **Status:** `COMPLETE — AWAITING_RESEARCHER_APPROVAL_TO_PROMOTE_TO_PAPER` (**Explicit STOP after ICME-R18X**)
+- **Deliverables:** `pilot/transfer/icme_r18x/{R18X_CROSS_COHORT_AND_REP_SUMMARY,R18X_NESTED_METRIC_SENSITIVITY,R18X_NESTED_SHIFT_R_CHECK,R18X_SYNTHETIC_PEARSON_R_CHECK,R18X_PER_ROI_DS007216,R18X_PER_ROI_DS007216_INTERACTION,R18X_PER_ROI_SYNTHETIC,R18X_TOPK_ROI_USEFULNESS}.csv`, `R18X_TOPK_LEAKAGE_AUDIT.json`, `R18X_INDEPENDENT_VERIFICATION_RECEIPT.json`, `R18X_RESOURCE_LEDGER.json`, `FINAL_R18X_REPORT.md`.
+- **Verification:** `sklearn` parity `1.38e-14` (`64/64`), `delta_D_ROI` identity `2.17e-19` (`4/4`), top-k leakage `0/5760`, safety scan `0` hits. `paper/icme2027/main.tex` untouched.
+
+---
+
 ## Current Stage: ICME-R18 COMPLETE (2026-12-25)
 - **Status:** `COMPLETE — READY_FOR_REVIEW_BEFORE_WORKFLOW_FIG1` (**Explicit STOP after ICME-R18**)
 - **Deliverables:** `paper/icme2027/render_r18_figures.py`, redesigned `figures/fig{1,2,3}*.{pdf,png}`, `R18_VISUAL_REVIEW_SHEET.png`, `main_anonymous_icme2027.pdf` (5p, 139w abstract), `supplement_anonymous_icme2027.pdf` (3p), `supplement_anonymous_icme2027.zip` (888K), `R18_VERIFICATION_LEDGER.md`, `FINAL_R18_REPORT.md`.

@@ -1,3 +1,13 @@
+## Latest: ICME-R18X COMPLETE — Reviewer-Driven Diagnostic Ablations (2026-12-25)
+- Branch `codex/t0-transfer` (PR #3); parent `0539dcd`. `paper/icme2027/main.tex` untouched pending researcher approval.
+- **Exp 1 (Metric sensitivity):** 3-seed nested `NMSE vs r = 41/120`; restricted shifts collapse `D^(r)` by **98.9%** (`0.004668 -> 0.000050`), yet synthetic useful reversals persist under `r` (`4/18` pairs, `1/6` original `R12I-V`, 25 exact draws).
+- **Exp 2 (Per-ROI `alpha_r`):** Real `ds007216` `F1 A_ROI` prefers `N3` in `4/4` designs (`0/48` useful); `D_ROI` still rises in `4/4` shifted designs (`delta_C1_ROI < 0` in `4/4`, `delta_F1_ROI < 0` in `3/4`). Synthetic useful reversals persist (`7` orig max `4.58%`, `7` offset, `19` pc; 25 ref draws).
+- **Exp 3 (Leakage-free top-7/16 ROIs):** `5,760` allocs, `0` leakage violations; `beats_zero=183/768`, **`complete_useful=0/768`** (all `R^2 < 0`).
+- **Verify:** `sklearn` per-ROI parity `1.38e-14`, `delta_D_ROI` identity `2.17e-19`, safety scan `0` hits.
+- **STOP after ICME-R18X.**
+
+---
+
 ## Latest: ICME-R18 COMPLETE — Manuscript Rewrite & Data-Figure Redesign (2026-12-25)
 - Branch `codex/t0-transfer` (PR #3); parent `e7a74bd`.
 - Redesigned `fig1`, `fig2`, `fig3` via `render_r18_figures.py` (`render_r17a_figures.py` preserved): shaded unuseful regime, dot-and-mean strip plot, ordered N3/N6/N9 matrix, 4-term energy breakdown + shifted `r` badge, shaded `D>0` slopegraph, shared-y signed diverging dumbbell plot.
