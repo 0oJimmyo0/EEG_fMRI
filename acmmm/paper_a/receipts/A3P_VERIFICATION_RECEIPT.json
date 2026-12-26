@@ -1,0 +1,160 @@
+{
+  "a2s1_matched_pid_pair": {
+    "H_cond_diff": 2.7755575615628914e-16,
+    "I_unimodal_nats": 0.130812035941137,
+    "P_H_cond": 0.41558697211990425,
+    "P_additive_excess_risk": 0.0,
+    "P_sum": 1.0,
+    "Q_H_cond": 0.415586972119904,
+    "Q_additive_excess_risk": 0.08629230697489992,
+    "Q_sum": 1.0,
+    "S_broja_nats": 0.14674817249890404,
+    "marginal_diff": 0.0,
+    "verified": true
+  },
+  "all_checks_passed": true,
+  "checks": {
+    "a2s1_matched_pid_pair_verified": true,
+    "binary_2x2_deterministic_incompatibility_verified": true,
+    "comm_share_10x10_feasible_primal": true,
+    "comm_synergy_10x10_infeasible_farkas_verified": true,
+    "crema_14_additively_separable_primal": true,
+    "crema_36_closed_form_nll_below_1e-12": true,
+    "crema_36_full_cartesian_additively_separable_primal": true,
+    "latin_3x3_infeasible_farkas_verified": true,
+    "xor_3cell_feasible_primal": true,
+    "xor_full_infeasible_farkas_verified": true
+  },
+  "crema_36_closed_form": {
+    "accuracy": 1.0,
+    "min_diag_margin": 2.0,
+    "min_off_margin": 9.0,
+    "n_cells": 36,
+    "nll_at_scale_50": 6.156471780812097e-196,
+    "verified": true
+  },
+  "date": "2026-12-25",
+  "elapsed_s": 0.21581006050109863,
+  "gate3_matched_task_checks": {
+    "binary_2x2_balanced_zero_unimodal_additive_feasible_count": 0,
+    "binary_2x2_balanced_zero_unimodal_count": 2,
+    "det_3x3_additive_feasible": true,
+    "det_3x3_latin_farkas_verified": true,
+    "det_3x3_latin_feasible": false,
+    "incompatibility_theorem_verified": true
+  },
+  "lp_certifications": [
+    {
+      "accuracy": 1.0,
+      "certificate_type": "PRIMAL_MARGIN_SOLUTION",
+      "feasible": true,
+      "min_margin": 1.0,
+      "n_cells": 14,
+      "n_cls": 7,
+      "n_constraints": 84,
+      "n_vars": 84,
+      "n_x": 6,
+      "n_z": 6,
+      "name": "CREMA_D_irony_14cell_contradiction_map",
+      "nll_by_logit_scale": {
+        "t=1": 0.987389159347955,
+        "t=10": 0.00019131009597277303,
+        "t=50": 4.959642466192931e-22
+      },
+      "primal_verified": true
+    },
+    {
+      "accuracy": 1.0,
+      "certificate_type": "PRIMAL_MARGIN_SOLUTION",
+      "feasible": true,
+      "min_margin": 1.0,
+      "n_cells": 36,
+      "n_cls": 7,
+      "n_constraints": 216,
+      "n_vars": 84,
+      "n_x": 6,
+      "n_z": 6,
+      "name": "CREMA_D_irony_full_36cell_cartesian",
+      "nll_by_logit_scale": {
+        "t=1": 0.613060267240774,
+        "t=10": 8.322959807088456e-05,
+        "t=50": 3.214583079939863e-22
+      },
+      "primal_verified": true
+    },
+    {
+      "certificate_type": "DUAL_FARKAS_INFEASIBILITY",
+      "farkas_AT_mu_inf": 0.0,
+      "farkas_min_mu": 0.25,
+      "farkas_sum_mu": 1.0,
+      "farkas_support_size": 4,
+      "farkas_verified": true,
+      "feasible": false,
+      "n_cells": 4,
+      "n_cls": 2,
+      "n_constraints": 4,
+      "n_vars": 8,
+      "n_x": 2,
+      "n_z": 2,
+      "name": "Binary_XOR_full_2x2"
+    },
+    {
+      "accuracy": 1.0,
+      "certificate_type": "PRIMAL_MARGIN_SOLUTION",
+      "feasible": true,
+      "min_margin": 1.0,
+      "n_cells": 3,
+      "n_cls": 2,
+      "n_constraints": 3,
+      "n_vars": 8,
+      "n_x": 2,
+      "n_z": 2,
+      "name": "Binary_XOR_missing_corner_3cell",
+      "nll_by_logit_scale": {
+        "t=1": 0.31326168751822286,
+        "t=10": 4.5398899217153126e-05,
+        "t=50": 1.2858332319759453e-22
+      },
+      "primal_verified": true
+    },
+    {
+      "certificate_type": "DUAL_FARKAS_INFEASIBILITY",
+      "farkas_AT_mu_inf": 0.0,
+      "farkas_min_mu": 0.0,
+      "farkas_sum_mu": 1.0,
+      "farkas_support_size": 20,
+      "farkas_verified": true,
+      "feasible": false,
+      "n_cells": 100,
+      "n_cls": 2,
+      "n_constraints": 100,
+      "n_vars": 40,
+      "n_x": 10,
+      "n_z": 10,
+      "name": "CoMM_trifeatures_synergy_10x10_binary_match"
+    },
+    {
+      "accuracy": 1.0,
+      "certificate_type": "PRIMAL_MARGIN_SOLUTION",
+      "feasible": true,
+      "min_margin": 1.0,
+      "n_cells": 100,
+      "n_cls": 10,
+      "n_constraints": 900,
+      "n_vars": 200,
+      "n_x": 10,
+      "n_z": 10,
+      "name": "CoMM_trifeatures_share_10x10_10class",
+      "nll_by_logit_scale": {
+        "t=1": 1.4611501717344757,
+        "t=10": 0.00040851591387349866,
+        "t=50": 1.7358748631675257e-22
+      },
+      "primal_verified": true
+    }
+  ],
+  "n_checks": 10,
+  "n_passed": 10,
+  "schema_version": "paper_a_a3p_verification_v1",
+  "status": "A3P_ALL_VERIFIED"
+}

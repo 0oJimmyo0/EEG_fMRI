@@ -1,0 +1,80 @@
+{
+  "schema_version": "paper_a_a3p_frozen_protocol_v1",
+  "status": "FROZEN_BEFORE_NEW_NUMERICAL_OUTCOMES",
+  "date": "2026-12-25",
+  "branch": "codex/acmmm-audit",
+  "starting_head": "c13348f1302b812eb0340435e7ad20568b97df14",
+  "scope": "A3-P novelty assessment, benchmark construction audit, LP additive-logit certification, matched-task feasibility, and independent zero-import synthetic verification only.",
+  "official_references": {
+    "MultiBench": {
+      "url": "https://github.com/pliang279/MultiBench",
+      "commit": "49f9be224f342de005b7f001281f33df4301eb22"
+    },
+    "EMAP": {
+      "url": "https://github.com/jmhessel/EMAP_EMNLP2020",
+      "commit": "b14bed3dbb4b2bba417fa4974f113506e596483c"
+    },
+    "CoMM": {
+      "url": "https://github.com/Duplums/CoMM",
+      "commit": "f1fc87f889892ac6d61ee31659e0f1c46c249d58"
+    },
+    "PID": {
+      "url": "https://github.com/pliang279/PID",
+      "commit": "a4d9eef88a389da8ac75bd6376c76404988332d0",
+      "note": "Prompt mentioned a4d9eef8 for SynIB; historical repo records verify a4d9eef8 is pliang279/PID."
+    },
+    "SynIB": {
+      "url": "https://github.com/kkontras/SynIB",
+      "commit": "3f3d3b86b7487a51175fe362e3b911ddd4c06e16",
+      "paper": "arXiv:2606.09853",
+      "verified_from": "A1E0_BACKBONE_FIDELITY_REPORT.md, A1E0R_BACKBONE_THROUGHPUT_REPORT.md, A1E1A_BACKBONE_TRAINING_REPORT.md"
+    },
+    "MSCR": {
+      "paper": "arXiv:2610.24395"
+    }
+  },
+  "gate2_certification_targets": [
+    "CREMA_D_irony_14cell_contradiction_map",
+    "CREMA_D_irony_full_36cell_cartesian",
+    "CREMA_D_irony_19cell_check_note",
+    "Binary_XOR_full_2x2",
+    "Binary_XOR_missing_corner_3cell",
+    "CoMM_trifeatures_synergy_10x10_binary_match",
+    "CoMM_trifeatures_share_10x10_10class",
+    "A2S1_matched_PID_pair_P_vs_Q"
+  ],
+  "lp_formulation": {
+    "primal": "Find a[i,k], b[j,k] s.t. (a[i,y*] + b[j,y*]) - (a[i,k] + b[j,k]) >= 1 for all (i,j) in Omega, k != y*(i,j)",
+    "dual_farkas_certificate": "Find mu >= 0 s.t. A^T mu = 0 and 1^T mu = 1",
+    "solver": "scipy.optimize.linprog (HiGHS)",
+    "primal_tol": 1e-9,
+    "dual_tol": 1e-9
+  },
+  "gate3_matched_task_controls": [
+    "identical_inputs_and_support",
+    "equal_class_count_K",
+    "equal_class_prevalence",
+    "equal_unimodal_Bayes_performance_I_Xi_Y",
+    "equal_joint_conditional_entropy_H_Y_given_X1X2",
+    "distinct_additive_logit_feasibility"
+  ],
+  "resource_caps": {
+    "cpu_core_hours": 12.0,
+    "ram_gib": 16.0,
+    "storage_gib": 1.0,
+    "gpu_hours": 0.0,
+    "package_installs": 0,
+    "dataset_downloads": 0,
+    "private_data_access": 0
+  },
+  "prohibited_actions": [
+    "real_data_access",
+    "model_training",
+    "sealed_evaluation",
+    "s10a_work",
+    "manuscript_preparation",
+    "icme_work",
+    "paper_b_work",
+    "force_push"
+  ]
+}
