@@ -1,0 +1,84 @@
+{
+  "schema_version": "paper_a_a3_2_frozen_protocol_v1",
+  "status": "FROZEN_BEFORE_NEW_MODEL_OUTCOMES",
+  "date": "2026-12-25",
+  "branch": "codex/acmmm-audit",
+  "starting_head": "4ebe01d00fa01badc0a20cb6683e199131833aff",
+  "official_references": {
+    "CoMM": {"url": "https://github.com/Duplums/CoMM", "commit": "f1fc87f889892ac6d61ee31659e0f1c46c249d58"},
+    "MultiBench": {"url": "https://github.com/pliang279/MultiBench", "commit": "49f9be224f342de005b7f001281f33df4301eb22"},
+    "PID": {"url": "https://github.com/pliang279/PID", "commit": "a4d9eef88a389da8ac75bd6376c76404988332d0"},
+    "SynIB": {"url": "https://github.com/kkontras/SynIB", "commit": "3f3d3b86b7487a51175fe362e3b911ddd4c06e16"}
+  },
+  "data_source": {
+    "cache_dir": "acmmm-data/paper_a-a2s4/features",
+    "filename": "resnet18_imagenet1k_v1_pooled_features.npz",
+    "features": "raw 512-d pooled ResNet-18 ImageNet-1k v1 (frozen, no backbone training)",
+    "modalities": ["texture", "color"],
+    "paired_data_seeds": [42, 1042, 2042, 3042, 4042]
+  },
+  "mappings": {
+    "M0_contig": {
+      "dropped_category": 9,
+      "bin_map": {"0": 0, "1": 0, "2": 0, "3": 1, "4": 1, "5": 1, "6": 2, "7": 2, "8": 2}
+    },
+    "M1_strided": {
+      "dropped_category": 4,
+      "bin_map": {"0": 0, "3": 0, "7": 0, "1": 1, "5": 1, "8": 1, "2": 2, "6": 2, "9": 2}
+    }
+  },
+  "tasks": {
+    "Task_A": [[2, 2, 1], [2, 1, 0], [1, 0, 0]],
+    "Task_B": [[2, 2, 1], [2, 1, 0], [0, 0, 1]]
+  },
+  "splits_and_budgets": {
+    "source_image_disjoint_roles": ["fit (75% of train images)", "val (25% of train images)", "eval (official test images)"],
+    "nested_fit_budgets_exact_per_cell": {
+      "B1026": 114,
+      "B4095": 455,
+      "B8190": 910
+    },
+    "val_pairs_exact_per_cell": 100,
+    "eval_pairs_exact_per_cell": 200,
+    "identical_pair_ids_across_A_and_B": true
+  },
+  "models": ["U1", "U2", "LIN_ADD", "NL_ADD", "CONCAT", "MIF"],
+  "training_recipe": {
+    "optimizer": "AdamW",
+    "lr_grid": [1e-3, 3e-3],
+    "wd_grid": [1e-4, 1e-2],
+    "lin_add_lam_grid": [1e-3, 1e-2, 1e-1, 1.0, 10.0],
+    "batch_size": 256,
+    "max_epochs": 100,
+    "patience": 20,
+    "init_seeds": [0, 1],
+    "preprocessing": "fit-pool-only per-feature z-score standardization"
+  },
+  "primary_inference": {
+    "estimand": "D = [NLL(NL_ADD) - NLL(MIF)]_B - [NLL(NL_ADD) - NLL(MIF)]_A at B=8190",
+    "secondary_absolute_utility": "U_B = [NLL(NL_ADD) - NLL(MIF)]_B, U_A = [NLL(NL_ADD) - NLL(MIF)]_A",
+    "independent_unit": "5 paired data seeds (mappings and init seeds averaged within each data seed; df=4)",
+    "practical_margin_nats": 0.02,
+    "alpha": 0.05
+  },
+  "resource_caps": {
+    "cpu_core_hours": 48.0,
+    "a6000_gpu_hours": 8.0,
+    "max_concurrent_gpus": 2,
+    "ram_gib": 64.0,
+    "storage_gib": 5.0,
+    "downloads": 0,
+    "installs": 0,
+    "backbone_training": 0
+  },
+  "prohibited_actions": [
+    "synib_or_mscr_training",
+    "sealed_evaluation",
+    "crema_d_execution",
+    "new_datasets",
+    "manuscript_preparation",
+    "icme_work",
+    "paper_b_work",
+    "force_push"
+  ]
+}
