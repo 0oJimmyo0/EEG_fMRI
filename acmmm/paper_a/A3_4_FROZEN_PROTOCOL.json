@@ -1,0 +1,86 @@
+{
+  "schema_version": "paper_a_a3_4_frozen_protocol_v1",
+  "status": "FROZEN_BEFORE_NEW_OUTCOMES",
+  "date": "2026-12-26",
+  "branch": "codex/acmmm-audit",
+  "starting_head": "c9bfc5bd4898b8d9b085d9a87e8d6406ad825449",
+  "SEEDS": [42, 1027, 3407, 67, 666],
+  "official_references": {
+    "SynIB": {"url": "https://github.com/kkontras/SynIB", "commit": "3f3d3b86b7487a51175fe362e3b911ddd4c06e16", "paper": "arXiv:2606.09853"},
+    "PID": {"url": "https://github.com/pliang279/PID", "commit": "a4d9eef88a389da8ac75bd6376c76404988332d0"},
+    "CREMA-D_Protocol_R": {"fold1_seed": 109, "encoder_checkpoint_seed": 0}
+  },
+  "data_and_alignment": {
+    "source_features": "acmmm-data/paper_a-a1e1a/features/features_v1/{audio,video}/{role}_features.npy (512-d float32)",
+    "provenance": "acmmm-data/paper_a-a1e1a/features/feature_provenance_private_v1.json",
+    "true_emotion_lookup": "clip_emo[audio_source_clip_id] for audio features; clip_emo[video_clip_id] for video features",
+    "dedup_verified": "max_dup_diff = 0.000e+00 across all 4 roles",
+    "disclosure": "6-class Audio_ResNet (56.85%) and Video_ResNet (57.32%) were trained on source_train + source_select (53 speakers). Synthetic Task A/B relabeling is NOT natural irony detection."
+  },
+  "roles": {
+    "source_train": {"role": "fusion fitting", "n_spk": 43, "B_low_per_spk_cell": 3, "B_full_per_spk_cell": 10, "B_low": 1161, "B_full": 3870},
+    "source_select": {"role": "selection and early stopping", "n_spk": 10, "per_spk_cell": 10, "total": 900},
+    "source_assess": {"role": "temperature calibration only", "n_spk": 10, "per_spk_cell": 10, "total": 900},
+    "development_assess": {"role": "evaluation only", "n_spk": 14, "per_spk_cell": 10, "total": 1260}
+  },
+  "pairing_rules": {
+    "within_speaker": true,
+    "distinct_clips": true,
+    "uniform_3x3_cells": true,
+    "balanced_speakers": true,
+    "identical_pairs_across_A_and_B": true,
+    "nested_low_subset_of_full": true
+  },
+  "mappings": {
+    "G0_valence_arousal": {"0": [0, 1], "1": [3, 5], "2": [2, 4]},
+    "G1_approach_withdraw": {"0": [0, 4], "1": [1, 5], "2": [2, 3]},
+    "G2_valence_split_alt": {"0": [0, 2], "1": [1, 3], "2": [4, 5]}
+  },
+  "tasks": {
+    "Task_A": [[2, 2, 1], [2, 1, 0], [1, 0, 0]],
+    "Task_B": [[2, 2, 1], [2, 1, 0], [0, 0, 1]]
+  },
+  "models": ["U_AUDIO", "U_VIDEO", "NL_ADD", "CONCAT", "MASKED_GKL", "INTACT_GKL", "INTACT_L2"],
+  "training_recipe": {
+    "encoder": "LayerNorm(512->64->64 GELU) per modality",
+    "head": "128->64->3 GELU (CONCAT/GKL/L2), additive 64->3 sum (NL_ADD), unimodal 64->3 (U_AUDIO/U_VIDEO)",
+    "optimizer": "AdamW",
+    "lr_grid": [1e-3, 3e-3],
+    "wd": 1e-4,
+    "penalty_grid": {
+      "U_AUDIO": [0.0],
+      "U_VIDEO": [0.0],
+      "NL_ADD": [0.0],
+      "CONCAT": [0.0],
+      "MASKED_GKL": [1e-4, 1e-3, 1e-2, 1e-1],
+      "INTACT_GKL": [1e-4, 1e-3, 1e-2, 1e-1],
+      "INTACT_L2": [1e-4, 1e-3, 1e-2, 1e-1]
+    },
+    "p_destroy": 0.20,
+    "batch_size": 256,
+    "max_epochs": 100,
+    "patience": 20,
+    "normalized_masked_loss": "ce + 0.5 * pen * (kl1 + kl2)",
+    "rng_isolation": "independent torch.Generator for minibatch order vs masking"
+  },
+  "inference": {
+    "primary_unit": "14 unseen development_assess speakers (df=13; seeds and mappings averaged within speaker)",
+    "secondary_unit": "5 paired seeds (df=4) reported separately for seed variability",
+    "primary_full_budget_contrasts": {
+      "D_arch": "[NLL(NL_ADD)-NLL(CONCAT)]_B - [NLL(NL_ADD)-NLL(CONCAT)]_A",
+      "M_B": "NLL(INTACT_GKL)_B - NLL(MASKED_GKL)_B"
+    },
+    "secondary_contrasts": ["U_A", "U_B", "M_A", "D_mask", "low_budget", "G0/G1/G2 sensitivity", "cal_nll", "acc", "macro_f1", "ece", "logit_norm"],
+    "multiplicity_primary": "Bonferroni M=2 for (D_arch, M_B) at B_full",
+    "margin_nats": 0.01,
+    "alpha": 0.05,
+    "tost_and_noninf": "Report two-sided superiority, Bonferroni-adjusted TOST (+/-0.01 nats), and one-sided non-inferiority consistently; never equate nonsignificance with equivalence."
+  },
+  "resource_caps": {
+    "cpu_core_hours": 60.0,
+    "a6000_gpu_hours": 12.0,
+    "max_concurrent_gpus": 2,
+    "ram_gib": 64.0,
+    "storage_gib": 6.0
+  }
+}
