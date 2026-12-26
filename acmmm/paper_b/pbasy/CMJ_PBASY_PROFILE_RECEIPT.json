@@ -1,0 +1,91 @@
+{
+  "schema": "cmj-pbasy-profile-receipt-v1",
+  "generated_utc": "2026-12-26T19:32:24Z",
+  "protocol_sha256": "8260604a1549ca76a9104708468df55e5c46cfcebe11fc61dd51ce3b01f223a5",
+  "device": "cuda",
+  "cuda_device_name": "NVIDIA RTX A6000",
+  "peak_cuda_allocated_bytes_profile": 665100288,
+  "training_one_epoch_rotation0_seed42": {
+    "1": {
+      "wall_seconds_one_epoch_8_participants": 1.6199208390899003,
+      "updates_one_epoch": 383,
+      "parameter_count": 178707
+    },
+    "2": {
+      "wall_seconds_one_epoch_8_participants": 1.177153985016048,
+      "updates_one_epoch": 383,
+      "parameter_count": 490387
+    },
+    "3": {
+      "wall_seconds_one_epoch_8_participants": 1.6396231090184301,
+      "updates_one_epoch": 383,
+      "parameter_count": 490771
+    },
+    "4": {
+      "wall_seconds_one_epoch_8_participants": 1.4726170820649713,
+      "updates_one_epoch": 383,
+      "parameter_count": 491155
+    },
+    "5": {
+      "wall_seconds_one_epoch_8_participants": 3.691787610994652,
+      "updates_one_epoch": 383,
+      "parameter_count": 476692
+    }
+  },
+  "training_projected_gpu_seconds_conservative": 4320.496181782801,
+  "training_projected_gpu_hours_conservative": 1.2001378282730002,
+  "evaluation_representative_arm_seconds": {
+    "1": 0.01030790014192462,
+    "2": 0.013837846927344799,
+    "3": 0.04484275099821389,
+    "4": 0.048068719916045666,
+    "5": 0.09782602614723146,
+    "6": 0.09407150000333786,
+    "7": 0.054007875034585595
+  },
+  "evaluation_projected_gpu_seconds_conservative": 272.18928859156796,
+  "evaluation_projected_gpu_hours_conservative": 0.07560813571987998,
+  "benchmark_profile_method_mean_ms": {
+    "1": {
+      "mean_ms_per_update_profile": 0.2817142424949755,
+      "timed_updates": 24
+    },
+    "2": {
+      "mean_ms_per_update_profile": 0.38691580994054675,
+      "timed_updates": 24
+    },
+    "3": {
+      "mean_ms_per_update_profile": 0.47283185995183885,
+      "timed_updates": 24
+    },
+    "4": {
+      "mean_ms_per_update_profile": 0.5135609147449335,
+      "timed_updates": 24
+    },
+    "5": {
+      "mean_ms_per_update_profile": 0.7701514890262237,
+      "timed_updates": 24
+    },
+    "6": {
+      "mean_ms_per_update_profile": 0.7071369812668612,
+      "timed_updates": 24
+    }
+  },
+  "benchmark_projected_gpu_seconds_conservative": 477.11365682383376,
+  "benchmark_projected_gpu_hours_conservative": 0.13253157133995383,
+  "literal_replay_deadline127_seconds": 0.004505898803472519,
+  "replay_benchmark_projected_gpu_seconds_conservative": 40.37285327911377,
+  "replay_benchmark_projected_gpu_hours_conservative": 0.011214681466420491,
+  "total_conservative_gpu_hours_estimate": 1.4194922167992543,
+  "limits": {
+    "max_concurrent_a6000": 2,
+    "total_gpu_hours": 10.0,
+    "max_cpu_core_hours": 60.0,
+    "new_private_storage_bytes": 10000000000,
+    "public_additions_bytes": 20000000,
+    "reference_source_bytes": 50000000
+  },
+  "projection_within_limits": true,
+  "notes": "Conservative projections from one-epoch/one-participant GPU profile; synthetic delivery delays distinguished from measured execution overhead. Full runs use Slurm max 2 concurrent A6000 with 5 seeds, 4 rotations, 7 regimes, 7 arms.",
+  "elapsed_seconds_profile": 12.955440886085853
+}
