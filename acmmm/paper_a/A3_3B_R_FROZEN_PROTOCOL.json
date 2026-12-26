@@ -1,0 +1,54 @@
+{
+  "schema_version": "paper_a_a3_3b_r_frozen_protocol_v1",
+  "status": "FROZEN_BEFORE_ADDITIONAL_ANALYSES",
+  "date": "2026-12-26",
+  "branch": "codex/acmmm-audit",
+  "starting_head": "c9ff966a56f01584acf6b3ac81ad93847bd109f8",
+  "SEEDS": [42, 1027, 3407, 67, 666],
+  "official_references": {
+    "SynIB": {"url": "https://github.com/kkontras/SynIB", "commit": "3f3d3b86b7487a51175fe362e3b911ddd4c06e16", "paper": "arXiv:2606.09853"},
+    "CoMM": {"url": "https://github.com/Duplums/CoMM", "commit": "f1fc87f889892ac6d61ee31659e0f1c46c249d58"},
+    "PID": {"url": "https://github.com/pliang279/PID", "commit": "a4d9eef88a389da8ac75bd6376c76404988332d0"},
+    "CREMA-D_via_SynIB": {"dataset": "crema_d_irony_alpha_1.0", "fold1_seed": 109}
+  },
+  "gate1_statistical_correction": {
+    "source_artifacts": "acmmm-data/paper_a-a3_3b/runs/seed*/{M0_contig,M1_strided}_{B1026,B4095,B8190}_{Task_A,Task_B}_{METHOD}.npz (360 files)",
+    "prior_exposure": "A3-3B primary aggregate and nominal TOST outcomes were already observed at c9ff966a56f01584acf6b3ac81ad93847bd109f8; this audit is strictly retrospective.",
+    "margin_nats": 0.01,
+    "alpha": 0.05,
+    "df": 4,
+    "tost_correction": "Report BOTH nominal TOST (alpha=0.05, 90% CI) and Bonferroni M=3 adjusted TOST (alpha_adj=0.05/3, p_adj=min(1, 3*p_tost), 96.6667% CI) for (M_A, M_B, D_mask).",
+    "retrospective_non_inferiority": "EXPLORATORY: H0: M = INTACT - MASKED >= +0.01 vs H1: M < +0.01 (intact non-inferior to masked within 0.01 nats), nominal and Bonferroni M=3 one-sided p and upper confidence bound.",
+    "direct_control_contrasts": {
+      "family_L2": "Bonferroni M=6 (3 budgets x 2 tasks) for INTACT_GKL - INTACT_L2 and MASKED_GKL - INTACT_L2 (raw and cal NLL).",
+      "family_LS": "Bonferroni M=6 (3 budgets x 2 tasks) for INTACT_GKL - LABEL_SMOOTH and MASKED_GKL - LABEL_SMOOTH (raw and cal NLL)."
+    },
+    "design_audit": [
+      "val_sel vs val_cal source-image overlap per modality, mapping, and seed",
+      "hyperparameter search count parity across all 6 methods",
+      "1-to-1 seed-to-pool mapping verification",
+      "selected lr/pen/epoch distributions and val_cal temperature stats"
+    ]
+  },
+  "gate3_cremad_readiness": {
+    "outcome_blind": true,
+    "prohibited": ["model fitting", "CREMA-D outcome scoring", "downloads", "installations", "MSCR", "sealed test access"],
+    "sources": [
+      "acmmm-data/paper_a-a1e0/derived/authorized_development_metadata_private_v1.csv",
+      "acmmm-data/paper_a-a1e1a/features/feature_provenance_private_v1.json",
+      "acmmm-data/paper_a-a1e0r2/role_dataset/"
+    ],
+    "verdict_options": [
+      "CREMAD_READY",
+      "CREMAD_READY_WITH_LIMITATIONS",
+      "CREMAD_REQUIRES_FEATURE_REGENERATION",
+      "CREMAD_NOT_QUALIFIED"
+    ]
+  },
+  "resource_caps": {
+    "cpu_core_hours": 12.0,
+    "gpu_hours": 0.0,
+    "ram_gib": 16.0,
+    "storage_gib": 1.0
+  }
+}
