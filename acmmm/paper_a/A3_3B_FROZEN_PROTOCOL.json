@@ -1,0 +1,72 @@
+{
+  "schema_version": "paper_a_a3_3b_frozen_protocol_v1",
+  "status": "FROZEN_BEFORE_NEW_OUTCOMES",
+  "date": "2026-12-26",
+  "branch": "codex/acmmm-audit",
+  "starting_head": "7ab42ff08adb7186801a46a0fa8b75dd4b520775",
+  "mandatory_seed_policy": {
+    "SEEDS": [42, 1027, 3407, 67, 666],
+    "n_paired_runs": 5,
+    "feature_pool_mapping_1to1": {
+      "42": "seed42",
+      "1027": "seed1042",
+      "3407": "seed2042",
+      "67": "seed3042",
+      "666": "seed4042"
+    },
+    "note": "Each run seed maps deterministically 1-to-1 to a distinct cached A2-S4 CoMM dataset-generation pool (no dataset reuse across the 5 paired runs); historical seeds preserved untouched for archival replay."
+  },
+  "official_references": {
+    "SynIB": {"url": "https://github.com/kkontras/SynIB", "commit": "3f3d3b86b7487a51175fe362e3b911ddd4c06e16", "paper": "arXiv:2606.09853"},
+    "CoMM": {"url": "https://github.com/Duplums/CoMM", "commit": "f1fc87f889892ac6d61ee31659e0f1c46c249d58"}
+  },
+  "methods": [
+    "VANILLA (supervised CE, zero penalty)",
+    "MASKED_GKL (official-adapted random-mask SynIB Gaussian KL, normalized 0.5*pen*(kl1+kl2), p_destroy=0.20, batch-perm fill)",
+    "INTACT_GKL (identical Gaussian KL on intact inputs, pen*kl, zero masking)",
+    "INTACT_L2 (intact logit-L2 penalty pen*0.5*mean(||mu||^2), no variance head)",
+    "MASKED_L2 (masked logit-L2 penalty 0.5*pen*0.5*(mean(||mu_m0||^2)+mean(||mu_m1||^2)), no variance head)",
+    "LABEL_SMOOTH (ordinary label-smoothing CE, eps in {0.02, 0.05, 0.10})"
+  ],
+  "splits": {
+    "source_manifests": "acmmm-data/paper_a-a3_2r/manifests/perm_no_self_{pool}_{mapping}.npz",
+    "mappings": ["M0_contig", "M1_strided"],
+    "budgets": ["B1026", "B4095", "B8190"],
+    "tasks": ["Task_A", "Task_B"],
+    "val_split": "900 val pairs split deterministically per cell into val_sel=70/cell (630, model selection & early stop) and val_cal=30/cell (270, post-hoc temperature scaling only)",
+    "eval_pairs": 1800
+  },
+  "training_recipe": {
+    "architecture": "A3-2R CONCAT (LayerNorm z1,z2; 512->64->64 GELU encoders; 128->64->3 head)",
+    "optimizer": "AdamW",
+    "lr_grid": [1e-3, 3e-3],
+    "wd": 1e-4,
+    "penalty_grid": {
+      "VANILLA": [0.0],
+      "MASKED_GKL": [0.01, 0.1, 1.0],
+      "INTACT_GKL": [0.01, 0.1, 1.0],
+      "INTACT_L2": [0.01, 0.1, 1.0],
+      "MASKED_L2": [0.01, 0.1, 1.0],
+      "LABEL_SMOOTH": [0.02, 0.05, 0.10]
+    },
+    "p_destroy": 0.20,
+    "batch_size": 256,
+    "max_epochs": 100,
+    "patience": 20,
+    "rng_isolation": "Independent torch.Generator for minibatch order vs masking"
+  },
+  "inference": {
+    "primary": "B1026 M_t = NLL(INTACT_GKL)_t - NLL(MASKED_GKL)_t; D_mask = M_B - M_A (positive favors MASKED_GKL)",
+    "independent_unit": "5 paired runs SEEDS=[42,1027,3407,67,666] (mappings averaged within seed; df=4)",
+    "equivalence_margin_nats": 0.01,
+    "tost_alpha": 0.05,
+    "multiplicity_family": "Bonferroni M=3 primary contrasts (M_A, M_B, D_mask at B1026)"
+  },
+  "resource_caps": {
+    "cpu_core_hours": 60.0,
+    "a6000_gpu_hours": 12.0,
+    "max_concurrent_gpus": 2,
+    "ram_gib": 64.0,
+    "storage_gib": 6.0
+  }
+}
