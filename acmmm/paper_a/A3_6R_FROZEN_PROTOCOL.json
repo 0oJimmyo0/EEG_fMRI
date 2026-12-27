@@ -1,0 +1,689 @@
+{
+  "schema_version": "paper_a_a3_6r_frozen_protocol_v1",
+  "status": "FROZEN_BEFORE_SENSITIVITY_OUTCOMES",
+  "date": "2026-12-27",
+  "branch": "codex/acmmm-audit",
+  "starting_head": "9e0355ce697157584deb79f492e7617014f01fbd",
+  "gate0_audit": {
+    "status": "A3_6R_GATE0_VERIFIED",
+    "receipt_sha256": "23792a7edce6feadd73630cfdf0d5e68fcba34ea2b45cc3024a4262d1e4baff1",
+    "material_defects": false
+  },
+  "label": "All new work is a bounded sensitivity analysis of exposed historical outcomes (A3-4R/A3-5); historical artifacts are preserved unmodified outside Git.",
+  "SEEDS": [
+    42,
+    1027,
+    3407,
+    67,
+    666
+  ],
+  "comm_pool_map": {
+    "42": "seed42",
+    "1027": "seed1042",
+    "3407": "seed2042",
+    "67": "seed3042",
+    "666": "seed4042"
+  },
+  "official_references": {
+    "MSCR": {
+      "url": "https://github.com/chenxinyu991-collab/MSCR",
+      "commit": "bba18bae0090819062a30e8b9517f2a141ca41f5",
+      "paper": "arXiv:2610.24395v2"
+    },
+    "SynIB": {
+      "url": "https://github.com/kkontras/SynIB",
+      "commit": "3f3d3b86b7487a51175fe362e3b911ddd4c06e16",
+      "paper": "arXiv:2606.09853"
+    },
+    "CoMM": {
+      "url": "https://github.com/Duplums/CoMM",
+      "commit": "f1fc87f889892ac6d61ee31659e0f1c46c249d58"
+    },
+    "PID": {
+      "url": "https://github.com/pliang279/PID",
+      "commit": "a4d9eef88a389da8ac75bd6376c76404988332d0",
+      "paper": "arXiv:2302.12247v5"
+    },
+    "EMAP": {
+      "url": "https://github.com/jmhessel/EMAP_EMNLP2020",
+      "commit": "b14bed3dbb4b2bba417fa4974f113506e596483c"
+    }
+  },
+  "data_and_protocol": {
+    "existing_cached_features_only": true,
+    "domains": {
+      "comm": {
+        "manifests": "acmmm-data/paper_a-a3_2r/manifests/perm_no_self_{pool}_{M}.npz",
+        "mappings": [
+          "M0_contig",
+          "M1_strided"
+        ],
+        "budgets_primary": [
+          "B1026"
+        ],
+        "budgets_secondary": [
+          "B8190"
+        ],
+        "tasks": [
+          "Task_A",
+          "Task_B"
+        ],
+        "val_sel_cal": "image-disjoint partition from A3-4R/A3-5 (rng 20263499+seed*31+offset, 50/50 union image IDs)",
+        "eval_pairs": 1800
+      },
+      "cremad": {
+        "manifests": "acmmm-data/paper_a-a3_4/manifests/seed{seed}_{mapping}.npz",
+        "mappings": [
+          "G0_valence_arousal",
+          "G1_approach_withdraw",
+          "G2_valence_split_alt"
+        ],
+        "budgets": [
+          "B_full"
+        ],
+        "tasks": [
+          "Task_A",
+          "Task_B"
+        ],
+        "roles": "source_train fit / source_select selection / source_assess calibration / development_assess eval; 14 unseen speakers"
+      }
+    },
+    "architecture": "A3-5 MSCRModel: per-modality 512->64->64 GELU + LayerNorm outputs; unimodal heads 64->3; CONCAT fusion 128->64 GELU -> 64->3; no dropout",
+    "task_loss": "CE(joint)+CE(u1)+CE(u2) weights 1/1/1 for every arm (matched supervision)",
+    "training_recipe": {
+      "optimizer": "AdamW",
+      "lr_grid": [
+        0.001,
+        0.003
+      ],
+      "weight_decay": 0.0001,
+      "batch_size": 256,
+      "max_epochs": 100,
+      "patience": 20,
+      "early_stop": "joint validation NLL on val_sel/source_select",
+      "calibration": "temperature scaling fit on val_cal/source_assess joint logits (bounded xatol1e-10)",
+      "rng": "torch.manual_seed(seed), np.random.seed(seed); batch_gen=Generator(seed+100003); shuffle_gen=Generator(seed+300003)"
+    },
+    "historical_references_reused": {
+      "paths": "paper_a-a3_5/runs and weights/seed42 (VANILLA, MSCR_FULL, INTACT_L2); A3-4R g3_noise",
+      "no_retrain_hist": true
+    }
+  },
+  "gate2_diagnostics": {
+    "status": "no confirmatory hypotheses; diagnostic/parity instrumentation only",
+    "representative_cells": {
+      "domains": [
+        {
+          "domain": "comm",
+          "mapping": "M0_contig",
+          "budget": "B1026",
+          "tasks": [
+            "Task_A",
+            "Task_B"
+          ]
+        },
+        {
+          "domain": "cremad",
+          "mapping": "G0_valence_arousal",
+          "budget": "B_full",
+          "tasks": [
+            "Task_A",
+            "Task_B"
+          ]
+        }
+      ],
+      "seeds": [
+        42,
+        1027,
+        3407,
+        67,
+        666
+      ],
+      "arm": "MSCR_FULL",
+      "n_cells": 20
+    },
+    "G2_REPLAY": {
+      "description": "exact selected-candidate historical MSCR_FULL replay (historical lr,pen from saved A3-5 npz) with non-perturbing gradient/loss instrumentation",
+      "parity_tolerances": {
+        "lr_pen_epoch": "exact",
+        "logits_max_abs_diff": 1e-05,
+        "temp_diff": 1e-06,
+        "raw_cal_nll_acc_metric_diff": 1e-06,
+        "val_nll_diff": 1e-06
+      },
+      "per_epoch_fields": [
+        "epoch",
+        "lr",
+        "train_total_loss",
+        "train_task_loss",
+        "train_fsr_dom_weighted",
+        "train_fsr_syn_weighted",
+        "train_gate_mean",
+        "train_gate_std",
+        "gate_q10",
+        "gate_q50",
+        "gate_q90",
+        "gate_gt_0.5_frac",
+        "syn_hinge_active_frac",
+        "s1_mean",
+        "s2_mean",
+        "smoothmax_dom_mean",
+        "val_sel_nll",
+        "val_sel_acc",
+        "grad_task_fusion_norm",
+        "grad_dom_fusion_norm",
+        "grad_syn_fusion_norm",
+        "grad_total_fusion_norm",
+        "grad_task_all_norm",
+        "grad_dom_all_norm",
+        "grad_syn_all_norm",
+        "ratio_dom_to_task_fusion",
+        "ratio_syn_to_task_fusion",
+        "cos_task_dom_fusion",
+        "cos_task_syn_fusion",
+        "cos_dom_syn_fusion",
+        "param_update_fusion_norm",
+        "param_update_other_norm",
+        "param_update_total_norm",
+        "fsr_grad_outside_fusion_max"
+      ],
+      "per_batch_fields": [
+        "batch_idx",
+        "batch_size",
+        "train_total_loss",
+        "task_loss",
+        "weighted_dom",
+        "weighted_syn",
+        "gate_mean",
+        "gate_gt_0.5_frac",
+        "syn_active_frac",
+        "grad_task_fusion_norm",
+        "grad_dom_fusion_norm",
+        "grad_syn_fusion_norm",
+        "cos_task_dom_fusion",
+        "cos_task_syn_fusion",
+        "param_update_fusion_norm",
+        "param_update_other_norm"
+      ],
+      "gradient_vectors": "all parameters for task; FSR gradients restricted to fusion trunk+cls_head; report both all-parameter and fusion-parameter norms/cosines; verify FSR gradient outside fusion is <=1e-12"
+    },
+    "G2_RESPONSE": {
+      "description": "penalty-response curves on same 20 cells; fixed lr=historical selected lr; gated MSCR_FULL base",
+      "scales": [
+        0.0,
+        0.25,
+        0.5,
+        1.0,
+        2.0,
+        4.0,
+        8.0,
+        16.0,
+        32.0,
+        64.0
+      ],
+      "record": "per-epoch train/val losses, gate/hinge, selected epoch, val_sel NLL at each scale; scale=historical pen must match historical replay parity",
+      "n_fits": 200
+    },
+    "G2_BATCH_SENS": {
+      "description": "seed42 4 representative cells, fixed historical lr/pen MSCR_FULL, diagnostic batch-order/batch-size variants (no retuning)",
+      "variants": [
+        "batch_order_alt1 (batch_gen seed+110003)",
+        "batch_order_alt2 (batch_gen seed+120003)",
+        "batch_size_128",
+        "batch_size_512"
+      ],
+      "n_fits": 16
+    },
+    "checkpoint_vs_training": "Per-epoch diagnostics are training dynamics. Separately compute checkpoint diagnostics on val_sel/val_cal/eval from the frozen selected checkpoint (gate/hinge/sensitivity terms computed on clean features; labels not used for selection).",
+    "investigations": [
+      "CREMA-D Task-B epoch-1 selection",
+      "upper-grid saturation",
+      "batch-order/batch-size effects and per-batch gradient/loss dispersion",
+      "convergence and learning-rate selection",
+      "train/validation gaps"
+    ]
+  },
+  "gate3_recovery": {
+    "historical_reference_arms": [
+      "VANILLA",
+      "MSCR_FULL",
+      "INTACT_L2"
+    ],
+    "new_arms": {
+      "MSCR_UNGATED": {
+        "base_cfg": {
+          "lambda_dom": 0.02,
+          "lambda_syn": 0.03,
+          "margin": 0.05,
+          "tau_dom": 10.0,
+          "use_gate": false,
+          "gate_kappa": 5.0,
+          "gate_tau": 1.5,
+          "num_samples": 6,
+          "start_epoch": 1,
+          "end_epoch": 20,
+          "use_fsr": true
+        },
+        "penalty_grid": [
+          0.25,
+          0.5,
+          1.0,
+          2.0,
+          4.0,
+          8.0,
+          16.0
+        ],
+        "tuning_fits_per_cell": 14
+      },
+      "MSCR_RELEASED": {
+        "base_cfg": {
+          "lambda_dom": 0.02,
+          "lambda_syn": 0.05,
+          "margin": 0.05,
+          "tau_dom": 10.0,
+          "use_gate": false,
+          "gate_kappa": 5.0,
+          "gate_tau": 1.2,
+          "num_samples": 6,
+          "start_epoch": 3,
+          "end_epoch": 12,
+          "use_fsr": true
+        },
+        "penalty_grid": [
+          0.25,
+          0.5,
+          1.0,
+          2.0,
+          4.0,
+          8.0,
+          16.0
+        ],
+        "tuning_fits_per_cell": 14,
+        "documented_adaptations": "official released CREMA-D config gate=false,lambda_syn=0.05,tau_gate=1.2,epochs3-12; optimizer/batch/encoder/architecture remain benchmark-matched for controlled attribution"
+      },
+      "MSCR_EXT": {
+        "base_cfg": {
+          "lambda_dom": 0.02,
+          "lambda_syn": 0.03,
+          "margin": 0.05,
+          "tau_dom": 10.0,
+          "use_gate": true,
+          "gate_kappa": 5.0,
+          "gate_tau": 1.5,
+          "num_samples": 6,
+          "start_epoch": 1,
+          "end_epoch": 20,
+          "use_fsr": true
+        },
+        "penalty_grid": [
+          0.25,
+          0.5,
+          1.0,
+          2.0,
+          4.0,
+          8.0,
+          16.0,
+          32.0,
+          64.0
+        ],
+        "tuning_fits_per_cell": 18,
+        "extra": "save per-candidate val_nll/epoch and also evaluate restricted-7-grid selection (no retrain) as tuning-matched sensitivity"
+      },
+      "L2_FUSION_EP": {
+        "penalty_definition": "task_loss + pen*0.5*mean_d(sum(fuse(z1.detach(),z2.detach())**2, dim=d)) when 1<=epoch<=20 inclusive; task_loss only otherwise",
+        "penalty_grid": [
+          1e-05,
+          0.0001,
+          0.001,
+          0.01,
+          0.1,
+          1.0,
+          10.0
+        ],
+        "tuning_fits_per_cell": 14,
+        "routing": "fusion trunk+cls_head only; encoders/unimodal heads task CE only"
+      },
+      "L2_FUSION_ALL": {
+        "penalty_definition": "same fusion-only detached-feature L2 penalty active every training epoch (including all epochs until early stop)",
+        "penalty_grid": [
+          1e-05,
+          0.0001,
+          0.001,
+          0.01,
+          0.1,
+          1.0,
+          10.0
+        ],
+        "tuning_fits_per_cell": 14,
+        "routing": "fusion trunk+cls_head only"
+      }
+    },
+    "matched_controls": "same MSCRModel, task supervision, batch order/RNG seed, early stopping, calibration, and lr grid for all arms; 7-scale arms have 14 fits/cell matching historical MSCR_FULL/INTACT_L2; EXT has 18 fits/cell and restricted-7 matched sensitivity; zero-penalty parity and gradient-routing checks required before training",
+    "scope": {
+      "primary_cells": {
+        "domains": [
+          "comm:B1026:M0_contig",
+          "comm:B1026:M1_strided",
+          "cremad:B_full:G0_valence_arousal",
+          "cremad:B_full:G1_approach_withdraw",
+          "cremad:B_full:G2_valence_split_alt"
+        ],
+        "tasks": [
+          "Task_A",
+          "Task_B"
+        ],
+        "seeds": [
+          42,
+          1027,
+          3407,
+          67,
+          666
+        ],
+        "cells_per_arm": 50,
+        "arms": 5,
+        "total_primary_cells": 250
+      },
+      "secondary_cells": {
+        "domains": [
+          "comm:B8190:M0_contig",
+          "comm:B8190:M1_strided"
+        ],
+        "tasks": [
+          "Task_A",
+          "Task_B"
+        ],
+        "seeds": [
+          42,
+          1027,
+          3407,
+          67,
+          666
+        ],
+        "cells_per_arm": 20,
+        "arms": 5,
+        "total_secondary_cells": 100
+      },
+      "save_seed42_weights": true,
+      "save_all_candidate_metadata": true,
+      "total_planned_fits": 5180,
+      "no_eval_driven_adaptation": true
+    }
+  },
+  "gate4_noise_sensitivity": {
+    "historical_reference": "A3-4R g3_noise sigma {0,0.5,1,1.5,2}, B8190, mappings M0/M1, tasks A/B, models NL_ADD/CONCAT, seeds5; audit sigma {0,1,2} and reconstruct all sigma for slope; original preserved.",
+    "HIST_REPLAY": {
+      "description": "seed42 M0_contig, tasks A/B, models NL_ADD/CONCAT, sigma {0,1,2}; exact historical occurrence-level RNG corruption, retrain to verify parity",
+      "n_cells": 12,
+      "fits_per_cell": 2
+    },
+    "new_conditions": {
+      "domain": "comm B8190",
+      "mappings": [
+        "M0_contig",
+        "M1_strided"
+      ],
+      "tasks": [
+        "Task_A",
+        "Task_B"
+      ],
+      "models": [
+        "NL_ADD",
+        "CONCAT"
+      ],
+      "sigmas": [
+        0.0,
+        1.0,
+        2.0
+      ],
+      "seeds": [
+        42,
+        1027,
+        3407,
+        67,
+        666
+      ],
+      "n_cells_per_condition": 60,
+      "fits_per_cell": 2,
+      "OCC_SHARED": {
+        "description": "occurrence-level i.i.d. Gaussian noise in clean-train-standardized units; base standard-normal tensors drawn once per (seed,mapping) with seed 20263600+seed*101+(0 if M0 else 5000), shared across sigma (x_noisy=x_clean+sigma*z)",
+        "variance_scale": "none (historical variance inflation 1+sigma^2)"
+      },
+      "IMG_SHARED": {
+        "description": "image-level Gaussian noise: one base N(0,1) 512-d vector per unique image index in each pool (train/test), shared across all pair occurrences and across sigma; base rng seed 20263700+seed*103+(0 if M0 else 7000); x_noisy(row)=x_clean(row)+sigma*z_image[image_id]",
+        "noise_unit": "image id (modality-agnostic same feature vector pool)"
+      },
+      "STDVAR": {
+        "description": "occurrence-level shared-base noise as OCC_SHARED, then divide all corrupted features by sqrt(1+sigma^2) to preserve standardized marginal variance (identity at sigma=0)",
+        "noise_unit": "occurrence; variance-normalized"
+      }
+    },
+    "training": "same A3-4R Gate3 recipe: vanilla CE (pen0), NL_ADD/CONCAT, lr grid [1e-3,3e-3], batch256, max100, patience20, seed=run_seed=seed; select on val_sel (v1/v2) NLL; eval test e1/e2; no calibration used in historical noise protocol",
+    "record": "logits_ev,y_ev,raw_nll,raw_acc,lr,selected epoch, val_sel_nll, val_acc, train_nll_at_selected, train_acc_at_selected, per-epoch train/val curves for selected candidate, per-candidate summary; save seed42 state_dicts",
+    "parity": "HIST_REPLAY must match historical saved sigma0/1/2 files (lr/epoch exact; logits max diff <=1e-5; raw_nll/acc <=1e-6) before new conditions accepted",
+    "n_new_cells": 180,
+    "n_parity_cells": 12,
+    "n_total_fits_new_parity": 384,
+    "metrics": "D_arch(sigma,condition) per seed averaged mappings; paired slopes across sigma {0,1,2} (per seed regression on centered sigma), sigma2-sigma0 drop; paired differences condition-historical; train/val gaps; convergence(selected epoch); accuracy"
+  },
+  "inference_and_multiplicity": {
+    "units": {
+      "comm": "5 paired generation pools (SEEDS), mappings averaged within seed, df=4",
+      "cremad": "14 unseen development_assess speakers, seeds/mappings averaged within speaker, df=13"
+    },
+    "nll_estimand": "mean eval NLL from saved logits; cal_nll = NLL(logits/T) with T fit on val_cal only",
+    "G_t": "NLL(VANILLA)_t - NLL(METHOD)_t",
+    "D_method": "G_B - G_A",
+    "improvement_vs_hist": "G_t(M vs HIST_MSCR)=NLL(HIST_MSCR)_t - NLL(M)_t; D_diff=D(M)-D(HIST_MSCR)",
+    "stats": "paired t, two-sided p, Bonferroni p/CI within prespecified family, TOST equivalence margin +/-0.01 nats (or nats/sigma for noise slope), one-sided noninferiority",
+    "families": {
+      "F1_recovery_ext_comm_B1026_raw": {
+        "domain": "comm",
+        "budget": "B1026",
+        "metric": "raw_nll",
+        "arm": "MSCR_EXT",
+        "contrasts": [
+          "G_B vs VANILLA",
+          "D vs VANILLA",
+          "R_NLL_B vs HIST_MSCR",
+          "R_D vs HIST_MSCR"
+        ],
+        "m_bonf": 4
+      },
+      "F2_recovery_ungated_comm_B1026_raw": {
+        "domain": "comm",
+        "budget": "B1026",
+        "metric": "raw_nll",
+        "arm": "MSCR_UNGATED",
+        "contrasts": [
+          "G_B vs VANILLA",
+          "D vs VANILLA",
+          "R_NLL_B vs HIST_MSCR",
+          "R_D vs HIST_MSCR"
+        ],
+        "m_bonf": 4
+      },
+      "F3_recovery_ext_cremad_Bfull_raw": {
+        "domain": "cremad",
+        "budget": "B_full",
+        "metric": "raw_nll",
+        "arm": "MSCR_EXT",
+        "contrasts": [
+          "G_B vs VANILLA",
+          "D vs VANILLA",
+          "R_NLL_B vs HIST_MSCR",
+          "R_D vs HIST_MSCR"
+        ],
+        "m_bonf": 4
+      },
+      "F4_recovery_ungated_cremad_Bfull_raw": {
+        "domain": "cremad",
+        "budget": "B_full",
+        "metric": "raw_nll",
+        "arm": "MSCR_UNGATED",
+        "contrasts": [
+          "G_B vs VANILLA",
+          "D vs VANILLA",
+          "R_NLL_B vs HIST_MSCR",
+          "R_D vs HIST_MSCR"
+        ],
+        "m_bonf": 4
+      },
+      "F5_routing_l2_comm_B1026_raw": {
+        "domain": "comm",
+        "budget": "B1026",
+        "metric": "raw_nll",
+        "contrasts": [
+          "L2_FUSION_EP vs VANILLA G_B,D",
+          "L2_FUSION_ALL vs VANILLA G_B,D",
+          "L2_FUSION_EP vs HIST_INTACT_L2 R_NLL_B,R_D",
+          "L2_FUSION_ALL vs HIST_INTACT_L2 R_NLL_B,R_D",
+          "L2_FUSION_ALL vs L2_FUSION_EP R_NLL_B,R_D"
+        ],
+        "m_bonf": 10
+      },
+      "F6_released_comm_B1026_raw": {
+        "domain": "comm",
+        "budget": "B1026",
+        "metric": "raw_nll",
+        "arm": "MSCR_RELEASED",
+        "contrasts": [
+          "G_B vs VANILLA",
+          "D vs VANILLA",
+          "R_NLL_B vs HIST_MSCR",
+          "R_D vs HIST_MSCR"
+        ],
+        "m_bonf": 4
+      },
+      "F7_secondary_comm_B8190_raw": {
+        "domain": "comm",
+        "budget": "B8190",
+        "metric": "raw_nll",
+        "arms": [
+          "MSCR_EXT",
+          "MSCR_UNGATED",
+          "MSCR_RELEASED",
+          "L2_FUSION_EP",
+          "L2_FUSION_ALL"
+        ],
+        "contrasts": "same four per arm vs VANILLA/HIST_MSCR (or HIST_INTACT_L2 for fusion L2)",
+        "m_bonf": 20
+      },
+      "F8_secondary_cremad_Bfull_cal": {
+        "domain": "cremad",
+        "budget": "B_full",
+        "metric": "cal_nll",
+        "arms": [
+          "MSCR_EXT",
+          "MSCR_UNGATED"
+        ],
+        "contrasts": "G_B,D,R_NLL_B,R_D per arm",
+        "m_bonf": 8
+      },
+      "F9_secondary_l2_cremad_raw_cal": {
+        "domain": "cremad",
+        "budget": "B_full",
+        "metrics": [
+          "raw_nll",
+          "cal_nll"
+        ],
+        "contrasts": "L2_FUSION_EP/ALL vs VANILLA and HIST_INTACT_L2",
+        "m_bonf": 12
+      },
+      "F10_noise_conditions": {
+        "domain": "comm",
+        "budget": "B8190",
+        "metric": "noise",
+        "contrasts": [
+          "for each condition OCC_SHARED,IMG_SHARED,STDVAR vs HIST: delta D_arch(sigma=1), delta D_arch(sigma=2), delta slope"
+        ],
+        "m_bonf": 9
+      },
+      "F11_noise_semantics": {
+        "domain": "comm",
+        "budget": "B8190",
+        "metric": "noise",
+        "contrasts": [
+          "IMG_SHARED vs OCC_SHARED delta D(sigma1),delta D(sigma2),delta slope",
+          "STDVAR vs OCC_SHARED delta D(sigma1),delta D(sigma2),delta slope"
+        ],
+        "m_bonf": 6
+      }
+    },
+    "other_secondary_metrics": "accuracy, macro-F1, ECE, temperature, conditional recovery, calibration NLL reported; nominal CIs exploratory unless registered in above families",
+    "equivalence_rule": "Equivalent only if TOST p_bonf<0.05 at margin +/-0.01 (nats or nats/sigma); nonsignificance is never reported as equivalence"
+  },
+  "decision_criteria": {
+    "implementation_defects": "NO_IMPLEMENTATION_DEFECT if Gate0 verified and all parity checks pass; MATERIAL_DEFECT_STOP if any parity fails materially",
+    "gate_underutilization": {
+      "GATE_UNDERUTILIZATION_RECOVERS": "in >=1 primary domain (comm B1026 raw or cremad B_full raw), UNGATED vs HIST_MSCR has R_NLL_B or R_D mean>0 with p_bonf<0.05 in F2/F4",
+      "GATE_UNDERUTILIZATION_HARMFUL": "in >=1 primary domain, UNGATED vs HIST_MSCR has R_NLL_B or R_D mean<0 with p_bonf<0.05",
+      "GATE_UNDERUTILIZATION_EQUIVALENT_INACTIVE": "both R_NLL_B and R_D TOST-equivalent within +/-0.01 in both primary domains and no harmful/recovery signal",
+      "else": "GATE_UNDERUTILIZATION_INCONCLUSIVE"
+    },
+    "grid_limitation": {
+      "GRID_LIMITATION_RECOVERS": "in >=1 primary domain, MSCR_EXT vs HIST_MSCR has R_NLL_B or R_D mean>0 with p_bonf<0.05 in F1/F3; report scale>=32 selection frequency",
+      "GRID_LIMITATION_HARMFUL": "significant negative R_NLL_B or R_D in >=1 domain",
+      "GRID_LIMITATION_EQUIVALENT_ON_GRID": "both full-9 EXT contrasts TOST-equivalent in both domains; restricted-7 matches HIST by construction",
+      "else": "GRID_LIMITATION_INCONCLUSIVE"
+    },
+    "routing_schedule": "ROUTING_SCHEDULE_EFFECT_SIGNIFICANT if any F5 contrast p_bonf<0.05; direction/which contrast reported; otherwise NO_SIGNIFICANT_ROUTING_SCHEDULE_EFFECT (not equivalence unless TOST) or TOST_EQUIVALENT_IF_ALL_CORE_CONTRASTS_TOST",
+    "calibration": "CALIBRATION_ROBUST if raw recovery significant in F1/F2/F3/F4 and corresponding cal_nll difference same sign with p<0.05; CALIBRATION_EXPLAINS_RAW_GAIN if raw significant but cal not significant/sign flips or TOST-equivalent; else CALIBRATION_INCONCLUSIVE",
+    "optimization_degradation": "OPTIMIZATION_DEGRADATION_DOCUMENTED if historical/new selected epoch=1 fraction>=0.5 or median selected epoch<=2 for a primary task/condition; report train/val gaps and learning-rate distribution; descriptive, no causal claim beyond replay",
+    "representation_attenuation": {
+      "ATTENUATION_PERSISTS": "OCC_SHARED and HIST have D_arch(sigma=0)>0 with CI lower>0 and negative slope CI upper<0",
+      "VARIANCE_INFLATION_CONTRIBUTES": "STDVAR vs HIST delta slope>0 or delta D(sigma2)>0 with p_bonf<0.05 in F11/F10",
+      "IMAGE_SEMANTICS_DIFFER": "IMG_SHARED vs OCC_SHARED delta slope or delta D(sigma1/2) p_bonf<0.05",
+      "else": "NOISE_SENSITIVITY_INCONCLUSIVE"
+    },
+    "residual_uncertainty": "all nonsignificant/equivocal results reported with CIs; no significance-as-equivalence; historical limitations preserved"
+  },
+  "resource_budget": {
+    "caps": {
+      "max_concurrent_gpus": 2,
+      "gpu_a6000_hours": 16.0,
+      "cpu_core_hours": 60.0,
+      "storage_gib": 6.0,
+      "datasets": 0,
+      "installs": 0,
+      "backbone_training": 0
+    },
+    "estimated": {
+      "gate2_gpu_hours": 2.0,
+      "gate3_gpu_hours": 9.0,
+      "gate4_gpu_hours": 2.0,
+      "total_gpu_hours_estimate": 13.0,
+      "cpu_core_hours_estimate": 30.0,
+      "storage_gib_estimate": 0.3,
+      "planned_slurm": {
+        "shards": 2,
+        "gpus_per_job": 1,
+        "cpus_per_task": 2,
+        "mem_gib": 32,
+        "max_concurrent_gpus": 2
+      }
+    }
+  },
+  "outputs": {
+    "scripts": [
+      "a3_6r_gate0_audit.py",
+      "a3_6r_gate1_fidelity.py",
+      "a3_6r_gate2.py",
+      "a3_6r_gate3.py",
+      "a3_6r_gate4.py",
+      "a3_6r_verify.py"
+    ],
+    "reports": [
+      "A3_6R_GATE0_AUDIT_REPORT.md",
+      "A3_6R_GATE2_DIAGNOSTICS_REPORT.md",
+      "A3_6R_GATE3_RECOVERY_REPORT.md",
+      "A3_6R_GATE4_NOISE_REPORT.md",
+      "A3_6R_SCIENTIFIC_REPORT.md"
+    ],
+    "tables": [
+      "A3_6R_AGGREGATE_TABLES.md",
+      "A3_6R_AGGREGATE_TABLES.csv"
+    ],
+    "receipts_glob": "receipts/A3_6R_*.json",
+    "private_stage": "acmmm-data/paper_a-a3_6r"
+  }
+}

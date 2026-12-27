@@ -1,0 +1,67 @@
+{
+  "schema_version": "paper_a_a3_6r_analysis_addendum_preoutcome_v1",
+  "status": "FROZEN_BEFORE_GATE3_AND_GATE4_OUTCOMES",
+  "date": "2026-12-27",
+  "frozen_protocol_sha256": "831ea090946e4f7c89b42d75bd9ac521d23382443bf042fa840cf0f30459842a",
+  "note": "Pre-outcome clarification of frozen A3-6R protocol: exact contrast formulas/directions, F9 12-contrast resolution, decision-rule precedence, and Gate 4 factorized cell/fit count correction. No Gate-3 or Gate-4 outcome has been inspected when this addendum is frozen (only partial Gate-2 diagnostics were running).",
+  "contrast_definitions": {
+    "per_unit_metric": "comm units = 5 seeds (mappings averaged within seed); cremad units = 14 unseen development_assess speakers (seeds and mappings averaged within speaker); NLL from saved logits; cal_nll uses saved/source_assess-fitted temperature.",
+    "G_B": "NLL_arm_metric(ref='VANILLA', task=Task_B) - NLL_arm_metric(arm, task=Task_B); positive = arm lower NLL (better).",
+    "G_A": "NLL(VANILLA,Task_A) - NLL(arm,Task_A); positive = arm better on Task_A.",
+    "D": "G_B - G_A; positive = arm's Task_B advantage exceeds Task_A advantage relative to VANILLA.",
+    "R_NLL_B": "NLL(metric_ref,Task_B) - NLL(metric_arm,Task_B); positive = arm lower NLL than reference on Task_B.",
+    "R_D": "D(arm vs VANILLA) - D(ref vs VANILLA) = R_NLL_B - R_NLL_A; positive = arm improves Task_B selectivity more than reference.",
+    "direction_phrase_X_vs_Y": "X is the evaluated arm and Y is the reference; R_NLL_B = NLL(Y,B)-NLL(X,B), R_D = D(X)-D(Y)."
+  },
+  "family_resolution": {
+    "F1_F2_F3_F4_F6": "4 contrasts each: G_B vs VANILLA, D vs VANILLA, R_NLL_B vs HIST_MSCR, R_D vs HIST_MSCR.",
+    "F5": "10 contrasts: [L2_FUSION_EP G_B vs VANILLA, L2_FUSION_EP D vs VANILLA, L2_FUSION_ALL G_B vs VANILLA, L2_FUSION_ALL D vs VANILLA, L2_FUSION_EP R_NLL_B vs HIST_INTACT_L2, L2_FUSION_EP R_D vs HIST_INTACT_L2, L2_FUSION_ALL R_NLL_B vs HIST_INTACT_L2, L2_FUSION_ALL R_D vs HIST_INTACT_L2, L2_FUSION_ALL R_NLL_B vs L2_FUSION_EP, L2_FUSION_ALL R_D vs L2_FUSION_EP].",
+    "F7": "five arms x four contrasts = 20: EXT/UNGATED/RELEASED use R_* vs HIST_MSCR; L2_FUSION_EP/L2_FUSION_ALL use R_* vs HIST_INTACT_L2; all use G_B,D vs VANILLA.",
+    "F8": "arms MSCR_EXT and MSCR_UNGATED x 4 contrasts (G_B,D vs VANILLA; R_NLL_B,R_D vs HIST_MSCR) on cremad B_full cal_nll = 8.",
+    "F9": "Frozen m_bonf=12 ambiguity resolved pre-outcome: 2 fusion arms x 2 metrics (raw,cal) x 3 prespecified contrasts [G_B vs VANILLA, R_NLL_B vs HIST_INTACT_L2, R_D vs HIST_INTACT_L2] = 12. The omitted D vs VANILLA contrasts are reported exploratory/unadjusted.",
+    "F10": "9 contrasts: each of OCC_SHARED, IMG_SHARED, STDVAR vs HIST for delta_D_arch(sigma=1), delta_D_arch(sigma=2), delta_slope; delta = condition - reference.",
+    "F11": "6 contrasts: [IMG_SHARED vs OCC_SHARED, STDVAR vs OCC_SHARED] x [delta_D_arch(sigma=1), delta_D_arch(sigma=2), delta_slope]; delta = first - second."
+  },
+  "statistics": {
+    "paired_t": "two-sided paired t on unit-level vectors; df = n_units-1 (4 for comm, 13 for cremad).",
+    "bonferroni": "p_two_bonf = min(1, m_bonf * p_two); CI95_bonf uses t_{1-0.05/(2*m_bonf),df}.",
+    "noninferiority": "one-sided p_noninf_bonf = min(1, m_bonf * (1 - CDF((mean+0.01)/se))) for margin -0.01 (nats or nats/sigma).",
+    "tost": "p_lo = 1-CDF((mean+0.01)/se), p_hi = CDF((mean-0.01)/se); tost_p_bonf = min(1,m_bonf*max(p_lo,p_hi)); equiv_bonf = tost_p_bonf < 0.05. Nonsignificance is never reported as equivalence."
+  },
+  "decision_rule_details": {
+    "gate_underutilization": "Flags from F2 (comm B1026 raw) and F4 (cremad B_full raw) MSCR_UNGATED R_NLL_B / R_D contrasts: recovery flag if any mean>0 and p_two_bonf<0.05; harmful flag if any mean<0 and p_two_bonf<0.05. Precedence (conservative): HARMFUL if harmful flag anywhere; else RECOVERS if recovery flag anywhere; else EQUIVALENT_INACTIVE if both R_NLL_B and R_D are TOST-equivalent in both primary domains; else INCONCLUSIVE.",
+    "grid_limitation": "Same precedence using F1/F3 MSCR_EXT R_NLL_B / R_D contrasts; EQUIVALENT_ON_GRID if all four R_B/R_D contrasts (2 domains x 2 kinds) TOST-equivalent. Report frequency of selected scale >=32 and restricted-7 selection parity to historical MSCR_FULL.",
+    "routing_schedule": "If any F5 contrast p_two_bonf<0.05 -> ROUTING_SCHEDULE_EFFECT_SIGNIFICANT (all significant contrasts listed with direction). Else if all 10 F5 contrasts equiv_bonf -> TOST_EQUIVALENT_IF_ALL_CORE_CONTRASTS_TOST; else NO_SIGNIFICANT_ROUTING_SCHEDULE_EFFECT (NOT equivalence unless all TOST).",
+    "calibration": "Raw recovery contrasts = significant (mean>0, p_two_bonf<0.05) R_NLL_B or R_D contrasts vs HIST_MSCR in F1-F4. For each, compute the identical contrast on cal_nll with the same family m_bonf. ROBUST iff all significant raw recovery contrasts have cal counterparts same sign (mean>0) and p_two_bonf<0.05; EXPLAINS_RAW_GAIN iff any such cal counterpart is non-significant, non-positive sign, or TOST-equivalent; else INCONCLUSIVE.",
+    "optimization_degradation": "Descriptive flag true if any primary task/condition group (n>=5 cells) has selected-epoch-1 fraction >=0.5 OR median selected epoch <=2. Groups include historical A3-5 arms, Gate-3 new arms, Gate-4 noise conditions/sigmas, and Gate-2 response scales; report train/val NLL gaps, selected-epoch and lr distributions. No causal claim beyond replay.",
+    "representation_attenuation": "ATTENUATION_PERSISTS iff BOTH OCC_SHARED and HIST have D_arch(sigma=0) mean>0 with nominal 95% CI lower>0 AND sigma{0,1,2} paired slope mean<0 with nominal 95% CI upper<0 (m_bonf=1 for this descriptive criterion; F10/F11 give Bonferroni inference). VARIANCE_INFLATION_CONTRIBUTES iff any STDVAR contrast (vs HIST in F10 or vs OCC_SHARED in F11) for delta_slope or delta_D(sigma=2) has mean>0 and p_two_bonf<0.05. IMAGE_SEMANTICS_DIFFER iff any IMG_SHARED vs OCC_SHARED F11 contrast (delta_slope or delta_D(sigma1/2)) has p_two_bonf<0.05 (direction reported)."
+  },
+  "gate4_design_count_correction": {
+    "frozen_protocol_reported": {
+      "n_new_cells": 180,
+      "n_parity_cells": 12,
+      "fits_per_cell": 2,
+      "n_total_fits_new_parity": 384
+    },
+    "factorized_design_actual": {
+      "conditions": 3,
+      "seeds": 5,
+      "mappings": 2,
+      "tasks": 2,
+      "models": 2,
+      "sigmas": 3,
+      "parity_seeds": 1
+    },
+    "corrected_counts": {
+      "new_cells": 360,
+      "parity_cells": 24,
+      "total_cells": 384,
+      "fits_per_cell": 2,
+      "total_fits": 768
+    },
+    "explanation": "The frozen protocol's cell/fit counts omitted the model factor (2). The factorized design specification (all conditions/5 seeds/2 mappings/2 tasks/2 models/3 sigmas plus 12 parity condition-mapping-task-sigma combinations per model) is retained unchanged; only the arithmetic counts are corrected here before any Gate-4 outcomes exist."
+  },
+  "status_pins": {
+    "protocol_sha256": "831ea090946e4f7c89b42d75bd9ac521d23382443bf042fa840cf0f30459842a"
+  }
+}
