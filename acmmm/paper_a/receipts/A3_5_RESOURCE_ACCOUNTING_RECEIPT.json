@@ -1,0 +1,119 @@
+{
+  "attempts": {
+    "analysis_bug_found_and_fixed": 1,
+    "canceled_preserved": 2,
+    "completed": 3,
+    "slurm_allocations": 5
+  },
+  "cpu_core_hours": {
+    "cap": 60.0,
+    "cpu_only_breakdown_s": {
+      "gate0_verify_s": 250.42,
+      "gate1_fidelity_s": 10.0,
+      "gate2_prepare_s": 5.0,
+      "gate3_analyze_s": 1.68,
+      "gate4_no_replay_attempt_s": 38.31,
+      "tables_s": 1.0
+    },
+    "cpu_only_scripts": 0.0851,
+    "gpu_job_allocated_billing": 24.8622,
+    "ok": true,
+    "total_conservative": 24.9473
+  },
+  "gpu_a6000_hours": {
+    "canceled_first_attempts": 1.7806,
+    "cap": 12.0,
+    "completed_training": 4.3767,
+    "ok": true,
+    "total": 6.2156,
+    "verifier": 0.0583
+  },
+  "jobs": [
+    {
+      "cpus": 4,
+      "elapsed": "00:53:25",
+      "exit": "0:0",
+      "gpu": "1x A6000",
+      "jobid": "15536775",
+      "name": "a3_5_s0",
+      "note": "first shard canceled to rebalance cells after progress check; 86 completed cells preserved",
+      "state": "CANCELLED"
+    },
+    {
+      "cpus": 4,
+      "elapsed": "00:53:25",
+      "exit": "0:0",
+      "gpu": "1x A6000",
+      "jobid": "15536776",
+      "name": "a3_5_s1",
+      "note": "first shard canceled to rebalance cells after progress check",
+      "state": "CANCELLED"
+    },
+    {
+      "cpus": 4,
+      "elapsed": "02:10:37",
+      "exit": "0:0",
+      "gpu": "1x A6000",
+      "jobid": "15537235",
+      "name": "a3_5r_s0",
+      "note": "resumed balanced shard 0",
+      "state": "COMPLETED"
+    },
+    {
+      "cpus": 4,
+      "elapsed": "02:11:59",
+      "exit": "0:0",
+      "gpu": "1x A6000",
+      "jobid": "15537236",
+      "name": "a3_5r_s1",
+      "note": "resumed balanced shard 1",
+      "state": "COMPLETED"
+    },
+    {
+      "cpus": 4,
+      "elapsed": "00:03:30",
+      "exit": "0:0",
+      "gpu": "1x A6000",
+      "jobid": "15539099",
+      "name": "a3_5_verify",
+      "note": "zero-import Gate 4 verifier with 8 representative fit replays",
+      "state": "COMPLETED"
+    }
+  ],
+  "max_concurrent_gpus": 2,
+  "notes": "CPU core-hours conservatively count 4 allocated CPUs x elapsed wall time for every GPU allocation including the two canceled first-attempt shards, plus CPU-only audit/analysis time. All temporary tamper copies deleted; no datasets downloaded; no packages installed.",
+  "peak_ram_gib": {
+    "cap": 64.0,
+    "cpu_scripts_peak_rss_gib": 0.7423,
+    "gpu_jobs_allocated": 32.0,
+    "ok": true
+  },
+  "reference_transfer": {
+    "cap_bytes": 31457280,
+    "datasets_downloaded": 0,
+    "official_repo_apparent_bytes": 10030921,
+    "packages_installed": 0,
+    "paper_pdf_plus_txt_bytes": 2056968,
+    "total_apparent_bytes": 12087889,
+    "within_cap": true
+  },
+  "resource_caps": {
+    "a6000_gpu_hours": 12.0,
+    "cpu_core_hours": 60.0,
+    "max_concurrent_gpus": 2,
+    "ram_gib": 64.0,
+    "storage_gib": 6.0
+  },
+  "schema_version": "paper_a_a3_5_resource_accounting_v1",
+  "status": "A3_5_RESOURCES_WITHIN_CAPS",
+  "storage": {
+    "cap_gib": 6.0,
+    "ok": true,
+    "private_stage_apparent_bytes": 91800874,
+    "public_new_files_bytes": 227379,
+    "public_receipts_bytes": 345950,
+    "temporary_tamper_copies_deleted": true,
+    "total_new_bytes": 92374203,
+    "total_new_gib": 0.086
+  }
+}

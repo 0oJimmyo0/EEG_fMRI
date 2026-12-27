@@ -1,0 +1,398 @@
+{
+  "schema_version": "paper_a_a3_5_frozen_protocol_v1",
+  "status": "FROZEN_BEFORE_NEW_OUTCOMES",
+  "date": "2026-12-26",
+  "branch": "codex/acmmm-audit",
+  "starting_head": "9bfe01141e5940da679ff3b5ef366f4a6ba7472a",
+  "SEEDS": [
+    42,
+    1027,
+    3407,
+    67,
+    666
+  ],
+  "comm_pool_map": {
+    "42": "seed42",
+    "1027": "seed1042",
+    "3407": "seed2042",
+    "67": "seed3042",
+    "666": "seed4042"
+  },
+  "official_references": {
+    "MSCR": {
+      "url": "https://github.com/chenxinyu991-collab/MSCR",
+      "commit": "bba18bae0090819062a30e8b9517f2a141ca41f5",
+      "paper": "arXiv:2610.24395v2 (NeurIPS 2026)"
+    },
+    "SynIB": {
+      "url": "https://github.com/kkontras/SynIB",
+      "commit": "3f3d3b86b7487a51175fe362e3b911ddd4c06e16"
+    },
+    "CoMM": {
+      "url": "https://github.com/Duplums/CoMM",
+      "commit": "f1fc87f889892ac6d61ee31659e0f1c46c249d58"
+    },
+    "PID": {
+      "url": "https://github.com/pliang279/PID",
+      "commit": "a4d9eef88a389da8ac75bd6376c76404988332d0"
+    }
+  },
+  "gate1_fidelity_status": "A3_5_GATE1_FIDELITY_VERIFIED",
+  "gate1_receipt_sha256": "ff0f7eea093de9de5b11094a4dad4a4249237f32327fc602f5ba1fb8ea82c45a",
+  "domains": {
+    "comm": {
+      "description": "CoMM Trifeatures raw 512-d resnet18 pooled features; corrected A3-2R perm_no_self paired Task A/B constructions; A3-4R image-disjoint val_sel/val_cal design",
+      "manifests": "acmmm-data/paper_a-a3_2r/manifests/perm_no_self_{pool}_{mapping}.npz",
+      "features": "acmmm-data/paper_a-a2s4/features/{pool}/resnet18_imagenet1k_v1_pooled_features.npz",
+      "mappings": [
+        "M0_contig",
+        "M1_strided"
+      ],
+      "budgets": [
+        "B1026",
+        "B8190"
+      ],
+      "tasks": [
+        "Task_A",
+        "Task_B"
+      ],
+      "n_eval_pairs": 1800,
+      "standardization": "train feature mean/std over manifest fit_imgs (per seed,mapping,pool), applied to train/val/eval",
+      "val_split_rule": "union of validation image IDs from manifest v1/v2; numpy default_rng(20263499 + seed*31 + (0 if M0_contig else 777)).permutation; first half images=val_sel, second half=val_cal; val_sel pairs require both images in sel, val_cal pairs require both in cal; zero image overlap asserted",
+      "selection": "joint val_sel NLL early stopping/HP selection",
+      "calibration": "temperature scaling fit on val_cal joint logits only (minimize_scalar bounded [-2,3] exp param, xatol=1e-10); no eval labels",
+      "inference_unit": "5 paired generation pools SEEDS (mapping averaged within seed); df=4"
+    },
+    "cremad": {
+      "description": "CREMA-D Protocol R existing speaker-disjoint roles; A3-4 manifests; B_full only; all three semantic mappings",
+      "manifests": "acmmm-data/paper_a-a3_4/manifests/seed{seed}_{mapping}.npz",
+      "features": "acmmm-data/paper_a-a1e1a/features/features_v1/{audio,video}/{role}_features.npy (dedup 512-d)",
+      "metadata": "acmmm-data/paper_a-a1e0/derived/authorized_development_metadata_private_v1.csv",
+      "protocol_r": "acmmm-data/paper_a-a1e0r2/role_dataset/protocol_r_role_manifest_private_v1.json",
+      "mappings": [
+        "G0_valence_arousal",
+        "G1_approach_withdraw",
+        "G2_valence_split_alt"
+      ],
+      "budgets": [
+        "B_full"
+      ],
+      "tasks": [
+        "Task_A",
+        "Task_B"
+      ],
+      "roles": {
+        "source_train": "fit (43 speakers, 3870 pairs B_full)",
+        "source_select": "selection/early stop (10 speakers, 900 pairs)",
+        "source_assess": "temperature calibration only (10 speakers, 900 pairs)",
+        "development_assess": "evaluation only (14 unseen speakers, 1260 pairs)"
+      },
+      "standardization": "train feature mean/std over source_train features; applied to all roles",
+      "selection": "joint source_select NLL early stopping/HP selection",
+      "calibration": "temperature scaling fit on source_assess joint logits only (same fitter); eval on development_assess",
+      "inference_unit": "14 unseen development_assess speakers (df=13), seeds/mappings averaged within speaker"
+    }
+  },
+  "arms": {
+    "VANILLA": {
+      "task_loss_weights": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "regularizer": "none",
+      "penalty_grid": [
+        0.0
+      ]
+    },
+    "MSCR_FULL": {
+      "task_loss_weights": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "regularizer": "MSCR",
+      "base_cfg": {
+        "lambda_dom": 0.02,
+        "lambda_syn": 0.03,
+        "margin": 0.05,
+        "tau_dom": 10.0,
+        "use_gate": true,
+        "gate_kappa": 5.0,
+        "gate_tau": 1.5,
+        "num_samples": 6,
+        "start_epoch": 1,
+        "end_epoch": 20,
+        "use_fsr": true
+      },
+      "penalty_grid": [
+        0.25,
+        0.5,
+        1.0,
+        2.0,
+        4.0,
+        8.0,
+        16.0
+      ],
+      "penalty_meaning": "multiplier applied to both base lambdas (preserves official ratio)"
+    },
+    "MSCR_DOM_ONLY": {
+      "task_loss_weights": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "regularizer": "MSCR",
+      "base_cfg": {
+        "lambda_dom": 0.02,
+        "lambda_syn": 0.0,
+        "margin": 0.05,
+        "tau_dom": 10.0,
+        "use_gate": true,
+        "gate_kappa": 5.0,
+        "gate_tau": 1.5,
+        "num_samples": 6,
+        "start_epoch": 1,
+        "end_epoch": 20,
+        "use_fsr": true
+      },
+      "penalty_grid": [
+        0.25,
+        0.5,
+        1.0,
+        2.0,
+        4.0,
+        8.0,
+        16.0
+      ]
+    },
+    "MSCR_SYN_ONLY": {
+      "task_loss_weights": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "regularizer": "MSCR",
+      "base_cfg": {
+        "lambda_dom": 0.0,
+        "lambda_syn": 0.03,
+        "margin": 0.05,
+        "tau_dom": 10.0,
+        "use_gate": true,
+        "gate_kappa": 5.0,
+        "gate_tau": 1.5,
+        "num_samples": 6,
+        "start_epoch": 1,
+        "end_epoch": 20,
+        "use_fsr": true
+      },
+      "penalty_grid": [
+        0.25,
+        0.5,
+        1.0,
+        2.0,
+        4.0,
+        8.0,
+        16.0
+      ]
+    },
+    "INTACT_L2": {
+      "task_loss_weights": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "regularizer": "INTACT_L2",
+      "formula": "task_loss + pen * 0.5 * mean_d(||joint_logits_d||^2) (intact inputs, no variance head)",
+      "penalty_grid": [
+        1e-05,
+        0.0001,
+        0.001,
+        0.01,
+        0.1,
+        1.0,
+        10.0
+      ]
+    }
+  },
+  "architecture": {
+    "encoder_each": "LayerNorm(512 -> 64 -> 64 GELU) per modality, outputs LayerNorm(z1), LayerNorm(z2)",
+    "unimodal_heads": "q1,q2: Linear(64 -> 3) on each modality representation",
+    "fusion": "trunk Linear(128 -> 64) GELU; cls_head Linear(64 -> 3) on concatenated z1,z2",
+    "dropout": 0.0,
+    "matched": "identical architecture, parameter initialization seed, minibatch order, and supervision across all 5 arms",
+    "inference": "joint logits only (cls_head(trunk(cat(z1,z2))))"
+  },
+  "training_recipe": {
+    "optimizer": "AdamW",
+    "lr_grid": [
+      0.001,
+      0.003
+    ],
+    "weight_decay": 0.0001,
+    "batch_size": 256,
+    "max_epochs": 100,
+    "patience": 20,
+    "early_stop_metric": "joint validation NLL (val_sel / source_select)",
+    "early_stop_min_delta": 1e-06,
+    "seeding": "torch.manual_seed(run_seed) and np.random.seed(run_seed) before each candidate fit; run_seed = data seed value; batch_gen=torch.Generator(seed+100003); shuffle_gen=torch.Generator(seed+300003); independent streams; candidate order lr_grid outer x penalty_grid inner; select best val_sel NLL across candidates",
+    "tuning_opportunities": "all regularized arms: 2 lr x 7 penalty candidates = 14 fits/cell; VANILLA: 2 lr x 1 (no penalty) = 2 fits/cell; same candidate ordering and identical model init/batch order per matching (lr,index)",
+    "task_loss_matched": "CE(joint)+CE(u1)+CE(u2) for every arm"
+  },
+  "inference_and_statistics": {
+    "metrics": {
+      "primary_scale": "raw_nll",
+      "secondary": [
+        "cal_nll",
+        "acc",
+        "macro_f1",
+        "ece",
+        "logit_norm",
+        "temp"
+      ]
+    },
+    "nll_definition": "mean over evaluation pairs of (logsumexp(logits)-logit_true); cal_nll uses logits/T fitted on val_cal",
+    "estimands": {
+      "G_t": "NLL(VANILLA)_t - NLL(METHOD)_t",
+      "D_method": "G_B - G_A"
+    },
+    "unit_and_df": {
+      "comm": "5 paired generation pools (seeds), mappings averaged within seed; df=4",
+      "cremad": "14 development_assess speakers, seeds/mappings averaged within speaker; df=13"
+    },
+    "stats": "paired t; two-sided nominal p; Bonferroni p; Bonferroni CI; TOST equivalence at margin +/-0.01 nats; one-sided noninferiority UB; all with stated family m_bonf",
+    "equivalence_margin_nats": 0.01,
+    "alpha": 0.05,
+    "families": {
+      "primary": {
+        "domain": "comm",
+        "budget": "B1026",
+        "metric": "raw_nll",
+        "method": "MSCR_FULL",
+        "estimands": [
+          "D_method",
+          "G_B"
+        ],
+        "m_bonf": 2
+      },
+      "secondary_comm_full": {
+        "domain": "comm",
+        "budget": "B8190",
+        "metric": "raw_nll",
+        "method": "MSCR_FULL",
+        "estimands": [
+          "D_method",
+          "G_B"
+        ],
+        "m_bonf": 2
+      },
+      "secondary_cremad": {
+        "domain": "cremad",
+        "budget": "B_full",
+        "metric": [
+          "raw_nll",
+          "cal_nll"
+        ],
+        "method": "MSCR_FULL",
+        "estimands": [
+          "D_method",
+          "G_B"
+        ],
+        "m_bonf": 4
+      },
+      "secondary_components": {
+        "domain": "comm",
+        "budget": "B1026",
+        "metric": "raw_nll",
+        "methods": [
+          "MSCR_DOM_ONLY",
+          "MSCR_SYN_ONLY"
+        ],
+        "estimands": [
+          "D_method",
+          "G_B"
+        ],
+        "m_bonf": 4
+      },
+      "secondary_l2_primary": {
+        "domain": "comm",
+        "budget": "B1026",
+        "metric": "raw_nll",
+        "contrasts": [
+          "H_B = NLL(INTACT_L2)_B - NLL(MSCR_FULL)_B",
+          "H_D = D_MSCR_FULL - D_INTACT_L2"
+        ],
+        "m_bonf": 2
+      },
+      "secondary_l2_replication": {
+        "domain": "comm",
+        "budget": "B8190",
+        "metric": "raw_nll",
+        "contrasts": [
+          "H_B",
+          "H_D"
+        ],
+        "m_bonf": 2
+      },
+      "secondary_l2_cremad": {
+        "domain": "cremad",
+        "budget": "B_full",
+        "metric": "raw_nll",
+        "contrasts": [
+          "H_B",
+          "H_D"
+        ],
+        "m_bonf": 2
+      }
+    },
+    "secondary_metrics_reporting": "accuracy, macro-F1, ECE, calibrated NLL, logit norm, conditional recovery (joint accuracy on samples where both unimodal heads are wrong), component diagnostics: reported with paired CI and nominal/Bonferroni where explicit; exploratory unless in listed families",
+    "verdict_rule_variables": {
+      "mscr_gb_pos": "G_B(MSCR_FULL, raw_nll, comm B1026) mean>0 and p_two_bonf<0.05 (primary M=2)",
+      "mscr_d_pos": "D_method(MSCR_FULL, raw_nll, comm B1026) mean>0 and p_two_bonf<0.05 (primary M=2)",
+      "mscr_ga_pos": "G_A(MSCR_FULL, raw_nll, comm B1026) mean>0 and p_two_bonf<0.05 (primary M=2)",
+      "d_equiv": "TOST on primary D_method within +/-0.01 nats tost_p_bonf<0.05 (M=2)",
+      "l2_gb_pos": "G_B(INTACT_L2, raw_nll, comm B1026) mean>0 and p_two_bonf<0.05 (M=2)",
+      "hb_pos": "H_B primary mean>0 and p_two_bonf<0.05 (M=2)"
+    },
+    "verdict_decision_tree_frozen": [
+      "1. if mscr_gb_pos and mscr_d_pos and hb_pos -> SELECTIVE_INTERACTION_GAIN",
+      "2. elif l2_gb_pos and not (mscr_gb_pos and mscr_d_pos) -> GENERIC_REGULARIZATION_COMPETITIVE",
+      "3. elif mscr_gb_pos and mscr_d_pos and not hb_pos -> GENERIC_REGULARIZATION_COMPETITIVE if (L2_G_B mean >= MSCR_G_B mean or H_B mean <= 0) else MIXED_OR_INCONCLUSIVE",
+      "4. elif mscr_gb_pos and not mscr_d_pos -> MODALITY_BALANCING_DOMINANT if (mscr_ga_pos and (D_method mean <= 0 or d_equiv)) else (GENERIC_REGULARIZATION_COMPETITIVE if l2_gb_pos else MIXED_OR_INCONCLUSIVE)",
+      "5. elif not mscr_gb_pos -> MODALITY_BALANCING_DOMINANT if (mscr_ga_pos and (D_method mean <= 0 or d_equiv)) else (GENERIC_REGULARIZATION_COMPETITIVE if l2_gb_pos else MIXED_OR_INCONCLUSIVE)",
+      "6. else -> MIXED_OR_INCONCLUSIVE",
+      "SOURCE_FIDELITY_BLOCKED only if Gate 1 failed (it did not)"
+    ],
+    "verdict_labels": [
+      "SELECTIVE_INTERACTION_GAIN",
+      "GENERIC_REGULARIZATION_COMPETITIVE",
+      "MODALITY_BALANCING_DOMINANT",
+      "MIXED_OR_INCONCLUSIVE",
+      "SOURCE_FIDELITY_BLOCKED"
+    ]
+  },
+  "representative_replay_cells": {
+    "note": "seed42 model state_dicts saved for all seed42 cells; frozen replay subset below for independent fit/logit/loss verification",
+    "comm": [
+      "M0_contig B1026 Task_A/Task_B x VANILLA,MSCR_FULL,MSCR_DOM_ONLY,MSCR_SYN_ONLY,INTACT_L2"
+    ],
+    "cremad": [
+      "G0_valence_arousal B_full Task_A/Task_B x VANILLA,MSCR_FULL,MSCR_DOM_ONLY,MSCR_SYN_ONLY,INTACT_L2"
+    ]
+  },
+  "planned_compute": {
+    "cells_total": 350,
+    "regularized_fits": 3920,
+    "vanilla_fits": 140,
+    "estimated_a6000_gpu_hours": 2.5,
+    "shards": 2,
+    "concurrent_gpus": 2
+  },
+  "resource_caps": {
+    "cpu_core_hours": 60.0,
+    "a6000_gpu_hours": 12.0,
+    "max_concurrent_gpus": 2,
+    "ram_gib": 64.0,
+    "storage_gib": 6.0
+  }
+}
