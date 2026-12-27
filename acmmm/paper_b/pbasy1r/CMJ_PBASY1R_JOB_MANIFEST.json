@@ -1,0 +1,109 @@
+{
+  "schema": "cmj-pbasy1r-job-manifest-v1",
+  "generated_utc": "2026-12-27T01:58:53Z",
+  "campaign": "PB-ASY1R Correctability versus Predictive Capacity",
+  "base_head": "1fb117fe773365cd1df9ad3007837528ac4c85db",
+  "protocol_sha256": "b2a5753e2353d20d8421490645fdf20886c775667b4f9fbbe6e665588d8a2c6a",
+  "private_root": "/panfs/accrepfs.vampire/data/neurogroup/mingyangjiang/EEGxPlore/acmmm-data/paper-b/pbasy1r",
+  "jobs": [
+    {
+      "job_id": "15534675",
+      "job_name": "pbasy1r-profile",
+      "kind": "profile",
+      "array_tasks": 1,
+      "state": "COMPLETED",
+      "elapsed_seconds_total": 37,
+      "gpu": "nvidia_rtx_a6000:1 per task",
+      "cpus_per_task": 4,
+      "gpu_hours": 0.010277777777777778,
+      "cpu_core_hours": 0.04111111111111111,
+      "notes": "single job; A6000 profile before full runs; source profile eq",
+      "sacct_record": "/panfs/accrepfs.vampire/data/neurogroup/mingyangjiang/EEGxPlore/acmmm-data/paper-b/pbasy1r/jobs/sacct_15534675.txt"
+    },
+    {
+      "job_id": "15534853",
+      "job_name": "pbasy1r-train",
+      "kind": "train",
+      "array_tasks": 20,
+      "state": "COMPLETED",
+      "elapsed_seconds_total": 7481,
+      "gpu": "nvidia_rtx_a6000:1 per task",
+      "cpus_per_task": 4,
+      "gpu_hours": 2.0780555555555558,
+      "cpu_core_hours": 8.312222222222223,
+      "notes": "20 array tasks (4 rotations x5 seeds), max 2 concurrent; 120 new checkpoints R1-R6",
+      "sacct_record": "/panfs/accrepfs.vampire/data/neurogroup/mingyangjiang/EEGxPlore/acmmm-data/paper-b/pbasy1r/jobs/sacct_15534853.txt"
+    },
+    {
+      "job_id": "15535616",
+      "job_name": "pbasy1r-eval",
+      "kind": "eval",
+      "array_tasks": 20,
+      "state": "COMPLETED",
+      "elapsed_seconds_total": 302,
+      "gpu": "nvidia_rtx_a6000:1 per task",
+      "cpus_per_task": 4,
+      "gpu_hours": 0.08388888888888889,
+      "cpu_core_hours": 0.33555555555555555,
+      "notes": "20 array tasks; 140 eval configs; R1-R3 all 7 regimes, R4-R6 fixed0",
+      "sacct_record": "/panfs/accrepfs.vampire/data/neurogroup/mingyangjiang/EEGxPlore/acmmm-data/paper-b/pbasy1r/jobs/sacct_15535616.txt"
+    },
+    {
+      "job_id": "15535694",
+      "job_name": "pbasy1r-bench",
+      "kind": "bench",
+      "array_tasks": 20,
+      "state": "COMPLETED",
+      "elapsed_seconds_total": 1003,
+      "gpu": "nvidia_rtx_a6000:1 per task",
+      "cpus_per_task": 4,
+      "gpu_hours": 0.2786111111111111,
+      "cpu_core_hours": 1.1144444444444443,
+      "notes": "20 array tasks; matched batch-one A6000 M4/R3/M5/R2 + bounded suffix replay",
+      "sacct_record": "/panfs/accrepfs.vampire/data/neurogroup/mingyangjiang/EEGxPlore/acmmm-data/paper-b/pbasy1r/jobs/sacct_15535694.txt"
+    },
+    {
+      "job_id": "15535808",
+      "job_name": "pbasy1r-verify",
+      "kind": "verify_attempt1",
+      "array_tasks": 1,
+      "state": "FAILED",
+      "elapsed_seconds_total": 2379,
+      "gpu": "nvidia_rtx_a6000:1 per task",
+      "cpus_per_task": 4,
+      "gpu_hours": 0.6608333333333334,
+      "cpu_core_hours": 2.6433333333333335,
+      "notes": "independent checker attempt1 FAILED 11/13: checker-only bugs (old M1 omitted; M2 ledger semantics); preserved in failure record",
+      "sacct_record": "/panfs/accrepfs.vampire/data/neurogroup/mingyangjiang/EEGxPlore/acmmm-data/paper-b/pbasy1r/jobs/sacct_15535808.txt"
+    },
+    {
+      "job_id": "15536168",
+      "job_name": "pbasy1r-verify",
+      "kind": "verify_attempt2",
+      "array_tasks": 1,
+      "state": "COMPLETED",
+      "elapsed_seconds_total": 2347,
+      "gpu": "nvidia_rtx_a6000:1 per task",
+      "cpus_per_task": 4,
+      "gpu_hours": 0.6519444444444444,
+      "cpu_core_hours": 2.6077777777777778,
+      "notes": "independent checker final VERIFIED 13/13 failure_count 0; no tolerance relaxation",
+      "sacct_record": "/panfs/accrepfs.vampire/data/neurogroup/mingyangjiang/EEGxPlore/acmmm-data/paper-b/pbasy1r/jobs/sacct_15536168.txt"
+    }
+  ],
+  "failure_preservation": "attempt1 independent checker failure preserved in public failure record and private verification/attempt1_*",
+  "local_cpu_entries": [
+    {
+      "job_id": "local-cpu",
+      "kind": "local_cpu_conservative",
+      "tasks": null,
+      "state": "COMPLETED",
+      "elapsed_seconds": null,
+      "gpu_seconds": 0,
+      "cpu_core_seconds": 180,
+      "gpu_hours": 0.0,
+      "cpu_core_hours": 0.05,
+      "notes": "conservative local CPU accounting for precheck/recovery/aggregation/report/governance"
+    }
+  ]
+}

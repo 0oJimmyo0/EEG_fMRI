@@ -1,4 +1,14 @@
 ---
+# PROGRESS_TRACKER.md — ACM MM Paper B PB-ASY1R (COMPLETE — VERIFIED; stop after PB-ASY1R)
+**Stage:** PB-ASY1R Correctability versus Predictive Capacity
+**Status:** **COMPLETE_VERIFIED**; protocol SHA `b2a5753e2353d20d8421490645fdf20886c775667b4f9fbbe6e665588d8a2c6a` frozen before scoring at commit `20168d3`; base HEAD `1fb117fe773365cd1df9ad3007837528ac4c85db`; historical evidence preserved.
+| Task | Captured work | Status | Evidence |
+|---|---|---|---|
+| Historical parity/precheck/profile | Recover M2–M5 parity; 9 synthetic tests; A6000 profile | COMPLETE | 80 old ckpts, 140 old eval configs, 2,380 metrics max `8.88e-16`; precheck 9/9; profile job 15534675 37s projected 3.9175 h <5 |
+| Production train/eval/bench/aggregate | 120 new checkpoints R1–R6; 140 eval configs; 20 benchmark tasks incl bounded suffix replay; public results/CSV | COMPLETE | train 15534853 20 tasks 7481s; eval 15535616 302s; bench 15535694 1003s; `PB_ASY1R_RESULTS.json`, `CMJ_PBASY1R_COMPARISON_TABLE.csv` |
+| Independent checker | No production imports; 1040 trajectories, 280 bounded replay, 3640 literal checks, gradients/corruption/benchmark/public reconstruction, 220 checkpoints | COMPLETE | final job 15536168 VERIFIED 13/13 failure0; failed attempt 15535808 preserved, checker-only fixes, no tolerance relaxation |
+| Closeout/resources | Report, final receipt, accounting, governance, memory/AGENTS/progress, commit/push remote equality | COMPLETE | GPU 3.763611/5 h, max concurrent 2/2, CPU 15.104444/40 core-h, private 1,204,534,606 B/6 GB, downloads 0, reference source 0; stop after PB-ASY1R |
+---
 # PROGRESS_TRACKER.md — ACM MM Paper B PB-ASY0–PB-ASY1 (COMPLETE — VERIFIED)
 **Stage:** PB-ASY0 mathematical/synthetic verification; PB-ASY1 replay-free asynchronous multimodal WEAR feasibility
 **Status:** **COMPLETE_VERIFIED**; protocol SHA `8260604a1549ca76a9104708468df55e5c46cfcebe11fc61dd51ce3b01f223a5` frozen before scoring; base HEAD `746c447d09f8c399f467fab255603631665c5117`.

@@ -81,7 +81,7 @@ def main():
         tc = res["training_costs"][arm]
         L.append(f"| {arm} | {desc[arm]} | {res['arm_metadata'][arm]['parameter_count']} | {tc['n_runs']} | "
                  f"{fn(tc['elapsed_seconds_mean'],2)} | {fn(tc['elapsed_seconds_min'],2)} | "
-                 f"{fn(tc['elapsed_seconds_max'],2)} | {fn(tc['elapsed_seconds_total'],2)} | {tc['updates_per_run']} |")
+                 f"{fn(tc['elapsed_seconds_max'],2)} | {fn(tc['elapsed_seconds_total'],2)} | {fn(tc.get('updates_per_run_mean', tc.get('updates_per_run')),1)} |")
     L.append("")
     L.append(f"- Historical M2–M5 parity: **{hp['status']}** — {hp['checks']['old_m2_m5_checkpoints_meta_hash_recipe']['n_checkpoints']} checkpoints hash/meta/recipe verified; "
              f"{hp['checks']['stored_logit_metric_reconstruction']['participant_arm_entries']} participant-arm metric reconstructions max abs `{hp['checks']['stored_logit_metric_reconstruction']['max_abs']:.3e}` with violations `{hp['checks']['stored_logit_metric_reconstruction']['violations_over_1e-10']}`; "

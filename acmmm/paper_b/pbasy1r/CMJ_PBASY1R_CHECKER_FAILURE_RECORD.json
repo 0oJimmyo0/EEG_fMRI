@@ -1,0 +1,43 @@
+{
+  "schema": "cmj-pbasy1r-checker-failure-record-v1",
+  "generated_utc": "2026-12-27T00:15:42Z",
+  "status": "PRESERVED_FAILED_CHECKER_EVIDENCE",
+  "protocol_sha256": "b2a5753e2353d20d8421490645fdf20886c775667b4f9fbbe6e665588d8a2c6a",
+  "tolerance_relaxation": false,
+  "attempts": [
+    {
+      "attempt": 1,
+      "job_id": "15535808",
+      "slurm_state": "FAILED",
+      "exit_code": "1:0",
+      "elapsed_raw_seconds": 2379,
+      "checks_passed": 11,
+      "checks_total": 13,
+      "failure_count": 2,
+      "failed_checks": [
+        {
+          "name": "checkpoint_recipes_old100_new120",
+          "detail": "old=80 new=120: checker omitted old method1 from old-100 checkpoint recipe loop (only M2-M5 were enumerated). Production old checkpoints unchanged and verified via old M2-M5 parity.",
+          "root_cause": "checker enumeration bug, not a production artifact failure",
+          "fix_scope": "checker only: enumerate old method1 plus M2-M5 (100 recipes/hashes)"
+        },
+        {
+          "name": "representative_full_trajectories_1040",
+          "detail": "'own ledger mismatch': checker compared synchronous privileged M2 ledger n_arrivals/visual_rows_read=T against arrival-schedule n_arrivals; all other arms passed and stored-logit parity max error was 0.0.",
+          "root_cause": "checker compared M2 privileged synchronous ledger to async arrival-schedule counts",
+          "fix_scope": "checker only: compare M2 ledger to T and async arms to schedule counts"
+        }
+      ],
+      "max_errors_at_failure": {
+        "representative_stored_logits": 0.0,
+        "bounded_suffix_vs_online_stored": 1.52587890625e-05,
+        "literal_vs_bounded_online": 1.52587890625e-05,
+        "corruption_invariance_representative": 0.0
+      },
+      "failed_receipt_private_copy": "/panfs/accrepfs.vampire/data/neurogroup/mingyangjiang/EEGxPlore/acmmm-data/paper-b/pbasy1r/verification/attempt1_independent_receipt.json",
+      "failed_details_private_copy": "/panfs/accrepfs.vampire/data/neurogroup/mingyangjiang/EEGxPlore/acmmm-data/paper-b/pbasy1r/verification/attempt1_checker_details.json",
+      "failed_log_private_copy": "/panfs/accrepfs.vampire/data/neurogroup/mingyangjiang/EEGxPlore/acmmm-data/paper-b/pbasy1r/verification/attempt1_verify.log"
+    }
+  ],
+  "note": "No production outputs, tolerances, metrics or protocol were changed; failed attempt preserved and counted in resources."
+}

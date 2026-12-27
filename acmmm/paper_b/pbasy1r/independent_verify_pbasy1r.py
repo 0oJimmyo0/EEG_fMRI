@@ -537,8 +537,12 @@ def main():
     for arm in ARMS:
         if ic.own_param_count(arm) != ic.PARAM_COUNTS[arm]:
             ck_ok = False; ck_bad.append(f"arch_param_count {arm}")
-    for arm in ic.OLD_ARM_METHOD:
-        mnum = ic.OLD_ARM_METHOD[arm]
+    old_method_name = {1: "inertial_only_gru", 2: "synchronous_multimodal_gru",
+                       3: "arrival_time_gru", 4: "delay_conditioned_gru",
+                       5: "timestamp_correctable"}
+    for arm in ("M1", "M2", "M3", "M4", "M5"):
+        mnum = 1 if arm == "M1" else ic.OLD_ARM_METHOD[arm]
+        exp_pc_old = 178707 if arm == "M1" else ic.PARAM_COUNTS[arm]
         for r in range(4):
             train_ids = sorted([x for g in (f"G{(r + 2) % 4}", f"G{(r + 3) % 4}") for x in ic.GROUPS[g]], key=ic.pnum)
             eval_ids = set(ic.GROUPS[f"G{r}"]); fit_ids = set(ic.GROUPS[f"G{(r + 1) % 4}"])
@@ -554,8 +558,9 @@ def main():
                     meta.get("schema") == "cmj-pbasy1-checkpoint-v1",
                     meta.get("protocol_sha256") == ic.OLD_PROTOCOL_SHA,
                     int(meta.get("method", -1)) == mnum,
+                    meta.get("method_name") == old_method_name[mnum],
                     int(meta.get("rotation", -1)) == r, int(meta.get("seed", -1)) == seed,
-                    int(meta.get("parameter_count", -1)) == ic.PARAM_COUNTS[arm],
+                    int(meta.get("parameter_count", -1)) == exp_pc_old,
                     int(meta.get("epochs", -1)) == 20, int(meta.get("updates", -1)) == exp_updates,
                     meta.get("checkpoint_sha256") == ic.sha256_file(p),
                     int(meta.get("checkpoint_bytes", -1)) == int(os.path.getsize(p)),
@@ -777,8 +782,16 @@ def main():
                     if not res["shape_match"] or res["violations"] > 0:
                         rep_ok = False
                         if len(rep_bad) < 8: rep_bad.append(f"rep {arm} r{r} s{seed} {reg} max={res['max_abs']:.3e} viol={res['violations']}")
-                    if int(led_own["n_arrivals"]) != int(sched["n_arrivals"]) or int(led_own["visual_rows_read"]) != int(sched["n_arrivals"]):
-                        rep_ok = False; rep_bad.append("own ledger mismatch")
+                    if arm == "M2":
+                        ledger_ok = (int(led_own["n_arrivals"]) == T and int(led_own["visual_rows_read"]) == T)
+                        ledger_exp = {"n_arrivals": T, "visual_rows_read": T}
+                    else:
+                        ledger_ok = (int(led_own["n_arrivals"]) == int(sched["n_arrivals"])
+                                     and int(led_own["visual_rows_read"]) == int(sched["n_arrivals"]))
+                        ledger_exp = {"n_arrivals": int(sched["n_arrivals"]), "visual_rows_read": int(sched["n_arrivals"])}
+                    if not ledger_ok:
+                        rep_ok = False
+                        if len(rep_bad) < 8: rep_bad.append(f"own ledger mismatch {arm} r{r} s{seed} {reg} own={led_own} exp={ledger_exp}")
                     rep_count += 1
                     # corruption invariance (reuse perturbed tensors; full-length inference)
                     lg_x, _ = ic.own_infer(arm, models, inert_cpu_c, vis_cpu, delays, device)
@@ -1074,7 +1087,10 @@ def main():
             tcost = {"parameter_count": ic.PARAM_COUNTS[arm], "n_runs": len(el),
                      "elapsed_seconds_mean": float(np.mean(el)), "elapsed_seconds_min": float(np.min(el)),
                      "elapsed_seconds_max": float(np.max(el)), "elapsed_seconds_total": float(np.sum(el)),
-                     "updates_total": int(np.sum(up)), "updates_per_run": int(up[0])}
+                     "updates_total": int(np.sum(up)),
+                     "updates_per_run_mean": float(np.mean(up)),
+                     "updates_per_run_min": int(np.min(up)),
+                     "updates_per_run_max": int(np.max(up))}
         tc = pub.get("training_costs", {}).get(arm, {})
         for k, v in tcost.items():
             if not compare_numbers(diary, tc.get(k), v, f"pub.training_costs.{arm}.{k}", bad=agg_bad):

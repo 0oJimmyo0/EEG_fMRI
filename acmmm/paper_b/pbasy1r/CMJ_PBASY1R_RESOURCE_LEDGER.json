@@ -1,0 +1,103 @@
+{
+  "schema": "cmj-pbasy1r-resource-ledger-v1",
+  "generated_utc": "2026-12-27T01:58:53Z",
+  "entries": [
+    {
+      "job_id": "15534675",
+      "kind": "profile",
+      "tasks": 1,
+      "state": "COMPLETED",
+      "elapsed_seconds": 37,
+      "gpu_seconds": 37,
+      "cpu_core_seconds": 148,
+      "gpu_hours": 0.010277777777777778,
+      "cpu_core_hours": 0.04111111111111111,
+      "notes": "single job; A6000 profile before full runs; source profile eq"
+    },
+    {
+      "job_id": "15534853",
+      "kind": "train",
+      "tasks": 20,
+      "state": "COMPLETED",
+      "elapsed_seconds": 7481,
+      "gpu_seconds": 7481,
+      "cpu_core_seconds": 29924,
+      "gpu_hours": 2.0780555555555558,
+      "cpu_core_hours": 8.312222222222223,
+      "notes": "20 array tasks (4 rotations x5 seeds), max 2 concurrent; 120 new checkpoints R1-R6"
+    },
+    {
+      "job_id": "15535616",
+      "kind": "eval",
+      "tasks": 20,
+      "state": "COMPLETED",
+      "elapsed_seconds": 302,
+      "gpu_seconds": 302,
+      "cpu_core_seconds": 1208,
+      "gpu_hours": 0.08388888888888889,
+      "cpu_core_hours": 0.33555555555555555,
+      "notes": "20 array tasks; 140 eval configs; R1-R3 all 7 regimes, R4-R6 fixed0"
+    },
+    {
+      "job_id": "15535694",
+      "kind": "bench",
+      "tasks": 20,
+      "state": "COMPLETED",
+      "elapsed_seconds": 1003,
+      "gpu_seconds": 1003,
+      "cpu_core_seconds": 4012,
+      "gpu_hours": 0.2786111111111111,
+      "cpu_core_hours": 1.1144444444444443,
+      "notes": "20 array tasks; matched batch-one A6000 M4/R3/M5/R2 + bounded suffix replay"
+    },
+    {
+      "job_id": "15535808",
+      "kind": "verify_attempt1",
+      "tasks": 1,
+      "state": "FAILED",
+      "elapsed_seconds": 2379,
+      "gpu_seconds": 2379,
+      "cpu_core_seconds": 9516,
+      "gpu_hours": 0.6608333333333334,
+      "cpu_core_hours": 2.6433333333333335,
+      "notes": "independent checker attempt1 FAILED 11/13: checker-only bugs (old M1 omitted; M2 ledger semantics); preserved in failure record"
+    },
+    {
+      "job_id": "15536168",
+      "kind": "verify_attempt2",
+      "tasks": 1,
+      "state": "COMPLETED",
+      "elapsed_seconds": 2347,
+      "gpu_seconds": 2347,
+      "cpu_core_seconds": 9388,
+      "gpu_hours": 0.6519444444444444,
+      "cpu_core_hours": 2.6077777777777778,
+      "notes": "independent checker final VERIFIED 13/13 failure_count 0; no tolerance relaxation"
+    },
+    {
+      "job_id": "local-cpu",
+      "kind": "local_cpu_conservative",
+      "tasks": null,
+      "state": "COMPLETED",
+      "elapsed_seconds": null,
+      "gpu_seconds": 0,
+      "cpu_core_seconds": 180,
+      "gpu_hours": 0.0,
+      "cpu_core_hours": 0.05,
+      "notes": "conservative local CPU accounting for precheck/recovery/aggregation/report/governance"
+    }
+  ],
+  "totals": {
+    "gpu_hours_a6000": 3.763611111111111,
+    "gpu_seconds": 13549,
+    "cpu_core_hours_slurm": 15.054444444444444,
+    "cpu_core_hours_local_conservative": 0.05,
+    "cpu_core_hours_total": 15.104444444444445,
+    "max_concurrent_campaign_a6000": 2,
+    "max_concurrent_cap": 2,
+    "new_private_storage_bytes": 1204534606,
+    "private_files": 843,
+    "downloads_bytes": 0,
+    "reference_source_bytes_transient": 0
+  }
+}

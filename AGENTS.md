@@ -1,6 +1,13 @@
 # EEG-fMRI repository execution rules
 
-## Current PB-ASY0–PB-ASY1 status (complete — VERIFIED; stop after PB-ASY1)
+## Current PB-ASY1R status (complete — VERIFIED; stop after PB-ASY1R)
+
+- **PB-ASY1R complete and independently verified:** protocol `acmmm/paper_b/pbasy1r/CMJ_PBASY1R_PROTOCOL_FROZEN.json` SHA `b2a5753e2353d20d8421490645fdf20886c775667b4f9fbbe6e665588d8a2c6a` frozen before scoring at commit `20168d3`; base HEAD `1fb117fe773365cd1df9ad3007837528ac4c85db`; historical PB-ASY0/1 and PB-N1–PB-L1 preserved unchanged. Deliverables `acmmm/paper_b/PB_ASY1R_CONSOLIDATED_FINAL_REPORT.md`, `PB_ASY1R_RESULTS.json`, `CMJ_PBASY1R_COMPARISON_TABLE.csv`, `CMJ_PBASY1R_FINAL_VERIFICATION_RECEIPT.json`, `CMJ_PBASY1R_RESOURCE_ACCOUNTING.json`, stage scripts/receipts/governance under `pbasy1r/`.
+- **Results:** historical M2–M5 parity VERIFIED (2,380 metric reconstructions max abs `8.88e-16`); 120 new checkpoints R1–R6, 140 eval configs, 20 benchmark tasks (M4/R3/M5/R2 + bounded suffix replay M5/R2); fixed4 descriptive Macro-F1 M4 `.6316`, R2 `.5778`, R3 `.6013`, M5 `.6123`; primary R2−M4 `-0.0538`, R2−R3 `-0.0235`; bounded replay parity max abs `1.526e-05` with 0 violations; descriptive only, no research decision.
+- **Independent checker:** final job `15536168` VERIFIED 13/13 failure_count 0 (1,040 trajectories logits `0.0`, corruption `0.0`, gradients `<=2.22e-15`, benchmark/public/CSV `0.0`, 100 old + 120 new checkpoints); failed attempt1 job `15535808` preserved in `pbasy1r/CMJ_PBASY1R_CHECKER_FAILURE_RECORD.json` and private verification, no tolerance relaxation.
+- **Resources/stop:** GPU `3.763611` A6000 h / 5.0, max concurrent campaign `2/2`; CPU `15.104444` core-h / 40.0; new private storage `1,204,534,606 B` / 6 GB; downloads `0`; reference source `0`. STOP after PB-ASY1R; no ASY2/external expansion/architecture search/tuning/test access/literature review/methodology redesign. Never commit private data/tensors/weights/logits/checkpoints/logs.
+
+## Prior PB-ASY0–PB-ASY1 status (complete — VERIFIED; preserved)
 
 - **PB-ASY0–PB-ASY1 complete and independently verified:** frozen protocol `acmmm/paper_b/pbasy/CMJ_PBASY_PROTOCOL_FROZEN.json` SHA `8260604a1549ca76a9104708468df55e5c46cfcebe11fc61dd51ce3b01f223a5` before scoring, commit `0374cdf`; base HEAD `746c447d09f8c399f467fab255603631665c5117`; prior PB-N1–PB-L1 evidence preserved unchanged. Final deliverables `acmmm/paper_b/PB_ASY0_PB_ASY1_CONSOLIDATED_FINAL_REPORT.md`, `PB_ASY0_PB_ASY1_RESULTS.json`, `CMJ_PBASY1_COMPARISON_TABLE.csv`, `CMJ_PBASY_FINAL_VERIFICATION_RECEIPT.json`, `CMJ_PBASY_RESOURCE_ACCOUNTING.json`, governance under `pbasy/`, stage files under `pbasy0/` and `pbasy1/`.
 - **PB-ASY0:** correctable recurrence verified chronological equivalence float64 max abs `1.34e-13`/float32 `4.08e-7` zero violations; gradients `4.16e-17` zero violations; edge cases/corruption pass; correction speedup `23–26x`; independent verifier `VERIFIED`.

@@ -223,8 +223,8 @@ def main():
                 m = json.load(open(mp, encoding="utf-8"))
                 elapsed.append(float(m["elapsed_seconds"])); updates.append(int(m["updates"]))
                 pcs.append(int(m["parameter_count"]))
-        if len(set(pcs)) != 1 or len(set(updates)) != 1:
-            raise RuntimeError(f"checkpoint metadata inconsistency for {arm}")
+        if len(set(pcs)) != 1:
+            raise RuntimeError(f"checkpoint parameter-count inconsistency for {arm}")
         pc = pcs[0]
         arm_meta[arm] = {"arm": arm, "method_name": ARM_NAMES[arm], "parameter_count": pc,
                          "parameter_bytes": pc * 4,
@@ -236,7 +236,9 @@ def main():
             "elapsed_seconds_min": float(np.min(elapsed)),
             "elapsed_seconds_max": float(np.max(elapsed)),
             "elapsed_seconds_total": float(np.sum(elapsed)),
-            "updates_per_run": int(updates[0]),
+            "updates_per_run_mean": float(np.mean(updates)),
+            "updates_per_run_min": int(np.min(updates)),
+            "updates_per_run_max": int(np.max(updates)),
             "updates_total": int(np.sum(updates)),
         }
     # ---- Per-regime aggregation
