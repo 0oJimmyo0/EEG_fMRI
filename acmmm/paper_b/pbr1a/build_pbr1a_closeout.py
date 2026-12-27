@@ -137,7 +137,7 @@ def make_report(results, indep, accounting, freeze_commit):
     lines.append("")
     lines.append(f"**Status:** `PB_R1A_COMPLETE_VERIFIED` — CPU-only development-cohort feasibility completed under frozen pre-scoring protocol; independent no-production-import verification VERIFIED ({indep['n_checks']}/{indep['n_checks']} checks, failures={indep['failure_count']}).")
     lines.append("")
-    lines.append(f"- **Protocol:** `acmmm/paper_b/pbr1a/CMJ_PBR1A_PROTOCOL_FROZEN.json` SHA-256 `{results['protocol_sha256']}`; freeze commit `{freeze_commit}` (protocol v2 after preserved pre-scoring implementation-key failure; v1 preserved).")
+    lines.append(f"- **Protocol:** `acmmm/paper_b/pbr1a/CMJ_PBR1A_PROTOCOL_FROZEN.json` SHA-256 `{results['protocol_sha256']}`; freeze commit `{freeze_commit}` (protocol v3 after preserved pre-scoring/implementation failures; v1/v2 preserved).")
     lines.append(f"- **Initial HEAD:** `e05ed7f063e863925a80311a7071caa78947b4ff`; branch `codex/acmmm-robust-fusion`; audit receipt SHA-256 `{results['audit_receipt_sha256']}`.")
     lines.append("- **Scope/limits:** read-only existing processed WEAR development cache `sbj_1..17`; no `sbj_0`/sealed/test data, downloads of datasets/packages/checkpoints, installations, GPU, JEPA, new methodology, synthetic campaigns or historical changes. Processed features used as given; I3D receptive-field/flow/upstream-normalization scope remains `UNVERIFIED`; this is a custom 1 s continuous frame-classification protocol, not an official WEAR detection reproduction.")
     lines.append("")
@@ -238,9 +238,9 @@ def make_report(results, indep, accounting, freeze_commit):
     lines.append("")
     lines.append("## 6. Verification, resources, failures and preserved limitations")
     lines.append("")
-    lines.append(f"- Independent verifier: `acmmm/paper_b/pbr1a/indep_verify_pbr1a.py` (no production imports); status `{indep['status']}`, checks {indep['n_checks']}, failures {indep['failure_count']}; max numeric errors `{indep['max_errors']}`; tolerances `atol=1e-8, rtol=1e-6`; discrete exact. Covers protocol/data/manifests, role/label access, independent preprocessing, all-fit prediction reconstruction from private linear maps, representative model replay (primary all rotations; other methods sampled), metrics/aggregate/per-class/negative-transfer, 10,000-draw paired participant bootstrap, gates, CSV privacy and caps.")
+    lines.append(f"- Independent verifier: `acmmm/paper_b/pbr1a/indep_verify_pbr1a.py` (no production imports); status `{indep['status']}`, checks {indep['n_checks']}, failures {indep['failure_count']}; max checked numeric errors `ridge_gcv {indep['max_errors'].get('ridge_gcv', 0.0):.3e}` and synthetic equivalence `{indep['max_errors'].get('synthetic_ridge_logit_equiv', 0.0):.3e}`; all other checked errors 0.0; tolerances `atol=1e-8, rtol=1e-6`; discrete exact. Covers protocol/data/manifests, role/label access, independent preprocessing, all-fit prediction reconstruction from private linear maps, representative model replay (primary all rotations; other methods sampled), metrics/aggregate/per-class/negative-transfer, 10,000-draw paired participant bootstrap, gates, CSV privacy and caps.")
     lines.append(f"- Resources (all attempts incl. preserved failures): CPU `{accounting['cpu_core_hours_total']:.4f}` / 50 core-h, GPU 0, new private `{accounting['new_private_bytes']}` B / 5 GiB, public additions `{accounting['public_additions_bytes']}` B / 12 MB; dataset/package/checkpoint downloads 0, installations 0. Job manifest/ledger/accounting paths under `acmmm/paper_b/` and `acmmm/paper_b/pbr1a/`.")
-    lines.append("- **Preserved failures:** (i) audit attempt 1 job `15546624` FAILED a manifest self-hash audit check due checker comparing full hash including `manifest_sha256`; fixed in audit, failure receipt/log preserved; (ii) pre-scoring scoring attempt job `15546746` all 17 array tasks FAILED before preprocessing/model fitting on a manifest-master protocol key lookup (`manifest_master_sha256` nested under `audit_receipt`); no score produced; protocol v1 preserved and protocol v2 re-frozen/committed before any scoring; (iii) no tolerance relaxation or threshold changes.")
+    lines.append("- **Preserved failures:** (i) audit attempt 1 job `15546624` FAILED a manifest self-hash audit check due checker comparing full hash including `manifest_sha256`; fixed in audit, failure receipt/log preserved; (ii) pre-scoring scoring attempt job `15546746` all 17 array tasks FAILED before preprocessing/model fitting on a manifest-master protocol key lookup (`manifest_master_sha256` nested under `audit_receipt`); no score produced; protocol v1 preserved and protocol v2 re-frozen/committed before any scoring; (iii) scoring attempt job `15546847` (17 tasks) FAILED/CANCELLED on a binary sklearn logistic coefficient-shape bug in a privileged matched-duration branch; no rotation output written; protocol v2 preserved, binary expansion fixed and protocol v3 re-frozen/committed before final scoring; (iv) aggregation attempt job `15548158` FAILED a nested-dict initialization bug before writing public JSON/CSV; preserved and fixed in versioned aggregator v2 with no score change; no tolerance relaxation or threshold changes.")
     lines.append("- **Negative outcome / limitations:** report gate outcomes faithfully; all-pair gains, if any, are development-cohort descriptive feasibility only. Repeated rotations/seeds reuse participants and overlapping training pools; participant bootstrap treats 17 participant means as units, not independent windows. Offline pair-selection simulation only; no causal, real-time, wearable energy/privacy/deployment, confirmatory-significance, or official-reproduction claim. Native historical solver convergence/residual records are retained in private/public results; no claim beyond recorded solver qualification.")
     lines.append("- **STOP after PB-R1A:** no PB-R1B/R2, new dataset acquisition, methodological redesign or subsequent experiments without new authorization.")
     lines.append("")
@@ -253,7 +253,7 @@ def main():
     ap.add_argument("--make-report", action="store_true")
     ap.add_argument("--make-accounting", action="store_true")
     ap.add_argument("--make-final-receipt", action="store_true")
-    ap.add_argument("--freeze-commit", default="f3ffb68dad78ae2da71d1efeef1579234c895aa5")
+    ap.add_argument("--freeze-commit", default="d191deeab75e42b0c555873383ecd80a173cf793")
     args = ap.parse_args()
     results = load_json(os.path.join(PUBLIC, "PB_R1A_RESULTS.json"))
     indep = load_json(os.path.join(STAGE, "CMJ_PBR1A_INDEPENDENT_VERIFICATION_RECEIPT.json"))
@@ -268,7 +268,7 @@ def main():
             for fn in files:
                 private_bytes += os.path.getsize(os.path.join(root, fn))
         base = "e05ed7f063e863925a80311a7071caa78947b4ff"
-        changed = subprocess.check_output(f"git -C {REPO} diff --name-only {base} -- acmmm/paper_b", shell=True, text=True).splitlines()
+        changed = subprocess.check_output(f"git -C {REPO} diff --name-only {base} -- acmmm/paper_b MEMORY.md AGENTS.md", shell=True, text=True).splitlines()
         untracked = subprocess.check_output(f"git -C {REPO} ls-files --others --exclude-standard acmmm/paper_b", shell=True, text=True).splitlines()
         files = sorted(set([x for x in changed if x] + [x for x in untracked if x]))
         pub_bytes = sum(os.path.getsize(os.path.join(REPO, f)) for f in files if os.path.isfile(os.path.join(REPO, f)))
@@ -411,6 +411,11 @@ def main():
             "acmmm/paper_b/pbr1a/CMJ_PBR1A_EXECUTION_STATE.json",
             "acmmm/paper_b/pbr1a/CMJ_PBR1A_PRESCORING_ERRATUM_V1.json",
             "acmmm/paper_b/pbr1a/CMJ_PBR1A_PROTOCOL_V1_PRESERVED.json",
+            "acmmm/paper_b/pbr1a/CMJ_PBR1A_PROTOCOL_V2_PRESERVED.json",
+            "acmmm/paper_b/pbr1a/CMJ_PBR1A_RUN_ERRATUM_V2.json",
+            "acmmm/paper_b/pbr1a/CMJ_PBR1A_AGGREGATION_ERRATUM_V1.json",
+            "acmmm/paper_b/pbr1a/pbr1a_aggregate_v1_preserved.py",
+            "acmmm/paper_b/pbr1a/pbr1a_aggregate_v2.py",
             "acmmm/paper_b/pbr1a/CMJ_PBR1A_AUDIT_ATTEMPT1_FAILED_RECEIPT.json",
         ]
         missing = [f for f in files if not os.path.isfile(os.path.join(REPO, f))]

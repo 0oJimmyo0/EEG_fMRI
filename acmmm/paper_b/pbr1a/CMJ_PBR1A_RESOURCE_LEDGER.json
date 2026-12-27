@@ -1,0 +1,218 @@
+{
+  "schema": "cmj-pbr1a-resource-ledger-v1",
+  "generated_utc": "2026-12-27T21:59:35Z",
+  "raw_sacct_files": [
+    "acmmm-data/paper-b/pbr1a/jobs/sacct_15546624.txt",
+    "acmmm-data/paper-b/pbr1a/jobs/sacct_15546657.txt",
+    "acmmm-data/paper-b/pbr1a/jobs/sacct_15546746.txt",
+    "acmmm-data/paper-b/pbr1a/jobs/sacct_15546847.txt",
+    "acmmm-data/paper-b/pbr1a/jobs/sacct_15547652.txt",
+    "acmmm-data/paper-b/pbr1a/jobs/sacct_15548158.txt",
+    "acmmm-data/paper-b/pbr1a/jobs/sacct_15548160.txt",
+    "acmmm-data/paper-b/pbr1a/jobs/sacct_15548162.txt"
+  ],
+  "per_job": [
+    {
+      "job_id": "15546624",
+      "job_name": "pbr1a-audit",
+      "kind": "audit_attempt1_failed_self_hash_checker_bug",
+      "array_tasks": 1,
+      "state": "FAILED",
+      "elapsed_seconds_total": 47.0,
+      "alloc_cpus_unique": [
+        "1"
+      ],
+      "cpu_core_seconds": 47.0,
+      "cpu_core_hours": 0.013055555555555556,
+      "exit_codes": [
+        "1:0"
+      ],
+      "gpu": null,
+      "notes": "FAILED audit attempt1 due manifest hash checker including manifest_sha256; preserved private/public failed receipt; no scoring.",
+      "sacct_record": "acmmm-data/paper-b/pbr1a/jobs/sacct_15546624.txt"
+    },
+    {
+      "job_id": "15546657",
+      "job_name": "pbr1a-audit",
+      "kind": "outcome_blind_data_and_manifest_audit",
+      "array_tasks": 1,
+      "state": "COMPLETED",
+      "elapsed_seconds_total": 73.0,
+      "alloc_cpus_unique": [
+        "1"
+      ],
+      "cpu_core_seconds": 73.0,
+      "cpu_core_hours": 0.020277777777777777,
+      "exit_codes": [
+        "0:0"
+      ],
+      "gpu": null,
+      "notes": "COMPLETED audit passed; verified 34 feature files/annotation/temporal grid/85 manifests/profile.",
+      "sacct_record": "acmmm-data/paper-b/pbr1a/jobs/sacct_15546657.txt"
+    },
+    {
+      "job_id": "15546746",
+      "job_name": "pbr1a-run",
+      "kind": "scoring_attempt1_failed_protocol_key_lookup",
+      "array_tasks": 17,
+      "state": "FAILED",
+      "elapsed_seconds_total": 598.0,
+      "alloc_cpus_unique": [
+        "1"
+      ],
+      "cpu_core_seconds": 598.0,
+      "cpu_core_hours": 0.1661111111111111,
+      "exit_codes": [
+        "1:0"
+      ],
+      "gpu": null,
+      "notes": "FAILED array 17/17 before preprocessing/model fitting/predictions due protocol key lookup; no score produced; preserved logs/v1 protocol.",
+      "sacct_record": "acmmm-data/paper-b/pbr1a/jobs/sacct_15546746.txt"
+    },
+    {
+      "job_id": "15546847",
+      "job_name": "pbr1a-run",
+      "kind": "scoring_attempt2_failed_binary_logistic_cancelled_remaining",
+      "array_tasks": 17,
+      "state": "FAILED",
+      "elapsed_seconds_total": 30388.0,
+      "alloc_cpus_unique": [
+        "1"
+      ],
+      "cpu_core_seconds": 30388.0,
+      "cpu_core_hours": 8.44111111111111,
+      "exit_codes": [
+        "0:0",
+        "1:0"
+      ],
+      "gpu": null,
+      "notes": "Array task4 FAILED binary sklearn logistic coefficient-shape bug in privileged matched-duration branch; remaining 16 CANCELLED to stop waste; 0 rotation outputs; preserved; counted.",
+      "sacct_record": "acmmm-data/paper-b/pbr1a/jobs/sacct_15546847.txt"
+    },
+    {
+      "job_id": "15547652",
+      "job_name": "pbr1a-run",
+      "kind": "scoring_array_final_17_rotations",
+      "array_tasks": 17,
+      "state": "COMPLETED",
+      "elapsed_seconds_total": 61143.0,
+      "alloc_cpus_unique": [
+        "1"
+      ],
+      "cpu_core_seconds": 61143.0,
+      "cpu_core_hours": 16.984166666666667,
+      "exit_codes": [
+        "0:0"
+      ],
+      "gpu": null,
+      "notes": "17/17 array tasks COMPLETED under protocol v3; 238 cells and 236 fits per rotation; native/PCA16 transfer, privileged refs, sensitivity, historical solvers.",
+      "sacct_record": "acmmm-data/paper-b/pbr1a/jobs/sacct_15547652.txt"
+    },
+    {
+      "job_id": "15548158",
+      "job_name": "pbr1a-aggregate",
+      "kind": "aggregate_attempt1_failed_nested_dict",
+      "array_tasks": 1,
+      "state": "FAILED",
+      "elapsed_seconds_total": 6.0,
+      "alloc_cpus_unique": [
+        "1"
+      ],
+      "cpu_core_seconds": 6.0,
+      "cpu_core_hours": 0.0016666666666666668,
+      "exit_codes": [
+        "1:0"
+      ],
+      "gpu": null,
+      "notes": "FAILED 6s nested defaultdict KeyError; no public JSON/CSV written; v1 preserved; fixed in aggregate_v2.",
+      "sacct_record": "acmmm-data/paper-b/pbr1a/jobs/sacct_15548158.txt"
+    },
+    {
+      "job_id": "15548160",
+      "job_name": "pbr1a-aggregate-v2",
+      "kind": "aggregate_final_public_json_csv",
+      "array_tasks": 1,
+      "state": "COMPLETED",
+      "elapsed_seconds_total": 10.0,
+      "alloc_cpus_unique": [
+        "1"
+      ],
+      "cpu_core_seconds": 10.0,
+      "cpu_core_hours": 0.002777777777777778,
+      "exit_codes": [
+        "0:0"
+      ],
+      "gpu": null,
+      "notes": "COMPLETED 10s aggregate v2; participant-first means, 10,000 paired bootstrap, gates, CSV.",
+      "sacct_record": "acmmm-data/paper-b/pbr1a/jobs/sacct_15548160.txt"
+    },
+    {
+      "job_id": "15548162",
+      "job_name": "pbr1a-verify",
+      "kind": "independent_no_production_import_verifier",
+      "array_tasks": 1,
+      "state": "COMPLETED",
+      "elapsed_seconds_total": 1822.0,
+      "alloc_cpus_unique": [
+        "1"
+      ],
+      "cpu_core_seconds": 1822.0,
+      "cpu_core_hours": 0.5061111111111111,
+      "exit_codes": [
+        "0:0"
+      ],
+      "gpu": null,
+      "notes": "COMPLETED VERIFIED 35/35 checks failures 0; 17 rotations replay, all-fit prediction reconstruction, 10000-draw bootstrap/gates/CSV; no production imports.",
+      "sacct_record": "acmmm-data/paper-b/pbr1a/jobs/sacct_15548162.txt"
+    }
+  ],
+  "slurm_cpu_core_hours": 26.135277777777777,
+  "local_conservative_cpu_core_hours": 0.1,
+  "total_cpu_core_hours": 26.235277777777778,
+  "cpu_cap_core_hours": 50.0,
+  "gpu_core_hours": 0.0,
+  "new_private_bytes": 266635579,
+  "new_private_bytes_cap": 5368709120,
+  "public_changed_files": [
+    "AGENTS.md",
+    "MEMORY.md",
+    "acmmm/paper_b/CMJ_PBR1A_COMPARISON_TABLE.csv",
+    "acmmm/paper_b/CMJ_PBR1A_FINAL_VERIFICATION_RECEIPT.json",
+    "acmmm/paper_b/CMJ_PBR1A_RESOURCE_ACCOUNTING.json",
+    "acmmm/paper_b/PB_R1A_REPORT.md",
+    "acmmm/paper_b/PB_R1A_RESULTS.json",
+    "acmmm/paper_b/PROGRESS_TRACKER.md",
+    "acmmm/paper_b/pbr1a/CMJ_PBR1A_AGGREGATION_ERRATUM_V1.json",
+    "acmmm/paper_b/pbr1a/CMJ_PBR1A_AUDIT_ATTEMPT1_FAILED_RECEIPT.json",
+    "acmmm/paper_b/pbr1a/CMJ_PBR1A_AUDIT_RECEIPT.json",
+    "acmmm/paper_b/pbr1a/CMJ_PBR1A_CHECKLIST.json",
+    "acmmm/paper_b/pbr1a/CMJ_PBR1A_DECISION_RECORD.md",
+    "acmmm/paper_b/pbr1a/CMJ_PBR1A_EXECUTION_STATE.json",
+    "acmmm/paper_b/pbr1a/CMJ_PBR1A_INDEPENDENT_VERIFICATION_RECEIPT.json",
+    "acmmm/paper_b/pbr1a/CMJ_PBR1A_JOB_MANIFEST.json",
+    "acmmm/paper_b/pbr1a/CMJ_PBR1A_PRESCORING_ERRATUM_V1.json",
+    "acmmm/paper_b/pbr1a/CMJ_PBR1A_PROGRESS_RECORD.md",
+    "acmmm/paper_b/pbr1a/CMJ_PBR1A_PROTOCOL_FROZEN.json",
+    "acmmm/paper_b/pbr1a/CMJ_PBR1A_PROTOCOL_V1_PRESERVED.json",
+    "acmmm/paper_b/pbr1a/CMJ_PBR1A_PROTOCOL_V2_PRESERVED.json",
+    "acmmm/paper_b/pbr1a/CMJ_PBR1A_RESOURCE_LEDGER.json",
+    "acmmm/paper_b/pbr1a/CMJ_PBR1A_RUN_ERRATUM_V2.json",
+    "acmmm/paper_b/pbr1a/CMJ_PBR1A_SOURCE_MATRIX.md",
+    "acmmm/paper_b/pbr1a/PB_R1A_DATA_AUDIT.md",
+    "acmmm/paper_b/pbr1a/build_pbr1a_closeout.py",
+    "acmmm/paper_b/pbr1a/indep_verify_pbr1a.py",
+    "acmmm/paper_b/pbr1a/pbr1a_aggregate.py",
+    "acmmm/paper_b/pbr1a/pbr1a_aggregate_v1_preserved.py",
+    "acmmm/paper_b/pbr1a/pbr1a_aggregate_v2.py",
+    "acmmm/paper_b/pbr1a/pbr1a_audit.py",
+    "acmmm/paper_b/pbr1a/pbr1a_build_protocol.py",
+    "acmmm/paper_b/pbr1a/pbr1a_common.py",
+    "acmmm/paper_b/pbr1a/pbr1a_core.py",
+    "acmmm/paper_b/pbr1a/pbr1a_preprocess.py",
+    "acmmm/paper_b/pbr1a/pbr1a_run.py"
+  ],
+  "public_additions_bytes": 4178034,
+  "public_additions_bytes_cap": 12000000,
+  "dataset_or_package_or_checkpoint_downloads": 0,
+  "installations": 0
+}

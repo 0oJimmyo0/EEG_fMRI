@@ -1,0 +1,14 @@
+{
+  "schema": "cmj-pbr1a-aggregation-erratum-v1",
+  "status": "POST_SCORING_AGGREGATION_IMPLEMENTATION_FAILURE_PRESERVED",
+  "failed_job_id": 15548158,
+  "elapsed_s": 6,
+  "cpu_core_seconds": 6,
+  "root_cause": "Nested plain dict aggregate[cid] did not autovivify representation key; KeyError 'native' before writing public JSON/CSV.",
+  "score_predictions_changed": false,
+  "v1_preserved_sha256": "e87992f0f9b35b964bd9afd6c93d54477545ab2577087a5da0559c8f4de398c9",
+  "v2_sha256": "d757cb5c25e47dba87c1585d950d8749407489ab9942ffb91fc88a12b469364a",
+  "fix": "Use nested defaultdict(lambda: defaultdict(dict)) for aggregate; no scoring/metric/method change.",
+  "preserved_private": "acmmm-data/paper-b/pbr1a/attempts/aggregate_attempt1_failed/",
+  "preserved_public_v1": "acmmm/paper_b/pbr1a/pbr1a_aggregate_v1_preserved.py"
+}
