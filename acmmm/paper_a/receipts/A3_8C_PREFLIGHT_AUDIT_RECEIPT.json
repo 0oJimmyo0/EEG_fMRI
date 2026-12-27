@@ -1,0 +1,1757 @@
+{
+  "checks": {
+    "all_required_skills_present": true,
+    "clean_tracked_tree_and_matching_remote": true,
+    "literature_metadata_cached": true,
+    "manifest_clip_id_metadata_consistent": true,
+    "metadata_shortcut_predictability_quantified": true,
+    "roles_speaker_and_clip_disjoint": true,
+    "synib_appendix_h_and_clone_pin": true
+  },
+  "date": "2026-12-27",
+  "details": {
+    "cross_role_overlap": {
+      "source_assess|development_assess": {
+        "clips": 0,
+        "speakers": 0
+      },
+      "source_select|development_assess": {
+        "clips": 0,
+        "speakers": 0
+      },
+      "source_select|source_assess": {
+        "clips": 0,
+        "speakers": 0
+      },
+      "source_train|development_assess": {
+        "clips": 0,
+        "speakers": 0
+      },
+      "source_train|source_assess": {
+        "clips": 0,
+        "speakers": 0
+      },
+      "source_train|source_select": {
+        "clips": 0,
+        "speakers": 0
+      }
+    },
+    "documents_read": [
+      "AGENTS.md",
+      "MEMORY.md",
+      "acmmm/planning/HANDOFF.md",
+      "acmmm/planning/DECISION_LOG.md",
+      "acmmm/planning/PROGRESS_TRACKER.md",
+      "acmmm/paper_a/A3_8A_A3_8B_DESIGN.md",
+      "acmmm/paper_a/A3_8A_NOVELTY_MATRIX.md",
+      "acmmm/paper_a/A3_8B_FROZEN_PROTOCOL.json",
+      "acmmm/paper_a/A3_8A_CERTIFICATION_REPORT.md",
+      "acmmm/paper_a/A3_8A_RECONSTRUCTION_AND_FEASIBILITY_REPORT.md",
+      "acmmm/paper_a/A3_8B_SCIENTIFIC_REPORT.md"
+    ],
+    "literature": {
+      "binary_downloads_bytes": 0,
+      "cached_metadata_bytes": 48218,
+      "cached_metadata_files": [
+        "arxiv_metadata_2026-12-27.xml",
+        "arxiv_metadata_extra_2026-12-27.xml",
+        "arxiv_summaries.json"
+      ],
+      "conservative_network_text_bytes": 64000,
+      "note": "arXiv metadata/abstract text only; local SynIB/MSCR/PID/EMAP refs reused; CVPR direct HTTP returned 403 (0 bytes).",
+      "sources": [
+        {
+          "claim": "CREMA-D-Irony mutation benchmark; synthetic XOR; synergy motivated by masking one modality.",
+          "id": "SynIB",
+          "local_ref": "paper_a-a3_6/refs/synib2606.09853.txt",
+          "relevance": "Official source of contradiction map/neutral fallback and XOR synergy benchmark.",
+          "url": "https://arxiv.org/abs/2606.09853"
+        },
+        {
+          "claim": "Paired information-composition vs counterfactual-conflict benchmark (3,404 samples, 25 templates).",
+          "id": "C3PO",
+          "relevance": "Existing counterfactual/modality-conflict benchmark; not CREMA-D same-speaker quartet certification.",
+          "url": "https://arxiv.org/abs/2608.05381"
+        },
+        {
+          "claim": "Counterfactual event-binding paired claims from same audio-visual evidence; strict-pair evaluation.",
+          "id": "OmniHalluc-L",
+          "relevance": "Existing matched supported/counterfactual pair benchmark; not balanced same-speaker CREMA-D quartet.",
+          "url": "https://arxiv.org/abs/2606.03614"
+        },
+        {
+          "claim": "Cross-modal hallucination and cross-modal matching/reasoning benchmark for audio-visual LLMs.",
+          "id": "AVHBench",
+          "relevance": "Existing audio-visual cross-modal consistency benchmark; not a 2x2 factorial quartet with exact additive NLL/accuracy certificates.",
+          "url": "https://arxiv.org/abs/2410.18325"
+        },
+        {
+          "claim": "Dubbed movies/TV give counterfactual audio tracks for the same visual scene; contrastive learning uses alternate valid audio.",
+          "id": "CVPR2024_counterfactual_pairs",
+          "relevance": "Establishes audio-visual correspondence is many-to-many and counterfactual audio pairing is an existing idea.",
+          "url": "https://arxiv.org/abs/2304.05600"
+        },
+        {
+          "claim": "Video-capable MLLMs can appear audio-grounded while relying on visual-acoustic correlations; intervention-driven shift/mute/swap probes.",
+          "id": "When_Vision_Speaks_for_Sound",
+          "relevance": "Existing shortcut/exploitation audit framing; highlights metadata/prior predictability vs genuine audio verification.",
+          "url": "https://arxiv.org/abs/2605.16403"
+        },
+        {
+          "claim": "Four evidence gates for audio-conditioned visual prediction; removal/perturbation/endpoint controls.",
+          "id": "CIViC",
+          "relevance": "Related inference/control gate methodology; not same-speaker quartet construction or exact XOR bounds.",
+          "url": "https://arxiv.org/abs/2610.15327"
+        },
+        {
+          "claim": "Balance modality utilization and encourage synergy; evaluated on benchmarks including CREMA-D.",
+          "id": "MSCR",
+          "relevance": "Complementary synergy objective; not shortcut-audited quartets.",
+          "url": "https://arxiv.org/abs/2610.24395"
+        },
+        {
+          "claim": "PID/BROJA decomposition of multimodal redundancy, uniqueness, synergy.",
+          "id": "PID",
+          "relevance": "Established interaction-information framework; distinct from additive-logit feasibility/XOR ceilings.",
+          "url": "https://arxiv.org/abs/2302.12247"
+        },
+        {
+          "claim": "Empirical multimodally-additive projection diagnoses whether interaction gains are used.",
+          "id": "EMAP",
+          "relevance": "Established additive-projection diagnostic; A3-8C uses exact quartet bounds/certificates instead.",
+          "url": "https://arxiv.org/abs/2010.06572"
+        },
+        {
+          "claim": "Survey of 170 studies linking MI, IB, PID, alignment, fusion and synergy.",
+          "id": "Unified_Info_View",
+          "relevance": "Context for established nature of information-theoretic synergy diagnostics.",
+          "url": "https://arxiv.org/abs/2609.14421"
+        }
+      ]
+    },
+    "manifest": {
+      "donor_emotion_label_ok": true,
+      "emotion_field_ok": true,
+      "emotion_tokens": {
+        "ANG": 5,
+        "DIS": 4,
+        "FEA": 3,
+        "HAP": 1,
+        "NEU": 0,
+        "SAD": 2
+      },
+      "intensity_tokens": [
+        "HI",
+        "LO",
+        "MD",
+        "XX"
+      ],
+      "n_rows": 4920,
+      "parse_ok": true,
+      "sentences": [
+        "DFA",
+        "IEO",
+        "IOM",
+        "ITH",
+        "ITS",
+        "IWL",
+        "IWW",
+        "MTI",
+        "TAI",
+        "TIE",
+        "TSI",
+        "WSI"
+      ],
+      "speaker_field_ok": true
+    },
+    "metadata_predictor_lookup_source_train_laplace1": {
+      "donor_reused": {
+        "0": {
+          "n": 2034,
+          "pos": 54,
+          "prob": 0.027013752455795677
+        },
+        "1": {
+          "n": 719,
+          "pos": 405,
+          "prob": 0.5631067961165048
+        }
+      },
+      "same_intensity": {
+        "0": {
+          "n": 170,
+          "pos": 170,
+          "prob": 0.9941860465116279
+        },
+        "1": {
+          "n": 2583,
+          "pos": 289,
+          "prob": 0.11218568665377177
+        }
+      },
+      "same_recording": {
+        "0": {
+          "n": 459,
+          "pos": 459,
+          "prob": 0.9978308026030369
+        },
+        "1": {
+          "n": 2294,
+          "pos": 0,
+          "prob": 0.00043554006968641115
+        }
+      },
+      "same_sentence": {
+        "0": {
+          "n": 408,
+          "pos": 408,
+          "prob": 0.9975609756097561
+        },
+        "1": {
+          "n": 2345,
+          "pos": 51,
+          "prob": 0.022155943757988922
+        }
+      },
+      "same_speaker": {
+        "0": {
+          "n": 452,
+          "pos": 452,
+          "prob": 0.9977973568281938
+        },
+        "1": {
+          "n": 2301,
+          "pos": 7,
+          "prob": 0.0034737299174989146
+        }
+      }
+    },
+    "metadata_predictors": {
+      "development_assess": {
+        "combined_equal_weight": {
+          "acc": 0.9988610478359908,
+          "auroc": 1.0,
+          "balanced_acc": 0.9965753424657534,
+          "brier": 0.015086091268633492,
+          "n": 878,
+          "n_negative": 732,
+          "n_positive": 146,
+          "nll": 0.09029477036067327,
+          "tnr": 1.0,
+          "tpr": 0.9931506849315068
+        },
+        "donor_reused": {
+          "acc": 0.8621867881548975,
+          "auroc": 0.870742570551688,
+          "balanced_acc": 0.870742570551688,
+          "brier": 0.08445610661897901,
+          "n": 878,
+          "n_negative": 732,
+          "n_positive": 146,
+          "nll": 0.2719746595474697,
+          "tnr": 0.8579234972677595,
+          "tpr": 0.8835616438356164
+        },
+        "same_intensity": {
+          "acc": 0.8872437357630979,
+          "auroc": 0.660958904109589,
+          "balanced_acc": 0.660958904109589,
+          "brier": 0.09937070597735521,
+          "n": 878,
+          "n_negative": 732,
+          "n_positive": 146,
+          "nll": 0.3461834512103614,
+          "tnr": 1.0,
+          "tpr": 0.3219178082191781
+        },
+        "same_recording": {
+          "acc": 1.0,
+          "auroc": 1.0,
+          "balanced_acc": 1.0,
+          "brier": 9.406011208953724e-07,
+          "n": 878,
+          "n_negative": 732,
+          "n_positive": 146,
+          "nll": 0.0007242956635240764,
+          "tnr": 1.0,
+          "tpr": 1.0
+        },
+        "same_sentence": {
+          "acc": 0.9886104783599089,
+          "auroc": 0.9657534246575342,
+          "balanced_acc": 0.9657534246575342,
+          "brier": 0.011300600755332466,
+          "n": 878,
+          "n_negative": 732,
+          "n_positive": 146,
+          "nll": 0.062447745975762727,
+          "tnr": 1.0,
+          "tpr": 0.9315068493150684
+        },
+        "same_speaker": {
+          "acc": 0.9931662870159453,
+          "auroc": 0.9794520547945206,
+          "balanced_acc": 0.9794520547945205,
+          "brier": 0.006797152355606208,
+          "n": 878,
+          "n_negative": 732,
+          "n_positive": 146,
+          "nll": 0.04194882153720969,
+          "tnr": 1.0,
+          "tpr": 0.958904109589041
+        },
+        "target_leakage_emotion_token_match": {
+          "acc": 1.0,
+          "auroc": 1.0,
+          "balanced_acc": 1.0,
+          "brier": 0.0,
+          "n": 878,
+          "n_negative": 732,
+          "n_positive": 146,
+          "nll": 9.999778782803787e-13,
+          "tnr": 1.0,
+          "tpr": 1.0
+        }
+      },
+      "source_assess": {
+        "combined_equal_weight": {
+          "acc": 0.9954614220877458,
+          "auroc": 1.0,
+          "balanced_acc": 0.9863636363636363,
+          "brier": 0.017598877994790197,
+          "n": 661,
+          "n_negative": 551,
+          "n_positive": 110,
+          "nll": 0.09566321734894448,
+          "tnr": 1.0,
+          "tpr": 0.9727272727272728
+        },
+        "donor_reused": {
+          "acc": 0.875945537065053,
+          "auroc": 0.9037617554858934,
+          "balanced_acc": 0.9037617554858934,
+          "brier": 0.07560770826841592,
+          "n": 661,
+          "n_negative": 551,
+          "n_positive": 110,
+          "nll": 0.23802614663876673,
+          "tnr": 0.8620689655172413,
+          "tpr": 0.9454545454545454
+        },
+        "same_intensity": {
+          "acc": 0.8880484114977307,
+          "auroc": 0.6636363636363637,
+          "balanced_acc": 0.6636363636363636,
+          "brier": 0.09873487584033905,
+          "n": 661,
+          "n_negative": 551,
+          "n_positive": 110,
+          "nll": 0.3444134057112881,
+          "tnr": 1.0,
+          "tpr": 0.32727272727272727
+        },
+        "same_recording": {
+          "acc": 1.0,
+          "auroc": 1.0,
+          "balanced_acc": 1.0,
+          "brier": 9.411769093611243e-07,
+          "n": 661,
+          "n_negative": 551,
+          "n_positive": 110,
+          "nll": 0.000724517006167899,
+          "tnr": 1.0,
+          "tpr": 1.0
+        },
+        "same_sentence": {
+          "acc": 0.9818456883509834,
+          "auroc": 0.9454545454545454,
+          "balanced_acc": 0.9454545454545454,
+          "brier": 0.017768848814204798,
+          "n": 661,
+          "n_negative": 551,
+          "n_positive": 110,
+          "nll": 0.0882001596139841,
+          "tnr": 1.0,
+          "tpr": 0.8909090909090909
+        },
+        "same_speaker": {
+          "acc": 0.9757942511346445,
+          "auroc": 0.9272727272727272,
+          "balanced_acc": 0.9272727272727272,
+          "brier": 0.024048621137445738,
+          "n": 661,
+          "n_negative": 551,
+          "n_positive": 110,
+          "nll": 0.1402799634756172,
+          "tnr": 1.0,
+          "tpr": 0.8545454545454545
+        },
+        "target_leakage_emotion_token_match": {
+          "acc": 1.0,
+          "auroc": 1.0,
+          "balanced_acc": 1.0,
+          "brier": 0.0,
+          "n": 661,
+          "n_negative": 551,
+          "n_positive": 110,
+          "nll": 9.999778782803787e-13,
+          "tnr": 1.0,
+          "tpr": 1.0
+        }
+      },
+      "source_select": {
+        "combined_equal_weight": {
+          "acc": 0.9968152866242038,
+          "auroc": 1.0,
+          "balanced_acc": 0.9904761904761905,
+          "brier": 0.015448214512779274,
+          "n": 628,
+          "n_negative": 523,
+          "n_positive": 105,
+          "nll": 0.09135779002438736,
+          "tnr": 1.0,
+          "tpr": 0.9809523809523809
+        },
+        "donor_reused": {
+          "acc": 0.8630573248407644,
+          "auroc": 0.8721114449603934,
+          "balanced_acc": 0.8721114449603933,
+          "brier": 0.0842422362488183,
+          "n": 628,
+          "n_negative": 523,
+          "n_positive": 105,
+          "nll": 0.27120770816265927,
+          "tnr": 0.858508604206501,
+          "tpr": 0.8857142857142857
+        },
+        "same_intensity": {
+          "acc": 0.8949044585987261,
+          "auroc": 0.6857142857142857,
+          "balanced_acc": 0.6857142857142857,
+          "brier": 0.09332124634498525,
+          "n": 628,
+          "n_negative": 523,
+          "n_positive": 105,
+          "nll": 0.32936649748384866,
+          "tnr": 1.0,
+          "tpr": 0.37142857142857144
+        },
+        "same_recording": {
+          "acc": 1.0,
+          "auroc": 1.0,
+          "balanced_acc": 1.0,
+          "brier": 9.447123982297414e-07,
+          "n": 628,
+          "n_negative": 523,
+          "n_positive": 105,
+          "nll": 0.0007258761067750333,
+          "tnr": 1.0,
+          "tpr": 1.0
+        },
+        "same_sentence": {
+          "acc": 0.982484076433121,
+          "auroc": 0.9476190476190476,
+          "balanced_acc": 0.9476190476190476,
+          "brier": 0.01715805966381375,
+          "n": 628,
+          "n_negative": 523,
+          "n_positive": 105,
+          "nll": 0.08575405407479791,
+          "tnr": 1.0,
+          "tpr": 0.8952380952380953
+        },
+        "same_speaker": {
+          "acc": 0.9888535031847133,
+          "auroc": 0.9666666666666667,
+          "balanced_acc": 0.9666666666666667,
+          "brier": 0.011079997842884418,
+          "n": 628,
+          "n_negative": 523,
+          "n_positive": 105,
+          "nll": 0.06635940311977624,
+          "tnr": 1.0,
+          "tpr": 0.9333333333333333
+        },
+        "target_leakage_emotion_token_match": {
+          "acc": 1.0,
+          "auroc": 1.0,
+          "balanced_acc": 1.0,
+          "brier": 0.0,
+          "n": 628,
+          "n_negative": 523,
+          "n_positive": 105,
+          "nll": 9.999778782803787e-13,
+          "tnr": 1.0,
+          "tpr": 1.0
+        }
+      },
+      "source_train": {
+        "combined_equal_weight": {
+          "acc": 0.9967308390846349,
+          "auroc": 1.0,
+          "balanced_acc": 0.9901960784313726,
+          "brier": 0.014707921300432946,
+          "n": 2753,
+          "n_negative": 2294,
+          "n_positive": 459,
+          "nll": 0.0888711787769966,
+          "tnr": 1.0,
+          "tpr": 0.9803921568627451
+        },
+        "donor_reused": {
+          "acc": 0.8663276425717399,
+          "auroc": 0.8727370634391507,
+          "balanced_acc": 0.8727370634391507,
+          "brier": 0.0833408962860393,
+          "n": 2753,
+          "n_negative": 2294,
+          "n_positive": 459,
+          "nll": 0.2694652209204011,
+          "tnr": 0.8631211857018308,
+          "tpr": 0.8823529411764706
+        },
+        "same_intensity": {
+          "acc": 0.895023610606611,
+          "auroc": 0.6851851851851852,
+          "balanced_acc": 0.6851851851851851,
+          "brier": 0.09323323550182047,
+          "n": 2753,
+          "n_negative": 2294,
+          "n_positive": 459,
+          "nll": 0.3291597491395938,
+          "tnr": 1.0,
+          "tpr": 0.37037037037037035
+        },
+        "same_recording": {
+          "acc": 1.0,
+          "auroc": 1.0,
+          "balanced_acc": 1.0,
+          "brier": 9.425888999821539e-07,
+          "n": 2753,
+          "n_negative": 2294,
+          "n_positive": 459,
+          "nll": 0.0007250597988004381,
+          "tnr": 1.0,
+          "tpr": 1.0
+        },
+        "same_sentence": {
+          "acc": 0.9814747548129313,
+          "auroc": 0.9444444444444444,
+          "balanced_acc": 0.9444444444444444,
+          "brier": 0.018123373834770518,
+          "n": 2753,
+          "n_negative": 2294,
+          "n_positive": 459,
+          "nll": 0.08960613843506922,
+          "tnr": 1.0,
+          "tpr": 0.8888888888888888
+        },
+        "same_speaker": {
+          "acc": 0.9974573192880494,
+          "auroc": 0.9923747276688453,
+          "balanced_acc": 0.9923747276688453,
+          "brier": 0.002535897721319959,
+          "n": 2753,
+          "n_negative": 2294,
+          "n_positive": 459,
+          "nll": 0.01765963911706463,
+          "tnr": 1.0,
+          "tpr": 0.9847494553376906
+        },
+        "target_leakage_emotion_token_match": {
+          "acc": 1.0,
+          "auroc": 1.0,
+          "balanced_acc": 1.0,
+          "brier": 0.0,
+          "n": 2753,
+          "n_negative": 2294,
+          "n_positive": 459,
+          "nll": 9.999778782803785e-13,
+          "tnr": 1.0,
+          "tpr": 1.0
+        }
+      }
+    },
+    "quartet_feasibility_preview": {
+      "development_assess": {
+        "common_clip_pool": 752,
+        "disjoint_quartet_pair_upper_bound": 79,
+        "per_speaker": [
+          {
+            "hap_pairs": 6,
+            "negative_pairs": {
+              "ANG": 5,
+              "DIS": 6,
+              "FEA": 3,
+              "SAD": 5
+            },
+            "speaker": "1006",
+            "upper": 6
+          },
+          {
+            "hap_pairs": 6,
+            "negative_pairs": {
+              "ANG": 5,
+              "DIS": 4,
+              "FEA": 4,
+              "SAD": 3
+            },
+            "speaker": "1007",
+            "upper": 6
+          },
+          {
+            "hap_pairs": 6,
+            "negative_pairs": {
+              "ANG": 5,
+              "DIS": 4,
+              "FEA": 7,
+              "SAD": 4
+            },
+            "speaker": "1012",
+            "upper": 6
+          },
+          {
+            "hap_pairs": 7,
+            "negative_pairs": {
+              "ANG": 5,
+              "DIS": 3,
+              "FEA": 4,
+              "SAD": 4
+            },
+            "speaker": "1018",
+            "upper": 7
+          },
+          {
+            "hap_pairs": 5,
+            "negative_pairs": {
+              "ANG": 3,
+              "DIS": 1,
+              "FEA": 2,
+              "SAD": 4
+            },
+            "speaker": "1032",
+            "upper": 5
+          },
+          {
+            "hap_pairs": 6,
+            "negative_pairs": {
+              "ANG": 5,
+              "DIS": 6,
+              "FEA": 4,
+              "SAD": 2
+            },
+            "speaker": "1038",
+            "upper": 6
+          },
+          {
+            "hap_pairs": 3,
+            "negative_pairs": {
+              "ANG": 2,
+              "DIS": 3,
+              "FEA": 3,
+              "SAD": 2
+            },
+            "speaker": "1042",
+            "upper": 3
+          },
+          {
+            "hap_pairs": 6,
+            "negative_pairs": {
+              "ANG": 5,
+              "DIS": 2,
+              "FEA": 6,
+              "SAD": 4
+            },
+            "speaker": "1044",
+            "upper": 6
+          },
+          {
+            "hap_pairs": 6,
+            "negative_pairs": {
+              "ANG": 1,
+              "DIS": 3,
+              "FEA": 6,
+              "SAD": 4
+            },
+            "speaker": "1047",
+            "upper": 6
+          },
+          {
+            "hap_pairs": 6,
+            "negative_pairs": {
+              "ANG": 5,
+              "DIS": 5,
+              "FEA": 6,
+              "SAD": 2
+            },
+            "speaker": "1072",
+            "upper": 6
+          },
+          {
+            "hap_pairs": 6,
+            "negative_pairs": {
+              "ANG": 5,
+              "DIS": 5,
+              "FEA": 6,
+              "SAD": 3
+            },
+            "speaker": "1078",
+            "upper": 6
+          },
+          {
+            "hap_pairs": 6,
+            "negative_pairs": {
+              "ANG": 3,
+              "DIS": 5,
+              "FEA": 3,
+              "SAD": 3
+            },
+            "speaker": "1084",
+            "upper": 6
+          },
+          {
+            "hap_pairs": 5,
+            "negative_pairs": {
+              "ANG": 4,
+              "DIS": 5,
+              "FEA": 2,
+              "SAD": 2
+            },
+            "speaker": "1085",
+            "upper": 5
+          },
+          {
+            "hap_pairs": 5,
+            "negative_pairs": {
+              "ANG": 4,
+              "DIS": 5,
+              "FEA": 3,
+              "SAD": 4
+            },
+            "speaker": "1086",
+            "upper": 5
+          }
+        ],
+        "speakers_with_common_hap_and_negative_pairs": 14
+      },
+      "source_assess": {
+        "common_clip_pool": 562,
+        "disjoint_quartet_pair_upper_bound": 59,
+        "per_speaker": [
+          {
+            "hap_pairs": 6,
+            "negative_pairs": {
+              "ANG": 6,
+              "DIS": 5,
+              "FEA": 2,
+              "SAD": 2
+            },
+            "speaker": "1076",
+            "upper": 6
+          },
+          {
+            "hap_pairs": 5,
+            "negative_pairs": {
+              "ANG": 6,
+              "DIS": 2,
+              "FEA": 4,
+              "SAD": 5
+            },
+            "speaker": "1077",
+            "upper": 5
+          },
+          {
+            "hap_pairs": 7,
+            "negative_pairs": {
+              "ANG": 5,
+              "DIS": 4,
+              "FEA": 4,
+              "SAD": 3
+            },
+            "speaker": "1079",
+            "upper": 7
+          },
+          {
+            "hap_pairs": 5,
+            "negative_pairs": {
+              "ANG": 5,
+              "DIS": 5,
+              "FEA": 2,
+              "SAD": 4
+            },
+            "speaker": "1080",
+            "upper": 5
+          },
+          {
+            "hap_pairs": 7,
+            "negative_pairs": {
+              "ANG": 4,
+              "DIS": 4,
+              "FEA": 6,
+              "SAD": 6
+            },
+            "speaker": "1081",
+            "upper": 7
+          },
+          {
+            "hap_pairs": 5,
+            "negative_pairs": {
+              "ANG": 3,
+              "DIS": 4,
+              "FEA": 3,
+              "SAD": 4
+            },
+            "speaker": "1087",
+            "upper": 5
+          },
+          {
+            "hap_pairs": 7,
+            "negative_pairs": {
+              "ANG": 4,
+              "DIS": 2,
+              "FEA": 5,
+              "SAD": 4
+            },
+            "speaker": "1088",
+            "upper": 7
+          },
+          {
+            "hap_pairs": 6,
+            "negative_pairs": {
+              "ANG": 5,
+              "DIS": 5,
+              "FEA": 5,
+              "SAD": 2
+            },
+            "speaker": "1089",
+            "upper": 6
+          },
+          {
+            "hap_pairs": 6,
+            "negative_pairs": {
+              "ANG": 4,
+              "DIS": 3,
+              "FEA": 3,
+              "SAD": 4
+            },
+            "speaker": "1090",
+            "upper": 6
+          },
+          {
+            "hap_pairs": 5,
+            "negative_pairs": {
+              "ANG": 4,
+              "DIS": 4,
+              "FEA": 5,
+              "SAD": 2
+            },
+            "speaker": "1091",
+            "upper": 5
+          }
+        ],
+        "speakers_with_common_hap_and_negative_pairs": 10
+      },
+      "source_select": {
+        "common_clip_pool": 536,
+        "disjoint_quartet_pair_upper_bound": 56,
+        "per_speaker": [
+          {
+            "hap_pairs": 4,
+            "negative_pairs": {
+              "ANG": 2,
+              "DIS": 4,
+              "FEA": 5,
+              "SAD": 2
+            },
+            "speaker": "1062",
+            "upper": 4
+          },
+          {
+            "hap_pairs": 6,
+            "negative_pairs": {
+              "ANG": 3,
+              "DIS": 4,
+              "FEA": 4,
+              "SAD": 4
+            },
+            "speaker": "1063",
+            "upper": 6
+          },
+          {
+            "hap_pairs": 7,
+            "negative_pairs": {
+              "ANG": 5,
+              "DIS": 7,
+              "FEA": 4,
+              "SAD": 5
+            },
+            "speaker": "1064",
+            "upper": 7
+          },
+          {
+            "hap_pairs": 6,
+            "negative_pairs": {
+              "ANG": 5,
+              "DIS": 3,
+              "FEA": 4,
+              "SAD": 5
+            },
+            "speaker": "1065",
+            "upper": 6
+          },
+          {
+            "hap_pairs": 4,
+            "negative_pairs": {
+              "ANG": 4,
+              "DIS": 2,
+              "FEA": 4,
+              "SAD": 3
+            },
+            "speaker": "1067",
+            "upper": 4
+          },
+          {
+            "hap_pairs": 6,
+            "negative_pairs": {
+              "ANG": 4,
+              "DIS": 4,
+              "FEA": 3,
+              "SAD": 1
+            },
+            "speaker": "1068",
+            "upper": 6
+          },
+          {
+            "hap_pairs": 6,
+            "negative_pairs": {
+              "ANG": 6,
+              "DIS": 4,
+              "FEA": 4,
+              "SAD": 4
+            },
+            "speaker": "1069",
+            "upper": 6
+          },
+          {
+            "hap_pairs": 6,
+            "negative_pairs": {
+              "ANG": 4,
+              "DIS": 4,
+              "FEA": 4,
+              "SAD": 4
+            },
+            "speaker": "1070",
+            "upper": 6
+          },
+          {
+            "hap_pairs": 5,
+            "negative_pairs": {
+              "ANG": 6,
+              "DIS": 4,
+              "FEA": 3,
+              "SAD": 2
+            },
+            "speaker": "1071",
+            "upper": 5
+          },
+          {
+            "hap_pairs": 6,
+            "negative_pairs": {
+              "ANG": 4,
+              "DIS": 3,
+              "FEA": 3,
+              "SAD": 4
+            },
+            "speaker": "1075",
+            "upper": 6
+          }
+        ],
+        "speakers_with_common_hap_and_negative_pairs": 10
+      },
+      "source_train": {
+        "common_clip_pool": 2357,
+        "disjoint_quartet_pair_upper_bound": 256,
+        "per_speaker": [
+          {
+            "hap_pairs": 7,
+            "negative_pairs": {
+              "ANG": 2,
+              "DIS": 2,
+              "FEA": 4,
+              "SAD": 4
+            },
+            "speaker": "1001",
+            "upper": 7
+          },
+          {
+            "hap_pairs": 7,
+            "negative_pairs": {
+              "ANG": 4,
+              "DIS": 2,
+              "FEA": 4,
+              "SAD": 4
+            },
+            "speaker": "1002",
+            "upper": 7
+          },
+          {
+            "hap_pairs": 7,
+            "negative_pairs": {
+              "ANG": 5,
+              "DIS": 5,
+              "FEA": 4,
+              "SAD": 2
+            },
+            "speaker": "1003",
+            "upper": 7
+          },
+          {
+            "hap_pairs": 6,
+            "negative_pairs": {
+              "ANG": 2,
+              "DIS": 2,
+              "FEA": 4,
+              "SAD": 3
+            },
+            "speaker": "1005",
+            "upper": 6
+          },
+          {
+            "hap_pairs": 6,
+            "negative_pairs": {
+              "ANG": 5,
+              "DIS": 4,
+              "FEA": 4,
+              "SAD": 2
+            },
+            "speaker": "1009",
+            "upper": 6
+          },
+          {
+            "hap_pairs": 6,
+            "negative_pairs": {
+              "ANG": 4,
+              "DIS": 4,
+              "FEA": 3,
+              "SAD": 4
+            },
+            "speaker": "1010",
+            "upper": 6
+          },
+          {
+            "hap_pairs": 7,
+            "negative_pairs": {
+              "ANG": 5,
+              "DIS": 6,
+              "FEA": 5,
+              "SAD": 3
+            },
+            "speaker": "1014",
+            "upper": 7
+          },
+          {
+            "hap_pairs": 7,
+            "negative_pairs": {
+              "ANG": 4,
+              "DIS": 6,
+              "FEA": 4,
+              "SAD": 3
+            },
+            "speaker": "1016",
+            "upper": 7
+          },
+          {
+            "hap_pairs": 5,
+            "negative_pairs": {
+              "ANG": 3,
+              "DIS": 0,
+              "FEA": 3,
+              "SAD": 6
+            },
+            "speaker": "1017",
+            "upper": 5
+          },
+          {
+            "hap_pairs": 6,
+            "negative_pairs": {
+              "ANG": 5,
+              "DIS": 5,
+              "FEA": 3,
+              "SAD": 5
+            },
+            "speaker": "1019",
+            "upper": 6
+          },
+          {
+            "hap_pairs": 6,
+            "negative_pairs": {
+              "ANG": 5,
+              "DIS": 3,
+              "FEA": 3,
+              "SAD": 3
+            },
+            "speaker": "1020",
+            "upper": 6
+          },
+          {
+            "hap_pairs": 6,
+            "negative_pairs": {
+              "ANG": 3,
+              "DIS": 4,
+              "FEA": 2,
+              "SAD": 4
+            },
+            "speaker": "1021",
+            "upper": 6
+          },
+          {
+            "hap_pairs": 6,
+            "negative_pairs": {
+              "ANG": 4,
+              "DIS": 4,
+              "FEA": 5,
+              "SAD": 4
+            },
+            "speaker": "1022",
+            "upper": 6
+          },
+          {
+            "hap_pairs": 6,
+            "negative_pairs": {
+              "ANG": 5,
+              "DIS": 3,
+              "FEA": 5,
+              "SAD": 5
+            },
+            "speaker": "1023",
+            "upper": 6
+          },
+          {
+            "hap_pairs": 4,
+            "negative_pairs": {
+              "ANG": 2,
+              "DIS": 1,
+              "FEA": 3,
+              "SAD": 2
+            },
+            "speaker": "1024",
+            "upper": 4
+          },
+          {
+            "hap_pairs": 6,
+            "negative_pairs": {
+              "ANG": 5,
+              "DIS": 4,
+              "FEA": 3,
+              "SAD": 3
+            },
+            "speaker": "1025",
+            "upper": 6
+          },
+          {
+            "hap_pairs": 7,
+            "negative_pairs": {
+              "ANG": 4,
+              "DIS": 4,
+              "FEA": 4,
+              "SAD": 1
+            },
+            "speaker": "1026",
+            "upper": 7
+          },
+          {
+            "hap_pairs": 5,
+            "negative_pairs": {
+              "ANG": 6,
+              "DIS": 4,
+              "FEA": 3,
+              "SAD": 4
+            },
+            "speaker": "1027",
+            "upper": 5
+          },
+          {
+            "hap_pairs": 7,
+            "negative_pairs": {
+              "ANG": 4,
+              "DIS": 5,
+              "FEA": 4,
+              "SAD": 6
+            },
+            "speaker": "1028",
+            "upper": 7
+          },
+          {
+            "hap_pairs": 6,
+            "negative_pairs": {
+              "ANG": 5,
+              "DIS": 5,
+              "FEA": 6,
+              "SAD": 5
+            },
+            "speaker": "1029",
+            "upper": 6
+          },
+          {
+            "hap_pairs": 6,
+            "negative_pairs": {
+              "ANG": 3,
+              "DIS": 5,
+              "FEA": 3,
+              "SAD": 4
+            },
+            "speaker": "1031",
+            "upper": 6
+          },
+          {
+            "hap_pairs": 5,
+            "negative_pairs": {
+              "ANG": 4,
+              "DIS": 6,
+              "FEA": 5,
+              "SAD": 2
+            },
+            "speaker": "1033",
+            "upper": 5
+          },
+          {
+            "hap_pairs": 4,
+            "negative_pairs": {
+              "ANG": 2,
+              "DIS": 2,
+              "FEA": 3,
+              "SAD": 3
+            },
+            "speaker": "1034",
+            "upper": 4
+          },
+          {
+            "hap_pairs": 6,
+            "negative_pairs": {
+              "ANG": 6,
+              "DIS": 6,
+              "FEA": 3,
+              "SAD": 3
+            },
+            "speaker": "1035",
+            "upper": 6
+          },
+          {
+            "hap_pairs": 4,
+            "negative_pairs": {
+              "ANG": 5,
+              "DIS": 4,
+              "FEA": 6,
+              "SAD": 3
+            },
+            "speaker": "1036",
+            "upper": 4
+          },
+          {
+            "hap_pairs": 6,
+            "negative_pairs": {
+              "ANG": 4,
+              "DIS": 5,
+              "FEA": 5,
+              "SAD": 5
+            },
+            "speaker": "1037",
+            "upper": 6
+          },
+          {
+            "hap_pairs": 6,
+            "negative_pairs": {
+              "ANG": 6,
+              "DIS": 6,
+              "FEA": 5,
+              "SAD": 4
+            },
+            "speaker": "1039",
+            "upper": 6
+          },
+          {
+            "hap_pairs": 6,
+            "negative_pairs": {
+              "ANG": 3,
+              "DIS": 3,
+              "FEA": 3,
+              "SAD": 3
+            },
+            "speaker": "1040",
+            "upper": 6
+          },
+          {
+            "hap_pairs": 5,
+            "negative_pairs": {
+              "ANG": 5,
+              "DIS": 3,
+              "FEA": 5,
+              "SAD": 4
+            },
+            "speaker": "1041",
+            "upper": 5
+          },
+          {
+            "hap_pairs": 6,
+            "negative_pairs": {
+              "ANG": 2,
+              "DIS": 4,
+              "FEA": 3,
+              "SAD": 2
+            },
+            "speaker": "1043",
+            "upper": 6
+          },
+          {
+            "hap_pairs": 6,
+            "negative_pairs": {
+              "ANG": 3,
+              "DIS": 4,
+              "FEA": 3,
+              "SAD": 5
+            },
+            "speaker": "1045",
+            "upper": 6
+          },
+          {
+            "hap_pairs": 6,
+            "negative_pairs": {
+              "ANG": 5,
+              "DIS": 3,
+              "FEA": 4,
+              "SAD": 3
+            },
+            "speaker": "1048",
+            "upper": 6
+          },
+          {
+            "hap_pairs": 5,
+            "negative_pairs": {
+              "ANG": 4,
+              "DIS": 2,
+              "FEA": 4,
+              "SAD": 4
+            },
+            "speaker": "1049",
+            "upper": 5
+          },
+          {
+            "hap_pairs": 7,
+            "negative_pairs": {
+              "ANG": 5,
+              "DIS": 1,
+              "FEA": 2,
+              "SAD": 4
+            },
+            "speaker": "1051",
+            "upper": 7
+          },
+          {
+            "hap_pairs": 6,
+            "negative_pairs": {
+              "ANG": 5,
+              "DIS": 3,
+              "FEA": 3,
+              "SAD": 4
+            },
+            "speaker": "1052",
+            "upper": 6
+          },
+          {
+            "hap_pairs": 7,
+            "negative_pairs": {
+              "ANG": 6,
+              "DIS": 5,
+              "FEA": 5,
+              "SAD": 5
+            },
+            "speaker": "1053",
+            "upper": 7
+          },
+          {
+            "hap_pairs": 6,
+            "negative_pairs": {
+              "ANG": 3,
+              "DIS": 3,
+              "FEA": 4,
+              "SAD": 3
+            },
+            "speaker": "1054",
+            "upper": 6
+          },
+          {
+            "hap_pairs": 6,
+            "negative_pairs": {
+              "ANG": 5,
+              "DIS": 6,
+              "FEA": 5,
+              "SAD": 3
+            },
+            "speaker": "1055",
+            "upper": 6
+          },
+          {
+            "hap_pairs": 6,
+            "negative_pairs": {
+              "ANG": 4,
+              "DIS": 4,
+              "FEA": 5,
+              "SAD": 5
+            },
+            "speaker": "1056",
+            "upper": 6
+          },
+          {
+            "hap_pairs": 6,
+            "negative_pairs": {
+              "ANG": 4,
+              "DIS": 2,
+              "FEA": 5,
+              "SAD": 6
+            },
+            "speaker": "1057",
+            "upper": 6
+          },
+          {
+            "hap_pairs": 6,
+            "negative_pairs": {
+              "ANG": 5,
+              "DIS": 6,
+              "FEA": 4,
+              "SAD": 5
+            },
+            "speaker": "1058",
+            "upper": 6
+          },
+          {
+            "hap_pairs": 6,
+            "negative_pairs": {
+              "ANG": 2,
+              "DIS": 2,
+              "FEA": 1,
+              "SAD": 3
+            },
+            "speaker": "1060",
+            "upper": 6
+          },
+          {
+            "hap_pairs": 6,
+            "negative_pairs": {
+              "ANG": 4,
+              "DIS": 6,
+              "FEA": 4,
+              "SAD": 2
+            },
+            "speaker": "1061",
+            "upper": 6
+          }
+        ],
+        "speakers_with_common_hap_and_negative_pairs": 43
+      }
+    },
+    "role_stats": {
+      "development_assess": {
+        "cue_rates_by_label": {
+          "donor_reused": {
+            "all": 0.265375854214123,
+            "congruent": 0.14207650273224043,
+            "ironic": 0.8835616438356164
+          },
+          "emotion_token_match": {
+            "all": 0.8337129840546698,
+            "congruent": 1.0,
+            "ironic": 0.0
+          },
+          "same_intensity": {
+            "all": 0.9464692482915718,
+            "congruent": 1.0,
+            "ironic": 0.678082191780822
+          },
+          "same_recording": {
+            "all": 0.8337129840546698,
+            "congruent": 1.0,
+            "ironic": 0.0
+          },
+          "same_sentence": {
+            "all": 0.8451025056947609,
+            "congruent": 1.0,
+            "ironic": 0.0684931506849315
+          },
+          "same_speaker": {
+            "all": 0.8405466970387244,
+            "congruent": 1.0,
+            "ironic": 0.0410958904109589
+          }
+        },
+        "donor_reuse_hist": {
+          "1": 645,
+          "2": 91,
+          "3": 13,
+          "4": 3
+        },
+        "donor_reuse_max": 4,
+        "n_audio_clips": 752,
+        "n_common_clips": 752,
+        "n_donor_reused_rows": 233,
+        "n_ironic": 146,
+        "n_nonironic": 732,
+        "n_reused_donor_clips": 107,
+        "n_rows": 878,
+        "n_same_intensity": 831,
+        "n_same_intensity_nonxx": 128,
+        "n_same_recording": 732,
+        "n_same_sentence": 742,
+        "n_same_speaker": 738,
+        "n_speakers": 14,
+        "n_video_clips": 878,
+        "repeated_audio_max_abs_diff": 0.0
+      },
+      "source_assess": {
+        "cue_rates_by_label": {
+          "donor_reused": {
+            "all": 0.2723146747352496,
+            "congruent": 0.13793103448275862,
+            "ironic": 0.9454545454545454
+          },
+          "emotion_token_match": {
+            "all": 0.8335854765506808,
+            "congruent": 1.0,
+            "ironic": 0.0
+          },
+          "same_intensity": {
+            "all": 0.9455370650529501,
+            "congruent": 1.0,
+            "ironic": 0.6727272727272727
+          },
+          "same_recording": {
+            "all": 0.8335854765506808,
+            "congruent": 1.0,
+            "ironic": 0.0
+          },
+          "same_sentence": {
+            "all": 0.8517397881996974,
+            "congruent": 1.0,
+            "ironic": 0.10909090909090909
+          },
+          "same_speaker": {
+            "all": 0.8577912254160364,
+            "congruent": 1.0,
+            "ironic": 0.14545454545454545
+          }
+        },
+        "donor_reuse_hist": {
+          "1": 481,
+          "2": 66,
+          "3": 12,
+          "4": 3
+        },
+        "donor_reuse_max": 4,
+        "n_audio_clips": 562,
+        "n_common_clips": 562,
+        "n_donor_reused_rows": 180,
+        "n_ironic": 110,
+        "n_nonironic": 551,
+        "n_reused_donor_clips": 81,
+        "n_rows": 661,
+        "n_same_intensity": 625,
+        "n_same_intensity_nonxx": 95,
+        "n_same_recording": 551,
+        "n_same_sentence": 563,
+        "n_same_speaker": 567,
+        "n_speakers": 10,
+        "n_video_clips": 661,
+        "repeated_audio_max_abs_diff": 0.0
+      },
+      "source_select": {
+        "cue_rates_by_label": {
+          "donor_reused": {
+            "all": 0.2659235668789809,
+            "congruent": 0.14149139579349904,
+            "ironic": 0.8857142857142857
+          },
+          "emotion_token_match": {
+            "all": 0.8328025477707006,
+            "congruent": 1.0,
+            "ironic": 0.0
+          },
+          "same_intensity": {
+            "all": 0.9378980891719745,
+            "congruent": 1.0,
+            "ironic": 0.6285714285714286
+          },
+          "same_recording": {
+            "all": 0.8328025477707006,
+            "congruent": 1.0,
+            "ironic": 0.0
+          },
+          "same_sentence": {
+            "all": 0.8503184713375797,
+            "congruent": 1.0,
+            "ironic": 0.10476190476190476
+          },
+          "same_speaker": {
+            "all": 0.8439490445859873,
+            "congruent": 1.0,
+            "ironic": 0.06666666666666667
+          }
+        },
+        "donor_reuse_hist": {
+          "1": 461,
+          "2": 58,
+          "3": 17
+        },
+        "donor_reuse_max": 3,
+        "n_audio_clips": 536,
+        "n_common_clips": 536,
+        "n_donor_reused_rows": 167,
+        "n_ironic": 105,
+        "n_nonironic": 523,
+        "n_reused_donor_clips": 75,
+        "n_rows": 628,
+        "n_same_intensity": 589,
+        "n_same_intensity_nonxx": 97,
+        "n_same_recording": 523,
+        "n_same_sentence": 534,
+        "n_same_speaker": 530,
+        "n_speakers": 10,
+        "n_video_clips": 628,
+        "repeated_audio_max_abs_diff": 0.0
+      },
+      "source_train": {
+        "cue_rates_by_label": {
+          "donor_reused": {
+            "all": 0.2611696331274973,
+            "congruent": 0.13687881429816914,
+            "ironic": 0.8823529411764706
+          },
+          "emotion_token_match": {
+            "all": 0.8332727933163822,
+            "congruent": 1.0,
+            "ironic": 0.0
+          },
+          "same_intensity": {
+            "all": 0.9382491827097712,
+            "congruent": 1.0,
+            "ironic": 0.6296296296296297
+          },
+          "same_recording": {
+            "all": 0.8332727933163822,
+            "congruent": 1.0,
+            "ironic": 0.0
+          },
+          "same_sentence": {
+            "all": 0.8517980385034508,
+            "congruent": 1.0,
+            "ironic": 0.1111111111111111
+          },
+          "same_speaker": {
+            "all": 0.8358154740283328,
+            "congruent": 1.0,
+            "ironic": 0.015250544662309368
+          }
+        },
+        "donor_reuse_hist": {
+          "1": 2034,
+          "2": 263,
+          "3": 50,
+          "4": 8,
+          "5": 1,
+          "6": 1
+        },
+        "donor_reuse_max": 6,
+        "n_audio_clips": 2357,
+        "n_common_clips": 2357,
+        "n_donor_reused_rows": 719,
+        "n_ironic": 459,
+        "n_nonironic": 2294,
+        "n_reused_donor_clips": 323,
+        "n_rows": 2753,
+        "n_same_intensity": 2583,
+        "n_same_intensity_nonxx": 398,
+        "n_same_recording": 2294,
+        "n_same_sentence": 2345,
+        "n_same_speaker": 2301,
+        "n_speakers": 43,
+        "n_video_clips": 2753,
+        "repeated_audio_max_abs_diff": 0.0
+      }
+    },
+    "skills": {
+      "execution-efficiency": {
+        "exists": true,
+        "lines": 44,
+        "path": "~/.agents/skills/execution-efficiency/SKILL.md",
+        "sha256": "a051a9fb7a4bc63315e71da9c2225e37e0de32fa70609496633f772838f5a2fd"
+      },
+      "karpathy-guidelines": {
+        "exists": true,
+        "lines": 67,
+        "path": "~/.agents/skills/karpathy-guidelines/SKILL.md",
+        "sha256": "6e22cc54cb02a5e98ae42d06d9d7292db0c1b43894831b32879beb0166b2aea7"
+      },
+      "source-driven-development": {
+        "exists": true,
+        "lines": 218,
+        "path": "~/.agents/skills/source-driven-development/SKILL.md",
+        "sha256": "36d95022095067b424c533041132e03577be99d4eb8165d30d76f1bb719e04c8"
+      },
+      "systematic-debugging": {
+        "exists": true,
+        "lines": 283,
+        "path": "~/.agents/skills/systematic-debugging/SKILL.md",
+        "sha256": "4dde5f76c1be1fa303299b7396dfe628ea91ed46e77287886894192647ef7ea8"
+      },
+      "verification-before-completion": {
+        "exists": true,
+        "lines": 120,
+        "path": "~/.agents/skills/verification-before-completion/SKILL.md",
+        "sha256": "2befe7fc55bcadaa3d97dd9e8efeb633d2561c0ebe74c5a8b17c4d9e7e4520b3"
+      }
+    },
+    "starting_head": "e9c2ef0f12b84adefba9493a4562a9fadb7a263c",
+    "startup_clean_tracked_tree_verified_before_new_files": true,
+    "synib_reconciliation": {
+      "appendix_h_present": true,
+      "clone_clean": true,
+      "clone_head": "3f3d3b86b7487a51175fe362e3b911ddd4c06e16",
+      "contradiction_map": {
+        "0": [],
+        "1": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "2": [
+          1
+        ],
+        "3": [
+          1
+        ],
+        "4": [
+          1
+        ],
+        "5": [
+          1
+        ]
+      },
+      "contradiction_map_present": true,
+      "dataloader_sha256": "1f36527467b80897b28dad307e08e85ca65cc71be363d47d40e4a57c442e3d16",
+      "neu_any_nonmatching_fallback_present": true,
+      "paper": "arXiv:2606.09853v1",
+      "paper_local_sha256": "2baed1f8db0013f8544007d71ed3cb379f0d03d40b7b7eb777cc4682deb86169",
+      "paper_local_text": "/panfs/accrepfs.vampire/data/neurogroup/mingyangjiang/EEGxPlore/acmmm-data/paper_a-a3_6/refs/synib2606.09853.txt",
+      "reconciliation": "Appendix H.2 states HAP<->{SAD,FEA,DIS,ANG}; NEU paired with any non-matching label uniformly at random; floor(alpha*Nbar). Pinned clone implements NEU fallback over all non-NEU rows via np.where(labels != src_label), and round(alpha*mean) rather than floor. Cached manifest follows clone; 19 occupied cells including five NEU-base off-diagonal cells; official contradiction pairs use HAP<->negative only and are preserved unmodified.",
+      "round_vs_floor_present": true
+    },
+    "untracked_at_audit_run": [
+      "acmmm/paper_a/a3_8c_audit.py",
+      "acmmm/paper_a/receipts/A3_8C_PREFLIGHT_AUDIT_RECEIPT.json"
+    ]
+  },
+  "elapsed_s": 0.25724196434020996,
+  "note": "Metadata/novelty/feasibility audit only; checkpoints were not loaded or scored. Construction manifests and protocol must be frozen before any quartet outcomes.",
+  "schema_version": "paper_a_a3_8c_preflight_audit_v1",
+  "starting_head": "e9c2ef0f12b84adefba9493a4562a9fadb7a263c",
+  "status": "A3_8C_PREFLIGHT_AUDIT_VERIFIED"
+}

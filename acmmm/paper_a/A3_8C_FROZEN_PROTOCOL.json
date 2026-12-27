@@ -1,0 +1,227 @@
+{
+  "arms": [
+    "ADD2",
+    "ADD7",
+    "ADD7_BIN",
+    "FUSE2",
+    "FUSE7"
+  ],
+  "branch": "codex/acmmm-audit",
+  "certified_properties": {
+    "additive_mixed_logit_contrast_zero": "For additive class logits z_k(V,A)=u_k(V)+w_k(A), C_k(q)=z_k(V1,A2)+z_k(V2,A1)-z_k(V1,A1)-z_k(V2,A2)=0 identically for every k; binary additive s=z1-z0 also has C_bin=0.",
+    "binary_additive_accuracy": "For s(V,A)=f(V)+g(A), quartet cross inequality s11+s22=s12+s21 forbids all four strict signs; maximum accuracy <=75%.",
+    "binary_additive_min_nll": "Per clip-disjoint quartet additive BCE is convex; all-zero logits has zero gradient and loss ln2, hence global minimum NLL=ln2.",
+    "nonlinear_collapse": "softmax(z)_6 == sigmoid(z6-logsumexp(z0:5)); on witness probability-sum p6 separates ironic (>=0.5) from congruent (<0.5), hard argmax exact; linear collapse z6-mean(z0:5) is constant across witness congruent/ironic rows (chance).",
+    "seven_class_feasibility": "Explicit additive witness: each clip contributes a=6 to its emotion class and b=(6+ln3)/2 to class6; exact 7-class argmax matches congruent labels and class6 for all off-diagonal pairs with strict margin >= ln3 off-diagonal.",
+    "unimodal_exact_chance": "Each selected clip occurs in exactly two rows with opposite binary labels and equal weights/identical modality feature; any unimodal predictor has AUROC 0.5, Bayes accuracy/balanced accuracy 0.5, minimum NLL ln2."
+  },
+  "construction": {
+    "common_clip_pool": "role-local intersection of cached video_clip_id set and audio_source_clip_id set; all four clips in a quartet are distinct recordings from this intersection",
+    "deterministic_global_assignment": "Per role, for each speaker/group form HAP pairs and negative-emotion pairs; q=min(hap_pairs, sum negative_pairs); assign HAP pairs round-robin over eligible negative-emotion pairs choosing minimum global negative-emotion use with tie-break (e + round + global_index) mod 4; orientation alternating by (local_index + global_index) mod 2; no adaptive relaxation.",
+    "deterministic_pairing": "Within each group sort clips by (sentence,intensity,clip_id); pair left half cs[:m] with right half cs[len-m:] (m=floor(n/2)); variant groups are speaker (primary), speaker+sentence (sentence), speaker+intensity-token (intensity).",
+    "manifest_hashes": {
+      "development_assess_intensity": {
+        "n_quartets": 62,
+        "n_rows": 248,
+        "sha256": "105ce34bec191eecdc36f3f0782d8bf5f0cb530dba6890e29770cf4b396f1f9f"
+      },
+      "development_assess_primary": {
+        "n_quartets": 79,
+        "n_rows": 316,
+        "sha256": "c9c153b44fcaec346801882774633ce3e7f6931c3d9955c88360321a38b3b7b1"
+      },
+      "development_assess_sentence": {
+        "n_quartets": 13,
+        "n_rows": 52,
+        "sha256": "466b8ea1929a70325f17141eafad5088a023e241866602281e95436713693703"
+      },
+      "source_assess_intensity": {
+        "n_quartets": 45,
+        "n_rows": 180,
+        "sha256": "d02ade62c1f594221d0fc33952ee862b2c7218b6baf2e611bac1ad891cefcfeb"
+      },
+      "source_assess_primary": {
+        "n_quartets": 59,
+        "n_rows": 236,
+        "sha256": "8359621aaf5422359387411cd339dadae03e6255b4effb5d31cfe339f15342cd"
+      },
+      "source_assess_sentence": {
+        "n_quartets": 10,
+        "n_rows": 40,
+        "sha256": "f23a7cd4ceab75caecc29fd92dae0a8458fa3bb0b17c5879b07850590b57cf36"
+      },
+      "source_select_intensity": {
+        "n_quartets": 42,
+        "n_rows": 168,
+        "sha256": "f0a2a1536bf9ec28c33f9d3087d00b16be2c3185fd194c433ceafa9eb3ee8380"
+      },
+      "source_select_primary": {
+        "n_quartets": 56,
+        "n_rows": 224,
+        "sha256": "ee3d6be6b058f3970f29054bc80003f6ee03ad5cd3335a3e932f072a3b7b5a5a"
+      },
+      "source_select_sentence": {
+        "n_quartets": 10,
+        "n_rows": 40,
+        "sha256": "07ee61a421ee53e9c4e01d2ff4e27e101558750d05c5752f026fa065e19eca11"
+      },
+      "source_train_intensity": {
+        "n_quartets": 194,
+        "n_rows": 776,
+        "sha256": "2bbada17695841ed96e8fdc0afff210d5ef1a4a99648ad4d8323c55788357fbf"
+      },
+      "source_train_primary": {
+        "n_quartets": 256,
+        "n_rows": 1024,
+        "sha256": "dd43908864b0c0789fd048fe87f13d4732be83a02a384d2d6fcbd48d853be456"
+      },
+      "source_train_sentence": {
+        "n_quartets": 42,
+        "n_rows": 168,
+        "sha256": "b3036ec8c4d9349e468c4a4dd13e037e4bbbd6b7d0f84c4cd5f84589aae9182e"
+      }
+    },
+    "official_contradiction_map": {
+      "ANG": [
+        "HAP"
+      ],
+      "DIS": [
+        "HAP"
+      ],
+      "FEA": [
+        "HAP"
+      ],
+      "HAP": [
+        "SAD",
+        "FEA",
+        "DIS",
+        "ANG"
+      ],
+      "NEU": [],
+      "SAD": [
+        "HAP"
+      ]
+    },
+    "official_pairs_preserved": "Original protocol-R manifests and official contradiction pairs are not modified; quartets are additive evaluation artifacts within the same speaker-disjoint role pools.",
+    "quartet_definition": "same speaker; V1/A1 one congruent emotion, V2/A2 opposite emotion; four distinct clip IDs; four Cartesian rows (V1,A1)=congruent label HAP/emotion, (V1,A2)=irony label6, (V2,A1)=irony label6, (V2,A2)=congruent label NEG; primary uses HAP vs {SAD,FEA,DIS,ANG}; NEU excluded per official map.",
+    "roles": [
+      "source_train",
+      "source_select",
+      "source_assess",
+      "development_assess"
+    ],
+    "stronger_variants": {
+      "intensity": "all four clips share the same intensity token; outcome-blind; retained cache yields XX only; non-XX same-intensity all-four quartets are zero-feasible and no relaxation is allowed.",
+      "sentence": "all four clips share the same sentence token; outcome-blind; see construction receipt for counts/coverage; limited sentence diversity reported without relaxation."
+    },
+    "variants": [
+      "primary",
+      "sentence",
+      "intensity"
+    ],
+    "weights": {
+      "primary_row_weight": "weight_speaker_equal = 1/(4*n_speakers_role*n_quartets_of_speaker); total per speaker=1/n_speakers; each quartet weight equal within speaker; each quartet has 2 congruent/2 ironic rows.",
+      "secondary_weight_sensitivity": "weight_neg_equal = 1/(4*n_present_neg_emotions*n_quartets_of_neg_emotion), then renormalized within speaker to sum to 1/n_speakers for sensitivity."
+    }
+  },
+  "date": "2026-12-27",
+  "label": "A3-8C shortcut audit and matched same-speaker 2x2 quartets; existing A3-8B checkpoints only; CPU-only <=12 core-h, <=2 GiB, 0 GPU; no training, new datasets, installs, sealed access; <=30 MiB literature.",
+  "novelty_audit_conclusion": {
+    "bounded_contribution": "Official SynIB Appendix H/clone reconciliation with quantified metadata shortcuts; same-speaker distinct-recording 2x2 quartets preserving official contradiction pairs with exact unimodal/additive/NLL/7-class/nonlinear-collapse certificates; frozen-checkpoint distribution-shift evaluation. No new general theorem, no claim of first counterfactual matched-negative construction.",
+    "established_components": [
+      "counterfactual paired audio-visual benchmarks (C3PO, OmniHalluc-L, AVHBench, CVPR2024 dubbed counterfactual audio pairs)",
+      "audio-visual shortcut/control audits (When Vision Speaks for Sound, CIViC)",
+      "XOR/synergy benchmarks and additive diagnostics (SynIB synthetic XOR and CREMA-D-Irony, MSCR, PID, EMAP, unified information survey)"
+    ],
+    "status": "BOUNDED_AUDIT_AND_CONSTRUCTION_NOVELTY"
+  },
+  "original_to_quartet_and_decisions": {
+    "a3_8b_assets_receipt_sha256": "0f71c0c989dbdbbd81aae9aae71de5c141a48502e102963ed92af6f864857af0",
+    "frozen_a3_8b_decisions_sha256": "45b2a0d14d4e46c4704e53f2f8b4015b6798bdd72686c0eab8ef449d7bf523e7",
+    "rule": "A3-8B original decisions remain frozen and are not re-selected/re-tuned; A3-8C results are new distribution-shift sensitivity on frozen checkpoints."
+  },
+  "outputs": [
+    "A3_8C_FROZEN_PROTOCOL.json",
+    "A3_8C_NOVELTY_AND_SHORTCUT_AUDIT.md",
+    "A3_8C_CONSTRUCTION_CERTIFICATION.md",
+    "A3_8C_SCIENTIFIC_REPORT.md",
+    "A3_8C_RESULTS_TABLE.md",
+    "A3_8D_PROPOSED_DESIGN.md",
+    "a3_8c_audit.py",
+    "a3_8c_construct.py",
+    "a3_8c_freeze.py",
+    "a3_8c_eval.py",
+    "a3_8c_verify.py",
+    "receipts/A3_8C_*.json"
+  ],
+  "preflight_status": {
+    "audit": "A3_8C_PREFLIGHT_AUDIT_VERIFIED",
+    "audit_receipt_sha256": "4682513f583197378e2a36fc0b128da739eb1f083a44a29e715a7abbeb4ee933",
+    "construction": "A3_8C_CONSTRUCTION_VERIFIED",
+    "construction_receipt_sha256": "235dee5593c94ba29573eb67f0a74e3a9b0a0d0aca6f434729b1b6227048b9f7"
+  },
+  "resources": {
+    "cpu_core_hours_cap": 12.0,
+    "downloads_mib_literature_cap": 30.0,
+    "gpu_hours": 0.0,
+    "installs": 0,
+    "no_new_datasets": true,
+    "no_training": true,
+    "sealed_access": false,
+    "seeds": [
+      42,
+      1027,
+      3407,
+      67,
+      666
+    ],
+    "storage_gib_cap": 2.0
+  },
+  "schema_version": "paper_a_a3_8c_frozen_protocol_v1",
+  "scoring": {
+    "binary_logit": "ADD2/FUSE2: z1-z0; ADD7/ADD7_BIN/FUSE7: z6-logsumexp(z0:5); p_raw=sigmoid(s); p_cal=sigmoid(s/T); NLL clipped to [1e-12,1-1e-12].",
+    "collapse_operators": "Primary p6 from probability-sum/logsumexp collapse for all seven-logit arms; hard argmax decision metrics (accuracy/balanced accuracy/quartet accuracy/exact4) only\u2014no hard-argmax NLL/AUROC; linear collapse s_lin=z6-mean(z0:5) raw/calibrated secondary (calibrated only where T_lin frozen).",
+    "controls": {
+      "chance": "constant p=0.5 gives NLL ln2, AUROC .5, balanced accuracy .5, quartet accuracy .5; independent random exact4 reference 1/16=.0625 (descriptive).",
+      "metadata": "source_train Laplace(+1) cue lookup probabilities frozen in A3-8C audit receipt for same_speaker, same_recording, same_sentence, same_intensity, donor_reused; evaluate each and equal-weight average on primary quartets and variants; target-leakage emotion-token rule flagged separately and not treated as a legitimate control.",
+      "unimodal_empirical_ablation": "existing checkpoints with one standardized modality set to zeros (training mean): audio-zero = video-only, video-zero = audio-only; report raw/cal NLL, AUROC, balanced accuracy, quartet accuracy, mixed contrast descriptively; no retraining.",
+      "unimodal_theoretical": "exact chance by construction (each clip appears in one congruent and one ironic row equal weight/identical feature)."
+    },
+    "distribution_shift_sensitivity": "Same frozen models on original development_assess rows vs Q_PRIMARY, both speaker-equal and seed-paired; report quartet-minus-original descriptive speaker-t CI (df=13); explicitly not causal proof of shortcut exploitation.",
+    "features": "cached 512-D raw video/audio features; source_train-only standardization per modality mean/std (ddof=0, floor 1e-6), identical to A3-8B; manifest supplies exact feature row indices; no feature recomputation or training.",
+    "frozen_assets": {
+      "assets_receipt_sha256": "0f71c0c989dbdbbd81aae9aae71de5c141a48502e102963ed92af6f864857af0",
+      "checkpoint_count": 25,
+      "manifest_relative": "receipts/A3_8C_FROZEN_A3_8B_ASSETS_RECEIPT.json",
+      "temperatures": "frozen scalar binary T per arm/seed; T_lin frozen where available; no refit"
+    },
+    "matched_variant_sensitivity": "primary inference only Q_PRIMARY; Q_SENT and Q_INT evaluated with same metrics/controls/mixed contrasts descriptively (speaker-aware CIs, no additional thresholded claims); report counts/speaker coverage/sentence-intensity imbalance limitations.",
+    "metrics": [
+      "raw NLL",
+      "calibrated NLL",
+      "accuracy",
+      "balanced accuracy",
+      "AUROC",
+      "quartet accuracy (mean within-quartet binary pair accuracy; equals row accuracy under equal row weights)",
+      "quartet exact4 accuracy (fraction of quartets with all 4 pair decisions correct; secondary)",
+      "signed binary mixed-logit contrast"
+    ],
+    "per_seed_per_speaker": "For each arm and seed compute speaker-equal weighted metrics and per-quartet mixed contrast using manifest weights within each speaker; average metrics over 5 seeds per speaker; arm estimate = mean over 14 speakers; CI = two-sided paired t df=13 across speakers.",
+    "primary_families": {
+      "mixed_logit_contrast": "5 arms x C_bin mean vs 0; two-sided one-sample t df=13, Bonferroni m=5; decision NONZERO_MIXED_CONTRAST if p_bonf<.05 else NOT_DETECTED.",
+      "performance": "5 arms x 4 metrics {raw NLL, AUROC, balanced accuracy, quartet accuracy}; two-sided one-sample t vs chance {ln2, .5, .5, .5}; Bonferroni m=20; decision DIFFERS_FROM_CHANCE if p_bonf<.05 else NO_STATISTICAL_EVIDENCE_DIFFERENT_FROM_CHANCE (not equivalence)."
+    },
+    "role_evaluated": "development_assess only for frozen checkpoints; metadata controls also reported across all roles from audit receipt",
+    "signed_mixed_logit_contrast": "C_bin(q)=s(V1,A2)+s(V2,A1)-s(V1,A1)-s(V2,A2) per binary score s; >0 means ironic pairs score higher than congruent. C_k(q) class-wise same formula on seven class logits; additive class arms verified zero within 1e-5; FUSE2/FUSE7 reported secondary.",
+    "weight_sensitivity": "recompute Q_PRIMARY primary metrics with speaker-renormalized negative-emotion-equal weights; descriptive."
+  },
+  "seeds": [
+    42,
+    1027,
+    3407,
+    67,
+    666
+  ],
+  "starting_head": "e9c2ef0f12b84adefba9493a4562a9fadb7a263c",
+  "status": "FROZEN_BEFORE_A3_8C_QUARTET_OUTCOMES"
+}
