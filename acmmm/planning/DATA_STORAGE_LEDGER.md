@@ -205,3 +205,6 @@
 
 ## A3-5 new storage accounting (2026-12-26)
 - Private stage `paper_a-a3_5` (outside Git): `91,800,874` bytes apparent (`0.0855 GiB`; total new incl. public `0.0860 / 6.0 GiB` cap): `runs` `55,965,840` B (`350` `.npz`), `weights/seed42` `23,635,130` B (`70` state dicts), `refs` `12,087,889` B (MSCR repo + paper), `prepared` `91,648` B, `logs` `18,224` B; temporary tamper copies deleted. Public new files `0.00055 GiB` (`A3_5_*`, `a3_5_*.py`, receipts). `0` dataset downloads, `0` installs, reference transfer within `30 MiB` cap, GPU `6.2156 / 12.0` A6000 h, CPU `24.95 / 60.0` core-h. Resources `A3_5_RESOURCE_ACCOUNTING_RECEIPT.json` `A3_5_RESOURCES_WITHIN_CAPS`.
+
+## A3-6 new storage accounting (2026-12-26)
+- Private stage `paper_a-a3_6` (outside Git): `15,331,863` bytes apparent (`0.0143 GiB`): primary literature PDFs/text `~14.5 MB` (new downloads `12,236,110` B ≤30 MiB; MSCR PDF reused from A3-5), `orbit_results.npz`/logs `~0.2 MB`, temp copies deleted. Public new files `149,514` B + receipts `119,237` B; total new `0.0145 / 2.0 GiB` cap. `0` datasets downloaded; `0` installs; GPU `0`; CPU `~1.40 / 40.0` core-h. Resource receipt `A3_6_RESOURCE_ACCOUNTING_RECEIPT.json` `A3_6_RESOURCES_WITHIN_CAPS`.
