@@ -208,7 +208,7 @@ def main():
                 dd = P.load_json(p)
                 all_shas[f"rot{r}_seed{seed}"] = dd["manifest_sha256"]
     master = P.manifest_master_sha(all_shas)
-    if master != proto["manifest_master_sha256"]:
+    if master != proto["audit_receipt"]["manifest_master_sha256"]:
         raise RuntimeError("manifest master hash mismatch")
 
     annotations = P.load_annotations()
