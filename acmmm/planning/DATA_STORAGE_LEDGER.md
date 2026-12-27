@@ -214,3 +214,6 @@
 
 ## A3-7 new storage accounting (2026-12-27)
 - Private stage `paper_a-a3_7` (outside Git): `66,700` bytes apparent (`0.00006 GiB`; `du -sh` `412K`; cap `2.0 GiB`): math/Gate3/Gate4 logs, private receipt copy, raw math receipt; no datasets/checkpoints/neural training. Public new files (`A3_7_*`, `a3_7_*.py`, `receipts/A3_7_*.json`) `~0.65 MB` (`~0.0006 GiB`); total new `<0.001 / 2.0 GiB`. `0` new binary downloads (reused A3-6 local refs; cap `30 MiB`), `0` installs, `0` GPU (`0/0`), CPU `~0.13 / 30.0` core-h conservative. Resource receipt `A3_7_RESOURCE_ACCOUNTING_RECEIPT.json` `A3_7_RESOURCES_WITHIN_CAPS`.
+
+## A3-8A new storage accounting (2026-12-27)
+- Private stage `paper_a-a3_8a` (outside Git): `11,610` bytes apparent (`0.000009 GiB`; `du -sh` `208K`; cap `2.0 GiB`) logs only; no checkpoints/training/datasets. Public new files (`A3_8A_*`, `a3_8a_*.py`, `receipts/A3_8A_*.json`) `<1 MiB`; total new `<0.001 / 2.0 GiB`. `0` new binary downloads (A3-6 refs reused; web abstract metadata only; cap `30 MiB`), `0` installs, `0` GPU, CPU `~0.0044 / 12.0` core-h conservative. Resource receipt `A3_8A_RESOURCE_ACCOUNTING_RECEIPT.json` `A3_8A_RESOURCES_WITHIN_CAPS`.

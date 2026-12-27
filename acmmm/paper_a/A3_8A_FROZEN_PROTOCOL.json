@@ -1,0 +1,274 @@
+{
+  "schema_version": "paper_a_a3_8a_frozen_protocol_v1",
+  "status": "FROZEN_BEFORE_A3_8A_CERTIFICATION_OUTCOMES",
+  "date": "2026-12-27",
+  "branch": "codex/acmmm-audit",
+  "starting_head": "ef239d9801520bbce536539a1f048508c792b8ac",
+  "SEEDS": [
+    42,
+    1027,
+    3407,
+    67,
+    666
+  ],
+  "seeds_note": "All stochastic/statistical analyses use seed-level units [42,1027,3407,67,666] as frozen; deterministic certification/enumeration is seed-independent.",
+  "label": "Bounded label-coarsening / additive-logit expressivity certification and feasibility audit; no training, datasets, installs, sealed access, manuscript, ICME, or Paper B work. Historical artifacts preserved.",
+  "resources": {
+    "cpu_core_hours_cap": 12.0,
+    "storage_gib_cap": 2.0,
+    "reference_downloads_mib_cap": 30.0,
+    "gpu_hours": 0.0,
+    "training": false,
+    "new_datasets": false,
+    "installs": false,
+    "sealed_access": false
+  },
+  "preserved_refs": {
+    "A3_6_refs": "paper_a-a3_6/refs (Olbrich arXiv/doi 10.3390/e17053501, Bertschinger BROJA arXiv:1311.2852, EMAP arXiv:2010.06572, PID arXiv:2302.12247v5, SynIB arXiv:2606.09853, MSCR arXiv:2610.24395v2, Schneidman arXiv:physics/0307072)",
+    "SynIB_official": {
+      "repo": "kkontras/SynIB",
+      "commit": "3f3d3b86b7487a51175fe362e3b911ddd4c06e16"
+    },
+    "PID_official": {
+      "repo": "pliang279/PID",
+      "commit": "a4d9eef88a389da8ac75bd6376c76404988332d0"
+    },
+    "EMAP_official": {
+      "repo": "jmhessel/EMAP_EMNLP2020",
+      "commit": "b14bed3dbb4b2bba417fa4974f113506e596483c"
+    },
+    "MSCR_official": {
+      "repo": "chenxinyu991-collab/MSCR",
+      "commit": "bba18bae0090819062a30e8b9517f2a141ca41f5"
+    },
+    "CoMM_official": {
+      "repo": "Duplums/CoMM",
+      "commit": "f1fc87f889892ac6d61ee31659e0f1c46c249d58"
+    },
+    "Galla": {
+      "arxiv": "1107.1180",
+      "title": "Complexity measures, emergence, and multiparticle correlations",
+      "url": "https://arxiv.org/abs/1107.1180"
+    }
+  },
+  "gate1_novelty": {
+    "question": "Novelty of label coarsening and additive-logit expressivity; reconcile SynIB Appendix H, official pinned clone, and A3-P neutral-donor discrepancy; include Galla 1107.1180, Olbrich 2015, EMAP, PID.",
+    "sources": [
+      "SynIB Appendix H (local synib2606.09853.txt)",
+      "official SynIB clone Irony_Cremad/dataloader.py",
+      "A3-P qualification report/protocol/verify (14-cell map)",
+      "A1E1C construction counts/oracle report (19-cell support)",
+      "Galla & Guhne arXiv:1107.1180",
+      "Olbrich 2015",
+      "EMAP 2020",
+      "PID 2023"
+    ],
+    "verdict_rules": "Novelty verdict must separate established theory (non-monotone additive/exponential-family complexity under local transformations/coarse-graining; additive-logit KL projection; PID/EMAP distinct) from new certification/application. Verdict label: ESTABLISHED_PHENOMENON_WITH_NEW_CERTIFICATION_AND_DESIGN if only application/certification is new; NOVEL_THEOREM only if a genuinely new general theorem is proven; INSUFFICIENT_NOVELTY if only restatement."
+  },
+  "gate2_theme": {
+    "description": "Freeze protocol then certify identical-example CREMA-D seven-class, direct binary and collapsed seven-class decisions; LP witnesses, additive NLL, support, general k-category construction, supervision and nonlinear aggregation effects.",
+    "supports": {
+      "A3P14": {
+        "definition": "diagonal cells (i,i), i=0..5, plus off-diagonal (i,j) from A3-P contradiction_map {0:[],1:[2,3,4,5],2:[1],3:[1],4:[1],5:[1]} = 14 cells",
+        "source": "A3-P/a3p_verify.py"
+      },
+      "CACHED19": {
+        "definition": "actual cached CREMA-D construction support from role_manifest and construction_joint_counts: 6 diagonal cells + 13 off-diagonal cells including 5 neutral-base cells (0,j), j=1..5",
+        "source": "paper_a-a1e0r2 role manifest + paper_a-a1e1c construction_joint_counts_private_v1.npz"
+      },
+      "CARTESIAN36": {
+        "definition": "all 6x6 cell pairs (i,j), i,j=0..5",
+        "source": "full Cartesian grid"
+      }
+    },
+    "label_maps": {
+      "seven_class": "K=7; y(i,j)=i if i==j else 6 for i,j in 0..5",
+      "direct_binary": "K=2; y(i,j)=0 if i==j else 1 on identical examples",
+      "collapsed_seven_class": "two-level definition: (a) label-level collapse {0..5}->0,{6}->1 equals direct binary; (b) output-level collapse of 7-class additive logits: linear_logit_group L_lin=f_6-(1/6)sum_i f_i; logsumexp_group L_lse=f_6-logsumexp_i f_i; max_group L_max=f_6-max_i f_i; certify separation on support for each"
+    },
+    "lp": {
+      "formulation": "Find a[i,k], b[j,k] such that (a[i,y]+b[j,y])-(a[i,k]+b[j,k])>=1 for all supported cells (i,j), all k!=y; Farkas dual mu>=0, A^T mu=0, 1^T mu=1",
+      "solver": "scipy.optimize.linprog HiGHS",
+      "primal_tol": 1e-09,
+      "dual_tol": 1e-09,
+      "margin_target": 1.0
+    },
+    "additive_nll": {
+      "optimizer": "convex additive-logit cross-entropy minimization float64 L-BFGS-B, stable logsumexp/log1p evaluation, bounds +/-250, ftol1e-16, gtol1e-13",
+      "weights": "report uniform-over-support weights and each cached role empirical weights (source_train/source_select/source_assess/development_assess); deterministic labels; additive NLL infimum=0 iff LP feasible (verified with explicit certificate); finite scale t=50 stable construction NLL reported",
+      "tolerances": {
+        "nll_abs_tol": 1e-07,
+        "stable_log1p_tol": 1e-12
+      }
+    },
+    "general_k": {
+      "k_base_values": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        10
+      ],
+      "construction": "k base classes + 1 contradiction class; diagonal cell (i,i) label i, off-diagonal label k; explicit additive logits a[i,y]=+1 if y=i else -M for y<k, a[i,k]=0; b[j,y]=+1 if y=j else -M for y<k, b[j,k]=0; choose M=ceil(log(2k))+5; verify LP primal margin and offdiag/diag margins",
+      "binary_infeasibility": "direct binary same/different on k>=2 full k x k support is LP-infeasible via 2x2 XOR submatrix Farkas witness; verify explicit witness for each k",
+      "nonlinear_collapse": "verify logsumexp base-group collapse of the k+1 additive construction separates mismatch for every k; linear group collapse remains additive and cannot separate (binary infeasibility)"
+    },
+    "supervision_and_aggregation": {
+      "supervision_comparison": "same examples/support/features; compare population additive NLL infimum and achievable accuracy for 7-class vs direct binary supervision; report no training performed",
+      "aggregation_operators": [
+        "linear_logit_group",
+        "logsumexp_probability_group",
+        "max_argmax_group",
+        "mean_probability_group"
+      ],
+      "certification_checks": [
+        "seven-class objective LP feasible on supports",
+        "direct binary objective LP infeasible with Farkas witness",
+        "collapsed label map equals direct binary target decision",
+        "nonlinear output collapse of 7-class additive construction achieves 100% binary decision on support",
+        "linear output collapse remains additive and cannot exceed direct binary optimum",
+        "support differences 14 vs 19 vs 36 do not change LP decisions but change empirical weights/NLL/support counts; report exact NLL/witnesses",
+        "general k construction and collapse verified for k list"
+      ]
+    }
+  },
+  "gate3_reconstructions": {
+    "A3_6R_task_specific_noise_gains": {
+      "raw_paths": {
+        "HIST": "paper_a-a3_4r/g3_noise/seed{seed}/{mp}_s{stag}_{task}_{model}.npz sigmas [0,0.5,1,1.5,2]",
+        "NEW": "paper_a-a3_6r/gate4/new/{cond}/seed{seed}/{mp}_s{stag}_{task}_{model}.npz cond OCC_SHARED,IMG_SHARED,STDVAR sigmas [0,1,2]"
+      },
+      "units": "seed-level paired units SEEDS=[42,1027,3407,67,666] (df=4), mappings averaged within seed",
+      "definitions": {
+        "G_t": "G_t(C,sigma,s)=mean_{m in M0_contig,M1_strided}[raw_nll(NL_ADD,t,C,sigma,s,m)-raw_nll(CONCAT,t,C,sigma,s,m)]; positive means CONCAT better",
+        "noise_gain_vs_clean": "N_t(C,sigma,s)=G_t(C,sigma,s)-G_t(C,0,s) for C in OCC_SHARED,IMG_SHARED,STDVAR and sigma in {1,2}; historical N_t(HIST,sigma,s) for historical 5-sigma grid reported descriptively",
+        "condition_task_gain": "deltaG_t(C_vs_HIST,sigma,s)=G_t(C,sigma,s)-G_t(HIST,sigma,s) for C in three named conditions, sigma in {1,2}",
+        "D_arch": "D_arch(C,sigma,s)=G_Task_B(C,sigma,s)-G_Task_A(C,sigma,s); reproduce A3-6R receipt curves/summaries"
+      },
+      "inference": {
+        "test": "paired t on seed-level vectors, two-sided p, Bonferroni per family m=12 (3 conditions x 2 tasks x 2 sigmas); report nominal and Bonferroni 95% CIs",
+        "families": [
+          "F_noise_gain_clean (12 contrasts)",
+          "F_condition_vs_HIST (12 contrasts)"
+        ],
+        "tolerances": {
+          "reconstruction_abs_tol": 1e-09,
+          "paired_stat_abs_tol": 1e-09
+        }
+      }
+    },
+    "A3_7_CORR_invariance": {
+      "source": "A3_7_SYNTHETIC_EVIDENCE.csv",
+      "groups": "CORR channel family grouped by (orbit_id,orientation,eps1), 36 groups x 5 corr levels",
+      "checks": [
+        "max |M-M0| <= 1e-12 within group",
+        "max |delta A_repr - delta MI_R1R2_Y| <= 1e-12",
+        "max |delta A_repr + delta B| <= 1e-12",
+        "MI_R1R2_Y = H_y - B within 1e-12",
+        "count groups/rows exact"
+      ],
+      "interpretation": "fixed marginals -> additive NLL M invariant; H_y fixed -> A=M-B and MI=H_y-B shift identically"
+    },
+    "cached_CREMAD_feasibility": {
+      "sources": [
+        "paper_a-a1e0r2 role_dataset/protocol_r_role_manifest_private_v1.json",
+        "paper_a-a1e1a/features/features_v1/{audio,video}/{role}_features.npy",
+        "paper_a-a1e1c/construction_v1/construction_joint_counts_private_v1.npz"
+      ],
+      "checks": [
+        "role rows/feature shape exact match all roles",
+        "all features finite float32 512-D",
+        "video clip uniqueness per role",
+        "repeated audio_source_clip_id feature equality exact",
+        "role speaker disjointness video and audio-source speakers",
+        "support identical 19 cells across all 4 roles",
+        "counts sum to role row counts and match manifest labels/original emotion",
+        "every role has all 7 labels present; all six base emotions present as original video emotion; ironic pairs present",
+        "identical-example label maps use same rows/order across seven-class/direct binary/collapsed tasks"
+      ],
+      "report_metrics": "role counts, support cells, min/max per-cell counts per role, speaker counts, feature stats, missing/duplicate checks, caveats"
+    },
+    "four_matched_strata_feasibility": {
+      "strata": [
+        {
+          "stratum_id": "mixed_26_41",
+          "match_key": "[[2,3,4],[[[0,0,3],[0,1,2],[0,1,2]],[[0,1,2],[1,1,1],[1,1,1]]]]",
+          "orbit_ids": [
+            26,
+            41
+          ]
+        },
+        {
+          "stratum_id": "mixed_45_59",
+          "match_key": "[[1,4,4],[[[0,1,2],[0,1,2],[0,1,2]],[[0,1,2],[0,1,2],[0,1,2]]]]",
+          "orbit_ids": [
+            45,
+            59
+          ]
+        },
+        {
+          "stratum_id": "mixed_60_63_70",
+          "match_key": "[[2,3,4],[[[0,1,2],[0,1,2],[0,1,2]],[[0,1,2],[0,1,2],[1,1,1]]]]",
+          "orbit_ids": [
+            60,
+            63,
+            70
+          ]
+        },
+        {
+          "stratum_id": "mixed_67_74",
+          "match_key": "[[3,3,3],[[[0,1,2],[0,1,2],[1,1,1]],[[0,1,2],[0,1,2],[1,1,1]]]]",
+          "orbit_ids": [
+            67,
+            74
+          ]
+        }
+      ],
+      "structural_metrics": [
+        "orbit count/sizes/feasible-infeasible split/labeled function counts from A3_6_ORBIT_TABLE.csv",
+        "strict reversal pairs and A_add/S_BROJA ranges",
+        "exact match_key equality across orbits in stratum"
+      ],
+      "cached_CREMAD_realization": {
+        "maps": "all balanced ordered maps g:{0..5}->{0,1,2} with each fiber size 2 (90 maps per modality); evaluate all 90x90=8100 pairs",
+        "grouped_counts": "sum cached role counts over cell pairs mapped to each of 9 group cells, for each of 4 roles",
+        "metrics": [
+          "number of map pairs with all 9 cells occupied in every role",
+          "maximum across map pairs of min count over (role,cell)",
+          "per-role min cell count for best map pair",
+          "whether counts are equal across cells for any map pair (exact raw-count matching)",
+          "orbit feasibility via assigning orbit matrix labels to grouped 3x3 cells (identical examples for all orbits in a stratum requires equal cell weighting/reweighting or balanced subsampling; report max balanced subsample size = 9*min_cell_count for best map)"
+        ],
+        "criteria": {
+          "structural_feasible": "any map pair covers all 9 cells in all roles",
+          "sample_adequate_caveat": "report if max min_cell_count < 10; exact raw-count matching feasible iff any map pair has equal cell counts across all 9 cells per role"
+        }
+      }
+    }
+  },
+  "gate4_verification_requirements": [
+    "independent LP/Farkas and NLL reconstruction",
+    "support/neutral-donor reconciliation from cached counts and clone behavior",
+    "general k checks",
+    "A3-6R noise-gain paired-stat reconstruction",
+    "A3-7 CORR invariance reconstruction",
+    "CREMA-D feasibility recomputation",
+    "four-strata structural/grouping recomputation",
+    "tamper rejection",
+    "decision/novelty verdict reconstruction"
+  ],
+  "outputs": [
+    "A3_8A_FROZEN_PROTOCOL.json",
+    "A3_8A_NOVELTY_MATRIX.md",
+    "A3_8A_CERTIFICATION_REPORT.md",
+    "A3_8A_RECONSTRUCTION_AND_FEASIBILITY_REPORT.md",
+    "A3_8A_SCIENTIFIC_REPORT.md",
+    "A3_8A_A3_8B_DESIGN.md",
+    "a3_8a_certify.py",
+    "a3_8a_reconstruct.py",
+    "a3_8a_verify.py",
+    "a3_8a_tables.py",
+    "receipts/A3_8A_*.json"
+  ]
+}
