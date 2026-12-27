@@ -1,3 +1,11 @@
+## Current Stage: ICME-R19E COMPLETE (2026-12-27)
+- **Status:** `SUBMISSION_CANDIDATE_ABSTRACT_VERIFIED_OVERLEAF_SYNCED` (**Explicit STOP after ICME-R19E**)
+- **Scope:** abstract replaced verbatim (135 words, <150) and all claims verified; no other manuscript/supplement/bibliography/figures content changed; PDFs/ZIP rebuilt; rendered 6 main + 5 supplement pages; 16 refs; 0 raster/Type3/overfull; anonymous. Zero experiments/installs/conference submission.
+- **Verification:** `pilot/transfer/icme_r19e/{verify_r19e.py,R19E_INDEPENDENT_VERIFICATION.json,OVERLEAF_SYNC_RECEIPT.json,FINAL_R19E_REPORT.md}`; **191/191 checks PASS**; `paper/icme2027/{main_anonymous_icme2027.pdf,supplement_anonymous_icme2027.pdf,overleaf_icme2027_r19e.zip,R19E_VERIFICATION_LEDGER.md}`; supplement ZIP updated.
+- **Remotes:** GitHub source commit `989f57c38be6fccb9a05579d9cd1956e91b1fc4f` + records commit (final HEAD verified equal to `origin/codex/t0-transfer`); Overleaf pre-sync HEAD `ae764b0c05ba2bb5eed579e6f4eba1991728cdfc` checked with no concurrent edits, verified sources synced via normal fast-forward push to **Overleaf HEAD `ae72e5913c5f04f747ef672a368c82c8ce421507`**; all 7 synced files SHA-256 parity and clean Overleaf-tree compile 6+5 pages; existing extra Overleaf files preserved; no force-push.
+
+---
+
 ## Current Stage: ICME-R19D COMPLETE (2026-12-27)
 - **Status:** `SUBMISSION_CANDIDATE_EDITORIAL_FINAL` (**Explicit STOP after ICME-R19D; no Overleaf sync**)
 - **Scope:** shortened exact title; 145-word accessible abstract; simplified Results with verified original Adaptive N9 advantage over N6 (`0.00090`) and excess error over zero (`0.00493`), secondary bootstrap/partition/boundary statistics moved to Supplement S3/S10; Section 5.3 renamed `Allocation Contrasts Under Temporal Shifts` with individual attenuation/signed cancellation/descriptive comparator attribution separated and SD verified as signed `D_k^(r)`; concrete CBraMod abstention example replacing checklist discussion; main mitigation history removed, limitations preserved; supplement compressed ~250 words (isolated S9 remains due double-column float placement, documented); zero new experiments/fitting/data/GPU/installs; figures byte-identical.

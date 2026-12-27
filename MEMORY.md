@@ -1,3 +1,10 @@
+## Latest: ICME-R19E COMPLETE — Final Abstract Correction & Overleaf Sync (2026-12-27)
+- Branch `codex/t0-transfer` (PR #3); parent `e2ebcc6`. Abstract replaced **verbatim** (135 words, <150); only abstract changed in sources; figures byte-identical; zero experiments/installs/conference submission.
+- **Verification:** `verify_r19e.py` **191/191 PASS**; main **6 pages** (16 refs, 0 raster/Type3/overfull, anonymous), supplement **5 pages**; ZIP clean build 6+5; all pages rendered/checked; `R19E_INDEPENDENT_VERIFICATION.json`.
+- **Remotes:** GitHub source commit `989f57c38be6fccb9a05579d9cd1956e91b1fc4f` pushed + records commit (final `origin/codex/t0-transfer` verified equal to local HEAD); Overleaf pre-sync `ae764b0c05ba2bb5eed579e6f4eba1991728cdfc` matched expected/no concurrent edits; synced 7 verified sources (preserved existing extra Overleaf files) via non-force fast-forward to **Overleaf HEAD `ae72e5913c5f04f747ef672a368c82c8ce421507`**; source parity SHA-256 PASS and clean compile from Overleaf tree 6+5 pages. **STOP after ICME-R19E.**
+
+---
+
 ## Latest: ICME-R19D COMPLETE — Final Editorial Polish & Submission-Candidate Build (2026-12-27)
 - Branch `codex/t0-transfer` (PR #3); parent `176666e`. Zero new fitting/GPU/data/installs; figures byte-identical; no Overleaf sync.
 - **Editorial:** title shortened to `When Linear Probes Disagree: Auditing Data Allocation in EEG-to-fMRI Translation`; abstract 145 words accessible (no p-values/undefined notation/secondary denominators); Results simplified and now include verified historical Adaptive N9 advantage over N6 `0.00090` and excess over zero `0.00493`; bootstrap probabilities/partition inventories/boundary details moved to Supplement S3/S10; Section 5.3 renamed `Allocation Contrasts Under Temporal Shifts` with attenuation/cancellation/descriptive comparator separated; SD `0.00110–0.00131` verified signed `D_k^(r)`; concrete CBraMod abstention example replaces checklist discussion; main mitigation history removed, limitations preserved; supplement trimmed ~250 words (isolated S9 remains, documented not feasible to eliminate).
