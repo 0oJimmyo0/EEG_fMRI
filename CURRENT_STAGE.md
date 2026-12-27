@@ -1,3 +1,11 @@
+## Current Stage: ICME-R19C COMPLETE (2026-12-27)
+- **Status:** `SUBMISSION_READY_SCIENTIFIC_REWRITE_CONSISTENCY_CORRECTED` (**Explicit STOP after ICME-R19C; no Overleaf sync**)
+- **Scope:** scientific consistency corrections (S9 joint-only boundary provenance, possible vs evaluated CV partitions, R²/CV-loss/1SE/aggregation definitions, Table S3/S9 temporal reference, Pearson attenuation vs signed cancellation with tie-respecting percentiles), abstract/intro/discussion rewrite, verified related work (Bouthillier MLSys 2021, Hewitt & Liang EMNLP-IJCNLP 2019, Gauran et al. arXiv:2408.03138), finding-oriented results, clean PDFs/ZIP. Zero new experiments/fitting/data/GPU/installs; visuals byte-identical.
+- **Deliverables:** `pilot/transfer/icme_r19c/{verify_r19c.py,R19C_INDEPENDENT_VERIFICATION.json,FINAL_R19C_REPORT.md}`, `paper/icme2027/{main_anonymous_icme2027.pdf,supplement_anonymous_icme2027.pdf,overleaf_icme2027_r19c.zip,supplement_anonymous_icme2027.zip,R19C_VERIFICATION_LEDGER.md,CITATION_VERIFICATION_LEDGER.md}`.
+- **Verification:** `102/102` independent checks PASS; main **6 pages** (145-word abstract, `0` raster, `0` overfull, `0` Type 3, 16 refs), supplement **5 pages**, clean ZIP build (6 + 5 pages); all 11 pages rendered and visually checked; `607/618` shifts, `94.3%` Adaptive persistence, Pearson `0.004668→0.000943→0.000050`, `0/9` design count vs `91.3%`.
+
+---
+
 ## Current Stage: ICME-R19B-1 COMPLETE (2026-12-27)
 - **Status:** `SUBMISSION_READY_FINAL_POLISHED` (**Explicit STOP after ICME-R19B-1**)
 - **Deliverables:** `pilot/transfer/icme_r19b0/R19B1_GATE1_REPLAY.json`, `paper/icme2027/{FINAL_R19B1_REPORT.md,main_anonymous_icme2027.pdf,supplement_anonymous_icme2027.pdf,overleaf_icme2027_r19b1.zip,supplement_anonymous_icme2027.zip}`.

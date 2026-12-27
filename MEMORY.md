@@ -1,3 +1,11 @@
+## Latest: ICME-R19C COMPLETE — Scientific Rewrite & Consistency Correction (2026-12-27)
+- Branch `codex/t0-transfer` (PR #3); parent `0512afe`. Zero new fitting, GPU, data access or installs; visuals byte-identical; no Overleaf sync.
+- **Consistency:** Table S9 allocation-only `A@10^5` cells replaced with `---` (joint-only provenance `167/170`, `165/197`, `165/188`); possible balanced partitions `1/15/280` separated from evaluated participant-labeled `74–79/117–120/10` and slot-level `1/15/9–10`; explicit R²/eval-R², inner-CV loss, CV-1SE (`ddof=1`/√3) and aggregation definitions; temporal refs corrected to Tables S3/S9; Pearson `0.004668→0.000943` (individual attenuation) `→0.000050` (signed cancellation); percentiles `99.0–100.0%` with ties counted (`102/103` once, `103/103` five).
+- **Rewrite:** 145-word abstract opens with 360-observation `9×40` vs `3×120` decision; `91.3%` conditional bootstrap vs `0/9` design count explicitly non-equivalent; removed unsupported frozen-Ridge adoption claim; three-part audit with usefulness as sole gate; practical abstention implications; verified related work Bouthillier (MLSys 2021), Hewitt & Liang (EMNLP-IJCNLP 2019), Gauran et al. (arXiv:2408.03138); finding-oriented results; compressed diagnostics to supplement pointer.
+- **Deliverables:** `pilot/transfer/icme_r19c/{verify_r19c.py,R19C_INDEPENDENT_VERIFICATION.json,FINAL_R19C_REPORT.md}`, `paper/icme2027/{main_anonymous_icme2027.pdf,supplement_anonymous_icme2027.pdf,overleaf_icme2027_r19c.zip,supplement_anonymous_icme2027.zip,R19C_VERIFICATION_LEDGER.md,CITATION_VERIFICATION_LEDGER.md}`. **102/102 checks PASS**; main 6 pages, supplement 5 pages, clean ZIP compile; **STOP after ICME-R19C.**
+
+---
+
 ## Latest: ICME-R19B-1 COMPLETE — Evidence Integration & Scientific Polishing (2026-12-27)
 - Branch `codex/t0-transfer` (PR #3); parent `ad43208`. Zero new fitting, GPU, or installs; visuals unchanged (`0` raster images).
 - **Gate 1 verified (`R19B1_GATE1_REPLAY.json`):** `607/618` NMSE `D_k > D_0`, `0/618` `F1 A=N9`, winner persistence `A=583/618, C_df=464/618, 1SE=618/618`; Pearson `avg(mean|D_k^(r)|)=0.00094` vs `avg(|mean D_k^(r)|)=0.000050`, `|D_0^(r)|` at `99-100%` pct; `ds003768 B270` margins `0.00038-0.00257`, `F1 N3 R^2=-0.0176/-0.0121`.
