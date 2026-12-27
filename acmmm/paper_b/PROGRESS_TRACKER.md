@@ -1,4 +1,16 @@
 ---
+# PROGRESS_TRACKER.md — ACM MM Paper B PB-P1B-R (COMPLETE — VERIFIED; stop after PB-P1B-R)
+**Stage:** PB-P1B-R targeted correction (SOBI arm L; condition10 finite-T population) and final closeout.
+**Status:** **PB_P1B_R_COMPLETE_VERIFIED**; contract SHA `8f371e1211c084d370ed146cb864f2395f2ae3867577358995df2c319aed4d3b` frozen commit `994041e`; pre-correction head `74be079`; protocol SHA `dc8dd664...`; original artifacts and 1000 frozen systems unchanged.
+| Task | Required work | Status | Evidence |
+|---|---|---|---|
+| 1. Freeze contract | Pin originals/hashes; enumerate affected/unchanged fields; preserve originals; commit/push freeze/remote | COMPLETE | Contract freeze commit `994041e0...` remote verified; 25 public/private hashes + 1000-system manifest digest pinned |
+| 2. SOBI L correction | Correct L all 2600 cells; whitened signs; preserve assignment/Jacobi/diagnostics; parity; runtime separately | COMPLETE | Job `15543179` 10/10 tasks; 1000 corrected systems; assignments match, sweeps diff0; runtime receipt |
+| 3. Condition10 population correction | Gamma_perm; corrected standards/noise; J 200 cells; all-arm pop residuals/errors; corrected L overlap; H/G empirical preserved | COMPLETE | Correction worker + independent replay; J m4/m16 R@1 `0.1809`/`0.9255`; popres nonzero; 64 est keys/system |
+| 4. Versioned outputs | Corrected JSON/CSV/report A-L/DSA/lambda/paired/bootstrap; unaffected exact parity; timing/metadata separate | COMPLETE | `PB_P1B_R_RESULTS.json`, `CMJ_PBP1B_R_COMPARISON_TABLE.csv`; 617900 unchanged private fields exact; 418 allowed public paths; 337160 unchanged CSV cells exact |
+| 5. Independent verification | No-production-import corrected SOBI synthetic; condition10 identity; representative replay all condition/m; parity/inventory; aggregate/CSV/bootstrap; historical hashes; tolerances | COMPLETE | Job `15543227` VERIFIED 10/10 failure0; 10000-draw bootstrap reconstruct; 0 disallowed |
+| 6. Final report/closeout | Corrected primary m grid, paired CIs, G vs DSA, effects/negative outcomes, J/L changes, convergence qualifications, costs/limitations; docs/state/manifest/ledger/accounting; commit/push/remote | COMPLETE | `PB_P1B_R_REPORT.md`; CPU `6.0675`/40, GPU0, private `115,897,536` B/4GB, public `~10.6 MB`/20MB; final receipt and remote verification |
+---
 # PROGRESS_TRACKER.md — ACM MM Paper B PB-P1B IMPLEMENTATION AUDIT (COMPLETE — MATERIAL DEFECTS REPORTED; AWAITING DECISION)
 **Stage:** PB-P1B Direct-Horizon Predictive Identification under Partial Observation — implementation audit and technical recovery only; frozen outputs preserved.
 **Status:** **AUDIT_COMPLETE_MATERIAL_DEFECTS_REPORTED_AWAITING_DECISION**; protocol SHA `dc8dd664bb9066242fb10dcdbe235fb88f5858a2540894214297bfc615f47bdf`, freeze commit `d4e626d00dee95c37965a06e872206300bddc512`; pre-PB-P1B base `34a9aa381aa28b67f420b7ecff0ea5be15565664`.
