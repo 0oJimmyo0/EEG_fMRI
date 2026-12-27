@@ -1,0 +1,10 @@
+# A3-8D Failure and Correction Log
+
+**Final status after fixes:** `A3_8D_TRAINING_VERIFIED`, `A3_8D_ANALYSIS_VERIFIED`, `A3_8D_GATE4_VERIFIED` (10/10 checks, 11 tampers rejected).
+
+1. **Preflight shell redirect:** first preflight invocation redirected output into `paper_a-a3_8d/logs/` before the directory existed, so the shell failed before Python ran. Created the stage log directory and reran; preflight status `A3_8D_PREFLIGHT_VERIFIED`. No scientific result affected.
+2. **Analysis arm-contrast overwrite:** initial analysis code wrote both raw and calibrated arm contrasts into one flat dictionary, so calibrated contrasts overwrote raw. Detected during report review before verification; fixed analysis to store nested `arm_contrasts.raw` and `arm_contrasts.calibrated`, reran analysis on cached checkpoints. No protocol change; all final values from fixed analysis.
+3. **Verifier Torch/NumPy tensor bug:** first verifier run failed during replay because `bin_s` called `np.logaddexp` on a Torch tensor requiring grad. Added independent Torch `logsumexp` path in the replay; no change to training code.
+4. **Verifier ADD2 diagnostic scope mismatch:** second verifier run failed only on ADD2 max U (`-1.51e-5` vs analysis `-1.94e-5`) because verifier initially evaluated ADD2 diagnostic only on development variants rather than all four primary roles. Fixed to accumulate across all primary roles and ideal speaker/role/seed combinations; all checks then matched (max forward error 0.0, max T error 0.0).
+5. **Verifier tamper type/sentinel hardening:** verifier receipt initially contained a NumPy bool serialized as string for one tamper and a placeholder orientation sentinel. Converted all tamper flags to Python bool and implemented explicit reconstruction comparison for orientation-null tamper; reran verifier, 11/11 tamper tests rejected with boolean values.
+6. **No silent methodology changes:** frozen protocol, A3-8C manifests, A3-8B checkpoints, and split discipline were unchanged after freeze. All final numbers come from the fixed analysis/verifier pair; failures remain preserved here.

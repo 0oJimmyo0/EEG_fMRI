@@ -1,0 +1,127 @@
+{
+  "checks": {
+    "a3_8b_architecture_param_counts": true,
+    "a3_8b_checkpoints_preserved": true,
+    "a3_8c_manifest_hashes": true,
+    "a3_8c_protocol_hash": true,
+    "additive_bounds_and_ranking_impossibility": true,
+    "all_skills_present": true,
+    "analytical_identity_exact": true,
+    "clean_tracked_tree_and_matching_remote": true,
+    "quartet_constraints_verified": true,
+    "quartet_weights_verified": true,
+    "role_speaker_clip_isolation": true,
+    "synib_pin_preserved": true
+  },
+  "date": "2026-12-27",
+  "details": {
+    "analytical_diagnostics": {
+      "additive_C_max_abs": 1.7763568394002505e-15,
+      "additive_max_u": -0.003320378434889193,
+      "additive_min_nll": 0.6964675589948345,
+      "additive_strict_ranking_cases": 2000,
+      "additive_strict_ranking_impossible_observed": true,
+      "identity_max_abs_err": 4.440892098500626e-16,
+      "proofs": {
+        "additive_bounds": "For s_ij=u_i+v_j, C=0 identically; logcosh>=0 gives NLL=ln2+mean logcosh(s/2)>=ln2 and U<=0. Strict ranking min(s01,s10)>max(s00,s11) implies s01>s00 and s10>s11, hence C>0, contradicting C=0; additive strict ranking is impossible.",
+        "additive_max_accuracy": "For additive binary logits the 2x2 cross sum identity forbids all four strict label inequalities, so at most 3/4=75% strict accuracy; already certified in A3-8C.",
+        "nll_identity": "For y=0 diagonal, loss=log(1+e^s)=s/2+ln2+logcosh(s/2); for y=1 off-diagonal, loss=log(1+e^-s)=-s/2+ln2+logcosh(s/2). Mean over two positives and two negatives gives ln2 - (s01+s10-s00-s11)/8 + mean logcosh(s/2).",
+        "u_identity": "U=ln2-NLL=C/8-mean logcosh(s/2); hence U>0 iff interaction benefit C/8 exceeds mean logcosh magnitude penalty."
+      },
+      "u_identity_max_abs_err": 4.440892098500626e-16
+    },
+    "arch_param_counts": {
+      "ADD2": 74244,
+      "ADD7": 74894,
+      "ADD7_BIN": 74894,
+      "FUSE2": 82370,
+      "FUSE7": 82695
+    },
+    "documents_read": [
+      "AGENTS.md",
+      "MEMORY.md",
+      "acmmm/paper_a/A3_8D_PROPOSED_DESIGN.md",
+      "acmmm/paper_a/A3_8C_SCIENTIFIC_REPORT.md",
+      "acmmm/paper_a/A3_8C_FROZEN_PROTOCOL.json",
+      "acmmm/paper_a/A3_8B_FROZEN_PROTOCOL.json",
+      "acmmm/paper_a/a3_8b_core.py",
+      "acmmm/paper_a/a3_8b_train_eval.py"
+    ],
+    "frozen_a3_8b_assets_receipt_sha256": "0f71c0c989dbdbbd81aae9aae71de5c141a48502e102963ed92af6f864857af0",
+    "previous_development_exposure": {
+      "a3_8d_scope": "Train only on source_train primary quartet rows; select on source_select primary; calibrate/adjust only on source_assess primary; development_assess labels untouched until final evaluation. No backbone training or new features.",
+      "features": "A1E1A frozen 512-D audio/video backbones trained on source_train (2,753 rows) and checkpoint-selected on source_select (628 rows); no source_assess/development labels used for backbone training/selection.",
+      "historical_eval": "source_assess and development_assess features were evaluated in A1E1B/A1E1C/A3-4/A3-4R/A3-5/A3-6R/A3-8B/A3-8C.",
+      "statements": [
+        "A3-8D is a prospective matched-quartet training experiment on previously exposed cached features, not a pristine unseen dataset.",
+        "A3-8B original checkpoints remain frozen controls; A3-8D new checkpoints are separate and never overwrite A3-8B artifacts.",
+        "A3-8C claim distinctions (metadata predictability vs neural exploitation; distribution-shift sensitivity not causal) remain in force."
+      ]
+    },
+    "role_isolation": {
+      "source_assess|development_assess": {
+        "clips": 0,
+        "speakers": 0
+      },
+      "source_select|development_assess": {
+        "clips": 0,
+        "speakers": 0
+      },
+      "source_select|source_assess": {
+        "clips": 0,
+        "speakers": 0
+      },
+      "source_train|development_assess": {
+        "clips": 0,
+        "speakers": 0
+      },
+      "source_train|source_assess": {
+        "clips": 0,
+        "speakers": 0
+      },
+      "source_train|source_select": {
+        "clips": 0,
+        "speakers": 0
+      }
+    },
+    "skills": {
+      "execution-efficiency": {
+        "exists": true,
+        "lines": 44,
+        "path": "~/.agents/skills/execution-efficiency/SKILL.md",
+        "sha256": "a051a9fb7a4bc63315e71da9c2225e37e0de32fa70609496633f772838f5a2fd"
+      },
+      "karpathy-guidelines": {
+        "exists": true,
+        "lines": 67,
+        "path": "~/.agents/skills/karpathy-guidelines/SKILL.md",
+        "sha256": "6e22cc54cb02a5e98ae42d06d9d7292db0c1b43894831b32879beb0166b2aea7"
+      },
+      "source-driven-development": {
+        "exists": true,
+        "lines": 218,
+        "path": "~/.agents/skills/source-driven-development/SKILL.md",
+        "sha256": "36d95022095067b424c533041132e03577be99d4eb8165d30d76f1bb719e04c8"
+      },
+      "systematic-debugging": {
+        "exists": true,
+        "lines": 283,
+        "path": "~/.agents/skills/systematic-debugging/SKILL.md",
+        "sha256": "4dde5f76c1be1fa303299b7396dfe628ea91ed46e77287886894192647ef7ea8"
+      },
+      "verification-before-completion": {
+        "exists": true,
+        "lines": 120,
+        "path": "~/.agents/skills/verification-before-completion/SKILL.md",
+        "sha256": "2befe7fc55bcadaa3d97dd9e8efeb633d2561c0ebe74c5a8b17c4d9e7e4520b3"
+      }
+    },
+    "starting_head": "9a54e05089c96512681cb0dcc490e9e959fe1996",
+    "synib_clone_head": "3f3d3b86b7487a51175fe362e3b911ddd4c06e16"
+  },
+  "elapsed_s": 8.078272342681885,
+  "note": "Preflight/diagnostics only; no training outcomes produced.",
+  "schema_version": "paper_a_a3_8d_preflight_v1",
+  "starting_head": "9a54e05089c96512681cb0dcc490e9e959fe1996",
+  "status": "A3_8D_PREFLIGHT_VERIFIED"
+}
