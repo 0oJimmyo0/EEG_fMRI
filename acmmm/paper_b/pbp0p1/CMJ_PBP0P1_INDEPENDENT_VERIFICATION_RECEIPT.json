@@ -1,0 +1,66 @@
+{
+  "schema": "cmj-pbp0p1-independent-verification-receipt-v1",
+  "generated_utc": "2026-12-27T03:17:38Z",
+  "protocol_sha256": "2659684b5d568ce8502bcb1e3a974bdc1e3eb499f20a73406c96fcaa4ce069d3",
+  "checker_imports_production": false,
+  "status": "VERIFIED",
+  "checks_total": 7,
+  "checks_passed": 7,
+  "failure_count": 0,
+  "failures": [],
+  "checks": [
+    {
+      "name": "protocol_sha256",
+      "passed": true,
+      "detail": "2659684b5d568ce8502bcb1e3a974bdc1e3eb499f20a73406c96fcaa4ce069d3"
+    },
+    {
+      "name": "p0_independent_math_qualification",
+      "passed": true,
+      "detail": "{'max_solver_w_abs': 2.6262404473342826e-09, 'max_gradient_rel': 5.542292176079529e-10, 'krylov_err': 3.4416913763379853e-15, 'production_all_passed': True}"
+    },
+    {
+      "name": "generator_covariance_orthogonality_split_isolation_noiseless",
+      "passed": true,
+      "detail": "{'orthogonality_error': 7.771561172376096e-16, 'radii_in_range': True, 'angles_uniform_grid': True, 'min_eig_innovation_cov': 0.09750000000000013, 'latent_cov_max_abs_error': 0.02973805854557754, 'observed_cov_max_abs_error': 0.042589270659436185, 'unpaired_cross_modality_max_abs_corr': 0.029491912519932686, 'train_stats_from_unpaired_only': True, 'train_stats_differ_if_eval_included': True, 'paired_shared_latent_identity_error': 0.0, 'independent_population_exact_error': 4.496403249731884e-15, 'independent_population_ridge_bias_error': 0.008105096193246508}"
+    },
+    {
+      "name": "representative_results_every_condition_and_noiseless_distinction",
+      "passed": true,
+      "detail": "{'reps': 14, 'metric_comparisons': 4704, 'max_abs': 0.057020366191864014, 'H_conv_max_abs': 0.0, 'finite_sample_not_exact': True}"
+    },
+    {
+      "name": "public_aggregates_paired_CI_per_seed_reconstruction",
+      "passed": true,
+      "detail": "max_abs=0.000e+00"
+    },
+    {
+      "name": "comparison_csv_consistency_and_privacy",
+      "passed": true,
+      "detail": "rows=3587 privacy_ok=True"
+    },
+    {
+      "name": "required_artifacts_and_profile_receipt",
+      "passed": true,
+      "detail": "present/consistent"
+    }
+  ],
+  "max_errors": {
+    "p0_independent_solver_vs_numeric": 2.6262404473342826e-09,
+    "p0_independent_gradient_rel": 5.542292176079529e-10,
+    "p0_krylov_recovery": 3.4416913763379853e-15,
+    "population_exact_noiseless_recovery_error": 4.496403249731884e-15,
+    "representative_metrics_max_abs": 0.057020366191864014,
+    "representative_H_convergence_max_abs": 0.0,
+    "public_aggregate_reconstruction_max_abs": 0.0
+  },
+  "coverage": {
+    "conditions": 13,
+    "representative_system_conditions": 14,
+    "representative_metric_comparisons": 4704,
+    "private_system_files_total_expected": 1300,
+    "P0_math_checks": "independent solver/numeric/gradient/ridge/counterexamples/Krylov",
+    "noiseless_population_vs_finite_sample": true
+  },
+  "elapsed_seconds": 103.59511423110962
+}

@@ -1,4 +1,14 @@
 ---
+# PROGRESS_TRACKER.md — ACM MM Paper B PB-P0–PB-P1 (COMPLETE — VERIFIED; stop after PB-P1)
+**Stage:** PB-P0 mathematical qualification; PB-P1 controlled synthetic feasibility: Predictive Cross-Modal Alignment
+**Status:** **COMPLETE_VERIFIED**; protocol SHA `2659684b5d568ce8502bcb1e3a974bdc1e3eb499f20a73406c96fcaa4ce069d3` frozen after base HEAD `f61d8203062960ef35239c5efe484d8760f19c46`, freeze commit `b4e5e42`; prior PB-ASY1R and all historical evidence preserved.
+| Task | Required work | Status | Evidence |
+|---|---|---|---|
+| PB-P0 math | Normal equations/vectorized solver/uniqueness/identifiability; numerical + finite-difference checks; ridge reduction; Platonic equivalence; Krylov recovery; counterexamples; equivalence notes | COMPLETE | `pbp0/CMJ_PBP0_RESULTS.json` all 4 checks pass; solver max `9.79e-09`, grad rel `5.77e-10`, Krylov `3.64e-15`; `PB_P0_MATHEMATICAL_REPORT.md`; source matrix |
+| PB-P1 profile/grid | Freeze generator/RNG/standardization/solver; profile one system per condition; run 13 conditions×100 systems×8 arms+grids (26,400 fits) | COMPLETE | profile job `15536799` 126s projected 1.986/30 CPU-h; main array `15536814` 65 tasks 6,171s exit0; canonical Procrustes recompute `15537102` + local completion; `PB_P1_SYNTHETIC_RESULTS.json`, `CMJ_PBP1_COMPARISON_TABLE.csv` |
+| Independent verification | No-production imports; P0 solver/grad/ridge/counterexamples/Krylov; generator covariance/orthogonality/split isolation; noiseless population vs finite sample; representative results every condition; public/CSV reconstruction | COMPLETE | `pbp0p1/CMJ_PBP0P1_INDEPENDENT_VERIFICATION_RECEIPT.json` job `15537738` VERIFIED 7/7 failure0; 14 reps/4,704 metric comparisons within tolerance; public/CSV max `0.0`; Procrustes non-uniqueness fixed/preserved without tolerance relaxation |
+| Closeout/resources | Reports, source matrix, CSV, accounting, checklist/state/manifest/ledger/progress/decision, final receipt, memory/AGENTS updates, commit/push remote equality | COMPLETE | CPU-only GPU0; CPU core-h 2.652222/30; private 32,298,407 B/3GB; reference 15,177,411 B/100MB; public `<20MB`; stop after PB-P1 |
+---
 # PROGRESS_TRACKER.md — ACM MM Paper B PB-ASY1R (COMPLETE — VERIFIED; stop after PB-ASY1R)
 **Stage:** PB-ASY1R Correctability versus Predictive Capacity
 **Status:** **COMPLETE_VERIFIED**; protocol SHA `b2a5753e2353d20d8421490645fdf20886c775667b4f9fbbe6e665588d8a2c6a` frozen before scoring at commit `20168d3`; base HEAD `1fb117fe773365cd1df9ad3007837528ac4c85db`; historical evidence preserved.

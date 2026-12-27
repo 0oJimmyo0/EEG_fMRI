@@ -1,0 +1,76 @@
+{
+  "schema": "cmj-pbp0p1-job-manifest-v1",
+  "generated_utc": "2026-12-27T03:21:09Z",
+  "campaign": "ACM MM 2027 Paper B PB-P0-PB-P1 Predictive Cross-Modal Alignment",
+  "base_head": "f61d8203062960ef35239c5efe484d8760f19c46",
+  "protocol_sha256": "2659684b5d568ce8502bcb1e3a974bdc1e3eb499f20a73406c96fcaa4ce069d3",
+  "private_root": "/panfs/accrepfs.vampire/data/neurogroup/mingyangjiang/EEGxPlore/acmmm-data/paper-b/pbp0p1",
+  "jobs": [
+    {
+      "job_id": "15536799",
+      "job_name": "pbp1-profile",
+      "kind": "profile",
+      "array_tasks": 1,
+      "state": "COMPLETED",
+      "elapsed_seconds_total": 126,
+      "cpus_per_task": 1,
+      "gpu": null,
+      "cpu_core_hours": 0.035,
+      "notes": "one CPU core; one separate-seed system per condition profile before full grid; A6000 not used",
+      "sacct_record": "/panfs/accrepfs.vampire/data/neurogroup/mingyangjiang/EEGxPlore/acmmm-data/paper-b/pbp0p1/jobs/sacct_15536799.txt"
+    },
+    {
+      "job_id": "15536814",
+      "job_name": "pbp1-run",
+      "kind": "main_grid",
+      "array_tasks": 65,
+      "state": "COMPLETED",
+      "elapsed_seconds_total": 6171,
+      "cpus_per_task": 1,
+      "gpu": null,
+      "cpu_core_hours": 1.7141666666666666,
+      "notes": "65 CPU array tasks (13 conditions x5 seeds), max 8 concurrent; 1300 private system files; all exit0",
+      "sacct_record": "/panfs/accrepfs.vampire/data/neurogroup/mingyangjiang/EEGxPlore/acmmm-data/paper-b/pbp0p1/jobs/sacct_15536814.txt"
+    },
+    {
+      "job_id": "15537102",
+      "job_name": "pbp1-recb",
+      "kind": "procrustes_recompute",
+      "array_tasks": 65,
+      "state": "PARTIAL_COMPLETED_CANCELLED",
+      "elapsed_seconds_total": 2057,
+      "cpus_per_task": 1,
+      "gpu": null,
+      "cpu_core_hours": 0.5713888888888888,
+      "notes": "array 65 tasks; 38 completed +3 cancelled recorded by Slurm (elapsed 2057s); remaining 27 tasks completed locally after canonical nullspace fix; pending tasks cancelled due array task limit; all attempts counted",
+      "sacct_record": "/panfs/accrepfs.vampire/data/neurogroup/mingyangjiang/EEGxPlore/acmmm-data/paper-b/pbp0p1/jobs/sacct_15537102.txt"
+    },
+    {
+      "job_id": "15537738",
+      "job_name": "pbp-verify",
+      "kind": "independent_verify",
+      "array_tasks": 1,
+      "state": "COMPLETED",
+      "elapsed_seconds_total": 294,
+      "cpus_per_task": 1,
+      "gpu": null,
+      "cpu_core_hours": 0.08166666666666667,
+      "notes": "no-production-import checker VERIFIED 7/7 failure_count 0; CPU only",
+      "sacct_record": "/panfs/accrepfs.vampire/data/neurogroup/mingyangjiang/EEGxPlore/acmmm-data/paper-b/pbp0p1/jobs/sacct_15537738.txt"
+    }
+  ],
+  "attempts_note": "includes profile, main grid, partial/cancelled Procrustes recompute array with local completion, and final independent checker; no GPU jobs; failed spot-check Procrustes record preserved",
+  "local_cpu_entries": [
+    {
+      "job_id": "local-cpu",
+      "kind": "local_cpu_conservative",
+      "tasks": null,
+      "state": "COMPLETED",
+      "elapsed_seconds": null,
+      "gpu_seconds": 0,
+      "cpu_core_seconds": 900,
+      "cpu_core_hours": 0.25,
+      "notes": "conservative local CPU accounting for PB-P0 qualification, local completion of remaining Procrustes B recomputations, aggregation, checker smoke, report/governance"
+    }
+  ]
+}

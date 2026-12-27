@@ -1,0 +1,22 @@
+{
+  "schema": "cmj-pbp0p1-numerical-convention-record-v1",
+  "status": "PRESERVED_FAILED_SPOT_CHECK_AND_RESOLUTION",
+  "protocol_sha256": "2659684b5d568ce8502bcb1e3a974bdc1e3eb499f20a73406c96fcaa4ce069d3",
+  "protocol_file_modified": false,
+  "issue": "Rank-deficient full-SVD orthogonal Procrustes (arm B, m < dimension) has arbitrary nullspace completion depending on BLAS/LAPACK/thread environment; objective identical but held-out metrics differed.",
+  "failed_spot_check": {
+    "system": "primary seed=42 draw=0",
+    "arm": "B",
+    "m": 2,
+    "production_initial_recall_at_1": 0.00439453125,
+    "independent_recall_at_1": 0.00244140625,
+    "production_initial_normalized_mapping_error_shared": 1.296455985946822,
+    "independent_normalized_mapping_error_shared": 1.3582216368061104,
+    "production_initial_test_prediction_mse": 1.6717293156236606,
+    "independent_test_prediction_mse": 1.83335894803629
+  },
+  "root_cause": "Non-unique orthogonal completion of nullspace in full SVD for rank-deficient S.",
+  "fix": "Canonical deterministic nullspace completion (two-pass Gram-Schmidt over fixed standard basis with sign canonicalization) added identically to production and independent implementations; only arm B metrics recomputed, no tolerance relaxation, other arms/protocol unchanged.",
+  "tolerance_relaxation": false,
+  "checker_tolerances_preserved": {"atol": 1e-8, "rtol": 1e-6}
+}

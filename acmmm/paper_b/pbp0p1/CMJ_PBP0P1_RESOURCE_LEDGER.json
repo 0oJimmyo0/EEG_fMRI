@@ -1,0 +1,73 @@
+{
+  "schema": "cmj-pbp0p1-resource-ledger-v1",
+  "generated_utc": "2026-12-27T03:21:09Z",
+  "entries": [
+    {
+      "job_id": "15536799",
+      "kind": "profile",
+      "tasks": 1,
+      "state": "COMPLETED",
+      "elapsed_seconds": 126,
+      "gpu_seconds": 0,
+      "cpu_core_seconds": 126,
+      "cpu_core_hours": 0.035,
+      "notes": "one CPU core; one separate-seed system per condition profile before full grid; A6000 not used"
+    },
+    {
+      "job_id": "15536814",
+      "kind": "main_grid",
+      "tasks": 65,
+      "state": "COMPLETED",
+      "elapsed_seconds": 6171,
+      "gpu_seconds": 0,
+      "cpu_core_seconds": 6171,
+      "cpu_core_hours": 1.7141666666666666,
+      "notes": "65 CPU array tasks (13 conditions x5 seeds), max 8 concurrent; 1300 private system files; all exit0"
+    },
+    {
+      "job_id": "15537102",
+      "kind": "procrustes_recompute",
+      "tasks": 65,
+      "state": "PARTIAL_COMPLETED_CANCELLED",
+      "elapsed_seconds": 2057,
+      "gpu_seconds": 0,
+      "cpu_core_seconds": 2057,
+      "cpu_core_hours": 0.5713888888888888,
+      "notes": "array 65 tasks; 38 completed +3 cancelled recorded by Slurm (elapsed 2057s); remaining 27 tasks completed locally after canonical nullspace fix; pending tasks cancelled due array task limit; all attempts counted"
+    },
+    {
+      "job_id": "15537738",
+      "kind": "independent_verify",
+      "tasks": 1,
+      "state": "COMPLETED",
+      "elapsed_seconds": 294,
+      "gpu_seconds": 0,
+      "cpu_core_seconds": 294,
+      "cpu_core_hours": 0.08166666666666667,
+      "notes": "no-production-import checker VERIFIED 7/7 failure_count 0; CPU only"
+    },
+    {
+      "job_id": "local-cpu",
+      "kind": "local_cpu_conservative",
+      "tasks": null,
+      "state": "COMPLETED",
+      "elapsed_seconds": null,
+      "gpu_seconds": 0,
+      "cpu_core_seconds": 900,
+      "cpu_core_hours": 0.25,
+      "notes": "conservative local CPU accounting for PB-P0 qualification, local completion of remaining Procrustes B recomputations, aggregation, checker smoke, report/governance"
+    }
+  ],
+  "totals": {
+    "gpu_hours": 0.0,
+    "gpu_seconds": 0,
+    "cpu_core_hours_slurm": 2.402222222222222,
+    "cpu_core_hours_local_conservative": 0.25,
+    "cpu_core_hours_total": 2.652222222222222,
+    "slurm_cpu_seconds": 8648,
+    "new_private_storage_bytes": 32298407,
+    "private_files": 2202,
+    "reference_source_bytes": 15177411,
+    "downloads_bytes": 0
+  }
+}
