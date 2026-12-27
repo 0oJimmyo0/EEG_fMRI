@@ -1,3 +1,11 @@
+## Current Stage: ICME-R19D COMPLETE (2026-12-27)
+- **Status:** `SUBMISSION_CANDIDATE_EDITORIAL_FINAL` (**Explicit STOP after ICME-R19D; no Overleaf sync**)
+- **Scope:** shortened exact title; 145-word accessible abstract; simplified Results with verified original Adaptive N9 advantage over N6 (`0.00090`) and excess error over zero (`0.00493`), secondary bootstrap/partition/boundary statistics moved to Supplement S3/S10; Section 5.3 renamed `Allocation Contrasts Under Temporal Shifts` with individual attenuation/signed cancellation/descriptive comparator attribution separated and SD verified as signed `D_k^(r)`; concrete CBraMod abstention example replacing checklist discussion; main mitigation history removed, limitations preserved; supplement compressed ~250 words (isolated S9 remains due double-column float placement, documented); zero new experiments/fitting/data/GPU/installs; figures byte-identical.
+- **Deliverables:** `pilot/transfer/icme_r19d/{verify_r19d.py,R19D_INDEPENDENT_VERIFICATION.json,FINAL_R19D_REPORT.md}`, `paper/icme2027/{main_anonymous_icme2027.pdf,supplement_anonymous_icme2027.pdf,overleaf_icme2027_r19d.zip,supplement_anonymous_icme2027.zip,R19D_VERIFICATION_LEDGER.md}`.
+- **Verification:** `201/201` independent checks PASS; main **6 pages** (145-word abstract, 16 refs, 0 raster, 0 overfull, 0 Type 3), supplement **5 pages**, clean ZIP build (6 + 5 pages); all 11 pages rendered and visually checked.
+
+---
+
 ## Current Stage: ICME-R19C COMPLETE (2026-12-27)
 - **Status:** `SUBMISSION_READY_SCIENTIFIC_REWRITE_CONSISTENCY_CORRECTED` (**Explicit STOP after ICME-R19C; no Overleaf sync**)
 - **Scope:** scientific consistency corrections (S9 joint-only boundary provenance, possible vs evaluated CV partitions, R²/CV-loss/1SE/aggregation definitions, Table S3/S9 temporal reference, Pearson attenuation vs signed cancellation with tie-respecting percentiles), abstract/intro/discussion rewrite, verified related work (Bouthillier MLSys 2021, Hewitt & Liang EMNLP-IJCNLP 2019, Gauran et al. arXiv:2408.03138), finding-oriented results, clean PDFs/ZIP. Zero new experiments/fitting/data/GPU/installs; visuals byte-identical.

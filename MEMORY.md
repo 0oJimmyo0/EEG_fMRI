@@ -1,3 +1,10 @@
+## Latest: ICME-R19D COMPLETE — Final Editorial Polish & Submission-Candidate Build (2026-12-27)
+- Branch `codex/t0-transfer` (PR #3); parent `176666e`. Zero new fitting/GPU/data/installs; figures byte-identical; no Overleaf sync.
+- **Editorial:** title shortened to `When Linear Probes Disagree: Auditing Data Allocation in EEG-to-fMRI Translation`; abstract 145 words accessible (no p-values/undefined notation/secondary denominators); Results simplified and now include verified historical Adaptive N9 advantage over N6 `0.00090` and excess over zero `0.00493`; bootstrap probabilities/partition inventories/boundary details moved to Supplement S3/S10; Section 5.3 renamed `Allocation Contrasts Under Temporal Shifts` with attenuation/cancellation/descriptive comparator separated; SD `0.00110–0.00131` verified signed `D_k^(r)`; concrete CBraMod abstention example replaces checklist discussion; main mitigation history removed, limitations preserved; supplement trimmed ~250 words (isolated S9 remains, documented not feasible to eliminate).
+- **Build:** `main_anonymous_icme2027.pdf` **6 pages** (145-word abstract, 16 refs, 0 raster, 0 overfull, 0 Type 3) + `supplement_anonymous_icme2027.pdf` **5 pages** + `overleaf_icme2027_r19d.zip`; clean ZIP compile 6+5 pages; **201/201 independent checks PASS**; **STOP after ICME-R19D.**
+
+---
+
 ## Latest: ICME-R19C COMPLETE — Scientific Rewrite & Consistency Correction (2026-12-27)
 - Branch `codex/t0-transfer` (PR #3); parent `0512afe`. Zero new fitting, GPU, data access or installs; visuals byte-identical; no Overleaf sync.
 - **Consistency:** Table S9 allocation-only `A@10^5` cells replaced with `---` (joint-only provenance `167/170`, `165/197`, `165/188`); possible balanced partitions `1/15/280` separated from evaluated participant-labeled `74–79/117–120/10` and slot-level `1/15/9–10`; explicit R²/eval-R², inner-CV loss, CV-1SE (`ddof=1`/√3) and aggregation definitions; temporal refs corrected to Tables S3/S9; Pearson `0.004668→0.000943` (individual attenuation) `→0.000050` (signed cancellation); percentiles `99.0–100.0%` with ties counted (`102/103` once, `103/103` five).
