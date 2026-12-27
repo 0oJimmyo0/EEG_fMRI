@@ -1,3 +1,10 @@
+## Current Stage: ICME-R19A COMPLETE (2026-12-27)
+- **Status:** `VISUALS_FINALIZED_READY_FOR_R19B_PROSE` (**Explicit STOP after ICME-R19A**)
+- **Deliverables:** `paper/icme2027/{render_r19a_figures.py,R19A_VISUAL_REVIEW_SHEET.png,R19A_VERIFICATION_LEDGER.md,FINAL_R19A_REPORT.md,overleaf_icme2027_r19a.zip,main_anonymous_icme2027.pdf,supplement_anonymous_icme2027.pdf}` and `figures/fig{2_stability_vs_design,3_temporal_and_delta_d,4_synthetic_reversals}.{pdf,svg,png}`.
+- **Verification:** `fig1_mechanism.pdf` unchanged on page 2 top; `0` Type 3 fonts, `100%` embedded, `0` overfull hboxes, `6` main pages (~0.5p remaining), `4` supp pages (`ZERO_WARNINGS`), `186K` Overleaf ZIP.
+
+---
+
 ## Current Stage: ICME-R18Y COMPLETE (2026-12-26)
 - **Status:** `SUBMISSION_READY_WITH_DISCLOSED_LIMITATIONS` (**Explicit STOP after ICME-R18Y**)
 - **Deliverables:** `paper/icme2027/{main_anonymous_icme2027.pdf,supplement_anonymous_icme2027.pdf,supplement_anonymous_icme2027.zip,overleaf_icme2027_r18y.zip,R18Y_VERIFICATION_LEDGER.md,FINAL_R18Y_REPORT.md}`.

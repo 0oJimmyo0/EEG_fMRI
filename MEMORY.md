@@ -1,3 +1,11 @@
+## Latest: ICME-R19A COMPLETE — Finalized Manuscript Visuals & Tables (2026-12-27)
+- Branch `codex/t0-transfer` (PR #3); parent `5575b54`.
+- Integrated `figures/fig1_mechanism.pdf` **unchanged** full-width at **top of page 2**; redesigned Figs. 2–4 (`render_r19a_figures.py`, PDF/SVG/PNG, `Liberation Sans` + muted slate/stone grayscale-safe palette matching Fig. 1, `width=\textwidth`, `0` Type 3, `100%` embedded) + `R19A_VISUAL_REVIEW_SHEET.png`.
+- Refined Tables 1–4 (no new tables): simplified T1, added `N_9` column to T2, separated prospective vs negative controls in T3, focused T4 on metric-dependent preferences.
+- Clean official SPS `ieeeconf.cls` V1.1 build: `main_anonymous_icme2027.pdf` (**6 pages**, `0` overfull, ~0.5p left on p.6) + `supplement_anonymous_icme2027.pdf` (**4 pages**, `ZERO_WARNINGS`) + `overleaf_icme2027_r19a.zip` (**186K**). **STOP after ICME-R19A** (prose polish deferred to R19B).
+
+---
+
 ## Latest: ICME-R18Y COMPLETE — Final Evidence Integration & SPS Manuscript Refinement (2026-12-26)
 - Branch `codex/t0-transfer` (PR #3); parent `8fd5d6b`.
 - **Promoted `P1–P3` to `main.tex`** (`Table 4`: NMSE `79/41/0`, Pearson `r` `120/0/0`, `R^2` `38/82/0`; disagreements `41/41/82`; `0` `N9` prefs; Pearson `|D^(r)|` `0.004668 -> 0.000050`, `-98.94%`, with shift-expectation math & caveat) and **`P4–P7` to `supplement.tex` (`S7–S9`, `Tables S5–S8`)** with concise main pointers; excluded `P8–P11`.
