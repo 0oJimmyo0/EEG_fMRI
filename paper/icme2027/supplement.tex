@@ -240,4 +240,29 @@ Total & 183/768 & 0/768 & 0/768 & all $< 0$ \\
 \end{tabular}
 \end{table}
 
+\section{Individual 103-Shift Distribution and CV Boundary Audit}
+From cached ds007216 B360 checkpoints (zero new fitting), Table~\ref{tab:supp_103shift} reports per-run distributions across all $103$ individual restricted circular shifts ($k \in \{9,\dots,111\}$; $618$ dependent shift $\times$ run observations). ROI-level FFT circular Pearson $r$ is averaged over $64$ ROIs per participant and shift, then over $120$ allocations and $13$ evaluation participants. NMSE $D_k$ exceeds $D_0$ on $607/618$ individual shifts ($98.2\%$), $F_1 A$ selects $N_9$ on $0/618$, and exact winner persistence is $583/618$ ($A$), $464/618$ ($C_{\mathrm{df}}$), and $618/618$ (CV-1SE). Under Pearson $r$, $\mathrm{avg}(|\mathrm{mean}_k\,D_k^{(r)}|)=0.000050$ is roughly $19\times$ smaller than $\mathrm{avg}(\mathrm{mean}_k|D_k^{(r)}|)=0.00094$, confirming cancellation across shifts; $|D_0^{(r)}|$ exceeds $99.0\%\text{--}100.0\%$ of individual shifted $|D_k^{(r)}|$ values.
+
+\begin{table*}[t]
+\centering
+\caption{Per-run distribution across all $103$ cached individual restricted shifts ($k=9\dots 111$) on ds007216 B360 ($n=13$). Totals: $607/618$ NMSE $D_k > D_0$; $0/618$ $F_1 A = N_9$; winner persistence $583/618$ ($A$), $464/618$ ($C_{\mathrm{df}}$), $618/618$ (CV-1SE).}
+\label{tab:supp_103shift}
+\footnotesize
+\setlength{\tabcolsep}{3.0pt}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+Run (Cond.\ / Seed) & $D_k{>}D_0$ & $A{=}N_9$ & Win ($A / C_{\mathrm{df}} / \text{1SE}$) & $\mathrm{mean}|D_k^{(r)}|$ & $|\mathrm{mean}\,D_k^{(r)}|$ & $|D_0^{(r)}|$ pct. & $A@10^5$ ($F_1 / C_1$) \\
+\midrule
+Alloc.-only / 42 & 103/103 & 0/103 & 91 / 80 / 103 & .00088 & .000084 & 100.0\% & 167 / 170 \\
+Alloc.-only / 1024 & 103/103 & 0/103 & 103 / 79 / 103 & .00100 & .000036 & 100.0\% & 165 / 197 \\
+Alloc.-only / 3407 & 103/103 & 0/103 & 103 / 73 / 103 & .00089 & .000006 & 100.0\% & 165 / 188 \\
+Joint / 42 & 102/103 & 0/103 & 95 / 80 / 103 & .00083 & .000082 & 99.0\% & 167 / 170 \\
+Joint / 1024 & 101/103 & 0/103 & 103 / 79 / 103 & .00104 & .000081 & 100.0\% & 165 / 197 \\
+Joint / 3407 & 95/103 & 0/103 & 88 / 73 / 103 & .00102 & .000008 & 100.0\% & 165 / 188 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+Distinct balanced three-fold participant partitions equal $1$ ($N_3$), $15$ ($N_6$), and $280$ ($N_9$), explaining exact $N_3$ CV-only invariance ($0.00\times 10^0$ max diff between allocation-only and joint runs vs.\ $4.97\times 10^{-3}$ for $N_6$ and $9.51\times 10^{-3}$ for $N_9$). Exhaustive partition replay would require $35{,}520$ inner-CV evaluations per representation and seed ($98.7\times$ the current $360$ allocations). Boundary counts ($A@10^5$) come from the joint runs (out of $360$ allocations; $0/360$ hit $10^{-7}$; CV-1SE hits $10^5$ on $360/360$). Mean effective $\mathrm{df}_A$ spans $2.03\text{--}3.03$ ($F_1$) vs.\ $0.47\text{--}0.94$ ($C_1$).
+
 \end{document}

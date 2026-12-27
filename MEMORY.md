@@ -1,3 +1,10 @@
+## Latest: ICME-R19B-1 COMPLETE — Evidence Integration & Scientific Polishing (2026-12-27)
+- Branch `codex/t0-transfer` (PR #3); parent `ad43208`. Zero new fitting, GPU, or installs; visuals unchanged (`0` raster images).
+- **Gate 1 verified (`R19B1_GATE1_REPLAY.json`):** `607/618` NMSE `D_k > D_0`, `0/618` `F1 A=N9`, winner persistence `A=583/618, C_df=464/618, 1SE=618/618`; Pearson `avg(mean|D_k^(r)|)=0.00094` vs `avg(|mean D_k^(r)|)=0.000050`, `|D_0^(r)|` at `99-100%` pct; `ds003768 B270` margins `0.00038-0.00257`, `F1 N3 R^2=-0.0176/-0.0121`.
+- **Gate 2 build:** `main_anonymous_icme2027.pdf` (**6 pages**, **150-word abstract**, `0` raster images, `0` overfull, `0` Type 3) + `supplement_anonymous_icme2027.pdf` (**5 pages**, `ZERO_WARNINGS`, **Table S9**) + `overleaf_icme2027_r19b1.zip` (`179K`) + `supplement_anonymous_icme2027.zip` (`956K`). **STOP after ICME-R19B-1.**
+
+---
+
 ## Latest: ICME-R19B-0 COMPLETE — Reviewer-Driven Read-Only Evidence Audit (2026-12-27)
 - Branch `codex/t0-transfer` (PR #3); parent `51da290`. Zero fitting, zero GPU, zero manuscript edits.
 - **Cached 103-shift distribution (`0.0` core-h):** `nmse_shift`/`r_shift` already cached in `R16CR` private ckpts; NMSE `D_k > D_0` = **`607/618` (`98.2%`)**, `F1 A=N9` = **`0/618`**; Pearson `D_k^(r)` mean `-0.000084..+0.000081`, **`SD = 0.00110-0.00131`** (~25x avg `0.000050`).

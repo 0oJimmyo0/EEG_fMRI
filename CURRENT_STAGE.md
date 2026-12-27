@@ -1,3 +1,10 @@
+## Current Stage: ICME-R19B-1 COMPLETE (2026-12-27)
+- **Status:** `SUBMISSION_READY_FINAL_POLISHED` (**Explicit STOP after ICME-R19B-1**)
+- **Deliverables:** `pilot/transfer/icme_r19b0/R19B1_GATE1_REPLAY.json`, `paper/icme2027/{FINAL_R19B1_REPORT.md,main_anonymous_icme2027.pdf,supplement_anonymous_icme2027.pdf,overleaf_icme2027_r19b1.zip,supplement_anonymous_icme2027.zip}`.
+- **Verification:** `6` main pages (150-word abstract, `0` raster images, `0` overfull, `0` Type 3), `5` supp pages (`ZERO_WARNINGS`, Table S9); `607/618` shifts `D_k>D_0`, `0/618` `N9`, winner persistence `583/464/618`.
+
+---
+
 ## Current Stage: ICME-R19B-0 COMPLETE (2026-12-27)
 - **Status:** `READ_ONLY_AUDIT_COMPLETE_PROPOSAL_READY_FOR_R19B1` (**Explicit STOP after ICME-R19B-0**)
 - **Deliverables:** `pilot/transfer/icme_r19b0/{R19B0_EVIDENCE_AUDIT.json,FINAL_R19B0_REPORT.md}`.
