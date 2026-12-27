@@ -1,0 +1,440 @@
+{
+  "schema": "cmj-pbp1b-protocol-v1",
+  "campaign": "ACM MM 2027 Paper B PB-P1B Direct-Horizon Predictive Identification under Partial Observation",
+  "status": "FROZEN_BEFORE_SCORING",
+  "generated_utc": "2026-12-27T04:13:42Z",
+  "base_head": "34a9aa381aa28b67f420b7ecff0ea5be15565664",
+  "branch": "codex/acmmm-robust-fusion",
+  "repository": "https://github.com/0oJimmyo0/EEG_FMRI",
+  "authorized_worktree": "/panfs/accrepfs.vampire/data/neurogroup/mingyangjiang/EEGxPlore/eeg-fmri/.work/acmmm-robust-fusion",
+  "private_root": "/panfs/accrepfs.vampire/data/neurogroup/mingyangjiang/EEGxPlore/acmmm-data/paper-b/pbp1b/",
+  "public_root": "acmmm/paper_b/pbp1b/",
+  "scope_and_prohibitions": {
+    "executor_only": true,
+    "no_methodology_redesign": true,
+    "no_publication_assessment": true,
+    "no_pb_p1c_or_pb_p2": true,
+    "stop_after": "PB-P1B",
+    "no_real_data": true,
+    "no_gpu": true,
+    "no_installations": true,
+    "no_datasets_or_checkpoints": true,
+    "no_jepa_training": true,
+    "no_test_tuning": true,
+    "no_outcome_selection": true,
+    "descriptive_only": true,
+    "claims": "CPU-only synthetic feasibility and mathematical qualification; descriptive; no novelty claim; all outcomes including negative controls reported."
+  },
+  "official_reference_pins": {
+    "reused_pinned_sources_under_pbp0p1_private_references": {
+      "platonic": {
+        "repo": "https://github.com/galilai-group/platonic-reasoning",
+        "full": "214d2d8e9025b4cea17d89783381f972a8bfdb9d"
+      },
+      "DSA": {
+        "repo": "https://github.com/mitchellostrow/DSA",
+        "full": "9cb5d770f42d8a8d6b0905c5f8feb59a6d7bd451"
+      },
+      "lfmap": {
+        "repo": "https://github.com/marc0git/lfmap",
+        "full": "9371aa3e92859c690869d48a1a5a75ae96c17f9e"
+      },
+      "unpaired_rosetta": {
+        "repo": "https://github.com/dominik-schnaus/unpaired-rosetta",
+        "full": "fdfad84ea488f29702a61a455be71622c4ff5d49"
+      },
+      "lejepa": {
+        "repo": "https://github.com/galilai-group/lejepa",
+        "full": "c293d291ca87cd4fddee9d3fffe4e914c7272052"
+      }
+    },
+    "additional_sources_resolved_before_freeze": {
+      "fastDSA": {
+        "repo": "https://github.com/CMC-unit/fastDSA",
+        "full": "9e58de27a8866b8970c6ef8c62b0c34930dd8331",
+        "paper": "arXiv:2511.22828",
+        "inspected": [
+          "README.md",
+          "src/fastDSA/fastDSA.py",
+          "src/fastDSA/RiemannianManifold.py",
+          "src/fastDSA/simdist.py"
+        ]
+      },
+      "Williams_et_al_Data_Fusion_via_Intrinsic_Dynamic_Variables": {
+        "citation": "Williams, Kevrekidis, Rowley, Data Fusion via Intrinsic Dynamic Variables, arXiv:1411.5424 (2014)",
+        "paper_id": "arXiv:1411.5424",
+        "available_code_pin": null,
+        "note": "paper reference; no official code repository used"
+      },
+      "Belouchrani_et_al_SOBI_1997": {
+        "citation": "Belouchrani, Abed-Meraim, Cardoso, Moulines, A blind source separation technique using second-order statistics, IEEE Trans. Signal Processing 45(2):434-444, 1997",
+        "doi": "10.1109/78.554307",
+        "available_code_pin": null,
+        "note": "paper/reference algorithm; SOBI-style adaptation implemented from task specification and standard second-order joint-diagonalization definition, not copied from official repo"
+      }
+    }
+  },
+  "task0_freeze_rules": "All equations, RNG streams, splits, nested anchor ordering, standardization, methods A-L, dynamic controls, numerical conventions, failure handling, comparison list and resource estimates below are frozen before any scoring/math qualification results/experiments; no outcome-based changes.",
+  "task1_mathematical_qualification": {
+    "identities_to_prove_and_verify": {
+      "telescoping": "Ay^h W - W Ax^h = sum_{j=0}^{h-1} Ay^{h-1-j}(Ay W - W Ax)Ax^j",
+      "nullspace_with_h1": "If 1 in H, {W: Ay^h W-W Ax^h=0 for all h in H} = {W: Ay W-W Ax=0}; exact commutator nullspace of one-step equals powers.",
+      "direct_vs_powered": "Direct horizon Ah=Cov(z[t+h],z[t])Cov(z[t])^-1 can differ from A1^h under partial observation; explicit numerical example.",
+      "ar_mixture_identity": "For independent unit-stationary Gaussian AR(1) u_i,v_i with coefficients r+delta_i,r-delta_i and s_i=(u_i+v_i)/sqrt(2): Ah_i=((r+delta_i)^h+(r-delta_i)^h)/2; A1=rI; A2_i=r^2+delta_i^2.",
+      "population_recovery": "For independently rotated observations and distinct delta_i^2, direct A2 + one generic paired anchor recovers exact orthogonal mapping in the noiseless population square case; repeated-mode, rank-deficient and private-mode counterexamples included.",
+      "relationships": "Derive/document relationship to Koopman eigenfunction matching, SOBI, delay embeddings, DSA and functional-map commutativity; no invented equivalence."
+    },
+    "tolerances": {
+      "population_identities_atol": 1e-09,
+      "solver_atol": 1e-08,
+      "solver_rtol": 1e-06,
+      "gradient_relative_error_max": 1e-05
+    },
+    "report": "numerical rank thresholds, singular spectra, counterexamples, exact nullities."
+  },
+  "task2_synthetic_feasibility": {
+    "n_systems_per_condition": 100,
+    "seeds": [
+      42,
+      1027,
+      3407,
+      67,
+      666
+    ],
+    "draws_per_seed": 20,
+    "horizons": [
+      1,
+      2,
+      4,
+      8
+    ],
+    "eval_pairs": 2048,
+    "unpaired_steps": 128,
+    "primary_settings": {
+      "shared_dim": 16,
+      "r": 0.5,
+      "delta_grid": "np.linspace(0.02,0.45,16)",
+      "noise_sd": 0.1,
+      "unpaired_trajectories": 128,
+      "m_values": [
+        2,
+        4,
+        8,
+        16,
+        32
+      ],
+      "m_nested": true
+    },
+    "standardization": "Per-modality unpaired-only PER-FEATURE means and population stds (ddof=0, clip std>=1e-12) computed from unpaired training rows after any temporal transform; transform unpaired/anchors/eval/shared-signal consistently for all methods A-L. No anchor/eval statistics used.",
+    "split_isolation": "Unpaired trajectories independent per modality and never paired across modalities/anchors/evaluation; anchors and evaluation share paired latent states; nested anchors use first m rows of one max-32 anchor draw per system; independent seeds/draws across systems.",
+    "conditions": {
+      "1_pb_p1_primary": {
+        "base": "PB-P1 primary block rotation-contraction generator",
+        "full_m_grid": [
+          2,
+          4,
+          8,
+          16,
+          32
+        ],
+        "noise_sd": 0.1,
+        "unpaired_trajectories": 128
+      },
+      "2_ar_mixture_primary": {
+        "base": "AR mixture partial observation",
+        "full_m_grid": [
+          2,
+          4,
+          8,
+          16,
+          32
+        ],
+        "r": 0.5,
+        "delta_grid": [
+          0.02,
+          0.45,
+          16
+        ],
+        "noise_sd": 0.1,
+        "unpaired_trajectories": 128,
+        "shared_dim": 16,
+        "private_dim": 0
+      },
+      "3_ar_noiseless": {
+        "same_as": "2_ar_mixture_primary",
+        "noise_sd": 0.0,
+        "m_values": [
+          4,
+          16
+        ]
+      },
+      "4_ar_noise03": {
+        "same_as": "2_ar_mixture_primary",
+        "noise_sd": 0.3,
+        "m_values": [
+          4,
+          16
+        ]
+      },
+      "5_ar_unpaired16": {
+        "same_as": "2_ar_mixture_primary",
+        "unpaired_trajectories": 16,
+        "m_values": [
+          4,
+          16
+        ]
+      },
+      "6_ar_unpaired512": {
+        "same_as": "2_ar_mixture_primary",
+        "unpaired_trajectories": 512,
+        "m_values": [
+          4,
+          16
+        ]
+      },
+      "7_ar_repeated_delta025": {
+        "same_as": "2_ar_mixture_primary",
+        "all_delta": 0.25,
+        "m_values": [
+          4,
+          16
+        ],
+        "note": "repeated-mode control; ties/failures preserved"
+      },
+      "8_ar_private8": {
+        "same_as": "2_ar_mixture_primary",
+        "private_dim": 8,
+        "private_delta_grid": [
+          0.02,
+          0.45,
+          8
+        ],
+        "shared_delta_unchanged": true,
+        "independent_private_anchor_eval_states": true,
+        "obs_dim": 24,
+        "m_values": [
+          4,
+          16
+        ]
+      },
+      "9_ar_y_delta_permuted": {
+        "same_as": "2_ar_mixture_primary",
+        "y_delta_assignment": "random independent permutation of 16 delta values relative to shared anchor coordinates; anchors/eval x=Ox z+noise, y=Oy z+noise identity correspondence mismatch",
+        "m_values": [
+          4,
+          16
+        ]
+      },
+      "10_ar_temporal_permutation": {
+        "same_as": "2_ar_mixture_primary",
+        "unpaired_transform": "within-trajectory independent temporal permutation in both modalities before standardization/operator estimation; anchors/eval unchanged",
+        "m_values": [
+          4,
+          16
+        ]
+      }
+    },
+    "rng_streams": {
+      "condition1_reuses_PB_P1_keys": [
+        7101,
+        7102,
+        7103,
+        7104,
+        7105,
+        7106,
+        7107,
+        7108,
+        7109
+      ],
+      "condition1_nested_anchor_key": "[7108,seed,draw] draw n=32 once; first m rows used",
+      "ar_conditions": {
+        "O_x": "[8104,seed,draw]",
+        "O_y": "[8105,seed,draw]",
+        "unpaired_x": "[8106,seed,draw]",
+        "unpaired_y": "[8107,seed,draw]",
+        "anchors_nested_max32": "[8108,seed,draw]",
+        "eval_2048": "[8109,seed,draw]",
+        "condition10_sensitivity_permutation": "[8110,seed,draw,modality]",
+        "condition9_y_delta_permutation": "[8111,seed,draw]",
+        "method_H_own_temporal_shuffle": "[8120,seed,draw,modality]",
+        "method_I_random_orthogonal_basis": "[8130,seed,draw,modality,horizon_index]",
+        "DSA_restart_init": "[8310,seed,draw,condition_id,m,objective_tag,det_branch,init_idx]"
+      },
+      "draw_order_ar_unpaired": "for modality with delta vector d length L: draw u0~N(0,I_L), v0~N(0,I_L); for t=1..127 draw eps_u~N(0,I_L)*sqrt(1-(r+d)^2), eps_v~N(0,I_L)*sqrt(1-(r-d)^2), update u_t=(r+d)*u_{t-1}+eps_u, v_t=(r-d)*v_{t-1}+eps_v; s_t=(u_t+v_t)/sqrt(2); eta=standard_normal((n_traj,128,L))*sigma; obs=s@O.T+eta.",
+      "draw_order_ar_paired": "for anchors/eval n: z~N(0,I_shared); if private p: ux~N(0,I_p), uy~N(0,I_p); eta_x~N(0,I_L)*sigma, eta_y~N(0,I_L)*sigma; x=concat([z,ux])@O_x.T+eta_x; y=concat([z,uy])@O_y.T+eta_y; no private x=z@O_x.T+eta_x, y=z@O_y.T+eta_y.",
+      "draw_order_condition1": "same as PB-P1 primary: z0~N(0,I); innovations standard_normal @ chol(I-AA^T).T; observation noise standard_normal*sigma; O_x/O_y via QR with sign(diag(R)) fix; nested anchor z~N(0,I) n=32.",
+      "haar_orthogonal": "Q,R=qr(standard_normal((L,L))); Q=Q*sign(diag(R)) with sign(0)=+1."
+    },
+    "population_direct_operators": {
+      "formula": "A_h^pop_m = (1/(1+sigma^2)) D_m O_m B_h^m O_m^T D_m^{-1}, D_m=diag(1/s_m) using frozen per-feature unpaired scales; includes observation noise attenuation and excludes estimation ridge.",
+      "B_h_by_condition": {
+        "condition1": "B_h=A_shared^h",
+        "condition2_to_7": "B_h=diag(((r+d_i)^h+(r-d_i)^h)/2); condition7 d_i=0.25 all",
+        "condition8": "B_h^m=block_diag(diag(lambda_h(shared_delta)),diag(lambda_h(private_delta)))",
+        "condition9": "B_h^x=diag(lambda_h(delta_i)); B_h^y=diag(lambda_h(delta_perm(i)))",
+        "condition10": "B_h=0 for h>0 under random temporal permutation population"
+      }
+    },
+    "operator_regression": "Normalized-loss ridge rho=0.001: horizon h fit A=argmin (1/N_h) sum_t ||A x_t - x_{t+h}||_F^2 + rho||A||_F^2 => solve (U^T U + N_h rho I)B=U^T V, A=B^T, on standardized unpaired trajectories; independent per modality and horizon; population excludes estimation ridge.",
+    "methods": {
+      "A_official_Platonic_ridge": {
+        "description": "official platonic-reasoning linear_map convention g=0.001: center anchors by unpaired training feature means, G=X_c^T X_c, solve (G+g*trace(G)/L I)W_row=X_c^T Y_c, affine mapping/intercept; same standardized inputs."
+      },
+      "B_matched_preprocessing_ridge": {
+        "description": "normalized-loss paired ridge gamma=0.001 on same standardized anchors: W=(Y X^T/m)(X X^T/m+gamma I)^-1; no intercept."
+      },
+      "C_deterministic_procrustes": {
+        "description": "orthogonal Procrustes on standardized anchors with deterministic canonical nullspace completion; no intercept."
+      },
+      "D_single_step_commutator": {
+        "description": "one-step estimated operators, solver anchor+commutator lambda=1 gamma=0.001 H={1}."
+      },
+      "E_powered_multi_horizon": {
+        "description": "A1_hat powers H={1,2,4,8}, solver lambda=1 gamma=0.001 equal weights."
+      },
+      "F_direct_h2_commutator": {
+        "description": "direct independently estimated h=2 operators, solver H={2} lambda=1 gamma=0.001."
+      },
+      "G_direct_multi_horizon": {
+        "description": "direct independently estimated operators H={1,2,4,8}, solver lambda=1 gamma=0.001."
+      },
+      "H_shuffled_direct_multi_horizon": {
+        "description": "G direct operators estimated after independent within-trajectory temporal shuffle [8120] on both modalities; solver lambda=1 gamma=0.001."
+      },
+      "I_random_conjugated_direct_multi_horizon": {
+        "description": "G direct estimated operators individually conjugated by independent Haar Q_{m,h} from [8130]; solver lambda=1 gamma=0.001."
+      },
+      "J_population_direct_multi_horizon": {
+        "description": "diagnostic only: G objective with population direct operators, no estimation ridge, noise attenuation included; lambda=1 gamma=0.001."
+      },
+      "K_spectral_alignment": {
+        "description": "estimate direct h=2 operator, symmetrize S=(A2+A2^T)/2, sorted ascending eigh eigenvalues/vectors, match by sorted index, anchor sign resolution sign_i=+1 if sum_k(U_y^T Ya)[i,k](U_x^T Xa)[i,k]>=0 else -1, W=U_y diag(sign) U_x^T; record min eigenvalue gap and spectral tie flag tol=1e-10*max(1,max|lambda|); preserve ties/failures."
+      },
+      "L_SOBI_style_joint_diag": {
+        "description": "unpaired-only feature-standardized centered rows; sample covariance C0=U^T U/N; symmetric whitening P=C0^{-1/2} via eigh clip>=1e-12; symmetrized lag covariances S_h=(R_h+R_h^T)/2 for h in H; B_h=P S_h P; deterministic Jacobi joint diagonalization max100 sweeps, stop when relative offdiag change <1e-12 or max|sin4theta|<1e-12; signatures D_h=diag(V^T B_h V); minimum-cost assignment cost=sum_h(D_h^x-D_h^y)^2 via scipy.optimize.linear_sum_assignment; anchor signs as K; W=U_y diag(sign) U_x^T; not full official SOBI/fastDSA."
+      }
+    },
+    "metrics": {
+      "recall": "Recall@1, Recall@5, MRR via cosine similarity mapped standardized eval vs target; rank=1+#strictly higher similarities.",
+      "shared_reconstruction_error": "||W X_sig+b-Y_sig||_F/(||Y_sig||_F+1e-12) on true shared latent held-out signal standardized with unpaired per-feature means/scales; b nonzero only A.",
+      "anchor_residual": "MSE ||W X_a+b-Y_a||_F^2/m.",
+      "operator_error": "operator_commutator_residual_arm (own operators/horizons; None A/B/C), operator_commutator_residual_population (population H all ops for every arm), and per-system estimated-vs-population operator relative/absolute Frobenius errors for E powered operators and G direct operators vs A_h^pop for both modalities/all h.",
+      "identification": "unregularized K0 from anchor+lambda operator constraints: method's own ops/horizons for D,E,F,G,H,I,J; anchor-only A/B/C; K uses H={2} direct estimated; L uses H={1,2,4,8} direct estimated; report rank/nullity/smallest singular/condition number (None if nullity>0), SVD tol=max(shape)*eps64*smax.",
+      "runtime_memory": "per-fit wall_time_seconds around fit+metrics; analytic method_peak_working_bytes (persistent ops+anchors+W + largest dense normal/solver matrix L^4*8 plus auxiliary L^2*8 multiples; frozen formula in code) and process peak RSS per system recorded; aggregate mean/std/sem."
+    },
+    "conditions_full_grid": "Conditions 1-2 full m [2,4,8,16,32]; conditions 3-10 m [4,16]. Methods A-L all condition/m.",
+    "comparisons": {
+      "primary": [
+        "G-E",
+        "G-D",
+        "G-F",
+        "G-B",
+        "G-K",
+        "G-L"
+      ],
+      "note": "paired system-level differences Recall@1 primary condition m=4 and all metrics with 95% bootstrap CI; all outcomes/negative controls reported."
+    }
+  },
+  "task3_dynamic_controls": {
+    "scope_conditions": [
+      "1_pb_p1_primary",
+      "2_ar_mixture_primary",
+      "8_ar_private8",
+      "9_ar_y_delta_permuted"
+    ],
+    "scope_m": [
+      4,
+      16
+    ],
+    "anchor_constrained_DSA_style_objectives": {
+      "powered": {
+        "operators": "A1_hat powers H={1,2,4,8} equal weights",
+        "objective": "||Q X_a-Y_a||_F^2/m + lambda*mean_h ||A_y^h Q-Q A_x^h||_F^2, lambda=1, orthogonal Q"
+      },
+      "direct": {
+        "operators": "direct estimated operators H={1,2,4,8} same as G",
+        "objective": "same anchor-constrained orthogonal objective lambda=1"
+      },
+      "determinant_and_restarts": "cover det(Q)=+1 and -1 using base B_d=I or diag(-1,1,...,1), Q=B_d Cayley(P), Pmat unconstrained with K=Pmat-Pmat.T, Cayley=solve(I+K,I-K); 3 init per determinant component: init0 Pmat=0, init1/2 Pmat~N(0,0.1^2) from [8310,seed,draw,condition_id,m,objective_tag,det_branch,init_idx]; Adam lr=0.01 up to 1000 iterations; stop when max_abs(Pmat.grad)<=1e-8 OR relative loss improvement <=1e-10 over 10 consecutive iterations; select lowest final training objective across all6 restarts (tie det+1 then init0..2); record steps, initial/final/min loss, final grad inf, orthogonality error, determinant, selected objective; report convergence/gradient/determinant."
+    },
+    "lag2_delay_block_baseline": {
+      "description": "Fit lag-2 delay-embedded one-step predictor on unpaired delay rows [x_t;x_{t-1}] (2L)->[x_{t+1};x_t] by normalized ridge rho=0.001 (2Lx2L D_m). For h in H compute D_m^h and extract top-left LxL observed-state block A_m^{delay,h}. Preserve single-frame anchor budget m; align with same anchor-constrained orthogonal DSA-style objective lambda=1 and same determinant +/-1, 3 init per component, Adam lr=.01 up to1000, lowest training objective. Label delay-block adaptation, not full DSA/fastDSA."
+    },
+    "lambda_grid": {
+      "conditions": [
+        "2_ar_mixture_primary",
+        "8_ar_private8"
+      ],
+      "m": [
+        4,
+        16
+      ],
+      "methods": [
+        "D",
+        "E",
+        "G"
+      ],
+      "lambda_values": [
+        0.01,
+        0.1,
+        1,
+        10,
+        100
+      ],
+      "descriptive_no_selection": true
+    }
+  },
+  "independent_verification": {
+    "checker": "acmmm/paper_b/pbp1b/independent_verify_pbp1b.py with independent core no production imports; implements population derivations, covariance/stationarity, split isolation, direct-vs-powered estimation, baseline fidelity, determinant coverage, representative replay every condition, aggregate reconstruction.",
+    "tolerances": "atol=1e-8 rtol=1e-6 except independently documented iterative nonuniqueness (DSA/SOBI objectives/predictions compared appropriately, ties/cost/determinant/convergence; no post-score tolerance relaxation).",
+    "required_checks": [
+      "protocol hash and frozen source pins",
+      "PB-P1B math identities/rank/singular spectra/counterexamples/population recovery",
+      "generator covariance/stationarity/orthogonal maps/split isolation/nested anchors/standardization unpaired-only",
+      "direct-vs-powered estimation error artifacts and population operator formula",
+      "baseline fidelity official Platonic/canonical Procrustes/SOBI-style adaptation/delay-block/determinant coverage",
+      "representative replay across every condition/m/method including DSA controls and lambda grids",
+      "aggregate/CSV/paired differences/bootstrap reconstruction; privacy; preserved failures"
+    ]
+  },
+  "resource_rules": {
+    "cpu_only": true,
+    "max_cpu_core_hours_including_failures": 40.0,
+    "max_new_private_storage_bytes": 4000000000,
+    "max_public_additions_bytes": 20000000,
+    "max_reference_source_bytes": 100000000,
+    "no_gpu": true,
+    "no_installations": true,
+    "no_datasets": true,
+    "no_checkpoints": true,
+    "no_jepa_training": true,
+    "slurm_for_substantial": true,
+    "profile_before_full_dispatch": true,
+    "profile_stop_rule": "If projection exceeds 40 CPU core-hours, stop before scoring and report estimated costs; do not silently reduce design.",
+    "accounting": "all attempts including failed/cancelled/retried counted; job manifest/resource ledger/accounting; profile before scaling."
+  },
+  "failure_handling": {
+    "preserve_failures": true,
+    "no_tolerance_relaxation_after_scoring": true,
+    "no_outcome_selection": true,
+    "ties": "K/SOBI repeated eigenvalues/ties preserved with flags/costs; DSA determinant +/-1 restarts preserve selected determinant and convergence records; failures reported."
+  },
+  "deliverables": {
+    "protocol": "acmmm/paper_b/pbp1b/CMJ_PBP1B_PROTOCOL_FROZEN.json",
+    "stage_dir": "acmmm/paper_b/pbp1b/",
+    "math_report": "acmmm/paper_b/PB_P1B_MATHEMATICAL_REPORT.md",
+    "source_comparison": "acmmm/paper_b/pbp1b/CMJ_PBP1B_SOURCE_COMPARISON.md",
+    "results": "acmmm/paper_b/PB_P1B_RESULTS.json",
+    "csv": "acmmm/paper_b/CMJ_PBP1B_COMPARISON_TABLE.csv",
+    "independent_receipt": "acmmm/paper_b/pbp1b/CMJ_PBP1B_INDEPENDENT_VERIFICATION_RECEIPT.json",
+    "resource_accounting": "acmmm/paper_b/CMJ_PBP1B_RESOURCE_ACCOUNTING.json",
+    "final_report": "acmmm/paper_b/PB_P1B_REPORT.md",
+    "final_verification_receipt": "acmmm/paper_b/CMJ_PBP1B_FINAL_VERIFICATION_RECEIPT.json",
+    "checklist": "acmmm/paper_b/pbp1b/CMJ_PBP1B_CHECKLIST.json",
+    "progress_record": "acmmm/paper_b/pbp1b/CMJ_PBP1B_PROGRESS_RECORD.md",
+    "decision_record": "acmmm/paper_b/pbp1b/CMJ_PBP1B_DECISION_RECORD.md",
+    "job_manifest": "acmmm/paper_b/pbp1b/CMJ_PBP1B_JOB_MANIFEST.json",
+    "resource_ledger": "acmmm/paper_b/pbp1b/CMJ_PBP1B_RESOURCE_LEDGER.json",
+    "execution_state": "acmmm/paper_b/pbp1b/CMJ_PBP1B_EXECUTION_STATE.json"
+  }
+}
