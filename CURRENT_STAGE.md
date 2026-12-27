@@ -1,3 +1,10 @@
+## Current Stage: ICME-R19B-0 COMPLETE (2026-12-27)
+- **Status:** `READ_ONLY_AUDIT_COMPLETE_PROPOSAL_READY_FOR_R19B1` (**Explicit STOP after ICME-R19B-0**)
+- **Deliverables:** `pilot/transfer/icme_r19b0/{R19B0_EVIDENCE_AUDIT.json,FINAL_R19B0_REPORT.md}`.
+- **Key catches:** All 103 individual shifts cached (`NMSE D_k>D_0`: `607/618`, `F1 A=N9`: `0/618`, Pearson `D_k^(r)` `SD=0.00110-0.00131`); exact `N3` CV-only invariance (`0.00e+00`); `Arm A` hits `1e5` in `45.8-54.7%` of allocs (`CV-1SE` `100%`). Minimal `R19B-1` requires `0.0` core-h.
+
+---
+
 ## Current Stage: ICME-R19A-R COMPLETE (2026-12-27)
 - **Status:** `ALL_VECTOR_VISUALS_VERIFIED_READY_FOR_R19B` (**Explicit STOP after ICME-R19A-R**)
 - **Verification:** `pdfimages -list main_anonymous_icme2027.pdf` = **`0` raster images** (Fig. 2C converted from `imshow` to vector `Rectangle`); `fig1_mechanism.pdf` unchanged; `0` overfull hboxes; `0` Type 3 fonts; `6` main pages (**`0.269` full-page equiv. remaining** on p.6); Fig. 4 endpoint definition fixed (`G = NMSE_N3 - NMSE_N9`, `"favors N9 ->"`, grouped headings, `dagger`); Table 2 consistent `91.3%` / `Adap. N_9`.

@@ -1,3 +1,11 @@
+## Latest: ICME-R19B-0 COMPLETE — Reviewer-Driven Read-Only Evidence Audit (2026-12-27)
+- Branch `codex/t0-transfer` (PR #3); parent `51da290`. Zero fitting, zero GPU, zero manuscript edits.
+- **Cached 103-shift distribution (`0.0` core-h):** `nmse_shift`/`r_shift` already cached in `R16CR` private ckpts; NMSE `D_k > D_0` = **`607/618` (`98.2%`)**, `F1 A=N9` = **`0/618`**; Pearson `D_k^(r)` mean `-0.000084..+0.000081`, **`SD = 0.00110-0.00131`** (~25x avg `0.000050`).
+- **Grouped CV & boundary:** balanced partitions `N3/N6/N9 = 1/15/280`; exact `N3` CV-only invariance (`0.00e+00`); **`Arm A` hits `1e5` in `165-167/360` (`F1`) & `170-197/360` (`C1`)**, `CV-1SE` `360/360`; `df_A` `F1=2.03-3.03` vs `C1=0.47-0.94`. Exhaustive CV replay = `98.7x` (`35,520` evals/rep×seed).
+- **`ds003768 B270` (`47f8bbe`):** all `F1/C1 × A/C` prefer `N3`; `F1 N3 R^2 = -0.01763 (A), -0.01214 (C)`. Proposal for `R19B-1`: `0.0` core-h prose polish only. **STOP after ICME-R19B-0.**
+
+---
+
 ## Latest: ICME-R19A-R COMPLETE — Final Vector & Annotation Corrections (2026-12-27)
 - Branch `codex/t0-transfer` (PR #3); parent `a9d679d`. `fig1_mechanism.pdf` unchanged byte-identically on page 2 top.
 - **Fig. 2C:** replaced `imshow` with true vector `Rectangle` cells (`pdfimages -list main_anonymous_icme2027.pdf` = **`0` raster images**). **Fig. 3:** shortened annotations (`|D^(r)|: -98.9%`, `6/6 rise`), moved 89.0% descriptive share to caption. **Fig. 4:** verified `G = NMSE_N3 - NMSE_N9`, corrected `"favors N9 ->"`, renamed Panel A `"Endpoint gains"`, dedicated left teacher-group column (no repeated labels), marked offset-dependent pairs with `dagger`. **Table 2:** consistent `91.3%` and `Adap. N_9` (`0` overfull).

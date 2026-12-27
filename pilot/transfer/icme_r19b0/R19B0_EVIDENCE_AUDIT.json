@@ -1,0 +1,62 @@
+{
+  "schema": "icme-r19b0-evidence-audit-v1",
+  "baseline_head": "51da290b13a6530cf0c0b9dacdde37264635f1e6",
+  "mode": "read_only_cached_artifacts_zero_fitting",
+  "temporal_controls_103_shifts": {
+    "cached_in_r16cr_ckpts": true,
+    "replay_cost_core_h": 0.0,
+    "pearson_aggregation_order": "ROI-level FFT circular r averaged over 64 ROIs -> 120 allocs -> 13 eval participants -> 103 restricted shifts (k=9..111)",
+    "nmse_D_k_gt_D_0_total": "607/618 (98.2%)",
+    "nmse_D_k_gt_D_0_by_run": {
+      "alloc_only_s42": "103/103",
+      "alloc_only_s1024": "103/103",
+      "alloc_only_s3407": "103/103",
+      "joint_s42": "102/103",
+      "joint_s1024": "101/103",
+      "joint_s3407": "95/103"
+    },
+    "F1_A_eq_N9_individual_shifts": "0/618 (0/103 on every run)",
+    "pearson_D_r_individual_shift_mean_range": [-8.4e-05, 8.1e-05],
+    "pearson_D_r_individual_shift_sd_range": [0.00110, 0.00131],
+    "pearson_D_r_individual_shift_minmax": [-0.00408, 0.00356]
+  },
+  "real_cohorts": {
+    "ds003768_B270_orig_nmse": {
+      "F1_A": {"N3": 0.927663, "N6": 0.928047, "N9": 0.931881, "r_N3": 0.090657, "r2_N3": -0.017632},
+      "F1_C": {"N3": 0.924885, "N6": 0.926532, "N9": 0.930348, "r_N3": 0.091311, "r2_N3": -0.012141},
+      "C1_A": {"N3": 0.927677, "N6": 0.930251, "N9": 0.933842},
+      "C1_C": {"N3": 0.926002, "N6": 0.928328, "N9": 0.931700},
+      "all_pref": "N3"
+    },
+    "ds007216_F1_margin_range": [0.00004, 0.00336],
+    "missing_incomparable": [
+      "ds003768 zero_nmse not stored inside r13d_tasks1_2_mean_and_centering.json",
+      "VU Resting (NeuroBOLT) available as aggregate discovery record only (no individual shift arrays)"
+    ]
+  },
+  "grouped_cv_audit": {
+    "distinct_balanced_3fold_partitions": {"N3": 1, "N6": 15, "N9": 280},
+    "N3_cv_only_invariance_max_abs_diff": 0.0,
+    "N6_alloc_vs_joint_max_abs_diff": {"F1": 0.00497, "C1": 0.00146},
+    "N9_alloc_vs_joint_max_abs_diff": {"F1": 0.00951, "C1": 0.00145},
+    "arm_A_upper_boundary_1e5_counts": {
+      "F1_s42": "167/360", "F1_s1024": "165/360", "F1_s3407": "165/360",
+      "C1_s42": "170/360", "C1_s1024": "197/360", "C1_s3407": "188/360"
+    },
+    "arm_A_lower_boundary_1e_7_counts": "0/360 on all 6 runs",
+    "cv1se_upper_boundary_1e5_counts": "360/360 (100.0%) on all 6 runs",
+    "df_A_mean_range": {"F1": [2.03, 3.03], "C1": [0.47, 0.94]},
+    "exhaustive_partition_multiplier_vs_360": 98.67,
+    "exhaustive_inner_cv_evals_per_rep_seed": 35520
+  },
+  "r19b1_minimal_proposal": {
+    "new_fitting_required": false,
+    "estimated_compute_core_h": 0.0,
+    "recommended_additions": [
+      "Report cached 103-shift distribution (NMSE D_k > D_0: 607/618; F1 A=N9: 0/618; Pearson D_k^(r) SD ~0.0012 vs avg 0.000050)",
+      "Report Arm A upper-boundary saturation (45.8-54.7% at 1e5) alongside CV-1SE (100% at 1e5)",
+      "Note exact N3 CV-only invariance (0.00e+00; 1 balanced partition vs 15 for N6 and 280 for N9)",
+      "Polish prose & captions without expanding beyond 6 main pages (0.269 full-page equiv. available)"
+    ]
+  }
+}
