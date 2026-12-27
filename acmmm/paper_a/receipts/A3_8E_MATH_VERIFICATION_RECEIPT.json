@@ -1,0 +1,179 @@
+{
+  "checks": {
+    "additive_bounds_random_2000": true,
+    "counterexample_characterization": true,
+    "double_centering_2x2_pattern": true,
+    "identities_random_2000": true,
+    "matches_existing_A3_8D_implementation": true,
+    "scale_calibration_noninvariance": true,
+    "strict_ranking_equals_winoground_group_on_negated_scores": true,
+    "strict_ranking_nuisance_characterization": true
+  },
+  "date": "2026-12-27",
+  "details": {
+    "a3_8d_matches": {
+      "cases": [
+        {
+          "fixture": "strict_false_double_center_restores",
+          "max_err": 0.0
+        },
+        {
+          "fixture": "strict_true_C_positive_U_positive",
+          "max_err": 0.0
+        },
+        {
+          "fixture": "strict_true_C_positive_U_negative_after_shift",
+          "max_err": 0.0
+        },
+        {
+          "fixture": "additive_baseline",
+          "max_err": 0.0
+        }
+      ],
+      "max_err": 0.0
+    },
+    "fixtures": {
+      "additive_baseline": {
+        "B": 0.0,
+        "C": 0.0,
+        "D": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        "M": 0.6835845639532415,
+        "U": -0.6835845639532415,
+        "delta_col": 1.0,
+        "delta_row": 2.0,
+        "group_wino": false,
+        "nll": 1.3767317445131868,
+        "strict_characterization_ok": true,
+        "strict_diag": false,
+        "strict_off": false
+      },
+      "double_center_restores_strict_off": true,
+      "nonlinear_monotone_C_sign_flip": {
+        "base_C": 1.0,
+        "base_U": -0.01347383436032612,
+        "base_group": false,
+        "base_strict_off": false,
+        "exp_C": -0.8536171116956579,
+        "exp_U": -0.34980527887383295,
+        "exp_group": false,
+        "exp_strict_off": false
+      },
+      "row_shift_flip": {
+        "C_base": 2.0,
+        "C_shifted": 2.0,
+        "D_same": true,
+        "strict_base": true,
+        "strict_shifted": false
+      },
+      "scale_temperature_intercept": {
+        "base_C": 2.0,
+        "base_U": 0.1899427465208613,
+        "base_strict": true,
+        "intercept_plus100_C": 2.0,
+        "intercept_plus100_U": -49.30685281944005,
+        "intercept_plus100_strict": true,
+        "temperature_half_C": 1.0,
+        "temperature_half_U": 0.10953509818991936,
+        "temperature_half_strict": true
+      },
+      "strict_false_double_center_restores": {
+        "B": 0.0375,
+        "C": 0.3,
+        "D": [
+          [
+            -0.07500000000000001,
+            0.07499999999999997
+          ],
+          [
+            0.07499999999999996,
+            -0.07500000000000007
+          ]
+        ],
+        "M": 0.006527310043819873,
+        "U": 0.030972689956180077,
+        "delta_col": -0.04999999999999999,
+        "delta_row": 0.25000000000000006,
+        "group_wino": false,
+        "nll": 0.6621744906037652,
+        "strict_characterization_ok": true,
+        "strict_diag": false,
+        "strict_off": false
+      },
+      "strict_true_C_positive_U_negative_after_shift": {
+        "B": 37.5,
+        "C": 300.0,
+        "D": [
+          [
+            -75.0,
+            75.0
+          ],
+          [
+            75.0,
+            -75.0
+          ]
+        ],
+        "M": 61.98013961458004,
+        "U": -24.480139614580043,
+        "delta_col": 50.0,
+        "delta_row": 50.0,
+        "group_wino": false,
+        "nll": 25.173286795139987,
+        "strict_characterization_ok": true,
+        "strict_diag": false,
+        "strict_off": true
+      },
+      "strict_true_C_positive_U_positive": {
+        "B": 25.0,
+        "C": 200.0,
+        "D": [
+          [
+            -50.0,
+            50.0
+          ],
+          [
+            50.0,
+            -50.0
+          ]
+        ],
+        "M": 24.653426409720026,
+        "U": 0.34657359027997264,
+        "delta_col": 0.0,
+        "delta_row": 0.0,
+        "group_wino": false,
+        "nll": 0.34657359027997264,
+        "strict_characterization_ok": true,
+        "strict_diag": false,
+        "strict_off": true
+      }
+    },
+    "proofs": {
+      "additive_bounds": "For additive s_ij=u_i+v_j: C=0,D=0, NLL=ln2+M>=ln2, U<=0; neither strict ranking nor Winoground group can hold (group requires strict diagonal ranking => C<0; mismatch strict requires C>0; both contradict C=0).",
+      "decomposition": "Any 2x2 S = mu + r_i + c_j + D_ij with sum-to-zero r,c; D_ij = S_ij - rowmean_i - colmean_j + mu = (C/4)[[-1,1],[1,-1]] where C=s01+s10-s00-s11. Thus C=4 D01=-4D00.",
+      "nll_utility": "Binary mismatch NLL = mean(log(1+e^s)-y s) = ln2-C/8+mean logcosh(s/2); U=ln2-NLL=C/8-M. U>0 => C>0, but strict ranking does not imply U>0 and U>0 does not imply strict ranking (magnitude/intercept and nuisance counterexamples).",
+      "nuisance_characterization": "Strict mismatch ranking holds iff C>0, |rowmean1-rowmean0|<C/2, and |colmean1-colmean0|<C/2. Additive row/column biases alter strict ranking even when C and D are fixed; double centering sets nuisance to zero and leaves strict ranking iff C>0. Group on original scores is not nuisance-invariant.",
+      "scale_calibration": "Positive scaling/temperature s->lambda s preserves ranking/group/double-centering sign, but changes C proportionally and M non-proportionally; U/NLL are not scale-invariant. Scalar intercept s+b preserves C/ranking/D but changes M and U/NLL. Additive row/column shifts preserve C/D yet can change group ranking. Nonlinear monotone transforms preserve ranking/group but can flip C sign. Retrieval similarities cannot be treated as calibrated logits without a separate calibration/leakage protocol.",
+      "winoground_equivalence": "For Winoground scores where higher is better, group score h=1 iff min(s00,s11)>max(s01,s10) (both Text and Image scores). This is strict diagonal ranking. For mismatch logits s (higher=irony), strict mismatch ranking min(s01,s10)>max(s00,s11) equals Winoground group score computed on -s exactly: min(-s00,-s11)>max(-s01,-s10) <=> min(s01,s10)>max(s00,s11). It is not a new group metric."
+    },
+    "random_errors": {
+      "additive_C_max": 1.7763568394002505e-15,
+      "additive_max_U": -0.003320378434889193,
+      "additive_min_nll": 0.6964675589948345,
+      "max_C_D_err": 2.6645352591003757e-15,
+      "max_D_pattern_err": 8.881784197001252e-16,
+      "max_identity_err": 4.440892098500626e-16,
+      "max_u_err": 4.440892098500626e-16
+    }
+  },
+  "elapsed_s": 1.5162169933319092,
+  "schema_version": "paper_a_a3_8e_math_verification_v1",
+  "status": "A3_8E_MATH_VERIFIED"
+}

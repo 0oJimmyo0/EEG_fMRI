@@ -1,0 +1,10 @@
+# A3-8E Failure and Correction Log
+
+**Final statuses:** `A3_8E_MATH_VERIFIED`, `A3_8E_SOURCE_FALLBACK_AUDIT_VERIFIED`, `A3_8E_VERIFY_VERIFIED`.
+
+1. **Math audit import/name error:** first run of `a3_8e_math_audit.py` called `a3_8d_analyze.prep`, which does not exist (actual helper `prep_rows`). Fixed to `prep_rows`; no result had been emitted.
+2. **Math scale fixture:** second run failed only `scale_calibration_noninvariance` because the chosen fixture `[[0,100],[100,0]]` happens to have the same U under half-scaling (symmetric zero/far-offset asymptotic); replaced with `[[0,1],[1,0]]`, where `U=.18994` vs `U=.10954` at λ=.5 and C=2 vs 1 while strict ranking is unchanged. Re-ran: `A3_8E_MATH_VERIFIED`.
+3. **Verifier tamper sentinel:** first independent verifier run had one tamper boolean false because the “tamper” compared the correct equivalence to itself rather than a tampered claim. Fixed to compare against the wrong result; 9/9 tampers rejected and `A3_8E_VERIFY_VERIFIED` (8/8 checks).
+4. **Optional full CoMM feature duplicate scan:** an exploratory background scan comparing 512-D feature arrays for repeated filenames across all 10 cached seeds stalled on filesystem I/O (sleeping at 0% CPU for >4 minutes) and was terminated with SIGTERM (exit 143) with no output. It was not used for any claim; A3-8E fallback feasibility used only filename/shape/texture/color metadata arrays (0.09 CPU-s). This is recorded as an I/O cost caveat for future A3-8F feature loading; no feature-duplicate assertion is made.
+5. **Gated Winoground access:** raw requests for README/license/scorer/model score files returned HTTP 401 due to `gated: auto`; no gate bypass was attempted and no gated bytes or score files were downloaded. Only HF API metadata/tree listings were saved; this boundary is recorded, not hidden.
+6. **No silent methodology changes:** no training, inference, model weights, datasets, installs, external scoring or sealed access occurred; historical artifacts preserved unchanged.

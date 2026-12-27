@@ -1,0 +1,49 @@
+# A3-8E Novelty Matrix — Strict Ranking, Winoground Group Score, Additive Biases, and Cross-Domain Feasibility
+
+**Date:** 2026-12-27  
+**Branch/HEAD:** `codex/acmmm-audit` / `95ca6ba973f7822f4d3177d90455e6f48fa65b49`  
+**Status:** `A3_8E_COMPLETE_VERIFIED_STOP_AFTER_A3_8E`  
+**Pinned official code/sources:** Winoground paper arXiv:`2204.03162v2`; Winoground HF dataset commit `b400e173549071916ad1b3d449293bc8d8b4b763` (gated auto); EqBen `Wangt-CN/EqBen` commit `ab6c79a3c34656f6a882b4e49439febd6fe313f8` (Apache-2.0); SugarCrepe `RAIVNLab/sugar-crepe` commit `0047054b243992f0fad63d6f64f7544862daf846` (MIT); ARO `mertyg/vision-language-models-are-bows` commit `81fdd20dc5b6f434aa5a4a971717bc80d1cedb0d` (MIT); Awesome-VL-Compositionality `9a3d7f9637250e2fee9c1ad154d32acc1e23d976` (MIT); SynIB pin preserved `kkontras/SynIB` `3f3d3b86b7487a51175fe362e3b911ddd4c06e16` (local `dataloader.py` SHA `1f365274…`).
+
+## 1. Exact overlap: A3-8D strict ranking = Winoground group score (orientation-aware)
+
+For a 2×2 score matrix `S=[[s00,s01],[s10,s11]]`, let rows index images `I0,I1` and columns captions `C0,C1`; correct pairs are diagonals `(C0,I0)=s00` and `(C1,I1)=s11`.
+
+- **Winoground (arXiv:2204.03162 Sec. 3.2, Eqs. 1–3):**
+  - Text score: `s00>s10` AND `s11>s01` (each image prefers its matching caption; `s(C0,I0)>s(C1,I0)` and `s(C1,I1)>s(C0,I1)`).
+  - Image score: `s00>s01` AND `s11>s10` (each caption prefers its matching image; `s(C0,I0)>s(C0,I1)` and `s(C1,I1)>s(C1,I0)`).
+  - Group score `h=1` iff both Text and Image scores are 1, i.e. **`min(s00,s11) > max(s01,s10)`**.
+- **EqBen official local scorer** `evaluate_eqben_locally.py` (`Wangt-CN/EqBen` commit `ab6c79a…`) implements exactly these three definitions on four scores per example (`c0i0,c0i1,c1i0,c1i1`), and `evaluate_eqben_locally.py` computes group as `image_correct & text_correct`. It reproduces Winoground definitions.
+- **A3-8D strict ranking:** in CREMA-D mismatch logits `s` (higher = ironic/mismatched, labels `y=[0,1,1,0]`), A3-8D used `min(s01,s10)>max(s00,s11)` — i.e. mismatch/off-diagonal entries are the top pair.
+  - This is **exactly the Winoground group score computed on `-s`** (or on scores with diagonal/off-diagonal correctness orientation reversed): `min(-s00,-s11)>max(-s01,-s10) ⇔ min(s01,s10)>max(s00,s11)`.
+  - For a Winoground-like score where higher means correct match, the group score is strict diagonal ranking `min(s00,s11)>max(s01,s10)`.
+- **Conclusion:** strict 2×2 ranking is **not a new metric**; it is algebraically identical to Winoground Group Score under the correct orientation. It is not merely correlated or partially overlapping: the four strict inequalities, hence the binary per-example score, are identical in both directions.
+
+## 2. Literature and overlap matrix
+
+| Source / year | Claim / diagnostic | Overlap with A3-8D/A3-8E | Incremental boundary |
+|---|---|---|---|
+| **Winoground**, arXiv:`2204.03162v2`; HF dataset `facebook/winoground` | 400 examples ×2 images×2 captions; text/image/group scores; group = all four pair inequalities (strict diagonal ranking); group score can be 0 even when text/image scores high. | Exact match to A3-8D strict ranking (orientation-mapped); group score already operationalizes strict 2×2 ranking. | No novelty for strict ranking or group-score concept; A3-8D adds logit-utility identity/additive nuisance characterization and matched binary training design. |
+| **Why is Winoground Hard?** arXiv:`2211.00768v4` | Error analysis / compositional failure modes of Winoground. | Establishes difficulty/modes; no new additive contrast/NLL identity. | Diagnostic taxonomy, not our identity. |
+| **EqBen**, arXiv:`2303.14465v2`, repo `ab6c79a…` | Visual-minimal change benchmark; Winoground-compatible scorer in open repo; 251,048 2×2 examples across subsets (from `SUBMISSION`/README counts). | Uses the same text/image/group formulas; not a novel score. | External benchmark feasibility, no score artifacts for multiple models released. |
+| **SugarCrepe**, arXiv:`2306.14610v1`, repo `0047054…` | 1 image + positive/negative caption; 7 subsets; biases in hard negatives; GPT-4V prompt-order check. | Binary pairwise preference, not a 2×2 score matrix/Group score. | Different evaluation geometry; cannot directly validate strict ranking without new paired-image construction/inference. |
+| **ARO / bags-of-words**, arXiv:`2210.01936v3`, repo `81fdd20…` | VG-Relation/Attribution (one image, two captions); COCO/Flickr order retrieval; attribution/relation/order failures. | Demonstrates compositional/attribute/order biases; not 2×2 group-score/logit utility. | Related failure diagnosis; no per-example 2×2 released scores. |
+| **Hard Positive Truth**, arXiv:`2409.17958v1` | Hard-positive/negative benchmark bias; improvements may overfit negatives. | Reinforces need for matched controls; not 2×2 additive contrast. | Prior caveat for evaluation design. |
+| **BiVLC**, arXiv:`2406.09952v2`; **SUGARCREPE++**, arXiv:`2406.11171v2`; **CompoSET**, arXiv:`2610.41118v2` | Controlled/single-edit/bidirectional compositionality benchmarks. | Existing controlled compositionality benchmarks; CompoSET isolates single edits. | A3-8F must justify incremental causal/matched-pair value beyond these. |
+| **Winoground score decomposition / mean-erasure**, arXiv:`2611.30538v1` | Separates Group failure into text/image preference vs cross-image offset; proves mean-erasure preserves within-image rankings and makes Group = baseline Text; CLIP gains 9→31 group. | Directly overlaps our 2×2 score decomposition/offset diagnosis; shows Group score mixes ranking and additive image offsets. | Our double-centering/nuisance characterization is a linear-algebraic restatement; not a new offset-removal method. |
+| **Double-centering calibrator (multilingual LLM judges)**, arXiv:`2608.22432v2` | Decomposes score matrix additively into task difficulty + judge skill + interaction; recovers interaction by double-centering cell means; standard two-way ANOVA under sum-to-zero contrasts; finite-sample bound. | Direct prior art for additive decomposition/double centering of interaction. | Our use for 2×2 retrieval/logit scores is an application, not a new estimator; cite as established statistical operation. |
+| **Probe vs retrieval test**, arXiv:`2610.40124v1` | Compares pairwise probes (SVO/SugarCrepe) to retrieval; reveals evaluation geometry/negative-pool effects. | Shows retrieval similarity and pairwise probe scores measure different things. | Supports our distinction between retrieval similarities and calibrated binary logits; not an NLL identity. |
+| **Latent Semantic Stress**, arXiv:`2612.01531v1` | Option-order behaviorally correct decisions can hide internal instability; introduces S³E. | Related option-order/consistency diagnostic. | No identical 2×2 logit/NLL identity. |
+| **Limits of Binding / ConstraintBind / inference-time compositionality**, arXiv:`2608.15971v1`, `2611.00784v2`, `2604.11496v2`, `2506.09691v1`, `2504.16801v3` | Binding impossibility axioms; region/attribute binding diagnostics; inference-time compositionality improvement. | Context for why compositionality failures occur; not our additive-score/NLL formula. | Novelty must be in calibration/utility analysis and validated controlled protocol, not generic "compositionality matters". |
+| **A3-8A–D prior records** (this repo) | A3-8A LP/collapse certification; A3-8B frozen-identical-example validation; A3-8C shortcut audit + matched same-speaker quartets/certificates; A3-8D matched-quartet training: `NLL=ln2−C/8+M`, `U=B−M`, additive ceiling, frozen recalibration controls. | A3-8D already owns the NLL identity, additive bounds, U decomposition, and trained matched-quartet results. | New A3-8E contribution is to connect these to Winoground/double-centering literature, show exact overlap of strict ranking/group score, distinguish similarity vs logits, and decide external/fallback feasibility. |
+
+## 3. Genuinely incremental claims after overlap
+
+**Not novel:** strict 2×2 ranking/Group score; additive row/column bias decomposition in general; double-centering to isolate interaction (standard two-way ANOVA; explicit 2608.22432); Winoground/EqBen group metric; generic claim that retrieval similarity differs from probability calibration.
+
+**Bounded incremental claims that may be defensible:**
+1. **Exact calibrated binary-logit utility identity** for the 2×2 mismatch task: `NLL=ln2−C/8+mean logcosh(s/2)` and `U=C/8−M`, with proofs that additive binary logits force `U≤0` and miss strict ranking regardless of row/column nuisance. This bridges ordinal Group-score diagnostics and calibrated binary NLL utility; it is algebraic and modest, not a new general theorem.
+2. **Nuisance characterization and counterexamples** showing that Winoground Group score is *not* invariant to additive row/column score biases (C is invariant, strict ranking is not), while double-centering collapses 2×2 strict ranking to sign(C); scale/temperature/intercept change C/M/U but preserve ranking. This clarifies what external retrieval-similarity artifacts can and cannot validate.
+3. **Controlled external validation protocol** (CoMM cached-feature fallback with globally split-isolated same-shape color quartets and binary logit training; or Winoground score-only validation conditional on license) that tests the identity/controls without causal shortcut claims.
+
+**Novelty verdict:** **`BOUNDED_INCREMENTAL_METHODOLOGICAL_AND_FEASIBILITY_VALUE`** — sufficient only for a narrowly framed calibration/utility audit, not for a broad "new compositionality ranking metric" claim; strict-ranking/Group-score novelty is **insufficient**. This supports classification `EXISTING_COMM_FALLBACK_PREFERRED` (see external feasibility report), not a claim of new benchmark or theorem.
