@@ -211,3 +211,6 @@
 
 ## A3-6R new storage accounting (2026-12-27)
 - Private stage `paper_a-a3_6r` (outside Git): `226,911,902` bytes apparent (`0.2113 GiB`; `du -sh` `402 MiB`; cap `6.0 GiB`): Gate 2 plain/replay/response/batch/checkpoint, Gate 3 `350` `.npz` + `84` seed42 state dicts, Gate 4 `384` `.npz` + `96` seed42 state dicts, probe hashes/logs; preserved CPU-attempt failure directory retained; no temporary copies. Public new files (`A3_6R_*`, `a3_6r_*.py`, `receipts/A3_6R_*.json`) `<1 MiB`. `0` dataset downloads, `0` installs, `0` backbone training, GPU `5.7389 / 16.0` A6000 h (7 jobs, max 2 concurrent), CPU `~11.73 / 60.0` core-h. Resource receipt `A3_6R_RESOURCE_ACCOUNTING_RECEIPT.json` `A3_6R_RESOURCES_WITHIN_CAPS`.
+
+## A3-7 new storage accounting (2026-12-27)
+- Private stage `paper_a-a3_7` (outside Git): `66,700` bytes apparent (`0.00006 GiB`; `du -sh` `412K`; cap `2.0 GiB`): math/Gate3/Gate4 logs, private receipt copy, raw math receipt; no datasets/checkpoints/neural training. Public new files (`A3_7_*`, `a3_7_*.py`, `receipts/A3_7_*.json`) `~0.65 MB` (`~0.0006 GiB`); total new `<0.001 / 2.0 GiB`. `0` new binary downloads (reused A3-6 local refs; cap `30 MiB`), `0` installs, `0` GPU (`0/0`), CPU `~0.13 / 30.0` core-h conservative. Resource receipt `A3_7_RESOURCE_ACCOUNTING_RECEIPT.json` `A3_7_RESOURCES_WITHIN_CAPS`.
