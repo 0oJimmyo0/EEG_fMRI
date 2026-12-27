@@ -1,0 +1,154 @@
+{
+  "schema": "cmj-pbp2a-independent-verification-receipt-v1",
+  "status": "FAILED",
+  "verifier_script": "acmmm/paper_b/pbp2a/indep_verify_pbp2a.py",
+  "verifier_script_sha256": "0684182f107ed31b22395c0d2d06d942ed9b3fb0ff7e2f5aaec5847985c11ca5",
+  "no_production_imports": true,
+  "tolerances": {
+    "atol": 1e-08,
+    "rtol": 1e-06
+  },
+  "protocol_sha256": "3ca38c29fdf10ba7ad9ea5657b1104e76f8672999517d4cd514e15453bf94de2",
+  "gate0_receipt_sha256": "9a7e5441088d4d330b19c56d06c239b099b74d6f202c2cbe4d664feb0a9229f8",
+  "pinned_public_outputs_sha256": {
+    "PB_P2A_RESULTS.json": "b9c6fed8fe872a24b4a25e74ee49737c64f5ec6935262179249825ce7a5c2502",
+    "CMJ_PBP2A_COMPARISON_TABLE.csv": "850bc59e5ea8e12089980997696daea4432a20624c80ee78fe36293aa02e3770"
+  },
+  "checks_total": 12,
+  "checks_passed": 11,
+  "checks_failed": 1,
+  "checks": [
+    {
+      "name": "no_production_imports",
+      "passed": true,
+      "detail": {
+        "imports": [
+          "__future__",
+          "ast",
+          "collections",
+          "csv",
+          "hashlib",
+          "json",
+          "math",
+          "numpy",
+          "os",
+          "scipy",
+          "sys",
+          "time"
+        ],
+        "forbidden_found": []
+      }
+    },
+    {
+      "name": "protocol_pins_gate0_hashes",
+      "passed": true,
+      "detail": {
+        "protocol_sha256": "3ca38c29fdf10ba7ad9ea5657b1104e76f8672999517d4cd514e15453bf94de2",
+        "pins_bad": [],
+        "gate0_status": "GATE0_PASSED_AWAITING_PROTOCOL_FREEZE"
+      }
+    },
+    {
+      "name": "annotation_and_34_feature_hashes_schema_finite",
+      "passed": true,
+      "detail": {
+        "bad": []
+      }
+    },
+    {
+      "name": "temporal_grid_annotation_strict_eligibility",
+      "passed": true,
+      "detail": {
+        "total_eligible": 29258,
+        "total_sampled": 51717,
+        "frac_min_max": [
+          0.42041740005028916,
+          0.7963048498845265
+        ]
+      }
+    },
+    {
+      "name": "rotation_role_partition_isolation",
+      "passed": true,
+      "detail": {
+        "n_rotations": 17
+      }
+    },
+    {
+      "name": "anchor_manifests_independent_reconstruction_label_blind",
+      "passed": true,
+      "detail": {
+        "bad": [],
+        "master_sha": "bf86a375b8f57a42d5176b038bce45ea9d155ec37916e3b4b6b397975d5382c4"
+      }
+    },
+    {
+      "name": "candidate_manifests_independent_reconstruction",
+      "passed": true,
+      "detail": {
+        "bad": [],
+        "master_sha": "ee868f4ed2154b9b118923de7423e116df4610d58bafce4f4688631e51f70d9c",
+        "manifests": 680
+      }
+    },
+    {
+      "name": "representative_replay_all_rotations_seed42_m16_methods_sobi_retrieval",
+      "passed": false,
+      "detail": {
+        "bad_count": 7772,
+        "bad": [
+          "r0:preproc:inertial",
+          "r0:preproc:visual",
+          "r0:ops_H:inertial:h1",
+          "r0:ops_H:inertial:h2",
+          "r0:ops_H:inertial:h4",
+          "r0:ops_H:inertial:h8",
+          "r0:ops_I:inertial:h1",
+          "r0:ops_I:inertial:h2",
+          "r0:ops_I:inertial:h4",
+          "r0:ops_I:inertial:h8"
+        ],
+        "max_W_abs_diff": 5.24753067528389,
+        "max_metric_abs_diff": 0.05078125,
+        "max_sobi_aux_diff": 5.394857403969062e-13
+      }
+    },
+    {
+      "name": "aggregate_main_summaries_reconstructed",
+      "passed": true,
+      "detail": {
+        "cells": 2016,
+        "bad_count": 0,
+        "bad": []
+      }
+    },
+    {
+      "name": "high_pair_sensitivity_reconstruction_reconstructed",
+      "passed": true,
+      "detail": {
+        "bad_count": 0,
+        "bad": []
+      }
+    },
+    {
+      "name": "paired_10000_draw_participant_bootstrap_reconstructed",
+      "passed": true,
+      "detail": {
+        "comparisons": 1512,
+        "bad_count": 0,
+        "bad": []
+      }
+    },
+    {
+      "name": "aggregate_csv_consistency",
+      "passed": true,
+      "detail": {
+        "csv_rows": 3914,
+        "bad_count": 0,
+        "bad": []
+      }
+    }
+  ],
+  "elapsed_seconds": 294.7542357444763,
+  "notes": "Independent NumPy/SciPy reconstruction; no production module imports. Representative replay covers all 17 rotations at seed 42, m=16, both directions, all frozen methods and retrieval cells; aggregate/bootstrap/CSV reconstruction covers full private rotation outputs."
+}

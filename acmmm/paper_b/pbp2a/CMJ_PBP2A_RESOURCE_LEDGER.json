@@ -1,0 +1,121 @@
+{
+  "schema": "cmj-pbp2a-resource-ledger-v1",
+  "generated_utc": "2026-12-27T18:16:53Z",
+  "entries": [
+    {
+      "job_id": "15544451",
+      "kind": "gate0_qualification_profile_and_manifest",
+      "tasks": 1,
+      "state": "COMPLETED",
+      "elapsed_seconds": 128,
+      "gpu_seconds": 0,
+      "cpu_core_seconds": 128,
+      "cpu_core_hours": 0.035555555555555556,
+      "exit_codes": [
+        "0:0"
+      ],
+      "notes": "Gate0 feature/annotation/split/selection verification and outcome-blind profile/manifest build; no retrieval score computed; 128 s; peak RSS 839,372,800 B.",
+      "sacct_record": "jobs/sacct_15544451.txt"
+    },
+    {
+      "job_id": "15544468",
+      "kind": "rotation0_test_profile_v1_preprocess",
+      "tasks": 1,
+      "state": "COMPLETED",
+      "elapsed_seconds": 66,
+      "gpu_seconds": 0,
+      "cpu_core_seconds": 66,
+      "cpu_core_hours": 0.018333333333333333,
+      "exit_codes": [
+        "0:0"
+      ],
+      "notes": "Rotation-0 test under initial v1 preprocessing; succeeded and validated runtime; later superseded after erratum discovery; counted.",
+      "sacct_record": "jobs/sacct_15544468.txt"
+    },
+    {
+      "job_id": "15544469",
+      "kind": "scoring_array_v1_buggy_preprocess",
+      "tasks": 16,
+      "state": "COMPLETED",
+      "elapsed_seconds": 1414,
+      "gpu_seconds": 0,
+      "cpu_core_seconds": 1414,
+      "cpu_core_hours": 0.3927777777777778,
+      "exit_codes": [
+        "0:0"
+      ],
+      "notes": "16/16 array tasks COMPLETED for rotations 1-16 under v1 preprocessing (rot0 produced by test job); outputs preserved privately under rotations_v1_buggy_preprocess after erratum; counted.",
+      "sacct_record": "jobs/sacct_15544469.txt"
+    },
+    {
+      "job_id": "15544539",
+      "kind": "independent_verify_failed_attempt1",
+      "tasks": 1,
+      "state": "FAILED",
+      "elapsed_seconds": 297,
+      "gpu_seconds": 0,
+      "cpu_core_seconds": 297,
+      "cpu_core_hours": 0.0825,
+      "exit_codes": [
+        "1:0"
+      ],
+      "notes": "FAILED exit 1: 11/12 independent checks passed; representative replay detected frozen v1 preprocessing scale-sentinel bug; no tolerance relaxation; failed receipt/log preserved and counted.",
+      "sacct_record": "jobs/sacct_15544539.txt"
+    },
+    {
+      "job_id": "15544580",
+      "kind": "corrected_scoring_array_v2_preprocess",
+      "tasks": 17,
+      "state": "COMPLETED",
+      "elapsed_seconds": 1136,
+      "gpu_seconds": 0,
+      "cpu_core_seconds": 1136,
+      "cpu_core_hours": 0.31555555555555553,
+      "exit_codes": [
+        "0:0"
+      ],
+      "notes": "17/17 array tasks COMPLETED after corrected v2 preprocessing module; generated final 17 private rotation outputs; counted.",
+      "sacct_record": "jobs/sacct_15544580.txt"
+    },
+    {
+      "job_id": "15544614",
+      "kind": "independent_verify_final",
+      "tasks": 1,
+      "state": "COMPLETED",
+      "elapsed_seconds": 359,
+      "gpu_seconds": 0,
+      "cpu_core_seconds": 359,
+      "cpu_core_hours": 0.09972222222222223,
+      "exit_codes": [
+        "0:0"
+      ],
+      "notes": "COMPLETED exit 0: final independent no-production-import verification VERIFIED 14/14 checks, failures 0; counted.",
+      "sacct_record": "jobs/sacct_15544614.txt"
+    },
+    {
+      "job_id": "local-conservative-cpu",
+      "kind": "local_development_aggregation_report_verification_conservative",
+      "tasks": null,
+      "state": "COMPLETED_LOCAL_CONSERVATIVE",
+      "elapsed_seconds": 1200,
+      "gpu_seconds": 0,
+      "cpu_core_seconds": 1200,
+      "cpu_core_hours": 0.3333333333333333,
+      "notes": "Conservative upper-bound allowance for all local code development/compile, aggregation/report generation and inspection commands; substantial scoring and verification are listed Slurm jobs."
+    }
+  ],
+  "totals": {
+    "gpu_hours": 0.0,
+    "gpu_seconds": 0,
+    "cpu_core_seconds_slurm": 3400,
+    "cpu_core_seconds_local_conservative": 1200,
+    "cpu_core_seconds_total": 4600,
+    "cpu_core_hours_slurm": 0.9444444444444444,
+    "cpu_core_hours_local_conservative": 0.3333333333333333,
+    "cpu_core_hours_total": 1.2777777777777777,
+    "new_private_storage_bytes": 571831438,
+    "private_files": 889,
+    "public_additions_bytes_excluding_final_receipt": 2706969,
+    "downloads_bytes": 0
+  }
+}

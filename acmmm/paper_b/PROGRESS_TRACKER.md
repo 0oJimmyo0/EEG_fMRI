@@ -1,4 +1,17 @@
 ---
+# PROGRESS_TRACKER.md — ACM MM Paper B PB-P2A (COMPLETE — VERIFIED; stop after PB-P2A)
+**Stage:** PB-P2A WEAR real-data feasibility (executor-only), development cohort `sbj_1..17`, CPU-only.
+**Status:** **PB_P2A_COMPLETE_VERIFIED**; protocol SHA `3ca38c29fdf10ba7ad9ea5657b1104e76f8672999517d4cd514e15453bf94de2`, freeze commit `8af54958786d211897c61ca19d166143b18a5370`, base `d9aa024aa96d93a16d4a7d11c5f8fb4c3b5e487a`; Gate0 SHA `9a7e5441088d4d330b19c56d06c239b099b74d6f202c2cbe4d664feb0a9229f8`; historical PB-P1B-R preserved with additive -14 B reconciliation.
+| Task | Required work | Status | Evidence |
+|---|---|---|---|
+| 1. Gate0/freeze | Verify authorized features/annotations/splits/selection; outcome-blind profile; freeze protocol before scoring | COMPLETE | Gate0 job `15544451` 128s; 34/34 features; 29,258/51,717 eligible; 85 anchors/680 candidates/174,080 queries/0 infeasible; protocol freeze commit `8af5495` remote verified |
+| 2. Implement/run scoring | Preprocess unpaired only; 12 arms A-L+GS/SC, HP diagnostic, grids, exact retrieval; all rotations/seeds/m/directions | COMPLETE | Initial job `15544469`; corrected job `15544580` 17/17 after erratum; private rotation outputs under authorized `pbp2a/rotations/` |
+| 3. Erratum/recovery | Detect/fix preprocess sentinel mask bug; preserve v1/failed verification; no tolerance relaxation/methodology change | COMPLETE | Verifier attempt1 `15544539` FAILED 11/12; v1 preserved; v2 SHA `e7dd1add...`; full rescoring job `15544580`; `CMJ_PBP2A_ERRATUM_V1.json`; failed receipt preserved |
+| 4. Aggregate/CSV/report | Participant-first equal-participant aggregates, 10,000-draw paired bootstrap, all comparisons/budget/high-pair/grids/diagnostics/negative outcomes | COMPLETE | `PB_P2A_RESULTS.json`, `CMJ_PBP2A_COMPARISON_TABLE.csv` 3914 rows, `PB_P2A_REPORT.md`, `CMJ_PBP2A_SOURCE_MATRIX.md` |
+| 5. Independent verification | No-production imports; hashes/data/selection/anchor isolation; replay every rotation; aggregate/bootstrap/CSV; coverage/timing/caps/privacy; historical reconciliation | COMPLETE | Final verifier job `15544614` VERIFIED 14/14 failures0; replay max W diff `1.45e-12`, metric diff 0 |
+| 6. Closeout/accounting | Governance records, manifest/ledger/accounting, docs/state, final receipt, commit/push/remote; stop after PB-P2A | COMPLETE | CPU `1.2778`/30 core-h, GPU0, private `571,831,438` B/3GB, public ~`2.6 MB`/12MB; historical PB-P1B-R preserved; final closeout docs/receipt |
+---
+---
 # PROGRESS_TRACKER.md — ACM MM Paper B PB-P1B-R (COMPLETE — VERIFIED; stop after PB-P1B-R)
 **Stage:** PB-P1B-R targeted correction (SOBI arm L; condition10 finite-T population) and final closeout.
 **Status:** **PB_P1B_R_COMPLETE_VERIFIED**; contract SHA `8f371e1211c084d370ed146cb864f2395f2ae3867577358995df2c319aed4d3b` frozen commit `994041e`; pre-correction head `74be079`; protocol SHA `dc8dd664...`; original artifacts and 1000 frozen systems unchanged.
