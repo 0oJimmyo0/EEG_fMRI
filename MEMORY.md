@@ -1,3 +1,11 @@
+## Latest: ICME-R18Y COMPLETE — Final Evidence Integration & SPS Manuscript Refinement (2026-12-26)
+- Branch `codex/t0-transfer` (PR #3); parent `8fd5d6b`.
+- **Promoted `P1–P3` to `main.tex`** (`Table 4`: NMSE `79/41/0`, Pearson `r` `120/0/0`, `R^2` `38/82/0`; disagreements `41/41/82`; `0` `N9` prefs; Pearson `|D^(r)|` `0.004668 -> 0.000050`, `-98.94%`, with shift-expectation math & caveat) and **`P4–P7` to `supplement.tex` (`S7–S9`, `Tables S5–S8`)** with concise main pointers; excluded `P8–P11`.
+- **Clean official SPS `ieeeconf.cls` V1.1 (`77950d4b…`, `doubleanonymous`) build:** `main_anonymous_icme2027.pdf` (**6 pages**, US Letter, **142-word abstract**, 0 Type 3, 100% embedded) + `supplement_anonymous_icme2027.pdf` (**4 pages**, `ZERO_WARNINGS`, 0 Type 3, 100% embedded) + `supplement_anonymous_icme2027.zip` (**946K**) + `overleaf_icme2027_r18y.zip` (**138K**).
+- **Visual QA & ledger:** `R18Y_VERIFICATION_LEDGER.md`, `FINAL_R18Y_REPORT.md`. **Explicit STOP after ICME-R18Y.**
+
+---
+
 ## Latest: ICME-R18X-V COMPLETE — Synthetic Parity Resolved & Extensions Verified (2026-12-26)
 - Branch `codex/t0-transfer` (PR #3); parent `742288f`. `paper/icme2027/main.tex` untouched.
 - **Parity root causes resolved:** Exp 1 `7.945e-04 -> 0.000e+00` (`500 test` vs `200 ref` mismatch fixed; `0.000e+00` vs `R12I-V`); Exp 2 `F1` `A_global 2.02e-03 -> 2.49e-10`, `CV_1SE_global 1.05e-02 -> 2.23e-10` (`V_ch -> yvar_fit` + exact `<=` 1-SE + `float64` SVD; smoke vs `r12h_engine` `4.441e-16`; `roi_only=True` exact `0.0` vs `all6`); `R12I` `~1e-10` floor explained by `repaired_v2` `float32` (`1.34e-07` closure).

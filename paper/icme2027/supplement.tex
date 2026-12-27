@@ -142,8 +142,102 @@ Independent reference implementations (bypassing production fitting helpers) ver
   \item \textbf{Participant NMSE cells:} $4{,}680 / 4{,}680$ cells matched ($0.00\times 10^0$ max absolute diff).
   \item \textbf{Per-seed CSV and $\delta D$ identity:} $240 / 240$ cells matched ($0.0$ max diff); $\delta D = \delta F_1 - \delta C_1$ identity max error $0.0$.
   \item \textbf{Synthetic replay:} $120 / 120$ cells replayed with $0.0$ max numeric diff and exact stringent count match.
+  \item \textbf{Matched-protocol extension parity:} Exact $0.0$ diff against the six historical reversal pairs on NMSE gains and bootstrap CIs; standalone \texttt{float64} SVD parity $4.44\times 10^{-16}$; optimized two-arm ROI path exact $0.0$ diff vs.\ full six-arm path; $F_1$ global parity $2.23\times 10^{-10}\text{--}5.81\times 10^{-10}$ (inheriting \texttt{float32} intermediate precision of the historical reference archive, max closure $1.34\times 10^{-7}$); real-data metric sensitivity $0.0$ diff vs.\ per-seed archive across $120$ rows; top-$k$ export $4.44\times 10^{-16}$ match.
   \item \textbf{Prior negative mitigation:} A separate prospective covariance-aware diagnostic campaign failed qualification (no qualified primary prospective diagnostic) and remains unbound; no mitigation method is claimed.
 \end{itemize}
 Both the main manuscript and this supplement compile from a clean checkout using the unmodified official IEEE Signal Processing Society template archive (\texttt{ieeeconf.cls} V1.1, \texttt{doubleanonymous} mode).
+
+\section{Matched-Protocol Synthetic Pearson-\texorpdfstring{$r$}{r} Reversals}
+Using the exact matched draw namespaces ($500$ primary test draws for four-criterion usefulness; $200$ disjoint reference draws for expected gains, preferred allocations, bootstrap CIs with $2{,}000$ replicates, and regret), Table~\ref{tab:supp_synth_r} compares NMSE against scale-invariant temporal Pearson $r$ across all $18$ readout pairs formed by the three selected useful $F_1$ settings (\emph{common\_balanced/strong}, \emph{$F_1$\_planted/moderate}, \emph{$F_1$\_planted/strong}). These dependent, selected settings test existence rather than prevalence.
+
+Under Pearson $r$, we distinguish three criteria: \emph{strict reversal} ($G_a^{(r)} G_b^{(r)} < 0$ and $N_a^* \neq N_b^*$), \emph{bootstrap-supported endpoint reversal} (opposite signs of $G_a^{(r)}, G_b^{(r)}$ with bootstrap 95\% CI of $G_a^{(r)} - G_b^{(r)}$ excluding zero), and \emph{usefulness} (all three allocations pass the frozen four-criterion gate on the $500$ test draws). Across the $18$ candidate pairs, $6/18$ exhibit strict Pearson-$r$ reversals; among the $8$ stringent-useful pairs, $3/8$ are useful strict reversals and $4/8$ are bootstrap-supported endpoint reversals. Among the $6$ original NMSE useful strict reversals (Table~\ref{tab:supp_reversals}), $2/6$ remain strict reversals under Pearson $r$ ($3/6$ pass bootstrap-supported endpoint reversal; $C_{\mathrm{df}}$ vs.\ CV-1SE under \emph{$F_1$\_planted/strong} has opposite $N_3\text{--}N_9$ endpoint signs yet ties on $N_6$ as the preferred label).
+
+\begin{table*}[t]
+\centering
+\caption{Matched-protocol $F_1$ Pearson-$r$ reversals across the three selected useful synthetic settings ($500$ test draws for usefulness; $200$ disjoint reference draws for gains/bootstrap). Only pairs with strict reversal, bootstrap endpoint reversal, or inclusion in the original $6$ NMSE reversals are shown ($10/18$ pairs).}
+\label{tab:supp_synth_r}
+\footnotesize
+\setlength{\tabcolsep}{3.0pt}
+\begin{tabular}{@{}lllccrccr@{}}
+\toprule
+Teacher / SNR & Readout Pair & Useful? & Orig.\ 6? & Prefs ($r$) & Strict? & Boot EP? & Regret ($a{\to}b / b{\to}a$) \\
+\midrule
+common\_bal.\ / str. & $A$ vs.\ $F_{100}$ & Yes & Yes & N9/N6 & No & No & $0.91\% / 0.75\%$ \\
+$F_1$\_pl.\ / mod. & $A$ vs.\ $C_{\mathrm{df}}$ & No & No & N6/N3 & Yes & Yes & $0.87\% / 1.64\%$ \\
+$F_1$\_pl.\ / mod. & $A$ vs.\ $F_{100}$ & Yes & Yes & N6/N3 & Yes & Yes & $0.87\% / 1.64\%$ \\
+$F_1$\_pl.\ / mod. & $C_{\mathrm{df}}$ vs.\ CV-1SE & No & No & N3/N6 & Yes & Yes & $0.97\% / 0.87\%$ \\
+$F_1$\_pl.\ / mod. & $F_{100}$ vs.\ CV-1SE & No & No & N3/N6 & Yes & Yes & $0.97\% / 0.87\%$ \\
+$F_1$\_pl.\ / str. & $A$ vs.\ $C_{\mathrm{df}}$ & Yes & Yes & N3/N6 & No & No & $0.03\% / 0.09\%$ \\
+$F_1$\_pl.\ / str. & $A$ vs.\ $F_{100}$ & Yes & Yes & N3/N3 & No & No & $0.00\% / 0.00\%$ \\
+$F_1$\_pl.\ / str. & $A$ vs.\ CV-1SE & Yes & No & N3/N6 & Yes & Yes & $1.95\% / 0.09\%$ \\
+$F_1$\_pl.\ / str. & $C_{\mathrm{df}}$ vs.\ CV-1SE & Yes & Yes & N6/N6 & No & Yes & $0.00\% / 0.00\%$ \\
+$F_1$\_pl.\ / str. & $F_{100}$ vs.\ CV-1SE & Yes & Yes & N3/N6 & Yes & Yes & $1.95\% / 0.01\%$ \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\section{Per-ROI Regularization (\texorpdfstring{$\alpha_r$}{alpha\_r}) Controls}
+To test whether sharing a single global Ridge penalty $\alpha$ across all $64$ DiFuMo ROIs drives readout-induced reversals or the real-data shift rise, we evaluated two per-ROI inner-CV readouts ($A_{\mathrm{ROI}}$ and CV-1SE$_{\mathrm{ROI}}$, selecting $\alpha_r$ independently per ROI using training-fold CV only) alongside the four global readouts ($A, C_{\mathrm{df}}, F_{100}, \text{CV-1SE}$).
+
+Table~\ref{tab:supp_roi_synth} summarizes matched-protocol synthetic $F_1$ results ($15$ candidate pairs involving at least one ROI-specific arm across the three selected useful settings; $500$ test draws for usefulness, $200$ disjoint reference draws for expected gains/bootstrap). All useful strict reversals also pass bootstrap endpoint confirmation ($7/7$, $8/8$, $12/12$). Matched $C_1$ per-ROI synthetic replay was stopped cleanly to stay within the compute ceiling ($94.79/100.0$ CPU core-h) and is omitted; on the historical global $C_1$ baseline across these three settings, only $1/12$ arms passes stringent usefulness ($0$ global pairs).
+
+\begin{table}[ht]
+\centering
+\caption{Matched-protocol synthetic $F_1$ pairs involving per-ROI $\alpha_r$ ($15$ candidates per mode; $500$ test / $200$ ref).}
+\label{tab:supp_roi_synth}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Mode & Candidate & Useful & Strict (Boot) & Max Regret \\
+\midrule
+Original ($P$) & 15 & 9 & 7 (7) & $4.52\%$ \\
+Offset-removed & 15 & 10 & 8 (8) & $2.40\%$ \\
+Centered ($P_c$) & 15 & 15 & 12 (12) & $2.74\%$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:supp_roi_real} reports retrospective real-data per-ROI diagnostics on ds007216 B360 ($n=13$) across all four nested designs (historical plus three master seeds). Zero-predictor NMSE equals $0.9734$ identically across all $16$ design $\times$ representation $\times$ ROI-arm rows; $0/48$ allocation cells beat zero or pass complete usefulness. $F_1 A_{\mathrm{ROI}}$ prefers $N_3$ in $4/4$ designs, and restricted circular shifts ($k=9\dots 111$) still raise $D_{\mathrm{ROI}}$ in $4/4$ designs ($\delta C_{1,\mathrm{ROI}} < 0$ in $4/4$; $\delta F_{1,\mathrm{ROI}} < 0$ in $3/4$; identity error $\le 2.17\times 10^{-19}$).
+
+\begin{table}[ht]
+\centering
+\caption{Real ds007216 B360 per-ROI interaction $D_{\mathrm{ROI}}$ before and after restricted circular shifts ($k=9\dots 111$).}
+\label{tab:supp_roi_real}
+\footnotesize
+\setlength{\tabcolsep}{2.8pt}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Design & $D_{\mathrm{ROI,orig}}$ & $D_{\mathrm{ROI,shift}}$ & $\delta D_{\mathrm{ROI}}$ & $\delta C_{1,\mathrm{ROI}}$ \\
+\midrule
+Hist.\ ($20261222$) & $+.00223$ & $+.00340$ & $+.00116$ & $-.00142$ \\
+Joint s42 & $+.00243$ & $+.00480$ & $+.00236$ & $-.00209$ \\
+Joint s1024 & $-.00170$ & $-.00044$ & $+.00126$ & $-.00223$ \\
+Joint s3407 & $-.00160$ & $-.00082$ & $+.00079$ & $-.00043$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Top-\texorpdfstring{$k$}{k} Predictable ROI Subset Diagnostics}
+To test whether restricting evaluation to the most predictable ROIs unlocks useful real-data prediction on ds007216 B360, we ranked ROIs using training-side inner-CV NMSE improvement or Pearson $r$ and evaluated the top-$7$ and top-$16$ subsets across $C_1, C_2, F_1, F_2$, all four designs, four readouts ($A, C_{\mathrm{df}}, \text{CV-1SE}, A_{\mathrm{ROI}}$), and all three allocations ($N_3, N_6, N_9$; $768$ cells total).
+
+\textbf{Supervision-budget disclosure.} Zero evaluation-participant targets entered ROI ranking or model fitting ($0/5{,}760$ allocations leaked). However, ROI rankings aggregate inner-CV scores across all $9$ training-core participants within each universe before applying the top-$k$ mask to $N_3$, $N_6$, and $N_9$; thus $N_3$ and $N_6$ benefit from $9$-participant training-side ROI selection rather than strictly $3$- or $6$-participant selection.
+
+\begin{table}[ht]
+\centering
+\caption{ds007216 B360 top-$k$ ROI subset results ($384$ cells per $k$; $N_3/N_6/N_9$ combined). Point-estimate improvements omit participant CI testing; all evaluation $R^2$ values are negative.}
+\label{tab:supp_topk}
+\footnotesize
+\setlength{\tabcolsep}{2.6pt}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Subset & Pt.\ $<$ Zero & CI-95 $<$ Zero & Useful & Max $R^2$ ($N_3/N_6/N_9$) \\
+\midrule
+Top-7 & 111/384 & 0/384 & 0/384 & $-.0018/-.0024/-.0034$ \\
+Top-16 & 72/384 & 0/384 & 0/384 & $-.0064/-.0058/-.0084$ \\
+Total & 183/768 & 0/768 & 0/768 & all $< 0$ \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \end{document}

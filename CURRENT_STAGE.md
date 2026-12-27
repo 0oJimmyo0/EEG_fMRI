@@ -1,3 +1,10 @@
+## Current Stage: ICME-R18Y COMPLETE (2026-12-26)
+- **Status:** `SUBMISSION_READY_WITH_DISCLOSED_LIMITATIONS` (**Explicit STOP after ICME-R18Y**)
+- **Deliverables:** `paper/icme2027/{main_anonymous_icme2027.pdf,supplement_anonymous_icme2027.pdf,supplement_anonymous_icme2027.zip,overleaf_icme2027_r18y.zip,R18Y_VERIFICATION_LEDGER.md,FINAL_R18Y_REPORT.md}`.
+- **Compliance:** Unmodified official SPS `ieeeconf.cls` V1.1 (`77950d4b…`, `doubleanonymous`); **6 main pages** (<=6 incl. refs), **4 supp pages**, **142-word abstract**, `0` Type 3 fonts, `100%` embedded, `946K` supp ZIP, `138K` Overleaf ZIP. All `P1–P7` denominators independently verified; `P8–P11` excluded.
+
+---
+
 ## Current Stage: ICME-R18X-V COMPLETE (2026-12-26)
 - **Status:** `PASS_WITH_DISCLOSED_C1_BUDGET_CAP` (**Explicit STOP after ICME-R18X-V**)
 - **Deliverables:** `pilot/transfer/icme_r18xv/{R18XV_SYNTHETIC_PARITY_LEDGER,R18XV_EXP2_GLOBAL_PARITY,R18XV_REAL_DATA_AUDIT,R18XV_RESOURCE_LEDGER,R18XV_INDEPENDENT_VERIFICATION_RECEIPT}.json`, `{R18XV_SYNTHETIC_METRIC_MATCHED,R18XV_PER_ROI_SYNTHETIC_MATCHED_F1,R18XV_TOPK_FULL_EXPORT,R18XV_PROMOTION_MATRIX}.csv`, `{R18XV_DISCREPANCY_LEDGER,FINAL_R18XV_REPORT}.md`, `{r18xv_exp2_matched,r18xv_exp2_fast,r18xv_topk_full_export}.py`.

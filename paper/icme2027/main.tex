@@ -13,7 +13,7 @@
 \maketitle
 
 \begin{abstract}
-Cross-modal EEG-to-fMRI translation increasingly evaluates pretrained foundation encoders using frozen linear probes under scarce paired data. Given a fixed budget of paired observations, should benchmarks distribute supervision across more participants or concentrate it within fewer? We introduce a three-gate reliability audit testing training-design sensitivity, circular-shift temporal specificity, and absolute predictive usefulness across four non-pooled cohorts. On one quasi-resting cohort, adaptive Ridge favored nine participants over three or six in 91.3\% of conditional evaluation-bootstrap replicates, yet selected nine in 0/3 CV-only, 0/3 allocation-only, and 0/3 joint nested designs, with 0/90 historical and 0/360 seeded cells passing usefulness. Under restricted circular shifts reducing correlation to $r \approx 0.0004$, the readout-by-representation interaction rose in 6/6 runs (89.0\% descriptive baseline shift). A prospective external cohort confirmed positive interaction ($D=+0.00171$, $p_t=0.022$, $p_{\mathrm{sf}}=0.015$) without reversal, while controlled synthetic predictors exhibited useful reversals reaching 5.75\% regret.
+Cross-modal EEG-to-fMRI translation increasingly evaluates pretrained foundation encoders using frozen linear probes under scarce paired data. Given a fixed budget of paired observations, should benchmarks distribute supervision across more participants or concentrate it within fewer? We introduce a three-gate reliability audit testing training-design sensitivity, circular-shift temporal specificity, and absolute predictive usefulness across four non-pooled cohorts. On one quasi-resting cohort, adaptive Ridge favored nine participants over three or six in 91.3\% of conditional evaluation-bootstrap replicates, yet selected nine in 0/3 CV-only, 0/3 allocation-only, and 0/3 joint nested designs (0/90 historical and 0/360 seeded cells useful; 0/120 rows prefer nine under NMSE, Pearson $r$, or $R^2$). Under restricted circular shifts, NMSE interaction rose in 6/6 runs while Pearson $|D^{(r)}|$ collapsed 98.9\% ($0.004668\to 0.000050$). A prospective external cohort confirmed positive interaction ($D=+0.00171$, $p_t=0.022$, $p_{\mathrm{sf}}=0.015$) without reversal, while controlled synthetic predictors exhibited useful reversals reaching 5.75\% regret.
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -161,10 +161,31 @@ Identity mism. & $+.00317$ & $[+.00167,+.00467]$ & $.0007/.0010$ & 11/12 \\
 \label{fig:temporal}
 \end{figure*}
 
-\subsection{RQ2: Temporal Specificity and \texorpdfstring{$\delta D$}{delta D} Decomposition}
-Why can squared-error allocation rankings survive disrupted temporal alignment? A four-term decomposition of the historical CBraMod contrast ($\Delta G_{A-C_{\mathrm{df}}} = +0.00433$; Fig.~\ref{fig:temporal}A) shows positive contributions from prediction-mean energy ($+0.00138$) and temporal prediction variance ($+0.00376$), opposed by slightly negative mean alignment ($-0.00004$) and temporal alignment ($-0.00076$). Because circular shifts remove temporal covariance while preserving mean offsets, prediction variance, and target variance, shrinkage-driven energy differences persist.
+\subsection{RQ2: Temporal Specificity, Metric Sensitivity, and \texorpdfstring{$\delta D$}{delta D}}
+Why can squared-error allocation rankings survive disrupted temporal alignment? A four-term decomposition of the historical CBraMod contrast ($\Delta G_{A-C_{\mathrm{df}}} = +0.00433$; Fig.~\ref{fig:temporal}A) shows positive contributions from prediction-mean energy ($+0.00138$) and temporal prediction variance ($+0.00376$), opposed by slightly negative mean alignment ($-0.00004$) and temporal alignment ($-0.00076$). Under restricted circular shifts ($k \in \{9,\dots,111\}$ excluding the $\pm 16$\,s history window), linear expectation preserves prediction energy and target variance in MSE while driving cross-covariance toward zero:
+\begin{equation}
+  \mathbb{E}_k\!\left[r(P, Y^{(k)})\right] = \frac{\mathbb{E}_k\!\left[\mathrm{Cov}(P, Y^{(k)})\right]}{\sigma_P \sigma_Y} \approx 0,
+\end{equation}
+since averaging across lagged shifts naturally suppresses temporal correlation (unlike single noisy shift draws). Accordingly, on the six dependent nested design-seed runs (Table~\ref{tab:metric_sens}), mean absolute Pearson interaction $|D^{(r)}|$ collapses by $98.94\%$ (from $0.004668$ to $0.000050$, max shifted expectation $0.000084$), whereas NMSE interaction $D$ rises in $\mathbf{6/6}$ runs.
 
 On the historical ds007216 reference, $D$ rises from $+0.00840$ ($k=0$) to $+0.00997$ (full circular) and $+0.01005$ (restricted $k=9\dots 111$). Across the six dependent design-seed runs (Fig.~\ref{fig:temporal}B, Table~S3), Adaptive CBraMod $N_3$ temporal Pearson $r$ drops from $\approx 0.019$ to $\approx 0.0004$, yet expected-loss preferred labels persist in $6/6$ runs. Component counts are asymmetric: $D$ increases in $\mathbf{6/6}$ runs; signed $\Delta G_{F_1}$ increases in $\mathbf{4/6}$; $|\Delta G_{F_1}|$ increases in $\mathbf{4/6}$; and $\Delta G_{C_1}$ decreases in $\mathbf{6/6}$. Under $\delta D = \delta F_1 - \delta C_1$, the joint three-seed average yields $\delta D=+0.001402$, $\delta F_1=+0.000154$, and $\delta C_1=-0.001248$ (Fig.~\ref{fig:temporal}C; 95\% CIs cross zero for $\delta F_1$ and $\delta D$). Thus, the apparent rise in $D$ reflects a descriptive ($89.0\%$) baseline shift in $C_1$ rather than uniform strengthening of $F_1$.
+
+\begin{table}[t]
+\centering
+\caption{Real-data metric sensitivity across 120 nested ds007216 B360 rows ($C_1, C_2, F_1, F_2 \times 5$ readouts $\times 2$ conditions $\times 3$ seeds). Zero rows prefer $N_9$ under any metric. Pairwise disagreements: NMSE vs.\ $r = 41/120$, NMSE vs.\ $R^2 = 41/120$, $r$ vs.\ $R^2 = 82/120$.}
+\label{tab:metric_sens}
+\footnotesize
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Metric & Pref.\ $N_3$ & Pref.\ $N_6$ & Pref.\ $N_9$ & Shift Effect (6 runs) \\
+\midrule
+NMSE & 79/120 & 41/120 & 0/120 & $D$ rises 6/6 ($\delta D{=}+.00140$) \\
+Pearson $r$ & 120/120 & 0/120 & 0/120 & $|D^{(r)}|$: $.00467{\to}.00005$ \\
+Eval.\ $R^2$ & 38/120 & 82/120 & 0/120 & --- \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \begin{figure*}[t]
 \centering
@@ -176,12 +197,14 @@ On the historical ds007216 reference, $D$ rises from $+0.00840$ ($k=0$) to $+0.0
 \subsection{RQ3: Useful Reversals in Controlled Synthetic Regimes}
 Because real-data usefulness on ds007216 is weak ($0/90$ historical, $0/360$ seeded), Fig.~\ref{fig:synthetic} examines all six stringent useful reversal pairs from the three distinct synthetic settings ($120$ candidates, $9$ useful; Table~S4). All six involve $F_1$, shared mappings, and correlated residuals, and five use $F_1$-planted teachers. Directional relative regret reaches $5.75\%$. Mechanistically, two reversals (\emph{$F_1$-planted/strong}, pairs $A$ vs.\ $C_{\mathrm{df}}$ and $A$ vs.\ $F_{100}$) collapse onto the same side of $G=0$ after participant feature-offset removal, whereas the remaining four persist after both feature-offset removal and prediction centering, driven by differences in temporal prediction energy and alignment under differing shrinkage levels. These pairs demonstrate that readout disagreement is not exclusively a low-SNR artifact, though synthetic evidence depends on teacher specification.
 
+\textbf{Diagnostic extensions (Supplement~S7--S9).} Three follow-up checks confirm these mechanisms without changing core conclusions: (i) under scale-invariant Pearson $r$ on matched synthetic draws ($500$ test usefulness, $200$ disjoint reference), reversals decline but persist ($6/18$ strict, $3/8$ useful strict, $4/8$ bootstrap-supported endpoint reversals, $2/6$ original useful strict reversals, max regret $1.95\%$; Table~S5); (ii) replacing global $\alpha$ with per-ROI $\alpha_r$ on $F_1$ preserves synthetic reversals (orig $15/9/7$, offset $15/10/8$, centered $15/15/12$ candidate/useful/strict; max regret $4.52\%$; Table~S6) and still raises real-data shifted $D_{\mathrm{ROI}}$ in $4/4$ designs with $0/48$ beats-zero (Table~S7); and (iii) top-$k$ ROI subsetting ($k=7,16$, zero eval leakage but 9-participant universe-level ranking) yields $183/768$ point-estimate improvements yet $0/768$ 95\% CI-supported improvements and $0/768$ complete useful cells, with all $R^2 < 0$ (Table~S8).
+
 \section{Discussion and Conclusion}
 Our audit explains why cross-modal EEG-to-fMRI allocation conclusions appear decisive yet remain brittle. Conditional participant resampling hides variance across balanced allocations and inner CV splits, while linear-probe NMSE mixes temporal alignment with shrinkage-dependent prediction energy: under low SNR, adaptive CV alters effective $\mathrm{df}$ across $N_3$ and $N_9$, shifting baseline energy enough for $D$ to rise in $6/6$ shifted runs primarily via $\Delta G_{C_1}$ ($\delta C_1=-0.001248$) rather than stronger $F_1$ alignment. Conversely, our synthetic benchmark shows that even strongly useful, centered probes can reverse allocation optima across regularization paths.
 
 These guidelines encourage: (1) pairing participant uncertainty with sensitivity across balanced allocations and CV splits; (2) reporting component-level temporal controls separating $F_1$ and $C_1$; and (3) distinguishing interaction ($D$), preference reversal, and predictive usefulness.
 
-\textbf{Limitations.} All ds007216 inference is conditional on fixed participants ($n=13$) and three design seeds characterizing sensitivity rather than variance quantiles. Findings cover frozen Ridge probes; real-data usefulness is weak ($0/90$, $0/360$); synthetic results depend on planted teachers; fixed paired budgets differ from scanner cost; and a prior covariance-aware diagnostic failed qualification.
+\textbf{Limitations.} All ds007216 inference is conditional on fixed participants ($n=13$) and three design seeds characterizing sensitivity rather than variance quantiles. Averaging over circular shifts naturally suppresses temporal correlation, so shift-expectation attenuation does not prove absence of individual-shift variance or slow drift artifacts. Findings cover frozen Ridge probes; real-data usefulness is weak ($0/90$, $0/360$; top-$k$ CI-supported $0/768$ with 9-participant universe-level ROI ranking); synthetic results depend on selected planted teachers; $C_1$ per-ROI synthetic replay was omitted at the compute cap ($1/12$ useful global arms); fixed paired budgets differ from scanner cost; and a prior covariance-aware diagnostic failed qualification.
 
 \section*{Generative AI Use Disclosure}
 An AI assistant was used to assist with software auditing, LaTeX formatting, figure rendering, and editorial drafting under researcher direction. The authors retain full responsibility for verifying scientific claims, citations, equations, and numerical values in the final manuscript.
