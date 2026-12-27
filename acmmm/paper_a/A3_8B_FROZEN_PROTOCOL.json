@@ -1,0 +1,199 @@
+{
+  "schema_version": "paper_a_a3_8b_frozen_protocol_v1",
+  "status": "FROZEN_BEFORE_A3_8B_OUTCOMES",
+  "date": "2026-12-27",
+  "branch": "codex/acmmm-audit",
+  "starting_head": "d9f299d76a9dcfe99927c6db0d406d633f3e6d9b",
+  "SEEDS": [
+    42,
+    1027,
+    3407,
+    67,
+    666
+  ],
+  "preserved_pins": {
+    "SynIB_paper": "arXiv:2606.09853",
+    "SynIB_official": "kkontras/SynIB commit 3f3d3b86b7487a51175fe362e3b911ddd4c06e16",
+    "A3_8A_erratum_sha256": "5ce13e832f9da1899d3a74f9d26900316e631dfe8338f50c0811a83d1e7f6157"
+  },
+  "label": "Experiment A only: identical-example taxonomy validation on cached CREMA-D; CPU-only <=12 core-h, <=2 GiB, 0 GPU, seeds [42,1027,3407,67,666]; no downloads/installs/sealed access; no matched-strata expansion or manuscript; historical files preserved.",
+  "preflight": {
+    "status": "A3_8B_PREFLIGHT_VERIFIED",
+    "receipt": "receipts/A3_8B_PREFLIGHT_RECEIPT.json",
+    "strict_same_role_donors": true,
+    "cross_role_isolation": true,
+    "support": "CACHED19 (19 cells, identical all roles; neutral-inclusive; construction counts exact)",
+    "features_aligned": true,
+    "A3_8A_donor_local_weakness_corrected": true
+  },
+  "prior_feature_training_and_historical_exposures": {
+    "features": "frozen A1E1A 512-D audio/video features; backbones trained on source_train and checkpoint-selected on source_select; no source_assess/development labels in backbone training/selection.",
+    "historical_exposure": "source_assess/development previously evaluated in A1E1B/A1E1C/A3-4/A3-4R/A3-5/A3-6R using cached features; A3-8B is within-exposure prospective validation on the same cached data, not a pristine unseen dataset; no downloads/new data.",
+    "note": "A3-4R/A3-6R outcomes are not used for tuning/selection in A3-8B."
+  },
+  "splits_override": {
+    "source_train": "fit only (2753 rows)",
+    "source_select": "model/checkpoint/tuning selection only (628 rows); selection criterion = raw binary NLL on source_select identical across arms",
+    "source_assess": "calibration only (661 rows); temperature fit only, no selection or fitting",
+    "development_assess": "evaluation only (878 rows, 14 unseen speakers); labels never used for selection/calibration/tuning",
+    "note": "Overrides A3-8A design language (source_assess calibration, development_assess evaluation); no other split usage."
+  },
+  "identical_examples": {
+    "modalities": "modality1=video frozen 512-D; modality2=audio-source frozen 512-D; standardized using source_train-only per-modality mean/std (ddof=0, floor1e-6); same transform all roles/arms/channels.",
+    "binary_label": "y_bin=1 iff label==6 (irony/mismatch) else 0",
+    "seven_label": "y7=label in 0..6",
+    "rows": "identical row order across all five arms, seeds, lr candidates, calibrations and evaluations; no resampling/augmentation."
+  },
+  "arms": {
+    "ADD2": {
+      "description": "binary additive CE: two additive class logits; L=CE(logits2,y_bin)",
+      "binary_probability": "softmax(logits2)[1]",
+      "binary_logit": "z1-z0"
+    },
+    "ADD7": {
+      "description": "seven-class additive CE: seven additive class logits; L=CE(logits7,y7)",
+      "binary_probability": "sum/softmax probability of class 6 = exp(z6)/sum_{0..6}exp(zk)",
+      "binary_logit": "z6-logsumexp(z0..z5)"
+    },
+    "ADD7_BIN": {
+      "description": "identical seven additive logits as ADD7; binary supervision only: L=BCEWithLogitsLoss(z6-logsumexp(z0..z5), y_bin)",
+      "binary_probability": "sigmoid(z6-logsumexp(z0..z5))",
+      "binary_logit": "z6-logsumexp(z0..z5)"
+    },
+    "FUSE2": {
+      "description": "nonlinear binary fusion: same encoders, concat(128)->Linear(128,64)->GELU->Linear(64,2); L=CE(logits2,y_bin)",
+      "binary_probability": "softmax(logits2)[1]"
+    },
+    "FUSE7": {
+      "description": "nonlinear seven-class fusion: same encoders, concat(128)->Linear(128,64)->GELU->Linear(64,7); L=CE(logits7,y7)",
+      "binary_probability": "probability-sum collapse class6",
+      "binary_logit": "z6-logsumexp(z0..z5)"
+    }
+  },
+  "architecture": {
+    "encoder": "per modality: Linear(512,64)->GELU->Linear(64,64)->GELU->F.layer_norm(...,(64,)) ; identical shapes/order across all arms",
+    "additive_head": "Linear(64,K) per modality, logits=W_v z_v+b_v+W_a z_a+b_a (K=2 for ADD2, K=7 for ADD7/ADD7_BIN)",
+    "fusion_head": "concat(z_v,z_a) (128)->Linear(128,64)->GELU->Linear(64,K) (K=2 FUSE2, K=7 FUSE7)",
+    "parameter_counts": "ADD2: 74,244; ADD7/ADD7_BIN: 74,894; FUSE2: 82,370; FUSE7: 82,695 (documented differences: additive head vs nonlinear trunk/head; encoders identical)",
+    "initialization": "torch.manual_seed(seed); np.random.seed(seed) reset per candidate fit; construct encoders first identically across arms then head; same seed yields identical encoder initial parameters across arms; verified in Gate 4/initialization receipt.",
+    "batch_order": "torch.Generator().manual_seed(seed+100003); torch.randperm per epoch, identical across arms"
+  },
+  "training": {
+    "optimizer": "AdamW weight_decay=1e-4",
+    "lr_grid": [
+      0.001,
+      0.003
+    ],
+    "batch_size": 256,
+    "max_epochs": 100,
+    "patience": 20,
+    "early_stopping": "after each epoch compute raw binary NLL on source_select using the arm binary probability; save best state when val_nll < best_val -1e-6; stop after 20 epochs without improvement; same across arms",
+    "candidate_selection": "for each arm, train each lr candidate independently; select candidate with lowest best source_select raw binary NLL; ties resolve by lr grid order [1e-3,3e-3] and strict <",
+    "losses": "ADD2/FUSE2: cross_entropy(logits2,y_bin); ADD7/FUSE7: cross_entropy(logits7,y7); ADD7_BIN: binary_cross_entropy_with_logits(z6-logsumexp(z0..z5), y_bin)",
+    "seeds": "[42,1027,3407,67,666] each with both lr candidates; 5 arms x 5 seeds x 2 lr = 50 candidate fits; selected 25 arm-seed models",
+    "cpu": "CPU only, torch.set_num_threads(4), no GPU"
+  },
+  "calibration": {
+    "role": "source_assess only",
+    "method": "fit scalar binary temperature T minimizing mean clipped binary NLL of sigmoid(s/T) on source_assess, using scipy minimize_scalar on logT bounds [-2,3], xatol=1e-10; same for every arm and seed; evaluation labels never used",
+    "probabilities": "raw p=sigmoid(s); calibrated p_T=sigmoid(s/T)"
+  },
+  "primary_endpoints_and_inference": {
+    "endpoint": "raw binary NLL on development_assess, p clipped to [1e-12,1-1e-12]; no hard-argmax NLL",
+    "contrasts_signed": [
+      {
+        "name": "ADD2_minus_ADD7",
+        "definition": "NLL(ADD2)-NLL(ADD7)",
+        "hypothesis": "mean > 0 (ADD7 lower binary NLL than ADD2)",
+        "margin": 0.01
+      },
+      {
+        "name": "ADD2_minus_ADD7_BIN",
+        "definition": "NLL(ADD2)-NLL(ADD7_BIN)",
+        "hypothesis": "mean > 0 (ADD7_BIN lower binary NLL than ADD2)",
+        "margin": 0.01
+      },
+      {
+        "name": "ADD7_BIN_minus_ADD7",
+        "definition": "NLL(ADD7_BIN)-NLL(ADD7)",
+        "hypothesis": "mean < 0 (binary supervision lower binary NLL than seven-class CE under identical seven logits)",
+        "margin": 0.01
+      }
+    ],
+    "unit": "development_assess video speaker (14 unseen speakers); per speaker average within speaker; seed-paired: average paired example losses over 5 seeds before speaker aggregation; speaker-equally weighted mean gives each speaker weight 1/14",
+    "speaker_inference": "paired t over 14 speaker-level contrast means (df=13): one-sided p aligned with signed hypothesis, two-sided p, Bonferroni m=3, 95% Bonferroni CI, TOST equivalence p_bonf at margin \u00b10.01 nats",
+    "donor_dependence_sensitivity": "two-way cluster-robust variance for speaker-equally weighted example-level seed-averaged paired differences, clustering by video speaker and donor audio clip: w_i=1/(14*n_speaker(i)); delta_i=mean_seed(loss_A-loss_B); mu=sum w_i delta_i; V_S=(G_S/(G_S-1))*sum_g (sum_{i in g} w_i(delta_i-mu))^2 for S=speaker,donor; V_I=sum_{g,h}(sum_{i in g cap h} w_i(delta_i-mu))^2; V_two=max(0,V_speaker+V_donor-V_intersection); CI using t df=13; donor-robust sensitivity flag = two-way Bonferroni 95% CI same sign and excludes 0",
+    "seed_sensitivity": "secondary per-seed speaker-equal means (5 seeds) and their paired t df=4; reported, not primary",
+    "decision_per_contrast": {
+      "EQUIVALENT_WITHIN_MARGIN": "TOST p_bonf < 0.05 at \u00b10.01 nats",
+      "SUPPORTED_MEANINGFUL": "directional one-sided p_speaker_bonf < 0.05 AND |mean| >= 0.01 nats AND donor_two_way_sensitivity passes",
+      "DETECTED_BELOW_MEANINGFUL_MARGIN": "directional one-sided p_speaker_bonf < 0.05 AND |mean| < 0.01",
+      "SPEAKER_ONLY_DONOR_SENSITIVE": "directional one-sided p_speaker_bonf < 0.05 AND |mean| >= 0.01 AND donor_two_way_sensitivity fails",
+      "INCONCLUSIVE": "otherwise; no equivalence claimed from non-significance"
+    }
+  },
+  "secondary_endpoints": {
+    "metrics": [
+      "calibrated NLL (temperature on source_assess)",
+      "accuracy at p>=0.5",
+      "balanced accuracy",
+      "macro-F1",
+      "AUROC",
+      "Brier score",
+      "ECE 10 equal-width bins"
+    ],
+    "aggregation": "per arm/seed/speaker; report arm means and paired speaker contrasts for primary 3 plus fusion contrasts FUSE2-ADD2 and FUSE7-ADD7; same speaker/seed/two-way sensitivity; secondary exploratory except explicitly labeled",
+    "hard_collapse": "ADD7/FUSE7 argmax==6 decisions: accuracy/balanced accuracy/macro-F1 only; explicitly no NLL/AUROC from hard-argmax probabilities",
+    "linear_collapse": "s_lin=z6-mean(z0..z5), p=sigmoid(s_lin); raw metrics and calibrated metrics (temperature fit on source_assess for s_lin); report as secondary only; primary collapse remains probability-sum",
+    "fusion_contrasts": [
+      "FUSE2_minus_ADD2 (raw/cal NLL)",
+      "FUSE7_minus_ADD7 (raw/cal NLL)"
+    ],
+    "unimodal_shortcuts": {
+      "video_probe": "L2 logistic regression (C=1.0,max_iter=1000,lbfgs) fit on source_train visual 512-D only predicting y_bin; evaluate development raw NLL/acc/bal_acc/F1/AUROC/Brier/ECE",
+      "audio_probe": "same on audio-source 512-D only",
+      "same_speaker_shortcut": "source_train-estimated P(y_bin=1 | video_speaker==audio_speaker) applied to development; report NLL/acc/bal_acc/F1/AUROC/Brier/ECE",
+      "majority_prior": "source_train empirical y_bin prior applied to all development; same metrics"
+    },
+    "support_weighting_sensitivities": {
+      "A3P14_support": "evaluation/calibration restricted to rows whose (original_emotion, donor_emotion) cell not in five neutral-base cells (0,1)..(0,5); same selected checkpoints; refit calibration subset; recompute primary contrasts speaker-equal; report speakers retained",
+      "weighting": "example-weighted and 19-cell-equal-weighted (each CACHED19 cell total weight 1/19) seed-averaged primary contrasts; report with two-way cluster-robust CIs",
+      "36cell": "categorical only from A3-8A; no empirical 36-cell analysis unless valid cached support exists (none)."
+    }
+  },
+  "implementation_verification_requirements": [
+    "logsumexp gradients and class probability equivalences ADD7 collapse vs sigmoid(z6-logsumexp(zbase))",
+    "invariances to additive constants/relabeling and shift of logits",
+    "encoder initialization parity across arms for same seed",
+    "parameter counts documented",
+    "no hard-argmax NLL",
+    "no evaluation-driven tuning"
+  ],
+  "outputs": [
+    "A3_8B_FROZEN_PROTOCOL.json",
+    "A3_8B_PREFLIGHT_REPORT.md",
+    "A3_8B_SCIENTIFIC_REPORT.md",
+    "A3_8B_RESULTS_TABLE.md",
+    "a3_8b_preflight.py",
+    "a3_8b_train_eval.py",
+    "a3_8b_analyze.py",
+    "a3_8b_verify.py",
+    "receipts/A3_8B_*.json"
+  ],
+  "resources": {
+    "cpu_core_hours_cap": 12.0,
+    "storage_gib_cap": 2.0,
+    "gpu_hours": 0.0,
+    "seeds": [
+      42,
+      1027,
+      3407,
+      67,
+      666
+    ],
+    "cached_cremad_only": true,
+    "downloads": 0,
+    "installs": 0,
+    "sealed_access": false
+  }
+}

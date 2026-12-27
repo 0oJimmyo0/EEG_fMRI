@@ -1,0 +1,364 @@
+{
+  "analysis_receipt_sha256": "bb15e5856cab37d2013f68fdef5f3d35d6018a8b755560fbd422bfd90fd33e6c",
+  "checks": {
+    "calibration_reconstruction_source_assess_only": true,
+    "checkpoint_selection_and_init_parity": true,
+    "data_counts_labels_support": true,
+    "implementation_receipt": true,
+    "independent_forward_predictions_all_25": true,
+    "no_hard_argmax_nll_or_auroc": true,
+    "primary_and_fusion_contrasts_uncertainty_decisions": true,
+    "protocol_preflight_pins": true,
+    "representative_training_replays": true,
+    "secondary_metrics_and_collapse_reconstruction": true,
+    "shortcut_baselines_and_dominance": true,
+    "split_override_and_disclosures": true,
+    "support_and_weighting_sensitivities": true,
+    "tamper_rejection": true,
+    "training_receipt_consistency": true
+  },
+  "details": {
+    "calibration_clipped_vs_unclipped_T_maxdiff": 2.5764580935394576e-07,
+    "calibration_max_T_err": 1.4717163132615951e-07,
+    "dominance_reconstructed": {
+      "best_model_acc": 0.8330296127562644,
+      "best_model_raw_nll": 0.42889308165484386,
+      "same_speaker_acc": 0.9931662870159453,
+      "same_speaker_auroc": 0.9794520547945206,
+      "same_speaker_raw_nll": 0.04214280824980503,
+      "shortcut_acc_advantage_vs_best_model": 0.16013667425968092,
+      "shortcut_nll_advantage_vs_best_model": 0.3867502734050388,
+      "verdict": "SEVERE_SAME_SPEAKER_SHORTCUT_CONFOUND"
+    },
+    "max_independent_forward_err": 1.7543500576699955e-06,
+    "n_rows": {
+      "development_assess": 878,
+      "source_assess": 661,
+      "source_select": 628,
+      "source_train": 2753
+    },
+    "replays": {
+      "seed42_ADD2_lr0.003": {
+        "best_epoch": 1,
+        "best_val_nll": 0.5442106127738953,
+        "history_max_abs_err": 0.0,
+        "match": true,
+        "meta_best_epoch": 1,
+        "meta_best_val_nll": 0.5442106127738953,
+        "n_epochs": 21,
+        "state_max_abs_err": 0.0
+      },
+      "seed42_ADD7_BIN_lr0.003": {
+        "best_epoch": 1,
+        "best_val_nll": 0.5254538655281067,
+        "history_max_abs_err": 0.0,
+        "match": true,
+        "meta_best_epoch": 1,
+        "meta_best_val_nll": 0.5254538655281067,
+        "n_epochs": 21,
+        "state_max_abs_err": 0.0
+      },
+      "seed42_ADD7_lr0.001": {
+        "best_epoch": 1,
+        "best_val_nll": 0.47031712532043457,
+        "history_max_abs_err": 0.0,
+        "match": true,
+        "meta_best_epoch": 1,
+        "meta_best_val_nll": 0.47031712532043457,
+        "n_epochs": 21,
+        "state_max_abs_err": 0.0
+      },
+      "seed42_FUSE2_lr0.001": {
+        "best_epoch": 1,
+        "best_val_nll": 0.4880230724811554,
+        "history_max_abs_err": 0.0,
+        "match": true,
+        "meta_best_epoch": 1,
+        "meta_best_val_nll": 0.4880230724811554,
+        "n_epochs": 21,
+        "state_max_abs_err": 0.0
+      },
+      "seed42_FUSE7_lr0.001": {
+        "best_epoch": 1,
+        "best_val_nll": 0.42444512248039246,
+        "history_max_abs_err": 0.0,
+        "match": true,
+        "meta_best_epoch": 1,
+        "meta_best_val_nll": 0.42444512248039246,
+        "n_epochs": 21,
+        "state_max_abs_err": 0.0
+      },
+      "seed666_ADD7_BIN_lr0.001": {
+        "best_epoch": 2,
+        "best_val_nll": 0.5504174828529358,
+        "history_max_abs_err": 0.0,
+        "match": true,
+        "meta_best_epoch": 2,
+        "meta_best_val_nll": 0.5504174828529358,
+        "n_epochs": 22,
+        "state_max_abs_err": 0.0
+      },
+      "seed67_ADD7_lr0.001": {
+        "best_epoch": 2,
+        "best_val_nll": 0.49460896849632263,
+        "history_max_abs_err": 0.0,
+        "match": true,
+        "meta_best_epoch": 2,
+        "meta_best_val_nll": 0.49460896849632263,
+        "n_epochs": 22,
+        "state_max_abs_err": 0.0
+      }
+    },
+    "shortcut_reconstructed": {
+      "audio_probe": {
+        "acc": 0.8200455580865603,
+        "auroc": 0.5844327793996557,
+        "balanced_acc": 0.4945448761134816,
+        "brier": 0.14965209944354965,
+        "clipped_count": 0,
+        "ece": 0.08320646038939235,
+        "macro_f1": 0.45675125313283205,
+        "n": 878,
+        "raw_nll": 0.5217655764959128,
+        "tnr": 0.98224043715847,
+        "tpr": 0.00684931506849315
+      },
+      "majority_prior": {
+        "acc": 0.8337129840546698,
+        "auroc": 0.5,
+        "balanced_acc": 0.5,
+        "brier": 0.13863583804121382,
+        "clipped_count": 0,
+        "ece": 0.00044019073828757693,
+        "macro_f1": 0.4546583850931677,
+        "n": 878,
+        "raw_nll": 0.44995036325488647,
+        "tnr": 1.0,
+        "tpr": 0.0
+      },
+      "same_speaker_shortcut": {
+        "acc": 0.9931662870159453,
+        "auroc": 0.9794520547945206,
+        "balanced_acc": 0.9794520547945205,
+        "brier": 0.0067999135642469325,
+        "clipped_count": 140,
+        "ece": 0.004276639155601358,
+        "macro_f1": 0.987469673183959,
+        "n": 878,
+        "n_diff_eval": 140,
+        "n_diff_train": 452,
+        "n_same_eval": 738,
+        "n_same_train": 2301,
+        "p_diff_train": 1.0,
+        "p_same_train": 0.003042155584528466,
+        "raw_nll": 0.04214280824980503,
+        "same_speaker_eval_ironic": 6,
+        "same_speaker_eval_nonironic": 732,
+        "tnr": 1.0,
+        "tpr": 0.958904109589041
+      },
+      "video_probe": {
+        "acc": 0.8075170842824602,
+        "auroc": 0.46591249345010854,
+        "balanced_acc": 0.5117055917359083,
+        "brier": 0.15984544434845213,
+        "clipped_count": 0,
+        "ece": 0.11909644680282577,
+        "macro_f1": 0.4989853560370472,
+        "n": 878,
+        "raw_nll": 0.524541943477699,
+        "tnr": 0.9549180327868853,
+        "tpr": 0.0684931506849315
+      }
+    },
+    "verdicts": {
+      "LP_scope": {
+        "note": "A3-8B finite-learner outcomes do not falsify or prove A3-8A LP feasibility/infeasibility; no conflation.",
+        "status": "NOT_REINTERPRETED"
+      },
+      "architecture_utility": {
+        "fuse2_balanced_acc_vs_add2": [
+          0.5683265963021185,
+          0.5777790253761508
+        ],
+        "fuse2_cal_mean": -0.03167750393179933,
+        "fuse2_cal_two_sided_p_bonf": 0.02707525609961884,
+        "fuse2_raw_mean": -0.10009820623458204,
+        "fuse2_raw_two_sided_p_bonf": 0.007981337745639938,
+        "fuse7_collapse_balanced_acc": 0.4995901639344263,
+        "fuse7_raw_mean": -0.045872535494153086,
+        "fuse7_raw_two_sided_p_bonf": 0.1797920637606862,
+        "note": "Nonlinear fusion is exploratory/secondary; FUSE7 nearly always predicts non-ironic, so NLL gain is not broad architecture superiority.",
+        "status": "EXPLORATORY_FUSE2_NLL_ADVANTAGE_FUSE7_INCONCLUSIVE"
+      },
+      "calibration": {
+        "calibrated_contrast_decisions": {
+          "ADD2_minus_ADD7": "INCONCLUSIVE",
+          "ADD2_minus_ADD7_BIN": "INCONCLUSIVE",
+          "ADD7_BIN_minus_ADD7": "INCONCLUSIVE"
+        },
+        "calibrated_nll_by_arm": {
+          "ADD2": 0.488602355691088,
+          "ADD7": 0.46805074637502864,
+          "ADD7_BIN": 0.4731634334962516,
+          "FUSE2": 0.4562792540849137,
+          "FUSE7": 0.42799161538772124
+        },
+        "note": "Temperature fitted on source_assess only; NLL improves for every arm, while ADD2 ECE worsens because temperature is NLL-optimal, not ECE-optimal.",
+        "raw_nll_by_arm": {
+          "ADD2": 0.5688904688725287,
+          "ADD7": 0.4781417910323432,
+          "ADD7_BIN": 0.5252156087691507,
+          "FUSE2": 0.47264420755923264,
+          "FUSE7": 0.42889308165484386
+        },
+        "status": "NLL_IMPROVED_ALL_ARMS_PRIMARY_CALIBRATED_CONTRASTS_INCONCLUSIVE"
+      },
+      "fine_supervision": {
+        "add2_vs_add7_bin_decision": "INCONCLUSIVE",
+        "add2_vs_add7_bin_mean": 0.047297961945354856,
+        "contrast_definition": "ADD7_BIN - ADD7 (pre-signed expectation <0)",
+        "frozen_decision": "INCONCLUSIVE",
+        "mean": 0.05005056701433419,
+        "p_two_bonf": 0.005867559442731033,
+        "signed_p_dir_bonf": 1.0,
+        "status": "ADD7_BETTER_THAN_ADD7_BIN_OPPOSITE_TO_SIGNED_HYPOTHESIS"
+      },
+      "output_aggregation": {
+        "calibrated_contrast_mean": 0.021559748297865916,
+        "calibrated_decision": "INCONCLUSIVE",
+        "collapse_note": "Probability-sum collapse preserves raw/calibrated NLL; hard argmax and linear collapse are secondary and clearly worse for linear collapse.",
+        "raw_contrast_mean": 0.09734852895968904,
+        "raw_decision": "SUPPORTED_MEANINGFUL",
+        "status": "SUPPORTED_ADD7_OVER_ADD2_RAW_BINARY_NLL"
+      },
+      "shortcut_sensitivity": {
+        "best_model_acc": 0.8330296127562644,
+        "best_model_nll": 0.42889308165484386,
+        "dominance": {
+          "best_model_acc": 0.8330296127562644,
+          "best_model_raw_nll": 0.42889308165484386,
+          "same_speaker_acc": 0.9931662870159453,
+          "same_speaker_auroc": 0.9794520547945206,
+          "same_speaker_raw_nll": 0.04214280824980503,
+          "shortcut_acc_advantage_vs_best_model": 0.16013667425968092,
+          "shortcut_nll_advantage_vs_best_model": 0.3867502734050388,
+          "verdict": "SEVERE_SAME_SPEAKER_SHORTCUT_CONFOUND"
+        },
+        "evaluation_composition": {
+          "diff_speaker_ironic": 140,
+          "diff_speaker_nonironic": 0,
+          "n_diff_speaker": 140,
+          "n_same_speaker": 738,
+          "same_speaker_ironic": 6,
+          "same_speaker_nonironic": 732
+        },
+        "same_speaker_shortcut_acc": 0.9931662870159453,
+        "same_speaker_shortcut_nll": 0.04214280824980503,
+        "status": "SEVERE_SAME_SPEAKER_SHORTCUT_CONFOUND"
+      }
+    }
+  },
+  "elapsed_s": 11.068045616149902,
+  "errors": [],
+  "protocol_sha256": "e59e9917c8e19f238d795d6525bef006e0c0033827b794bec63ef7ddbd667d26",
+  "schema_version": "paper_a_a3_8b_gate4_verify_v1",
+  "separate_verdicts": {
+    "LP_scope": {
+      "note": "A3-8B finite-learner outcomes do not falsify or prove A3-8A LP feasibility/infeasibility; no conflation.",
+      "status": "NOT_REINTERPRETED"
+    },
+    "architecture_utility": {
+      "fuse2_balanced_acc_vs_add2": [
+        0.5683265963021185,
+        0.5777790253761508
+      ],
+      "fuse2_cal_mean": -0.03167750393179933,
+      "fuse2_cal_two_sided_p_bonf": 0.02707525609961884,
+      "fuse2_raw_mean": -0.10009820623458204,
+      "fuse2_raw_two_sided_p_bonf": 0.007981337745639938,
+      "fuse7_collapse_balanced_acc": 0.4995901639344263,
+      "fuse7_raw_mean": -0.045872535494153086,
+      "fuse7_raw_two_sided_p_bonf": 0.1797920637606862,
+      "note": "Nonlinear fusion is exploratory/secondary; FUSE7 nearly always predicts non-ironic, so NLL gain is not broad architecture superiority.",
+      "status": "EXPLORATORY_FUSE2_NLL_ADVANTAGE_FUSE7_INCONCLUSIVE"
+    },
+    "calibration": {
+      "calibrated_contrast_decisions": {
+        "ADD2_minus_ADD7": "INCONCLUSIVE",
+        "ADD2_minus_ADD7_BIN": "INCONCLUSIVE",
+        "ADD7_BIN_minus_ADD7": "INCONCLUSIVE"
+      },
+      "calibrated_nll_by_arm": {
+        "ADD2": 0.488602355691088,
+        "ADD7": 0.46805074637502864,
+        "ADD7_BIN": 0.4731634334962516,
+        "FUSE2": 0.4562792540849137,
+        "FUSE7": 0.42799161538772124
+      },
+      "note": "Temperature fitted on source_assess only; NLL improves for every arm, while ADD2 ECE worsens because temperature is NLL-optimal, not ECE-optimal.",
+      "raw_nll_by_arm": {
+        "ADD2": 0.5688904688725287,
+        "ADD7": 0.4781417910323432,
+        "ADD7_BIN": 0.5252156087691507,
+        "FUSE2": 0.47264420755923264,
+        "FUSE7": 0.42889308165484386
+      },
+      "status": "NLL_IMPROVED_ALL_ARMS_PRIMARY_CALIBRATED_CONTRASTS_INCONCLUSIVE"
+    },
+    "fine_supervision": {
+      "add2_vs_add7_bin_decision": "INCONCLUSIVE",
+      "add2_vs_add7_bin_mean": 0.047297961945354856,
+      "contrast_definition": "ADD7_BIN - ADD7 (pre-signed expectation <0)",
+      "frozen_decision": "INCONCLUSIVE",
+      "mean": 0.05005056701433419,
+      "p_two_bonf": 0.005867559442731033,
+      "signed_p_dir_bonf": 1.0,
+      "status": "ADD7_BETTER_THAN_ADD7_BIN_OPPOSITE_TO_SIGNED_HYPOTHESIS"
+    },
+    "output_aggregation": {
+      "calibrated_contrast_mean": 0.021559748297865916,
+      "calibrated_decision": "INCONCLUSIVE",
+      "collapse_note": "Probability-sum collapse preserves raw/calibrated NLL; hard argmax and linear collapse are secondary and clearly worse for linear collapse.",
+      "raw_contrast_mean": 0.09734852895968904,
+      "raw_decision": "SUPPORTED_MEANINGFUL",
+      "status": "SUPPORTED_ADD7_OVER_ADD2_RAW_BINARY_NLL"
+    },
+    "shortcut_sensitivity": {
+      "best_model_acc": 0.8330296127562644,
+      "best_model_nll": 0.42889308165484386,
+      "dominance": {
+        "best_model_acc": 0.8330296127562644,
+        "best_model_raw_nll": 0.42889308165484386,
+        "same_speaker_acc": 0.9931662870159453,
+        "same_speaker_auroc": 0.9794520547945206,
+        "same_speaker_raw_nll": 0.04214280824980503,
+        "shortcut_acc_advantage_vs_best_model": 0.16013667425968092,
+        "shortcut_nll_advantage_vs_best_model": 0.3867502734050388,
+        "verdict": "SEVERE_SAME_SPEAKER_SHORTCUT_CONFOUND"
+      },
+      "evaluation_composition": {
+        "diff_speaker_ironic": 140,
+        "diff_speaker_nonironic": 0,
+        "n_diff_speaker": 140,
+        "n_same_speaker": 738,
+        "same_speaker_ironic": 6,
+        "same_speaker_nonironic": 732
+      },
+      "same_speaker_shortcut_acc": 0.9931662870159453,
+      "same_speaker_shortcut_nll": 0.04214280824980503,
+      "status": "SEVERE_SAME_SPEAKER_SHORTCUT_CONFOUND"
+    }
+  },
+  "status": "A3_8B_GATE4_VERIFIED",
+  "tampers": {
+    "analysis_decision": true,
+    "analysis_primary_mean": true,
+    "calibration_T": true,
+    "prediction_logits": true,
+    "protocol_hash": true,
+    "selection_best_val_nll": true,
+    "support_mask": true
+  },
+  "training_receipt_sha256": "aef17091e2af3a6da674b28ff6ae00be0d5b470704d76c5377a70f044971d8d2"
+}

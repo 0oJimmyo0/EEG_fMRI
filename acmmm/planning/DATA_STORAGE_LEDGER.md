@@ -217,3 +217,6 @@
 
 ## A3-8A new storage accounting (2026-12-27)
 - Private stage `paper_a-a3_8a` (outside Git): `11,610` bytes apparent (`0.000009 GiB`; `du -sh` `208K`; cap `2.0 GiB`) logs only; no checkpoints/training/datasets. Public new files (`A3_8A_*`, `a3_8a_*.py`, `receipts/A3_8A_*.json`) `<1 MiB`; total new `<0.001 / 2.0 GiB`. `0` new binary downloads (A3-6 refs reused; web abstract metadata only; cap `30 MiB`), `0` installs, `0` GPU, CPU `~0.0044 / 12.0` core-h conservative. Resource receipt `A3_8A_RESOURCE_ACCOUNTING_RECEIPT.json` `A3_8A_RESOURCES_WITHIN_CAPS`.
+
+## A3-8B new storage accounting (2026-12-27)
+- Private stage `paper_a-a3_8b` (outside Git): `33,865,139` bytes apparent (`0.0315 GiB`; `du -sh` `51M`; cap `2.0 GiB`): 50 candidate checkpoints + metas, 25 selected models/NPZ/metas, logs; no temp copies, no datasets/downloads. Public new files (`A3_8B_*`, `A3_8A_DONOR_LOCAL_ERRATUM.md`, `a3_8b_*.py`, `receipts/A3_8B_*.json`) `<1 MiB`; total new `<0.05 / 2.0 GiB`. `0` new binary downloads, `0` installs, `0` GPU, CPU `≤0.062 / 12.0` core-h conservative (incl. failed/superseded attempts). Resource receipt `A3_8B_RESOURCE_ACCOUNTING_RECEIPT.json` `A3_8B_RESOURCES_WITHIN_CAPS`.

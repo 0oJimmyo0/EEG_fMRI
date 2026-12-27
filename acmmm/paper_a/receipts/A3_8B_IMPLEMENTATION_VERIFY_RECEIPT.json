@@ -1,0 +1,120 @@
+{
+  "checks": {
+    "all_arm_losses_gradients_finite": true,
+    "class_probability_equivalence": true,
+    "collapse_invariance": true,
+    "encoder_init_parity_across_arms": true,
+    "logsumexp_gradient_analytic_match": true,
+    "parameter_counts_match_protocol": true
+  },
+  "details": {
+    "arm_stats": {
+      "ADD2": {
+        "grad_norm": 16.184652030467987,
+        "logits_shape": [
+          64,
+          2
+        ],
+        "loss": 0.909680962562561,
+        "p_max": 0.914709746837616,
+        "p_min": 0.035313528031110764,
+        "params": 74244
+      },
+      "ADD7": {
+        "grad_norm": 10.218535289168358,
+        "logits_shape": [
+          64,
+          7
+        ],
+        "loss": 2.1774702072143555,
+        "p_max": 0.31475841999053955,
+        "p_min": 0.02001904882490635,
+        "params": 74894
+      },
+      "ADD7_BIN": {
+        "grad_norm": 4.042960356920958,
+        "logits_shape": [
+          64,
+          7
+        ],
+        "loss": 0.44823673367500305,
+        "p_max": 0.31475841999053955,
+        "p_min": 0.02001904882490635,
+        "params": 74894
+      },
+      "FUSE2": {
+        "grad_norm": 5.626130014657974,
+        "logits_shape": [
+          64,
+          2
+        ],
+        "loss": 0.7829487323760986,
+        "p_max": 0.6751531958580017,
+        "p_min": 0.4233865737915039,
+        "params": 82370
+      },
+      "FUSE7": {
+        "grad_norm": 2.7139067482203245,
+        "logits_shape": [
+          64,
+          7
+        ],
+        "loss": 1.9397329092025757,
+        "p_max": 0.17902344465255737,
+        "p_min": 0.09154821187257767,
+        "params": 82695
+      }
+    },
+    "expected_params": {
+      "ADD2": 74244,
+      "ADD7": 74894,
+      "ADD7_BIN": 74894,
+      "FUSE2": 82370,
+      "FUSE7": 82695
+    },
+    "grad_max_err": 2.220446049250313e-16,
+    "init_hashes": {
+      "1027": {
+        "ADD2": "9e5eaa82486e8c902300a64aaa1486b467b14ef8fe7acf84120203b0bca056b6",
+        "ADD7": "9e5eaa82486e8c902300a64aaa1486b467b14ef8fe7acf84120203b0bca056b6",
+        "ADD7_BIN": "9e5eaa82486e8c902300a64aaa1486b467b14ef8fe7acf84120203b0bca056b6",
+        "FUSE2": "9e5eaa82486e8c902300a64aaa1486b467b14ef8fe7acf84120203b0bca056b6",
+        "FUSE7": "9e5eaa82486e8c902300a64aaa1486b467b14ef8fe7acf84120203b0bca056b6"
+      },
+      "3407": {
+        "ADD2": "16bb1e875d4491670a78c0c32e8afc8d44747b2c7f94c9ef442ab72cec0d388c",
+        "ADD7": "16bb1e875d4491670a78c0c32e8afc8d44747b2c7f94c9ef442ab72cec0d388c",
+        "ADD7_BIN": "16bb1e875d4491670a78c0c32e8afc8d44747b2c7f94c9ef442ab72cec0d388c",
+        "FUSE2": "16bb1e875d4491670a78c0c32e8afc8d44747b2c7f94c9ef442ab72cec0d388c",
+        "FUSE7": "16bb1e875d4491670a78c0c32e8afc8d44747b2c7f94c9ef442ab72cec0d388c"
+      },
+      "42": {
+        "ADD2": "feebda893bd9c9b74aff2aab00296b840a9736b26020f5ec40dacdbae4f64ad0",
+        "ADD7": "feebda893bd9c9b74aff2aab00296b840a9736b26020f5ec40dacdbae4f64ad0",
+        "ADD7_BIN": "feebda893bd9c9b74aff2aab00296b840a9736b26020f5ec40dacdbae4f64ad0",
+        "FUSE2": "feebda893bd9c9b74aff2aab00296b840a9736b26020f5ec40dacdbae4f64ad0",
+        "FUSE7": "feebda893bd9c9b74aff2aab00296b840a9736b26020f5ec40dacdbae4f64ad0"
+      },
+      "666": {
+        "ADD2": "9bca5f5fee20730f988e079c2cd9fb4e193debad7418e552e512c082175a715f",
+        "ADD7": "9bca5f5fee20730f988e079c2cd9fb4e193debad7418e552e512c082175a715f",
+        "ADD7_BIN": "9bca5f5fee20730f988e079c2cd9fb4e193debad7418e552e512c082175a715f",
+        "FUSE2": "9bca5f5fee20730f988e079c2cd9fb4e193debad7418e552e512c082175a715f",
+        "FUSE7": "9bca5f5fee20730f988e079c2cd9fb4e193debad7418e552e512c082175a715f"
+      },
+      "67": {
+        "ADD2": "b5699a06c68368bc7cb8bf2fd66aa5565f072a395a8ec9ecfb5dbdb735ccd8f5",
+        "ADD7": "b5699a06c68368bc7cb8bf2fd66aa5565f072a395a8ec9ecfb5dbdb735ccd8f5",
+        "ADD7_BIN": "b5699a06c68368bc7cb8bf2fd66aa5565f072a395a8ec9ecfb5dbdb735ccd8f5",
+        "FUSE2": "b5699a06c68368bc7cb8bf2fd66aa5565f072a395a8ec9ecfb5dbdb735ccd8f5",
+        "FUSE7": "b5699a06c68368bc7cb8bf2fd66aa5565f072a395a8ec9ecfb5dbdb735ccd8f5"
+      }
+    },
+    "perm_err": 0.0,
+    "prob_max_err": 1.1102230246251565e-16,
+    "shift_err": 0.0,
+    "z6_shift_delta": 1.0
+  },
+  "schema_version": "paper_a_a3_8b_impl_verify_v1",
+  "status": "A3_8B_IMPLEMENTATION_VERIFIED"
+}
