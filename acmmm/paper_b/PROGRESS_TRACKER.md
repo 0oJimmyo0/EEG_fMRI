@@ -1,4 +1,17 @@
 ---
+# PROGRESS_TRACKER.md — ACM MM Paper B PB-P1B IMPLEMENTATION AUDIT (COMPLETE — MATERIAL DEFECTS REPORTED; AWAITING DECISION)
+**Stage:** PB-P1B Direct-Horizon Predictive Identification under Partial Observation — implementation audit and technical recovery only; frozen outputs preserved.
+**Status:** **AUDIT_COMPLETE_MATERIAL_DEFECTS_REPORTED_AWAITING_DECISION**; protocol SHA `dc8dd664bb9066242fb10dcdbe235fb88f5858a2540894214297bfc615f47bdf`, freeze commit `d4e626d00dee95c37965a06e872206300bddc512`; pre-PB-P1B base `34a9aa381aa28b67f420b7ecff0ea5be15565664`.
+| Task | Required work | Status | Evidence |
+|---|---|---|---|
+| 1. Job/attempt audit | Check 15539284; preserve failed jobs; count attempts | COMPLETE | 15539284 COMPLETED 37s; failed profile 15538646/aggregate 15539022,15539034/verifier 15539591,15539676 preserved with logs/sacct; retries 15538720/15539520/15539699 tracked |
+| 2. Counts/nested consumers | 1000 systems, 2600 system-m, 31200 A-L, 2400 controls, 14400 restarts, 6000 lambda; reject missing/duplicates | COMPLETE | audit counts exact, zero defects; aggregator tag extraction bugs and DSA convergence-summary key-map bug fixed/reporting regenerated from frozen files; CSV byte-identical; checker/report consumers audited |
+| 3. Condition10 population defect | Derive permutation covariance/noise/std; assess J/diagnostics/H; preserve frozen; versioned erratum/inventory | COMPLETE | `PB_P1B_ERRATUM_V1.md`/`pbp1b/CMJ_PBP1B_ERRATUM_V1.json`; formula check 2.66e-15; b_perm 0.01555–0.12667; J/diagnostic/H assessed; frozen outputs preserved; correction est 0.09 CPU-h |
+| 4. SOBI/DSA/delay audit | Whitening/assignment/sign/inverse W formula; synthetic nonidentity test; DSA det±/selection/delay indexing | COMPLETE | SOBI synthetic frozen error 15.737 vs corrected 4.01e-9 (eval 1.49e-10); affects L all 2600 cells; cost est 1.1381 CPU-h; DSA 2400/14400 records all valid, delay indexing passed, grad rel 5.11e-10 |
+| 5. Zero-norm/ties/NaN/rank/bootstrap | Full tie/zero/NaN/rank diagnostics; bootstrap RNG/independent reconstruction | COMPLETE | tiezero job 15539520 50/50 complete: 0 zero rows, 0 ties, 0 NaN, min norm 0.001739; saved rank rows 4700 singular/15.06%, spectral ties 0; frozen verifier 10000-draw reconstruction passed |
+| 6. Independent verification + intermediate milestone | Independently verify findings float64; commit/push public-safe audit milestone; maintain docs/ledger/accounting | COMPLETE | implementation audit independent receipt VERIFIED 7/7; frozen verifier receipt VERIFIED 24/24 (attempts preserved); resources CPU 5.4842/40 core-h, GPU0, private ~71.4MB/4GB, public ~5.4MB/20MB; final closeout deferred pending defect decision |
+| Material disposition | Report exact affected arms and minimal correction cost before further scoring | COMPLETE | Affected: L all conditions/m; condition-10 J + all-arm population residual/estimation artifacts; combined minimal correction ~1.2281 CPU-h; no corrected rescoring performed; stop before further scoring |
+---
 # PROGRESS_TRACKER.md — ACM MM Paper B PB-P0–PB-P1 (COMPLETE — VERIFIED; stop after PB-P1)
 **Stage:** PB-P0 mathematical qualification; PB-P1 controlled synthetic feasibility: Predictive Cross-Modal Alignment
 **Status:** **COMPLETE_VERIFIED**; protocol SHA `2659684b5d568ce8502bcb1e3a974bdc1e3eb499f20a73406c96fcaa4ce069d3` frozen after base HEAD `f61d8203062960ef35239c5efe484d8760f19c46`, freeze commit `b4e5e42`; prior PB-ASY1R and all historical evidence preserved.

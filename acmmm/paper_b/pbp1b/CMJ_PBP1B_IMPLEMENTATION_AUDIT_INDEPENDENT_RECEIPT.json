@@ -1,0 +1,198 @@
+{
+  "schema": "cmj-pbp1b-implementation-audit-independent-receipt-v1",
+  "generated_utc": "2026-12-27T06:09:11Z",
+  "protocol_sha256": "dc8dd664bb9066242fb10dcdbe235fb88f5858a2540894214297bfc615f47bdf",
+  "status": "VERIFIED",
+  "checks_total": 7,
+  "checks_passed": 7,
+  "checks_failed": 0,
+  "elapsed_seconds": 2.551304817199707,
+  "verifier": "acmmm/paper_b/pbp1b/indep_audit_pbp1b.py",
+  "no_production_imports": true,
+  "tolerances": {
+    "default_atol": 1e-08,
+    "default_rtol": 1e-06
+  },
+  "checks": [
+    {
+      "name": "protocol_frozen_hash",
+      "passed": true,
+      "detail": {
+        "sha256": "dc8dd664bb9066242fb10dcdbe235fb88f5858a2540894214297bfc615f47bdf"
+      }
+    },
+    {
+      "name": "independent_counts_and_nested_consumers",
+      "passed": true,
+      "detail": {
+        "files": 1000,
+        "missing": 0,
+        "extra": 0,
+        "system_m_cells": 2600,
+        "method_fits": 31200,
+        "dsa_control_fits": 2400,
+        "dsa_restarts": 14400,
+        "lambda_grid_entries": 6000,
+        "bad": [],
+        "public": {
+          "dsa_tag_m_groups": 24,
+          "lambda_entries": 60,
+          "bad": [],
+          "nested_dsa_mean_ok": true,
+          "nested_dsa_convergence_summary_ok": true,
+          "nested_lambda_mean_ok": true
+        },
+        "passed": true
+      }
+    },
+    {
+      "name": "independent_condition10_population_erratum",
+      "passed": true,
+      "detail": {
+        "formula_max_abs_vs_distinct_ordered_pair_sum": 2.6645352591003757e-15,
+        "formula_values": [
+          0.015550468777502111,
+          0.015791351844577785,
+          0.01624313190528356,
+          0.01692406528812146,
+          0.017863156613998375,
+          0.019103429153173757,
+          0.02070728786733588,
+          0.022765333677373534,
+          0.025411216486497325,
+          0.028847697580263218,
+          0.033394936636356565,
+          0.03958644573142422,
+          0.04837780707543062,
+          0.06165828486243537,
+          0.08372782834072709,
+          0.12667424357973392
+        ],
+        "corrected_J_independent_recall_at_1": 0.1416015625,
+        "corrected_J_independent_shared_error": 0.7866674935431403,
+        "corrected_J_independent_operator_arm_residual": 0.000894855513768761,
+        "corrected_J_independent_identification_rank": 256,
+        "sample_matches_audit": true,
+        "frozen_public_condition10_popres_all_zero": true,
+        "frozen_public_condition10_estimation_rel_none_count": 32,
+        "passed": true
+      }
+    },
+    {
+      "name": "independent_sobi_whitening_defect_and_correction",
+      "passed": true,
+      "detail": {
+        "synthetic_frozen_error": 15.737043846326616,
+        "synthetic_corrected_error": 4.009176990393826e-09,
+        "synthetic_corrected_eval_rel": 1.4895571514438578e-10,
+        "synthetic_diagonal_identity_error": 3.9995784462121264e-14,
+        "synthetic_passed": true,
+        "profile_cond8_m4_corrected_recall_at_1": 0.00439453125,
+        "profile_cond8_m4_corrected_shared_error": 1.2594505887674012,
+        "profile_replay_matches_audit": true,
+        "passed": true
+      }
+    },
+    {
+      "name": "independent_dsa_determinant_restart_delay",
+      "passed": true,
+      "detail": {
+        "records_checked": 2400,
+        "restart_records_checked": 14400,
+        "bad_count": 0,
+        "branch_coverage_exact": true,
+        "selected_reasons": {
+          "max_iters": 2389,
+          "rel_loss_window10": 11
+        },
+        "restart_reasons": {
+          "max_iters": 13888,
+          "rel_loss_window10": 512
+        },
+        "selected_steps_counts": {
+          "718": 1,
+          "785": 1,
+          "844": 1,
+          "845": 1,
+          "909": 1,
+          "923": 1,
+          "943": 1,
+          "950": 1,
+          "954": 1,
+          "977": 1,
+          "979": 1,
+          "1000": 2389
+        },
+        "selected_det_counts": {
+          "powered|-1|False": 403,
+          "direct|-1|False": 420,
+          "delay_block|-1|False": 385,
+          "powered|1|True": 397,
+          "direct|1|True": 380,
+          "delay_block|1|True": 415
+        },
+        "selected_init_counts": {
+          "powered|2": 204,
+          "direct|0": 385,
+          "delay_block|0": 407,
+          "powered|0": 366,
+          "direct|2": 197,
+          "delay_block|2": 184,
+          "delay_block|1": 209,
+          "powered|1": 230,
+          "direct|1": 218
+        },
+        "restart_tie_cases": 0,
+        "selected_grad_min": 0.00010184973610163905,
+        "selected_grad_median": 0.004418226520708933,
+        "selected_grad_max": 0.08911803039336408,
+        "delay_matrix_exact_max_err": 3.774758283725532e-15,
+        "cayley_grad_relative_error": 5.108906111807379e-10,
+        "matches_audit_grad_rel": true,
+        "passed": true
+      }
+    },
+    {
+      "name": "independent_degeneracy_tiezero_audit",
+      "passed": true,
+      "detail": {
+        "tiezero_files": 1000,
+        "zero_norm_rows": 0,
+        "near_zero_le1e8": 0,
+        "near_zero_le1e6": 0,
+        "nan_pred": 0,
+        "nan_sim": 0,
+        "exact_diag_tie_rows": 0,
+        "exact_diag_tie_pairs": 0,
+        "negative_margins": 36240939,
+        "zero_margins": 0,
+        "min_prediction_norm": 0.001739375905504772,
+        "min_top_margin": -1.7081559900287533,
+        "max_recall_recompute_diff": 0.0,
+        "representative_G_norm_tie_match": true,
+        "summary_matches_audit": true,
+        "degeneracy_rows_checked": 31200,
+        "degeneracy_nan_inf": 0,
+        "degeneracy_singular_rows": 4700,
+        "spectral_ties": 0,
+        "sobi_hit100_count": 153,
+        "sobi_orthogonality_error_max": 5.2735593669694936e-14,
+        "passed": true
+      }
+    },
+    {
+      "name": "audit_results_findings_consistent",
+      "passed": true,
+      "detail": {
+        "frozen_outputs_preserved": true,
+        "affected_arms": [
+          "L (all conditions/m; final W/signs/inverse whitening)",
+          "J and condition-10 population diagnostics (all arms condition10 population residual/estimation artifacts; J all W-dependent fields)"
+        ]
+      }
+    }
+  ],
+  "failure_details": [],
+  "material_scoring_defects_confirmed": true,
+  "preserved_frozen_outputs": true
+}
