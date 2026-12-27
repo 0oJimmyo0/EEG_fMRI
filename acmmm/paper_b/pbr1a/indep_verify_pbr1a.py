@@ -384,8 +384,15 @@ def fit_logistic_indep(X, y):
                              class_weight="balanced", fit_intercept=True)
     clf.fit(X, y)
     W = np.zeros((19, X.shape[1])); b = np.full(19, -1e9)
-    for idx, c in enumerate(clf.classes_):
-        W[int(c)] = clf.coef_[idx]; b[int(c)] = float(clf.intercept_[idx])
+    cls = [int(c) for c in clf.classes_]
+    if len(cls) == 2:
+        coef_bin = np.asarray(clf.coef_[0], dtype=np.float64)
+        int_bin = float(np.asarray(clf.intercept_).reshape(-1)[0])
+        W[cls[0]] = -0.5 * coef_bin; b[cls[0]] = -0.5 * int_bin
+        W[cls[1]] = 0.5 * coef_bin; b[cls[1]] = 0.5 * int_bin
+    else:
+        for idx, c in enumerate(cls):
+            W[c] = clf.coef_[idx]; b[c] = float(np.asarray(clf.intercept_).reshape(-1)[idx])
     nit = max(int(x) for x in np.ravel(clf.n_iter_))
     return W, b, bool(nit < 1000), nit
 
@@ -534,6 +541,15 @@ def main():
         if sha256_file(os.path.join(REPO, rel)) != sha:
             pinned_ok = False
     check("pinned_code_hashes_match", pinned_ok)
+    import ast as _ast
+    _tree = _ast.parse(open(__file__, "r", encoding="utf-8").read())
+    _imports = set()
+    for _node in _ast.walk(_tree):
+        if isinstance(_node, _ast.Import):
+            _imports.update(a.name for a in _node.names)
+        elif isinstance(_node, _ast.ImportFrom) and _node.module:
+            _imports.add(_node.module)
+    check("checker_has_no_production_imports", not any(x.startswith("pbr1a_") for x in _imports), "standalone verifier")
     audit_path = os.path.join(STAGE, "CMJ_PBR1A_AUDIT_RECEIPT.json")
     audit = load_json(audit_path)
     check("audit_receipt_hash_matches_protocol",
@@ -566,6 +582,10 @@ def main():
     annotations = load_annotations_indep()
     labels_by_p = {p: midpoint_labels_indep(p, annotations, expected_T) for p in participants}
     feature_ok = True; feature_count = 0; nan_count = 0; inf_count = 0; zero_rows = 0
+    summary_pb = load_json(os.path.join(PUBLIC, "pbn3b", "CMJ_PBN3B_DATA_VERIFICATION_SUMMARY.json"))
+    expected_feat = {(x["participant"], x["modality"]): x for x in summary_pb["files"]}
+    if set(expected_feat.keys()) != {(p, m) for p in participants for m in ("inertial", "visual")}:
+        feature_ok = False
     for p in participants:
         for mod in ("inertial", "visual"):
             n = int(p.split("_")[1])
@@ -577,6 +597,9 @@ def main():
                 path = os.path.join(PBN3B, "features",
                                     "inertial/50hz/60_frames_30_stride" if mod == "inertial"
                                     else "i3d/60fps/60_frames_30_stride", f"{p}.npy")
+            exp = expected_feat.get((p, mod))
+            if exp is None or sha256_file(path) != exp["sha256"] or os.path.getsize(path) != int(exp["size_bytes"]):
+                feature_ok = False
             arr = np.load(path, allow_pickle=False)
             if tuple(arr.shape) != (expected_T[p], expected_D[mod]) or arr.dtype != np.float64:
                 feature_ok = False
@@ -586,7 +609,7 @@ def main():
             zero_rows += int(np.count_nonzero(np.all(arr == 0.0, axis=1)))
             feature_count += 1
             del arr
-    check("feature_cache_34_finite_schema", feature_ok and feature_count == 34 and nan_count == 0 and inf_count == 0 and zero_rows == 0,
+    check("feature_cache_34_hashes_finite_schema", feature_ok and feature_count == 34 and nan_count == 0 and inf_count == 0 and zero_rows == 0,
           f"files={feature_count} nan={nan_count} inf={inf_count} zero_rows={zero_rows}")
     # roles / no sbj0
     roles_ok = True
@@ -744,8 +767,8 @@ def main():
             models = np.load(os.path.join(PRIVATE, "models", f"rot{r}.npz"))
             fid_t = f"supervised_video_{rep}"
             W_st = models[f"W__{fid_t}"]; b_st = models[f"b__{fid_t}"]
-            ok_w, err_w = close_array(W_st, Wt, "teacher_weights", atol=1e-7, rtol=1e-5)
-            ok_b, err_b = close_array(b_st, bt, "teacher_bias", atol=1e-7, rtol=1e-5)
+            ok_w, err_w = close_array(W_st, Wt, "teacher_weights", atol=TOL_ATOL, rtol=TOL_RTOL)
+            ok_b, err_b = close_array(b_st, bt, "teacher_bias", atol=TOL_ATOL, rtol=TOL_RTOL)
             if not (ok_w and ok_b and conv):
                 all_teacher_ok = False
         # eval features transformed
@@ -869,7 +892,7 @@ def main():
                     else:
                         vals.append(0.0)
                 field = "feature_redundancy_imu_native" if mod == "inertial" else "feature_redundancy_video_native"
-                okd, _ = close_num(stored_dg[field], float(np.mean(vals)), "feature_redundancy", atol=1e-7, rtol=1e-5)
+                okd, _ = close_num(stored_dg[field], float(np.mean(vals)), "feature_redundancy", atol=TOL_ATOL, rtol=TOL_RTOL)
                 if not okd:
                     all_feature_diag_ok = False
             # replay primary ridge both reps
@@ -894,7 +917,7 @@ def main():
                     all_primary_replay_ok = False
                 ok_gcv = True
                 for a in alphas:
-                    okg, _ = close_num(rf["gcv"][float(a)], meta["gcv"][str(float(a))], "ridge_gcv", atol=1e-7, rtol=1e-5)
+                    okg, _ = close_num(rf["gcv"][float(a)], meta["gcv"][str(float(a))], "ridge_gcv", atol=TOL_ATOL, rtol=TOL_RTOL)
                     if not okg:
                         ok_gcv = False
                 if not ok_gcv:
@@ -1008,7 +1031,7 @@ def main():
                 Mhn = teacher[rep]["W"] @ Whn
                 fid_hn = "historical_alignment_all_pair_native"
                 meta_hn = rd["fit_metadata"][fid_hn]
-                if not (iters == meta_hn["iterations"] and close_num(rel, meta_hn["relative_residual"], "hist_pcg_residual", atol=1e-7, rtol=1e-5)[0]):
+                if not (iters == meta_hn["iterations"] and close_num(rel, meta_hn["relative_residual"], "hist_pcg_residual", atol=TOL_ATOL, rtol=TOL_RTOL)[0]):
                     all_hist_native_ok = False
                 for p in eval_ps:
                     pred = argmax_first(evals[rep]["inertial"][p] @ Mhn.T + teacher[rep]["b"][None, :]).astype(np.int8)
@@ -1065,7 +1088,7 @@ def main():
             vals = [pmrec[p][m] for p in participants]
             st = summary_indep(vals)
             for f in ("mean", "std", "sem", "median", "min", "max"):
-                ok, _ = close_num(pub_cell["metrics"][m][f], st[f], f"aggregate_{m}_{f}", atol=1e-8, rtol=1e-6)
+                ok, _ = close_num(pub_cell["metrics"][m][f], st[f], f"aggregate_{m}_{f}", atol=TOL_ATOL, rtol=TOL_RTOL)
                 if not ok:
                     agg_ok = False
             if pub_cell["metrics"][m]["n_participants"] != 17:
@@ -1076,7 +1099,7 @@ def main():
                 vals = [pmrec[p]["per_class"][cs][sub] for p in participants]
                 st = summary_indep(vals)
                 for f in ("mean", "std", "sem", "median", "min", "max"):
-                    ok, _ = close_num(pub_cell["per_class"][cs][sub][f], st[f], "aggregate_per_class", atol=1e-8, rtol=1e-6)
+                    ok, _ = close_num(pub_cell["per_class"][cs][sub][f], st[f], "aggregate_per_class", atol=TOL_ATOL, rtol=TOL_RTOL)
                     if not ok:
                         agg_ok = False
     check("aggregate_summaries_and_per_class_independent", agg_ok)
@@ -1124,7 +1147,7 @@ def main():
                 bs = bootstrap_indep(va, vb, [20261229, ci + 1, mi + 1])
                 pubm = pub_pairs[name]["metrics"][metric]
                 for f in ("diff_mean", "ci95_low", "ci95_high"):
-                    ok, _ = close_num(pubm[f], bs[f], f"bootstrap_{f}", atol=1e-8, rtol=1e-6)
+                    ok, _ = close_num(pubm[f], bs[f], f"bootstrap_{f}", atol=TOL_ATOL, rtol=TOL_RTOL)
                     if not ok:
                         boot_ok = False
                 for f in ("positive", "negative", "zero"):
@@ -1158,7 +1181,7 @@ def main():
     g4_diff = mval("3m_random", "native", "lightalign_ridge") - mval("3m_contiguous", "native", "lightalign_ridge")
     g_ok &= bool((g4_diff >= 0.03) == gates_pub["G4"]["passed"])
     for gname, val in (("G2", g2_diff), ("G3", g3_diff), ("G4", g4_diff)):
-        ok, _ = close_num(gates_pub[gname]["difference_pp"], 100.0 * val, f"gate_{gname}_diff_pp", atol=1e-7, rtol=1e-6)
+        ok, _ = close_num(gates_pub[gname]["difference_pp"], 100.0 * val, f"gate_{gname}_diff_pp", atol=TOL_ATOL, rtol=TOL_RTOL)
         g_ok &= ok
     check("gates_recomputed_frozen_thresholds", g_ok,
           f"G2={100*g2_diff:.4f}pp G3={100*g3_diff:.4f}pp G4={100*g4_diff:.4f}pp passes=" +
@@ -1204,7 +1227,7 @@ def main():
             vals = [float(x[f]) for x in recs]
             st = {"mean": float(np.mean(vals)), "min": float(np.min(vals)), "max": float(np.max(vals))}
             for kk in ("mean", "min", "max"):
-                ok, _ = close_num(dst[f][kk], st[kk], f"selection_agg_{f}", atol=1e-7, rtol=1e-5)
+                ok, _ = close_num(dst[f][kk], st[kk], f"selection_agg_{f}", atol=TOL_ATOL, rtol=TOL_RTOL)
                 if not ok:
                     sel_ok = False
     check("selection_diagnostics_aggregate_recomputed", sel_ok)
@@ -1223,7 +1246,7 @@ def main():
     for (cid, rep, alpha), obj in agg_sens.items():
         pmeans_a = [float(np.mean(obj["vals"][p])) for p in participants]
         pubv = pub_sens[cid][rep][str(alpha)]["macro_f1"]["mean"]
-        ok, _ = close_num(pubv, float(np.mean(pmeans_a)), "sensitivity_agg", atol=1e-7, rtol=1e-5)
+        ok, _ = close_num(pubv, float(np.mean(pmeans_a)), "sensitivity_agg", atol=TOL_ATOL, rtol=TOL_RTOL)
         if not ok:
             sens_ok = False
     check("ridge_regularization_sensitivity_aggregate_recomputed", sens_ok)
@@ -1246,7 +1269,7 @@ def main():
                 if cid not in pub_agg or rep not in pub_agg[cid] or meth not in pub_agg[cid][rep]:
                     csv_ok = False; continue
                 st = pub_agg[cid][rep][meth]["metrics"][metric]
-                ok, _ = close_num(float(row["mean"]), st["mean"], "csv_summary_mean", atol=1e-8, rtol=1e-6)
+                ok, _ = close_num(float(row["mean"]), st["mean"], "csv_summary_mean", atol=TOL_ATOL, rtol=TOL_RTOL)
                 if not ok:
                     csv_ok = False
             elif rt == "comparison":
@@ -1258,7 +1281,7 @@ def main():
                     csv_ok = False; continue
                 st = pub_pairs[name]["metrics"][key]
                 for fld, jf in (("diff_mean", "diff_mean"), ("ci95_low", "ci95_low"), ("ci95_high", "ci95_high")):
-                    ok, _ = close_num(float(row[fld]), st[jf], "csv_comparison", atol=1e-8, rtol=1e-6)
+                    ok, _ = close_num(float(row[fld]), st[jf], "csv_comparison", atol=TOL_ATOL, rtol=TOL_RTOL)
                     if not ok:
                         csv_ok = False
             elif rt == "gate":

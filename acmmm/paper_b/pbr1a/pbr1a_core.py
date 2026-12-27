@@ -91,10 +91,19 @@ def fit_logistic(X, y, C=1.0, max_iter=1000, tol=1e-4, class_weight="balanced"):
     clf.fit(X, y)
     W = np.full((NUM_CLASSES, X.shape[1]), 0.0, dtype=np.float64)
     b = np.full(NUM_CLASSES, -1e9, dtype=np.float64)
-    for idx, c in enumerate(clf.classes_):
-        c = int(c)
-        W[c, :] = clf.coef_[idx, :]
-        b[c] = float(clf.intercept_[idx])
+    classes = [int(c) for c in clf.classes_]
+    if len(classes) == 2:
+        # sklearn binary lbfgs stores one coefficient row for classes_[1] vs classes_[0].
+        coef_bin = np.asarray(clf.coef_[0], dtype=np.float64)
+        int_bin = float(np.asarray(clf.intercept_).reshape(-1)[0])
+        W[classes[0], :] = -0.5 * coef_bin
+        b[classes[0]] = -0.5 * int_bin
+        W[classes[1], :] = 0.5 * coef_bin
+        b[classes[1]] = 0.5 * int_bin
+    else:
+        for idx, c in enumerate(classes):
+            W[c, :] = clf.coef_[idx, :]
+            b[c] = float(np.asarray(clf.intercept_).reshape(-1)[idx])
     n_iter = [int(v) for v in np.ravel(clf.n_iter_)]
     return {
         "W": W, "b": b, "classes": [int(c) for c in clf.classes_],

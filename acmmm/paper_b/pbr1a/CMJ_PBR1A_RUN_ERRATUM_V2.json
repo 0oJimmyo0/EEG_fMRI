@@ -1,0 +1,23 @@
+{
+  "schema": "cmj-pbr1a-run-erratum-v2",
+  "status": "POST_FREEZE_IMPLEMENTATION_FAILURE_PRESERVED_NO_SCORE_OUTPUT",
+  "detected_utc": "2026-12-27T20:20:55Z",
+  "job_id": 15546847,
+  "array_tasks_total": 17,
+  "task_outcome": {
+    "failed": 1,
+    "failed_task_ids": [
+      4
+    ],
+    "cancelled_remaining": 16
+  },
+  "root_cause": "fit_logistic assumed sklearn binary lbfgs coef_ has two rows; with exactly two classes in a selected 1-minute matched-duration labeled IMU sample, sklearn returns shape (1,d), causing IndexError in pbr1a_core.py line 96. Failure occurred in privileged matched-duration labeled IMU branch; no complete rotation result JSON/predictions/models were written.",
+  "score_outputs_written": 0,
+  "cpu_core_seconds_counted": 30413,
+  "cpu_core_hours_counted": 8.448055555555555,
+  "protocol_v2_sha256": "56041e1fa353366f8dd23994e037cd1b9c4f4e4ccdd6b538b9cad632c8f6715d",
+  "fix": "Handle binary sklearn logistic coefficient shape by symmetric +/-0.5 logit expansion (identical argmax/decision to sklearn); no data/selection/preprocessing/transfer/regularization/metric/gate change.",
+  "preserved_private": "acmmm-data/paper-b/pbr1a/attempts/run_attempt2_failed/",
+  "preserved_public_protocol": "acmmm/paper_b/pbr1a/CMJ_PBR1A_PROTOCOL_V2_PRESERVED.json",
+  "no_sbj0_or_sealed_access": true
+}
