@@ -1,3 +1,17 @@
+# PROGRESS_TRACKER.md — ACM MM Paper B PB-R1B (COMPLETE — VERIFIED; stop after PB-R1B)
+**Stage:** PB-R1B soft-distillation opportunity diagnostics (exploratory), development cohort `sbj_1..17`, CPU-only.
+**Status:** **PB_R1B_COMPLETE_VERIFIED**; protocol SHA `c414fe5ba0ae66f6ec92592e0d8f34e210cc114748b480f9c62a0ba973c71a13`, freeze commit `de2157e2c319c47372800fd3308d0d914334cf6c`; base HEAD `9468fd6407bc7b00e19fd177c5b5a11ac0d6bf7e`; historical PB-R1A/earlier evidence preserved.
+| Task | Required work | Status | Evidence |
+|---|---|---|---|
+| 1. Reconstruction/audit | Independently reconstruct existing soft paired/shuffled/allocation contrasts+CIs; audit teacher quality, background collapse, class coverage, convergence, conditioning | COMPLETE | Task1 v3 job `15548814` audit PASSED; v1/v2 failures preserved with erratum; reconstruction max diff `0.0`; native convergence 13/13 maxiter vs PCA16 1/13; native all-pair background .710 vs true .400; conditioning median 7.19e5 vs 4.89 |
+| 2. Learning curves | 1/3/10/30 min+all x contiguous/random/uniform x native/PCA16 + matched shuffled controls every budget; reuse verified PB-R1A cells after parity | COMPLETE | Job `15548778` 17/17; 3,434 new fits total; 84 reused cells/fits parity exact; task2 receipt `13/13` VERIFIED; paired uniform 10m PCA16 .1582/30m .1839; matched gaps negative; shuffled low |
+| 3. Sensitivity | 3/10m uniform PCA dims 8/16/32/64/128/native x T=1/2/4; descriptive only no label selection | COMPLETE | 612 sensitivity cells; task3 receipt `12/12` VERIFIED; 10m pca32 T1 .1599 vs pca16 T1 .1582; native T1>T2>T4 |
+| 4. Selection comparison | Uniform vs IMU-only k-center/D-optimal 3/10m PCA16 T=1 equal k 10s blocks identical pools no unselected video/annotation access; retrospective coverage | COMPLETE | 4 new selection conditions; task4 receipt `14/14` VERIFIED; uniform 10m .1582 > kcenter .1398/dopt .1383; coverage higher for uniform |
+| 5. Gaps/failures/compute | Matched supervised IMU gaps, participant CIs, foreground, failure patterns, coverage vs efficiency, compute, report/CSV/JSON | COMPLETE | Task5 receipt `23/23` VERIFIED; CSV 4607 rows; report/JSON/accounting/final receipt; CPU 1.8328/50 core-h; private 212,116,471 B/5 GiB; public ~5.44 MB/12 MB |
+| 6. Closeout | Preserve failures, commit/push public-safe, verify remote HEAD | COMPLETE | Task1/aggregation errata preserved; independent verification stages 1-5 VERIFIED failures0; final receipt/accounting/governance under `acmmm/paper_b/pbr1b/` |
+
+---
+
 ---
 # PROGRESS_TRACKER.md — ACM MM Paper B PB-R1A (COMPLETE — VERIFIED; stop after PB-R1A)
 **Stage:** PB-R1A real-data recognition, few-pair transfer and temporal allocation feasibility (executor-only), development cohort `sbj_1..17`, CPU-only.

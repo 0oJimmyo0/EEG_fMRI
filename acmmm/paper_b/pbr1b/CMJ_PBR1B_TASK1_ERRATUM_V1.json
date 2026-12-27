@@ -1,0 +1,40 @@
+{
+  "schema": "cmj-pbr1b-task1-erratum-v1",
+  "generated_utc": "2026-12-27T23:05:06Z",
+  "protocol_sha256": "c414fe5ba0ae66f6ec92592e0d8f34e210cc114748b480f9c62a0ba973c71a13",
+  "pinned_original_script": {
+    "path": "acmmm/paper_b/pbr1b/pbr1b_task1_audit.py",
+    "sha256": "dd4c4aaab2d567c59f9af419480a163b35416452b6b5f60ad712f1ce207b9e59",
+    "status": "PRESERVED_UNCHANGED_PINNED_IN_PROTOCOL",
+    "note": "v1 failed before writing audit output; preserved unchanged to satisfy protocol pin"
+  },
+  "failed_attempts": [
+    {
+      "attempt": 1,
+      "job_id": "15548777",
+      "script": "pbr1b_task1_audit.py",
+      "failure": "KeyError 'status' because PB-R1A 3m/shuffled soft fit metadata stores only success/nit/fun/grad_inf_norm (no status/message fields)",
+      "preserved_private": "acmmm-data/paper-b/pbr1b/attempts/task1_attempt1_failed/",
+      "no_audit_output_written": true,
+      "no_scoring_changed": true
+    },
+    {
+      "attempt": 2,
+      "job_id": "15548813",
+      "script": "pbr1b_task1_audit_v2.py",
+      "failure": "KeyError '3m_random_seed42' in manifest condition lookup; manifests index conditions by budget_strategy and selection seed is in the manifest filename",
+      "preserved_private": "acmmm-data/paper-b/pbr1b/attempts/task1_attempt2_failed/",
+      "no_audit_output_written": true,
+      "no_scoring_changed": true
+    }
+  ],
+  "corrected_script": {
+    "path": "acmmm/paper_b/pbr1b/pbr1b_task1_audit_v3.py",
+    "sha256": "bed436653cf1f692a5f7c698cfbca5ab6a4769494dc2c62d8882099701f06217",
+    "changes": "only inspected-metadata optional-key handling and manifest condition key lookup; metric/bootstrap/tolerance definitions unchanged"
+  },
+  "corrected_job_id": "15548814",
+  "corrected_audit_sha256": "97efa3b71ebcc6d2443e059c06d6b720808a82f97253c5089a908528a185fa3f",
+  "corrected_audit_passed": true,
+  "scoring_protocol_unchanged": true
+}

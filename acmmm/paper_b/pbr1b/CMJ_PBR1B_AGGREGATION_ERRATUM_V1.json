@@ -1,0 +1,34 @@
+{
+  "schema": "cmj-pbr1b-aggregation-erratum-v1",
+  "generated_utc": "2026-12-27T23:05:06Z",
+  "protocol_sha256": "c414fe5ba0ae66f6ec92592e0d8f34e210cc114748b480f9c62a0ba973c71a13",
+  "failed_attempts": [
+    {
+      "attempt": 1,
+      "job_id": "15548864",
+      "script": "acmmm/paper_b/pbr1b/pbr1b_aggregate.py",
+      "script_sha256": "d5a98f73153ca317f6a679035a8b01989f6208224fd6477eca6d4e6ffe7b4ccf",
+      "failure": "KeyError 'native' in nested aggregate defaultdict initialization before writing public JSON/CSV",
+      "preserved_private": "acmmm-data/paper-b/pbr1b/attempts/aggregation_attempt1_failed/",
+      "no_public_results_written": true,
+      "no_score_or_metric_change": true
+    },
+    {
+      "attempt": 2,
+      "job_id": "15548865",
+      "script": "acmmm/paper_b/pbr1b/pbr1b_aggregate_v2.py",
+      "script_sha256": "ea7127e1e0692ad91adb8fca7f9d73a22469e4af2b96e2cb989aac2e24ea37dc",
+      "failure": "RuntimeError missing selection comparison data: new 10m uniform soft-distillation cell not added to selection aggregate (only new kcenter/doptimal cells were added)",
+      "preserved_private": "acmmm-data/paper-b/pbr1b/attempts/aggregation_attempt2_failed/",
+      "no_public_results_written": true,
+      "no_score_or_metric_change": true
+    }
+  ],
+  "corrected_script": {
+    "path": "acmmm/paper_b/pbr1b/pbr1b_aggregate_v3.py",
+    "sha256": "8c9e27c124896d13d26076b7ea8d6130b1494ec9e8b4326786d5e739ef7d92ab",
+    "changes": "nested aggregate defaultdict initialization + include PB-R1B new 10m uniform soft cell in selection aggregate; metrics/bootstrap/CSV logic unchanged"
+  },
+  "corrected_job_id": "15548882",
+  "corrected_results_sha256": "d68567ef9f461061b4eccde1e4cca5be277f98dbf2b696850e5389aca6e0336d"
+}
