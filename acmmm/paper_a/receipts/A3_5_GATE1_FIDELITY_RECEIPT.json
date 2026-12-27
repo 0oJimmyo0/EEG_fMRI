@@ -1,0 +1,233 @@
+{
+  "adapted_config_base": {
+    "end_epoch": 20,
+    "gate_kappa": 5.0,
+    "gate_tau": 1.5,
+    "lambda_dom": 0.02,
+    "lambda_syn": 0.03,
+    "margin": 0.05,
+    "num_samples": 6,
+    "start_epoch": 1,
+    "tau_dom": 10.0,
+    "use_fsr": true,
+    "use_gate": true
+  },
+  "checks": {
+    "activation_interval_inclusive_parity": true,
+    "component_only_semantics": true,
+    "detach_blocks_encoder_leakage": true,
+    "finite_difference_gradient_check": true,
+    "fsr_grad_routes_only_to_fusion": true,
+    "gradient_parity_official": true,
+    "inference_joint_deterministic": true,
+    "jsd_exact_parity": true,
+    "loss_exact_parity_all_configs": true,
+    "optimizer_step_parity": true,
+    "permuted_operator_exact_parity": true,
+    "source_pin_ok": true,
+    "task_grad_reaches_all_groups": true,
+    "transfer_within_30mb": true,
+    "zero_penalty_parity_vanilla": true
+  },
+  "metrics": {
+    "component_only": {
+      "dom_only": {
+        "fsr_dom": 0.008884270675480366,
+        "fsr_syn": 0.008035730570554733,
+        "fsr_total": 0.00017768540419638157,
+        "loss_abs_diff": 0.0
+      },
+      "full": {
+        "fsr_dom": 0.008884270675480366,
+        "fsr_syn": 0.008035730570554733,
+        "fsr_total": 0.00041875732131302357,
+        "loss_abs_diff": 0.0
+      },
+      "syn_only": {
+        "fsr_dom": 0.008884270675480366,
+        "fsr_syn": 0.008035730570554733,
+        "fsr_total": 0.000241071917116642,
+        "loss_abs_diff": 0.0
+      }
+    },
+    "detach_necessity_encoder_grad_abs_sum_without_detach": 0.022823061561211944,
+    "finite_difference_max_abs_err": 3.528146906572882e-10,
+    "fsr_grad_routing": {
+      "encoder_grad_abs_sum": 0.0,
+      "fusion_grad_abs_sum": 0.003572391826310195,
+      "unimodal_head_grad_abs_sum": 0.0
+    },
+    "gradient_parity": {
+      "grad_max_abs_diff": 0.0,
+      "loss_abs_diff": 0.0
+    },
+    "inference": {
+      "eval_train_max_diff": 0.0,
+      "shape": [
+        24,
+        3
+      ]
+    },
+    "jsd_parity": {
+      "max_abs_diff": 0.0,
+      "nonnegative": true,
+      "symmetry_err": 0.0
+    },
+    "optimizer_step_parity": [
+      {
+        "loss_diff": 0.0,
+        "param_max_diff": 0.0
+      },
+      {
+        "loss_diff": 0.0,
+        "param_max_diff": 0.0
+      },
+      {
+        "loss_diff": 0.0,
+        "param_max_diff": 0.0
+      }
+    ],
+    "permuted_operator_parity": {
+      "max_abs_diff": 1.1920928955078125e-07,
+      "num_samples": 6
+    },
+    "primitive_loss_parity": {
+      "max_abs_diff": 0.0
+    },
+    "task_grad_routing": {
+      "encoder": 12.244987562298775,
+      "fusion": 6.498552978038788,
+      "unimodal_head": 3.340518444776535
+    },
+    "zero_penalty_parity": {
+      "adamw_step_param_max_diff": 0.0,
+      "grad_max_abs_diff": 0.0,
+      "inactive_epoch_loss_abs_diff": 0.0,
+      "inactive_fsr_total": 0.0,
+      "loss_abs_diff": 0.0,
+      "zero_penalty_fsr_active_flag": 0.0,
+      "zero_penalty_fsr_total": 0.0
+    }
+  },
+  "schema_version": "paper_a_a3_5_gate1_fidelity_v1",
+  "source": {
+    "bundled_license_files": [
+      "datasets/Factor_CL_Datasets/MultiBench/FactorCL/LICENSE",
+      "datasets/Factor_CL_Datasets/MultiBench/LICENSE",
+      "datasets/Factor_CL_Datasets/MultiBench/datasets/RTFM/LICENSE",
+      "datasets/Factor_CL_Datasets/MultiBench/datasets/clotho/CLOTHO_DATALOADER_LICENCE",
+      "datasets/Factor_CL_Datasets/MultiBench/datasets/esc50-cifar/ESC50_LICENCE"
+    ],
+    "license_note": "No root-level repository license file is present. Only bundled third-party dataset/model license files exist under datasets/. Paper Appendix E notes MCR repo MIT, InterSHAP no license, Wav2Vec2 Apache-2.0, HuBERT CC-BY-NC-SA-4.0, ViViT MIT. We reused no official files in the public worktree; parity tests executed the locally cloned official class read-only.",
+    "official_file_hashes_sha256": {
+      "README.md": "c7602cda054f9eb1c8edd44f0b88a6838c106ea70acf280924235662f4012b38",
+      "agents/general_agent/helpers/MSCR_bias_Infusion.py": "fcae30e792ee07c8cf2b4ae0faffa88ba739011a41b73cab86362d2f62c389fe",
+      "configs/AVE/release/res/MSCR.json": "9b07ad5cf23647028a2c825caf2f394d011bbe1006e96e55415ca497a7c940fc",
+      "configs/CREMA_D/release/res/MSCR.json": "7c98942e796a729a9f3f4ef6931f1cf142e5100258b044c1d16a65c9e014a9c3",
+      "configs/CREMA_D/release/vit/MSCR.json": "a4b6deb40b607f22c7e83f5f63b838c1a5db6ec7ecd83f4f94f1ce4ee4336108",
+      "configs/UCF/res/MSCR.json": "b798df4031d48900cb05cdca5e7c9a1f4cf733c044067beacc3d608d6cc247cb",
+      "models/MSCR_Models.py": "67d9b7028bdc179a4a2933f488254bb111f0958155e9894836a27490f7e474c0"
+    },
+    "official_repo": "https://github.com/chenxinyu991-collab/MSCR",
+    "paper": "arXiv:2610.24395v2 (NeurIPS 2026)",
+    "paper_pdf_plus_txt_bytes": 2056968,
+    "pin_actual": "bba18bae0090819062a30e8b9517f2a141ca41f5",
+    "pin_expected": "bba18bae0090819062a30e8b9517f2a141ca41f5",
+    "pin_ok": true,
+    "repo_apparent_bytes": 10030921,
+    "repo_level_license_file_found": false,
+    "root_license_files": [],
+    "total_reference_transfer_apparent_bytes": 12087889,
+    "transfer_cap_bytes": 31457280,
+    "transfer_within_cap": true
+  },
+  "source_fidelity_matrix": {
+    "components": [
+      {
+        "component": "L_task (joint + 2 unimodal CE, weights 1/1/1)",
+        "note": "Applied to all five arms (matched supervision) via CONCAT fusion + unimodal linear heads.",
+        "official_source": "paper Eq.5/Algorithm1; official configs multi_supervised_w {combined,c,g:1}",
+        "status": "EXACT_SEMANTICS_ADAPTED_ARCH"
+      },
+      {
+        "component": "L_MCR (MIPD + CEB prior-work parent)",
+        "note": "Excluded: benchmark has no MCR arm; paper Appendix D defines MSCR-only (L_task+MSCR) performing comparably and ablations are relative to MCR baseline; including MCR would confound Vanilla vs MSCR comparison.",
+        "official_source": "paper Eq.5; Bias_Infusion_MCR.before_backward; released MSCR configs l=0.1/num_samples=6",
+        "status": "OMITTED_PRIOR_WORK"
+      },
+      {
+        "component": "Anti-dominance L_dom (JSD sensitivities + smoothmax tau=10)",
+        "note": "Independent JSD/loss/gradient parity verified against pinned official class.",
+        "official_source": "paper Eq.7-8; Bias_Infusion_MCR_FSR.get_fsr_losses lines 4294-4301",
+        "status": "EXACT_IMPLEMENTATION_PARITY"
+      },
+      {
+        "component": "Synergy L_syn (margin hinge + additive detached reference)",
+        "note": "Reference = 0.5*(u1+u2) detached; hinge max(0,m+CE(joint)-CE(ref)).",
+        "official_source": "paper Eq.9-10; get_fsr_losses lines 4303-4328",
+        "status": "EXACT_IMPLEMENTATION_PARITY"
+      },
+      {
+        "component": "Proficiency-aware gate g (detached)",
+        "note": "README warns supplied configs use gate=false; we follow paper gated formulation (kappa=5, tau=1.5 for ResNet row of Table 6) for both domains.",
+        "official_source": "paper Eq.11; get_fsr_losses lines 4314-4323; class default gate=True, CREMA-D config gate=False",
+        "status": "DOCUMENTED_DISCREPANCY_USE_PAPER_GATED"
+      },
+      {
+        "component": "Hyperparameters lambda/margin/tau",
+        "note": "Base weights from paper Table 6; protocol freezes 4-point multiplier grid for every regularized arm.",
+        "official_source": "paper Table 6 CREMA-D ResNet: lambda_dom=0.02, lambda_syn=0.03, m=0.05, tau=10, kappa=5, tau=1.5; released CREMA-D config: lambda_syn=0.05, gate_tau=1.2, gate=false",
+        "status": "DOCUMENTED_DISCREPANCY_USE_PAPER_TABLE6_BASE_WITH_FROZEN_MULTIPLIER_GRID"
+      },
+      {
+        "component": "Batch-permutation operator (6 samples, concat random perms)",
+        "note": "Six independent perms; independent torch.Generator for masking/shuffle to keep minibatch order identical across arms.",
+        "official_source": "MCR_Model_FSR.forward lines 5105-5159 + shuffle_data/shuffle_ids; configs num_samples=6, shuffle_type=rand",
+        "status": "EXACT_OPERATOR_PARITY_RNG_ISOLATED"
+      },
+      {
+        "component": "Gradient routing (detached features/unimodal logits/gate; FSR updates only fusion)",
+        "note": "Verified zero encoder/unimodal-head gradient from FSR, nonzero fusion gradient; task trains all.",
+        "official_source": "paper Algorithm 1 lines 13-22; MCR_Model_FSR._detach_feat_container; get_fsr_losses detach calls",
+        "status": "EXACT_IMPLEMENTATION_PARITY"
+      },
+      {
+        "component": "Training schedule / activation interval",
+        "note": "Our early-stopped runs select epochs 1..~5; protocol uses inclusive [1,20] matching patience=20 so MSCR is active before checkpoint selection, then task-only late phase.",
+        "official_source": "paper Appendix A [10,30] ResNet; released CREMA-D config [3,12]",
+        "status": "ADAPTED_TO_BENCHMARK_SCHEDULE"
+      },
+      {
+        "component": "Inference behavior",
+        "note": "Evaluation uses joint logits only; deterministic eval/train; FSR/gate/unimodal reference unused at inference.",
+        "official_source": "official forward output preds['combined']; FSR branch train-only",
+        "status": "EXACT_IMPLEMENTATION_PARITY"
+      },
+      {
+        "component": "Optimizer / architecture / data protocol",
+        "note": "AdamW lr {1e-3,3e-3}, wd 1e-4, batch 256, max 100 epochs, patience 20, val_sel early stop, val_cal temperature; identical across arms and domains.",
+        "official_source": "Official uses Adam lr1e-5/1e-4, wd1e-5/1e-4, ResNet encoders, batch 32/128, 100 epochs; our protocol follows prior A3-4R/A3-2R controlled benchmark",
+        "status": "BENCHMARK_PROTOCOL_MATCHED_ACROSS_ARMS"
+      }
+    ],
+    "license": {
+      "bundled_third_party_licenses": [
+        "datasets/Factor_CL_Datasets/MultiBench/FactorCL/LICENSE",
+        "datasets/Factor_CL_Datasets/MultiBench/LICENSE",
+        "datasets/Factor_CL_Datasets/MultiBench/datasets/RTFM/LICENSE",
+        "datasets/Factor_CL_Datasets/MultiBench/datasets/clotho/CLOTHO_DATALOADER_LICENCE",
+        "datasets/Factor_CL_Datasets/MultiBench/datasets/esc50-cifar/ESC50_LICENCE"
+      ],
+      "paper_appendix_E": "MCR repo MIT; InterSHAP no license stated; Wav2Vec2 Apache-2.0; HuBERT CC-BY-NC-SA-4.0; ViViT MIT.",
+      "public_repo_use": "No official source copied into public worktree; parity harness loads private read-only clone.",
+      "repo_root_license_file": false
+    },
+    "official_pin": {
+      "commit": "bba18bae0090819062a30e8b9517f2a141ca41f5",
+      "paper": "arXiv:2610.24395v2 (NeurIPS 2026)",
+      "repo": "https://github.com/chenxinyu991-collab/MSCR"
+    },
+    "relevance": "MSCR is a fusion-level regularizer that targets modality dominance and synergistic gain without touching encoders; the controlled Task A (LP-feasible additive) vs Task B (LP-infeasible) benchmark plus generic logit-L2 control directly tests whether any benefit is interaction-selective or generic regularization."
+  },
+  "status": "A3_5_GATE1_FIDELITY_VERIFIED"
+}
