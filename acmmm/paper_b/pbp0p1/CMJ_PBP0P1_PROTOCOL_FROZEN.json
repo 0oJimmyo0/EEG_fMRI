@@ -1,0 +1,432 @@
+{
+  "schema": "cmj-pbp0p1-protocol-v1",
+  "campaign": "ACM MM 2027 Paper B PB-P0-PB-P1 Aligning What Happens Next: Predictive Cross-Modal Alignment",
+  "status": "FROZEN_BEFORE_SCORING",
+  "generated_utc": "2026-12-27T02:06:36Z",
+  "base_head": "f61d8203062960ef35239c5efe484d8760f19c46",
+  "branch": "codex/acmmm-robust-fusion",
+  "repository": "https://github.com/0oJimmyo0/EEG_FMRI",
+  "authorized_worktree": "/panfs/accrepfs.vampire/data/neurogroup/mingyangjiang/EEGxPlore/eeg-fmri/.work/acmmm-robust-fusion",
+  "private_root": "/panfs/accrepfs.vampire/data/neurogroup/mingyangjiang/EEGxPlore/acmmm-data/paper-b/pbp0p1/",
+  "public_root": "acmmm/paper_b/pbp0p1/",
+  "scope_and_prohibitions": {
+    "executor_only": true,
+    "no_independent_research_decisions": true,
+    "no_literature_review": true,
+    "no_methodology_redesign": true,
+    "no_subsequent_experiments": true,
+    "no_pb_p2": true,
+    "no_gpu": true,
+    "no_real_datasets": true,
+    "no_pretrained_checkpoints": true,
+    "no_new_model_training": true,
+    "stop_after": "PB-P1",
+    "claims": "Descriptive synthetic feasibility and mathematical qualification only; population vs finite-sample distinguished; no novelty claim; no downstream JEPA training."
+  },
+  "official_reference_pins": {
+    "platonic": {
+      "repo": "https://github.com/galilai-group/platonic-reasoning",
+      "short": "214d2d8e",
+      "full": "214d2d8e9025b4cea17d89783381f972a8bfdb9d",
+      "inspected_files": [
+        "platonic/platonic/maps.py",
+        "platonic/platonic_reasoning/reasoner.py",
+        "platonic/platonic/certify.py"
+      ],
+      "convention": "Official paired ridge linear_map: center anchor/pool features by training means mu_a,mu_b; solve (G + g*trace(G)/len(G) I) W = X_c^T Y_c with G=X_c^T X_c; predict (a-mu_a)@W+mu_b. Kernel ridge uses K=Zk Zk^T/D and lam=g*trace(K)/len(K)."
+    },
+    "dsa": {
+      "repo": "https://github.com/mitchellostrow/DSA",
+      "short": "9cb5d770",
+      "full": "9cb5d770f42d8a8d6b0905c5f8feb59a6d7bd451",
+      "inspected_files": [
+        "DSA/simdist.py"
+      ],
+      "convention": "SimilarityTransformDist optimizes orthogonal C over O(n) via Adam lr=0.01 iters=200 and Cayley parameterization with CayleyMap forward solve(I+X,I-X); default score euclidean is ||A - C B C^T||_F^2 (sum MSE) after Frobenius normalization; angular score arccos(<A, C B C^T>/(||A||_F||B||_F))."
+    },
+    "lfmap": {
+      "repo": "https://github.com/marc0git/lfmap",
+      "short": "9371aa3e",
+      "full": "9371aa3e92859c690869d48a1a5a75ae96c17f9e",
+      "inspected_files": [
+        "src/estimators/FM.py",
+        "src/utils/fmap.py"
+      ],
+      "convention": "Functional map rfm fits C via L-BFGS energies combining descriptor preservation, Laplacian commutation (eigenvalue-difference weighted squared off-diagonal mismatch), and descriptor-operator commutation w_dcomm*||C op1 - op2 C||^2; default weights w_descr=1, w_lap=1e-3, w_dcomm=1e-1, w_orient=0; orientation/refinement optional."
+    },
+    "rosetta": {
+      "repo": "https://github.com/dominik-schnaus/unpaired-rosetta",
+      "short": "fdfad84e",
+      "full": "fdfad84ea488f29702a61a455be71622c4ff5d49",
+      "inspected_files": [
+        "README.md",
+        "experiments/methods.py"
+      ],
+      "convention": "WassersteinProcrustes aligns disjoint embedding sets via orthogonal map estimated by entropy-regularized Sinkhorn/transport on cosine/cost matrix and orthogonal Procrustes, with optional few known pairs."
+    },
+    "lejepa": {
+      "repo": "https://github.com/galilai-group/lejepa",
+      "short": "c293d291",
+      "full": "c293d291ca87cd4fddee9d3fffe4e914c7272052",
+      "inspected_files": [
+        "lejepa/__init__.py",
+        "README.md"
+      ],
+      "convention": "Predictive-representation/isotropic-Gaussian context; no code imported into PB-P0/P1; no JEPA training run."
+    }
+  },
+  "PB_P0_mathematical_qualification": {
+    "objective": "L(W)=||W X_a - Y_a||_F^2/m + lambda * mean_{h in H} ||A_y^h W - W A_x^h||_F^2 + gamma ||W||_F^2; W in R^{dy x dx}; H={1,2,4,8}",
+    "gradient": "grad L(W)= (2/m)(W X X^T - Y X^T) + (2 lambda/|H|) sum_h [A_y^{hT}A_y^h W + W A_x^h A_x^{hT} - A_y^{hT} W A_x^h - A_y^h W A_x^{hT}] + 2 gamma W",
+    "normal_equations": "K vec_F(W)=b, vec_F column-major; K = (X X^T/m) kron I_dy + I_dx kron? use exact np.kron form: np.kron(X@X.T/m, I_dy) + (lambda/|H|) sum_h (np.kron(I_dx, Ay_h.T@Ay_h) + np.kron(Ax_h@Ax_h.T, I_dy) - np.kron(Ax_h.T, Ay_h.T) - np.kron(Ax_h, Ay_h)) + gamma I; b = vec_F(Y X^T)/m = (1/m)(np.kron(X,I_dy) vec_F(Y)) where vec_F stacks columns; verify shapes dx*dy.",
+    "uniqueness": "K symmetric PSD. gamma>0 => unique solution always (strict SPD). gamma=0 => unique iff no nonzero W annihilates all anchors (W X=0) and operators (Ay^h W-W Ax^h=0 for all h in H); nullity=dim ker(K)=dim ker(joint constraint L).",
+    "identification": "Joint constraint linear map L maps W -> (W X, {Ay^h W-W Ax^h}_h). Rank/nullity from SVD of K0=K with gamma=0; exact identifiability iff rank(K0)=dx*dy (nullity 0); numerical rank tol=max(shape)*eps64*max singular value; condition number s_max/s_min reported finite only if full rank else None with is_singular true.",
+    "require_checks": [
+      "vectorized solver vs independent scipy.optimize numerical minimization and finite-difference gradient check (relative error <=1e-5); float64 atol=1e-8 rtol=1e-6",
+      "lambda=0 ridge reduction exact closed form W=(Y X^T/m)(X X^T/m+gamma I)^-1 and official Platonic relative-trace convention equivalence relation",
+      "uniqueness gamma>0 SPD; gamma=0 nonidentifiability exact nullspace witnesses",
+      "Krylov anchor-span recovery under exact orthogonal conjugacy Ay=Q Ax Q^T with cyclic anchor x0 and anchors [x0,Ax x0,...] or single anchor+operator conjugacy; verify W=Q exact",
+      "counterexamples: identity dynamics Ax=Ay=I; repeated eigenvalues/isotropic; rank-deficient anchors; private dynamics; mismatched operators",
+      "exact equivalences/differences vs ridge, DSA and functional-map operator matching documented without novelty claim"
+    ],
+    "test_seeds": [
+      101,
+      202,
+      303,
+      404,
+      505
+    ],
+    "tolerances": {
+      "atol": 1e-08,
+      "rtol": 1e-06,
+      "gradient_relative_error_max": 1e-05
+    }
+  },
+  "PB_P1_controlled_synthetic_feasibility": {
+    "generator": {
+      "latent_stationary": "Initial latent v_0~N(0,I); innovations eps_t~N(0,I-A A^T); v_{t+1}=A v_t+eps_t; stationary covariance I. GNU/NumPy innovation draw uses lower Cholesky L=chol(I-A A^T), eps = standard_normal @ L.T.",
+      "block_dynamics": "For even dim d, B=d/2; angles=np.linspace(0.15,1.35,B); radii=np.linspace(0.80,0.95,B); per dynamics draw permute radius assignment to fixed angle positions using dedicated PCG64 SeedSequence permutation; block j = r_j*[[cos theta_j,-sin theta_j],[sin theta_j,cos theta_j]], stacked block-diagonal. All radii<1 distinct/angles distinct. Isotropic sensitivity overrides A=0.9 I.",
+      "observation_maps": "Independent Haar orthogonal O_x,O_y in O(L), L=shared_dim+private_dim; draw G~N(0,1)^{LxL} from dedicated PCG64 stream, QR=qr(G), Q=Q*sign(diag(R)) with sign(0)=+1; observations x=O_x [z;u_x]+sigma*eta_x, y=O_y [z;u_y]+sigma*eta_y; eta iid N(0,I). Primary shared_dim=16, private_dim=0, sigma=0.1 -> L=16.",
+      "stationary_observation_covariance": "Expected observed covariance (1+sigma^2) I_L; true population one-step observed operator A_pop_m=O_m B_m O_m^T/(1+sigma^2), B_x=block_diag(A_shared,A_priv_x), B_y=block_diag(A_shared,A_priv_y); primary B_x=B_y=A_shared.",
+      "rng_streams": "numpy Generator(PCG64(SeedSequence(...))) independent keys: shared-dynamics radii permutation [7101,seed,draw]; private_x [7102,seed,draw]; private_y [7103,seed,draw]; O_x [7104,seed,draw]; O_y [7105,seed,draw]; unpaired modality x [7106,seed,draw]; unpaired modality y [7107,seed,draw]; paired anchors [7108,seed,draw]; paired evaluation [7109,seed,draw]; sensitivity temporal permutation [7110,seed,draw,modality]; F random-basis maps [7111,seed,draw,modality]; E arm temporal shuffle [7120,seed,draw,modality]; mismatched dynamics A_x [7121,seed,draw], A_y [7122,seed,draw].",
+      "unpaired_data": "n_traj independent sequences x 128 steps per modality; each modality has independent latent trajectories and innovations (shared dynamics A_shared same operator but trajectories independent); private trajectories independent per modality. Vectorized draw order per modality stream: z0 standard_normal((n_traj,shared_dim)); for t=0..127 draw innovation standard_normal((n_traj,shared_dim)) @ L_shared.T, update z; if private_dim>0 draw u0 standard_normal((n_traj,p)) then innovations standard_normal((n_traj,p)) @ L_priv.T; finally eta standard_normal((n_traj,128,L)). Raw observation x_{tr,t}=v_{tr,t} @ O_x.T + sigma*eta_{tr,t}.",
+      "paired_examples": "Independent draws from stationary shared latent z~N(0,I_shared), private latents u_x,u_y~N(0,I_p) (if p>0), observation noises eta_x,eta_y~N(0,I_L): x=O_x [z;u_x]+sigma*eta_x, y=O_y [z;u_y]+sigma*eta_y. Anchors m and held-out evaluation 2048 drawn from separate RNG streams [7108,...] and [7109,...]; only these paired examples share latent states z. Unpaired trajectories never share latent states across modalities, anchors, or evaluation.",
+      "standardization": "Fit scalar mean mu_m and scalar population std s_m (ddof=0) over all entries of unpaired training rows for each modality (after any sensitivity data transform; temporal permutation/time reversal preserve entries); s_m=max(s_m,1e-12). Apply x_std=(x-mu_x)/s_x, y_std=(y-mu_y)/s_y to unpaired, anchors, evaluation and shared-signal diagnostics. No anchor/eval statistics used in fitting."
+    },
+    "conditions": {
+      "primary": {
+        "shared_dim": 16,
+        "private_dim": 0,
+        "noise_sd": 0.1,
+        "unpaired_trajectories": 128,
+        "dynamics": "block",
+        "temporal_transform": "none",
+        "m_values": [
+          2,
+          4,
+          8,
+          16,
+          32,
+          64
+        ]
+      },
+      "shared_dim8": {
+        "shared_dim": 8,
+        "private_dim": 0,
+        "noise_sd": 0.1,
+        "unpaired_trajectories": 128,
+        "dynamics": "block",
+        "temporal_transform": "none",
+        "m_values": [
+          4,
+          16
+        ]
+      },
+      "shared_dim32": {
+        "shared_dim": 32,
+        "private_dim": 0,
+        "noise_sd": 0.1,
+        "unpaired_trajectories": 128,
+        "dynamics": "block",
+        "temporal_transform": "none",
+        "m_values": [
+          4,
+          16
+        ]
+      },
+      "private_dim4": {
+        "shared_dim": 16,
+        "private_dim": 4,
+        "noise_sd": 0.1,
+        "unpaired_trajectories": 128,
+        "dynamics": "block",
+        "temporal_transform": "none",
+        "m_values": [
+          4,
+          16
+        ]
+      },
+      "private_dim16": {
+        "shared_dim": 16,
+        "private_dim": 16,
+        "noise_sd": 0.1,
+        "unpaired_trajectories": 128,
+        "dynamics": "block",
+        "temporal_transform": "none",
+        "m_values": [
+          4,
+          16
+        ]
+      },
+      "noise0": {
+        "shared_dim": 16,
+        "private_dim": 0,
+        "noise_sd": 0.0,
+        "unpaired_trajectories": 128,
+        "dynamics": "block",
+        "temporal_transform": "none",
+        "m_values": [
+          4,
+          16
+        ]
+      },
+      "noise0.3": {
+        "shared_dim": 16,
+        "private_dim": 0,
+        "noise_sd": 0.3,
+        "unpaired_trajectories": 128,
+        "dynamics": "block",
+        "temporal_transform": "none",
+        "m_values": [
+          4,
+          16
+        ]
+      },
+      "unpaired16": {
+        "shared_dim": 16,
+        "private_dim": 0,
+        "noise_sd": 0.1,
+        "unpaired_trajectories": 16,
+        "dynamics": "block",
+        "temporal_transform": "none",
+        "m_values": [
+          4,
+          16
+        ]
+      },
+      "unpaired512": {
+        "shared_dim": 16,
+        "private_dim": 0,
+        "noise_sd": 0.1,
+        "unpaired_trajectories": 512,
+        "dynamics": "block",
+        "temporal_transform": "none",
+        "m_values": [
+          4,
+          16
+        ]
+      },
+      "isotropic": {
+        "shared_dim": 16,
+        "private_dim": 0,
+        "noise_sd": 0.1,
+        "unpaired_trajectories": 128,
+        "dynamics": "isotropic_0.9I",
+        "temporal_transform": "none",
+        "m_values": [
+          4,
+          16
+        ]
+      },
+      "mismatched_dynamics": {
+        "shared_dim": 16,
+        "private_dim": 0,
+        "noise_sd": 0.1,
+        "unpaired_trajectories": 128,
+        "dynamics": "mismatched_independent_block",
+        "temporal_transform": "none",
+        "m_values": [
+          4,
+          16
+        ]
+      },
+      "temporal_permutation": {
+        "shared_dim": 16,
+        "private_dim": 0,
+        "noise_sd": 0.1,
+        "unpaired_trajectories": 128,
+        "dynamics": "block",
+        "temporal_transform": "within_trajectory_permutation_both_modalities",
+        "m_values": [
+          4,
+          16
+        ]
+      },
+      "single_modality_time_reversal": {
+        "shared_dim": 16,
+        "private_dim": 0,
+        "noise_sd": 0.1,
+        "unpaired_trajectories": 128,
+        "dynamics": "block",
+        "temporal_transform": "reverse_time_modality_x_only",
+        "m_values": [
+          4,
+          16
+        ]
+      }
+    },
+    "system_draws": {
+      "seeds": [
+        42,
+        1027,
+        3407,
+        67,
+        666
+      ],
+      "draws_per_seed": 20,
+      "n_systems": 100,
+      "system_order": "seed-major then draw 0..19"
+    },
+    "operator_estimation": {
+      "one_step": "Per modality from standardized unpaired trajectories: U=rows t=0..126 (N=n_traj*127), V=rows t=1..127; solve A_hat=argmin (1/N)||A U^T - V||_F^2 + rho||A||_F^2 with rho=1e-3; solve (U^T U + N*rho I) B = U^T V, A_hat=B^T using np.linalg.solve. Identical rule for C,D,E,F,H.",
+      "horizons": "H={1,2,4,8}; A_x^h = matrix_power(A_hat_x,h).",
+      "temporal_permutation_transform": "Apply per kind: sensitivity temporal_permutation permutes time indices within each unpaired trajectory independently for each modality using PCG64 stream [7110,seed,draw,modality]; E arm additionally applies an independent temporal shuffle using [7120,seed,draw,modality] after any sensitivity transform; H/C/D/F use sensitivity-transformed unpaired data (without E shuffle).",
+      "time_reversal_transform": "single_modality_time_reversal reverses time order (rows ::-1) of all unpaired trajectories in modality X only before standardization and operator estimation; anchors/eval unchanged.",
+      "random_basis_control_F": "Estimate operators exactly as D (after sensitivity transform, without E shuffle), then conjugate each modality one-step operator by independent Haar orthogonal Q_m from PCG64 stream [7111,seed,draw,modality] (QR Gaussian sign-fixed); A_m^h=(Q_m A_m_hat Q_m^T)^h.",
+      "oracle_G": "Population operators: A_m^pop=O_m B_m O_m^T/(1+noise_sd^2); primary B_m=A_shared; private B_m=block_diag(A_shared,A_priv_m); mismatched B_x=A_x_shared,B_y=A_y_shared; isotropic A=0.9I; single_modality_time_reversal uses B_x^T for reversed modality X; temporal_permutation leaves oracle population operators of original generative dynamics unchanged (diagnostic reference)."
+    },
+    "methods": {
+      "A": {
+        "name": "paired_ridge_platonic",
+        "description": "Official Platonic linear_map convention on standardized anchors: per-feature training means m_x,m_y from unpaired training rows; Xc=Xa_std-m_x, Yc=Ya_std-m_y; G=Xc^T Xc; W_col=solve(G + gamma_P*trace(G)/L I, Xc^T Yc); mapping y=(x-m_x)@W_col+m_y; primary gamma_P=1e-3; sensitivity grid gamma_P={1e-5,1e-3,0.1,1,10}."
+      },
+      "B": {
+        "name": "orthogonal_procrustes",
+        "description": "Full SVD S=Y_a_std X_a_std^T=U Sigma V^T; W=U V^T orthogonal; no intercept."
+      },
+      "C": {
+        "name": "single_horizon_operator_alignment",
+        "description": "Proposed solver with estimated operators H={1}, lambda=1, gamma=1e-3 normalized-loss."
+      },
+      "D": {
+        "name": "multi_horizon_operator_alignment",
+        "description": "Proposed solver with estimated operators H={1,2,4,8}, primary lambda=1,gamma=1e-3; sensitivity lambda grid {0.01,0.1,1,10,100} at gamma=1e-3, gamma grid {1e-5,1e-3,0.1,1,10} at lambda=1."
+      },
+      "E": {
+        "name": "temporally_shuffled_operator_alignment",
+        "description": "Proposed solver H={1,2,4,8} lambda=1,gamma=1e-3 using operators fitted after independent within-trajectory temporal shuffle per modality (stream [7120,...]) applied to sensitivity-transformed unpaired data."
+      },
+      "F": {
+        "name": "spectrum_matched_random_basis_control",
+        "description": "Proposed solver H={1,2,4,8} lambda=1,gamma=1e-3 using random-orthogonal-conjugated estimated operators preserving each modality spectrum."
+      },
+      "G": {
+        "name": "oracle_true_operator_alignment",
+        "description": "Proposed solver H={1,2,4,8} lambda=1,gamma=1e-3 using population true observed operators; diagnostic only."
+      },
+      "H": {
+        "name": "anchor_constrained_orthogonal_dsa_style",
+        "description": "Orthogonal Q in O(L) minimizing ||Q X_a-Y_a||_F^2/m + lambda*mean_h ||A_y^h Q-Q A_x^h||_F^2 with estimated H={1,2,4,8}, lambda=1, gamma=0; optimize Q via unconstrained skew P, K=P-P^T, Q=solve(I+K,I-K) (CayleyMap from DSA), float64 torch, Adam lr=0.01, 200 fixed iterations, init P=0 (Q=I); same objective hyperparameters as D; record loss/convergence."
+      }
+    },
+    "sensitivities": {
+      "lambda_grid": [
+        0.01,
+        0.1,
+        1,
+        10,
+        100
+      ],
+      "ridge_gamma_grid": [
+        1e-05,
+        0.001,
+        0.1,
+        1,
+        10
+      ],
+      "applied_to": "A gamma_P grid; D lambda grid at gamma=1e-3 and gamma grid at lambda=1 (m={4,16}, primary condition); C,E,F,G fixed primary lambda=1,gamma=1e-3; H fixed lambda=1; B none.",
+      "no_test_based_selection": true
+    },
+    "metrics": {
+      "retrieval": "Mapped X_eval_std via W (and affine b for A): M=X_eval_std@W.T+b. Cosine similarity S=normalize(M)@normalize(Y_eval_std).T (zero norm safe eps=1e-12). Rank of true pair i is 1+sum_j 1[S_ij>S_ii]. Recall@1=mean(rank==1), Recall@5=mean(rank<=5), MRR=mean(1/rank). Primary=Recall@1 at primary condition m=4.",
+      "test_prediction_error": "MSE=mean((M-Y_eval_std)^2) over all 2048*L entries.",
+      "normalized_mapping_error_shared": "Using held-out evaluation shared latent Z_eval (2048 x shared_dim): X_sig=(O_x[:, :shared_dim]@Z_eval.T - mu_x)/s_x; Y_sig=(O_y[:, :shared_dim]@Z_eval.T - mu_y)/s_y; error=||W X_sig + b - Y_sig||_F/(||Y_sig||_F+1e-12) where b additive intercept (zero except A).",
+      "constraint_residuals": "anchor_residual_mse=||M_anchor-X?|| exact: ||mapped_anchor_X - Y_a_std||_F^2/m_anchor; operator_residual_mse_common_est=mean_h ||A_y_est^h W - W A_x_est^h||_F^2 using the condition's standard D estimated operators (for all arms, linear part W); operator_residual_mse_arm for operator-using arms C,D,E,F,G,H using own operators/horizons (None A,B); ridge_norm_sq=||W||_F^2.",
+      "identification_diagnostics": "For each fit build K0 unregularized vectorized constraint matrix from anchor design (centered anchor for A; standardized anchors for others; lambda=1 for C-G,H; lambda=0 anchor-only for A,B) and arm operators (A/B anchor only; C H={1}; D/E/F/G/H H={1,2,4,8}); report rank via SVD tol=max(shape)*eps64*smax, nullity=L^2-rank, smallest_singular_value=smin, condition_number=smax/smin if rank full else None; is_singular=(rank<L^2).",
+      "aggregation": "Per condition/m/arm/metric across 100 independent system draws: mean,std(ddof=1),median,min,max,sem=std/sqrt(100),per-seed means (5 seeds). Paired differences arm-D within each (seed,draw) system: mean_diff,std_diff,sem_diff,median_diff,positive/negative/zero counts, per-seed mean diffs, bootstrap 95% CI resampling 100 system draws with PCG64 SeedSequence([42]) 10000 draws percentile linear (2.5,97.5). No test-based method selection.",
+      "representative_checker_system": "seed=42 draw=0 for every condition and every m/arm; additionally primary condition seed=666 draw=19 for all m/arms; exact noiseless recovery tests."
+    },
+    "experiment_grid": {
+      "n_conditions": 13,
+      "primary_m": [
+        2,
+        4,
+        8,
+        16,
+        32,
+        64
+      ],
+      "sensitivity_m": [
+        4,
+        16
+      ],
+      "n_arms": 8,
+      "n_systems": 100,
+      "total_fits": 24000,
+      "condition_m_pairs": 30
+    },
+    "tolerances": {
+      "float64_math_atol": 1e-08,
+      "float64_math_rtol": 1e-06,
+      "gradient_relative_error_max": 1e-05,
+      "pp1_representative_metric_atol": 1e-08,
+      "pp1_representative_metric_rtol": 1e-06,
+      "counts_exact": true,
+      "exact_noiseless_recovery_atol": 1e-08
+    }
+  },
+  "independent_verification": {
+    "checker": "acmmm/paper_b/pbp0p1/independent_verify_pbp0p1.py with independent core no imports of production generator/solver/metrics; implements own generator covariance/split isolation, solver, DSA optimizer, metrics, aggregation, exact noiseless tests.",
+    "required_checks": [
+      "protocol hash and frozen source pins/files",
+      "PB-P0 analytical solver vs numeric optimization, finite-diff gradients, lambda=0 ridge reduction, uniqueness/nullspace/counterexamples/Krylov recovery",
+      "generator stationary covariance I, innovation covariance I-AA^T, observed covariance (1+sigma^2)I and empirical covariance checks; orthogonal maps check; split isolation/RNG streams/no shared unpaired latent states; standardization from unpaired training only",
+      "solver/optimizer convergence (including H DSA-style convergence records) and metric formulas on exact analytic cases",
+      "representative numerical results regenerated from protocol for every experimental condition and every arm/m (seed42 draw0 all conditions/m; plus primary seed666 draw19) compared to private per-system metrics within tol",
+      "exact noiseless recovery tests and population vs finite-sample distinction documented/verified",
+      "public aggregate summaries/paired differences/system-draw uncertainty/CIs/counts reconstructed from private per-system arrays within tol; CSV consistency; privacy"
+    ],
+    "private_artifacts": "pbp0p1/ private root only; per-system metric arrays, train stats, convergence records, synthetic generator tests; public only aggregate/metrics/receipts."
+  },
+  "resource_rules": {
+    "cpu_only": true,
+    "slurm_required_for_substantial_work": true,
+    "profile_before_scaling": true,
+    "max_cpu_core_hours": 30.0,
+    "max_new_private_storage_bytes": 3000000000,
+    "max_public_additions_bytes": 20000000,
+    "max_reference_source_bytes": 100000000,
+    "no_gpu": true,
+    "no_real_data": true,
+    "no_pretrained_checkpoints": true,
+    "no_new_model_training": true,
+    "accounting": "all attempts including failed/cancelled/retried/debug counted; record job manifest, resource ledger, resource accounting; stop if cap would exceed"
+  },
+  "deliverables": {
+    "protocol": "acmmm/paper_b/pbp0p1/CMJ_PBP0P1_PROTOCOL_FROZEN.json",
+    "stage_dir": "acmmm/paper_b/pbp0p1/",
+    "math_report": "acmmm/paper_b/PB_P0_MATHEMATICAL_REPORT.md",
+    "source_correspondence_matrix": "acmmm/paper_b/pbp0p1/CMJ_PBP0P1_SOURCE_CORRESPONDENCE_MATRIX.md",
+    "p0_results": "acmmm/paper_b/pbp0p1/CMJ_PBP0_RESULTS.json",
+    "p1_results": "acmmm/paper_b/PB_P1_SYNTHETIC_RESULTS.json",
+    "comparison_csv": "acmmm/paper_b/CMJ_PBP1_COMPARISON_TABLE.csv",
+    "independent_receipt": "acmmm/paper_b/pbp0p1/CMJ_PBP0P1_INDEPENDENT_VERIFICATION_RECEIPT.json",
+    "resource_accounting": "acmmm/paper_b/CMJ_PBP0P1_RESOURCE_ACCOUNTING.json",
+    "checklist": "acmmm/paper_b/pbp0p1/CMJ_PBP0P1_CHECKLIST.json",
+    "progress_record": "acmmm/paper_b/pbp0p1/CMJ_PBP0P1_PROGRESS_RECORD.md",
+    "decision_record": "acmmm/paper_b/pbp0p1/CMJ_PBP0P1_DECISION_RECORD.md",
+    "job_manifest": "acmmm/paper_b/pbp0p1/CMJ_PBP0P1_JOB_MANIFEST.json",
+    "resource_ledger": "acmmm/paper_b/pbp0p1/CMJ_PBP0P1_RESOURCE_LEDGER.json",
+    "final_verification_receipt": "acmmm/paper_b/CMJ_PBP0P1_FINAL_VERIFICATION_RECEIPT.json"
+  }
+}
