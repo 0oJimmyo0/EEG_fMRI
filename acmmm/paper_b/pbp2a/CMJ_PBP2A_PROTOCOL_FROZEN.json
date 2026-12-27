@@ -1,0 +1,331 @@
+{
+  "schema": "cmj-pbp2a-protocol-v1",
+  "campaign": "ACM MM 2027 Paper B PB-P2A WEAR real-data feasibility (executor-only)",
+  "status": "FROZEN_BEFORE_SCORING",
+  "generated_utc": "2026-12-27T17:03:23Z",
+  "base_head": "d9aa024aa96d93a16d4a7d11c5f8fb4c3b5e487a",
+  "branch": "codex/acmmm-robust-fusion",
+  "repository": "https://github.com/0oJimmyo0/EEG_FMRI",
+  "authorized_worktree": "/panfs/accrepfs.vampire/data/neurogroup/mingyangjiang/EEGxPlore/eeg-fmri/.work/acmmm-robust-fusion",
+  "public_output": "acmmm/paper_b/pbp2a/",
+  "private_root": "/panfs/accrepfs.vampire/data/neurogroup/mingyangjiang/EEGxPlore/acmmm-data/paper-b/pbp2a/",
+  "authorized_data_access": "read-only existing WEAR development cache sbj_1..sbj_17 and associated development annotations under pbn3a/pbn3b; sbj_0/sealed/unacquired data never accessed; pbn3a/pbn3b private files preserved unchanged.",
+  "scope_and_prohibitions": {
+    "pb_p2a_only": true,
+    "stop_after": "verified PB-P2A closeout",
+    "no_pb_p1c_p2b_p3": true,
+    "no_downloads": true,
+    "no_installations": true,
+    "no_external_datasets": true,
+    "no_gpu": true,
+    "no_backbone_or_jepa_training": true,
+    "no_methodology_redesign": true,
+    "no_outcome_selection": true,
+    "cpu_only": true,
+    "float64": true,
+    "no_private_data_or_participant_outputs_public": true
+  },
+  "official_reference_pins": {
+    "wear": {
+      "repo": "https://github.com/mariusbock/wear",
+      "commit": "65cb6c4fda912dbce9b243e67d8a9bc73f4d87ba",
+      "provenance": "reused verified PB-N3A/PB-N3B local snapshots/metadata; no download"
+    },
+    "platonic": {
+      "repo": "https://github.com/galilai-group/platonic-reasoning",
+      "commit": "214d2d8e9025b4cea17d89783381f972a8bfdb9d",
+      "use": "official relative-trace ridge arm A g=.001; reused pinned local snapshot"
+    },
+    "dsa": {
+      "repo": "https://github.com/mitchellostrow/DSA",
+      "commit": "9cb5d770f42d8a8d6b0905c5f8feb59a6d7bd451",
+      "use": "reference context; no DSA optimization in PB-P2A"
+    },
+    "lfmap": {
+      "repo": "https://github.com/marc0git/lfmap",
+      "commit": "9371aa3e92859c690869d48a1a5a75ae96c17f9e",
+      "use": "reused pinned reference context"
+    },
+    "sobi": {
+      "citation": "Belouchrani et al., IEEE TSP 45(2):434-444, 1997",
+      "doi": "10.1109/78.554307",
+      "convention": "corrected PB-P1B-R SOBI whitening/sign convention"
+    }
+  },
+  "pinned_local_artifacts_sha256": {
+    "acmmm/paper_b/pbp2a/pbp2a_common.py": "d276670b77bac3eb369d5bbcf63ffd21e1b44db1e6c0660bb8e1646b67868d49",
+    "acmmm/paper_b/pbp2a/pbp2a_preprocess.py": "bad08444092f78624dc1cef95ce4e35ca40773982e7f971b7031fd9d3afcb977",
+    "acmmm/paper_b/pbp2a/pbp2a_core.py": "537fa7a03881e45c8c0780dbc7023ba38240fb51e1df097118989b1ca38d7e33",
+    "acmmm/paper_b/pbp2a/pbp2a_gate0.py": "a31d8ed0e2bc9310439cc99bd17ab41257c06229bdc6d10b5dd43a126fa89cd4",
+    "acmmm/paper_b/pbp2a/CMJ_PBP2A_GATE0_RECEIPT.json": "9a7e5441088d4d330b19c56d06c239b099b74d6f202c2cbe4d664feb0a9229f8",
+    "acmmm/paper_b/pbp2a/CMJ_PBP2A_GATE0_REPORT.md": "4e9b7048e3b47d68fb672acebe673439a09335215f1307ff85e8a55426cb8a3b",
+    "acmmm/paper_b/pbp2a/CMJ_PBP2A_PBP1BR_BYTE_RECONCILIATION.json": "9f4d645ac9e0b347411f27edb70890b6e3d8037984989594d18e51a7b89aca03",
+    "acmmm/paper_b/pbp1b/pbp1b_core.py": "284340da69a1b38bc7fb1fdded95732eece3af64c76b38a7b052676a3c790154",
+    "acmmm/paper_b/pbp1b/pbp1b_erratum_v1.py": "f9d53e35d8a46d9f49fbe8fc26f774b7b479a0b41fb8156878f659aaaa4fbd08",
+    "acmmm/paper_b/pbp0p1/pbp_core.py": "3bc264d96b59decad40f761f8e7d5b51290215f563d7dac45c9e10d02d650500",
+    "acmmm/paper_b/pbp1b/CMJ_PBP1B_R_CORRECTION_CONTRACT_FROZEN.json": "8f371e1211c084d370ed146cb864f2395f2ae3867577358995df2c319aed4d3b"
+  },
+  "historical_evidence_reconciliation": {
+    "pb_p1b_r_public_byte_reconciliation": "Additive record acmmm/paper_b/pbp2a/CMJ_PBP2A_PBP1BR_BYTE_RECONCILIATION.json: historical accounting 10,619,154 B vs actual 10,619,140 B at commit d9aa024, difference -14 B due builder fixed-point measuring decision/progress before final rewrite; historical files unchanged; reconciled value within 20 MB cap; PB-P2A additions tracked separately."
+  },
+  "data_gate0_qualification": {
+    "receipt_sha256": "9a7e5441088d4d330b19c56d06c239b099b74d6f202c2cbe4d664feb0a9229f8",
+    "status": "GATE0_PASSED_AWAITING_PROTOCOL_FREEZE",
+    "feature_files_verified": "34/34 (17 participants x inertial[600]/visual[2048]) hashes/size/shape/dtype/finite against verified PB-N3B summary; 0 NaN/Inf; 0 zero feature rows",
+    "annotation_file_sha256": "83aac59f8a86d863ccd4dc23867bed59c9f6d2f97cb030937bcd33537ad8f793",
+    "temporal_grid": "original rows 0.5s grid [0.5*t,0.5*t+1.0) window; sample every second original row starting at zero t=2j -> 1s grid j, support [j,j+1], center j+0.5; T_sampled=ceil(T_orig/2); no trajectory-boundary crossing or gap bridging",
+    "annotation_alignment": "strict containment of [j,j+1] in one annotated interval with tolerance 1e-9s; background/implicit null and ambiguous transition windows excluded; class ids = official label_id+1 (1..18)",
+    "eligible_rows": "Gate0: 29,258/51,717 strict eligible rows; eligible fraction per participant min/mean/max 0.420/0.589/0.796; 17-18 classes present per participant",
+    "unverified_i3d_qualifications_retained": {
+      "i3d_receptive_field_verified": false,
+      "optical_flow_support_verified": false,
+      "upstream_normalization_fit_verified": false,
+      "note": "processed features used as given; no claim of verified internal receptive field or normalization scope"
+    },
+    "gate0_anchor_manifest_master_sha256": "bf86a375b8f57a42d5176b038bce45ea9d155ec37916e3b4b6b397975d5382c4",
+    "gate0_candidate_manifest_master_sha256": "ee868f4ed2154b9b118923de7423e116df4610d58bafce4f4688631e51f70d9c"
+  },
+  "participants": {
+    "authorized": [
+      "sbj_1",
+      "sbj_2",
+      "sbj_3",
+      "sbj_4",
+      "sbj_5",
+      "sbj_6",
+      "sbj_7",
+      "sbj_8",
+      "sbj_9",
+      "sbj_10",
+      "sbj_11",
+      "sbj_12",
+      "sbj_13",
+      "sbj_14",
+      "sbj_15",
+      "sbj_16",
+      "sbj_17"
+    ],
+    "seeds": [
+      42,
+      1027,
+      3407,
+      67,
+      666
+    ],
+    "n_rotations": 17,
+    "rotation_definition": "rotation r=0..16; role positions p=1..17 map to sbj_{1+((p-1+r) mod 17)}; positions1-5 IMU-only unpaired training,6-10 video-only unpaired training,11-13 paired-anchor participants,14-17 held-out evaluation participants; roles disjoint and cover all 17 within every rotation; no cross-role reuse; no opposite-modality loading for unpaired training proposals",
+    "rotation_role_order": "roles in frozen position order; unpaired modality pools: inertial_train for IMU preprocessing/operators, visual_train for video preprocessing/operators"
+  },
+  "preprocessing": {
+    "fit_only_on": "unpaired pools in each rotation and modality separately; anchors/evaluation never used for mean/std/PCA/component standardization",
+    "per_feature": "mean and population std ddof=0 over stacked sampled (1s-grid) rows of the 5 unpaired training participants; std clip1e-12; constant dims std<=1e-12 dropped safely from PCA",
+    "pca": "active dims covariance G=X_std^T X_std/N (ddof0); symmetric eigendecomposition; descending eigenvalues; keep top d=16 components with singular value > max(N,D_active)*eps*smax; deterministic sign flip per component so loading at first max-|loading| index (tie smallest feature index) is positive; pad remaining component columns zeros if rank<16",
+    "component_standardization": "mean/std ddof0 on projected unpaired training rows, clip std1e-12 for kept components; padded components mean0 scale1; transform all sampled rows (unpaired/anchors/eval) consistently with unpaired stats",
+    "pca_dim": 16,
+    "float64": true
+  },
+  "anchors": {
+    "nested_m": [
+      4,
+      8,
+      16,
+      32,
+      64,
+      128
+    ],
+    "algorithm": "per rotation/seed/anchor_slot a=0,1,2: rng([8201,seed,rotation,a]) permutation of sampled rows; greedily accept row if distance >=4 sampled steps from all previously accepted rows in same participant; deterministic round-robin k=0..127 chooses slot k%3 and next accepted row; prefixes m=[4,8,16,32,64,128] are nested; participant counts differ by at most1; label-blind",
+    "min_separation_s": 4.0,
+    "min_separation_steps": 4,
+    "label_blind": true,
+    "high_pair_diagnostic": {
+      "budget": 2048,
+      "algorithm": "per rotation/seed/anchor_slot independent rng([8202,seed,rotation,a]) permutation of sampled rows; deterministic round-robin k=0..2047 chooses slot k%3 and next unused row; distinct rows on 1s grid without 4s separation; separate diagnostic only, never tuning",
+      "available_all_rotations_seeds": true,
+      "fallback_rule": "if 2048 unavailable under 1s grid, pre-frozen common feasible budget>=512 (not needed; Gate0 verified2048)"
+    }
+  },
+  "evaluation": {
+    "protocols": {
+      "same_activity": "candidates constrained to same activity class as query/target, strict-contained nonbackground rows, all 16 candidate rows same class",
+      "mixed_activity": "candidate rows drawn from all strict-contained nonbackground activity classes of same participant; mixed-activity checked (Gate0 min unique classes 5)"
+    },
+    "query_selection": "for each rotation, seed, eval participant and protocol: eligible strict rows grouped by class; per-class seeded permutation rng([8211,seed,rotation,eval_slot,protocol_id,class_id]); classes processed ascending label id in round-robin passes, up to 256 accepted queries per manifest, activity-balanced where feasible; rows skipped only if candidate set infeasible; all 680 manifests achieved 256 queries and 0 infeasible sets in Gate0",
+    "distractor_sampling": "pool = same-activity class rows or all strict eligible rows (protocol); exclude query row; uniform integer draws from sorted pool via rng([8212,seed,rotation,eval_slot,protocol_id,query_row]) with replacement/rejection until15 distinct distractors satisfy pairwise center separation >=2s and separation from true match >=2s; max10000 draws; distractors order sampled",
+    "target_position": "rng([8213,seed,rotation,eval_slot,protocol_id,query_row]).integers(0,16); true row placed there; remaining slots distractors in sampled order; target position shared across directions/methods",
+    "shared_across_methods": true,
+    "centers": "sampled row center j+0.5s; min center separation2s means |row_i-row_j|>=2",
+    "n_way": 16,
+    "labels_usage": "activity labels used exclusively for eligibility and candidate construction/activity balancing/coverage; never for method fitting, mapping, operator estimation, preprocessing or tuning",
+    "model_visibility": "evaluation retrieval methods see only mapped query features and candidate target features; target position/labels/timestamps/row indices never passed to mapping/scoring method code",
+    "directions": {
+      "0": "IMU->video",
+      "1": "video->IMU"
+    },
+    "primary": "direction0 IMU->video, same_activity protocol_id0, m=16",
+    "secondary": [
+      "direction1 video->IMU same_activity",
+      "direction0 IMU->video mixed_activity",
+      "direction1 video->IMU mixed_activity"
+    ],
+    "chance_recall_at_1": 0.0625
+  },
+  "methods": {
+    "operator_estimation": "direct horizon operator A_h maps standardized/PCA16 sampled features x_{t} -> x_{t+h} within each unpaired training participant only (no cross-participant or gap pairs), h in {1,2,4,8} seconds on 1s grid; normalized-loss ridge rho=0.001: minimize 1/N_h sum ||A x_t - x_{t+h}||_F^2 + rho||A||_F^2 -> solve (U^T U+N_h rho I) B=U^T V, A=B^T, with U,V concatenated within-participant lag pairs",
+    "solver": "anchor+commutator objective ||W X-Y||_F^2/m + lambda mean_h ||A_y^h W - W A_x^h||_F^2 + gamma||W||_F^2; default lambda=1,gamma=0.001; fit each mapping direction independently",
+    "arms": {
+      "A": "official Platonic relative-trace ridge g=0.001: center anchor rows by unpaired training feature means, solve (G+g*trace(G)/16 I)W_row = X_c^T Y_c, affine intercept b=mean_y-W mean_x",
+      "B": "matched-preprocessing ridge gamma=0.001 on anchors no intercept",
+      "C": "deterministic orthogonal Procrustes with canonical nullspace completion",
+      "D": "single-step commutator using G one-step operator, H={1}",
+      "E": "powered operators A1^h for h in {1,2,4,8}, solver H all",
+      "F": "direct h=2 operator, solver H={2}",
+      "G": "direct independently estimated operators h={1,2,4,8}, solver H all",
+      "H": "within-participant independently shuffled temporal operators: for each modality, unpaired training participant and seed, independently permute all rows within participant using rng([8302,seed,rotation,modality_id,participant_slot]); refit direct H operators; solver H all",
+      "I": "random-basis operators: frozen P1B Haar orthogonal conjugation per modality/horizon Q A_h Q^T using rng([8304,seed,rotation,modality_id,horizon_index]); solver H all",
+      "L": "corrected SOBI on standardized/PCA unpaired trajectories: center rows; C0=rows^T rows/N; P=C0^{-1/2} eigen clip1e-12; symmetric lag covariances S_h=(R_h+R_h^T)/2 for h in H across within-participant pairs; B_h=P S_h P; deterministic Jacobi (max100 sweeps; relative offdiag change<1e-12 or max|sin4theta|<1e-12); signatures diag(V^T B_h V); min-cost assignment linear_sum_assignment; whitened anchor signs from Vx^T Px Xa and Vy_matched^T Py Ya; W=Py^{-1} Vy_matched diag(signs) Vx^T Px; not full official SOBI",
+      "GS": "global shuffle: for each modality independently permute all rows pooled across the 5 unpaired training participants using rng([8303,seed,rotation,modality_id]), restore original participant trajectory lengths, refit direct H operators, same G solver",
+      "SC": "static covariance: same G solver using unpaired empirical zero-lag covariance C=(1/N) rows^T rows in place of temporal operators for all h; report degeneracy after PCA component standardization (expected C\u2248I, commutator trivial, anchor-only identification rank)"
+    },
+    "additional_diagnostics": {
+      "high_pair_B": "matched ridge gamma=0.001 (method B) fit on high-pair anchor set (2048 or fallback) per rotation/seed/direction; diagnostic ceiling only, never used for tuning or primary comparisons",
+      "lambda_grid_G": {
+        "m": 16,
+        "values": [
+          0.01,
+          0.1,
+          1.0,
+          10.0,
+          100.0
+        ],
+        "gamma": 0.001,
+        "descriptive_only": true
+      },
+      "gamma_grid_B": {
+        "m": 16,
+        "values": [
+          1e-05,
+          0.001,
+          0.1,
+          1.0,
+          10.0
+        ],
+        "descriptive_only": true
+      },
+      "reconstruction_diagnostic_after_scoring_only": "m=16, main methods+HP, both directions, held-out eval participants all sampled rows; normalized MSE ||W x_t+b - y_t||_F^2/||y_t||_F^2; mean baseline=1 (zero target training mean), persistence baseline ||y_t-y_{t-1}||_F^2/||y_t||_F^2 for t>=1 within participant; per-participant mean across its 4 eval rotations x5 seeds then equal-participant aggregate; diagnostic only, computed after retrieval scores and never used for selection"
+    }
+  },
+  "retrieval_metrics": {
+    "cosine": "row-normalize mapped query and candidate target features with denominator max(norm,1e-12); zero-norm vectors yield zero similarities and are recorded in zero_norm_query_rate and zero_norm_candidate_rate",
+    "exact_ties": "exact float64 equality; for query target similarity s_t, higher=#candidates with sim>s_t, equal_others=#other candidates with sim==s_t; exact tie-adjusted expectation under uniform random ordering of exact ties: Recall@1=1/(eq+1) if higher==0 else0; Recall@5=clamp(5-higher,0,eq+1)/(eq+1); MRR=(H_{higher+eq+1}-H_{higher})/(eq+1) with H_k=sum_{r=1}^k1/r; report exact_tie_query_rate and mean_tied_competitors",
+    "zero_norm_rates": "zero_norm_query_rate = fraction mapped query norms<=1e-12; zero_norm_candidate_rate = fraction candidate-slot norms<=1e-12 across queried candidate rows; target_zero_norm_rate also recorded",
+    "chance": "Recall@1=.0625, Recall@5=.3125, MRR=H_16/16=0.21129556"
+  },
+  "analysis_and_bootstrap": {
+    "unit_hierarchy": "for each rotation/seed/eval_slot/manifest compute metric as mean over its queries; each participant mean = average across its 4 eval rotations x5 seeds =20 rotation-seed units (its seed/rotation units are not assumed independent); equal-participant aggregate = unweighted mean across 17 participant means; standard deviation/sem across 17 participant means; no pooling windows/seeds/rotations as independent units",
+    "metric_order": [
+      "recall_at_1",
+      "recall_at_5",
+      "mrr",
+      "zero_norm_query_rate",
+      "zero_norm_candidate_rate",
+      "exact_tie_query_rate",
+      "mean_tied_competitors"
+    ],
+    "comparison_order": [
+      "G-B",
+      "G-A",
+      "G-D",
+      "G-E",
+      "G-F",
+      "G-H",
+      "G-I",
+      "G-L",
+      "G-GS"
+    ],
+    "m_order": [
+      4,
+      8,
+      16,
+      32,
+      64,
+      128
+    ],
+    "direction_order": {
+      "0": "IMU->video",
+      "1": "video->IMU"
+    },
+    "protocol_order": {
+      "0": "same_activity",
+      "1": "mixed_activity"
+    },
+    "participant_bootstrap": {
+      "draws": 10000,
+      "paired": true,
+      "rng": "numpy PCG64 SeedSequence([20261228, comparison_index, m_index, direction_id, protocol_id, metric_index])",
+      "resample": "sample 17 participant indices with replacement; paired participant difference = equal-participant mean of method1_per_participant - method2_per_participant on resampled indices; percentile 2.5/97.5 linear",
+      "descriptive_only": true,
+      "not_confirmatory": true
+    },
+    "outputs_reporting": "aggregate JSON/CSV include all methods/m/directions/protocols/metrics summaries, primary/secondary tables, paired G-minus-X differences with 95% intervals, paired-budget curves, high-pair ceiling, lambda/gamma grids, operator spectra/conditioning summaries, coverage/exclusions/timing/memory, reconstruction diagnostic, convergence. Participant-level means kept private only; public outputs aggregate only."
+  },
+  "operator_diagnostics": {
+    "spectra": "for each rotation, modality, seed and pinned operator family G/D/E/F/H/I/GS/SC: eigenvalues (real/imag), spectral radius, singular max/min, condition number, Frobenius norm, determinant; summarize across rotations/seeds in public aggregate",
+    "alignment_conditioning": "report unregularized K0 identification rank/nullity/smallest singular/condition number/is_singular by method, m, direction; K0 anchor+method operator constraints lambda=1 for D/E/F/G/H/I/GS/SC; anchor-only for A/B/C; L uses G direct operators H with anchors; HP uses high-pair anchor-only optionally",
+    "sobi_convergence": "report Jacobi sweeps, relative offdiag criterion, orthogonality error, whitening condition, assignment cost; preserve nonconvergence (max100 sweeps) qualification; no tolerance relaxation"
+  },
+  "independent_verification": {
+    "checker": "acmmm/paper_b/pbp2a/indep_verify_pbp2a.py no production imports",
+    "required_checks": [
+      "protocol/Gate0/code/data/original hashes unchanged",
+      "split/feature/PCA/anchor isolation and no label leakage",
+      "temporal sampling/eligibility/retrieval candidate reconstruction and target positions/shared structure",
+      "method fidelity A,B,C,D,E,F,G,H,I,L,GS,SC corrected SOBI, high-pair grid definitions",
+      "representative replay in every rotation",
+      "complete aggregate/per-participant hierarchy and paired 10000-draw participant bootstrap reconstruction",
+      "coverage/exclusions/timing/memory and resource caps",
+      "historical evidence preserved including additive PB-P1B-R byte reconciliation"
+    ],
+    "tolerances": {
+      "default_atol": 1e-08,
+      "default_rtol": 1e-06,
+      "exact_integer_boolean_string_checks": true,
+      "iterative_jacobi_qualifications_retained": true,
+      "no_tolerance_relaxation": true
+    }
+  },
+  "resource_rules": {
+    "cpu_core_hours_cap": 30.0,
+    "including_failures": true,
+    "new_private_bytes_cap": 3000000000,
+    "public_additions_bytes_cap": 12000000,
+    "downloads_bytes": 0,
+    "gpu_hours": 0.0,
+    "slurm_substantial_work": true,
+    "profile_before_scoring": "Gate0 outcome-blind profile completed 128s slurm job; rotation0 preprocess CPU 11.21s, selection manifest build88.06s, peak RSS839MB, projected scoring CPU0.161h; conservative freeze projection <=2.0 CPU core-hours; stop if projected/actual >30",
+    "accounting": "all PB-P2A jobs/attempts/failures counted separately; PB-P1B-R historical accounting preserved and additively reconciled; original data caches read-only unchanged; no new downloads/installations; public<=12MB PB-P2A new additions; private<=3GB under pbp2a only"
+  },
+  "failure_handling": {
+    "preserve_failures": true,
+    "no_tolerance_relaxation": true,
+    "no_outcome_selection": true,
+    "failed_attempts_logged_in": "public job manifest/resource ledger/accounting and private logs"
+  },
+  "deliverables": {
+    "gate0_receipt": "acmmm/paper_b/pbp2a/CMJ_PBP2A_GATE0_RECEIPT.json",
+    "protocol": "acmmm/paper_b/pbp2a/CMJ_PBP2A_PROTOCOL_FROZEN.json",
+    "report": "acmmm/paper_b/PB_P2A_REPORT.md",
+    "results_json": "acmmm/paper_b/PB_P2A_RESULTS.json",
+    "csv": "acmmm/paper_b/CMJ_PBP2A_COMPARISON_TABLE.csv",
+    "source_matrix": "acmmm/paper_b/pbp2a/CMJ_PBP2A_SOURCE_MATRIX.md",
+    "independent_receipt": "acmmm/paper_b/pbp2a/CMJ_PBP2A_INDEPENDENT_VERIFICATION_RECEIPT.json",
+    "resource_accounting": "acmmm/paper_b/CMJ_PBP2A_RESOURCE_ACCOUNTING.json",
+    "final_receipt": "acmmm/paper_b/CMJ_PBP2A_FINAL_VERIFICATION_RECEIPT.json",
+    "checklist": "acmmm/paper_b/pbp2a/CMJ_PBP2A_CHECKLIST.json",
+    "decisions": "acmmm/paper_b/pbp2a/CMJ_PBP2A_DECISION_RECORD.md",
+    "progress": "acmmm/paper_b/pbp2a/CMJ_PBP2A_PROGRESS_RECORD.md",
+    "state": "acmmm/paper_b/pbp2a/CMJ_PBP2A_EXECUTION_STATE.json",
+    "manifest": "acmmm/paper_b/pbp2a/CMJ_PBP2A_JOB_MANIFEST.json",
+    "ledger": "acmmm/paper_b/pbp2a/CMJ_PBP2A_RESOURCE_LEDGER.json",
+    "byte_reconciliation": "acmmm/paper_b/pbp2a/CMJ_PBP2A_PBP1BR_BYTE_RECONCILIATION.json"
+  }
+}

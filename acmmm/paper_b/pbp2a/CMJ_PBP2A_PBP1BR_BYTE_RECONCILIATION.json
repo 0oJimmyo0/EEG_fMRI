@@ -1,0 +1,20 @@
+{
+  "schema": "cmj-pbp2a-pbp1br-public-byte-reconciliation-v1",
+  "generated_utc": "2026-12-27T17:02:04Z",
+  "purpose": "Additive reconciliation of PB-P1B-R public-byte accounting discrepancy; historical PB-P1B-R artifacts unchanged.",
+  "reconciled_commit": "d9aa024aa96d93a16d4a7d11c5f8fb4c3b5e487a",
+  "baseline_pre_pb_p1b_commit": "34a9aa381aa28b67f420b7ecff0ea5be15565664",
+  "historical_accounting_value_bytes": 10619154,
+  "final_verification_actual_value_bytes": 10619140,
+  "reconciled_actual_public_additions_bytes_excluding_pbp1br_final_receipt": 10619140,
+  "difference_bytes": -14,
+  "root_cause": "PB-P1B-R closeout builder measured public bytes in a fixed-point loop before rewriting the decision and progress records; their updated serialization changed total size by 14 bytes. No scientific, scoring, data, receipt-hash or deliverable-preservation impact. Historical PB-P1B-R accounting and final receipt are preserved unchanged.",
+  "cap_status": {
+    "original_public_cap_bytes": 20000000,
+    "reconciled_value_within_cap": true,
+    "remaining_bytes": 9380860
+  },
+  "accounting_for_pb_p2a": "This reconciliation file is a new PB-P2A public addition and is not counted in the reconciled PB-P1B-R total. All PB-P2A public additions are tracked separately under the PB-P2A 12 MB cap.",
+  "additive_only": true,
+  "historical_files_modified": false
+}
