@@ -1,3 +1,10 @@
+## Latest: ICME-R19A-R COMPLETE — Final Vector & Annotation Corrections (2026-12-27)
+- Branch `codex/t0-transfer` (PR #3); parent `a9d679d`. `fig1_mechanism.pdf` unchanged byte-identically on page 2 top.
+- **Fig. 2C:** replaced `imshow` with true vector `Rectangle` cells (`pdfimages -list main_anonymous_icme2027.pdf` = **`0` raster images**). **Fig. 3:** shortened annotations (`|D^(r)|: -98.9%`, `6/6 rise`), moved 89.0% descriptive share to caption. **Fig. 4:** verified `G = NMSE_N3 - NMSE_N9`, corrected `"favors N9 ->"`, renamed Panel A `"Endpoint gains"`, dedicated left teacher-group column (no repeated labels), marked offset-dependent pairs with `dagger`. **Table 2:** consistent `91.3%` and `Adap. N_9` (`0` overfull).
+- **Build:** `main_anonymous_icme2027.pdf` (**6 pages**, **`0.269` full-page equiv. remaining on p.6**, `0` raster images, `0` overfull, `0` Type 3) + `overleaf_icme2027_r19a.zip`. **STOP after ICME-R19A-R.**
+
+---
+
 ## Latest: ICME-R19A COMPLETE — Finalized Manuscript Visuals & Tables (2026-12-27)
 - Branch `codex/t0-transfer` (PR #3); parent `5575b54`.
 - Integrated `figures/fig1_mechanism.pdf` **unchanged** full-width at **top of page 2**; redesigned Figs. 2–4 (`render_r19a_figures.py`, PDF/SVG/PNG, `Liberation Sans` + muted slate/stone grayscale-safe palette matching Fig. 1, `width=\textwidth`, `0` Type 3, `100%` embedded) + `R19A_VISUAL_REVIEW_SHEET.png`.

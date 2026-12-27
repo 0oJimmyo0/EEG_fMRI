@@ -40,12 +40,12 @@ plt.rcParams.update({
     "font.family": "sans-serif",
     "font.sans-serif": ["Liberation Sans", "DejaVu Sans"],
     "font.size": 7.4,
-    "axes.titlesize": 8.0,
+    "axes.titlesize": 8.2,
     "axes.titleweight": "bold",
-    "axes.labelsize": 7.4,
-    "xtick.labelsize": 6.9,
-    "ytick.labelsize": 6.9,
-    "legend.fontsize": 6.4,
+    "axes.labelsize": 7.5,
+    "xtick.labelsize": 7.1,
+    "ytick.labelsize": 7.1,
+    "legend.fontsize": 6.8,
     "axes.spines.top": False,
     "axes.spines.right": False,
     "axes.linewidth": 0.7,
@@ -196,11 +196,12 @@ def make_fig2() -> None:
         handletextpad=0.35, borderpad=0.28,
     )
 
-    # ---- Panel C: Preferred allocation matrix (91.3% vs 0/9) ----
+    # ---- Panel C: True vector Rectangle matrix (0 raster images!) ----
+    from matplotlib.patches import Rectangle
     ax = axes[2]
     row_labels = [
-        "Hist. (91.3% boot)",
-        "CV-only (3 seeds)",
+        "Hist. (91.3%*)",
+        "CV-only (3s)",
         "Alloc. s42",
         "Alloc. s1024",
         "Alloc. s3407",
@@ -219,25 +220,30 @@ def make_fig2() -> None:
         [0, 0, 0],
         [0, 0, 1],
     ])
-    cmap = ListedColormap([STONE_LIGHT, SLATE_LIGHT, SLATE_DARK])
-    ax.imshow(mat, aspect="auto", cmap=cmap, vmin=0, vmax=2)
-    for r_i in range(mat.shape[0] + 1):
-        ax.axhline(r_i - 0.5, color="white", linewidth=1.0)
-    for c_i in range(mat.shape[1] + 1):
-        ax.axvline(c_i - 0.5, color="white", linewidth=1.0)
-    ax.axhline(0.5, color=INK, linewidth=1.35, linestyle="--")
+    fill_map = {0: STONE_LIGHT, 1: SLATE_LIGHT, 2: SLATE_DARK}
     txt_map = {0: "N3", 1: "N6", 2: "N9"}
-    for r_i in range(mat.shape[0]):
-        for c_i in range(mat.shape[1]):
+    n_rows, n_cols = mat.shape
+    for r_i in range(n_rows):
+        for c_i in range(n_cols):
             v = int(mat[r_i, c_i])
+            rect = Rectangle(
+                (c_i - 0.5, r_i - 0.5), 1.0, 1.0,
+                facecolor=fill_map[v], edgecolor="white", linewidth=1.0, zorder=1,
+            )
+            ax.add_patch(rect)
             ax.text(
                 c_i, r_i, txt_map[v], ha="center", va="center",
-                fontsize=6.7, fontweight="bold",
+                fontsize=7.1, fontweight="bold",
                 color="white" if v == 2 else (INK if v == 1 else "#4B4942"),
+                zorder=2,
             )
-    ax.set_xticks(np.arange(3), col_labels)
-    ax.set_yticks(np.arange(len(row_labels)), row_labels, fontsize=6.4)
-    ax.set_title("C. Preferred (0/9 select N9)", loc="left", pad=6)
+    ax.axhline(0.5, color=INK, linewidth=1.4, linestyle="--", zorder=3)
+    ax.set_xlim(-0.5, n_cols - 0.5)
+    ax.set_ylim(n_rows - 0.5, -0.5)
+    ax.set_xticks(np.arange(n_cols), col_labels)
+    ax.set_yticks(np.arange(n_rows), row_labels, fontsize=6.9)
+    ax.tick_params(length=0)
+    ax.set_title("C. Preferred (0/9 alt. = N9)", loc="left", pad=6)
     for s in ax.spines.values():
         s.set_visible(True)
         s.set_linewidth(0.65)
@@ -295,13 +301,12 @@ def make_fig3() -> None:
     ax.text(
         0.97, 0.96,
         f"Total: {float(f1_ac['Gdiff_nmse']):+.5f}\n"
-        f"Avg. shift |D^(r)|:\n"
-        f"{r_d_orig:.4f} → {r_d_shift:.5f} (−{r_drop_pct:.1f}%)",
-        transform=ax.transAxes, ha="right", va="top", fontsize=5.75,
-        bbox=dict(boxstyle="round,pad=0.30", facecolor=STONE_LIGHT, edgecolor=DIVIDER, linewidth=0.6),
+        f"|D^(r)|: −{r_drop_pct:.1f}%",
+        transform=ax.transAxes, ha="right", va="top", fontsize=6.4,
+        bbox=dict(boxstyle="round,pad=0.28", facecolor=STONE_LIGHT, edgecolor=DIVIDER, linewidth=0.6),
     )
     ax.set_xticks(xa, terms)
-    ax.set_ylim(-0.00148, 0.00615)
+    ax.set_ylim(-0.00148, 0.00585)
     ax.set_ylabel(r"Contribution to $\Delta G_{A-C_{\mathrm{df}}}$")
     ax.set_title("A. Energy decomposition", loc="left", pad=6)
 
@@ -325,8 +330,8 @@ def make_fig3() -> None:
             label=("Joint (dep.)" if i == 3 else ("Alloc.-only (dep.)" if i == 0 else None)),
         )
     ax.text(
-        0.5, 0.94, "6/6 rise; prefs persist 6/6",
-        transform=ax.transAxes, ha="center", va="top", fontsize=6.1,
+        0.5, 0.94, "6/6 rise",
+        transform=ax.transAxes, ha="center", va="top", fontsize=7.0,
         color=SLATE_DARK, fontweight="bold",
     )
     ax.set_xticks([0, 1], ["Original\n(k = 0)", "Avg. shift\n(k = 9…111)"])
@@ -360,15 +365,10 @@ def make_fig3() -> None:
     for i, v in enumerate(vals):
         ax.text(
             xc[i], ci_hi[i] + 0.00014, f"{v:+.5f}",
-            ha="center", va="bottom", fontsize=5.95, fontweight="bold",
+            ha="center", va="bottom", fontsize=6.5, fontweight="bold",
         )
-    ax.text(
-        0.5, 0.94, "89.0% desc. C₁ share\n(95% CIs cross 0)",
-        transform=ax.transAxes, ha="center", va="top", fontsize=5.85,
-        color=TERRA, style="italic",
-    )
     ax.set_xticks(xc, [r"$\delta D$", r"$\delta F_1$", r"$-\delta C_1$"])
-    ax.set_ylim(-0.00075, 0.00425)
+    ax.set_ylim(-0.00075, 0.00405)
     ax.set_ylabel("Joint 3-seed change")
     ax.set_title(r"C. $\delta D = \delta F_1 - \delta C_1$ (95% CI)", loc="left", pad=6)
 
@@ -381,10 +381,11 @@ def make_fig3() -> None:
 def make_fig4() -> None:
     rows = _read_csv(R16A / "FIG3_SYNTHETIC_REVERSALS_REGRET.csv")
     fig, axes = plt.subplots(
-        1, 2, figsize=(FIG_W, 2.52), sharey=True,
-        gridspec_kw={"width_ratios": [1.38, 1.0]},
-        constrained_layout=True,
+        1, 2, figsize=(FIG_W, 2.58), sharey=True,
+        gridspec_kw={"width_ratios": [1.35, 0.98]},
+        constrained_layout=False,
     )
+    fig.subplots_adjust(left=0.345, right=0.985, top=0.87, bottom=0.19, wspace=0.06)
 
     def _clean_arm(name: str) -> str:
         return {
@@ -395,18 +396,35 @@ def make_fig4() -> None:
         }.get(name, name)
 
     y = np.arange(len(rows))
-    labs = []
+    pair_labs = []
     for r in rows:
-        t_clean = r["teacher"].replace("common_balanced", "Balanced").replace("F1_planted", "Planted F₁")
-        tag = " [offset-dep.]" if r["mechanism_class"] == "feature_offset_dependent" else ""
-        labs.append(f"{t_clean} ({r['snr_stratum']}){tag}\n{_clean_arm(r['arm_a'])} vs. {_clean_arm(r['arm_b'])}")
+        dag = "†" if r["mechanism_class"] == "feature_offset_dependent" else ""
+        pair_labs.append(f"{_clean_arm(r['arm_a'])} vs. {_clean_arm(r['arm_b'])}{dag}")
 
-    # Group backgrounds for the three teacher settings: row 0 | row 1 | rows 2..5
+    # Group backgrounds for the three teacher settings without repeated row labels
     for ax in axes:
         ax.axhspan(-0.5, 0.5, color=SLATE_MIST, alpha=0.40, zorder=0)
         ax.axhspan(1.5, 5.5, color=STONE_LIGHT, alpha=0.55, zorder=0)
         ax.axhline(0.5, color=DIVIDER, linewidth=0.8, zorder=1)
         ax.axhline(1.5, color=DIVIDER, linewidth=0.8, zorder=1)
+
+    # Dedicated left group-label column (zero overlap with pair tick labels!)
+    for y_pos, glabel in [
+        (0.0, "Balanced\n(strong)"),
+        (1.0, "Planted F₁\n(mod.)"),
+        (3.5, "Planted F₁\n(strong)"),
+    ]:
+        axes[0].text(
+            -0.50, y_pos, glabel, transform=axes[0].get_yaxis_transform(),
+            ha="right", va="center", fontsize=6.8, fontweight="bold",
+            color=SLATE_DARK, clip_on=False,
+        )
+    # Subtle vertical separator between group column and pair labels
+    axes[0].plot(
+        [-0.46, -0.46], [-0.45, 5.45],
+        transform=axes[0].get_yaxis_transform(),
+        color=DIVIDER, linewidth=0.8, clip_on=False,
+    )
 
     # ---- Panel A: Diverging dumbbell ----
     ax = axes[0]
@@ -435,13 +453,13 @@ def make_fig4() -> None:
             marker="s", zorder=4, label=r"Offset-rem. $G_b$" if i == 0 else None,
         )
 
-    ax.text(-0.0115, -0.58, "← favors N3", fontsize=6.0, color=STONE_DARK, ha="left", va="center")
-    ax.text(0.002, -0.58, "favors N6/N9 →", fontsize=6.0, color=STONE_DARK, ha="left", va="center")
-    ax.set_yticks(y, labs, fontsize=6.35)
+    ax.text(-0.0115, -0.58, "← favors N3", fontsize=6.4, color=STONE_DARK, ha="left", va="center")
+    ax.text(0.002, -0.58, "favors N9 →", fontsize=6.4, color=STONE_DARK, ha="left", va="center")
+    ax.set_yticks(y, pair_labs, fontsize=6.8)
     ax.invert_yaxis()
     ax.set_xlim(-0.0128, 0.052)
-    ax.set_xlabel(r"Signed endpoint gain $G = \mathrm{NMSE}_{N3} - \mathrm{NMSE}_{\mathrm{high}}$")
-    ax.set_title("A. Signed strict reversals (G = 0)", loc="left", pad=6)
+    ax.set_xlabel(r"Endpoint gain $G = \mathrm{NMSE}_{N3} - \mathrm{NMSE}_{N9}$")
+    ax.set_title("A. Endpoint gains", loc="left", pad=6)
     ax.legend(
         frameon=True, facecolor="white", edgecolor=DIVIDER, framealpha=0.94,
         loc="upper right", fontsize=5.95, handletextpad=0.35, labelspacing=0.28,

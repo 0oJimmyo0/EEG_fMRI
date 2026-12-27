@@ -1,3 +1,9 @@
+## Current Stage: ICME-R19A-R COMPLETE (2026-12-27)
+- **Status:** `ALL_VECTOR_VISUALS_VERIFIED_READY_FOR_R19B` (**Explicit STOP after ICME-R19A-R**)
+- **Verification:** `pdfimages -list main_anonymous_icme2027.pdf` = **`0` raster images** (Fig. 2C converted from `imshow` to vector `Rectangle`); `fig1_mechanism.pdf` unchanged; `0` overfull hboxes; `0` Type 3 fonts; `6` main pages (**`0.269` full-page equiv. remaining** on p.6); Fig. 4 endpoint definition fixed (`G = NMSE_N3 - NMSE_N9`, `"favors N9 ->"`, grouped headings, `dagger`); Table 2 consistent `91.3%` / `Adap. N_9`.
+
+---
+
 ## Current Stage: ICME-R19A COMPLETE (2026-12-27)
 - **Status:** `VISUALS_FINALIZED_READY_FOR_R19B_PROSE` (**Explicit STOP after ICME-R19A**)
 - **Deliverables:** `paper/icme2027/{render_r19a_figures.py,R19A_VISUAL_REVIEW_SHEET.png,R19A_VERIFICATION_LEDGER.md,FINAL_R19A_REPORT.md,overleaf_icme2027_r19a.zip,main_anonymous_icme2027.pdf,supplement_anonymous_icme2027.pdf}` and `figures/fig{2_stability_vs_design,3_temporal_and_delta_d,4_synthetic_reversals}.{pdf,svg,png}`.
