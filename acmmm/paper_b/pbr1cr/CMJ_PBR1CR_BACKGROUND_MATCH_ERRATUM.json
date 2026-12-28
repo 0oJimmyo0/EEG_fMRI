@@ -1,0 +1,110 @@
+{
+  "schema": "cmj-pbr1cr-background-match-erratum-v1",
+  "generated_utc": "2026-12-28T18:57:30Z",
+  "status": "CONFIRMED_SPECIFICATION_DISCREPANCY_HISTORICAL_RESULTS_PRESERVED",
+  "pb_r1c_protocol_sha256": "193ba56cbab6746f82d71910979162f85881decb8a6aabe86e401cebbfcad577",
+  "discrepancy": {
+    "original_requested_operation": "mean background PROBABILITY matching across selected anchor videos, both directions independently",
+    "pb_r1c_v6_production_operation": "bidirectional_bg_logit_match shifted raw class-0 LOGITS to equalize mean raw class-0 logits (m_pca - m_nat and m_nat - m_pca), then applied softmax",
+    "implementation_evidence": [
+      "PB-R1C v6 protocol scoring_grid.task3_variants.bidirectional_bg_logit_match defines mean class-0 logit means/shifts",
+      "PB-R1C worker_v5 computes m_nat=mean(logits[:,0]), m_pca=mean(logits[:,0]) and shifts=m_pca-m_nat / m_nat-m_pca before softmax",
+      "PB-R1C worker records background_logit_means_selected_anchor and background_logit_match_shifts_selected_anchor, not probability root-solving"
+    ],
+    "consequence": "Logit-mean matching does not equalize mean softmax background probabilities because softmax is nonlinear; raw-logit shifts produce large mean-probability discrepancies and opposite-direction overshoots.",
+    "aggregate_empirical_confirmation": {
+      "all_pair": {
+        "original_mean_bg_prob_native": 0.5216059959542522,
+        "original_mean_bg_prob_pca16_standardized": 0.16330885117152608,
+        "rawlogit_matched_mean_bg_prob_native": 0.2604226765366972,
+        "rawlogit_matched_mean_bg_prob_pca16_standardized": 0.7029539439509476,
+        "rawlogit_native_abs_error_vs_pca16_original_mean": 0.0972929505771803,
+        "rawlogit_pca16_abs_error_vs_native_original_mean": 0.18134794799669549
+      },
+      "per_condition": {
+        "3m_uniform": {
+          "original_mean_bg_prob_native": 0.4879660594634051,
+          "original_mean_bg_prob_pca16_standardized": 0.1405398611839988,
+          "rawlogit_matched_mean_bg_prob_native": 0.25971961952379014,
+          "rawlogit_matched_mean_bg_prob_pca16_standardized": 0.6166125974043277,
+          "rawlogit_native_abs_error_vs_pca16_original_mean": 0.12522273145213658,
+          "rawlogit_pca16_abs_error_vs_native_original_mean": 0.13040912016957756
+        },
+        "10m_uniform": {
+          "original_mean_bg_prob_native": 0.5078336459082129,
+          "original_mean_bg_prob_pca16_standardized": 0.1592119213982642,
+          "rawlogit_matched_mean_bg_prob_native": 0.26434026009553696,
+          "rawlogit_matched_mean_bg_prob_pca16_standardized": 0.6683504299793427,
+          "rawlogit_native_abs_error_vs_pca16_original_mean": 0.10591228373639743,
+          "rawlogit_pca16_abs_error_vs_native_original_mean": 0.1605167840711299
+        },
+        "30m_uniform": {
+          "original_mean_bg_prob_native": 0.5107729039341103,
+          "original_mean_bg_prob_pca16_standardized": 0.15893173672536617,
+          "rawlogit_matched_mean_bg_prob_native": 0.2600380697986935,
+          "rawlogit_matched_mean_bg_prob_pca16_standardized": 0.6866223597818324,
+          "rawlogit_native_abs_error_vs_pca16_original_mean": 0.10258710111796888,
+          "rawlogit_pca16_abs_error_vs_native_original_mean": 0.175849455847722
+        },
+        "all_pair": {
+          "original_mean_bg_prob_native": 0.5216059959542522,
+          "original_mean_bg_prob_pca16_standardized": 0.16330885117152608,
+          "rawlogit_matched_mean_bg_prob_native": 0.2604226765366972,
+          "rawlogit_matched_mean_bg_prob_pca16_standardized": 0.7029539439509476,
+          "rawlogit_native_abs_error_vs_pca16_original_mean": 0.0972929505771803,
+          "rawlogit_pca16_abs_error_vs_native_original_mean": 0.18134794799669549
+        }
+      },
+      "max_abs_mean_bg_prob_error_across_17_rotations_x_4_conditions": 0.2676801521266492,
+      "mean_abs_mean_bg_prob_error_across_17_rotations_x_4_conditions": 0.13489229687110105,
+      "n_teacher_condition_rotation_directions_checked": 136,
+      "source": "PB-R1C verified public/private target diagnostics; all 17 rotations x4 conditions, no new scoring"
+    }
+  },
+  "historical_preservation": {
+    "pb_r1c_outputs_unchanged": true,
+    "pb_r1c_rawlogit_variant_preserved_name": "bidirectional_bg_logit_match",
+    "status_of_pb_r1c": "Preserved unchanged as historical raw-logit intervention evidence; not overwritten, reinterpreted or deleted.",
+    "key_sha256_at_erratum_generation": {
+      "acmmm/paper_b/PB_R1C_RESULTS.json": "7912c28fcb7237dc133da6a6949e04dd547eadb9e98946907cafe185adb4dad0",
+      "acmmm/paper_b/CMJ_PBR1C_COMPARISON_TABLE.csv": "b86cb6ce68cf61a329111678e74689a462d275914cdedc4a848f6698463b574d",
+      "acmmm/paper_b/PB_R1C_REPORT.md": "8d87cbd6048573576ed1bd8c1ed3816ae159f16adb8cbdf464223ceff24596fa",
+      "acmmm/paper_b/CMJ_PBR1C_FINAL_VERIFICATION_RECEIPT.json": "29b19316f27858beb73bc6253d4859b4d73d7a1a8c2abdcbb5232f3f940c215b",
+      "acmmm/paper_b/pbr1c/CMJ_PBR1C_PROTOCOL_FROZEN.json": "193ba56cbab6746f82d71910979162f85881decb8a6aabe86e401cebbfcad577",
+      "acmmm/paper_b/pbr1c/CMJ_PBR1C_TEACHER_AUDIT.json": "1097d1ad4e5f65d849fb85005e2ac72adb5fa01724f7456e0df236e5a98adac2",
+      "acmmm/paper_b/pbr1c/CMJ_PBR1C_TASK1_VERIFICATION_RECEIPT.json": "78a89fc6976bd6d8a4dd3efbc9519efdfa4299fc14aaf43c46e406d16fea9794",
+      "acmmm/paper_b/pbr1c/CMJ_PBR1C_TASK2_VERIFICATION_RECEIPT.json": "697014630c69deb42bdf2bfa2910d7c3fa8187264587d8b3d686ed254e01a042",
+      "acmmm/paper_b/pbr1c/CMJ_PBR1C_TASK3_VERIFICATION_RECEIPT.json": "6c45f59568fea19d5d5e48dd42dc8a543159a75b1107b855d16ff22b9a823b26",
+      "acmmm/paper_b/pbr1c/CMJ_PBR1C_TASK4_VERIFICATION_RECEIPT.json": "07fd221f2cafc2264d45e7a24a1294e0ba78dfa3f99c3bb49f0c1fcf371f019a"
+    }
+  },
+  "correction_specification": {
+    "new_variant_name": "bidirectional_bg_prob_match",
+    "reference_target": "q = mean(softmax(z_reference)[:,0]) on identical selected anchor videos for each rotation and condition",
+    "directions_changed_vs_historical": "New corrected variant bidirectional_bg_prob_match is added; historical PB-R1C variant bidirectional_bg_logit_match remains preserved. Corrected new variant scope includes both directions independently: native teacher adjusted to original PCA16 mean BG probability; PCA16-standardized teacher adjusted to original native mean BG probability.",
+    "directions": [
+      {
+        "teacher": "native",
+        "reference_teacher": "pca16_standardized",
+        "target_q": "mean(softmax(z_pca16_original)[:,0])"
+      },
+      {
+        "teacher": "pca16_standardized",
+        "reference_teacher": "native",
+        "target_q": "mean(softmax(z_native_original)[:,0])"
+      }
+    ],
+    "scalar_adjustment": "z_adj = z + delta * e0; solve mean(softmax(z_adj)[:,0]) = q by stable bracketed scalar root finding on sigmoid(delta + z_i0 - logsumexp(z_i1:)); require |residual|<=1e-10",
+    "foreground_invariance": "All classes 1..18 logits unchanged exactly; all foreground pairwise logit differences unchanged; only class-0 logit receives scalar delta.",
+    "invariance_and_properties_required": [
+      "absolute probability residual <=1e-10",
+      "invariance to arbitrary per-example common logit offsets",
+      "identity (delta=0) when self-matched",
+      "monotonicity of mean background probability in delta"
+    ],
+    "labels": "No target/anchor labels used for adjustment; delta computed from selected anchor logits only.",
+    "no_change_to": "student distillation objective, solver, teacher training, splits, manifests, deterministic CPU environment, metrics, bootstrap, resource restrictions; historical PB-R1C artifacts unchanged."
+  },
+  "no_tolerance_relaxation": true,
+  "no_historical_modification": true
+}
