@@ -32,10 +32,11 @@ def main():
     proto = C.verify_protocol()
     proto_sha = C.sha256_file(C.PROTOCOL_PATH)
     allowed_worker_shas = {proto_sha}
+    for k, v in proto.items():
+        if k.startswith("pb_r2a_protocol_v") and k.endswith("_preserved_sha256") and v:
+            allowed_worker_shas.add(v)
     if proto.get("worker_protocol_sha256"):
         allowed_worker_shas.add(proto["worker_protocol_sha256"])
-    if proto.get("pb_r2a_protocol_v2_preserved_sha256"):
-        allowed_worker_shas.add(proto["pb_r2a_protocol_v2_preserved_sha256"])
     cell_units = collections.defaultdict(lambda: collections.defaultdict(list))
     new_rotations = {}
     for r in range(C.N_ROTATIONS):

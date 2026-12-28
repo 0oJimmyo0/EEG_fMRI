@@ -289,7 +289,7 @@ def _existing_cell_checks(rotation, pre_imu, pre_vid, teacher_logits_anchor, X_a
             delta = float(p1cr_rot["matching_metadata"][f"{cond}|{trep}"]["delta"])
             mask0 = (np.arange(C.NUM_CLASSES)[None, :] == 0).astype(np.float64)
             P = _softmax(teacher_logits_anchor[(cond, trep)] + delta * mask0)
-        X = X_anchor_by_srep[(cond, srep)]
+        X = X_anchor_by_srep[(srep, cond)]
         n = X.shape[0]
         lam = 1.0 / float(n)
         mu_x, mu_q, S, M, M_direct = _moments(X, P)
