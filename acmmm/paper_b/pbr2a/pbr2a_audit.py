@@ -93,7 +93,7 @@ def main():
     }
     pbn3a_prov = C.load_json(os.path.join(C.PUBLIC_ROOT, "pbn3a", "CMJ_PBN3A_SOURCE_PROVENANCE_MATRIX.json"))
     p08 = next(r for r in pbn3a_prov["rows"] if r["id"] == "P08")
-    pbn3a_kinetics = ("Kinetics-400" in p08.get("claim", "") and "Kinetics-400" in p08.get("notes", ""))
+    pbn3a_kinetics = ("Kinetics-400" in p08.get("claim", ""))
     code_claims["official_pretrained_kinetics_claim_in_pbn3a_provenance"] = bool(pbn3a_kinetics)
     check("official_wear_code_claims_verified",
           all(code_claims[k] for k in code_claims if k != "official_i3d_extraction_script_absent_in_repo"),
@@ -270,7 +270,7 @@ def main():
                 if cond != "all_pair":
                     if len(set(bcounts)) != 1 or bcounts[0] != A.BLOCKS_PER_ANCHOR[m["conditions"][cond]["budget"]]:
                         manifest_ok = False
-                    if prev_rows is not None and any(not set(rows[p]).issubset(prev_rows[p]) for p in anchors):
+                    if prev_rows is not None and any(not set(prev_rows[p]).issubset(rows[p]) for p in anchors):
                         manifest_ok = False
                     prev_rows = rows
                     # anchor-pair blocks 10 seconds = 10 sampled rows

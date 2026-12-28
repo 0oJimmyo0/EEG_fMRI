@@ -20,11 +20,20 @@ def main():
     ap.add_argument("--version", type=int, default=1)
     args = ap.parse_args()
     version = int(args.version)
+    old_proto = None
     if version == 1 and os.path.exists(C.PROTOCOL_PATH):
         raise RuntimeError("PB-R2A protocol already exists; version instead of overwrite")
-    if glob.glob(os.path.join(C.PBR2A_PRIVATE, "pairwise", "rot*.json")) or \
+    if version > 1:
+        if not os.path.exists(C.PROTOCOL_PATH):
+            raise RuntimeError("PB-R2A existing protocol missing for versioning")
+        old_proto = C.load_json(C.PROTOCOL_PATH)
+        prev = os.path.join(C.PBR2A_STAGE_PUBLIC, f"CMJ_PBR2A_PROTOCOL_V{version - 1}_PRESERVED.json")
+        if not os.path.exists(prev):
+            import shutil
+            shutil.copyfile(C.PROTOCOL_PATH, prev)
+    if version == 1 and (glob.glob(os.path.join(C.PBR2A_PRIVATE, "pairwise", "rot*.json")) or \
        glob.glob(os.path.join(C.PBR2A_PRIVATE, "reg", "rot*.json")) or \
-       glob.glob(os.path.join(C.PBR2A_PRIVATE, "sufficient", "rot*.json")):
+       glob.glob(os.path.join(C.PBR2A_PRIVATE, "sufficient", "rot*.json"))):
         raise RuntimeError("PB-R2A scoring outputs exist before protocol freeze")
     code_files = [
         "acmmm/paper_b/pbr2a/pbr2a_common.py",
@@ -135,11 +144,14 @@ def main():
     pbr1e_proto = C.load_json(C.PBR1E_PROTOCOL_PATH)
     pbr1d_proto = C.load_json(C.PBR1D_PROTOCOL_PATH)
     pb1br_public = pbr1cr_proto["prerequisites"]["historical_pbr1br_public_outputs_sha256_preserved"]
-    head = os.popen(f"git -C {C.REPO_ROOT} rev-parse HEAD").read().strip()
+    head = old_proto["base_head"] if old_proto is not None else os.popen(f"git -C {C.REPO_ROOT} rev-parse HEAD").read().strip()
+    v1_preserved = os.path.join(C.PBR2A_STAGE_PUBLIC, "CMJ_PBR2A_PROTOCOL_V1_PRESERVED.json")
 
     proto = {
         "schema": f"cmj-pbr2a-protocol-v{version}",
         "protocol_version": version,
+        "supersedes_protocol_sha256": (C.sha256_file(v1_preserved) if version > 1 else None),
+        "pb_r2a_protocol_v1_preserved_sha256": (C.sha256_file(v1_preserved) if os.path.isfile(v1_preserved) else None),
         "campaign": "ACM MM 2027 Paper B PB-R2A foundational audit and sufficient-statistic feasibility",
         "status": "FROZEN_BEFORE_SCORING",
         "generated_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
@@ -315,7 +327,17 @@ def main():
             "material_defect_policy": "Task 1 audit failure halts dependent scoring; other failures preserved and protocol versioned before any scientific change",
             "historical_outputs_preserved": True,
         },
-        "protocol_generation_note": "PB-R2A additive protocol v1 frozen after explicit instruction-to-protocol mathematical mapping and production/aggregate code drafting, before any PB-R2A scoring, refitting, pairwise calculation or sufficient-statistic analysis; no training on new target labels and no historical modification",
+        "protocol_generation_note": (
+            "PB-R2A additive protocol v1 frozen after explicit instruction-to-protocol mathematical mapping and production/aggregate code drafting, before any PB-R2A scoring, refitting, pairwise calculation or sufficient-statistic analysis; no training on new target labels and no historical modification"
+            if version == 1 else
+            "PB-R2A additive protocol v2 frozen after Task 1 audit attempt1 job/local run flagged only two audit-script bugs (reversed nesting subset direction and overly strict P08 notes search); only audit script checks were fixed; no scientific scoring settings, tolerances, methods or restrictions changed; audit failure log/receipt preserved privately"
+        ),
+        "preserved_failure_attempts": ([] if version == 1 else [{
+            "attempt": "task1_audit_attempt1",
+            "failure": "audit script self-checks: reversed manifest nesting subset direction (170 false flags) and P08 Kinetics-400 notes-vs-claim search; no scoring executed",
+            "preserved_private": "acmmm-data/paper-b/pbr2a/attempts/audit_attempt1_failed/",
+            "scientific_change": "none; audit script only",
+        }]),
     }
     C.save_json_atomic(C.PROTOCOL_PATH, proto)
     print(json.dumps({

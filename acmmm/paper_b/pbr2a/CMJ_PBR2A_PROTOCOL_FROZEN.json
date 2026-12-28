@@ -1,9 +1,11 @@
 {
-  "schema": "cmj-pbr2a-protocol-v1",
-  "protocol_version": 1,
+  "schema": "cmj-pbr2a-protocol-v2",
+  "protocol_version": 2,
+  "supersedes_protocol_sha256": "9d4b91af352cfa52286b3ecead8c2efab5bf1686a38c1ea881cc79a8264508b5",
+  "pb_r2a_protocol_v1_preserved_sha256": "9d4b91af352cfa52286b3ecead8c2efab5bf1686a38c1ea881cc79a8264508b5",
   "campaign": "ACM MM 2027 Paper B PB-R2A foundational audit and sufficient-statistic feasibility",
   "status": "FROZEN_BEFORE_SCORING",
-  "generated_utc": "2026-12-28T22:08:58Z",
+  "generated_utc": "2026-12-28T22:10:06Z",
   "base_head": "04bcc040a7253469e3522de4bcd1fba2318c0ab3",
   "branch": "codex/acmmm-robust-fusion",
   "repository": "https://github.com/0oJimmyo0/EEG_FMRI",
@@ -449,7 +451,7 @@
   },
   "pinned_code_sha256": {
     "acmmm/paper_b/pbr2a/pbr2a_common.py": "d8445bf257b1bb5d295f9707581ff87201aabcc9c559107d0fc8b83b1f19c62e",
-    "acmmm/paper_b/pbr2a/pbr2a_audit.py": "21f86b319f38d492c76638bb0bf833d575afada31ba1efeefc7457438e068072",
+    "acmmm/paper_b/pbr2a/pbr2a_audit.py": "128ad9e8bf1d42f5a2f72554661a232f1dd828799f89180da3f48e1b1f44647d",
     "acmmm/paper_b/pbr2a/pbr2a_pairwise_worker.py": "683b5fd6c608591d8b8c3e611cc512542b156a7c588515c862a62853911a331d",
     "acmmm/paper_b/pbr2a/pbr2a_pairwise_aggregate.py": "65c27be8bc6b8cf702ae321d19c2804c862bac621944a0c626a152d54cd8218b",
     "acmmm/paper_b/pbr2a/pbr2a_reg_worker.py": "2135a99001b7ee47b7f6076675572dfd77053af7c5ff89dc43723f109d17bd31",
@@ -647,5 +649,13 @@
     "material_defect_policy": "Task 1 audit failure halts dependent scoring; other failures preserved and protocol versioned before any scientific change",
     "historical_outputs_preserved": true
   },
-  "protocol_generation_note": "PB-R2A additive protocol v1 frozen after explicit instruction-to-protocol mathematical mapping and production/aggregate code drafting, before any PB-R2A scoring, refitting, pairwise calculation or sufficient-statistic analysis; no training on new target labels and no historical modification"
+  "protocol_generation_note": "PB-R2A additive protocol v2 frozen after Task 1 audit attempt1 job/local run flagged only two audit-script bugs (reversed nesting subset direction and overly strict P08 notes search); only audit script checks were fixed; no scientific scoring settings, tolerances, methods or restrictions changed; audit failure log/receipt preserved privately",
+  "preserved_failure_attempts": [
+    {
+      "attempt": "task1_audit_attempt1",
+      "failure": "audit script self-checks: reversed manifest nesting subset direction (170 false flags) and P08 Kinetics-400 notes-vs-claim search; no scoring executed",
+      "preserved_private": "acmmm-data/paper-b/pbr2a/attempts/audit_attempt1_failed/",
+      "scientific_change": "none; audit script only"
+    }
+  ]
 }
