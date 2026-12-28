@@ -31,6 +31,11 @@ def main():
         v1_preserved = os.path.join(C.PBR1E_STAGE_PUBLIC, "CMJ_PBR1E_PROTOCOL_V1_PRESERVED.json")
         if not os.path.exists(v1_preserved):
             raise RuntimeError("PB-R1E v1 preserved protocol missing")
+        prev_preserved = os.path.join(C.PBR1E_STAGE_PUBLIC,
+                                      f"CMJ_PBR1E_PROTOCOL_V{version - 1}_PRESERVED.json")
+        if not os.path.exists(prev_preserved):
+            import shutil
+            shutil.copyfile(C.PROTOCOL_PATH, prev_preserved)
     if glob.glob(os.path.join(C.PBR1E_PRIVATE, "rotations", "rot*.json")):
         raise RuntimeError("PB-R1E rotation outputs exist before protocol freeze")
     for rel in ("PB_R1E_RESULTS.json", "CMJ_PBR1E_COMPARISON_TABLE.csv",
@@ -113,8 +118,8 @@ def main():
     proto = {
         "schema": f"cmj-pbr1e-protocol-v{version}",
         "protocol_version": version,
-        "supersedes_protocol_sha256": (C.sha256_file(C.PBR1E_STAGE_PUBLIC + "/CMJ_PBR1E_PROTOCOL_V1_PRESERVED.json")
-                                         if version > 1 else None),
+        "supersedes_protocol_sha256": (C.sha256_file(C.PBR1E_STAGE_PUBLIC +
+            f"/CMJ_PBR1E_PROTOCOL_V{version - 1}_PRESERVED.json") if version > 1 else None),
         "pb_r1e_protocol_v1_preserved_sha256": v1_preserved_sha,
         "campaign": "ACM MM 2027 Paper B PB-R1E full-class intercept control and external benchmark qualification",
         "status": "FROZEN_BEFORE_SCORING",
@@ -328,13 +333,24 @@ def main():
             "PB-R1E additive protocol v1 frozen after explicit instruction-to-protocol mathematical mapping and production/aggregate code drafting, before any PB-R1E scoring output; no training or historical modification"
             if version == 1 else
             "PB-R1E additive protocol v2 frozen after v1 scoring attempt job 15561797 failed before any rotation output with AttributeError missing inherited module alias; only the common-module alias export was fixed; scientific settings, maps, targets, tolerances, metrics, bootstrap and restrictions unchanged; failure log preserved privately"
+            if version == 2 else
+            "PB-R1E additive protocol v3 frozen after v2 scoring attempt job 15561804 failed before any rotation output during R1D parity metric comparison because the inherited recursive comparator did not handle the restricted per-class recall list; only the PB-R1E local recursive comparator was fixed to handle list/array entries; scientific settings, maps, targets, offsets, tolerances, metrics, bootstrap and restrictions unchanged; failure logs preserved privately"
         ),
-        "preserved_failure_attempts": ([] if version == 1 else [{
-            "job_id": "15561797", "stage": "worker_rot0_attempt1",
-            "failure": "AttributeError: module pbr1e_common has no attribute B before any rotation output",
-            "preserved_private": "acmmm-data/paper-b/pbr1e/attempts/worker_attempt1_failed/",
-            "scientific_change": "none; common-module alias export only",
-        }]),
+        "preserved_failure_attempts": ([
+            {
+                "job_id": "15561797", "stage": "worker_rot0_attempt1",
+                "failure": "AttributeError: module pbr1e_common has no attribute B before any rotation output",
+                "preserved_private": "acmmm-data/paper-b/pbr1e/attempts/worker_attempt1_failed/",
+                "scientific_change": "none; common-module alias export only",
+            },
+        ] if version >= 2 else []) + ([
+            {
+                "job_id": "15561804", "stage": "worker_rot0_attempt2",
+                "failure": "TypeError inherited metrics comparator expected scalar for restricted_per_class_recall list before any rotation output",
+                "preserved_private": "acmmm-data/paper-b/pbr1e/attempts/worker_attempt2_failed/",
+                "scientific_change": "none; local PB-R1E recursive list/array metric comparator only",
+            },
+        ] if version >= 3 else []),
     }
     C.save_json_atomic(C.PROTOCOL_PATH, proto)
     print(json.dumps({

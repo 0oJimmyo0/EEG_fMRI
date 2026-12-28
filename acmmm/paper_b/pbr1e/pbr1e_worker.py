@@ -36,8 +36,34 @@ def _max_abs(x):
     return float(np.max(np.abs(np.asarray(x, dtype=np.float64))))
 
 
-def _recursive_metrics_check(stored, recomputed, name):
-    return DW.metrics_close_recursive(stored, recomputed, name)
+def _recursive_metrics_check(stored, recomputed, name=""):
+    ok = True
+    maxd = 0.0
+    if isinstance(recomputed, dict):
+        if not isinstance(stored, dict) or set(stored.keys()) != set(recomputed.keys()):
+            return False, float("inf")
+        for k in recomputed:
+            o, d = _recursive_metrics_check(stored[k], recomputed[k], name + "/" + str(k))
+            ok = ok and o
+            maxd = max(maxd, d)
+        return ok, maxd
+    if isinstance(recomputed, (list, tuple, np.ndarray)):
+        if not isinstance(stored, (list, tuple, np.ndarray)) or len(stored) != len(recomputed):
+            return False, float("inf")
+        for i, (sv, rv) in enumerate(zip(stored, recomputed)):
+            o, d = _recursive_metrics_check(sv, rv, name + f"[{i}]")
+            ok = ok and o
+            maxd = max(maxd, d)
+        return ok, maxd
+    if isinstance(recomputed, (int, np.integer)) and not isinstance(recomputed, bool):
+        try:
+            return int(stored) == int(recomputed), 0.0
+        except Exception:
+            return False, float("inf")
+    if isinstance(recomputed, bool):
+        return bool(stored) == bool(recomputed), 0.0
+    d = abs(float(stored) - float(recomputed))
+    return bool(d <= C.TOL_ATOL + C.TOL_RTOL * abs(float(recomputed))), d
 
 
 def main():

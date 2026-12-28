@@ -1,11 +1,11 @@
 {
-  "schema": "cmj-pbr1e-protocol-v2",
-  "protocol_version": 2,
-  "supersedes_protocol_sha256": "13d3e8e02995473d3e47a0b1b73dc4ba72555599afda48e1bfa33ad9d998fa7d",
+  "schema": "cmj-pbr1e-protocol-v3",
+  "protocol_version": 3,
+  "supersedes_protocol_sha256": "4dfeebc99a3b96253acb5b626b9a62d01df1c285eb57d081c3c9cceab246cb19",
   "pb_r1e_protocol_v1_preserved_sha256": "13d3e8e02995473d3e47a0b1b73dc4ba72555599afda48e1bfa33ad9d998fa7d",
   "campaign": "ACM MM 2027 Paper B PB-R1E full-class intercept control and external benchmark qualification",
   "status": "FROZEN_BEFORE_SCORING",
-  "generated_utc": "2026-12-28T20:22:58Z",
+  "generated_utc": "2026-12-28T20:24:08Z",
   "base_head": "8a3d3606abe6479a9616746542971964d48b51be",
   "branch": "codex/acmmm-robust-fusion",
   "repository": "https://github.com/0oJimmyo0/EEG_FMRI",
@@ -286,7 +286,7 @@
   "pinned_code_sha256": {
     "acmmm/paper_b/pbr1e/pbr1e_common.py": "4c2c0f7394ba116c3ceb4c66cdd34660dc5082b879a5b0111ad6bceb6f769f65",
     "acmmm/paper_b/pbr1e/pbr1e_offsets.py": "f0c959936ab726855233d04ec0ed0edfafd60c97c6037701b1e59f46d12a355e",
-    "acmmm/paper_b/pbr1e/pbr1e_worker.py": "7b1deb0854c7c9aa303ab0c18c2f1d03a04d9e1b517e130cc71d00ab92d385c3",
+    "acmmm/paper_b/pbr1e/pbr1e_worker.py": "0b45129a26579cae3bb738cf60df838e520d00e56b4d2e875e3ef1d1f720e48d",
     "acmmm/paper_b/pbr1e/pbr1e_aggregate.py": "2db5c8841338dc5ac2247aeac27ee410ee9df8c40ef56b793cdae27053271aa4",
     "acmmm/paper_b/pbr1d/pbr1d_common.py": "c06dc3a8df30d686df7689b4ddd7cda337d4ea790e4dadbebf44dd752e5ab584",
     "acmmm/paper_b/pbr1d/pbr1d_offsets.py": "37cd9a333c3864c1feb3f587ea1ad0cbc727503e0c4dd32bfa0fd7de37ec53af",
@@ -690,7 +690,7 @@
     "failed_attempts_logged_in": "public job manifest/accounting, private logs/attempts; no overwrite",
     "historical_outputs_preserved": true
   },
-  "protocol_generation_note": "PB-R1E additive protocol v2 frozen after v1 scoring attempt job 15561797 failed before any rotation output with AttributeError missing inherited module alias; only the common-module alias export was fixed; scientific settings, maps, targets, tolerances, metrics, bootstrap and restrictions unchanged; failure log preserved privately",
+  "protocol_generation_note": "PB-R1E additive protocol v3 frozen after v2 scoring attempt job 15561804 failed before any rotation output during R1D parity metric comparison because the inherited recursive comparator did not handle the restricted per-class recall list; only the PB-R1E local recursive comparator was fixed to handle list/array entries; scientific settings, maps, targets, offsets, tolerances, metrics, bootstrap and restrictions unchanged; failure logs preserved privately",
   "preserved_failure_attempts": [
     {
       "job_id": "15561797",
@@ -698,6 +698,13 @@
       "failure": "AttributeError: module pbr1e_common has no attribute B before any rotation output",
       "preserved_private": "acmmm-data/paper-b/pbr1e/attempts/worker_attempt1_failed/",
       "scientific_change": "none; common-module alias export only"
+    },
+    {
+      "job_id": "15561804",
+      "stage": "worker_rot0_attempt2",
+      "failure": "TypeError inherited metrics comparator expected scalar for restricted_per_class_recall list before any rotation output",
+      "preserved_private": "acmmm-data/paper-b/pbr1e/attempts/worker_attempt2_failed/",
+      "scientific_change": "none; local PB-R1E recursive list/array metric comparator only"
     }
   ]
 }
