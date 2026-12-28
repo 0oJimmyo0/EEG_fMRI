@@ -1,0 +1,13 @@
+{
+  "schema": "pbr2b-verifier-erratum-v1",
+  "created_utc": "2026-12-28T23:00:16Z",
+  "frozen_scoring_protocol_unchanged": true,
+  "frozen_scoring_protocol_sha256": "555bb22fe1121da725d96657f51bef3f5949b8216cb02b3e0198784cfbb19732",
+  "scoring_code_or_outputs_changed": false,
+  "attempt1_failed_receipt": "acmmm/paper_b/pbr2b/CMJ_PBR2B_VERIFY_ATTEMPT1_FAILED_RECEIPT.json",
+  "attempt1_failed_check": "task2_indep_metric_parity_rot0_rot8 (max_abs_err=6.478962)",
+  "root_cause": "Standalone verifier _fit_pre_imu omitted the inherited deterministic eigenvector sign flip (max-abs positive) and used sqrt(N-1) / std_floor=1e-8 instead of inherited ddof=0 (G/N) / std_floor=1e-12.",
+  "fix": "Updated only pbr2b_verify.py (_fit_pre_imu/_transform_pca16) to match the documented ddof=0, std_floor=1e-12, max-abs sign flip definition, and explicitly note verifier SHA separately from unchanged frozen v2 scoring code hashes.",
+  "pbr2b_verify_sha256_v2_frozen": "76f165805b6b0a888b0babf8f051e42895a8dcc2c1d9fe6bc03b448406795328",
+  "pbr2b_verify_sha256_corrected": "74174d6b6383e9db6d3e6479e6f184a18df2928288a1c25008133491435305f5"
+}

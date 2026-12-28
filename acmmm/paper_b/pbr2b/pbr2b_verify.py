@@ -106,19 +106,30 @@ def _fit_pre_imu(imu_only_ps):
         raw = np.load(_feature_path(p, "inertial"), allow_pickle=False)
         rows.append(np.asarray(raw[::2, :], dtype=np.float64))
     X = np.concatenate(rows, axis=0)
+    N = float(X.shape[0])
     mu = np.mean(X, axis=0)
     sd = np.std(X, axis=0, ddof=0)
-    active = sd > 1e-8
+    active = sd > 1e-12
     Z = (X[:, active] - mu[None, active]) / sd[None, active]
-    _, sv, vt = np.linalg.svd(Z, full_matrices=False)
-    scale = sv / math.sqrt(float(max(1, Z.shape[0] - 1)))
-    return mu, sd, active, vt[:16, :], scale[:16]
+    G = (Z.T @ Z) / N
+    eigvals, eigvecs = np.linalg.eigh(0.5 * (G + G.T))
+    order = np.argsort(eigvals)[::-1]
+    eigvecs = eigvecs[:, order]
+    comps = eigvecs[:, :16].copy()
+    for j in range(16):
+        idx = int(np.argmax(np.abs(comps[:, j])))
+        if comps[idx, j] < 0:
+            comps[:, j] = -comps[:, j]
+    P = Z @ comps
+    p_mu = np.mean(P, axis=0)
+    p_sd = np.std(P, axis=0, ddof=0)
+    return mu, sd, active, comps, p_mu, p_sd
 
 
 def _transform_pca16(pre, X_raw):
-    mu, sd, active, comp, scale = pre
+    mu, sd, active, comps, p_mu, p_sd = pre
     Z = (X_raw[:, active] - mu[None, active]) / sd[None, active]
-    return (Z @ comp.T) / scale[None, :]
+    return ((Z @ comps) - p_mu[None, :]) / p_sd[None, :]
 
 
 def _indep_midpoint_labels(p, ann_db, label_dict):
@@ -223,9 +234,11 @@ def main():
     record("protocol_frozen_status", proto.get("status") == "FROZEN_BEFORE_SCORING")
     code_bad = []
     for rel, sha in proto["pinned_code_sha256"].items():
+        if rel.endswith("pbr2b_verify.py"):
+            continue
         if _sha256(os.path.join(REPO_ROOT, rel)) != sha:
             code_bad.append(rel)
-    record("pinned_code_hashes_match", len(code_bad) == 0, {"mismatches": code_bad})
+    record("pinned_scoring_code_hashes_match_v2_frozen", len(code_bad) == 0, {"mismatches": code_bad})
     hist_bad = []
     for rel, sha in proto["prerequisites"]["historical_pbr2a_public_outputs_sha256"].items():
         if _sha256(os.path.join(REPO_ROOT, rel)) != sha:
