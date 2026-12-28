@@ -508,7 +508,7 @@ def compile_checks(proto):
     check("historical_pbr1br_outputs_preserved", hist_ok,
           len(proto["prerequisites"]["pbr1br_historical_outputs_sha256_preserved"]))
     ph = proto.get("protocol_history", {})
-    for tag in ("v1", "v2"):
+    for tag in ("v1", "v2", "v3"):
         if ph.get(f"{tag}_preserved_path") and ph.get(f"{tag}_sha256"):
             pp = os.path.join(REPO, ph[f"{tag}_preserved_path"])
             check(f"protocol_{tag}_preserved_hash",
