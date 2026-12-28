@@ -1,0 +1,178 @@
+{
+  "checks": {
+    "block_manifests_valid": true,
+    "common_eval_support": true,
+    "inputs_pins": true,
+    "inventory_and_features": true,
+    "metadata_predictability_audit": true,
+    "packing_optima_independent": true,
+    "public_reports_and_privacy": true,
+    "q_matched_xx_and_sentence": true,
+    "q_primary_support_matrices": true,
+    "receipt_manifest_integrity": true,
+    "tamper_rejection": true,
+    "weighted_resampled_formulas": true
+  },
+  "cpu_s": 44.714994202,
+  "date": "2026-12-27",
+  "details": {
+    "common_eval": {
+      "blocks": 87,
+      "rows": 1392,
+      "states": {
+        "00": 348,
+        "01": 348,
+        "10": 348,
+        "11": 348
+      }
+    },
+    "inputs": {
+      "dataloader_sha": "1f36527467b80897b28dad307e08e85ca65cc71be363d47d40e4a57c442e3d16",
+      "manifest_sha": "27e12281b075d543ea33557ae9fd1b128cbc5b0ad122747809884b52632adb55",
+      "spec_sha": "b84e792aed69935397912f385fa6e4132f32cd08ec261b291227abfbf0da6391",
+      "synib_head": "3f3d3b86b7487a51175fe362e3b911ddd4c06e16"
+    },
+    "inventory_counts": {
+      "development_assess": {
+        "eligible": 752,
+        "n_rows": 878,
+        "unique_audio": 752,
+        "unique_video": 878
+      },
+      "source_assess": {
+        "eligible": 562,
+        "n_rows": 661,
+        "unique_audio": 562,
+        "unique_video": 661
+      },
+      "source_select": {
+        "eligible": 536,
+        "n_rows": 628,
+        "unique_audio": 536,
+        "unique_video": 628
+      },
+      "source_train": {
+        "eligible": 2357,
+        "n_rows": 2753,
+        "unique_audio": 2357,
+        "unique_video": 2753
+      }
+    },
+    "metadata": {
+      "expected_violations": [
+        [
+          "development_assess",
+          0.5,
+          "primary",
+          "intensity_pair"
+        ],
+        [
+          "source_select",
+          0.5,
+          "intensity_XX",
+          "same_sentence"
+        ],
+        [
+          "source_select",
+          0.5,
+          "intensity_XX",
+          "same_sentence_and_intensity"
+        ],
+        [
+          "source_select",
+          0.5,
+          "primary",
+          "sentence_pair"
+        ],
+        [
+          "source_train",
+          0.5,
+          "primary",
+          "sentence_pair"
+        ]
+      ],
+      "recomputed_count": 5,
+      "reported_count": 5
+    },
+    "packing": {
+      "development_assess:all6": {
+        "lp_floor": 89,
+        "manifest": 87,
+        "recomputed": 87
+      },
+      "development_assess:nonNEU": {
+        "lp_floor": 74,
+        "manifest": 72,
+        "recomputed": 72
+      },
+      "source_assess:all6": {
+        "lp_floor": 66,
+        "manifest": 65,
+        "recomputed": 65
+      },
+      "source_assess:nonNEU": {
+        "lp_floor": 54,
+        "manifest": 53,
+        "recomputed": 53
+      },
+      "source_select:all6": {
+        "lp_floor": 62,
+        "manifest": 60,
+        "recomputed": 60
+      },
+      "source_select:nonNEU": {
+        "lp_floor": 52,
+        "manifest": 51,
+        "recomputed": 51
+      },
+      "source_train:all6": {
+        "lp_floor": 278,
+        "manifest": 273,
+        "recomputed": 273
+      },
+      "source_train:nonNEU": {
+        "lp_floor": 230,
+        "manifest": 224,
+        "recomputed": 224
+      }
+    },
+    "q_primary": {
+      "all_recon_rows": true,
+      "supports_checked": 20
+    },
+    "receipt_sha256": "ad2375573f1f45f1857e61dc8468cfe0f46396e56a9acd4f2cdcb6390b5e76be",
+    "sentence_ieo_q_feasible_roles": [
+      "source_train"
+    ],
+    "tampers": {
+      "additive_bound_receipt_tamper": true,
+      "additive_support_tamper": true,
+      "block_same_cell_tamper": true,
+      "duplicate_pair_tamper": true,
+      "inventory_count_tamper": true,
+      "metadata_violation_omitted_tamper": true,
+      "packing_count_tamper": true,
+      "private_manifest_hash_tamper": true,
+      "q_state_label_tamper": true,
+      "receipt_check_tamper": true,
+      "receipt_status_tamper": true,
+      "resampled_ess_tamper": true,
+      "same_recording_tamper": true,
+      "speaker_Hb_tamper": true,
+      "speaker_rule_accuracy_tamper": true,
+      "weighted_ess_tamper": true
+    },
+    "weighted_resampled_supports": 20,
+    "xx_q_feasible_roles": [
+      "source_train",
+      "source_select",
+      "source_assess",
+      "development_assess"
+    ]
+  },
+  "elapsed_s": 43.78469467163086,
+  "feasibility_receipt_sha256": "ad2375573f1f45f1857e61dc8468cfe0f46396e56a9acd4f2cdcb6390b5e76be",
+  "schema_version": "paper_a_a3_9b_verify_receipt_v1",
+  "starting_head": "1c258e480bd253899223cfd0ffa1c042ffc04719",
+  "status": "A3_9B_VERIFY_VERIFIED"
+}

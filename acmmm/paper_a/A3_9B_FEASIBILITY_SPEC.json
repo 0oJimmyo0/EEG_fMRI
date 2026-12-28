@@ -1,0 +1,89 @@
+{
+  "branch": "codex/acmmm-audit",
+  "date": "2026-12-27",
+  "definitions": {
+    "additive_binary_nll_bound": "s(v,a)=f(v)+g(a)+b; weighted binary cross-entropy; every exact-subsample block decomposes into two clip-disjoint K2,2 balanced XOR components whose minimum additive NLL is ln2; weighted full-support rows have zero additive gradient at (f,g,b)=0 and loss ln2, hence convex global minimum ln2; certificate checks zero gradient, loss ln2, and independent numerical minimization >= ln2-tol; additive max accuracy <= 0.75",
+    "block": "two distinct speakers x two distinct emotions x two distinct eligible role-local recordings per speaker-emotion cell (one assigned video source, one assigned audio source); all eight source recordings distinct; eight clipped recordings disjoint across blocks in a disjoint packing; 4x4 video-by-audio cross pairs have four pairs in each ES state and zero same-recording pairs",
+    "clip_parse_regex": "^(?P<speaker>[0-9]+)_(?P<sentence>[A-Z]{3})_(?P<emotion>[A-Z]{3})_(?P<intensity>[A-Z]{2})\\.wav$",
+    "common_balanced_eval": "same fixed development_assess role evaluation support for every q: full 4x4 cross products of all max-disjoint all6 development blocks; equal weights; all four ES states equally represented; role-disjoint from source_train q supports; if a development-role training support is used, its 20-block q subset is separate and the public report flags overlap with maximal eval",
+    "eligible_recording": "role-local clip id having both cached audio and video feature vectors (intersection of role video clip ids and role audio-source clip ids) with manifest-consistent speaker/emotion metadata",
+    "emotions_non_neu": [
+      "HAP",
+      "SAD",
+      "FEA",
+      "DIS",
+      "ANG"
+    ],
+    "emotions_primary": [
+      "NEU",
+      "HAP",
+      "SAD",
+      "FEA",
+      "DIS",
+      "ANG"
+    ],
+    "exact_subsampling_construction": "select B=20 max-packing blocks per role with pairwise-distinct speaker pairs (greedy speaker coverage; all recordings same across all q); for each q assign y=q*B blocks (evenly spaced block ranks, y integer) type B selecting full state matchings 01 and 10 (8 pairs/block), remaining B-y blocks type A selecting full matchings 00 and 11 (8 pairs/block); every block recording appears twice per condition (once in each selected state matching), weights all 1/N with N=8B=160, ESS=N; max scalable exact equal-budget B_max=20*floor(max_blocks/20), N_max=8*B_max",
+    "max_disjoint_blocks": "integer program variables x[spair,epair]>=0 integer for all speaker pairs and emotion pairs whose four cells have >=2 eligible clips; cell capacity floor(n_cell/2); constraints sum_{blocks containing cell} x <= floor(n_cell/2); maximize sum x; LP relaxation upper bound and MILP optimality reported",
+    "metadata_predictability_audit": "row-level metadata-only cues: same_speaker (expected competitor), same_sentence, same_intensity, same_sentence_and_intensity, single-slot speaker/emotion/clip identity, sentence/intensity/speaker pair tokens; report in-sample MLE Bayes accuracy/NLL and leave-one-block-out Laplace-smoothed Bayes accuracy/NLL; flag material nuisance violation if a non-speaker-rule cue has LOBO accuracy > max(q,1-q)+0.03 and LOBO NLL < H_b(q)-0.02, or if a fixed match cue accuracy exceeds max(q,1-q)+0.05; also report exact state-rule identities",
+    "no_neural_probes": true,
+    "nuisance_S": "1 iff audio speaker id differs from video speaker id (speaker mismatch)",
+    "q_definition": "q=P(E!=S)=P(01)+P(10); balanced E and S marginals imply p00=p11=(1-q)/2 and p01=p10=q/2",
+    "q_set": [
+      0.0,
+      0.1,
+      0.25,
+      0.5,
+      1.0
+    ],
+    "resampled_construction": "state-stratified sampling with replacement of N=160 draws (n_s=p_s*N integer) from the full B=20 support's 4B=80 pairs per state; analytic expected ESS = N^2 / sum_s [n_s + n_s(n_s-1)/(4B)]; simple resampling does not guarantee clip-marginal balance; controlled balanced resampling with no duplicates reduces to exact subsampling",
+    "slot_marginals": "per-clip occurrence/weight equality within slot and identical video-vs-audio speaker/emotion/(speaker,emotion) marginals; each clip balanced across E and S labels (exact: equal counts; weighted: equal total weights)",
+    "speaker_rule_certificates": "state-count identities n_s=p_s*N; fixed speaker-mismatch rule predicts E=S with accuracy 1-q; speaker-only Bayes optimal conditional NLL = H_b(q) = -q ln q -(1-q) ln(1-q); speaker-only optimal accuracy = max(q,1-q)",
+    "state_ES": "two-bit state (E,S) in {00,01,10,11}; i.e. tuple (emotion_mismatch, speaker_mismatch)",
+    "strict_sentence_or_intensity_matching": "all eight source recordings in every block share the same sentence token (separate analysis) or the same intensity token (separate analysis); infeasible tokens reported with zero blocks; no relaxation",
+    "target_E": "1 iff audio-source emotion token differs from video emotion token (emotion mismatch); y=E",
+    "weighted_full_support_construction": "same selected B=20 blocks; retain all 16 cross pairs per block (320 rows); state row weight w_state=p_state/(4B); total weight=1; ESS=8B/((1-q)^2+q^2); clip reuse four pairs per recording (positive weight pair count 320 for 0<q<1 and 160 for q in {0,1}); all recordings retain equal positive clip marginal weight"
+  },
+  "outputs": {
+    "private_manifests": "private:paper_a-a3_9b/*.json",
+    "public_receipts": [
+      "receipts/A3_9B_FEASIBILITY_RECEIPT.json",
+      "receipts/A3_9B_VERIFY_RECEIPT.json",
+      "receipts/A3_9B_RESOURCE_ACCOUNTING_RECEIPT.json"
+    ],
+    "public_reports": [
+      "A3_9B_FEASIBILITY_REPORT.md",
+      "A3_9B_FEASIBILITY_TABLES.md",
+      "A3_9B_CONSTRUCTION_CERTIFICATES.md",
+      "A3_9B_LIMITATIONS_AND_BLOCKERS.md",
+      "A3_9B_INDEPENDENT_VERIFICATION_REPORT.md",
+      "A3_9B_FAILURE_LOG.md"
+    ]
+  },
+  "preserved": {
+    "feature_audio_template": "private:paper_a-a1e1a/features/features_v1/audio/{role}_features.npy",
+    "feature_video_template": "private:paper_a-a1e1a/features/features_v1/video/{role}_features.npy",
+    "private_stage_label": "private:paper_a-a3_9b",
+    "protocol_r_role_manifest_private": "private:paper_a-a1e0r2/role_dataset/protocol_r_role_manifest_private_v1.json",
+    "protocol_r_role_manifest_sha256": "27e12281b075d543ea33557ae9fd1b128cbc5b0ad122747809884b52632adb55",
+    "roles": [
+      "source_train",
+      "source_select",
+      "source_assess",
+      "development_assess"
+    ],
+    "seeds": [
+      42,
+      1027,
+      3407,
+      67,
+      666
+    ],
+    "synib_dataloader_sha256": "1f36527467b80897b28dad307e08e85ca65cc71be363d47d40e4a57c442e3d16",
+    "synib_pin": "3f3d3b86b7487a51175fe362e3b911ddd4c06e16"
+  },
+  "roles_and_splits": "preserve frozen A3-8B role membership/speaker partition: source_train=fit, source_select=selection, source_assess=calibration, development_assess=evaluation",
+  "schema_version": "paper_a_a3_9b_feasibility_spec_v1",
+  "scope": "CPU-only metadata/analytical feasibility using existing frozen CREMA-D manifest/feature caches; no training, model forward, outcome scoring, downloads, installs, sealed access, ICME, or Paper B.",
+  "stage": "A3-9B Competing Audiovisual Interaction Feasibility",
+  "starting_head": "1c258e480bd253899223cfd0ffa1c042ffc04719"
+}

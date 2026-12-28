@@ -1,0 +1,13 @@
+# A3-9B Failure Log
+
+All implementation failures/corrections are preserved here. No historical artifact was modified and no training/model forward/new scoring occurred.
+
+1. **Audio-source metadata consistency bug:** initial inventory check compared a donor row's `original_emotion` (the video emotion of that row) against the donor clip's parsed emotion, producing false metadata errors equal to ironic row counts (459/105/110/146) and also failing the array-integrity flag. Root cause: audio-source metadata belongs to the clip with that ID, not to the receiving row; corrected to check speaker on donor rows and clip speaker/emotion against the video row for the same clip ID. Final metadata consistency errors: 0; hash mismatches: 0.
+2. **Role metadata map passed to cue audit:** `support_summary` passed the role-keyed clip map instead of the role-local clip map to `cue_audit`, causing `KeyError` on the first clip ID. Corrected to `clips_meta[role]`; all metadata audits recomputed.
+3. **Undefined `q` in additive numerical helper RNG seed:** `additive_block_numeric` referenced a non-local `q` for the random reinitialization seed. Fixed to a fixed deterministic seed 42; BFGS from zero and two random starts all returned `ln 2`.
+4. **Initial declaration of public manifest leak risk:** the XX matched-q public receipt carried the private `selected_blocks` objects before first run. Fixed by separating private reusable blocks (kept in `private:paper_a-a3_9b/matched_q_supports_intensity_xx_private_v1.json`) from the public aggregate summary; privacy scan confirms no absolute host path/clip lists in public reports/receipts.
+5. **Verifier tamper test hardcoded nonexistent cell:** verifier tamper selected key `1001|HAP` from a block that did not contain it, raising `KeyError`. Corrected to select the actual first cell key; tamper rejected as expected.
+6. **Markdown report line joining:** first report-generation pass concatenated some bullets/headings without blank/newline separation because generator parts lacked trailing newlines. Switched to `write_md` joining every part with explicit newlines; all four public reports regenerated and rechecked.
+7. **Verifier tamper count cleanup:** removed one vacuous placeholder tamper flag (`additive_gradient_tamper` that always evaluated true) so all reported tamper tests are substantive; final verifier run rejected 16/16 mutations and passed 12/12 checks.
+
+**Findings, not bugs:** five material metadata-only predictability violations were retained and reported explicitly; strict sentence/intensity infeasibilities and weighted/resampled ESS differences were retained as factual feasibility blockers rather than relaxed. No historical A3-8A–G/A3-9A artifact was overwritten.
