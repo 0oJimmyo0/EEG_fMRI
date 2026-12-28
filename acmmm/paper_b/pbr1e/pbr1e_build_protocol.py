@@ -36,12 +36,14 @@ def main():
         if not os.path.exists(prev_preserved):
             import shutil
             shutil.copyfile(C.PROTOCOL_PATH, prev_preserved)
-    if glob.glob(os.path.join(C.PBR1E_PRIVATE, "rotations", "rot*.json")):
+    if glob.glob(os.path.join(C.PBR1E_PRIVATE, "rotations", "rot*.json")) and version < 4:
         raise RuntimeError("PB-R1E rotation outputs exist before protocol freeze")
     for rel in ("PB_R1E_RESULTS.json", "CMJ_PBR1E_COMPARISON_TABLE.csv",
                 "CMJ_PBR1E_BENCHMARK_QUALIFICATION.json",
                 "CMJ_PBR1E_BENCHMARK_QUALIFICATION_MATRIX.csv",
                 "PB_R1E_REPORT.md"):
+        if version >= 4 and rel.startswith("CMJ_PBR1E_BENCHMARK_QUALIFICATION"):
+            continue
         if os.path.exists(os.path.join(C.PUBLIC_ROOT, rel)):
             raise RuntimeError(f"PB-R1E public output exists before freeze: {rel}")
     code_files = [
@@ -120,6 +122,8 @@ def main():
         "protocol_version": version,
         "supersedes_protocol_sha256": (C.sha256_file(C.PBR1E_STAGE_PUBLIC +
             f"/CMJ_PBR1E_PROTOCOL_V{version - 1}_PRESERVED.json") if version > 1 else None),
+        "worker_protocol_sha256": (C.sha256_file(C.PBR1E_STAGE_PUBLIC + "/CMJ_PBR1E_PROTOCOL_V3_PRESERVED.json")
+                                    if version >= 4 else None),
         "pb_r1e_protocol_v1_preserved_sha256": v1_preserved_sha,
         "campaign": "ACM MM 2027 Paper B PB-R1E full-class intercept control and external benchmark qualification",
         "status": "FROZEN_BEFORE_SCORING",
@@ -335,6 +339,8 @@ def main():
             "PB-R1E additive protocol v2 frozen after v1 scoring attempt job 15561797 failed before any rotation output with AttributeError missing inherited module alias; only the common-module alias export was fixed; scientific settings, maps, targets, tolerances, metrics, bootstrap and restrictions unchanged; failure log preserved privately"
             if version == 2 else
             "PB-R1E additive protocol v3 frozen after v2 scoring attempt job 15561804 failed before any rotation output during R1D parity metric comparison because the inherited recursive comparator did not handle the restricted per-class recall list; only the PB-R1E local recursive comparator was fixed to handle list/array entries; scientific settings, maps, targets, offsets, tolerances, metrics, bootstrap and restrictions unchanged; failure logs preserved privately"
+            if version == 3 else
+            "PB-R1E additive protocol v4 frozen after v3 scoring workers succeeded (17 rotations, 64 cells each, 0 F failures) and aggregate attempt job 15561844 failed in transition-key sorting before writing any public aggregate output because direct-comparator keys used None instead of an empty teacher string; only PB-R1E aggregate sorting key normalization was fixed; worker code and 17 rotation artifacts remain v3 protocol scoring artifacts and are accepted as worker_protocol_sha256=V3; no scientific settings, maps, targets, offsets, metrics, tolerances, bootstrap or restrictions changed"
         ),
         "preserved_failure_attempts": ([
             {
@@ -350,7 +356,14 @@ def main():
                 "preserved_private": "acmmm-data/paper-b/pbr1e/attempts/worker_attempt2_failed/",
                 "scientific_change": "none; local PB-R1E recursive list/array metric comparator only",
             },
-        ] if version >= 3 else []),
+        ] if version >= 3 else []) + ([
+            {
+                "job_id": "15561844", "stage": "aggregate_attempt1",
+                "failure": "TypeError transition key tuple sorting compared None and str before any public aggregate output",
+                "preserved_private": "acmmm-data/paper-b/pbr1e/attempts/aggregate_attempt1_failed/",
+                "scientific_change": "none; direct transition key teacher field changed from None to empty string; worker outputs v3 retained",
+            },
+        ] if version >= 4 else []),
     }
     C.save_json_atomic(C.PROTOCOL_PATH, proto)
     print(json.dumps({

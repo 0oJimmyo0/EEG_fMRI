@@ -23,7 +23,7 @@ def _parse_transition_key(key):
     if len(parts) == 4 and "minus" in parts[3]:
         return (parts[0], parts[1], parts[2], parts[3])
     if len(parts) == 3 and "minus" in parts[2]:
-        return (parts[0], None, parts[1], parts[2])
+        return (parts[0], "", parts[1], parts[2])
     raise RuntimeError(f"bad transition key {key}")
 
 
@@ -31,10 +31,11 @@ def main():
     t0 = time.perf_counter()
     proto = C.verify_protocol()
     proto_sha = C.sha256_file(C.PROTOCOL_PATH)
+    worker_proto_sha = proto.get("worker_protocol_sha256") or proto_sha
     rotations = {}
     for r in range(C.N_ROTATIONS):
         rd = C.load_json(os.path.join(C.PBR1E_PRIVATE, "rotations", f"rot{r}.json"))
-        if rd.get("rotation") != r or rd.get("protocol_sha256") != proto_sha:
+        if rd.get("rotation") != r or rd.get("protocol_sha256") != worker_proto_sha:
             raise RuntimeError(f"rotation metadata mismatch {r}")
         if not rd["f_summary"]["all_accepted"]:
             raise RuntimeError(f"F offset failure in rotation {r}: {rd['f_failures']}")
@@ -377,6 +378,7 @@ def main():
         "schema": "pbr1e-public-results-v1",
         "generated_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
         "protocol_sha256": proto_sha,
+        "worker_protocol_sha256": worker_proto_sha,
         "pbr1d_protocol_sha256": C.PBR1D_PROTOCOL_SHA,
         "pbr1cr_protocol_sha256": C.PBR1CR_PROTOCOL_SHA,
         "base_head": proto["base_head"],
