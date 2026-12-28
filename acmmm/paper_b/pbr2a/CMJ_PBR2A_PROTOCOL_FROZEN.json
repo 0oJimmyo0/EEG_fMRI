@@ -1,13 +1,16 @@
 {
-  "schema": "cmj-pbr2a-protocol-v5",
-  "protocol_version": 5,
-  "supersedes_protocol_sha256": "a03f5bb5aefcb11f39d6d30d7bb61ecd0adc2030f406fe9157ba089788f01d7c",
+  "schema": "cmj-pbr2a-protocol-v6",
+  "protocol_version": 6,
+  "supersedes_protocol_sha256": "7b71aa9b2f515119cc51d6b554ac0d7146c9970a6ee2566620128525a0e40441",
   "worker_protocol_sha256": "a03f5bb5aefcb11f39d6d30d7bb61ecd0adc2030f406fe9157ba089788f01d7c",
   "pb_r2a_protocol_v1_preserved_sha256": "9d4b91af352cfa52286b3ecead8c2efab5bf1686a38c1ea881cc79a8264508b5",
   "pb_r2a_protocol_v2_preserved_sha256": "a03f5bb5aefcb11f39d6d30d7bb61ecd0adc2030f406fe9157ba089788f01d7c",
+  "pb_r2a_protocol_v3_preserved_sha256": "c4c68cb4d8b5a7b0cfe7c31ff456bb0c0ef7f7b984a6e4046433f846e4777eb5",
+  "pb_r2a_protocol_v4_preserved_sha256": "0c959c7ff428e0e40f1771d8ea1aa5a74862bbcea47f7bcc264279635e6c3334",
+  "pb_r2a_protocol_v5_preserved_sha256": "7b71aa9b2f515119cc51d6b554ac0d7146c9970a6ee2566620128525a0e40441",
   "campaign": "ACM MM 2027 Paper B PB-R2A foundational audit and sufficient-statistic feasibility",
   "status": "FROZEN_BEFORE_SCORING",
-  "generated_utc": "2026-12-28T22:13:49Z",
+  "generated_utc": "2026-12-28T22:14:38Z",
   "base_head": "04bcc040a7253469e3522de4bcd1fba2318c0ab3",
   "branch": "codex/acmmm-robust-fusion",
   "repository": "https://github.com/0oJimmyo0/EEG_FMRI",
@@ -651,7 +654,7 @@
     "material_defect_policy": "Task 1 audit failure halts dependent scoring; other failures preserved and protocol versioned before any scientific change",
     "historical_outputs_preserved": true
   },
-  "protocol_generation_note": "PB-R2A additive protocol v3 frozen after pairwise worker attempt1 failed before any rotation output because its A/C/F invariance check incorrectly required F foreground logits equal to A; mathematically F adds class-specific constants and preserves pairwise raw-score ranks/ties/AUROC only (A/C logits exact; A/F pairwise score shift constant per pair). Only the pairwise worker/aggregate invariance check was corrected to verify tie-aware AUROC invariance within 1e-12 plus synthetic tie test; scientific settings, targets, metrics, tolerances and resources unchanged. Reg/suff workers already running under v2 preserved protocol write v2 or v3 rotation protocol SHA; aggregates accept {v2,v3} with identical scientific code/settings.",
+  "protocol_generation_note": "PB-R2A additive protocol v6 frozen after preserving the complete v1-v5 chain and fixing Task4 sufficient-worker key-order (srep,cond) only plus reporting/aggregate acceptance of all preserved protocol-chain hashes; scoring workers v2-v6 share identical scientific settings/targets/metrics/tolerances; all failed attempts preserved privately; no outcome/target-label selection or method change",
   "preserved_failure_attempts": [
     {
       "attempt": "task1_audit_attempt1",
@@ -664,6 +667,24 @@
       "failure": "pairwise worker job array failed before any rotation output: invariance check incorrectly required F foreground logits equal A; F preserves pairwise AUROC via constant per-pair score shift",
       "preserved_private": "acmmm-data/paper-b/pbr2a/attempts/pairwise_attempt1_failed/",
       "scientific_change": "none; pairwise invariance verification corrected; no scoring settings changed"
+    },
+    {
+      "attempt": "task4_sufficient_attempt1_rot0",
+      "failure": "sufficient worker rotation0 existing-cell check KeyError swapped (srep,cond) key order; no rotation0 output; rotations1-16 completed under v4",
+      "preserved_private": "acmmm-data/paper-b/pbr2a/attempts/sufficient_attempt1_rot0_failed/",
+      "scientific_change": "none; sufficient worker key order fix only"
+    },
+    {
+      "attempt": "task4_sufficient_attempt2_rot0_after_v4",
+      "failure": "v4 build did not include sufficient-worker key-order patch; rot0 failed again with key order KeyError; v5/v6 fixes code and aggregate chain acceptance",
+      "preserved_private": "acmmm-data/paper-b/pbr2a/attempts/sufficient_attempt2_rot0_failed/",
+      "scientific_change": "none; sufficient worker key order only"
+    },
+    {
+      "attempt": "pre_reg_parity_local_attempt1",
+      "failure": "local pre-scoring algebra check used 7 rows with n=180 label; corrected test used matching row counts; no model output/scoring executed",
+      "preserved_private": "acmmm-data/paper-b/pbr2a/attempts/pre_reg_parity_attempt1_failed/",
+      "scientific_change": "none; check script only"
     }
   ]
 }
