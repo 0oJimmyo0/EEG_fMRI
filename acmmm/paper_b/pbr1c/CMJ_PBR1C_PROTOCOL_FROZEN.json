@@ -1,8 +1,8 @@
 {
-  "schema": "cmj-pbr1c-protocol-v2",
+  "schema": "cmj-pbr1c-protocol-v3",
   "campaign": "ACM MM 2027 Paper B PB-R1C teacher transferability diagnostics",
   "status": "FROZEN_BEFORE_SCORING",
-  "generated_utc": "2026-12-28T02:32:57Z",
+  "generated_utc": "2026-12-28T02:36:01Z",
   "base_head": "e54318b9a1c112296bb10099de0c646f262c3401",
   "branch": "codex/acmmm-robust-fusion",
   "repository": "https://github.com/0oJimmyo0/EEG_FMRI",
@@ -73,11 +73,12 @@
       "acmmm/paper_b/pbr1br/pbr1br_common_v2.py": "68ebc0841671a1538a25716ef0757e99ad8cd9de9d41548624f3e5cb0fe0cde5",
       "acmmm/paper_b/pbr1br/pbr1br_solver_v2.py": "5b38c636583a5443c355e7c5d2d2a336fb1c5cf6b86420da2141b481cb1a0193"
     },
-    "pbr1c_v1_protocol_sha256": "6a9c62b019de0917b11af12c61d0e4c398ad70c83f4c867fb635f3aedf0783a6"
+    "pbr1c_v1_protocol_sha256": "6a9c62b019de0917b11af12c61d0e4c398ad70c83f4c867fb635f3aedf0783a6",
+    "pbr1c_v2_protocol_sha256": "2a769b14ef97a1297c4f85f5d45425bc3f2759acdc98c4c113bb6f3a59494a06"
   },
   "pinned_code_sha256": {
     "acmmm/paper_b/pbr1c/pbr1c_common_v2.py": "e96dfec85bd2756740bd8388068f0ca0a000e986b704c421f4fdb66f8bd2f0fd",
-    "acmmm/paper_b/pbr1c/pbr1c_teacher_audit_v2.py": "30ce39cbbeb1b9c3afe8fb3d78d80072eebb2ee4b2c3096b1d1048af82b845cb",
+    "acmmm/paper_b/pbr1c/pbr1c_teacher_audit_v3.py": "ed4af75ed4577e63628046fe7cdca8320eade69ebf138b71b7e27c6cbb0c042f",
     "acmmm/paper_b/pbr1c/pbr1c_worker_v2.py": "7e88d6ac0dc29d2fafe3e5e10d539fb9bb94737baca89bc43dab0330a152fcd3",
     "acmmm/paper_b/pbr1c/pbr1c_aggregate_v2.py": "534267ad9ca21ac080e35ca63b909decfed6ebdfe1c0b15c2b0d702216935515",
     "acmmm/paper_b/pbr1a/pbr1a_common.py": "baccf4a5aef315ff33fa2e106e1e52b32f9e3455c4f4c85a64923b6b80170169",
@@ -99,11 +100,12 @@
     "pca32_standardized": "top-32 centered PCA scores divided by unpaired-pool component std ddof=0",
     "preprocessing_fit_only_on": "5 labeled video-only participants (role video_labeled) visual pool; no anchor/eval features fit statistics",
     "teacher_training_objective": "sklearn LogisticRegression C=1.0 solver=lbfgs max_iter=1000 tol=1e-4 class_weight=balanced fit_intercept=True; objective (0.5*||W||^2 + C*sum_i sw_i*CE_i)/(C*sum_i sw_i); balanced class weights sw_c = n_source/(19*count_c); sampled video-only rows pooled",
-    "reused_maps": "native and pca16_standardized official teacher maps = verified PB-R1A maps copied exactly; independent refit under inherited sklearn config tol=1e-4 is recorded as a diagnostic because re-run stopping variation can exceed strict map tolerance",
-    "new_maps": "pca16_unscaled and pca32_standardized fit with inherited sklearn LogisticRegression C=1 tol=1e-4 class_weight=balanced config in Task1, saved, and independently refit-verified"
+    "reused_maps": "native and pca16_standardized official teacher maps = verified PB-R1A maps copied exactly (originally converged under max_iter=1000); independent refit under max_iter=3000, tol=1e-4 is recorded as diagnostic",
+    "new_maps": "pca16_unscaled and pca32_standardized fit with inherited sklearn LogisticRegression C=1 tol=1e-4 class_weight=balanced config with max_iter=3000 in Task1, saved, and independently refit-verified",
+    "teacher_optimizer_iteration_budget": "sklearn lbfgs max_iter=3000 in v3 (raised from inherited 1000 after attempt2 rot4/5 pca16_unscaled reached iteration limit; objective/C/weights/tol unchanged)"
   },
   "teacher_audit": {
-    "training": "record n_iter, convergence flag, classes, coefficient norm/max, raw balanced-weighted L2-loss objective and raw gradient inf/L2 norm, sklearn-scaled objective/gradient; inherited native/PCA16-standardized official maps are PB-R1A maps with strict PB-R1A map/prediction parity and diagnostic refit differences explicitly recorded; new pca16_unscaled/pca32_standardized maps are fitted under inherited sklearn config; audit explicitly reports inherited sklearn tol=1e-4 stopping behavior; strict 1e-8 applies to new soft-distillation student solver fits",
+    "training": "record n_iter, convergence flag, classes, coefficient norm/max, raw balanced-weighted L2-loss objective and raw gradient inf/L2 norm, sklearn-scaled objective/gradient; all teacher fits use sklearn LogisticRegression C=1 tol=1e-4 class_weight=balanced fit_intercept=True with max_iter=3000 (v3 convergence budget); inherited native/PCA16-standardized official maps are PB-R1A maps with strict PB-R1A map/prediction parity and diagnostic refit differences recorded; new pca16_unscaled/pca32_standardized maps are fitted and must converge; audit explicitly reports inherited sklearn tol=1e-4 stopping behavior (raw gradient not forced to 1e-8 for teacher logistic training); strict 1e-8 applies to new soft-distillation student solver fits",
     "weighting": "class counts/weights per rotation, background vs foreground weight, weight min/max/mean/sum, all-19 class support",
     "scaling": "per-rotation active dims/rank/singular values top32, explained variance ratios, component scales, PCA unscaled/standardized covariance condition numbers, pca16 prefix parity vs PB-R1A preprocessing summary, native mean/scale ranges",
     "probabilities": "source labeled video-only pool and privileged eval-video macro/foreground F1, balanced accuracy, accuracy, NLL, Brier, entropy, background mass, predicted background fraction, ECE-10bin; selected-anchor unlabeled soft/hard background and entropy diagnostics; anchor background logit means",
@@ -243,7 +245,7 @@
   "independent_verification": {
     "checker": "acmmm/paper_b/pbr1c/pbr1c_verify.py (standalone; no production pbr1a/pbr1b/pbr1br/pbr1c imports)",
     "stages": {
-      "task1": "teacher audit: protocol pins/history; independent preprocessing/scaling parity; class-weight audit; inherited native/PCA16-standardized official map/prediction/hash parity against PB-R1A; strict independent refit parity for new pca16_unscaled and pca32_standardized maps; inherited-map refit diagnostic recorded; independent objective/gradient/probability metrics, source-crossfit temperature folds, selected-anchor background-logit means/shifts and public teacher audit aggregate",
+      "task1": "teacher audit: protocol pins/history; independent preprocessing/scaling parity; class-weight audit; inherited native/PCA16-standardized official map/prediction/hash parity against PB-R1A; strict independent refit parity (max_iter=3000,tol=1e-4) for new pca16_unscaled and pca32_standardized maps; inherited-map refit diagnostic recorded; independent objective/gradient/probability metrics, source-crossfit temperature folds, selected-anchor background-logit means/shifts and public teacher audit aggregate",
       "task2": "frozen-before-scoring protocol check; solver self-check/objective-gradient finite differences; new teacher fit metadata/weights/scaling/probabilities; strict grad<=1e-8 metadata check",
       "task3": "all rotation scoring artifacts: counts, model-map prediction reconstruction exact, probability metrics, matched shuffled identities, reused PB-R1B-R parity, independent KKT objective/gradient <=1e-8 for all new fits, independent reference solver replay, teacher eval-variant metrics",
       "task4": "aggregate tables/contrasts/CIs/bootstrap/teacher-student residual advantages/interactions, CSV consistency, privacy, resource caps, historical-preservation"
@@ -275,7 +277,7 @@
     "failed_attempts_logged_in": "public job manifest/accounting, private logs/attempts; no overwrite",
     "historical_outputs_preserved": true
   },
-  "protocol_generation_note": "v2 additive PB-R1C protocol frozen after preserved teacher-attempt1 failure and partial-output cleanup, before any teacher audit aggregate or student scoring output; v1 protocol and failure logs preserved; historical PB-R1B-R outputs hashed",
+  "protocol_generation_note": "v3 additive PB-R1C protocol frozen after preserving teacher-attempt1 and attempt2 failures and partial outputs, before any teacher audit aggregate or student scoring; v1/v2 protocols preserved; historical PB-R1B-R outputs hashed",
   "freeze_head_before_v2_commit": "543f52a9649cdd07bb0af2267d880e6d458983b7",
   "protocol_history": {
     "v1_preserved_path": "acmmm/paper_b/pbr1c/CMJ_PBR1C_PROTOCOL_V1_PRESERVED.json",
@@ -293,7 +295,23 @@
       "acmmm/paper_b/pbr1br/pbr1br_solver_v2.py": "5b38c636583a5443c355e7c5d2d2a336fb1c5cf6b86420da2141b481cb1a0193"
     },
     "v1_teacher_attempt1_failure_preserved": true,
-    "v2_reason": "teacher-audit attempt1 failed on strict inherited-map sklearn refit parity; v2 reuses verified PB-R1A native/PCA16-standardized official maps with refit recorded as diagnostic, keeps new teacher maps fitted/verified strictly, and fixes diagnostic probability metric field names before any PB-R1C scoring"
+    "v2_reason": "teacher-audit attempt1 failed on strict inherited-map sklearn refit parity; v2 reuses verified PB-R1A native/PCA16-standardized official maps with refit recorded as diagnostic, keeps new teacher maps fitted/verified strictly, and fixes diagnostic probability metric field names before any PB-R1C scoring",
+    "v2_preserved_path": "acmmm/paper_b/pbr1c/CMJ_PBR1C_PROTOCOL_V2_PRESERVED.json",
+    "v2_sha256": "2a769b14ef97a1297c4f85f5d45425bc3f2759acdc98c4c113bb6f3a59494a06",
+    "v2_freeze_commit": "a68aea93494aebe3447770b3875ad9a24c581ac3",
+    "v2_code_sha256": {
+      "acmmm/paper_b/pbr1c/pbr1c_common_v2.py": "e96dfec85bd2756740bd8388068f0ca0a000e986b704c421f4fdb66f8bd2f0fd",
+      "acmmm/paper_b/pbr1c/pbr1c_teacher_audit_v2.py": "30ce39cbbeb1b9c3afe8fb3d78d80072eebb2ee4b2c3096b1d1048af82b845cb",
+      "acmmm/paper_b/pbr1c/pbr1c_worker_v2.py": "7e88d6ac0dc29d2fafe3e5e10d539fb9bb94737baca89bc43dab0330a152fcd3",
+      "acmmm/paper_b/pbr1c/pbr1c_aggregate_v2.py": "534267ad9ca21ac080e35ca63b909decfed6ebdfe1c0b15c2b0d702216935515",
+      "acmmm/paper_b/pbr1a/pbr1a_common.py": "baccf4a5aef315ff33fa2e106e1e52b32f9e3455c4f4c85a64923b6b80170169",
+      "acmmm/paper_b/pbr1a/pbr1a_preprocess.py": "1c7c80562319ebd01fdeaf7431bd82b6d8c2dad281a86f07b1cc74773a6bd832",
+      "acmmm/paper_b/pbr1a/pbr1a_core.py": "b13c07e4a07b1256a8e96473c8c73c115fa23b14030189ef37266c284a3552d5",
+      "acmmm/paper_b/pbr1br/pbr1br_common_v2.py": "68ebc0841671a1538a25716ef0757e99ad8cd9de9d41548624f3e5cb0fe0cde5",
+      "acmmm/paper_b/pbr1br/pbr1br_solver_v2.py": "5b38c636583a5443c355e7c5d2d2a336fb1c5cf6b86420da2141b481cb1a0193"
+    },
+    "v2_teacher_attempt2_failure_preserved": true,
+    "v3_reason": "teacher attempt2 pca16_unscaled rotations 4 and 5 did not reach sklearn tol=1e-4 within inherited max_iter=1000; v3 raises teacher lbfgs max_iter to 3000 with identical objective/C/tol/weights/features and preserves no tolerance relaxation"
   },
   "teacher_attempt1_failure": {
     "job_id": "15550865",
@@ -333,5 +351,49 @@
     "new teacher representations pca16_unscaled and pca32_standardized still fit in Task1 and verified by strict independent refit parity",
     "corrected diagnostic metric field names: mean_max_prob, add predicted_background_fraction and true_background_fraction to probability metrics",
     "no changes to teacher sklearn config, objective, grid, transformations, splits, seeds, solver, metrics definitions, bootstrap, tolerances, or resource caps"
+  ],
+  "freeze_head_before_v3_commit": "a68aea93494aebe3447770b3875ad9a24c581ac3",
+  "teacher_attempt2_failure": {
+    "job_id": "15550931",
+    "array": "0-16",
+    "state": "PARTIAL_THEN_DELETED_NO_SCORING",
+    "failed_rotations": [
+      4,
+      5
+    ],
+    "completed_rotations_discarded": [
+      0,
+      1,
+      2,
+      3,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+    ],
+    "failure": "pca16_unscaled teacher sklearn LogisticRegression lbfgs max_iter=1000 reached iteration limit (n_iter=1000) on rotations 4 and 5 before tol=1e-4; other rotations completed. Diagnostic refits with max_iter=3000 converged at 1126/1231 iterations with sklearn-scaled gradients 7.76e-5/9.46e-5 <=1e-4; no tolerance relaxation",
+    "diagnostic_max_iter3000_evidence": {
+      "rot4_pca16_unscaled_n_iter": 1126,
+      "rot4_scaled_grad_inf": 7.7605e-05,
+      "rot5_pca16_unscaled_n_iter": 1231,
+      "rot5_scaled_grad_inf": 9.4613e-05
+    },
+    "preserved_private_path": "pbr1c/attempts/teacher_attempt2_failed/",
+    "preserved_logs_count": 17,
+    "partial_teacher_outputs_discarded_before_v3": true,
+    "no_teacher_audit_aggregate_or_student_scoring_written": true,
+    "failure_counted_in_resources": true
+  },
+  "protocol_v3_changes": [
+    "teacher logistic regression lbfgs max_iter raised 1000 -> 3000 for convergence to inherited tol=1e-4; C=1, solver=lbfgs, tol=1e-4, class_weight=balanced, fit_intercept=True unchanged",
+    "native/PCA16-standardized official maps still reused from PB-R1A; refit diagnostic uses max_iter=3000",
+    "no changes to teacher representations, objective, features, splits, seeds, student solver, probability variants, metrics definitions, bootstrap, grid, tolerances, or resource caps"
   ]
 }

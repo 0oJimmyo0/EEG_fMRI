@@ -508,10 +508,12 @@ def compile_checks(proto):
     check("historical_pbr1br_outputs_preserved", hist_ok,
           len(proto["prerequisites"]["pbr1br_historical_outputs_sha256_preserved"]))
     ph = proto.get("protocol_history", {})
-    if ph.get("v1_preserved_path") and ph.get("v1_sha256"):
-        v1p = os.path.join(REPO, ph["v1_preserved_path"])
-        check("protocol_v1_preserved_hash", os.path.isfile(v1p) and sha256_file(v1p) == ph["v1_sha256"],
-              ph.get("v1_sha256"))
+    for tag in ("v1", "v2"):
+        if ph.get(f"{tag}_preserved_path") and ph.get(f"{tag}_sha256"):
+            pp = os.path.join(REPO, ph[f"{tag}_preserved_path"])
+            check(f"protocol_{tag}_preserved_hash",
+                  os.path.isfile(pp) and sha256_file(pp) == ph[f"{tag}_sha256"],
+                  ph.get(f"{tag}_sha256"))
     import ast
     tree = ast.parse(open(__file__, "r", encoding="utf-8").read())
     imports = set()
@@ -563,7 +565,7 @@ def stage1(proto):
     check("teacher_audit_passed", audit.get("passed") is True and audit.get("status") == "PASSED")
     labels = load_labels()
     official_ok = True; new_refit_ok = True; map_hash_ok = True; pred_supervised_ok = True
-    old_diag_recorded_ok = True
+    old_diag_recorded_ok = True; training_cfg_ok = True
     max_w_err = 0.0; max_b_err = 0.0
     max_old_refit_w_diag = 0.0; max_old_refit_b_diag = 0.0
     metrics_ok = True; max_metric_err = 0.0
@@ -627,7 +629,7 @@ def stage1(proto):
         for rep in TEACHERS:
             X = np.concatenate([transform_teacher_rep(pre, transform_native(pre, raw), rep) for raw in pool_raw], axis=0)
             X_by_rep[rep] = X
-            clf = LogisticRegression(C=1.0, solver="lbfgs", max_iter=1000, tol=1e-4,
+            clf = LogisticRegression(C=1.0, solver="lbfgs", max_iter=3000, tol=1e-4,
                                      class_weight="balanced", fit_intercept=True).fit(X, y_source)
             Wf = clf.coef_; bf = clf.intercept_
             Ws = np.asarray(tm[f"W__{rep}"], dtype=np.float64)
@@ -635,6 +637,13 @@ def stage1(proto):
             mh = hashlib.sha256(Ws.tobytes() + bs.tobytes()).hexdigest()
             if mh != rd["teachers"][rep]["map_sha256"]:
                 map_hash_ok = False
+            tcfg = rd["teachers"][rep]["training"].get("config", {})
+            if not (tcfg.get("C") == 1.0 and tcfg.get("solver") == "lbfgs" and
+                    int(tcfg.get("max_iter", -1)) == 3000 and float(tcfg.get("tol", -1)) == 1e-4 and
+                    tcfg.get("class_weight") == "balanced" and tcfg.get("fit_intercept") is True and
+                    rd["teachers"][rep]["training"].get("converged") is True and
+                    rd["teachers"][rep]["training"].get("classes_all19") is True):
+                training_cfg_ok = False
             if rep in ("native", "pca16_standardized"):
                 stored_rep = "native" if rep == "native" else "pca16"
                 W_old = np.asarray(p1a_models[f"W__supervised_video_{stored_rep}"], dtype=np.float64)
@@ -772,6 +781,8 @@ def stage1(proto):
           official_ok and pred_supervised_ok and map_hash_ok)
     check("stage1_new_teacher_refit_parity_strict", new_refit_ok,
           {"max_W_diff": max_w_err, "max_b_diff": max_b_err})
+    check("stage1_teacher_training_config_and_convergence", training_cfg_ok,
+          {"expected_max_iter": 3000, "expected_tol": 1e-4})
     check("stage1_inherited_teacher_refit_diagnostic_recorded",
           old_diag_recorded_ok,
           {"max_recomputed_refit_diff_W": max_old_refit_w_diag,
