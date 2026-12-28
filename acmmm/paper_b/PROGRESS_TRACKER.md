@@ -1,4 +1,16 @@
-# PROGRESS_TRACKER.md — ACM MM Paper B PB-R1C-R (COMPLETE — VERIFIED; stop after PB-R1C-R)
+# PROGRESS_TRACKER.md — ACM MM Paper B PB-R1D (COMPLETE — VERIFIED; stop after PB-R1D)
+**Stage:** PB-R1D teacher-side versus post-hoc adjustment mechanism identification (exploratory), development cohort `sbj_1..17`, CPU-only.
+**Status:** **PB_R1D_COMPLETE_VERIFIED**; protocol v1 SHA `e8902adda11b1888457d0ffad4e1d3990427a4fc768f3b3e9d98fb29436079b3`, freeze commit `b7bacec`; base head `9ae02cd`; inherited PB-R1C-R/PB-R1C/PB-R1B-R/PB-R1A deterministic env/maps/manifests/metrics/bootstrap preserved; historical public/private outputs byte-preserved.
+| Task | Required work | Status | Evidence |
+|---|---|---|---|
+| 1. Instruction mapping/reconstruction | Map steps 1–5 to frozen protocol; reconstruct original/corrected logits and teacher deltas; verify historical parity; reuse existing fits | COMPLETE | protocol frozen before scoring; `1,088` original + `1,088` corrected predictions exact, metric diff `0.0`; teacher delta max diff `1.11e-16`/residual `8.60e-16`; task1 `22/22` VERIFIED |
+| 2. Post-hoc controls A–E | Arms A unmodified, B teacher scalar delta on student BG logit, C/D offsets matching corrected-teacher/corrected-student anchor mean BG prob, E retrained corrected student; offset residual `<=1e-10`; B–D foreground invariance; no labels/eval fit leakage | COMPLETE | 48 offset metadata entries/rotation; max offset residual `1.50e-15`; B–D foreground max abs diff 0, pairwise diff 0, foreground-only argmax disagreements 0, restricted probs exact; task2 `23/23` VERIFIED |
+| 3. Restricted/continuous metrics/transitions | Restricted foreground 18-class metrics/recall/ranking/transitions separately from continuous 19-class/BG/AUROC/AUPRC/coverage; all budgets/representations | COMPLETE | 80 cell keys; 64 transition groups; 64 contrasts ×29 metrics; `1,152` per-class recall contrast changes; CSV `8,080` rows/`1,796,759` B; results JSON `2,770,748` B; task3 `29/29` VERIFIED |
+| 4. Paired bootstrap/final closeout | E−A/B/C/D paired 10,000-draw CIs, primary 10m native/PCA16 plus all-pair; independent reconstruction, accounting, report, commit/push/remote | COMPLETE | task4 `23/23` VERIFIED; primary restricted macro-F1 E−A/B/C/D `+.0108` all CIs >0; all-pair 19-class macro-F1 E−A `+.0369/+.0791/-.0500/-.0776`; CPU `~0.49`/10 core-h, private `~21.43 MB`/2GiB, public `~5.09 MB`/12MB; final receipt verified |
+
+**Preserved failures:** aggregate attempt1 job `15561462` failed in CSV-only iteration after writing complete results JSON/private participant means; failure log preserved; reporting-only CSV writer produced CSV from frozen results JSON without changing estimates; all verification stages passed; no tolerance relaxation/scoring change after failure. No target-label tuning, outcome selection or date selection.
+---
+# PROGRESS_TRACKER.md — ACM MM Paper B PB-R1C-R (COMPLETE — VERIFIED; preserved; superseded by PB-R1D)
 **Stage:** PB-R1C-R background probability matching correction (exploratory), development cohort `sbj_1..17`, CPU-only.
 **Status:** **PB_R1C_R_COMPLETE_VERIFIED**; protocol v1 SHA `efd038b65ae93ee0f899233880f0c94798f68e7cffb055e1c9da08a1918be41d`, freeze commit `3131ce1`; base head `33386c59...`; historical PB-R1C v6 outputs/private dependencies preserved byte-identical; erratum `CMJ_PBR1CR_BACKGROUND_MATCH_ERRATUM.json`.
 | Task | Required work | Status | Evidence |

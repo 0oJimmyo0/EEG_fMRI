@@ -1,0 +1,8 @@
+# PB-R1D Source Matrix
+
+- **Frozen protocol/code pins:** `acmmm/paper_b/pbr1d/CMJ_PBR1D_PROTOCOL_FROZEN.json`; production `pbr1d_common.py`, `pbr1d_offsets.py`, `pbr1d_worker.py`, `pbr1d_aggregate.py` pinned at freeze commit `b7bacec...`; inheritance from PB-R1C-R/PB-R1C/PB-R1B-R/PB-R1A deterministic environment, splits, manifests, maps, metrics, bootstrap and information restrictions.
+- **Instruction mapping:** frozen protocol `instruction_to_protocol_map` maps steps 1–5 explicitly: reconstruction/reuse, arms A–E, restricted foreground vs continuous 19-class separation, E−A/B/C/D paired bootstrap contrasts with primary diagnostic native teacher/PCA16 student/10m uniform and all-pair reported separately, independent verification.
+- **No retraining:** PB-R1D reconstructs logits from existing PB-R1B-R original maps and PB-R1C-R corrected maps; post-hoc controls B–D use selected-anchor IMU/video-only offset fitting; no evaluation observations or target labels used for offsets.
+- **Historical preservation:** PB-R1C-R public outputs and private maps/metadata, PB-R1C teacher maps, PB-R1B-R private maps/predictions hashed and checked unchanged; no historical artifacts overwritten.
+- **Reporting-only CSV fix:** aggregate attempt1 failed after writing complete results JSON/private means in a CSV-iteration typo; `pbr1d_write_csv.py` generated CSV from the completed results JSON without changing any estimate.
+- **Private storage:** rotation JSON, participant means, logs and failed attempts only under `/panfs/accrepfs.vampire/data/neurogroup/mingyangjiang/EEGxPlore/acmmm-data/paper-b/pbr1d`. Public files are public-safe aggregate results/code/report/receipts only.
