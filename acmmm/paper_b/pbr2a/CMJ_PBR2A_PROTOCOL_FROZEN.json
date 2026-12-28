@@ -1,11 +1,13 @@
 {
-  "schema": "cmj-pbr2a-protocol-v2",
-  "protocol_version": 2,
-  "supersedes_protocol_sha256": "9d4b91af352cfa52286b3ecead8c2efab5bf1686a38c1ea881cc79a8264508b5",
+  "schema": "cmj-pbr2a-protocol-v3",
+  "protocol_version": 3,
+  "supersedes_protocol_sha256": "a03f5bb5aefcb11f39d6d30d7bb61ecd0adc2030f406fe9157ba089788f01d7c",
+  "worker_protocol_sha256": "a03f5bb5aefcb11f39d6d30d7bb61ecd0adc2030f406fe9157ba089788f01d7c",
   "pb_r2a_protocol_v1_preserved_sha256": "9d4b91af352cfa52286b3ecead8c2efab5bf1686a38c1ea881cc79a8264508b5",
+  "pb_r2a_protocol_v2_preserved_sha256": "a03f5bb5aefcb11f39d6d30d7bb61ecd0adc2030f406fe9157ba089788f01d7c",
   "campaign": "ACM MM 2027 Paper B PB-R2A foundational audit and sufficient-statistic feasibility",
   "status": "FROZEN_BEFORE_SCORING",
-  "generated_utc": "2026-12-28T22:10:06Z",
+  "generated_utc": "2026-12-28T22:12:52Z",
   "base_head": "04bcc040a7253469e3522de4bcd1fba2318c0ab3",
   "branch": "codex/acmmm-robust-fusion",
   "repository": "https://github.com/0oJimmyo0/EEG_FMRI",
@@ -452,12 +454,12 @@
   "pinned_code_sha256": {
     "acmmm/paper_b/pbr2a/pbr2a_common.py": "d8445bf257b1bb5d295f9707581ff87201aabcc9c559107d0fc8b83b1f19c62e",
     "acmmm/paper_b/pbr2a/pbr2a_audit.py": "128ad9e8bf1d42f5a2f72554661a232f1dd828799f89180da3f48e1b1f44647d",
-    "acmmm/paper_b/pbr2a/pbr2a_pairwise_worker.py": "683b5fd6c608591d8b8c3e611cc512542b156a7c588515c862a62853911a331d",
-    "acmmm/paper_b/pbr2a/pbr2a_pairwise_aggregate.py": "65c27be8bc6b8cf702ae321d19c2804c862bac621944a0c626a152d54cd8218b",
+    "acmmm/paper_b/pbr2a/pbr2a_pairwise_worker.py": "38d5c15e745ba89b3afa36e0b474fb0f24cf98cd59dbf5df4a59cb8486cf9f92",
+    "acmmm/paper_b/pbr2a/pbr2a_pairwise_aggregate.py": "b18f07b031cc0d841481d2471cf7f8b585de1ea2e59d77fa5734c60e9b58de7b",
     "acmmm/paper_b/pbr2a/pbr2a_reg_worker.py": "2135a99001b7ee47b7f6076675572dfd77053af7c5ff89dc43723f109d17bd31",
-    "acmmm/paper_b/pbr2a/pbr2a_reg_aggregate.py": "ecca0293c3eed63e72457daeedd161430144b3e1f868c901f55a52429482f108",
+    "acmmm/paper_b/pbr2a/pbr2a_reg_aggregate.py": "9281b384c78b9f12e51b62444a8c5c3a37a4fc68ff9be3ef07d7a2e1e7610678",
     "acmmm/paper_b/pbr2a/pbr2a_sufficient_worker.py": "dde3748e9389c699a35486f3c29223b5ddc05c6083d0225cdb633d1a2fbe88c6",
-    "acmmm/paper_b/pbr2a/pbr2a_sufficient_aggregate.py": "83625b3a6b8751785d270be89cd3fcf8128eb7ce1998a8bfb480b6e88480d4cc",
+    "acmmm/paper_b/pbr2a/pbr2a_sufficient_aggregate.py": "c3d27707ef721dbe33840260ab4cf63fbabe27b1ab877eac13d8177909291fe1",
     "acmmm/paper_b/pbr1a/pbr1a_common.py": "baccf4a5aef315ff33fa2e106e1e52b32f9e3455c4f4c85a64923b6b80170169",
     "acmmm/paper_b/pbr1a/pbr1a_preprocess.py": "1c7c80562319ebd01fdeaf7431bd82b6d8c2dad281a86f07b1cc74773a6bd832",
     "acmmm/paper_b/pbr1a/pbr1a_core.py": "b13c07e4a07b1256a8e96473c8c73c115fa23b14030189ef37266c284a3552d5",
@@ -649,13 +651,19 @@
     "material_defect_policy": "Task 1 audit failure halts dependent scoring; other failures preserved and protocol versioned before any scientific change",
     "historical_outputs_preserved": true
   },
-  "protocol_generation_note": "PB-R2A additive protocol v2 frozen after Task 1 audit attempt1 job/local run flagged only two audit-script bugs (reversed nesting subset direction and overly strict P08 notes search); only audit script checks were fixed; no scientific scoring settings, tolerances, methods or restrictions changed; audit failure log/receipt preserved privately",
+  "protocol_generation_note": "PB-R2A additive protocol v3 frozen after pairwise worker attempt1 failed before any rotation output because its A/C/F invariance check incorrectly required F foreground logits equal to A; mathematically F adds class-specific constants and preserves pairwise raw-score ranks/ties/AUROC only (A/C logits exact; A/F pairwise score shift constant per pair). Only the pairwise worker/aggregate invariance check was corrected to verify tie-aware AUROC invariance within 1e-12 plus synthetic tie test; scientific settings, targets, metrics, tolerances and resources unchanged. Reg/suff workers already running under v2 preserved protocol write v2 or v3 rotation protocol SHA; aggregates accept {v2,v3} with identical scientific code/settings.",
   "preserved_failure_attempts": [
     {
       "attempt": "task1_audit_attempt1",
       "failure": "audit script self-checks: reversed manifest nesting subset direction (170 false flags) and P08 Kinetics-400 notes-vs-claim search; no scoring executed",
       "preserved_private": "acmmm-data/paper-b/pbr2a/attempts/audit_attempt1_failed/",
       "scientific_change": "none; audit script only"
+    },
+    {
+      "attempt": "task2_pairwise_attempt1",
+      "failure": "pairwise worker job array failed before any rotation output: invariance check incorrectly required F foreground logits equal A; F preserves pairwise AUROC via constant per-pair score shift",
+      "preserved_private": "acmmm-data/paper-b/pbr2a/attempts/pairwise_attempt1_failed/",
+      "scientific_change": "none; pairwise invariance verification corrected; no scoring settings changed"
     }
   ]
 }

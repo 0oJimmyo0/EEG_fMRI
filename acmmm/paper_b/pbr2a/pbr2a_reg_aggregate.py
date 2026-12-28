@@ -31,6 +31,11 @@ def main():
     t0 = time.perf_counter()
     proto = C.verify_protocol()
     proto_sha = C.sha256_file(C.PROTOCOL_PATH)
+    allowed_worker_shas = {proto_sha}
+    if proto.get("worker_protocol_sha256"):
+        allowed_worker_shas.add(proto["worker_protocol_sha256"])
+    if proto.get("pb_r2a_protocol_v2_preserved_sha256"):
+        allowed_worker_shas.add(proto["pb_r2a_protocol_v2_preserved_sha256"])
     cell_units = collections.defaultdict(lambda: collections.defaultdict(list))
     new_rotations = {}
     for r in range(C.N_ROTATIONS):
@@ -42,7 +47,7 @@ def main():
                 for p, met in cell["metrics_by_participant"].items():
                     cell_units[key][p].append(met)
         rd_new = C.load_json(os.path.join(C.PBR2A_PRIVATE, "reg", f"rot{r}.json"))
-        if rd_new.get("protocol_sha256") != proto_sha or int(rd_new.get("rotation", -1)) != r:
+        if rd_new.get("protocol_sha256") not in allowed_worker_shas or int(rd_new.get("rotation", -1)) != r:
             raise RuntimeError(f"reg rotation metadata mismatch {r}")
         new_rotations[r] = rd_new
         for cell in rd_new["cells"]:
@@ -231,6 +236,7 @@ def main():
         "schema": "pbr2a-regularization-results-v1",
         "generated_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
         "protocol_sha256": proto_sha,
+        "accepted_worker_protocol_sha256": sorted(allowed_worker_shas),
         "base_head": proto["base_head"],
         "stage": "PB-R2A Task 3 regularization confound",
         "analysis_status": "exploratory; no hyperparameter search/selection",

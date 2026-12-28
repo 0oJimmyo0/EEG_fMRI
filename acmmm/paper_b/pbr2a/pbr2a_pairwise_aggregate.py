@@ -21,6 +21,11 @@ def main():
     t0 = time.perf_counter()
     proto = C.verify_protocol()
     proto_sha = C.sha256_file(C.PROTOCOL_PATH)
+    allowed_worker_shas = {proto_sha}
+    if proto.get("worker_protocol_sha256"):
+        allowed_worker_shas.add(proto["worker_protocol_sha256"])
+    if proto.get("pb_r2a_protocol_v2_preserved_sha256"):
+        allowed_worker_shas.add(proto["pb_r2a_protocol_v2_preserved_sha256"])
     # Load historical PB-R1E rotation cells and pairwise rotation records
     cell_units = collections.defaultdict(lambda: collections.defaultdict(list))
     pair_units = collections.defaultdict(lambda: collections.defaultdict(list))
@@ -28,6 +33,7 @@ def main():
     invariance_all = True
     max_fg_diff = 0.0
     max_pair_diff = 0.0
+    max_auc_diff_F = 0.0
     max_auc_eq_err = 0.0
     tie_pairs_total = 0
     for r in range(C.N_ROTATIONS):
@@ -38,14 +44,15 @@ def main():
             for p, met in cell["metrics_by_participant"].items():
                 cell_units[key][p].append(met)
         pw = C.load_json(os.path.join(C.PBR2A_PRIVATE, "pairwise", f"rot{r}.json"))
-        if pw.get("protocol_sha256") != proto_sha or int(pw.get("rotation", -1)) != r:
+        if pw.get("protocol_sha256") not in allowed_worker_shas or int(pw.get("rotation", -1)) != r:
             raise RuntimeError(f"pairwise rotation metadata mismatch {r}")
         inv = pw["invariance"]
-        invariance_all = (invariance_all and inv["A_C_F_foreground_logits_exact"] and
-                          inv["A_C_F_pairwise_differences_exact"] and
-                          inv["A_C_F_pairwise_auc_exact_including_ties"])
-        max_fg_diff = max(max_fg_diff, float(inv["max_foreground_abs_diff"]))
-        max_pair_diff = max(max_pair_diff, float(inv["max_pairwise_abs_diff"]))
+        invariance_all = (invariance_all and inv["A_C_F_pairwise_auc_invariant_within_1e-12_including_ties"] and
+                          inv["synthetic_tie_aware_offset_invariance_passed"] and
+                          inv["A_C_foreground_logits_exact"])
+        max_fg_diff = max(max_fg_diff, float(inv["max_foreground_abs_diff_C"]))
+        max_pair_diff = max(max_pair_diff, float(inv["max_foreground_abs_diff_F"]))
+        max_auc_diff_F = max(max_auc_diff_F, float(inv["max_abs_auc_diff_F"]))
         tie_pairs_total += int(inv["tie_pairs_checked_A"])
         for k, rec in pw["participant_records"].items():
             cond, trep, srep, p = k.split("|")
@@ -235,6 +242,7 @@ def main():
         "schema": "pbr2a-pairwise-results-v1",
         "generated_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
         "protocol_sha256": proto_sha,
+        "accepted_worker_protocol_sha256": sorted(allowed_worker_shas),
         "base_head": proto["base_head"],
         "stage": "PB-R2A Task 2 omitted pairwise foreground AUROC diagnostics and shared-index identities",
         "analysis_status": "all pairwise_auroc and shared-index bootstrap analyses exploratory",
@@ -259,8 +267,9 @@ def main():
         },
         "invariance_checks": {
             "all_A_C_F_exact": bool(invariance_all and max_auc_ACF == 0.0),
-            "max_foreground_abs_diff": float(max_fg_diff),
-            "max_pairwise_abs_diff": float(max_pair_diff),
+            "max_foreground_abs_diff_C": float(max_fg_diff),
+            "max_foreground_abs_diff_F": float(max_pair_diff),
+            "max_abs_pairwise_auc_diff_F": float(max_auc_diff_F),
             "max_abs_pairwise_auc_ACF_diff": float(max_auc_ACF),
             "tie_pairs_checked_A_total": int(tie_pairs_total),
         },

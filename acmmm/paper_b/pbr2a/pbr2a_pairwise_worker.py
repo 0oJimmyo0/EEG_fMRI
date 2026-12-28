@@ -68,11 +68,22 @@ def main():
     pairs = [(a, b) for a in range(1, C.NUM_CLASSES) for b in range(a + 1, C.NUM_CLASSES)]
     participant_records = {}
     invariance_ok = True
-    invariance_max_fg_diff = 0.0
-    invariance_max_pair_diff = 0.0
+    max_fg_diff_C = 0.0
+    max_fg_diff_F = 0.0
+    max_pair_shift_constancy_F = 0.0
+    max_auc_diff_C = 0.0
+    max_auc_diff_F = 0.0
     invariance_auc_checks = 0
-    tie_pairs_checked = 0
+    tie_pairs_checked_A = 0
+    tie_pairs_checked_F = 0
     max_abs_logit_offset_check = 0.0
+    # Synthetic tie-aware invariance test (constant class offsets preserve rank/ties)
+    tie_scores_A = np.array([1.0, 1.0, 0.0, 0.0], dtype=np.float64)
+    tie_y = np.array([True, False, True, False])
+    tie_scores_F = tie_scores_A + 3.7
+    tie_scores_C = tie_scores_A
+    tie_test_ok = (C.tie_aware_auc(tie_scores_A, tie_y) == C.tie_aware_auc(tie_scores_C, tie_y) ==
+                   C.tie_aware_auc(tie_scores_F, tie_y) == 0.5)
     total_valid_pairs_sum = 0
     total_possible_pairs = 0
     for cond in C.CONDITIONS:
@@ -96,21 +107,18 @@ def main():
                     zE = eval_imu[srep][p] @ WE.T + bE[None, :]
                     zC = zA.copy(); zC[:, 0] += deltaC
                     zF = zA + dF[None, :]
-                    # Exact foreground invariance checks (A/C/F)
+                    # A vs C: class-0-only offset preserves foreground logits exactly.
+                    # A vs F: full-class constant offsets shift raw pair scores by a
+                    # pair-specific constant; rank order/ties/tie-aware AUROC invariant.
                     fgA = zA[:, 1:]; fgC = zC[:, 1:]; fgF = zF[:, 1:]
-                    if not (np.array_equal(fgA, fgC) and np.array_equal(fgA, fgF)):
+                    if not np.array_equal(fgA, fgC):
                         invariance_ok = False
-                    invariance_max_fg_diff = max(invariance_max_fg_diff,
-                                                float(np.max(np.abs(fgC - fgA))),
-                                                float(np.max(np.abs(fgF - fgA))))
+                    max_fg_diff_C = max(max_fg_diff_C, float(np.max(np.abs(fgC - fgA))))
+                    max_fg_diff_F = max(max_fg_diff_F, float(np.max(np.abs(fgF - fgA))))
                     pairA = fgA[:, :, None] - fgA[:, None, :]
                     pairC = fgC[:, :, None] - fgC[:, None, :]
-                    pairF = fgF[:, :, None] - fgF[:, None, :]
-                    if not (np.array_equal(pairA, pairC) and np.array_equal(pairA, pairF)):
+                    if not np.array_equal(pairA, pairC):
                         invariance_ok = False
-                    invariance_max_pair_diff = max(invariance_max_pair_diff,
-                                                   float(np.max(np.abs(pairC - pairA))),
-                                                   float(np.max(np.abs(pairF - pairA))))
                     # offset application exact relative to expected addition
                     max_abs_logit_offset_check = max(
                         max_abs_logit_offset_check,
@@ -121,6 +129,7 @@ def main():
                     arm_aucs = {}
                     valid_mask = []
                     tie_pair_count_A = 0
+                    tie_pair_count_F = 0
                     for a, b in pairs:
                         mask = (y == a) | (y == b)
                         pos = (y == a)
@@ -134,14 +143,17 @@ def main():
                         scores["C"] = zC[mask, a] - zC[mask, b]
                         scores["E"] = zE[mask, a] - zE[mask, b]
                         scores["F"] = zF[mask, a] - zF[mask, b]
-                        if not (np.array_equal(scores["A"], scores["C"]) and np.array_equal(scores["A"], scores["F"])):
+                        if not np.array_equal(scores["A"], scores["C"]):
                             invariance_ok = False
-                            invariance_max_pair_diff = max(
-                                invariance_max_pair_diff,
-                                float(np.max(np.abs(scores["C"] - scores["A"]))),
-                                float(np.max(np.abs(scores["F"] - scores["A"]))))
                         if np.unique(scores["A"]).size < scores["A"].size:
                             tie_pair_count_A += 1
+                        if np.unique(scores["F"]).size < scores["F"].size:
+                            tie_pair_count_F += 1
+                        shiftF = scores["F"] - scores["A"]
+                        shift_err = float(np.ptp(shiftF))
+                        max_pair_shift_constancy_F = max(max_pair_shift_constancy_F, shift_err)
+                        if shift_err > 1e-12:
+                            invariance_ok = False
                         pos_mask = pos[mask]
                         for arm in C.ARMS_PAIRWISE:
                             auc = C.tie_aware_auc(scores[arm], pos_mask)
@@ -152,9 +164,14 @@ def main():
                     by_pair = {arm: {(a, b): auc for a, b, auc in arm_aucs.get(arm, [])} for arm in C.ARMS_PAIRWISE}
                     valid_pair_keys = list(by_pair["A"].keys())
                     for k in valid_pair_keys:
-                        if not (by_pair["C"][k] == by_pair["A"][k] and by_pair["F"][k] == by_pair["A"][k]):
+                        dc = abs(by_pair["C"][k] - by_pair["A"][k])
+                        df = abs(by_pair["F"][k] - by_pair["A"][k])
+                        max_auc_diff_C = max(max_auc_diff_C, dc)
+                        max_auc_diff_F = max(max_auc_diff_F, df)
+                        if dc > 1e-12 or df > 1e-12:
                             invariance_ok = False
-                    tie_pairs_checked += tie_pair_count_A
+                    tie_pairs_checked_A += tie_pair_count_A
+                    tie_pairs_checked_F += tie_pair_count_F
                     p_rec = {
                         "condition_key": cond, "teacher_representation": trep,
                         "student_representation": srep, "participant": p,
@@ -181,8 +198,8 @@ def main():
                     total_valid_pairs_sum += int(sum(valid_mask))
                     total_possible_pairs += len(pairs)
     p1br_models.close(); p1cr_models.close()
-    if not invariance_ok or invariance_max_fg_diff != 0.0 or invariance_max_pair_diff != 0.0:
-        raise RuntimeError("A/C/F foreground invariance failed")
+    if not invariance_ok or max_fg_diff_C != 0.0 or max_fg_diff_F == 0.0 or not tie_test_ok:
+        raise RuntimeError("A/C/F pairwise AUROC invariance failed")
     result = {
         "schema": "pbr2a-pairwise-rotation-v1",
         "rotation": int(rotation),
@@ -193,13 +210,19 @@ def main():
         "n_pairs": len(pairs),
         "participant_records": participant_records,
         "invariance": {
-            "A_C_F_foreground_logits_exact": True,
-            "A_C_F_pairwise_differences_exact": True,
-            "A_C_F_pairwise_auc_exact_including_ties": bool(invariance_ok),
-            "max_foreground_abs_diff": float(invariance_max_fg_diff),
-            "max_pairwise_abs_diff": float(invariance_max_pair_diff),
+            "A_C_foreground_logits_exact": bool(max_fg_diff_C == 0.0),
+            "A_C_pairwise_scores_exact": bool(max_fg_diff_C == 0.0),
+            "A_F_foreground_logits_shift_constant_note": "F adds class-specific constants; foreground logits not equal, pairwise raw score shift constant per pair",
+            "A_C_F_pairwise_auc_invariant_within_1e-12_including_ties": bool(invariance_ok and tie_test_ok),
+            "synthetic_tie_aware_offset_invariance_passed": bool(tie_test_ok),
+            "max_foreground_abs_diff_C": float(max_fg_diff_C),
+            "max_foreground_abs_diff_F": float(max_fg_diff_F),
+            "max_pairwise_shift_constancy_error_F": float(max_pair_shift_constancy_F),
+            "max_abs_auc_diff_C": float(max_auc_diff_C),
+            "max_abs_auc_diff_F": float(max_auc_diff_F),
             "auc_equality_checks": int(invariance_auc_checks),
-            "tie_pairs_checked_A": int(tie_pairs_checked),
+            "tie_pairs_checked_A": int(tie_pairs_checked_A),
+            "tie_pairs_checked_F": int(tie_pairs_checked_F),
             "max_abs_logit_offset_application_check": float(max_abs_logit_offset_check),
         },
         "coverage": {

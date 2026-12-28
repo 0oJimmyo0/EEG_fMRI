@@ -146,12 +146,16 @@ def main():
     pb1br_public = pbr1cr_proto["prerequisites"]["historical_pbr1br_public_outputs_sha256_preserved"]
     head = old_proto["base_head"] if old_proto is not None else os.popen(f"git -C {C.REPO_ROOT} rev-parse HEAD").read().strip()
     v1_preserved = os.path.join(C.PBR2A_STAGE_PUBLIC, "CMJ_PBR2A_PROTOCOL_V1_PRESERVED.json")
+    v2_preserved = os.path.join(C.PBR2A_STAGE_PUBLIC, "CMJ_PBR2A_PROTOCOL_V2_PRESERVED.json")
 
     proto = {
         "schema": f"cmj-pbr2a-protocol-v{version}",
         "protocol_version": version,
-        "supersedes_protocol_sha256": (C.sha256_file(v1_preserved) if version > 1 else None),
+        "supersedes_protocol_sha256": (C.sha256_file(
+            v2_preserved if version >= 3 else v1_preserved) if version > 1 else None),
+        "worker_protocol_sha256": (C.sha256_file(v2_preserved) if version >= 3 and os.path.isfile(v2_preserved) else None),
         "pb_r2a_protocol_v1_preserved_sha256": (C.sha256_file(v1_preserved) if os.path.isfile(v1_preserved) else None),
+        "pb_r2a_protocol_v2_preserved_sha256": (C.sha256_file(v2_preserved) if os.path.isfile(v2_preserved) else None),
         "campaign": "ACM MM 2027 Paper B PB-R2A foundational audit and sufficient-statistic feasibility",
         "status": "FROZEN_BEFORE_SCORING",
         "generated_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
@@ -331,13 +335,24 @@ def main():
             "PB-R2A additive protocol v1 frozen after explicit instruction-to-protocol mathematical mapping and production/aggregate code drafting, before any PB-R2A scoring, refitting, pairwise calculation or sufficient-statistic analysis; no training on new target labels and no historical modification"
             if version == 1 else
             "PB-R2A additive protocol v2 frozen after Task 1 audit attempt1 job/local run flagged only two audit-script bugs (reversed nesting subset direction and overly strict P08 notes search); only audit script checks were fixed; no scientific scoring settings, tolerances, methods or restrictions changed; audit failure log/receipt preserved privately"
+            if version == 2 else
+            "PB-R2A additive protocol v3 frozen after pairwise worker attempt1 failed before any rotation output because its A/C/F invariance check incorrectly required F foreground logits equal to A; mathematically F adds class-specific constants and preserves pairwise raw-score ranks/ties/AUROC only (A/C logits exact; A/F pairwise score shift constant per pair). Only the pairwise worker/aggregate invariance check was corrected to verify tie-aware AUROC invariance within 1e-12 plus synthetic tie test; scientific settings, targets, metrics, tolerances and resources unchanged. Reg/suff workers already running under v2 preserved protocol write v2 or v3 rotation protocol SHA; aggregates accept {v2,v3} with identical scientific code/settings."
         ),
-        "preserved_failure_attempts": ([] if version == 1 else [{
-            "attempt": "task1_audit_attempt1",
-            "failure": "audit script self-checks: reversed manifest nesting subset direction (170 false flags) and P08 Kinetics-400 notes-vs-claim search; no scoring executed",
-            "preserved_private": "acmmm-data/paper-b/pbr2a/attempts/audit_attempt1_failed/",
-            "scientific_change": "none; audit script only",
-        }]),
+        "preserved_failure_attempts": ([
+            {
+                "attempt": "task1_audit_attempt1",
+                "failure": "audit script self-checks: reversed manifest nesting subset direction (170 false flags) and P08 Kinetics-400 notes-vs-claim search; no scoring executed",
+                "preserved_private": "acmmm-data/paper-b/pbr2a/attempts/audit_attempt1_failed/",
+                "scientific_change": "none; audit script only",
+            },
+        ] if version >= 2 else []) + ([
+            {
+                "attempt": "task2_pairwise_attempt1",
+                "failure": "pairwise worker job array failed before any rotation output: invariance check incorrectly required F foreground logits equal A; F preserves pairwise AUROC via constant per-pair score shift",
+                "preserved_private": "acmmm-data/paper-b/pbr2a/attempts/pairwise_attempt1_failed/",
+                "scientific_change": "none; pairwise invariance verification corrected; no scoring settings changed",
+            },
+        ] if version >= 3 else []),
     }
     C.save_json_atomic(C.PROTOCOL_PATH, proto)
     print(json.dumps({
