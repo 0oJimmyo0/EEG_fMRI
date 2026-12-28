@@ -18,6 +18,12 @@ for _p in (PBR1D_STAGE_PUBLIC, HERE):
         sys.path.insert(0, _p)
 import pbr1d_common as D  # noqa: E402
 import pbr1d_offsets as DO  # noqa: E402
+# Re-export inherited modules used by PB-R1E production code.
+PC = D.PC
+PM = D.PM
+B = D.B
+A = D.A
+PR = D.PR
 
 PBR1E_PRIVATE = os.path.join(D.PC.PAPER_B_PRIVATE, "pbr1e")
 PBR1D_PRIVATE = D.PBR1D_PRIVATE

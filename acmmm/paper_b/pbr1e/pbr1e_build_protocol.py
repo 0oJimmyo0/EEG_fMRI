@@ -2,6 +2,7 @@
 """Generate frozen additive PB-R1E protocol before any PB-R1E execution."""
 from __future__ import annotations
 
+import argparse
 import glob
 import json
 import os
@@ -15,8 +16,21 @@ import pbr1e_common as C  # noqa: E402
 
 
 def main():
-    if os.path.exists(C.PROTOCOL_PATH):
-        raise RuntimeError("PB-R1E protocol already exists; version instead of overwrite")
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--version", type=int, default=1)
+    args = ap.parse_args()
+    version = int(args.version)
+    old_proto = None
+    if version == 1:
+        if os.path.exists(C.PROTOCOL_PATH):
+            raise RuntimeError("PB-R1E protocol already exists; version instead of overwrite")
+    else:
+        if not os.path.exists(C.PROTOCOL_PATH):
+            raise RuntimeError("PB-R1E existing protocol missing for versioning")
+        old_proto = C.load_json(C.PROTOCOL_PATH)
+        v1_preserved = os.path.join(C.PBR1E_STAGE_PUBLIC, "CMJ_PBR1E_PROTOCOL_V1_PRESERVED.json")
+        if not os.path.exists(v1_preserved):
+            raise RuntimeError("PB-R1E v1 preserved protocol missing")
     if glob.glob(os.path.join(C.PBR1E_PRIVATE, "rotations", "rot*.json")):
         raise RuntimeError("PB-R1E rotation outputs exist before protocol freeze")
     for rel in ("PB_R1E_RESULTS.json", "CMJ_PBR1E_COMPARISON_TABLE.csv",
@@ -92,10 +106,16 @@ def main():
     pbr1d_proto = C.load_json(C.PBR1D_PROTOCOL_PATH)
     pb1br_public = pbr1cr_proto["prerequisites"]["historical_pbr1br_public_outputs_sha256_preserved"]
     pbr1c_proto = C.load_json(C.PBR1C_PROTOCOL_PATH)
-    head = os.popen(f"git -C {C.REPO_ROOT} rev-parse HEAD").read().strip()
+    head = old_proto["base_head"] if old_proto is not None else os.popen(f"git -C {C.REPO_ROOT} rev-parse HEAD").read().strip()
+    v1_preserved_path = os.path.join(C.PBR1E_STAGE_PUBLIC, "CMJ_PBR1E_PROTOCOL_V1_PRESERVED.json")
+    v1_preserved_sha = C.sha256_file(v1_preserved_path) if os.path.isfile(v1_preserved_path) else None
 
     proto = {
-        "schema": "cmj-pbr1e-protocol-v1",
+        "schema": f"cmj-pbr1e-protocol-v{version}",
+        "protocol_version": version,
+        "supersedes_protocol_sha256": (C.sha256_file(C.PBR1E_STAGE_PUBLIC + "/CMJ_PBR1E_PROTOCOL_V1_PRESERVED.json")
+                                         if version > 1 else None),
+        "pb_r1e_protocol_v1_preserved_sha256": v1_preserved_sha,
         "campaign": "ACM MM 2027 Paper B PB-R1E full-class intercept control and external benchmark qualification",
         "status": "FROZEN_BEFORE_SCORING",
         "generated_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
@@ -304,7 +324,17 @@ def main():
             "failed_attempts_logged_in": "public job manifest/accounting, private logs/attempts; no overwrite",
             "historical_outputs_preserved": True,
         },
-        "protocol_generation_note": "PB-R1E additive protocol v1 frozen after explicit instruction-to-protocol mathematical mapping and production/aggregate code drafting, before any PB-R1E scoring output; no training or historical modification",
+        "protocol_generation_note": (
+            "PB-R1E additive protocol v1 frozen after explicit instruction-to-protocol mathematical mapping and production/aggregate code drafting, before any PB-R1E scoring output; no training or historical modification"
+            if version == 1 else
+            "PB-R1E additive protocol v2 frozen after v1 scoring attempt job 15561797 failed before any rotation output with AttributeError missing inherited module alias; only the common-module alias export was fixed; scientific settings, maps, targets, tolerances, metrics, bootstrap and restrictions unchanged; failure log preserved privately"
+        ),
+        "preserved_failure_attempts": ([] if version == 1 else [{
+            "job_id": "15561797", "stage": "worker_rot0_attempt1",
+            "failure": "AttributeError: module pbr1e_common has no attribute B before any rotation output",
+            "preserved_private": "acmmm-data/paper-b/pbr1e/attempts/worker_attempt1_failed/",
+            "scientific_change": "none; common-module alias export only",
+        }]),
     }
     C.save_json_atomic(C.PROTOCOL_PATH, proto)
     print(json.dumps({
