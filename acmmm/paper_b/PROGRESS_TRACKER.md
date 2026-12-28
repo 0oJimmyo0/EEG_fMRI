@@ -1,3 +1,15 @@
+# PROGRESS_TRACKER.md — ACM MM Paper B PB-R1C-R (COMPLETE — VERIFIED; stop after PB-R1C-R)
+**Stage:** PB-R1C-R background probability matching correction (exploratory), development cohort `sbj_1..17`, CPU-only.
+**Status:** **PB_R1C_R_COMPLETE_VERIFIED**; protocol v1 SHA `efd038b65ae93ee0f899233880f0c94798f68e7cffb055e1c9da08a1918be41d`, freeze commit `3131ce1`; base head `33386c59...`; historical PB-R1C v6 outputs/private dependencies preserved byte-identical; erratum `CMJ_PBR1CR_BACKGROUND_MATCH_ERRATUM.json`.
+| Task | Required work | Status | Evidence |
+|---|---|---|---|
+| 1. Spec audit/erratum | Confirm requested mean BG probability vs production raw-logit matching; preserve history | COMPLETE | Discrepancy confirmed 17×4; raw-logit mean prob error mean .1349/max .2677; erratum + historical PB-R1C 46 public/85 private + PB1BR 34 private/30 public preserved; task1 receipt `24/24` VERIFIED |
+| 2. Corrected probability matching | Direction-wise scalar class-0 delta root solve; residual<=1e-10; foreground preserve; offset/identity/monotonicity checks; no labels | COMPLETE | Both directions all rotations/conditions; max residual `8.05e-16`, identity `0.0`, offset delta diff `1.78e-15`, monotonicity min step `.0171`, foreground diff 0; task2 receipt `24/24` VERIFIED |
+| 3. Scoring/direct contrasts | 272 new fits, reuse original/historical cells, direct/equal-BG/interactions/gaps/per-class changes/CIs | COMPLETE | 272/272 strict `grad<=6.194331e-9`; reuse 272+272 exact parity; 48 student/24 teacher keys; 112 contrasts; 6,536 CSV rows; task3 receipt `25/25` VERIFIED |
+| 4. Verification/closeout | Independent separate numerical reconstruction, replay fits, privacy/historical/resource accounting/report/commit/push/remote | COMPLETE | Independent matching delta diff `4.09e-14`; 272 KKT max `6.194336e-9`; 28 replays max W/b 0; task4 `21/21` VERIFIED; CPU `~0.97`/12 core-h, private `~41.97 MB`/2GiB, public `~3.94 MB`/12MB; final receipt verified |
+
+**Preserved failures:** verify1 attempt1 job `15561065` NameError missing `N_ROTATIONS`; verify2 attempt1 job `15561085` verifier typo; local closeout attempt1 erratum-key script error; logs preserved, fixed verifier/closeout only, no scoring/protocol change. No tolerance relaxation; historical PB-R1C unchanged; no date/target-label tuning.
+---
 # PROGRESS_TRACKER.md — ACM MM Paper B PB-R1C (COMPLETE — VERIFIED; stop after PB-R1C)
 **Stage:** PB-R1C teacher transferability diagnostics (exploratory), development cohort `sbj_1..17`, CPU-only.
 **Status:** **PB_R1C_COMPLETE_VERIFIED**; final protocol v6 SHA `193ba56cbab6746f82d71910979162f85881decb8a6aabe86e401cebbfcad577`, freeze commit `f48b3be0...`; base HEAD `e54318b9...`; v1–v5 protocols preserved; numerical erratum `CMJ_PBR1C_STAGE1_REFIT_ERRATUM.json`.

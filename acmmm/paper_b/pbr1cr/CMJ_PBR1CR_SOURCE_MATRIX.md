@@ -1,0 +1,7 @@
+# PB-R1C-R Source Matrix
+
+- **Frozen protocol/code pins:** `acmmm/paper_b/pbr1cr/CMJ_PBR1CR_PROTOCOL_FROZEN.json`; production `pbr1cr_common.py`, `pbr1cr_match.py`, `pbr1cr_worker.py`, `pbr1cr_aggregate.py` pinned at freeze commit `3131ce1...`; inherited PB-R1C v6 deterministic CPU environment, splits, manifests, teacher maps, solver, metrics, bootstrap and information restrictions.
+- **Spec-audit erratum:** `CMJ_PBR1CR_BACKGROUND_MATCH_ERRATUM.json` confirms PB-R1C v6 matched raw class-0 logits, not mean background probabilities; historical PB-R1C outputs and v6 protocol remain byte-identical and are preserved as raw-logit intervention evidence.
+- **Corrected intervention:** new `bidirectional_bg_prob_match` variant solves scalar class-0 logit delta per rotation/condition/direction by bounded strict monotone bracketed root finding so mean background probability equals the other original teacher's mean background probability; residual <=1e-10; foreground logits/pairwise differences exact; no labels used.
+- **Reuse:** verified PB-R1C v6 native/PCA16-standardized teacher maps, original cells from PB-R1C/PB-R1BR (16 per rotation) and historical raw-logit cells from PB-R1C (16 per rotation) reused only after exact prediction and metric parity; all source hashes pinned.
+- **Private storage:** rotation JSON, predictions, models, logs, failed attempts and private participant means only under `/panfs/accrepfs.vampire/data/neurogroup/mingyangjiang/EEGxPlore/acmmm-data/paper-b/pbr1cr`. Public files are public-safe aggregate results/code/report/receipts only.
