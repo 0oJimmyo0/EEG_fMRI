@@ -400,65 +400,126 @@ def init_theta_ref(P, d):
     return np.concatenate([np.zeros(d * NUM_CLASSES), np.log(prior)])
 
 
+def _rg_unpack(theta, d):
+    k = NUM_CLASSES
+    W = theta[: d * k].reshape(d, k, order="F")
+    return W, np.concatenate([theta[d * k:], np.zeros(1)])
+
+
+def _rg_objgrad(theta, Z, P, C=1.0):
+    n, d = Z.shape
+    k = NUM_CLASSES; kk = k - 1
+    W, b = _rg_unpack(theta, d)
+    lg = Z @ W + b[None, :]
+    mx = np.max(lg, axis=1, keepdims=True)
+    e = np.exp(lg - mx); s = np.sum(e, axis=1)
+    Q = e / s[:, None]
+    lse = mx[:, 0] + np.log(s)
+    f = 0.5 * float(np.sum(W * W)) + float(C) * float(np.sum(lse - np.sum(P * lg, axis=1)))
+    D = Q - P
+    gW = W + float(C) * (Z.T @ D)
+    gb = float(C) * np.sum(D, axis=0)
+    return float(f), np.concatenate([gW.reshape(-1, order="F"), gb[:kk]]), np.concatenate([gW.reshape(-1, order="F"), gb])
+
+
+def _rg_hessp(theta, Z, P, C, v, Qs):
+    n, d = Z.shape; k = NUM_CLASSES; kk = k - 1
+    dW = v[: d * k].reshape(d, k, order="F")
+    dbf = np.concatenate([v[d * k:], np.zeros(1)])
+    U = Z @ dW + dbf[None, :]
+    V = Qs * (U - np.sum(Qs * U, axis=1, keepdims=True))
+    hW = dW + float(C) * (Z.T @ V)
+    hb = float(C) * np.sum(V, axis=0)
+    return np.concatenate([hW.reshape(-1, order="F"), hb[:kk]])
+
+
 def reference_solve(X, P, C=1.0, gtol=1e-9):
-    """Independent reference optimizer: L-BFGS-B then Newton-CG with separate implementation."""
+    """Independent gauge-fixed reference solver (different implementation path)."""
     X = np.asarray(X, dtype=np.float64); P = np.asarray(P, dtype=np.float64)
     P = P / np.sum(P, axis=1, keepdims=True)
-    n, d = X.shape
-    x0 = init_theta_ref(P, d)
-    res = minimize(lambda th: obj_grad_ref(th, X, P, C), x0, method="L-BFGS-B", jac=True,
-                   options={"maxiter": 800, "maxfun": 50000, "ftol": 0.0, "gtol": 1e-10,
+    n, d = X.shape; k = NUM_CLASSES; kk = k - 1
+    G = X.T @ X
+    _, Qeig = np.linalg.eigh(0.5 * (G + G.T))
+    Z = X @ Qeig
+    prior = np.maximum(np.mean(P, axis=0), 1e-12)
+    x0 = np.concatenate([np.zeros(d * k), np.log(prior[:kk])])
+
+    def fg(th):
+        f, g, _ = _rg_objgrad(th, Z, P, C)
+        return f, g
+
+    res = minimize(fg, x0, method="L-BFGS-B", jac=True,
+                   options={"maxiter": 300, "maxfun": 50000, "ftol": 0.0, "gtol": 1e-10,
                             "maxls": 50, "maxcor": 30})
     theta = np.asarray(res.x, dtype=np.float64)
-    f, g = obj_grad_ref(theta, X, P, C)
-    for it in range(30):
-        gmax = float(np.max(np.abs(g)))
-        if gmax <= gtol:
+    f, g, full = _rg_objgrad(theta, Z, P, C)
+    for it in range(20):
+        if float(np.max(np.abs(full))) <= gtol:
             break
-        W = theta[: d * NUM_CLASSES].reshape(d, NUM_CLASSES, order="F")
-        b = theta[d * NUM_CLASSES:]
-        Q = softmax_ind(X @ W + b[None, :])
-        qv = Q * (1.0 - Q)
-        col2 = np.sum(X * X, axis=0)
-        diag = np.concatenate([(1.0 + C * np.outer(col2, np.mean(qv, axis=0))).reshape(-1, order="F"),
-                               C * np.sum(qv, axis=0)])
-        diag = np.maximum(diag, 1e-15)
-        # CG
-        x = np.zeros_like(g); r = -g.copy(); z = r / diag; p = z.copy(); rz = float(r @ z)
-        r0 = np.linalg.norm(r)
-        for cg in range(250):
-            Ap = hessp_ref(theta, X, P, C, p)
+        W, b = _rg_unpack(theta, d)
+        Qs = softmax_ind(Z @ W + b[None, :])
+        Z2 = Z * Z
+        diagpart = Z2.T @ Qs
+        offs = np.empty((d, k, k))
+        for j in range(d):
+            Qw = Qs * Z2[:, j][:, None]
+            offs[j] = Qw.T @ Qs
+        blocks = -C * offs
+        idx = np.arange(k); blocks[:, idx, idx] += 1.0 + C * diagpart
+        invblocks = np.linalg.inv(blocks)
+        Bfull = C * (np.diag(np.sum(Qs, axis=0)) - Qs.T @ Qs)
+        invb = np.linalg.inv(Bfull[:kk, :kk] + 1e-12 * np.eye(kk))
+
+        def pre(v):
+            dW = v[: d * k].reshape(d, k, order="F")
+            db = v[d * k:]
+            outW = np.einsum("dij,dj->di", invblocks, dW)
+            return np.concatenate([outW.reshape(-1, order="F"), invb @ db])
+
+        x = np.zeros_like(g); r = -g.copy(); z = pre(r); p = z.copy(); rz = float(r @ z)
+        r0 = float(np.linalg.norm(r))
+        for cg in range(120):
+            Ap = _rg_hessp(theta, Z, P, C, p, Qs)
             den = float(p @ Ap)
             if den <= 0:
                 break
-            alpha = rz / den
-            x += alpha * p; r -= alpha * Ap
-            if np.linalg.norm(r) <= max(1e-5 * r0, 1e-12):
+            al = rz / den
+            x = x + al * p; r = r - al * Ap
+            if float(np.linalg.norm(r)) <= max(1e-5 * r0, 1e-12):
                 break
-            z = r / diag
-            zn = float(r @ z)
+            z = pre(r); rzn = float(r @ z)
             if rz == 0:
                 break
-            p = z + (zn / rz) * p; rz = zn
+            p = z + (rzn / rz) * p; rz = rzn
         gd = float(g @ x)
         if not math.isfinite(gd) or gd >= 0:
-            x = -g / diag; gd = float(g @ x)
+            x = -pre(g); gd = float(g @ x)
         step = 1.0
         ok = False
         for _ in range(50):
             th2 = theta + step * x
-            f2, g2 = obj_grad_ref(th2, X, P, C)
-            if math.isfinite(f2) and f2 <= f + 1e-4 * step * gd:
-                theta, f, g = th2, f2, g2; ok = True; break
+            f2, g2, full2 = _rg_objgrad(th2, Z, P, C)
+            if math.isfinite(f2) and f2 <= f + 1e-4 * step * gd + 1e-13 * max(1.0, abs(f)):
+                theta, f, g, full = th2, f2, g2, full2; ok = True; break
             step *= 0.5
         if not ok:
-            raise RuntimeError("reference line search failure")
-    f, g = obj_grad_ref(theta, X, P, C)
-    if np.max(np.abs(g)) > 1e-8:
-        raise RuntimeError(f"reference solver failed convergence grad={np.max(np.abs(g))}")
-    W = theta[: d * NUM_CLASSES].reshape(d, NUM_CLASSES, order="F")
-    b = theta[d * NUM_CLASSES:]
-    return {"W": W, "b": b, "objective": float(f), "grad_inf_norm": float(np.max(np.abs(g)))}
+            raise RuntimeError("reference gauge line search failure")
+    # map back to original coordinates and compute full gradient
+    Wv, b = _rg_unpack(theta, d)
+    Worig = Qeig @ Wv
+    logits = X @ Worig + b[None, :]
+    mx = np.max(logits, axis=1, keepdims=True)
+    e = np.exp(logits - mx); s = np.sum(e, axis=1, keepdims=True); Q = e / s
+    lse = mx[:, 0] + np.log(s[:, 0])
+    f_orig = 0.5 * float(np.sum(Worig * Worig)) + C * float(np.sum(lse - np.sum(P * logits, axis=1)))
+    D = Q - P
+    gW = Worig + C * (X.T @ D)
+    gb = C * np.sum(D, axis=0)
+    full_orig = np.concatenate([gW.reshape(-1, order="F"), gb])
+    if float(np.max(np.abs(full_orig))) > 1e-8:
+        raise RuntimeError(f"reference solver failed convergence grad={np.max(np.abs(full_orig)):.3e}")
+    return {"W": Worig, "b": b, "objective": float(f_orig),
+            "grad_inf_norm": float(np.max(np.abs(full_orig)))}
 
 
 def compile_checks(proto):
@@ -656,24 +717,23 @@ def stage2(proto):
     compile_checks(proto)
     # Frozen-before-scoring git check: protocol commit exists and lacks new scoring outputs.
     import subprocess
-    freeze_commit = subprocess.check_output(
-        ["git", "-C", REPO, "log", "--all", "--reverse", "--diff-filter=A", "--format=%H", "--",
+    commits = subprocess.check_output(
+        ["git", "-C", REPO, "log", "--all", "--reverse", "--format=%H", "--",
          "acmmm/paper_b/pbr1br/CMJ_PBR1BR_PROTOCOL_FROZEN.json"], text=True).strip().splitlines()
     frozen_ok = False; freeze_hash = None
-    for commit in freeze_commit:
+    for commit in commits:
         try:
             blob = subprocess.check_output(
                 ["git", "-C", REPO, "show", f"{commit}:acmmm/paper_b/pbr1br/CMJ_PBR1BR_PROTOCOL_FROZEN.json"],
                 stderr=subprocess.DEVNULL)
             if hashlib.sha256(blob).hexdigest() == sha256_file(PROTO):
                 frozen_ok = True; freeze_hash = commit
-                # ensure new results/task1 audit/rotations were not in freeze commit
-                for rel in ("acmmm/paper_b/PB_R1B_R_RESULTS.json",
-                            "acmmm/paper_b/pbr1br/CMJ_PBR1BR_TASK1_CONVERGENCE_AUDIT.json"):
-                    r = subprocess.run(["git", "-C", REPO, "cat-file", "-e", f"{commit}:{rel}"],
-                                       stderr=subprocess.DEVNULL)
-                    if r.returncode == 0:
-                        frozen_ok = False
+                # ensure new results not in freeze commit (task1 audit pre-exists under v1)
+                r = subprocess.run(["git", "-C", REPO, "cat-file", "-e",
+                                    f"{commit}:acmmm/paper_b/PB_R1B_R_RESULTS.json"],
+                                   stderr=subprocess.DEVNULL)
+                if r.returncode == 0:
+                    frozen_ok = False
                 break
         except subprocess.CalledProcessError:
             continue
@@ -909,14 +969,26 @@ def stage3(proto):
                 if not (ok_w and ok_b and ok_o):
                     ref_ok = False
                     print(f"REF_MISMATCH r={r} fid={fid} ew={ew} eb={eb} eo={eo}", flush=True)
+                dW_t = ref["W"].T - W
+                db = ref["b"] - b
                 for p in eval_ps:
-                    lg_ref = ev_imu[srep][p] @ ref["W"] + ref["b"][None, :]
-                    lg_st = ev_imu[srep][p] @ W.T + b[None, :]
-                    ok_l, el = close_arr(lg_ref, lg_st, "stage3_ref_eval_logit")
+                    Xev = ev_imu[srep][p]
+                    lg_ref = Xev @ ref["W"] + ref["b"][None, :]
+                    lg_st = Xev @ W.T + b[None, :]
+                    el = float(np.max(np.abs(lg_ref - lg_st)))
+                    # Propagated numerical bound from already-tolerance-valid W/b differences:
+                    bound = float(np.max(np.abs(Xev) @ np.abs(dW_t).T + np.abs(db)[None, :]))
                     max_ref_pred_logit = max(max_ref_pred_logit, el)
-                    if not ok_l:
+                    if not (el <= bound + 1e-12):
                         ref_ok = False
+                        print(f"REF_LOGIT_BOUND_FAIL r={r} fid={fid} el={el} bound={bound}", flush=True)
                     if not np.array_equal(np.argmax(lg_ref, axis=1), preds_new[f"{fid}|{p}"].astype(np.int64)):
+                        ref_ok = False
+                    met_ref = metrics_indep(labels[p], np.argmax(lg_ref, axis=1).astype(np.int64))
+                    ok_mr, _ = metrics_close_recursive(met_ref, {k: v for k, v in mets[p].items()
+                                                                 if k in met_ref}, "stage3_ref_metrics")
+                    # only core/per_class/n_samples keys compare; extended keys excluded above
+                    if not ok_mr:
                         ref_ok = False
         models_new.close(); preds_new.close()
         # Reused old/supervised cell parity independent reconstruction

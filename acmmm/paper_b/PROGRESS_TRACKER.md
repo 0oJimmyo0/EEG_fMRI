@@ -1,3 +1,15 @@
+# PROGRESS_TRACKER.md — ACM MM Paper B PB-R1B-R (COMPLETE — VERIFIED; stop after PB-R1B-R)
+**Stage:** PB-R1B-R convergence correction + 2×2 video-teacher × IMU-student diagnostics (exploratory), development cohort `sbj_1..17`, CPU-only.
+**Status:** **PB_R1B_R_COMPLETE_VERIFIED**; protocol v1 preserved SHA `30e2c4cf...`; scoring attempt1 failed before outputs (no tolerance change); protocol v2 SHA `35beab7f...`, freeze commit `fe90027`; base HEAD `756beee1...`; historical PB-R1B outputs byte-preserved.
+| Task | Required work | Status | Evidence |
+|---|---|---|---|
+| 1. Convergence erratum | Audit cross-rotation fit_id dedup; reconstruct `(rotation,fit_id)`; reconcile denominators incl new-fit groups; downstream impact; versioned erratum | COMPLETE | Corrected existing soft fits 221/rep (native 221/221 hit maxiter, PCA16 14/221 hits/207 success); new-fit categories total 3,434 match builder groups; report `422/425`, `28/425` scope reconciled; audit/erratum + task1 receipt 16/16 VERIFIED |
+| 2. Freeze/additive solver | Freeze before scoring; retain objective/regularization; converged solver objective/gradient checks + independent reference; no silent iteration-limit acceptance | COMPLETE | v1 attempt1 failed preserved (no outputs); v2 protocol frozen `fe90027`; gauge-fixed orthogonal-eigenbasis block-preconditioned Newton; 1,632/1,632 fits converged max grad 9.778e-9; self-checks + task2 receipt 13/13 VERIFIED |
+| 3. 2×2 runs | Native/PCA16 video teacher × native/PCA16 IMU student at uniform 3/10/30 min + all pairs T=1; matched shuffled controls; supervised references; reuse only with parity | COMPLETE | 17 rotations ×96 fits (16 paired+80 shuffled); 62 reused cells/60 unique fits per rotation parity exact; task3 receipt 15/15 VERIFIED; 24 independent reference replays passed |
+| 4. Reporting/closeout | Participant-paired CIs for teacher/student/interaction/budget/supervised gaps; teacher quality/background/foreground/per-class/conditioning/solver diagnostics; optimization vs representation distinction; report/CSV/JSON/receipts; commit/push/remote | COMPLETE | 85 contrasts; optimization effect |Δ|<=0.0004; 10m uniform Tn/Sn .1065, Tn/Sp .1180, Tp/Sn .1258, Tp/Sp .1582; interaction +.0209; task4 receipt 19/19 VERIFIED; CPU 6.5464/25 core-h, private 117,808,201 B/3 GiB, public ~2.97 MB/12 MB; failures preserved |
+
+---
+
 # PROGRESS_TRACKER.md — ACM MM Paper B PB-R1B (COMPLETE — VERIFIED; stop after PB-R1B)
 **Stage:** PB-R1B soft-distillation opportunity diagnostics (exploratory), development cohort `sbj_1..17`, CPU-only.
 **Status:** **PB_R1B_COMPLETE_VERIFIED**; protocol SHA `c414fe5ba0ae66f6ec92592e0d8f34e210cc114748b480f9c62a0ba973c71a13`, freeze commit `de2157e2c319c47372800fd3308d0d914334cf6c`; base HEAD `9468fd6407bc7b00e19fd177c5b5a11ac0d6bf7e`; historical PB-R1A/earlier evidence preserved.

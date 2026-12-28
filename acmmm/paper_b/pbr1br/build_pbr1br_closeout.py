@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import argparse
 import glob
+import hashlib
 import json
 import os
 import re
@@ -129,6 +130,7 @@ def build_report(res, audit, erratum, receipts, freeze_commit):
     lines.append("")
     lines.append(f"- **Protocol:** `acmmm/paper_b/pbr1br/CMJ_PBR1BR_PROTOCOL_FROZEN.json` SHA-256 `{res['protocol_sha256']}`; freeze commit `{freeze_commit}`; base HEAD `{res['base_head']}`.")
     lines.append(f"- **Inherited provenance:** PB-R1A protocol `{res['pbr1a_protocol_sha256']}`; PB-R1B protocol `{res['pbr1b_protocol_sha256']}`; historical PB-R1B outputs byte-preserved.")
+    lines.append("- **Protocol history/failure preservation:** protocol v1 SHA `30e2c4cf...` preserved at `CMJ_PBR1BR_PROTOCOL_V1_PRESERVED.json`; scoring attempt1 job `15549433`/array `15549513` failed before writing any rotation output (v1 Newton-CG without bias-gauge/block preconditioner stalled at grad_inf `2.16e-8`; no tolerance relaxation, 0 scoring outputs preserved); protocol v2 frozen at commit `fe90027` with the same objective/regularization/grid/tolerances and gauge-fixed block-preconditioned Newton solver; task1 corrected audit/erratum were produced under v1 and are preserved/hash-linked.")
     lines.append("- **Scope:** development cohort `sbj_1..17`, CPU-only Slurm; no `sbj_0`/sealed/downloads/installations/GPU/new datasets/methods. Tolerances `atol=1e-8`, `rtol=1e-6`, discrete exact.")
     lines.append("")
     lines.append("## 1. Task 1 erratum: corrected (rotation, fit_id) convergence reconstruction")
@@ -230,7 +232,7 @@ REPS = ["native", "pca16"]
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--freeze-commit", default="89bc58beba2a6a688e219423dcd9caa737146e6a")
+    ap.add_argument("--freeze-commit", default="fe9002757144824d98b988c11149f360d7eab828")
     ap.add_argument("--local-cpu-hours", type=float, default=0.10)
     args = ap.parse_args()
     res = load_json(RESULTS)
@@ -360,6 +362,7 @@ def main():
             "resource_accounting": sha256_file(ACCOUNTING),
             "job_manifest": sha256_file(os.path.join(STAGE, "CMJ_PBR1BR_JOB_MANIFEST.json")),
             "resource_ledger": sha256_file(os.path.join(STAGE, "CMJ_PBR1BR_RESOURCE_LEDGER.json")),
+            "protocol_v1_preserved": sha256_file(os.path.join(STAGE, "CMJ_PBR1BR_PROTOCOL_V1_PRESERVED.json")),
         },
         "resource_summary": {
             "cpu_core_hours_total": cpu_hours_total, "cpu_core_hours_cap": 25.0,
