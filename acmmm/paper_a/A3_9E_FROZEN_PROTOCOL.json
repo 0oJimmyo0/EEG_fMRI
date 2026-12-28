@@ -1,0 +1,403 @@
+{
+  "arms": [
+    "ADD2",
+    "FUSE2"
+  ],
+  "branch": "codex/acmmm-audit",
+  "checks": {
+    "a3_9d_certificates_verified": true,
+    "a3_9d_statuses": true,
+    "features_shape_finite": true,
+    "inventory_1700_q_grid": true,
+    "no_training_artifacts_before_freeze": true,
+    "preserved_artifacts_exist": true,
+    "shape_equal_weights_0p1": true,
+    "standardization_finite_positive": true,
+    "supports_13600_images_N27200": true,
+    "targets_labels_and_margins": true
+  },
+  "data": {
+    "fixed_roles": "A3-9D private fixed rows NPZ selection/calibration/evaluation matched to A3-8G certified fully crossed blocks (520/525/171 blocks; 16,640/16,800/5,472 rows; 32 rows/block, 4 states x8 rows; original A3-8G weight_shape_equal sum1, 0.1 per shape).",
+    "primary_supports": "A3-9D private support NPZ files seed{seed}_q{q}.npz: N=27,200 rows, 1,700 blocks x 16 rows; agreement/conflict states; labels y_color_diff/y_texture_diff; shape-equal row weight_q sum1 with 0.1 per shape; identical rows/features for C and T.",
+    "standardization": {
+      "fit_population": "unique images appearing in the 1,700 selected training blocks (13,600 unique feature indices); fitted once; not refit per q/seed/target/role",
+      "formula": "mu=float32 mean over unique selected raw cached features; sd=max(float32 std(ddof=0),1e-6); standardized=(raw-mu)/sd in float32",
+      "private_file": "private:paper_a-a3_9e/standardization_fit_selected_train_unique_private_v1.npz",
+      "sha256": "be984a1f96dbd4a159e77a6c548b1913fe2b0dddbf42b7c7ac5313f7364e4565"
+    },
+    "targets": {
+      "C": "color_diff y_color_diff",
+      "T": "texture_diff y_texture_diff"
+    },
+    "weighting": "preserve shape-equal weights from A3-9D/A3-8G; achieved weighted q documented in receipt (unweighted q exact); model loss normalizes weights within each minibatch by mean as A3-8G."
+  },
+  "date": "2026-12-28",
+  "evaluation": {
+    "additive_bounds": "for every ADD2 ordinary primary score (all recorded epochs, confirm epoch20), every evaluation block NLL for both C and T >= ln2 within max violation <=1e-6 and aggregate ADD2 U <=1e-6 for both targets (A3-8G threshold).",
+    "distinguishing_accuracy_A": {
+      "M": "M(delta,shape)=0.5*(A_pool(color_diff,delta,shape)+A_pool(texture_diff,delta,shape)).",
+      "definition": "For model trained on target t at q, primary epoch20 raw eval: A(t,q)=intended half-credit accuracy on conflict subset (C!=T) if q<0.5; on agreement subset (C=T) if q>0.5; average of the two subset accuracies equally if q==0.5.",
+      "pooling": "per seed and shape compute A; average paired seeds equally within shape: A_bar(t,q,shape). For delta in {0,0.10,0.25}: A_pool(t,delta,shape)=0.5*(A_bar(t,delta,shape)+A_bar(t,1-delta,shape)); for delta=0.5 use A_bar(t,0.5,shape) once. Direction tables report low q=delta and high q=1-delta separately per target; target tables report C and T separately."
+    },
+    "identities": "verify for all primary raw scores: U_C - (DC/4 - mean_logcosh(s/2)) residual, U_T - (DT/4 - mean_logcosh(s/2)) residual, and U_C-U_T-(DC-DT)/4; tolerance 1e-8.",
+    "per_run_metrics": "for each run and target: intended target U/AUROC/accuracy; alternative other-target U/AUROC/accuracy on same raw score (no sign flip); raw DC=0.5*(mu10+mu11-mu00-mu01), DT=0.5*(mu01+mu11-mu00-mu10), DCT=mu11-mu10-mu01+mu00 from shape-equal four-state raw score means mu_ct; four-state mean scores and weighted half-credit state accuracy; agreement-subset (states00/11, C=T) and conflict-subset (states01/10, C!=T) intended accuracy.",
+    "role": "fixed A3-9D evaluation role (171 A3-8G certified fully crossed blocks, 5,472 rows), shape-equal weights, raw score s=logit1-logit0 unless stated calibrated.",
+    "ties": "accuracy half-credit exact ties: contribution 1 if s*y>0, 0.5 if s==0, else0 (weighted mean); NLL unclipped logistic ln2 - weighted NLL; AUROC weighted with 0.5 credit exact ties; all weights shape-equal / normalized within evaluated subset."
+  },
+  "pins": {
+    "comm_official": "f1fc87f889892ac6d61ee31659e0f1c46c249d58",
+    "synib": "3f3d3b86b7487a51175fe362e3b911ddd4c06e16"
+  },
+  "preserved_artifacts": [
+    {
+      "bytes": 18984,
+      "label": "acmmm/paper_a/A3_9D_FROZEN_PROTOCOL.json",
+      "sha256": "2adb3b00d8ba44e42d44d0e0ef4dcf65bcfad478cd94eda105aca0b5ecb58136"
+    },
+    {
+      "bytes": 8528,
+      "label": "acmmm/paper_a/A3_9D_COMM_CONSTRUCTION_REPORT.md",
+      "sha256": "18046a0a2dcc9a0c9a0fbc063fa65f083fbbd58e7fdb5f3c948b6f830defd387"
+    },
+    {
+      "bytes": 3149,
+      "label": "acmmm/paper_a/A3_9D_COMM_CERTIFICATES.md",
+      "sha256": "bf315083b2c362a8f44bd790823d8e865c168b8d9c3ca9f8d0e378a064600268"
+    },
+    {
+      "bytes": 6662,
+      "label": "acmmm/paper_a/receipts/A3_9D_FREEZE_RECEIPT.json",
+      "sha256": "dc1a34eb74cf06598d319e70ec7e72dd7e30a0d55cc3a1173dd532e3e2db7ad7"
+    },
+    {
+      "bytes": 69881,
+      "label": "acmmm/paper_a/receipts/A3_9D_COMM_CONSTRUCTION_RECEIPT.json",
+      "sha256": "4ad7aadfee6c08d0e37cbe196ad45ac0fbc0c0aa3f2d21b5b3a25b4d2c0240b0"
+    },
+    {
+      "bytes": 1236,
+      "label": "acmmm/paper_a/receipts/A3_9D_VERIFY_RECEIPT.json",
+      "sha256": "aa2a05ac1e3a4b180e177898c9b02f07a10aa74dc522c70e82fe42b65e5dc4f7"
+    },
+    {
+      "bytes": 17113,
+      "label": "acmmm/paper_a/A3_8G_FROZEN_PROTOCOL.json",
+      "sha256": "96dcd951fd09c530bb1aa7aa06878575968faab41da5146150c02021c9d0fd1e"
+    },
+    {
+      "bytes": 13716,
+      "label": "acmmm/paper_a/a3_8g_train.py",
+      "sha256": "55c345e0b3dfb66b43bfe5c2f016760817a1c5e1af83af64c3d683f137cf9dd9"
+    },
+    {
+      "bytes": 9710,
+      "label": "acmmm/paper_a/a3_8b_core.py",
+      "sha256": "195cbe976ae8223e95983416d0ab0c83f653f80d887bdf67c54d69394388330d"
+    },
+    {
+      "bytes": 11290,
+      "label": "acmmm/paper_a/receipts/A3_8G_TRAINING_RECEIPT.json",
+      "sha256": "1ae0210eb0ca7ae3f480374557e3e71a97e7cc65093f357994914b870d92981b"
+    },
+    {
+      "bytes": 3976255,
+      "label": "private:paper_a-a3_9d/comm_blocks_private_v1.json",
+      "sha256": "125f56600d0313c7d356b7e33c0162588b1eb765267d2117166993baa89c45c1"
+    },
+    {
+      "bytes": 840800,
+      "label": "private:paper_a-a3_9d/comm_assignments_private_v1.json",
+      "sha256": "3812faf670f38e7884cba94c8fa0b2e6c4ba4f838ce0915ed70343af291b236f"
+    },
+    {
+      "bytes": 473151,
+      "label": "private:paper_a-a3_9d/comm_certificates_private_v1.json",
+      "sha256": "1360da7133a9541a46e6c3d33d1c647a1ac2b2015eebebf301bdfe56304907db"
+    },
+    {
+      "bytes": 3021482,
+      "label": "private:paper_a-a3_9d/comm_fixed_blocks_private_v1.json",
+      "sha256": "42b3ae71446678cf59564ca025d4cc3bb350b442897dd8511d5c9061e34fba86"
+    },
+    {
+      "bytes": 60111194,
+      "label": "private:paper_a-a3_8f/coMM_content_unique_features_private_v1.npz",
+      "sha256": "c16855a51532bb65cca2b20fa140da7782d8091aa024f767ad954dd26935b520"
+    },
+    {
+      "bytes": 35997886,
+      "label": "private:paper_a-a3_8g/blocks/fit_blocks.json",
+      "sha256": "b4e2827adaadb9dc555c32c92a1afd66999deab5eb59b2dff11e8f797ba701d2"
+    },
+    {
+      "bytes": 11001792,
+      "label": "private:paper_a-a3_8g/blocks/selection_blocks.json",
+      "sha256": "cea75fbc791120e0da5deb07cf2f02c7877ff5566c4558adf9651928a57bead7"
+    },
+    {
+      "bytes": 11139838,
+      "label": "private:paper_a-a3_8g/blocks/calibration_blocks.json",
+      "sha256": "58367e282608949e3ad99eb8066926d891106c7f97cc748596638c71299f178c"
+    },
+    {
+      "bytes": 3610381,
+      "label": "private:paper_a-a3_8g/blocks/evaluation_blocks.json",
+      "sha256": "e48e78edb49cd1c291dbd23d854db590b9ea0c145fe4d2e62b079b31600d60b6"
+    },
+    {
+      "bytes": 1615935,
+      "label": "private:paper_a-a3_9d/comm_supports_private/seed42_q0.npz",
+      "sha256": "99e1c443c8bb5d926ded5e8ccd533ff211e2e280adf2658b005879b834edb894"
+    },
+    {
+      "bytes": 1619919,
+      "label": "private:paper_a-a3_9d/comm_supports_private/seed42_q0p1.npz",
+      "sha256": "627ffcbcc7c1d12beefd139f7c3bf77fa22b2b2e8f29145afa3dc30d662a75bf"
+    },
+    {
+      "bytes": 1622104,
+      "label": "private:paper_a-a3_9d/comm_supports_private/seed42_q0p25.npz",
+      "sha256": "4ab369a56e418da26343401ec788da714ffa137b9d59333f72729edc01d487be"
+    },
+    {
+      "bytes": 1622836,
+      "label": "private:paper_a-a3_9d/comm_supports_private/seed42_q0p5.npz",
+      "sha256": "cbfb1582aa378fe3a5aa72d8ea95ebb0d2c68c9a1ff79037cb9183d1eb0a8d08"
+    },
+    {
+      "bytes": 1622005,
+      "label": "private:paper_a-a3_9d/comm_supports_private/seed42_q0p75.npz",
+      "sha256": "83c089ef7d0d693f74514da0011c4b26e7c33f32a90c2e9b7b2afacb2f5f9e3d"
+    },
+    {
+      "bytes": 1619620,
+      "label": "private:paper_a-a3_9d/comm_supports_private/seed42_q0p9.npz",
+      "sha256": "0f519ceff1625dfb44ee2cf77216e7d517fa01aca6536899a64e4363408cc3d6"
+    },
+    {
+      "bytes": 1615906,
+      "label": "private:paper_a-a3_9d/comm_supports_private/seed42_q1.npz",
+      "sha256": "bed0cbbdce6488c4191b7c88b7b97cb36566a4ec5e1a8dd42235ea03d18da0dc"
+    },
+    {
+      "bytes": 1615935,
+      "label": "private:paper_a-a3_9d/comm_supports_private/seed1027_q0.npz",
+      "sha256": "99e1c443c8bb5d926ded5e8ccd533ff211e2e280adf2658b005879b834edb894"
+    },
+    {
+      "bytes": 1619854,
+      "label": "private:paper_a-a3_9d/comm_supports_private/seed1027_q0p1.npz",
+      "sha256": "67a2dd3891f877c8defc0958283d12ce8e92e433c68e5051f712208449f808f7"
+    },
+    {
+      "bytes": 1621861,
+      "label": "private:paper_a-a3_9d/comm_supports_private/seed1027_q0p25.npz",
+      "sha256": "7f56325dcaba3db0778430fe8a3dec8c59a9b83cd819f09e0ddf1c3ad44234ba"
+    },
+    {
+      "bytes": 1622684,
+      "label": "private:paper_a-a3_9d/comm_supports_private/seed1027_q0p5.npz",
+      "sha256": "6f59f2a9464bffdd7b9db7c9ece1431dcaab6405444ca4518dd606adce9a213b"
+    },
+    {
+      "bytes": 1621944,
+      "label": "private:paper_a-a3_9d/comm_supports_private/seed1027_q0p75.npz",
+      "sha256": "020f08f46a9853f5c6386f1b767fa07a24d3004a45da474ce3217027acdfcf03"
+    },
+    {
+      "bytes": 1619591,
+      "label": "private:paper_a-a3_9d/comm_supports_private/seed1027_q0p9.npz",
+      "sha256": "f8d74fda3ef3101a6fd6d2db48bc5fa061c183c0523676aed855be3f64f6b57a"
+    },
+    {
+      "bytes": 1615906,
+      "label": "private:paper_a-a3_9d/comm_supports_private/seed1027_q1.npz",
+      "sha256": "bed0cbbdce6488c4191b7c88b7b97cb36566a4ec5e1a8dd42235ea03d18da0dc"
+    },
+    {
+      "bytes": 1615935,
+      "label": "private:paper_a-a3_9d/comm_supports_private/seed3407_q0.npz",
+      "sha256": "99e1c443c8bb5d926ded5e8ccd533ff211e2e280adf2658b005879b834edb894"
+    },
+    {
+      "bytes": 1619929,
+      "label": "private:paper_a-a3_9d/comm_supports_private/seed3407_q0p1.npz",
+      "sha256": "6c8da05f330018afbb2912487071ec14bb6f18c3993bdd2c5b6816a9bac6b1d6"
+    },
+    {
+      "bytes": 1622026,
+      "label": "private:paper_a-a3_9d/comm_supports_private/seed3407_q0p25.npz",
+      "sha256": "3b37fa5dca972a0e6e962a9e004f05205db7731736c0dbd775046d444ce130b8"
+    },
+    {
+      "bytes": 1622688,
+      "label": "private:paper_a-a3_9d/comm_supports_private/seed3407_q0p5.npz",
+      "sha256": "a8ff12f1e0e2fb198994282a81d516178be8a1a4c7eed597316de159476560c1"
+    },
+    {
+      "bytes": 1621951,
+      "label": "private:paper_a-a3_9d/comm_supports_private/seed3407_q0p75.npz",
+      "sha256": "f0dde00da6afcd3a568ffbceb602bae0ba4e91fd1e73ef1361efb14edd560057"
+    },
+    {
+      "bytes": 1619772,
+      "label": "private:paper_a-a3_9d/comm_supports_private/seed3407_q0p9.npz",
+      "sha256": "62087cae061ec7e9c46f3b3ade32c15f530fa5683a48a420aa3a87fc0dea9395"
+    },
+    {
+      "bytes": 1615906,
+      "label": "private:paper_a-a3_9d/comm_supports_private/seed3407_q1.npz",
+      "sha256": "bed0cbbdce6488c4191b7c88b7b97cb36566a4ec5e1a8dd42235ea03d18da0dc"
+    },
+    {
+      "bytes": 1615935,
+      "label": "private:paper_a-a3_9d/comm_supports_private/seed67_q0.npz",
+      "sha256": "99e1c443c8bb5d926ded5e8ccd533ff211e2e280adf2658b005879b834edb894"
+    },
+    {
+      "bytes": 1619933,
+      "label": "private:paper_a-a3_9d/comm_supports_private/seed67_q0p1.npz",
+      "sha256": "00db816e25619b8ece99d3dd3642fe205690ff48b2857f68dd37d37f151a1d54"
+    },
+    {
+      "bytes": 1622023,
+      "label": "private:paper_a-a3_9d/comm_supports_private/seed67_q0p25.npz",
+      "sha256": "53072b0dcac7a52a497afc47d1cfcbe8f3a5271b455e2f26014cdac6e060ff6d"
+    },
+    {
+      "bytes": 1622525,
+      "label": "private:paper_a-a3_9d/comm_supports_private/seed67_q0p5.npz",
+      "sha256": "2ab3b823d6b479cade56f0c1e4dbbb45f74ca13a7f1ee65d685f44585ab3418d"
+    },
+    {
+      "bytes": 1621978,
+      "label": "private:paper_a-a3_9d/comm_supports_private/seed67_q0p75.npz",
+      "sha256": "a278d4204aca63f6925ba872bd8c1cfdf3462c9773e1e4cd3e5be707eb86fc5e"
+    },
+    {
+      "bytes": 1619894,
+      "label": "private:paper_a-a3_9d/comm_supports_private/seed67_q0p9.npz",
+      "sha256": "a0be483ba4889c815e2e478283b2df5e7ddab19f94387d184f4043382880e442"
+    },
+    {
+      "bytes": 1615906,
+      "label": "private:paper_a-a3_9d/comm_supports_private/seed67_q1.npz",
+      "sha256": "bed0cbbdce6488c4191b7c88b7b97cb36566a4ec5e1a8dd42235ea03d18da0dc"
+    },
+    {
+      "bytes": 1615935,
+      "label": "private:paper_a-a3_9d/comm_supports_private/seed666_q0.npz",
+      "sha256": "99e1c443c8bb5d926ded5e8ccd533ff211e2e280adf2658b005879b834edb894"
+    },
+    {
+      "bytes": 1619863,
+      "label": "private:paper_a-a3_9d/comm_supports_private/seed666_q0p1.npz",
+      "sha256": "2ce43f2c8e40b23331331a48bca31c87c9da08e5a36351fb651ec28165dd4f4e"
+    },
+    {
+      "bytes": 1622131,
+      "label": "private:paper_a-a3_9d/comm_supports_private/seed666_q0p25.npz",
+      "sha256": "80d7a7cddb7e39ee8d7ed7e6aa31aa81802ec867323bde44b260ce2c2b266438"
+    },
+    {
+      "bytes": 1623089,
+      "label": "private:paper_a-a3_9d/comm_supports_private/seed666_q0p5.npz",
+      "sha256": "02fef1398482178361cbe2c368a2c5bdf7487bacbcddc0dd64d8e131c99debbe"
+    },
+    {
+      "bytes": 1622240,
+      "label": "private:paper_a-a3_9d/comm_supports_private/seed666_q0p75.npz",
+      "sha256": "491e6cdc7edeab10378d34bbe43782900b0e847f9b6a59a07191ca60bfc89ee1"
+    },
+    {
+      "bytes": 1619819,
+      "label": "private:paper_a-a3_9d/comm_supports_private/seed666_q0p9.npz",
+      "sha256": "4bdf6e599d86020bae424f12bde930cbc9b5de90fb205dbf43c19483a26d1026"
+    },
+    {
+      "bytes": 1615906,
+      "label": "private:paper_a-a3_9d/comm_supports_private/seed666_q1.npz",
+      "sha256": "bed0cbbdce6488c4191b7c88b7b97cb36566a4ec5e1a8dd42235ea03d18da0dc"
+    },
+    {
+      "bytes": 537238,
+      "label": "private:paper_a-a3_9d/comm_supports_private/fixed_selection_rows.npz",
+      "sha256": "592c24e2ff6cd31eaf9760b7171cd4a8932be1bb43324dc28b01e3331fd439f9"
+    },
+    {
+      "bytes": 542507,
+      "label": "private:paper_a-a3_9d/comm_supports_private/fixed_calibration_rows.npz",
+      "sha256": "9eba7c01e39587bfda9dc2dda5fdd16305a0207c52d57818b3f76d95d43ba1ca"
+    },
+    {
+      "bytes": 179127,
+      "label": "private:paper_a-a3_9d/comm_supports_private/fixed_evaluation_rows.npz",
+      "sha256": "dbba63c18b27efb8b47c3b9981f7bedeb54c4cc66ab03855c7099ad8eeaa2844"
+    }
+  ],
+  "primary_fuse2_contrasts": {
+    "hypotheses": {
+      "H1": "M(0.10)-M(0)>0 (one-sided upper-tail t, df=9)",
+      "H2": "M(0.50)-M(0.10)>0 (one-sided upper-tail t, df=9)",
+      "H3": "A_color(0.10 pooled)-A_texture(0.10 pooled)!=0 (two-sided t, df=9)"
+    },
+    "inference": "shape-level paired contrast values d_sh (10 shapes); estimate=mean(d_sh); se=sd(ddof=1)/sqrt(10); t=estimate/se; df=9 reference t distribution; 95% two-sided CI estimate +/- t_{0.975,9}*se; raw p one-sided/sided as above; Holm-3 step-down adjustment over the three raw p-values, reject if Holm p<0.05; no iid row/block/seed inference.",
+    "population": "FUSE2 ordinary primary epoch20 raw evaluation; 10 shape-level paired contrasts; paired seeds averaged equally within shape; target-paired M for H1/H2; target difference for H3.",
+    "sensitivity": "exact sign-flip over all 2^10=1024 sign assignments on the 10 shape contrasts (one-sided H1/H2: fraction sign-flipped mean >= observed mean; H3 two-sided: fraction |mean| >= |observed|); leave-one-shape-out recomputing estimate/t/raw p and Holm-3 adjusted p dropping each shape; seed-specific estimates using each seed's shape-level contrasts and range across 5 seeds. All other analyses descriptive; limited shape population (10 shapes) and historical exposure disclosed; no post-hoc tuning."
+  },
+  "q_grid": [
+    0.0,
+    0.1,
+    0.25,
+    0.5,
+    0.75,
+    0.9,
+    1.0
+  ],
+  "resource_accounting": "track per-run process CPU/elapsed in meta; enforce total CPU <=12 core-hours; GPU0; no downloads/installs/backbone extraction; private outputs under private:paper_a-a3_9e/*; public-safe artifacts only.",
+  "schema_version": "paper_a_a3_9e_frozen_protocol_v1",
+  "scope": {
+    "backbone_training": false,
+    "cached_features_only": true,
+    "concept_or_lit_review": false,
+    "cpu_core_hours_cap": 12.0,
+    "cpu_only": true,
+    "downloads": 0,
+    "gpu_hours": 0.0,
+    "icme": false,
+    "installs": 0,
+    "paper_b": false,
+    "publication_verdict": false,
+    "redesign": false,
+    "sealed_access": false,
+    "storage_gib_cap": 2.0
+  },
+  "seeds": [
+    42,
+    1027,
+    3407,
+    67,
+    666
+  ],
+  "starting_head": "1a3b101e2de1129f599183fc428bfcd0f16200a9",
+  "status": "FROZEN_BEFORE_A3_9E_TRAINING_OR_OUTCOMES",
+  "targets": [
+    "color_diff",
+    "texture_diff"
+  ],
+  "training": {
+    "architecture": "exact a3_8b_core.ArmModel ADD2/FUSE2 (same as A3-8G); parameter counts ADD2 74244, FUSE2 82370.",
+    "batch_order": "torch.Generator().manual_seed(seed+100003); each epoch torch.randperm(27200, generator=gen) shared across targets/qs/arms of same seed; minibatches 256.",
+    "initialization": "per run torch.manual_seed(seed); np.random.seed(seed); ArmModel(arm) creates encoders first (same encoder init across arms/targets/qs for seed); primary ordinary runs use unmodified model.",
+    "loss": "A3-8G weighted cross-entropy on 2-class logits: el=F.cross_entropy(logits,y,reduction='none'); wb=w_batch/w_batch.mean(); mean(el*wb).",
+    "optimizer": "torch.optim.AdamW(model.parameters(), lr=0.001, weight_decay=1e-4), batch size 256.",
+    "primary": "ordinary runs (ADD2/FUSE2 x C/T x 7 q x 5 seeds = 140): train continuously from epoch1; record epochs1,2,5,10,20 states and evaluation-role logits as descriptive trajectories; fixed primary analysis at epoch20 raw logits, no validation selection, no early-stopping effect on primary epoch20.",
+    "q1_swapped_head_control": "q=1, FUSE2, both targets C/T, all 5 seeds: after ordinary ArmModel(seed) init, swap both output head weights and biases (row0<->row1) before training; then identical training/secondary protocol. Ordinary initialization main results preserved separately.",
+    "runs_total": {
+      "ordinary": 140,
+      "q1_swapped_head_control": 10
+    },
+    "secondary": "same continuous trajectory, kept separate: after each epoch compute weighted selection-role raw NLL; save best state when val_nll < best_val - 1e-6; patience20 non-improving epochs; stop at max100 epochs; after trajectory fit scalar temperature T on calibration-role raw logits minimizing weighted clipped binary NLL over logT in [-2,3] (A3-8G fit_temperature_weighted, xatol=1e-10). Store selected state and selection/calibration/evaluation logits separate from primary.",
+    "threading": "each training worker torch.set_num_threads(1), OMP_NUM_THREADS=1, MKL_NUM_THREADS=1 for deterministic CPU replay; parallel workers independent."
+  }
+}
