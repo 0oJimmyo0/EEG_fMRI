@@ -1,0 +1,2326 @@
+{
+  "schema": "pbr1c-teacher-audit-v5",
+  "generated_utc": "2026-12-28T05:16:03Z",
+  "numerical_environment": {
+    "OPENBLAS_CORETYPE": "Haswell",
+    "FLEXIBLAS": "openblas",
+    "NPY_DISABLE_CPU_FEATURES": "X86_V4,AVX512_ICL,AVX512_SPR",
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1"
+  },
+  "status": "PASSED",
+  "passed": true,
+  "protocol_sha256": "193ba56cbab6746f82d71910979162f85881decb8a6aabe86e401cebbfcad577",
+  "checks": {
+    "deterministic_blas_environment_set": true,
+    "all_17_rotations_present": true,
+    "all_teacher_training_converged": true,
+    "native_pca16_refit_parity_diagnostic_recorded": true,
+    "supervised_video_prediction_parity_all": true,
+    "pca16_prefix_scaling_parity_all": true,
+    "weighting_classes_all19": true,
+    "all_probabilities_finite": true,
+    "note_teacher_gradient": "Teacher logistic training inherits PB-R1A sklearn lbfgs tol=1e-4 on sklearn-normalized objective; audit reports raw O(C*sum sw*CE+0.5||W||^2) and sklearn-scaled gradients explicitly. Strict gradient<=1e-8 applies to new soft-distillation student fits."
+  },
+  "teacher_representations": [
+    "native",
+    "pca16_unscaled",
+    "pca16_standardized",
+    "pca32_standardized"
+  ],
+  "task3_teacher_representations": [
+    "native",
+    "pca16_standardized"
+  ],
+  "weighting": {
+    "n_rotations": 17,
+    "source_rows_summary": {
+      "n_participants": 17,
+      "mean": 15210.882352941177,
+      "std": 1381.1927762966752,
+      "sem": 334.9884532947822,
+      "median": 15541.0,
+      "min": 12164.0,
+      "max": 17109.0
+    },
+    "classes_present_all19": true,
+    "class_weight_min_summary": {
+      "n_participants": 17,
+      "mean": 0.1277692774756197,
+      "std": 0.018642337772809256,
+      "sem": 0.0045214310438667325,
+      "median": 0.12335424726114236,
+      "min": 0.10932739783590713,
+      "max": 0.18064631103718665
+    },
+    "class_weight_max_summary": {
+      "n_participants": 17,
+      "mean": 1.9408588771944073,
+      "std": 0.2589621201396415,
+      "sem": 0.0628075396688019,
+      "median": 1.8764720019226147,
+      "min": 1.5653069103075536,
+      "max": 2.382040005674564
+    },
+    "background_weight_summary": {
+      "n_participants": 17,
+      "mean": 0.1277692774756197,
+      "std": 0.018642337772809256,
+      "sem": 0.0045214310438667325,
+      "median": 0.12335424726114236,
+      "min": 0.10932739783590713,
+      "max": 0.18064631103718665
+    },
+    "foreground_weight_mean_summary": {
+      "n_participants": 17,
+      "mean": 1.6523958840128388,
+      "std": 0.14294809820700746,
+      "sem": 0.03467000634639166,
+      "median": 1.6744961442962794,
+      "min": 1.3424646191357124,
+      "max": 1.8307883397144786
+    },
+    "class_counts_min_all_rotations": 361,
+    "class_counts_max_all_rotations": 8026,
+    "formula": "n_source/(n_classes*count_c), class_weight='balanced'; sampled rows pooled equally across 5 labeled video-only participants"
+  },
+  "scaling": {
+    "n_rotations": 17,
+    "visual_n_train_rows_summary": {
+      "n_participants": 17,
+      "mean": 15210.882352941177,
+      "std": 1381.1927762966752,
+      "sem": 334.9884532947822,
+      "median": 15541.0,
+      "min": 12164.0,
+      "max": 17109.0
+    },
+    "active_dim_values": [
+      2048
+    ],
+    "valid_rank_values": [
+      2048
+    ],
+    "kept_components_top32_values": [
+      32
+    ],
+    "pca16_explained_variance_ratio_summary": {
+      "n_participants": 17,
+      "mean": 0.40478309117169897,
+      "std": 0.011459473383186404,
+      "sem": 0.0027793305395783356,
+      "median": 0.40265936051015905,
+      "min": 0.3884893392229634,
+      "max": 0.4219674179962613
+    },
+    "pca32_explained_variance_ratio_summary": {
+      "n_participants": 17,
+      "mean": 0.5052831897825305,
+      "std": 0.01199604331431573,
+      "sem": 0.0029094678632004887,
+      "median": 0.5062422195047056,
+      "min": 0.48637304064198483,
+      "max": 0.5242140651467587
+    },
+    "pca16_unscaled_cov_condition_summary": {
+      "n_participants": 17,
+      "mean": 12.15948813652967,
+      "std": 1.031015437814204,
+      "sem": 0.2500579736323765,
+      "median": 12.049828532120516,
+      "min": 10.437490706439053,
+      "max": 13.849276162491508
+    },
+    "pca16_standardized_cov_condition_values": [
+      1.0
+    ],
+    "pca32_standardized_cov_condition_values": [
+      1.0
+    ],
+    "pca16_prefix_parity_all_ok": true,
+    "definitions": {
+      "native": "per-feature unpaired-pool standardization, all 2048 visual dims",
+      "pca16_unscaled": "top-16 centered PCA scores from standardized 2048 features; NO component std division",
+      "pca16_standardized": "inherited PB-R1A: top-16 centered PCA scores divided by unpaired-pool component std (ddof=0)",
+      "pca32_standardized": "top-32 centered PCA scores divided by component std (ddof=0)"
+    }
+  },
+  "teachers": {
+    "native": {
+      "training_summary": {
+        "n_rotations": 17,
+        "n_iter_summary": {
+          "n_participants": 17,
+          "mean": 91.47058823529412,
+          "std": 8.147987842550634,
+          "sem": 1.9761773241814602,
+          "median": 94.0,
+          "min": 70.0,
+          "max": 105.0
+        },
+        "all_converged": true,
+        "all_classes_19": true,
+        "coef_norm_summary": {
+          "n_participants": 17,
+          "mean": 15.103716436528691,
+          "std": 1.6999353424839578,
+          "sem": 0.4122948808106995,
+          "median": 15.563174163054727,
+          "min": 12.45238871027859,
+          "max": 18.223313770938283
+        },
+        "coef_max_abs_mean": 0.5851831912085629,
+        "raw_objective_gradient_inf_norm_summary": {
+          "n_participants": 17,
+          "mean": 1.3612925781508673,
+          "std": 0.16267004147492642,
+          "sem": 0.03945328018380748,
+          "median": 1.3772983762762914,
+          "min": 1.107263561010724,
+          "max": 1.668353764273784
+        },
+        "sklearn_scaled_gradient_inf_norm_summary": {
+          "n_participants": 17,
+          "mean": 8.966348109698266e-05,
+          "std": 8.617541087132862e-06,
+          "sem": 2.090060713844049e-06,
+          "median": 9.16063897579397e-05,
+          "min": 7.379133087947357e-05,
+          "max": 9.939559610149074e-05
+        },
+        "raw_objective_summary": {
+          "n_participants": 17,
+          "mean": 161.00725130168493,
+          "std": 35.77057822518228,
+          "sem": 8.675639547755626,
+          "median": 163.728435032603,
+          "min": 108.48416676419876,
+          "max": 231.0999193922338
+        },
+        "official_map_source_counts": {
+          "reused_verified_pbr1a_official_map_with_refit_diagnostic": 17
+        }
+      },
+      "refit_parity_summary": {
+        "n_rotations": 17,
+        "all_refit_close_diagnostic": true,
+        "max_abs_diff_W": 0.0,
+        "max_abs_diff_b": 0.0,
+        "all_supervised_video_predictions_exact": true
+      },
+      "source_labeled_pool_probability_summary": {
+        "macro_f1": {
+          "n_participants": 17,
+          "mean": 0.9998147535200212,
+          "std": 0.00021194734223649393,
+          "sem": 5.140478112411763e-05,
+          "median": 0.99989119075192,
+          "min": 0.999315299746879,
+          "max": 1.0
+        },
+        "foreground_macro_f1": {
+          "n_participants": 17,
+          "mean": 0.9998172155693683,
+          "std": 0.00020949703612936575,
+          "sem": 5.081049460089495e-05,
+          "median": 0.9998921251348436,
+          "min": 0.9993252915836012,
+          "max": 1.0
+        },
+        "balanced_accuracy": {
+          "n_participants": 17,
+          "mean": 0.9999758475390261,
+          "std": 2.7075169091670283e-05,
+          "sem": 6.566693058612656e-06,
+          "median": 0.9999864473853617,
+          "min": 0.999909072999227,
+          "max": 1.0
+        },
+        "nll": {
+          "n_participants": 17,
+          "mean": 0.009679091458748314,
+          "std": 0.002252174258449648,
+          "sem": 0.000546232491463825,
+          "median": 0.009116577070840622,
+          "min": 0.006335465360104482,
+          "max": 0.014263087312360994
+        },
+        "brier": {
+          "n_participants": 17,
+          "mean": 0.0017019532002892372,
+          "std": 0.0007907376890620251,
+          "sem": 0.00019178205965644378,
+          "median": 0.0014772276787268443,
+          "min": 0.0005989675414235775,
+          "max": 0.0035746631231741875
+        },
+        "entropy": {
+          "n_participants": 17,
+          "mean": 0.013839674000381864,
+          "std": 0.001993125317611789,
+          "sem": 0.00048340389468271494,
+          "median": 0.013530119982323377,
+          "min": 0.010934042550867152,
+          "max": 0.016978626289435358
+        },
+        "background_mass": {
+          "n_participants": 17,
+          "mean": 0.41189004683555064,
+          "std": 0.05229229442455523,
+          "sem": 0.012682744312843452,
+          "median": 0.4197313340120711,
+          "min": 0.2857706633960825,
+          "max": 0.4744328507624512
+        },
+        "predicted_background_fraction": {
+          "n_participants": 17,
+          "mean": 0.41887322883706607,
+          "std": 0.05263567245003816,
+          "sem": 0.012766025716877696,
+          "median": 0.4266042956911319,
+          "min": 0.29135152910226897,
+          "max": 0.481172301963846
+        },
+        "ece_10bin": {
+          "n_participants": 17,
+          "mean": 0.008677973672260149,
+          "std": 0.00159817452429902,
+          "sem": 0.00038761425716800693,
+          "median": 0.008569664534954582,
+          "min": 0.006120156765834939,
+          "max": 0.011333870573208265
+        }
+      },
+      "eval_video_probability_summary_participant_balanced": {
+        "macro_f1": {
+          "n_participants": 17,
+          "mean": 0.31398339186050434,
+          "std": 0.0749512167588808,
+          "sem": 0.01817834020384883,
+          "median": 0.3231480574878945,
+          "min": 0.16202015291114355,
+          "max": 0.4244621870982253
+        },
+        "foreground_macro_f1": {
+          "n_participants": 17,
+          "mean": 0.2946594185073658,
+          "std": 0.07937818827410024,
+          "sem": 0.01925203850731062,
+          "median": 0.3090718503626515,
+          "min": 0.13855914795829122,
+          "max": 0.41466764963706326
+        },
+        "balanced_accuracy": {
+          "n_participants": 17,
+          "mean": 0.32485432865808567,
+          "std": 0.07577279799007272,
+          "sem": 0.01837760292127408,
+          "median": 0.33776939951341445,
+          "min": 0.1541756134783833,
+          "max": 0.41683409348377615
+        },
+        "nll": {
+          "n_participants": 17,
+          "mean": 3.7684814142456475,
+          "std": 0.9712435663531823,
+          "sem": 0.23556116542798622,
+          "median": 3.837777615043163,
+          "min": 2.448086480581323,
+          "max": 5.972588700442034
+        },
+        "brier": {
+          "n_participants": 17,
+          "mean": 0.8465596513176465,
+          "std": 0.1243623697003122,
+          "sem": 0.030162305066264737,
+          "median": 0.8299324393723341,
+          "min": 0.6111019151269995,
+          "max": 1.0960395415407937
+        },
+        "entropy": {
+          "n_participants": 17,
+          "mean": 0.11275365570329088,
+          "std": 0.017217940483448418,
+          "sem": 0.004175963956991543,
+          "median": 0.11667069203830005,
+          "min": 0.06736333937642482,
+          "max": 0.13783037553724792
+        },
+        "background_mass": {
+          "n_participants": 17,
+          "mean": 0.5399070645642285,
+          "std": 0.10542542163345532,
+          "sem": 0.025569420530589027,
+          "median": 0.502320693068252,
+          "min": 0.41297402454261173,
+          "max": 0.8043849719689615
+        },
+        "predicted_background_fraction": {
+          "n_participants": 17,
+          "mean": 0.5579749828932632,
+          "std": 0.1074564728858637,
+          "sem": 0.026062022815572718,
+          "median": 0.5147002305918524,
+          "min": 0.4232101616628175,
+          "max": 0.8210298883687434
+        },
+        "ece_10bin": {
+          "n_participants": 17,
+          "mean": 0.37468126269772,
+          "std": 0.06728108648865071,
+          "sem": 0.016318060364648477,
+          "median": 0.36484538008868617,
+          "min": 0.2612611722180436,
+          "max": 0.5252655781559761
+        }
+      },
+      "anchor_selected_video_target_diagnostics": {
+        "3m_uniform": {
+          "n_rotations": 17,
+          "n_rows_total": 3060,
+          "mean_soft_background_prob": {
+            "mean": 0.4879660594634051,
+            "min": 0.32754296755899337,
+            "max": 0.6356872192941676
+          },
+          "mean_soft_foreground_mass": {
+            "mean": 0.5120339405365951,
+            "min": 0.3643127807058324,
+            "max": 0.6724570324410066
+          },
+          "mean_normalized_entropy": {
+            "mean": 0.11751317148189332,
+            "min": 0.08852857003433197,
+            "max": 0.17713471779723536
+          },
+          "effective_classes_from_mean_entropy": {
+            "mean": 1.417012750775397,
+            "min": 1.2977953917462275,
+            "max": 1.684657649256287
+          },
+          "mean_max_prob": {
+            "mean": 0.8708604897836077,
+            "min": 0.8073252974134817,
+            "max": 0.9070809743165834
+          },
+          "fraction_rows_soft_bg_gt_0.5": {
+            "mean": 0.49411764705882355,
+            "min": 0.34444444444444444,
+            "max": 0.6444444444444445
+          },
+          "fraction_rows_soft_bg_gt_0.9": {
+            "mean": 0.3718954248366013,
+            "min": 0.17222222222222222,
+            "max": 0.5555555555555556
+          },
+          "hard_argmax_background_fraction": {
+            "mean": 0.5042483660130719,
+            "min": 0.35,
+            "max": 0.6444444444444445
+          },
+          "hard_argmax_foreground_classes_present": {
+            "mean": 15.117647058823529,
+            "min": 12.0,
+            "max": 17.0
+          },
+          "hard_argmax_classes_present": {
+            "mean": 16.11764705882353,
+            "min": 13.0,
+            "max": 18.0
+          },
+          "hard_argmax_max_class_fraction": {
+            "mean": 0.5042483660130719,
+            "min": 0.35,
+            "max": 0.6444444444444445
+          }
+        },
+        "10m_uniform": {
+          "n_rotations": 17,
+          "n_rows_total": 10200,
+          "mean_soft_background_prob": {
+            "mean": 0.5078336459082129,
+            "min": 0.3841000838215182,
+            "max": 0.667939402828817
+          },
+          "mean_soft_foreground_mass": {
+            "mean": 0.49216635409178716,
+            "min": 0.33206059717118297,
+            "max": 0.6158999161784817
+          },
+          "mean_normalized_entropy": {
+            "mean": 0.11530343432371636,
+            "min": 0.08484467898862802,
+            "max": 0.15445180000688657
+          },
+          "effective_classes_from_mean_entropy": {
+            "mean": 1.4062802423603742,
+            "min": 1.2837942872226682,
+            "max": 1.5758170510570229
+          },
+          "mean_max_prob": {
+            "mean": 0.8747269578726985,
+            "min": 0.8341890803030915,
+            "max": 0.9121643389237509
+          },
+          "fraction_rows_soft_bg_gt_0.5": {
+            "mean": 0.5143137254901962,
+            "min": 0.38333333333333336,
+            "max": 0.685
+          },
+          "fraction_rows_soft_bg_gt_0.9": {
+            "mean": 0.39039215686274514,
+            "min": 0.2866666666666667,
+            "max": 0.575
+          },
+          "hard_argmax_background_fraction": {
+            "mean": 0.5263725490196078,
+            "min": 0.3933333333333333,
+            "max": 0.69
+          },
+          "hard_argmax_foreground_classes_present": {
+            "mean": 17.764705882352942,
+            "min": 16.0,
+            "max": 18.0
+          },
+          "hard_argmax_classes_present": {
+            "mean": 18.764705882352942,
+            "min": 17.0,
+            "max": 19.0
+          },
+          "hard_argmax_max_class_fraction": {
+            "mean": 0.5263725490196078,
+            "min": 0.3933333333333333,
+            "max": 0.69
+          }
+        },
+        "30m_uniform": {
+          "n_rotations": 17,
+          "n_rows_total": 30600,
+          "mean_soft_background_prob": {
+            "mean": 0.5107729039341103,
+            "min": 0.40006281916578107,
+            "max": 0.6087419441287991
+          },
+          "mean_soft_foreground_mass": {
+            "mean": 0.4892270960658896,
+            "min": 0.3912580558712009,
+            "max": 0.5999371808342189
+          },
+          "mean_normalized_entropy": {
+            "mean": 0.11406972936922041,
+            "min": 0.09422887584948574,
+            "max": 0.14258582456037938
+          },
+          "effective_classes_from_mean_entropy": {
+            "mean": 1.4004274330629622,
+            "min": 1.319761680225441,
+            "max": 1.5217108478852919
+          },
+          "mean_max_prob": {
+            "mean": 0.8762868420047436,
+            "min": 0.8451059441098351,
+            "max": 0.9001463412516806
+          },
+          "fraction_rows_soft_bg_gt_0.5": {
+            "mean": 0.5152941176470589,
+            "min": 0.3983333333333333,
+            "max": 0.6116666666666667
+          },
+          "fraction_rows_soft_bg_gt_0.9": {
+            "mean": 0.3931372549019608,
+            "min": 0.29,
+            "max": 0.5022222222222222
+          },
+          "hard_argmax_background_fraction": {
+            "mean": 0.5291176470588235,
+            "min": 0.41,
+            "max": 0.6244444444444445
+          },
+          "hard_argmax_foreground_classes_present": {
+            "mean": 17.941176470588236,
+            "min": 17.0,
+            "max": 18.0
+          },
+          "hard_argmax_classes_present": {
+            "mean": 18.941176470588236,
+            "min": 18.0,
+            "max": 19.0
+          },
+          "hard_argmax_max_class_fraction": {
+            "mean": 0.5291176470588235,
+            "min": 0.41,
+            "max": 0.6244444444444445
+          }
+        },
+        "all_pair": {
+          "n_rotations": 17,
+          "n_rows_total": 155151,
+          "mean_soft_background_prob": {
+            "mean": 0.5216059959542522,
+            "min": 0.41656906446709613,
+            "max": 0.6295876583265984
+          },
+          "mean_soft_foreground_mass": {
+            "mean": 0.4783940040457479,
+            "min": 0.37041234167340165,
+            "max": 0.5834309355329039
+          },
+          "mean_normalized_entropy": {
+            "mean": 0.11633745183012086,
+            "min": 0.09836892891937624,
+            "max": 0.15304075904024736
+          },
+          "effective_classes_from_mean_entropy": {
+            "mean": 1.4099430315866313,
+            "min": 1.3359482090061228,
+            "max": 1.5692835479480125
+          },
+          "mean_max_prob": {
+            "mean": 0.8742067810207266,
+            "min": 0.8380973326315846,
+            "max": 0.8957539975313246
+          },
+          "fraction_rows_soft_bg_gt_0.5": {
+            "mean": 0.5269488764574151,
+            "min": 0.41674098611288063,
+            "max": 0.6319965221171612
+          },
+          "fraction_rows_soft_bg_gt_0.9": {
+            "mean": 0.4001735001695609,
+            "min": 0.3058988406166391,
+            "max": 0.524616889468536
+          },
+          "hard_argmax_background_fraction": {
+            "mean": 0.5404585185258725,
+            "min": 0.42704863424383743,
+            "max": 0.6455820019563091
+          },
+          "hard_argmax_foreground_classes_present": {
+            "mean": 18.0,
+            "min": 18.0,
+            "max": 18.0
+          },
+          "hard_argmax_classes_present": {
+            "mean": 19.0,
+            "min": 19.0,
+            "max": 19.0
+          },
+          "hard_argmax_max_class_fraction": {
+            "mean": 0.5404585185258725,
+            "min": 0.42704863424383743,
+            "max": 0.6455820019563091
+          }
+        }
+      },
+      "source_crossfit_temperature_calibration_summary": {
+        "n_rotations": 17,
+        "temperature_target_summary": {
+          "n_participants": 17,
+          "mean": 0.22452364620094795,
+          "std": 0.12390472307001167,
+          "sem": 0.030051309454739026,
+          "median": 0.2263181542456773,
+          "min": 0.050000001251192125,
+          "max": 0.39553149417770117
+        },
+        "fold_temperature_min": 0.05000000077660715,
+        "fold_temperature_max": 0.42314506407168473,
+        "fold_temperature_mean": 0.22452364620094795,
+        "oof_calibrated_metrics_mean_std": {
+          "nll": {
+            "mean": 0.0013430920796445687,
+            "std": 0.0011826025779377797
+          },
+          "brier": {
+            "mean": 0.0003724820600390067,
+            "std": 0.00040327660600789176
+          },
+          "entropy": {
+            "mean": 0.00030505851964684376,
+            "std": 0.00041053526815533665
+          },
+          "background_mass": {
+            "mean": 0.4186853542922253,
+            "std": 0.052526795965422965
+          },
+          "macro_f1": {
+            "mean": 0.9998147535200212,
+            "std": 0.00021194734223649393
+          },
+          "foreground_macro_f1": {
+            "mean": 0.9998172155693683,
+            "std": 0.00020949703612936575
+          },
+          "ece_10bin": {
+            "mean": 0.00014162920088321614,
+            "std": 0.0001394535818161977
+          }
+        },
+        "uncalibrated_metrics_mean_std": {
+          "nll": {
+            "mean": 0.009679091458748314,
+            "std": 0.002252174258449648
+          },
+          "brier": {
+            "mean": 0.0017019532002892372,
+            "std": 0.0007907376890620251
+          },
+          "entropy": {
+            "mean": 0.013839674000381864,
+            "std": 0.001993125317611789
+          },
+          "background_mass": {
+            "mean": 0.41189004683555064,
+            "std": 0.05229229442455523
+          },
+          "macro_f1": {
+            "mean": 0.9998147535200212,
+            "std": 0.00021194734223649393
+          },
+          "foreground_macro_f1": {
+            "mean": 0.9998172155693683,
+            "std": 0.00020949703612936575
+          },
+          "ece_10bin": {
+            "mean": 0.008677973672260149,
+            "std": 0.00159817452429902
+          }
+        },
+        "mean_oof_nll_delta": -0.008335999379103745,
+        "mean_oof_brier_delta": -0.0013294711402502305
+      }
+    },
+    "pca16_unscaled": {
+      "training_summary": {
+        "n_rotations": 17,
+        "n_iter_summary": {
+          "n_participants": 17,
+          "mean": 652.0588235294117,
+          "std": 217.545532759304,
+          "sem": 52.762541761639845,
+          "median": 602.0,
+          "min": 430.0,
+          "max": 1197.0
+        },
+        "all_converged": true,
+        "all_classes_19": true,
+        "coef_norm_summary": {
+          "n_participants": 17,
+          "mean": 3.433797870395093,
+          "std": 0.16620500630831642,
+          "sem": 0.04031063508915519,
+          "median": 3.4202810789939675,
+          "min": 3.1491879057116368,
+          "max": 3.7114775243791325
+        },
+        "coef_max_abs_mean": 0.675931601950485,
+        "raw_objective_gradient_inf_norm_summary": {
+          "n_participants": 17,
+          "mean": 1.3720209230830773,
+          "std": 0.16961424146952866,
+          "sem": 0.04113749606987564,
+          "median": 1.358047486398394,
+          "min": 1.1258118565873854,
+          "max": 1.6804479600838427
+        },
+        "sklearn_scaled_gradient_inf_norm_summary": {
+          "n_participants": 17,
+          "mean": 9.028091655261698e-05,
+          "std": 8.197751531685709e-06,
+          "sem": 1.9882467916299493e-06,
+          "median": 9.046817886309262e-05,
+          "min": 7.102465816588135e-05,
+          "max": 9.952161754783116e-05
+        },
+        "raw_objective_summary": {
+          "n_participants": 17,
+          "mean": 13537.430930610832,
+          "std": 1646.8243762207937,
+          "sem": 399.4135794117794,
+          "median": 13259.127108001741,
+          "min": 10897.614931513936,
+          "max": 16552.77498233438
+        },
+        "official_map_source_counts": {
+          "new_fit_inherited_sklearn_config": 17
+        }
+      },
+      "refit_parity_summary": null,
+      "source_labeled_pool_probability_summary": {
+        "macro_f1": {
+          "n_participants": 17,
+          "mean": 0.582774647378039,
+          "std": 0.030610439697037514,
+          "sem": 0.0074241221245579725,
+          "median": 0.5851991009869025,
+          "min": 0.5222092729794902,
+          "max": 0.6280006347645442
+        },
+        "foreground_macro_f1": {
+          "n_participants": 17,
+          "mean": 0.5932481167791454,
+          "std": 0.03199686120342883,
+          "sem": 0.007760378731174405,
+          "median": 0.5975809507694254,
+          "min": 0.5306934851032161,
+          "max": 0.643847548710042
+        },
+        "balanced_accuracy": {
+          "n_participants": 17,
+          "mean": 0.7022899632451811,
+          "std": 0.026763887053662144,
+          "sem": 0.006491196074961768,
+          "median": 0.7058907284013782,
+          "min": 0.6407254968298104,
+          "max": 0.7428166908265352
+        },
+        "nll": {
+          "n_participants": 17,
+          "mean": 1.4731442455844215,
+          "std": 0.09129419742400365,
+          "sem": 0.022142095234421105,
+          "median": 1.4701928235234574,
+          "min": 1.2996661575498634,
+          "max": 1.6358725336190605
+        },
+        "brier": {
+          "n_participants": 17,
+          "mean": 0.632173902513594,
+          "std": 0.032100336661117446,
+          "sem": 0.007785475215980833,
+          "median": 0.6381906998425186,
+          "min": 0.5663774401010088,
+          "max": 0.6765795516566336
+        },
+        "entropy": {
+          "n_participants": 17,
+          "mean": 0.33919966145674224,
+          "std": 0.02705301802881201,
+          "sem": 0.006561320636737106,
+          "median": 0.33626287886903466,
+          "min": 0.29447339439752446,
+          "max": 0.3892219122294004
+        },
+        "background_mass": {
+          "n_participants": 17,
+          "mean": 0.12335812594826659,
+          "std": 0.017484585627519547,
+          "sem": 0.004240634903671737,
+          "median": 0.12361799869557573,
+          "min": 0.08975211273870827,
+          "max": 0.15286000046210768
+        },
+        "predicted_background_fraction": {
+          "n_participants": 17,
+          "mean": 0.12224698420080328,
+          "std": 0.02109543944374689,
+          "sem": 0.005116395590905264,
+          "median": 0.11952831874218331,
+          "min": 0.08089444261756001,
+          "max": 0.16015625
+        },
+        "ece_10bin": {
+          "n_participants": 17,
+          "mean": 0.10878886439601503,
+          "std": 0.021142548029967328,
+          "sem": 0.005127821101308816,
+          "median": 0.1115647347720374,
+          "min": 0.06548370759909831,
+          "max": 0.14120372084455363
+        }
+      },
+      "eval_video_probability_summary_participant_balanced": {
+        "macro_f1": {
+          "n_participants": 17,
+          "mean": 0.3010665006183802,
+          "std": 0.08454015747686897,
+          "sem": 0.020503999934322434,
+          "median": 0.2779455941560017,
+          "min": 0.17608052336113106,
+          "max": 0.45629866317861834
+        },
+        "foreground_macro_f1": {
+          "n_participants": 17,
+          "mean": 0.2941501271102541,
+          "std": 0.08932579846059331,
+          "sem": 0.021664688361509508,
+          "median": 0.26302329166698346,
+          "min": 0.15573134874705108,
+          "max": 0.456508064055569
+        },
+        "balanced_accuracy": {
+          "n_participants": 17,
+          "mean": 0.3731572809211835,
+          "std": 0.08517119101678537,
+          "sem": 0.020657048048344947,
+          "median": 0.36400138765150414,
+          "min": 0.21023195112449988,
+          "max": 0.5167093947174057
+        },
+        "nll": {
+          "n_participants": 17,
+          "mean": 2.3089663267366634,
+          "std": 0.42991933222790585,
+          "sem": 0.10427075395709803,
+          "median": 2.3829068126110795,
+          "min": 1.6734496017967633,
+          "max": 2.9478308104118165
+        },
+        "brier": {
+          "n_participants": 17,
+          "mean": 0.8513351450097003,
+          "std": 0.09940397362854234,
+          "sem": 0.024109004875093674,
+          "median": 0.8373292236935839,
+          "min": 0.7033650629940862,
+          "max": 1.0191570297797081
+        },
+        "entropy": {
+          "n_participants": 17,
+          "mean": 0.35506181324349756,
+          "std": 0.023439440335381454,
+          "sem": 0.005684899312243575,
+          "median": 0.34858561107361413,
+          "min": 0.3231264711721221,
+          "max": 0.3986737899472097
+        },
+        "background_mass": {
+          "n_participants": 17,
+          "mean": 0.211476486594021,
+          "std": 0.11920118980231054,
+          "sem": 0.028910535073777947,
+          "median": 0.15358538235153515,
+          "min": 0.11601563834409825,
+          "max": 0.5095562930435265
+        },
+        "predicted_background_fraction": {
+          "n_participants": 17,
+          "mean": 0.24524165523025646,
+          "std": 0.17012454802124619,
+          "sem": 0.041261263588356585,
+          "median": 0.15948275862068967,
+          "min": 0.10247782196390334,
+          "max": 0.6650162045372704
+        },
+        "ece_10bin": {
+          "n_participants": 17,
+          "mean": 0.24826805127286922,
+          "std": 0.07065387376079506,
+          "sem": 0.017136081433812594,
+          "median": 0.24591852228279648,
+          "min": 0.1388818562488395,
+          "max": 0.3717707834346035
+        }
+      },
+      "anchor_selected_video_target_diagnostics": {
+        "3m_uniform": {
+          "n_rotations": 17,
+          "n_rows_total": 3060,
+          "mean_soft_background_prob": {
+            "mean": 0.14308945074346582,
+            "min": 0.07737953580128945,
+            "max": 0.2551525723110267
+          },
+          "mean_soft_foreground_mass": {
+            "mean": 0.8569105492565342,
+            "min": 0.7448474276889733,
+            "max": 0.9226204641987106
+          },
+          "mean_normalized_entropy": {
+            "mean": 0.36077394086921183,
+            "min": 0.30762574280909305,
+            "max": 0.408547093077197
+          },
+          "effective_classes_from_mean_entropy": {
+            "mean": 2.9072889990221893,
+            "min": 2.473873715794791,
+            "max": 3.3298990415557754
+          },
+          "mean_max_prob": {
+            "mean": 0.6133845450653417,
+            "min": 0.5537716231069216,
+            "max": 0.6668667278041438
+          },
+          "fraction_rows_soft_bg_gt_0.5": {
+            "mean": 0.07189542483660129,
+            "min": 0.0,
+            "max": 0.20555555555555555
+          },
+          "fraction_rows_soft_bg_gt_0.9": {
+            "mean": 0.00326797385620915,
+            "min": 0.0,
+            "max": 0.022222222222222223
+          },
+          "hard_argmax_background_fraction": {
+            "mean": 0.14934640522875817,
+            "min": 0.05,
+            "max": 0.31666666666666665
+          },
+          "hard_argmax_foreground_classes_present": {
+            "mean": 15.470588235294118,
+            "min": 13.0,
+            "max": 18.0
+          },
+          "hard_argmax_classes_present": {
+            "mean": 16.470588235294116,
+            "min": 14.0,
+            "max": 19.0
+          },
+          "hard_argmax_max_class_fraction": {
+            "mean": 0.18267973856209152,
+            "min": 0.12222222222222222,
+            "max": 0.31666666666666665
+          }
+        },
+        "10m_uniform": {
+          "n_rotations": 17,
+          "n_rows_total": 10200,
+          "mean_soft_background_prob": {
+            "mean": 0.1617113784000052,
+            "min": 0.0841090187633048,
+            "max": 0.2842656175142303
+          },
+          "mean_soft_foreground_mass": {
+            "mean": 0.8382886215999947,
+            "min": 0.7157343824857697,
+            "max": 0.9158909812366952
+          },
+          "mean_normalized_entropy": {
+            "mean": 0.3676084185966511,
+            "min": 0.31365362494641164,
+            "max": 0.4295621000021787
+          },
+          "effective_classes_from_mean_entropy": {
+            "mean": 2.965556200940399,
+            "min": 2.518173807490903,
+            "max": 3.5424528802325033
+          },
+          "mean_max_prob": {
+            "mean": 0.608084986373657,
+            "min": 0.5307827537347143,
+            "max": 0.6583428186067593
+          },
+          "fraction_rows_soft_bg_gt_0.5": {
+            "mean": 0.10539215686274511,
+            "min": 0.016666666666666666,
+            "max": 0.2683333333333333
+          },
+          "fraction_rows_soft_bg_gt_0.9": {
+            "mean": 0.007941176470588236,
+            "min": 0.0,
+            "max": 0.03166666666666667
+          },
+          "hard_argmax_background_fraction": {
+            "mean": 0.17774509803921568,
+            "min": 0.06166666666666667,
+            "max": 0.35333333333333333
+          },
+          "hard_argmax_foreground_classes_present": {
+            "mean": 17.58823529411765,
+            "min": 14.0,
+            "max": 18.0
+          },
+          "hard_argmax_classes_present": {
+            "mean": 18.58823529411765,
+            "min": 15.0,
+            "max": 19.0
+          },
+          "hard_argmax_max_class_fraction": {
+            "mean": 0.19294117647058823,
+            "min": 0.1,
+            "max": 0.35333333333333333
+          }
+        },
+        "30m_uniform": {
+          "n_rotations": 17,
+          "n_rows_total": 30600,
+          "mean_soft_background_prob": {
+            "mean": 0.1619586511824511,
+            "min": 0.09323606122589252,
+            "max": 0.28359211488951785
+          },
+          "mean_soft_foreground_mass": {
+            "mean": 0.8380413488175489,
+            "min": 0.7164078851104821,
+            "max": 0.9067639387741074
+          },
+          "mean_normalized_entropy": {
+            "mean": 0.37126680889846014,
+            "min": 0.30850118681853805,
+            "max": 0.4168663190933249
+          },
+          "effective_classes_from_mean_entropy": {
+            "mean": 2.9957740334193717,
+            "min": 2.480258824843756,
+            "max": 3.412473650581746
+          },
+          "mean_max_prob": {
+            "mean": 0.6042765026458253,
+            "min": 0.5487191220759648,
+            "max": 0.6646611155807232
+          },
+          "fraction_rows_soft_bg_gt_0.5": {
+            "mean": 0.10316993464052288,
+            "min": 0.020555555555555556,
+            "max": 0.2777777777777778
+          },
+          "fraction_rows_soft_bg_gt_0.9": {
+            "mean": 0.0080718954248366,
+            "min": 0.0,
+            "max": 0.028333333333333332
+          },
+          "hard_argmax_background_fraction": {
+            "mean": 0.17633986928104578,
+            "min": 0.075,
+            "max": 0.35944444444444446
+          },
+          "hard_argmax_foreground_classes_present": {
+            "mean": 17.88235294117647,
+            "min": 16.0,
+            "max": 18.0
+          },
+          "hard_argmax_classes_present": {
+            "mean": 18.88235294117647,
+            "min": 17.0,
+            "max": 19.0
+          },
+          "hard_argmax_max_class_fraction": {
+            "mean": 0.1919607843137255,
+            "min": 0.09833333333333333,
+            "max": 0.35944444444444446
+          }
+        },
+        "all_pair": {
+          "n_rotations": 17,
+          "n_rows_total": 155151,
+          "mean_soft_background_prob": {
+            "mean": 0.16658167085711978,
+            "min": 0.0969359591750947,
+            "max": 0.2913406462963393
+          },
+          "mean_soft_foreground_mass": {
+            "mean": 0.8334183291428802,
+            "min": 0.7086593537036607,
+            "max": 0.9030640408249053
+          },
+          "mean_normalized_entropy": {
+            "mean": 0.374543844801128,
+            "min": 0.31306905595277135,
+            "max": 0.4256132957514168
+          },
+          "effective_classes_from_mean_entropy": {
+            "mean": 3.024130851268335,
+            "min": 2.5138431849652165,
+            "max": 3.501503256216294
+          },
+          "mean_max_prob": {
+            "mean": 0.6010462621335462,
+            "min": 0.5451729482717618,
+            "max": 0.659702588713279
+          },
+          "fraction_rows_soft_bg_gt_0.5": {
+            "mean": 0.10536155648105561,
+            "min": 0.019377868434472208,
+            "max": 0.26458112407211026
+          },
+          "fraction_rows_soft_bg_gt_0.9": {
+            "mean": 0.008131766208896328,
+            "min": 0.00010555203715431708,
+            "max": 0.03232735474170336
+          },
+          "hard_argmax_background_fraction": {
+            "mean": 0.18289204011580584,
+            "min": 0.07636409994900561,
+            "max": 0.3726768829475057
+          },
+          "hard_argmax_foreground_classes_present": {
+            "mean": 17.941176470588236,
+            "min": 17.0,
+            "max": 18.0
+          },
+          "hard_argmax_classes_present": {
+            "mean": 18.941176470588236,
+            "min": 18.0,
+            "max": 19.0
+          },
+          "hard_argmax_max_class_fraction": {
+            "mean": 0.19635370753635306,
+            "min": 0.11460864054082602,
+            "max": 0.3726768829475057
+          }
+        }
+      },
+      "source_crossfit_temperature_calibration_summary": null
+    },
+    "pca16_standardized": {
+      "training_summary": {
+        "n_rotations": 17,
+        "n_iter_summary": {
+          "n_participants": 17,
+          "mean": 76.05882352941177,
+          "std": 10.034132923646753,
+          "sem": 2.4336347003343124,
+          "median": 77.0,
+          "min": 60.0,
+          "max": 92.0
+        },
+        "all_converged": true,
+        "all_classes_19": true,
+        "coef_norm_summary": {
+          "n_participants": 17,
+          "mean": 22.257420525773615,
+          "std": 0.7895286432883394,
+          "sem": 0.19148882298402536,
+          "median": 22.180373536866032,
+          "min": 21.085186432125578,
+          "max": 23.751176008774905
+        },
+        "coef_max_abs_mean": 5.099416447989454,
+        "raw_objective_gradient_inf_norm_summary": {
+          "n_participants": 17,
+          "mean": 1.301440031691659,
+          "std": 0.16755389542152826,
+          "sem": 0.040637788753332724,
+          "median": 1.3295550932868152,
+          "min": 0.9739430110463867,
+          "max": 1.5928134106196956
+        },
+        "sklearn_scaled_gradient_inf_norm_summary": {
+          "n_participants": 17,
+          "mean": 8.575088125347038e-05,
+          "std": 9.597048305353695e-06,
+          "sem": 2.3276261092428385e-06,
+          "median": 8.701396365882325e-05,
+          "min": 6.148534699186556e-05,
+          "max": 9.725323059101818e-05
+        },
+        "raw_objective_summary": {
+          "n_participants": 17,
+          "mean": 13808.020450502481,
+          "std": 1638.7004463768203,
+          "sem": 397.44323700931994,
+          "median": 13555.262112785724,
+          "min": 11147.791260731708,
+          "max": 16811.418515344434
+        },
+        "official_map_source_counts": {
+          "reused_verified_pbr1a_official_map_with_refit_diagnostic": 17
+        }
+      },
+      "refit_parity_summary": {
+        "n_rotations": 17,
+        "all_refit_close_diagnostic": true,
+        "max_abs_diff_W": 0.0,
+        "max_abs_diff_b": 0.0,
+        "all_supervised_video_predictions_exact": true
+      },
+      "source_labeled_pool_probability_summary": {
+        "macro_f1": {
+          "n_participants": 17,
+          "mean": 0.5819698265083745,
+          "std": 0.030417231623641922,
+          "sem": 0.0073772622837149065,
+          "median": 0.5843009383671747,
+          "min": 0.5218082758261099,
+          "max": 0.6262895270685699
+        },
+        "foreground_macro_f1": {
+          "n_participants": 17,
+          "mean": 0.5925033895003619,
+          "std": 0.03180976408533699,
+          "sem": 0.0077150010146955035,
+          "median": 0.5967326859125097,
+          "min": 0.530404454295144,
+          "max": 0.642392031658799
+        },
+        "balanced_accuracy": {
+          "n_participants": 17,
+          "mean": 0.7016939193074445,
+          "std": 0.026820392628260928,
+          "sem": 0.006504900689815122,
+          "median": 0.7059759449371756,
+          "min": 0.6405534251962242,
+          "max": 0.7426911647271112
+        },
+        "nll": {
+          "n_participants": 17,
+          "mean": 1.4545338975246496,
+          "std": 0.08957684049391834,
+          "sem": 0.021725574997972386,
+          "median": 1.4496126981993318,
+          "min": 1.286543006685804,
+          "max": 1.6138437222705169
+        },
+        "brier": {
+          "n_participants": 17,
+          "mean": 0.6304563592464262,
+          "std": 0.03174955165915665,
+          "sem": 0.0077003973562769,
+          "median": 0.6356778157027627,
+          "min": 0.5661776262453346,
+          "max": 0.6746932377808484
+        },
+        "entropy": {
+          "n_participants": 17,
+          "mean": 0.35154515488462307,
+          "std": 0.02589864761140987,
+          "sem": 0.006281344686029025,
+          "median": 0.3482572471597083,
+          "min": 0.30835576001762494,
+          "max": 0.40041153736446916
+        },
+        "background_mass": {
+          "n_participants": 17,
+          "mean": 0.12221999563891763,
+          "std": 0.017244759348267785,
+          "sem": 0.004182468487133273,
+          "median": 0.12223450188521896,
+          "min": 0.08881033376145864,
+          "max": 0.15180695323318016
+        },
+        "predicted_background_fraction": {
+          "n_participants": 17,
+          "mean": 0.12128407107360364,
+          "std": 0.021213066355463658,
+          "sem": 0.005144924307459584,
+          "median": 0.11887320588410458,
+          "min": 0.0785925682341335,
+          "max": 0.1602202868852459
+        },
+        "ece_10bin": {
+          "n_participants": 17,
+          "mean": 0.09952772371626117,
+          "std": 0.021152533622407783,
+          "sem": 0.00513024296321272,
+          "median": 0.10281684553619592,
+          "min": 0.055299431898238514,
+          "max": 0.13003959292301667
+        }
+      },
+      "eval_video_probability_summary_participant_balanced": {
+        "macro_f1": {
+          "n_participants": 17,
+          "mean": 0.30419918987037486,
+          "std": 0.08507360828737873,
+          "sem": 0.020633380760075558,
+          "median": 0.28672303508629565,
+          "min": 0.17793815498507928,
+          "max": 0.45901974954106695
+        },
+        "foreground_macro_f1": {
+          "n_participants": 17,
+          "mean": 0.2975739565878466,
+          "std": 0.08961244720690684,
+          "sem": 0.02173421089436254,
+          "median": 0.27179303902930174,
+          "min": 0.15827839749915965,
+          "max": 0.45900834930093576
+        },
+        "balanced_accuracy": {
+          "n_participants": 17,
+          "mean": 0.37655071174043026,
+          "std": 0.08516362112496438,
+          "sem": 0.020655212079900686,
+          "median": 0.3656100447183913,
+          "min": 0.21433308515429683,
+          "max": 0.5198510593492127
+        },
+        "nll": {
+          "n_participants": 17,
+          "mean": 2.238937681219431,
+          "std": 0.412867792387192,
+          "sem": 0.10013514808399857,
+          "median": 2.308368443595416,
+          "min": 1.6380886215425103,
+          "max": 2.873845103786049
+        },
+        "brier": {
+          "n_participants": 17,
+          "mean": 0.8425635610548357,
+          "std": 0.09946614564579459,
+          "sem": 0.02412408380415772,
+          "median": 0.8295145372960644,
+          "min": 0.6978469314616688,
+          "max": 1.0105251612658237
+        },
+        "entropy": {
+          "n_participants": 17,
+          "mean": 0.369937440673492,
+          "std": 0.023513149201753878,
+          "sem": 0.005702776338219931,
+          "median": 0.36458768945968356,
+          "min": 0.3388309298123382,
+          "max": 0.4140193829670551
+        },
+        "background_mass": {
+          "n_participants": 17,
+          "mean": 0.20702762686162424,
+          "std": 0.11661693472812444,
+          "sem": 0.028283761154106905,
+          "median": 0.15220689693286862,
+          "min": 0.11368287539765876,
+          "max": 0.4996511739511291
+        },
+        "predicted_background_fraction": {
+          "n_participants": 17,
+          "mean": 0.241819564561502,
+          "std": 0.16968397091345716,
+          "sem": 0.041154407944142275,
+          "median": 0.15888131515637527,
+          "min": 0.09865402263689202,
+          "max": 0.6625855239467051
+        },
+        "ece_10bin": {
+          "n_participants": 17,
+          "mean": 0.23497983387610247,
+          "std": 0.0720642177666876,
+          "sem": 0.01747814009879799,
+          "median": 0.22778098752468015,
+          "min": 0.127537628676206,
+          "max": 0.3638069581373199
+        }
+      },
+      "anchor_selected_video_target_diagnostics": {
+        "3m_uniform": {
+          "n_rotations": 17,
+          "n_rows_total": 3060,
+          "mean_soft_background_prob": {
+            "mean": 0.1405398611839988,
+            "min": 0.07731721384764802,
+            "max": 0.25071327878237304
+          },
+          "mean_soft_foreground_mass": {
+            "mean": 0.8594601388160013,
+            "min": 0.749286721217627,
+            "max": 0.922682786152352
+          },
+          "mean_normalized_entropy": {
+            "mean": 0.3747958489926232,
+            "min": 0.3220986293661137,
+            "max": 0.4259057502456568
+          },
+          "effective_classes_from_mean_entropy": {
+            "mean": 3.0306175339633223,
+            "min": 2.5815752107853354,
+            "max": 3.5045197497221596
+          },
+          "mean_max_prob": {
+            "mean": 0.6007831420108358,
+            "min": 0.5421761041532255,
+            "max": 0.6551309473566923
+          },
+          "fraction_rows_soft_bg_gt_0.5": {
+            "mean": 0.06633986928104575,
+            "min": 0.0,
+            "max": 0.19444444444444445
+          },
+          "fraction_rows_soft_bg_gt_0.9": {
+            "mean": 0.0026143790849673205,
+            "min": 0.0,
+            "max": 0.016666666666666666
+          },
+          "hard_argmax_background_fraction": {
+            "mean": 0.14738562091503268,
+            "min": 0.05,
+            "max": 0.32222222222222224
+          },
+          "hard_argmax_foreground_classes_present": {
+            "mean": 15.705882352941176,
+            "min": 14.0,
+            "max": 18.0
+          },
+          "hard_argmax_classes_present": {
+            "mean": 16.705882352941178,
+            "min": 15.0,
+            "max": 19.0
+          },
+          "hard_argmax_max_class_fraction": {
+            "mean": 0.1803921568627451,
+            "min": 0.11666666666666667,
+            "max": 0.32222222222222224
+          }
+        },
+        "10m_uniform": {
+          "n_rotations": 17,
+          "n_rows_total": 10200,
+          "mean_soft_background_prob": {
+            "mean": 0.1592119213982642,
+            "min": 0.0834705607517562,
+            "max": 0.2809631182250309
+          },
+          "mean_soft_foreground_mass": {
+            "mean": 0.8407880786017357,
+            "min": 0.719036881774969,
+            "max": 0.9165294392482438
+          },
+          "mean_normalized_entropy": {
+            "mean": 0.38214699781618783,
+            "min": 0.33052597190095495,
+            "max": 0.44379225677616774
+          },
+          "effective_classes_from_mean_entropy": {
+            "mean": 3.094944007474524,
+            "min": 2.64643527527784,
+            "max": 3.694034493724369
+          },
+          "mean_max_prob": {
+            "mean": 0.5953613218534769,
+            "min": 0.5181922472008175,
+            "max": 0.6426105149479935
+          },
+          "fraction_rows_soft_bg_gt_0.5": {
+            "mean": 0.09970588235294117,
+            "min": 0.015,
+            "max": 0.255
+          },
+          "fraction_rows_soft_bg_gt_0.9": {
+            "mean": 0.005784313725490197,
+            "min": 0.0,
+            "max": 0.023333333333333334
+          },
+          "hard_argmax_background_fraction": {
+            "mean": 0.17637254901960783,
+            "min": 0.06166666666666667,
+            "max": 0.35333333333333333
+          },
+          "hard_argmax_foreground_classes_present": {
+            "mean": 17.529411764705884,
+            "min": 14.0,
+            "max": 18.0
+          },
+          "hard_argmax_classes_present": {
+            "mean": 18.529411764705884,
+            "min": 15.0,
+            "max": 19.0
+          },
+          "hard_argmax_max_class_fraction": {
+            "mean": 0.19254901960784318,
+            "min": 0.09666666666666666,
+            "max": 0.35333333333333333
+          }
+        },
+        "30m_uniform": {
+          "n_rotations": 17,
+          "n_rows_total": 30600,
+          "mean_soft_background_prob": {
+            "mean": 0.15893173672536617,
+            "min": 0.09247238224532743,
+            "max": 0.27776936618298487
+          },
+          "mean_soft_foreground_mass": {
+            "mean": 0.8410682632746339,
+            "min": 0.7222306338170151,
+            "max": 0.9075276177546726
+          },
+          "mean_normalized_entropy": {
+            "mean": 0.3858961083895892,
+            "min": 0.3261345470522894,
+            "max": 0.4303905763993869
+          },
+          "effective_classes_from_mean_entropy": {
+            "mean": 3.127245731428946,
+            "min": 2.612436400774751,
+            "max": 3.5511048819506867
+          },
+          "mean_max_prob": {
+            "mean": 0.591625219381876,
+            "min": 0.5360789436744543,
+            "max": 0.6480378490383382
+          },
+          "fraction_rows_soft_bg_gt_0.5": {
+            "mean": 0.09656862745098038,
+            "min": 0.018333333333333333,
+            "max": 0.255
+          },
+          "fraction_rows_soft_bg_gt_0.9": {
+            "mean": 0.006209150326797386,
+            "min": 0.0,
+            "max": 0.02388888888888889
+          },
+          "hard_argmax_background_fraction": {
+            "mean": 0.17408496732026144,
+            "min": 0.07444444444444444,
+            "max": 0.35
+          },
+          "hard_argmax_foreground_classes_present": {
+            "mean": 17.88235294117647,
+            "min": 16.0,
+            "max": 18.0
+          },
+          "hard_argmax_classes_present": {
+            "mean": 18.88235294117647,
+            "min": 17.0,
+            "max": 19.0
+          },
+          "hard_argmax_max_class_fraction": {
+            "mean": 0.1912418300653595,
+            "min": 0.09777777777777778,
+            "max": 0.35
+          }
+        },
+        "all_pair": {
+          "n_rotations": 17,
+          "n_rows_total": 155151,
+          "mean_soft_background_prob": {
+            "mean": 0.16330885117152608,
+            "min": 0.09615228339449673,
+            "max": 0.28724449924210954
+          },
+          "mean_soft_foreground_mass": {
+            "mean": 0.836691148828474,
+            "min": 0.7127555007578905,
+            "max": 0.9038477166055032
+          },
+          "mean_normalized_entropy": {
+            "mean": 0.389216974711942,
+            "min": 0.33004731355698697,
+            "max": 0.4369568381662375
+          },
+          "effective_classes_from_mean_entropy": {
+            "mean": 3.157439319510938,
+            "min": 2.6427080687162148,
+            "max": 3.620429794346002
+          },
+          "mean_max_prob": {
+            "mean": 0.5884932575416744,
+            "min": 0.5360951501808634,
+            "max": 0.6440050851408755
+          },
+          "fraction_rows_soft_bg_gt_0.5": {
+            "mean": 0.09800494615443275,
+            "min": 0.017720550739418663,
+            "max": 0.25432018258884903
+          },
+          "fraction_rows_soft_bg_gt_0.9": {
+            "mean": 0.00641203839763768,
+            "min": 0.0,
+            "max": 0.028890559553216625
+          },
+          "hard_argmax_background_fraction": {
+            "mean": 0.18056636260189532,
+            "min": 0.07534421213666496,
+            "max": 0.3725681991087925
+          },
+          "hard_argmax_foreground_classes_present": {
+            "mean": 17.941176470588236,
+            "min": 17.0,
+            "max": 18.0
+          },
+          "hard_argmax_classes_present": {
+            "mean": 18.941176470588236,
+            "min": 18.0,
+            "max": 19.0
+          },
+          "hard_argmax_max_class_fraction": {
+            "mean": 0.1957807851620775,
+            "min": 0.11450301045737826,
+            "max": 0.3725681991087925
+          }
+        }
+      },
+      "source_crossfit_temperature_calibration_summary": {
+        "n_rotations": 17,
+        "temperature_target_summary": {
+          "n_participants": 17,
+          "mean": 1.435820048310436,
+          "std": 0.0716628260839811,
+          "sem": 0.017380788316148383,
+          "median": 1.4382424963270855,
+          "min": 1.284159822070178,
+          "max": 1.5538531149701658
+        },
+        "fold_temperature_min": 1.179521652123442,
+        "fold_temperature_max": 1.606371037110831,
+        "fold_temperature_mean": 1.435820048310436,
+        "oof_calibrated_metrics_mean_std": {
+          "nll": {
+            "mean": 1.3851565050804562,
+            "std": 0.07968338701884972
+          },
+          "brier": {
+            "mean": 0.6193029850560309,
+            "std": 0.02778611079559165
+          },
+          "entropy": {
+            "mean": 0.46856251901348545,
+            "std": 0.02846151756107854
+          },
+          "background_mass": {
+            "mean": 0.11826940870934155,
+            "std": 0.014461015404862252
+          },
+          "macro_f1": {
+            "mean": 0.5819698265083745,
+            "std": 0.030417231623641922
+          },
+          "foreground_macro_f1": {
+            "mean": 0.5925033895003619,
+            "std": 0.03180976408533699
+          },
+          "ece_10bin": {
+            "mean": 0.031585518906098065,
+            "std": 0.00872616515110171
+          }
+        },
+        "uncalibrated_metrics_mean_std": {
+          "nll": {
+            "mean": 1.4545338975246496,
+            "std": 0.08957684049391834
+          },
+          "brier": {
+            "mean": 0.6304563592464262,
+            "std": 0.03174955165915665
+          },
+          "entropy": {
+            "mean": 0.35154515488462307,
+            "std": 0.02589864761140987
+          },
+          "background_mass": {
+            "mean": 0.12221999563891763,
+            "std": 0.017244759348267785
+          },
+          "macro_f1": {
+            "mean": 0.5819698265083745,
+            "std": 0.030417231623641922
+          },
+          "foreground_macro_f1": {
+            "mean": 0.5925033895003619,
+            "std": 0.03180976408533699
+          },
+          "ece_10bin": {
+            "mean": 0.09952772371626117,
+            "std": 0.021152533622407783
+          }
+        },
+        "mean_oof_nll_delta": -0.06937739244419307,
+        "mean_oof_brier_delta": -0.011153374190395375
+      }
+    },
+    "pca32_standardized": {
+      "training_summary": {
+        "n_rotations": 17,
+        "n_iter_summary": {
+          "n_participants": 17,
+          "mean": 85.17647058823529,
+          "std": 12.350279825360472,
+          "sem": 2.995382836817415,
+          "median": 84.0,
+          "min": 69.0,
+          "max": 122.0
+        },
+        "all_converged": true,
+        "all_classes_19": true,
+        "coef_norm_summary": {
+          "n_participants": 17,
+          "mean": 24.7222608377328,
+          "std": 1.124001543009846,
+          "sem": 0.2726104167756957,
+          "median": 24.596921337762822,
+          "min": 23.00157422134532,
+          "max": 26.90325687302532
+        },
+        "coef_max_abs_mean": 4.703879198991046,
+        "raw_objective_gradient_inf_norm_summary": {
+          "n_participants": 17,
+          "mean": 1.3551389147850523,
+          "std": 0.2108237164971336,
+          "sem": 0.05113226185311496,
+          "median": 1.3530164051976379,
+          "min": 0.8271577471344573,
+          "max": 1.6436454858559104
+        },
+        "sklearn_scaled_gradient_inf_norm_summary": {
+          "n_participants": 17,
+          "mean": 8.867294353375547e-05,
+          "std": 7.989672322155816e-06,
+          "sem": 1.937780170489551e-06,
+          "median": 9.003590473619199e-05,
+          "min": 6.800047247077091e-05,
+          "max": 9.844907346056443e-05
+        },
+        "raw_objective_summary": {
+          "n_participants": 17,
+          "mean": 9071.026809816,
+          "std": 1139.8252533565444,
+          "sem": 276.4482302550261,
+          "median": 9101.64377751238,
+          "min": 7190.291445185936,
+          "max": 11042.872007183896
+        },
+        "official_map_source_counts": {
+          "new_fit_inherited_sklearn_config": 17
+        }
+      },
+      "refit_parity_summary": null,
+      "source_labeled_pool_probability_summary": {
+        "macro_f1": {
+          "n_participants": 17,
+          "mean": 0.6957342311750252,
+          "std": 0.02761331795331457,
+          "sem": 0.006697213329134144,
+          "median": 0.6962709498381927,
+          "min": 0.6499017534102638,
+          "max": 0.744691508811852
+        },
+        "foreground_macro_f1": {
+          "n_participants": 17,
+          "mean": 0.7036572866949007,
+          "std": 0.028788222525873507,
+          "sem": 0.006982169543997771,
+          "median": 0.7047621210243818,
+          "min": 0.655585584334951,
+          "max": 0.7506126766130264
+        },
+        "balanced_accuracy": {
+          "n_participants": 17,
+          "mean": 0.8121866940092312,
+          "std": 0.024049499541250522,
+          "sem": 0.005832860403048199,
+          "median": 0.8072536154037002,
+          "min": 0.7715706630477438,
+          "max": 0.8560812694573863
+        },
+        "nll": {
+          "n_participants": 17,
+          "mean": 1.0900907788381087,
+          "std": 0.09476978892399637,
+          "sem": 0.022985049991242807,
+          "median": 1.0948229519582222,
+          "min": 0.9014706183397878,
+          "max": 1.2370086380778937
+        },
+        "brier": {
+          "n_participants": 17,
+          "mean": 0.48809560475537334,
+          "std": 0.03183463523492041,
+          "sem": 0.0077210331545050906,
+          "median": 0.49376699131048174,
+          "min": 0.42599429774856745,
+          "max": 0.5360108041703726
+        },
+        "entropy": {
+          "n_participants": 17,
+          "mean": 0.25781609169348474,
+          "std": 0.02266310295695241,
+          "sem": 0.005496609840927219,
+          "median": 0.2600096737246649,
+          "min": 0.218829022571096,
+          "max": 0.2930763760302923
+        },
+        "background_mass": {
+          "n_participants": 17,
+          "mean": 0.1675685657921126,
+          "std": 0.030669812040599514,
+          "sem": 0.007438522033013654,
+          "median": 0.17097841277538856,
+          "min": 0.10366664161235191,
+          "max": 0.20291186533808434
+        },
+        "predicted_background_fraction": {
+          "n_participants": 17,
+          "mean": 0.1798139244239628,
+          "std": 0.036484466235100994,
+          "sem": 0.008848782822447205,
+          "median": 0.18628144907020142,
+          "min": 0.10251561986188754,
+          "max": 0.2236249926939038
+        },
+        "ece_10bin": {
+          "n_participants": 17,
+          "mean": 0.07794676039093022,
+          "std": 0.0130602678240794,
+          "sem": 0.003167580219855006,
+          "median": 0.07416820033259153,
+          "min": 0.05612261563981324,
+          "max": 0.09844365009425776
+        }
+      },
+      "eval_video_probability_summary_participant_balanced": {
+        "macro_f1": {
+          "n_participants": 17,
+          "mean": 0.31583162926570607,
+          "std": 0.08416815564988549,
+          "sem": 0.020413776238700335,
+          "median": 0.3266521044616125,
+          "min": 0.18886027673878852,
+          "max": 0.4689175262117311
+        },
+        "foreground_macro_f1": {
+          "n_participants": 17,
+          "mean": 0.30568048705522616,
+          "std": 0.08751287456851399,
+          "sem": 0.021224989732200748,
+          "median": 0.3116528270509292,
+          "min": 0.1755319671259073,
+          "max": 0.4663457976635185
+        },
+        "balanced_accuracy": {
+          "n_participants": 17,
+          "mean": 0.3822989222369383,
+          "std": 0.08516816377178395,
+          "sem": 0.02065631383358639,
+          "median": 0.39032586633894517,
+          "min": 0.22717140265737357,
+          "max": 0.5293833635850334
+        },
+        "nll": {
+          "n_participants": 17,
+          "mean": 2.4395482091088,
+          "std": 0.561568860583468,
+          "sem": 0.13620045460255273,
+          "median": 2.4260802782496462,
+          "min": 1.6559148335126035,
+          "max": 3.3932225565619465
+        },
+        "brier": {
+          "n_participants": 17,
+          "mean": 0.8520114212091457,
+          "std": 0.12157312440889478,
+          "sem": 0.029485813716131164,
+          "median": 0.8369890761653805,
+          "min": 0.6951032059076803,
+          "max": 1.0647299080769002
+        },
+        "entropy": {
+          "n_participants": 17,
+          "mean": 0.2857516595609071,
+          "std": 0.027510575221392494,
+          "sem": 0.006672294556429483,
+          "median": 0.28404898088681113,
+          "min": 0.2401613568487717,
+          "max": 0.3298153626127089
+        },
+        "background_mass": {
+          "n_participants": 17,
+          "mean": 0.2565499701359611,
+          "std": 0.12697099235445472,
+          "sem": 0.030794988992171132,
+          "median": 0.20711712739667731,
+          "min": 0.1341944927012926,
+          "max": 0.5458968185360246
+        },
+        "predicted_background_fraction": {
+          "n_participants": 17,
+          "mean": 0.289868008870062,
+          "std": 0.15496868564383062,
+          "sem": 0.03758542703368546,
+          "median": 0.224765625,
+          "min": 0.12089149031967582,
+          "max": 0.6398091465610372
+        },
+        "ece_10bin": {
+          "n_participants": 17,
+          "mean": 0.28406040382067055,
+          "std": 0.08012503336803331,
+          "sem": 0.019433175048972996,
+          "median": 0.2657413921867227,
+          "min": 0.15666333471330812,
+          "max": 0.42100599812769735
+        }
+      },
+      "anchor_selected_video_target_diagnostics": {
+        "3m_uniform": {
+          "n_rotations": 17,
+          "n_rows_total": 3060,
+          "mean_soft_background_prob": {
+            "mean": 0.18654259846475557,
+            "min": 0.08811876208626798,
+            "max": 0.36228123787944544
+          },
+          "mean_soft_foreground_mass": {
+            "mean": 0.8134574015352445,
+            "min": 0.6377187621205546,
+            "max": 0.911881237913732
+          },
+          "mean_normalized_entropy": {
+            "mean": 0.28650366863793014,
+            "min": 0.21338831439983733,
+            "max": 0.35919174911248386
+          },
+          "effective_classes_from_mean_entropy": {
+            "mean": 2.3401455116438266,
+            "min": 1.8744379802386948,
+            "max": 2.8795043743012423
+          },
+          "mean_max_prob": {
+            "mean": 0.69602597254092,
+            "min": 0.6198657968940215,
+            "max": 0.7739727210173415
+          },
+          "fraction_rows_soft_bg_gt_0.5": {
+            "mean": 0.1496732026143791,
+            "min": 0.05555555555555555,
+            "max": 0.3611111111111111
+          },
+          "fraction_rows_soft_bg_gt_0.9": {
+            "mean": 0.016993464052287584,
+            "min": 0.0,
+            "max": 0.08333333333333333
+          },
+          "hard_argmax_background_fraction": {
+            "mean": 0.20359477124183006,
+            "min": 0.1,
+            "max": 0.4222222222222222
+          },
+          "hard_argmax_foreground_classes_present": {
+            "mean": 15.529411764705882,
+            "min": 13.0,
+            "max": 18.0
+          },
+          "hard_argmax_classes_present": {
+            "mean": 16.529411764705884,
+            "min": 14.0,
+            "max": 19.0
+          },
+          "hard_argmax_max_class_fraction": {
+            "mean": 0.22091503267973855,
+            "min": 0.12777777777777777,
+            "max": 0.4222222222222222
+          }
+        },
+        "10m_uniform": {
+          "n_rotations": 17,
+          "n_rows_total": 10200,
+          "mean_soft_background_prob": {
+            "mean": 0.21414001638115776,
+            "min": 0.1148444313803392,
+            "max": 0.39279132901803554
+          },
+          "mean_soft_foreground_mass": {
+            "mean": 0.7858599836188422,
+            "min": 0.6072086709819644,
+            "max": 0.8851555686196608
+          },
+          "mean_normalized_entropy": {
+            "mean": 0.2964731309372536,
+            "min": 0.24026813876812333,
+            "max": 0.3619947689715596
+          },
+          "effective_classes_from_mean_entropy": {
+            "mean": 2.4066536160216314,
+            "min": 2.0288210752430125,
+            "max": 2.9033681904339046
+          },
+          "mean_max_prob": {
+            "mean": 0.6859737254920519,
+            "min": 0.6212842842386818,
+            "max": 0.7487273126488357
+          },
+          "fraction_rows_soft_bg_gt_0.5": {
+            "mean": 0.1800980392156863,
+            "min": 0.06666666666666667,
+            "max": 0.38333333333333336
+          },
+          "fraction_rows_soft_bg_gt_0.9": {
+            "mean": 0.03725490196078431,
+            "min": 0.008333333333333333,
+            "max": 0.13666666666666666
+          },
+          "hard_argmax_background_fraction": {
+            "mean": 0.23852941176470588,
+            "min": 0.12166666666666667,
+            "max": 0.445
+          },
+          "hard_argmax_foreground_classes_present": {
+            "mean": 17.529411764705884,
+            "min": 16.0,
+            "max": 18.0
+          },
+          "hard_argmax_classes_present": {
+            "mean": 18.529411764705884,
+            "min": 17.0,
+            "max": 19.0
+          },
+          "hard_argmax_max_class_fraction": {
+            "mean": 0.23852941176470588,
+            "min": 0.12166666666666667,
+            "max": 0.445
+          }
+        },
+        "30m_uniform": {
+          "n_rotations": 17,
+          "n_rows_total": 30600,
+          "mean_soft_background_prob": {
+            "mean": 0.21190879517755065,
+            "min": 0.12641357858908817,
+            "max": 0.3978191442332202
+          },
+          "mean_soft_foreground_mass": {
+            "mean": 0.7880912048224493,
+            "min": 0.6021808557667798,
+            "max": 0.8735864214109118
+          },
+          "mean_normalized_entropy": {
+            "mean": 0.30097271830005884,
+            "min": 0.25337860063776035,
+            "max": 0.36422823751025446
+          },
+          "effective_classes_from_mean_entropy": {
+            "mean": 2.437235807270584,
+            "min": 2.10867086711191,
+            "max": 2.922524565101587
+          },
+          "mean_max_prob": {
+            "mean": 0.6807700181246816,
+            "min": 0.6197142401926554,
+            "max": 0.7298859246456699
+          },
+          "fraction_rows_soft_bg_gt_0.5": {
+            "mean": 0.17202614379084966,
+            "min": 0.07277777777777777,
+            "max": 0.39555555555555555
+          },
+          "fraction_rows_soft_bg_gt_0.9": {
+            "mean": 0.03562091503267974,
+            "min": 0.0044444444444444444,
+            "max": 0.15055555555555555
+          },
+          "hard_argmax_background_fraction": {
+            "mean": 0.2327450980392157,
+            "min": 0.1338888888888889,
+            "max": 0.4538888888888889
+          },
+          "hard_argmax_foreground_classes_present": {
+            "mean": 17.88235294117647,
+            "min": 17.0,
+            "max": 18.0
+          },
+          "hard_argmax_classes_present": {
+            "mean": 18.88235294117647,
+            "min": 18.0,
+            "max": 19.0
+          },
+          "hard_argmax_max_class_fraction": {
+            "mean": 0.2327450980392157,
+            "min": 0.1338888888888889,
+            "max": 0.4538888888888889
+          }
+        },
+        "all_pair": {
+          "n_rotations": 17,
+          "n_rows_total": 155151,
+          "mean_soft_background_prob": {
+            "mean": 0.21920647705612598,
+            "min": 0.12803443635098916,
+            "max": 0.41196088389832447
+          },
+          "mean_soft_foreground_mass": {
+            "mean": 0.780793522943874,
+            "min": 0.5880391161016756,
+            "max": 0.8719655636490109
+          },
+          "mean_normalized_entropy": {
+            "mean": 0.30510978952772255,
+            "min": 0.25890247193670973,
+            "max": 0.3639176532822399
+          },
+          "effective_classes_from_mean_entropy": {
+            "mean": 2.4670473527169823,
+            "min": 2.143248203091949,
+            "max": 2.919853148865183
+          },
+          "mean_max_prob": {
+            "mean": 0.6762824553777049,
+            "min": 0.6195476290611035,
+            "max": 0.7252897252508146
+          },
+          "fraction_rows_soft_bg_gt_0.5": {
+            "mean": 0.1771905816134639,
+            "min": 0.07113717491075981,
+            "max": 0.4051733507227475
+          },
+          "fraction_rows_soft_bg_gt_0.9": {
+            "mean": 0.03570288583641073,
+            "min": 0.004330833421358403,
+            "max": 0.16106944897293773
+          },
+          "hard_argmax_background_fraction": {
+            "mean": 0.2433336805383007,
+            "min": 0.13819479857215705,
+            "max": 0.4673405064666884
+          },
+          "hard_argmax_foreground_classes_present": {
+            "mean": 17.941176470588236,
+            "min": 17.0,
+            "max": 18.0
+          },
+          "hard_argmax_classes_present": {
+            "mean": 18.941176470588236,
+            "min": 18.0,
+            "max": 19.0
+          },
+          "hard_argmax_max_class_fraction": {
+            "mean": 0.2433336805383007,
+            "min": 0.13819479857215705,
+            "max": 0.4673405064666884
+          }
+        }
+      },
+      "source_crossfit_temperature_calibration_summary": null
+    }
+  },
+  "background_logit_mean_matching_selected_anchor": {
+    "3m_uniform": {
+      "native_mean_bg_logit_summary": {
+        "n_participants": 17,
+        "mean": 9.248824881582399,
+        "std": 1.2460699287667505,
+        "sem": 0.3022163490124227,
+        "median": 9.813713621963105,
+        "min": 6.503430500272789,
+        "max": 11.20634698697748
+      },
+      "pca16_standardized_mean_bg_logit_summary": {
+        "n_participants": 17,
+        "mean": 4.897162329182444,
+        "std": 0.5684700409910337,
+        "sem": 0.13787423670619017,
+        "median": 4.955211385753487,
+        "min": 3.8028973794621583,
+        "max": 6.064268288786168
+      },
+      "native_to_pca16_shift_summary": {
+        "n_participants": 17,
+        "mean": -4.351662552399954,
+        "std": 1.3244886813151555,
+        "sem": 0.3212356901763197,
+        "median": -4.4613237947437545,
+        "min": -6.55372517437126,
+        "max": -1.492699142815523
+      },
+      "pca16_to_native_shift_summary": {
+        "n_participants": 17,
+        "mean": 4.351662552399954,
+        "std": 1.3244886813151555,
+        "sem": 0.3212356901763197,
+        "median": 4.4613237947437545,
+        "min": 1.492699142815523,
+        "max": 6.55372517437126
+      },
+      "definition": "additive shift to class-0 logit on selected anchor video rows; each teacher matched to the other teacher's selected-anchor background-logit mean"
+    },
+    "10m_uniform": {
+      "native_mean_bg_logit_summary": {
+        "n_participants": 17,
+        "mean": 9.573829550512167,
+        "std": 0.784902104084825,
+        "sem": 0.1903667224065459,
+        "median": 9.587034509130646,
+        "min": 8.368828011235967,
+        "max": 10.749648409541466
+      },
+      "pca16_standardized_mean_bg_logit_summary": {
+        "n_participants": 17,
+        "mean": 4.970057307625511,
+        "std": 0.6517593344113144,
+        "sem": 0.1580748575447125,
+        "median": 4.943617327882436,
+        "min": 3.5506363527450997,
+        "max": 6.2589884633639965
+      },
+      "native_to_pca16_shift_summary": {
+        "n_participants": 17,
+        "mean": -4.603772242886656,
+        "std": 0.9244587663193429,
+        "sem": 0.2242141847095791,
+        "median": -4.643417181248211,
+        "min": -6.119282395223393,
+        "max": -2.7112563316192437
+      },
+      "pca16_to_native_shift_summary": {
+        "n_participants": 17,
+        "mean": 4.603772242886656,
+        "std": 0.9244587663193429,
+        "sem": 0.2242141847095791,
+        "median": 4.643417181248211,
+        "min": 2.7112563316192437,
+        "max": 6.119282395223393
+      },
+      "definition": "additive shift to class-0 logit on selected anchor video rows; each teacher matched to the other teacher's selected-anchor background-logit mean"
+    },
+    "30m_uniform": {
+      "native_mean_bg_logit_summary": {
+        "n_participants": 17,
+        "mean": 9.677157092810718,
+        "std": 0.7358210749440914,
+        "sem": 0.17846282432647162,
+        "median": 9.836710663860131,
+        "min": 8.507478526970445,
+        "max": 11.047514411135209
+      },
+      "pca16_standardized_mean_bg_logit_summary": {
+        "n_participants": 17,
+        "mean": 4.927375638900551,
+        "std": 0.6438605687079151,
+        "sem": 0.15615912546782298,
+        "median": 4.8679780143200695,
+        "min": 3.5512401055087848,
+        "max": 6.235449117583143
+      },
+      "native_to_pca16_shift_summary": {
+        "n_participants": 17,
+        "mean": -4.749781453910167,
+        "std": 0.9905462161406712,
+        "sem": 0.24024274565905226,
+        "median": -5.0377268241433315,
+        "min": -6.550093124924515,
+        "max": -2.826439462804033
+      },
+      "pca16_to_native_shift_summary": {
+        "n_participants": 17,
+        "mean": 4.749781453910167,
+        "std": 0.9905462161406712,
+        "sem": 0.24024274565905226,
+        "median": 5.0377268241433315,
+        "min": 2.826439462804033,
+        "max": 6.550093124924515
+      },
+      "definition": "additive shift to class-0 logit on selected anchor video rows; each teacher matched to the other teacher's selected-anchor background-logit mean"
+    },
+    "all_pair": {
+      "native_mean_bg_logit_summary": {
+        "n_participants": 17,
+        "mean": 9.765507105222698,
+        "std": 0.7977947628964485,
+        "sem": 0.19349365146980319,
+        "median": 9.90066138056359,
+        "min": 8.333402513837298,
+        "max": 11.200393918787467
+      },
+      "pca16_standardized_mean_bg_logit_summary": {
+        "n_participants": 17,
+        "mean": 4.980074202847076,
+        "std": 0.6358256160953003,
+        "sem": 0.15421036321378515,
+        "median": 4.947210224075999,
+        "min": 3.542078583754119,
+        "max": 6.295936569269413
+      },
+      "native_to_pca16_shift_summary": {
+        "n_participants": 17,
+        "mean": -4.785432902375621,
+        "std": 1.024318052662295,
+        "sem": 0.24843361913844916,
+        "median": -5.036186740144948,
+        "min": -6.580446356623707,
+        "max": -2.7060860051688858
+      },
+      "pca16_to_native_shift_summary": {
+        "n_participants": 17,
+        "mean": 4.785432902375621,
+        "std": 1.024318052662295,
+        "sem": 0.24843361913844916,
+        "median": 5.036186740144948,
+        "min": 2.7060860051688858,
+        "max": 6.580446356623707
+      },
+      "definition": "additive shift to class-0 logit on selected anchor video rows; each teacher matched to the other teacher's selected-anchor background-logit mean"
+    }
+  },
+  "runtime_rotation_summary": {
+    "wall_s_sum": 972.4907408126164,
+    "cpu_s_sum": 713.24269403,
+    "peak_rss_bytes_max": 1264324608
+  }
+}

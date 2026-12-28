@@ -1,0 +1,7 @@
+# PB-R1C Source Matrix
+
+- **Frozen protocol/code pins:** `acmmm/paper_b/pbr1c/CMJ_PBR1C_PROTOCOL_FROZEN.json` (v3); production `pbr1c_common_v2.py`, `pbr1c_teacher_audit_v3.py`, `pbr1c_worker_v3.py`, `pbr1c_aggregate_v2.py` pinned at freeze commit `5e2398f8...`; v1, v2 and v3 protocols preserved byte-identical.
+- **Reused verified inputs:** PB-R1A/PB-R1B/PB-R1B-R protocols, splits, seeds, preprocessing/teacher maps, and 96 verified PB-R1B-R original native/PCA16-standardized paired+shuffled cells per rotation; parity checked from stored maps/predictions before reuse.
+- **Historical preservation:** all PB-R1B-R public outputs hashed in protocol v3 and verified byte-identical; PB-R1A/PB-R1B historical files untouched.
+- **Information guards:** unpaired-pool-only preprocessing; teacher maps only from 5 labeled video-only participants; source-only participant-cross-fitted temperature calibration uses source labels only; bidirectional background-logit matching uses selected-anchor unlabeled logits only; anchor/eval labels never used for teacher fitting, scaling, calibration or target construction; eval labels only after predictions for metrics; no target-label tuning.
+- **Private storage:** teacher models, rotation JSON, student predictions/models, logs, failed attempts and private participant means only under `/panfs/accrepfs.vampire/data/neurogroup/mingyangjiang/EEGxPlore/acmmm-data/paper-b/pbr1c`. Public files are public-safe aggregate results/code/report/receipts only.

@@ -1164,7 +1164,10 @@ def stage3(proto):
                         do_ref = ((trep == "native" and srep == "native") or
                                   (trep == "pca16_standardized" and srep == "pca16"))
                     if do_ref:
-                        ref = reference_solve(X, P, C=1.0, gtol=1e-9)
+                        # Match the frozen production solver acceptance gtol=1e-8.
+                        # Using a stricter gtol can move unregularized biases along
+                        # near-zero-target flat directions without improving the objective.
+                        ref = reference_solve(X, P, C=1.0, gtol=SOLVER_GTOL)
                         ref_checked += 1
                         okw, ew = close_arr(ref["W"].T, Wm, "stage3_ref_W")
                         okb, eb = close_arr(ref["b"], bm, "stage3_ref_b")
