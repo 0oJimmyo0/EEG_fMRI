@@ -1,0 +1,106 @@
+{
+  "schema": "pbr2b-protocol-v1",
+  "version": 1,
+  "status": "FROZEN_BEFORE_SCORING",
+  "frozen_utc": "2026-12-28T22:55:02Z",
+  "scope": {
+    "cohort": "WEAR development only (sbj_1..sbj_17)",
+    "teachers": [
+      "native",
+      "pca16_standardized"
+    ],
+    "teacher_variant": "original_uncorrected",
+    "student": "pca16",
+    "rotations": 17,
+    "conditions": [
+      "3m_uniform",
+      "10m_uniform",
+      "30m_uniform",
+      "all_pair"
+    ],
+    "lambda_fixed": 0.0016666666666666668,
+    "primary_cell": {
+      "condition": "10m_uniform",
+      "teacher": "native",
+      "student": "pca16"
+    },
+    "arms": [
+      "P",
+      "SS",
+      "MIX",
+      "SHRINK",
+      "RANK",
+      "SHUFFLE"
+    ],
+    "shuffle_seeds": [
+      42,
+      1027,
+      3407,
+      67,
+      666
+    ],
+    "shuffle_rng_base": 2028,
+    "rank_trunc": 3,
+    "assoc_ranks": [
+      1,
+      3,
+      8,
+      16
+    ],
+    "metrics": [
+      "macro_f1",
+      "restricted_macro_f1",
+      "pairwise_auroc",
+      "balanced_accuracy",
+      "restricted_balanced_accuracy",
+      "accuracy",
+      "background_recall",
+      "nll",
+      "restricted_nll",
+      "brier",
+      "foreground_vs_background_auroc",
+      "foreground_vs_background_auprc"
+    ],
+    "intercept_gauge": "b[18] = 0 (softmax-invariant feasible gauge)",
+    "prior_art": [
+      "Yuval & Rosset (2020), arXiv:2009.00606, Eq. 2",
+      "Yuval & Rosset (2023), arXiv:2302.09526"
+    ],
+    "no_novelty_claims": true,
+    "no_background_intervention": true,
+    "no_target_label_selection": true
+  },
+  "deterministic_env": {
+    "OPENBLAS_CORETYPE": "Haswell",
+    "FLEXIBLAS": "openblas",
+    "NPY_DISABLE_CPU_FEATURES": "X86_V4,AVX512_ICL,AVX512_SPR",
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1"
+  },
+  "bootstrap": {
+    "draws": 10000,
+    "shared_seed_base": 20261234
+  },
+  "pinned_code_sha256": {
+    "acmmm/paper_b/pbr2b/pbr2b_common.py": "7ee5e5bc61e2f1143ac20805ca11df15cc470c8319f811b06afe821bfe392c3f",
+    "acmmm/paper_b/pbr2b/pbr2b_task1_synthetic.py": "281f04960e7e4a977c82ee569fa321672a127ee5887a9f69a2c038cd5d6ac91f",
+    "acmmm/paper_b/pbr2b/pbr2b_real_worker.py": "8f0712541d810483729b9c02508ba789ac04755bea1cf41134ccb87d1f4e1d96",
+    "acmmm/paper_b/pbr2b/pbr2b_assoc_worker.py": "4bde6fbdec322d38ac93f7abaae0454ffb2013d6b0f277f1a4ba98aa23d7a633",
+    "acmmm/paper_b/pbr2b/pbr2b_aggregate.py": "cd6cc6e37f0a081d9a60f79270b99f0b19e62888dac531cb0250eefe3c590c2f",
+    "acmmm/paper_b/pbr2b/pbr2b_verify.py": "76f165805b6b0a888b0babf8f051e42895a8dcc2c1d9fe6bc03b448406795328"
+  },
+  "prerequisites": {
+    "pbr2a_protocol_sha256": "3b6677bab798d0196b1aa644abece13f6653f738995695cf77ce3c35e0f7129e",
+    "historical_pbr2a_public_outputs_sha256": {
+      "acmmm/paper_b/PB_R2A_RESULTS.json": "1d577b1e155f3b44539c57bb4847c18ab55d8d74243a78974fc106a2cf5e64af",
+      "acmmm/paper_b/PB_R2A_REPORT.md": "fd346475ff5b4dd7d381eada7721fc08d8d0b55c6c0b47c2e6c3f7ab25ac5131",
+      "acmmm/paper_b/CMJ_PBR2A_COMPARISON_TABLE.csv": "6f7309e236055c58b503dab96c8391cd47e921d90bab3c2333bd08e81da27b58",
+      "acmmm/paper_b/CMJ_PBR2A_FINAL_VERIFICATION_RECEIPT.json": "4071fcfcb5ddce5e65d1cd09802539a2e14b9e0ce9815c2cecc55b76326d4dcb",
+      "acmmm/paper_b/CMJ_PBR2A_RESOURCE_ACCOUNTING.json": "faded41a7b67a36db699b99d9b6f7415c3f75eaf2660243258b3be8c6c96f7cf",
+      "acmmm/paper_b/CMJ_PBR2A_PAIRWISE_RESULTS.json": "25427455da33dcb548d76b0512885e05a7d719a116b508e087f83cd1125a463d",
+      "acmmm/paper_b/CMJ_PBR2A_REGULARIZATION_RESULTS.json": "356d684ee194cbeee93d8791e3eba916d4977f49f19c4c12bbd7a0ff5f1ad89d",
+      "acmmm/paper_b/CMJ_PBR2A_SUFFICIENT_STATISTICS.json": "b7721f96eaeb70edf684f69d6893748eaf05838ea4709e93b61d77bcc3dbeecc"
+    }
+  }
+}

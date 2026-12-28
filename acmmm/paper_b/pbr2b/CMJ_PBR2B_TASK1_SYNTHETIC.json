@@ -1,0 +1,266 @@
+{
+  "schema": "pbr2b-task1-synthetic-v1",
+  "numerical_environment": {
+    "OPENBLAS_CORETYPE": "Haswell",
+    "FLEXIBLAS": "openblas",
+    "NPY_DISABLE_CPU_FEATURES": "X86_V4,AVX512_ICL,AVX512_SPR",
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1"
+  },
+  "dims": {
+    "n": 80,
+    "nu": 150,
+    "d": 8,
+    "K": 19,
+    "lambda": 0.0016666666666666668
+  },
+  "grad_fd_checks": {
+    "P": {
+      "gradW_max_abs_fd_diff": 6.088806230042376e-10,
+      "gradb_max_abs_fd_diff": 4.163037831128591e-10,
+      "passed": true
+    },
+    "SS": {
+      "gradW_max_abs_fd_diff": 8.398073070292611e-10,
+      "gradb_max_abs_fd_diff": 4.714403381567145e-10,
+      "passed": true
+    },
+    "MIX": {
+      "gradW_max_abs_fd_diff": 5.190503929441981e-10,
+      "gradb_max_abs_fd_diff": 3.820952582112014e-10,
+      "passed": true
+    },
+    "SHRINK": {
+      "gradW_max_abs_fd_diff": 5.299909677791703e-10,
+      "gradb_max_abs_fd_diff": 4.163037831128591e-10,
+      "passed": true
+    },
+    "RANK": {
+      "gradW_max_abs_fd_diff": 4.5601636008973934e-10,
+      "gradb_max_abs_fd_diff": 4.163037831128591e-10,
+      "passed": true
+    },
+    "SHUFFLE": {
+      "gradW_max_abs_fd_diff": 5.276295997336256e-10,
+      "gradb_max_abs_fd_diff": 4.163037969906469e-10,
+      "passed": true
+    }
+  },
+  "convexity_checks": {
+    "P": {
+      "hessian_min_eig": 0.0013148629981241861,
+      "hessian_max_eig": 0.22891717815535523,
+      "jensen_midpoint_slack": 0.13277909817582811,
+      "passed": true
+    },
+    "SS": {
+      "hessian_min_eig": 0.001307771003667463,
+      "hessian_max_eig": 0.3162158605101947,
+      "jensen_midpoint_slack": 0.2105007181078915,
+      "passed": true
+    },
+    "MIX": {
+      "hessian_min_eig": 0.0013523705302998402,
+      "hessian_max_eig": 0.2211473177269303,
+      "jensen_midpoint_slack": 0.1716399081418598,
+      "passed": true
+    },
+    "SHRINK": {
+      "hessian_min_eig": 0.0013148629981241861,
+      "hessian_max_eig": 0.22891717815535523,
+      "jensen_midpoint_slack": 0.13277909817582811,
+      "passed": true
+    },
+    "RANK": {
+      "hessian_min_eig": 0.0013148629981241861,
+      "hessian_max_eig": 0.22891717815535523,
+      "jensen_midpoint_slack": 0.13277909817582811,
+      "passed": true
+    },
+    "SHUFFLE": {
+      "hessian_min_eig": 0.0013148629981241861,
+      "hessian_max_eig": 0.22891717815535523,
+      "jensen_midpoint_slack": 0.13277909817582856,
+      "passed": true
+    }
+  },
+  "fit_convergence": {
+    "P": {
+      "converged": true,
+      "grad_inf_norm": 9.296799441393944e-10,
+      "marginal_residual_inf": 8.956084970868083e-10,
+      "W_fro_norm": 1.3416825894865754,
+      "b_inf_norm": 0.27083488795620625,
+      "b_last_gauge": 0.0,
+      "objective": 2.891789149564008,
+      "lbfgs_nit": 32,
+      "newton_iterations": 0,
+      "newton_status": "skipped_lbfgs_converged"
+    },
+    "SS": {
+      "converged": true,
+      "grad_inf_norm": 7.725304493333418e-10,
+      "marginal_residual_inf": 7.725304493333418e-10,
+      "W_fro_norm": 1.0045838826560536,
+      "b_inf_norm": 0.22133707468591501,
+      "b_last_gauge": 0.0,
+      "objective": 2.9024257739539108,
+      "lbfgs_nit": 29,
+      "newton_iterations": 0,
+      "newton_status": "skipped_lbfgs_converged"
+    },
+    "MIX": {
+      "converged": true,
+      "grad_inf_norm": 5.497598210002508e-10,
+      "marginal_residual_inf": 5.497598210002508e-10,
+      "W_fro_norm": 1.0681474940186362,
+      "b_inf_norm": 0.2420797245983258,
+      "b_last_gauge": 0.0,
+      "objective": 2.899723573156208,
+      "lbfgs_nit": 29,
+      "newton_iterations": 0,
+      "newton_status": "skipped_lbfgs_converged"
+    },
+    "SHRINK": {
+      "converged": true,
+      "grad_inf_norm": 3.6835032940496504e-10,
+      "marginal_residual_inf": 3.284210056686554e-10,
+      "W_fro_norm": 0.6603823977775058,
+      "b_inf_norm": 0.2296776232328013,
+      "b_last_gauge": 0.0,
+      "objective": 2.926434084566783,
+      "lbfgs_nit": 31,
+      "newton_iterations": 0,
+      "newton_status": "skipped_lbfgs_converged"
+    },
+    "RANK": {
+      "converged": true,
+      "grad_inf_norm": 4.991694974032512e-10,
+      "marginal_residual_inf": 4.991694974032512e-10,
+      "W_fro_norm": 1.0025013601819717,
+      "b_inf_norm": 0.2354124436542481,
+      "b_last_gauge": 0.0,
+      "objective": 2.909414437808746,
+      "lbfgs_nit": 34,
+      "newton_iterations": 0,
+      "newton_status": "skipped_lbfgs_converged"
+    },
+    "SHUFFLE": {
+      "converged": true,
+      "grad_inf_norm": 3.930893995723883e-10,
+      "marginal_residual_inf": 3.377548241090267e-10,
+      "W_fro_norm": 1.389690214669089,
+      "b_inf_norm": 0.3632009094759247,
+      "b_last_gauge": 0.0,
+      "objective": 2.889236013909044,
+      "lbfgs_nit": 34,
+      "newton_iterations": 0,
+      "newton_status": "skipped_lbfgs_converged"
+    }
+  },
+  "identity_U_eq_X": {
+    "SS_vs_P_obj_diff": 0.0,
+    "SS_vs_P_W_max_diff": 0.0,
+    "SS_vs_P_b_max_diff": 0.0,
+    "MIX_vs_P_obj_diff": 0.0,
+    "MIX_vs_P_W_max_diff": 0.0,
+    "MIX_vs_P_b_max_diff": 0.0,
+    "passed": true
+  },
+  "historical_P_parity": {
+    "M_P_vs_QTX_over_n_max_diff": 2.42861286636753e-17,
+    "obj_moment_vs_ordinary_diff": 0.0,
+    "gradW_moment_vs_ordinary_diff": 2.0816681711721685e-17,
+    "gradb_moment_vs_ordinary_diff": 4.85722573273506e-17,
+    "solver_vs_pbr1br_obj_diff": 4.440892098500626e-16,
+    "solver_vs_pbr1br_W_max_diff": 8.233793348522145e-09,
+    "solver_vs_pbr1br_b_max_diff": 1.2333096405248156e-08,
+    "passed": true
+  },
+  "intercept_gauge": {
+    "shift": 3.7,
+    "obj_diff": 4.440892098500626e-16,
+    "gradW_max_diff": 2.7755575615628914e-17,
+    "gradb_max_diff": 1.3877787807814457e-17,
+    "marginal_prob_max_diff": 1.3877787807814457e-17,
+    "b_last_zero_at_opt": true,
+    "passed": true
+  },
+  "shuffled_control": {
+    "mq_preserved_max_diff": 3.469446951953614e-17,
+    "S_changed_fro": 0.1043354072696231,
+    "S_orig_fro": 0.07404383727658741,
+    "converged": true,
+    "marginal_residual_inf": 3.377548241090267e-10,
+    "passed": true
+  },
+  "edge_cases": {
+    "incompatible_moments_20x_S": {
+      "converged": true,
+      "grad_inf_norm": 3.5071945347908695e-13,
+      "W_fro_norm": 622.2939546258451,
+      "b_inf_norm": 404.03892419070763,
+      "marginal_residual_inf": 1.4134526882259024e-13,
+      "newton_status": "converged",
+      "objective": -322.51752035489557,
+      "note": "Coercivity from lambda/2 ||W||_F^2 keeps W finite even when moment M is unrealizable under U; high norm observed without clipping."
+    },
+    "near_zero_mass_1e-6": {
+      "min_mq": 1.0522728152602179e-06,
+      "converged": true,
+      "grad_inf_norm": 1.698224033619411e-09,
+      "b_class3": -39.38391838332267,
+      "b_inf_norm": 39.38391838332267,
+      "W_fro_norm": 10.269434722121813,
+      "marginal_residual_inf": 1.698224033619411e-09,
+      "newton_status": "skipped_lbfgs_converged"
+    },
+    "near_zero_mass_1e-10": {
+      "min_mq": 1.0522739224287328e-10,
+      "converged": true,
+      "grad_inf_norm": 7.347521549516678e-10,
+      "b_class3": -48.60874779264269,
+      "b_inf_norm": 48.60874779264269,
+      "W_fro_norm": 10.27161272828696,
+      "marginal_residual_inf": 7.347521549516678e-10,
+      "newton_status": "skipped_lbfgs_converged"
+    },
+    "exact_zero_mass": {
+      "min_mq": 0.0,
+      "converged": true,
+      "grad_inf_norm": 1.5050351971634957e-09,
+      "b_class3": -24.654312837420658,
+      "b_inf_norm": 24.654312837420658,
+      "W_fro_norm": 2.5229126389377945,
+      "marginal_residual_inf": 1.1699937685349937e-09,
+      "newton_status": "skipped_lbfgs_converged",
+      "note": "Exact zero class mass drives unregularized b_3 -> -inf; optimum is attained only at infinity without silent clipping."
+    },
+    "high_norm_small_lambda_1e-5": {
+      "converged": true,
+      "grad_inf_norm": 1.2168364163511747e-09,
+      "W_fro_norm": 1.0316085023434567,
+      "W_spectral_norm": 0.6953293403438731,
+      "b_inf_norm": 0.22273784693206097,
+      "marginal_residual_inf": 1.2168364163511747e-09,
+      "newton_status": "skipped_lbfgs_converged"
+    },
+    "large_mean_shift_stability": {
+      "shift": 10.0,
+      "converged": true,
+      "grad_inf_norm": 8.881784197001252e-16,
+      "W_vs_unshifted_max_diff": 1.3719755276309087e-08,
+      "W_fro_norm": 1.0045838832960525,
+      "b_inf_norm": 6.284228831595102,
+      "marginal_residual_inf": 1.1796119636642288e-16,
+      "note": "Constant covariate shift U -> U + c is absorbed into b via -c^T W_k while leaving centered objective/W invariant."
+    }
+  },
+  "all_core_passed": true,
+  "runtime": {
+    "wall_s": 1.2119037308730185,
+    "cpu_s": 1.203906986,
+    "peak_rss_bytes": 138268672
+  }
+}
