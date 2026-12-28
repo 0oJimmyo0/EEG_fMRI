@@ -1,3 +1,12 @@
+## Current Stage: ICME-R19F COMPLETE (2026-12-27)
+- **Status:** `SUBMISSION_CANDIDATE_SELF_CONTAINED_POLISHED` (**Explicit STOP after ICME-R19F; no Overleaf sync**)
+- **Scope:** zero-experiment self-containment polish + Fig. 2 micro-fix; 0.0 core-h; title, 135-word abstract, `references.bib` (16 refs), SPS `ieeeconf.cls` V1.1, figs 1/3/4 preserved byte-identical.
+- **Edits:** six-representation denominator + two historical comparator sentences + Supplement Table S10; `ds002725` `R²`/`r` quantification and VU Resting anchors; Table 2/Table 3 punchline spotlights; top-k `183/768`/`0/768` counts; Contribution (2) readability + explicit metric-pair mapping; Fig. 2B seed-marker de-occlusion and Fig. 2C `CV-only (3×)` label (only fig2 PDF/SVG/PNG regenerated, 0 raster).
+- **Verification:** `pilot/transfer/icme_r19f/{verify_r19f.py,R19F_INDEPENDENT_VERIFICATION.json,FINAL_R19F_REPORT.md}`; **260/260 PASS**; main **6 pages** (16 refs, 0 overfull/Type3/raster, anonymous), supplement **5 pages**; clean `overleaf_icme2027_r19f.zip` build (6+5 pages); all 11 pages rendered/inspected; supplement ZIP updated.
+- **GitHub:** committed/pushed `codex/t0-transfer`; remote HEAD verified equal to local HEAD at closeout.
+
+---
+
 ## Current Stage: ICME-R19E COMPLETE (2026-12-27)
 - **Status:** `SUBMISSION_CANDIDATE_ABSTRACT_VERIFIED_OVERLEAF_SYNCED` (**Explicit STOP after ICME-R19E**)
 - **Scope:** abstract replaced verbatim (135 words, <150) and all claims verified; no other manuscript/supplement/bibliography/figures content changed; PDFs/ZIP rebuilt; rendered 6 main + 5 supplement pages; 16 refs; 0 raster/Type3/overfull; anonymous. Zero experiments/installs/conference submission.

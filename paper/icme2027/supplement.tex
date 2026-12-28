@@ -39,7 +39,7 @@ ds002725 & Expl.\ ext. & 6 / 5 & B360/180 & $0.0625$ \\
 \end{tabular}
 \end{table}
 
-On \textbf{ds007216} (quasi-resting), $23/23$ participants ($10$ training-core, $13$ disjoint evaluation) provide contiguous $120$-frame supports. On \textbf{ds003768} (resting run-2), $10$ training and $12$ evaluation participants support primary $B=270$ ($N_3=90$, $N_6=45$, $N_9=30$ frames/participant) and overlapping sensitivity $B=180$ ($60/30/20$). On \textbf{ds002725} (music), $6$ training and $5$ evaluation participants support exploratory $N_3/N_6$ at $B=360$ ($120/60$) and $B=180$ ($60/30$). Common-reference normalization divides ROI MSE by training-universe variance $V_{u,r}$ ($\mathrm{ddof}=0$) over $9$ eligible training participants for ds007216/ds003768 and $6$ for ds002725; no evaluation target enters fitting, scaling, penalty selection, or $V_{u,r}$.
+On \textbf{ds007216} (quasi-resting), $23/23$ participants ($10$ training-core, $13$ disjoint evaluation) provide contiguous $120$-frame supports. On \textbf{ds003768} (resting run-2), $10$ training and $12$ evaluation participants support primary $B=270$ ($N_3=90$, $N_6=45$, $N_9=30$ frames/participant) and overlapping sensitivity $B=180$ ($60/30/20$). On \textbf{ds002725} (music), $6$ training and $5$ evaluation participants support exploratory $N_3/N_6$ at $B=360$ ($120/60$) and $B=180$ ($60/30$). Aggregate-only \textbf{VU Resting} discovery anchors report $C_1 A$ NMSE $N_3=1.0004$ and $N_9=0.9866$, and $F_1 A$ $N_3=0.9934$. Common-reference normalization divides ROI MSE by training-universe variance $V_{u,r}$ ($\mathrm{ddof}=0$) over $9$ eligible training participants for ds007216/ds003768 and $6$ for ds002725; no evaluation target enters fitting, scaling, penalty selection, or $V_{u,r}$.
 
 \section{Allocation Generators and Readout Definitions}
 On ds007216, we construct $10$ leave-one-core-out nine-participant universes and $12$ balanced affine-plane $\mathrm{AG}(2,3)$ draws per universe ($360$ allocations, $120$ per label). For universe $u$, draw $d$, and participant $\mathrm{pid}$, the historical nested generator draws one normalized coordinate
@@ -62,7 +62,7 @@ For participant $p$ and ROI $r$ over $T$ frames, NMSE divides temporal MSE by tr
 \section{Design Comparison and Per-Seed Robustness}
 On the historical reference, Adaptive CV yields NMSE $N_3=0.98047$, $N_6=0.97919$, and $N_9=0.97829$: $N_9$ is $0.00090$ below $N_6$ but remains $0.00493$ above the zero-predictor NMSE ($0.97336$). A fixed-design evaluation-participant bootstrap ($10{,}000$ replicates) selects Adaptive $N_9$ in $91.3\%$ of resamples, with joint event probabilities $P(A=N_9,C_{\mathrm{df}}=N_3)=71.7\%$, $P(A\neq C_{\mathrm{df}})=92.4\%$, and $P(A=N_9,C_{\mathrm{df}}=N_3,\text{CV-1SE}=N_6)=32.1\%$; these conditional probabilities are distinct from the $0/9$ count of alternative design realizations.
 
-Table~\ref{tab:supp_designs} compares six ds007216 B360 design variants. Under the historical nested protocol, $N_9$ is never selected by Adaptive CV in any CV-only ($0/3$), allocation-only ($0/3$), or joint ($0/3$) seed, nor in any of the $120$ dependent rows ($C_1,C_2,F_1,F_2\times5$ readouts $\times2$ conditions $\times3$ seeds). Across all $360$ seeded cells, $0/360$ pass predictive usefulness and $0/360$ beat zero at point estimate.
+Table~\ref{tab:supp_designs} compares six ds007216 B360 design variants. Under the historical nested protocol, $N_9$ is never selected by Adaptive CV in any CV-only ($0/3$), allocation-only ($0/3$), or joint ($0/3$) seed, nor in any of the $120$ dependent rows ($C_1,C_2,F_1,F_2\times5$ readouts $\times2$ conditions $\times3$ seeds). Across all $360$ seeded cells, $0/360$ pass predictive usefulness and $0/360$ beat zero at point estimate. Table~\ref{tab:supp_historical_comparators} summarizes the historical six-representation comparator outcomes.
 
 \begin{table*}[t]
 \centering
@@ -83,6 +83,28 @@ Joint nested (3 seeds) & $+0.00012$ & $+0.00154$ & s42: N6/N3/N3;\ s1024: N3/N3/
 \bottomrule
 \end{tabular}
 \end{table*}
+
+\begin{table}[t]
+\centering
+\renewcommand{\thetable}{S10}
+\caption{Historical ds007216 B360 six-representation comparator outcomes ($n=13$): Adaptive CV preference, $N_3$ Pearson $r$ and evaluation $R^2$, and percentage of CV-1SE allocations at $\alpha_{\mathrm{norm}}=10^5$.}
+\label{tab:supp_historical_comparators}
+\addtocounter{table}{-1}
+\footnotesize
+\setlength{\tabcolsep}{2.2pt}
+\begin{tabular}{@{}lllrrr@{}}
+\toprule
+Rep. & Role & Adap.\ pref. & $N_3$ $r$ & $N_3$ $R^2$ & CV-1SE $10^5$ \\
+\midrule
+$C_1$ & Band power & $N_3$ & .0639 & $-.0114$ & 100.0\% \\
+$C_2$ & Band power & $N_3$ & .0580 & $-.0112$ & 100.0\% \\
+$F_1$ & CBraMod & $N_9$ & .0188 & $-.0228$ & 100.0\% \\
+$F_2$ & LaBraM & $N_3$ & .0259 & $-.0131$ & 100.0\% \\
+$R_1$ & Random CBraMod & $N_6$ & .0199 & $-.0120$ & 100.0\% \\
+$R_2$ & Random LaBraM & $N_6$ & .0481 & $-.0116$ & 100.0\% \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \section{Extended Temporal Controls and \texorpdfstring{$\delta D$}{delta D} Decomposition}
 Table~\ref{tab:supp_temporal} reports the per-seed restricted circular-shift ($k\in\{9,\dots,111\}$ at $T=120$, excluding $\pm16$\,s history) decomposition $\delta D=D_{\mathrm{shift}}-D_{\mathrm{orig}}=\delta F_1-\delta C_1$ across six dependent nested design-seed runs. Historical reference: $\delta D=+0.001646$ ($\delta F_1=+0.000806$, $\delta C_1=-0.000840$). Pooled across three matched seeds within participant:

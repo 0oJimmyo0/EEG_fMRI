@@ -1,3 +1,10 @@
+## Latest: ICME-R19F COMPLETE — Zero-Experiment Self-Containment Polish & Fig. 2 Micro-Fix (2026-12-27)
+- Branch `codex/t0-transfer` (PR #3); parent `7b4fbc9`. **0.0 core-h**, zero experiments/fitting/private reads/GPU/installs/Overleaf sync/conference submission. Title, 135-word abstract, 16-ref bibliography, SPS V1.1 and figs 1/3/4 preserved byte-identical.
+- **Edits:** restored six-representation 120-row denominator + historical comparator sentences (prefs, N3 `r`/all-negative `R²`, CV-1SE `100.0%` saturation, `G=-0.001719`, `F1` excess `+0.000001`, `p_t=.481`) + Supplement Table S10; `ds002725` `R²=-.0020/-.0016`, `r=.0654/.0666` + VU Resting anchors; Table 2/3 spotlight sentences; top-k `183/768`, `0/768`, max `R²=-.0018/-.0058`; Contribution (2) readability; explicit metric-pair disagreements; Fig. 2B seed markers de-occluded (left offsets, geometric separation min 8.845px > 6.45px radii sum) and Fig. 2C `CV-only (3×)` (only fig2 PDF/SVG/PNG regenerated).
+- **Build/verify:** `verify_r19f.py` **260/260 PASS**; main 6 pages, supplement 5 pages, clean zip build 6+5, all 11 pages rendered/inspected; `pilot/transfer/icme_r19f/{FINAL_R19F_REPORT.md,R19F_INDEPENDENT_VERIFICATION.json}`, `paper/icme2027/R19F_VERIFICATION_LEDGER.md`; commit/push GitHub, remote HEAD verified; **STOP after ICME-R19F.**
+
+---
+
 ## Latest: ICME-R19E COMPLETE — Final Abstract Correction & Overleaf Sync (2026-12-27)
 - Branch `codex/t0-transfer` (PR #3); parent `e2ebcc6`. Abstract replaced **verbatim** (135 words, <150); only abstract changed in sources; figures byte-identical; zero experiments/installs/conference submission.
 - **Verification:** `verify_r19e.py` **191/191 PASS**; main **6 pages** (16 refs, 0 raster/Type3/overfull, anonymous), supplement **5 pages**; ZIP clean build 6+5; all pages rendered/checked; `R19E_INDEPENDENT_VERIFICATION.json`.

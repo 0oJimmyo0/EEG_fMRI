@@ -148,7 +148,7 @@ def make_fig2() -> None:
     # ---- Panel B: Dot-and-mean strip plot for ΔG_{A-C_df} ----
     ax = axes[1]
     _style_grid(ax, "y")
-    designs = ["Hist.\n(ref.)", "CV-only\n(3s)", "Alloc.\nnested", "Joint\nnested"]
+    designs = ["Hist.\n(ref.)", "CV-only\n(3×)", "Alloc.\nnested", "Joint\nnested"]
     means = [
         r16cr["historical_r16c_anchors"]["orig_k0"]["F1_A_minus_C"],
         r16cs["primary_comparison_by_mode"]["cv_only"]["F1_A_vs_C_3seed_participant_avg"]["mean"],
@@ -172,13 +172,13 @@ def make_fig2() -> None:
     for i, (m, pts, col, mk) in enumerate(zip(means, raw_pts, cols_b, mks_b)):
         if len(pts) > 1:
             ax.plot([xp[i], xp[i]], [min(pts), max(pts)], color=col, linewidth=1.2, alpha=0.7, zorder=2)
-            offsets = np.linspace(-0.14, 0.14, len(pts))
+            offsets = np.linspace(-0.45, -0.17, len(pts))
             ax.scatter(
                 xp[i] + offsets, pts, facecolors="white", edgecolors=col,
                 s=24, linewidths=1.15, zorder=4,
                 label="Seed (42/1024/3407)" if i == 1 else None,
             )
-        ax.plot([xp[i] - 0.18, xp[i] + 0.18], [m, m], color=INK, linewidth=1.45, zorder=5)
+        ax.plot([xp[i] - 0.18, xp[i] + 0.18], [m, m], color=INK, linewidth=1.45, zorder=3)
         ax.scatter(
             [xp[i]], [m], color=col, edgecolor=INK, marker=mk,
             s=32, linewidths=0.65, zorder=6,
@@ -201,7 +201,7 @@ def make_fig2() -> None:
     ax = axes[2]
     row_labels = [
         "Hist. (91.3%*)",
-        "CV-only (3s)",
+        "CV-only (3×)",
         "Alloc. s42",
         "Alloc. s1024",
         "Alloc. s3407",
