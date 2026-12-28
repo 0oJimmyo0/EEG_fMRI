@@ -1,8 +1,8 @@
 {
-  "schema": "cmj-pbr1br-protocol-v1",
+  "schema": "cmj-pbr1br-protocol-v2",
   "campaign": "ACM MM 2027 Paper B PB-R1B-R convergence correction and 2x2 teacher x student transfer saturation diagnostics",
   "status": "FROZEN_BEFORE_SCORING",
-  "generated_utc": "2026-12-28T00:00:36Z",
+  "generated_utc": "2026-12-28T00:45:00Z",
   "base_head": "756beee13f1e090d32aaeec395263ee61e5cb789",
   "branch": "codex/acmmm-robust-fusion",
   "repository": "https://github.com/0oJimmyo0/EEG_FMRI",
@@ -73,12 +73,18 @@
     "pbr1b_results_sha256": "d68567ef9f461061b4eccde1e4cca5be277f98dbf2b696850e5389aca6e0336d",
     "pbr1b_task1_audit_sha256": "97efa3b71ebcc6d2443e059c06d6b720808a82f97253c5089a908528a185fa3f",
     "pbr1b_new_fit_convergence_sha256": "bac27dbec1f686a100742e63d9485ee2f567bad315cf2dd426518202a72662bf",
-    "pbr1b_report_sha256": "2131e62b958f0df0a778dbda4122b4854912d2e3fc81eb288ee6b5d31fbfaece"
+    "pbr1b_report_sha256": "2131e62b958f0df0a778dbda4122b4854912d2e3fc81eb288ee6b5d31fbfaece",
+    "task1_convergence_audit_sha256": "f476127b32e6c29b4b945a9954f8380d258abc43989ac05f05b63eecfd98ddf9",
+    "task1_erratum_sha256": "cbba675e18a19903aba74d6c1a1f18d7740f2785d3af34f3f01232744aef792a",
+    "task1_outputs_created_under_protocol_v1_sha256": "30e2c4cfc55c424d49454fd63f8fec85ef7ddc20e0cbe36ed387b35c3f8aab46"
   },
   "pinned_code_sha256": {
     "acmmm/paper_b/pbr1br/pbr1br_common.py": "61d483015e46925e7c5fdd3753f49922eae332de3e3248e3ddbee533ea8e89b7",
+    "acmmm/paper_b/pbr1br/pbr1br_common_v2.py": "68ebc0841671a1538a25716ef0757e99ad8cd9de9d41548624f3e5cb0fe0cde5",
     "acmmm/paper_b/pbr1br/pbr1br_solver.py": "9362c1cdd1a6bb7a54ef8511463a282908fc544318a9096225a4250a113208ce",
+    "acmmm/paper_b/pbr1br/pbr1br_solver_v2.py": "5b38c636583a5443c355e7c5d2d2a336fb1c5cf6b86420da2141b481cb1a0193",
     "acmmm/paper_b/pbr1br/pbr1br_worker.py": "ec9dd89fb45d4d54bd46e37e682bac3df33a14506a69d3b1d3ba89bd8ec9a8f3",
+    "acmmm/paper_b/pbr1br/pbr1br_worker_v2.py": "e308f002e90b96087b64d6ffb58d748bb5a3546c885521c16b3acec706f05096",
     "acmmm/paper_b/pbr1br/pbr1br_aggregate.py": "16b6c9473e606713dddb878ceee20d13f9b72d6984ee5ce38a46fb20ffc7cd27",
     "acmmm/paper_b/pbr1br/pbr1br_task1_audit.py": "0997ec5c466f6dd6f9d055c1112315f5ce4e910c7cfb1685aea5cc1f83ea8e90"
   },
@@ -112,17 +118,19 @@
     "objective_unchanged": "0.5*||W||_F^2 + C*sum_rows_cross_entropy(P,softmax(XW+b))",
     "C": 1.0,
     "P": "normalized teacher softmax probabilities at T=1",
-    "deterministic_init": "W=0; b=log(mean target prior clipped 1e-12)",
-    "method": "scipy L-BFGS-B stage (maxiter=800, maxfun=50000, ftol=0.0, gtol=1e-10, maxls=50, maxcor=30) followed by preconditioned Newton-CG polish on the same objective",
+    "deterministic_init": "W=0; free biases log(mean target prior clipped 1e-12) for classes 0..17; class18 bias fixed 0 gauge",
+    "orthogonal_feature_basis": "X = Z Q^T with orthogonal eigenvectors Q of X^T X; solve V with Z=XQ and W=Q V; ||W||_F=||V||_F so objective/regularization exactly invariant",
+    "bias_gauge": "last class bias fixed to 0 using exact softmax(A+c1)=softmax(A) shift invariance; unique equivalent bias; W/objective/predictions unchanged",
+    "method": "scipy L-BFGS-B stage (maxiter=300, maxfun=50000, ftol=0.0, gtol=1e-10, maxls=50, maxcor=30) followed by Newton-CG polish with exact feature-block diagonal preconditioner and gauge-fixed bias block",
     "newton_settings": {
-      "maxiter": 30,
-      "cg_maxiter": 250,
+      "maxiter": 20,
+      "cg_maxiter": 120,
       "cg_rtol": 1e-05,
-      "line_search": "Armijo backtracking up to 50 halvings",
-      "preconditioner": "diagonal Hessian approximation"
+      "line_search": "Armijo backtracking up to 50 halvings with 1e-13*max(1,|f|) rounding allowance",
+      "preconditioner": "exact per-feature KxK Hessian diagonal blocks in orthogonal eigenbasis + gauge-fixed bias principal block"
     },
-    "acceptance_rule": "strict final gradient infinity norm <= 1e-8 and finite objective; non-convergence raises RuntimeError; never silently accept iteration-limit failure",
-    "objective_gradient_checks": "finite-difference central gradient and directional checks on deterministic synthetic problem at worker start + final recomputed objective/gradient after every fit; independent verifier finite-difference and reference solver replay"
+    "acceptance_rule": "final full-gradient infinity norm over W and all 19 biases (including reconstructed last bias) <= 1e-8 and finite original-coordinate objective; non-convergence raises RuntimeError; never silently accept iteration-limit failure",
+    "objective_gradient_checks": "gauge-free finite-difference central gradient and directional checks on deterministic synthetic problem at worker start; final original-coordinate objective/gradient recomputation after every fit; independent verifier finite-difference and gauge-fixed independent reference solver replay"
   },
   "scoring_grid": {
     "rotations": 17,
@@ -244,7 +252,7 @@
     "checker": "acmmm/paper_b/pbr1br/pbr1br_verify.py (standalone; no production pbr1a/pbr1b/pbr1br imports)",
     "stages": {
       "task1": "corrected (rotation,fit_id) convergence reconstruction, erratum denominators, new-fit total/categories/builder groups/report scope, historical preservation",
-      "task2": "frozen protocol/code pins, solver objective/gradient finite-difference checks, independent reference solver replay, strict convergence checks on all fits",
+      "task2": "frozen-before-scoring protocol v2 committed after preserved failed attempt1; solver objective/gradient finite-difference checks; independent gauge-fixed reference solver replay; strict full-gradient convergence on all 1632 fits",
       "task3": "all 17 rotations grid counts/predictions/model map reconstruction/metrics, shuffled permutation identities, preprocessing/teacher parity, reused cell parity",
       "task4": "aggregate JSON/CSV reconstruction, participant bootstrap CIs, contrasts/effects/interaction/budget/supervised gaps/optimization effects, diagnostics, privacy, resource caps, historical preservation"
     },
@@ -274,5 +282,33 @@
     "historical_pbr1b_outputs_preserved": true,
     "failed_attempts_logged_in": "public job manifest/accounting, private logs/attempts; no overwrite"
   },
-  "protocol_generation_note": "additive PB-R1B-R protocol frozen after code/solver self-check and existing-artifact parity dry runs, before any PB-R1B-R new scoring or task1 audit output; historical PB-R1B public outputs hashed for preservation"
+  "protocol_generation_note": "additive PB-R1B-R protocol frozen after code/solver self-check and existing-artifact parity dry runs, before any PB-R1B-R new scoring or task1 audit output; historical PB-R1B public outputs hashed for preservation",
+  "freeze_head_before_v2_commit": "89bc58beba2a6a688e219423dcd9caa737146e6a",
+  "protocol_history": {
+    "v1_preserved_path": "acmmm/paper_b/pbr1br/CMJ_PBR1BR_PROTOCOL_V1_PRESERVED.json",
+    "v1_sha256": "30e2c4cfc55c424d49454fd63f8fec85ef7ddc20e0cbe36ed387b35c3f8aab46",
+    "v1_freeze_commit": "89bc58beba2a6a688e219423dcd9caa737146e6a",
+    "v1_task1_outputs_preserved": true,
+    "v1_scoring_attempt1_failure_preserved": true,
+    "v2_reason": "scoring attempt1 failed on allpair native Newton polish gradient plateau/iteration limit; v2 changes only solver numerical conditioning/gauge implementation, not objective/regularization/grid/tolerances"
+  },
+  "scoring_attempt1_failure": {
+    "jobs": {
+      "rotation0_single": {
+        "job_id": "15549433",
+        "state": "FAILED",
+        "failure": "Newton polish failed to reach gtol=1e-8: grad_inf=2.162e-08 (allpair native, first fit); no rotation output written"
+      },
+      "array_1_16": {
+        "job_id": "15549513",
+        "state": "CANCELLED/FAILED after same root cause; 12 logs recorded RuntimeError; no rotation outputs written"
+      }
+    },
+    "preserved_private_path": "acmmm-data/paper-b/pbr1br/attempts/scoring_attempt1_failed/",
+    "root_cause": "v1 solver lacked gauge fixing for the exact softmax-invariant bias shift (unregularized b+c1 degeneracy) and used only diagonal preconditioning/CG maxiter250/maxiter30; at objective ~1e4, ill-conditioned allpair native Newton-CG stagnated ~1e-8 floor/iteration limit.",
+    "no_outputs_written": true,
+    "no_tolerance_relaxation": true,
+    "no_objective_or_regularization_change": true,
+    "failure_counted_in_resources": true
+  }
 }

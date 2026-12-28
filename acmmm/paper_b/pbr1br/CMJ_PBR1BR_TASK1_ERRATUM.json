@@ -1,0 +1,61 @@
+{
+  "schema": "cmj-pbr1br-task1-erratum-v1",
+  "generated_utc": "2026-12-28T00:00:53Z",
+  "status": "ISSUED",
+  "protocol_sha256": "30e2c4cfc55c424d49454fd63f8fec85ef7ddc20e0cbe36ed387b35c3f8aab46",
+  "supersedes_for_convergence_denominators": "acmmm/paper_b/pbr1b/CMJ_PBR1B_TASK1_AUDIT.json optimization_convergence section and PB_R1B_REPORT.md convergence denominator sentences",
+  "historical_artifacts_preserved_byte_identical": true,
+  "historical_task1_audit_sha256": "97efa3b71ebcc6d2443e059c06d6b720808a82f97253c5089a908528a185fa3f",
+  "corrected_convergence_audit_path": "acmmm/paper_b/pbr1br/CMJ_PBR1BR_TASK1_CONVERGENCE_AUDIT.json",
+  "corrected_convergence_audit_sha256": "f476127b32e6c29b4b945a9954f8380d258abc43989ac05f05b63eecfd98ddf9",
+  "summary": {
+    "existing_pbr1a_soft_fits_per_rep_corrected": {
+      "native": 221,
+      "pca16": 221
+    },
+    "existing_pbr1a_soft_hit_maxiter_corrected": {
+      "native": 221,
+      "pca16": 14
+    },
+    "existing_pbr1a_soft_success_true_corrected": {
+      "native": 0,
+      "pca16": 207
+    },
+    "existing_pbr1a_soft_nit_mean_corrected": {
+      "native": 400.0,
+      "pca16": 108.59276018099547
+    },
+    "existing_pbr1a_soft_grad_inf_norm_max_corrected": {
+      "native": 25.204294721071946,
+      "pca16": 0.015050539518269604
+    },
+    "new_fit_total_reconciled": 3434,
+    "new_fit_categories": {
+      "learning_paired_new": 714,
+      "learning_shuffled_new": 2040,
+      "sensitivity_new": 544,
+      "selection_soft_new": 68,
+      "selection_matched_new": 68
+    },
+    "report_newfit_denominator_scope": {
+      "native": {
+        "reported_fraction_text": "422/425",
+        "recomputed_n_fits": 425,
+        "recomputed_n_hit_maxiter_400": 422,
+        "matches_report_numbers": true,
+        "scope": "learning paired soft_distill (T=1) + sensitivity new fits for this representation; excludes new shuffled controls, selection soft/matched references, other PCA dimensions"
+      },
+      "pca16": {
+        "reported_fraction_text": "28/425",
+        "recomputed_n_fits": 425,
+        "recomputed_n_hit_maxiter_400": 28,
+        "matches_report_numbers": true,
+        "scope": "learning paired soft_distill (T=1) + sensitivity new fits for this representation; excludes new shuffled controls, selection soft/matched references, other PCA dimensions"
+      }
+    },
+    "root_cause": "soft_meta[rep]['_seen'] deduplicated fit_id across all rotations within a representation; PB-R1A/PB-R1B reuse identical fit_ids across rotations, so only rotation0's 13 fits/rep were counted and all convergence summaries were rotation0-only.",
+    "downstream_scoring_metrics_affected": false,
+    "no_historical_outputs_modified": true,
+    "no_tolerance_or_gate_changed": true
+  }
+}
