@@ -1,0 +1,77 @@
+{
+  "schema": "pbr2c-protocol-v1",
+  "version": 1,
+  "status": "FROZEN_BEFORE_SCORING",
+  "exploratory_note": "Existing PB-R2B outcomes already exposed; all PB-R2C analyses are exploratory diagnostic audits.",
+  "frozen_utc": "2026-12-28T23:13:37Z",
+  "scope": {
+    "cohort": "WEAR development only (sbj_1..sbj_17)",
+    "teachers": [
+      "native",
+      "pca16_standardized"
+    ],
+    "teacher_variant": "original_uncorrected",
+    "student": "pca16",
+    "rotations": 17,
+    "conditions": [
+      "3m_uniform",
+      "10m_uniform",
+      "30m_uniform",
+      "all_pair"
+    ],
+    "arms": [
+      "P",
+      "SS",
+      "MIX",
+      "SHRINK",
+      "RANK",
+      "SHUFFLE"
+    ],
+    "lambda_fixed": 0.0016666666666666668,
+    "num_classes": 19,
+    "shuffle_seeds": [
+      42,
+      1027,
+      3407,
+      67,
+      666
+    ],
+    "gap_bound_logK": 2.9444389791664403,
+    "gap_bound_lambertw": 1.4909549423332609,
+    "norm_thresh_logK": 42.03169503481705,
+    "norm_thresh_lambertw": 29.909412655549698,
+    "task3_exact_lp_pilot": "rotation 0, native teacher, 10m_uniform (only if within resource caps)",
+    "no_new_training": true,
+    "no_target_label_optimization": true,
+    "no_class_moment_repair": true,
+    "no_sealed_or_sbj0": true
+  },
+  "deterministic_env": {
+    "OPENBLAS_CORETYPE": "Haswell",
+    "FLEXIBLAS": "openblas",
+    "NPY_DISABLE_CPU_FEATURES": "X86_V4,AVX512_ICL,AVX512_SPR",
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1"
+  },
+  "pinned_code_sha256": {
+    "acmmm/paper_b/pbr2c/pbr2c_common.py": "cdece4f01295c2e6ea1552d53ef76ebd2ab08433ebc57c01e598ac6e15dff9f8",
+    "acmmm/paper_b/pbr2c/pbr2c_task1_synthetic.py": "3900038cbeda4e0631fa3936d5a6a5d233c7566e3b5d7ad4bd5566e57bfd919e",
+    "acmmm/paper_b/pbr2c/pbr2c_task2_audit.py": "ace0bfd51c8df1b3a411e10d15dd40875992e484263252d641d799d5d2ba1cd7",
+    "acmmm/paper_b/pbr2c/pbr2c_task3_borrowing.py": "dfe5d505704a8e9f961d7d8b59bb0970ebfc9a0f115f0c9f6357eb7e8394d01f",
+    "acmmm/paper_b/pbr2c/pbr2c_verify.py": "3b315d79db9e872f3f2eb07a6c0ec3c546c6e5978ce497946497aec5facfddbd"
+  },
+  "prerequisites": {
+    "pbr2b_protocol_sha256": "555bb22fe1121da725d96657f51bef3f5949b8216cb02b3e0198784cfbb19732",
+    "historical_pbr2b_public_outputs_sha256": {
+      "acmmm/paper_b/PB_R2B_REPORT.md": "2ebea5183883310fd178bb26647a920772229457a2c1be8c4bf068359bf0d414",
+      "acmmm/paper_b/PB_R2B_RESULTS.json": "e934d573015acc7267b558f06b367e0017b7169aab5c1ce804f6e618f543e95e",
+      "acmmm/paper_b/PB_R2B_TASK4_TEACHER_MARGINAL_READINESS.md": "cb72bad1d0812032c56fee29e0a42c466cbd77d60cfe1da89039d7e1119e2b9a",
+      "acmmm/paper_b/CMJ_PBR2B_ARM_MEANS_TABLE.csv": "5c62f59be0d794d8dcd056213d1ada78897d192e3578b1d0f4a4653020167e38",
+      "acmmm/paper_b/CMJ_PBR2B_ASSOCIATION_TABLE.csv": "de79af13574f550017cc3103812839bbeffe364f690b0b5099bb31934dbfc4e9",
+      "acmmm/paper_b/CMJ_PBR2B_COMPARISON_TABLE.csv": "44985becd71587c903ec4a5dadb93c6d72591b4bbd6e764342ff81cf7a7af92c",
+      "acmmm/paper_b/CMJ_PBR2B_FINAL_VERIFICATION_RECEIPT.json": "d66e33303da5b0957690b66e9cb90e7c3236818ae16c68fd2c98721dfd39df29",
+      "acmmm/paper_b/CMJ_PBR2B_RESOURCE_ACCOUNTING.json": "58207a52df49b118bb6536085529bd17fb93412b54e497cb7584f067e6eca378"
+    }
+  }
+}

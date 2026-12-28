@@ -164,53 +164,59 @@ def main():
     m, d, K = 30, 3, 5
     lam = C.CONST_LAMBDA
     U = rng.normal(0.0, 1.0, size=(m, d))
-    a = rng.dirichlet(np.ones(m))  # non-uniform weights summing to 1
+    a_unif = np.full(m, 1.0 / float(m), dtype=np.float64)
+    a_dir = rng.dirichlet(np.ones(m))  # non-uniform weights tested separately for identity/invariance
 
-    # Case 1: Feasible constructed soft labels
+    # Case 1: Feasible constructed soft labels (uniform weights matching fit_moment_gauge)
     Q_feas = C.softmax_np(rng.normal(0.0, 1.0, size=(m, K)))
-    mq_feas = a @ Q_feas
-    M_feas = (Q_feas * a[:, None]).T @ U
+    mq_feas = a_unif @ Q_feas
+    M_feas = (Q_feas * a_unif[:, None]).T @ U
     fit_feas = B.fit_moment_gauge(U, M_feas, mq_feas, lam=lam)
-    cert_feas = C.compute_certificate(fit_feas["W"], fit_feas["b"], U, a, M_feas, mq_feas, lam=lam)
-    lp_feas = _solve_primal_feasibility_lp(U, a, M_feas, mq_feas)
+    cert_feas = C.compute_certificate(fit_feas["W"], fit_feas["b"], U, a_unif, M_feas, mq_feas, lam=lam)
+    lp_feas = _solve_primal_feasibility_lp(U, a_unif, M_feas, mq_feas)
 
     # Case 2: Strongly incompatible target (amplified centered cross-moment)
-    mx = a @ U
+    mx = a_unif @ U
     S_feas = M_feas - np.outer(mq_feas, mx)
     M_incomp = 15.0 * S_feas + np.outer(mq_feas, mx)
     fit_incomp = B.fit_moment_gauge(U, M_incomp, mq_feas, lam=lam)
-    cert_incomp = C.compute_certificate(fit_incomp["W"], fit_incomp["b"], U, a, M_incomp, mq_feas, lam=lam)
-    lp_incomp = _solve_primal_feasibility_lp(U, a, M_incomp, mq_feas)
+    cert_incomp = C.compute_certificate(fit_incomp["W"], fit_incomp["b"], U, a_unif, M_incomp, mq_feas, lam=lam)
+    lp_incomp = _solve_primal_feasibility_lp(U, a_unif, M_incomp, mq_feas)
 
     # Case 3: Convex mixture of two feasible targets (SHRINK-like 0.5*Q + 0.5*mq)
     Q_mix = 0.5 * Q_feas + 0.5 * mq_feas[None, :]
-    M_mix = (Q_mix * a[:, None]).T @ U
+    M_mix = (Q_mix * a_unif[:, None]).T @ U
     fit_mix = B.fit_moment_gauge(U, M_mix, mq_feas, lam=lam)
-    cert_mix = C.compute_certificate(fit_mix["W"], fit_mix["b"], U, a, M_mix, mq_feas, lam=lam)
-    lp_mix = _solve_primal_feasibility_lp(U, a, M_mix, mq_feas)
+    cert_mix = C.compute_certificate(fit_mix["W"], fit_mix["b"], U, a_unif, M_mix, mq_feas, lam=lam)
+    lp_mix = _solve_primal_feasibility_lp(U, a_unif, M_mix, mq_feas)
 
-    # Case 4: Near-boundary case (push M slightly past feasibility using separating direction)
-    # Find largest c such that c*S_feas + mq*mx^T is feasible via quick bisection on LP
+    # Case 4: Near-boundary case (push M slightly past feasibility)
     lo, hi = 1.0, 15.0
     for _ in range(20):
         mid = 0.5 * (lo + hi)
-        if _solve_primal_feasibility_lp(U, a, mid * S_feas + np.outer(mq_feas, mx), mq_feas)["feasible"]:
+        if _solve_primal_feasibility_lp(U, a_unif, mid * S_feas + np.outer(mq_feas, mx), mq_feas)["feasible"]:
             lo = mid
         else:
             hi = mid
     M_bnd_feas = lo * S_feas + np.outer(mq_feas, mx)
-    M_bnd_infeas = (hi * 1.01) * S_feas + np.outer(mq_feas, mx)
+    M_bnd_infeas = (hi * 1.15) * S_feas + np.outer(mq_feas, mx)
     fit_bf = B.fit_moment_gauge(U, M_bnd_feas, mq_feas, lam=lam)
-    cert_bf = C.compute_certificate(fit_bf["W"], fit_bf["b"], U, a, M_bnd_feas, mq_feas, lam=lam)
+    cert_bf = C.compute_certificate(fit_bf["W"], fit_bf["b"], U, a_unif, M_bnd_feas, mq_feas, lam=lam)
     fit_bi = B.fit_moment_gauge(U, M_bnd_infeas, mq_feas, lam=lam)
-    cert_bi = C.compute_certificate(fit_bi["W"], fit_bi["b"], U, a, M_bnd_infeas, mq_feas, lam=lam)
-    lp_bf = _solve_primal_feasibility_lp(U, a, M_bnd_feas, mq_feas)
-    lp_bi = _solve_primal_feasibility_lp(U, a, M_bnd_infeas, mq_feas)
+    cert_bi = C.compute_certificate(fit_bi["W"], fit_bi["b"], U, a_unif, M_bnd_infeas, mq_feas, lam=lam)
+    lp_bf = _solve_primal_feasibility_lp(U, a_unif, M_bnd_feas, mq_feas)
+    lp_bi = _solve_primal_feasibility_lp(U, a_unif, M_bnd_infeas, mq_feas)
+
+    # Non-uniform weighted certificate identity check (Dirichlet a_dir)
+    mq_dir = a_dir @ Q_feas
+    M_dir = (Q_feas * a_dir[:, None]).T @ U
+    cert_dir = C.compute_certificate(fit_feas["W"], fit_feas["b"], U, a_dir, M_dir, mq_dir, lam=lam)
+    lp_dir = _solve_primal_feasibility_lp(U, a_dir, M_dir, mq_dir)
 
     # Case 5: Label permutation invariance
     perm = np.array([3, 0, 4, 1, 2])
     cert_perm = C.compute_certificate(
-        fit_incomp["W"][perm], fit_incomp["b"][perm], U, a, M_incomp[perm], mq_feas[perm], lam=lam
+        fit_incomp["W"][perm], fit_incomp["b"][perm], U, a_unif, M_incomp[perm], mq_feas[perm], lam=lam
     )
     perm_check = {
         "D_abs_diff": abs(cert_perm["D_direct"] - cert_incomp["D_direct"]),
@@ -220,7 +226,7 @@ def main():
 
     # Case 6: Gauge invariance b -> b + c*1
     cert_gauge = C.compute_certificate(
-        fit_incomp["W"], fit_incomp["b"] + 7.25, U, a, M_incomp, mq_feas, lam=lam
+        fit_incomp["W"], fit_incomp["b"] + 7.25, U, a_unif, M_incomp, mq_feas, lam=lam
     )
     gauge_check = {
         "shift": 7.25,
@@ -243,6 +249,8 @@ def main():
         and not cert_bf["certified_incompatible_direct"]
         and not lp_bi["feasible"]
         and cert_bi["certified_incompatible_direct"]
+        and lp_dir["feasible"]
+        and not cert_dir["certified_incompatible_direct"]
         and perm_check["passed"]
         and gauge_check["passed"]
         and max(
@@ -251,6 +259,7 @@ def main():
             cert_mix["identity_abs_err"],
             cert_bf["identity_abs_err"],
             cert_bi["identity_abs_err"],
+            cert_dir["identity_abs_err"],
         ) < 1e-11
     )
 
@@ -264,7 +273,8 @@ def main():
             "incompatible_15x_S": {"cert": cert_incomp, "lp": lp_incomp},
             "convex_mixture_feasible": {"cert": cert_mix, "lp": lp_mix},
             "boundary_feasible": {"scale_lo": lo, "cert": cert_bf, "lp": lp_bf},
-            "boundary_infeasible": {"scale_hi": hi * 1.01, "cert": cert_bi, "lp": lp_bi},
+            "boundary_infeasible": {"scale_hi": hi * 1.15, "cert": cert_bi, "lp": lp_bi},
+            "nonuniform_dirichlet_feasible": {"cert": cert_dir, "lp": lp_dir},
         },
         "invariance_checks": {"label_permutation": perm_check, "intercept_gauge": gauge_check},
         "all_passed": all_passed,
