@@ -24,8 +24,7 @@ import time
 os.environ["OMP_NUM_THREADS"] = "1"
 os.environ["MKL_NUM_THREADS"] = "1"
 os.environ["OPENBLAS_NUM_THREADS"] = "1"
-os.environ["OPENBLAS_CORETYPE"] = "Haswell"
-os.environ["FLEXIBLAS"] = "openblas"
+os.environ["NPY_DISABLE_CPU_FEATURES"] = "X86_V4,AVX512_ICL,AVX512_SPR"
 
 import numpy as np
 from scipy.optimize import minimize, minimize_scalar
@@ -510,7 +509,7 @@ def compile_checks(proto):
     check("historical_pbr1br_outputs_preserved", hist_ok,
           len(proto["prerequisites"]["pbr1br_historical_outputs_sha256_preserved"]))
     ph = proto.get("protocol_history", {})
-    for tag in ("v1", "v2", "v3", "v4"):
+    for tag in ("v1", "v2", "v3", "v4", "v5"):
         if ph.get(f"{tag}_preserved_path") and ph.get(f"{tag}_sha256"):
             pp = os.path.join(REPO, ph[f"{tag}_preserved_path"])
             check(f"protocol_{tag}_preserved_hash",
@@ -529,11 +528,12 @@ def compile_checks(proto):
     check("deterministic_blas_environment",
           os.environ.get("OPENBLAS_CORETYPE") == "Haswell" and
           os.environ.get("FLEXIBLAS") == "openblas" and
+          os.environ.get("NPY_DISABLE_CPU_FEATURES") == "X86_V4,AVX512_ICL,AVX512_SPR" and
           os.environ.get("OMP_NUM_THREADS") == "1" and
           os.environ.get("OPENBLAS_NUM_THREADS") == "1" and
           os.environ.get("MKL_NUM_THREADS") == "1",
-          {k: os.environ.get(k) for k in ("OPENBLAS_CORETYPE", "FLEXIBLAS", "OMP_NUM_THREADS",
-                                           "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS")})
+          {k: os.environ.get(k) for k in ("OPENBLAS_CORETYPE", "FLEXIBLAS", "NPY_DISABLE_CPU_FEATURES",
+                                           "OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS")})
 
 
 def fit_temperature_ref(logits, y):
@@ -573,13 +573,15 @@ def stage1(proto):
     check("teacher_audit_exists", os.path.isfile(TEACHER_AUDIT))
     audit = load_json(TEACHER_AUDIT)
     check("teacher_audit_passed", audit.get("passed") is True and audit.get("status") == "PASSED")
+    env_expected = {"OPENBLAS_CORETYPE": "Haswell", "FLEXIBLAS": "openblas",
+                    "NPY_DISABLE_CPU_FEATURES": "X86_V4,AVX512_ICL,AVX512_SPR",
+                    "OMP_NUM_THREADS": "1", "MKL_NUM_THREADS": "1", "OPENBLAS_NUM_THREADS": "1"}
+    audit_env_ok = True
     if any(audit.get("numerical_environment", {}).get(k) != v for k, v in env_expected.items()):
         audit_env_ok = False
     labels = load_labels()
     official_ok = True; new_refit_ok = True; map_hash_ok = True; pred_supervised_ok = True
-    old_diag_recorded_ok = True; training_cfg_ok = True; audit_env_ok = True
-    env_expected = {"OPENBLAS_CORETYPE": "Haswell", "FLEXIBLAS": "openblas",
-                    "OMP_NUM_THREADS": "1", "MKL_NUM_THREADS": "1", "OPENBLAS_NUM_THREADS": "1"}
+    old_diag_recorded_ok = True; training_cfg_ok = True
     max_w_err = 0.0; max_b_err = 0.0
     max_old_refit_w_diag = 0.0; max_old_refit_b_diag = 0.0
     metrics_ok = True; max_metric_err = 0.0
@@ -886,6 +888,7 @@ def stage2(proto):
             counts_ok = False
         re = rd.get("numerical_environment", {})
         if any(re.get(k) != v for k, v in (("OPENBLAS_CORETYPE", "Haswell"), ("FLEXIBLAS", "openblas"),
+                                           ("NPY_DISABLE_CPU_FEATURES", "X86_V4,AVX512_ICL,AVX512_SPR"),
                                            ("OMP_NUM_THREADS", "1"), ("MKL_NUM_THREADS", "1"),
                                            ("OPENBLAS_NUM_THREADS", "1"))):
             rot_env_ok = False
@@ -1205,7 +1208,8 @@ def stage4(proto):
           res.get("protocol_sha256") == sha256_file(PROTO))
     check("results_deterministic_blas_environment",
           res.get("numerical_environment", {}).get("OPENBLAS_CORETYPE") == "Haswell" and
-          res.get("numerical_environment", {}).get("FLEXIBLAS") == "openblas")
+          res.get("numerical_environment", {}).get("FLEXIBLAS") == "openblas" and
+          res.get("numerical_environment", {}).get("NPY_DISABLE_CPU_FEATURES") == "X86_V4,AVX512_ICL,AVX512_SPR")
     check("teacher_audit_reference_hash",
           res["teacher_audit_reference"]["sha256"] == sha256_file(TEACHER_AUDIT))
     # Rebuild student and teacher participant means from cached cell metrics JSON

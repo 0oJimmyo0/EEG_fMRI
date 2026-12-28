@@ -1,8 +1,8 @@
 {
-  "schema": "cmj-pbr1c-protocol-v5",
+  "schema": "cmj-pbr1c-protocol-v6",
   "campaign": "ACM MM 2027 Paper B PB-R1C teacher transferability diagnostics",
   "status": "FROZEN_BEFORE_SCORING",
-  "generated_utc": "2026-12-28T04:45:51Z",
+  "generated_utc": "2026-12-28T05:12:59Z",
   "base_head": "e54318b9a1c112296bb10099de0c646f262c3401",
   "branch": "codex/acmmm-robust-fusion",
   "repository": "https://github.com/0oJimmyo0/EEG_FMRI",
@@ -76,13 +76,14 @@
     "pbr1c_v1_protocol_sha256": "6a9c62b019de0917b11af12c61d0e4c398ad70c83f4c867fb635f3aedf0783a6",
     "pbr1c_v2_protocol_sha256": "2a769b14ef97a1297c4f85f5d45425bc3f2759acdc98c4c113bb6f3a59494a06",
     "pbr1c_v3_protocol_sha256": "87b3758e843a6059ba1aec9ca5e89c3ddb94bec670b317e35c525ba1319309e8",
-    "pbr1c_v4_protocol_sha256": "9b67d118cc977322d11b4d288aa35b21038007a03f73f51d42ee2d66bcb2daee"
+    "pbr1c_v4_protocol_sha256": "9b67d118cc977322d11b4d288aa35b21038007a03f73f51d42ee2d66bcb2daee",
+    "pbr1c_v5_protocol_sha256": "4ad25f11b496fea9f66a5ddcdeac1eb1336a6e7dc1b5b3af5a26824818690c92"
   },
   "pinned_code_sha256": {
     "acmmm/paper_b/pbr1c/pbr1c_common_v2.py": "e96dfec85bd2756740bd8388068f0ca0a000e986b704c421f4fdb66f8bd2f0fd",
-    "acmmm/paper_b/pbr1c/pbr1c_teacher_audit_v4.py": "5a62654bc4bd596c9ad0a009e53ddef58d74452dc42e56765752ef32672a95a1",
-    "acmmm/paper_b/pbr1c/pbr1c_worker_v4.py": "142c6cee3db516a5222902a004331e7d189bb380f6b87efc9fea34b3f64a846e",
-    "acmmm/paper_b/pbr1c/pbr1c_aggregate_v3.py": "2f1fd414606e78268bec4cc205e9d4f4d4cbb5dd482ea7c95c548384958f6460",
+    "acmmm/paper_b/pbr1c/pbr1c_teacher_audit_v5.py": "36edb21d1f5da3d8eb8d29456f28369af8de265be3adf7c5ac3288b08f58fb00",
+    "acmmm/paper_b/pbr1c/pbr1c_worker_v5.py": "89a507f0fd1fb6cc5514261028cf4bd1a78a905ff7ac73bb0eb39d7338199e23",
+    "acmmm/paper_b/pbr1c/pbr1c_aggregate_v4.py": "005da8e033122534d2b6eba21a0ad776f613e20e78c2934f8b52ba2824ec10fa",
     "acmmm/paper_b/pbr1a/pbr1a_common.py": "baccf4a5aef315ff33fa2e106e1e52b32f9e3455c4f4c85a64923b6b80170169",
     "acmmm/paper_b/pbr1a/pbr1a_preprocess.py": "1c7c80562319ebd01fdeaf7431bd82b6d8c2dad281a86f07b1cc74773a6bd832",
     "acmmm/paper_b/pbr1a/pbr1a_core.py": "b13c07e4a07b1256a8e96473c8c73c115fa23b14030189ef37266c284a3552d5",
@@ -107,7 +108,7 @@
     "teacher_optimizer_iteration_budget": "sklearn lbfgs max_iter=3000 in v3 (raised from inherited 1000 after attempt2 rot4/5 pca16_unscaled reached iteration limit; objective/C/weights/tol unchanged)"
   },
   "teacher_audit": {
-    "training": "record n_iter, convergence flag, classes, coefficient norm/max, raw balanced-weighted L2-loss objective and raw gradient inf/L2 norm, sklearn-scaled objective/gradient; all teacher fits use sklearn LogisticRegression C=1 tol=1e-4 class_weight=balanced fit_intercept=True with max_iter=3000 (v3 convergence budget); inherited native/PCA16-standardized official maps are PB-R1A maps with strict PB-R1A map/prediction parity and diagnostic refit differences recorded; new pca16_unscaled/pca32_standardized maps are fitted and must converge; audit explicitly reports inherited sklearn tol=1e-4 stopping behavior (raw gradient not forced to 1e-8 for teacher logistic training); strict 1e-8 applies to new soft-distillation student solver fits; v5 deterministic numerical environment: OPENBLAS_CORETYPE=Haswell, FLEXIBLAS=openblas, single-thread OMP/MKL/OPENBLAS set before NumPy import in teacher/worker/aggregate/verifier scripts",
+    "training": "record n_iter, convergence flag, classes, coefficient norm/max, raw balanced-weighted L2-loss objective and raw gradient inf/L2 norm, sklearn-scaled objective/gradient; all teacher fits use sklearn LogisticRegression C=1 tol=1e-4 class_weight=balanced fit_intercept=True with max_iter=3000 (v3 convergence budget); inherited native/PCA16-standardized official maps are PB-R1A maps with strict PB-R1A map/prediction parity and diagnostic refit differences recorded; new pca16_unscaled/pca32_standardized maps are fitted and must converge; audit explicitly reports inherited sklearn tol=1e-4 stopping behavior (raw gradient not forced to 1e-8 for teacher logistic training); strict 1e-8 applies to new soft-distillation student solver fits; v5 deterministic numerical environment: OPENBLAS_CORETYPE=Haswell, FLEXIBLAS=openblas, single-thread OMP/MKL/OPENBLAS set before NumPy import in teacher/worker/aggregate/verifier scripts; v6 additionally disables NumPy X86_V4/AVX512_ICL/AVX512_SPR runtime features so all nodes use X86_V3/AVX2",
     "weighting": "class counts/weights per rotation, background vs foreground weight, weight min/max/mean/sum, all-19 class support",
     "scaling": "per-rotation active dims/rank/singular values top32, explained variance ratios, component scales, PCA unscaled/standardized covariance condition numbers, pca16 prefix parity vs PB-R1A preprocessing summary, native mean/scale ranges",
     "probabilities": "source labeled video-only pool and privileged eval-video macro/foreground F1, balanced accuracy, accuracy, NLL, Brier, entropy, background mass, predicted background fraction, ECE-10bin; selected-anchor unlabeled soft/hard background and entropy diagnostics; anchor background logit means",
@@ -248,8 +249,8 @@
   "independent_verification": {
     "checker": "acmmm/paper_b/pbr1c/pbr1c_verify.py (standalone; no production pbr1a/pbr1b/pbr1br/pbr1c imports)",
     "stages": {
-      "task1": "teacher audit: protocol pins/history; independent preprocessing/scaling parity; class-weight audit; inherited native/PCA16-standardized official map/prediction/hash parity against PB-R1A; strict independent refit parity (max_iter=3000,tol=1e-4) for new pca16_unscaled and pca32_standardized maps; inherited-map refit diagnostic recorded; independent objective/gradient/probability metrics, source-crossfit temperature folds, selected-anchor background-logit means/shifts and public teacher audit aggregate; verifier runs in the same frozen deterministic Haswell OpenBLAS environment and checks recorded environments",
-      "task2": "frozen-before-scoring protocol v4; solver self-check/objective-gradient finite differences; worker v3 85-manifest master precheck; new teacher fit metadata/weights/scaling/probabilities; strict grad_inf<=1e-8 metadata check; all rotation worker metadata must record deterministic Haswell environment",
+      "task1": "teacher audit: protocol pins/history; independent preprocessing/scaling parity; class-weight audit; inherited native/PCA16-standardized official map/prediction/hash parity against PB-R1A; strict independent refit parity (max_iter=3000,tol=1e-4) for new pca16_unscaled and pca32_standardized maps; inherited-map refit diagnostic recorded; independent objective/gradient/probability metrics, source-crossfit temperature folds, selected-anchor background-logit means/shifts and public teacher audit aggregate; verifier runs in the same frozen deterministic Haswell OpenBLAS environment and checks recorded environments; verifier also enforces NPY_DISABLE_CPU_FEATURES=X86_V4,AVX512_ICL,AVX512_SPR",
+      "task2": "frozen-before-scoring protocol v4; solver self-check/objective-gradient finite differences; worker v3 85-manifest master precheck; new teacher fit metadata/weights/scaling/probabilities; strict grad_inf<=1e-8 metadata check; all rotation worker metadata must record deterministic Haswell environment; worker rotation metadata must record both OPENBLAS_CORETYPE=Haswell and NPY_DISABLE_CPU_FEATURES",
       "task3": "all rotation scoring artifacts: counts, model-map prediction reconstruction exact, probability metrics, matched shuffled identities, reused PB-R1B-R parity, independent KKT objective/gradient <=1e-8 for all new fits, independent reference solver replay, teacher eval-variant metrics",
       "task4": "aggregate tables/contrasts/CIs/bootstrap/teacher-student residual advantages/interactions, CSV consistency, privacy, resource caps, historical-preservation"
     },
@@ -280,7 +281,7 @@
     "failed_attempts_logged_in": "public job manifest/accounting, private logs/attempts; no overwrite",
     "historical_outputs_preserved": true
   },
-  "protocol_generation_note": "v5 PB-R1C protocol frozen after preserving v1-v4 protocols, teacher attempts1-2, worker attempt1, superseded v3/v4 teacher outputs, failed stage1 receipt and v4 rot0 outputs, before any v5 teacher rescoring or further student scoring; historical PB-R1B-R outputs hashed",
+  "protocol_generation_note": "v6 PB-R1C protocol frozen after preserving v1-v5 protocols, teacher/worker attempts, v5 teacher outputs, v5 verified Task1 receipt, failed worker v5 attempt and diagnostic probe logs, before v6 teacher rescoring or any remaining student rotation scoring; historical PB-R1B-R outputs hashed",
   "freeze_head_before_v2_commit": "543f52a9649cdd07bb0af2267d880e6d458983b7",
   "protocol_history": {
     "v1_preserved_path": "acmmm/paper_b/pbr1c/CMJ_PBR1C_PROTOCOL_V1_PRESERVED.json",
@@ -349,7 +350,25 @@
     "v4_teacher_outputs_superseded_before_v5": true,
     "v4_stage1_verification_attempt1_failed_preserved": true,
     "v4_rot0_outputs_preserved_for_reuse_audit": true,
-    "v5_reason": "cross-node OpenBLAS/FlexiBLAS runtime CPU dispatch (Haswell vs SkylakeX kernels) changed last-bit preprocessing/LBFGS arithmetic; inherited sklearn tol=1e-4 allowed non-reproducible pca16_unscaled parameters across nodes; v5 forces OPENBLAS_CORETYPE=Haswell and FLEXIBLAS=openblas before NumPy import in all teacher/worker/aggregate/verifier entry points; no objective/config/tolerance change"
+    "v5_reason": "cross-node OpenBLAS/FlexiBLAS runtime CPU dispatch (Haswell vs SkylakeX kernels) changed last-bit preprocessing/LBFGS arithmetic; inherited sklearn tol=1e-4 allowed non-reproducible pca16_unscaled parameters across nodes; v5 forces OPENBLAS_CORETYPE=Haswell and FLEXIBLAS=openblas before NumPy import in all teacher/worker/aggregate/verifier entry points; no objective/config/tolerance change",
+    "v5_preserved_path": "acmmm/paper_b/pbr1c/CMJ_PBR1C_PROTOCOL_V5_PRESERVED.json",
+    "v5_sha256": "4ad25f11b496fea9f66a5ddcdeac1eb1336a6e7dc1b5b3af5a26824818690c92",
+    "v5_freeze_commit": "9cef88712b9cb2195409c927a9b89bb18bb27a2c",
+    "v5_code_sha256": {
+      "acmmm/paper_b/pbr1c/pbr1c_common_v2.py": "e96dfec85bd2756740bd8388068f0ca0a000e986b704c421f4fdb66f8bd2f0fd",
+      "acmmm/paper_b/pbr1c/pbr1c_teacher_audit_v4.py": "5a62654bc4bd596c9ad0a009e53ddef58d74452dc42e56765752ef32672a95a1",
+      "acmmm/paper_b/pbr1c/pbr1c_worker_v4.py": "142c6cee3db516a5222902a004331e7d189bb380f6b87efc9fea34b3f64a846e",
+      "acmmm/paper_b/pbr1c/pbr1c_aggregate_v3.py": "2f1fd414606e78268bec4cc205e9d4f4d4cbb5dd482ea7c95c548384958f6460",
+      "acmmm/paper_b/pbr1a/pbr1a_common.py": "baccf4a5aef315ff33fa2e106e1e52b32f9e3455c4f4c85a64923b6b80170169",
+      "acmmm/paper_b/pbr1a/pbr1a_preprocess.py": "1c7c80562319ebd01fdeaf7431bd82b6d8c2dad281a86f07b1cc74773a6bd832",
+      "acmmm/paper_b/pbr1a/pbr1a_core.py": "b13c07e4a07b1256a8e96473c8c73c115fa23b14030189ef37266c284a3552d5",
+      "acmmm/paper_b/pbr1br/pbr1br_common_v2.py": "68ebc0841671a1538a25716ef0757e99ad8cd9de9d41548624f3e5cb0fe0cde5",
+      "acmmm/paper_b/pbr1br/pbr1br_solver_v2.py": "5b38c636583a5443c355e7c5d2d2a336fb1c5cf6b86420da2141b481cb1a0193"
+    },
+    "v5_teacher_outputs_superseded_before_v6": true,
+    "v5_stage1_verification_passed_but_superseded_by_numerical_env_completion": true,
+    "v5_worker_attempt1_failure_preserved": true,
+    "v6_reason": "v5 pinned OpenBLAS Haswell kernels only; remaining NumPy runtime CPU dispatch (X86_V4/AVX512 on Skylake/Cascade Lake vs X86_V3/AVX2 on Haswell) changed strict Newton-CG polish trajectory and caused rotation16 solver convergence failure at newton_maxiter=20; v6 disables X86_V4/AVX512_ICL/AVX512_SPR before NumPy import in all teacher/worker/aggregate/verifier entry points; objective/config/tolerances unchanged"
   },
   "teacher_attempt1_failure": {
     "job_id": "15550865",
@@ -468,7 +487,8 @@
       "FLEXIBLAS": "openblas",
       "OMP_NUM_THREADS": "1",
       "MKL_NUM_THREADS": "1",
-      "OPENBLAS_NUM_THREADS": "1"
+      "OPENBLAS_NUM_THREADS": "1",
+      "NPY_DISABLE_CPU_FEATURES": "X86_V4,AVX512_ICL,AVX512_SPR"
     },
     "library_versions": {
       "numpy": "2.4.2",
@@ -477,7 +497,7 @@
       "flexiblas": "3.3.1",
       "openblas": "0.3.24"
     },
-    "root_cause": "FlexiBLAS 3.3.1 routes to OpenBLAS 0.3.24, which selects CPU-specific kernels at runtime: Haswell kernels on older nodes vs SkylakeX kernels on newer nodes. On the unpaired visual pool and ill-conditioned pca16_unscaled teacher features, rounding differences in preprocessing and sklearn lbfgs arithmetic propagate to different stopping iterations/parameters under inherited tf(tol)=1e-4. Inputs/X, labels, row order, class weights, PCA basis convention, intercept, C=1 regularization and solver config were verified identical between production and independent refit; exact same-node repeats were bit-identical.",
+    "root_cause": "FlexiBLAS 3.3.1 routes to OpenBLAS 0.3.24, which selects CPU-specific kernels at runtime: Haswell kernels on older nodes vs SkylakeX kernels on newer nodes. On the unpaired visual pool and ill-conditioned pca16_unscaled teacher features, rounding differences in preprocessing and sklearn lbfgs arithmetic propagate to different stopping iterations/parameters under inherited tf(tol)=1e-4. Inputs/X, labels, row order, class weights, PCA basis convention, intercept, C=1 regularization and solver config were verified identical between production and independent refit; exact same-node repeats were bit-identical. Follow-up worker attempt under v5 demonstrated NumPy runtime CPU feature dispatch (AVX512/X86_V4 on newer nodes vs AVX2/X86_V3 on Haswell nodes) also contributes last-bit arithmetic differences; v6 disables X86_V4, AVX512_ICL and AVX512_SPR so all nodes run the X86_V3/AVX2 NumPy feature set.",
     "cross_node_diagnostic_job": "15552035 (array 0-16) and targeted env tests 15552076/15552085",
     "cross_node_evidence_rot9_pca16_unscaled": {
       "default_cn1533_skylakeX": {
@@ -510,7 +530,34 @@
       "conclusion": "forced Haswell mode is bit-identical across Skylake and Cascade Lake nodes"
     },
     "no_change_to_objective_or_tolerance": true,
-    "no_change_to_teacher_config": "C=1.0, solver=lbfgs, max_iter=3000, tol=1e-4, class_weight=balanced, fit_intercept=True unchanged"
+    "no_change_to_teacher_config": "C=1.0, solver=lbfgs, max_iter=3000, tol=1e-4, class_weight=balanced, fit_intercept=True unchanged",
+    "cross_node_evidence_rot16_solver_fit": {
+      "fit_id": "sd3_3m_uniform_native_source_crossfit_temperature_t_native_s",
+      "probe_job": "15552374",
+      "cn1543_cascade_without_NPY_DISABLE": {
+        "result": "FAIL at newton_maxiter=20",
+        "grad_inf": 2.467e-08
+      },
+      "haswell_AVX2_node_without_NPY_DISABLE": {
+        "result": "SUCCESS",
+        "newton_iters": 9,
+        "cg_iters_total": 1080,
+        "grad_inf": 3.067454299903206e-10,
+        "objective": 27.006310578217274,
+        "W_hash_prefix": "20ed329469f54c6a",
+        "b_hash_prefix": "d5c27404115d5f4e"
+      },
+      "cn1543_cascade_with_NPY_DISABLE_X86_V4_AVX512": {
+        "result": "SUCCESS",
+        "newton_iters": 9,
+        "cg_iters_total": 1080,
+        "grad_inf": 3.067454299903206e-10,
+        "objective": 27.006310578217274,
+        "W_hash_prefix": "20ed329469f54c6a",
+        "b_hash_prefix": "d5c27404115d5f4e"
+      },
+      "conclusion": "forcing X86_V3/AVX2 NumPy features makes Cascade Lake bit-identical to Haswell and restores convergence in 9 Newton iterations without changing solver limits or tolerance"
+    }
   },
   "stage1_verification_attempt1_failure": {
     "job_id": "15551190",
@@ -541,15 +588,19 @@
   },
   "rotation0_reuse_rule": {
     "source_v4_outputs_preserved": "pbr1c/attempts/protocol_v4_rot0_outputs/",
-    "source_v4_teacher_outputs_preserved": "pbr1c/attempts/protocol_v4_teacher_outputs/teachers/",
-    "reason": "rotation0 v4 teacher and worker jobs ran on Haswell-class nodes; deterministic Haswell mode should preserve all numerical dependencies",
-    "reuse_allowed_only_if": [
-      "v5 teacher audit rot0 four teacher map hashes equal v4 rot0 teacher map hashes exactly",
-      "v5 teacher audit rot0 protocol-bound source metrics/eval metrics/temperature targets identical within strict tolerances to v4",
-      "all 144 v4 rotation0 converged student fits and 96 reused PB-R1BR cells pass independent KKT/prediction/metric/reuse verification",
-      "adoption metadata records preserved v4 source hashes and new v5 protocol/teacher-audit file hashes; models/predictions arrays remain byte-identical"
+    "source_v5_outputs_preserved": "pbr1c/attempts/protocol_v5_rot0_outputs/",
+    "source_v4_v5_teacher_outputs_preserved": [
+      "pbr1c/attempts/protocol_v4_teacher_outputs/teachers/",
+      "pbr1c/attempts/protocol_v5_teacher_outputs/teachers/"
     ],
-    "otherwise": "preserve v4 rot0 outputs and recompute rotation0 under v5 deterministic Haswell mode"
+    "reason": "rotation0 original teacher/worker jobs ran on Haswell AVX2/OpenBLAS Haswell; v6 deterministic environment should preserve all numerical dependencies",
+    "reuse_allowed_only_if": [
+      "v6 teacher audit rot0 four teacher map hashes equal v4/v5 rot0 teacher map hashes exactly",
+      "v6 teacher audit rot0 protocol-bound source metrics/eval metrics/temperature targets identical within strict tolerances to v4/v5",
+      "all 144 v4/v5 rotation0 converged student fits and 96 reused PB-R1BR cells pass independent KKT/prediction/metric/reuse verification under v6",
+      "adoption metadata records preserved source hashes and v6 protocol/teacher-audit file hashes; models/predictions arrays remain byte-identical"
+    ],
+    "otherwise": "preserve old rot0 outputs and recompute rotation0 under v6 deterministic environment"
   },
   "protocol_v5_changes": [
     "force OPENBLAS_CORETYPE=Haswell and FLEXIBLAS=openblas before NumPy import in teacher_audit_v4, worker_v4, aggregate_v3 and standalone verifier",
@@ -557,5 +608,40 @@
     "rerun all teacher audit rotations under deterministic v5 environment; preserve v4 teacher outputs and failed stage1 receipt; rotations 8-16 v4 maps created under different kernels are affected",
     "audit and reuse rotation0 144 v4 fits only if all four teacher maps and dependencies are unchanged; otherwise recompute",
     "no change to teacher inference objective/features/config/tol, student solver, variants, grid, metrics definitions, bootstrap, tolerances or resource caps"
+  ],
+  "freeze_head_before_v6_commit": "9cef88712b9cb2195409c927a9b89bb18bb27a2c",
+  "worker_v5_attempt1_failure": {
+    "job_id": "15552301",
+    "array": "1-16",
+    "state": "ROT16_FAILED_OTHERS_CANCELED_NO_OUTPUTS",
+    "failed_rotation": 16,
+    "failed_fit_id": "sd3_3m_uniform_native_source_crossfit_temperature_t_native_s",
+    "failure": "worker_v4 under protocol v5 failed on cn1514 with Newton v2 grad_inf=2.467e-08 > 1e-8 at newton_maxiter=20",
+    "other_rotations": "1-15 canceled after diagnosis; no rotation JSON/predictions/models written by this attempt",
+    "preserved_private_paths": [
+      "pbr1c/attempts/worker_v4_attempt1_failed/",
+      "pbr1c/attempts/worker_v5_attempt1_superseded/"
+    ],
+    "failure_counted_in_resources": true,
+    "no_tolerance_relaxation": true
+  },
+  "v5_superseded_outputs": {
+    "teacher_audit_job_id": "15552104",
+    "teacher_audit_aggregate_job_id": "15552128",
+    "stage1_verify_job_id": "15552201",
+    "stage1_verify_status_under_v5": "VERIFIED 25/25",
+    "worker_rot0_reuse_adopted_under_v5": true,
+    "preserved_private_paths": [
+      "pbr1c/attempts/protocol_v5_teacher_outputs/",
+      "pbr1c/attempts/protocol_v5_rot0_outputs/"
+    ],
+    "reason": "v6 completes deterministic numerical environment by pinning NumPy CPU feature limit; teacher audit rerun/adopted and rotation0 reuse re-audited under v6 before any other rotation output",
+    "compute_counted_in_resources": true
+  },
+  "protocol_v6_changes": [
+    "set NPY_DISABLE_CPU_FEATURES='X86_V4,AVX512_ICL,AVX512_SPR' before NumPy import in teacher_audit_v5, worker_v5, aggregate_v4 and standalone verifier",
+    "keep forced OPENBLAS_CORETYPE=Haswell and FLEXIBLAS=openblas; record NPY feature limit in numerical_environment metadata and verifier checks",
+    "preserve v1-v5 protocols and v5 outputs/failed worker logs; rerun teacher audit under v6 and re-audit rotation0 reuse; no other rotation scored until v6 Task1 verification passes",
+    "no change to teacher config/tol/objective, student solver limits/tolerance/objective, variants, grid, statistics or resource caps"
   ]
 }
