@@ -1,0 +1,26 @@
+# A3-9B-R Construction Certificates
+**Status:** `A3_9B_R_CONSTRUCTION_VERIFIED`  
+**Spec SHA-256:** `bba2901308a3b7e27aa07fb7df084aa729e5505efe14fbb071a5919c63336c4b`  
+**Receipt:** `receipts/A3_9B_R_CONSTRUCTION_RECEIPT.json`
+## 1. Corrected nuisance audit certificate
+- A3-9B artifacts were read-only and hashes match before/after (`a3_9b_preserved_unchanged=true`, 8 A3-9B receipt/spec/private manifest hashes in the receipt).
+- Chance baseline is exact: balanced accuracy 0.5 and binary NLL ln2, independent of speaker-rule accuracy. Support probabilities are in-sample MLE; LOBO probabilities use leave-one-block-out Laplace `(c1+0.5)/(c0+c1+1)` with unseen fallback 0.5; balanced accuracy is `0.5*(TPR+TNR)` and NLL is weighted mean binary cross-entropy. Support fields record N, blocks, E0/E1 support, cue category counts/min/max support; all metrics/flags are recomputed independently by `a3_9b_r_verify.py`.
+- Speaker-derived cues (`same_speaker`, `speaker_pair`, `video_speaker`, `audio_speaker`) are grouped separately from unintended sentence/intensity nuisance cues (`same_sentence`, `same_intensity`, `same_sentence_and_intensity`, `sentence_pair`, `intensity_pair`, `video_sentence`, `audio_sentence`, `video_intensity`, `audio_intensity`), recording-identity nuisance and block-id diagnostic. Twenty-block findings (A3-9B primary and XX 20-block supports) are separated from the A3-9B 87-block common evaluation.
+## 2. Block design certificates
+- Each block has exactly 2 distinct speakers × 2 distinct emotions and 8 distinct eligible role-local recordings (one video-source + one audio-source per cell); every 4×4 cross product has four pairs in each ES state and zero same-recording pairs; blocks in a role packing are recording-disjoint.
+- Slot-fixed sentence designs require all 4 video clips in a block to share sentence A and all 4 audio clips to share sentence B; A and B may differ. XX designs require all 8 clips intensity XX. Under XX, each cell-sentence has count 1, hence A=B is infeasible (zero variables; `n_same_sentence_variables=0`, explicitly reported) and only A!=B variables exist. Unrestricted-intensity slot-sentence design includes 2074/176/90/187 self A=B variables where cell-sentence count>=2.
+- Optima/bounds: historical all6 and XX-only declarations are MILP-proven optimal with gap 0; slot-sentence resource-capacity MILPs are time-limited (no optimality claim), with independent LP/capacity upper bounds and achieved feasible lower bounds explicitly recorded. All block manifests validate independently; no relaxation is hidden.
+## 3. Manifest/certificate formulas
+- Training q-grid `[0,.10,.25,.50,.75,.90,1]`; B_train=20*floor(M/20) on source_train block pool, so q*B_train is integer for every q; remainder blocks are excluded and listed in private manifests. N=8*B_train, uniform weight 1/N, identical B_train blocks/recordings across all q and seeds; seed-specific nested conflict sets D(q) have |D(q)|=q*B_train, type B blocks select states (01,10), type A select (00,11); each block contributes 8 rows; every recording appears twice per condition once E0/E1 and S0/S1; no duplicate pair; ESS=N; fixed speaker-rule accuracy 1-q; speaker-only optimal NLL H_b(q)=-q ln q-(1-q)ln(1-q); additive binary loss is convex with zero gradient at zero and loss ln2, and every 8-row exact block decomposes into two clip-disjoint K2,2 XOR components.
+- Fixed selection/calibration/evaluation: all eligible blocks of each design/role, full 4×4 cross products (16 rows/block), uniform weight 1/(16M), state counts 4M each, E/S marginals 0.5, ESS=16M, fixed speaker-rule accuracy 0.5, speaker-only optimal NLL ln2, zero-gradient additive minimum ln2.
+- Imbalance: for split conflict C size m and agreement A size B-m, speaker TV = 0.5 Σ_s |c_C(s)/(2m) - c_A(s)/(2(B-m))| and analog for emotions; max-abs proportions reported; minimized per seed with 60,000 nested swap proposals between six exact q-grid layers (random initial partition RNG seed, annealing temp .05→.001) minimizing sum over interior q of speaker TV + emotion TV. Assignment SHA-256 covers canonical `{design,role,seed,q_grid,q_conflicts}` JSON.
+- Transfer lookup: Laplace-smoothed categorical fit on fit support, applied to target role/support; unseen categories fallback 0.5; balanced accuracy/NLL reported vs chance; source_train seed42 all q→fixed roles and all ordered fixed-role pairs verified.
+## 4. Per-design certificate summary
+| Design | Blocks valid all roles | Training manifest checks | Fixed roles feasible | q-grid divisible | Source_train B/N | Assignment hashes | Source checks ok fixed roles | Nuisance fixed flags | Transfer flags |
+|---|---|---|---|---|---|---|---:|---|---|
+| historical_all6 | True | True | True | True | 260 / 2080 | 5/5 | True | 3 | 23 |
+| xx_only | True | True | True | True | 220 / 1760 | 5/5 | True | 3 | 21 |
+| unrestricted_intensity_slot_sentence | True | True | True | True | 220 / 1760 | 5/5 | True | 0 | 0 |
+| xx_slot_sentence | True | True | True | True | 160 / 1280 | 5/5 | True | 0 | 0 |
+
+All independent verifier checks and tamper rejections are recorded in `receipts/A3_9B_R_VERIFY_RECEIPT.json`; verifier does not import construction/report modules. No training, neural probe, feature scoring, downloads, installs or sealed access occurred.

@@ -1,0 +1,64 @@
+{
+  "branch": "codex/acmmm-audit",
+  "date": "2026-12-27",
+  "definitions": {
+    "ES_states": "(E,S) in {00,01,10,11}",
+    "block_validation": "8 distinct role-local eligible clips; 2 distinct speakers/emotions; one video and one audio clip per cell; XX designs all clips XX; slot-sentence designs all video clips sentence A and all audio clips sentence B; every 4x4 cross-product has four pairs per ES state and zero same-recording pairs; recording-disjoint across blocks in a role packing.",
+    "certificates": "For every exact/fixed support: E/S marginals 0.5; state counts; slot marginals video-vs-audio weighted speaker/emotion/(speaker,emotion) equality <1e-12; per-clip E/S weighted balance <1e-12; equal clip marginal; zero same-recording pairs and zero duplicate pairs; every block support decomposes into two clip-disjoint K2,2 balanced XOR components; additive binary logits have zero gradient at zero and convex global minimum NLL ln2; fixed speaker-rule accuracy 1-q and speaker-only optimal NLL H_b(q)= -q ln q -(1-q)ln(1-q) for training, and 0.5/ln2 for fully crossed fixed supports; ESS equals N for uniform unweighted supports.",
+    "corrected_nuisance_audit": "Compare sentence/intensity cues against chance (balanced accuracy 0.5, NLL ln2) independently of speaker-rule accuracy at every q; report support (in-sample MLE probabilities, balanced accuracy/NLL, class and category support) and leave-one-block-out (Laplace smoothing (c1+0.5)/(c0+c1+1)) balanced accuracy/NLL/support; group speaker-derived cues (same_speaker, speaker_pair, video_speaker, audio_speaker) separately from unintended sentence/intensity nuisance cues (same_sentence, same_intensity, same_sentence_and_intensity, sentence_pair, intensity_pair, video_sentence, audio_sentence, video_intensity, audio_intensity), recording-identity nuisance and construction diagnostic. Material chance deviation flag: |LOBO balanced accuracy-0.5|>=0.05 OR LOBO NLL <= ln2-0.02.",
+    "designs": {
+      "historical_all6": "A3-9B all6 max recording-disjoint blocks (2 speakers x2 emotions x 2 distinct recordings per cell, unrestricted intensity/sentence) read-only from A3-9B private manifest",
+      "unrestricted_intensity_slot_sentence": "All eligible recordings; block has 2 speakers x2 emotions; all 4 video-slot clips share sentence A; all 4 audio-slot clips share sentence B (A,B may equal); each cell has distinct video/audio recordings; all8 distinct; intensity unrestricted",
+      "xx_only": "A3-9B strict intensity XX max recording-disjoint blocks read-only from A3-9B private manifest",
+      "xx_slot_sentence": "Same slot-fixed sentence design restricted to intensity XX; XX cell-sentence count is 1 so A=B requires two distinct XX clips of same sentence in every cell; zero such variables exist and only A!=B variables are created; explicit infeasibility recorded"
+    },
+    "fixed_manifests": "For source_select/source_assess/development_assess use all eligible controlled blocks of each design role with full 4x4 cross products (16 rows/block), uniform weights, fixed across all training q/seeds; no q-grid divisibility needed; report state counts, ESS, slot marginals, additive bounds, speaker bounds, nuisance audit.",
+    "nuisance_S": "S=1 iff audio speaker differs from video speaker",
+    "q": "q=P(E!=S)=P(01)+P(10); balanced E/S marginals imply p00=p11=(1-q)/2,p01=p10=q/2; q grid [0,0.10,0.25,0.50,0.75,0.90,1] for training only",
+    "seed_nested_optimization": "For each seed independently, random initial partition of B_train blocks into six layers with exact q-grid layer sizes using numpy RNG default_rng(seed); simulated-annealing swap proposals between blocks in different layers (18000 proposals, temperature 0.05->0.001) minimizing sum over interior q of speaker TV imbalance + emotion TV imbalance between conflict and agreement blocks; objective uses block speaker/emotion incidence proportions; assignment hash SHA-256 of canonical JSON {design,role,seed,q_grid,q_conflicts sorted block ids}; report achieved per-q TV and max-abs proportion differences plus initial/achieved objective.",
+    "slot_sentence_milp": "Variables are unordered sentence-pair block counts on a speaker-pair x emotion-pair rectangle: distinct A!=B variable consumes one clip of sentence A and one of sentence B per each of 4 cells; self A=B consumes two clips of A per cell; constraints sum variable*consumption<=cell-sentence capacity; objective maximize block count. LP relaxation exact bound; MILP time limit 15s/role (gap 0 target); independent scarcity-greedy feasible solution plus destroy/repair local search; achieved lower bound=max(feasible MILP incumbent, heuristic); achieved upper bound=min(LP upper, MILP dual bound); optimality_proven recorded only if MILP status optimal and achieved matches floor upper bound; no silent relaxation.",
+    "target_E": "E=1 iff audio emotion differs from video emotion; y=E",
+    "training_manifests": "For each design, source_train block pool size M; B_train=20*floor(M/20) chosen to satisfy q-grid divisibility (denominators 10 and 4, lcm 20) and equal row budgets; remainder excluded explicitly; fixed B_train recordings/blocks identical across all q and 5 seeds; per seed six ordered layers with sizes q-grid increments; nested conflict sets D(q) of size q*B_train; type B block selects full matchings 01 and 10, type A block selects full matchings 00 and 11; 8 rows/block; N=8*B_train; uniform weight 1/N; each recording occurs twice per condition once E0/E1 and S0/S1; no duplicate pairs.",
+    "transfer_lookup": "Fit discrete Laplace-smoothed lookup p=(c1+0.5)/(c0+c1+1) on one role/support and apply to another role/support (unseen category fallback 0.5); evaluate balanced accuracy/NLL vs chance. Compute source_train seed42 all q -> fixed roles plus all ordered fixed-role pairs; also seed42 q=0.5 -> fixed roles detailed; report max deviations and flags."
+  },
+  "outputs": {
+    "private_manifests": "private:paper_a-a3_9b_r/*.json",
+    "public_receipts": [
+      "receipts/A3_9B_R_CONSTRUCTION_RECEIPT.json",
+      "receipts/A3_9B_R_VERIFY_RECEIPT.json",
+      "receipts/A3_9B_R_RESOURCE_ACCOUNTING_RECEIPT.json"
+    ],
+    "public_reports": [
+      "A3_9B_R_CONSTRUCTION_REPORT.md",
+      "A3_9B_R_COMPARISON_TABLES.md",
+      "A3_9B_R_CONSTRUCTION_CERTIFICATES.md",
+      "A3_9B_R_LIMITATIONS_AND_BLOCKERS.md",
+      "A3_9B_R_INDEPENDENT_VERIFICATION_REPORT.md",
+      "A3_9B_R_FAILURE_LOG.md"
+    ]
+  },
+  "preserved": {
+    "a3_9b_private_stage_label": "private:paper_a-a3_9b",
+    "new_private_stage_label": "private:paper_a-a3_9b_r",
+    "role_manifest_sha256": "27e12281b075d543ea33557ae9fd1b128cbc5b0ad122747809884b52632adb55",
+    "roles": [
+      "source_train",
+      "source_select",
+      "source_assess",
+      "development_assess"
+    ],
+    "seeds": [
+      42,
+      1027,
+      3407,
+      67,
+      666
+    ],
+    "synib_dataloader_sha256": "1f36527467b80897b28dad307e08e85ca65cc71be363d47d40e4a57c442e3d16",
+    "synib_pin": "3f3d3b86b7487a51175fe362e3b911ddd4c06e16"
+  },
+  "schema_version": "paper_a_a3_9b_r_construction_spec_v1",
+  "scope": "CPU-only metadata construction using frozen CREMA-D caches; no training, neural probes, feature scoring, downloads, installs, sealed access, ICME or Paper B; <=12 CPU core-hours; preserve A3-9B unchanged.",
+  "stage": "A3-9B-R Controlled Support Construction",
+  "starting_head": "4d18b2d6fc1796fb6564d08712da4151ed57e208"
+}

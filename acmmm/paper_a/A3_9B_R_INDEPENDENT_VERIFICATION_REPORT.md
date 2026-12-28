@@ -1,0 +1,30 @@
+# A3-9B-R Independent Verification Report
+
+**Status:** `A3_9B_R_VERIFY_VERIFIED` — **9/9 checks**, **12/12 tamper mutations rejected**  
+**Verifier:** `acmmm/paper_a/a3_9b_r_verify.py` (zero imports from construction/report modules; read-only; no training, neural probes, feature scoring, downloads, installs, or sealed access)  
+**Construction receipt SHA-256:** `58a06d15d628aa60f6c99a64329812ae36162d9321d6fb34751bd75c0a5caad0`  
+**Verification receipt:** `receipts/A3_9B_R_VERIFY_RECEIPT.json` (SHA-256 `7ea6668c...55e0774e`)  
+**Elapsed / CPU:** 10.81 s wall / 10.80 s process CPU
+
+## Checks passed
+
+1. **`inputs_pins_and_a3_9b_preserved`:** role-manifest pin `27e12281...adb55`, SynIB dataloader pin `1f365274...e3d16`, SynIB git HEAD `3f3d3b86b7487a51175fe362e3b911ddd4c06e16`, spec SHA-256, starting HEAD `4d18b2d6...`, seeds `[42,1027,3407,67,666]`, and all eight recorded A3-9B public/private artifact hashes/sizes match; A3-9B status remains `A3_9B_FEASIBILITY_VERIFIED`.
+2. **`corrected_nuisance_audit_recomputed`:** independently recomputed chance-relative support (in-sample MLE) and leave-one-block-out Laplace balanced accuracy/NLL, support counts, category support and flags for all sentence/intensity, speaker-derived, recording-identity and block-id cues on A3-9B primary 20-block supports for 4 roles × 5 q and on the 87-block common evaluation; metrics/flags match the receipt.
+3. **`block_manifests_and_design_validity`:** independently validated all block manifests for four designs × four roles: 8 distinct role-local clips, 2 distinct speakers × 2 distinct emotions, one video + one audio per cell, zero same-recording pairs, four cross pairs per ES state, recording-disjointness within role packings, XX constraints, slot-sentence constraints, role clip/speaker isolation, and speaker/emotion coverage/dependence/speaker-reuse statistics.
+4. **`bounds_and_independent_lp`:** verified proven-optimal historical all6 and XX-only MILP counts; independently rebuilt slot-sentence candidate/resource matrices, confirmed `n_candidates`, recomputed LP upper bounds for non-source_train roles, confirmed source_train LP was explicitly skipped for large n and capacity upper bounds recorded, checked feasible lower bounds ≤ valid upper bounds, dual-bound tightness, and that no optimality was claimed when not proven.
+5. **`manifest_reconstruction_and_certificates`:** reconstructed all training manifests for 4 designs × 5 seeds × 7 q (140 supports, 8B rows each): verified fixed recording pool across q/seeds, exact B_train multiple-of-20 and excluded remainder IDs, nested conflict sets with exact `q*B_train` sizes, assignment SHA-256 hashes, per-q speaker/emotion TV imbalance recomputation, state counts, E/S marginals 0.5, clip balance, slot marginals, reflection of no duplicate/same-recording pairs, additive zero gradient/K2,2 decomposition, speaker fixed accuracy `1-q`, optimal NLL `H_b(q)`, ESS=N. Also verified fixed selection/calibration/evaluation rows exactly equal full 4×4 cross products of all eligible blocks (4 designs × 3 roles): 16M rows state counts, E/S marginals, ESS, clip balance, slot marginals, additive certificate, and speaker bounds; explicit XX A=B infeasibility recorded.
+6. **`nuisance_and_transfer_recomputed`:** independently recomputed all fixed-role nuisance audits, all 140 training seed×q material nuisance flag sets for same_sentence/same_intensity/sentence_pair/intensity_pair, and fit-to-other-role Laplace lookup transfer for seed42 q=.5→fixed and all-fit→fixed and fixed-role cross ordered pairs, including material flag sets and maximum deviations by cue; matches receipt.
+7. **`manifest_hashes_integrity`:** verified every private manifest byte size/SHA-256/relative label in `manifest_hashes`, all required design manifests present, construction status `A3_9B_R_CONSTRUCTION_VERIFIED`, and every stored construction check true.
+8. **`public_reports_privacy`:** verified all four required public reports are present/non-empty and contain no absolute host/private data paths; construction receipt contains no absolute host/private data paths.
+9. **`tamper_rejection`:** 12/12 mutations rejected — state label, same-recording injection, weight tamper, nested-size tamper, assignment hash, block same-cell, fixed duplicate block ID, receipt block count, A3-9B preservation hash, receipt check flag, receipt status, and nuisance flag tamper.
+
+## Verified factual outcome summary
+
+- Corrected chance-referenced audit: A3-9B 20-block sentence/intensity cues show material deviations across all roles/q (predominantly `sentence_pair`); common evaluation shows material `sentence_pair` deviation (LOBO balanced acc .603, NLL .688). Speaker-derived cues are grouped separately and legitimately deviate at q≠0.5.
+- Historical all6 and XX-only are proven-optimal block packings (273/60/65/87 and 221/49/54/72) but retain nuisance and cross-role transfer flags.
+- Slot-fixed sentence designs: unrestricted-intensity achieves 227/50/54/72 blocks (bounds 294/60/65/88; MILP time-limited, not proven optimal); XX-intensity achieves 176/37/42/58 blocks (bounds 243/43/49/69; MILP time-limited) with zero A=B sentence variables, zero training/fixed nuisance flags and zero transfer flags; all four variants are retained as feasible constructions.
+- All training manifests are recording-pool-identical across q/seeds, equal row budgets (2080/1760/1760/1280), exact clip balance, zero duplicate pairs; seed-specific nested disagreement sets have recorded assignment hashes and minimized (not zero) speaker/emotion imbalance. Fixed selection/calibration/evaluation use all eligible controlled blocks.
+
+## Scope statement
+
+Verification confirms the construction receipt, manifests, corrected nuisance audit, bounds, imbalance metrics, certificates, nuisance/transfer diagnostics, and public reports are internally consistent and reproducible from frozen artifacts. It does not run neural probes, training, feature scoring, downloads, installs, or sealed access, and makes no causal/model-learnability claim. All historical artifacts remain unchanged.
