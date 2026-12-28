@@ -1,4 +1,16 @@
-# PROGRESS_TRACKER.md — ACM MM Paper B PB-R1D (COMPLETE — VERIFIED; stop after PB-R1D)
+# PROGRESS_TRACKER.md — ACM MM Paper B PB-R1E (COMPLETE — VERIFIED; stop after PB-R1E)
+**Stage:** PB-R1E full-class intercept control and external benchmark qualification (exploratory), development cohort `sbj_1..17`, CPU-only.
+**Status:** **PB_R1E_COMPLETE_VERIFIED**; protocol v4 SHA `f767f6a6d6e947b6a7c54d6c6725afc2c6a33f095c79dd72c3655624a8ebce71`, freeze commit `c14a217`; scoring workers under preserved v3 SHA `90f2213...`; base head `8a3d360...`; historical PB-R1D/PB-R1C-R/PB-R1C/PB-R1B-R/PB-R1A preserved.
+| Task | Required work | Status | Evidence |
+|---|---|---|---|
+| 1. Intercept moment identity | Analytic unregularized-intercept identity; empirical all fit residuals; reconcile R1D C/D | COMPLETE | 544 fits max residual `1.185e-11`; C/D max target diff `4.35e-12`, delta diff `7.08e-11`, identity `4.66e-15`; stored parity `0.0`; task1 `29/29` VERIFIED |
+| 2. Full-class control F | Frozen original W/b, solve 18 class offsets d[18]=0 on selected-anchor corrected targets; residual<=1e-10; no eval/labels; W unchanged; no foreground assumption | COMPLETE | 272/272 accepted, max residual `9.82e-13`, feature weights unchanged, F=A+d exact; R1D A/C/E parity `3,264` checks diff `0.0`; task2 `22/22` VERIFIED |
+| 3. Feature-dependent transfer | E−F, F−C, F−A plus direct original-PCA16 comparison; 10k paired bootstrap; restricted/19-class/ranking/per-class; intercept vs feature-weight distinction | COMPLETE | 64 cells/64 contrasts ×29 metrics/1,152 per-class/64 transitions ×16; CSV 7,376 rows; primary 10m native/PCA16 E−F rMF1 `-.0010`, F−C/F−A `+.0118`; E−F restricted NLL `-.1100`; task3 `34/34` VERIFIED |
+| 4. External benchmark qualification/closeout | OpenPack priority + MM-Fit docs/repos/caches; pinned commits; modalities/sync/annotation/background/participant-disjoint/splits/metrics/visual/license/storage/preprocess/compute; no acquisition; accounting/report/receipts | COMPLETE | Qualification JSON/CSV; source verification `83/83`; OpenPack 5.13 GiB zip/13.53 GiB extracted, 21 IDs→16 people; MM-Fit 39.11 GB video+1.74 GB zip, 10 participants; task4 `33/33` VERIFIED; CPU `~0.81`/10 core-h, private `~20.7 MB`/2GiB, public `~5.71 MB`/12MB; final receipt verified |
+
+**Preserved failures:** worker attempt1 `15561797` (missing alias), worker attempt2 `15561804` (metric comparator list), aggregate attempt1 `15561844` (transition key sort), verifier stage3 attempt1 `15561969` (scoping), verifier stage4 attempts `15562011`/`15562076` (report key/final-receipt stale hash), canceled `15562075`; local source-verify attempt1 and verify3 debug attempt2; logs/receipts preserved, protocol chain v1-v4 preserved, no scoring/tolerance changes.
+---
+# PROGRESS_TRACKER.md — ACM MM Paper B PB-R1D (COMPLETE — VERIFIED; preserved; superseded by PB-R1E)
 **Stage:** PB-R1D teacher-side versus post-hoc adjustment mechanism identification (exploratory), development cohort `sbj_1..17`, CPU-only.
 **Status:** **PB_R1D_COMPLETE_VERIFIED**; protocol v1 SHA `e8902adda11b1888457d0ffad4e1d3990427a4fc768f3b3e9d98fb29436079b3`, freeze commit `b7bacec`; base head `9ae02cd`; inherited PB-R1C-R/PB-R1C/PB-R1B-R/PB-R1A deterministic env/maps/manifests/metrics/bootstrap preserved; historical public/private outputs byte-preserved.
 | Task | Required work | Status | Evidence |

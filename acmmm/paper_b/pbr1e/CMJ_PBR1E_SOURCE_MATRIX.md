@@ -1,0 +1,10 @@
+# PB-R1E Source Matrix
+
+- **Frozen protocol/code pins:** `acmmm/paper_b/pbr1e/CMJ_PBR1E_PROTOCOL_FROZEN.json` (v4) SHA `f767f6a6d6e947b6a7c54d6c6725afc2c6a33f095c79dd72c3655624a8ebce71`; v1/v2/v3 preserved; scoring workers executed under v3 protocol SHA `90f2213fd4fd4399109f3f28914c2a434d4b622aadaaa18a2663f4b35d97fa63`; aggregate/reporting code v4 pinned.
+- **Inherited provenance:** PB-R1D/PB-R1C-R/PB-R1C/PB-R1B-R/PB-R1A deterministic environment, splits, manifests, maps, teacher targets, metrics, bootstrap and information restrictions; all historical public/private outputs hash-checked unchanged.
+- **Task 1:** analytic first-order intercept moment identity; empirical 544 fits ×19 class residuals and R1D C/D target/delta reconciliation on selected anchor rows.
+- **Task 2:** control F uses frozen original weights/intercepts and corrected teacher full-class targets on selected-anchor IMU/video rows only; 18 free offsets d with d[18]=0; no labels/evaluation rows/regularization; 272/272 accepted residual <=1e-10.
+- **Task 3:** 64 paired contrasts (48 E−F/F−C/F−A +16 direct native vs original PCA16 teacher) with 10,000-draw participant bootstrap; restricted foreground, continuous 19-class, ranking transitions and per-class recall reported separately.
+- **Task 4:** official public documentation/repository/API/HEAD metadata only; pinned OpenPack dataset/torch/toolkit/website commits and MM-Fit repo/Zenodo/HEAD metadata; no dataset acquisition/execution; independent source verification 83/83.
+- **Failures preserved:** worker attempt1 `15561797`, worker attempt2 `15561804`, aggregate attempt1 `15561844`, local source-verify attempt1; logs and failed receipts retained privately, protocol chain v1-v4 preserved; no scoring/tolerance changes after failures.
+- **Private storage:** rotation JSON, participant means, logs, attempts, sacct records only under `/panfs/accrepfs.vampire/data/neurogroup/mingyangjiang/EEGxPlore/acmmm-data/paper-b/pbr1e`. Public files are public-safe aggregate results/qualification/code/report/receipts only.
