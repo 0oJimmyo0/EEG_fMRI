@@ -24,6 +24,8 @@ import time
 os.environ["OMP_NUM_THREADS"] = "1"
 os.environ["MKL_NUM_THREADS"] = "1"
 os.environ["OPENBLAS_NUM_THREADS"] = "1"
+os.environ["OPENBLAS_CORETYPE"] = "Haswell"
+os.environ["FLEXIBLAS"] = "openblas"
 
 import numpy as np
 from scipy.optimize import minimize, minimize_scalar
@@ -508,7 +510,7 @@ def compile_checks(proto):
     check("historical_pbr1br_outputs_preserved", hist_ok,
           len(proto["prerequisites"]["pbr1br_historical_outputs_sha256_preserved"]))
     ph = proto.get("protocol_history", {})
-    for tag in ("v1", "v2", "v3"):
+    for tag in ("v1", "v2", "v3", "v4"):
         if ph.get(f"{tag}_preserved_path") and ph.get(f"{tag}_sha256"):
             pp = os.path.join(REPO, ph[f"{tag}_preserved_path"])
             check(f"protocol_{tag}_preserved_hash",
@@ -524,6 +526,14 @@ def compile_checks(proto):
             imports.add(node.module)
     check("verifier_has_no_production_imports",
           not any(x.startswith(("pbr1a_", "pbr1b_", "pbr1br_", "pbr1c_")) for x in imports), sorted(imports))
+    check("deterministic_blas_environment",
+          os.environ.get("OPENBLAS_CORETYPE") == "Haswell" and
+          os.environ.get("FLEXIBLAS") == "openblas" and
+          os.environ.get("OMP_NUM_THREADS") == "1" and
+          os.environ.get("OPENBLAS_NUM_THREADS") == "1" and
+          os.environ.get("MKL_NUM_THREADS") == "1",
+          {k: os.environ.get(k) for k in ("OPENBLAS_CORETYPE", "FLEXIBLAS", "OMP_NUM_THREADS",
+                                           "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS")})
 
 
 def fit_temperature_ref(logits, y):
@@ -563,9 +573,13 @@ def stage1(proto):
     check("teacher_audit_exists", os.path.isfile(TEACHER_AUDIT))
     audit = load_json(TEACHER_AUDIT)
     check("teacher_audit_passed", audit.get("passed") is True and audit.get("status") == "PASSED")
+    if any(audit.get("numerical_environment", {}).get(k) != v for k, v in env_expected.items()):
+        audit_env_ok = False
     labels = load_labels()
     official_ok = True; new_refit_ok = True; map_hash_ok = True; pred_supervised_ok = True
-    old_diag_recorded_ok = True; training_cfg_ok = True
+    old_diag_recorded_ok = True; training_cfg_ok = True; audit_env_ok = True
+    env_expected = {"OPENBLAS_CORETYPE": "Haswell", "FLEXIBLAS": "openblas",
+                    "OMP_NUM_THREADS": "1", "MKL_NUM_THREADS": "1", "OPENBLAS_NUM_THREADS": "1"}
     max_w_err = 0.0; max_b_err = 0.0
     max_old_refit_w_diag = 0.0; max_old_refit_b_diag = 0.0
     metrics_ok = True; max_metric_err = 0.0
@@ -579,6 +593,8 @@ def stage1(proto):
     all_priv = {}
     for r in range(17):
         rd = load_json(os.path.join(PRIV_1C, "teachers", f"rot{r}.json"))
+        if any(rd.get("numerical_environment", {}).get(k) != v for k, v in env_expected.items()):
+            audit_env_ok = False
         all_priv[r] = rd
         roles = rotation_roles(r); video_ps = roles["video_labeled"]; eval_ps = roles["eval"]; anchors = roles["paired_anchor"]
         pool_raw = load_pool_raw(video_ps, "visual")
@@ -783,6 +799,7 @@ def stage1(proto):
           {"max_W_diff": max_w_err, "max_b_diff": max_b_err})
     check("stage1_teacher_training_config_and_convergence", training_cfg_ok,
           {"expected_max_iter": 3000, "expected_tol": 1e-4})
+    check("stage1_deterministic_blas_environment_recorded", audit_env_ok, env_expected)
     check("stage1_inherited_teacher_refit_diagnostic_recorded",
           old_diag_recorded_ok,
           {"max_recomputed_refit_diff_W": max_old_refit_w_diag,
@@ -862,10 +879,16 @@ def stage2(proto):
           sol["grad_inf_norm"] <= 1e-8 and np.all(np.isfinite(sol["W"])))
     # all rotation metadata strict solver convergence and counts
     all_conv = True; max_grad = 0.0; n_fits = 0; self_ok = True; counts_ok = True
+    rot_env_ok = True
     for r in range(17):
         rd = load_json(os.path.join(PRIV_1C, "rotations", f"rot{r}.json"))
         if rd.get("protocol_sha256") != sha256_file(PROTO):
             counts_ok = False
+        re = rd.get("numerical_environment", {})
+        if any(re.get(k) != v for k, v in (("OPENBLAS_CORETYPE", "Haswell"), ("FLEXIBLAS", "openblas"),
+                                           ("OMP_NUM_THREADS", "1"), ("MKL_NUM_THREADS", "1"),
+                                           ("OPENBLAS_NUM_THREADS", "1"))):
+            rot_env_ok = False
         sc = rd["solver_self_check"]
         if not (sc.get("passed") and sc.get("objective_max_abs_diff_formula", 1) <= 1e-10 and
                 sc.get("gradient_max_abs_diff_central_fd", 1) <= 1e-6 and
@@ -891,6 +914,7 @@ def stage2(proto):
     check("stage2_all_new_fits_strict_gradient_converged", all_conv and n_fits == 2448,
           {"n_fits": n_fits, "max_grad": max_grad})
     check("stage2_rotation_counts_protocol", counts_ok, n_fits)
+    check("stage2_deterministic_blas_environment_all_rotations", rot_env_ok)
     return {"checks": CHECKS, "max_errors": MAX_ERR,
             "runtime": {"wall_s": time.perf_counter() - t0, "cpu_s": time.process_time() - c0,
                         "peak_rss_bytes": int(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss) * 1024}}
@@ -1179,6 +1203,9 @@ def stage4(proto):
     res = load_json(RESULTS)
     check("results_schema_protocol", res.get("schema") == "pbr1c-public-results-v1" and
           res.get("protocol_sha256") == sha256_file(PROTO))
+    check("results_deterministic_blas_environment",
+          res.get("numerical_environment", {}).get("OPENBLAS_CORETYPE") == "Haswell" and
+          res.get("numerical_environment", {}).get("FLEXIBLAS") == "openblas")
     check("teacher_audit_reference_hash",
           res["teacher_audit_reference"]["sha256"] == sha256_file(TEACHER_AUDIT))
     # Rebuild student and teacher participant means from cached cell metrics JSON

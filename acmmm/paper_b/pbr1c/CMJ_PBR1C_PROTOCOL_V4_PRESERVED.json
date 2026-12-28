@@ -1,0 +1,444 @@
+{
+  "schema": "cmj-pbr1c-protocol-v4",
+  "campaign": "ACM MM 2027 Paper B PB-R1C teacher transferability diagnostics",
+  "status": "FROZEN_BEFORE_SCORING",
+  "generated_utc": "2026-12-28T02:44:26Z",
+  "base_head": "e54318b9a1c112296bb10099de0c646f262c3401",
+  "branch": "codex/acmmm-robust-fusion",
+  "repository": "https://github.com/0oJimmyo0/EEG_FMRI",
+  "authorized_worktree": "/panfs/accrepfs.vampire/data/neurogroup/mingyangjiang/EEGxPlore/eeg-fmri/.work/acmmm-robust-fusion",
+  "public_output": "acmmm/paper_b/pbr1c/",
+  "public_deliverables_root": "acmmm/paper_b/",
+  "private_root": "/panfs/accrepfs.vampire/data/neurogroup/mingyangjiang/EEGxPlore/acmmm-data/paper-b/pbr1c",
+  "scope_and_prohibitions": {
+    "pb_r1c_only": true,
+    "stop_after": "verified PB-R1C closeout",
+    "no_pb_r2_followon": true,
+    "no_sealed_sbj0_data": true,
+    "no_downloads_datasets_packages_checkpoints": true,
+    "no_installations": true,
+    "no_gpu": true,
+    "no_new_datasets": true,
+    "no_method_redesign_or_retrospective_gates": true,
+    "no_target_label_tuning": true,
+    "preserve_historical_pbr1a_pbr1b_pbr1br_outputs": true,
+    "inherit_verified_splits_seeds_solver_metrics_information_restrictions": true,
+    "cpu_only_slurm": true,
+    "float64": true,
+    "no_private_payloads_public": true
+  },
+  "prerequisites": {
+    "pbr1a_protocol_sha256": "97adb0d547cc42cdc06979514bb841ca5f5f11445155e3e4ea0c6f4124b91dbb",
+    "pbr1b_protocol_sha256": "c414fe5ba0ae66f6ec92592e0d8f34e210cc114748b480f9c62a0ba973c71a13",
+    "pbr1br_protocol_sha256": "35beab7f83f005fbd42b8a2d3ddff141c9e3f23bb1e82283983e85ce694efc2e",
+    "pbr1a_manifest_master_sha256": "f31ddfca2557c0502fcbcd5b96c0ad762fa7c5dfad1aa52d87ef7b616712ae99",
+    "pbr1br_results_sha256": "071cf9f2aa56d1617b17d4c4fae5e7f234d57377efcc1ed81c7d27aae5a73731",
+    "pbr1br_protocol_v2_sha256": "35beab7f83f005fbd42b8a2d3ddff141c9e3f23bb1e82283983e85ce694efc2e",
+    "pbr1br_historical_outputs_sha256_preserved": {
+      "acmmm/paper_b/CMJ_PBR1BR_COMPARISON_TABLE.csv": "437e37b8265691271e94efc0b347a7ab38763537c07559ca5e0a33a5adf4b3bd",
+      "acmmm/paper_b/CMJ_PBR1BR_FINAL_VERIFICATION_RECEIPT.json": "15ebaf85b5d0a509218196d868f75c4716dc75930bd9496838fb53d5a13d7e5d",
+      "acmmm/paper_b/CMJ_PBR1BR_RESOURCE_ACCOUNTING.json": "2087f5e356ff75c86555235bd87dde17044ff0b6ae21f9adc72c79d24d773d87",
+      "acmmm/paper_b/PB_R1B_R_REPORT.md": "4f62fa4ca76bf99167d85f4e6b8a8bbb17bf1c3bdc503301c7803add2dd5c097",
+      "acmmm/paper_b/PB_R1B_R_RESULTS.json": "071cf9f2aa56d1617b17d4c4fae5e7f234d57377efcc1ed81c7d27aae5a73731",
+      "acmmm/paper_b/pbr1br/CMJ_PBR1BR_CHECKLIST.json": "db436893b6fe860a0653edafc3c7f4e46f9b124876ba602ef3873299e41d1109",
+      "acmmm/paper_b/pbr1br/CMJ_PBR1BR_EXECUTION_STATE.json": "5bec1185bd14080dbdcd64f845c9885b1f3397110fce8b636e2a34b620a03778",
+      "acmmm/paper_b/pbr1br/CMJ_PBR1BR_JOB_MANIFEST.json": "06a1f53930896b3193e7ea17e34e348b3f6d5213e51c10c41b22b2da9fdbd59f",
+      "acmmm/paper_b/pbr1br/CMJ_PBR1BR_PROTOCOL_FROZEN.json": "35beab7f83f005fbd42b8a2d3ddff141c9e3f23bb1e82283983e85ce694efc2e",
+      "acmmm/paper_b/pbr1br/CMJ_PBR1BR_PROTOCOL_V1_PRESERVED.json": "30e2c4cfc55c424d49454fd63f8fec85ef7ddc20e0cbe36ed387b35c3f8aab46",
+      "acmmm/paper_b/pbr1br/CMJ_PBR1BR_RESOURCE_LEDGER.json": "66da4ade4a602d21de4987b59d5b5cc8697db25e9d95f4976d5afd7b380b4c47",
+      "acmmm/paper_b/pbr1br/CMJ_PBR1BR_SOURCE_MATRIX.md": "cdf632448a1142e7ace75d5fd64adf52e3e8c618b8aab1a4a7a03217f0333cd7",
+      "acmmm/paper_b/pbr1br/CMJ_PBR1BR_TASK1_CONVERGENCE_AUDIT.json": "f476127b32e6c29b4b945a9954f8380d258abc43989ac05f05b63eecfd98ddf9",
+      "acmmm/paper_b/pbr1br/CMJ_PBR1BR_TASK1_ERRATUM.json": "cbba675e18a19903aba74d6c1a1f18d7740f2785d3af34f3f01232744aef792a",
+      "acmmm/paper_b/pbr1br/CMJ_PBR1BR_TASK1_VERIFICATION_RECEIPT.json": "a0211849bd2e77ffb97d23cf0bd4e86b51eb7e784ebd3dd75154bce9bac19971",
+      "acmmm/paper_b/pbr1br/CMJ_PBR1BR_TASK2_VERIFICATION_RECEIPT.json": "a19c3f08e6df231fd22a8b1a8c0731c313843c23a08512e813dca2c4f9bc5fc5",
+      "acmmm/paper_b/pbr1br/CMJ_PBR1BR_TASK3_VERIFICATION_RECEIPT.json": "69d6f69e7b0ca624c1215fc2283010ab75a06d40b07fc90b3a1b30edafd14bbe",
+      "acmmm/paper_b/pbr1br/CMJ_PBR1BR_TASK4_VERIFICATION_RECEIPT.json": "e6f9fdc6b1a9ca6b7bcfefd2743ca3246056c54876b41ed078ea1814eb37a377",
+      "acmmm/paper_b/pbr1br/build_pbr1br_closeout.py": "8cc8210cf838b10923cdaed959046dd4a318f3cdc6fac8f0bb72a4ecbceb9858",
+      "acmmm/paper_b/pbr1br/pbr1br_aggregate.py": "16b6c9473e606713dddb878ceee20d13f9b72d6984ee5ce38a46fb20ffc7cd27",
+      "acmmm/paper_b/pbr1br/pbr1br_build_protocol.py": "3333b606cd39a21e7a797b093b19c205c11bd9bc6eee03147251e3165a46ee20",
+      "acmmm/paper_b/pbr1br/pbr1br_build_protocol_v2.py": "f53a367d8945c86c19b60e00b106d6c7946b2831088451636f8295ab0cfed72a",
+      "acmmm/paper_b/pbr1br/pbr1br_common.py": "61d483015e46925e7c5fdd3753f49922eae332de3e3248e3ddbee533ea8e89b7",
+      "acmmm/paper_b/pbr1br/pbr1br_common_v2.py": "68ebc0841671a1538a25716ef0757e99ad8cd9de9d41548624f3e5cb0fe0cde5",
+      "acmmm/paper_b/pbr1br/pbr1br_solver.py": "9362c1cdd1a6bb7a54ef8511463a282908fc544318a9096225a4250a113208ce",
+      "acmmm/paper_b/pbr1br/pbr1br_solver_v2.py": "5b38c636583a5443c355e7c5d2d2a336fb1c5cf6b86420da2141b481cb1a0193",
+      "acmmm/paper_b/pbr1br/pbr1br_task1_audit.py": "0997ec5c466f6dd6f9d055c1112315f5ce4e910c7cfb1685aea5cc1f83ea8e90",
+      "acmmm/paper_b/pbr1br/pbr1br_verify.py": "eb4ac093aafbe059b4262fa1dae6aa3fb6c49da296a218f9aebba9ef1bf246e8",
+      "acmmm/paper_b/pbr1br/pbr1br_worker.py": "ec9dd89fb45d4d54bd46e37e682bac3df33a14506a69d3b1d3ba89bd8ec9a8f3",
+      "acmmm/paper_b/pbr1br/pbr1br_worker_v2.py": "e308f002e90b96087b64d6ffb58d748bb5a3546c885521c16b3acec706f05096"
+    },
+    "reused_code_sha256": {
+      "acmmm/paper_b/pbr1a/pbr1a_common.py": "baccf4a5aef315ff33fa2e106e1e52b32f9e3455c4f4c85a64923b6b80170169",
+      "acmmm/paper_b/pbr1a/pbr1a_preprocess.py": "1c7c80562319ebd01fdeaf7431bd82b6d8c2dad281a86f07b1cc74773a6bd832",
+      "acmmm/paper_b/pbr1a/pbr1a_core.py": "b13c07e4a07b1256a8e96473c8c73c115fa23b14030189ef37266c284a3552d5",
+      "acmmm/paper_b/pbr1br/pbr1br_common_v2.py": "68ebc0841671a1538a25716ef0757e99ad8cd9de9d41548624f3e5cb0fe0cde5",
+      "acmmm/paper_b/pbr1br/pbr1br_solver_v2.py": "5b38c636583a5443c355e7c5d2d2a336fb1c5cf6b86420da2141b481cb1a0193"
+    },
+    "pbr1c_v1_protocol_sha256": "6a9c62b019de0917b11af12c61d0e4c398ad70c83f4c867fb635f3aedf0783a6",
+    "pbr1c_v2_protocol_sha256": "2a769b14ef97a1297c4f85f5d45425bc3f2759acdc98c4c113bb6f3a59494a06",
+    "pbr1c_v3_protocol_sha256": "87b3758e843a6059ba1aec9ca5e89c3ddb94bec670b317e35c525ba1319309e8"
+  },
+  "pinned_code_sha256": {
+    "acmmm/paper_b/pbr1c/pbr1c_common_v2.py": "e96dfec85bd2756740bd8388068f0ca0a000e986b704c421f4fdb66f8bd2f0fd",
+    "acmmm/paper_b/pbr1c/pbr1c_teacher_audit_v3.py": "ed4af75ed4577e63628046fe7cdca8320eade69ebf138b71b7e27c6cbb0c042f",
+    "acmmm/paper_b/pbr1c/pbr1c_worker_v3.py": "67a7b44281809cf0ebbd6a8840695a92de4ea2b0b1379e564634f0450aa8cab0",
+    "acmmm/paper_b/pbr1c/pbr1c_aggregate_v2.py": "534267ad9ca21ac080e35ca63b909decfed6ebdfe1c0b15c2b0d702216935515",
+    "acmmm/paper_b/pbr1a/pbr1a_common.py": "baccf4a5aef315ff33fa2e106e1e52b32f9e3455c4f4c85a64923b6b80170169",
+    "acmmm/paper_b/pbr1a/pbr1a_preprocess.py": "1c7c80562319ebd01fdeaf7431bd82b6d8c2dad281a86f07b1cc74773a6bd832",
+    "acmmm/paper_b/pbr1a/pbr1a_core.py": "b13c07e4a07b1256a8e96473c8c73c115fa23b14030189ef37266c284a3552d5",
+    "acmmm/paper_b/pbr1br/pbr1br_common_v2.py": "68ebc0841671a1538a25716ef0757e99ad8cd9de9d41548624f3e5cb0fe0cde5",
+    "acmmm/paper_b/pbr1br/pbr1br_solver_v2.py": "5b38c636583a5443c355e7c5d2d2a336fb1c5cf6b86420da2141b481cb1a0193"
+  },
+  "teacher_representations": {
+    "list": [
+      "native",
+      "pca16_unscaled",
+      "pca16_standardized",
+      "pca32_standardized"
+    ],
+    "native": "inherited PB-R1A unpaired-pool per-feature standardized 2048 visual dims",
+    "pca16_unscaled": "top-16 centered PCA scores from standardized visual pool; component std division omitted (component_scale effectively 1)",
+    "pca16_standardized": "inherited PB-R1A top-16 centered PCA scores divided by unpaired-pool component std ddof=0",
+    "pca32_standardized": "top-32 centered PCA scores divided by unpaired-pool component std ddof=0",
+    "preprocessing_fit_only_on": "5 labeled video-only participants (role video_labeled) visual pool; no anchor/eval features fit statistics",
+    "teacher_training_objective": "sklearn LogisticRegression C=1.0 solver=lbfgs max_iter=1000 tol=1e-4 class_weight=balanced fit_intercept=True; objective (0.5*||W||^2 + C*sum_i sw_i*CE_i)/(C*sum_i sw_i); balanced class weights sw_c = n_source/(19*count_c); sampled video-only rows pooled",
+    "reused_maps": "native and pca16_standardized official teacher maps = verified PB-R1A maps copied exactly (originally converged under max_iter=1000); independent refit under max_iter=3000, tol=1e-4 is recorded as diagnostic",
+    "new_maps": "pca16_unscaled and pca32_standardized fit with inherited sklearn LogisticRegression C=1 tol=1e-4 class_weight=balanced config with max_iter=3000 in Task1, saved, and independently refit-verified",
+    "teacher_optimizer_iteration_budget": "sklearn lbfgs max_iter=3000 in v3 (raised from inherited 1000 after attempt2 rot4/5 pca16_unscaled reached iteration limit; objective/C/weights/tol unchanged)"
+  },
+  "teacher_audit": {
+    "training": "record n_iter, convergence flag, classes, coefficient norm/max, raw balanced-weighted L2-loss objective and raw gradient inf/L2 norm, sklearn-scaled objective/gradient; all teacher fits use sklearn LogisticRegression C=1 tol=1e-4 class_weight=balanced fit_intercept=True with max_iter=3000 (v3 convergence budget); inherited native/PCA16-standardized official maps are PB-R1A maps with strict PB-R1A map/prediction parity and diagnostic refit differences recorded; new pca16_unscaled/pca32_standardized maps are fitted and must converge; audit explicitly reports inherited sklearn tol=1e-4 stopping behavior (raw gradient not forced to 1e-8 for teacher logistic training); strict 1e-8 applies to new soft-distillation student solver fits",
+    "weighting": "class counts/weights per rotation, background vs foreground weight, weight min/max/mean/sum, all-19 class support",
+    "scaling": "per-rotation active dims/rank/singular values top32, explained variance ratios, component scales, PCA unscaled/standardized covariance condition numbers, pca16 prefix parity vs PB-R1A preprocessing summary, native mean/scale ranges",
+    "probabilities": "source labeled video-only pool and privileged eval-video macro/foreground F1, balanced accuracy, accuracy, NLL, Brier, entropy, background mass, predicted background fraction, ECE-10bin; selected-anchor unlabeled soft/hard background and entropy diagnostics; anchor background logit means",
+    "source_temperature_calibration": "for native/PCA16-standardized teachers: 5-fold leave-one-source-participant-out temperature fit on other 4 labeled video-only participants by minimizing mean source NLL (bounded T in [0.05,20], convex inverse-temperature beta solve); target temperature T_target = arithmetic mean of the 5 fold temperatures; record fold T, OOF NLL/Brier vs uncalibrated; no anchor/eval labels used"
+  },
+  "scoring_grid": {
+    "rotations": 17,
+    "seeds": [
+      42,
+      1027,
+      3407,
+      67,
+      666
+    ],
+    "conditions": [
+      "3m_uniform",
+      "10m_uniform",
+      "30m_uniform",
+      "all_pair"
+    ],
+    "student_representations": [
+      "native",
+      "pca16"
+    ],
+    "task2_new_teacher_representations": [
+      "pca16_unscaled",
+      "pca32_standardized"
+    ],
+    "task2_reused_original_teacher_representations": [
+      "native",
+      "pca16_standardized"
+    ],
+    "student_solver": "inherited checked PB-R1B-R solver v2: unchanged objective 0.5||W||^2 + C*sum_rows CE(P,softmax(XW+b)), C=1, T=1; orthogonal feature eigenbasis, exact feature-block diagonal preconditioner, gauge-fixed bias b[18]=0, L-BFGS-B300 + Newton-CG; strict final full-gradient inf<=1e-8; no silent iteration-limit acceptance",
+    "matched_shuffled_controls": "for every task2 teacher representation x native/PCA16 student x condition x 5 seeds: permutation PCG64 SeedSequence([2028,seed,rotation]).permutation(n_rows) applied to selected anchor video rows/soft targets, X unchanged; original native/PCA16-standardized shuffled cells reused from verified PB-R1B-R after parity; new teacher reps get new matched shuffled fits",
+    "task3_variants": {
+      "teachers": [
+        "native",
+        "pca16_standardized"
+      ],
+      "students": [
+        "native",
+        "pca16"
+      ],
+      "variants": {
+        "original": "reused verified PB-R1B-R paired cells (teacher T=1 softmax probabilities)",
+        "hard_pseudo_labels": "teacher argmax on selected anchor videos converted to one-hot target distribution (rows sum 1)",
+        "source_crossfit_temperature": "softmax(teacher_logits_on_selected_anchor_videos / T_target) with source-only participant-cross-fitted T_target from Task1",
+        "bidirectional_bg_logit_match": "on selected anchor videos per condition: compute each teacher's mean class-0 logit m_native,m_pca16; shift native class-0 logit by (m_pca16-m_native) and PCA16-standardized class-0 logit by (m_native-m_pca16), leaving other class logits unchanged; apply softmax; no labels used"
+      },
+      "no_target_label_tuning": true
+    },
+    "reused_pbr1br_parity": "all 96 PB-R1B-R original native/PCA16-standardized paired+shuffled cells per rotation reconstructed from stored maps/predictions; predictions exact and core metrics within tolerance before reuse",
+    "expected_counts": {
+      "task1_teacher_reps": 4,
+      "task1_temp_folds_per_teacher": 5,
+      "per_rotation_reused_pbr1br_cells": 96,
+      "per_rotation_reused_pbr1br_fits": 96,
+      "per_rotation_task2_new_paired_cells": 16,
+      "per_rotation_task2_new_shuffled_cells": 80,
+      "per_rotation_task3_new_variant_cells": 48,
+      "per_rotation_new_cells_total": 144,
+      "per_rotation_new_fits_total": 144,
+      "per_rotation_new_prediction_keys": 576,
+      "per_rotation_new_model_maps": 144,
+      "per_rotation_teacher_target_diag_entries": 40,
+      "per_rotation_teacher_eval_variant_entries": 40,
+      "all_rotations_new_fits_total": 2448,
+      "aggregate_student_cell_keys": 112,
+      "aggregate_teacher_cell_keys": 40,
+      "aggregate_contrasts": 284
+    }
+  },
+  "metrics_statistics_and_contrasts": {
+    "student_and_teacher_metrics": [
+      "macro_f1",
+      "foreground_macro_f1",
+      "balanced_accuracy",
+      "accuracy",
+      "nll",
+      "brier",
+      "entropy (mean normalized H/log19)",
+      "background_mass (mean class-0 softmax prob)",
+      "predicted_background_fraction",
+      "ece_10bin",
+      "per-class precision/recall/F1/support"
+    ],
+    "probability_definitions": {
+      "nll": "-mean log(max(Q[y],1e-12))",
+      "brier": "mean sum_k (Q_k - 1[y=k])^2",
+      "entropy": "mean_i H(Q_i)/log(19)",
+      "background_mass": "mean_i Q_i,0",
+      "ece_10bin": "sum_bins (n_bin/n)*|accuracy_bin-confidence_bin| with 10 equal-width top-label confidence bins"
+    },
+    "hierarchy": "student: participant mean over 4 eval rotations x5 seeds=20 units; teacher eval-video metrics: participant mean over 4 eval rotations; equal-participant aggregate over17",
+    "bootstrap": {
+      "draws": 10000,
+      "paired": true,
+      "rng": "numpy PCG64 SeedSequence([20261229, comparison_index, metric_index])",
+      "metric_order": [
+        "macro_f1",
+        "foreground_macro_f1",
+        "balanced_accuracy",
+        "nll",
+        "brier",
+        "entropy",
+        "background_mass"
+      ],
+      "resample": "17 participant indices with replacement; linear 2.5/97.5 percentiles descriptive CI"
+    },
+    "contrast_categories": [
+      "paired_shuffled: paired minus matched shuffled for all task2 teacher representations x students x conditions",
+      "teacher_representation: all pairwise teacher representation contrasts within each student/condition",
+      "student_representation: native minus PCA16 student within each teacher representation/condition",
+      "teacher_student_interaction: difference of teacher representation effects (native/pca16_unscaled/pca32_standardized vs pca16_standardized) across native vs PCA16 student",
+      "teacher_variant: each Task3 variant minus original for native/PCA16 teachers x students x conditions",
+      "variant_teacher_interaction: difference of variant effects between PCA16-standardized and native teacher",
+      "variant_student_interaction: difference of variant effects between native and PCA16 student",
+      "residual_teacher_advantage: privileged teacher eval-video metric minus paired student eval-IMU metric for same teacher representation/variant/condition/student, participant-paired"
+    ],
+    "no_gates": "exploratory diagnostics only; no confirmatory gates, no retrospective gate changes"
+  },
+  "analysis_outputs": {
+    "protocol": "acmmm/paper_b/pbr1c/CMJ_PBR1C_PROTOCOL_FROZEN.json",
+    "teacher_audit": "acmmm/paper_b/pbr1c/CMJ_PBR1C_TEACHER_AUDIT.json",
+    "results_json": "acmmm/paper_b/PB_R1C_RESULTS.json",
+    "comparison_csv": "acmmm/paper_b/CMJ_PBR1C_COMPARISON_TABLE.csv",
+    "report": "acmmm/paper_b/PB_R1C_REPORT.md",
+    "task_receipts": "acmmm/paper_b/pbr1c/CMJ_PBR1C_TASK{1,2,3,4}_VERIFICATION_RECEIPT.json",
+    "final_receipt": "acmmm/paper_b/CMJ_PBR1C_FINAL_VERIFICATION_RECEIPT.json",
+    "resource_accounting": "acmmm/paper_b/CMJ_PBR1C_RESOURCE_ACCOUNTING.json",
+    "checklist": "acmmm/paper_b/pbr1c/CMJ_PBR1C_CHECKLIST.json",
+    "execution_state": "acmmm/paper_b/pbr1c/CMJ_PBR1C_EXECUTION_STATE.json",
+    "job_manifest": "acmmm/paper_b/pbr1c/CMJ_PBR1C_JOB_MANIFEST.json",
+    "resource_ledger": "acmmm/paper_b/pbr1c/CMJ_PBR1C_RESOURCE_LEDGER.json",
+    "source_matrix": "acmmm/paper_b/pbr1c/CMJ_PBR1C_SOURCE_MATRIX.md"
+  },
+  "independent_verification": {
+    "checker": "acmmm/paper_b/pbr1c/pbr1c_verify.py (standalone; no production pbr1a/pbr1b/pbr1br/pbr1c imports)",
+    "stages": {
+      "task1": "teacher audit: protocol pins/history; independent preprocessing/scaling parity; class-weight audit; inherited native/PCA16-standardized official map/prediction/hash parity against PB-R1A; strict independent refit parity (max_iter=3000,tol=1e-4) for new pca16_unscaled and pca32_standardized maps; inherited-map refit diagnostic recorded; independent objective/gradient/probability metrics, source-crossfit temperature folds, selected-anchor background-logit means/shifts and public teacher audit aggregate",
+      "task2": "frozen-before-scoring protocol v4; solver self-check/objective-gradient finite differences; worker v3 85-manifest master precheck; new teacher fit metadata/weights/scaling/probabilities; strict grad_inf<=1e-8 metadata check",
+      "task3": "all rotation scoring artifacts: counts, model-map prediction reconstruction exact, probability metrics, matched shuffled identities, reused PB-R1B-R parity, independent KKT objective/gradient <=1e-8 for all new fits, independent reference solver replay, teacher eval-variant metrics",
+      "task4": "aggregate tables/contrasts/CIs/bootstrap/teacher-student residual advantages/interactions, CSV consistency, privacy, resource caps, historical-preservation"
+    },
+    "tolerances": {
+      "discrete_integer_bool_string_prediction_exact": true,
+      "float64_atol": 1e-08,
+      "float64_rtol": 1e-06,
+      "student_solver_grad_inf_norm_max": 1e-08,
+      "teacher_sklearn_gradient_reported_not_relaxed": true,
+      "no_tolerance_relaxation": true
+    }
+  },
+  "resource_rules": {
+    "cpu_core_hours_cap": 25.0,
+    "new_private_bytes_cap": 3221225472,
+    "gpu_hours": 0.0,
+    "downloads_datasets_packages_checkpoints": 0,
+    "installations": 0,
+    "slurm_required_for_scoring": true,
+    "accounting": "all attempts including failures counted from Slurm sacct + conservative local accounting; private only under pbr1c root; public additions public-safe",
+    "public_bytes_cap": 12000000
+  },
+  "failure_handling": {
+    "preserve_failures": true,
+    "no_tolerance_relaxation": true,
+    "no_silent_iteration_limit_acceptance": true,
+    "no_target_label_tuning": true,
+    "failed_attempts_logged_in": "public job manifest/accounting, private logs/attempts; no overwrite",
+    "historical_outputs_preserved": true
+  },
+  "protocol_generation_note": "v4 PB-R1C protocol frozen after preserving v1-v3 protocols, teacher attempts1-2, worker attempt1 failure and v3 superseded teacher outputs, before any PB-R1C teacher audit aggregate or student scoring output used by v4; historical PB-R1B-R outputs hashed",
+  "freeze_head_before_v2_commit": "543f52a9649cdd07bb0af2267d880e6d458983b7",
+  "protocol_history": {
+    "v1_preserved_path": "acmmm/paper_b/pbr1c/CMJ_PBR1C_PROTOCOL_V1_PRESERVED.json",
+    "v1_sha256": "6a9c62b019de0917b11af12c61d0e4c398ad70c83f4c867fb635f3aedf0783a6",
+    "v1_freeze_commit": "543f52a9649cdd07bb0af2267d880e6d458983b7",
+    "v1_code_sha256": {
+      "acmmm/paper_b/pbr1c/pbr1c_common.py": "43f1376f3b4625631249b8b2e6a08f24a3bb0606175bd4df421a228434bd8c55",
+      "acmmm/paper_b/pbr1c/pbr1c_teacher_audit.py": "e56c51674f43feb411fab2cc6c273bab387a7b8797944d402f9d5f15be6d70e5",
+      "acmmm/paper_b/pbr1c/pbr1c_worker.py": "3affd475f0aba8e49748a4890e1534b3520e9dc2f4b92b5258fce856f1c70541",
+      "acmmm/paper_b/pbr1c/pbr1c_aggregate.py": "ca42168f972d1e2f5c6a705b811da16779cedd52eb92c7b79839a24859d24a0a",
+      "acmmm/paper_b/pbr1a/pbr1a_common.py": "baccf4a5aef315ff33fa2e106e1e52b32f9e3455c4f4c85a64923b6b80170169",
+      "acmmm/paper_b/pbr1a/pbr1a_preprocess.py": "1c7c80562319ebd01fdeaf7431bd82b6d8c2dad281a86f07b1cc74773a6bd832",
+      "acmmm/paper_b/pbr1a/pbr1a_core.py": "b13c07e4a07b1256a8e96473c8c73c115fa23b14030189ef37266c284a3552d5",
+      "acmmm/paper_b/pbr1br/pbr1br_common_v2.py": "68ebc0841671a1538a25716ef0757e99ad8cd9de9d41548624f3e5cb0fe0cde5",
+      "acmmm/paper_b/pbr1br/pbr1br_solver_v2.py": "5b38c636583a5443c355e7c5d2d2a336fb1c5cf6b86420da2141b481cb1a0193"
+    },
+    "v1_teacher_attempt1_failure_preserved": true,
+    "v2_reason": "teacher-audit attempt1 failed on strict inherited-map sklearn refit parity; v2 reuses verified PB-R1A native/PCA16-standardized official maps with refit recorded as diagnostic, keeps new teacher maps fitted/verified strictly, and fixes diagnostic probability metric field names before any PB-R1C scoring",
+    "v2_preserved_path": "acmmm/paper_b/pbr1c/CMJ_PBR1C_PROTOCOL_V2_PRESERVED.json",
+    "v2_sha256": "2a769b14ef97a1297c4f85f5d45425bc3f2759acdc98c4c113bb6f3a59494a06",
+    "v2_freeze_commit": "a68aea93494aebe3447770b3875ad9a24c581ac3",
+    "v2_code_sha256": {
+      "acmmm/paper_b/pbr1c/pbr1c_common_v2.py": "e96dfec85bd2756740bd8388068f0ca0a000e986b704c421f4fdb66f8bd2f0fd",
+      "acmmm/paper_b/pbr1c/pbr1c_teacher_audit_v2.py": "30ce39cbbeb1b9c3afe8fb3d78d80072eebb2ee4b2c3096b1d1048af82b845cb",
+      "acmmm/paper_b/pbr1c/pbr1c_worker_v2.py": "7e88d6ac0dc29d2fafe3e5e10d539fb9bb94737baca89bc43dab0330a152fcd3",
+      "acmmm/paper_b/pbr1c/pbr1c_aggregate_v2.py": "534267ad9ca21ac080e35ca63b909decfed6ebdfe1c0b15c2b0d702216935515",
+      "acmmm/paper_b/pbr1a/pbr1a_common.py": "baccf4a5aef315ff33fa2e106e1e52b32f9e3455c4f4c85a64923b6b80170169",
+      "acmmm/paper_b/pbr1a/pbr1a_preprocess.py": "1c7c80562319ebd01fdeaf7431bd82b6d8c2dad281a86f07b1cc74773a6bd832",
+      "acmmm/paper_b/pbr1a/pbr1a_core.py": "b13c07e4a07b1256a8e96473c8c73c115fa23b14030189ef37266c284a3552d5",
+      "acmmm/paper_b/pbr1br/pbr1br_common_v2.py": "68ebc0841671a1538a25716ef0757e99ad8cd9de9d41548624f3e5cb0fe0cde5",
+      "acmmm/paper_b/pbr1br/pbr1br_solver_v2.py": "5b38c636583a5443c355e7c5d2d2a336fb1c5cf6b86420da2141b481cb1a0193"
+    },
+    "v2_teacher_attempt2_failure_preserved": true,
+    "v3_reason": "teacher attempt2 pca16_unscaled rotations 4 and 5 did not reach sklearn tol=1e-4 within inherited max_iter=1000; v3 raises teacher lbfgs max_iter to 3000 with identical objective/C/tol/weights/features and preserves no tolerance relaxation",
+    "v3_preserved_path": "acmmm/paper_b/pbr1c/CMJ_PBR1C_PROTOCOL_V3_PRESERVED.json",
+    "v3_sha256": "87b3758e843a6059ba1aec9ca5e89c3ddb94bec670b317e35c525ba1319309e8",
+    "v3_freeze_commit": "ef6146a6f6e8cbdc3e30b7e33d5c1e80d31af277",
+    "v3_code_sha256": {
+      "acmmm/paper_b/pbr1c/pbr1c_common_v2.py": "e96dfec85bd2756740bd8388068f0ca0a000e986b704c421f4fdb66f8bd2f0fd",
+      "acmmm/paper_b/pbr1c/pbr1c_teacher_audit_v3.py": "ed4af75ed4577e63628046fe7cdca8320eade69ebf138b71b7e27c6cbb0c042f",
+      "acmmm/paper_b/pbr1c/pbr1c_worker_v2.py": "7e88d6ac0dc29d2fafe3e5e10d539fb9bb94737baca89bc43dab0330a152fcd3",
+      "acmmm/paper_b/pbr1c/pbr1c_aggregate_v2.py": "534267ad9ca21ac080e35ca63b909decfed6ebdfe1c0b15c2b0d702216935515",
+      "acmmm/paper_b/pbr1a/pbr1a_common.py": "baccf4a5aef315ff33fa2e106e1e52b32f9e3455c4f4c85a64923b6b80170169",
+      "acmmm/paper_b/pbr1a/pbr1a_preprocess.py": "1c7c80562319ebd01fdeaf7431bd82b6d8c2dad281a86f07b1cc74773a6bd832",
+      "acmmm/paper_b/pbr1a/pbr1a_core.py": "b13c07e4a07b1256a8e96473c8c73c115fa23b14030189ef37266c284a3552d5",
+      "acmmm/paper_b/pbr1br/pbr1br_common_v2.py": "68ebc0841671a1538a25716ef0757e99ad8cd9de9d41548624f3e5cb0fe0cde5",
+      "acmmm/paper_b/pbr1br/pbr1br_solver_v2.py": "5b38c636583a5443c355e7c5d2d2a336fb1c5cf6b86420da2141b481cb1a0193"
+    },
+    "v3_teacher_outputs_superseded_before_student_scoring": true,
+    "v3_worker_attempt1_failure_preserved": true,
+    "v4_reason": "worker attempt1 job 15551142 rotation0 failed before outputs on 85-manifest master hash precheck bug (only current rotation 5 manifests hashed); worker_v3 repairs precheck; teacher audit outputs rerun under v4 before any student scoring; no objective/grid/tolerance/representation change"
+  },
+  "teacher_attempt1_failure": {
+    "job_id": "15550865",
+    "array": "0-16",
+    "state": "PARTIAL_THEN_DELETED_NO_SCORING",
+    "failed_rotations": [
+      2,
+      4,
+      5,
+      10,
+      11,
+      12,
+      13
+    ],
+    "completed_rotations_discarded": [
+      0,
+      1,
+      3,
+      6,
+      7,
+      8,
+      9,
+      14,
+      15,
+      16
+    ],
+    "failure": "strict refit parity check for inherited native/PCA16-standardized teacher maps failed (native refit max diff examples W=1.85e-8..2.43e-6, b=5.34e-8..1.24e-5) because inherited sklearn lbfgs tol=1e-4 does not reproduce legacy maps to atol=1e-8/rtol=1e-6 on re-run; preprocessing prefix parity passed",
+    "preserved_private_path": "pbr1c/attempts/teacher_attempt1_failed/",
+    "preserved_logs_count": 17,
+    "partial_teacher_outputs_discarded_before_v2": true,
+    "no_teacher_audit_aggregate_or_student_scoring_written": true,
+    "no_tolerance_relaxation_for_student_solver": true,
+    "failure_counted_in_resources": true
+  },
+  "protocol_v2_changes": [
+    "inherited native/PCA16-standardized teacher official maps reused from PB-R1A after exact PB-R1A map/prediction parity; refit difference recorded as diagnostic, not a gate",
+    "new teacher representations pca16_unscaled and pca32_standardized still fit in Task1 and verified by strict independent refit parity",
+    "corrected diagnostic metric field names: mean_max_prob, add predicted_background_fraction and true_background_fraction to probability metrics",
+    "no changes to teacher sklearn config, objective, grid, transformations, splits, seeds, solver, metrics definitions, bootstrap, tolerances, or resource caps"
+  ],
+  "freeze_head_before_v3_commit": "a68aea93494aebe3447770b3875ad9a24c581ac3",
+  "teacher_attempt2_failure": {
+    "job_id": "15550931",
+    "array": "0-16",
+    "state": "PARTIAL_THEN_DELETED_NO_SCORING",
+    "failed_rotations": [
+      4,
+      5
+    ],
+    "completed_rotations_discarded": [
+      0,
+      1,
+      2,
+      3,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+    ],
+    "failure": "pca16_unscaled teacher sklearn LogisticRegression lbfgs max_iter=1000 reached iteration limit (n_iter=1000) on rotations 4 and 5 before tol=1e-4; other rotations completed. Diagnostic refits with max_iter=3000 converged at 1126/1231 iterations with sklearn-scaled gradients 7.76e-5/9.46e-5 <=1e-4; no tolerance relaxation",
+    "diagnostic_max_iter3000_evidence": {
+      "rot4_pca16_unscaled_n_iter": 1126,
+      "rot4_scaled_grad_inf": 7.7605e-05,
+      "rot5_pca16_unscaled_n_iter": 1231,
+      "rot5_scaled_grad_inf": 9.4613e-05
+    },
+    "preserved_private_path": "pbr1c/attempts/teacher_attempt2_failed/",
+    "preserved_logs_count": 17,
+    "partial_teacher_outputs_discarded_before_v3": true,
+    "no_teacher_audit_aggregate_or_student_scoring_written": true,
+    "failure_counted_in_resources": true
+  },
+  "protocol_v3_changes": [
+    "teacher logistic regression lbfgs max_iter raised 1000 -> 3000 for convergence to inherited tol=1e-4; C=1, solver=lbfgs, tol=1e-4, class_weight=balanced, fit_intercept=True unchanged",
+    "native/PCA16-standardized official maps still reused from PB-R1A; refit diagnostic uses max_iter=3000",
+    "no changes to teacher representations, objective, features, splits, seeds, student solver, probability variants, metrics definitions, bootstrap, grid, tolerances, or resource caps"
+  ],
+  "freeze_head_before_v4_commit": "ef6146a6f6e8cbdc3e30b7e33d5c1e80d31af277",
+  "worker_attempt1_failure": {
+    "job_id": "15551142",
+    "rotation": 0,
+    "state": "FAILED_BEFORE_OUTPUTS",
+    "failure": "manifest master hash mismatch: worker_v2 hashed only the current rotation's 5 manifests and compared against the 85-manifest PB-R1A protocol master hash; no rotation JSON/predictions/models written; fixed in worker_v3 by hashing all 17 rotations x5 manifests after manifest validation",
+    "preserved_private_path": "pbr1c/attempts/worker_attempt1_failed/",
+    "no_outputs_written": true,
+    "failure_counted_in_resources": true
+  },
+  "v3_superseded_outputs": {
+    "teacher_audit_job_id": "15550964",
+    "teacher_audit_aggregate_job_id": "15551003",
+    "teacher_audit_status_under_v3": "PASSED",
+    "verify1_job_id": "15551004",
+    "verify1_status": "CANCELLED_BEFORE_RECEIPT_AND_RERUN_UNDER_V4",
+    "reason": "protocol v4 pinned corrected worker_v3 and clean protocol SHA binding; teacher audit rerun under v4 before any student scoring",
+    "public_teacher_audit_removed": true,
+    "preserved_private_path": "pbr1c/attempts/protocol_v3_teacher_outputs_superseded/",
+    "preserved_verify1_partial_path": "pbr1c/attempts/verify1_protocol_v3_superseded/",
+    "no_student_scoring_outputs_under_v3": true,
+    "compute_counted_in_resources": true
+  },
+  "protocol_v4_changes": [
+    "worker_v3 fixes manifest master precheck to validate all 17x5 manifests before scoring",
+    "no change to teacher audit, teacher config, representations, student solver, variants, grid, metrics, bootstrap, tolerances, or resource caps"
+  ]
+}
