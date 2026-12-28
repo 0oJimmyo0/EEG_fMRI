@@ -1,0 +1,278 @@
+{
+  "schema": "cmj-pbr1br-protocol-v1",
+  "campaign": "ACM MM 2027 Paper B PB-R1B-R convergence correction and 2x2 teacher x student transfer saturation diagnostics",
+  "status": "FROZEN_BEFORE_SCORING",
+  "generated_utc": "2026-12-28T00:00:36Z",
+  "base_head": "756beee13f1e090d32aaeec395263ee61e5cb789",
+  "branch": "codex/acmmm-robust-fusion",
+  "repository": "https://github.com/0oJimmyo0/EEG_FMRI",
+  "authorized_worktree": "/panfs/accrepfs.vampire/data/neurogroup/mingyangjiang/EEGxPlore/eeg-fmri/.work/acmmm-robust-fusion",
+  "public_output": "acmmm/paper_b/pbr1br/",
+  "public_deliverables_root": "acmmm/paper_b/",
+  "private_root": "/panfs/accrepfs.vampire/data/neurogroup/mingyangjiang/EEGxPlore/acmmm-data/paper-b/pbr1br",
+  "scope_and_prohibitions": {
+    "pb_r1b_r_only": true,
+    "stop_after": "verified PB-R1B-R closeout",
+    "no_pb_r2_followon": true,
+    "no_sealed_sbj0_data": true,
+    "no_downloads_datasets_packages_checkpoints": true,
+    "no_installations": true,
+    "no_gpu": true,
+    "no_new_datasets": true,
+    "no_new_methods_or_retrospective_gates": true,
+    "no_target_label_tuning": true,
+    "preserve_historical_pbr1a_pbr1b_outputs": true,
+    "inherit_verified_splits_seeds_metrics_bootstrap_information_restrictions": true,
+    "cpu_only_slurm": true,
+    "float64": true,
+    "no_private_payloads_public": true
+  },
+  "prerequisites": {
+    "pbr1a_protocol_sha256": "97adb0d547cc42cdc06979514bb841ca5f5f11445155e3e4ea0c6f4124b91dbb",
+    "pbr1b_protocol_sha256": "c414fe5ba0ae66f6ec92592e0d8f34e210cc114748b480f9c62a0ba973c71a13",
+    "pbr1a_manifest_master_sha256": "f31ddfca2557c0502fcbcd5b96c0ad762fa7c5dfad1aa52d87ef7b616712ae99",
+    "pbr1a_reused_pinned_code_sha256": {
+      "acmmm/paper_b/pbr1a/pbr1a_common.py": "baccf4a5aef315ff33fa2e106e1e52b32f9e3455c4f4c85a64923b6b80170169",
+      "acmmm/paper_b/pbr1a/pbr1a_preprocess.py": "1c7c80562319ebd01fdeaf7431bd82b6d8c2dad281a86f07b1cc74773a6bd832",
+      "acmmm/paper_b/pbr1a/pbr1a_core.py": "b13c07e4a07b1256a8e96473c8c73c115fa23b14030189ef37266c284a3552d5"
+    },
+    "historical_pbr1b_public_outputs_sha256_preserved": {
+      "acmmm/paper_b/CMJ_PBR1B_COMPARISON_TABLE.csv": "d1496e7e64228f647bf0dc0b02313dd4191688016766c06096f07672c5d89588",
+      "acmmm/paper_b/CMJ_PBR1B_FINAL_VERIFICATION_RECEIPT.json": "34f399f1958d756e1c48f27553b99ea449b0a9858541e32972750738dd8a2a61",
+      "acmmm/paper_b/CMJ_PBR1B_RESOURCE_ACCOUNTING.json": "1e840e47cee599759bf5fa3e15d1944c9b56745098ae597070b4dfea1fb1b61d",
+      "acmmm/paper_b/PB_R1B_REPORT.md": "2131e62b958f0df0a778dbda4122b4854912d2e3fc81eb288ee6b5d31fbfaece",
+      "acmmm/paper_b/PB_R1B_RESULTS.json": "d68567ef9f461061b4eccde1e4cca5be277f98dbf2b696850e5389aca6e0336d",
+      "acmmm/paper_b/pbr1b/CMJ_PBR1B_AGGREGATION_ERRATUM_V1.json": "1abfbed220bfcd3fb6302552c4cee2558db69217a2cc96cf0300edbbe05aec3f",
+      "acmmm/paper_b/pbr1b/CMJ_PBR1B_CHECKLIST.json": "59f47fc54f75a52543e4936a6b919611afa6ac7725140389b9f9ea3702ba0183",
+      "acmmm/paper_b/pbr1b/CMJ_PBR1B_EXECUTION_STATE.json": "4f082e87448f3b7453012496d06e292fb0d0f62da14fa830ea7e67af802e0cd4",
+      "acmmm/paper_b/pbr1b/CMJ_PBR1B_JOB_MANIFEST.json": "29568ff5e1a0af9f3a270f2baa0d9a3d3b4f620b5457a5f281f69fbcd97f71c2",
+      "acmmm/paper_b/pbr1b/CMJ_PBR1B_NEW_FIT_CONVERGENCE.json": "bac27dbec1f686a100742e63d9485ee2f567bad315cf2dd426518202a72662bf",
+      "acmmm/paper_b/pbr1b/CMJ_PBR1B_PROTOCOL_FROZEN.json": "c414fe5ba0ae66f6ec92592e0d8f34e210cc114748b480f9c62a0ba973c71a13",
+      "acmmm/paper_b/pbr1b/CMJ_PBR1B_RESOURCE_LEDGER.json": "9b22b311b9d21d1d53dd5a358bc4903acddc8a17615099673e30fcaf88e34b82",
+      "acmmm/paper_b/pbr1b/CMJ_PBR1B_SOURCE_MATRIX.md": "0e2609086af3a124615b4702984e09556479fa3bfaf4db17e634075f1ab3cc7a",
+      "acmmm/paper_b/pbr1b/CMJ_PBR1B_TASK1_AUDIT.json": "97efa3b71ebcc6d2443e059c06d6b720808a82f97253c5089a908528a185fa3f",
+      "acmmm/paper_b/pbr1b/CMJ_PBR1B_TASK1_ERRATUM_V1.json": "7465501e1ab10c246788bad309c2fae7557eeb4fe84b70dec6cf2dc8c21bb935",
+      "acmmm/paper_b/pbr1b/CMJ_PBR1B_TASK1_VERIFICATION_RECEIPT.json": "d1ba2093e1d46d93302b498cee7319f6e1d983ce8344e94b7329421b31fa200e",
+      "acmmm/paper_b/pbr1b/CMJ_PBR1B_TASK2_VERIFICATION_RECEIPT.json": "12271d2ccfe2b0d14e090cb398313d46acf1f4f21045c1e381720d0c26afaf8c",
+      "acmmm/paper_b/pbr1b/CMJ_PBR1B_TASK3_VERIFICATION_RECEIPT.json": "09674166d1f83ee486a90bb1eb2b3306e8ba0b9c36dfade21b2a35be30bbd9ef",
+      "acmmm/paper_b/pbr1b/CMJ_PBR1B_TASK4_VERIFICATION_RECEIPT.json": "9868482d60512aa4bdf87f59a5d76b7b7257f91a1b112a1bfadc02d81d571cbd",
+      "acmmm/paper_b/pbr1b/CMJ_PBR1B_TASK5_VERIFICATION_RECEIPT.json": "921c95e27d8e58c2b9af989f8a1d29dfe40522f9a942682eb867006029d78b6f",
+      "acmmm/paper_b/pbr1b/build_pbr1b_closeout.py": "cea26ee18e7fd677f2ac6febd1fa150247301b79977d717892be792048b7ae3f",
+      "acmmm/paper_b/pbr1b/pbr1b_aggregate.py": "d5a98f73153ca317f6a679035a8b01989f6208224fd6477eca6d4e6ffe7b4ccf",
+      "acmmm/paper_b/pbr1b/pbr1b_aggregate_v2.py": "ea7127e1e0692ad91adb8fca7f9d73a22469e4af2b96e2cb989aac2e24ea37dc",
+      "acmmm/paper_b/pbr1b/pbr1b_aggregate_v3.py": "8c9e27c124896d13d26076b7ea8d6130b1494ec9e8b4326786d5e739ef7d92ab",
+      "acmmm/paper_b/pbr1b/pbr1b_build_protocol.py": "b1813b2ea64396cb23c31ee956011a33ecdcfcfa924f3a671c2bea065f75f2ea",
+      "acmmm/paper_b/pbr1b/pbr1b_common.py": "928851782fdd07d2d29557a12fe69cea0592c12b5caa60fee38e948fb0425b6d",
+      "acmmm/paper_b/pbr1b/pbr1b_selection.py": "9306bcea4b899a474644cb1208e436642804fb85568ad34819747ca53f2e7197",
+      "acmmm/paper_b/pbr1b/pbr1b_task1_audit.py": "dd4c4aaab2d567c59f9af419480a163b35416452b6b5f60ad712f1ce207b9e59",
+      "acmmm/paper_b/pbr1b/pbr1b_task1_audit_v2.py": "f7ff27b504548fd43a85f71d376b3b09743e9cd3be819b7e6385832cfb4058fe",
+      "acmmm/paper_b/pbr1b/pbr1b_task1_audit_v3.py": "bed436653cf1f692a5f7c698cfbca5ab6a4769494dc2c62d8882099701f06217",
+      "acmmm/paper_b/pbr1b/pbr1b_verify.py": "8f18efa11a2792eed289a6666124a19e92fd5ec5511d1f2c03195fa9dd8e5561",
+      "acmmm/paper_b/pbr1b/pbr1b_worker.py": "cef6c9296ae7e07bcc787b3699488e23a5f413e2e7932d03bd23744046a60e66"
+    },
+    "pbr1b_results_sha256": "d68567ef9f461061b4eccde1e4cca5be277f98dbf2b696850e5389aca6e0336d",
+    "pbr1b_task1_audit_sha256": "97efa3b71ebcc6d2443e059c06d6b720808a82f97253c5089a908528a185fa3f",
+    "pbr1b_new_fit_convergence_sha256": "bac27dbec1f686a100742e63d9485ee2f567bad315cf2dd426518202a72662bf",
+    "pbr1b_report_sha256": "2131e62b958f0df0a778dbda4122b4854912d2e3fc81eb288ee6b5d31fbfaece"
+  },
+  "pinned_code_sha256": {
+    "acmmm/paper_b/pbr1br/pbr1br_common.py": "61d483015e46925e7c5fdd3753f49922eae332de3e3248e3ddbee533ea8e89b7",
+    "acmmm/paper_b/pbr1br/pbr1br_solver.py": "9362c1cdd1a6bb7a54ef8511463a282908fc544318a9096225a4250a113208ce",
+    "acmmm/paper_b/pbr1br/pbr1br_worker.py": "ec9dd89fb45d4d54bd46e37e682bac3df33a14506a69d3b1d3ba89bd8ec9a8f3",
+    "acmmm/paper_b/pbr1br/pbr1br_aggregate.py": "16b6c9473e606713dddb878ceee20d13f9b72d6984ee5ce38a46fb20ffc7cd27",
+    "acmmm/paper_b/pbr1br/pbr1br_task1_audit.py": "0997ec5c466f6dd6f9d055c1112315f5ce4e910c7cfb1685aea5cc1f83ea8e90"
+  },
+  "task1_convergence_erratum": {
+    "defect": "pbr1b_task1_audit used a per-representation fit_id set across all rotations, counting only rotation0 (13 fits/rep) instead of (rotation,fit_id) 221/rep; pca16 maxima and group denominators also affected; PB-R1B stage1 verifier replicated same dedup logic.",
+    "corrected_key": "(rotation, fit_id)",
+    "expected_existing_soft_fits_per_rep": 221,
+    "expected_existing_groups_per_rep": {
+      "all_pair|soft_distill": 17,
+      "all_pair|soft_distill_shuffled": 85,
+      "3m_contiguous|soft_distill": 17,
+      "3m_uniform|soft_distill": 17,
+      "3m_random|soft_distill": 85
+    },
+    "expected_new_fit_categories": {
+      "learning_paired_new": 714,
+      "learning_shuffled_new": 2040,
+      "sensitivity_new": 544,
+      "selection_soft_new": 68,
+      "selection_matched_new": 68,
+      "total": 3434
+    },
+    "historical_outputs_preserved_byte_identical": true,
+    "deliverables": {
+      "convergence_audit": "acmmm/paper_b/pbr1br/CMJ_PBR1BR_TASK1_CONVERGENCE_AUDIT.json",
+      "erratum": "acmmm/paper_b/pbr1br/CMJ_PBR1BR_TASK1_ERRATUM.json"
+    },
+    "downstream_scope": "no scored prediction/metric/contrast changes; convergence audit denominators/maxima corrected; historical PB-R1B report/audit preserved with erratum pointer"
+  },
+  "solver": {
+    "objective_unchanged": "0.5*||W||_F^2 + C*sum_rows_cross_entropy(P,softmax(XW+b))",
+    "C": 1.0,
+    "P": "normalized teacher softmax probabilities at T=1",
+    "deterministic_init": "W=0; b=log(mean target prior clipped 1e-12)",
+    "method": "scipy L-BFGS-B stage (maxiter=800, maxfun=50000, ftol=0.0, gtol=1e-10, maxls=50, maxcor=30) followed by preconditioned Newton-CG polish on the same objective",
+    "newton_settings": {
+      "maxiter": 30,
+      "cg_maxiter": 250,
+      "cg_rtol": 1e-05,
+      "line_search": "Armijo backtracking up to 50 halvings",
+      "preconditioner": "diagonal Hessian approximation"
+    },
+    "acceptance_rule": "strict final gradient infinity norm <= 1e-8 and finite objective; non-convergence raises RuntimeError; never silently accept iteration-limit failure",
+    "objective_gradient_checks": "finite-difference central gradient and directional checks on deterministic synthetic problem at worker start + final recomputed objective/gradient after every fit; independent verifier finite-difference and reference solver replay"
+  },
+  "scoring_grid": {
+    "rotations": 17,
+    "seeds": [
+      42,
+      1027,
+      3407,
+      67,
+      666
+    ],
+    "conditions": [
+      "3m_uniform",
+      "10m_uniform",
+      "30m_uniform",
+      "all_pair"
+    ],
+    "budgets": {
+      "3m": "uniform selected rows (6 blocks/anchor)",
+      "10m": "uniform selected rows (20 blocks/anchor)",
+      "30m": "uniform selected rows (60 blocks/anchor)",
+      "all": "all available anchor rows all_pair"
+    },
+    "teacher_representations": [
+      "native",
+      "pca16"
+    ],
+    "student_representations": [
+      "native",
+      "pca16"
+    ],
+    "temperature": 1.0,
+    "primary_method": "soft_distill_converged",
+    "matched_shuffled_control": "for each condition x teacher x student x seed in 5 seeds, permutation rng PCG64 SeedSequence([2028,seed,rotation]).permutation(n_rows) applied to aligned selected anchor video rows/soft targets; X_imu unchanged; solver unchanged objective",
+    "teacher_source": "verified PB-R1A teacher maps W__supervised_video_{native,pca16} on 5 labeled video-only participants; parity-checked; no refit/change",
+    "preprocessing": "identical PB-R1A unpaired-pool standardization + PCA16; parity-checked per rotation against PB-R1A summaries",
+    "supervised_references_reused_with_parity": [
+      "PB-R1A supervised_video native/PCA16 all_pair (teacher quality)",
+      "PB-R1A matched_labeled_imu native/PCA16 all_pair/3m_uniform/10m_uniform/30m_uniform",
+      "PB-R1A supervised_imu native/PCA16 all_pair",
+      "PB-R1A supervised_fusion native/PCA16 all_pair"
+    ],
+    "old_iteration_limited_cells_reused_with_parity": [
+      "PB-R1A soft_distill native/PCA16 all_pair and 3m_uniform; soft_distill_shuffled all_pair 5 seeds",
+      "PB-R1B new soft_distill native/PCA16 10m_uniform/30m_uniform; soft_distill_shuffled native/PCA16 3m/10m/30m_uniform 5 seeds"
+    ],
+    "expected_counts_per_rotation": {
+      "new_cells": 96,
+      "new_fits": 96,
+      "new_prediction_keys": 384,
+      "new_model_maps": 96,
+      "paired_cells_fits": 16,
+      "shuffled_cells_fits": 80,
+      "old_diagonal_cells_checked": 48,
+      "old_diagonal_unique_fits_checked": 48,
+      "supervised_cells_checked": 14,
+      "supervised_unique_fits_checked": 12,
+      "total_reused_cells_checked": 62,
+      "total_reused_unique_fits_checked": 60
+    },
+    "expected_totals_all_rotations": {
+      "new_cells": 1632,
+      "new_fits": 1632,
+      "new_prediction_keys": 6528
+    }
+  },
+  "metrics_statistics_and_contrasts": {
+    "primary_metric": "participant-averaged macro-F1 over fixed 19 classes zero_division=0",
+    "secondary": [
+      "balanced_accuracy",
+      "foreground_macro_f1",
+      "accuracy",
+      "per-class precision/recall/F1/support"
+    ],
+    "extra_diagnostics": [
+      "predicted background fraction",
+      "predicted foreground classes present",
+      "predicted effective classes",
+      "predicted max class share",
+      "predicted entropy normalized",
+      "student soft background probability/entropy",
+      "teacher target soft background probability/entropy/hard argmax"
+    ],
+    "hierarchy": "participant mean over 4 eval rotations x 5 seed units =20 units first; equal-participant aggregate across 17",
+    "bootstrap": {
+      "draws": 10000,
+      "paired": true,
+      "rng": "numpy PCG64 SeedSequence([20261229, comparison_index, metric_index]); comparison list deterministic in pbr1br_aggregate.py; metric_index macro_f1=1, balanced_accuracy=2, foreground_macro_f1=3",
+      "resample": "17 participant indices with replacement; linear 2.5/97.5 percentiles descriptive CI"
+    },
+    "contrasts": [
+      "paired minus matched shuffled for all 2x2x4 cells",
+      "teacher effect (native - PCA16) within each student representation and budget",
+      "student effect (native - PCA16) within each teacher representation and budget",
+      "teacher x student interaction (difference-in-differences) per budget",
+      "budget gains 10m-3m, 30m-10m, all-30m, all-3m for all 2x2 combos",
+      "supervised gaps: converged soft minus matched_labeled_imu at same student representation and condition",
+      "optimization effects: converged diagonal minus old PB-R1A/B iteration-limited diagonal paired and shuffled cells per condition/representation",
+      "teacher quality supervised_video native - PCA16"
+    ],
+    "no_gates": "exploratory diagnostics only; no confirmatory gates, no retrospective changes"
+  },
+  "analysis_outputs": {
+    "protocol": "acmmm/paper_b/pbr1br/CMJ_PBR1BR_PROTOCOL_FROZEN.json",
+    "task1_audit": "acmmm/paper_b/pbr1br/CMJ_PBR1BR_TASK1_CONVERGENCE_AUDIT.json",
+    "task1_erratum": "acmmm/paper_b/pbr1br/CMJ_PBR1BR_TASK1_ERRATUM.json",
+    "results_json": "acmmm/paper_b/PB_R1B_R_RESULTS.json",
+    "comparison_csv": "acmmm/paper_b/CMJ_PBR1BR_COMPARISON_TABLE.csv",
+    "report": "acmmm/paper_b/PB_R1B_R_REPORT.md",
+    "task_receipts": "acmmm/paper_b/pbr1br/CMJ_PBR1BR_TASK{1,2,3,4}_VERIFICATION_RECEIPT.json",
+    "final_receipt": "acmmm/paper_b/CMJ_PBR1BR_FINAL_VERIFICATION_RECEIPT.json",
+    "resource_accounting": "acmmm/paper_b/CMJ_PBR1BR_RESOURCE_ACCOUNTING.json",
+    "checklist": "acmmm/paper_b/pbr1br/CMJ_PBR1BR_CHECKLIST.json",
+    "execution_state": "acmmm/paper_b/pbr1br/CMJ_PBR1BR_EXECUTION_STATE.json",
+    "job_manifest": "acmmm/paper_b/pbr1br/CMJ_PBR1BR_JOB_MANIFEST.json",
+    "resource_ledger": "acmmm/paper_b/pbr1br/CMJ_PBR1BR_RESOURCE_LEDGER.json",
+    "source_matrix": "acmmm/paper_b/pbr1br/CMJ_PBR1BR_SOURCE_MATRIX.md"
+  },
+  "independent_verification": {
+    "checker": "acmmm/paper_b/pbr1br/pbr1br_verify.py (standalone; no production pbr1a/pbr1b/pbr1br imports)",
+    "stages": {
+      "task1": "corrected (rotation,fit_id) convergence reconstruction, erratum denominators, new-fit total/categories/builder groups/report scope, historical preservation",
+      "task2": "frozen protocol/code pins, solver objective/gradient finite-difference checks, independent reference solver replay, strict convergence checks on all fits",
+      "task3": "all 17 rotations grid counts/predictions/model map reconstruction/metrics, shuffled permutation identities, preprocessing/teacher parity, reused cell parity",
+      "task4": "aggregate JSON/CSV reconstruction, participant bootstrap CIs, contrasts/effects/interaction/budget/supervised gaps/optimization effects, diagnostics, privacy, resource caps, historical preservation"
+    },
+    "tolerances": {
+      "discrete_integer_bool_string_prediction_exact": true,
+      "float64_atol": 1e-08,
+      "float64_rtol": 1e-06,
+      "solver_convergence": "grad_inf_norm <= 1e-8 strictly; no relaxation",
+      "no_tolerance_relaxation": true
+    }
+  },
+  "resource_rules": {
+    "cpu_core_hours_cap": 25.0,
+    "new_private_bytes_cap": 3221225472,
+    "gpu_hours": 0.0,
+    "downloads_datasets_packages_checkpoints": 0,
+    "installations": 0,
+    "slurm_required_for_scoring": true,
+    "accounting": "all attempts including failures counted from Slurm sacct + conservative local accounting; private only under pbr1br root; public additions public-safe",
+    "public_bytes_cap": 12000000
+  },
+  "failure_handling": {
+    "preserve_failures": true,
+    "no_tolerance_relaxation": true,
+    "no_silent_iteration_limit_acceptance": true,
+    "no_outcome_or_gate_selection": true,
+    "historical_pbr1b_outputs_preserved": true,
+    "failed_attempts_logged_in": "public job manifest/accounting, private logs/attempts; no overwrite"
+  },
+  "protocol_generation_note": "additive PB-R1B-R protocol frozen after code/solver self-check and existing-artifact parity dry runs, before any PB-R1B-R new scoring or task1 audit output; historical PB-R1B public outputs hashed for preservation"
+}
