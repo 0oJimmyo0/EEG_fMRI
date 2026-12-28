@@ -1,0 +1,260 @@
+{
+  "branch": "codex/acmmm-audit",
+  "date": "2026-12-28",
+  "designs": {
+    "primary": "unrestricted_intensity_slot_sentence",
+    "sensitivity": "xx_slot_sentence"
+  },
+  "preflight_checks": {
+    "a1e1a_provenance_checkpoints_features": true,
+    "a1e1a_row_mapping_pairing_verified": true,
+    "a3_9c_saved_artifacts_structural": true,
+    "balanced_recording_disjoint_pair_sets": true,
+    "familiar_blocks_valid_disjoint": true,
+    "familiar_split_recording_disjoint": true,
+    "features_finite_no_zero_var": true,
+    "manifest_pin": true,
+    "metadata_filenames_consistent": true,
+    "metadata_oracle": true,
+    "normalization_formula": true,
+    "repeat_donor_audio_identical": true,
+    "role_isolation": true,
+    "source_to_tensor_labels_pairs_q": true,
+    "synthetic_xor_fixture": true
+  },
+  "preflight_details": {
+    "familiar_blocks": {
+      "head_fit": {
+        "clips_used": 1232,
+        "errors": 0,
+        "leftover_clips": 184,
+        "lp_upper_bound": 158.24999999999997,
+        "milp_optimal": true,
+        "milp_status": "optimal",
+        "n_blocks": 154,
+        "n_variables": 13126,
+        "speakers_covered": 43
+      },
+      "probe_test": {
+        "clips_used": 784,
+        "errors": 0,
+        "leftover_clips": 157,
+        "lp_upper_bound": 103.99999999999999,
+        "milp_optimal": true,
+        "milp_status": "optimal",
+        "n_blocks": 98,
+        "n_variables": 12517,
+        "speakers_covered": 43
+      }
+    },
+    "feature_summary": {
+      "audio:development_assess": {
+        "cum_var_90_ncomp": 5,
+        "duplicate_distinct_eligible_clip_features": 1,
+        "exact_duplicate_rows": 127,
+        "participation_ratio": 4.482962641928114,
+        "zero_variance_dims": 0
+      },
+      "audio:source_assess": {
+        "cum_var_90_ncomp": 5,
+        "duplicate_distinct_eligible_clip_features": 0,
+        "exact_duplicate_rows": 99,
+        "participation_ratio": 4.024482775634215,
+        "zero_variance_dims": 0
+      },
+      "audio:source_select": {
+        "cum_var_90_ncomp": 5,
+        "duplicate_distinct_eligible_clip_features": 0,
+        "exact_duplicate_rows": 92,
+        "participation_ratio": 4.134925709896722,
+        "zero_variance_dims": 0
+      },
+      "audio:source_train": {
+        "cum_var_90_ncomp": 5,
+        "duplicate_distinct_eligible_clip_features": 1,
+        "exact_duplicate_rows": 397,
+        "participation_ratio": 4.556257531895844,
+        "zero_variance_dims": 0
+      },
+      "video:development_assess": {
+        "cum_var_90_ncomp": 5,
+        "duplicate_distinct_eligible_clip_features": 1,
+        "exact_duplicate_rows": 2,
+        "participation_ratio": 4.221599979555494,
+        "zero_variance_dims": 0
+      },
+      "video:source_assess": {
+        "cum_var_90_ncomp": 5,
+        "duplicate_distinct_eligible_clip_features": 0,
+        "exact_duplicate_rows": 0,
+        "participation_ratio": 3.4258284446278013,
+        "zero_variance_dims": 0
+      },
+      "video:source_select": {
+        "cum_var_90_ncomp": 5,
+        "duplicate_distinct_eligible_clip_features": 1,
+        "exact_duplicate_rows": 1,
+        "participation_ratio": 3.954417428546467,
+        "zero_variance_dims": 0
+      },
+      "video:source_train": {
+        "cum_var_90_ncomp": 5,
+        "duplicate_distinct_eligible_clip_features": 0,
+        "exact_duplicate_rows": 0,
+        "participation_ratio": 3.771435069559714,
+        "zero_variance_dims": 0
+      }
+    },
+    "metadata_oracle": {
+      "accuracy": 1.0,
+      "errors": 0,
+      "rows_checked": 8048
+    },
+    "pairs": {
+      "head_fit": {
+        "balanced_equal_states": true,
+        "by_state": {
+          "00": 171,
+          "01": 171,
+          "10": 171,
+          "11": 171
+        },
+        "n_pairs": 684,
+        "n_pool_recordings": 1416,
+        "recording_disjoint_pairs": true,
+        "unique_recordings_used": 1368
+      },
+      "probe_test_familiar": {
+        "balanced_equal_states": true,
+        "by_state": {
+          "00": 113,
+          "01": 113,
+          "10": 113,
+          "11": 113
+        },
+        "n_pairs": 452,
+        "n_pool_recordings": 941,
+        "recording_disjoint_pairs": true,
+        "unique_recordings_used": 904
+      },
+      "unseen_fixed": {
+        "balanced_equal_states": true,
+        "by_state": {
+          "00": 227,
+          "01": 227,
+          "10": 227,
+          "11": 227
+        },
+        "n_pairs": 908,
+        "n_pool_recordings": 1850,
+        "recording_disjoint_pairs": true,
+        "unique_recordings_used": 1816
+      }
+    },
+    "split": {
+      "head_fit_clips": 1416,
+      "head_fit_speakers": 43,
+      "probe_test_clips": 941,
+      "probe_test_speakers": 43,
+      "split_manifest_sha256": "9752f9a518a4ac9ddfa476bfc0f30844d34d8808ccba2655c8b740d7abb63d81"
+    },
+    "synthetic_xor_fixture": {
+      "additive_DE": 1.1102230246251565e-16,
+      "additive_DES": -2.220446049250313e-16,
+      "additive_DS": -1.1102230246251565e-16,
+      "additive_U_E": -0.17704748546342175,
+      "additive_U_S": -0.17704748546342175,
+      "additive_identity_residual": -1.1102230246251565e-16,
+      "n_rows": 16,
+      "oracle_exact_rows": 16,
+      "pass": true,
+      "state_counts": {
+        "00": 4,
+        "01": 4,
+        "10": 4,
+        "11": 4
+      },
+      "xor_accuracy_E": 1.0,
+      "xor_accuracy_S": 0.5,
+      "xor_exact_DE": 6.0,
+      "xor_exact_DES": 0.0,
+      "xor_exact_DS": 0.0,
+      "xor_exact_U_E": 0.6445598289862032,
+      "xor_exact_U_S": -0.8554401710137968,
+      "xor_identity_residual": -1.1102230246251565e-16
+    }
+  },
+  "preserved_artifacts": {
+    "a3_9b_r_receipt_sha256": "58a06d15d628aa60f6c99a64329812ae36162d9321d6fb34751bd75c0a5caad0",
+    "a3_9c_results_receipt_sha256": "8c5bdd97a66e41746fd1d6d599f54003107529cc3544567428b75208d028514d",
+    "a3_9c_training_receipt_sha256": "3a121198774185906394848456652571d2bcf93ba6c14142a2ce26a38c5c4bf7",
+    "a3_9c_verify_receipt_sha256": "5df9f2011ca84447d485db9e0d9b08cfbf0578bab415e9a19b777d5b932e0a48",
+    "familiar_block_hashes": {
+      "head_fit": "02f5aaccd2b256a68afb8bbd320071b1a153868c7107027bc7ba9259b13c741f",
+      "probe_test": "970f2e3b4a1259710f3067fa9a499906cb59c68e68f56eb35c88a895416b0b58"
+    },
+    "metadata_manifest_sha256": "1db5ec975f5227f50fb036eeb0f2b4e0cdf06e2866a5d589c8b1cb85c041d8d3",
+    "pairs_hashes": {
+      "head_fit": "0037921224ffdf6db772117c90a2c1580ddd9e8026f2b49bfe9ebf4f69ea3cc7",
+      "probe_test_familiar": "69d7e0b5c421a86bb3ca40af31cdf1fb712b5f9166399958b91f5e787c82b9d5",
+      "unseen_fixed": "1495dc309f69c97bd6e9daedeeaee6fb3c357fb805fdfc1b21cbb5e65382ff9e"
+    },
+    "source_audit_sha256": "de31f53ef1403bb9a8e065060f9257c7ee4b6ebf86638c9ce6fffe2e907ac536",
+    "split_hash": "9752f9a518a4ac9ddfa476bfc0f30844d34d8808ccba2655c8b740d7abb63d81"
+  },
+  "resources": {
+    "cpu_core_hours_cap": 12.0,
+    "cpu_only": true,
+    "downloads": 0,
+    "gpu_hours": 0.0,
+    "installs": 0,
+    "no_architecture_search_literature_publication_verdict_redesign": true,
+    "sealed_access": false,
+    "storage_gib_cap": 2.0
+  },
+  "role_manifest_sha256": "27e12281b075d543ea33557ae9fd1b128cbc5b0ad122747809884b52632adb55",
+  "schema_version": "paper_a_a3_9c_d_frozen_protocol_v1",
+  "seeds": [
+    42,
+    1027,
+    3407,
+    67,
+    666
+  ],
+  "source_audit_and_gate": {
+    "material_defect_gate": "If source audit, alignment check, or manifest/tensor checks find a material mapping/label/feature/normalization/loss-target defect, isolate and STOP before new runs/probes; no silent fix, no overwriting historical artifacts.",
+    "scope": "A1-E1A supervision/checkpoint/features; independent reconstruction of A3-9B-R training/fixed rows, labels from filenames, speaker/emotion orientation, q states, role isolation, feature index maps, standardization normalization; duplicate/collapse/finite/variance diagnostics; metadata oracle; synthetic XOR/additive analytic fixtures; saved checkpoint/score alignment check at start of diagnostics (abort before new runs if material defect).",
+    "standardization": "source_train role all 2,753 rows per-modality ddof=0 mean/std floor1e-6; same formula used by A3-8D/A3-9C; prefreeze hashes recorded."
+  },
+  "starting_head": "76a6c89d62500dfc8044794bea66223ae295b4b0",
+  "status": "FROZEN_BEFORE_A3_9C_D_DIAGNOSTIC_SCORING",
+  "step2_existing_training_diagnosis": {
+    "epoch20_parity": "compare replay epoch-20 state tensor and fixed-role logits to saved A3-9C state_epoch20.pt/logits.npz; also compare epoch-2 E state/logits to saved secondary-selected epoch2 state_secondary for q=.5 E runs; tolerance 1e-6 states/logits, 1e-6 histories (expect exact0).",
+    "evaluation_sets": [
+      "fitted_pairs (q=.5 training rows, 8 per block, 4 each of two selected states per block); complementary untrained pairs within the same training blocks (the other 8 cross pairs/block, opposite two states); all three fixed speaker-disjoint roles source_select/source_assess/development_assess full crossed rows."
+    ],
+    "metrics": "equal-block nonparametric evaluation: per-block block metrics averaged equally across blocks; report target-specific NLL/U/AUROC/accuracy against E and S for each model target; logit magnitude mean|s|, mean(s), std(s), rms(s); state means and DE/DS/DES on aggregate uniform-state supports; verify UE=DE/4-mean(logcosh(s/2)) globally on crossed/uniform-state evaluations and per-block on fully crossed fixed evaluations.",
+    "recorded_epochs": [
+      1,
+      2,
+      5,
+      10,
+      20
+    ],
+    "replays": "q=.5 FUSE2 E and S controls, both designs, all seeds = 20 replays; identical A3-9C settings (ArmModel FUSE2, lr.001, batch256, wd1e-4, AdamW, A3-8D source_train-only standardization, seed-reset initialization, torch.Generator(seed+100003) minibatches, 20 epochs; target E uses cropped 8-pair/block q=.5 supports, target S uses same rows with S labels); replay threads=2 only for the two known A3-9C smoke artifacts (primary design FUSE2 E q=.5 seed42 and primary design FUSE2 S q=.5 seed42), threads=1 for all other q=.5 runs, matching creation records in A3-9C failure log.",
+    "seen_vs_unseen": "fitted and complementary pairs use seen training block recordings (source_train); fixed roles use unseen recordings/speakers."
+  },
+  "step3_fully_crossed_positive_controls": {
+    "comparison": "compare fully crossed controls to existing q=.5 controls at matched epochs (1,2,5,10,20) and at matched optimizer-update counts (existing epoch2\u2194fully epoch1, existing epoch10\u2194fully epoch5, existing epoch20\u2194fully epoch10; primary updates/epoch 7 vs14, sensitivity 5 vs10); report fitted fully-crossed training performance, held-out fixed-role transfer, learning curves, NLL/U/AUROC/accuracy/logit magnitude/DE/DS.",
+    "runs": "separate FUSE2 E and FUSE2 S models per design/seed on identical inputs (same rows/standardization/initialization/minibatch sequence across targets), fixed A3-9C settings lr.001 batch256 wd1e-4 AdamW max20 epochs no early stopping; fixed roles source_select/source_assess/development_assess; all seeds; record epochs1,2,5,10,20 states/logits/histories; no checkpoint tuning.",
+    "training_blocks": "exact same source_train training block pool per design as A3-9C (primary B=220, sensitivity B=160), all 16 distinct cross-modal pairs per block in deterministic block order (primary N=3520, sensitivity N=2560), balanced ES states 4 each per block."
+  },
+  "step4_representation_accessibility": {
+    "cosine_speaker_verification": "within-modality cosine similarity on raw cached 512-D features for audio-audio and video-video on deterministic recording-disjoint balanced pair sets (states S,E in {00,01,10,11}, equal pairs/state): familiar probe_test pair set and unseen fixed-role pool pair set; threshold per modality fitted only on head_fit balanced pair set by maximizing balanced accuracy for same-speaker detection; apply unchanged to held-out familiar and unseen pairs; report AUROC, accuracy/balanced accuracy at frozen threshold, EER, per-state mean cosine, same-emotion vs diff-emotion AUROC/mean, speaker verification positive/negative counts; no probe-test recordings in threshold fitting.",
+    "fused_S_familiar_blocks": "use recording-disjoint familiar blocks (head_fit max 154 blocks, probe_test max 98 blocks; 43 familiar speakers; all16 cross pairs/block); fit separate FUSE2 S head/models per seed on head_fit blocks only with preprocessing/normalization fit only on head_fit block recordings (all 43 speakers familiar; no probe-test recordings in head fitting/normalization), fixed A3-9C FUSE2 protocol (lr.001 batch256 wd1e-4 20 epochs, initialization seed reset, fixed no tuning); evaluate on probe_test familiar blocks and fixed unseen roles; report epoch-20 target S metrics and learning curves; separately fitted source_train-only heads; upstream backbone exposure documented.",
+    "speaker_id_probes": "standardize separately for audio and video using only head_fit recordings mean/std; fit sklearn LogisticRegression C=1.0 penalty='l2' solver='lbfgs' fit_intercept=True max_iter=5000 tol=1e-8 (multinomial 43-class) separately on head_fit standardized audio/video features and speaker labels; evaluate on probe_test recordings; report chance accuracy=1/43 and chance top-5=5/43, balanced accuracy, accuracy, top-5 accuracy, convergence n_iter and gradient max norm (<1e-4 required).",
+    "split": "deterministic recording-disjoint familiar-speaker split of source_train eligible recordings stratified by speaker\u00d7emotion: sort each cell by SHA-256('paper_a_a3_9c_d_split_v1|'+clip_id), assign test=max(1,round(0.4*n)) for n>=2 else0 to probe_test, remainder head_fit; all 43 speakers familiar on both sides; split hashes frozen.",
+    "upstream_exposure": "A1-E1A backbones were trained on source_train 6-class labels and selected on source_select; source_train features have upstream supervision exposure. Feature vectors are low-rank/collapsed (top-5 PCs dominate; see diagnostics); all cached features historically exposed."
+  },
+  "synib_pin": "3f3d3b86b7487a51175fe362e3b911ddd4c06e16"
+}
