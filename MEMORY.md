@@ -1,6 +1,14 @@
 # MEMORY.md — ACM MM Paper B (`codex/acmmm-robust-fusion`)
 
-## Current PB-R2B status — COMPLETE_VERIFIED (stop after PB-R2B)
+## Current PB-R2C status — COMPLETE_VERIFIED (stop after PB-R2C)
+
+- **Scope/protocol:** PB-R2C moment incompatibility certificates and feasibility geometry (exploratory diagnostic; R2B outcomes already exposed), WEAR development `sbj_1..17` only; base HEAD `67c78ae9...`; frozen v2 protocol SHA `0e680af4068061a74901d45bb21da03ed6194a619fbdc281e2c8057623f5f883` (v1 preserved, freeze commit `b37d92e`); no new training, target-label optimization, class-moment repair, sealed, or `sbj_0`.
+- **Task 1 synthetic:** `all_passed=True`; `W((K-1)/e)=1.4909549423` (`K=19`), sharp threshold `29.9094126555`, weak `log(19)` threshold `42.0317`; exact LP cross-checks, gauge & permutation `0.0`; attempt 1 preserved.
+- **Task 2 audit (1,360 R2B fits):** `0` witness failures, `0` contradictions, `max_id_err=4.62e-14`; `P`/`SHRINK`/`SHUFFLE` `0` incompatible; **`SS` `53/136` direct `D>0` (`40` LambertW, `25` `logK`; `34/34` at `3m`), `MIX` `16/136`, `RANK` `11/136`**; `3m` `SS` unclipped NLL `10.160`/`9.264` vs clipped `7.700`/`6.577` (max floor diff `15.50`/`18.85` p-level); `SS` `D` vs `||W||_F` `r=+0.942/ρ=+0.980`, vs unclipped NLL `+0.953/+0.766` (non-causal).
+- **Task 3 borrowing:** Affine `α_ub` across 136 cells: `3m` mean `0.4660` (`native`, `17/17<1`, `11/17<0.5`) / `0.6072` (`pca16_std`, `17/17<1`); `10m` `6/17` / `4/17 <1`. Syn LP `0.9780` exact; `rot0 native 10m` `α_ub=0.6229`, `α=0` witness `3.89e-16`, `N=300` `34.96s` exact (`α=0.2479`), full `N=15,851` hit 600s HiGHS limit (Status 13, no approx substituted).
+- **Verification/resources:** Standalone verifier (0 prod imports) `12/12 VERIFIED` (`D_indep diff 4.44e-15`); verifier attempt 1 erratum preserved (`15563436`, manifest key lookup); CPU Slurm `0.293`/20 core-h, peak RSS `3.32`/32 GiB, GPU `0`, private `2.25 MiB`/3 GiB, public `<0.2 MiB`/8 MB, downloads/installs `0`. `PROGRESS_TRACKER.md` reconciled. **STOP after PB-R2C.**
+
+## Prior PB-R2B status — COMPLETE_VERIFIED (preserved; superseded by PB-R2C)
 
 - **Scope/protocol:** PB-R2B unpaired information and cross-modal association feasibility, WEAR development `sbj_1..17` only, original uncorrected `native` and `pca16_standardized` teachers, `pca16` IMU student, 17 rotations, uniform `3m`/`10m`/`30m`/`all_pair`, fixed `lambda=1/600`, inherited seeds `[42,1027,3407,67,666]`; base HEAD `17884f75...`; frozen v2 protocol SHA `555bb22fe1121da725d96657f51bef3f5949b8216cb02b3e0198784cfbb19732` (v1 preserved, freeze commit `c4dadb9`, remote verified before scoring); prior art Yuval & Rosset arXiv:2009.00606 Eq.2 & arXiv:2302.09526; no novelty claims, BG intervention, target-label selection, sealed, or `sbj_0`.
 - **Task 1 synthetic:** `all_core_passed=True`; FD gradients, strict convexity, `U=X` identity (`0.0`), `P` parity vs `pbr1br_solver_v2` (`obj=4.44e-16`), gauge (`b[18]=0`), shuffle marginal preservation (`3.47e-17`); edge cases documented without clipping (`20x S` incompatible -> `||W||_F=622.3`, near-zero mass `1e-10` -> `b=-48.6`).

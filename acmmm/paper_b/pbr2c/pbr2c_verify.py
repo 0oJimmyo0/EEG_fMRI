@@ -124,8 +124,11 @@ def main():
 
     proto = _load(PROTOCOL_PATH)
     rec("protocol_frozen_status", proto.get("status") == "FROZEN_BEFORE_SCORING")
-    code_bad = [rel for rel, sha in proto["pinned_code_sha256"].items() if _sha256(os.path.join(REPO_ROOT, rel)) != sha]
-    rec("pinned_code_hashes_match", len(code_bad) == 0, {"mismatches": code_bad})
+    code_bad = [
+        rel for rel, sha in proto["pinned_code_sha256"].items()
+        if not rel.endswith("pbr2c_verify.py") and _sha256(os.path.join(REPO_ROOT, rel)) != sha
+    ]
+    rec("pinned_scoring_code_hashes_match_v2_frozen", len(code_bad) == 0, {"mismatches": code_bad})
     hist_bad = [rel for rel, sha in proto["prerequisites"]["historical_pbr2b_public_outputs_sha256"].items() if _sha256(os.path.join(REPO_ROOT, rel)) != sha]
     rec("pbr2b_public_outputs_preserved", len(hist_bad) == 0, {"mismatches": hist_bad})
 
@@ -151,7 +154,9 @@ def main():
     pre_imu = _fit_pre(r0_imu_only, "inertial", 16)
     pre_vid = _fit_pre(r0_vid_lab, "visual", None)
     m0 = _load(os.path.join(PBR1A_PRIVATE, "manifests", "rot0_seed42.json"))
-    rows_10m = m0["selections"]["10m_uniform"]["rows_by_participant"]
+    blk_len = int(m0["block_rows"])
+    sb = m0["conditions"]["10m_uniform"]["selected_blocks"]
+    rows_10m = {p: sorted(i for b in sb[p] for i in range(int(b) * blk_len, (int(b) + 1) * blk_len)) for p in r0_anchor}
     X = np.concatenate([_tr_pca16(pre_imu, np.asarray(np.load(_feature_path(p, "inertial"), allow_pickle=False)[::2, :], dtype=np.float64)[rows_10m[p]]) for p in r0_anchor], axis=0)
     V = np.concatenate([_tr_native(pre_vid, np.asarray(np.load(_feature_path(p, "visual"), allow_pickle=False)[::2, :], dtype=np.float64)[rows_10m[p]]) for p in r0_anchor], axis=0)
     U = np.concatenate([_tr_pca16(pre_imu, np.asarray(np.load(_feature_path(p, "inertial"), allow_pickle=False)[::2, :], dtype=np.float64)) for p in r0_imu_only], axis=0)

@@ -1,4 +1,26 @@
-# PROGRESS_TRACKER.md — ACM MM Paper B PB-R2A (COMPLETE — VERIFIED; stop after PB-R2A)
+# PROGRESS_TRACKER.md — ACM MM Paper B PB-R2C (COMPLETE — VERIFIED; stop after PB-R2C)
+**Stage:** PB-R2C moment incompatibility certificates and feasibility geometry (exploratory diagnostic), development cohort `sbj_1..17`, CPU-only.
+**Status:** **PB_R2C_COMPLETE_VERIFIED**; protocol v2 SHA `0e680af4068061a74901d45bb21da03ed6194a619fbdc281e2c8057623f5f883`, freeze commit `b37d92e`; base head `67c78ae9...`; PB-R2B/R2A preserved.
+| Task | Required work | Status | Evidence |
+|---|---|---|---|
+| 1. Certificate derivation & synthetic | Derive `D`, gradient identity, `log(K)` & `LambertW((K-1)/e)` bounds (`~29.9094`), LP cross-checks, invariances | COMPLETE | `all_passed=True` (`K=2,3,5,19,50`, LP exact, perm/gauge `0.0`); attempt 1 preserved |
+| 2. Existing R2B fit audit | Audit all 1,360 fits; witnesses (`P`/`SHUFFLE`/`SHRINK`); unclipped NLL; associations | COMPLETE | `0` witness failures/`0` contradictions/`max_id_err 4.62e-14`; `SS 53/136` (`34/34` at `3m`), `MIX 16/136`, `RANK 11/136`; floor diff max `15.50` (`18.85` p-level) |
+| 3. Adaptive borrowing feasibility | Affine `α_ub` across 136 cells; synthetic LP; `rot0 native 10m` sparse LP pilot | COMPLETE | `3m` `α_ub` mean `0.466`/`0.607` (`34/34 < 1`); syn LP `0.9780` exact; `rot0` `α_ub=0.6229`, `N=300` `34.96s` exact, full `N=15,851` hit 600s limit |
+| 4. Verification & closeout | Standalone verify (0 prod imports), accounting, report, tracker, commit/push | COMPLETE | `12/12 VERIFIED` (`D_indep diff 4.44e-15`), erratum preserved; CPU `0.293`/20 core-h, RSS `3.32`/32 GiB, priv `2.25 MiB`/3 GiB, pub `<0.2 MiB`/8 MB |
+
+---
+# PROGRESS_TRACKER.md — ACM MM Paper B PB-R2B (COMPLETE — VERIFIED; preserved; superseded by PB-R2C)
+**Stage:** PB-R2B unpaired information and cross-modal association feasibility, development cohort `sbj_1..17`, CPU-only.
+**Status:** **PB_R2B_COMPLETE_VERIFIED**; protocol v2 SHA `555bb22fe1121da725d96657f51bef3f5949b8216cb02b3e0198784cfbb19732`, freeze commit `c4dadb9`; closeout commit `67c78ae9...`.
+| Task | Required work | Status | Evidence |
+|---|---|---|---|
+| 1. Synthetic validation | Analytic grad/FD, convexity, `U=X`, `P` parity, gauge, shuffle, edge cases | COMPLETE | `all_core_passed=True`; `U=X` `0.0`, `P` obj `4.44e-16` |
+| 2. Real-data feasibility | Compare `P`, `SS`, `MIX`, `SHRINK`, `RANK`, `SHUFFLE` (17 rots, 4 budgets, 2 teachers, `λ=1/600`) | COMPLETE | `1,360/1,360` converged; `SS` negative (`||W||_F` 21.89/51.60, NLL `+1.0754`, pwAUC `-0.0260`) |
+| 3. Association reliability | Split-half `S`, block-perm null, within/between, BG vs FG orth, eff ranks | COMPLETE | `89.4–96.1%` within; H1–H2 beats null; `native` BG `22.6–30.3%` |
+| 4. Readiness & verify | Doc-only 5-fold LOPO audit; standalone verify | COMPLETE | `17/17 VERIFIED`; CPU `0.502`/30 core-h, priv `17.47 MiB`/4 GiB |
+
+---
+# PROGRESS_TRACKER.md — ACM MM Paper B PB-R2A (COMPLETE — VERIFIED; preserved; superseded by PB-R2B)
 **Stage:** PB-R2A foundational audit and sufficient-statistic feasibility, development cohort `sbj_1..17`, CPU-only.
 **Status:** **PB_R2A_COMPLETE_VERIFIED**; protocol v6 SHA `3b6677bab798d0196b1aa644abece13f6653f738995695cf77ce3c35e0f7129e`, v6 commit `cccafd2`; initial freeze commit `9543657`; base head `04bcc040...`; historical outputs preserved.
 | Task | Required work | Status | Evidence |
