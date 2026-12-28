@@ -1,0 +1,190 @@
+{
+  "checks": {
+    "a3_8f_content_cache_matches_source": true,
+    "a3_8f_shared_task_agnostic_confirmed": true,
+    "additive_block_certificate_reconstructed": true,
+    "audit_conjunction_certificate_reconstructed": true,
+    "freeze_before_scoring_training": true,
+    "gates_and_verdict_reconstructed": true,
+    "hash_and_status_links": true,
+    "independent_model_predictions_and_calibration": true,
+    "manifest_and_standardization_hashes": true,
+    "manifests_reconstructed_exact_hash_and_certificates": true,
+    "representative_training_replays": true,
+    "roles_reconstructed_match_a3_8f": true,
+    "selection_rule_and_state_integrity": true,
+    "slot_swap_reconstructed": true,
+    "source_dedupe_and_feature_consistency": true,
+    "standardization_reconstructed": true,
+    "statistics_controls_and_bootstrap_reconstructed": true,
+    "tamper_rejection": true
+  },
+  "cpu_s": 290.34714979299997,
+  "date": "2026-12-27",
+  "details": {
+    "additive_reconstruction": {
+      "color_diff": {
+        "diff_from_ln2": 3.3306690738754696e-16,
+        "min_mean_nll": 0.6931471805599456
+      },
+      "texture_diff": {
+        "diff_from_ln2": 8.881784197001252e-16,
+        "min_mean_nll": 0.6931471805599462
+      }
+    },
+    "independent_verdict": {
+      "gates": {
+        "F1_feasibility_manifest_certificates": true,
+        "F1_metadata_isolation": true,
+        "F1_nuisance_only_null": true,
+        "F1_randomized_orientation_null": true,
+        "F1_unimodal_zero_slot_bound": true,
+        "F2_add2_additive_bounds": true,
+        "F3_frozen_shared_ceiling_certificate": true,
+        "all_pass": true
+      },
+      "primary_decisions": {
+        "P1": "SUPPORTED_MEANINGFUL_U",
+        "P2": "SUPPORTED_MEANINGFUL_U",
+        "P3": "SUPPORTED_ABOVE_SHARED_CEILING"
+      },
+      "shared_bad": [
+        {
+          "acc_le_075": true,
+          "mean_acc": 0.5010530158883728,
+          "mean_nll": 0.6931481383166266,
+          "model": "ADD2_raw",
+          "nll_ge_ceil": true
+        },
+        {
+          "acc_le_075": true,
+          "mean_acc": 0.5010530158883728,
+          "mean_nll": 0.6931471829377787,
+          "model": "ADD2_calibrated",
+          "nll_ge_ceil": true
+        },
+        {
+          "acc_le_075": true,
+          "mean_acc": 0.7253577571379428,
+          "mean_nll": 3.0505079835776066,
+          "model": "FUSE2_raw",
+          "nll_ge_ceil": true
+        },
+        {
+          "acc_le_075": true,
+          "mean_acc": 0.7253577571379428,
+          "mean_nll": 1.0929342145684497,
+          "model": "FUSE2_calibrated",
+          "nll_ge_ceil": true
+        }
+      ],
+      "status": "A3_8G_TARGET_SPECIFIC_UTILITY_SUPPORTED"
+    },
+    "manifest_errors": {
+      "calibration": [],
+      "evaluation": [],
+      "fit": [],
+      "selection": []
+    },
+    "max_T_err": 1.3161089078055675e-06,
+    "max_forward_err": 0.0,
+    "recon_hash_ok": true,
+    "selection_errors": [],
+    "standardization_err": 0.0,
+    "statistics_comparison_count": 1507,
+    "statistics_mismatches": [],
+    "tampers": {
+      "add2_bound_tamper": true,
+      "analysis_primary_tamper": true,
+      "feasibility_status_tamper": true,
+      "manifest_duplicate_image_tamper": true,
+      "manifest_label_tamper": true,
+      "packing_count_tamper": true,
+      "prediction_tamper": true,
+      "protocol_hash_tamper": true,
+      "role_overlap_tamper": true,
+      "shared_ceiling_tamper_detector": true,
+      "standardization_tamper": true,
+      "temperature_tamper": true,
+      "verdict_tamper": true
+    },
+    "training_replays": [
+      {
+        "arm": "FUSE2",
+        "best_epoch_match": true,
+        "best_val_abs_diff": 0.0,
+        "history_max_abs_diff": 0.0,
+        "init_hash_match": true,
+        "lr": 0.003,
+        "n_epochs_match": true,
+        "seed": 42,
+        "state_max_abs_diff": 0.0,
+        "target": "texture_diff"
+      },
+      {
+        "arm": "ADD2",
+        "best_epoch_match": true,
+        "best_val_abs_diff": 0.0,
+        "history_max_abs_diff": 0.0,
+        "init_hash_match": true,
+        "lr": 0.001,
+        "n_epochs_match": true,
+        "seed": 3407,
+        "state_max_abs_diff": 0.0,
+        "target": "color_diff"
+      }
+    ]
+  },
+  "elapsed_s": 122.03146266937256,
+  "independently_verified_verdict": {
+    "gates": {
+      "F1_feasibility_manifest_certificates": true,
+      "F1_metadata_isolation": true,
+      "F1_nuisance_only_null": true,
+      "F1_randomized_orientation_null": true,
+      "F1_unimodal_zero_slot_bound": true,
+      "F2_add2_additive_bounds": true,
+      "F3_frozen_shared_ceiling_certificate": true,
+      "all_pass": true
+    },
+    "primary_decisions": {
+      "P1": "SUPPORTED_MEANINGFUL_U",
+      "P2": "SUPPORTED_MEANINGFUL_U",
+      "P3": "SUPPORTED_ABOVE_SHARED_CEILING"
+    },
+    "shared_bad": [
+      {
+        "acc_le_075": true,
+        "mean_acc": 0.5010530158883728,
+        "mean_nll": 0.6931481383166266,
+        "model": "ADD2_raw",
+        "nll_ge_ceil": true
+      },
+      {
+        "acc_le_075": true,
+        "mean_acc": 0.5010530158883728,
+        "mean_nll": 0.6931471829377787,
+        "model": "ADD2_calibrated",
+        "nll_ge_ceil": true
+      },
+      {
+        "acc_le_075": true,
+        "mean_acc": 0.7253577571379428,
+        "mean_nll": 3.0505079835776066,
+        "model": "FUSE2_raw",
+        "nll_ge_ceil": true
+      },
+      {
+        "acc_le_075": true,
+        "mean_acc": 0.7253577571379428,
+        "mean_nll": 1.0929342145684497,
+        "model": "FUSE2_calibrated",
+        "nll_ge_ceil": true
+      }
+    ],
+    "status": "A3_8G_TARGET_SPECIFIC_UTILITY_SUPPORTED"
+  },
+  "schema_version": "paper_a_a3_8g_verify_receipt_v1",
+  "starting_head": "f70a40b146ffb2eadcf4e6bb8ccc2440d12a9785",
+  "status": "A3_8G_VERIFY_VERIFIED"
+}
