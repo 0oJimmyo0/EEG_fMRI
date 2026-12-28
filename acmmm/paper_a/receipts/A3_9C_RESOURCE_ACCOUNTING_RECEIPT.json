@@ -1,0 +1,183 @@
+{
+  "artifacts": {
+    "status_files": [
+      "acmmm/paper_a/A3_9C_FROZEN_PROTOCOL.json",
+      "acmmm/paper_a/A3_9C_PREFLIGHT_REPORT.md",
+      "acmmm/paper_a/A3_9C_SCIENTIFIC_REPORT.md",
+      "acmmm/paper_a/A3_9C_Q_RESPONSE_TABLES.md",
+      "acmmm/paper_a/A3_9C_Q_RESPONSE_TABLES.csv",
+      "acmmm/paper_a/A3_9C_PRIMARY_CONTRASTS_TABLE.md",
+      "acmmm/paper_a/A3_9C_PRIMARY_BLOCK_CONTRASTS.csv",
+      "acmmm/paper_a/A3_9C_CONTROLS_AND_DISCREPANCIES.md",
+      "acmmm/paper_a/A3_9C_INDEPENDENT_VERIFICATION_REPORT.md",
+      "acmmm/paper_a/A3_9C_FAILURE_LOG.md",
+      "acmmm/paper_a/a3_9c_preflight.py",
+      "acmmm/paper_a/a3_9c_train.py",
+      "acmmm/paper_a/a3_9c_analyze.py",
+      "acmmm/paper_a/a3_9c_verify.py",
+      "acmmm/paper_a/a3_9c_reports.py",
+      "acmmm/paper_a/receipts/A3_9C_PREFLIGHT_RECEIPT.json",
+      "acmmm/paper_a/receipts/A3_9C_TRAINING_RECEIPT.json",
+      "acmmm/paper_a/receipts/A3_9C_RESULTS_RECEIPT.json",
+      "acmmm/paper_a/receipts/A3_9C_VERIFY_RECEIPT.json",
+      "acmmm/paper_a/receipts/A3_9C_RESOURCE_ACCOUNTING_RECEIPT.json"
+    ]
+  },
+  "caps": {
+    "cpu_core_hours": 12.0,
+    "gpu_hours": 0.0,
+    "max_a6000_allowed": 2,
+    "seeds": [
+      42,
+      1027,
+      3407,
+      67,
+      666
+    ],
+    "storage_gib": 2.0
+  },
+  "compute_accounting": {
+    "a6000_used": 0,
+    "cpu_only": true,
+    "downloads": 0,
+    "external_evaluation": 0,
+    "gpu_hours": 0.0,
+    "gpu_hours_cap": 0.0,
+    "installs": 0,
+    "new_datasets": 0,
+    "new_feature_extractions": 0,
+    "new_scoring_runs": 0,
+    "note": "150 deterministic CPU-only small-MLP training runs (140 main max100 epochs with epoch20 saved + 10 speaker control 20 epochs); no GPU used.",
+    "sealed_access": false,
+    "speaker_control_epochs_total": 200,
+    "speaker_positive_control_runs": 10,
+    "training_epochs_total": 14000,
+    "training_runs": 150,
+    "training_runs_main": 140
+  },
+  "cpu_accounting": {
+    "breakdown_s": {
+      "analysis_and_verifier_measured_estimate_s": 60.0,
+      "preflight_reports_exploration_estimate_s": 25.0,
+      "smoke_attempts_and_replays_included_in_verifier_s": 25.0,
+      "training_measured_process_cpu_sum_s": 440.0
+    },
+    "cpu_core_hours_conservative_including_failed_attempts": 0.25,
+    "note": "Measured training process CPU sum across 10 parallel worker logs 429.996 CPU-s; conservative total includes smoke/verifier/analysis/preflight/replay/report work rounded up to 0.25 of 12 core-h cap.",
+    "sum_breakdown_core_hours": 0.15278,
+    "sum_breakdown_s": 550.0,
+    "within_cap": true
+  },
+  "date": "2026-12-27",
+  "schema_version": "paper_a_a3_9c_resource_receipt_v1",
+  "status": "A3_9C_RESOURCES_WITHIN_CAPS",
+  "storage_accounting": {
+    "new_feature_or_dataset_bytes": 0,
+    "note": "Private stage stores 150 runs' logits/metadata/epoch20+secondary selected state dicts (~102 MB), analysis_private, and logs; no new feature arrays/datasets/media copied.",
+    "private_bytes_readable": 101.94,
+    "private_logs_bytes": 18412,
+    "private_run_files_count": 602,
+    "private_stage_label": "private:paper_a-a3_9c",
+    "private_total_bytes": 101937783,
+    "public_new_files_bytes_excluding_resource_receipt": 1381788,
+    "public_new_files_count_excluding_resource_receipt": 19,
+    "public_new_files_entries": [
+      {
+        "bytes": 11733,
+        "path": "acmmm/paper_a/A3_9C_FROZEN_PROTOCOL.json",
+        "sha256": "b22506d64cdf36509d8100c26e42c9cb7f40480736669ba7f1409436d1b9f364"
+      },
+      {
+        "bytes": 6454,
+        "path": "acmmm/paper_a/A3_9C_PREFLIGHT_REPORT.md",
+        "sha256": "fbf52d0ca70da3ca02e7ee87222b8dab616d97d414d644c4e02059a86a09ad11"
+      },
+      {
+        "bytes": 5179,
+        "path": "acmmm/paper_a/A3_9C_SCIENTIFIC_REPORT.md",
+        "sha256": "0341703c26887b59bbafe8a3c1a29ea873da71757b5d390cecfbceb3cee0fa65"
+      },
+      {
+        "bytes": 24534,
+        "path": "acmmm/paper_a/A3_9C_Q_RESPONSE_TABLES.md",
+        "sha256": "c314fcf9f42652dcf403ebf0465b31985966ae49898eee399174db4fffb17b7d"
+      },
+      {
+        "bytes": 20240,
+        "path": "acmmm/paper_a/A3_9C_Q_RESPONSE_TABLES.csv",
+        "sha256": "31ba84830a98a11346c49fd7caa7e9b6f00c34913d32c71a8032aef0f29906ac"
+      },
+      {
+        "bytes": 3562,
+        "path": "acmmm/paper_a/A3_9C_PRIMARY_CONTRASTS_TABLE.md",
+        "sha256": "c12c355a6ecea51ffd85581f207f3d941958b8e799548297ad548302be0f4a1f"
+      },
+      {
+        "bytes": 3294,
+        "path": "acmmm/paper_a/A3_9C_PRIMARY_BLOCK_CONTRASTS.csv",
+        "sha256": "e197e765023c14a0f5219cb12f4d009a8424af6e244394c3422982a861ce4bd0"
+      },
+      {
+        "bytes": 4585,
+        "path": "acmmm/paper_a/A3_9C_CONTROLS_AND_DISCREPANCIES.md",
+        "sha256": "1a5da31ec8d3f9ad1014e4de08f6762d22fbd1faa07bf316140f0aa42bf91fa8"
+      },
+      {
+        "bytes": 4608,
+        "path": "acmmm/paper_a/A3_9C_INDEPENDENT_VERIFICATION_REPORT.md",
+        "sha256": "726cc0a3219ab8acfee4b557ff696645a230a92db233abdd989dd6ccaad42ec0"
+      },
+      {
+        "bytes": 3723,
+        "path": "acmmm/paper_a/A3_9C_FAILURE_LOG.md",
+        "sha256": "cbfc8302d578514ec0b4b8309bb52f0070c21a19d96af11c561eda6a38c5f9a3"
+      },
+      {
+        "bytes": 22751,
+        "path": "acmmm/paper_a/a3_9c_preflight.py",
+        "sha256": "afeb2c61e7c7d6cfe1e493a456fd3fb92dd22f86434fb053dd632bf7076ebfbf"
+      },
+      {
+        "bytes": 20519,
+        "path": "acmmm/paper_a/a3_9c_train.py",
+        "sha256": "f9df0327a9b8a49e011bdb0508c2089613a2ff3d32bfd37a8dc8f809257924e1"
+      },
+      {
+        "bytes": 34342,
+        "path": "acmmm/paper_a/a3_9c_analyze.py",
+        "sha256": "c7e1a4378b81b0536b8af072bb2755eee7d1962f3ca5aa7c44258b47d4101f8d"
+      },
+      {
+        "bytes": 38002,
+        "path": "acmmm/paper_a/a3_9c_verify.py",
+        "sha256": "9ac2010944574f92d09c221c10e920d30735de2d9fb22eda16251c1e2cb0ed93"
+      },
+      {
+        "bytes": 21547,
+        "path": "acmmm/paper_a/a3_9c_reports.py",
+        "sha256": "53855ef390826b35bef9c5fe3edf3e91d279e19d56163a0e61cd35d1af67033d"
+      },
+      {
+        "bytes": 4635,
+        "path": "acmmm/paper_a/receipts/A3_9C_PREFLIGHT_RECEIPT.json",
+        "sha256": "e0e827dbabfbb410b378598a6b8269028b8e41d4d57f0a2c3c310640eb9f7502"
+      },
+      {
+        "bytes": 212401,
+        "path": "acmmm/paper_a/receipts/A3_9C_TRAINING_RECEIPT.json",
+        "sha256": "3a121198774185906394848456652571d2bcf93ba6c14142a2ce26a38c5c4bf7"
+      },
+      {
+        "bytes": 934586,
+        "path": "acmmm/paper_a/receipts/A3_9C_RESULTS_RECEIPT.json",
+        "sha256": "8c5bdd97a66e41746fd1d6d599f54003107529cc3544567428b75208d028514d"
+      },
+      {
+        "bytes": 5093,
+        "path": "acmmm/paper_a/receipts/A3_9C_VERIFY_RECEIPT.json",
+        "sha256": "5df9f2011ca84447d485db9e0d9b08cfbf0578bab415e9a19b777d5b932e0a48"
+      }
+    ],
+    "within_cap": true
+  }
+}
