@@ -1,0 +1,212 @@
+{
+  "branch": "codex/acmmm-audit",
+  "controls_and_checks": {
+    "ADD2_additive": "ADD2 raw logits on fixed eval: UE<=0 and DE=DS=DES=0 within 1e-4 nats/logit tolerance; report max violations",
+    "chance": "balanced accuracy 0.5, accuracy 0.5, NLL ln2, U=0",
+    "no_literature_novelty_redesign": true,
+    "nuisance_context": "A3-9B-R slot-sentence designs have zero measured nuisance/transfer flags; no causal/model-learnability/publication claim",
+    "speaker_positive_control": "FUSE2 target S q=.5 both designs seeds vs S on fixed development_assess; fixed-budget 20 epochs"
+  },
+  "date": "2026-12-27",
+  "designs": {
+    "primary": "unrestricted_intensity_slot_sentence",
+    "sensitivity": "xx_slot_sentence"
+  },
+  "evaluation": {
+    "agreement_conflict": "agreement rows E=S states00,11 vs conflict rows E!=S states01,10; report block-equal NLL,U,accuracy for E and S views and mean predicted probability",
+    "fixed_eval": "development_assess fixed fully crossed manifest rows, equal-block evaluation: compute per-block metric over the 16 rows in each development block, then average blocks equally; selection/calibration fixed roles evaluated identically for secondary/descriptive",
+    "identity_checks": "state probabilities uniform 1/4 by fully crossed construction; exact algebra gives UE-US=(m10-m01)/4=(DE_raw-DS_raw)/4 for raw state means, while the requested /2 identity holds exactly for half-scaled state means (DE_half-DS_half)/2=(m10-m01)/4. Both are checked explicitly and the factor-2 specification discrepancy is recorded; tolerance 1e-9.",
+    "learning_curves": "per-epoch train loss and source_select NLL/accuracy stored for all runs; aggregate summaries reported; q-response tables across q for evaluation metrics",
+    "nll": "function on one row: analytic logistic loss BCE(y,s)=log(1+e^s)-y*s using stable logaddexp; aggregate per block mean then block-equal mean; U_y = ln2 - NLL_y",
+    "raw_scores": "saved two-class raw logits; raw mismatch logit s=logits[:,1]-logits[:,0]; p=sigmoid(s)",
+    "state_means_and_effects": "raw state mean m_es = block-equal mean of s over rows with state (E=e,S=s); DE=(m10+m11-m00-m01)/2; DS=(m01+m11-m00-m10)/2; DES=m11-m10-m01+m00; half-scaled centered state means m_es_half=m_es/2 and corresponding DE_half,DS_half,DES_half also reported",
+    "state_probabilities": "empirical state fractions and block-equal mean predicted probability p=sigma(s) per state",
+    "targets": "E, S, 1-S; p predicts y=1; accuracy threshold s>=0; balanced accuracy=(TPR+TNR)/2; AUROC uses score s vs y=1; report NLL/U/AUROC/accuracy/balanced accuracy for E,S,1-S",
+    "tolerance": {
+      "additive_zero_contrast_and_UE_nonpositive": 0.0001,
+      "identity": 1e-09
+    }
+  },
+  "manifests": {
+    "a3_9b_r_receipt_sha256": "58a06d15d628aa60f6c99a64329812ae36162d9321d6fb34751bd75c0a5caad0",
+    "a3_9b_r_verify_sha256": "7ea6668ce93e036c51e1d3299796edba9ee691097ba2c8d2f5909e4355e0774e",
+    "feature_standardization": {
+      "mu_audio_head": [
+        0.6720028519630432,
+        0.7853469252586365,
+        0.728664755821228,
+        0.7377097606658936
+      ],
+      "mu_audio_sha256": "8027b7eee2c62b81fbacd4f74a6874ecc31a7ecd6641a69210e07cdd77865c56",
+      "mu_video_head": [
+        0.6089667677879333,
+        0.5606549978256226,
+        0.6318273544311523,
+        0.8362411260604858
+      ],
+      "mu_video_sha256": "f557d858ec0e8afddf65fe6b65ce4fca1cf736c21f98fd1c3305443791b0286d",
+      "sd_audio_head": [
+        0.6644888520240784,
+        0.6802962422370911,
+        0.5586352348327637,
+        0.8227474689483643
+      ],
+      "sd_audio_sha256": "0f0378682eb0cfe54d69563fb133c26f02925751d12844ed994dbc1bdb64d8e1",
+      "sd_video_head": [
+        0.4344055652618408,
+        0.5696147680282593,
+        0.4368530809879303,
+        0.7114524245262146
+      ],
+      "sd_video_sha256": "fc50e6d6cae9c73f735bd13ec3f0ad5f13f5463e18fb992c0858b2f57a87bb30"
+    },
+    "hashes": {
+      "design_blocks_private_v1.json": {
+        "bytes": 2771787,
+        "label": "private:paper_a-a3_9b_r/design_blocks_private_v1.json",
+        "sha256": "0564e9948eebf72f1c49a38d1a18b4de508176d8c5eb6511353a103df7fe27e0"
+      },
+      "manifest_historical_all6_private_v1.json": {
+        "bytes": 3135762,
+        "label": "private:paper_a-a3_9b_r/manifest_historical_all6_private_v1.json",
+        "sha256": "77743e62ebdc9e9a5f4ae28c6221bf2588dd917b5f72abe81e6bdf9391fef5a5"
+      },
+      "manifest_unrestricted_intensity_slot_sentence_private_v1.json": {
+        "bytes": 3064797,
+        "label": "private:paper_a-a3_9b_r/manifest_unrestricted_intensity_slot_sentence_private_v1.json",
+        "sha256": "8ed63c32ccdff3f5f4b6a03051cb6250f2c01486239965f60afb4c0bc3cc70a6"
+      },
+      "manifest_xx_only_private_v1.json": {
+        "bytes": 2770390,
+        "label": "private:paper_a-a3_9b_r/manifest_xx_only_private_v1.json",
+        "sha256": "99f23d9ddeb606ba8f1bcabcb9291aa2f9979a14f8be6937bd3edbbacfd75f24"
+      },
+      "manifest_xx_slot_sentence_private_v1.json": {
+        "bytes": 2287253,
+        "label": "private:paper_a-a3_9b_r/manifest_xx_slot_sentence_private_v1.json",
+        "sha256": "ede7f725bc9526191eddce8523399167d408c910e93b8faf18397e6af19dd7b2"
+      },
+      "nuisance_audit_a3_9b_private_v1.json": {
+        "bytes": 1139904,
+        "label": "private:paper_a-a3_9b_r/nuisance_audit_a3_9b_private_v1.json",
+        "sha256": "fe83578a14ddd197cea11e25b011487c6a58578d0e9cdc7a7c35e056b607f65d"
+      }
+    },
+    "private_stage_label": "private:paper_a-a3_9b_r"
+  },
+  "preflight_checks": {
+    "a3_9b_r_status_and_receipt_hash": true,
+    "cpu_only_no_training_yet": true,
+    "features_hashes_order_finite_maps": true,
+    "manifest_balance_additive_checks": true,
+    "manifest_hashes_match": true,
+    "role_isolation": true,
+    "role_manifest_pin": true,
+    "standardization_check": true
+  },
+  "primary_contrasts": {
+    "design": "unrestricted_intensity_slot_sentence",
+    "evaluation_role": "development_assess",
+    "fixed_budget_model": "FUSE2 epoch20 raw logits",
+    "hypotheses": [
+      "H1: DS(0)-DS(1)>0",
+      "H2: UE(0.5)-[UE(0)+UE(1)]/2>0",
+      "H3: UE(0.5)>0"
+    ],
+    "jackknife": "G=14 evaluation speakers; delete-one-speaker removes all blocks incident to that speaker; recompute show=seed-averaged participating-block contrasts; SE_jack=sqrt((G-1)/G * sum_g(theta_-g - mean(theta_-g))^2); primary t=theta_full/SE_jack with one-sided p from t_{G-1}; also report bias-corrected jackknife estimate theta_J=G*theta_full-(G-1)*mean_g theta_-g and LOO min/max range",
+    "multiplicity": "Holm-3 one-sided step-down across H1,H2,H3 at alpha=0.05; report raw and Holm-adjusted one-sided p",
+    "other_comparisons": "sensitivity design contrasts, ADD2 descriptives, calibrated secondary, all other arms/q/metrics/state tables are descriptive; no post-hoc tuning; no treating rows/blocks/seeds as independent population units; small G and dyadic block dependence acknowledged",
+    "paired_effects": "for each seed s and block b compute block-level metrics and paired contrasts; report per-seed mean effects over blocks, seed-averaged block contrasts c_b and full per-block values (private/anonymized public summary)"
+  },
+  "q_grid": [
+    0.0,
+    0.1,
+    0.25,
+    0.5,
+    0.75,
+    0.9,
+    1.0
+  ],
+  "resources": {
+    "cpu_core_hours_cap": 12.0,
+    "cpu_only_preferred": true,
+    "downloads": 0,
+    "gpu_hours_cap_optional": 0.0,
+    "installs": 0,
+    "max_a6000_allowed": 2,
+    "sealed_access": false,
+    "storage_gib_cap": 2.0
+  },
+  "role_manifest_sha256": "27e12281b075d543ea33557ae9fd1b128cbc5b0ad122747809884b52632adb55",
+  "roles": {
+    "calibration": "source_assess",
+    "evaluation": "development_assess",
+    "fit": "source_train",
+    "selection": "source_select"
+  },
+  "schema_version": "paper_a_a3_9c_frozen_protocol_v1",
+  "seeds": [
+    42,
+    1027,
+    3407,
+    67,
+    666
+  ],
+  "starting_head": "f2085795174eaa73f0d0c1689a4476170a3fef9e",
+  "status": "FROZEN_BEFORE_A3_9C_TRAINING_OUTCOMES",
+  "synib_pin": "3f3d3b86b7487a51175fe362e3b911ddd4c06e16",
+  "training": {
+    "arms": [
+      "ADD2",
+      "FUSE2"
+    ],
+    "checkpointing": "save epoch20 state independently for every run; save secondary historical-selected best state for main runs; save raw logits [n,2] for all three fixed roles at epoch20 and secondary selected; save per-epoch train loss and source_select NLL/accuracy histories; atomic resume; checkpoints/logits/histories private under paper_a-a3_9c",
+    "loss": "two-class cross_entropy on target in {0,1}; row weights uniform from A3-9B-R manifests and normalized to batch mean1 (identical reduction to A3-8D with speaker-equal weights; here uniform weights)",
+    "max_epochs": 100,
+    "models": "exact A3-8B a3_8b_core.ArmModel (ADD2/FUSE2, 512->64->64 GELU/LayerNorm encoders, two-class logits; parameter counts ADD2 74244, FUSE2 82370)",
+    "optimizer": "AdamW lr=0.001 batch_size=256 weight_decay=1e-4",
+    "pairing": {
+      "initialization": "torch.manual_seed(seed); np.random.seed(seed) reset; identical model initialization across q and designs for each arm/target/seed; verified init encoder hash equality",
+      "minibatch_indices": "torch.Generator().manual_seed(seed+100003) reset per run; identical epoch permutation sequence across q within each design and across arms",
+      "standardization": "single source_train-role-only per-modality ddof=0 mean/std floor1e-6 computed once from all 2,753 source_train feature rows; reused across every q/design/arm"
+    },
+    "primary_fixed_budget": {
+      "batch_size": 256,
+      "early_stopping": false,
+      "epochs": 20,
+      "lr": 0.001,
+      "saved_state": "epoch20",
+      "validation_informed_changes": false,
+      "weight_decay": 0.0001
+    },
+    "raw_mismatch_logit": "s = logits[:,1]-logits[:,0]",
+    "resume_safety": "per-run atomic files; existing complete run files skipped only after hash/flag check; failed attempts preserved",
+    "row_materialization": "training rows from A3-9B-R blocks sorted by block_id and nested seed-specific q conflicts: type A states (00,11), type B states (01,10), 4 speaker x emotion cells per state, 8 rows/block, N=8B, deterministic row order; fixed role rows loaded verbatim from A3-9B-R manifest fixed[role].rows",
+    "secondary": {
+      "calibration": "fit scalar temperature T on fixed source_assess rows by minimizing uniform weighted clipped binary NLL of sigmoid(s/T), minimize_scalar bounded logT in [-2,3], xatol=1e-10; p_cal=sigmoid(s/T); secondary results reported separately from fixed-budget primary",
+      "continue_to_epoch": 100,
+      "historical_a3_8d_selection": "compute equal-block source_select raw binary NLL every epoch with p=clamp(sigmoid(s),1e-12,1-1e-12); select best state on strict improvement < best_val-1e-6; historical patience=20 non-improving epochs; secondary selected epoch = earliest best before the first epoch where patience reaches 20; full trajectories recorded through epoch 100 for learning-curve reporting only (no post-hoc tuning)"
+    },
+    "speaker_positive_control": {
+      "designs": [
+        "unrestricted_intensity_slot_sentence",
+        "xx_slot_sentence"
+      ],
+      "model": "FUSE2",
+      "protocol": "same fixed-budget 20-epoch protocol (lr.001, batch256, wd1e-4, no early stopping); evaluated against S on fixed development_assess; raw scores saved/logged",
+      "q": 0.5,
+      "seeds": [
+        42,
+        1027,
+        3407,
+        67,
+        666
+      ],
+      "target": "S"
+    },
+    "targets": {
+      "main": "E=1 iff audio emotion differs from video emotion",
+      "speaker_positive_control": "S=1 iff audio speaker differs from video speaker"
+    }
+  }
+}
