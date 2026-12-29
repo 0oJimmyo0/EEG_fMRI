@@ -258,3 +258,11 @@
 - **B3 gates (2/3 both targets, zero shortcut flags):** `cmd` **`FUSE2=0.6848` (`+0.1101`!)**, **`d=+0.1824`**, **`U=+0.0513`** (`PM_mlp=0.7927`); `col` **`FUSE2=0.7310`**, **`d=+0.2308`**, **`U=+0.0798`** (`PM_mlp=0.8990`). `PCA64` control dropped `strict_0ms` (`0.5370/0.6997`).
 - **Verification:** `cv_err=0.0`, `max_metric_err=0.0`, ext/train replay `0.0/0.0`, `7/7` exact-reason mutations rejected; `54.3s` A6000, `44 MiB` private, `539 B` tokenizer.
 - **Artifacts:** `acmmm/paper_a/A3_11B3_{REPORT.md,FROZEN_PROTOCOL.json}`, `a3_11b3_*.{py,sbatch}`, `receipts/A3_11B3_*.json`.
+
+## A3-11B4 — Controlled Supervision Scaling & Fusion Accessibility (2026-12-29)
+- **Status:** `A3_11B4_B3_AUDIT_VERIFIED` / `A3_11B4_INVENTORIES_VERIFIED` / `A3_11B4_EXTRACT_VERIFIED` / `A3_11B4_TRAIN_COMPLETE` / `A3_11B4_VERIFY_VERIFIED` (starting HEAD `3df0381e2817fbd80e0033ccd363796de5a607bb`). **STOP after A3-11B4.**
+- **Inventories & extraction:** Nested `B60 ⊂ B120 ⊂ B240 ⊂ B480` all `<=0.03` exact (`max_dev=7/240` to `143/4800`). Extracted `3,360` new + `624` reused = `3,984/3,984` (`fail=0`, `real_pre200ms mean6_9 4bin` + strict `auto_avsr`, replay `0.0/0.0`).
+- **Primary (`Sched A`, fixed `160 upd`, `B480`, fixed B3 `PCA128`):** **`col_mismatch` PASS (3/3)** (`0.9186`, `d=+0.4175`, **`U=+0.1049`**); **`cmd_mismatch` FAIL (2/3: `U < 0` only)** (`0.8592`, `d=+0.3589`, `U=-0.1797` overconfidence). Refit `PCA128` `B480`: `cmd=0.8659`, `col=0.9288 (U=+0.1853, PASS 3/3)`.
+- **Controls:** `B60` crop isolation `strict_0ms→real_pre200ms`: `cmd +0.1539 / col +0.1169`. Unimodal/ADD2 chance; zero shortcut flags (`<=0.5533`). `B480` `PM_mlp=0.8367/0.9352`.
+- **Verification:** `max_metric_err=0.0`, ext/train replay `0.0/0.0`, `7/7` exact-reason mutations rejected; `~10.9 min` A6000, `~71 MiB` private.
+- **Artifacts:** `acmmm/paper_a/A3_11B4_{REPORT.md,FROZEN_PROTOCOL.json}`, `a3_11b4_*.{py,sbatch}`, `receipts/A3_11B4_*.json`.

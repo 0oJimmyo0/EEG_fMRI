@@ -1,0 +1,71 @@
+{
+  "schema_version": "paper_a_a3_11b4_frozen_protocol_v1",
+  "status": "FROZEN_BEFORE_A3_11B4_OUTCOMES",
+  "date": "2026-12-29",
+  "branch": "codex/acmmm-audit",
+  "starting_head": "3df0381e2817fbd80e0033ccd363796de5a607bb",
+  "preserve_historical_artifacts": true,
+  "roles": {
+    "fit_speakers": ["s1", "s6", "s7", "s16", "s17", "s29"],
+    "dev_speakers": ["s13", "s18", "s28"],
+    "sealed_eval_speakers": ["s2", "s3", "s5", "s9", "s12", "s14", "s15", "s23", "s32", "s33"],
+    "unchanged_dev_blocks": 18,
+    "unchanged_dev_recs": 144,
+    "unchanged_dev_directed_pairs": 576
+  },
+  "seeds": [42, 1027, 3407, 67, 666],
+  "nested_inventories": {
+    "blocks_per_fit_speaker": [10, 20, 40, 80],
+    "total_fit_blocks": [60, 120, 240, 480],
+    "total_fit_unique_recs": [480, 960, 1920, 3840],
+    "total_fit_directed_pairs": [1920, 3840, 7680, 15360],
+    "preserve_b3_60_block_baseline": true,
+    "exact_nesting": "B60 subset B120 subset B240 subset B480",
+    "nuisance_threshold_exact": "3/100 (0.03)",
+    "speaker_and_cmd_col_exact_balance": true
+  },
+  "fixed_representation": {
+    "audio": "facebook/wav2vec2-base-960h real_pre200ms, zero right-pad, mean(L6..L9), 4bin (3072-d), sil/sp excluded",
+    "video": "mpc001/auto_avsr vsr_trlrs3_base.pth strict [cmd_start, col_end], window_margin=0, mean-pooled (768-d), sil/sp excluded",
+    "no_representation_reselection": true
+  },
+  "pca_and_normalization": {
+    "primary_scaling": "Fixed B3 60-block fit-only standardization + PCA128 across all budgets (isolates data scaling)",
+    "secondary_scaling": "Refit fit-only standardization + PCA128 within each budget",
+    "crop_isolation_control_60blk": "strict_0ms mean6_9_4bin PCA128 vs real_pre200ms mean6_9_4bin PCA128 on exact B3 60 blocks"
+  },
+  "training_schedules": {
+    "optimizer": "AdamW(lr=0.001, weight_decay=1e-4, fused=True)",
+    "batch_size": 1920,
+    "schedule_A_fixed_exposure_PRIMARY": {
+      "description": "Fixed total presentation/update budget across all 4 inventories: 160 updates x 1920 directed pairs = 307,200 presentations per run (complete block-balanced sampling with exact speaker exposure)",
+      "updates": 160,
+      "presentations_per_run": 307200
+    },
+    "schedule_B_fixed_epochs": {
+      "description": "Fixed 20 epochs with identical batch_size=1920 minibatch policy (updates scale with inventory: 20/40/80/160)",
+      "epochs": 20,
+      "updates_by_budget": {"60": 20, "120": 40, "240": 80, "480": 160}
+    },
+    "continuity_replay": "Original B3 full-batch 20-epoch baseline on 60 blocks replayed separately"
+  },
+  "primary_arm_predeclared": "Schedule A (fixed exposure) B480 (480 blocks / 3,840 recs / 15,360 directed pairs), fixed B3 PCA128, FUSE2 vs ADD2",
+  "primary_gates_per_target": {
+    "fuse2_auroc_min": 0.80,
+    "fuse2_minus_add2_auroc_min": 0.10,
+    "fuse2_u_min_exclusive": 0.0,
+    "nuisance_or_timing_flag_auroc_gt": 0.60
+  },
+  "caps": {
+    "max_gpus": 2,
+    "gpu_type": "nvidia_rtx_a6000",
+    "max_gpu_hours": 8.0,
+    "max_cpu_core_hours": 40.0,
+    "additional_private_storage_gib": 8.0,
+    "no_downloads": true,
+    "no_installs": true,
+    "no_new_speakers": true,
+    "no_backbone_training": true,
+    "no_eval_access": true
+  }
+}
