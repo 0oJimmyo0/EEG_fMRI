@@ -1,3 +1,13 @@
+## Current Stage: ICME-R20A COMPLETE (2026-12-28)
+- **Status:** `READ_ONLY_CONCERN_EVIDENCE_AUDIT_COMPLETE` (**Explicit STOP after ICME-R20A; no manuscript edits, no new fitting/downloads/outcome-driven searches**)
+- **Scope:** read-only historical audit of current `main.tex`/`supplement.tex` and public-safe artifacts resolving reviewer concerns on real-data usefulness, design sensitivity, mechanism, synthetic robustness, and scientific inconsistencies; all frozen protocols/exclusions preserved.
+- **Deliverables:** `pilot/transfer/icme_r20a/{FINAL_R20A_REPORT.md,R20A_CONCERN_MATRIX.csv,R20A_EVIDENCE_AUDIT.json,r20a_read_only_verify.py,R20A_VERIFICATION_RECEIPT.json}`.
+- **Verification:** `r20a_read_only_verify.py` **137/137 PASS, 0 FAIL**; zero fitting/downloads/GPU/private-cache access; current manuscript left unmodified.
+- **Key findings:** no genuinely comparable useful real-data configuration under four-criterion gate (`0/90` historical + `0/360` seeded ds007216; per-ROI `0/48`; top-k `0/768` CI/useful; external deployable R² negative); NeuroBOLT discovery B720/B1440 positive R²/r (`P6-B1` F1 B1440 R² `+.0300/+.0420`) is discovery-only/non-comparable and lacks baseline-CI gate; `0/9` nested + `0/6` independent-window = `0/15` N9 selections; 20–30 extra F1 Adaptive CV-only seeds feasible at ~`0.55–0.88` CPU core-h (~`4–6.5 min` wall @8 workers; 0 GPU); mechanism/607-618/delta-D verified (`607/618`, all three delta CIs include zero); six P0/P1 corrections proposed (cohort 4-fold/12 participants/15 scans not 12 LOO/10 held-out/aggregate-only; baseline wording; N3 inner-CV qualifier; top-k supervision budget; matched-Pearson/per-ROI counts; δC1 CI + external baseline nuance); ranked minimal experiments documented, none executed.
+- **GitHub:** committed/pushed public-safe audit report + records on `codex/t0-transfer`; remote HEAD verified equal to local HEAD at closeout; pre-existing manuscript/figures working-tree changes left unstaged/unmodified.
+
+---
+
 ## Current Stage: ICME-R19F COMPLETE (2026-12-27)
 - **Status:** `SUBMISSION_CANDIDATE_SELF_CONTAINED_POLISHED` (**Explicit STOP after ICME-R19F; no Overleaf sync**)
 - **Scope:** zero-experiment self-containment polish + Fig. 2 micro-fix; 0.0 core-h; title, 135-word abstract, `references.bib` (16 refs), SPS `ieeeconf.cls` V1.1, figs 1/3/4 preserved byte-identical.

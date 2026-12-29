@@ -1,0 +1,147 @@
+{
+  "schema": "icme-r20a-evidence-audit-v1",
+  "stage": "ICME-R20A",
+  "baseline_head": "ad41e515ef01060a64b524192e07189153533a5e",
+  "mode": "read_only_historical_analysis",
+  "scope": {
+    "new_fitting": false,
+    "downloads": 0,
+    "gpu_hours": 0.0,
+    "manuscript_edits": false,
+    "outcome_driven_searches": false,
+    "private_cache_access": false
+  },
+  "verification_receipt": "pilot/transfer/icme_r20a/R20A_VERIFICATION_RECEIPT.json (137/137 PASS, 0 FAIL)",
+  "bottom_line": "Core abstention/negative claim survives; no genuinely comparable useful real-data configuration exists under the four-criterion gate; P0/P1 manuscript corrections/disclosures required; no new experiment needed for the current methodological-warning claim.",
+  "concern_matrix_csv": "pilot/transfer/icme_r20a/R20A_CONCERN_MATRIX.csv",
+  "real_data_usefulness_inventory": {
+    "ds007216_historical_90": {
+      "complete_useful": "0/90",
+      "beats_zero_point": "1/90 (R2 fixed_norm100 N6; NMSE 0.973252 < 0.973361; R2=-0.00779)",
+      "all_R2_negative": true,
+      "offset_mode_point_beats_zero": "8/90; complete 0/90; all R2<0",
+      "centered_mode_point_beats_zero": "71/90; complete 0/90; all R2<0"
+    },
+    "ds007216_seeded_360": {"complete_useful": "0/360", "beats_zero_point": "0/360", "all_R2_negative": true},
+    "ds007216_per_roi": {"beats_zero_or_useful": "0/48", "f1_A_ROI_pref_N3": "4/4", "D_ROI_rises": "4/4"},
+    "ds007216_topk": {"point_beats_zero": "183/768", "ci95_beats_zero": "0/768", "complete_useful": "0/768", "max_R2": -0.0017596057140665598, "eval_leaks": "0/5760", "roi_ranking_budget": "all 9 training-core participants for all allocations"},
+    "ds003768_B270": {"F1_N3_R2": "-0.017632 / -0.012141", "F1_N3_r": "0.090657 / 0.091311", "deployable_R2_all_negative": true, "beats_trainmean": true},
+    "ds002725_exploratory": {"F1_N3_R2_B360": "-0.002048 / -0.001613", "F1_N3_r_B360": "0.065383 / 0.066575", "p_min": 0.0625},
+    "NeuroBOLT_VU_discovery": {
+      "cohort": "12 discovery participants / 15 training-role scans; 4 outer folds (9 fit / 3 held)",
+      "budgets": [360, 720, 1440],
+      "P6B1_F1_A_B1440_N3_N9_NMSE": [0.970138, 0.957658],
+      "P6B1_F1_A_B1440_N3_N9_r": [0.254401, 0.266477],
+      "P6B1_F1_A_B1440_N3_N9_R2": [0.0299869, 0.042012],
+      "P6C_random_F1_B1440_N3_N9_R2": [0.0198818, 0.0332508],
+      "E4_B720_F1_A_R2": 0.02261948940305569,
+      "E4_B720_F1_A_R2_CI95": [0.001600597040483989, 0.041342936134016614],
+      "usefulness_gate_status": "not evaluated; no zero/trainmean baseline CI; discovery only; locked test exposed/unavailable; not comparable to external four-cohort evaluation"
+    },
+    "positive_controls_synthetic": {
+      "R11_C1_planted_target_NMSE_lt1": "14/18",
+      "R11_C1_planted_target_r_pos": "18/18",
+      "R11_F1_planted_target_NMSE_lt1": "18/18",
+      "R11_F1_planted_target_r_pos": "18/18",
+      "R12F_known_signal": "KNOWN_SIGNAL_DISCRIMINATION_SUPPORTED",
+      "R12G_known_signal": "KNOWN_SIGNAL_DISCRIMINATION_NOT_VALID",
+      "R12G_primary_prospective_diagnostic": "NO_QUALIFIED_PRIMARY_PROSPECTIVE_DIAGNOSTIC"
+    },
+    "calibrated_predictors": {
+      "R10_ds007216_calibration_slopes": [0.00021527079463705924, 0.004356305206889985],
+      "P6D_NeuroBOLT_calibration_slope_mean_range": [0.00044660402473831987, 0.0636946116478925],
+      "P6D_scan_slope_range": [-0.00370838494447763, 0.1486878860299603],
+      "R13D_non_deployable_eval_centered_R2_ds003768": [0.0028, 0.0030],
+      "R13D_non_deployable_eval_centered_R2_ds002725": [0.0038, 0.0029],
+      "predeclared_calibrated_predictor_in_main": false
+    },
+    "temporal_models": "none found in repository search (LSTM/GRU/TCN/Conv1D/RNN/temporal sequence model/autoregressive/state-space: 0 hits); only frozen encoders + frame-wise Ridge, P6 ordered4/global pooling, E4 temporal blocks, circular shifts"
+  },
+  "design_sensitivity": {
+    "nested_9": {"count": 9, "N9_selected": "0/9", "prefs": ["N6","N3","N3","N6","N6","N6","N6","N3","N3"]},
+    "independent_window_6": {"count": 6, "N9_selected": "0/6", "prefs": ["N3","N6","N3","N3","N6","N6"]},
+    "total_15_N9_selected": "0/15",
+    "conditional_on_fixed": "10 training-core / 13 evaluation participants; seeds 42,1024,3407",
+    "extra_seed_cost": {
+      "recorded_F1_cv_only_wall_s": [98.62460994720459, 98.4912657737732, 106.29315638542175],
+      "per_seed_core_h_approx": 0.028,
+      "20_seeds_core_h": [0.55, 0.59],
+      "30_seeds_core_h": [0.82, 0.88],
+      "wall_min_8_workers": [4.1, 6.3],
+      "gpu_hours": 0.0,
+      "downloads": 0
+    }
+  },
+  "mechanism": {
+    "four_term_F1_A_minus_C": {
+      "total": 0.0043319581537534495,
+      "mean_energy": 0.0013786151006653078,
+      "temp_energy": 0.0037606415570830285,
+      "mean_align": -0.00004359327996500338,
+      "temp_align": -0.000763705224030064,
+      "closure_abs": 0.0
+    },
+    "temporal_D": {"orig": 0.008402688312834092, "full_circ": 0.009971244317256676, "restricted_9_111": 0.010048742811503943},
+    "temporal_r": {"orig_range": [0.018640731095863096, 0.018932463152296023], "full_circ_abs_max": "<1e-18", "restricted_range": [0.0003349035873200784, 0.00037552740025514425]},
+    "individual_restricted_shifts": {"D_k_gt_D0": "607/618", "by_run": [103,103,103,102,101,95], "F1_A_eq_N9": "0/618", "win_persist": {"A": 583, "C": 464, "1SE": 618}, "dependence": "6 dependent runs x 103 overlapping shifts; not iid"},
+    "delta_D_joint_3seed": {
+      "delta_D": {"mean": 0.0014023672010418512, "ci95": [-0.0003710533214374202, 0.0031757877235211226], "p_t": 0.11054525261802897},
+      "delta_F1": {"mean": 0.00015397653447047512, "ci95": [-0.0002817573097801629, 0.0005897103787211131], "p_t": 0.4562292333986587},
+      "delta_C1": {"mean": -0.0012483906665713756, "ci95": [-0.002819694414199587, 0.00032291308105683613], "p_t": 0.10904731687831476},
+      "all_three_CIs_include_zero": true,
+      "descriptive_signed_C1_share": 0.890202,
+      "counts": "D up 6/6; signed/abs F1 up 4/6; C1 down 6/6; prefs persist 6/6"
+    },
+    "analytical_null_energy": {
+      "R12B": "R12B_ANALYTICAL_DERIVATIONS.md; 35/35; Prop.1 conditional null energy; iid 1/n+||M||2/m; random-X d2/n; block covariance trace; fixed-df counterexamples +30.7% and 19.6x; CV selection energy excess +0.0191",
+      "R12F_B": "R12F_B_ANALYTICAL_PAIRED.md; 30/30; paired Gaussian energy/alignment moments/covariance; exact only fixed-V; estimated denominators and adaptive CV not closed form",
+      "R12F_phase_null": "Arm A energy/total exceed (p=0.020/0.030 exploratory); surrogate null miscalibrated",
+      "R13D_external": "D = D_mean_error + D_centered; y_tr^2=0 identically; evaluation feature-shift term (Zbar_eval beta)^2/V drives ds003768 B270 D_mean_error +0.002368"
+    }
+  },
+  "synthetic_robustness": {
+    "original_6": {"pairs": 6, "settings": 3, "F1_planted": "5/6", "mechanism": "2 feature_offset_dependent, 4 temporal_persistence", "max_regret_pct": 5.75},
+    "offset_removal": {"useful_pairs": 20, "reversals": 11, "disagreements": 11},
+    "prediction_centering": {"useful_pairs": 27, "reversals": 16, "disagreements": 17},
+    "matched_pearson_r": {"strict_total": "6/18", "useful_strict": "3/8", "useful_boot_endpoint": "4/8", "orig6_strict": "2/6", "orig6_boot": "3/6", "max_regret_pct": 1.95},
+    "per_roi_F1_any_ROI_pair": {
+      "orig": {"candidates": 15, "useful": 9, "strict": 7, "boot": 7, "max_regret_pct": 4.521855197648814},
+      "offset": {"candidates": 15, "useful": 10, "strict": 8, "boot": 8, "max_regret_pct": 2.4040068808656385},
+      "centered": {"candidates": 15, "useful": 15, "strict": 12, "boot": 12, "max_regret_pct": 2.738424130193585}
+    },
+    "C1_per_roi": "not run (budget cap); global C1 1/12 strict arms useful, 0 global pairs",
+    "strongest_defensible_claim": "Controlled existence of strict useful reversals across Ridge protocols (NMSE 6 original, 11 offset, 16 centered; per-ROI F1 7/8/12 strict), not prevalence; matched Pearson preserves subset (2/6 original strict, 3/6 boot); dependent settings/planted teacher caveats"
+  },
+  "scientific_inconsistencies": [
+    {"severity": "P0", "issue": "Cohort role/design: VU Resting called Discovery (LOO), 12 LOO (10 held-out), aggregate-only; artifacts show 12 participants/15 scans, 4 outer folds (9 fit/3 held), B360/720/1440, 10 additional = 5 dev CLOSED + 5 locked test EXPOSED/unavailable, and full P6-B1/C/D results exist.", "where": "main.tex Table1/Sec5.2/Supp S1"},
+    {"severity": "P0", "issue": "Baseline contradiction: 'no model beats a zero baseline' vs same paragraph 'only 1/90 historical cells beats zero at point estimate'; actual 0/90 complete usefulness, 1/90 point (orig), offset 8/90, centered 71/90 point, all 0/90 complete and all R2<0.", "where": "main.tex Sec5.1 line119"},
+    {"severity": "P1", "issue": "N3 invariance wording omits inner-CV-dependent readout qualifier; C_df/F100 are seed-invariant across all labels; Adaptive/H vary on N6/N9.", "where": "main.tex Sec5.1 line121/Supp S10 line292"},
+    {"severity": "P1", "issue": "delta-D wording reports CIs cross zero only for deltaF1 and deltaD; deltaC1 CI also crosses zero.", "where": "main.tex Sec5.3 line185"},
+    {"severity": "P1", "issue": "Top-k main text says leakage-free but not supervision-budget-matched; ROI masks ranked on all 9 training-core participants before masking N3/N6/N9.", "where": "main.tex Sec5.4 line212/Supp S8 already exact"},
+    {"severity": "P1", "issue": "Synthetic matched-Pearson sentence omits exact 2/6 strict/3/6 boot nuance; per-ROI 7/8/12 of 15 counts; C1 per-ROI omitted at budget cap.", "where": "main.tex Sec5.4 line212/Supp S8"},
+    {"severity": "P1", "issue": "External baseline nuance omitted: ds003768 beats trainmean but R2 negative; eval-centered non-deployable positive R2 only; D_mean_error feature-shift mechanism.", "where": "main.tex Sec5.2 line145/Supp S1/S3"},
+    {"severity": "P2", "issue": "No explicit temporal-decoder/calibrated-predictor scope statement; calibration slopes heavily shrunk; no temporal model exists.", "where": "Supp S1/S3/limitations"},
+    {"severity": "P2", "issue": "Analytical null-energy/paired-moment derivations not linked to Eq. (2); fixed-V/adaptive-CV caveats omitted.", "where": "Supp S1/S3"},
+    {"severity": "P3", "issue": "Interaction vs reversal definitions already explicit and consistent; no conflation found; preserve wording.", "where": "main.tex Sec3.2/Table3"}
+  ],
+  "proposed_manuscript_corrections": [
+    {"priority": "P0", "id": "M1", "change": "Correct VU Resting/NeuroBOLT cohort role/design in Table1, Supp S1, Sec5.2: 12 discovery participants/15 training-role scans, 4 participant-disjoint folds (9 fit/3 held), B360 primary with B720/B1440 discovery available, 10 additional participants (5 dev closed + 5 locked test exposed/unavailable), not LOO and not aggregate-only."},
+    {"priority": "P0", "id": "M2", "change": "Fix Sec5.1 baseline sentence: no displayed F1 readout passes usefulness vs zero; 0/90 complete, 1/90 beats zero point; 0/360 seeded point/complete; add offset/centered 8/90 & 71/90 point beats but 0/90 complete/all R2<0 in Supp; distinguish zero .97336 vs allocation-specific trainmean .97595/.97583/.97767."},
+    {"priority": "P1", "id": "M3", "change": "Word N3 invariance as inner-CV-dependent Adaptive/H; N3 one unordered balanced partition; C_df/F100 seed-invariant all labels; update Supp S10."},
+    {"priority": "P1", "id": "M4", "change": "State all three deltaD/deltaF1/deltaC1 joint 95% CIs cross zero; keep descriptive 89.0% signed arithmetic share not causal."},
+    {"priority": "P1", "id": "M5", "change": "Main top-k sentence: evaluation-leakage-free but not supervision-budget-matched (masks ranked using all 9 training-core participants; 0/5,760 eval leaks); keep 183/768 point and 0/768 CI/useful."},
+    {"priority": "P1", "id": "M6", "change": "Tighten synthetic sentence with exact counts: NMSE 6/6 original strict; matched Pearson 2/6 original strict (3/6 boot); per-ROI F1 7/8/12 of 15 across orig/offset/centered; C1 per-ROI omitted at cap."},
+    {"priority": "P1", "id": "M7", "change": "Supplement external baseline nuance: ds003768 beats trainmean but deployable R2<0, eval-centered R2 positive only non-deployable, R13D feature-shift D_mean_error mechanism."},
+    {"priority": "P2", "id": "M8", "change": "Add scope limitation: no temporal decoder/calibrated predictor tested; calibration slopes near zero; ds007216 B720 unqualified; NeuroBOLT B720/B1440 discovery positive R2/r non-comparable/un-gated."},
+    {"priority": "P2", "id": "M9", "change": "Add Supp note linking Eq. (2) to R12B/R12F-B null-energy/paired-moment derivations; restricted-shift covariance approximate; fixed-V exactness does not transfer to estimated denominators/adaptive CV."}
+  ],
+  "ranked_minimal_experiments": [
+    {"rank": 1, "id": "E1", "experiment": "20-30 predeclared historical F1 Adaptive CV-only seeds on ds007216 B360 existing caches", "compute_estimate": {"cpu_core_h": [0.55, 0.88], "wall_min_8_workers": [4.1, 6.3], "verification_core_h": [0.1, 0.2], "gpu_h": 0.0, "downloads_bytes": 0}, "authorization": "existing caches + predeclared seeds; separate authorization; no new extraction/model"},
+    {"rank": 2, "id": "E2", "experiment": "Re-score P6-B1/P6-C/P6-D NeuroBOLT discovery B360/B720/B1440 predictions under four-criterion gate with zero/trainmean baseline CIs", "compute_estimate": {"reuse_estimate_cpu_core_h": [0.2, 1.0], "refit_fallback_cpu_core_h": 8.0, "refit_gpu_h": 0.2, "downloads_bytes": 0}, "authorization": "existing private artifacts/caches read-only; verify availability; separate authorization"},
+    {"rank": 3, "id": "E3", "experiment": "Supervision-budget-matched top-k ROI sensitivity (rank ROIs using only allocated N3/N6/N9 training participants, nested)", "compute_estimate": {"cpu_core_h": [1.0, 3.0], "gpu_h": 0.0, "downloads_bytes": 0}, "authorization": "existing ds007216 caches; new predeclared protocol; optional"},
+    {"rank": 4, "id": "E4", "experiment": "Train-only nested calibration/centering diagnostic on existing ds007216/NeuroBOLT B360 caches", "compute_estimate": {"cpu_core_h": [0.1, 0.5], "gpu_h": 0.0, "downloads_bytes": 0}, "authorization": "existing caches; new predeclared protocol; low priority"},
+    {"rank": 5, "id": "E5", "experiment": "Exhaustive balanced inner-CV partitions (all 280 N9 partitions/fixed participant set)", "compute_estimate": {"cpu_core_h_per_F1_seed": 2.7, "multiplier": 98.7, "gpu_h": 0.0, "downloads_bytes": 0}, "authorization": "existing caches; not minimal; defer"},
+    {"rank": "blocked", "id": "E6", "experiment": "Temporal decoder, larger-budget ds007216 B720, or new external cohort/NeuroBOLT locked test", "compute_estimate": {"status": "not authorized/blocked", "reason": "ds007216 B720 unqualified; locked test EXPOSED/unavailable; P7-A1a TECHNICAL_NO_GO; new data/model governance required"}, "authorization": "separate new protocol/data/licensing/resource approval"}
+  ],
+  "explicit_stop": "STOP after ICME-R20A; no experiments or manuscript edits executed."
+}
