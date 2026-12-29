@@ -1,0 +1,114 @@
+{
+  "schema": "pbb3c-protocol-v1-frozen",
+  "classification": "RETROSPECTIVE_DEVELOPMENT_ON_EXPOSED_WORKERS",
+  "base_head": "ecb635b6bbc01020d2db98b208c0bacccedf4630",
+  "official_dataset_pin": {
+    "name": "OpenPack",
+    "version": "v1.0.0",
+    "doi": "10.5281/zenodo.8145223",
+    "commit": "0485a97c508c74018320dfc3eb90a1b6bc2d7d54"
+  },
+  "references": [
+    "https://github.com/facebookresearch/ijepa",
+    "https://github.com/facebookresearch/jepa",
+    "OpenPack ATR-TSND151: atr01=R_wrist, atr02=L_wrist, atr03=R_upper_arm, atr04=L_upper_arm (~30.3-32.5 Hz, acc[g], gyro[deg/s], quat)"
+  ],
+  "authorized_roles": {
+    "visual_teacher_train": ["U0101", "U0102", "U0104"],
+    "unlabeled_imu_ssl": ["U0106"],
+    "unlabeled_paired_anchors": ["U0109", "U0111"],
+    "exposed_eval_only": ["U0206", "U0208", "U0209"],
+    "forbidden_sealed": [
+      "U0103", "U0105", "U0107", "U0108", "U0110",
+      "U0201", "U0202", "U0203", "U0204", "U0205", "U0207", "U0210"
+    ],
+    "new_worker_labels_forbidden": true,
+    "u02_fitting_tuning_norm_forbidden": true,
+    "u02_visual_at_inference_forbidden": true
+  },
+  "provenance_limitations": [
+    "PoseWarper stage-2 external temporal receptive field remains EXTERNAL_PROVENANCE_UNAVAILABLE (ISS-05).",
+    "Retrospective development on already-exposed U02 workers (U0206/0208/0209); no population-level claims."
+  ],
+  "grid_and_sensors": {
+    "context_s": 3.0,
+    "primary_horizon_s": 3.0,
+    "secondary_horizon_s": 1.0,
+    "imu_grid_step_ms": 100,
+    "imu_channels": 41,
+    "imu_layout": "4 ATR sensors x (3 acc + 3 gyro + 4 quat) + 1 validity mask",
+    "imu_max_gap_ms": 500.0,
+    "visual_target": "R2 masked 12-d upper-body mean displacement in common body-relative coordinates",
+    "raw_frame_disjointness": "max(imu_ctx_raw_ts) < t_hi <= min(vis_fut_raw_ts)",
+    "causal_sync_note": "Strictly causal IMU context [t_lo, t_hi); zero future IMU or visual input features."
+  },
+  "budgets": {
+    "paired_budgets_nested": [64, 256, 1024, "full"],
+    "sampling": "Nested balanced block sampling across anchor workers (U0109, U0111) and sessions (S0100..S0500)",
+    "teacher_independence": "Visual teachers (E_phys, G_jepa_token) frozen from U0101/0102/0104 ONLY; zero anchor exposure"
+  },
+  "imu_backbone": {
+    "class": "MaskedTemporalTransformer",
+    "d_in": 41,
+    "d_model": 96,
+    "nhead": 4,
+    "num_layers": 2,
+    "dim_ff": 192,
+    "max_trainable_params": 1000000
+  },
+  "seeds": [42, 1027, 3407],
+  "epochs_anchor": 40,
+  "epochs_ssl": 30,
+  "alpha_grid_ridge": [0.1, 1.0, 10.0, 100.0, 1000.0],
+  "arms": [
+    "A_handcrafted_imu_ridge",
+    "A_static_quat_only_ridge",
+    "A_last_frame_imu_ridge",
+    "A_full_context_imu_ridge",
+    "B_rand_imu_encoder_probe",
+    "B_imu_ssl_mtr_probe",
+    "C_direct_paired_disp_native",
+    "C_direct_paired_disp_probe",
+    "D_inst_vis_align_probe",
+    "D_inst_vis_align_global_wrong",
+    "D_inst_vis_align_pose_matched_neg",
+    "E_vis_phys_future_distill_native",
+    "E_vis_phys_future_distill_probe",
+    "E_vis_phys_future_distill_global_wrong",
+    "E_vis_phys_future_distill_pose_matched_neg",
+    "F_vis_jepa_future_latent_probe",
+    "F_vis_jepa_future_latent_global_wrong",
+    "F_vis_jepa_future_latent_pose_matched_neg"
+  ],
+  "primary_controls_budgets": [256, "full"],
+  "temporal_controls": {
+    "n_reps": 50,
+    "kinds": ["frame_shuffle", "block5_shuffle", "last_frame_preserving_shuffle", "reversal"],
+    "evaluate_on": "U02 3s masked displacement MSE (IMU-only inference)"
+  },
+  "secondary_semantic_eval": {
+    "status": "SKIPPED_UNDER_FROZEN_ROLES",
+    "reason": "New training workers U0106/U0109/U0111 are strictly unlabeled (zero operation/action labels permitted); anchor-only semantic readout is undefined."
+  },
+  "mandatory_coverage_matrix": [
+    "task1_r2_masked_ridge_exact_parity_3s_6s_pose_neg",
+    "atr_visual_sync_audit_4_sensors_all_roles",
+    "strict_role_isolation_no_labels_no_sealed_no_u02_vis",
+    "independent_frozen_visual_teachers_U0101_0102_0104",
+    "nested_balanced_budgets_64_256_1024_full",
+    "arms_A_through_G_matched_backbone_3_seeds",
+    "temporal_controls_static_vs_dynamic_imu",
+    "per_worker_drop_and_paired_block_bootstrap",
+    "independent_verifier_clean_leaks_and_5_corruptions",
+    "private_checkpoints_and_receipts_retained"
+  ],
+  "hard_limits": {
+    "max_concurrent_gpus": 2,
+    "gpu_hours": 20.0,
+    "cpu_core_hours": 40.0,
+    "ram_gib_per_job": 32.0,
+    "new_private_gib": 8.0,
+    "cumulative_private_gib": 35.0,
+    "public_mb": 10.0
+  }
+}
