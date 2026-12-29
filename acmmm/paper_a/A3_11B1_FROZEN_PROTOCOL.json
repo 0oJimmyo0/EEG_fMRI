@@ -1,0 +1,64 @@
+{
+  "schema_version": "paper_a_a3_11b1_frozen_protocol_v1",
+  "status": "FROZEN_BEFORE_CLASSIFIER_OUTCOMES",
+  "date": "2026-12-29",
+  "branch": "codex/acmmm-audit",
+  "starting_head": "a3dea2fee8afbe13dc07fb0126bd3592643547bd",
+  "inputs": {
+    "v2_manifest": "acmmm-data/paper_a-a3_11b0/grid_pilot_blocks_v2.json",
+    "b0_pooled_features": "acmmm-data/paper_a-a3_11b0/features/v1/pooled_features.npz",
+    "b0_pooled_features_sha256": "5bbefbe2eb50262f87c219ad3d3eaabce8805fe2f13bd8b57ff1b7cae0cb5821",
+    "b0_seq_dir": "acmmm-data/paper_a-a3_11b0/features/v1/seq",
+    "mapping_audit_receipt": "acmmm/paper_a/receipts/A3_11B1_MAPPING_AUDIT_RECEIPT.json",
+    "b0_sp_early_truncated_recs": 10
+  },
+  "roles": {
+    "fit_speakers": ["s1", "s6", "s7", "s16", "s17", "s29"],
+    "dev_speakers": ["s13", "s18", "s28"],
+    "sealed_eval_speakers": ["s2", "s3", "s5", "s9", "s12", "s14", "s15", "s23", "s32", "s33"],
+    "fit_blocks": 60,
+    "dev_blocks": 18,
+    "fit_unique_recs": 480,
+    "dev_unique_recs": 144,
+    "fit_directed_pairs_per_target": 1920,
+    "dev_directed_pairs_per_target": 576
+  },
+  "targets": {
+    "cmd_mismatch": "y = 1 iff audio.cmd != video.cmd (balanced 50/50 per block & speaker)",
+    "col_mismatch": "y = 1 iff audio.col != video.col (balanced 50/50 per block & speaker)"
+  },
+  "training": {
+    "architecture_reference": "a3_8b_core.ArmModel (Encoder: Linear->GELU->Linear->GELU->LayerNorm, h=64)",
+    "optimizer": "AdamW(lr=0.001, weight_decay=1e-4, fused=True)",
+    "schedule": "full-batch deterministic, fixed 20 epochs, no dev-based tuning or early stopping",
+    "normalization": "fit-only per-modality mean/std computed strictly from 480 fit recordings",
+    "seeds": [42, 1027, 3407, 67, 666],
+    "primary_models": ["AUDIO_ONLY", "VIDEO_ONLY", "ADD2", "FUSE2"],
+    "matched_exposure": "Identical 1,920 directed fit ordered pairs per epoch across all 4 primary models"
+  },
+  "diagnostics_strictly_separate_from_primary": {
+    "timing_only_probes": "Ordered-pair [a_dur_s, v_dur_s, a_gap_s, v_gap_s, |a_dur-v_dur|, |a_gap-v_gap|] (no cmd/col/filename)",
+    "nuisance_only_probes": "Ordered-pair match indicators [m_prep, m_let, m_dig, m_adv] + fit-only one-hot (no cmd/col/filename)",
+    "word_classifiers": "Separate audio/video 4-class cmd & col probes (Linear & Encoder-MLP, fit-only supervision)",
+    "posterior_matching_privileged": "P(mismatch) = 1 - sum_c p_a(c) * p_v(c) from fit-only word classifiers",
+    "temporal_4bin_controls": "Fixed 4-bin temporal mean pooling from cached fp16 sequences (dim=3072) with matched ADD2_4BIN and FUSE2_4BIN"
+  },
+  "primary_aggregation": "speaker-macro mean over 3 dev speakers (s13, s18, s28), then mean over 5 seeds",
+  "primary_screening_gates_per_target": {
+    "fuse2_auroc_min": 0.80,
+    "fuse2_minus_add2_auroc_min": 0.10,
+    "fuse2_u_min_exclusive": 0.0,
+    "nuisance_or_timing_flag_auroc_gt": 0.60
+  },
+  "caps": {
+    "cpu_core_hours": 20.0,
+    "max_gpus": 2,
+    "gpu_type": "nvidia_rtx_a6000",
+    "max_gpu_hours": 5.0,
+    "additional_private_storage_gib": 3.0,
+    "no_downloads": true,
+    "no_installs": true,
+    "no_backbone_training": true,
+    "no_eval_access": true
+  }
+}

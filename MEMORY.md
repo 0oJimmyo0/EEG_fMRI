@@ -234,3 +234,11 @@
 - **Verified pilot & encoders:** 6-fit (`s1,s6,s7,s16,s17,s29`) / 3-dev (`s13,s18,s28`) / 10-eval-sealed; `4.047 GiB` GRID (`681.6 MiB` selective HTTP Range audio, zero eval bytes); `wav2vec2-base-960h` (`8aa76ab2...`, Apache-2.0) + `auto_avsr` `vsr_trlrs3_base.pth` (MD5 `c00a7749...`, LRS3-terms caveat). `v2` blocks: fit `60/480` (`7/240`), dev `18/144` (`1/36`), exact `<=0.03` (R4 `56/800-4/100=3/100=0.03` IEEE-754 note corrected in new outputs).
 - **Extraction & verification:** `624/624` (`0` fail, `0` nonfinite, `window_margin=0`, `right_overshoot_max_ms=0.0`, `113.86s`, `1.14 GiB` A6000), replay exact `0.0/0.0` (12 recs), `7/7` exact-reason mutations rejected, `eval_media_absent_verified=true`.
 - **Artifacts:** `acmmm/paper_a/A3_11B0_{REPORT.md,FROZEN_SPEC.json}`, `a3_11b0_*.{py,sbatch}`, `receipts/A3_11B0_*.json`.
+
+## A3-11B1 — GRID Accessibility Pilot (2026-12-29)
+- **Status:** `A3_11B1_MAPPING_AUDIT_VERIFIED_WITH_B0_SP_TRUNCATION_NOTE` / `A3_11B1_TRAIN_COMPLETE` / `A3_11B1_VERIFY_VERIFIED` (starting HEAD `a3dea2fee8afbe13dc07fb0126bd3592643547bd`). **STOP after A3-11B1.**
+- **Mapping & hygiene:** `9/9` pilot speakers uniquely mapped `1,000/1,000`, `624/624` labels/codes/V2 timestamps exact (`max_ts_err=0.0`). Caught `10/624` (`1.60%`) B0 `'sp'` early-truncated recs (`8` fit, `2` dev; zero overshoot/leakage; fix before full cohort).
+- **Primary gates (negative preserved, no tuning):** `cmd_mismatch` **FAIL (0/3)**: `FUSE2 AUROC=0.5548`, `d=+0.0573`, `U=-0.0857`. `col_mismatch` **FAIL (2/3)**: `FUSE2 AUROC=0.6797`, `d=+0.1831`, `U=+0.0287`. Unimodal/ADD2 chance (`0.497–0.500`); timing/nuisance probes `<0.60`.
+- **Diagnosis:** `wav2vec2-base-960h` mean-pooled audio bottleneck (`cmd 35.7–36.3%`, `col 55.1–58.1%` 4-class dev acc vs video `87–91%`); privileged `PM_mlp` caps at `0.6024`/`0.7779`; `4-bin` increases overfitting (`tr 0.997–0.998`).
+- **Verification:** `max_metric_err=0.0`, `seed=42` replay `0.0` (`28` arrays), `7/7` exact-reason mutations rejected; `5.92s` A6000, `804 KiB` private.
+- **Artifacts:** `acmmm/paper_a/A3_11B1_{REPORT.md,FROZEN_PROTOCOL.json}`, `a3_11b1_*.{py,sbatch}`, `receipts/A3_11B1_*.json`.
