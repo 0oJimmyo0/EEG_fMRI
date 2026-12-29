@@ -69,10 +69,10 @@ R16A = P / "icme_r16a"
 R16D = P / "icme_r16d"
 R19B0 = P / "icme_r19b0"
 R20C = P / "icme_r20c"
-R21B = P / "icme_r21b"
+R21C = P / "icme_r21c"
 FIG_DIR = HERE / "figures"
 FIG_DIR.mkdir(parents=True, exist_ok=True)
-R21B.mkdir(parents=True, exist_ok=True)
+R21C.mkdir(parents=True, exist_ok=True)
 
 # Muted slate/stone palette matched to figures/fig1_mechanism.pdf (grayscale-safe)
 INK = "#2C3A40"
@@ -148,9 +148,9 @@ def make_fig2(data_out: dict) -> None:
         if s["support"] >= 0.95:
             ge95_by[s["pref"]] += 1
 
-    fig = plt.figure(figsize=(FIG_W, 2.42))
+    fig = plt.figure(figsize=(FIG_W, 2.56))
     gs = fig.add_gridspec(1, 3, width_ratios=[1.02, 1.25, 1.25], wspace=0.27,
-                          left=0.055, right=0.992, bottom=0.16, top=0.865)
+                          left=0.055, right=0.992, bottom=0.155, top=0.785)
 
     # ---- Panel A: historical allocation curves ----
     ax = fig.add_subplot(gs[0, 0])
@@ -220,24 +220,21 @@ def make_fig2(data_out: dict) -> None:
     ax.bar(xb, supports, width=0.78, color=cols, edgecolor=INK, linewidth=0.30, zorder=3)
     ax.axhline(0.95, color=INK, linestyle="--", linewidth=0.95, zorder=5)
     ax.set_xlim(-0.8, 30.8)
-    ax.set_ylim(0.0, 1.42)
+    ax.set_ylim(0.0, 1.0)
+    ax.set_yticks([0.0, 0.2, 0.4, 0.6, 0.8, 1.0])
     ax.set_xticks([0, 4, 9, 14, 19, 24, 29], ["1", "5", "10", "15", "20", "25", "30"])
     ax.set_xlabel("30 CV-only designs (same order)")
     ax.set_ylabel("Winner bootstrap support")
     ax.set_title("C. Conditional support", loc="left", pad=6)
-    ax.text(0.02, 0.985,
-            f"Dashed: retrospective 95% cutoff\n"
-            f"≥95%: {ge95_by['N6']} N6, {ge95_by['N9']} N9 "
-            f"({prefs['N6'] - ge95_by['N6']} N6 below)",
-            transform=ax.transAxes, ha="left", va="top", fontsize=5.7,
-            color=INK, bbox=dict(boxstyle="round,pad=0.22", facecolor="white",
-                                 edgecolor=DIVIDER, linewidth=0.5, alpha=0.92))
-    ax.text(0.985, 0.985,
-            f"Historical seed\n(separate):\n{100*hist_support:.1f}%",
-            transform=ax.transAxes, ha="right", va="top", fontsize=5.6,
-            color=STONE_DARK,
-            bbox=dict(boxstyle="round,pad=0.22", facecolor="white",
-                      edgecolor=DIVIDER, linewidth=0.5, alpha=0.92))
+    ax.text(
+        0.995, 1.33,
+        f"Dashed: retrospective 95% cutoff; ≥95%: {ge95_by['N6']} $N_6$, {ge95_by['N9']} $N_9$\n"
+        f"{prefs['N6'] - ge95_by['N6']} $N_6$ below cutoff; historical {100*hist_support:.1f}% (separate)",
+        transform=ax.transAxes, ha="right", va="top", fontsize=5.2,
+        color=INK, clip_on=False,
+        bbox=dict(boxstyle="round,pad=0.20", facecolor="white",
+                  edgecolor=DIVIDER, linewidth=0.5, alpha=0.92),
+    )
 
     fig.savefig(FIG_DIR / "fig2_stability_vs_design.pdf")
     fig.savefig(FIG_DIR / "fig2_stability_vs_design.svg")
@@ -308,7 +305,7 @@ def make_fig3(data_out: dict) -> None:
     ax.set_xticks(xa, [t for t, _ in terms])
     ax.set_ylim(-0.00145, 0.00475)
     ax.set_ylabel(r"Contribution to $\Delta G$")
-    ax.set_title(r"A. $\Delta G$: energy vs alignment", loc="left", pad=6)
+    ax.set_title("A. Energy decomposition", loc="left", pad=6)
     ax.legend(handles=[Patch(facecolor=SLATE_DARK, edgecolor=INK, label="Energy"),
                        Patch(facecolor=STONE_DARK, edgecolor=INK, hatch="//", label="Alignment")],
               frameon=False, loc="upper right", bbox_to_anchor=(0.99, 0.84),
@@ -330,14 +327,14 @@ def make_fig3(data_out: dict) -> None:
         ax.plot([0, 1], [d_orig[i], d_rest[i]], color=col, marker=mk, linestyle=ls,
                 linewidth=1.25, markersize=4.2, markeredgecolor=INK,
                 markeredgewidth=0.4, zorder=3,
-                label=("Joint" if is_joint and i == 3 else ("Alloc.-only" if (not is_joint) and i == 0 else None)))
+                label=("Joint" if is_joint and i == 3 else ("Allocation-only" if (not is_joint) and i == 0 else None)))
     ax.text(0.58, 0.985, "6/6 increase", transform=ax.transAxes, ha="center", va="top",
             fontsize=6.4, color=SLATE_DARK, fontweight="bold")
-    ax.set_xticks([0, 1], ["Original\n($k=0$)", "Restricted\navg. $k=9..111$"])
+    ax.set_xticks([0, 1], ["Original", "Restricted"])
     ax.set_xlim(-0.22, 1.22)
     ax.set_ylim(ymin_b, ymax_b)
-    ax.set_ylabel(r"Interaction $D=\Delta G_{F1}-\Delta G_{C1}$")
-    ax.set_title(r"B. Shifted interaction $D$", loc="left", pad=6)
+    ax.set_ylabel(r"Interaction $D$")
+    ax.set_title("B. Interaction under shifts", loc="left", pad=6)
     ax.legend(frameon=True, facecolor="white", edgecolor=DIVIDER, framealpha=0.92,
               loc="upper left", fontsize=5.7, handlelength=1.5, borderpad=0.25,
               labelspacing=0.2)
@@ -363,14 +360,14 @@ def make_fig3(data_out: dict) -> None:
     for i, v in enumerate(vals_c):
         ax.text(xc[i], ci_hi[i] + 0.00013, f"{v:+.5f}", ha="center", va="bottom",
                 fontsize=5.9, fontweight="bold")
-    ax.text(0.97, 0.98, "All 95% CIs cross zero\n$C_1$ share 89.0% (descriptive)",
+    ax.text(0.97, 0.98, "All 95% CIs cross zero",
             transform=ax.transAxes, ha="right", va="top", fontsize=5.7,
             bbox=dict(boxstyle="round,pad=0.23", facecolor=STONE_LIGHT,
                       edgecolor=DIVIDER, linewidth=0.55))
     ax.set_xticks(xc, [r"$\delta D$", r"$\delta F_1$", r"$-\delta C_1$"])
     ax.set_ylim(-0.00065, 0.00475)
-    ax.set_ylabel(r"Restricted-shift change")
-    ax.set_title(r"C. $\delta D=\delta F_1-\delta C_1$ (95% CI)", loc="left", pad=6)
+    ax.set_ylabel("Change in $D$")
+    ax.set_title("C. Shift-induced change", loc="left", pad=6)
 
     # ---- Panel D: Pearson |D^(r)| attenuation vs signed cancellation ----
     ax = fig.add_subplot(gs[1, 1])
@@ -389,11 +386,10 @@ def make_fig3(data_out: dict) -> None:
     ax.set_xlim(1e-5, 3.2e-2)
     ax.set_ylim(-0.55, 2.55)
     ax.set_xlabel(r"Magnitude of Pearson contrast $|D^{(r)}|$ (log scale)")
-    ax.set_title(r"D. Temporal correlation: attenuation vs cancellation", loc="left", pad=6)
+    ax.set_title("D. Correlation collapse", loc="left", pad=6)
     ax.text(0.985, 0.04,
             f"individual: −{attenuation_pct:.1f}%\n"
-            f"signed avg: −{cancellation_pct:.1f}% vs orig.\n"
-            f"−{beyond_attenuation_pct:.1f}% beyond individual",
+            f"signed avg: −{cancellation_pct:.1f}% vs original",
             transform=ax.transAxes, ha="right", va="bottom", fontsize=5.6,
             color=INK,
             bbox=dict(boxstyle="round,pad=0.22", facecolor="white",
@@ -453,9 +449,9 @@ def make_fig4(data_out: dict) -> None:
 
     def _clean_arm(name: str) -> str:
         return {
-            "A": "A",
-            "C_rho0.01": r"$C_{\mathrm{df}}$",
-            "fixed_norm100": r"$F_{100}$",
+            "A": "Adaptive",
+            "C_rho0.01": "Matched-df",
+            "fixed_norm100": "Fixed-100",
             "CV_1SE": "CV-1SE",
         }.get(name, name)
 
@@ -479,20 +475,24 @@ def make_fig4(data_out: dict) -> None:
                     xerr=[[d["G69_x"] - d["G69_x_lo"]], [d["G69_x_hi"] - d["G69_x"]]],
                     fmt="o", color=SLATE_DARK, markeredgecolor=INK, markeredgewidth=0.4,
                     markersize=4.0, elinewidth=0.95, capsize=2.2, zorder=4,
-                    label="Adaptive $A$" if i == 0 else None)
+                    label="Adaptive CV" if i == 0 else None)
         ax.errorbar([d["G69_y"]], [yk + off],
                     xerr=[[d["G69_y"] - d["G69_y_lo"]], [d["G69_y_hi"] - d["G69_y"]]],
                     fmt="s", color=TERRA, markeredgecolor=INK, markeredgewidth=0.4,
                     markersize=3.8, elinewidth=0.95, capsize=2.2, zorder=4,
-                    label=r"Matched df $C_{\mathrm{df}}$" if i == 0 else None)
-    ax.set_yticks(row_y, ["F1 ordered\n19 ch", "F2 ordered\n19 ch", "F1 bridge\n26 ch", "F2 bridge\n26 ch"],
+                    label="Matched df" if i == 0 else None)
+    ax.set_yticks(row_y, ["CBraMod\nprimary", "LaBraM\nprimary", "CBraMod\nbridge", "LaBraM\nbridge"],
                   fontsize=6.1)
     ax.invert_yaxis()
     ax.set_xlim(-0.0148, 0.0199)
-    ax.set_ylim(4.05, -0.92)
+    ax.set_ylim(4.15, -0.92)
     ax.set_xticks([-0.01, 0.0, 0.01], ["−0.01", "0", "+0.01"])
     ax.set_xlabel(r"$G_{69}=\mathrm{NMSE}_{N6}-\mathrm{NMSE}_{N9}$")
     ax.set_title("A. Real B1440 $G_{69}$", loc="left", pad=6)
+    ax.text(0.02, 0.015, "← favors N6", transform=ax.transAxes, ha="left", va="bottom",
+            fontsize=5.4, color=STONE_DARK)
+    ax.text(0.98, 0.015, "favors N9 →", transform=ax.transAxes, ha="right", va="bottom",
+            fontsize=5.4, color=STONE_DARK)
     ax.legend(frameon=False, loc="upper center", bbox_to_anchor=(0.50, 1.005),
               ncol=2, fontsize=5.3, handlelength=1.0, handletextpad=0.3,
               columnspacing=0.8, borderpad=0.1)
@@ -506,42 +506,33 @@ def make_fig4(data_out: dict) -> None:
     for r in syn_rows:
         dag = "†" if r["mechanism_class"] == "feature_offset_dependent" else ""
         if r["teacher"] == "common_balanced":
-            head = "Balanced str.\n"
+            head = "Balanced strong"
         elif r["snr_stratum"] == "moderate":
-            head = "Planted mod.\n"
+            head = "CBraMod-planted mod."
         else:
-            head = "Planted str.\n"
-        pair_labels.append(f"{head}{_clean_arm(r['arm_a'])} vs {_clean_arm(r['arm_b'])}{dag}")
+            head = "CBraMod-planted strong"
+        pair_labels.append(f"{head}\n{_clean_arm(r['arm_a'])} vs {_clean_arm(r['arm_b'])}{dag}")
     ax.axvline(0.0, color=INK, linewidth=0.8, linestyle="--", zorder=2)
-    off_dy = 0.14
     for i, r in enumerate(syn_rows):
         ga_o, gb_o = float(r["ga_orig"]), float(r["gb_orig"])
-        ga_f, gb_f = float(r["ga_offset"]), float(r["gb_offset"])
-        ax.plot([ga_o, gb_o], [i - off_dy, i - off_dy], color=INK, linewidth=1.15, zorder=3)
-        ax.scatter([ga_o], [i - off_dy], color=SLATE_DARK, edgecolor=INK, s=25,
+        ax.plot([ga_o, gb_o], [i, i], color=INK, linewidth=1.15, zorder=3)
+        ax.scatter([ga_o], [i], color=SLATE_DARK, edgecolor=INK, s=27,
                    linewidths=0.5, marker="o", zorder=4,
-                   label=r"Orig. $G_a$" if i == 0 else None)
-        ax.scatter([gb_o], [i - off_dy], color=TERRA, edgecolor=INK, s=27,
+                   label="Probe a" if i == 0 else None)
+        ax.scatter([gb_o], [i], color=TERRA, edgecolor=INK, s=29,
                    linewidths=0.5, marker="s", zorder=4,
-                   label=r"Orig. $G_b$" if i == 0 else None)
-        ax.plot([ga_f, gb_f], [i + off_dy, i + off_dy], color=STONE_DARK, linewidth=0.9,
-                linestyle=":", zorder=2)
-        ax.scatter([ga_f], [i + off_dy], facecolors="white", edgecolors=SLATE_DARK, s=22,
-                   linewidths=1.0, marker="o", zorder=4,
-                   label=r"Offset-rem. $G_a$" if i == 0 else None)
-        ax.scatter([gb_f], [i + off_dy], facecolors="white", edgecolors=TERRA, s=24,
-                   linewidths=1.0, marker="s", zorder=4,
-                   label=r"Offset-rem. $G_b$" if i == 0 else None)
-    ax.set_yticks(y_syn, pair_labels, fontsize=6.0)
+                   label="Probe b" if i == 0 else None)
+    ax.set_yticks(y_syn, pair_labels, fontsize=5.9)
     ax.invert_yaxis()
+    ax.set_ylim(5.55, -0.55)
     ax.set_xlim(-0.0135, 0.0535)
     ax.set_xticks([-0.01, 0.0, 0.02, 0.04], ["−0.01", "0", "+0.02", "+0.04"])
     ax.set_xlabel(r"Endpoint gain $G=\mathrm{NMSE}_{N3}-\mathrm{NMSE}_{N9}$")
     ax.set_title("B. Synthetic strict reversals", loc="left", pad=6)
     ax.legend(frameon=True, facecolor="white", edgecolor=DIVIDER, framealpha=0.94,
               loc="center right", bbox_to_anchor=(0.995, 0.54),
-              fontsize=5.0, handletextpad=0.3, labelspacing=0.16,
-              borderpad=0.22, ncol=2, columnspacing=0.65, handlelength=1.0)
+              fontsize=5.2, handletextpad=0.3, labelspacing=0.18,
+              borderpad=0.22, handlelength=1.0)
 
     # ---- Panel C: directional relative regret ----
     ax = ax_c
@@ -549,9 +540,9 @@ def make_fig4(data_out: dict) -> None:
     rab = [100.0 * float(r["rel_min_ab_orig"]) for r in syn_rows]
     rba = [100.0 * float(r["rel_min_ba_orig"]) for r in syn_rows]
     b1 = ax.barh(y_syn - 0.17, rab, height=0.32, color=SLATE_MID, edgecolor=INK,
-                 linewidth=0.4, label=r"Choose $N_a^*$ ($b$)", zorder=3)
+                 linewidth=0.4, label=r"$a\to b$", zorder=3)
     b2 = ax.barh(y_syn + 0.17, rba, height=0.32, color=STONE_LIGHT, edgecolor=INK,
-                 linewidth=0.45, hatch="///", label=r"Choose $N_b^*$ ($a$)", zorder=3)
+                 linewidth=0.45, hatch="///", label=r"$b\to a$", zorder=3)
     for bar, v in list(zip(b1, rab)) + list(zip(b2, rba)):
         if v >= 5.0:
             ax.text(v + 0.18, bar.get_y() + bar.get_height() / 2.0, f"{v:.2f}%",
@@ -564,8 +555,8 @@ def make_fig4(data_out: dict) -> None:
     ax.tick_params(axis="y", left=False, labelleft=False)
     ax.legend(frameon=True, facecolor="white", edgecolor=DIVIDER, framealpha=0.92,
               loc="center right", bbox_to_anchor=(0.995, 0.50),
-              fontsize=4.6, handletextpad=0.22, borderpad=0.16,
-              labelspacing=0.14)
+              fontsize=5.0, handletextpad=0.25, borderpad=0.18,
+              labelspacing=0.16)
 
     fig.savefig(FIG_DIR / "fig4_synthetic_reversals.pdf")
     fig.savefig(FIG_DIR / "fig4_synthetic_reversals.svg")
@@ -589,7 +580,7 @@ def make_fig4(data_out: dict) -> None:
 
 
 def make_review_sheet() -> None:
-    tmp = R21B / "_tmp_preview"
+    tmp = R21C / "_tmp_preview"
     tmp.mkdir(parents=True, exist_ok=True)
     f1_png = tmp / "fig1_mech_sheet.png"
     subprocess.run(
@@ -612,14 +603,14 @@ def make_review_sheet() -> None:
     for im in imgs:
         sheet.paste(im, (pad, y_cur))
         y_cur += im.height + pad
-    sheet.save(HERE / "R21B_VISUAL_REVIEW_SHEET.png")
+    sheet.save(HERE / "R21C_VISUAL_REVIEW_SHEET.png")
     subprocess.run(["rm", "-rf", str(tmp)], check=True)
 
 
 def main() -> int:
     data_out = {
-        "schema": "icme-r21b-figure-data-v1",
-        "stage": "ICME-R21B",
+        "schema": "icme-r21c-figure-data-v1",
+        "stage": "ICME-R21C",
         "sources": {
             "fig2": ["pilot/transfer/icme_r16a/FIG1_F1_ALLOC_CURVES.csv",
                      "pilot/transfer/icme_r20c/R20C_DS007216_PER_SEED.csv",
@@ -635,11 +626,11 @@ def main() -> int:
     make_fig2(data_out)
     make_fig3(data_out)
     make_fig4(data_out)
-    (R21B / "R21B_FIGURE_DATA.json").write_text(
+    (R21C / "R21C_FIGURE_DATA.json").write_text(
         json.dumps(data_out, indent=2, sort_keys=True) + "\n", encoding="utf-8"
     )
     make_review_sheet()
-    print("[r21b] Rendered fig2, fig3, fig4 (PDF/SVG/PNG) + R21B_VISUAL_REVIEW_SHEET.png")
+    print("[r21c] Rendered fig2, fig3, fig4 (PDF/SVG/PNG) + R21C_VISUAL_REVIEW_SHEET.png")
     return 0
 
 

@@ -1,3 +1,13 @@
+## Current Stage: ICME-R21C COMPLETE (2026-12-29)
+- **Status:** `TECHNICAL_CORRECTIONS_FINAL_POLISH_VERIFIED` (**Explicit STOP after ICME-R21C; no new experiments/fitting/scoring/GPU/downloads/private-data access**)
+- **Starting HEAD:** `f4028a26bb0cb7be8e3595c10a84043d6bbb0e73`.
+- **P0 corrections:** Eq.(3) verified against R12B/S4, definitions of m/q/L_lambda/M_lambda added, incorrect "shrinkage raises null energy" removed and replaced by nonzero design-/penalty-dependent null-energy explanation with fixed-V/target-independent-lambda caveats (plus independent numeric matrix fixture); abstract/RQ2/Discussion distinguish shift-invariant prediction energy from alignment-driven delta-D; 0/9 qualified as original nine designs and expanded 5/30 N9 kept separate; useful disagreement defined as distinct preferences AND all available allocation gates passed; Fig.2B-C/Fig.3B references corrected to actual designs.
+- **Writing/visual:** abstract 138 words with no internal dataset/arm/budget notation; intro/related gap strengthened; RQ1-RQ3 lead with findings; RQ3/Discussion simplified with inventories/duplicates/PCA/seed IDs moved to supplement; synthetic construction briefly explained in main; Fig.1 byte-identical; Fig.2C 0-1 axis with outside annotations; Fig.3 simplified; Fig.4 encoder names/direction labels/simplified legends with offset-removal sensitivity moved to Supplement S5; Table1 shortened with ragged-right columns, Table2 retained; Discussion/Limitations complete on page5 (no orphaned text on page6).
+- **Build/verification:** main **6 pages**, supplement **9 pages**; clean official-template build zero warnings/overfull/undefined; US Letter, embedded fonts, 0 Type3/raster, anonymous; all pages/figures inspected; `pilot/transfer/icme_r21c/r21c_verify.py` **35/35 PASS** (`R21C_INDEPENDENT_VERIFICATION.json`, 35-row ledger); ZIP clean-built 6+9.
+- **Deliverables:** `paper/icme2027/{main.tex,supplement.tex,main_anonymous_icme2027.pdf,supplement_anonymous_icme2027.pdf,overleaf_icme2027_r21c.zip,R21C_VISUAL_REVIEW_SHEET.png,render_r21b_figures.py,figures/fig{2,3,4}*}`; `pilot/transfer/icme_r21c/*`; legacy `render_r19a_figures.py` user edits preserved unstaged. Scoped changes committed/pushed `codex/t0-transfer`; remote HEAD verified. **STOP after ICME-R21C.**
+
+---
+
 ## Current Stage: ICME-R21B COMPLETE (2026-12-29)
 - **Status:** `MANUSCRIPT_FIGURES_TABLES_REVISED_BUILT_VERIFIED` (**Explicit STOP after ICME-R21B; no new experiments/fitting/scoring/GPU/downloads/private-data access**)
 - **Starting HEAD:** `3a0988e18be50e82fd3493fa74749f2db539f70b`.
