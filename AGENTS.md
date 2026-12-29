@@ -1,6 +1,10 @@
 # EEG-fMRI repository execution rules
 
-## Current PB-B3A status (COMPLETE_VERIFIED; STOP after PB-B3A; no redirection)
+## Current PB-B3A-R1 status (COMPLETE_VERIFIED; STOP after PB-B3A-R1)
+
+- **PB-B3A-R1 — Corrected Mechanism ID & Prior Suppression Audit:** Freeze `186ba181...`; PB-B3A (`e44483ed...`) preserved. Slurm `15573044` `0:0` (`09:24`, `0.150` core-h, `0.87 GiB`, `0` GPU). Fail-closed zero-import verifier **`9/9 PASSED`** (corruption tests caught). Complete-dataset mutation test `0.0` × 3 workers; leaky positive ctrl caught (`6.8783`). `591→567` `B-excl` reconciled (`24` = `fail_regA_box_start`; `66.55%` prev-op). **`S1 regC` has `0` `op 1000` rows → uniform prior; `only_op1000 (n=65)` drives `45.0/45.5` fractional gains & `65/65` flips (`without_op1000`: `0` flips, `dT1=0.0000`; `51` in `U0209`).** Prior suppression separates margin suppression (`5.55 vs 0.27` nats at `λ=1`; `λ=0` visual-only beats intercept **`0.4210 vs 0.1398`**) from overconfident prior scale (frozen `λ=1→0.5` drops **LL `1.5329→0.8988`**). `100` train shuffles: `LL p=1.000`, `Top-1 p=0.069` n.s. CPU `~0.35/30.0` core-h, new priv `<1 MiB`. **STOP after PB-B3A-R1.**
+
+## Prior PB-B3A status (COMPLETE_VERIFIED; preserved; superseded by PB-B3A-R1)
 
 - **PB-B3A — Physical Predictive Evidence Identification:** Freeze `8c9089e0...`; PB-B2C (`984f1766...`) preserved. Slurm `15572792` `0:0` (`03:04`, `0.046` core-h, `0.87 GiB`, `0` GPU). Verifier **`7/7 PASSED`**. Nested cross-fit leakage fix verified (**mutation diff `0.0` exact**); `16/16` S1 `700→700` are `null_separated`; `B-excl` raw slots `63.96%` prev-op. **Attribution proves `visual_residual_F0` `+50/-1` Top-1 gain is `100%` `prior_top_tie` (`n=67`; `unique_max +0/-0`) AND `100%` `U0209` (`drop_U0209 +0/-1`).** Zero-visual `prior_hist_resid` matches `Top-1=0.8498` & beats `MRR=0.8884`. Inf shuffle (`5×1000`): `regC Top-1 p=1.0000`, tiny `LL 1.5329 vs 1.5336 (p=0.0060)`; `regB LL p=0.2138` n.s. CPU `~0.11/20.0` core-h, new priv `<1 MiB`. **STOP after PB-B3A.**
 

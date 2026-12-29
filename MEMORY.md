@@ -1,6 +1,12 @@
 # MEMORY.md — ACM MM Paper B (`codex/acmmm-robust-fusion`)
 
-## Current PB-B3A status — COMPLETE_VERIFIED (STOP after PB-B3A; no redirection)
+## Current PB-B3A-R1 status — COMPLETE_VERIFIED (STOP after PB-B3A-R1)
+
+- **Freeze, fixes & fail-closed verify (`9/9 PASSED`, zero prod imports):** Freeze `186ba181...`; PB-B3A (`e44483ed...`) preserved. Complete-dataset outer-fold mutation test **`0.0` exact × 3 workers**; positive-control leaky injection **caught (`diff=6.8783`)**. `591→567` `B-exclusive` reconciled (all `24` = `fail_regA_box_start`; eligible slots `66.55%` prev-op / `33.22%` cur-op). `64/64` arms KKT OK. Deliberate corruption tests caught. Slurm `15573044` `0:0` (`09:24`, `0.150` core-h, `0.87 GiB`, `0` GPU).
+- **`op 1000` smoking gun & exact fractional attribution (`err=0.0e+00`):** `S1 regC` has **`0` examples of `cur_op==1000`**, so the prior outputs exact uniform `1/10` (`margin=0.0`) on all `65` U02 `op 1000` rows (`U0209:51`, `800:50, 900:13, 700:2`). **`only_op1000 (n=65)`: `gain=45.0, loss=1.5, flips=65`**; **`without_op1000 (n=1852)`: `gain=0.5, loss=0.5, flips=0, dT1=0.0000`**; `only_op1000_U0209_tie (n=51)`: `gain=45.0, loss=0.1`.
+- **Prior suppression (`λ∈{0,.25,.5,.75,1}`, `C∈{.001..100}`) & 100 training shuffles:** At `λ=1.0`, prior margin (`5.55` nats) swamps visual (`0.27` nats, `vis>margin` on `3.5%`). At `λ=0.0` (visual-only), visual **beats intercept-only (`0.4210 vs 0.1398` Top-1)**. Softening frozen `λ=1→0.5` drops **LL `1.5329→0.8988` (`-0.6341`)** and Brier **`0.3108→0.3022`** keeping `Top-1=0.8503`! `100` training shuffles: `LL p=1.0000`, `Top-1 p=0.0693` n.s. Informative multi-succ groups: `635/1917` (`33.1%`, `23` groups). CPU `~0.35/30.0` core-h, new priv `<1 MiB`. **STOP after PB-B3A-R1.**
+
+## Prior PB-B3A status — COMPLETE_VERIFIED (preserved; superseded by PB-B3A-R1)
 
 - **Freeze, nested fix & verify (`7/7 PASSED`, zero prod imports):** Freeze `8c9089e0...`; PB-B2C (`984f1766...`) preserved. Errata (`ERR-B3A-01..03`): nested cross-fitting strictly inside outer LOWO folds (**mutation invariance `0.0` exact**); **16/16 S1 `700→700` transitions are `null_separated` (`0` genuine contiguous)**; `B-exclusive` raw `op1hz` slots are `63.96%` immediately preceding op / `33.78%` current op. Slurm `15572792` `0:0` (`03:04`, `0.046` core-h, `0.87 GiB`, `0` GPU).
 - **Smoking-gun residual attribution (`regC_h3 + cur_h1 + F0`):** PB-B2C's `visual_residual_F0` Top-1 jump (`0.8276 → 0.8503`, `+50/-1`) is **`100%` tie-dependent (`50/50` on `prior_top_tie n=67`; `unique_max n=1850` is `+0/-0`)** AND **`100%` `U0209`-dependent (`50/50` in `U0209`; `drop_U0209` is `+0/-1`, `dT1=-0.0011`)**! Zero-visual `prior_hist_resid` hits `Top-1=0.8498` and **beats** `MRR=0.8884` (`vs 0.8767`).

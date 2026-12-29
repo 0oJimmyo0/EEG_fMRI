@@ -1,4 +1,15 @@
-# PROGRESS_TRACKER.md — ACM MM Paper B PB-B3A (COMPLETE_VERIFIED; STOP after PB-B3A)
+# PROGRESS_TRACKER.md — ACM MM Paper B PB-B3A-R1 (COMPLETE_VERIFIED; STOP after PB-B3A-R1)
+**Stage:** PB-B3A-R1 corrected mechanism identification & procedural-prior suppression audit (PB-B3A preserved).
+**Status:** **PB_B3AR1_COMPLETE_VERIFIED** (**`9/9 PASSED`**, fail-closed zero-import); freeze `186ba181...`; Slurm `15573044` `0:0`.
+| Task | Required work | Status | Evidence |
+|---|---|---|---|
+| 1. Verification & 64 arms | Complete-dataset mutation test + leaky ctrl; `591→567`; frac attr; `64` arms | COMPLETE | `0.0` × 3 wks; leaky diff `6.8783`; `24` = `box_start`; `64/64` KKT OK; `err=0.0` |
+| 2. Operation `1000` audit | Inspect source/target `op 1000` & with/without sensitivities | COMPLETE | `S1 regC=0`; `only_op1000 (n=65)`: `gain=45.0, flips=65`; `without_op1000`: `0` flips |
+| 3. Prior suppression | `λ∈{0,.25,.5,.75,1}`, `C∈{.001..100}`, retrained & frozen | COMPLETE | `λ=0`: `0.4210 vs 0.1398`; frozen `λ=1→0.5`: LL `1.5329→0.8988` (`-0.6341`) |
+| 4–5. Shuffles & verify | `100` train shuffles; group info; fail-closed verifier + corruption tests | COMPLETE | `LL p=1.000, T1 p=0.069`; **`9/9 PASSED`**; CPU `~0.35/30.0` core-h, RSS `0.87 GiB` |
+
+---
+# PROGRESS_TRACKER.md — ACM MM Paper B PB-B3A (COMPLETE_VERIFIED; preserved; superseded by PB-B3A-R1)
 **Stage:** PB-B3A physical predictive evidence identification (residual mechanism audit; PB-B2C preserved).
 **Status:** **PB_B3A_COMPLETE_VERIFIED** (**`7/7 PASSED`**, zero prod imports); freeze `8c9089e0...`; Slurm `15572792` `0:0`.
 | Task | Required work | Status | Evidence |
