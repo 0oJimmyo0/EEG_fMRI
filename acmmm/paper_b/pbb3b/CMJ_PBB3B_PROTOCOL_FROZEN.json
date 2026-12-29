@@ -1,0 +1,79 @@
+{
+  "schema": "pbb3b-protocol-v1-frozen",
+  "classification": "RETROSPECTIVE_DEVELOPMENT_ON_EXPOSED_WORKERS",
+  "base_head": "fe73a281341f162a18573c07615395da83660f49",
+  "official_dataset_pin": {
+    "name": "OpenPack",
+    "version": "v1.0.0",
+    "doi": "10.5281/zenodo.8145223",
+    "commit": "0485a97c508c74018320dfc3eb90a1b6bc2d7d54"
+  },
+  "jepa_official_references": [
+    "https://github.com/facebookresearch/ijepa",
+    "https://github.com/facebookresearch/jepa"
+  ],
+  "authorized_access": {
+    "s1_train_visual": ["U0101", "U0102", "U0104"],
+    "u02_exposed_diag": ["U0206", "U0208", "U0209"],
+    "forbidden": [
+      "U0106", "U0109", "U0111", "U0103", "U0210",
+      "U0105", "U0202", "U0107", "U0205", "U0108",
+      "U0203", "U0110", "U0204", "U0201", "U0207"
+    ]
+  },
+  "backbone": {
+    "name": "CompactTemporalTransformer",
+    "input_shape": [30, 36],
+    "context_s": 3.0,
+    "grid_hz": 10.0,
+    "d_model": 96,
+    "nhead": 4,
+    "num_layers": 2,
+    "dim_feedforward": 192,
+    "dropout": 0.1,
+    "max_trainable_params": 1000000,
+    "normalization": "Per-frame body-relative mid-hip origin, torso-length scale; zero future-derived preprocessing"
+  },
+  "jepa_spec": {
+    "variant": "Temporal future-latent JEPA with EMA target encoder",
+    "target_detachment": "torch.no_grad() + .detach() stop-gradient on target_encoder(future)",
+    "ema_schedule": "Cosine momentum m in [0.996, 1.0] per training step",
+    "loss": "MSE(predictor(z_ctx), z_tgt.detach())",
+    "collapse_diagnostics": ["emb_std_min", "emb_std_mean", "effective_rank", "baseline_relative_accuracy"]
+  },
+  "matched_arms": [
+    "A_F0_linear",
+    "B_rand_frozen",
+    "C_sup_successor",
+    "D_masked_recon",
+    "E_future_phys",
+    "F_jepa_ema"
+  ],
+  "seeds": [42, 1027, 3407],
+  "epochs": 40,
+  "batch_size": 64,
+  "lr": 0.001,
+  "weight_decay": 0.01,
+  "evaluation": {
+    "physical_targets": "Fixed common-coordinate future 1s and 3s upper-body displacement + wrist speed (anchored at last context frame)",
+    "physical_baselines": ["source_mean", "persistence_zero_delta", "linear_ar_last3"],
+    "semantic_eval": "regC_h3 and regB_h3 matched common events; frozen L2(W,b) probe with lambda=0 and lambda=1 + shuffled-input control",
+    "r1_followups": "Missing regB training shuffles (100), tie-aware deviation recall, identical-T frozen lambda scaling, directed true-successor correction vs margin"
+  },
+  "verdict_axes": [
+    "PHYSICAL_PREDICTABILITY",
+    "TEMPORAL_LEARNING",
+    "JEPA_INCREMENTAL_UTILITY",
+    "SEMANTIC_ANTICIPATION",
+    "CROSS_MODAL_PILOT_READINESS"
+  ],
+  "hard_limits": {
+    "max_concurrent_gpus": 2,
+    "gpu_hours": 12.0,
+    "cpu_core_hours": 30.0,
+    "ram_gib_per_job": 32.0,
+    "new_private_gib": 5.0,
+    "cumulative_private_gib": 30.0,
+    "public_mb": 10.0
+  }
+}
