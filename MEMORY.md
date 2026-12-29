@@ -1,3 +1,12 @@
+## Latest: ICME-R23C COMPLETE — Final Editorial and Scientific Consistency Pass (2026-12-29)
+- Branch `codex/t0-transfer`; starting HEAD `eb2b906d087c27f9691ae2289da022f15b059af2`. No new experiments/data/fitting; legacy `render_r19a_figures.py` edit preserved unstaged.
+- **Definitions/semantics:** explicit `G_{39}^{(r)}(m,a)=r(m,a,N_9)-r(m,a,N_3)`, minimization/maximization and `D^{(r)}` clarified; Supplement S2 aligned; temporal claims qualified (raw correlation vs Pearson interaction; full-shift averaging vs restricted shifts; attenuation vs removal); RQ2 heading updated. Intuitive candidate training pool, shared reference variance, prediction energy, Adaptive CV vs matched-df, and ΔG → D transition added.
+- **Editorial:** 125-word abstract retains 20 N6 vs 5 N9 split and retrospective threshold; removed prevalence/widespread-practice claims; related work differentiates recent benchmarks; Limitations scientific with implementation details moved to Supplement S13/Table S17; practitioner guidance ends manuscript.
+- **Visual:** Fig. 1B shared-time original/shifted schematic with identical fixed predictions; Fig. 4 synthetic label readability and individual-gain vs interaction CI clarification; Fig. 2/3/Fig. S1 unchanged byte-identically; all data unchanged.
+- **Verification/deliverables:** `pilot/transfer/icme_r23c/r23c_verify.py` **18/18 PASS**; main 6 / supplement 9 pages clean official build; `overleaf_icme2027_r23c.zip` clean-build parity; changelog + report + ledger + receipt; `render_r23c_figures.py` and R23C Figs. 1/4; scoped commit/push, remote HEAD verified, Overleaf synced/fresh-clone build verified. **STOP after ICME-R23C; do not submit.**
+
+---
+
 ## Latest: ICME-R23B COMPLETE — Visual Communication and Residual Clarity Corrections (2026-12-29)
 - Branch `codex/t0-transfer`; starting HEAD `9b62a844b4c78d1f878b64dd4a8ae56e0edce745`. Zero new experiments/fitting/scoring/downloads/GPU/private-data access; legacy `render_r19a_figures.py` edit preserved unstaged.
 - **Figures:** new `render_r23b_figures.py` generated vector PDF/SVG/PNG Fig. 1–4 + Supplement Fig. S1 and updated before/after contact sheet + grayscale check; intuitive cohort-separated schematics, 30-seed fixed-allocation conflict and separate historical bootstrap, CBraMod baseline curves, energy/alignment/Pearson panels, large real-data panel with 19/26-channel labels and separate real 0.773% vs synthetic 5.75% regret. Comparator attribution moved to Supplement Fig. S1.
