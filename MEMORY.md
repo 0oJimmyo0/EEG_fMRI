@@ -242,3 +242,11 @@
 - **Diagnosis:** `wav2vec2-base-960h` mean-pooled audio bottleneck (`cmd 35.7–36.3%`, `col 55.1–58.1%` 4-class dev acc vs video `87–91%`); privileged `PM_mlp` caps at `0.6024`/`0.7779`; `4-bin` increases overfitting (`tr 0.997–0.998`).
 - **Verification:** `max_metric_err=0.0`, `seed=42` replay `0.0` (`28` arrays), `7/7` exact-reason mutations rejected; `5.92s` A6000, `804 KiB` private.
 - **Artifacts:** `acmmm/paper_a/A3_11B1_{REPORT.md,FROZEN_PROTOCOL.json}`, `a3_11b1_*.{py,sbatch}`, `receipts/A3_11B1_*.json`.
+
+## A3-11B2 — Audio Accessibility & Underestimation Audit (2026-12-29)
+- **Status:** `A3_11B2_EXTRACT_AUDIT_VERIFIED` / `A3_11B2_TRAIN_COMPLETE` / `A3_11B2_VERIFY_VERIFIED` (starting HEAD `f798de66cdef78e691ae18f005062d91af808f83`). **STOP after A3-11B2.**
+- **Correction & fidelity:** `'sp'` fixed (`10/624` re-extracted; corrected B1 `FUSE2` delta `cmd -0.0107`, `col +0.0160`). `hs[12]==last_hidden_state` exact `0.0`; FE vs manual norm `1.06e-03`; `vocab.json` not cached (`ctc_runnable=False`).
+- **Fit-only LOSO selection (`75` configs):** **`mean6_9_4bin` (`alpha=100.0`)** (`cmd=0.4042, col=0.7542, mean=0.5792`, `+0.0813` vs `L12 mean`). Mid-layers dramatically outperform `L12` (`col` word dev acc `58.1%→74.2%`; privileged `PM_mlp=0.8445`).
+- **B2 gates (negative preserved):** `cmd_mismatch` **FAIL (0/3)**: `FUSE2=0.5747`, `d=+0.0733`, `U=-0.1306`; `col_mismatch` **FAIL (2/3)**: **`FUSE2=0.7544` (`+0.0747` vs B1)**, **`d=+0.2565` PASS**, **`U=+0.0724` PASS**. Timing/nuisance `<0.60`.
+- **Verification:** `max_metric_err=0.0`, ext/train replay `0.0/0.0`, `7/7` exact-reason mutations rejected; `36.7s` A6000, `102 MiB` private.
+- **Artifacts:** `acmmm/paper_a/A3_11B2_{REPORT.md,FROZEN_PROTOCOL.json}`, `a3_11b2_*.{py,sbatch}`, `receipts/A3_11B2_*.json`.

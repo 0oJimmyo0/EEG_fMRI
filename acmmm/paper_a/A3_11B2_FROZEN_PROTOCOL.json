@@ -1,0 +1,75 @@
+{
+  "schema_version": "paper_a_a3_11b2_frozen_protocol_v1",
+  "status": "FROZEN_BEFORE_A3_11B2_OUTCOMES",
+  "date": "2026-12-29",
+  "branch": "codex/acmmm-audit",
+  "starting_head": "f798de66cdef78e691ae18f005062d91af808f83",
+  "preserve_b0_b1_unmodified": true,
+  "roles": {
+    "fit_speakers": ["s1", "s6", "s7", "s16", "s17", "s29"],
+    "dev_speakers": ["s13", "s18", "s28"],
+    "sealed_eval_speakers": ["s2", "s3", "s5", "s9", "s12", "s14", "s15", "s23", "s32", "s33"]
+  },
+  "seeds": [42, 1027, 3407, 67, 666],
+  "step1_sp_correction": {
+    "alignment_filter": "t[2] not in ('sil', 'sp')",
+    "affected_recs_expected": 10,
+    "unaffected_recs_expected": 614,
+    "replay_corrected_b1_baseline": true
+  },
+  "step2_audio_fidelity_audit": {
+    "official_model": "facebook/wav2vec2-base-960h @ 22aad52d435eb6dbaf354bdad9b0da84ce7d6156",
+    "checks": [
+      "checkpoint_keys_and_strict_backbone_load",
+      "waveform_scaling_and_resampling",
+      "feature_extractor_normalization_vs_b0_std",
+      "crop_length_and_sample_rate",
+      "hidden_state_indexing_0_to_12",
+      "hidden_state_parity_with_eval_mode"
+    ]
+  },
+  "step3_loso_layer_pooling_selection": {
+    "audio_layers": ["L3", "L6", "L9", "L12", "mean6_9"],
+    "pooling_modes": ["mean", "2bin", "4bin"],
+    "ridge_alpha_grid": [0.01, 0.1, 1.0, 10.0, 100.0],
+    "ridge_objective": "Closed-form L2-regularized one-vs-rest linear regression: min_W ||XW - Y_onehot||_F^2 + alpha * ||W||_F^2 with intercept, fold-local fit-only standardization",
+    "cv_scheme": "6-fit-speaker LOSO (zero dev access)",
+    "selection_metric": "mean(LOSO cmd 4-class accuracy, LOSO col 4-class accuracy)",
+    "tie_break_order": [
+      "higher combined (cmd_acc + col_acc) / 2",
+      "higher min(cmd_acc, col_acc)",
+      "smaller pooling dim (mean < 2bin < 4bin)",
+      "larger ridge alpha",
+      "layer preference order [mean6_9, L9, L6, L12, L3]"
+    ]
+  },
+  "step4_privileged_diagnostics": {
+    "word_boundary_pooling": "Ground-truth cmd & col frame pooling using exact wav2vec2 receptive field (stride=320 samples = 20 ms, rf=400 samples = 25 ms, center=(320*t+200)/16000 s)",
+    "within_vs_cross_speaker": "5-fold recording-disjoint within-speaker CV vs 6-fit-speaker LOSO",
+    "ctc_diagnostic": "Cached official CTC lm_head check if vocab.json/lm_head locally available (no downloads, no decoded labels in primary features)"
+  },
+  "step5_b2_interaction_models": {
+    "audio_input": "Single fit-LOSO-selected (layer, pooling) with fit-only standardization",
+    "video_input": "Unchanged B1 video (auto_avsr mean-pooled 768-d, corrected 10 sp recs)",
+    "asymmetric_encoder_handling": "Separate Encoder(d_a, 64) and Encoder(d_v=768, 64); zero padding leakage",
+    "optimizer": "AdamW(lr=0.001, weight_decay=1e-4, fused=True)",
+    "schedule": "full-batch deterministic, fixed 20 epochs, no dev-based tuning",
+    "primary_gates_per_target": {
+      "fuse2_auroc_min": 0.80,
+      "fuse2_minus_add2_auroc_min": 0.10,
+      "fuse2_u_min_exclusive": 0.0,
+      "nuisance_or_timing_flag_auroc_gt": 0.60
+    }
+  },
+  "caps": {
+    "max_gpus": 2,
+    "gpu_type": "nvidia_rtx_a6000",
+    "max_gpu_hours": 5.0,
+    "max_cpu_core_hours": 20.0,
+    "additional_private_storage_gib": 5.0,
+    "no_downloads": true,
+    "no_installs": true,
+    "no_backbone_training": true,
+    "no_eval_access": true
+  }
+}
