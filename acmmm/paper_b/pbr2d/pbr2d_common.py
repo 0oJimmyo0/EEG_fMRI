@@ -297,7 +297,7 @@ def solve_barycentric_projection(
     hist = [] if keep_history else None
     total_lbfgs_it = 0
 
-    taus = [u_scale * t for t in (1.0, 2e-1, 5e-2, 1e-2, 2e-3, 5e-4, 1e-4, 2e-5, 5e-6, 1e-6, 2e-7, 5e-8, 1e-8)]
+    taus = [u_scale * t for t in (1.0, 2e-1, 5e-2, 1e-2, 2e-3, 5e-4, 1e-4, 2e-5, 5e-6, 1e-6, 2e-7, 5e-8, 1e-8, 2e-9)]
     tau_final = taus[-1]
     for stage_idx, tau in enumerate(taus):
         res = minimize(
