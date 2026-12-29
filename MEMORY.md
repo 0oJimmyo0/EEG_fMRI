@@ -1,6 +1,13 @@
 # MEMORY.md — ACM MM Paper B (`codex/acmmm-robust-fusion`)
 
-## Current PB-R2C status — COMPLETE_VERIFIED (stop after PB-R2C)
+## Current PB-R2D status — COMPLETE_WITH_STRICT_TOLERANCE_FLAGS (stop after PB-R2D)
+
+- **Scope/protocol:** PB-R2D barycentric feasibility repair pilot (prior art: Gozlan & Juillet arXiv:1808.02681), WEAR development `sbj_1..17`, 17 rotations, original uncorrected `native`/`pca16_standardized` teachers, `pca16` student, `3m`/`10m` uniform, `λ=1/600`; base HEAD `54273f58...`; frozen v7 protocol SHA `6b3ed2286d71382f19960a014fbe8a3e49eec2f38c3111951b586fecf84b501c` (v1–v6 preserved, commit `551543d`, pilot `2e0af4c`).
+- **Task 1 & 2:** Synthetic `all_passed=True` (`feas=3.44e-19`, `slsqp_diff=5.52e-9`, `equiv=2.22e-16`). Full `rot0 native 10m` (`N=15,851`) pilot `qualified=True` (`obj=0.067116`, `gap_fw=7.19e-7`, `ram=0.81 GiB`, `est68=4.38h`); slow HiGHS-loop pilot `15563958` cancelled & accounted.
+- **Task 3 (17/17 `0:0`, all fits converged `max_grad=9.91e-9`):** Barycentric repair retains `S_cos=0.977–0.997` and eliminates norm/NLL explosion (`3m native` `BARY−P` NLLu `+0.3349` vs `SS−P` `+6.6355`; `BARY-MIX−MIX` `−1.0755`; `BARY-MIX−P` `−0.4086`; `BARY-MIX−NULL-MIX` `19MF1 +0.0335`, `pwAUC +0.0112`). On `10m native`, `BARY-MIX` drops `||W||_F` max `17.56→9.68`, beats `MIX` (`NLLu −0.0958`) & `NULL-MIX` (`19MF1 +0.0738`, `pwAUC +0.0079`), matches `P` calibration (`NLLu −0.0034`), does **not** beat `P` discrimination (`19MF1 −0.0019`, `pwAUC −0.0047`).
+- **Task 4 audit & resources:** Standalone verifier (0 prod imports) `10/12` passed (`R2C=7.99e-15`, `NLLu=3.55e-15`, `CI=0.0`, `equiv=2.07e-15`); 2 strict projection-tolerance flags preserved verbatim (`30/68` met strict `1e-6`/`1e-5` gap; `rot0 R_resid=7.23e-7`). CPU Slurm `4.039`/40 core-h, RSS `1.76`/32 GiB, GPU `0`, private `72.52 MiB`/4 GiB, public `<0.4 MiB`/10 MB, downloads/installs `0`. **STOP after PB-R2D.**
+
+## Prior PB-R2C status — COMPLETE_VERIFIED (preserved; superseded by PB-R2D)
 
 - **Scope/protocol:** PB-R2C moment incompatibility certificates and feasibility geometry (exploratory diagnostic; R2B outcomes already exposed), WEAR development `sbj_1..17` only; base HEAD `67c78ae9...`; frozen v2 protocol SHA `0e680af4068061a74901d45bb21da03ed6194a619fbdc281e2c8057623f5f883` (v1 preserved, freeze commit `b37d92e`); no new training, target-label optimization, class-moment repair, sealed, or `sbj_0`.
 - **Task 1 synthetic:** `all_passed=True`; `W((K-1)/e)=1.4909549423` (`K=19`), sharp threshold `29.9094126555`, weak `log(19)` threshold `42.0317`; exact LP cross-checks, gauge & permutation `0.0`; attempt 1 preserved.

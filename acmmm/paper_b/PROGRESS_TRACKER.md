@@ -1,4 +1,15 @@
-# PROGRESS_TRACKER.md — ACM MM Paper B PB-R2C (COMPLETE — VERIFIED; stop after PB-R2C)
+# PROGRESS_TRACKER.md — ACM MM Paper B PB-R2D (COMPLETE_WITH_STRICT_TOLERANCE_FLAGS; stop after PB-R2D)
+**Stage:** PB-R2D barycentric feasibility repair pilot (arXiv:1808.02681), development cohort `sbj_1..17`, CPU-only.
+**Status:** **PB_R2D_COMPLETE** (`10/12` independent checks passed; 2 strict projection-tolerance flags preserved); protocol v7 SHA `6b3ed2286d71382f19960a014fbe8a3e49eec2f38c3111951b586fecf84b501c`, freeze commit `551543d`; pilot commit `2e0af4c`; base head `54273f58...`.
+| Task | Required work | Status | Evidence |
+|---|---|---|---|
+| 1. Math & synthetic | Convex-order/martingale characterization; unregularized quadratic barycentric projection; SLSQP cross-check; soft-target equiv | COMPLETE | `all_passed=True` (`feas=3.44e-19`, `slsqp_diff=5.52e-9`, `equiv=2.22e-16`); v1–v7 chain preserved |
+| 2. Pilot qualification | Full `rot0 native 10m` (`N=15,851`) before scoring; no subsetting | COMPLETE | `qualified=True` (`obj=0.067116`, `gap_fw=7.19e-7`, `ram=0.81 GiB`, `est68=4.38h`); slow HiGHS-loop `15563958` cancelled & documented |
+| 3. Real-data comparison | 17 rots × 2 teachers × `3m`/`10m`, `λ=1/600`; `BARY`/`BARY-MIX`/`NULL-MIX` vs `P`/`SS`/`MIX` | COMPLETE | `17/17` jobs `0:0`, all fits converged (`9.91e-9`), `S_cos=0.977–0.997`; `3m` `BARY` NLLu `+0.33` vs `SS` `+6.64`; `BARY-MIX` beats `MIX` (`−1.08`/`−0.10`) & `NULL-MIX` (`+0.034`/`+0.074`), ties `P` on `10m` cal (`−0.003`), does not beat `P` on `10m` disc (`−0.002`) |
+| 4. Independent audit | Zero prod imports; reconstruct R2C certs; verify projections/NLL/CIs | COMPLETE (2 flags) | `10/12` passed (`R2C=7.99e-15`, `NLLu=3.55e-15`, `CI=0.0`); `30/68` projections met strict `1e-6`/`1e-5` gap (`rot0 R_resid=7.23e-7`, flags preserved); CPU `4.04`/40 core-h, RSS `1.76`/32 GiB, priv `72.5 MiB`/4 GiB, pub `<0.4 MiB`/10 MB |
+
+---
+# PROGRESS_TRACKER.md — ACM MM Paper B PB-R2C (COMPLETE — VERIFIED; preserved; superseded by PB-R2D)
 **Stage:** PB-R2C moment incompatibility certificates and feasibility geometry (exploratory diagnostic), development cohort `sbj_1..17`, CPU-only.
 **Status:** **PB_R2C_COMPLETE_VERIFIED**; protocol v2 SHA `0e680af4068061a74901d45bb21da03ed6194a619fbdc281e2c8057623f5f883`, freeze commit `b37d92e`; base head `67c78ae9...`; PB-R2B/R2A preserved.
 | Task | Required work | Status | Evidence |

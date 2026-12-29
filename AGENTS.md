@@ -1,6 +1,10 @@
 # EEG-fMRI repository execution rules
 
-## Current PB-R2C status (complete — VERIFIED; stop after PB-R2C)
+## Current PB-R2D status (complete with strict-tolerance flags; stop after PB-R2D)
+
+- **PB-R2D — Barycentric Feasibility Repair Pilot:** Gozlan & Juillet arXiv:1808.02681; frozen v7 protocol SHA `6b3ed2286d71382f19960a014fbe8a3e49eec2f38c3111951b586fecf84b501c` (commit `551543d`, pilot `2e0af4c`). Task 1 `all_passed=True`, Task 2 full `rot0 native 10m` pilot `qualified=True` (`gap_fw=7.19e-7`). Task 3 (`17/17`, all fits converged `9.91e-9`): eliminates `SS`/`MIX` incompatibility blow-up (`3m native` `BARY−P` NLLu `+0.335` vs `SS−P` `+6.636`; `BARY-MIX−MIX` `−1.076` at `3m` and `−0.096` at `10m`; `BARY-MIX−NULL-MIX` `19MF1 +0.034/+0.074`), matches `P` calibration at `10m` (`−0.003`), does not beat `P` discrimination (`19MF1 −0.002`, `pwAUC −0.005`). Task 4 standalone audit: `10/12` passed (`R2C=7.99e-15`, `NLLu=3.55e-15`, `CI=0.0`); 2 strict projection-tolerance flags preserved (`30/68` met strict `1e-6`/`1e-5` gap). CPU `4.039`/40 core-h, RSS `1.76`/32 GiB, priv `72.52 MiB`/4 GiB, pub `<0.4 MiB`/10 MB. **STOP after PB-R2D.**
+
+## Prior PB-R2C status (complete — VERIFIED; preserved; superseded by PB-R2D)
 
 - **PB-R2C — Moment Incompatibility Certificates and Feasibility Geometry:** `COMPLETE_VERIFIED` (`12/12` standalone checks, zero production scoring imports; `CMJ_PBR2C_FINAL_VERIFICATION_RECEIPT.json`). Exploratory diagnostic stage; base HEAD `67c78ae9...`; frozen v2 protocol SHA `0e680af4068061a74901d45bb21da03ed6194a619fbdc281e2c8057623f5f883` (v1 preserved, commit `b37d92e`); no new training, target-label optimization, class-moment repair, sealed, or `sbj_0`.
 - **Key results:** Task 1 synthetic `all_passed=True` (sharp threshold `29.9094`, weak `42.0317`, LP cross-checks exact). Task 2 (`1,360` fits, `0` contradictions, `max_id_err=4.62e-14`): `SS 53/136` direct `D>0` (`40` LambertW, `25` `logK`; `34/34` at `3m`), `MIX 16/136`, `RANK 11/136`; `P`/`SHRINK`/`SHUFFLE` `0`. Unclipped NLL exposes max floor diff `15.50` (`18.85` p-level). Task 3: `3m` `α_ub` mean `0.466`/`0.607` (`34/34<1`); `rot0 native 10m` `α_ub=0.6229`, full `N=15,851` LP hit 600s limit (no approx substituted). Verifier attempt 1 erratum preserved.
