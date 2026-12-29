@@ -1,6 +1,12 @@
 # MEMORY.md — ACM MM Paper B (`codex/acmmm-robust-fusion`)
 
-## Current PB-B2A-R1 status — REPAIR_VERIFIED_WITH_EXTERNAL_LIMITATIONS (STOP after PB-B2A-R1)
+## Current PB-B2A-R1V status — VERIFIED_WITH_EXPLICIT_EXTERNAL_LIMITATIONS (STOP after PB-B2A-R1V)
+
+- **Zero-import raw-data verifier (`11/11 PASSED`):** Freeze `1b0e7cb7...`. Reconstructed raw 26-d 2D-kpt & 56-d ATR IMU features (`err=0.0`), stable log-softmax KKT (`grad_inf=9.55e-9/5.43e-9`, `fd=1.13e-11`), exact 720-perm enumeration (`p=0.1000`), null calibration (`FPR=0.100`), worker-centered Simpson's (`+0.7621/+0.6692`). Timestamp fidelity: ATR max gap `30ms`, kpt max gap `2602ms` (`0` non-mono/dups).
+- **Solver & 2×3 rare-edge overconfidence (`h=3s, C=1.0`):** Hist `+0.13843` vs stable `+0.13673` (`max_pdiff=0.1433`). **`deviation × rare (1–4, n=127)` = `72.3%` (`+0.0989`)** with direct overconfidence (`conf .906→.931 ↑`, `H .476→.299 ↓`, `p_true .074→.058 ↓`, `Brier 1.69→1.79`). On `deviation × unseen (n=321)`, visual **improved** `p_true (.034→.112)`, `acc (.009→.143)`, `Brier (1.70→1.52)`.
+- **Regime C per-worker & LOWO:** Every worker (`U0206/0208/0209`) and every LOWO drop is positive across visual, IMU, and cross-modal (`r=+0.464..+0.675`, all `p=0.001`). External limits: PoseWarper RF (`ISS-05`), `U0107 S0400` (`ISS-06`), box-start time (`ISS-12`). R2 protocol finalized (not executed). CPU `~0.04/10` core-h, GPU `0`, new priv `0 B`. **STOP after PB-B2A-R1V.**
+
+## Prior PB-B2A-R1 status — REPAIR_VERIFIED_WITH_EXTERNAL_LIMITATIONS (preserved; superseded by PB-B2A-R1V)
 
 - **Freeze & verify:** Freeze commit `59f9dfd4...`; zero-prod-import verifier `7/9` (both flags preserved verbatim: synthetic Simpson's `+0.0454, p=0.0033` vs `>0.05` threshold; strict KKT `d_all=+0.13675` vs historical `+0.13840`). Historical PB-B2A `PAUSE` & Direction A `ARCHIVED_PAUSED` preserved.
 - **Exact 5-way LL decomp (`h=3s, C=1.0`, KKT `grad_inf=1.71e-8`):** `seen_rare (1–4 in S1, n=128)` drives **`72.29%` (`+0.0989`)** of total deterioration (`+0.1368`), `unseen (n=321)` **`22.33%`**, `seen_common` `5.38%` — correcting PB-B2A's earlier attribution (`ISS-03`).

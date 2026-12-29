@@ -1,6 +1,10 @@
 # EEG-fMRI repository execution rules
 
-## Current PB-B2A-R1 status (REPAIR_VERIFIED_WITH_EXTERNAL_LIMITATIONS; STOP after PB-B2A-R1)
+## Current PB-B2A-R1V status (VERIFIED_WITH_EXPLICIT_EXTERNAL_LIMITATIONS; STOP after PB-B2A-R1V)
+
+- **PB-B2A-R1V — Complete Repairs & Genuine Independent Verification:** Freeze `1b0e7cb7...`; zero-import raw-data verifier **`11/11 PASSED`** (`raw_vis=0.0`, `raw_imu=0.0`, `fd=1.13e-11`, `exact_enum=0.1000`, `null_FPR=0.100`, `simp_centered=+0.7621`). Joint 2×3 decomp proves overconfidence on `deviation × rare (1–4)` (`72.3%` of `dLL`, `conf .906→.931`, `H .476→.299`), while visual helps `deviation × unseen` (`acc .009→.143`, `Brier 1.70→1.52`). All 3 workers & LOWO drops positive in strict `Regime C` (`cm r=+0.464..+0.675`, all `p=0.001`). Finalized R2 protocol ready (not executed). CPU `~0.04/10` core-h, GPU `0`, new priv `0 B`. **STOP after PB-B2A-R1V.**
+
+## Prior PB-B2A-R1 status (REPAIR_VERIFIED_WITH_EXTERNAL_LIMITATIONS; preserved; superseded by PB-B2A-R1V)
 
 - **PB-B2A-R1 — Methodological Repair:** Freeze `59f9dfd4...`; zero-prod-import verifier `7/9` (2 diagnostic flags preserved verbatim). Exact KKT 5-way LL decomp (`+0.13675`): `seen_rare (1–4)` drives **`72.29%`**, `unseen` `22.33%`, `seen_common` `5.38%` (correcting `ISS-03`). Repaired node-level permutations (`n_perm=1000`, within-worker distinct boxes) strongly positive even in strict Regime C (no boundary crossing): **`vis +0.1077 (p=0.002)`, `imu +0.1356 (p=0.001)`, `cm r=+0.5048 (null=+0.1855, p=0.001)`**. `ISS-05` (PoseWarper RF) & `ISS-06` (`U0107 S0400` doc) flagged `EXTERNAL_PROVENANCE_UNAVAILABLE`. Proposed PB-B2A-R2 protocol ready (not executed). CPU `~0.03/15` core-h, GPU `0`, new priv `0 B`. **STOP after PB-B2A-R1.**
 

@@ -1,4 +1,14 @@
-# PROGRESS_TRACKER.md — ACM MM Paper B PB-B2A-R1 (REPAIR_VERIFIED_WITH_EXTERNAL_LIMITATIONS; STOP after PB-B2A-R1)
+# PROGRESS_TRACKER.md — ACM MM Paper B PB-B2A-R1V (VERIFIED_WITH_EXPLICIT_EXTERNAL_LIMITATIONS; STOP after PB-B2A-R1V)
+**Stage:** PB-B2A-R1V complete repairs & genuine raw-data independent verification before R2.
+**Status:** **PB_B2AR1V_COMPLETE** (**`11/11 PASSED`**, zero prod imports; `VERIFIED_WITH_EXPLICIT_EXTERNAL_LIMITATIONS`); freeze `1b0e7cb7...`.
+| Task | Required work | Status | Evidence |
+|---|---|---|---|
+| 1–2. Fidelity, solver & synthetic fixes | ATR/kpt ts audit; stable log-softmax vs hist; centered Simpson's | COMPLETE | ATR gap `30ms`, kpt `2602ms`; `max_pdiff=0.1433`, `fd=1.13e-11`, `simp=+0.7621` |
+| 3–4. Exact enum, LOWO, 2×3 rare-edge | 720-perm enum; null cal; per-worker/LOWO Reg C; overconfidence | COMPLETE | `enum_p=0.1000`, `FPR=0.100`; all workers/LOWO positive (`cm p=0.001`); `dev×rare 72.3%` (`conf .906→.931`) |
+| 5–6. Standalone verifier & R2 protocol | Zero-import raw-data verify; finalized R2 JSON | COMPLETE | **`11/11 PASSED`** (`raw_vis=raw_imu=0.0`); R2 ready (not executed); CPU `~0.04/10` core-h |
+
+---
+# PROGRESS_TRACKER.md — ACM MM Paper B PB-B2A-R1 (REPAIR_VERIFIED_WITH_EXTERNAL_LIMITATIONS; preserved; superseded by PB-B2A-R1V)
 **Stage:** PB-B2A-R1 comprehensive implementation & methodological repair.
 **Status:** **PB_B2AR1_COMPLETE** (`REPAIR_VERIFIED_WITH_EXTERNAL_LIMITATIONS`; `7/9` zero-import verify, 2 flags preserved; PB-B2A `PAUSE` & Direction A `ARCHIVED_PAUSED` preserved); freeze `59f9dfd4...`.
 | Task | Required work | Status | Evidence |
