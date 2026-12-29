@@ -1,0 +1,73 @@
+{
+  "schema": "pbb2c-protocol-v1-frozen",
+  "classification": "RETROSPECTIVE_DEVELOPMENT_ON_EXPOSED_WORKERS",
+  "base_head": "380529c473bb664cbc7c96241ae15553376c608d",
+  "official_dataset_pin": {
+    "name": "OpenPack",
+    "version": "v1.0.0",
+    "doi": "10.5281/zenodo.8145223",
+    "commit": "0485a97c508c74018320dfc3eb90a1b6bc2d7d54"
+  },
+  "authorized_access": {
+    "s1_visual": ["U0101", "U0102", "U0104"],
+    "u02_exposed_visual_imu": ["U0206", "U0208", "U0209"],
+    "forbidden": [
+      "U0106", "U0109", "U0111", "U0103", "U0210",
+      "U0105", "U0202", "U0107", "U0205", "U0108",
+      "U0203", "U0110", "U0204", "U0201", "U0207"
+    ]
+  },
+  "b2b_correction": {
+    "erratum": "PB-B2B Holm p-values tested standalone F_k features, not paired F_k - F_0 differences.",
+    "fix": "Paired permutation null draws (shared seed) + paired stratum bootstrap (B=2000) for F_k - F_0 incremental effects with Holm-Bonferroni adjustment."
+  },
+  "boundary_mechanism": {
+    "primary_horizon_s": 3,
+    "primary_features": ["F0", "F2"],
+    "sensitivity_features": ["F1", "F3"],
+    "expected_b_exclusive": {"S1": 374, "U02": 567},
+    "expected_fixedA_b_excl_cal_dLL_approx": {"F0": -0.1365, "F1": -0.1303, "F2": -0.1658, "F3": -0.1660},
+    "cross_design": "S1 training {regA, regB, regC} x U02 eval {regC, B_exclusive, regB}",
+    "window_masking_controls": "full [t_lo,t_hi], current-only [max(t_lo,cur_ts),t_hi], preceding-only [t_lo,min(t_hi,cur_ts)] on B-exclusive"
+  },
+  "controlled_source_exposure": {
+    "levels": [0, 1, 2, 4, 8, "full"],
+    "n_paired_seeds": 20,
+    "design": "Nested random thinning per seed on feasible deviation edges (count>=8 in S1 regA); plus count-matched random common-edge thinning control and fixed-hyperparam (C=1, T=1) sensitivity",
+    "distinction": "Separate edge absence (count(cur,nxt)==0, class still present) from absent successor class (count(*,nxt)==0)"
+  },
+  "strong_procedural_priors": {
+    "arms": [
+      "smoothed_trans_cur",
+      "smoothed_trans_cur_h1",
+      "history",
+      "history_visual_F0",
+      "history_visual_F2",
+      "visual_residual_F0",
+      "visual_residual_F2"
+    ],
+    "cross_fitting": "Training log-prior offsets for visual residual probes are strictly leave-one-worker-out cross-fitted inside S1 (zero self-counting); source-only LOWO C and temperature T"
+  },
+  "cross_modal_diagnostics": {
+    "populations": ["regC", "B_exclusive"],
+    "features": ["F0", "F2"],
+    "modes": ["within_worker", "cross_session", "cross_worker", "within_worker_timing", "worker_pairs"],
+    "n_perm_per_seed": 1000,
+    "seeds": [42, 1027, 3407, 67, 666]
+  },
+  "tolerances": {
+    "raw_feature_err": 1e-10,
+    "kkt_grad_inf": 1e-6,
+    "prob_parity_err": 1e-10,
+    "ll_decomp_err": 1e-10,
+    "tie_metric_err": 1e-10
+  },
+  "hard_limits": {
+    "cpu_core_hours": 30.0,
+    "ram_gib_per_job": 32.0,
+    "gpu": 0,
+    "new_private_gib": 1.0,
+    "cumulative_private_gib": 25.0,
+    "public_mb": 10.0
+  }
+}
