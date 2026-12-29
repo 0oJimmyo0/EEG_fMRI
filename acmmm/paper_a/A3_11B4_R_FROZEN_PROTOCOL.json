@@ -1,0 +1,53 @@
+{
+  "schema_version": "paper_a_a3_11b4_r_frozen_protocol_v1",
+  "status": "FROZEN_BEFORE_A3_11B4_R_SCORING",
+  "date": "2026-12-29",
+  "branch": "codex/acmmm-audit",
+  "starting_head": "02025bcd72b2250710166279f2d07d83ab4ce355",
+  "preserve_historical_artifacts": true,
+  "errata_recorded_in_new_outputs": {
+    "b4_b60_b120_cmd_gate_count": "B4 report printed FAIL (2/3) for B60/B120 cmd_mismatch under Schedule A; actual count is FAIL (1/3) because AUROC < 0.80 (0.6949/0.7441) and U < 0 (-0.8152/-0.6158), with only FUSE2-ADD2 >= 0.10 passing."
+  },
+  "roles": {
+    "fit_speakers": ["s1", "s6", "s7", "s16", "s17", "s29"],
+    "dev_speakers": ["s13", "s18", "s28"],
+    "sealed_eval_speakers": ["s2", "s3", "s5", "s9", "s12", "s14", "s15", "s23", "s32", "s33"]
+  },
+  "seeds": [42, 1027, 3407, 67, 666],
+  "fixed_features_and_basis": {
+    "source": "acmmm-data/paper_a-a3_11b4/features/b4_all_features_private.npz",
+    "basis": "Fixed B60 fit-only standardization + PCA128 across all budgets (B60/B120/B240/B480)",
+    "video": "Unchanged B4 video (strict auto_avsr 768-d, B60 fit-only standardized)"
+  },
+  "factorial_design": {
+    "normalization": ["raw_pca", "post_pca_std"],
+    "sampling": ["row_shuffle", "complete_block"],
+    "budgets": ["B60", "B120", "B240", "B480"],
+    "updates": 160,
+    "batch_size": 1920,
+    "primary_correction_arm": "raw_pca + complete_block (B480, 160 updates)",
+    "complete_block_spec": "60 blocks/update, 10 blocks per fit speaker, all 32 directed rows/block = 1,920 rows/update"
+  },
+  "trajectory_checkpoints": [10, 20, 40, 80, 120, 160],
+  "calibration_secondary": {
+    "method": "Scalar temperature T > 0 minimizing binary NLL on 6-fit-speaker LOSO out-of-fold logits ONLY (all preprocessing refit strictly inside each fold)",
+    "dev_access_during_temperature_fit": false,
+    "strictly_secondary_to_raw_gates": true
+  },
+  "raw_primary_gates_per_target": {
+    "fuse2_auroc_min": 0.80,
+    "fuse2_minus_add2_auroc_min": 0.10,
+    "fuse2_u_min_exclusive": 0.0
+  },
+  "caps": {
+    "max_gpus": 2,
+    "gpu_type": "nvidia_rtx_a6000",
+    "max_gpu_hours": 5.0,
+    "max_cpu_core_hours": 30.0,
+    "additional_private_storage_gib": 5.0,
+    "no_downloads": true,
+    "no_extraction": true,
+    "no_new_speakers": true,
+    "no_eval_access": true
+  }
+}

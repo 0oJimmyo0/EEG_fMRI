@@ -266,3 +266,11 @@
 - **Controls:** `B60` crop isolation `strict_0ms→real_pre200ms`: `cmd +0.1539 / col +0.1169`. Unimodal/ADD2 chance; zero shortcut flags (`<=0.5533`). `B480` `PM_mlp=0.8367/0.9352`.
 - **Verification:** `max_metric_err=0.0`, ext/train replay `0.0/0.0`, `7/7` exact-reason mutations rejected; `~10.9 min` A6000, `~71 MiB` private.
 - **Artifacts:** `acmmm/paper_a/A3_11B4_{REPORT.md,FROZEN_PROTOCOL.json}`, `a3_11b4_*.{py,sbatch}`, `receipts/A3_11B4_*.json`.
+
+## A3-11B4-R — Implementation Correction & Calibration Attribution (2026-12-29)
+- **Status:** `A3_11B4_R_COMPLETE` / `A3_11B4_R_VERIFY_VERIFIED` (starting HEAD `02025bcd72b2250710166279f2d07d83ab4ce355`). **B4 erratum:** `B60/B120 cmd_mismatch` are `FAIL (1/3)` (not `2/3`). **STOP after A3-11B4-R.**
+- **Discrepancies:** B3 `post_pca_std` vs B4 `raw_pca` caused `-0.1152` `col` drop on `B60` (`0.8462→0.7310`). B4 `row_shuffle` drifted `B480` spks `[269,363]` / states `[423,537]`; fixed via exact `complete_block` (`60` blks/upd, `10`/spk).
+- **Primary (`B480`, `raw_pca__complete_block`, `160` upd):** `col` **PASS (3/3)** (`0.9202`, `d=+0.4207`, `U=+0.1142`); `cmd` **FAIL (2/3: raw `U<0`)** (`0.8616`, `d=+0.3605`, `U=-0.1159`).
+- **Trajectory & LOSO OOF calibration (secondary):** Logit explosion `|z|=5.14/6.33` explains raw `U` drop from `upd=40` (`cmd +0.220, col +0.377`). Fold-local 6-fit LOSO scalar `T`: `cmd T=3.558 → cal_U=+0.2219 (ece=0.036)`; `col T=2.402 → cal_U=+0.3503 (ece=0.049)`.
+- **Verification:** `max_metric_err=0.0`, `max_temp_err=0.0`, replay `0.0` (`66` arrays), `7/7` exact-reason mutations rejected; `458.8s` A6000, `2.1 MiB` private.
+- **Artifacts:** `acmmm/paper_a/A3_11B4_R_{REPORT.md,FROZEN_PROTOCOL.json}`, `a3_11b4_r_*.{py,sbatch}`, `receipts/A3_11B4_R_*.json`.
