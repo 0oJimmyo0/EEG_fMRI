@@ -1,0 +1,74 @@
+{
+  "schema": "pbb3br1-protocol-v1-frozen",
+  "classification": "RETROSPECTIVE_DEVELOPMENT_ON_EXPOSED_WORKERS",
+  "base_head": "cda083601cfd3bb82989399aaf4946dfe3589452",
+  "official_dataset_pin": {
+    "name": "OpenPack",
+    "version": "v1.0.0",
+    "doi": "10.5281/zenodo.8145223",
+    "commit": "0485a97c508c74018320dfc3eb90a1b6bc2d7d54"
+  },
+  "jepa_official_references": [
+    "https://github.com/facebookresearch/ijepa",
+    "https://github.com/facebookresearch/jepa"
+  ],
+  "authorized_access": {
+    "s1_train_visual": ["U0101", "U0102", "U0104"],
+    "u02_exposed_diag": ["U0206", "U0208", "U0209"],
+    "forbidden": [
+      "U0106", "U0109", "U0111", "U0103", "U0210",
+      "U0105", "U0202", "U0107", "U0205", "U0108",
+      "U0203", "U0110", "U0204", "U0201", "U0207"
+    ]
+  },
+  "grid_and_disjointness": {
+    "context_grid": "t_lo + 100*k for k=0..29 (strictly < t_hi)",
+    "future_1s_grid": "t_hi + 100*k for k=0..9 (strictly >= t_hi)",
+    "future_3s_grid": "t_hi + 100*k for k=0..29 (strictly >= t_hi)",
+    "raw_frame_disjointness": "max(ctx_raw_ts) < t_hi <= min(fut_raw_ts)",
+    "input_dims": 52,
+    "input_layout": "34 body-rel (x,y) + 17 per-joint confidence + 1 frame validity mask",
+    "attention_mask": "src_key_padding_mask=(valid==0)"
+  },
+  "ssl_sampling": {
+    "primary": "Uniform continuous valid recording windows without operation-label filtering",
+    "sensitivity": "Within-operation windows (B3B comparison)"
+  },
+  "matched_pilot_arms": [
+    "A_F0_linear",
+    "B_rand_frozen",
+    "C_current",
+    "C_successor",
+    "D_masked_recon",
+    "E_future_phys",
+    "F_jepa_pooled",
+    "G_jepa_token",
+    "H_jepa_wrong_pair"
+  ],
+  "seeds": [42, 1027, 3407],
+  "epochs": 40,
+  "batch_size": 64,
+  "lr": 0.001,
+  "weight_decay": 0.01,
+  "max_trainable_params": 1000000,
+  "physical_targets": {
+    "normalization": "S1-only mean/std",
+    "separate_metrics": ["displacement_12d", "mean_wrist_speed_1d", "max_wrist_speed_1d_secondary", "norm_total_mse"],
+    "native_heads": "Retained and evaluated for E_future_phys (1s & 3s)"
+  },
+  "semantic_eval": {
+    "regimes": ["regC_h3", "regB_h3"],
+    "lambdas": [0.0, 0.5, 1.0],
+    "directed_residual": "r(true) - r(prior_winner) vs z_prior(winner) - z_prior(true) on unique wrong predictions",
+    "temporal_controls": ["100_frame_shuffles", "block_shuffle_5", "last_frame_preserving_shuffle", "reversal"]
+  },
+  "hard_limits": {
+    "max_concurrent_gpus": 2,
+    "gpu_hours": 12.0,
+    "cpu_core_hours": 30.0,
+    "ram_gib_per_job": 32.0,
+    "new_private_gib": 5.0,
+    "cumulative_private_gib": 30.0,
+    "public_mb": 10.0
+  }
+}

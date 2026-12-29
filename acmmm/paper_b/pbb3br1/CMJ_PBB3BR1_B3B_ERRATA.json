@@ -1,0 +1,41 @@
+{
+  "schema": "pbb3br1-b3b-errata-v1",
+  "preserved_artifact": "acmmm/paper_b/pbb3b/CMJ_PBB3B_RESULTS.json",
+  "preserved_commit": "cda083601cfd3bb82989399aaf4946dfe3589452",
+  "errata": [
+    {
+      "id": "ERR-B3BR1-01",
+      "title": "C_sup_successor trained on cur_op instead of nxt_op",
+      "location": "acmmm/paper_b/pbb3b/pbb3b_run.py:yc_cont_s1",
+      "remediation": "Preserved as C_current; added genuine C_successor trained on semantic windows using nxt labels."
+    },
+    {
+      "id": "ERR-B3BR1-02",
+      "title": "E_future_phys discarded native prediction head",
+      "location": "acmmm/paper_b/pbb3b/pbb3b_run.py:_train_arm",
+      "remediation": "Retain and evaluate native end-to-end heads for both 1s and 3s horizons separately from frozen ridge probes."
+    },
+    {
+      "id": "ERR-B3BR1-03",
+      "title": "Non-disjoint context/future timestamps at t_hi boundary",
+      "location": "acmmm/paper_b/pbb3b/pbb3b_run.py:_seq_from_kpt",
+      "remediation": "Enforce explicit 100 ms spacing with strict raw-frame disjointness max(ctx_ts) < t_hi <= min(fut_ts)."
+    },
+    {
+      "id": "ERR-B3BR1-04",
+      "title": "Missing per-joint confidence & Transformer attention padding masks",
+      "remediation": "Input expanded to 52-d (34 body-rel + 17 joint conf + 1 validity) with src_key_padding_mask=(valid==0)."
+    },
+    {
+      "id": "ERR-B3BR1-05",
+      "title": "SSL sampling filtered to single-operation runs only",
+      "remediation": "Primary SSL uses uniform continuous valid recording windows without operation-label filtering."
+    },
+    {
+      "id": "ERR-B3BR1-06",
+      "title": "Zero-leak check compared X with X.copy()",
+      "location": "acmmm/paper_b/pbb3b/pbb3b_run.py:zero_leak_diff",
+      "remediation": "Mutate raw post-cutoff keypoints BEFORE production preprocessing; assert unchanged context/predictions (0.0), changed future targets (>0.0), and leaky-preprocessing detection."
+    }
+  ]
+}
