@@ -297,7 +297,7 @@ def solve_barycentric_projection(
     hist = [] if keep_history else None
     total_lbfgs_it = 0
 
-    taus = [u_scale * t for t in (1.0, 2e-1, 5e-2, 1e-2, 2e-3, 5e-4, 1e-4, 2e-5, 5e-6, 1e-6, 2e-7, 5e-8)]
+    taus = [u_scale * t for t in (1.0, 2e-1, 5e-2, 1e-2, 2e-3, 5e-4, 1e-4, 2e-5, 5e-6, 1e-6, 2e-7, 5e-8, 1e-8)]
     tau_final = taus[-1]
     for stage_idx, tau in enumerate(taus):
         res = minimize(
@@ -306,7 +306,7 @@ def solve_barycentric_projection(
             args=(tau,),
             method="L-BFGS-B",
             jac=True,
-            options={"maxiter": 800, "ftol": 0.0, "gtol": 1e-12, "maxcor": 40},
+            options={"maxiter": 1200, "ftol": 0.0, "gtol": 1e-13, "maxcor": 50},
         )
         theta = np.asarray(res.x, dtype=np.float64)
         total_lbfgs_it += int(res.nit)
@@ -345,7 +345,7 @@ def solve_barycentric_projection(
             re = float(np.max(np.abs(np.sum(pi_t, axis=1) - mq_act)))
             ce = float(np.max(np.abs(np.sum(pi_t, axis=0) - a)))
             rr = float(np.max(np.abs(np.sum(pi_t / a[None, :], axis=0) - 1.0)))
-            if max(re, ce, rr) <= 1e-12:
+            if max(re, ce, rr) <= 1e-11:
                 break
     pi_act = np.exp(logK + log_u[:, None] + log_v[None, :])
     boundary_size = int(ipfp_iters)
