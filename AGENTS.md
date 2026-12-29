@@ -1,6 +1,10 @@
 # EEG-fMRI repository execution rules
 
-## Current PB-B2A-R1V status (VERIFIED_WITH_EXPLICIT_EXTERNAL_LIMITATIONS; STOP after PB-B2A-R1V)
+## Current PB-B2A-R2 V3 status (COMPLETE_VERIFIED; STOP after PB-B2A-R2)
+
+- **PB-B2A-R2 V3 — Full Corrected Qualification:** V2 (`8d4b5f8f...`) preserved. V3 freeze `24aa4d12...`, V3.1 solver fix `d0c56ade...`, Slurm `15570479` `0:0` (`47:55`, `0.791` core-h, `0.85 GiB`, `0` GPU). Standalone zero-import verifier **`16/16 PASSED`** (Attempts 1–2 `14/15` preserved; flat zero-count bias ray `b_k->-inf` documented). `6×500` synthetics calibrated (`shared_nuisance_only`: unrest rej `1.000` vs `cm_joint_min` FPR `0.036`, power `1.000`). `regC_h3` `5×1000` perms strongly positive within-worker (`jmin +0.4165 p=0.002`), cross-session (`+0.5064 p=0.003`), timing-controlled (`+0.3949 p=0.002`), weak/n.s. cross-worker (`+0.0522 p=0.187`). All 20 L2 arms KKT `<=6.55e-8`, 2×3 err `<=4.44e-16`; matching S1 training to regime flips `regC` (`dev×unseen 96.2%`) and makes visual improve `regB_matched_s1` (`calLL -0.1128`, `Brier 0.3100→0.2813`). CPU `~0.95/20.0` core-h, new priv `<1 MiB`. **STOP after PB-B2A-R2.**
+
+## Prior PB-B2A-R1V status (VERIFIED_WITH_EXPLICIT_EXTERNAL_LIMITATIONS; preserved; superseded by PB-B2A-R2 V3)
 
 - **PB-B2A-R1V — Complete Repairs & Genuine Independent Verification:** Freeze `1b0e7cb7...`; zero-import raw-data verifier **`11/11 PASSED`** (`raw_vis=0.0`, `raw_imu=0.0`, `fd=1.13e-11`, `exact_enum=0.1000`, `null_FPR=0.100`, `simp_centered=+0.7621`). Joint 2×3 decomp proves overconfidence on `deviation × rare (1–4)` (`72.3%` of `dLL`, `conf .906→.931`, `H .476→.299`), while visual helps `deviation × unseen` (`acc .009→.143`, `Brier 1.70→1.52`). All 3 workers & LOWO drops positive in strict `Regime C` (`cm r=+0.464..+0.675`, all `p=0.001`). Finalized R2 protocol ready (not executed). CPU `~0.04/10` core-h, GPU `0`, new priv `0 B`. **STOP after PB-B2A-R1V.**
 

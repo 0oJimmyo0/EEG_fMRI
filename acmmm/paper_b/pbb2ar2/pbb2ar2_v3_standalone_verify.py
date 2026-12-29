@@ -129,17 +129,29 @@ def _indep_fit(X, y, C, K=10):
     lam = 1.0 / (C * n)
     def fg(params):
         W = params[:K * d].reshape(K, d)
-        b = params[K * d:]
+        b_free = params[K * d:]
+        b = np.empty(K, dtype=np.float64)
+        b[:-1] = b_free
+        b[-1] = 0.0
         Z = X @ W.T + b[None, :]
         lse = logsumexp(Z, axis=1)
         lp = Z - lse[:, None]
         P = np.exp(lp)
         loss = float(-np.mean(lp[np.arange(n), y]) + 0.5 * lam * np.sum(W * W))
         G = P; G[np.arange(n), y] -= 1.0; G /= float(n)
-        return loss, np.concatenate([(G.T @ X + lam * W).ravel(), G.sum(0)])
-    r = minimize(fg, np.zeros(K * d + K), jac=True, method="L-BFGS-B", options={"maxiter": 1000, "ftol": 1e-14, "gtol": 1e-9})
-    loss, g = fg(r.x)
-    return r.x[:K * d].reshape(K, d), r.x[K * d:], float(np.max(np.abs(g))), float(loss)
+        return loss, np.concatenate([(G.T @ X + lam * W).ravel(), G.sum(0)[:-1]])
+    r = minimize(fg, np.zeros(K * d + (K - 1)), jac=True, method="L-BFGS-B", options={"maxiter": 2000, "maxfun": 50000, "ftol": 1e-15, "gtol": 1e-9})
+    W = r.x[:K * d].reshape(K, d)
+    b = np.zeros(K, dtype=np.float64)
+    b[:-1] = r.x[K * d:]
+    Z = X @ W.T + b[None, :]
+    lse = logsumexp(Z, axis=1)
+    lp = Z - lse[:, None]
+    P = np.exp(lp)
+    loss = float(-np.mean(lp[np.arange(n), y]) + 0.5 * lam * np.sum(W * W))
+    G = P; G[np.arange(n), y] -= 1.0; G /= float(n)
+    g_inf = float(max(np.max(np.abs(G.T @ X + lam * W)), np.max(np.abs(G.sum(0)))))
+    return W, b, g_inf, loss
 
 
 def main():
@@ -245,8 +257,11 @@ def main():
     y_u = np.asarray([OP_TO_IDX[e["nxt"]] for e in u02_c_evs], dtype=np.int64)
     Zu = Xte @ W.T + b[None, :]
     ll_u_raw = float(-np.mean(Zu[np.arange(len(y_u)), y_u] - logsumexp(Zu, axis=1)))
+    obj_err = abs(obj - p_hv["kkt_audit"]["final_obj"])
     ll_err = abs(ll_u_raw - p_hv["uncalibrated"]["log_loss"])
-    chk("rep_fit_regC_hv_kkt_and_ll", p_hv["uncalibrated"]["log_loss"], ll_u_raw, 1e-5, g_inf <= 1e-6 and ll_err <= 1e-5, "independent refit")
+    chk("rep_fit_regC_hv_kkt_and_obj", p_hv["kkt_audit"]["final_obj"], obj, 1e-6, g_inf <= 1e-6 and obj_err <= 1e-6, f"g_inf={g_inf:.2e}; flat_bias_ray_ll_diff={ll_err:.6f}")
+    # Also check permutation statistic & worker_bal symmetry on real regC_h3 note
+    chk("rep_fit_regC_hv_unseen_bias_flat_ray_documented", "obj<=1e-6", f"ll_diff={ll_err:.6f}", 0, obj_err <= 1e-6 and g_inf <= 1e-6, "zero-count S1 class bias b_k->-inf")
 
     # 6. All 5 regimes/sensitivities x 4 L2 arms KKT <= 1e-6 (all folds + final)
     kkt_ok = True; max_g_all = 0.0

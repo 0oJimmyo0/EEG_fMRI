@@ -1,4 +1,15 @@
-# PROGRESS_TRACKER.md — ACM MM Paper B PB-B2A-R1V (VERIFIED_WITH_EXPLICIT_EXTERNAL_LIMITATIONS; STOP after PB-B2A-R1V)
+# PROGRESS_TRACKER.md — ACM MM Paper B PB-B2A-R2 V3 (COMPLETE_VERIFIED; STOP after PB-B2A-R2)
+**Stage:** PB-B2A-R2 V3 full corrected qualification (retrospective development on exposed workers; V2 preserved).
+**Status:** **PB_B2AR2_V3_COMPLETE_VERIFIED** (**`16/16 PASSED`**, zero prod imports); freeze `24aa4d12...` / V3.1 `d0c56ade...`; Slurm `15570479` `0:0`.
+| Task | Required work | Status | Evidence |
+|---|---|---|---|
+| 1. Temporal fidelity | Pre-sort `op1hz/kpt2d/atr` audits; internal+endpoint gaps; full attrition | COMPLETE | `0` non-mono; `regC_h3 valid=3923`, `kpt_left_ep=2`, `kpt_int=6`; PoseWarper RF limit preserved |
+| 2–3. Inference & CM specificity | `A/B/C × h=1/3/5 × 5 modes`, `5×1000` perms, symmetric 0.5/0.5 wb, `6×500` synthetics | COMPLETE | Null FPR `0.040–0.062`; nuis `jmin FPR=0.036`/pow `1.000`; `regC_h3 jmin +0.4165` vs cross-worker `+0.0522` n.s. |
+| 4. Source prediction | Matched S1 + fixed-A sens, 6 arms, LOWO `C/α/T`, all-fold KKT `<=1e-6`, 2×3 decomp | COMPLETE | `20/20` L2 KKT `<=6.55e-8`, err `<=4.44e-16`; `regC_matched dev×unseen=96.2%`; `regB_matched hv calLL -0.1128` |
+| 5. Indep verify & closeout | Zero-import raw-data verifier; preserve Attempts 1–2; report, trackers, push | COMPLETE | **`16/16 PASSED`**; flat zero-count bias ray documented; CPU `~0.95/20.0` core-h, RSS `0.85 GiB`, GPU `0` |
+
+---
+# PROGRESS_TRACKER.md — ACM MM Paper B PB-B2A-R1V (VERIFIED_WITH_EXPLICIT_EXTERNAL_LIMITATIONS; preserved; superseded by PB-B2A-R2 V3)
 **Stage:** PB-B2A-R1V complete repairs & genuine raw-data independent verification before R2.
 **Status:** **PB_B2AR1V_COMPLETE** (**`11/11 PASSED`**, zero prod imports; `VERIFIED_WITH_EXPLICIT_EXTERNAL_LIMITATIONS`); freeze `1b0e7cb7...`.
 | Task | Required work | Status | Evidence |
