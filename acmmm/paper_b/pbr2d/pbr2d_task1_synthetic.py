@@ -76,7 +76,7 @@ def main():
 
     # 2. Incompatible case (scale S by 8x so class barycenters lie far outside convex hull)
     S_inc = 8.0 * S_f
-    sol_inc = C.solve_barycentric_projection(U, mq_f, S_inc, a=a, max_iter=1000, rel_gap_tol=1e-7, abs_gap_tol=1e-9, keep_history=True)
+    sol_inc = C.solve_barycentric_projection(U, mq_f, S_inc, a=a, max_iter=C.FW_MAX_ITER, rel_gap_tol=C.QUAL_REL_GAP_TOL, abs_gap_tol=C.QUAL_ABS_GAP_TOL, keep_history=True)
     slsqp_inc = _independent_slsqp_qp(U, mq_f, S_inc, a)
 
     # 3. Gradient finite-difference check on objective
@@ -111,7 +111,7 @@ def main():
     mq_z = np.array([0.4, 0.35, 0.0, 0.25], dtype=np.float64)
     S_z = np.vstack([S_inc[0], S_inc[1], np.zeros(d), S_inc[3]])
     S_z[3] = -(S_z[0] + S_z[1])  # keep sum_k S_k = 0
-    sol_z = C.solve_barycentric_projection(U, mq_z, S_z, a=a, max_iter=1000, rel_gap_tol=1e-7, abs_gap_tol=1e-9)
+    sol_z = C.solve_barycentric_projection(U, mq_z, S_z, a=a, max_iter=C.FW_MAX_ITER, rel_gap_tol=C.QUAL_REL_GAP_TOL, abs_gap_tol=C.QUAL_ABS_GAP_TOL)
 
     # 7. Soft-target equivalence: R = pi^T / a matches ordinary soft distillation moment formulation
     R_rep = sol_inc["R"]  # (N, K)
