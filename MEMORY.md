@@ -1,6 +1,12 @@
 # MEMORY.md — ACM MM Paper B (`codex/acmmm-robust-fusion`)
 
-## Current PB-B3B status — COMPLETE_VERIFIED (STOP after PB-B3B; no cross-modal training)
+## Current PB-B3B-R1 status — COMPLETE_VERIFIED (STOP after PB-B3B-R1; no cross-modal training)
+
+- **Freeze, errata, GPU run & fail-closed verify (`8/8 PASSED`, zero prod imports):** Freeze `fbe070a4...`, mask fix `a1e4178` (failed `15574546` preserved), completed GPU `15574620` (`1× RTX A6000`, `0:0`, `14:47`, `0.32/12.0` GPU-h incl. failed, `2.78 GiB`, `8` ckpts private). Raw post-cutoff mutation `ctx=0.0, fut=5.0, pos_ctrl=500.0`; **`18,497/0`** disjoint 100 ms windows (`cont_S1=9889 / cont_U02=8608`, uniform continuous SSL); `158,112 <= 1M` params; `E` native heads retained.
+- **Key B3B correction (separated physical targets):** B3B's aggregate failure was noisy `max_speed` (`18–46`). Separated cleanly: **`G_jepa_token` (`d1=0.0805`), `E_future_phys` native (`0.0827/0.1232`), and `F_jepa_pooled` (`0.0828`) ALL beat `source_mean` (`0.0839/0.1531`) & `persistence`!** (`linear_ar_last3`: `0.0800/0.1173`). **`H_jepa_wrong_pair` breaks both displacement (`d1=0.1025, d3=0.1707`) & `effR` (`74.0→38.6`)**, proving genuine future-predictive learning in JEPA!
+- **Semantic anticipation:** Genuine `C_successor` beats `C_current` (`0.4771 vs 0.4554`) & `B_rand` (`0.4298`) at `λ=0`, **but under `λ=1` prior no learned arm beats `A_F0_linear` (`0.8216–0.8399 vs 0.8503`)**; on `271` unique wrong rows, `frac_directed_overcomes_gap = 0.0` (`-0.0192` vs `10.094` nats). Verdict: **`PHYSICAL_DISPLACEMENT_SUPPORTED_SEMANTIC_NOT_READY`**. CPU `~0.34/30.0` core-h, new priv `<20 MiB`. **STOP after PB-B3B-R1.**
+
+## Prior PB-B3B status — COMPLETE_VERIFIED (preserved; superseded by PB-B3B-R1)
 
 - **Freeze, GPU run & fail-closed verify (`8/8 PASSED`, zero prod imports):** Freeze `597e7b2b...`; PB-B3A-R1 (`fe73a281...`) preserved. Slurm GPU `15574280` (`1× RTX A6000`, `batch_gpu`, `0:0`, `06:47`, `0.113/12.0` GPU-h, `2.52 GiB`). `CompactTemporalTransformer` (`156,576 <= 1M` params), `cont_S1=8866 / cont_U02=6512`, `zero_future_leak_diff=0.0`, JEPA grad/EMA step0 verified.
 - **R1 follow-ups & physical baselines:** `regB` `100` train shuffles n.s. (`LL p=0.604`, `T1 p=1.000`); directed true-succ correction **negative on deviations** (`-0.0122 regC`, `-0.1161 regB`). On fixed future physical targets, **`persistence` (`2.065/3.949`) & `source_mean` (`2.166/3.433`) BEAT ALL learned probes (`4.03–5.48` 1s, `6.77–10.25` 3s)**.

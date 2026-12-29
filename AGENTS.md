@@ -1,6 +1,10 @@
 # EEG-fMRI repository execution rules
 
-## Current PB-B3B status (COMPLETE_VERIFIED; STOP after PB-B3B; no cross-modal training)
+## Current PB-B3B-R1 status (COMPLETE_VERIFIED; STOP after PB-B3B-R1; no cross-modal training)
+
+- **PB-B3B-R1 — Corrected Learned Temporal Prediction Pilot:** Freeze `fbe070a4...`, fix `a1e4178` (`15574546` preserved), GPU **`15574620`** (`1× A6000`, `0:0`, `14:47`, `0.32/12` GPU-h, `2.78 GiB`). Fail-closed verifier **`8/8 PASSED`** (raw post-cutoff mut `ctx=0.0/fut=5.0/pos_ctrl=500.0`, `18,497/0` disjoint windows, `158,112` params, native heads, JEPA grad+EMA, ckpts, corruption caught). Separated disp MSE: **`G_jepa_token` (`0.0805`), `E` native (`0.0827/0.1232`), `F_jepa_pooled` (`0.0828`) beat `source_mean`/`persistence` (`0.0839/0.1531`)**; `H_jepa_wrong_pair` breaks disp (`+19–27%`) & `effR` (`74→38.6`). `C_successor` (`0.4771`) > `C_current` (`0.4554`) at `λ=0`; **`λ=1` prior beats all (`< F0 0.8503`, `0%` overcomes gap)**. **STOP after PB-B3B-R1.**
+
+## Prior PB-B3B status (COMPLETE_VERIFIED; preserved; superseded by PB-B3B-R1)
 
 - **PB-B3B — Learned Temporal Predictive Representation Feasibility:** Freeze `597e7b2b...`; PB-B3A-R1 (`fe73a281...`) preserved. Slurm GPU `15574280` (`1× A6000`, `0:0`, `06:47`, `0.113/12.0` GPU-h, `2.52 GiB`). Fail-closed verifier **`8/8 PASSED`** (`156,576` params, `zero_future_leak=0.0`, JEPA grad/EMA verified). `regB` `100` train shuffles n.s. (`LL p=.604, T1 p=1.000`). **Physical:** `persistence`/`source_mean` (`2.065/3.433`) beat ALL learned probes (`4.03–10.25`). **JEPA:** highest `effR=73.6`, `lam0_t1=0.4488` (`+2.92 pp` vs shuf), **but `λ=1` prior beats all (`0.8246–0.8322 vs F0 0.8503`)**. Verdict: **`NOT_READY_FOR_CROSS_MODAL_PILOT`**. CPU `~0.30/30.0` core-h. **STOP after PB-B3B.**
 

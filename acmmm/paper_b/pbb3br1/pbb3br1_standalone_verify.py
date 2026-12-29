@@ -19,6 +19,9 @@ def main():
     res = json.load(open(os.path.join(THIS, "CMJ_PBB3BR1_RESULTS.json")))
     items = []
     def chk(name, exp, obs, tol, ok, src):
+        if isinstance(obs, np.bool_): obs = bool(obs)
+        if isinstance(obs, (np.integer,)): obs = int(obs)
+        if isinstance(obs, (np.floating,)): obs = float(obs)
         items.append({"item": name, "expected": exp, "observed": obs, "tol": tol, "passed": bool(ok), "source": src})
 
     # 1. Raw post-cutoff mutation leakage test + positive control

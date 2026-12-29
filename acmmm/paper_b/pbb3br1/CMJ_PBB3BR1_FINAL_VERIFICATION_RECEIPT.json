@@ -1,0 +1,74 @@
+{
+  "schema": "pbb3br1-standalone-verify-v1",
+  "zero_production_imports": true,
+  "fail_closed": true,
+  "n_checks": 8,
+  "n_passed": 8,
+  "all_passed": true,
+  "items": [
+    {
+      "item": "raw_post_cutoff_leakage_zero_and_pos_ctrl",
+      "expected": true,
+      "observed": true,
+      "tol": 0.0,
+      "passed": true,
+      "source": "ctx=0.0 fut=5.0"
+    },
+    {
+      "item": "raw_frame_disjointness_zero_violations",
+      "expected": 0,
+      "observed": 0,
+      "tol": 0,
+      "passed": true,
+      "source": "ok=18497"
+    },
+    {
+      "item": "all_9_arms_present_params_le_1M",
+      "expected": "<=1000000",
+      "observed": 158112,
+      "tol": 0,
+      "passed": true,
+      "source": "9 arms x 3 seeds"
+    },
+    {
+      "item": "E_future_phys_native_heads_retained",
+      "expected": true,
+      "observed": true,
+      "tol": 0,
+      "passed": true,
+      "source": "1s & 3s native heads"
+    },
+    {
+      "item": "all_jepa_variants_grad_and_ema_ok",
+      "expected": true,
+      "observed": true,
+      "tol": 0,
+      "passed": true,
+      "source": "pooled/token/wrong_pair"
+    },
+    {
+      "item": "private_checkpoints_retained_with_native_heads",
+      "expected": true,
+      "observed": true,
+      "tol": 0,
+      "passed": true,
+      "source": "8 seed42 ckpts"
+    },
+    {
+      "item": "ema_formula_unit_check",
+      "expected": 0.0,
+      "observed": 0.0,
+      "tol": 1e-07,
+      "passed": true,
+      "source": "m*k + (1-m)*q"
+    },
+    {
+      "item": "deliberate_corruption_caught",
+      "expected": true,
+      "observed": true,
+      "tol": 0,
+      "passed": true,
+      "source": "disjoint+param overflow"
+    }
+  ]
+}

@@ -1,4 +1,15 @@
-# PROGRESS_TRACKER.md — ACM MM Paper B PB-B3B (COMPLETE_VERIFIED; STOP after PB-B3B)
+# PROGRESS_TRACKER.md — ACM MM Paper B PB-B3B-R1 (COMPLETE_VERIFIED; STOP after PB-B3B-R1)
+**Stage:** PB-B3B-R1 corrected learned temporal prediction pilot (9 arms, 3 seeds, PB-B3B preserved).
+**Status:** **PB_B3BR1_COMPLETE_VERIFIED** (**`8/8 PASSED`**, fail-closed zero-import); freeze `fbe070a4...` / fix `a1e4178`; GPU `15574620` `0:0`.
+| Task | Required work | Status | Evidence |
+|---|---|---|---|
+| 1–2. Fixes & continuous SSL | Disjoint 100ms grid, 52-d mask, `C_succ`, `E` native, continuous SSL | COMPLETE | `18,497/0` disjoint; `cont_S1=9889/U02=8608`; raw mut `ctx=0.0/fut=5.0` |
+| 3. Matched 9-arm pilot | `A–H` incl. pooled/token/wrong-pair JEPA, 3 seeds, 40 ep | COMPLETE | `G_jepa d1=0.0805/effR=74`; `E_nat d3=0.1232`; `H_wrong d1=0.1025/effR=38.6` |
+| 4. Semantic & temp controls | `λ=0/0.5/1`, directed wrong gap, rev/blk/lfp/shuf | COMPLETE | `C_succ 0.4771 > C_cur 0.4554`; `λ=1 < F0 0.8503`; `0%` overcomes gap |
+| 5. Verify & closeout | Fail-closed verifier, ckpts retained, errata, push | COMPLETE | **`8/8 PASSED`**; `0.32/12` GPU-h; CPU `~0.34/30` core-h; new priv `<20 MiB` |
+
+---
+# PROGRESS_TRACKER.md — ACM MM Paper B PB-B3B (COMPLETE_VERIFIED; preserved; superseded by PB-B3B-R1)
 **Stage:** PB-B3B learned temporal predictive representation feasibility (`A–F` matched backbone, 3 seeds, PB-B3A-R1 preserved).
 **Status:** **PB_B3B_COMPLETE_VERIFIED** (**`8/8 PASSED`**, fail-closed zero-import); freeze `597e7b2b...`; Slurm GPU `15574280` `0:0`.
 | Task | Required work | Status | Evidence |
