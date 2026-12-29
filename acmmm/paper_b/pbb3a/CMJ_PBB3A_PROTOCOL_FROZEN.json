@@ -1,0 +1,67 @@
+{
+  "schema": "pbb3a-protocol-v1-frozen",
+  "classification": "RETROSPECTIVE_DEVELOPMENT_ON_EXPOSED_WORKERS",
+  "base_head": "984f1766831181415339f877a68682e625fffa96",
+  "official_dataset_pin": {
+    "name": "OpenPack",
+    "version": "v1.0.0",
+    "doi": "10.5281/zenodo.8145223",
+    "commit": "0485a97c508c74018320dfc3eb90a1b6bc2d7d54"
+  },
+  "authorized_access": {
+    "s1_visual": ["U0101", "U0102", "U0104"],
+    "u02_exposed_visual_imu": ["U0206", "U0208", "U0209"],
+    "forbidden": [
+      "U0106", "U0109", "U0111", "U0103", "U0210",
+      "U0105", "U0202", "U0107", "U0205", "U0108",
+      "U0203", "U0110", "U0204", "U0201", "U0207"
+    ]
+  },
+  "nested_crossfit_fix": {
+    "rule": "Inside each outer LOWO fold, compute training offsets and select prior smoothing alpha strictly from outer-training workers ONLY. Held-out worker labels NEVER enter outer-training offsets, features, scalers, or parameters.",
+    "leakage_test": "Mutate all held-out U0101 labels and assert max |dX|, |doff_tr|, |dW|, |db| == 0.0 at fixed hyperparameters."
+  },
+  "residual_mechanism_arms": [
+    "prior_only",
+    "prior_temp",
+    "prior_intercept",
+    "prior_hist_resid",
+    "prior_vis_no_int",
+    "prior_vis_with_int",
+    "conv_hist_vis",
+    "prior_noise_with_int"
+  ],
+  "regimes_and_priors": {
+    "regimes": ["regC_matched_s1", "regB_matched_s1"],
+    "priors": ["smoothed_cur", "smoothed_cur_h1"],
+    "features": ["F0", "F2"],
+    "primary": "regC_matched_s1 + smoothed_cur_h1 + F0"
+  },
+  "event_specific_shuffles": {
+    "conditioning": "(worker, scenario, cur, h1)",
+    "inference_shuffle": "5 seeds [42,1027,3407,67,666] x 1000 conditional permutations of whole visual vectors",
+    "training_shuffle": "5 seeds conditional shuffle of whole visual vectors inside S1 training before fitting"
+  },
+  "verdict_axes": [
+    "EVENT_SPECIFIC_VISUAL_EVIDENCE",
+    "INTERCEPT_OR_CALIBRATION_EXPLANATION",
+    "TIE_DEPENDENCE",
+    "WORKER_DEPENDENCE",
+    "LEARNED_REPRESENTATION_READINESS"
+  ],
+  "tolerances": {
+    "raw_feature_err": 1e-10,
+    "kkt_grad_inf": 1e-6,
+    "leakage_mutation_diff": 0.0,
+    "ll_parity_err": 1e-5,
+    "tie_metric_err": 1e-10
+  },
+  "hard_limits": {
+    "cpu_core_hours": 20.0,
+    "ram_gib_per_job": 32.0,
+    "gpu": 0,
+    "new_private_gib": 1.0,
+    "cumulative_private_gib": 25.0,
+    "public_mb": 8.0
+  }
+}

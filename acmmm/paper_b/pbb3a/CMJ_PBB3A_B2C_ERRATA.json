@@ -1,0 +1,28 @@
+{
+  "schema": "pbb3a-b2c-errata-v1",
+  "preserved_artifact": "acmmm/paper_b/pbb2c/CMJ_PBB2C_RESULTS.json",
+  "preserved_commit": "984f1766831181415339f877a68682e625fffa96",
+  "errata": [
+    {
+      "id": "ERR-B3A-01",
+      "title": "Outer-fold offset precomputation leakage in PB-B2C _fit_s1_lowo_model",
+      "location": "acmmm/paper_b/pbb2c/pbb2c_run.py:_fit_s1_lowo_model",
+      "description": "PB-B2C computed 3-fold LOWO training offsets off_s1 across all S1 workers BEFORE the outer LOWO loop, allowing held-out worker labels to enter outer-training offsets during hyperparameter/temperature selection.",
+      "remediation": "PB-B3A performs strictly nested cross-fitting entirely inside each outer LOWO fold (including smoothing alpha selection) and verifies zero leakage via an explicit held-out label-mutation invariance test (diff == 0.0)."
+    },
+    {
+      "id": "ERR-B3A-02",
+      "title": "Qualification of S1 700->700 self-loop transitions",
+      "location": "acmmm/paper_b/pbb2c/pbb2c_run.py:exposure_audit",
+      "description": "PB-B2C identified (700, 700) as the sole deviation edge with count >= 8 in S1 regA (n=16) without checking whether consecutive 700 runs were separated by NULL/gap rows.",
+      "remediation": "PB-B3A directly inspects raw op1hz timestamps and intervening rows for every 700->700 transition and treats PB-B2C thinning strictly as single-edge off-target sensitivity."
+    },
+    {
+      "id": "ERR-B3A-03",
+      "title": "Direct annotation audit of B-exclusive preceding-window overlap",
+      "location": "acmmm/paper_b/pbb2c/pbb2c_run.py:prev_overlap_frac",
+      "description": "PB-B2C computed prev_overlap_frac from run start cur_ts without verifying what raw op1hz IDs actually occupied [t_lo, min(t_hi, cur_ts)].",
+      "remediation": "PB-B3A directly tabulates raw op1hz ID categories (immediately preceding op, null/gap, other op, current op) inside every B-exclusive window."
+    }
+  ]
+}
