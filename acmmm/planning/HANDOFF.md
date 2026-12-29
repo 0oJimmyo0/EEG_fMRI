@@ -842,3 +842,7 @@ TIL-0 (`Transportable Interaction Learning: Benchmark and Implementation Qualifi
 ## A3-11A session closeout (2026-12-28)
 - **Status:** Paper A A3-11A GRID Audiovisual Feasibility & Metadata Audit **COMPLETE AND VERIFIED — STOP AFTER A3-11A.** Zenodo `3625687` (`CC-BY-4.0`, `19.23 MiB` metadata only, MD5 exact).
 - **Gates:** G1 PASS, G2 PARTIAL (`s21` missing → `33` video speakers, fits `20/3/10`), G3 PASS (`4,062` blocks, MILP exact `k20 ⊂ k200`), G4 PASS (exact certificates/`ln2`), G5 PASS (note `letter` match `q0=0.0788` vs `q1=0.0388`), G6 PARTIAL (local VGGSound/SlowFast non-speech/non-lip). Verifier `7/7`, `5/5` sentinels rejected. **STOP after A3-11A.**
+
+## A3-11A-R session closeout (2026-12-28)
+- **Status:** Paper A A3-11A-R Complete GRID Certification & Encoder Readiness **COMPLETE AND VERIFIED — STOP AFTER A3-11A-R.**
+- **Gates:** G1 PASS, G2 PARTIAL (`s21` missing), G3 PASS (fixed-bg `200` updates/epoch, exact speaker parity), G4 PASS (`max_p_err=1.13e-14`, slot imb `0`, `ln2`), G5 PARTIAL (4-state max cat dev `0.07875`, `20ms` pad overlaps `prep` `98.88%`), G6 PASS_WITH_CAVEATS (`wav2vec2-base-960h` + `auto_avsr` preferred; `av_hubert` archived/joint-AV). Verifier `9/9`, `7/7` actual mutated-input rejections. **STOP after A3-11A-R.**

@@ -1,0 +1,54 @@
+{
+  "schema_version": "paper_a_a3_11a_r_frozen_spec_v1",
+  "status": "FROZEN_BEFORE_A3_11A_R_CALCULATIONS",
+  "date": "2026-12-28",
+  "branch": "codex/acmmm-audit",
+  "starting_head": "9e7140eb83deaac1630ae5c96c61399eb7300a04",
+  "historical_a3_11a_preserved_unmodified": true,
+  "verification_gaps_addressed": [
+    "A3-11A verifier counted filenames without independently parsing alignment contents or reconstructing certificates.",
+    "A3-11A G5 nuisance gate was hardcoded PASS instead of enforcing thresholded checks across all 4 states and both targets.",
+    "A3-11A sentinels were sanity checks on unmodified data, not actual mutated-input rejection tests."
+  ],
+  "fixed_background_design": {
+    "speaker_roles_preserved": {"fit": 20, "dev": 3, "eval": 10},
+    "common_background_pool": "all 200 blocks in k200 (10 blocks per fit speaker; fixed across k20 and k200)",
+    "background_updates_per_epoch": 20,
+    "blocks_per_background_update": 10,
+    "rows_per_background_update": 160,
+    "total_background_presentations_per_epoch": 3200,
+    "distinguishing_rows_per_update": 16,
+    "total_distinguishing_presentations_per_epoch": 320,
+    "k20_schedule": "20 updates; update t uses the unique nested k20 block of speaker s_t (each block repeated 10x/epoch? Wait: 20 fit speakers, 1 block/speaker -> 20 updates of 1 block = 1 repeat/block/epoch if 20 updates, OR 200 updates x 1 block = 10 repeats/block/epoch for k20 vs 1 repeat/block/epoch for k200!)",
+    "exact_matched_speaker_schedule": {
+      "updates_per_epoch": 200,
+      "background_rows_per_update": 160,
+      "background_blocks_per_update": 10,
+      "background_note": "200 blocks partitioned into 20 groups of 10 (each group = 160 rows), cycled 10x/epoch so total bg presentations = 32,000/epoch and each bg block appears exactly 10x/epoch.",
+      "distinguishing_rows_per_update": 16,
+      "distinguishing_k200": "each of the 200 blocks presented once per epoch (1x/block; speaker exposure = 10 updates/speaker).",
+      "distinguishing_k20": "for every k200 update t, select the unique nested k20 block of the SAME fit speaker (10x/block; exact per-update speaker parity with k200, speaker exposure = 10 updates/speaker).",
+      "loss": "L_t = (1 - alpha) * mean_bg(CE_bg) + alpha * mean_dist(CE_dist); stream-local means; no cross-stream normalization.",
+      "alphas": [0.01, 0.10],
+      "directions": ["up", "down"]
+    }
+  },
+  "nuisance_audit_rules": {
+    "report_all_4_states": ["00", "01", "10", "11"],
+    "report_both_targets": ["C", "K"],
+    "attributes": ["prep", "letter", "digit", "adverb", "speech_dur_s", "total_dur_s", "cmd_onset_s", "col_onset_s", "cmd_col_end_s", "prep_onset_s", "gap_col_to_prep_s", "cmd_col_window_end_s"],
+    "threshold_categorical_max_abs_dev_from_chance": 0.03,
+    "no_unconditional_pass": true,
+    "check_command_color_cropping": "Measure cmd_start..col_end duration, gap to prep_onset, and possible subsequent-word overlap under fixed padding windows (0, 20ms, 50ms, 100ms, 200ms) in 25,000 Hz samples."
+  },
+  "caps": {
+    "cpu_core_hours": 2.0,
+    "gpu_hours": 0.0,
+    "private_gib": 1.0,
+    "no_media_downloads": true,
+    "no_checkpoints": true,
+    "no_installs": true,
+    "no_feature_extraction": true,
+    "no_training": true
+  }
+}
