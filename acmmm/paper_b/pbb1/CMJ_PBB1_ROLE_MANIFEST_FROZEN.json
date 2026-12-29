@@ -1,0 +1,97 @@
+{
+  "schema": "pbb1-role-manifest-frozen-v1",
+  "benchmark": "OpenPack Dataset v1.0.0",
+  "zenodo_doi": "10.5281/zenodo.8145223",
+  "pinned_dataset_commit": "0485a97c508c74018320dfc3eb90a1b6bc2d7d54",
+  "alias_pairs_grouped_permanently": [
+    ["U0103", "U0210"],
+    ["U0105", "U0202"],
+    ["U0107", "U0205"],
+    ["U0108", "U0203"],
+    ["U0110", "U0204"]
+  ],
+  "total_subject_ids": 21,
+  "total_distinct_people": 16,
+  "roles": {
+    "s1_labeled_visual_source": {
+      "subject_ids": ["U0101", "U0102", "U0104"],
+      "distinct_people": 3,
+      "scenarios": ["S1"],
+      "annotation_access_pbb1": "PERMITTED_DEVELOPMENT_DIAGNOSTICS",
+      "future_training_labels_permitted": true
+    },
+    "s1_unlabeled_imu_only": {
+      "subject_ids": ["U0106"],
+      "distinct_people": 1,
+      "scenarios": ["S1"],
+      "annotation_access_pbb1": "INTEGRITY_SCHEMA_ONLY_NO_SEMANTIC_INSPECTION",
+      "future_training_labels_permitted": false
+    },
+    "s1_unlabeled_synchronized_anchors": {
+      "subject_ids": ["U0109", "U0111"],
+      "distinct_people": 2,
+      "scenarios": ["S1"],
+      "annotation_access_pbb1": "INTEGRITY_SCHEMA_ONLY_NO_SEMANTIC_INSPECTION",
+      "future_training_labels_permitted": false
+    },
+    "u02_procedural_qualification_exposed": {
+      "subject_ids": ["U0206", "U0208", "U0209"],
+      "distinct_people": 3,
+      "scenarios": ["S2", "S3", "S4"],
+      "annotation_access_pbb1": "PERMITTED_DEVELOPMENT_DIAGNOSTICS_EXPOSED",
+      "future_training_labels_permitted": false,
+      "exclude_from_future_untouched_eval": true
+    },
+    "sealed_matched_worker_eval": {
+      "subject_ids": ["U0103", "U0210", "U0105", "U0202", "U0107", "U0205", "U0108", "U0203", "U0110", "U0204"],
+      "distinct_people": 5,
+      "scenarios": ["S1", "S2", "S3", "S4"],
+      "annotation_access_pbb1": "INTEGRITY_SCHEMA_ONLY_NO_SEMANTIC_INSPECTION",
+      "future_training_labels_permitted": false,
+      "sealed": true
+    },
+    "sealed_independent_worker_eval": {
+      "subject_ids": ["U0201", "U0207"],
+      "distinct_people": 2,
+      "scenarios": ["S2", "S3", "S4"],
+      "annotation_access_pbb1": "INTEGRITY_SCHEMA_ONLY_NO_SEMANTIC_INSPECTION",
+      "future_training_labels_permitted": false,
+      "sealed": true
+    }
+  },
+  "scenario_by_subject_session": {
+    "U01_default": ["S1", "S1", "S1", "S1", "S1"],
+    "U0104": ["S1", "S1", "S1", "S1"],
+    "U0201": ["S2", "S3", "S3", "S4", "S2"],
+    "U0202_to_U0210": ["S2", "S2", "S3", "S3", "S4"]
+  },
+  "statistical_protocol": {
+    "seeds": [42, 1027, 3407, 67, 666],
+    "smoothing_alpha": 0.5,
+    "operation_classes_active": [100, 200, 300, 400, 500, 600, 700, 800, 900, 1000],
+    "null_exclude_classes": [8100, 8105, 8106],
+    "canonical_order": [100, 200, 300, 400, 500, 600, 700, 800, 900, 1000],
+    "elapsed_time_bins_s": [0, 30, 60, 90, 120, 180, 1000000],
+    "duration_bins_s": [0, 5, 10, 20, 40, 1000000],
+    "anticipation_horizons_s": [1, 3, 5]
+  },
+  "forbidden_inputs_future_imu_inference": [
+    "system/ht",
+    "system/printer",
+    "system/order-sheet",
+    "box_id",
+    "session_id",
+    "subject_id",
+    "future_frames",
+    "future_dependent_normalization",
+    "privileged_work_period_boundaries"
+  ],
+  "hard_limits": {
+    "cpu_core_hours": 10.0,
+    "ram_gib_per_job": 32.0,
+    "gpu": 0,
+    "download_gib": 6.0,
+    "private_gib": 25.0,
+    "public_mb": 5.0
+  }
+}

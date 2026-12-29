@@ -1,0 +1,53 @@
+{
+  "schema": "pbb1-pbb0-official-source-correction-v1",
+  "pinned_dataset_commit": "0485a97c508c74018320dfc3eb90a1b6bc2d7d54",
+  "zenodo_record_id": 8145223,
+  "zenodo_doi": "10.5281/zenodo.8145223",
+  "zenodo_version": "1.0.0",
+  "zenodo_license": "cc-by-nc-sa-4.0",
+  "correction_note": "PB-B0 checked docs/data-collection/scenarios.md (404) instead of docs/data-collection/sessions.md. PB-B1 verifies the full session/scenario/defect specification from sessions.md and subjects.md.",
+  "session_counts": {
+    "total": 104,
+    "S1": 54,
+    "S2": 20,
+    "S3": 20,
+    "S4": 10
+  },
+  "scenario_rules": {
+    "U01_except_U0104": "5 sessions, all S1",
+    "U0104": "4 sessions (S0100-S0400), all S1",
+    "U0201": ["S2", "S3", "S3", "S4", "S2"],
+    "U0202_to_U0210": ["S2", "S2", "S3", "S3", "S4"]
+  },
+  "alias_pairs": [
+    ["U0103", "U0210"],
+    ["U0105", "U0202"],
+    ["U0107", "U0205"],
+    ["U0108", "U0203"],
+    ["U0110", "U0204"]
+  ],
+  "distinct_people": 16,
+  "zenodo_api_vs_file_index_note": "Zenodo API record 8145223 reports 22 ZIP files totaling 6,100,342,091 bytes (5.681 GiB), larger than PB-B0's release/v1.0.0/file_index/zenodo.csv estimate (5.134 GiB) because U0107/U0108/U0111/U0201 archives are full size in record 8145223.",
+  "known_recording_errors_count": 19,
+  "known_recording_errors_summary": [
+    {"subject": "U0101", "session": "S0100", "box": "ALL", "stream": "rs02", "error": "Original bag file broken", "status": "NO FIX AVAILABLE"},
+    {"subject": "U0101", "session": "S0200", "box": "ALL", "stream": "rs02", "error": "Original bag file broken", "status": "NO FIX AVAILABLE"},
+    {"subject": "U0103", "session": "S0100", "box": "1..10", "stream": "atr01..04", "error": "ATR not working; annotation suspended", "status": "PENDING"},
+    {"subject": "U0103", "session": "S0300", "box": "ALL", "stream": "atr03", "error": "ATR03 wrong direction", "status": "NO FIX AVAILABLE"},
+    {"subject": "U0103", "session": "S0400", "box": "ALL", "stream": "atr03", "error": "ATR03 wrong direction", "status": "NO FIX AVAILABLE"},
+    {"subject": "U0104", "session": "S0200", "box": "ALL", "stream": "atr03,atr04", "error": "ATR03/ATR04 swapped", "status": "PENDING"},
+    {"subject": "U0104", "session": "S0400", "box": "ALL", "stream": "atr03,atr04", "error": "ATR03/ATR04 swapped", "status": "PENDING"},
+    {"subject": "U0106", "session": "S0400", "box": "ALL", "stream": "lidar", "error": "Frame extraction incomplete", "status": "PENDING"},
+    {"subject": "U0106", "session": "S0500", "box": "ALL", "stream": "lidar", "error": "Frame extraction incomplete", "status": "PENDING"},
+    {"subject": "U0107", "session": "S0400", "box": "ALL", "stream": "atr03", "error": "Official table says Stream=atr03 but Error text says ATR01 wrong direction (verbatim inconsistency preserved)", "status": "NO FIX AVAILABLE"},
+    {"subject": "U0107", "session": "S0300", "box": "10..20", "stream": "kinect", "error": "Kinect video missing; annotation suspended", "status": "PENDING"},
+    {"subject": "U0108", "session": "S0400", "box": "1..10", "stream": "atr01..04", "error": "ATR not working; inconsistent timestamps", "status": "NO FIX AVAILABLE"},
+    {"subject": "U0109", "session": "S0100", "box": "17..20", "stream": "kinect,atr01..04", "error": "ATR unavailable; annotation suspended", "status": "PENDING"},
+    {"subject": "U0204", "session": "S0100", "box": "ALL", "stream": "atr02", "error": "ATR02 wrong direction", "status": "NO FIX AVAILABLE"},
+    {"subject": "U0204", "session": "S0500", "box": "ALL", "stream": "atr02", "error": "ATR02 wrong direction", "status": "NO FIX AVAILABLE"},
+    {"subject": "U0207", "session": "S0100", "box": "ALL", "stream": "atr02", "error": "ATR02 wrong direction", "status": "NO FIX AVAILABLE"},
+    {"subject": "U0207", "session": "S0200", "box": "ALL", "stream": "atr03", "error": "ATR03 wrong direction", "status": "NO FIX AVAILABLE"},
+    {"subject": "U0209", "session": "S0400", "box": "ALL", "stream": "atr03", "error": "ATR03 wrong direction", "status": "NO FIX AVAILABLE"},
+    {"subject": "U0209", "session": "S0500", "box": "ALL", "stream": "atr03", "error": "ATR03 wrong direction", "status": "NO FIX AVAILABLE"}
+  ]
+}
