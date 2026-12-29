@@ -1,0 +1,65 @@
+{
+  "schema_version": "paper_a_a3_11a_frozen_spec_v1",
+  "status": "FROZEN_BEFORE_A3_11A_FEASIBILITY_CALCULATION",
+  "date": "2026-12-28",
+  "branch": "codex/acmmm-audit",
+  "starting_head": "ee83908139f68dce089319be668868ca5b806841",
+  "official_source": {
+    "zenodo_record": "https://zenodo.org/records/3625687",
+    "doi": "10.5281/zenodo.3625687",
+    "version": "1.0",
+    "license": "cc-by-4.0",
+    "access_right": "open",
+    "mirror_info": "https://spandh.dcs.shef.ac.uk/gridcorpus/",
+    "authorized_metadata_files": {
+      "alignments.zip": {"bytes": 20091485, "md5": "df892a5adea6595339b331cc065501f9"},
+      "jasagrid.pdf": {"bytes": 73193, "md5": "d601d028d9ab9a7d2c9ebe04c92223d2"}
+    },
+    "total_authorized_bytes": 20164678,
+    "media_download_prohibited": true
+  },
+  "task_definition": {
+    "command_vocab": ["bin", "lay", "place", "set"],
+    "color_vocab": ["blue", "green", "red", "white"],
+    "preposition_vocab": ["at", "by", "in", "with"],
+    "letter_vocab": "a-z excluding w (25 letters)",
+    "digit_vocab": ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"],
+    "adverb_vocab": ["again", "now", "please", "soon"],
+    "abstract_targets": {
+      "C": "command_mismatch = 1[cmd(audio) != cmd(video)]",
+      "K": "color_mismatch = 1[color(audio) != color(video)]"
+    },
+    "states_CK": ["00", "01", "10", "11"],
+    "slot_roles": "Fixed audiovisual slots: slot1=audio recording, slot2=video recording (distinct source recordings, audio_id != video_id)"
+  },
+  "block_construction": {
+    "unit": "same-speaker 2x2 factorial block: 2 distinct commands (c1<c2) x 2 distinct colors (k1<k2) x 2 distinct recordings per cell = 8 unique recordings per block",
+    "pairing": "All 16 cross-recording pairs per endpoint (8 agreement 00/11 rows for q=0; 8 conflict 01/10 rows for q=1) — wait: cross-cell pairs within block yield exact 8 rows per q0? No: 2 renders/cell x 4 cells = 8 recordings. Distinct-recording ordered pairs with fixed slot1=audio, slot2=video: for each (r1,r2) with r1!=r2, total 8*7=56 ordered pairs; agreement (C=K): 00 (same cmd, same color, diff rec: 4*2=8) + 11 (diff cmd, diff color: 4*4=16) wait — must keep exact 8/8 balanced states! We use exact balanced 2-recording pairing: per cell pair (u,v) in {00,01,10,11} with exact 2 renders per cell -> agreement q0: 4 same-cell distinct-rec pairs x2 orientations = 8 state-00 + 8 state-11 (2x2 opposite-cell cross-render pairs) = 16 rows; conflict q1: 8 state-01 (diff color, same cmd) + 8 state-10 (same color, diff cmd) = 16 rows! Total 16 rows per endpoint, identical 8 recordings, zero audio_id==video_id, zero q0/q1 ordered-pair overlap.",
+    "exact_pairing_formula": {
+      "cells": "c0=(cmd0,col0), c1=(cmd0,col1), c2=(cmd1,col0), c3=(cmd1,col1), each with recordings [r0, r1]",
+      "q0_agreement_16_rows": "00: {(c,r0)->(c,r1), (c,r1)->(c,r0) for c in c0..c3} = 8 rows; 11: {(c0,r0)->(c3,r0), (c0,r1)->(c3,r1), (c1,r0)->(c2,r0), (c1,r1)->(c2,r1) + reverse} = 8 rows",
+      "q1_conflict_16_rows": "01 (same cmd, diff col): {(c0,r0)->(c1,r0), (c0,r1)->(c1,r1), (c2,r0)->(c3,r0), (c2,r1)->(c3,r1) + reverse} = 8 rows; 10 (diff cmd, same col): {(c0,r0)->(c2,r0), (c0,r1)->(c2,r1), (c1,r0)->(c3,r0), (c1,r1)->(c3,r1) + reverse} = 8 rows"
+    },
+    "recording_disjoint_across_blocks": true,
+    "speaker_disjoint_across_roles": true
+  },
+  "target_splits": {
+    "fit_speakers": 20,
+    "dev_speakers": 3,
+    "eval_speakers": 10,
+    "total_expected_speakers": 33,
+    "nested_k_schedule": {
+      "k20": "1 block per fit speaker (20 blocks total)",
+      "k200": "10 blocks per fit speaker (200 blocks total)",
+      "nesting": "S_k20 subset S_k200",
+      "command_color_balance": "report exact achievable balance per fit speaker and globally; do not silently relax"
+    }
+  },
+  "seeds": [42, 1027, 3407, 67, 666],
+  "caps": {
+    "cpu_core_hours": 2.0,
+    "gpu_hours": 0.0,
+    "private_gib": 1.0,
+    "metadata_download_mib": 250.0
+  }
+}

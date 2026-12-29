@@ -838,3 +838,7 @@ TIL-0 (`Transportable Interaction Learning: Benchmark and Implementation Qualifi
 - **Status:** Paper A A3-10B-U Uniform `AdamW(fused=True)` Replication **COMPLETE AND VERIFIED — STOP AFTER A3-10B-U.** Protocol pushed `20f651f2...`; `214` newly trained + `266` reused hash-verified = `480` uniform FUSE2 runs.
 - **Primary uniform FUSE2 (df=9, Holm-3):** H1 `+0.18490` (`p_Holm=8.772e-12`, REJECT), H2 `+0.18690` (`p_Holm=6.858e-13`, REJECT), H3 `-0.04410` (`p_Holm=8.322e-5`, REJECT). `Δ(uniform−mixed)`: `H1 -0.000174`, `H2 +0.002084`, `H3 -0.002084`. Paired 214 runs: `mean Δdist_acc = -0.000751`, `max = 0.04371`.
 - **Verification & resources:** `A3_10B_U_VERIFY_VERIFIED` `8/8`, `2/2` exact replays, `7/7` sentinels rejected (`max_stat_err=0.0`, `max_repro_err=8.33e-17`). CPU `0.8866/3.0` core-h, storage `729M/2.0 GiB`. **STOP after A3-10B-U.**
+
+## A3-11A session closeout (2026-12-28)
+- **Status:** Paper A A3-11A GRID Audiovisual Feasibility & Metadata Audit **COMPLETE AND VERIFIED — STOP AFTER A3-11A.** Zenodo `3625687` (`CC-BY-4.0`, `19.23 MiB` metadata only, MD5 exact).
+- **Gates:** G1 PASS, G2 PARTIAL (`s21` missing → `33` video speakers, fits `20/3/10`), G3 PASS (`4,062` blocks, MILP exact `k20 ⊂ k200`), G4 PASS (exact certificates/`ln2`), G5 PASS (note `letter` match `q0=0.0788` vs `q1=0.0388`), G6 PARTIAL (local VGGSound/SlowFast non-speech/non-lip). Verifier `7/7`, `5/5` sentinels rejected. **STOP after A3-11A.**
