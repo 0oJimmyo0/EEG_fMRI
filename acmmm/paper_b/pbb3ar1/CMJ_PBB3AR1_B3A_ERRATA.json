@@ -1,0 +1,37 @@
+{
+  "schema": "pbb3ar1-b3a-errata-v1",
+  "preserved_artifact": "acmmm/paper_b/pbb3a/CMJ_PBB3A_RESULTS.json",
+  "preserved_commit": "e44483ed37c9e210d2edf5c315928c6adc783f00",
+  "errata": [
+    {
+      "id": "ERR-B3AR1-01",
+      "title": "Mutation test stripped held-out worker prior to calling builder",
+      "description": "PB-B3A filtered out U0101 before passing tr_mut into _nested_offsets_and_alpha instead of exercising the actual outer-fold builder with the complete mutated dataset.",
+      "remediation": "PB-B3A-R1 passes complete original and mutated S1 datasets into _build_outer_fold across all 3 held-out workers, plus a positive-control leaky injection test confirming detection."
+    },
+    {
+      "id": "ERR-B3AR1-02",
+      "title": "Arbitrary 0.5 threshold in corrected/damaged counts",
+      "description": "PB-B3A counted corrected/damaged rows using (r_t1<0.5)&(c_t1>=0.5), which miscounts fractional tie-expected flips.",
+      "remediation": "PB-B3A-R1 reports exact fractional gains/losses asserting sum(gains-losses) == N * delta_accuracy, alongside deterministic unique-max flips."
+    },
+    {
+      "id": "ERR-B3AR1-03",
+      "title": "Raw 591 vs eligible 567 B-exclusive overlap denominator",
+      "description": "PB-B3A computed raw op1hz slot overlap across 591 raw B-exclusive windows rather than the 567 sensor/boundary-eligible windows.",
+      "remediation": "PB-B3A-R1 reconciles all 24 excluded windows by exact reason and recomputes overlap strictly on the 567 eligible windows."
+    },
+    {
+      "id": "ERR-B3AR1-04",
+      "title": "Missing cur + F2 suites (48 vs 64 arms)",
+      "description": "PB-B3A omitted regC/regB x cur x F2 suites.",
+      "remediation": "PB-B3A-R1 evaluates all 64 arms (2 regimes x 2 priors x 2 features x 8 arms)."
+    },
+    {
+      "id": "ERR-B3AR1-05",
+      "title": "Insufficient numerical replay and missing corruption tests in B3A verifier",
+      "description": "PB-B3A verifier checked stored booleans and count sums without independent fit/probability replay or deliberate corruption tests.",
+      "remediation": "PB-B3A-R1 verifier is fail-closed (nonzero exit on failure), replays raw fits/logits/fractional sums independently, and executes deliberate corruption tests."
+    }
+  ]
+}
