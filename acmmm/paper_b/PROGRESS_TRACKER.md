@@ -1,4 +1,15 @@
-# PROGRESS_TRACKER.md — ACM MM Paper B PB-B2A-R2 V3 (COMPLETE_VERIFIED; STOP after PB-B2A-R2)
+# PROGRESS_TRACKER.md — ACM MM Paper B PB-B2B (COMPLETE_VERIFIED; STOP after PB-B2B)
+**Stage:** PB-B2B predictive capability and underestimation audit (retrospective development on exposed workers; R2 V3 preserved).
+**Status:** **PB_B2B_COMPLETE_VERIFIED** (**`8/8 PASSED`**, zero prod imports); freeze `534c6388...`; Slurm `15570905` `0:0`.
+| Task | Required work | Status | Evidence |
+|---|---|---|---|
+| 1. R2 corrections & errata | Tie-expected ranking, strictly convex `L2(W,b)`, tie-aware Spearman | COMPLETE | `infl_top3=+0.1115..+0.1339`; `28/28` L2 `max_g<=1.58e-8`, `|sum(b)|<=7.4e-14`, `err<=5.55e-17` |
+| 2. Synthetic identification | `3 paths × 5 conds × 500 reps` incl single-modality & complementary | COMPLETE | `jmin` FP `84–95%` single-mod; `conj` FPR `.048–.058`, pow `.920–.994` |
+| 3–4. Ladder & controlled eval | `F0–F3`, natural & common (`n=1454`), worker pairs, LOWO, Holm-3 | COMPLETE | `F0` best ww/xs (`conj_p=.003/.021`); `F3` cw Holm `0.141` n.s.; `U0206_U0209` weak |
+| 5–6. Source pred & verify | `regB/C` matched + fixed-A, zero-import verifier, report, push | COMPLETE | **`8/8 PASSED`** (exact LL parity); `regB F1/F2` improve calLL; CPU `~0.98/30.0` core-h |
+
+---
+# PROGRESS_TRACKER.md — ACM MM Paper B PB-B2A-R2 V3 (COMPLETE_VERIFIED; preserved; superseded by PB-B2B)
 **Stage:** PB-B2A-R2 V3 full corrected qualification (retrospective development on exposed workers; V2 preserved).
 **Status:** **PB_B2AR2_V3_COMPLETE_VERIFIED** (**`16/16 PASSED`**, zero prod imports); freeze `24aa4d12...` / V3.1 `d0c56ade...`; Slurm `15570479` `0:0`.
 | Task | Required work | Status | Evidence |
