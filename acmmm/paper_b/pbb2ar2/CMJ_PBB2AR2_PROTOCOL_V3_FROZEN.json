@@ -1,0 +1,108 @@
+{
+  "schema": "pbb2ar2-protocol-v3-frozen",
+  "classification": "RETROSPECTIVE_DEVELOPMENT_ON_EXPOSED_WORKERS",
+  "base_head": "8d4b5f8f096aab1bbcb096d9e37f986c59ac825c",
+  "prior_versions_preserved": [
+    "acmmm/paper_b/pbb2ar1v/CMJ_PBB2AR2_FINAL_PROTOCOL.json",
+    "acmmm/paper_b/pbb2ar2/CMJ_PBB2AR2_PROTOCOL_V2_FROZEN.json"
+  ],
+  "prior_exposure_note": "U0206, U0208, U0209 were exposed during PB-B1, PB-B2A, PB-B2A-R1, and PB-B2A-R1V. All findings are retrospective development on exposed workers, NOT sealed confirmation.",
+  "official_dataset_pin": {
+    "name": "OpenPack",
+    "version": "v1.0.0",
+    "doi": "10.5281/zenodo.8145223",
+    "commit": "0485a97c508c74018320dfc3eb90a1b6bc2d7d54"
+  },
+  "authorized_access": {
+    "s1_visual": ["U0101", "U0102", "U0104"],
+    "u02_exposed_visual_imu": ["U0206", "U0208", "U0209"],
+    "forbidden": [
+      "U0106", "U0109", "U0111", "U0103", "U0210",
+      "U0105", "U0202", "U0107", "U0205", "U0108",
+      "U0203", "U0110", "U0204", "U0201", "U0207"
+    ]
+  },
+  "temporal_fidelity": {
+    "window_len_s": 3.0,
+    "horizons_s": [1, 3, 5],
+    "primary_horizon_s": 3,
+    "op_interval_semantics": "openpack-operations-1hz 1s slot; run covers [cur_ts, cur_te + 1000) ms; null IDs {8100,8105,8106,8200} break runs",
+    "cutoff_regimes": {
+      "regA": "t_lo >= box_start_ms (historical oracle sensitivity)",
+      "regB": "regA and t_hi >= cur_ts and t_hi <= cur_te + 1000 (cutoff-valid primary)",
+      "regC": "t_lo >= cur_ts and t_hi <= cur_te + 1000 (full-window cur_op primary)"
+    },
+    "min_kpt_frames": 10,
+    "min_atr_samples_per_sensor": 30,
+    "max_within_window_kpt_gap_ms": 500.0,
+    "max_within_window_atr_gap_ms": 200.0,
+    "enforce_internal_and_endpoint_coverage": true,
+    "audit_timestamps_before_sorting": ["op1hz", "kpt2d", "atr01-04"],
+    "posewarper_limitation": "EXTERNAL_PROVENANCE_UNAVAILABLE (temporal receptive field unknown); visual results always paired with raw ATR IMU"
+  },
+  "inference": {
+    "regimes_evaluated": ["regC", "regB", "regA"],
+    "primary_cell": "regC_h3",
+    "horizons_evaluated": [1, 3, 5],
+    "modes": ["within_worker", "within_session", "cross_session", "cross_worker", "within_worker_timing"],
+    "pair_eligibility_vs_exchangeability": {
+      "within_worker": "eligible: distinct boxes same worker; exchange: within (scenario,worker,cur,h1)",
+      "within_session": "eligible: distinct boxes same worker & session; exchange: within (scenario,worker,session,cur,h1)",
+      "cross_session": "eligible: distinct boxes same worker & diff session; exchange: within (scenario,worker,cur,h1)",
+      "cross_worker": "eligible: distinct boxes diff worker; exchange: within (scenario,worker,cur,h1)",
+      "within_worker_timing": "eligible: distinct boxes same worker & coarse elapsed bin; exchange: within (scenario,worker,cur,h1,el_bin)"
+    },
+    "worker_attribution": "For multi-worker cross_worker strata, each pair (a,b) contributes 0.5 weight to worker_a and 0.5 weight to worker_b (fixes V2 first-worker attribution bug)",
+    "modalities_reported": ["visual_26d", "imu_56d"],
+    "estimands": ["pair_weighted", "context_balanced", "worker_balanced", "per_worker", "lowo_sensitivity"],
+    "n_perm_per_seed": 1000,
+    "seeds": [42, 1027, 3407, 67, 666],
+    "seeds_note": "Monte Carlo repetitions, NOT independent experimental units"
+  },
+  "successor_specific_correspondence": {
+    "diagnostics": [
+      "cm_spearman_unrest (general CM agreement; unrestricted within-exchangeability-stratum IMU perm)",
+      "cm_spearman_within_succ (residual CM agreement conditional on successor; within-successor IMU perm; cannot alone prove successor-discriminative shared structure)",
+      "cm_joint_min_delta (prespecified joint successor-sensitive statistic: mean_strata[mean_same(min(zv,zi)) - mean_diff(min(zv,zi))] under paired-label perm preserving (Xv,Xi) alignment)",
+      "cm_same_minus_diff_corr (same-successor minus diff-successor Spearman agreement under paired-label perm)"
+    ],
+    "synthetic_validation_reps": 500,
+    "synthetic_suites": [
+      "iid_gaussian_null",
+      "multi_stratum_imbalanced_null",
+      "dependent_worker_mean_shift_null",
+      "sparse_stratum_null",
+      "shared_nuisance_only_cm_null",
+      "shared_predictive_cm_power"
+    ]
+  },
+  "source_prediction": {
+    "training_matching": "Match S1 training eligibility and edge counts to each regime (regA/regB/regC); retain fixed-A training as explicit sensitivity on regB/regC",
+    "arms": [
+      "smoothed_trans_cur",
+      "smoothed_trans_cur_h1",
+      "history",
+      "history_timing",
+      "history_visual",
+      "history_timing_visual"
+    ],
+    "solver": "stable log-softmax L2 multinomial logistic regression (ftol=1e-14, gtol=1e-9, maxiter=1000, zero probability clipping)",
+    "reg_selection": "C in [0.01, 0.1, 1.0, 10.0] selected strictly by S1 LOWO log loss; alpha in [0.01, 0.1, 0.5, 1.0] for smoothed baselines",
+    "calibration": "scalar temperature T > 0 fitted strictly on S1 LOWO log loss (never U02 labels)",
+    "kkt_audit": "Every inner LOWO fold AND every final fit audited; require grad_inf <= 1e-6",
+    "no_privileged_timing_sensitivity": "history and history_visual exclude box-start elapsed time; history_timing and history_timing_visual include it"
+  },
+  "tolerances": {
+    "raw_feature_err": 1e-10,
+    "kkt_grad_inf": 1e-6,
+    "ll_decomp_err": 1e-10
+  },
+  "hard_limits": {
+    "cpu_core_hours": 20.0,
+    "ram_gib_per_job": 32.0,
+    "gpu": 0,
+    "new_private_gib": 1.0,
+    "cumulative_private_gib": 25.0,
+    "public_mb": 8.0
+  }
+}
