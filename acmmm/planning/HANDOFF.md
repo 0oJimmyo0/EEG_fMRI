@@ -846,3 +846,7 @@ TIL-0 (`Transportable Interaction Learning: Benchmark and Implementation Qualifi
 ## A3-11A-R session closeout (2026-12-28)
 - **Status:** Paper A A3-11A-R Complete GRID Certification & Encoder Readiness **COMPLETE AND VERIFIED — STOP AFTER A3-11A-R.**
 - **Gates:** G1 PASS, G2 PARTIAL (`s21` missing), G3 PASS (fixed-bg `200` updates/epoch, exact speaker parity), G4 PASS (`max_p_err=1.13e-14`, slot imb `0`, `ln2`), G5 PARTIAL (4-state max cat dev `0.07875`, `20ms` pad overlaps `prep` `98.88%`), G6 PASS_WITH_CAVEATS (`wav2vec2-base-960h` + `auto_avsr` preferred; `av_hubert` archived/joint-AV). Verifier `9/9`, `7/7` actual mutated-input rejections. **STOP after A3-11A-R.**
+
+## A3-11A-R2 session closeout (2026-12-28)
+- **Status:** Paper A A3-11A-R2 GRID Final Construction Correction **COMPLETE AND VERIFIED — STOP AFTER A3-11A-R2.**
+- **Gates:** G1 PASS, G2 PARTIAL (`s21` missing), G3 PASS (`200` updates × `160 bg + 16 dist`, `8` schedules `max_p_err=1.105e-13`), G4 PASS (convexity `ln2`, `max |grad|=0.0`), G5 FAIL (unrelaxed `.03`: `letter` dev `0.04`, others `≤0.026`), G6 PASS (`74,500` samples = `2.98s @ 25 kHz`, `0 ms` right-pad), G7 PASS_WITH_CAVEATS. Verifier `6/6`, `6/6` reason-checked mutations rejected. **STOP after A3-11A-R2.**

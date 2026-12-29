@@ -1,0 +1,49 @@
+{
+  "schema_version": "paper_a_a3_11a_r2_frozen_spec_v1",
+  "status": "FROZEN_BEFORE_A3_11A_R2_CONSTRUCTION",
+  "date": "2026-12-28",
+  "branch": "codex/acmmm-audit",
+  "starting_head": "c9b78684109df17066dc97a4c0a3c2b6ea767d77",
+  "historical_preserved_unmodified": true,
+  "canonical_schedule_spec": {
+    "supersedes_ambiguous_draft_lines_in": "A3_11A_R_FROZEN_SPEC.json",
+    "updates_per_epoch": 200,
+    "background_rows_per_update": 160,
+    "background_blocks_per_update": 10,
+    "distinguishing_rows_per_update": 16,
+    "distinguishing_blocks_per_update": 1,
+    "background_presentations_per_epoch": 32000,
+    "distinguishing_presentations_per_epoch": 3200,
+    "common_background_pool": "all 200 nested k200 blocks (10 blocks/fit speaker, 20 groups of 10 blocks cycled 10x/epoch)",
+    "k200_repeats_per_block_per_epoch": 1,
+    "k20_repeats_per_block_per_epoch": 10,
+    "per_update_speaker_parity": "exact: k20 update t uses the unique nested k20 block of the same fit speaker as k200 update t",
+    "speaker_exposure_per_epoch": "10 distinguishing updates per fit speaker for both k20 and k200",
+    "directions": ["up", "down"],
+    "alphas": [0.01, 0.10],
+    "total_schedules": 8,
+    "loss": "L_t = (1 - alpha) * mean_bg(CE_bg) + alpha * mean_dist(CE_dist); stream-local means; no cross-stream normalization"
+  },
+  "timestamp_and_crop_spec": {
+    "authoritative_sample_rate_hz": 25000,
+    "verified_all_34000_max_end_samples": 74500,
+    "verified_duration_s": 2.98,
+    "video_fps_nominal": 25,
+    "cmd_col_crop_rule": "exact [cmd_start_sample, col_end_sample] with 0 ms right-padding to avoid prep overlap (98.88% overlap at 20 ms right pad)",
+    "video_frame_rounding": "start_frame = floor(cmd_start_s * 25), end_frame = ceil(col_end_s * 25) (clamped to [0, 74])",
+    "timing_only_shortcut_control": "train logistic/MLP on [cmd_dur_s, col_dur_s, cmd_col_dur_s, cmd_start_s, col_start_s] pairs to bound timing leakage"
+  },
+  "nuisance_threshold_categorical_max_abs_dev": 0.03,
+  "alternative_assignments_target": 3,
+  "seeds": [42, 1027, 3407, 67, 666],
+  "caps": {
+    "cpu_core_hours": 4.0,
+    "gpu_hours": 0.0,
+    "private_gib": 1.0,
+    "no_media_downloads": true,
+    "no_checkpoint_downloads": true,
+    "no_installs": true,
+    "no_extraction": true,
+    "no_training": true
+  }
+}
