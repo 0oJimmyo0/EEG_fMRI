@@ -1,0 +1,73 @@
+{
+  "checks": {
+    "add2_bounds_and_state_identities_valid": true,
+    "all_840_runs_complete_and_masses_exact": true,
+    "grouped_pandas_primary_and_rr_stat_parity": true,
+    "k10_shape_matched_schedule_reconstructed": true,
+    "mean_seed_and_assignment_reproduce_primary": true,
+    "paired_init_hashes_exact": true,
+    "preserved_historical_artifacts_unchanged": true,
+    "protocol_freeze_valid": true,
+    "representative_standalone_replays_exact": true,
+    "tamper_controls_all_rejected": true,
+    "transfer_diagnostics_identities_exact": true
+  },
+  "cpu_s": 36.865009216000004,
+  "date": "2026-12-28",
+  "elapsed_s": 37.178064584732056,
+  "errors": [],
+  "max_seed_assign_repro_err": 4.0766001685454967e-17,
+  "max_stat_err": 0.0,
+  "max_transfer_gap_err": 2.983724378680108e-16,
+  "n_meta_checked": 840,
+  "replays": [
+    {
+      "max_eval_logit_diff": 0.0,
+      "ok": true,
+      "spec": {
+        "alpha": 0.1,
+        "arm": "FUSE2",
+        "assignment": 0,
+        "direction": "up",
+        "fused": false,
+        "k": 10,
+        "seed": 42,
+        "target": "color_diff",
+        "variant": "k10_sm"
+      },
+      "state_hash_exact_match": true
+    },
+    {
+      "max_eval_logit_diff": 0.0,
+      "ok": true,
+      "spec": {
+        "alpha": 0.01,
+        "arm": "ADD2",
+        "assignment": 1,
+        "direction": "down",
+        "fused": true,
+        "k": 10,
+        "seed": 1027,
+        "target": "texture_diff",
+        "variant": "k10_sm"
+      },
+      "state_hash_exact_match": true
+    }
+  ],
+  "schema_version": "paper_a_a3_10b_verify_receipt_v1",
+  "status": "A3_10B_VERIFY_VERIFIED",
+  "tamper_suite": {
+    "all_rejected": true,
+    "details": {
+      "corrupted_stream_mass": true,
+      "fake_add2_u_violation": true,
+      "flipped_h2_contrast": true,
+      "halved_contrast_h1": true,
+      "swapped_k10_schedule_order": true,
+      "wrong_shape_count_df": true
+    },
+    "n_rejected": 6,
+    "n_total": 6
+  },
+  "zero_production_imports": true
+}
