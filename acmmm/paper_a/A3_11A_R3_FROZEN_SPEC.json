@@ -1,0 +1,38 @@
+{
+  "schema_version": "paper_a_a3_11a_r3_frozen_spec_v1",
+  "status": "FROZEN_BEFORE_A3_11A_R3_CONSTRUCTION",
+  "date": "2026-12-28",
+  "branch": "codex/acmmm-audit",
+  "starting_head": "aab5eaf05653ebc03f038a4675b51acb1ae6b054",
+  "historical_preserved_unmodified": true,
+  "r2_audit_discrepancies": [
+    "R2 builder certified historical A3-11A schedules rather than the 3 newly constructed alternative inventories.",
+    "R2 verifier replayed convexity bound only for k200/up/alpha=0.10 (1 of 8 historical schedules, 0 of 24 alternative schedules).",
+    "R2 mutation tests called helper functions on scalars/lists rather than routing actual corrupted manifests/schedules/reports through a single full verifier function."
+  ],
+  "construction_target": {
+    "n_assignments": 3,
+    "schedules_per_assignment": 8,
+    "total_schedules": 24,
+    "speaker_roles": {"fit": 20, "dev": 3, "eval": 10},
+    "updates_per_epoch": 200,
+    "background_rows_per_update": 160,
+    "distinguishing_rows_per_update": 16,
+    "background_presentations_per_epoch": 32000,
+    "distinguishing_presentations_per_epoch": 3200,
+    "k20_cmd_col_exact": 10,
+    "k200_cmd_col_exact": 100,
+    "nuisance_threshold_categorical_max_abs_dev": 0.03,
+    "letter_pairing_strategy": "random natural-rate block packing (NOT distinct-letter forcing) with seeded multi-trial selection minimizing max 4-state categorical deviation from chance while preserving exact speaker and command/color incidence balance"
+  },
+  "seeds": [42, 1027, 3407, 67, 666],
+  "caps": {
+    "cpu_core_hours": 6.0,
+    "gpu_hours": 0.0,
+    "private_gib": 1.0,
+    "no_media_downloads": true,
+    "no_checkpoint_downloads": true,
+    "no_installs": true,
+    "no_training": true
+  }
+}
