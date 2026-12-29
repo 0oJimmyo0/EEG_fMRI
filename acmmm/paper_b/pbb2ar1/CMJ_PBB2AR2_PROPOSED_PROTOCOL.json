@@ -1,0 +1,32 @@
+{
+  "schema": "pbb2ar2-proposed-protocol-v1",
+  "status": "PROPOSED_NOT_EXECUTED",
+  "prereq_stage": "PB-B2A-R1",
+  "primary_estimands": [
+    "Within-worker distinct-box context-balanced & pair-weighted delta_sim (visual and IMU) under node-level whole-observation permutations (n_perm=1000, 5 seeds)",
+    "Cross-modal Spearman r with node-level whole-observation permutation within (scenario, worker, cur_op, h1) strata",
+    "Calibration-separated source-only S1 visual probe evaluation (temperature-scaled on S1 LOWO only) with exact 5-way LL decomposition (canonical, deviation, seen_common, seen_rare, unseen)"
+  ],
+  "event_regimes_primary_and_sensitivity": {
+    "primary": "B_cutoff_valid (t_hi >= cur_start_ms) AND C_full_window_cur_op (entire 3s window inside cur_op)",
+    "sensitivity": "A_historical_oracle (for continuity with PB-B2A); strip box-start elapsed time for causal-timing sensitivity"
+  },
+  "controls": [
+    "Whole-observation successor permutation within (scenario, worker, cur_op, h1) strata",
+    "Node-level cross-modal permutation (never flattened pairs)",
+    "Coarse causal timing control without privileged box-start elapsed time",
+    "Explicit separation of seen-edge overconfidence vs unseen-edge support failure"
+  ],
+  "known_underestimation_risks": [
+    "Summary-stat 2D keypoint & IMU features may miss fine-grained hand-object cues (e.g., barcode scanning vs order-sheet signing).",
+    "Fixed 3s causal window may be too short or miss earlier intent cues.",
+    "PoseWarper 2D keypoints lack verified causal temporal receptive field (EXTERNAL_PROVENANCE_UNAVAILABLE); compare against raw ATR IMU.",
+    "Only 3 exposed U02 workers limit statistical power; do not treat dependent pairs as independent participants.",
+    "S1-only canonical supervision has sparse coverage of U02 deviation edges (only 2/451 common >=5)."
+  ],
+  "estimated_resources": {
+    "cpu_core_hours": "1-3 core-hours (CPU-only, no GPU needed for feature/probe/permutation retry)",
+    "ram_gib": "<= 16 GiB/job",
+    "new_private_storage": "<= 256 MiB"
+  }
+}

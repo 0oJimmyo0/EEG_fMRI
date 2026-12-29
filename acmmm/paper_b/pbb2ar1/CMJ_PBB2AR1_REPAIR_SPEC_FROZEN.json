@@ -1,0 +1,39 @@
+{
+  "schema": "pbb2ar1-repair-spec-frozen-v1",
+  "target": "ACM MM 2027 Main Track, Paper B (Direction B)",
+  "base_head": "3439c5323137679665a919504a077f5d78c5b420",
+  "pinned_dataset_commit": "0485a97c508c74018320dfc3eb90a1b6bc2d7d54",
+  "direction_a_status": "ARCHIVED_PAUSED",
+  "historical_pbb2a_status": "PRESERVED_PAUSE_OUTCOME_UNCHANGED",
+  "purpose": "Establish methodological and implementation correctness before a full PB-B2A-R2 retry. No full corrected qualification or neural training during R1.",
+  "authorized_access": {
+    "s1_visual": ["U0101", "U0102", "U0104"],
+    "u02_exposed_visual_imu": ["U0206", "U0208", "U0209"],
+    "forbidden": ["U0106", "U0109", "U0111", "U0103", "U0210", "U0105", "U0202", "U0107", "U0205", "U0108", "U0203", "U0110", "U0204", "U0201", "U0207"]
+  },
+  "event_regimes": {
+    "A_historical_oracle": "Exact PB-B2A replay: t_lo >= t_box_start_ms, no check for window crossing earlier op boundaries",
+    "B_cutoff_valid": "Transition cutoff t_hi = t_trans - h*1000 must satisfy t_hi >= cur_op_start_ms (current operation already begun at prediction time)",
+    "C_full_window_cur_op": "Entire window [t_hi - 3s, t_hi] strictly contained within current operation [cur_op_start_ms, t_trans)",
+    "D_continuous_deployment": "Specification only: streaming window without oracle transition time or box-start timing"
+  },
+  "permutation_repairs": {
+    "similarity_null": "Whole-observation successor permutation within admissible strata (e.g., (scenario, worker, cur_op, h1)), preserving distinct-box matching and recomputing pair statistics",
+    "cross_modal_null": "Node-level whole-observation permutation of IMU feature index relative to visual feature index within each admissible stratum (recomputing pair matrices; NEVER flattening pair vectors)",
+    "n_permutations": 1000,
+    "seeds": [42, 1027, 3407, 67, 666]
+  },
+  "source_probe_audit": {
+    "verify_kkt_grad_inf": "<= 1e-6",
+    "verify_exact_loss_decomp": "canonical + deviation == all; seen_common + seen_rare + unseen == all",
+    "no_u02_tuning": true
+  },
+  "hard_limits": {
+    "cpu_core_hours": 15.0,
+    "ram_gib_per_job": 32.0,
+    "gpu": 0,
+    "new_private_gib": 1.0,
+    "cumulative_private_gib": 25.0,
+    "public_mb": 6.0
+  }
+}

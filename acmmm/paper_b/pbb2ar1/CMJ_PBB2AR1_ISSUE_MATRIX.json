@@ -1,0 +1,113 @@
+{
+  "schema": "pbb2ar1-issue-matrix-v1",
+  "issues": [
+    {
+      "id": "ISS-01",
+      "stage": "PB-B2A",
+      "component": "Cross-modal permutation",
+      "defect": "pbb2a_run.py shuffled flattened pair vector pi globally (rng.permutation(pi)), destroying shared-event and context dependency structure.",
+      "scientific_impact": "Invalid p-value for cross-modal correspondence Spearman r.",
+      "repair": "Replace with node-level whole-observation permutation within each admissible stratum, recomputing pair similarities.",
+      "status": "RESOLVED"
+    },
+    {
+      "id": "ISS-02",
+      "stage": "PB-B2A",
+      "component": "Worker confounding in pooled similarity",
+      "defect": "Pooled (scenario, cur_op, h1) similarity mixed within-worker and cross-worker pairs, producing negative delta_sim (-0.1488/-0.1177) driven by cross-worker pairs (-0.2239/-0.2234).",
+      "scientific_impact": "Overturned sign relative to within-worker distinct-box pairs (+0.0100/+0.0864 pooled; +0.1467/+0.1441 unweighted per-context).",
+      "repair": "Stratify within-worker vs cross-worker vs cross-session explicitly; report pair-weighted, context-balanced, and worker-balanced estimates with effective sample size.",
+      "status": "RESOLVED"
+    },
+    {
+      "id": "ISS-03",
+      "stage": "PB-B2A",
+      "component": "Source-support misattribution",
+      "defect": "PB-B2A report attributed history_visual LL deterioration (+0.1384 at h=3s) solely to unseen U02 deviations (71.4%), whereas exact decomposition shows 75.9% (+0.1050) comes from SEEN edges (83.5% at h=1s, 59.5% at h=5s).",
+      "scientific_impact": "Misdiagnosed calibration/overconfidence on seen deviations as pure unseen-edge failure.",
+      "repair": "Decompose incremental LL exactly into canonical, deviation, seen_common (>=5), seen_rare (1-4), and unseen (0); separate calibration from discrimination.",
+      "status": "RESOLVED"
+    },
+    {
+      "id": "ISS-04",
+      "stage": "PB-B2A",
+      "component": "Causal window vs operation boundary",
+      "defect": "Window filter only checked t_lo >= t_box_start_ms, permitting windows crossing earlier operation boundaries or ending before cur_op started.",
+      "scientific_impact": "Mixes multi-operation transition cues with single-operation anticipation.",
+      "repair": "Implement explicit event regimes A (historical oracle), B (cutoff-valid cur_op begun), C (full window inside cur_op), and D (continuous deployment spec).",
+      "status": "RESOLVED"
+    },
+    {
+      "id": "ISS-05",
+      "stage": "PB-B2A",
+      "component": "PoseWarper temporal receptive field",
+      "defect": "OpenPack official 2D keypoints use mmpose-hrnet-w48-posetrack18-384x288-posewarper-stage2 (multi-frame temporal model). Upstream config future-frame usage is not bundled in OpenPack release.",
+      "scientific_impact": "Strict frame-level causality of released 2D keypoints cannot be claimed without upstream PoseWarper verification.",
+      "repair": "Flag explicitly as EXTERNAL_PROVENANCE_UNAVAILABLE; document sensitivity requirement (raw ATR IMU has zero learned temporal receptive field).",
+      "status": "EXTERNAL_PROVENANCE_UNAVAILABLE"
+    },
+    {
+      "id": "ISS-06",
+      "stage": "PB-B1/B2A",
+      "component": "Official U0107 S0400 defect table mismatch",
+      "defect": "docs/data-collection/sessions.md lists Stream=atr03 while Error text says ATR01 wrong direction.",
+      "scientific_impact": "Potential ambiguity for sealed worker U0107 S0400.",
+      "repair": "Preserve verbatim; sealed workers untouched in R1.",
+      "status": "EXTERNAL_PROVENANCE_UNAVAILABLE"
+    },
+    {
+      "id": "ISS-07",
+      "stage": "PB-B1/B2A",
+      "component": "ID 8200 Null/Exclude semantics",
+      "defect": "PB-B2A treated 8200 inside NULL_IDS; official activity-class.md states ID 8200 is translated into ID 8100 (Null) for operation labels.",
+      "scientific_impact": "66 seconds in permitted dev set; matches official Null semantics.",
+      "repair": "Document exact official mapping 8200->8100 and verify run-splitting behavior.",
+      "status": "VERIFIED_CORRECT"
+    },
+    {
+      "id": "ISS-08",
+      "stage": "PB-B2A",
+      "component": "Permutation count consistency",
+      "defect": "pbb2a_run.py used n_perm=1000 for similarity and n_perm=500 for cross-modal.",
+      "scientific_impact": "Minor resolution mismatch (1/1001 vs 1/501).",
+      "repair": "Unify to n_perm=1000 with explicit deterministic seeds in repaired library.",
+      "status": "RESOLVED"
+    },
+    {
+      "id": "ISS-09",
+      "stage": "PB-B2A",
+      "component": "S1 LOWO / optimizer KKT audit",
+      "defect": "pbb2a_run.py did not record solver convergence status or gradient infinity norm for L-BFGS-B.",
+      "scientific_impact": "Unverified exact optimality of source-only visual probes.",
+      "repair": "Return and assert success flag and max|grad| <= 1e-6 for every fit.",
+      "status": "RESOLVED"
+    },
+    {
+      "id": "ISS-10",
+      "stage": "PB-B2A",
+      "component": "Role isolation & alias grouping",
+      "defect": "No defect found; all 5 alias pairs grouped in same role, sealed/unlabeled untouched.",
+      "scientific_impact": "None.",
+      "repair": "Maintain strict allowlist/denylist guards.",
+      "status": "VERIFIED_CORRECT"
+    },
+    {
+      "id": "ISS-11",
+      "stage": "PB-B2A",
+      "component": "Unreconstructed historical predictions",
+      "defect": "PB-B2A saved aggregate metrics without exact 5-way seen_common/seen_rare/unseen/canonical/deviation LL decomposition.",
+      "scientific_impact": "Needed to prove ISS-03 quantitatively from raw fits.",
+      "repair": "Recompute exact per-event historical predictions and verify decomposition sums exactly.",
+      "status": "RESOLVED"
+    },
+    {
+      "id": "ISS-12",
+      "stage": "PB-B2A",
+      "component": "Privileged box-start elapsed time",
+      "defect": "cur_el_s relies on box start timestamp (available only with work-period segmentation).",
+      "scientific_impact": "Deployable streaming inference cannot assume oracle box start.",
+      "repair": "Explicitly classify cur_el_s as work-period-dependent; distinguish regimes A/B/C/D.",
+      "status": "UNRESOLVED"
+    }
+  ]
+}
