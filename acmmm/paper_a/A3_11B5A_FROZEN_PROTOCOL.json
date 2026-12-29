@@ -1,0 +1,51 @@
+{
+  "schema_version": "paper_a_a3_11b5a_frozen_protocol_v1",
+  "status": "FROZEN_BEFORE_A3_11B5A_OUTCOMES",
+  "date": "2026-12-29",
+  "branch": "codex/acmmm-audit",
+  "starting_head": "c0fc5768d880aa0f02e8ff16206072d255efb136",
+  "preserve_historical_artifacts": true,
+  "canonical_media_speaker_roles": {
+    "previous_6_fit": ["s1", "s6", "s7", "s16", "s17", "s29"],
+    "new_14_fit": ["s4", "s8", "s10", "s11", "s19", "s20", "s22", "s24", "s25", "s26", "s27", "s30", "s31", "s34"],
+    "fit_20": ["s1", "s4", "s6", "s7", "s8", "s10", "s11", "s16", "s17", "s19", "s20", "s22", "s24", "s25", "s26", "s27", "s29", "s30", "s31", "s34"],
+    "dev_3": ["s13", "s18", "s28"],
+    "sealed_eval_10": ["s2", "s3", "s5", "s9", "s12", "s14", "s15", "s23", "s32", "s33"],
+    "excluded_missing": "s21"
+  },
+  "seeds": [42, 1027, 3407, 67, 666],
+  "step1_b4r_calibration_fix": {
+    "preprocessing": "fold-local B60-subset standardization + PCA128 (never leaking held-out speaker)",
+    "sampling": "exact complete_block speaker-balanced sampler (50 blocks/update = 10/spk across 5 train speakers, 32 rows/blk = 1,600 rows/update; or exact matched 1,920 rows/update via 60 blocks/update = 12/spk across 5 train speakers)",
+    "unavoidable_5spk_difference": "Each LOSO fold has 5 training speakers (400 blocks / 12,800 rows) vs 6 speakers (480 blocks / 15,360 rows) in full B480 fit.",
+    "matched_exposure": "160 updates x 1,920 rows/update (12 complete blocks per train speaker across 5 speakers) = 307,200 presentations/run",
+    "preserve_historical_raw_gates": true
+  },
+  "step5_nested_inventories": {
+    "budgets": ["B200", "B600", "B1200"],
+    "blocks_per_fit_speaker": [10, 30, 60],
+    "total_fit_blocks": [200, 600, 1200],
+    "exact_nesting": "B200 subset B600 subset B1200",
+    "nuisance_threshold_exact": "3/100 (0.03)",
+    "distinguishing_support_feasibility": "k20/k200/k600 nested distinguishing supports against common B600 background with exact additive convexity certificates",
+    "no_silent_relaxation": true
+  },
+  "step6_extraction": {
+    "audio": "fixed B3 real_pre200ms, exact col_end cutoff, mean(L6..L9), 4bin (3072-d), sil/sp excluded",
+    "video": "unchanged strict auto_avsr [cmd_start, col_end], window_margin=0, mean-pooled (768-d), sil/sp excluded",
+    "reuse_cached_b4_b0": true,
+    "unchanged_dev_blocks": true
+  },
+  "caps": {
+    "max_gpus": 2,
+    "gpu_type": "nvidia_rtx_a6000",
+    "max_gpu_hours": 12.0,
+    "max_cpu_core_hours": 40.0,
+    "additional_downloads_gib": 15.0,
+    "private_storage_gib": 35.0,
+    "no_new_encoders": true,
+    "no_backbone_training": true,
+    "no_20spk_classifier_training_yet": true,
+    "no_eval_access": true
+  }
+}
