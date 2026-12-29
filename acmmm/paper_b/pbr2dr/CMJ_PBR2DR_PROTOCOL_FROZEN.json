@@ -1,0 +1,106 @@
+{
+  "schema": "pbr2dr-protocol-v1",
+  "version": 1,
+  "status": "FROZEN_BEFORE_SCORING",
+  "exploratory_exposure": "PB-R2D outcomes and both strict-tolerance flags already exposed; historical PB-R2D preserved byte-identical.",
+  "frozen_utc": "2026-12-29T01:32:02Z",
+  "official_reference": "Gozlan & Juillet, arXiv:1808.02681",
+  "scope": {
+    "cohort": "WEAR development only (sbj_1..sbj_17)",
+    "teachers": [
+      "native",
+      "pca16_standardized"
+    ],
+    "teacher_variant": "original_uncorrected",
+    "student": "pca16",
+    "rotations": 17,
+    "conditions": [
+      "3m_uniform",
+      "10m_uniform"
+    ],
+    "primary_cell": {
+      "condition": "10m_uniform",
+      "teacher": "native",
+      "student": "pca16"
+    },
+    "arms": [
+      "P",
+      "P-HIST",
+      "P-STRONG",
+      "P-SMOOTH",
+      "SS",
+      "MIX",
+      "NULL-MIX",
+      "BARY",
+      "BARY-MIX"
+    ],
+    "paired_null_mix_equiv_p_smooth": true,
+    "lambda_const": 0.0016666666666666668,
+    "lambda_strong": 0.016666666666666666,
+    "metrics": [
+      "macro_f1",
+      "restricted_macro_f1",
+      "pairwise_auroc",
+      "balanced_accuracy",
+      "restricted_balanced_accuracy",
+      "accuracy",
+      "background_recall",
+      "nll",
+      "restricted_nll",
+      "brier",
+      "foreground_vs_background_auroc",
+      "foreground_vs_background_auprc",
+      "nll_unclipped",
+      "nll_floor_diff"
+    ],
+    "seeds": [
+      42,
+      1027,
+      3407,
+      67,
+      666
+    ],
+    "strict_tolerances_unchanged": {
+      "row_marginal_max_resid": 1e-10,
+      "col_marginal_max_resid": 1e-10,
+      "R_row_sum_max_resid": 1e-10,
+      "min_pi_floor": -1e-10,
+      "abs_gap_tol": 1e-06,
+      "rel_gap_tol": 1e-05,
+      "invalid_dual_tol": -1e-09
+    },
+    "no_entropy_penalty": true,
+    "no_silent_clipping": true,
+    "no_tolerance_relaxation": true,
+    "no_sealed_or_sbj0": true
+  },
+  "bootstrap": {
+    "draws": 10000,
+    "shared_seed_base": 20261248
+  },
+  "deterministic_env": {
+    "OPENBLAS_CORETYPE": "Haswell",
+    "FLEXIBLAS": "openblas",
+    "NPY_DISABLE_CPU_FEATURES": "X86_V4,AVX512_ICL,AVX512_SPR",
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1"
+  },
+  "pinned_code_sha256": {
+    "acmmm/paper_b/pbr2dr/pbr2dr_common.py": "b35a6bd7dbbc4ab32d0d60aa66bf94673959d6f80dad7b558f35674ba54bc553",
+    "acmmm/paper_b/pbr2dr/pbr2dr_worker.py": "646226295b7979cb4ebdb1c2ff7f51fb6f064ade3ac83ef9b07f602fc9d03097",
+    "acmmm/paper_b/pbr2dr/pbr2dr_aggregate.py": "bb1cd5a2c3129df7dc5ed87077ceae1c82f50a8fba0f064ddedca68d499564fd",
+    "acmmm/paper_b/pbr2dr/pbr2dr_verify.py": "4841c7bda27c89baa99139f64d780c99e5e906b2bb77707b67d08e4b66b41e86"
+  },
+  "prerequisites": {
+    "pbr2d_protocol_sha256": "6b3ed2286d71382f19960a014fbe8a3e49eec2f38c3111951b586fecf84b501c",
+    "historical_pbr2d_public_outputs_sha256": {
+      "acmmm/paper_b/PB_R2D_REPORT.md": "92cc8d40f36b811b86c5d04ad8128eba1d0c2d14be71ef229d0249d673711cd7",
+      "acmmm/paper_b/PB_R2D_RESULTS.json": "4305e7c818c38e92e03a73b7ec4e0b28beb4a1c8967746d96c92f471a49b9a5f",
+      "acmmm/paper_b/CMJ_PBR2D_COMPARISON_TABLE.csv": "7346762ca4075fb906e9a4485f55f34346eed0d15b9d909e976c09a77cf26f05",
+      "acmmm/paper_b/CMJ_PBR2D_PROJECTION_TABLE.csv": "1021b9472c0cf0b52c5b5178850d9c3431e7b3f4f5e6b813c6f8e16ce7fac778",
+      "acmmm/paper_b/CMJ_PBR2D_FINAL_VERIFICATION_RECEIPT.json": "b02ff30ada3a6c8113bec68cb79cd2f59548143a1d57751ff036206fe79b9351",
+      "acmmm/paper_b/CMJ_PBR2D_RESOURCE_ACCOUNTING.json": "598edcdd774383624eff937f8b5b6c2d08c69817102b1f60a9763a98ad620506"
+    }
+  }
+}
