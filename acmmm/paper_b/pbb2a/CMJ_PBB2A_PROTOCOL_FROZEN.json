@@ -1,0 +1,53 @@
+{
+  "schema": "pbb2a-protocol-frozen-v1",
+  "target": "ACM MM 2027 Main Track, Paper B (Direction B)",
+  "base_head": "37fa172a6e048ef34f6d71aa6ffb72461227498f",
+  "pinned_dataset_commit": "0485a97c508c74018320dfc3eb90a1b6bc2d7d54",
+  "direction_a_status": "ARCHIVED_PAUSED",
+  "authorized_sensor_access": {
+    "s1_visual_source": {"users": ["U0101", "U0102", "U0104"], "modalities": ["openpack-operations-1hz", "kinect-2d-kpt"]},
+    "u02_exposed_qualification": {"users": ["U0206", "U0208", "U0209"], "modalities": ["openpack-operations-1hz", "kinect-2d-kpt", "atr01-04"]},
+    "forbidden_users": ["U0106", "U0109", "U0111", "U0103", "U0210", "U0105", "U0202", "U0107", "U0205", "U0108", "U0203", "U0110", "U0204", "U0201", "U0207"]
+  },
+  "anticipation": {
+    "window_len_s": 3.0,
+    "horizons_s": [1, 3, 5],
+    "primary_horizon_s": 3,
+    "min_kpt_frames_in_window": 10,
+    "min_atr_samples_per_sensor": 30,
+    "strict_causality": "Every sensor timestamp t must satisfy t_trans_ms - (h+3)*1000 <= t <= t_trans_ms - h*1000"
+  },
+  "features": {
+    "visual_2d_kpt": "17-joint COCO/PoseTrack bbox-normalized (x,y) + conf; summary stats over 3s causal window (mean/std speed, mean/std accel, wrist/elbow/shoulder motion energy, bbox-norm hand positions mean/std, confidence mean/low-conf fraction)",
+    "imu_atr01_to_04": "4 sensors x (acc_x/y/z, gyro_x/y/z) magnitude & axis mean/std/RMS/jerk/energy over 3s causal window; zero quaternion assumption; no future-dependent normalization"
+  },
+  "source_probe": {
+    "model": "L2-regularized multinomial logistic regression fitted ONLY on S1 (U0101, U0102, U0104)",
+    "reg_candidates_C": [0.01, 0.1, 1.0, 10.0],
+    "selection_criterion": "S1 leave-one-worker-out log loss ONLY (never U02)",
+    "arms": ["history", "history_timing", "history_visual", "history_timing_visual"]
+  },
+  "similarity_diagnostics": {
+    "context_key": "(scenario, cur_op, h1)",
+    "require_distinct_boxes": true,
+    "n_permutations": 1000,
+    "seed": 42,
+    "seeds_available": [42, 1027, 3407, 67, 666],
+    "cross_modal_metric": "Spearman correlation between pairwise visual and IMU cosine similarity across matched distinct-box pairs"
+  },
+  "decision_criteria": {
+    "genuine_ambiguity": "SUPPORTED if >= 200 transitions sit in multi-worker contexts with >= 2 distinct successors across distinct boxes",
+    "visual_predictive_info_u02": "SUPPORTED if delta_sim (same - diff) > 0 and perm p < 0.05 on primary 3s",
+    "imu_predictive_info_u02": "SUPPORTED if delta_sim (same - diff) > 0 and perm p < 0.05 on primary 3s",
+    "s1_to_u02_visual_generalization": "SUPPORTED if history+visual or history+timing+visual beats history / history+timing on U02 log loss with >= 0.02 improvement",
+    "cross_modal_correspondence": "SUPPORTED if Spearman r > 0 and paired perm p < 0.05 on primary 3s"
+  },
+  "hard_limits": {
+    "cpu_core_hours": 10.0,
+    "ram_gib_per_job": 32.0,
+    "gpu": 0,
+    "new_private_gib": 1.0,
+    "cumulative_private_gib": 25.0,
+    "public_mb": 5.0
+  }
+}
