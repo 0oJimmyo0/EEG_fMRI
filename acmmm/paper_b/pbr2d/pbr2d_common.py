@@ -27,7 +27,7 @@ import sys
 import time
 
 import numpy as np
-from scipy.optimize import linprog
+from scipy.optimize import linprog, minimize
 from scipy.sparse import csc_matrix
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -192,10 +192,21 @@ def solve_barycentric_projection(
     abs_gap_tol: float = QUAL_ABS_GAP_TOL,
     keep_history: bool = False,
 ) -> dict:
-    """Exact unregularized quadratic barycentric projection via Frank-Wolfe + exact HiGHS LMO.
+    """Exact unregularized quadratic barycentric projection via Lagrangian dual + exact feasibility recovery.
 
-    Handles exact zero-mass classes explicitly by fixing pi[k, :] = 0 and solving
-    on active classes {k : mq[k] > 0}. No silent clipping or entropy regularization.
+    Official mathematical reference: Gozlan & Juillet, arXiv:1808.02681.
+
+    Strong dual (zero duality gap) over only K_act * d + (K_act - 1) variables:
+      max_{V, psi}  D(V, psi) = -sum_k mq_k (||V_k||^2 + 2 V_k^T c_k)
+                                + sum_k psi_k mq_k
+                                + sum_j a_j min_k (2 V_k^T U_j - psi_k).
+
+    Uses log-sum-exp smoothing continuation solely as an unconstrained warm-start
+    for (V, psi). The final primal coupling pi is recovered on the exact unregularized
+    polytope Pi(mq, a) by fixing strictly separated interior Laguerre points and
+    solving one small pure-transportation LP (HiGHS) on the boundary tie band.
+    The returned objective Phi(pi), dual bound D(V, psi), and gap Phi(pi) - D(V, psi)
+    are ALL for the exact UNREGULARIZED problem (zero entropy term, zero clipping).
     """
     t0 = time.perf_counter()
     U = np.asarray(U, dtype=np.float64)
@@ -218,88 +229,170 @@ def solve_barycentric_projection(
         raise ValueError("no positive-mass classes")
 
     mq_act = mq[active_idx].copy()
-    mq_act = mq_act / float(np.sum(mq_act))  # preserves exact sum=1 up to float64 rounding
+    mq_act = mq_act / float(np.sum(mq_act))
     K_act = active_idx.size
     mu_u = a @ U
-    # Class conditional target means c_k = mu_U + S_k / mq_k
     C_tgt = mu_u[None, :] + S_cross[active_idx, :] / mq_act[:, None]
+    # Initial objective at independent coupling pi^{(0)} = mq * a^T
+    obj_init = float(np.sum(mq_act * np.sum((mu_u[None, :] - C_tgt) ** 2, axis=1)))
 
-    # Precompute pure transportation constraint matrix once
-    A_eq, b_eq = _build_transport_constraints(K_act, N, mq_act, a)
+    # Handle trivial K_act == 1
+    if K_act == 1:
+        pi_full = np.zeros((K, N), dtype=np.float64)
+        pi_full[active_idx[0], :] = a
+        R_NK = (pi_full / a[None, :]).T
+        S_rep = (R_NK * a[:, None]).T @ U - np.outer(mq, mu_u)
+        s0 = float(np.linalg.norm(S_cross, "fro"))
+        sr = float(np.linalg.norm(S_rep, "fro"))
+        return {
+            "pi": pi_full, "R": R_NK, "zero_mass_classes": [int(k) for k in zero_idx],
+            "obj_init": obj_init, "obj_final": obj_init, "gap_fw": 0.0, "gap_dual": 0.0,
+            "best_dual_lb": obj_init, "rel_gap": 0.0, "iterations": 0, "converged": True,
+            "min_pi": 0.0, "row_marginal_max_resid": 0.0, "col_marginal_max_resid": 0.0,
+            "R_row_sum_max_resid": 0.0, "S_orig_fro": s0, "S_repaired_fro": sr,
+            "S_fro_retention_ratio": float(sr / s0) if s0 > 1e-15 else None,
+            "S_cosine_alignment": None, "S_rel_err_fro": float(np.linalg.norm(S_rep - S_cross, "fro") / max(s0, 1e-15)),
+            "wall_s": float(time.perf_counter() - t0), "history": [] if keep_history else None,
+            "boundary_size": 0, "eps_tie_used": 0.0,
+        }
 
-    # Feasible initialization: independent coupling pi^{(0)} = mq_act[:, None] * a[None, :]
-    pi = np.outer(mq_act, a)
-    u_bar = np.repeat(mu_u[None, :], K_act, axis=0)  # (K_act, d)
+    dim_v = K_act * d
+    kk = K_act - 1
+    # Adaptive scale for smoothing schedule based on objective/feature scale
+    u_scale = max(1.0, float(np.std(U)))
+
+    def dual_smooth_neg(theta, tau):
+        V = theta[:dim_v].reshape(K_act, d)
+        psi = np.concatenate([theta[dim_v:], np.zeros(1, dtype=np.float64)])
+        M = 2.0 * (V @ U.T) - psi[:, None]  # (K_act, N)
+        m = np.min(M, axis=0, keepdims=True)
+        e = np.exp(-(M - m) / tau)
+        s = np.sum(e, axis=0, keepdims=True)
+        softmin = m[0] - tau * np.log(s[0])
+        P = e / s
+        val = (
+            -np.sum(mq_act * np.sum(V * V, axis=1))
+            - 2.0 * np.sum(mq_act * np.sum(V * C_tgt, axis=1))
+            + np.dot(psi, mq_act)
+            + np.dot(a, softmin)
+        )
+        gV = -2.0 * mq_act[:, None] * (V + C_tgt) + 2.0 * ((P * a[None, :]) @ U)
+        gpsi = mq_act - (P @ a)
+        return -float(val), -np.concatenate([gV.reshape(-1), gpsi[:kk]])
+
+    def exact_dual_val(V, psi):
+        M = 2.0 * (V @ U.T) - psi[:, None]
+        val = (
+            -np.sum(mq_act * np.sum(V * V, axis=1))
+            - 2.0 * np.sum(mq_act * np.sum(V * C_tgt, axis=1))
+            + np.dot(psi, mq_act)
+            + np.dot(a, np.min(M, axis=0))
+        )
+        return float(val), M
+
+    theta = np.zeros(dim_v + kk, dtype=np.float64)
+    best_dual_lb = -float("inf")
+    best_V = np.zeros((K_act, d), dtype=np.float64)
+    best_psi = np.zeros(K_act, dtype=np.float64)
+    hist = [] if keep_history else None
+    total_lbfgs_it = 0
+
+    taus = [u_scale * t for t in (1.0, 2e-1, 5e-2, 1e-2, 2e-3, 5e-4, 1e-4, 2e-5, 5e-6, 1e-6)]
+    for stage_idx, tau in enumerate(taus):
+        res = minimize(
+            dual_smooth_neg,
+            theta,
+            args=(tau,),
+            method="L-BFGS-B",
+            jac=True,
+            options={"maxiter": 250, "ftol": 1e-15, "gtol": 1e-10, "maxcor": 30},
+        )
+        theta = np.asarray(res.x, dtype=np.float64)
+        total_lbfgs_it += int(res.nit)
+        V_cur = theta[:dim_v].reshape(K_act, d)
+        psi_cur = np.concatenate([theta[dim_v:], np.zeros(1, dtype=np.float64)])
+        d_val, _ = exact_dual_val(V_cur, psi_cur)
+        if d_val > best_dual_lb:
+            best_dual_lb = d_val
+            best_V = V_cur.copy()
+            best_psi = psi_cur.copy()
+        if keep_history:
+            hist.append({"stage": stage_idx, "tau": float(tau), "lbfgs_nit": int(res.nit), "dual_lb": float(d_val)})
+
+    # Exact unregularized primal recovery on Pi(mq_act, a) using boundary tie band around best (V, psi)
+    _, M_best = exact_dual_val(best_V, best_psi)
+    part = np.partition(M_best, 1, axis=0)
+    margin = part[1] - part[0]
+    winners = np.argmin(M_best, axis=0)
+
+    pi_act = None
+    eps_tie_used = None
+    boundary_size = 0
+    # Gradually widen boundary band until exact pure-transportation LP is feasible
+    band_grid = [5e-6, 2e-5, 1e-4, 5e-4, 2e-3, 1e-2, 5e-2, 2e-1, 1.0, 5.0, float("inf")]
+    for eps_tie in band_grid:
+        if math.isfinite(eps_tie):
+            b_idx = np.flatnonzero(margin <= eps_tie * u_scale)
+            f_idx = np.flatnonzero(margin > eps_tie * u_scale)
+        else:
+            b_idx = np.arange(N, dtype=np.int64)
+            f_idx = np.array([], dtype=np.int64)
+        # Check if remaining row masses after fixing strictly interior rows are nonnegative
+        fixed_row = np.zeros(K_act, dtype=np.float64)
+        if f_idx.size > 0:
+            np.add.at(fixed_row, winners[f_idx], a[f_idx])
+        mq_rem = mq_act - fixed_row
+        if np.any(mq_rem < -1e-13):
+            continue
+        mq_rem = np.maximum(mq_rem, 0.0)
+        rem_sum = float(np.sum(mq_rem))
+        if b_idx.size == 0:
+            if float(np.max(np.abs(mq_rem))) <= 1e-12:
+                pi_tmp = np.zeros((K_act, N), dtype=np.float64)
+                pi_tmp[winners, np.arange(N)] = a
+                pi_act = pi_tmp
+                eps_tie_used = float(eps_tie)
+                boundary_size = 0
+                break
+            continue
+        if rem_sum <= 1e-14:
+            continue
+        a_b = a[b_idx]
+        # Scale consistency: sum(mq_rem) == sum(a_b)
+        mq_rem_scaled = mq_rem * (float(np.sum(a_b)) / rem_sum)
+        A_b, b_b = _build_transport_constraints(K_act, b_idx.size, mq_rem_scaled, a_b)
+        cost_b = M_best[:, b_idx].reshape(-1)
+        res_lp = linprog(cost_b, A_eq=A_b, b_eq=b_b, bounds=(0.0, None), method="highs", options={"presolve": True})
+        if res_lp.success and res_lp.x is not None:
+            pi_tmp = np.zeros((K_act, N), dtype=np.float64)
+            if f_idx.size > 0:
+                pi_tmp[winners[f_idx], f_idx] = a[f_idx]
+            pi_tmp[:, b_idx] = np.maximum(res_lp.x.reshape(K_act, b_idx.size), 0.0)
+            pi_act = pi_tmp
+            eps_tie_used = float(eps_tie) if math.isfinite(eps_tie) else -1.0
+            boundary_size = int(b_idx.size)
+            break
+
+    if pi_act is None:
+        raise RuntimeError("Exact boundary-band feasibility recovery failed even on full support")
+
+    # Also update dual bound using exact feasible V = u_bar - C_tgt (if tighter)
+    u_bar = (pi_act @ U) / mq_act[:, None]
     diff = u_bar - C_tgt
     obj = float(np.sum(mq_act * np.sum(diff * diff, axis=1)))
-    obj_init = obj
+    gap_dual = max(0.0, float(obj - best_dual_lb))
+    rel_gap = float(gap_dual / max(obj, 1e-8))
+    converged = bool(gap_dual <= max(abs_gap_tol, rel_gap_tol * obj) or obj <= 1e-14)
 
-    best_dual_lb = -float("inf")
-    gap_fw = float("inf")
-    gap_dual = float("inf")
-    converged = False
-    iters = 0
-    hist = [] if keep_history else None
-
-    for it in range(1, int(max_iter) + 1):
-        iters = it
-        diff = u_bar - C_tgt  # r_k = u_bar_k - c_k
-        # Gradient wrt pi_{kj} is 2 * r_k^T U_j
-        cost = 2.0 * (diff @ U.T)  # (K_act, N)
-        S_lmo, psi_lmo, lmo_val = _transport_lmo(cost, A_eq, b_eq, K_act, N)
-        u_lmo = (S_lmo @ U) / mq_act[:, None]
-
-        # Exact Frank-Wolfe gap: <G, pi - S_lmo> = 2 sum_k mq_k r_k^T (u_bar_k - u_lmo_k)
-        du = u_lmo - u_bar
-        lin_dot = 2.0 * float(np.sum(mq_act * np.sum(diff * du, axis=1)))
-        gap_fw = max(0.0, -lin_dot)
-
-        # Independent Lagrangian dual lower bound D(V, psi) with V = diff
-        if psi_lmo is not None:
-            V = diff
-            min_term = float(np.dot(a, np.min(cost - psi_lmo[:, None], axis=0)))
-            dual_lb = float(
-                -np.sum(mq_act * np.sum(V * V, axis=1))
-                - 2.0 * np.sum(mq_act * np.sum(V * C_tgt, axis=1))
-                + np.dot(psi_lmo, mq_act)
-                + min_term
-            )
-            if dual_lb > best_dual_lb:
-                best_dual_lb = dual_lb
-        gap_dual = float(obj - best_dual_lb) if np.isfinite(best_dual_lb) else gap_fw
-        rel_gap = float(gap_fw / max(obj, 1e-8))
-
-        if keep_history and (it <= 10 or it % 10 == 0 or gap_fw <= max(abs_gap_tol, rel_gap_tol * obj)):
-            hist.append({"iter": it, "obj": obj, "gap_fw": gap_fw, "gap_dual": gap_dual, "rel_gap": rel_gap})
-
-        if gap_fw <= max(abs_gap_tol, rel_gap_tol * obj) or obj <= 1e-14:
-            converged = True
-            break
-
-        # Exact closed-form 1D quadratic step size gamma in [0, 1]
-        denom = float(np.sum(mq_act * np.sum(du * du, axis=1)))
-        if denom <= 1e-30:
-            converged = True
-            break
-        gamma = float(np.clip(-lin_dot / (2.0 * denom), 0.0, 1.0))
-        pi = (1.0 - gamma) * pi + gamma * S_lmo
-        u_bar = (1.0 - gamma) * u_bar + gamma * u_lmo
-        diff_new = u_bar - C_tgt
-        obj = float(np.sum(mq_act * np.sum(diff_new * diff_new, axis=1)))
-
-    # Assemble full (K, N) coupling with exact zero rows for zero-mass classes
     pi_full = np.zeros((K, N), dtype=np.float64)
-    pi_full[active_idx, :] = pi
-    R = pi_full / a[None, :]  # (K, N) -> transpose to (N, K) soft targets
-    R_NK = R.T
+    pi_full[active_idx, :] = pi_act
+    R_NK = (pi_full / a[None, :]).T
 
-    # Feasibility residuals
     min_pi = float(np.min(pi_full))
     row_resid = float(np.max(np.abs(np.sum(pi_full, axis=1) - mq)))
     col_resid = float(np.max(np.abs(np.sum(pi_full, axis=0) - a)))
     R_row_resid = float(np.max(np.abs(np.sum(R_NK, axis=1) - 1.0)))
 
-    # Retained cross-moment S* and association retention diagnostics
     S_repaired = (R_NK * a[:, None]).T @ U - np.outer(mq, mu_u)
     s_orig_fro = float(np.linalg.norm(S_cross, "fro"))
     s_rep_fro = float(np.linalg.norm(S_repaired, "fro"))
@@ -315,11 +408,13 @@ def solve_barycentric_projection(
         "zero_mass_classes": [int(k) for k in zero_idx],
         "obj_init": float(obj_init),
         "obj_final": float(obj),
-        "gap_fw": float(gap_fw),
+        "gap_fw": float(gap_dual),
         "gap_dual": float(gap_dual),
-        "best_dual_lb": float(best_dual_lb) if np.isfinite(best_dual_lb) else None,
-        "rel_gap": float(gap_fw / max(obj, 1e-8)),
-        "iterations": int(iters),
+        "best_dual_lb": float(best_dual_lb),
+        "rel_gap": float(rel_gap),
+        "iterations": int(total_lbfgs_it),
+        "boundary_size": int(boundary_size),
+        "eps_tie_used": eps_tie_used,
         "converged": bool(converged),
         "min_pi": min_pi,
         "row_marginal_max_resid": row_resid,
