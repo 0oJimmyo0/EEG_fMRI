@@ -1,6 +1,13 @@
 # MEMORY.md — ACM MM Paper B (`codex/acmmm-robust-fusion`)
 
-## Current PB-R2D status — COMPLETE_WITH_STRICT_TOLERANCE_FLAGS (stop after PB-R2D)
+## Current PB-R2D-R status — COMPLETE_WITH_PRESERVED_FLAGS (stop after PB-R2D-R)
+
+- **Scope/protocol:** PB-R2D-R strict projection repair and competing regularization controls, WEAR development `sbj_1..17`, 17 rotations, original uncorrected `native`/`pca16_standardized` teachers, `pca16` student, `3m`/`10m` uniform; base HEAD `cab31a0a...`; frozen v1 protocol SHA `f6aa2196fdce1f77a029b5c8bb8ed8841f13b4f73e18158519e8498e55112654` (commit `ba9aee4`); historical PB-R2D preserved.
+- **Task 1 & 2 (repair + replay):** Historical `19/68` strict (`38` gap, `32` `R_row` from ending IPFP on rows). Repaired: **`68/68` strictly feasible** (`max_R=7.03e-11`, `max_mq=4.84e-11`, `min_R=0.0`, `equiv=4.75e-15`, `0` invalid duals), **`54/68` strict gap** (`gap=[+1.32e-9, +1.39e-4]`). All fits converged (`9.83e-9`). Replay vs R2D: mean pred disagreement `0.059%`/`0.035%`, max `|Δ19MF1|=0.00074`, `|ΔNLLu|=0.00198`.
+- **Task 3 (competing controls):** `10m P-HIST == P` exact (`0.0`); `PAIRED-NULL-MIX ≡ P-SMOOTH` exact (`0.0`). On primary `10m native`, `BARY-MIX` beats `P-STRONG` (`19MF1 +0.0415`), `P-SMOOTH` (`+0.0718`, `pwAUC +0.0068`), `NULL-MIX` (`+0.0739`, `pwAUC +0.0079`), beats `MIX` cal (`NLLu −0.0958`), ties `P` cal (`−0.0034`), does **not** beat `P` disc (`19MF1 −0.0019`, `pwAUC −0.0047`). On `3m native`, `BARY-MIX` beats `P-HIST` (`+0.0081`), `P-STRONG` (`+0.0165`), `P-SMOOTH` (`+0.0325`, `pwAUC +0.0231`), `NULL-MIX` (`+0.0334`), and cuts NLLu vs `P` (`−0.4087`) & `MIX` (`−1.0755`).
+- **Task 4 verify & resources:** Standalone verifier (0 prod imports) `9/11` passed (`68/68` feasible/equiv, `CI=0.0`, `10m P-HIST=P=0.0`, `P-SMOOTH≡PAIRED-NULL-MIX=0.0`); 2 flags preserved verbatim (`54/68` strict gap; `r2c_all_1360_certs` `max_err=0.02515` in standalone script). CPU Slurm `6.565`/40 core-h, RSS `2.52`/32 GiB, GPU `0`, private `75.44 MiB`/4 GiB, public `<0.5 MiB`/10 MB, downloads/installs `0`. **STOP after PB-R2D-R.**
+
+## Prior PB-R2D status — COMPLETE_WITH_STRICT_TOLERANCE_FLAGS (preserved; superseded by PB-R2D-R)
 
 - **Scope/protocol:** PB-R2D barycentric feasibility repair pilot (prior art: Gozlan & Juillet arXiv:1808.02681), WEAR development `sbj_1..17`, 17 rotations, original uncorrected `native`/`pca16_standardized` teachers, `pca16` student, `3m`/`10m` uniform, `λ=1/600`; base HEAD `54273f58...`; frozen v7 protocol SHA `6b3ed2286d71382f19960a014fbe8a3e49eec2f38c3111951b586fecf84b501c` (v1–v6 preserved, commit `551543d`, pilot `2e0af4c`).
 - **Task 1 & 2:** Synthetic `all_passed=True` (`feas=3.44e-19`, `slsqp_diff=5.52e-9`, `equiv=2.22e-16`). Full `rot0 native 10m` (`N=15,851`) pilot `qualified=True` (`obj=0.067116`, `gap_fw=7.19e-7`, `ram=0.81 GiB`, `est68=4.38h`); slow HiGHS-loop pilot `15563958` cancelled & accounted.

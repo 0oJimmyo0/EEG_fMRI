@@ -1,4 +1,15 @@
-# PROGRESS_TRACKER.md — ACM MM Paper B PB-R2D (COMPLETE_WITH_STRICT_TOLERANCE_FLAGS; stop after PB-R2D)
+# PROGRESS_TRACKER.md — ACM MM Paper B PB-R2D-R (COMPLETE_WITH_PRESERVED_FLAGS; stop after PB-R2D-R)
+**Stage:** PB-R2D-R strict projection repair and competing regularization controls, development cohort `sbj_1..17`, CPU-only.
+**Status:** **PB_R2DR_COMPLETE** (`9/11` independent checks passed; 2 flags preserved verbatim); protocol v1 SHA `f6aa2196fdce1f77a029b5c8bb8ed8841f13b4f73e18158519e8498e55112654`, freeze commit `ba9aee4`; base head `cab31a0a...`.
+| Task | Required work | Status | Evidence |
+|---|---|---|---|
+| 1. Root-cause & strict repair | Audit 68 R2D projections; reuse strict-ok; end IPFP on col norm; adaptive `τ` to `2e-11` | COMPLETE | Historical: `19/68` strict (`38` gap, `32` `R_row`). Repaired: **`68/68` feasible** (`max_R=7.03e-11`, `0` invalid duals), **`54/68` strict gap** |
+| 2. Corrected replay | Recompute `BARY`/`BARY-MIX`, diffs vs R2D | COMPLETE | `all_fits_converged=True` (`9.83e-9`); mean pred disagree `0.059%`/`0.035%`, max `|Δ19MF1| 0.00074` |
+| 3. Competing controls | `BARY-MIX` vs `P`, `P-HIST` (`10m==P` exact), `P-STRONG`, `P-SMOOTH≡PAIRED-NULL-MIX`, `NULL-MIX`, `MIX` | COMPLETE | `10m P-HIST=P` `0.0`; `P-SMOOTH≡PAIRED-NULL-MIX` `0.0`; `BARY-MIX` beats all shrinkage/null controls (`+0.042/+0.072/+0.074` 19MF1 at `10m`), beats `MIX` cal (`−0.096`/`−1.076`), does not beat `P` on `10m` disc (`−0.002`) |
+| 4. Independent verify | Zero prod imports; 1,360 R2C certs + 68 R2D-R projections + CIs | COMPLETE (2 flags) | `9/11` passed (`68/68` feasible/equiv `4.75e-15`, `CI=0.0`); flags preserved (`54/68` gap, `r2c_all_1360` `max_err=0.02515`); CPU `6.57`/40 core-h, RSS `2.52`/32 GiB, priv `75.4 MiB`/4 GiB |
+
+---
+# PROGRESS_TRACKER.md — ACM MM Paper B PB-R2D (COMPLETE_WITH_STRICT_TOLERANCE_FLAGS; preserved; superseded by PB-R2D-R)
 **Stage:** PB-R2D barycentric feasibility repair pilot (arXiv:1808.02681), development cohort `sbj_1..17`, CPU-only.
 **Status:** **PB_R2D_COMPLETE** (`10/12` independent checks passed; 2 strict projection-tolerance flags preserved); protocol v7 SHA `6b3ed2286d71382f19960a014fbe8a3e49eec2f38c3111951b586fecf84b501c`, freeze commit `551543d`; pilot commit `2e0af4c`; base head `54273f58...`.
 | Task | Required work | Status | Evidence |

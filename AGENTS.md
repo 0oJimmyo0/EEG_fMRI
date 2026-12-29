@@ -1,6 +1,10 @@
 # EEG-fMRI repository execution rules
 
-## Current PB-R2D status (complete with strict-tolerance flags; stop after PB-R2D)
+## Current PB-R2D-R status (complete with preserved flags; stop after PB-R2D-R)
+
+- **PB-R2D-R — Strict Projection Repair & Competing Controls:** Frozen v1 protocol SHA `f6aa2196...` (commit `ba9aee4`). Task 1 repaired `68/68` projections to strict feasibility (`max_R=7.03e-11`, `0` invalid duals), strict gap `19/68→54/68`. Task 2 replay invariant (`pred_disagree 0.059%/0.035%`). Task 3: `10m P-HIST=P` (`0.0`), `PAIRED-NULL-MIX≡P-SMOOTH` (`0.0`); `BARY-MIX` beats all shrinkage/null controls (`+0.042/+0.072/+0.074` 19MF1 at `10m`, `+0.017/+0.033/+0.033` at `3m`), beats `MIX` cal (`−0.096`/`−1.076`), beats `P` `3m` cal (`−0.409`), does not beat `P` `10m` disc (`−0.002`). Task 4 standalone verifier: `9/11` passed, 2 flags preserved (`54/68` strict gap; `r2c_all_1360` `max_err=0.02515`). CPU `6.565`/40 core-h, RSS `2.52`/32 GiB, priv `75.44 MiB`/4 GiB, pub `<0.5 MiB`/10 MB. **STOP after PB-R2D-R.**
+
+## Prior PB-R2D status (complete with strict-tolerance flags; preserved; superseded by PB-R2D-R)
 
 - **PB-R2D — Barycentric Feasibility Repair Pilot:** Gozlan & Juillet arXiv:1808.02681; frozen v7 protocol SHA `6b3ed2286d71382f19960a014fbe8a3e49eec2f38c3111951b586fecf84b501c` (commit `551543d`, pilot `2e0af4c`). Task 1 `all_passed=True`, Task 2 full `rot0 native 10m` pilot `qualified=True` (`gap_fw=7.19e-7`). Task 3 (`17/17`, all fits converged `9.91e-9`): eliminates `SS`/`MIX` incompatibility blow-up (`3m native` `BARY−P` NLLu `+0.335` vs `SS−P` `+6.636`; `BARY-MIX−MIX` `−1.076` at `3m` and `−0.096` at `10m`; `BARY-MIX−NULL-MIX` `19MF1 +0.034/+0.074`), matches `P` calibration at `10m` (`−0.003`), does not beat `P` discrimination (`19MF1 −0.002`, `pwAUC −0.005`). Task 4 standalone audit: `10/12` passed (`R2C=7.99e-15`, `NLLu=3.55e-15`, `CI=0.0`); 2 strict projection-tolerance flags preserved (`30/68` met strict `1e-6`/`1e-5` gap). CPU `4.039`/40 core-h, RSS `1.76`/32 GiB, priv `72.52 MiB`/4 GiB, pub `<0.4 MiB`/10 MB. **STOP after PB-R2D.**
 
