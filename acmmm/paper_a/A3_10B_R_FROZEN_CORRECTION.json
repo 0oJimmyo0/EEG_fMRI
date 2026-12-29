@@ -1,0 +1,77 @@
+{
+  "schema_version": "paper_a_a3_10b_r_frozen_correction_v1",
+  "status": "FROZEN_BEFORE_A3_10B_R_RECOMPUTATION",
+  "date": "2026-12-28",
+  "branch": "codex/acmmm-audit",
+  "starting_head": "09338334c908d6afa793348c3b3b79224edce1a7",
+  "historical_a3_10b_protocol_sha256": "10bf6dc12e2342193a02c23160af001e1fd248946e3a7eba7f76ec35f888ce16",
+  "historical_preserved_unmodified": true,
+  "confirmed_defects": [
+    {
+      "id": "D1",
+      "location": "acmmm/paper_a/a3_10b_analyze.py:228",
+      "defect": "Parsed int(b.split(':')[0]) as shape instead of loading authoritative block_id->shape from comm_fixed_blocks_private_v1.json.",
+      "impact": "170/171 evaluation blocks (5,440/5,472 rows) received wrong shape; shape masks 0..9 dropped 161/171 blocks (5,152/5,472 rows = 94.15% of evaluation set) and retained only 10 blocks (all actually shape 0)."
+    },
+    {
+      "id": "D2",
+      "location": "acmmm/paper_a/a3_10b_analyze.py:301-308",
+      "defect": "Omitted distinguishing-state mask when computing distinguishing accuracy.",
+      "impact": "Computed overall accuracy across all four states instead of distinguishing states (up: 01/10, 2,736 rows; down: 00/11, 2,736 rows; exact 0.05 weight per shape)."
+    },
+    {
+      "id": "D3",
+      "location": "acmmm/paper_a/a3_10b_analyze.py:356",
+      "defect": "Mixed overall evaluation accuracy/NLL with distinguishing selected/unselected1530 subsets in transfer diagnostics.",
+      "impact": "Transfer gaps sel-eval and unsel-eval compared incompatible populations (distinguishing rows vs overall 4-state rows)."
+    },
+    {
+      "id": "D4",
+      "location": "acmmm/paper_a/a3_10b_verify.py",
+      "defect": "Reconstructed primary contrasts from derived A3_10B_ACCURACY_BY_SHAPE.csv instead of raw logits and authoritative manifests.",
+      "impact": "Verifier inherited D1 and D2 without detecting them."
+    }
+  ],
+  "correction_rules": {
+    "authoritative_shape_source": "private:paper_a-a3_9d/comm_fixed_blocks_private_v1.json -> roles.evaluation.blocks (block_id -> shape)",
+    "distinguishing_state_masks": {
+      "up": ["01", "10"],
+      "down": ["00", "11"],
+      "expected_rows_each": 2736,
+      "expected_weight_per_shape_each": 0.05
+    },
+    "complement_state_masks": {
+      "up": ["00", "11"],
+      "down": ["01", "10"],
+      "expected_rows_each": 2736,
+      "expected_weight_per_shape_each": 0.05
+    },
+    "overall_eval_rows": 5472,
+    "overall_eval_blocks": 171,
+    "overall_weight_per_shape": 0.1,
+    "half_credit_ties": true,
+    "primary_hypotheses_unchanged": {
+      "H1": "M(170, 0.10) - M(10, 0.10) > 0",
+      "H2": "M(10, 0.10) - M(10, 0.01) > 0",
+      "H3": "[M(170, 0.10) - M(170, 0.01)] - [M(10, 0.10) - M(10, 0.01)] two-sided"
+    },
+    "metric_separation": "Report overall (5,472 rows), distinguishing (2,736 rows), and complement (2,736 rows) separately across factorial, epoch, and transfer diagnostic tables.",
+    "transfer_diagnostics_comparable_populations": "Compare selected distinguishing blocks (S_k), common unselected complementary blocks outside S_170 (1,530 blocks, 24,480 rows), and held-out distinguishing evaluation rows (2,736 rows) using matching distinguishing-state semantics."
+  },
+  "optimizer_sensitivity_audit": {
+    "no_bulk_retraining": true,
+    "paired_fuse2_replays": "8 paired runs (16 total trains: 2 targets x 2 directions x {k10_sm, k170} x {0.01, 0.10} subset covering all targets/directions/k/alphas) under both fused=False and fused=True; report max logit diff, max state param diff, and distinguishing accuracy/NLL diff."
+  },
+  "scope": {
+    "cpu_core_hour_cap": 2.0,
+    "additional_storage_gib_cap": 2.0,
+    "reuse_saved_logits": true,
+    "no_new_experiments": true,
+    "no_tuning": true,
+    "no_sealed_access": true,
+    "no_icme": true,
+    "no_paper_b": true,
+    "no_manuscript_changes": true,
+    "no_redesign": true
+  }
+}
