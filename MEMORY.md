@@ -1,6 +1,12 @@
 # MEMORY.md — ACM MM Paper B (`codex/acmmm-robust-fusion`)
 
-## Current PB-B2C status — COMPLETE_VERIFIED (STOP after PB-B2C)
+## Current PB-B3A status — COMPLETE_VERIFIED (STOP after PB-B3A; no redirection)
+
+- **Freeze, nested fix & verify (`7/7 PASSED`, zero prod imports):** Freeze `8c9089e0...`; PB-B2C (`984f1766...`) preserved. Errata (`ERR-B3A-01..03`): nested cross-fitting strictly inside outer LOWO folds (**mutation invariance `0.0` exact**); **16/16 S1 `700→700` transitions are `null_separated` (`0` genuine contiguous)**; `B-exclusive` raw `op1hz` slots are `63.96%` immediately preceding op / `33.78%` current op. Slurm `15572792` `0:0` (`03:04`, `0.046` core-h, `0.87 GiB`, `0` GPU).
+- **Smoking-gun residual attribution (`regC_h3 + cur_h1 + F0`):** PB-B2C's `visual_residual_F0` Top-1 jump (`0.8276 → 0.8503`, `+50/-1`) is **`100%` tie-dependent (`50/50` on `prior_top_tie n=67`; `unique_max n=1850` is `+0/-0`)** AND **`100%` `U0209`-dependent (`50/50` in `U0209`; `drop_U0209` is `+0/-1`, `dT1=-0.0011`)**! Zero-visual `prior_hist_resid` hits `Top-1=0.8498` and **beats** `MRR=0.8884` (`vs 0.8767`).
+- **Event-specific shuffles (`5×1000`, `98.9%` movable):** `regC` `obs_Top-1=0.8503 vs shuf_Top-1=0.8503 (p=1.0000)`! Only a tiny `0.0007`-nat event-specific LL signal (`1.5329 vs 1.5336, p=0.0060`); `regB` inf shuffle `LL p=0.2138` n.s. Verdicts: `EVENT_SPECIFIC=WEAK_TINY_LL_ONLY_NO_TOP1`, `TIE_DEP=COMPLETE_100PCT`, `WORKER_DEP=COMPLETE_100PCT_U0209`, `LEARNED_REP_READINESS=INCONCLUSIVE_NOT_YET_SUPPORTED`. CPU `~0.11/20.0` core-h, new priv `<1 MiB`. **STOP after PB-B3A.**
+
+## Prior PB-B2C status — COMPLETE_VERIFIED (preserved; superseded by PB-B3A)
 
 - **Freeze & verify (`9/9 PASSED`, zero prod imports):** Freeze `f048b04a...`; Slurm `15572441` `0:0` (`11:18`, `0.173` core-h, `0.87 GiB`, `0` GPU). Exact `C ⊂ B` (`0` violations), `B-exclusive` **`S1=374`**, **`U02=567`**; raw `F0` vis/IMU parity `0.0`, exact cross-fitted `visual_residual_F0` LL parity.
 - **B2B correction (paired `F_k - F_0`):** Shared-perm + paired bootstrap (`B=2000`) confirms **zero `F_k - F_0` `jmin` differences survive Holm-3** (`ww p=0.306–0.489`, `xs p=0.911–1.000`, `cw p=1.000`).

@@ -1,4 +1,15 @@
-# PROGRESS_TRACKER.md — ACM MM Paper B PB-B2C (COMPLETE_VERIFIED; STOP after PB-B2C)
+# PROGRESS_TRACKER.md — ACM MM Paper B PB-B3A (COMPLETE_VERIFIED; STOP after PB-B3A)
+**Stage:** PB-B3A physical predictive evidence identification (residual mechanism audit; PB-B2C preserved).
+**Status:** **PB_B3A_COMPLETE_VERIFIED** (**`7/7 PASSED`**, zero prod imports); freeze `8c9089e0...`; Slurm `15572792` `0:0`.
+| Task | Required work | Status | Evidence |
+|---|---|---|---|
+| 1. Nested fix & B2C errata | Fix outer-fold offset leak; mutation test; `700→700` & `B-excl` raw audits | COMPLETE | Mutation diff **`0.0`**; `16/16` `700→700` `null_sep`; `B-excl` `63.96%` prev-op |
+| 2–3. 8-arm & shuffles | `regC/B × cur/cur_h1 × F0/F2`; `5×1000` inf & 5-seed train shuffles | COMPLETE | `48/48` KKT OK; `regC Top-1 p=1.0000`, `LL p=0.0060`; `regB LL p=0.2138` n.s. |
+| 4. Attribution | Tie vs unique-max, worker/LOWO, support, scenario, `B-excl` | COMPLETE | **`50/50` gains on `prior_top_tie (n=67)` AND `U0209`**; `drop_U0209 +0/-1` |
+| 5–6. Verdicts & verify | Zero-import verifier; 5 explicit verdicts; report, push | COMPLETE | **`7/7 PASSED`**; CPU `~0.11/20.0` core-h, RSS `0.87 GiB`, GPU `0` |
+
+---
+# PROGRESS_TRACKER.md — ACM MM Paper B PB-B2C (COMPLETE_VERIFIED; preserved; superseded by PB-B3A)
 **Stage:** PB-B2C procedural support and boundary mechanisms (retrospective development on exposed workers; PB-B2B preserved).
 **Status:** **PB_B2C_COMPLETE_VERIFIED** (**`9/9 PASSED`**, zero prod imports); freeze `f048b04a...`; Slurm `15572441` `0:0`.
 | Task | Required work | Status | Evidence |
