@@ -1,6 +1,12 @@
 # MEMORY.md — ACM MM Paper B (`codex/acmmm-robust-fusion`)
 
-## Current PB-B1 status — COMPLETE_VERIFIED (STOP after PB-B1)
+## Current PB-B2A status — COMPLETE_VERIFIED (frozen rec: PAUSE; STOP after PB-B2A)
+
+- **Freeze & verify:** Protocol freeze commit `af541ad9...` (SHA `438cf993...`) before sensor outcomes. `9/9` indep verify PASSED (`0` prod imports); CPU `~0.04/10` core-h, GPU `0`, new private `0 B`, sealed/anchors untouched.
+- **Ambiguity & source-support failure:** `U02` has `1,801` trans in `28` multi-worker `(scen, cur, h1)` contexts (`SUPPORTED`); **`322/451` (`71.4%`)** of U02 deviations are **unseen in S1** (`127` rare, `2` common). S1-only visual probe improves S1 LOWO (`0.0891->0.0739`) and U02 Brier (`0.3050->0.2959`), but worsens U02 LL (`1.1742->1.3126`) due to unseen deviations (`dev LL 6.59–7.34`).
+- **Frozen pooled vs within-worker Simpson's paradox:** Pooled `h=3s` `delta_sim` is negative (`vis=-0.1488`, `imu=-0.1177`, `p=0.001`) yielding frozen rec **`PAUSE`**; **cross-modal Spearman `r=+0.4562` (`p=0.002`)** (`SUPPORTED`). Post-hoc decomposition root-caused the negative sign to cross-worker confounding (`cross: -0.2239/-0.2234`); **within-worker distinct-box** delta flips positive (`vis=+0.0100` / `imu=+0.0864` pooled; **`+0.1467/+0.1441`** unweighted per-context across `26` contexts). **STOP after PB-B2A.**
+
+## Prior PB-B1 status — COMPLETE_VERIFIED (preserved; superseded by PB-B2A)
 
 - **Acquisition & integrity (`104/104`, `0` disc):** Zenodo `10.5281/zenodo.8145223` (`v1.0.0`, `cc-by-nc-sa-4.0`, non-RGB): `22/22` ZIPs (`5.681/6.0 GiB`) MD5-verified & safely re-extracted per user (`U0101–U0210` + preprocessed IMU). `op1hz/op_seg/act1hz/kpt2d/all_4_atr/order_sheet` all `104/104`, `kpt3d 94/104`; 4 formerly ZIP-only IDs (`U0107/U0108/U0111/U0201`) verified `5` sessions each; ATR mean `32.485 Hz`. Sealed & unlabeled workers: schema/timestamp ONLY.
 - **Official PB-B0 correction:** `sessions.md` verified `104` sessions (`S1=54, S2=20, S3=20, S4=10`), `U0201=[S2,S3,S3,S4,S2]`, `U0202–U0210=[S2,S2,S3,S3,S4]`, `19` known recording errors preserved verbatim.

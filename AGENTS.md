@@ -1,6 +1,10 @@
 # EEG-fMRI repository execution rules
 
-## Current PB-B1 status (COMPLETE_VERIFIED; Direction A ARCHIVED_PAUSED; STOP after PB-B1)
+## Current PB-B2A status (COMPLETE_VERIFIED; frozen rec: PAUSE; STOP after PB-B2A)
+
+- **PB-B2A — Procedural Ambiguity & Cross-Modal Predictive Info:** Freeze commit `af541ad9...` before sensor outcomes; `9/9` indep verify PASSED (`0` prod imports). Genuine ambiguity `SUPPORTED` (`1,801` trans / `28` multi-worker ctx). `71.4%` (`322/451`) of U02 deviations unseen in S1 → S1 visual probe `NOT_SUPPORTED_SOURCE_SUPPORT_FAILURE` (`LL 1.1742->1.3126`, `Brier 0.3050->0.2959`). Frozen pooled `delta_sim` negative (`vis -0.1488`, `imu -0.1177`) → frozen rec **`PAUSE`**, cross-modal `r=+0.4562` (`p=0.002`). Post-hoc decomposition found **Simpson's paradox** (`cross: -0.2239/-0.2234`; **within-worker `+0.0100/+0.0864` pooled, `+0.1467/+0.1441` per-ctx**). CPU `~0.04/10` core-h, GPU `0`, new priv `0 B`. **STOP after PB-B2A.**
+
+## Prior PB-B1 status (COMPLETE_VERIFIED; Direction A ARCHIVED_PAUSED; preserved; superseded by PB-B2A)
 
 - **PB-B1 — OpenPack Acquisition, Integrity & Procedural Opportunity:** Freeze commit `85b4a021...` before annotation access. `22/22` Zenodo `8145223` non-RGB ZIPs (`5.681/6.0 GiB`, `cc-by-nc-sa-4.0`) MD5-verified & re-extracted per user (`104/104` sessions, `0` discrepancies, `kpt3d 94/104`, sealed/unlabeled untouched). `sessions.md` correction: `S1=54, S2=20, S3=20, S4=10`, `19` known defects preserved. Dev annotations (`U0101/0102/0104` + exposed `U0206/0208/0209`): `5,006` within-box transitions; `S1 98.5%` canonical vs `S2/S3/S4 85.5%/81.5%/79.1%`; `S1->U02` `cur_op LL=0.8881`, `h1=0.9115`, `cur_op_elapsed=0.8127` (shortcut confirmed); `99.3%` history-matched shuffle eligible; causal support `1s=99.6%`, `3s=93.0%`, `5s=78.6%`. `15/15` indep verify PASSED (`0` prod imports); private `22.39/25 GiB`, CPU `~0.05/10` core-h, GPU `0`. **STOP after PB-B1.**
 

@@ -1,4 +1,16 @@
-# PROGRESS_TRACKER.md — ACM MM Paper B PB-B1 (COMPLETE_VERIFIED; STOP after PB-B1)
+# PROGRESS_TRACKER.md — ACM MM Paper B PB-B2A (COMPLETE_VERIFIED; frozen rec: PAUSE; STOP after PB-B2A)
+**Stage:** PB-B2A procedural ambiguity & cross-modal predictive information qualification.
+**Status:** **PB_B2A_COMPLETE_VERIFIED** (`9/9` indep checks PASSED, zero prod imports; frozen rec **`PAUSE`**, Simpson's paradox diagnosed post-hoc); freeze commit `af541ad9...`.
+| Task | Required work | Status | Evidence |
+|---|---|---|---|
+| 1. PB-B1 audit & causal windows | Exact parity; `8100/8200`; `END` excluded; 3s causal windows `h=1/3/5s` | COMPLETE | `5,006` within-box, `4,973` valid at `h=3s` (`0` missing kpt/ATR) |
+| 2. Ambiguity & S1 edge support | Progressive contexts; distinct boxes; seen/rare/unseen | COMPLETE | `1,801` multi-worker trans (`SUPPORTED`); `322/451` (`71.4%`) U02 devs unseen in S1 |
+| 3. Causal visual/IMU diagnostics | S1-only visual probes; U02 target-label-free similarity + cross-modal | COMPLETE | S1 probe `LL 1.1742->1.3126` (source failure); pooled `vis -0.1488 / imu -0.1177` (Simpson's); within-worker `+0.1467/+0.1441` per-ctx; `cm r=+0.4562` |
+| 4. Decision classification | Frozen rule-based 5-axis verdict | COMPLETE | Frozen rec **`PAUSE`** (note exploratory within-worker signal) |
+| 5. Indep verify & closeout | Zero prod imports; report; commit/push | COMPLETE | `9/9 PASSED`; CPU `~0.04/10` core-h, GPU `0`, new priv `0 B` |
+
+---
+# PROGRESS_TRACKER.md — ACM MM Paper B PB-B1 (COMPLETE_VERIFIED; preserved; superseded by PB-B2A)
 **Stage:** PB-B1 OpenPack acquisition, integrity, role freeze & procedural opportunity qualification.
 **Status:** **PB_B1_COMPLETE_VERIFIED** (`15/15` indep checks PASSED, zero prod imports; Direction A `ARCHIVED_PAUSED`); freeze commit `85b4a021...`.
 | Task | Required work | Status | Evidence |

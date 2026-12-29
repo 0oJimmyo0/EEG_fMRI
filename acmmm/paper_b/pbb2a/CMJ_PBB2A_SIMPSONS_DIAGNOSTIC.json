@@ -1,0 +1,14 @@
+{
+  "schema": "pbb2a-simpsons-diagnostic-v1",
+  "note": "Post-hoc diagnostic explaining the negative pooled delta_sim in frozen CMJ_PBB2A_RESULTS.json; does NOT replace or override the frozen protocol outcome.",
+  "horizon_s": 3,
+  "context_key": "(scenario, cur_op, h1)",
+  "within_worker_same_y": {"n": 28411, "vis_mean": 0.3987, "imu_mean": 0.4800},
+  "within_worker_diff_y": {"n": 2297, "vis_mean": 0.3887, "imu_mean": 0.3936},
+  "within_worker_delta": {"vis": 0.0100, "imu": 0.0864},
+  "cross_worker_same_y": {"n": 46096, "vis_mean": 0.2298, "imu_mean": 0.2280},
+  "cross_worker_diff_y": {"n": 11540, "vis_mean": 0.4538, "imu_mean": 0.4514},
+  "cross_worker_delta": {"vis": -0.2239, "imu": -0.2234},
+  "within_worker_per_context_unweighted": {"n_contexts": 26, "vis_mean_delta": 0.1467, "imu_mean_delta": 0.1441},
+  "interpretation": "Pooling cross-worker pairs creates severe Simpson's paradox (worker identity confounding). Within the same worker across distinct boxes, both visual and IMU causal motion vectors are MORE similar for same-successor than different-successor transitions."
+}
