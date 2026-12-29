@@ -1,4 +1,14 @@
-# PROGRESS_TRACKER.md — ACM MM Paper B PB-R2D-R (COMPLETE_WITH_PRESERVED_FLAGS; stop after PB-R2D-R)
+# PROGRESS_TRACKER.md — ACM MM Paper B PB-R2D-R2 (COMPLETE_WITH_3_UNRESOLVED_PROJECTION_GAPS; STOP after PB-R2D-R2)
+**Stage:** PB-R2D-R2 final numerical and provenance correction, development cohort `sbj_1..17`, CPU-only.
+**Status:** **PB_R2DR2_COMPLETE** (Item 1 `1,360/1,360 PASSED`; Item 2 **`65/68` strict gap**, `3` `3m` cells unresolved; Item 3 recomputed); protocol SHA `c506d62cdd549dd11d26d9d1ebcf8d9ba208e1cf567ff21e473caecfd1986277`, freeze commit `ba657154...`; base head `7837b9f0...`.
+| Task | Required work | Status | Evidence |
+|---|---|---|---|
+| 1. R2C 1,360-cert fix | Rebuild `all_pair` with `sampled_T` (`+171` trailing rows), zero prod imports | COMPLETE | `15565038` `0:0`; `0.02515 -> 2.43e-13`, `1,360/1,360` class match, `0` row mismatch (`manifest_digest_matches="0/68"` wrapper format note) |
+| 2. 14 unresolved projections | Reuse `54` strict cells; refine only `14`; keep objective & tolerances unchanged | COMPLETE (3 unresolved) | `15565039_1..14` `0:0`; `65/68` strict (`34/34` `10m`), `68/68` feasible (`R~1e-15`), `3` `3m` unresolved (`rot=5 nat 1.70e-6`, `rot=6 nat 6.32e-6`, `rot=16 pca16 1.50e-6`) |
+| 3. Recompute & contrasts | Recompute affected `BARY`/`BARY-MIX`, report full contrasts vs `P`/`P-HIST` | COMPLETE | `15565040` `0:0`; `10m` `BARY-MIX` trails `P`/`P-HIST` on disc (`nat AUPRC -0.0087`, `pca16 pwAUC -0.0097`); `3m nat` `NLLu +0.0820` vs `P-HIST`; CPU `2.43`/15 core-h, RSS `3.57`/32 GiB, priv `13.34 MiB`/2 GiB |
+
+---
+# PROGRESS_TRACKER.md — ACM MM Paper B PB-R2D-R (COMPLETE_WITH_PRESERVED_FLAGS; preserved; superseded by PB-R2D-R2)
 **Stage:** PB-R2D-R strict projection repair and competing regularization controls, development cohort `sbj_1..17`, CPU-only.
 **Status:** **PB_R2DR_COMPLETE** (`9/11` independent checks passed; 2 flags preserved verbatim); protocol v1 SHA `f6aa2196fdce1f77a029b5c8bb8ed8841f13b4f73e18158519e8498e55112654`, freeze commit `ba9aee4`; base head `cab31a0a...`.
 | Task | Required work | Status | Evidence |

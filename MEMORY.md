@@ -1,6 +1,14 @@
 # MEMORY.md — ACM MM Paper B (`codex/acmmm-robust-fusion`)
 
-## Current PB-R2D-R status — COMPLETE_WITH_PRESERVED_FLAGS (stop after PB-R2D-R)
+## Current PB-R2D-R2 status — COMPLETE_WITH_3_UNRESOLVED_PROJECTION_GAPS (STOP after PB-R2D-R2)
+
+- **Scope/protocol:** PB-R2D-R2 final numerical and provenance correction; base HEAD `7837b9f0...`, freeze commit `ba657154...`, protocol SHA `c506d62cdd549dd11d26d9d1ebcf8d9ba208e1cf567ff21e473caecfd1986277`; all historical PB-R2B/R2C/R2D/R2D-R outputs and flags preserved.
+- **Item 1 (R2C 1,360-cert fix):** Standalone zero-prod-import verifier (`15565038`, `0:0`) fixed `all_pair` `sampled_T` trailing rows (`+171`); error `0.02515 -> 2.4336e-13`, `1,360/1,360` class matches, `0` row mismatches, `max_perm_mq_err=6.22e-15` (`manifest_digest_matches="0/68"` from JSON wrapper format difference).
+- **Item 2 (14 unresolved projections):** Reused `54` strict cells untouched; refined `14` (`15565039_1..14`, `0:0`): **`65/68` strictly qualified** (`34/34` at `10m_uniform`), **`68/68` strictly feasible** (`R=1.22e-15..2.44e-15` on refined 14), **`3/68` unresolved** (all `3m`: `rot=5 nat gap=1.70e-6`, `rot=6 nat gap=6.32e-6`, `rot=16 pca16 gap=1.50e-6`).
+- **Item 3 (contrasts, `15565040`):** All 14 improved cells recomputed. Primary `10m native`: `BARY-MIX` vs `P`/`P-HIST` `19MF1 -0.0019`, `rMF1 -0.0033`, `pwAUC -0.0047`, `NLLu -0.0034`, `FG/BG AUPRC -0.0087`; `10m pca16`: `rMF1 -0.0070`, `pwAUC -0.0097`. At `3m native`, `BARY-MIX` beats `P` cal (`NLLu -0.4086`) and `P-HIST` `19MF1` (`+0.0080`), but has **worse** `NLLu` vs `P-HIST` (`+0.0820`).
+- **Resources:** `16/16` Slurm jobs `0:0`; CPU `2.4287`/15.0 core-h, RSS `3.568`/32 GiB, GPU `0`, private `13.34 MiB`/2 GiB, downloads/installs `0`. **STOP after PB-R2D-R2.**
+
+## Prior PB-R2D-R status — COMPLETE_WITH_PRESERVED_FLAGS (preserved; superseded by PB-R2D-R2)
 
 - **Scope/protocol:** PB-R2D-R strict projection repair and competing regularization controls, WEAR development `sbj_1..17`, 17 rotations, original uncorrected `native`/`pca16_standardized` teachers, `pca16` student, `3m`/`10m` uniform; base HEAD `cab31a0a...`; frozen v1 protocol SHA `f6aa2196fdce1f77a029b5c8bb8ed8841f13b4f73e18158519e8498e55112654` (commit `ba9aee4`); historical PB-R2D preserved.
 - **Task 1 & 2 (repair + replay):** Historical `19/68` strict (`38` gap, `32` `R_row` from ending IPFP on rows). Repaired: **`68/68` strictly feasible** (`max_R=7.03e-11`, `max_mq=4.84e-11`, `min_R=0.0`, `equiv=4.75e-15`, `0` invalid duals), **`54/68` strict gap** (`gap=[+1.32e-9, +1.39e-4]`). All fits converged (`9.83e-9`). Replay vs R2D: mean pred disagreement `0.059%`/`0.035%`, max `|Δ19MF1|=0.00074`, `|ΔNLLu|=0.00198`.

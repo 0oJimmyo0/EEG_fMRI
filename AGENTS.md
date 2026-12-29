@@ -1,6 +1,10 @@
 # EEG-fMRI repository execution rules
 
-## Current PB-R2D-R status (complete with preserved flags; stop after PB-R2D-R)
+## Current PB-R2D-R2 status (complete with 3 unresolved 3m projection gaps; STOP after PB-R2D-R2)
+
+- **PB-R2D-R2 — Final Numerical and Provenance Correction:** Frozen protocol SHA `c506d62c...` (freeze commit `ba657154...`). Item 1 R2C `1,360/1,360` standalone audit `PASSED` (`+171` `all_pair` trailing rows; max err `0.02515 -> 2.43e-13`, `0` row mismatches, `manifest_digest_matches="0/68"` wrapper format note). Item 2 refined only the 14 unresolved cells: **`65/68` strictly qualified** (`34/34` at `10m`), **`68/68` strictly feasible**, **`3/68` unresolved** (`3m` only: `rot=5 nat 1.70e-6`, `rot=6 nat 6.32e-6`, `rot=16 pca16 1.50e-6`). Item 3 recomputed all 14 improved cells: at `10m`, `BARY-MIX` does not beat `P`/`P-HIST` on discrimination (`nat 19MF1 -0.0019`, `pwAUC -0.0047`, `AUPRC -0.0087`; `pca16 rMF1 -0.0070`, `pwAUC -0.0097`); at `3m nat`, `BARY-MIX` improves `NLLu` vs `P` (`-0.4086`) but worsens `NLLu` vs `P-HIST` (`+0.0820`). CPU `2.4287`/15.0 core-h, RSS `3.568`/32 GiB, GPU `0`, priv `13.34 MiB`/2 GiB. **STOP after PB-R2D-R2.**
+
+## Prior PB-R2D-R status (complete with preserved flags; preserved; superseded by PB-R2D-R2)
 
 - **PB-R2D-R — Strict Projection Repair & Competing Controls:** Frozen v1 protocol SHA `f6aa2196...` (commit `ba9aee4`). Task 1 repaired `68/68` projections to strict feasibility (`max_R=7.03e-11`, `0` invalid duals), strict gap `19/68→54/68`. Task 2 replay invariant (`pred_disagree 0.059%/0.035%`). Task 3: `10m P-HIST=P` (`0.0`), `PAIRED-NULL-MIX≡P-SMOOTH` (`0.0`); `BARY-MIX` beats all shrinkage/null controls (`+0.042/+0.072/+0.074` 19MF1 at `10m`, `+0.017/+0.033/+0.033` at `3m`), beats `MIX` cal (`−0.096`/`−1.076`), beats `P` `3m` cal (`−0.409`), does not beat `P` `10m` disc (`−0.002`). Task 4 standalone verifier: `9/11` passed, 2 flags preserved (`54/68` strict gap; `r2c_all_1360` `max_err=0.02515`). CPU `6.565`/40 core-h, RSS `2.52`/32 GiB, priv `75.44 MiB`/4 GiB, pub `<0.5 MiB`/10 MB. **STOP after PB-R2D-R.**
 
