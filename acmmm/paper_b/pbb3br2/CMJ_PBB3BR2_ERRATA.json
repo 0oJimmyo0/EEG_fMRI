@@ -1,0 +1,42 @@
+{
+  "schema": "pbb3br2-r1-errata-v1",
+  "preserves_untouched": "acmmm/paper_b/pbb3br1/ (commit 173af2db4010be2e8cb2199107b959c9d419ba73)",
+  "items": [
+    {
+      "id": "ERR-B3BR2-01",
+      "component": "pbb3br1_standalone_verify.py:73",
+      "defect": "Hardcoded pass=True in deliberate_corruption_caught check; no independent reconstruction of raw windows, targets, normalization, checkpoint forward inference, or real optimizer EMA update.",
+      "resolution": "Replaced by pbb3br1_r2_repaired_verify.py (replays R1 seed-42 checkpoints from raw OpenPack JSONs with 5 real failure-injecting --corrupt modes) and pbb3br2_standalone_verify.py (zero-import fail-closed verifier for R2)."
+    },
+    {
+      "id": "ERR-B3BR2-02",
+      "component": "pbb3br1_run.py:_phys_target",
+      "defect": "Did not apply per-joint/frame validity masks when computing future upper-body mean displacement or wrist speeds; assumed uniform 10 Hz dt=0.1s instead of actual dt or validated uniform interpolation.",
+      "resolution": "PB-B3B-R2 applies strict joint-confidence/validity masks to target generation, context/future audits, and loss; uses actual raw dt for speed metrics and primary displacement-only objective with speed auxiliary ablation."
+    },
+    {
+      "id": "ERR-B3BR2-03",
+      "component": "pbb3br1_run.py:TokenJEPAPredictor",
+      "defect": "Cross-attention in token JEPA predictor did not pass key_padding_mask for invalid context tokens, and future latent target MSE loss did not mask invalid future tokens.",
+      "resolution": "PB-B3B-R2 passes key_padding_mask=(ctx_valid==0) into MultiheadAttention and masks invalid future tokens out of the token-JEPA MSE loss."
+    },
+    {
+      "id": "ERR-B3BR2-04",
+      "component": "pbb3br1_run.py:baselines",
+      "defect": "Missing static-vs-temporal baselines (mean displacement, source mean future pose minus current pose, last-frame Ridge/MLP, constant velocity, genuine F0 Ridge, full-context Ridge) and source-worker-disjoint tuning.",
+      "resolution": "PB-B3B-R2 evaluates all required static and temporal baselines with S1 LOWO tuning on equal candidate grids and reports static-vs-temporal incremental effects."
+    },
+    {
+      "id": "ERR-B3BR2-05",
+      "component": "pbb3br1_run.py:H_jepa_wrong_pair",
+      "defect": "Only tested global wrong-pair on pooled JEPA; no same-worker/session/operation matched wrong future, no pose-matched negative, and no independent RNG streams preserving init/minibatch order.",
+      "resolution": "PB-B3B-R2 runs correct-pair, global wrong-pair, matched wrong-pair (same worker/session/op, non-self, non-overlapping), and pose-matched negative for BOTH pooled and token JEPA with independent RNG streams."
+    },
+    {
+      "id": "ERR-B3BR2-06",
+      "component": "pbb3br1_run.py:_temporal_order_controls & semantic",
+      "defect": "Only 20 temporal shuffle reps on seed 42 only (not 100 per primary arm/seed); did not evaluate physical predictions under temporal controls; omitted regB_h3, session/box bootstrap, canonical/deviation, unique-prior, and informative group breakdowns.",
+      "resolution": "PB-B3B-R2 runs 100 repeated temporal controls (frame, block-5, last-frame-preserving, reversal) on both physical and semantic evaluations across all 3 seeds, and completes full regC_h3 and regB_h3 suites with session/box-aware paired uncertainty."
+    }
+  ]
+}

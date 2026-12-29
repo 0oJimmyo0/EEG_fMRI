@@ -1,0 +1,60 @@
+{
+  "schema": "pbb3br2-repaired-r1-verify-v1",
+  "zero_production_imports": true,
+  "fail_closed": true,
+  "corruption_injected": "none",
+  "wall_s": 106.67,
+  "n_checks": 6,
+  "n_passed": 6,
+  "all_passed": true,
+  "items": [
+    {
+      "item": "indep_raw_disjoint_zero_violations",
+      "expected": 0,
+      "observed": 0,
+      "tol": 0,
+      "passed": true,
+      "source": "reconstructed=18497 expected=18497"
+    },
+    {
+      "item": "indep_s1_target_norm_parity",
+      "expected": 0.0,
+      "observed": 0.0,
+      "tol": 1e-05,
+      "passed": true,
+      "source": "p1/p3 mu & sd vs replay_meta.npz"
+    },
+    {
+      "item": "indep_source_mean_disp_mse_parity",
+      "expected": 0.0,
+      "observed": 3.639640808184019e-07,
+      "tol": 1e-05,
+      "passed": true,
+      "source": "sm1=0.083945 sm3=0.153094"
+    },
+    {
+      "item": "ckpt_replay_E_future_phys_native_heads",
+      "expected": 0.0,
+      "observed": 3.5762786865234375e-07,
+      "tol": 0.0001,
+      "passed": true,
+      "source": "obs=(0.07435,0.11780) exp=(0.07435,0.11780)"
+    },
+    {
+      "item": "ckpt_replay_F_jepa_pooled_effR",
+      "expected": 0.0,
+      "observed": 0.00217437744140625,
+      "tol": 0.05,
+      "passed": true,
+      "source": "obs=73.6251 exp=73.6273"
+    },
+    {
+      "item": "real_optimizer_ema_and_stopgrad",
+      "expected": 0.0,
+      "observed": 0.0,
+      "tol": 1e-06,
+      "passed": true,
+      "source": "enc_g=1.193e+00 pred_g=1.963e+00 tgt_nograd=True ema_err=0.00e+00"
+    }
+  ]
+}

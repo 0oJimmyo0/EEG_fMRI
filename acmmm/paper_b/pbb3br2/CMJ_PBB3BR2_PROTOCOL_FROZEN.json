@@ -1,0 +1,115 @@
+{
+  "schema": "pbb3br2-protocol-v1-frozen",
+  "classification": "RETROSPECTIVE_DEVELOPMENT_ON_EXPOSED_WORKERS",
+  "base_head": "173af2db4010be2e8cb2199107b959c9d419ba73",
+  "official_dataset_pin": {
+    "name": "OpenPack",
+    "version": "v1.0.0",
+    "doi": "10.5281/zenodo.8145223",
+    "commit": "0485a97c508c74018320dfc3eb90a1b6bc2d7d54"
+  },
+  "jepa_official_references": [
+    "https://github.com/facebookresearch/ijepa",
+    "https://github.com/facebookresearch/jepa"
+  ],
+  "authorized_access": {
+    "s1_train_visual": ["U0101", "U0102", "U0104"],
+    "u02_exposed_diag": ["U0206", "U0208", "U0209"],
+    "forbidden": [
+      "U0106", "U0109", "U0111", "U0103", "U0210",
+      "U0105", "U0202", "U0107", "U0205", "U0108",
+      "U0203", "U0110", "U0204", "U0201", "U0207"
+    ]
+  },
+  "provenance_limitations": [
+    "PoseWarper stage-2 external temporal receptive field remains EXTERNAL_PROVENANCE_UNAVAILABLE (ISS-05).",
+    "Retrospective development on already-exposed U02 workers (U0206/0208/0209); no population-level claims."
+  ],
+  "grid_and_masking": {
+    "primary_context_s": 3.0,
+    "sensitivity_context_s": 6.0,
+    "primary_horizon_s": 3.0,
+    "secondary_horizon_s": 1.0,
+    "step_ms": 100,
+    "raw_frame_disjointness": "max(ctx_raw_ts) < t_hi <= min(fut_raw_ts)",
+    "max_kpt_gap_ms": 500.0,
+    "min_joint_conf": 0.1,
+    "displacement_target": "12-d masked upper-body mean displacement relative to valid last context pose",
+    "speed_target_ablation": "1-d actual-dt masked mean wrist speed (secondary; auxiliary ablation)",
+    "jepa_token_masking": "key_padding_mask=(ctx_valid==0) in cross-attention AND masked MSE over valid future tokens only"
+  },
+  "primary_objective": "displacement_only_12d",
+  "ablation_objective": "displacement_plus_speed_13d",
+  "seeds": [42, 1027, 3407],
+  "epochs": 40,
+  "batch_size": 64,
+  "lr": 0.001,
+  "weight_decay": 0.01,
+  "max_trainable_params": 1000000,
+  "alpha_grid_ridge": [0.1, 1.0, 10.0, 100.0, 1000.0],
+  "tuning_protocol": "Source-worker-disjoint LOWO across U0101/U0102/U0104 ONLY; zero target tuning",
+  "static_and_temporal_baselines": [
+    "persistence_zero_disp",
+    "source_mean_disp",
+    "source_mean_fut_pose_minus_cur_pose",
+    "constant_velocity",
+    "last_frame_ridge",
+    "last_frame_mlp",
+    "last3_ar_ridge",
+    "genuine_F0_ridge",
+    "full_context_ridge"
+  ],
+  "matched_representation_arms": [
+    "B_rand_frozen",
+    "E_future_phys_disp",
+    "E_future_phys_disp_spd_ablation",
+    "F_jepa_pooled_correct",
+    "F_jepa_pooled_global_wrong",
+    "F_jepa_pooled_matched_wrong",
+    "F_jepa_pooled_pose_matched_neg",
+    "G_jepa_token_correct",
+    "G_jepa_token_global_wrong",
+    "G_jepa_token_matched_wrong",
+    "G_jepa_token_pose_matched_neg"
+  ],
+  "prespecified_sensitivity_jepa": "G_jepa_token_correct",
+  "sensitivities": [
+    "within_operation_sampling",
+    "context_6s"
+  ],
+  "temporal_controls": {
+    "n_reps": 100,
+    "per_seed": true,
+    "kinds": ["frame_shuffle", "block5_shuffle", "last_frame_preserving_shuffle", "reversal"],
+    "evaluate_on": ["physical_prediction", "semantic_probe"]
+  },
+  "semantic_eval": {
+    "regimes": ["regC_h3", "regB_h3"],
+    "lambdas": [0.0, 0.5, 1.0],
+    "controls": ["prior_only", "intercept_only", "history_residual"],
+    "subgroups": ["all", "canonical", "deviation", "no1000", "unique_prior", "informative_multi_succ", "U0206", "U0208", "U0209", "drop_U0206", "drop_U0208", "drop_U0209"],
+    "metrics": ["tie_exp_top1", "tie_exp_mrr", "log_loss", "brier", "directed_margin"],
+    "uncertainty": "Paired session/box-aware bootstrap (B=1000) conditional on exposed workers"
+  },
+  "mandatory_coverage_matrix": [
+    "r1_repaired_verifier_clean_and_5_corruptions",
+    "raw_context_future_audit_masks_dt",
+    "static_vs_temporal_baselines_lowo_tuned",
+    "disp_only_vs_speed_aux_ablation",
+    "pooled_and_token_jepa_4_pair_controls_3_seeds",
+    "within_op_and_6s_context_sensitivities",
+    "100x_temporal_controls_phys_and_sem",
+    "regC_and_regB_lambda_0_05_1_full_subgroups",
+    "r2_independent_verifier_clean_and_corruptions",
+    "private_checkpoints_and_receipts_retained"
+  ],
+  "hard_limits": {
+    "max_concurrent_gpus": 2,
+    "gpu_hours": 12.0,
+    "cpu_core_hours": 30.0,
+    "ram_gib_per_job": 32.0,
+    "new_private_gib": 5.0,
+    "cumulative_private_gib": 30.0,
+    "public_mb": 10.0
+  }
+}
