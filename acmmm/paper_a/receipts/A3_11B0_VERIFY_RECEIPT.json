@@ -1,0 +1,73 @@
+{
+  "all_mutations_rejected_for_exact_reason": true,
+  "date": "2026-12-29",
+  "elapsed_s": 0.29,
+  "eval_media_absent_verified": true,
+  "mutations": [
+    {
+      "actual_reason": "eval_speaker_leak",
+      "exact_reason_ok": true,
+      "expected_reason": "eval_speaker_leak",
+      "mutation": "eval_speaker_injected",
+      "rejected": true
+    },
+    {
+      "actual_reason": "wrong_speaker_role",
+      "exact_reason_ok": true,
+      "expected_reason": "wrong_speaker_role",
+      "mutation": "wrong_role_assignment",
+      "rejected": true
+    },
+    {
+      "actual_reason": "nonfinite_feature_error",
+      "exact_reason_ok": true,
+      "expected_reason": "nonfinite_feature_error",
+      "mutation": "nan_feature_injected",
+      "rejected": true
+    },
+    {
+      "actual_reason": "right_pad_violation",
+      "exact_reason_ok": true,
+      "expected_reason": "right_pad_violation",
+      "mutation": "right_pad_overshoot",
+      "rejected": true
+    },
+    {
+      "actual_reason": "fit_norm_leakage",
+      "exact_reason_ok": true,
+      "expected_reason": "fit_norm_leakage",
+      "mutation": "fit_norm_dev_leakage",
+      "rejected": true
+    },
+    {
+      "actual_reason": "nuisance_bound_violation",
+      "exact_reason_ok": true,
+      "expected_reason": "nuisance_bound_violation",
+      "mutation": "nuisance_bound_exceeded",
+      "rejected": true
+    },
+    {
+      "actual_reason": "receipt_count_mismatch",
+      "exact_reason_ok": true,
+      "expected_reason": "receipt_count_mismatch",
+      "mutation": "receipt_count_tampered",
+      "rejected": true
+    }
+  ],
+  "n_mutations_tested": 7,
+  "pooled_features_sha256_verified": true,
+  "schema_version": "paper_a_a3_11b0_verify_receipt_v1",
+  "stats": {
+    "max_right_overshoot_ms": 0.0,
+    "n_dev": 144,
+    "n_fit": 480,
+    "n_verified": 624,
+    "replay": {
+      "max_abs_diff_audio": 0.0,
+      "max_abs_diff_video": 0.0,
+      "n_compared": 12
+    }
+  },
+  "status": "A3_11B0_VERIFY_VERIFIED",
+  "zero_production_imports": true
+}

@@ -1,0 +1,72 @@
+{
+  "date": "2026-12-29",
+  "device": "cpu",
+  "elapsed_s": 22.31,
+  "encoders": {
+    "audio": {
+      "dim": 768,
+      "layer": "Wav2Vec2Model.last_hidden_state (no CTC head)",
+      "pooling": "mean over cropped frames (seq cached fp16)",
+      "repo": "facebook/wav2vec2-base-960h",
+      "revision": "22aad52d435eb6dbaf354bdad9b0da84ce7d6156",
+      "seq_len_min_med_max": [
+        18,
+        18.5,
+        19
+      ]
+    },
+    "video": {
+      "checkpoint": "vsr_trlrs3_base.pth (md5 prefix c00a7)",
+      "dim": 768,
+      "layer": "E2E.frontend + E2E.proj_encoder + E2E.encoder (no decoder/CTC)",
+      "pooling": "mean over cropped frames (seq cached fp16)",
+      "repo": "mpc001/auto_avsr",
+      "revision": "182b62837773ab01052d4ac21ef1d2203ea7d267",
+      "seq_len_min_med_max": [
+        9,
+        9.0,
+        9
+      ],
+      "window_margin": 0
+    }
+  },
+  "failures": [],
+  "fit_only_normalization": {
+    "audio_norm_mean_l2": 4.006572723388672,
+    "audio_norm_std_mean": 0.03515328839421272,
+    "n_dev": 0,
+    "n_fit": 2,
+    "video_norm_mean_l2": 11.6466646194458,
+    "video_norm_std_mean": 0.10079269856214523
+  },
+  "missing_landmark_frames_total": 0,
+  "n_extracted": 2,
+  "n_failures": 0,
+  "n_requested": 2,
+  "nonfinite_audio_recs": 0,
+  "nonfinite_video_recs": 0,
+  "peak_gpu_mib": 0.0,
+  "pooled_features_sha256": "5b3c30761ef46a37805d1fcbf784be87b1462bc24bf9ac6c43f6c85d4995d961",
+  "replay": false,
+  "schema_version": "paper_a_a3_11b0_extract_receipt_v1",
+  "status": "A3_11B0_EXTRACT_VERIFIED",
+  "timing_and_quantization": {
+    "fps_values": [
+      25.0
+    ],
+    "left_trim_ms_min_med_max": [
+      20.0,
+      20.0,
+      20.0
+    ],
+    "no_future_word_leakage": true,
+    "no_transcripts_or_fused_reps": true,
+    "right_overshoot_max_ms": 0.0,
+    "right_trim_ms_min_med_max": [
+      0.0,
+      10.0,
+      20.0
+    ],
+    "strict_zero_right_pad": true
+  }
+}

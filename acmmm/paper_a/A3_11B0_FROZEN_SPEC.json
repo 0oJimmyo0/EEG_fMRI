@@ -1,0 +1,65 @@
+{
+  "schema_version": "paper_a_a3_11b0_frozen_spec_v1",
+  "status": "FROZEN_BEFORE_MEDIA_ACCESS",
+  "date": "2026-12-29",
+  "branch": "codex/acmmm-audit",
+  "starting_head": "123e68a698953d53700716e2a1b0f58521813640",
+  "r4_manifest_source": "acmmm-data/paper_a-a3_11a_r4/grid_r4_3assign_24sched_v1.json",
+  "historical_artifacts_preserved_unmodified": true,
+  "pilot_speaker_selection": {
+    "method": "deterministic random.Random(42).sample(r4_fit_speakers, 6) sorted by int(s[1:]); all 3 r4_dev_speakers retained; all 10 r4_eval_speakers sealed",
+    "selection_seed": 42,
+    "pilot_fit_speakers": ["s1", "s6", "s7", "s16", "s17", "s29"],
+    "pilot_dev_speakers": ["s13", "s18", "s28"],
+    "sealed_eval_speakers": ["s2", "s3", "s5", "s9", "s12", "s14", "s15", "s23", "s32", "s33"],
+    "excluded_missing_speaker": "s21"
+  },
+  "corpus": {
+    "name": "GRID Audio-Visual Speech Corpus",
+    "zenodo_record_id": 3625687,
+    "doi": "10.5281/zenodo.3625687",
+    "license": "cc-by-4.0",
+    "alignments_zip_md5": "df892a5adea6595339b331cc065501f9",
+    "audio_zip_md5": "4b3ac37b1a258f55d1eebe657de491a9",
+    "audio_zip_policy": "opaque_monolithic_archive_extract_allowlisted_pilot_speakers_only_never_decode_eval"
+  },
+  "encoders": {
+    "audio": {
+      "repo": "facebook/wav2vec2-base-960h",
+      "revision": "22aad52d435eb6dbaf354bdad9b0da84ce7d6156",
+      "modality": "audio_only",
+      "sample_rate_hz": 16000,
+      "no_transcripts_or_ctc_logits": true,
+      "no_silent_substitution": true
+    },
+    "video": {
+      "repo": "mpc001/auto_avsr",
+      "revision": "182b62837773ab01052d4ac21ef1d2203ea7d267",
+      "checkpoint_name": "vsr_trlrs3_base.pth",
+      "modality": "video_only",
+      "no_transcripts_or_decoded_text": true,
+      "no_silent_substitution": true
+    }
+  },
+  "timing_and_crop_policy": {
+    "crop_interval": "strict command-start to color-end",
+    "right_pad_ms": 0,
+    "left_pad_ms": 0,
+    "no_future_word_leakage": true,
+    "no_full_utterance_encoder_context": true,
+    "no_temporal_smoothing_across_boundary": true,
+    "frozen_modality_isolated_hidden_features_only": true
+  },
+  "seeds": [42, 1027, 3407, 67, 666],
+  "caps": {
+    "max_gpus": 2,
+    "gpu_type": "nvidia_rtx_a6000",
+    "max_gpu_hours": 10.0,
+    "max_cpu_core_hours": 30.0,
+    "max_downloads_gib": 15.0,
+    "max_private_storage_gib": 40.0,
+    "no_classifier_training": true,
+    "no_outcome_scoring": true,
+    "no_eval_media_access": true
+  }
+}
