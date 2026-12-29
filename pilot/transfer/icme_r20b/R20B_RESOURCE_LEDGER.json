@@ -1,0 +1,73 @@
+{
+  "schema": "icme-r20b-resource-ledger-v1",
+  "stage": "ICME-R20B",
+  "caps": {
+    "cpu_core_hours_max": 4.0,
+    "max_workers": 8,
+    "ram_gb_max": 64.0,
+    "gpu_hours_max": 0.0,
+    "downloads_bytes_max": 0
+  },
+  "task_a_cv_sensitivity": {
+    "attempt1_failed_import": {
+      "status": "FAILED_BEFORE_WORK",
+      "note": "default python lacked numpy under PYTHONNOUSERSITE; no scoring executed; preserved log cv_sensitivity.log",
+      "cpu_core_hours": 0.0,
+      "wall_s": "<1"
+    },
+    "attempt2_partial_timeout": {
+      "status": "PARTIAL_24_OF_30_SEEDS_RECOVERED",
+      "note": "shell foreground timeout at 600 s; 24 complete seed checkpoints preserved; worker CPU sum from log 1928.7 s = 0.5358 core-h; per-seed ~78-81 s CPU",
+      "cpu_core_hours": 0.5358,
+      "wall_s_sum": 3904.5
+    },
+    "attempt3_full_complete": {
+      "status": "COMPLETE_30_OF_30_SEEDS",
+      "note": "resumed/recomputed all 30 seeds from frozen script; public outputs written",
+      "cpu_core_hours": 0.6602,
+      "wall_s": 604.6,
+      "worker_cpu_s_sum": 2376.621918066,
+      "main_cpu_s": 0.148439859
+    },
+    "summary_repair_v2": {
+      "status": "COMPLETE_READ_ONLY_SUMMARY_UPDATE",
+      "note": "fixed N3 invariance summary statistic from pooled-allocation range to predeclared per-allocation seed invariance; no rescoring",
+      "cpu_core_hours": "<0.001"
+    },
+    "total_cpu_core_hours_estimate": 1.1964
+  },
+  "task_b_p6_rescore": {
+    "attempt1_frozen_v1_bug": {
+      "status": "FAILED_AFTER_SCORING_BEFORE_OUTPUTS",
+      "note": "transductive completeness check tested all 28 P6D rows including 4 UBM rows; no outputs written; CPU not separately logged; conservative estimate <=0.02 core-h",
+      "cpu_core_hours_estimate_upper": 0.02
+    },
+    "attempt2_v2_bug": {
+      "status": "FAILED_AFTER_SCORING_BEFORE_OUTPUTS",
+      "note": "missing CSV writer helper; no outputs written; CPU not separately logged; conservative estimate <=0.02 core-h",
+      "cpu_core_hours_estimate_upper": 0.02
+    },
+    "attempt3_v3_complete": {
+      "status": "COMPLETE",
+      "cpu_core_hours": 0.009400833120833334,
+      "wall_s": 41.84375333786011,
+      "gpu_hours": 0.0,
+      "downloads_bytes": 0
+    },
+    "total_cpu_core_hours_estimate_upper": 0.05
+  },
+  "independent_verifier": {
+    "status": "93_OF_93_PASS",
+    "cpu_core_hours": 0.0015430162391666666,
+    "gpu_hours": 0.0,
+    "downloads_bytes": 0
+  },
+  "campaign_total_cpu_core_hours_estimate_upper": 1.25,
+  "within_cpu_cap_4_core_hours": true,
+  "max_workers_observed": 8,
+  "gpu_hours_total": 0.0,
+  "downloads_bytes_total": 0,
+  "existing_authorized_caches_only": true,
+  "manuscript_changes": false,
+  "preserved_historical_artifacts_and_unstaged_manuscript_edits": true
+}

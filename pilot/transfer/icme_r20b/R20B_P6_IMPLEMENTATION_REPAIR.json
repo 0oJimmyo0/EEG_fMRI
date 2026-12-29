@@ -1,0 +1,17 @@
+{
+  "additional_v2_defect": "v2 adjusted transductive completeness check and rescored all predictions but failed at public CSV writing because _write_csv helper was undefined in original script.",
+  "defect": "Post-scoring completeness check tested all 28 P6D metric rows for nonzero transductive count; last 4 rows are UBM-alternative and legitimately have zero transductive count. Failed closed after all 12.5GB prediction rescoring completed; no outputs written.",
+  "fix": "Restrict transductive completeness check to rows [:24]; only added progress prints; no change to gate, baselines, scoring formulas, folds, condition set, predictions, or protocol.",
+  "fix_v3": "Add CSV writer helper; scoring/gate/baselines/folds/predictions unchanged. Original frozen v1 and v2 preserved.",
+  "original_frozen_script": "pilot/transfer/icme_r20b/r20b_p6_rescore.py",
+  "original_script_preserved": true,
+  "original_sha256": "d6dd311dbafeebed374dec1753d8cb01b553be7a1a089cc72387e3ab3400f853",
+  "post_outcome_protocol_adjustment": false,
+  "repaired_sha256": "b3736ed211b13444f2218e471b5a2a1e9d7560fa81dc5b6bd2a11cea719ab8e3",
+  "repaired_sha256_v3": "3821bc95e732100e4802e899e6c481aac35939ece86cdbf37fa9538da9306486",
+  "repaired_versioned_script": "pilot/transfer/icme_r20b/r20b_p6_rescore_v2.py",
+  "repaired_versioned_script_v3": "pilot/transfer/icme_r20b/r20b_p6_rescore_v3.py",
+  "schema": "icme-r20b-p6-implementation-repair-v1",
+  "stage": "ICME-R20B",
+  "versioned_repairs_preserve_originals": true
+}
