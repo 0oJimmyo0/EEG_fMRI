@@ -1,4 +1,16 @@
-# PROGRESS_TRACKER.md — ACM MM Paper B PB-B0 (COMPLETE_VERIFIED; STOP after PB-B0)
+# PROGRESS_TRACKER.md — ACM MM Paper B PB-B1 (COMPLETE_VERIFIED; STOP after PB-B1)
+**Stage:** PB-B1 OpenPack acquisition, integrity, role freeze & procedural opportunity qualification.
+**Status:** **PB_B1_COMPLETE_VERIFIED** (`15/15` indep checks PASSED, zero prod imports; Direction A `ARCHIVED_PAUSED`); freeze commit `85b4a021...`.
+| Task | Required work | Status | Evidence |
+|---|---|---|---|
+| 1. Official source correction | `sessions.md`/`subjects.md`/`8145223` (`104` sessions, `19` defects) | COMPLETE | `S1=54, S2=20, S3=20, S4=10`, `U0201=[S2,S3,S3,S4,S2]`, `19` defects verbatim |
+| 2. Acquisition & integrity | 22 non-RGB ZIPs, MD5, safe per-user extract, 104-session audit | COMPLETE | `5.681/6.0 GiB`, `104/104` `op1hz/kpt2d/atr4` (`0` disc, `kpt3d 94/104`), 4 formerly ZIP-only verified |
+| 3. Role freeze | Permanent alias grouping; sealed untouched; pushed before Task 4 | COMPLETE | `85b4a021...`, SHA `a4ace3b4...`, `U0206/0208/0209` marked exposed |
+| 4. Procedural opportunity | Sequence/branching/LOWO/`S1->U02`/shuffle/causal horizons | COMPLETE | `5,006` within-box; `S1->U02` `cur_op=0.8881`, `h1=0.9115`, `elapsed=0.8127`; `99.3%` shuffle eligible |
+| 5. Indep verify & closeout | Zero prod imports; accounting; report; commit/push | COMPLETE | `15/15 PASSED`; private `22.39/25 GiB`, CPU `~0.05/10` core-h, GPU `0` |
+
+---
+# PROGRESS_TRACKER.md — ACM MM Paper B PB-B0 (COMPLETE_VERIFIED; preserved; superseded by PB-B1)
 **Stage:** PB-B0 Direction A archival closeout & Direction B procedural-transfer feasibility.
 **Status:** **PB_B0_COMPLETE_VERIFIED** (Direction A `ARCHIVED_PAUSED`, vanilla barycentric `PAUSED`; Direction B `FEASIBLE_WITH_DOCUMENTED_GAPS`); base HEAD `f4605c2f...`.
 | Task | Required work | Status | Evidence |

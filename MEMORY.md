@@ -1,6 +1,13 @@
 # MEMORY.md — ACM MM Paper B (`codex/acmmm-robust-fusion`)
 
-## Current PB-B0 status — COMPLETE_VERIFIED (STOP after PB-B0)
+## Current PB-B1 status — COMPLETE_VERIFIED (STOP after PB-B1)
+
+- **Acquisition & integrity (`104/104`, `0` disc):** Zenodo `10.5281/zenodo.8145223` (`v1.0.0`, `cc-by-nc-sa-4.0`, non-RGB): `22/22` ZIPs (`5.681/6.0 GiB`) MD5-verified & safely re-extracted per user (`U0101–U0210` + preprocessed IMU). `op1hz/op_seg/act1hz/kpt2d/all_4_atr/order_sheet` all `104/104`, `kpt3d 94/104`; 4 formerly ZIP-only IDs (`U0107/U0108/U0111/U0201`) verified `5` sessions each; ATR mean `32.485 Hz`. Sealed & unlabeled workers: schema/timestamp ONLY.
+- **Official PB-B0 correction:** `sessions.md` verified `104` sessions (`S1=54, S2=20, S3=20, S4=10`), `U0201=[S2,S3,S3,S4,S2]`, `U0202–U0210=[S2,S2,S3,S3,S4]`, `19` known recording errors preserved verbatim.
+- **Procedural opportunity (`S1_SRC` + exposed `U02_QUAL` only):** `5,006` within-box / `535` cross-box transitions. `S1` is `98.46%` canonical (`cur_op LL=0.1054`); `S2/S3/S4` diverge (`85.47%/81.53%/79.14%` canonical; `skip 10–13%`, `backward 4.6–7.8%`). Top recurring branches: `op 700` (`H=0.999`), `op 800` (`0.957`), `op 1000` (`1.005`). `S1->U02` `cur_op LL=0.8881` (`h1=0.9115`, `12.4%` unseen succ); elapsed time lowers it to `0.8127` (confirmed shortcut!). `99.34%` of transitions in `>=2`-instance `(scenario,cur,h1)` contexts; causal horizon support `1s=99.6%`, `3s=93.0%`, `5s=78.6%`.
+- **Verification & resources:** Freeze commit `85b4a021...` before annotation access; `15/15` indep verify PASSED (`0` prod imports); private `22.389/25.0 GiB`, CPU `~0.05/10` core-h, GPU `0`, installs `0`. **STOP after PB-B1.**
+
+## Prior PB-B0 status — COMPLETE_VERIFIED (preserved; superseded by PB-B1)
 
 - **Direction A (`ARCHIVED_PAUSED`):** All PB-R1A–PB-R2D-R2 outputs, failed receipts, and 3 unresolved `3m_uniform` projection gaps preserved untouched; vanilla barycentric method classified as **`PAUSED`**. Manifest digest erratum independently verified (zero production imports) using exact binary `pbr1a_common._rows_digest`: **`68/68` seed-42** and **`340/340` all-seeds** exact matches (`0` mismatches).
 - **Direction B (`FEASIBLE_WITH_DOCUMENTED_GAPS`):** Primary benchmark **OpenPack v1.0.0** (`0485a97`, CC BY-NC-SA 4.0 non-RGB: `5.13 GiB` zip / `13.53 GiB` extracted). Strict person-disjoint cross-scenario splits (`S1 -> S2–S4`) feasible ONLY after grouping **5 alias pairs** (`16` distinct people: `6` S1-only, `5` both, `5` S2–S4-only). `zenodo.csv` lists `84` unpacked sessions across `17` IDs (`kpt2d 84/84`, `atr 84/84`, `kpt3d 76/84`, `e401 83/84`); `U0107/U0108/U0111/U0201` are zip-only in index. **MM-Fit** secondary/limited; **WEAR** unsuitable for procedural transfer. Blockers: exact `S0100–S0500 -> S1–S4` mapping (`scenarios.md` 404), 4 zip-only IDs, local download authorization.

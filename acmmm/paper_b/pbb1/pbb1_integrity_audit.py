@@ -111,7 +111,9 @@ def main():
             p_op1 = os.path.join(uroot, "annotation", "openpack-operations-1hz", f"{s}.csv")
             p_op = os.path.join(uroot, "annotation", "openpack-operations", f"{s}.csv")
             p_act1 = os.path.join(uroot, "annotation", "openpack-actions-1hz", f"{s}.csv")
-            p_k2d = os.path.join(uroot, "kinect", "2d-kpt", f"{s}.json")
+            p_k2d = os.path.join(uroot, "kinect", "2d-kpt", "mmpose-hrnet-w48-posetrack18-384x288-posewarper-stage2", "single", f"{s}.json")
+            p_k2d_flat = os.path.join(uroot, "kinect", "2d-kpt", f"{s}.json")
+            p_k2d_use = p_k2d if os.path.exists(p_k2d) else p_k2d_flat
             p_k3d_dir = os.path.join(uroot, "kinect", "3d-kpt")
             p_k3d_single = os.path.join(uroot, "kinect", "3d-kpt", "single-ffill-flip-fixed", f"{s}.csv")
             p_k3d_none = os.path.join(uroot, "kinect", "3d-kpt", "none", f"{s}.csv")
@@ -131,9 +133,9 @@ def main():
                 header_samples.setdefault("openpack-operations", op["header"])
             if act1["exists"]:
                 totals["act1hz_present"] += 1
-            if os.path.exists(p_k2d):
+            if os.path.exists(p_k2d_use):
                 totals["kpt2d_present"] += 1
-                k2d_sz = os.path.getsize(p_k2d)
+                k2d_sz = os.path.getsize(p_k2d_use)
             else:
                 k2d_sz = 0
                 discrepancies.append(f"MISSING_KPT2D: {u} {s}")
@@ -174,7 +176,7 @@ def main():
                 "op1hz_dur_s": op1.get("dur_s"),
                 "op_seg_exists": op["exists"],
                 "act1hz_exists": act1["exists"],
-                "kpt2d_exists": os.path.exists(p_k2d),
+                "kpt2d_exists": os.path.exists(p_k2d_use),
                 "kpt2d_bytes": k2d_sz,
                 "kpt3d_exists": k3d_exists,
                 "order_sheet_exists": os.path.exists(p_order),

@@ -1,6 +1,10 @@
 # EEG-fMRI repository execution rules
 
-## Current PB-B0 status (Direction A ARCHIVED_PAUSED; Direction B FEASIBLE_WITH_DOCUMENTED_GAPS; STOP after PB-B0)
+## Current PB-B1 status (COMPLETE_VERIFIED; Direction A ARCHIVED_PAUSED; STOP after PB-B1)
+
+- **PB-B1 — OpenPack Acquisition, Integrity & Procedural Opportunity:** Freeze commit `85b4a021...` before annotation access. `22/22` Zenodo `8145223` non-RGB ZIPs (`5.681/6.0 GiB`, `cc-by-nc-sa-4.0`) MD5-verified & re-extracted per user (`104/104` sessions, `0` discrepancies, `kpt3d 94/104`, sealed/unlabeled untouched). `sessions.md` correction: `S1=54, S2=20, S3=20, S4=10`, `19` known defects preserved. Dev annotations (`U0101/0102/0104` + exposed `U0206/0208/0209`): `5,006` within-box transitions; `S1 98.5%` canonical vs `S2/S3/S4 85.5%/81.5%/79.1%`; `S1->U02` `cur_op LL=0.8881`, `h1=0.9115`, `cur_op_elapsed=0.8127` (shortcut confirmed); `99.3%` history-matched shuffle eligible; causal support `1s=99.6%`, `3s=93.0%`, `5s=78.6%`. `15/15` indep verify PASSED (`0` prod imports); private `22.39/25 GiB`, CPU `~0.05/10` core-h, GPU `0`. **STOP after PB-B1.**
+
+## Prior PB-B0 status (Direction A ARCHIVED_PAUSED; preserved; superseded by PB-B1)
 
 - **PB-B0:** Direction A archived (`vanilla_barycentric_method = PAUSED`); all R1A–R2D-R2 outputs, failures, and 3 unresolved `3m` gaps preserved. Binary `_rows_digest` erratum verified **`68/68` seed-42** / **`340/340` all-seeds** (`0` mismatches, zero prod imports). Direction B primary benchmark **OpenPack v1.0.0** (`0485a97`, CC BY-NC-SA 4.0 non-RGB, `5.13/13.53 GiB`); group 5 alias pairs → 16 people (`6` S1-only, `5` both, `5` S2–S4-only). `zenodo.csv` lists `84` sessions/`17` IDs (`U0107/U0108/U0111/U0201` zip-only). Blockers: `S0100–S0500 -> S1–S4` mapping, 4 zip-only IDs, download auth. **MM-Fit** secondary/limited; **WEAR** unsuitable for procedural transfer. CPU `<0.01`/3 core-h, GPU `0`, priv `0`, pub `<100 KB`. **STOP after PB-B0.**
 
