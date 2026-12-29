@@ -1,3 +1,12 @@
+## Latest: ICME-R21B COMPLETE — Comprehensive Manuscript, Figure, and Table Revision (2026-12-29)
+- Branch `codex/t0-transfer`; starting HEAD `3a0988e18be50e82fd3493fa74749f2db539f70b`. Zero new experiments/fitting/scoring/GPU/downloads/private-data access; legacy user renderer edits preserved.
+- **Corrected claims:** multi-arm 146/432 = primary 64/162 + global 1/90 + bridge26 46/72 + PCA 35/108 (sums verified); ΔG39 LOO/LOFO 0/48, 0/16; ΔG69 0/48, 1/16; G39 wording corrected (all four focus means positive; 3/4 CIs exclude zero; ordered F1 crosses zero); all external/table/uncertainty/comparability claims audited.
+- **Revision:** main reorganized RQ1–RQ3, abstract 130 words; Figs. 2–4 redesigned from source data at full width (Fig.1 preserved byte-identically); main compact cohort + external-control tables; supplement tables sequential S1–S17; new `render_r21b_figures.py`; title/template/anonymity/disclosure/references preserved.
+- **Build/verification:** main **6 pages**, supplement **9 pages**; clean official-template build zero overfull/undefined/error warnings; visually inspected all 15 pages + final figures; `R21B_INDEPENDENT_VERIFICATION.json` **71/71 PASS** with claim ledger and independent figure-data audit; ZIP clean-built 6/9 pages.
+- **Deliverables/records:** updated `paper/icme2027/{main.tex,supplement.tex,main_anonymous_icme2027.pdf,supplement_anonymous_icme2027.pdf,overleaf_icme2027_r21b.zip}`, redesigned `figures/fig{2,3,4}*` + `R21B_VISUAL_REVIEW_SHEET.png`, `render_r21b_figures.py`; `pilot/transfer/icme_r21b/*`; `CURRENT_STAGE.md`/`MEMORY.md`; commit/push scoped public-safe changes, remote HEAD verified; legacy `render_r19a_figures.py` edits left unstaged. **STOP after ICME-R21B.**
+
+---
+
 ## Latest: ICME-R21A COMPLETE — Integrate R20A/B/C into ICME 2027 Manuscript (2026-12-29)
 - Branch `codex/t0-transfer`; starting HEAD `b51042a033011d383fc430eae1024bf9707b5b26`. Manuscript integration only; no new experiments/fitting/scoring/GPU/downloads/private-data access; pre-existing unstaged figure/render edits preserved.
 - **Verified headline (R20C per-seed CSV):** 30 predeclared CV-only designs preferences N3/N6/N9 **0/25/5**; winner conditional-bootstrap support ≥95% **25/30 (20 N6, 5 N9)**, cutoff explicitly retrospective; remaining five N6 supports 77.54–92.67%; historical 91.3%, original 0/9, existing 3 (all N6), cumulative 33 (N6 28/N9 5) and expanded 30 kept separate.

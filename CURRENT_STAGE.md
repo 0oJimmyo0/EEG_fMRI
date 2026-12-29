@@ -1,3 +1,14 @@
+## Current Stage: ICME-R21B COMPLETE (2026-12-29)
+- **Status:** `MANUSCRIPT_FIGURES_TABLES_REVISED_BUILT_VERIFIED` (**Explicit STOP after ICME-R21B; no new experiments/fitting/scoring/GPU/downloads/private-data access**)
+- **Starting HEAD:** `3a0988e18be50e82fd3493fa74749f2db539f70b`.
+- **Scientific corrections:** P6-B1/multi-arm 146/432 enumeration corrected as primary 64/162 + global 1/90 + bridge26 46/72 + PCA 35/108; ΔG39 LOO/LOFO 0/48, 0/16; ΔG69 0/48, 1/16; G39 wording corrected (all four focus means positive; 3/4 CIs exclude zero; ordered F1 crosses zero); all denominators/uncertainty/comparability audited.
+- **Narrative/figures/tables:** main reorganized around RQ1–RQ3; abstract 130 words; title/template/anonymity/disclosure/references preserved; Figs. 2–4 redesigned from verified sources (30-seed sorted G69/support; ΔG/D/δD + attenuation/cancellation; real B1440 G69 separated 19ch/26ch + synthetic strict reversals); Fig. 1 preserved byte-identically (hash `1408a244…`); main tables compacted to cohort + external-control; supplement tables sequential S1–S17; new `render_r21b_figures.py`.
+- **Build/visual:** main **6 pages**, supplement **9 pages**; clean official `ieeeconf.cls` build zero overfull/undefined/error warnings; US Letter, embedded fonts, 0 Type 3, 0 raster, anonymous metadata; all 6+9 pages and final Figs. 2–4 visually inspected at reading size. Supplement pages 7/9 retain minor float-induced whitespace.
+- **Verification:** `pilot/transfer/icme_r21b/{r21b_verify.py,R21B_INDEPENDENT_VERIFICATION.json,R21B_CLAIM_EVIDENCE_LEDGER.csv,R21B_FIGURE_DATA.json,R21B_FINAL_REPORT.md}`; **71/71 PASS, 0 FAIL** (headline, source claims, tables, independent figure data, clean build, PDF/zip checks, legacy-renderer preservation).
+- **Deliverables:** `paper/icme2027/{main.tex,supplement.tex,main_anonymous_icme2027.pdf,supplement_anonymous_icme2027.pdf,overleaf_icme2027_r21b.zip}`, `paper/icme2027/figures/fig{2,3,4}*` + `R21B_VISUAL_REVIEW_SHEET.png`, `render_r21b_figures.py`; legacy `render_r19a_figures.py` user edits preserved unstaged. Scoped public-safe changes committed/pushed `codex/t0-transfer`; remote HEAD verified. **STOP after ICME-R21B.**
+
+---
+
 ## Current Stage: ICME-R21A COMPLETE (2026-12-29)
 - **Status:** `MANUSCRIPT_R20ABC_INTEGRATED_BUILT_VERIFIED` (**Explicit STOP after ICME-R21A; no new experiments/fitting/scoring/GPU/downloads/private-data access/manuscript-unrelated changes**)
 - **Starting HEAD:** `b51042a033011d383fc430eae1024bf9707b5b26`.
