@@ -250,3 +250,11 @@
 - **B2 gates (negative preserved):** `cmd_mismatch` **FAIL (0/3)**: `FUSE2=0.5747`, `d=+0.0733`, `U=-0.1306`; `col_mismatch` **FAIL (2/3)**: **`FUSE2=0.7544` (`+0.0747` vs B1)**, **`d=+0.2565` PASS**, **`U=+0.0724` PASS**. Timing/nuisance `<0.60`.
 - **Verification:** `max_metric_err=0.0`, ext/train replay `0.0/0.0`, `7/7` exact-reason mutations rejected; `36.7s` A6000, `102 MiB` private.
 - **Artifacts:** `acmmm/paper_a/A3_11B2_{REPORT.md,FROZEN_PROTOCOL.json}`, `a3_11b2_*.{py,sbatch}`, `receipts/A3_11B2_*.json`.
+
+## A3-11B3 — Audio Onset, Native Recognition & Regularization Audit (2026-12-29)
+- **Status:** `A3_11B3_B2_AUDIT_VERIFIED` / `A3_11B3_EXTRACT_CTC_VERIFIED` / `A3_11B3_TRAIN_COMPLETE` / `A3_11B3_VERIFY_VERIFIED` (starting HEAD `0909ba19600a8a331c11ee533dc503defe9b2d2b`). **STOP after A3-11B3.**
+- **Smoking gun:** `strict_0ms` onset truncation starves `wav2vec2` of left context (CTC `cmd 2.88% / col 10.74%` vs `full_utterance 70.51%/45.35%`; `real_pre200ms` jumps CTC to `12.18%/24.04%` with zero future samples).
+- **Fit-LOSO `160`-config grid:** **`real_pre200ms_4bin_pca128_a100`** (`cmd=0.7375, col=0.9208, mean=0.8292`, **`+0.2500`** vs B2!). `B2` `75/75` audit exact `0.0`.
+- **B3 gates (2/3 both targets, zero shortcut flags):** `cmd` **`FUSE2=0.6848` (`+0.1101`!)**, **`d=+0.1824`**, **`U=+0.0513`** (`PM_mlp=0.7927`); `col` **`FUSE2=0.7310`**, **`d=+0.2308`**, **`U=+0.0798`** (`PM_mlp=0.8990`). `PCA64` control dropped `strict_0ms` (`0.5370/0.6997`).
+- **Verification:** `cv_err=0.0`, `max_metric_err=0.0`, ext/train replay `0.0/0.0`, `7/7` exact-reason mutations rejected; `54.3s` A6000, `44 MiB` private, `539 B` tokenizer.
+- **Artifacts:** `acmmm/paper_a/A3_11B3_{REPORT.md,FROZEN_PROTOCOL.json}`, `a3_11b3_*.{py,sbatch}`, `receipts/A3_11B3_*.json`.

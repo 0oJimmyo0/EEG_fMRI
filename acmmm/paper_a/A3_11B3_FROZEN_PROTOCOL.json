@@ -1,0 +1,73 @@
+{
+  "schema_version": "paper_a_a3_11b3_frozen_protocol_v1",
+  "status": "FROZEN_BEFORE_A3_11B3_OUTCOMES",
+  "date": "2026-12-29",
+  "branch": "codex/acmmm-audit",
+  "starting_head": "0909ba19600a8a331c11ee533dc503defe9b2d2b",
+  "preserve_b0_b1_b2_unmodified": true,
+  "roles": {
+    "fit_speakers": ["s1", "s6", "s7", "s16", "s17", "s29"],
+    "dev_speakers": ["s13", "s18", "s28"],
+    "sealed_eval_speakers": ["s2", "s3", "s5", "s9", "s12", "s14", "s15", "s23", "s32", "s33"]
+  },
+  "seeds": [42, 1027, 3407, 67, 666],
+  "authorized_tokenizer_download": {
+    "repo": "facebook/wav2vec2-base-960h",
+    "revision": "22aad52d435eb6dbaf354bdad9b0da84ce7d6156",
+    "files": ["vocab.json", "tokenizer_config.json", "special_tokens_map.json"],
+    "max_bytes": 10485760
+  },
+  "step2_audio_crops": {
+    "crops": ["strict_0ms", "real_pre100ms", "real_pre200ms", "zero_pre200ms"],
+    "right_cutoff": "exact col_end_sample (zero future samples)",
+    "zero_future_samples_enforced": true
+  },
+  "step3_ctc_diagnostic_only": {
+    "model": "Wav2Vec2ForCTC (cached model.safetensors + pinned tokenizer)",
+    "decoding": "greedy argmax, diagnostic-only, no label-assisted decoding, no decoded primary features",
+    "transcript_normalization": "uppercase, strip non-alpha except space, collapse whitespace",
+    "word_matching": "exact word membership in normalized transcript (first occurrence position for cmd/col)",
+    "crops": ["strict_0ms", "real_pre100ms", "real_pre200ms", "zero_pre200ms", "full_utterance"]
+  },
+  "step4_loso_grid": {
+    "fixed_layer": "mean6_9",
+    "eligible_crops": ["strict_0ms", "real_pre100ms", "real_pre200ms", "zero_pre200ms"],
+    "pooling_modes": ["mean", "4bin"],
+    "ridge_alpha_grid": [100.0, 1000.0, 10000.0, 100000.0, 1000000.0],
+    "pca_dims": ["none", 32, 64, 128],
+    "total_configs": 160,
+    "cv_scheme": "6-fit-speaker LOSO, strictly fold-local standardization and PCA",
+    "ridge_objective": "min_{W,b} ||Z W + 1 b^T - Y_onehot||_F^2 + alpha * ||W||_F^2"
+  },
+  "step5_selection_tie_break": [
+    "higher mean(loso_cmd_acc, loso_col_acc)",
+    "higher min(loso_cmd_acc, loso_col_acc)",
+    "smaller effective feature dim",
+    "larger ridge alpha",
+    "crop order [strict_0ms, zero_pre200ms, real_pre100ms, real_pre200ms]",
+    "pooling order [mean, 4bin]"
+  ],
+  "step6_b3_models": {
+    "selected_model": "fit-LOSO selected (crop, pooling, pca) audio + unchanged sp-corrected B1 video (768-d)",
+    "pca64_control": "fixed B2 strict_0ms mean6_9_4bin with fit-only PCA64 (isolates dimensionality)",
+    "optimizer": "AdamW(lr=0.001, weight_decay=1e-4, fused=True)",
+    "schedule": "full-batch deterministic, fixed 20 epochs, no dev-based tuning",
+    "primary_gates_per_target": {
+      "fuse2_auroc_min": 0.80,
+      "fuse2_minus_add2_auroc_min": 0.10,
+      "fuse2_u_min_exclusive": 0.0,
+      "nuisance_or_timing_flag_auroc_gt": 0.60
+    }
+  },
+  "caps": {
+    "max_gpus": 2,
+    "gpu_type": "nvidia_rtx_a6000",
+    "max_gpu_hours": 5.0,
+    "max_cpu_core_hours": 30.0,
+    "additional_private_storage_gib": 5.0,
+    "no_other_downloads": true,
+    "no_installs": true,
+    "no_backbone_training": true,
+    "no_eval_access": true
+  }
+}
