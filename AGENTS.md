@@ -1,6 +1,10 @@
 # EEG-fMRI repository execution rules
 
-## Current PB-B3A-R1 status (COMPLETE_VERIFIED; STOP after PB-B3A-R1)
+## Current PB-B3B status (COMPLETE_VERIFIED; STOP after PB-B3B; no cross-modal training)
+
+- **PB-B3B — Learned Temporal Predictive Representation Feasibility:** Freeze `597e7b2b...`; PB-B3A-R1 (`fe73a281...`) preserved. Slurm GPU `15574280` (`1× A6000`, `0:0`, `06:47`, `0.113/12.0` GPU-h, `2.52 GiB`). Fail-closed verifier **`8/8 PASSED`** (`156,576` params, `zero_future_leak=0.0`, JEPA grad/EMA verified). `regB` `100` train shuffles n.s. (`LL p=.604, T1 p=1.000`). **Physical:** `persistence`/`source_mean` (`2.065/3.433`) beat ALL learned probes (`4.03–10.25`). **JEPA:** highest `effR=73.6`, `lam0_t1=0.4488` (`+2.92 pp` vs shuf), **but `λ=1` prior beats all (`0.8246–0.8322 vs F0 0.8503`)**. Verdict: **`NOT_READY_FOR_CROSS_MODAL_PILOT`**. CPU `~0.30/30.0` core-h. **STOP after PB-B3B.**
+
+## Prior PB-B3A-R1 status (COMPLETE_VERIFIED; preserved; superseded by PB-B3B)
 
 - **PB-B3A-R1 — Corrected Mechanism ID & Prior Suppression Audit:** Freeze `186ba181...`; PB-B3A (`e44483ed...`) preserved. Slurm `15573044` `0:0` (`09:24`, `0.150` core-h, `0.87 GiB`, `0` GPU). Fail-closed zero-import verifier **`9/9 PASSED`** (corruption tests caught). Complete-dataset mutation test `0.0` × 3 workers; leaky positive ctrl caught (`6.8783`). `591→567` `B-excl` reconciled (`24` = `fail_regA_box_start`; `66.55%` prev-op). **`S1 regC` has `0` `op 1000` rows → uniform prior; `only_op1000 (n=65)` drives `45.0/45.5` fractional gains & `65/65` flips (`without_op1000`: `0` flips, `dT1=0.0000`; `51` in `U0209`).** Prior suppression separates margin suppression (`5.55 vs 0.27` nats at `λ=1`; `λ=0` visual-only beats intercept **`0.4210 vs 0.1398`**) from overconfident prior scale (frozen `λ=1→0.5` drops **LL `1.5329→0.8988`**). `100` train shuffles: `LL p=1.000`, `Top-1 p=0.069` n.s. CPU `~0.35/30.0` core-h, new priv `<1 MiB`. **STOP after PB-B3A-R1.**
 

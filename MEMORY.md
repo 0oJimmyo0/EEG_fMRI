@@ -1,6 +1,12 @@
 # MEMORY.md — ACM MM Paper B (`codex/acmmm-robust-fusion`)
 
-## Current PB-B3A-R1 status — COMPLETE_VERIFIED (STOP after PB-B3A-R1)
+## Current PB-B3B status — COMPLETE_VERIFIED (STOP after PB-B3B; no cross-modal training)
+
+- **Freeze, GPU run & fail-closed verify (`8/8 PASSED`, zero prod imports):** Freeze `597e7b2b...`; PB-B3A-R1 (`fe73a281...`) preserved. Slurm GPU `15574280` (`1× RTX A6000`, `batch_gpu`, `0:0`, `06:47`, `0.113/12.0` GPU-h, `2.52 GiB`). `CompactTemporalTransformer` (`156,576 <= 1M` params), `cont_S1=8866 / cont_U02=6512`, `zero_future_leak_diff=0.0`, JEPA grad/EMA step0 verified.
+- **R1 follow-ups & physical baselines:** `regB` `100` train shuffles n.s. (`LL p=0.604`, `T1 p=1.000`); directed true-succ correction **negative on deviations** (`-0.0122 regC`, `-0.1161 regB`). On fixed future physical targets, **`persistence` (`2.065/3.949`) & `source_mean` (`2.166/3.433`) BEAT ALL learned probes (`4.03–5.48` 1s, `6.77–10.25` 3s)**.
+- **Matched-backbone pilot (`A–F`, 3 seeds, 40 epochs):** **`F_jepa_ema`** achieved highest **`effR=73.6`** (collapse-free!), best non-sup `lam0_t1=0.4488` (`+3.9 pp` vs `B_rand`, `+1.95 pp` vs `F0`), and largest temporal-order gain (`+2.92 pp` vs shuf `0.4196`). **Under `λ=1` prior, NO learned encoder beats `A_F0_linear` (`0.8246–0.8322 vs 0.8503` T1, `1.4891–1.4989 vs 1.4820` LL).** Verdict: **`NOT_READY_FOR_CROSS_MODAL_PILOT`**. CPU `~0.30/30.0` core-h, new priv `<1 MiB`. **STOP after PB-B3B.**
+
+## Prior PB-B3A-R1 status — COMPLETE_VERIFIED (preserved; superseded by PB-B3B)
 
 - **Freeze, fixes & fail-closed verify (`9/9 PASSED`, zero prod imports):** Freeze `186ba181...`; PB-B3A (`e44483ed...`) preserved. Complete-dataset outer-fold mutation test **`0.0` exact × 3 workers**; positive-control leaky injection **caught (`diff=6.8783`)**. `591→567` `B-exclusive` reconciled (all `24` = `fail_regA_box_start`; eligible slots `66.55%` prev-op / `33.22%` cur-op). `64/64` arms KKT OK. Deliberate corruption tests caught. Slurm `15573044` `0:0` (`09:24`, `0.150` core-h, `0.87 GiB`, `0` GPU).
 - **`op 1000` smoking gun & exact fractional attribution (`err=0.0e+00`):** `S1 regC` has **`0` examples of `cur_op==1000`**, so the prior outputs exact uniform `1/10` (`margin=0.0`) on all `65` U02 `op 1000` rows (`U0209:51`, `800:50, 900:13, 700:2`). **`only_op1000 (n=65)`: `gain=45.0, loss=1.5, flips=65`**; **`without_op1000 (n=1852)`: `gain=0.5, loss=0.5, flips=0, dT1=0.0000`**; `only_op1000_U0209_tie (n=51)`: `gain=45.0, loss=0.1`.

@@ -1,0 +1,74 @@
+{
+  "schema": "pbb3b-standalone-verify-v1",
+  "zero_production_imports": true,
+  "fail_closed": true,
+  "n_checks": 8,
+  "n_passed": 8,
+  "all_passed": true,
+  "items": [
+    {
+      "item": "zero_future_leak_diff",
+      "expected": 0.0,
+      "observed": 0.0,
+      "tol": 0.0,
+      "passed": true,
+      "source": "encoder mutation"
+    },
+    {
+      "item": "cont_sequences_supported",
+      "expected": true,
+      "observed": true,
+      "tol": 0,
+      "passed": true,
+      "source": "S1=8866, U02=6512"
+    },
+    {
+      "item": "all_6_arms_3_seeds_params_le_1M",
+      "expected": "<=1000000",
+      "observed": 156576,
+      "tol": 0,
+      "passed": true,
+      "source": "backbone spec"
+    },
+    {
+      "item": "jepa_grad_flow_and_ema_update",
+      "expected": true,
+      "observed": true,
+      "tol": 0,
+      "passed": true,
+      "source": "step0 grad & EMA delta > 0"
+    },
+    {
+      "item": "embeddings_non_degenerate_metrics_recorded",
+      "expected": true,
+      "observed": true,
+      "tol": 0,
+      "passed": true,
+      "source": "effective_rank > 1"
+    },
+    {
+      "item": "r1_regB_regC_100_train_shuffles",
+      "expected": true,
+      "observed": true,
+      "tol": 0,
+      "passed": true,
+      "source": "regC+regB"
+    },
+    {
+      "item": "physical_baselines_finite_positive",
+      "expected": true,
+      "observed": true,
+      "tol": 0,
+      "passed": true,
+      "source": "1s+3s common targets"
+    },
+    {
+      "item": "deliberate_corruption_caught",
+      "expected": true,
+      "observed": true,
+      "tol": 0,
+      "passed": true,
+      "source": "param budget overflow"
+    }
+  ]
+}

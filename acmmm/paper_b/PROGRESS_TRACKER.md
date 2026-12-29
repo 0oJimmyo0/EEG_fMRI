@@ -1,4 +1,15 @@
-# PROGRESS_TRACKER.md — ACM MM Paper B PB-B3A-R1 (COMPLETE_VERIFIED; STOP after PB-B3A-R1)
+# PROGRESS_TRACKER.md — ACM MM Paper B PB-B3B (COMPLETE_VERIFIED; STOP after PB-B3B)
+**Stage:** PB-B3B learned temporal predictive representation feasibility (`A–F` matched backbone, 3 seeds, PB-B3A-R1 preserved).
+**Status:** **PB_B3B_COMPLETE_VERIFIED** (**`8/8 PASSED`**, fail-closed zero-import); freeze `597e7b2b...`; Slurm GPU `15574280` `0:0`.
+| Task | Required work | Status | Evidence |
+|---|---|---|---|
+| 1. R1 follow-ups | `regB` 100 train shuffles, directed corr, identical-`T` scaling | COMPLETE | `regB shuf p=0.604/1.000`; dev directed corr `-0.0122/-0.1161` |
+| 2. Temporal feasibility | Causal 10 Hz body-rel seqs, fine-action audit, zero leak | COMPLETE | `29/29` act1hz; `cont_S1=8866 / cont_U02=6512`; leak `0.0` |
+| 3–4. Pilot A–F & eval | `156K` Transformer, 3 seeds, 40 epochs, phys+sem+shuf | COMPLETE | `JEPA effR=73.6, lam0=0.4488 (+2.9pp shuf)`; phys `<persist/mean`; `λ=1 < F0` |
+| 5. Verify & closeout | Fail-closed verifier, 5 verdicts, report, push | COMPLETE | **`8/8 PASSED`**; `0.113/12` GPU-h; **`NOT_READY_FOR_CROSS_MODAL_PILOT`** |
+
+---
+# PROGRESS_TRACKER.md — ACM MM Paper B PB-B3A-R1 (COMPLETE_VERIFIED; preserved; superseded by PB-B3B)
 **Stage:** PB-B3A-R1 corrected mechanism identification & procedural-prior suppression audit (PB-B3A preserved).
 **Status:** **PB_B3AR1_COMPLETE_VERIFIED** (**`9/9 PASSED`**, fail-closed zero-import); freeze `186ba181...`; Slurm `15573044` `0:0`.
 | Task | Required work | Status | Evidence |
