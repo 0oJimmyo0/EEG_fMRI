@@ -1,0 +1,28 @@
+{
+  "schema": "pbb2b-r2-errata-v1",
+  "preserved_artifact": "acmmm/paper_b/pbb2ar2/CMJ_PBB2AR2_V3_RESULTS.json",
+  "preserved_commit": "9df2941fcbf063cc06d0c1adc9e64ee40b87b0bb",
+  "errata": [
+    {
+      "id": "ERR-01",
+      "title": "Optimistic ranking tie handling in R2 V3 Top-k/MRR",
+      "location": "acmmm/paper_b/pbb2ar2/pbb2ar2_v3_run.py:_eval_logits",
+      "description": "R2 V3 computed ranks = sum(P > p_true) + 1, which assigns the optimistic minimum rank to ties (inflating Top-3/MRR on smoothed transition tables with equal-probability unseen classes).",
+      "remediation": "PB-B2B computes exact uniform tie-expected Top-1, Top-3, mean rank, and MRR alongside deterministic optimistic and pessimistic sensitivities, and quantifies tie inflation."
+    },
+    {
+      "id": "ERR-02",
+      "title": "Unregularized zero-count class bias rays in R2 V3 L2 log-softmax",
+      "location": "acmmm/paper_b/pbb2ar2/pbb2ar2_v3_run.py:_fit_logsoftmax",
+      "description": "Leaving biases unregularized caused zero-count S1 classes to drift along the flat ray b_k -> -inf, creating 0.0063-0.0105 nats out-of-sample U02 LL variation across CPU nodes despite exact objective agreement (~2e-7).",
+      "remediation": "PB-B2B replaces this with a strictly convex L2 penalty on BOTH weights W and biases b (0.5*lam*(||W||_F^2 + ||b||_2^2)), which guarantees a unique finite global minimum (W*, b*) with symmetric sum(b)=0 and exact cross-node probability parity (<=1e-10)."
+    },
+    {
+      "id": "ERR-03",
+      "title": "Tie-aware Spearman rank requirement",
+      "location": "acmmm/paper_b/pbb2b/pbb2b_run.py",
+      "description": "Ensure average-rank tie handling via scipy.stats.rankdata(method='average') in all Spearman calculations.",
+      "remediation": "PB-B2B uses tie-aware average ranks unconditionally."
+    }
+  ]
+}

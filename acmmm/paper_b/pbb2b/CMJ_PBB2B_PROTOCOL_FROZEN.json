@@ -1,0 +1,87 @@
+{
+  "schema": "pbb2b-protocol-v1-frozen",
+  "classification": "RETROSPECTIVE_DEVELOPMENT_ON_EXPOSED_WORKERS",
+  "base_head": "9df2941fcbf063cc06d0c1adc9e64ee40b87b0bb",
+  "official_dataset_pin": {
+    "name": "OpenPack",
+    "version": "v1.0.0",
+    "doi": "10.5281/zenodo.8145223",
+    "commit": "0485a97c508c74018320dfc3eb90a1b6bc2d7d54"
+  },
+  "authorized_access": {
+    "s1_visual": ["U0101", "U0102", "U0104"],
+    "u02_exposed_visual_imu": ["U0206", "U0208", "U0209"],
+    "forbidden": [
+      "U0106", "U0109", "U0111", "U0103", "U0210",
+      "U0105", "U0202", "U0107", "U0205", "U0108",
+      "U0203", "U0110", "U0204", "U0201", "U0207"
+    ]
+  },
+  "r2_corrections": {
+    "tie_expected_ranking": "Exact uniform tie-expected Top-k, mean rank, and MRR plus optimistic/pessimistic deterministic sensitivity",
+    "strictly_convex_logreg": "L2 penalty on BOTH weights W and biases b (0.5*lam*(||W||_F^2+||b||_2^2)) eliminating zero-count class bias rays; symmetric sum(b)=0",
+    "tie_aware_spearman": "scipy.stats.rankdata(method='average') everywhere"
+  },
+  "synthetic_identification_suites": {
+    "n_reps": 500,
+    "n_perm": 200,
+    "conditions": [
+      "null_with_nuisance_and_shifts",
+      "visual_only_predictive",
+      "imu_only_predictive",
+      "shared_predictive",
+      "complementary_predictive"
+    ],
+    "paths_tested": ["within_worker", "cross_session", "cross_worker"],
+    "conjunction_test": "p_conj = max(p_vis, p_imu) (intersection-union test for both-modalities-predictive)"
+  },
+  "feature_ladder": {
+    "F0": "Recovered R2 features (26-d kpt2d, 56-d ATR IMU)",
+    "F1": "Body-relative torso-normalized visual geometry (26-d) + orientation-robust ATR motion/inter-sensor corr (54-d)",
+    "F2": "Ordered 3-bin temporal pyramids, velocities, turning/direction changes, dynamics (30-d visual, 44-d IMU)",
+    "F3": "F1 + F2 (56-d visual, 98-d IMU)",
+    "normalization": "Strict zero-calibration (primary) + causal past-only worker normalization (sensitivity, min_past=5)"
+  },
+  "controlled_evaluation": {
+    "primary_cell": "regC_h3",
+    "sensitivity_regimes": ["regB"],
+    "horizons_s": [1, 3, 5],
+    "populations": ["natural_eligible", "common_events_h1_h3_h5"],
+    "modes": ["within_worker", "cross_session", "cross_worker", "within_worker_timing", "worker_pairs", "lowo_u02"],
+    "n_perm_per_seed": 1000,
+    "seeds": [42, 1027, 3407, 67, 666],
+    "multiplicity": "Holm-Bonferroni across F1/F2/F3 vs F0 incremental contrasts on primary regC_h3"
+  },
+  "source_prediction": {
+    "regimes": ["regC_matched_s1", "regB_matched_s1", "regC_fixedA_sensitivity", "regB_fixedA_sensitivity"],
+    "arms": [
+      "smoothed_trans_cur",
+      "smoothed_trans_cur_h1",
+      "history",
+      "history_timing",
+      "history_visual_F0",
+      "history_visual_F1",
+      "history_visual_F2",
+      "history_visual_F3",
+      "history_timing_visual_F3"
+    ],
+    "reg_grid_C": [0.01, 0.1, 1.0, 10.0],
+    "smooth_grid_alpha": [0.01, 0.1, 0.5, 1.0],
+    "calibration": "S1-LOWO scalar temperature T > 0 (never U02 labels)"
+  },
+  "tolerances": {
+    "raw_feature_err": 1e-10,
+    "kkt_grad_inf": 1e-6,
+    "prob_parity_err": 1e-10,
+    "ll_decomp_err": 1e-10,
+    "tie_metric_err": 1e-10
+  },
+  "hard_limits": {
+    "cpu_core_hours": 30.0,
+    "ram_gib_per_job": 32.0,
+    "gpu": 0,
+    "new_private_gib": 1.0,
+    "cumulative_private_gib": 25.0,
+    "public_mb": 10.0
+  }
+}
