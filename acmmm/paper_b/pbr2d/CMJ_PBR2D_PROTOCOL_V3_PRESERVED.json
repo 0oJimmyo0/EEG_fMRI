@@ -1,0 +1,100 @@
+{
+  "schema": "pbr2d-protocol-v1",
+  "version": 3,
+  "status": "FROZEN_BEFORE_SCORING",
+  "frozen_utc": "2026-12-29T00:17:53Z",
+  "official_reference": "Gozlan & Juillet, On a Mixture of Brenier and Strassen Theorems, arXiv:1808.02681",
+  "scope": {
+    "cohort": "WEAR development only (sbj_1..sbj_17)",
+    "teachers": [
+      "native",
+      "pca16_standardized"
+    ],
+    "teacher_variant": "original_uncorrected",
+    "student": "pca16",
+    "rotations": 17,
+    "conditions": [
+      "3m_uniform",
+      "10m_uniform"
+    ],
+    "primary_cell": {
+      "condition": "10m_uniform",
+      "teacher": "native",
+      "student": "pca16"
+    },
+    "lambda_fixed": 0.0016666666666666668,
+    "arms": [
+      "P",
+      "SS",
+      "MIX",
+      "BARY",
+      "BARY-MIX",
+      "NULL-MIX"
+    ],
+    "metrics": [
+      "macro_f1",
+      "restricted_macro_f1",
+      "pairwise_auroc",
+      "balanced_accuracy",
+      "restricted_balanced_accuracy",
+      "accuracy",
+      "background_recall",
+      "nll",
+      "restricted_nll",
+      "brier",
+      "foreground_vs_background_auroc",
+      "foreground_vs_background_auprc",
+      "nll_unclipped",
+      "nll_floor_diff"
+    ],
+    "seeds": [
+      42,
+      1027,
+      3407,
+      67,
+      666
+    ],
+    "qualification_tolerances": {
+      "feasibility_tol": 1e-10,
+      "rel_gap_tol": 1e-05,
+      "abs_gap_tol": 1e-06,
+      "fw_max_iter": 2000
+    },
+    "no_entropy_regularization": true,
+    "no_silent_clipping": true,
+    "no_target_labels_for_fitting": true,
+    "no_sealed_or_sbj0": true
+  },
+  "bootstrap": {
+    "draws": 10000,
+    "shared_seed_base": 20261245
+  },
+  "deterministic_env": {
+    "OPENBLAS_CORETYPE": "Haswell",
+    "FLEXIBLAS": "openblas",
+    "NPY_DISABLE_CPU_FEATURES": "X86_V4,AVX512_ICL,AVX512_SPR",
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1"
+  },
+  "pinned_code_sha256": {
+    "acmmm/paper_b/pbr2d/pbr2d_common.py": "a043ae2622bb56c6d4ae12e005414486f3373466b697c3813a483e4c7f934bba",
+    "acmmm/paper_b/pbr2d/pbr2d_task1_synthetic.py": "107e3debd2aca88e06ac9c8a262acaf59cbe7d34803531e4000a08bee74b6e9f",
+    "acmmm/paper_b/pbr2d/pbr2d_task2_pilot.py": "ce1794138c7497d14292db083eaf8536730d356dae84d3e38dbc5e8ae1d7659c",
+    "acmmm/paper_b/pbr2d/pbr2d_task3_worker.py": "26ff4e64f245c9e3992c536ae157330f1f1730cd377ccf41531913fa49922fbd",
+    "acmmm/paper_b/pbr2d/pbr2d_task3_aggregate.py": "596efc90e3bf7faa483b4052d5a47d1e4ced87994bf51bea86a43bbf8514b8f9",
+    "acmmm/paper_b/pbr2d/pbr2d_verify.py": "50eb0033fa1436d85e40f07b9541694c0cd5aad7c8105164319e7a88fbbea824"
+  },
+  "prerequisites": {
+    "pbr2c_protocol_sha256": "0e680af4068061a74901d45bb21da03ed6194a619fbdc281e2c8057623f5f883",
+    "historical_pbr2c_public_outputs_sha256": {
+      "acmmm/paper_b/PB_R2C_REPORT.md": "ea8611cdcd60ddc727549fa02908c4f889be7cfd2a72081cdcf1f18cecd62f0b",
+      "acmmm/paper_b/CMJ_PBR2C_TASK2_AUDIT.json": "dc2a5cbc7209a95fdaabc11a15fc1bb471102e19be954ee220927ec42a4015c2",
+      "acmmm/paper_b/CMJ_PBR2C_TASK3_BORROWING.json": "745be332275ed4a93406e4bee4cb2456a9cbd1a12ac0d6c92678de5a2b30971f",
+      "acmmm/paper_b/CMJ_PBR2C_CERTIFICATES_TABLE.csv": "f81bc2fab591ae5ca656433acccedf8546302d33753e7759c0fc71465f8d7402",
+      "acmmm/paper_b/CMJ_PBR2C_BORROWING_BOUNDS_TABLE.csv": "41bf810ef3add7cbd9ed21389046165813bb660a4b4a6d5c27a6cdf63d416eff",
+      "acmmm/paper_b/CMJ_PBR2C_FINAL_VERIFICATION_RECEIPT.json": "f985ac34eb748785a800058dbc4510c689222869cd04769dd5a21758bb855563",
+      "acmmm/paper_b/CMJ_PBR2C_RESOURCE_ACCOUNTING.json": "10eba184ada42f2886f6054254e03f3f61941e3a58504fb83c6e7a0198ff2a32"
+    }
+  }
+}

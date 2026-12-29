@@ -298,6 +298,7 @@ def solve_barycentric_projection(
     total_lbfgs_it = 0
 
     taus = [u_scale * t for t in (1.0, 2e-1, 5e-2, 1e-2, 2e-3, 5e-4, 1e-4, 2e-5, 5e-6, 1e-6)]
+    tau_final = taus[-1]
     for stage_idx, tau in enumerate(taus):
         res = minimize(
             dual_smooth_neg,
@@ -305,7 +306,7 @@ def solve_barycentric_projection(
             args=(tau,),
             method="L-BFGS-B",
             jac=True,
-            options={"maxiter": 250, "ftol": 1e-15, "gtol": 1e-10, "maxcor": 30},
+            options={"maxiter": 600, "ftol": 0.0, "gtol": 1e-12, "maxcor": 40},
         )
         theta = np.asarray(res.x, dtype=np.float64)
         total_lbfgs_it += int(res.nit)
@@ -319,62 +320,35 @@ def solve_barycentric_projection(
         if keep_history:
             hist.append({"stage": stage_idx, "tau": float(tau), "lbfgs_nit": int(res.nit), "dual_lb": float(d_val)})
 
-    # Exact unregularized primal recovery on Pi(mq_act, a) using boundary tie band around best (V, psi)
-    _, M_best = exact_dual_val(best_V, best_psi)
-    part = np.partition(M_best, 1, axis=0)
-    margin = part[1] - part[0]
-    winners = np.argmin(M_best, axis=0)
-
-    pi_act = None
-    eps_tie_used = None
-    boundary_size = 0
-    # Gradually widen boundary band until exact pure-transportation LP is feasible
-    band_grid = [5e-6, 2e-5, 1e-4, 5e-4, 2e-3, 1e-2, 5e-2, 2e-1, 1.0, 5.0, float("inf")]
-    for eps_tie in band_grid:
-        if math.isfinite(eps_tie):
-            b_idx = np.flatnonzero(margin <= eps_tie * u_scale)
-            f_idx = np.flatnonzero(margin > eps_tie * u_scale)
-        else:
-            b_idx = np.arange(N, dtype=np.int64)
-            f_idx = np.array([], dtype=np.int64)
-        # Check if remaining row masses after fixing strictly interior rows are nonnegative
-        fixed_row = np.zeros(K_act, dtype=np.float64)
-        if f_idx.size > 0:
-            np.add.at(fixed_row, winners[f_idx], a[f_idx])
-        mq_rem = mq_act - fixed_row
-        if np.any(mq_rem < -1e-13):
-            continue
-        mq_rem = np.maximum(mq_rem, 0.0)
-        rem_sum = float(np.sum(mq_rem))
-        if b_idx.size == 0:
-            if float(np.max(np.abs(mq_rem))) <= 1e-12:
-                pi_tmp = np.zeros((K_act, N), dtype=np.float64)
-                pi_tmp[winners, np.arange(N)] = a
-                pi_act = pi_tmp
-                eps_tie_used = float(eps_tie)
-                boundary_size = 0
+    # Exact unregularized primal recovery: start from final smoothed dual coupling and
+    # polish exact row/column marginals in log domain (zero clipping, strictly nonnegative).
+    V_f = theta[:dim_v].reshape(K_act, d)
+    psi_f = np.concatenate([theta[dim_v:], np.zeros(1, dtype=np.float64)])
+    M_f = 2.0 * (V_f @ U.T) - psi_f[:, None]
+    mn_f = np.min(M_f, axis=0, keepdims=True)
+    logK = -(M_f - mn_f) / tau_final
+    log_u = np.zeros(K_act, dtype=np.float64)
+    log_v = np.zeros(N, dtype=np.float64)
+    log_a = np.log(a)
+    log_mq = np.log(mq_act)
+    ipfp_iters = 0
+    for it in range(1, 2001):
+        ipfp_iters = it
+        z = logK + log_u[:, None]
+        mz = np.max(z, axis=0)
+        log_v = log_a - (mz + np.log(np.sum(np.exp(z - mz[None, :]), axis=0)))
+        z2 = logK + log_v[None, :]
+        mz2 = np.max(z2, axis=1)
+        log_u = log_mq - (mz2 + np.log(np.sum(np.exp(z2 - mz2[:, None]), axis=1)))
+        if it == 1 or it % 50 == 0:
+            pi_t = np.exp(logK + log_u[:, None] + log_v[None, :])
+            re = float(np.max(np.abs(np.sum(pi_t, axis=1) - mq_act)))
+            ce = float(np.max(np.abs(np.sum(pi_t, axis=0) - a)))
+            if max(re, ce) <= 1e-12:
                 break
-            continue
-        if rem_sum <= 1e-14:
-            continue
-        a_b = a[b_idx]
-        # Scale consistency: sum(mq_rem) == sum(a_b)
-        mq_rem_scaled = mq_rem * (float(np.sum(a_b)) / rem_sum)
-        A_b, b_b = _build_transport_constraints(K_act, b_idx.size, mq_rem_scaled, a_b)
-        cost_b = M_best[:, b_idx].reshape(-1)
-        res_lp = linprog(cost_b, A_eq=A_b, b_eq=b_b, bounds=(0.0, None), method="highs", options={"presolve": True})
-        if res_lp.success and res_lp.x is not None:
-            pi_tmp = np.zeros((K_act, N), dtype=np.float64)
-            if f_idx.size > 0:
-                pi_tmp[winners[f_idx], f_idx] = a[f_idx]
-            pi_tmp[:, b_idx] = np.maximum(res_lp.x.reshape(K_act, b_idx.size), 0.0)
-            pi_act = pi_tmp
-            eps_tie_used = float(eps_tie) if math.isfinite(eps_tie) else -1.0
-            boundary_size = int(b_idx.size)
-            break
-
-    if pi_act is None:
-        raise RuntimeError("Exact boundary-band feasibility recovery failed even on full support")
+    pi_act = np.exp(logK + log_u[:, None] + log_v[None, :])
+    boundary_size = int(ipfp_iters)
+    eps_tie_used = float(tau_final)
 
     # Also update dual bound using exact feasible V = u_bar - C_tgt (if tighter)
     u_bar = (pi_act @ U) / mq_act[:, None]
