@@ -1,0 +1,25 @@
+{
+  "schema": "pbb3br2-corruption-receipt-v1",
+  "r1_repaired_verifier": {
+    "slurm_array": "15576177_0..4",
+    "clean_passed": "6/6",
+    "modes_rejected_nonzero": {
+      "timestamps": {"exit_code": 1, "failed_check": "indep_raw_disjoint_zero_violations"},
+      "targets": {"exit_code": 1, "failed_check": "indep_s1_target_norm_parity,ckpt_replay_E_future_phys_native_heads"},
+      "weights": {"exit_code": 1, "failed_check": "ckpt_replay_E_future_phys_native_heads"},
+      "metrics": {"exit_code": 1, "failed_check": "indep_source_mean_disp_mse_parity"},
+      "ema": {"exit_code": 1, "failed_check": "real_optimizer_ema_and_stopgrad"}
+    }
+  },
+  "r2_standalone_verifier": {
+    "slurm_array": "15576443_0..5",
+    "clean_passed": "8/8",
+    "modes_rejected_nonzero": {
+      "timestamps": {"exit_code": 1, "failed_check": "indep_raw_disjoint_zero_violations"},
+      "targets": {"exit_code": 1, "failed_check": "indep_s1_masked_norm_parity,indep_baseline_3s_disp_mse_parity,ckpt_replay_E_disp_native_heads"},
+      "weights": {"exit_code": 1, "failed_check": "ckpt_replay_E_disp_native_heads"},
+      "metrics": {"exit_code": 1, "failed_check": "indep_baseline_3s_disp_mse_parity"},
+      "ema": {"exit_code": 1, "failed_check": "recorded_ema_pre_post_and_grads"}
+    }
+  }
+}

@@ -1,6 +1,10 @@
 # EEG-fMRI repository execution rules
 
-## Current PB-B3B-R1 status (COMPLETE_VERIFIED; STOP after PB-B3B-R1; no cross-modal training)
+## Current PB-B3B-R2 status (COMPLETE_VERIFIED; STOP after PB-B3B-R2; no cross-modal training)
+
+- **PB-B3B-R2 — Final Bounded Physical Mechanism Validation:** Freeze `58f372c1...`; PB-B3B & PB-B3B-R1 preserved. Repaired R1 verifier `6/6` + `5/5` corruptions rejected (`15576177_0..4`). GPU **`15576171`** (`1× A6000`, `0:0`, `36:53`, `0.615/12` GPU-h, `3.18 GiB`); R2 verifier **`15576443_0..5`**: **`8/8 PASSED`** + `5/5` real corruptions rejected (`exit=1`). Coverage **`10/10`**. **Static `last_frame_ridge` (`0.1183`) accounts for `72%` of gain over persistence (`0.1460`); temporal `last3_ar`/`full_context` (`0.1101`/`0.1077`) & `E_disp` MLP/native (`0.1094`/`0.1114`) add real gain. `E_disp` beats speed ablation everywhere. `pose_matched_neg` recovers JEPA `effR` (`71.2/70.9 vs 75.6/73.9`) & MLP 3s (`0.1252/0.1280 vs 0.1254/0.1247`), showing JEPA mainly captures static pose.** Cross-modal feasible for physical/motion targets. **STOP after PB-B3B-R2.**
+
+## Prior PB-B3B-R1 status (COMPLETE_VERIFIED; preserved; superseded by PB-B3B-R2)
 
 - **PB-B3B-R1 — Corrected Learned Temporal Prediction Pilot:** Freeze `fbe070a4...`, fix `a1e4178` (`15574546` preserved), GPU **`15574620`** (`1× A6000`, `0:0`, `14:47`, `0.32/12` GPU-h, `2.78 GiB`). Fail-closed verifier **`8/8 PASSED`** (raw post-cutoff mut `ctx=0.0/fut=5.0/pos_ctrl=500.0`, `18,497/0` disjoint windows, `158,112` params, native heads, JEPA grad+EMA, ckpts, corruption caught). Separated disp MSE: **`G_jepa_token` (`0.0805`), `E` native (`0.0827/0.1232`), `F_jepa_pooled` (`0.0828`) beat `source_mean`/`persistence` (`0.0839/0.1531`)**; `H_jepa_wrong_pair` breaks disp (`+19–27%`) & `effR` (`74→38.6`). `C_successor` (`0.4771`) > `C_current` (`0.4554`) at `λ=0`; **`λ=1` prior beats all (`< F0 0.8503`, `0%` overcomes gap)**. **STOP after PB-B3B-R1.**
 

@@ -1,4 +1,16 @@
-# PROGRESS_TRACKER.md — ACM MM Paper B PB-B3B-R1 (COMPLETE_VERIFIED; STOP after PB-B3B-R1)
+# PROGRESS_TRACKER.md — ACM MM Paper B PB-B3B-R2 (COMPLETE_VERIFIED; STOP after PB-B3B-R2)
+**Stage:** PB-B3B-R2 final bounded physical mechanism validation (PB-B3B & PB-B3B-R1 preserved).
+**Status:** **PB_B3BR2_COMPLETE_VERIFIED** (**`8/8 PASSED`** + **`5/5` corruptions rejected**, `10/10` coverage); freeze `58f372c1...`; GPU `15576171` `0:0`.
+| Task | Required work | Status | Evidence |
+|---|---|---|---|
+| 1. Repaired R1 verify | Replace line 73 hardcode; replay R1 ckpts + 5 real corruptions | COMPLETE | Clean `6/6` (EMA `0.0`, `E` nat `3.58e-7`); `15576177_0..4` `5/5` `exit=1` |
+| 2–3. Targets & baselines | Masked disp, actual-dt speed, 9 LOWO baselines (static vs temporal) | COMPLETE | `zero=0.1460`, `lf=0.1183` (`72%`), `l3_ar=0.1101`, `fc=0.1077` |
+| 4. Matched controls | 11 arms × 3 seeds (indep RNG), pose-matched neg, `within_op`/`6s` | COMPLETE | `E_disp` beats `spd_abl`; `pose_neg` recovers `effR 71.2/70.9` & `d3m` |
+| 5. Temp & semantic | 100× temp (phys+sem), `regC`/`regB` `λ=0/0.5/1`, 12 subgroups, box boot | COMPLETE | `E rev=0.3417`; `G lfp sem=0.4258`; `regC λ=1 < F0 0.8503` |
+| 6. Verify & closeout | Zero-import verify + 5 real corruptions, report, push | COMPLETE | **`15576443_0..5`**: `8/8` + `5/5 exit=1`; `0.615/12` GPU-h; `~1.05/30` core-h |
+
+---
+# PROGRESS_TRACKER.md — ACM MM Paper B PB-B3B-R1 (COMPLETE_VERIFIED; preserved; superseded by PB-B3B-R2)
 **Stage:** PB-B3B-R1 corrected learned temporal prediction pilot (9 arms, 3 seeds, PB-B3B preserved).
 **Status:** **PB_B3BR1_COMPLETE_VERIFIED** (**`8/8 PASSED`**, fail-closed zero-import); freeze `fbe070a4...` / fix `a1e4178`; GPU `15574620` `0:0`.
 | Task | Required work | Status | Evidence |

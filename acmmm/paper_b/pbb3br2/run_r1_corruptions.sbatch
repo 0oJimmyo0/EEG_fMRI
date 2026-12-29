@@ -1,7 +1,7 @@
 #!/bin/bash
 #SBATCH --job-name=r1_corrupt
 #SBATCH --partition=production
-#SBATCH --account=neurogroup_a
+#SBATCH --account=neurogroup
 #SBATCH --cpus-per-task=2
 #SBATCH --mem=8G
 #SBATCH --time=00:10:00

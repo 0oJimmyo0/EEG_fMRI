@@ -1,0 +1,65 @@
+{
+  "schema": "pbb3br2-coverage-matrix-v1",
+  "requirements": [
+    {
+      "id": "r1_repaired_verifier_clean_and_5_corruptions",
+      "check": "pbb3br1_r2_repaired_verify.py clean + Slurm 15576177_0..4",
+      "status": "COMPLETE",
+      "evidence": "CMJ_PBB3BR1_REPAIRED_VERIFICATION_RECEIPT.json (6/6 passed); 5/5 corruptions (timestamps, targets, weights, metrics, ema) exited with code 1"
+    },
+    {
+      "id": "raw_context_future_audit_masks_dt",
+      "check": "leakage_audit_raw_post_cutoff + raw_audit_3s + actual-dt masked targets",
+      "status": "COMPLETE",
+      "evidence": "ctx_diff=0.0, fut_diff=5.001, disj=18497/0, dup_ctx=127, dup_fut=117, clip_frac=0.00436, mean_ub_conf=0.8278, frac_low_conf_ub=0.00401"
+    },
+    {
+      "id": "static_vs_temporal_baselines_lowo_tuned",
+      "check": "9 required baselines x 3s/1s with S1 LOWO alpha tuning",
+      "status": "COMPLETE",
+      "evidence": "CMJ_PBB3BR2_RESULTS.json:baselines (persistence, mean, mean_fut_pose-cur, const_vel raw+LOWO, last_frame ridge+mlp, last3_ar, F0_ridge, full_context_ridge)"
+    },
+    {
+      "id": "disp_only_vs_speed_aux_ablation",
+      "check": "E_future_phys_disp vs E_future_phys_disp_spd_ablation (3 seeds, native + probes)",
+      "status": "COMPLETE",
+      "evidence": "disp-only wins all metrics: d3r 0.1167 vs 0.1200, d3m 0.1094 vs 0.1128, d1r 0.0728 vs 0.0829, nat3 0.1114 vs 0.1132"
+    },
+    {
+      "id": "pooled_and_token_jepa_4_pair_controls_3_seeds",
+      "check": "correct, global_wrong, matched_wrong, pose_matched_neg for BOTH pooled & token JEPA x 3 paired seeds",
+      "status": "COMPLETE",
+      "evidence": "8 JEPA arms x 3 seeds, independent RNG streams, matched coverage 99.51% (9841/9889), EMA step0 err=0.0"
+    },
+    {
+      "id": "within_op_and_6s_context_sensitivities",
+      "check": "E_future_phys_disp & G_jepa_token_correct under within-op & 6s context",
+      "status": "COMPLETE",
+      "evidence": "within_op (n=5527): E=0.1345, G=0.1250; context_6s (9237/0 disj): E=0.1088, G=0.1176"
+    },
+    {
+      "id": "100x_temporal_controls_phys_and_sem",
+      "check": "100 reps x 3 seeds x 4 primary arms (frame, block5, last_frame_pres, reversal)",
+      "status": "COMPLETE",
+      "evidence": "Evaluated on BOTH physical 3s displacement MSE (ridge+native) AND semantic regC lam=0 Top-1"
+    },
+    {
+      "id": "regC_and_regB_lambda_0_05_1_full_subgroups",
+      "check": "regC_h3 & regB_h3 x lam=0/0.5/1 x prior/intercept/hist/F0/4 learned arms x 12 subgroups + session/box bootstrap",
+      "status": "COMPLETE",
+      "evidence": "CMJ_PBB3BR2_RESULTS.json:semantic"
+    },
+    {
+      "id": "r2_independent_verifier_clean_and_corruptions",
+      "check": "pbb3br2_standalone_verify.py clean + 5 real corruptions (Slurm 15576443)",
+      "status": "COMPLETE",
+      "evidence": "CMJ_PBB3BR2_FINAL_VERIFICATION_RECEIPT.json (8/8 passed, exit=0); 5/5 real corruptions rejected (exit=1); CMJ_PBB3BR2_CORRUPTION_RECEIPT.json"
+    },
+    {
+      "id": "private_checkpoints_and_receipts_retained",
+      "check": "acmmm-data/paper-b/pbb3br2/checkpoints/ seed-42 ckpts + EMA step0 npz + replay_meta.npz",
+      "status": "COMPLETE",
+      "evidence": "Retained privately; zero weights/raw data committed"
+    }
+  ]
+}
