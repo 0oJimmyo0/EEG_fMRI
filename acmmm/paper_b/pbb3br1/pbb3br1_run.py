@@ -235,7 +235,7 @@ def _train_arm(arm: str, X_ctx: np.ndarray, X_fut: np.ndarray, y_cls: np.ndarray
                 mask = torch.rand(xb.shape[0], xb.shape[1], device=device) < 0.4
                 xm = xb.clone()
                 xm[:, :, :34] = xm[:, :, :34] * (~mask).unsqueeze(-1).float()
-                xm[:, :, -1] = xm[:, :, -1] * (~mask).unsqueeze(-1).float()
+                xm[:, :, -1] = xm[:, :, -1] * (~mask).float()
                 rec = head1(enc.forward_tokens(xm))
                 vm = mask & (xb[:, :, -1] > 0.5)
                 loss = F.mse_loss(rec[vm], xb[:, :, :34][vm]) if vm.any() else F.mse_loss(rec, xb[:, :, :34])
