@@ -1,0 +1,28 @@
+{
+  "schema": "pbb2ar2-final-protocol-v1",
+  "status": "READY_NOT_EXECUTED",
+  "supersedes": "acmmm/paper_b/pbb2ar1/CMJ_PBB2AR2_PROPOSED_PROTOCOL.json",
+  "primary_analyses": {
+    "regimes": ["B_cutoff_valid", "C_full_window_cur_op"],
+    "sensitivity_regime": "A_historical_oracle",
+    "horizons_s": [1, 3, 5],
+    "primary_horizon_s": 3,
+    "strata": "(scenario, worker, cur_op, h1) distinct-box pairs",
+    "permutations": "Node-level whole-observation permutations for BOTH similarity and cross-modal agreement; n_perm=1000 across all 5 seeds [42, 1027, 3407, 67, 666]",
+    "estimands": ["pair_weighted", "context_balanced", "worker_balanced", "leave_one_worker_out_sensitivity"]
+  },
+  "source_only_probes": {
+    "solver": "Exact stable log-softmax L2 multinomial logistic regression (ftol=1e-14, gtol=1e-9, zero probability clipping)",
+    "calibration": "Source-only S1 LOWO temperature scaling (NEVER touch U02 labels)",
+    "decomposition": "Joint 2x3 canonical/deviation x common_ge5/rare_1_to_4/unseen_0 reporting LL, confidence, entropy, p_true, acc, and Brier"
+  },
+  "external_limits": [
+    "PoseWarper 2D keypoint temporal receptive field remains EXTERNAL_PROVENANCE_UNAVAILABLE; always pair visual findings with raw ATR IMU.",
+    "U0107 S0400 official doc mismatch (atr03 vs ATR01) preserved verbatim; sealed workers untouched.",
+    "Box-start elapsed time is privileged work-period information; always report no-elapsed-time sensitivity."
+  ],
+  "pb_b2b_underestimation_risks": [
+    "Hand-crafted summary stats may miss fine-grained hand-object manipulation cues.",
+    "Only 3 exposed U02 workers limit population-level inference; treat pairs as dependent within workers."
+  ]
+}
