@@ -1,0 +1,62 @@
+{
+  "schema_version": "paper_a_a3_11a_r4_frozen_spec_v1",
+  "status": "FROZEN_BEFORE_A3_11A_R4_OPTIMIZATION",
+  "date": "2026-12-29",
+  "branch": "codex/acmmm-audit",
+  "starting_head": "6f47800a4c353285db057eaecca25150dc0b8371",
+  "historical_r3_preserved_unmodified": true,
+  "objective": "Resolve R3 G5 using joint nuisance-constrained binary MILP over nested k20 subset k200 selections enforcing exact integer match-count bounds for all 4 categorical attributes x 4 states x 2 budgets at the unrelaxed 0.03 threshold.",
+  "exact_integer_match_bounds_unordered_pairs": {
+    "per_block_per_state_unordered_pairs": 4,
+    "per_block_per_state_directed_rows": 8,
+    "k20_unordered_pairs_per_state": 80,
+    "k20_directed_rows_per_state": 160,
+    "k20_bounds": {
+      "prep": {"chance": 0.25, "min_matches": 18, "max_matches": 22, "achieved_rate_range": [0.225, 0.275]},
+      "let":  {"chance": 0.04, "min_matches": 1,  "max_matches": 5,  "achieved_rate_range": [0.0125, 0.0625]},
+      "dig":  {"chance": 0.10, "min_matches": 6,  "max_matches": 10, "achieved_rate_range": [0.075, 0.125]},
+      "adv":  {"chance": 0.25, "min_matches": 18, "max_matches": 22, "achieved_rate_range": [0.225, 0.275]}
+    },
+    "k200_unordered_pairs_per_state": 800,
+    "k200_directed_rows_per_state": 1600,
+    "k200_bounds": {
+      "prep": {"chance": 0.25, "min_matches": 176, "max_matches": 224, "achieved_rate_range": [0.22, 0.28]},
+      "let":  {"chance": 0.04, "min_matches": 8,   "max_matches": 56,  "achieved_rate_range": [0.01, 0.07]},
+      "dig":  {"chance": 0.10, "min_matches": 56,  "max_matches": 104, "achieved_rate_range": [0.07, 0.13]},
+      "adv":  {"chance": 0.25, "min_matches": 176, "max_matches": 224, "achieved_rate_range": [0.22, 0.28]}
+    },
+    "threshold_categorical_max_abs_dev": 0.03,
+    "threshold_relaxed": false
+  },
+  "design_invariants": {
+    "n_assignments": 3,
+    "schedules_per_assignment": 8,
+    "total_schedules": 24,
+    "speaker_roles": {"fit": 20, "dev": 3, "eval": 10},
+    "k20_per_speaker": 1,
+    "k200_per_speaker": 10,
+    "k20_cmd_col_exact": 10,
+    "k200_cmd_col_exact": 100,
+    "nesting_constraint": "x20[j] <= x200[j] for every candidate block j",
+    "recording_uniqueness": "All selected k200 blocks are strictly recording-disjoint",
+    "updates_per_epoch": 200,
+    "background_rows_per_update": 160,
+    "distinguishing_rows_per_update": 16,
+    "background_presentations_per_epoch": 32000,
+    "distinguishing_presentations_per_epoch": 3200
+  },
+  "seeds": [42, 1027, 3407, 67, 666],
+  "pool_seeds": [42, 1027, 3407],
+  "solver": "scipy.optimize.milp (HiGHS)",
+  "solver_time_limit_s_per_assignment": 180,
+  "fallback_policy": "If hard 0.03 joint MILP is infeasible or times out on a pool, expand candidate pool / repair pairings with distinct-letter & matched-letter-biased packing, or solve minimax worst-deviation MILP reporting exact solver status, objective, bounds, and remaining violations. Never relax 0.03.",
+  "caps": {
+    "cpu_core_hours": 8.0,
+    "gpu_hours": 0.0,
+    "private_gib": 2.0,
+    "no_media_downloads": true,
+    "no_checkpoint_downloads": true,
+    "no_installs": true,
+    "no_training": true
+  }
+}
