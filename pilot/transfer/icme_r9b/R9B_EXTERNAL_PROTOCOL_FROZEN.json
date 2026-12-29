@@ -1,0 +1,126 @@
+{
+  "schema": "icme-r9b-external-protocol-frozen-v1",
+  "stage": "ICME-R9B",
+  "version": "1.0",
+  "created_utc": "2026-12-22T20:30:00Z",
+  "status": "FROZEN_BEFORE_PARTICIPANT_SIGNAL_PAYLOAD_ACCESS",
+  "objective": "ONE scientifically defensible, independent, publicly downloadable external EEG-fMRI dataset for a two-dataset ICME 2027 paper; prospectively defined cross-condition external extension using experience-sampling recordings; preserve original NeuroBOLT protocol and historical decisions; not an uninterrupted resting-state replication.",
+  "dataset_pin": {
+    "openneuro_id": "ds007216",
+    "tag": "1.2.0",
+    "commit": "b39a218f49dc980913abcb28a841987014b07832",
+    "doi": "10.18112/openneuro.ds007216.v1.2.0",
+    "license": "CC0",
+    "newer_release_checked": false
+  },
+  "scope_guards": {
+    "gradcpt_excluded": true,
+    "no_author_contact": true,
+    "no_full_fallback_cohort": true,
+    "no_model_fitting_prediction_feature_extraction_in_r9b": true,
+    "no_gpu": true,
+    "no_checkpoints": true,
+    "preserve_neurobolt_and_prior_decisions": true,
+    "no_revisit_datasets": ["MULTI-CLARID", "EBRAINS", "ATR_CWL", "ds002739", "ds003768", "NATVIEW", "ds006040"]
+  },
+  "resource_caps": {
+    "additional_payload_bytes_max": 20000000000,
+    "incremental_private_storage_bytes_max": 60000000000,
+    "cpu_core_hours_max": 150,
+    "ram_gb_max": 48,
+    "concurrent_cpu_workers_max": 8,
+    "gpu": 0,
+    "task_local_dependencies_only": true
+  },
+  "channel_and_eeg_contract": {
+    "standard19_order": ["Fp1", "Fp2", "F7", "F3", "Fz", "F4", "F8", "T7", "C3", "Cz", "C4", "T8", "P7", "P3", "Pz", "P4", "P8", "O1", "O2"],
+    "raw_channel_count": 36,
+    "raw_channel_layout": "31 EEG + ECG + 4 CWL in one identical order across all raw channels.tsv files",
+    "raw_standard19_zero_based_indices": [0, 1, 10, 2, 16, 3, 11, 12, 4, 17, 5, 13, 14, 6, 18, 7, 15, 8, 9],
+    "raw_sampling_hz": 5000.0,
+    "derivative_source": "released Bergen_CWreg .set/.fdt (preferred; raw EEG retained for verification only; no raw artifact-removal pipeline rebuilt)",
+    "derivative_sampling_hz": 250.0,
+    "derivative_reader": "MNE-Python 1.13.2 mne.io.read_raw_eeglab(preload=True); get_data(picks=standard19_indices, units='uV')",
+    "derivative_units_rule": "Use MNE official SI-volt output converted once to uV (units='uV'); verify empirically against raw filtered/resampled uV scale in pilots; fail closed if scale ratio outside [0.25,4.0] or nonfinite",
+    "derivative_reference_header": "common (from sampled .set headers); empirical mean-over-31-EEG ratio to median channel std must be recorded; >0.5 flags reference uncertainty and fails pilot derivative gate",
+    "resampling": "MNE-Python 1.13.2 Raw.resample(200.0, events=events, npad='auto', window='auto', pad='auto', method='fft', n_jobs=1) on the 250 Hz EEGLAB object, matching P6-B1 250->200 Hz event-preserving convention; output 200 Hz EEG in uV",
+    "resampling_verification": "finite; shape 19xn; deterministic exact repeat; preserve standard19 order; trigger mapping residual <=2.5 ms; no interpolation/renaming/re-referencing beyond released derivative ref='common' and deterministic resample",
+    "history": "16-s pre-trigger interval [t_k-3200, t_k) at 200 Hz (3200 samples); inclusive centering rule only if feature extraction later requires 3201 samples; no future-inclusive history",
+    "frame_interval": "[t_k, t_k+400) at 200 Hz (TR=2.0 s, 400 samples) used for frame artifact/amplitude QC and frame/task overlap labels",
+    "channel_qc": "required19 all present, finite, non-flatline (std>1e-9), channel RMS <= median + 6*IQR of required19 channel RMS on 1-15 Hz filtered 200 Hz data; any bad/nonfinite/flatline required19 channel fails the run; no interpolation"
+  },
+  "synchronization_contract": {
+    "trigger_source": "raw BrainVision .vmrk Tr markers after terminal-marker resolution; verify derivative .set event T1 markers correspond to raw markers",
+    "terminal_marker_resolution": "Selected runs have marker_count >= BOLD_n_volumes and marker_count-BOLD_n_volumes in {0,1,2}; use first n_vol triggers (volume k <-> trigger k); trailing extra markers discarded. Runs with fewer triggers than volumes, zero raw Tr markers, special derivative-event sessions, or undocumented -2 marker anomaly are excluded prospectively.",
+    "trigger_qc": "first n_vol triggers unique, strictly increasing, within raw recording; spacing median 10000 samples at 5000 Hz (2.0 s); max |spacing-10000| <=1 sample; trigger200 = round((raw_zero_based_sample)/25); mapping residual vs ideal <=2.5 ms; BOLD TR=2.0 s",
+    "first_volume_alignment": "trigger k corresponds to BOLD volume k; trigger 0 is first fMRI volume; func event item onsets agree with raw item markers minus first trigger within max deviation <=0.15 s; no prediction-based offset selection",
+    "raw_to_derivative_timing": "For every raw marker of interest, derivative EEGLAB latency must equal 1 + raw_zero_based_sample/20 within 0.5 sample at 250 Hz (2 ms); verify item, fixation and trigger markers; mismatch fails run"
+  },
+  "experience_sampling_handling": {
+    "authoritative_event_file": "func/*_events.tsv; where release provides events_corrected.tsv use corrected as authoritative; events_og.tsv is provenance only",
+    "required_event_structure": "78 rows = 6 trials x 13 items; columns onset,duration,offset,trial,item,RT,response; 78/78 raw item markers match func item onsets within 0.8 s; residual median/abs dev <=0.15 s",
+    "period_definitions": {
+      "probe": "union of item display intervals [onset_i, offset_i) for all valid rows",
+      "response": "for each item with numeric response and 0<=RT<=duration: [onset_i+RT_i, offset_i); response event timestamp = onset_i+RT_i",
+      "transition": "1.5 s after each probe block end [block_end, min(block_end+1.5s, next probe start, run end)); 1.5 s is the dataset-wide median fixation-return marker offset (1.5026 s across 630 metadata intervals)",
+      "fixation": "valid run interval outside probe, response, transition periods"
+    },
+    "frame_labels": "frame k labeled probe/response/transition overlap if its [t_k,t_k+2.0s) intersects that period; fixation_only if none; history labels likewise for [t_k-16s,t_k); every frame carries four overlap booleans and fixation_only flag",
+    "primary_condition": "full ExperienceSampling run (all sessions/tasks already ES) with valid target frames defined by synchronization+QC support; history may span task/fixation periods; task-related nuisance modeled as below; explicitly a fragmented/quasi-rest cross-condition ES extension, NOT uninterrupted resting-state replication",
+    "probe_related_sensitivity": "S1 fixation-only: require both 16-s history [t_k-16s,t_k) and target frame [t_k,t_k+2s) to have zero overlap with probe, response and transition periods, in addition to all primary artifact/support rules; report B360/B720 support separately; no relabeling as primary",
+    "nuisance_model": {
+      "target_side_only": true,
+      "fit_scope": "fit once per run on all aligned frames using event/motion/trend regressors only; no prediction outcomes, no test/outcome tuning",
+      "columns": [
+        "probe-block boxcars (6 trials) convolved with SPM double-gamma HRF (TR2.0, kernel32s), temporal derivative and dispersion derivative (3 columns)",
+        "response-event impulse series at onset+RT (valid numeric responses) convolved with canonical HRF and temporal derivative (2 columns)",
+        "transition-period boxcars convolved with canonical HRF (1 column)",
+        "R8 rigid motion parameters (3 rotations rad +3 translations mm), their first temporal derivatives, squared terms and squared derivatives (24 columns)",
+        "intercept, linear and quadratic run trend (3 columns)"
+      ],
+      "temporal_persistence": "SPM double-gamma HRF (32 s) + temporal/dispersion derivatives + first-difference motion terms; no data-dependent AR coefficient selection",
+      "application": "OLS residualization of all 64 DiFuMo ROI target series on the frozen run nuisance matrix; store raw and residualized ROI series in private caches; rank/conditioning recorded; residualization never uses EEG features or prediction outcomes",
+      "motion_columns_definition": "6 rigid parameters relative to volume 0 from R8-style motion correction; rotations extracted as Euler angles (rad) from transform matrix, translations (mm) from transform translation"
+    },
+    "history_and_boundaries": "Each participant uses exactly one run; no concatenation across runs/sessions/gaps. Target frame valid only if trigger sync passes, channel QC passes, [t_k-16s,t_k) and [t_k,t_k+2s) lie wholly within the same resampled recording, target frame not contaminated, and 16-s history plus target frame do not overlap any contaminated frame interval (direct or HRF-propagated).",
+    "allocation_composition_guard": "All arms within a budget use the same eligible participant pool and the same predeclared selected run per participant; no arm-specific task/run/session switching; frame segment placement uses outcome-independent hash seeds over each participant's full support; task-period composition summaries (probe/response/transition/fixation frame fractions) and sensitivity S1 are reported for every allocation."
+  },
+  "budgets_and_support": {
+    "B360": {"role": "PRIMARY", "N3_frames_per_participant": 120, "N6_frames_per_participant": 60, "N9_frames_per_participant": 40, "support_frames_per_participant": 120, "exact_total_frames": 360, "eligibility": "longest contiguous valid frame run >=120 frames; common eligible participant pool for N3/N6/N9 within B360"},
+    "B720": {"role": "SECONDARY", "N3_frames_per_participant": 240, "N6_frames_per_participant": 120, "N9_frames_per_participant": 80, "support_frames_per_participant": 240, "exact_total_frames": 720, "eligibility": "longest contiguous valid frame run >=240 frames; common eligible participant pool for N3/N6/N9 within B720 (subset of B360 if shorter)"},
+    "B1440": "NOT_REQUIRED; archived as infeasible by metadata arithmetic (max 406 volumes <480) and not used as a qualification gate",
+    "support_selection": "For each run choose the longest contiguous valid primary-condition frame run (ties: earliest start). For budget B with S=120 (B360) or 240 (B720), require longest>=S; analysis support is centered S-frame sub-block start=floor((longest-S)/2). If longest==S start=0. No gaps/concatenation.",
+    "nested_arm_segment": "Within the S-frame support, arm N selects a contiguous L-frame segment where L in {S, S/2, S/3} corresponding to N3/N6/N9 and start=floor(q*(S-L+1)) with q=uint64(sha256('r9b-start|20261222|universe|draw|participant')[:8])/2^64; N3 uses full support start=0; N6/N9 segments are nested in the same support; 12 prespecified draws per universe per budget",
+    "design": "On each 9-participant training universe use 12-block affine-plane AG(2,3) BIBD for N3 (3-participant blocks); N6 uses complement 6-participant blocks of the same BIBD draw; N9 uses all 9 universe participants; pair-balanced participant allocation; deterministic metadata-only seeds (20261222). No outcome-based selection.",
+    "participant_disjoint_roles": "Eligibility frozen before outcomes; sort eligible participant private IDs and permute by deterministic SHA-256 key 'r9b-role|20261222' (ascending hash); first 10 = training-core, remaining = untouched evaluation group; require >=20 eligible with >=10 evaluation; if fewer stop/request review; roles disjoint; evaluation sealed and never used for normalization/selection/fitting",
+    "training_universes": "10 leave-one-training-core-participant-out 9-participant universes; every universe predicts the same untouched evaluation group",
+    "target_requirements": ">=20 eligible participants per budget (B360 primary target; B720 secondary if >=20 eligible) including >=10 untouched evaluation participants; report actual eligible counts and attrition; do not shrink evaluation below10"
+  },
+  "preprocessing_and_spatial_contract": {
+    "structural_mri": "ses-001 T1w MPRAGE 0.8 mm available for all participants; all sessions have phasediff+magnitude1+magnitude2 fieldmaps and BOLD 96x96x81 2 mm; no SDC applied in primary R9B pipeline (disclosed limitation); R8/R9 direct EPI->MNI pipeline",
+    "motion_correction": "R8-style rigid volume-to-volume-0 correction (SimpleITK 2.5.7, seed20261222, sampling0.20, shrink(2,1), smooth(1.0,0.0), lr1.0, min_step1e-4, iters100, metric correlation, moments False); record 6 rigid parameters; QC requires finite, max rotation<10 deg, max translation<10 mm, >=95% volumes not degraded in reference correlation by >0.02",
+    "registration": "direct mean motion-corrected EPI -> R8 private fixed MNI152 2mm template using SimpleITK 2.5.7 rigid+affine+early-stopped B-spline (seed20261221, random20% sampling, rigid/affine shrink(4,2,1) smooth(2,1,0), lr2/1 iters200 MI moments True rigid; bspline domain60mm shrink(2,1) smooth(1,0) max_iters5; threads1); QC: NMI final>pre-identity and >=affine-1e-4, brain-mask Dice>=0.35, affine det in [0.25,4], rotation<45 deg, translation<100 mm, B-spline max displacement<=20 mm, Jacobian min>0.1, atlas coverage median>=0.50 and every DiFuMo map >=1 valid voxel",
+    "roi_extraction": "existing frozen DiFuMo-64 2mm maps (sha pinned in private receipt), exact union-mask bbox crop; fast displacement-field coordinate mapping to native EPI + scipy trilinear; NiftiMapsMasker allow_overlap=True, standardize=False, standardize_confounds=True, detrend=False, high_variance_confounds=False, resampling_target='data'; targets shape n_vol x64 finite, 0 zero-variance ROI over full run; independent direct pinv(Mmask) @ Y_mask LS recompute relative Frobenius<=1e-4 and max abs<=1e-3 max|saved|; coordinate equivalence vs SimpleITK <1e-3; composite input-order verified; save mask-voxel matrix/targets privately for independent recompute, avoid storing unnecessary full 4D aligned crops",
+    "nifti_requirements": "finite affines, valid qform/sform, expected TR2.0, volume count equals BOLD header dim4; no new slice-timing correction beyond scanner acquisition (not applied; disclosed) or SDC (not applied; disclosed)"
+  },
+  "artifact_and_data_qc": {
+    "preprocessing_source_verification": "Derivative .set/.fdt integrity: EEGLAB reader loads 36 channels, srate250, pnts=raw_pnts/20 exactly; .fdt byte size=pnts*nbchan*4; channel labels/order match raw channels.tsv; no missing/truncated signal; raw/derivative marker correspondence; units/reference/sampling/nyquist; deterministic 250->200 resample repeat test",
+    "contamination_rule": "required19 1-15 Hz filtered 200 Hz EEG; frame amplitude = mean over frame [t_k,t_k+400) of channel-wise sample RMS; threshold median+6*IQR across defined frames; direct outlier frames; SPM double-gamma HRF propagation (TR2.0, 32s) positive frames = contaminated; any target frame contaminated or any 16-s history/target interval overlapping a contaminated frame interval invalid",
+    "neural_preservation_checks_descriptive_gate": "derivative vs raw filtered/resampled 19ch: median temporal correlation >=0.25 in 1-35 Hz; band power ratios (1-4,4-8,8-12,12-30,30-45 Hz) within [0.1,10]; finite/nonflat; derivative residual gradient TR-locked template RMS ratio <=0.10; QRS-locked cardiac template RMS derivative/raw <=0.30; all disclosed as artifact-preprocessing limitations not equivalence to NeuroBOLT preprocessing",
+    "pilot_qualification_gate": "Both deterministic technical pilots (ds007216_pilot_A, ds007216_pilot_B from selected manifest; private actual mapping) must pass all Task3 checks independently: checksums/integrity/pairing, channels/units/reference/sampling, trigger/volume/raw-derivative correspondence, gradient/cardiac/motion contamination, neural preservation/limitations, motion/registration/ROI independent recompute, probe annotations and valid B360 N3>=120 contiguous support; B720 N3>=240 reported (primary auto-proceed requires B360; B720 secondary reported). Technical pilots are permanently excluded from untouched evaluation.",
+    "cohort_pilot_proceed_gate": "Automatic Task4 proceed only if pilot pipeline independently verified PASS, scientific validity defensible as explicitly labeled fragmented/quasi-rest ES extension, >=20 participants remain plausible from metadata+QC, and selective payload/private storage/CPU resource estimates fit caps",
+    "cohort_qc": "Apply same frozen checks to every acquired participant run; predeclared fallback run from private ordered fallback_order only on technical failure; stop early when current eligible + unprocessed <20 or resources exhausted; deterministic attrition ledger; duplicate/cross-participant checks via checksum and decoded signal signatures (no duplicated participant recordings)",
+    "selection_rule": "One qualifying ExperienceSampling run per participant; experience sourcing; raw+BOLD+CWreg+T1w+fmap present; raw markers >=BOLD volumes with difference in {0,1,2}; 78/78 task marker timing agreement spread/median<=0.15s; exclude special derivative-event sessions; rank report-present, ses-001 (same-session T1w), lowest run; selected outputs in private manifest; no outcome-based run selection",
+    "failure_handling": "Any failed check, failed independent verification, ambiguous timing/derivative provenance, unexplained contradiction, or cap breach stops/preserves negative finding; do not relax thresholds post hoc; prospective repair requires versioned amendment documented before use; no substitution to prohibited datasets"
+  },
+  "task5_fallback_policy": {
+    "trigger": "Only if ds007216 Task1 source/feasibility or Task3 pilot pipeline or Task4 eligibility/resources fails",
+    "order": ["Gallego-Rudolf Mendeley Data DOI 10.17632/crhybxpdy6.2", "OpenNeuro ds002725 ClassicalMusic condition"],
+    "scope": "reuse P7-A0 records; verify public accessibility and whether previous blockers resolve from embedded EEGLAB channel/event structures, official preprocessing code, author derivatives or authoritative metadata; minimal header/metadata inspection and at most one pilot per fallback candidate within remaining resource caps after freezing its inspection protocol; no author contact; no full fallback cohort acquisition; no other datasets"
+  },
+  "private_public_separation": {
+    "public_aliases": ["ds007216_pilot_A", "ds007216_pilot_B"],
+    "never_commit": ["raw signals", "participant identifiers", "private manifests", "private file hashes", "credentials", "licenses", "caches", "checkpoints", "private absolute paths"],
+    "public_outputs": "aggregate counts, protocol/config, anonymized pilot metrics, independent receipts without private identifiers"
+  }
+}

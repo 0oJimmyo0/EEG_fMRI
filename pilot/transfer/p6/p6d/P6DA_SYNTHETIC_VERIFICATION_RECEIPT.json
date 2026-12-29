@@ -1,0 +1,201 @@
+{
+  "checks": 27,
+  "checks_by_component": {
+    "autocorr_ess": [
+      {
+        "detail": null,
+        "name": "autocorr_ess_formula_fixture_all_K",
+        "passed": true
+      },
+      {
+        "detail": null,
+        "name": "autocorr_constant_flag_null",
+        "passed": true
+      },
+      {
+        "detail": null,
+        "name": "autocorr_negative_lag_clamp_and_ips",
+        "passed": true
+      },
+      {
+        "detail": null,
+        "name": "autocorr_secondary_initial_positive_sequence",
+        "passed": true
+      }
+    ],
+    "config_allocation_arithmetic": [
+      {
+        "detail": "P6DA_AUTHORIZED_EXECUTION_FROZEN_STOP_AFTER_P6D_P7_NOT_AUTHORIZED",
+        "name": "config_schema_and_bindings",
+        "passed": true
+      },
+      {
+        "detail": null,
+        "name": "planned_counts",
+        "passed": true
+      },
+      {
+        "detail": 192,
+        "name": "allocation_subset_192",
+        "passed": true
+      },
+      {
+        "detail": null,
+        "name": "prediction_storage_arithmetic",
+        "passed": true
+      },
+      {
+        "detail": null,
+        "name": "resource_caps_config",
+        "passed": true
+      }
+    ],
+    "decomposition_scoring": [
+      {
+        "detail": [
+          0.19723129016149704,
+          0.19723129016149704
+        ],
+        "name": "decomposition_independent_formula_parity",
+        "passed": true
+      },
+      {
+        "detail": null,
+        "name": "decomposition_exact_closure",
+        "passed": true
+      },
+      {
+        "detail": null,
+        "name": "constant_prediction_degenerate_fixture",
+        "passed": true
+      },
+      {
+        "detail": null,
+        "name": "zero_variance_target_fails_closed",
+        "passed": true
+      }
+    ],
+    "geometry": [
+      {
+        "detail": null,
+        "name": "spectrum_rank_deficient_explicit_fixture",
+        "passed": true
+      },
+      {
+        "detail": null,
+        "name": "spectrum_geometry_rank_deficient_fixture",
+        "passed": true
+      },
+      {
+        "detail": null,
+        "name": "subspace_identical_canonical_correlations",
+        "passed": true
+      },
+      {
+        "detail": null,
+        "name": "subspace_orthogonal_fixture",
+        "passed": true
+      }
+    ],
+    "official_ubm_synthetic": {
+      "executed": true,
+      "filtered_base_frequency_hz": 200.0,
+      "filtered_base_shape": [
+        19,
+        24000
+      ],
+      "max_abs": 2.384185791015625e-07,
+      "max_rel": 6.866422336315736e-05,
+      "positions_max_abs_diff": 7.450580596923828e-09,
+      "tolerance_atol": 0.0001,
+      "tolerance_rtol": 0.001
+    },
+    "transductive": [
+      {
+        "detail": {
+          "coef": 2.2649050606979017e-16,
+          "intercept": 1.1379786002407855e-15,
+          "pred_abs": 2.9722877492588395e-08,
+          "pred_rel": 5.890370239847689e-08,
+          "scaler_mean": 0.0,
+          "scaler_scale": 0.0
+        },
+        "name": "transductive_sklearn_parity_fixture",
+        "passed": true
+      },
+      {
+        "detail": {
+          "nmse_eval_original": 1.037053440959994,
+          "nmse_eval_permuted": 1.0304886118048546
+        },
+        "name": "transductive_held_target_counterfactual_isolation",
+        "passed": true
+      }
+    ],
+    "ubm_fixtures": [
+      {
+        "detail": {
+          "per_scan": {
+            "scan_A": [
+              41600,
+              3284
+            ],
+            "scan_B": [
+              38400,
+              3255
+            ]
+          },
+          "raw": 80000,
+          "removed": 73461,
+          "unique": 6539
+        },
+        "name": "ubm_union_deduplication_fixture",
+        "passed": true
+      },
+      {
+        "detail": null,
+        "name": "ubm_union_scaler_parity_fixture",
+        "passed": true
+      },
+      {
+        "detail": null,
+        "name": "ubm_unallocated_held_samples_excluded_invariant",
+        "passed": true
+      },
+      {
+        "detail": null,
+        "name": "ubm_union_gap_exclusion_fixture",
+        "passed": true
+      },
+      {
+        "detail": null,
+        "name": "ubm_window_two_halves_and_clip_fixture",
+        "passed": true
+      }
+    ]
+  },
+  "config_sha256": "ffae21913da637da48822d0f45faf3dc9c1819b22f17b94f7e6f492c9247706b",
+  "created_utc": "2026-12-21T02:19:49Z",
+  "failures": [],
+  "failures_count": 0,
+  "official_ubm_synthetic_processor_parity": {
+    "executed": true,
+    "filtered_base_frequency_hz": 200.0,
+    "filtered_base_shape": [
+      19,
+      24000
+    ],
+    "max_abs": 2.384185791015625e-07,
+    "max_rel": 6.866422336315736e-05,
+    "positions_max_abs_diff": 7.450580596923828e-09,
+    "tolerance_atol": 0.0001,
+    "tolerance_rtol": 0.001
+  },
+  "public_safe_receipt": true,
+  "real_data_accessed": false,
+  "schema": "p6da-synthetic-verification-receipt-v1",
+  "stage": "P6-D-A",
+  "targets_accessed": false,
+  "tolerances_source": "P6-D-A frozen config verification_tolerances; transductive synthetic fixture uses frozen scaler/coef/intercept/prediction tolerances; official UBM parity uses frozen baseline feature parity tolerance",
+  "verification_passed": true
+}

@@ -1,0 +1,346 @@
+{
+  "analytical_verification": {
+    "n_checks": 35,
+    "n_failures": 0,
+    "receipt": "R12B_DERIVATION_VERIFICATION.json",
+    "script": "r12_derive_verify.py",
+    "status": "PASS"
+  },
+  "authorization": "explicit researcher prompt 2026-12-23; STOP after R12; no manuscript drafting; no third-dataset execution",
+  "data_scope": {
+    "R12A_B": "public literature/repositories and synthetic fixtures only",
+    "R12C_D": "controlled synthetic features/targets; no participant data",
+    "R12E": "frozen ds007216 v1.2.0 caches/allocations and R11 frozen private/public outputs read-only; public NeuroBOLT historical aggregates only; no third dataset or new participant data",
+    "private_outputs_outside_git": true
+  },
+  "decision_criteria": {
+    "classification": "MITIGATION_SUPPORTED iff null mitigation AND known-signal preservation; NULL_CONTROL_TRADEOFF iff null mitigation but preservation fails; DIAGNOSTIC_VALID_BUT_CONTROL_INSUFFICIENT iff diagnostics valid but null mitigation fails; NOT_SUPPORTED otherwise",
+    "coverage_fixture": "fixed feature design, 600 independent target draws (i.i.d. and AR(1) phi=0.7), fixed arms; exact analytic conditional truth; participant t-CI coverage and MC CI coverage reported",
+    "diagnostic_analytic_validation": "R12B exact fixtures PASS; i.i.d.-scenario fixed-arm synthetic mean realized energy within 5% relative or 3 MC SE of analytic K_exact; correlated-target ratio >1 reported",
+    "diagnostic_rank_calibration": "fixed-arm null cells Spearman(K_train, realized energy) >= 0.80; NEC realized-energy max/min across scenarios/allocs <= 1.25 (or reported failure)",
+    "explicit_stop_after_R12": true,
+    "known_signal_preservation": "at SNR=8.0 mean Imp_NEC>0 with 95% MC CI excluding 0 in every scenario; at SNR 0.5 and 2.0 pooled retention Imp_NEC/Imp_A >= 0.75; energy_NEC>1e-6; no scenario with Imp_NEC significantly negative while Arm A positive",
+    "mc_uncertainty": "sample mean/SD/SE normal 95% CI over independent reps; paired bootstrap over rep index 10,000 seed 20261222 for arm differences/ratios; exact sign-flip for n=13 real retrospective",
+    "no_evaluation_target_dependent_control_tuning": true,
+    "no_post_outcome_tuning": true,
+    "null_mitigation": "NEC_0.05 vs A_tuned_ridge, fixed_df_0.01, fixed_df_0.05: H_null = mean over 5 primary pairs of |mean_reps I_pair|; require H_NEC <= 0.5*H_comp with paired-bootstrap 95% CI upper of H_NEC-H_comp < 0 (unless H_comp <=0.001, then H_NEC <=0.001); per-rep null significant rate reduced >=50%; mean |G| averaged over scenarios reduced"
+  },
+  "frozen_code_files": [
+    "r12_common.py",
+    "r12_engine.py",
+    "r12_derive_verify.py",
+    "r12_synthetic.py",
+    "r12_synthetic_tests.py",
+    "r12_retrospective.py",
+    "r12_freeze.py"
+  ],
+  "frozen_document_files": [
+    "R12A_NOVELTY_REVIEW.md",
+    "R12A_LITERATURE_MATRIX.csv",
+    "R12A_LITERATURE_MATRIX.json",
+    "R12B_ANALYTICAL_DERIVATIONS.md",
+    "R12B_DERIVATION_VERIFICATION.json",
+    "R12_PROTOCOL.md",
+    "R12_PRE_FREEZE_SYNTHETIC_TESTS.json"
+  ],
+  "frozen_scope_exclusions": [
+    "no new participant data/downloads/checkpoints/neural training",
+    "no third-dataset worktree/outcomes",
+    "no ACM MM modification",
+    "no manuscript drafting"
+  ],
+  "pre_freeze_synthetic_tests": {
+    "full_monte_carlo_executed": false,
+    "n_checks": 56,
+    "n_failures": 0,
+    "receipt": "R12_PRE_FREEZE_SYNTHETIC_TESTS.json",
+    "script": "r12_synthetic_tests.py",
+    "status": "PASS"
+  },
+  "readout": {
+    "arms": [
+      "A_tuned_ridge",
+      "fixed_df_0.01",
+      "fixed_df_0.05",
+      "fixed_norm_100",
+      "NEC_0.01",
+      "NEC_0.05",
+      "NEC_0.10",
+      "NEC_0.25"
+    ],
+    "centering": "train design mean; intercept unpenalized",
+    "diag_keys": [
+      "K_train",
+      "K_exact",
+      "effective_df",
+      "alpha_normalized"
+    ],
+    "fixed_df_bisection_iterations": 200,
+    "fixed_df_rho_grid": [
+      0.01,
+      0.05
+    ],
+    "fixed_df_rho_primary": 0.01,
+    "fixed_normalized_alpha_primary": 100.0,
+    "metric_keys": [
+      "nmse",
+      "energy_nmse",
+      "alignment_nmse",
+      "zero_nmse",
+      "pearson_r",
+      "r2_eval"
+    ],
+    "nec_rho0_grid": [
+      0.01,
+      0.05,
+      0.1,
+      0.25
+    ],
+    "nec_rho0_primary": 0.05,
+    "nec_target_formula": "G0 = rho0^2 * n_outer/(n_outer-1); solve G_train(alpha_norm)=G0 on inner participant folds; K_train=1/n_outer+G_train",
+    "ridge": "alpha_actual=alpha_normalized*n_fit; SVD on centered standardized design",
+    "standardization": "ddof=0, zero-variance scale=1, train-only"
+  },
+  "resource_caps": {
+    "additional_private_storage_bytes_max": 20000000000,
+    "cpu_core_hours_max": 180.0,
+    "gpu_a6000_hours_max": 4.0,
+    "max_concurrent_cpu_workers": 8,
+    "no_manuscript_drafting": true,
+    "no_new_participant_data_or_checkpoints": true,
+    "no_third_dataset_access": true,
+    "ram_gb_max": 48.0
+  },
+  "retrospective": {
+    "allocation_N": [
+      "N3",
+      "N6",
+      "N9"
+    ],
+    "allocations": 360,
+    "gates": {
+      "real_control_labels": "REAL_INTERACTION_ATTENUATED if |I_NEC|<=0.5|I_A|; REAL_INTERACTION_SIMILAR if 0.5<ratio<1.5; REAL_INTERACTION_STRENGTHENED if ratio>=1.5; sign reversal reported separately",
+      "retro_diagnostic_partial": "at least one threshold met",
+      "retro_diagnostic_supported": "Spearman(K_exact, observed R11 synth-null energy) >= 0.90 for both fixed-df C and adaptive A; Spearman(K_train, observed) >= 0.80 for at least one stratum; Pearson predicted-vs-observed N3-N9 gap across cells >= 0.80"
+    },
+    "r11_synthetic_null_arms": [
+      "A",
+      "C_rho0.01"
+    ],
+    "r11_synthetic_null_draws": 10,
+    "reps": [
+      "C1",
+      "C2",
+      "F1",
+      "F2",
+      "R1_seed11",
+      "R1_seed23",
+      "R1_seed47",
+      "R1_seed89",
+      "R1_seed137",
+      "R2_seed11",
+      "R2_seed23",
+      "R2_seed47",
+      "R2_seed89",
+      "R2_seed137"
+    ],
+    "universes": 10
+  },
+  "schema": "r12-frozen-config-v1",
+  "stage": "ICME-R12",
+  "starting_head": "3d1088a704a80b3541849a98db60aa3e4d6af1e6",
+  "synthetic": {
+    "allocations": {
+      "N3": {
+        "frames_per_participant": 120,
+        "n_participants": 3,
+        "offset": 0
+      },
+      "N9": {
+        "frames_per_participant": 40,
+        "n_participants": 9,
+        "offsets": "uniform integer 0..80 per participant"
+      }
+    },
+    "arms": [
+      "A_tuned_ridge",
+      "fixed_df_0.01",
+      "fixed_df_0.05",
+      "fixed_norm_100",
+      "NEC_0.01",
+      "NEC_0.05",
+      "NEC_0.10",
+      "NEC_0.25"
+    ],
+    "eval_participants": 13,
+    "frames_per_support": 120,
+    "known_reps": 200,
+    "known_scenarios": [
+      {
+        "name": "known_iso_p800",
+        "p": 800,
+        "phi_x": 0.0,
+        "phi_y": 0.0,
+        "rho_feat": 0.0,
+        "shift": 0.0,
+        "spectrum": "iso",
+        "spike_rank": 0,
+        "spike_strength": 0.0
+      },
+      {
+        "name": "known_pl_p800",
+        "p": 800,
+        "phi_x": 0.0,
+        "phi_y": 0.0,
+        "rho_feat": 0.9,
+        "shift": 0.0,
+        "spectrum": "powerlaw",
+        "spike_rank": 0,
+        "spike_strength": 0.0
+      },
+      {
+        "name": "known_shift_ar_pl_p800",
+        "p": 800,
+        "phi_x": 0.7,
+        "phi_y": 0.7,
+        "rho_feat": 0.9,
+        "shift": 0.7,
+        "spectrum": "powerlaw",
+        "spike_rank": 0,
+        "spike_strength": 0.0
+      }
+    ],
+    "known_signal_construction": "rank-4 signal from 4 random feature columns per rep/scenario; centered over all 22 participants/frames; scaled to exact noise-variance ratio; independent noise per SNR; AR(1) noise phi_y=0.7 for correlated known scenario",
+    "known_snr_levels": [
+      0.1,
+      0.5,
+      2.0,
+      8.0
+    ],
+    "null_reps": 600,
+    "null_scenarios": [
+      {
+        "group": "iid",
+        "name": "iso_p800_iid",
+        "p": 800,
+        "phi_x": 0.0,
+        "phi_y": 0.0,
+        "rho_feat": 0.0,
+        "shift": 0.0,
+        "spectrum": "iso",
+        "spike_rank": 0,
+        "spike_strength": 0.0
+      },
+      {
+        "group": "iid",
+        "name": "pl_p380_iid",
+        "p": 380,
+        "phi_x": 0.0,
+        "phi_y": 0.0,
+        "rho_feat": 0.9,
+        "shift": 0.0,
+        "spectrum": "powerlaw",
+        "spike_rank": 0,
+        "spike_strength": 0.0
+      },
+      {
+        "group": "iid",
+        "name": "pl_p800_iid",
+        "p": 800,
+        "phi_x": 0.0,
+        "phi_y": 0.0,
+        "rho_feat": 0.9,
+        "shift": 0.0,
+        "spectrum": "powerlaw",
+        "spike_rank": 0,
+        "spike_strength": 0.0
+      },
+      {
+        "group": "iid",
+        "name": "pl_p1140_iid",
+        "p": 1140,
+        "phi_x": 0.0,
+        "phi_y": 0.0,
+        "rho_feat": 0.9,
+        "shift": 0.0,
+        "spectrum": "powerlaw",
+        "spike_rank": 0,
+        "spike_strength": 0.0
+      },
+      {
+        "group": "iid",
+        "name": "spike_p800_iid",
+        "p": 800,
+        "phi_x": 0.0,
+        "phi_y": 0.0,
+        "rho_feat": 0.0,
+        "shift": 0.0,
+        "spectrum": "spike",
+        "spike_rank": 8,
+        "spike_strength": 8.0
+      },
+      {
+        "group": "iid",
+        "name": "shift_p800_iid",
+        "p": 800,
+        "phi_x": 0.0,
+        "phi_y": 0.0,
+        "rho_feat": 0.9,
+        "shift": 0.7,
+        "spectrum": "powerlaw",
+        "spike_rank": 0,
+        "spike_strength": 0.0
+      },
+      {
+        "group": "ar",
+        "name": "ar_iso_p800",
+        "p": 800,
+        "phi_x": 0.7,
+        "phi_y": 0.7,
+        "rho_feat": 0.0,
+        "shift": 0.0,
+        "spectrum": "iso",
+        "spike_rank": 0,
+        "spike_strength": 0.0
+      },
+      {
+        "group": "ar",
+        "name": "ar_shift_pl_p800",
+        "p": 800,
+        "phi_x": 0.7,
+        "phi_y": 0.7,
+        "rho_feat": 0.9,
+        "shift": 0.7,
+        "spectrum": "powerlaw",
+        "spike_rank": 0,
+        "spike_strength": 0.0
+      }
+    ],
+    "primary_pairs": [
+      [
+        "pl_p800_iid",
+        "iso_p800_iid"
+      ],
+      [
+        "pl_p800_iid",
+        "spike_p800_iid"
+      ],
+      [
+        "shift_p800_iid",
+        "pl_p800_iid"
+      ],
+      [
+        "pl_p380_iid",
+        "pl_p1140_iid"
+      ],
+      [
+        "ar_shift_pl_p800",
+        "ar_iso_p800"
+      ]
+    ],
+    "q_rois": 64,
+    "seed_base": 2026122301,
+    "seed_scheme": "SHA-256 of frozen labels r12-synth-feat|scenario|rep, r12-synth-target|group|rep, r12-synth-alloc|scenario|rep|alloc, r12-synth-signal|scenario|rep, r12-synth-known-noise|scenario|rep|snr",
+    "train_pool_participants": 9
+  }
+}

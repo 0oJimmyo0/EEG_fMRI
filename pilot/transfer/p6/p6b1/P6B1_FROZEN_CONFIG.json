@@ -1,0 +1,378 @@
+{
+  "schema": "p6b1-frozen-config-v1",
+  "stage": "P6-B1",
+  "phase": "SMOKE_QUALIFICATION_TASKS_0_2",
+  "title": "P6-B1 production implementation and mandatory real-data smoke gate under approved amended protocol",
+  "status": "TASKS_0_2_SMOKE_ONLY_AUTHORIZED_FULL_SCIENTIFIC_RUN_NOT_AUTHORIZED",
+  "created_date_utc": "2026-12-20",
+  "starting_commit": "2e20af3bb4ab69158841a812d0dc7db28e311770",
+  "authorization": {
+    "basis": "researcher P6-B1 prompt Tasks 0-2; explicit bounded stage transition recorded in CURRENT_STAGE.md before real-data access",
+    "scope": "Tasks 0-2 only: state recovery/authorization freeze; production extractor/cache validator/nested-CV fitter/scoring/independent replay implementation with synthetic and independent verification before real-data access; mandatory extraction/readout smoke qualification on predeclared authorized training-role scans/allocation only; STOP after smoke for researcher review",
+    "full_scientific_p6b1_execution_authorized": false,
+    "p6_c_p6_d_p7_authorized": false,
+    "cumulative_limits_include_eventual_full_run": true,
+    "resource_caps": {
+      "cpu_core_hours": 24.0,
+      "gpu_hours_a6000": 6.0,
+      "max_concurrent_a6000_gpus": 1,
+      "gpu_job_walltime_minutes": 30,
+      "peak_private_storage_bytes": 40000000000,
+      "new_payload_checkpoint_source_dependency_download_bytes": 0,
+      "neural_training_or_finetuning": false,
+      "shared_environment_modifications": 0,
+      "acmmm_modification": false,
+      "all_failed_attempts_counted": true
+    },
+    "stop_rule": "STOP after Task 2 smoke gate independent verification; do not scale to full scientific execution until separately authorized by researcher."
+  },
+  "bindings": {
+    "p6b0a_config_path": "pilot/transfer/p6/p6b0-amendment/P6B0A_FROZEN_CONFIG.json",
+    "p6b0a_config_sha256": "94118b5733d1aa03c431898f80f2f19630c9e77dbc62718316bf26e98a95cb75",
+    "p6b0a_resource_ledger_path": "pilot/transfer/p6/p6b0-amendment/P6B0A_RESOURCE_LEDGER.json",
+    "p6b0a_resource_ledger_sha256": "582805335c0c55e5f56f682aa9569a84604bff7bb3a3384795420cf0b04484f0",
+    "unchanged_allocation_manifest_path": "pilot/transfer/p6/p6b0/P6B0_ALLOCATION_MANIFEST.json",
+    "unchanged_allocation_manifest_sha256": "692ff8d12b58274d1e4c2ac905ab1c0bd8f951e79edae36676e0f6f7ae44215b",
+    "p6b0_config_sha256": "3ef118584accb3e46152afc2d6a12351edb150bb0a41ce3a47529c476f3bab92",
+    "preserved_historical_artifacts": "P6-B0/P6-B0-R/P6-B0-A/P6-A1/P5/P4/P3/P2/P1/P7-A1a artifacts read-only and preserved byte-identically; no modification of existing private runs/caches/checkpoints/raw data",
+    "source_checkpoint_environment_reuse": "reuse existing verified P6-A1 isolated envs/source checkouts/checkpoints read-only after fresh hash/version receipts; no download/install/shared-env modification; private predeclaration binds paths/hashes outside public artifacts",
+    "private_role_guard": "fresh task-local private namespace and private predeclaration/allowlist binding exact predeclared training-role scan identities, allocation slots, role split, targets scope and hashes before any real-data access; private identifiers/paths/hashes never committed"
+  },
+  "role_and_exposure_guards": {
+    "allowed_cohort": "existing 12-participant/15-training-scan NeuroBOLT discovery cohort only",
+    "allowed_role": "training role only",
+    "development_partition": "CLOSED; never read/used/selected",
+    "former_locked_test_partition": "EXPOSED and unavailable; never read/used/used for smoke/full scientific evaluation/confirmation",
+    "acmmm_isolation": "ACM MM sealed/reserved data/artifacts isolated; no modification/cross-project transfer",
+    "p7_a1a_decision": "TECHNICAL_NO_GO; P7-A1a-R/P7-A1b deferred without permanent ds003768 retirement",
+    "blocked_families": {
+      "F3_EEGPT": "blocked conditional technical gate",
+      "F4_REVE": "blocked conditional technical gate/license"
+    },
+    "extraction_target_free": true,
+    "extraction_smoke_scan_scope": "only predeclared training-role extraction scan aliases bound privately; no development/exposed-test scan/target access; extraction code paths must not import/call target loader",
+    "readout_target_scope": "only training-role targets of all scans of the nine outer-fit participants of the predeclared universe (11 scans) necessary for allocated outer frames, inner validation and evaluator-only common-reference variance; no outer-held participants target/feature access in smoke; no held-out discovery outcome claims from smoke; no target arrays persisted to disk",
+    "fail_closed_on": [
+      "unauthorized/wrong-role/development/exposed-test scan",
+      "stale/missing/invalid config/code/source/checkpoint/environment/feature/target/predeclaration receipt or hash",
+      "nonfinite/missing/duplicate/out-of-support/unknown-row feature/target/cache",
+      "role guard rejection failure",
+      "reference variance leakage into fitting/selection/PCA/df",
+      "tolerance failure or cap projection exceedance",
+      "any outcome-dependent tuning or automatic scaling beyond Tasks 0-2"
+    ],
+    "public_privacy": "public artifacts contain no participant/scan identifiers, raw signals, individual predictions, target values, private manifests/paths/hashes, credentials or checkpoints; private arrays/logs/receipts live only in task-local private namespace outside Git"
+  },
+  "preserved_claims_and_methodology": {
+    "primary_methodology_unchanged_sections": "P6-B0/P6-B0-A preserved sections: dataset/roles, support/preprocessing, representation contracts, design/allocation, readout arms/alpha/PCA, metrics/estimands unchanged; unchanged 432 allocations/100 inner partitions",
+    "statistical_decision_rule_amendment_A1": "retained exactly; DISCOVERY_COHORT_SUPPORTED_EXPLORATORY per representation iff I(1440)<=-0.01, I(720)<0, >=9/12 strictly negative B1440 participant interactions, all four B1440 outer-fold mean interactions strictly negative, no technical invalidation; all 10 contrasts/controls retained; sign-flip/Holm only assumption-conditional exploratory diagnostics not gates",
+    "claim_boundaries_A4": "bundled representation-family pipelines; pretraining-specific comparisons restricted to F1/F2 architecture-matched P6-C only subject to qualification; UBM/Brain-OF/preprocessing/licensing/overlap/external limits preserved; same-cohort discovery only, no confirmatory/FWER/causal/external claim",
+    "calibration_removal_A2": "64-frame calibration intervention removed entirely with no 52-frame substitute; P6-D remains unauthorized; primary P6-B1 501-frame methodology unchanged",
+    "matrix_counts_full_run_not_authorized": {
+      "outer_fit_configurations": 20736,
+      "inner_fit_partitions": 34992,
+      "ridge_solves_or_equivalent": 475632,
+      "base_reference": {
+        "outer_fit_configurations": 17280,
+        "inner_fit_partitions": 29808,
+        "ridge_solves_or_equivalent": 404784
+      },
+      "bridge_component": {
+        "outer_fit_configurations": 3456,
+        "inner_fit_partitions": 5184,
+        "ridge_solves_or_equivalent": 70848
+      }
+    }
+  },
+  "smoke_predeclaration": {
+    "predeclared_before_real_data_access": true,
+    "allocation_id": "u1-d00-B360-N3",
+    "allocation": {
+      "allocation_id": "u1-d00-B360-N3",
+      "universe": 1,
+      "draw": 0,
+      "budget": 360,
+      "n_participants": 3,
+      "frames_per_participant": 120,
+      "duration_seconds_per_participant": 252.0,
+      "sorted_slots": [
+        3,
+        6,
+        8
+      ],
+      "slot_segments": [
+        {
+          "slot": 3,
+          "length": 120,
+          "start": 111,
+          "end_exclusive": 231,
+          "absolute_start_frame": 144,
+          "absolute_end_frame_inclusive": 263
+        },
+        {
+          "slot": 6,
+          "length": 120,
+          "start": 150,
+          "end_exclusive": 270,
+          "absolute_start_frame": 183,
+          "absolute_end_frame_inclusive": 302
+        },
+        {
+          "slot": 8,
+          "length": 120,
+          "start": 336,
+          "end_exclusive": 456,
+          "absolute_start_frame": 369,
+          "absolute_end_frame_inclusive": 488
+        }
+      ],
+      "total_frames": 360,
+      "inner_partition_key": "u1:3-6-8",
+      "inner_fit_frames": 240,
+      "inner_validation_frames": 120
+    },
+    "inner_partition_key": "u1:3-6-8",
+    "inner_partition": {
+      "universe": 1,
+      "sorted_slots": [
+        3,
+        6,
+        8
+      ],
+      "n_participants": 3,
+      "folds": [
+        {
+          "inner_fold": 0,
+          "validation_slots": [
+            6
+          ],
+          "fit_slots": [
+            3,
+            8
+          ]
+        },
+        {
+          "inner_fold": 1,
+          "validation_slots": [
+            3
+          ],
+          "fit_slots": [
+            6,
+            8
+          ]
+        },
+        {
+          "inner_fold": 2,
+          "validation_slots": [
+            8
+          ],
+          "fit_slots": [
+            3,
+            6
+          ]
+        }
+      ],
+      "participant_disjoint": true,
+      "validation_slots_per_fold": 1,
+      "fit_slots_per_fold": 2
+    },
+    "manifest_identity_checks": {
+      "allocations_expected": 432,
+      "inner_partition_sets_expected": 100,
+      "allocation_id_exists_exactly_once": true,
+      "identical_allocation_across_representations": true
+    },
+    "smoke_scan_aliases": [
+      {
+        "alias": "smoke_1",
+        "slot": 3,
+        "role": "training-only",
+        "private_binding": "predeclared private scan/participant identity withheld from public artifact"
+      },
+      {
+        "alias": "smoke_2",
+        "slot": 6,
+        "role": "training-only",
+        "private_binding": "predeclared private scan/participant identity withheld from public artifact"
+      },
+      {
+        "alias": "smoke_3",
+        "slot": 8,
+        "role": "training-only",
+        "private_binding": "predeclared private scan/participant identity withheld from public artifact"
+      }
+    ],
+    "extraction_scope": {
+      "primary_19ch_families": [
+        "C1",
+        "C2",
+        "F1",
+        "F2",
+        "M1",
+        "M2"
+      ],
+      "supporting_global_native_variants": [
+        "C1_GLOBAL_MEAN_19CH",
+        "C2_GLOBAL_MEAN_19CH",
+        "CBRA_MOD_GLOBAL_200",
+        "LABRAM_GLOBAL_200",
+        "UBM_GLOBAL_768"
+      ],
+      "historical_26ch_bridge_families": [
+        "C1",
+        "C2",
+        "F1",
+        "F2"
+      ],
+      "minimum_required": "all six 19ch primary+supporting variants and 26ch bridge C1/C2/F1/F2 on smoke_1, plus second distinct smoke_2 for F1/F2/M1/M2; production smoke executes all three predeclared scans for all required variants to support readout allocation",
+      "target_access_in_extraction": false
+    },
+    "readout_scope": {
+      "one_predeclared_allocation": "u1-d00-B360-N3; all six 19ch primary ordered/native + supporting global/native variants plus 26ch bridge C1/C2/F1/F2",
+      "alpha_grid_extended": [
+        1e-07,
+        1e-06,
+        1e-05,
+        0.0001,
+        0.001,
+        0.01,
+        0.1,
+        1.0,
+        10.0,
+        100.0,
+        1000.0,
+        10000.0,
+        100000.0
+      ],
+      "alpha_grid_historical": [
+        1e-07,
+        1e-06,
+        1e-05,
+        0.0001,
+        0.001,
+        0.01,
+        0.1,
+        1.0,
+        10.0,
+        100.0,
+        1000.0
+      ],
+      "arm_A": "extended 13-point grid inner selection + outer refit",
+      "arm_H": "historical 11-point grid sensitivity reusing Arm A inner curves first11 points",
+      "arm_C": "fixed effective df rho=0.01 300-step bisection on fitting-partition standardized feature singular values only",
+      "pca_ranks": [
+        64,
+        128
+      ],
+      "target_scan_scope_public": "all training-role scans of the nine outer-fit participants of universe 1 (11 scans), privately bound; no outer-held/development/exposed-test scans",
+      "common_reference_variance_rule": "computed once from concatenated full 501-frame support targets of all outer-fit participant scans; evaluator-only; never passed to fitting/scaling/selection/alpha/df/PCA; perturbation leaves fits/selected alpha/df/PCA/predictions unchanged <=1e-12 while scaling NMSE inversely",
+      "no_held_out_discovery_outcome_claims": true
+    },
+    "predeclared_tolerances_from_A3_smoke_gate": {
+      "extraction_repeat_tolerances": {
+        "C1": {
+          "mode": "float64 Welch/log on float32 centered waves stored float32",
+          "repeat_exact": true,
+          "repeat_atol": 0.0,
+          "repeat_rtol": 0.0,
+          "historical26_atol": 2e-05,
+          "historical26_rtol": 0.0
+        },
+        "C2": {
+          "mode": "float64 Ledoit-Wolf/eigen/log/vectorization stored float32",
+          "repeat_exact": true,
+          "repeat_atol": 0.0,
+          "repeat_rtol": 0.0,
+          "historical26_atol": 2e-05,
+          "historical26_rtol": 0.0002
+        },
+        "F1": {
+          "mode": "CUDA autocast float16 batch16, params float32, pooled float32",
+          "repeat_atol": 0.0001,
+          "repeat_rtol": 0.001,
+          "batch_atol": 0.005,
+          "batch_rtol": 0.01,
+          "historical26_atol": 2e-05,
+          "historical26_rtol": 0.0002,
+          "official_vs_adapter_atol": 0.0001,
+          "official_vs_adapter_rtol": 0.001
+        },
+        "F2": {
+          "mode": "CUDA autocast float16 batch8, params float32, pooled float32 v3 tolerances",
+          "repeat_atol": 0.0001,
+          "repeat_rtol": 0.001,
+          "batch_atol": 0.02,
+          "batch_rtol": 0.02,
+          "historical26_atol": 0.001,
+          "historical26_rtol": 0.001,
+          "official_vs_adapter_atol": 0.0001,
+          "official_vs_adapter_rtol": 0.001
+        },
+        "M1": {
+          "mode": "float32 weights/activations no autocast; official Ampere bf16 varlen attention pinned v4 tolerances",
+          "repeat_atol": 1e-06,
+          "repeat_rtol": 1e-05,
+          "batch_atol": 0.02,
+          "batch_rtol": 0.01,
+          "pooling_ref_atol": 1e-06,
+          "pooling_ref_rtol": 1e-05
+        },
+        "M2": {
+          "mode": "deterministic float32 inference_mode no autocast",
+          "repeat_atol": 1e-06,
+          "repeat_rtol": 1e-05,
+          "batch_atol": 0.0001,
+          "batch_rtol": 0.001
+        }
+      },
+      "readout_numeric_tolerances": {
+        "scaler_mean_max_abs": 1e-10,
+        "scaler_scale_max_abs": 1e-10,
+        "coefficient_max_abs": 1e-06,
+        "intercept_max_abs": 1e-08,
+        "prediction_max_abs": 1e-05,
+        "prediction_max_rel": 1e-05,
+        "selection_curve_max_abs": 1e-06,
+        "selected_alpha": "exact equality",
+        "achieved_df_max_abs": 1e-08,
+        "arm_c_target_df_max_rel": 1e-06,
+        "alpha_normalized_max_rel": 1e-07,
+        "pca_explained_variance_ratio_max_abs": 1e-10,
+        "pca_prediction_max_abs": 1e-05,
+        "common_reference_counterfactual_fit_change_max_abs": 1e-12
+      },
+      "pca_requirements": {
+        "ranks": [
+          64,
+          128
+        ],
+        "train_only_scope": "inner scaler+PCA fit only on inner-fitting allocated observations; outer scaler+PCA refit only on allocated outer-training observations; validation/test perturbation invariant",
+        "rank_cap_rule": "fail closed if requested rank exceeds min(n_fit-1,d); ranks 64/128 feasible at minimum inner-fit rows 240 (centered rank cap 239)",
+        "explained_variance_max_abs": 1e-10,
+        "prediction_max_abs": 1e-05
+      }
+    }
+  },
+  "implementation_requirements": [
+    "production extractor/cache validator/nested-CV fitter/scoring pipeline/independent replay verifier implemented before real-data access",
+    "synthetic and independent implementation verification PASS with fresh receipt before real-data access",
+    "predeclaration private receipt and public pre-access freeze receipt before first real raw/target/feature access",
+    "official P6-A1 adapters/source/checkpoint/precision/pooling/preprocessing reused unchanged; source/checkpoint/environment identities freshly verified",
+    "exact channel/order/support/shape/dtype/finite/preprocessing/pooling/precision checks; historical 26ch bridge parity within frozen tolerances",
+    "participant-disjoint nested validation; train-only scaling/PCA; SVD reuse across all 13 alpha candidates with independent sklearn parity; fixed-df bisection correctness; common-reference denominator isolation; complete allocation/representation identity; fail-closed role/cache guards",
+    "amended A1 decision rule exact boundary tests and complete matrix accounting 20,736/34,992/475,632 verified; no full scientific fitting/scoring until separate authorization",
+    "measure actual CPU/GPU/wall/memory/storage/I/O and conservatively project full execution plus independent replay within cumulative 24 CPU-h/6 GPU-h/40 GB caps; stop if projected over caps"
+  ],
+  "deliverables": {
+    "public_dir": "pilot/transfer/p6/p6b1/",
+    "implementation_verification_report": "P6B1_IMPLEMENTATION_VERIFICATION_REPORT.md",
+    "implementation_verification_receipt": "P6B1_IMPLEMENTATION_VERIFICATION_RECEIPT.json",
+    "preaccess_freeze": "P6B1_PREACCESS_FREEZE.json",
+    "smoke_gate_report": "P6B1_SMOKE_GATE_REPORT.md",
+    "smoke_gate_receipt": "P6B1_SMOKE_GATE_RECEIPT.json",
+    "smoke_results": "P6B1_SMOKE_RESULTS.json",
+    "resource_ledger": "P6B1_RESOURCE_LEDGER.md",
+    "next_stage_proposal": "P6B1_NEXT_STAGE_PROPOSAL.md",
+    "no_private_arrays_predictions_targets_ids_or_paths_in_git": true
+  }
+}

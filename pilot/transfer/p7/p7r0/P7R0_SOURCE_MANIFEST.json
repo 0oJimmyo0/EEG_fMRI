@@ -1,0 +1,357 @@
+{
+  "schema": "p7r0-source-manifest-v1",
+  "stage": "P7-R0",
+  "created_utc": "2026-12-21",
+  "scope": "Public metadata, publications, official documentation/source code, public-safe historical records and synthetic fixtures only; no neural payload, private payload, private paths, participant identifiers or checkpoints accessed or downloaded.",
+  "repository_state": {
+    "repo": "https://github.com/0oJimmyo0/EEG_fMRI",
+    "branch": "codex/t0-transfer",
+    "pr": 3,
+    "expected_head": "f9c0bbe968837a76087ec8e63500b41039236ed5",
+    "verified_local_head": "f9c0bbe968837a76087ec8e63500b41039236ed5",
+    "verified_remote_branch_head": "f9c0bbe968837a76087ec8e63500b41039236ed5",
+    "worktree_clean_at_start": true
+  },
+  "historical_public_safe_records": {
+    "record_paths": [
+      "CURRENT_STAGE.md",
+      "MEMORY.md",
+      "AGENTS.md",
+      "PROJECT_SCOPE.md",
+      "docs/EVIDENCE_REGISTRY.md",
+      "docs/SCRIPT_REGISTRY.md",
+      "docs/RESEARCH_HISTORY.md",
+      "pilot/transfer/TRANSFER_PROGRESS.md",
+      "pilot/transfer/p4/P4B_TECHNICAL_QUALIFICATION_REPORT.md",
+      "pilot/transfer/p4/recovery/P4R_SCIENTIFIC_DECISION.md",
+      "pilot/transfer/p4/alternative/P4S0_SCIENTIFIC_DECISION.md",
+      "pilot/transfer/p7/p7a0/P7A0_SCIENTIFIC_DECISION.md",
+      "pilot/transfer/p7/p7a0/P7A0_ALLOCATION_FEASIBILITY.md",
+      "pilot/transfer/p7/p7a0/P7A0_METADATA_AUDIT.md",
+      "pilot/transfer/p7/p7a0/P7A0_PREPROCESSING_AND_MODEL_COMPATIBILITY.md",
+      "pilot/transfer/p7/p7a1a/",
+      "pilot/transfer/p6/p6b0/P6B0_RESEARCH_PLAN.md",
+      "pilot/transfer/p6/p6b0/P6B0_STATISTICAL_ANALYSIS_PLAN.md",
+      "pilot/transfer/p6/p6b0/P6B0_ALLOCATION_MANIFEST.json",
+      "pilot/transfer/p6/p6b1/P6B1_SCIENTIFIC_RESULTS.json",
+      "pilot/transfer/p6/p6c/",
+      "pilot/transfer/p6/p6d/P6DA_SCIENTIFIC_DECISION.md",
+      "pilot/transfer/p6/p6d/P6DA_EXTERNAL_REPLICATION_PROPOSAL.md"
+    ],
+    "selected_frozen_p7a1a_hashes_sha256": {
+      "p7a1a/P7A1A_FROZEN_PROTOCOL.md": "120ea5a8f375e0234d8539bbfad59af3ee3ac58b89f5fcf8fd3cf52551ef529a",
+      "p7a1a/P7A1A_CONFIG.json": "4ce5e61a35714914c4a2013469979501e9ac4d5a9e9be44f05a87ab60479c3a7",
+      "p7a1a/P7A1A_PREPROCESSING_SOURCE_AUDIT.md": "eb23936991486e21ac2756ceeed3bd10468e3a1646a85dae352cc8425f2cfc0d",
+      "p7a1a/P7A1A_SCIENTIFIC_DECISION.md": "f31fd4481ea49df62b0ab94e541d9a54b45656a0a11bde6d591472118ab40a97",
+      "p7a1a/P7A1A_PROTOCOL_AMENDMENT_V1.md": "f1751b6cf27cc5256e186057260cd3df3797deaba3e7bacd8b676aa6b4c64097",
+      "p7a1a/P7A1A_PROTOCOL_AMENDMENT_V2.md": "475912420c8ed33066dd18fb01c3415c09f512fd499b6f1896fa35fc51e12c82",
+      "p7a1a/P7A1A_PUBLIC_SUMMARY.json": "df125b4df352aefdf1fd49bc12510dd1e654b03db859776d7d1cbb0f4eda254b",
+      "p7a1a/p7a1a_process_pilot.py": "1d7a4add34620695bfb80f2ed17c789172d149d3d7621766381684c7d4603975",
+      "p7a1a/p7a1a_synthetic_tests.py": "15debffc4ae2de9abecde807d47fac0a87f0f6d631a24e06320b21f5e0222cea",
+      "p7a1a/p7a1a_independent_verify.py": "05278f7754cf5cf3c077799797953814c998d192045295290e8154dcdd807aba"
+    },
+    "note": "Historical frozen files were read only and not modified byte-for-byte; P7-A1a TECHNICAL_NO_GO preserved."
+  },
+  "official_source_code": [
+    {
+      "project": "MNE-Python",
+      "version": "1.13.2",
+      "license": "BSD-3-Clause",
+      "tag_url": "https://github.com/mne-tools/mne-python/tree/v1.13.2",
+      "docs_url": "https://mne.tools/1.13/",
+      "files": [
+        {
+          "path": "mne/preprocessing/ssp.py",
+          "url": "https://raw.githubusercontent.com/mne-tools/mne-python/v1.13.2/mne/preprocessing/ssp.py",
+          "sha256": "55e8bad88cc0c6619e5392f55de7db82c4fa4bad996da5dc55e592d0360e0ffb",
+          "used_for": "compute_proj_ecg/_compute_exg_proj defaults tmin=-0.2,tmax=0.4,n_eeg=2,l_freq=1,h_freq=35,reject default dict,average=True,avg_ref,no_proj; filter before epochs; compute_proj_evoked"
+        },
+        {
+          "path": "mne/preprocessing/ecg.py",
+          "url": "https://raw.githubusercontent.com/mne-tools/mne-python/v1.13.2/mne/preprocessing/ecg.py",
+          "sha256": "2f9cdcf2ad698cfab37d7043654c37e60e520b321c31f3a6d40eccfac30bc20a",
+          "used_for": "qrs_detector 0.5-s windowing/boundary behavior and find_ecg_events ECG filter/remapping/average pulse"
+        },
+        {
+          "path": "mne/preprocessing/_pca_obs.py",
+          "url": "https://raw.githubusercontent.com/mne-tools/mne-python/v1.13.2/mne/preprocessing/_pca_obs.py",
+          "sha256": "f44ad412d42cf6049d2dff6fbfbfc0573211e889833f23ef7c63c18433f45041",
+          "used_for": "apply_pca_obs per-channel mean + n_components PCA temporal basis over QRS epochs; OBS neural signal loss mechanism"
+        },
+        {
+          "path": "mne/preprocessing/_fmri_gradient.py",
+          "url": "https://raw.githubusercontent.com/mne-tools/mne-python/v1.13.2/mne/preprocessing/_fmri_gradient.py",
+          "sha256": "0103f5ee3690bbc9354526a27b0a166df60d498757748532e1850d733b29fc43",
+          "used_for": "GradientRemover zero template n<4 or n>=n_tr-4 edge rule; AAS implementation"
+        },
+        {
+          "path": "mne/proj.py",
+          "url": "https://raw.githubusercontent.com/mne-tools/mne-python/v1.13.2/mne/proj.py",
+          "sha256": "ee68261ef57e4601733583c273b022ada37a27ee11f20f5408fcf3ef1e526dd0",
+          "used_for": "_compute_proj SVD covariance and n_eeg spatial SSP vector/explained variance"
+        }
+      ]
+    }
+  ],
+  "primary_publications": [
+    {
+      "citation": "Allen PJ, Josephs O, Turner R. A method for removing imaging artifact from continuous EEG recorded during functional MRI. NeuroImage 12(2):230-239 (2000).",
+      "doi": "10.1006/nimg.2000.0599",
+      "verified_for": "AAS gradient artifact correction used by MNE remove_fmri_gradient_artifact"
+    },
+    {
+      "citation": "Niazy RK, Beckmann CF, Iannetti GD, Brady JM, Smith SM. Removal of FMRI environment artifacts from EEG data using optimal basis sets. NeuroImage 28(3):720-737 (2005).",
+      "doi": "10.1016/j.neuroimage.2005.06.067",
+      "pmid": "16150610",
+      "verified_for": "OBS/PCA-OBS original method"
+    },
+    {
+      "citation": "Liu Z, de Zwart JA, van Gelderen P, Kuo LW, Duyn JH. Statistical feature extraction for artifact removal from concurrent fMRI-EEG recordings. NeuroImage 59(3):2073-2087 (2012).",
+      "doi": "10.1016/j.neuroimage.2011.10.042",
+      "pmcid": "PMC3254729",
+      "verified_for": "AMRI SVD/ICA lineage; INPS definition (summed HR-multiple spectral power pre/post) and reported OBS 13.3+/-0.8, AAS 11.1+/-0.7, proposed 29.2+/-2.1"
+    },
+    {
+      "citation": "Kraljic A et al. Evaluation and comparison of most prevalent artifact reduction methods for EEG acquired simultaneously with fMRI. Frontiers in Neuroimaging (2022/2023).",
+      "doi": "10.3389/fnimg.2022.968363",
+      "pmcid": "PMC10406266",
+      "verified_for": "Method evaluation with reference EEG/spectral contrast/VEP; OBS signal-attenuation/limitations context"
+    },
+    {
+      "citation": "Gu Y et al. An orderly sequence of autonomic and neural events at transient arousal changes. NeuroImage 264:119720 (2022).",
+      "doi": "10.1016/j.neuroimage.2022.119720",
+      "pmcid": "PMC9772091",
+      "verified_for": "ds003768 acquisition/author preprocessing lineage and contamination rule"
+    },
+    {
+      "citation": "Gu Y, Sainburg T, Han F, Liu TT. Simultaneous EEG and functional MRI data during rest and sleep from humans. Data in Brief 48:109059 (2023).",
+      "doi": "10.1016/j.dib.2023.109059",
+      "pmcid": "PMC10060583",
+      "verified_for": "ds003768 dataset description/CC0/raw-only release"
+    },
+    {
+      "citation": "Meier JM, Triebkorn P, Schirner M, Ritter P. Connectomes, simultaneous EEG-fMRI resting-state data and brain simulation results from 50 healthy subjects. bioRxiv (2024/2025).",
+      "doi": "10.1101/2024.04.17.589718",
+      "verified_for": "Charite EBRAINS 50-subject acquisition: 50 healthy 18-80, 22-min resting eyes closed, TR 1.94 s, 666 volumes first 5 removed, 61-channel EEG+2 ECG+EOG 5 kHz FCz"
+    },
+    {
+      "citation": "Tsutsumi M, Kishi T, Ogawa T, Kuroda T, Kobler RJ, Kawanabe M. An EEG dataset with carbon wire loops in cognitive tasks and resting state inside and outside MR scanners. Scientific Data (2026).",
+      "doi": "10.1038/s41597-026-06734-1",
+      "pmcid": "PMC12979783",
+      "verified_for": "ATR 39 participants, 63 EEG+ECG+4 CWL, 5 kHz, Prisma rest 694 vol TR0.8 s/E647; Verio rest 222 vol TR2.5 s; access noncommercial application; BIDS"
+    },
+    {
+      "citation": "Telesford QK et al. An open-access dataset of naturalistic viewing using simultaneous EEG-fMRI. Scientific Data (2023).",
+      "doi": "10.1038/s41597-023-02458-8",
+      "pmcid": "PMC10447527",
+      "verified_for": "NATVIEW 22 participants naturalistic/rest dataset context; prior P4 infeasibility preserved"
+    },
+    {
+      "citation": "Novelli L et al. PsiConnect: Multimodal Neuroimaging of Context-Dependent Brain and Behaviour Dynamics under Psilocybin. Scientific Data (2026).",
+      "doi": "10.1038/s41597-026-07312-1",
+      "verified_for": "ds006110 dataset; ANZCTR registration records fMRI followed by separate EEG session"
+    },
+    {
+      "citation": "Deligianni F et al. Relating resting-state fMRI and EEG whole-brain connectomes across frequency bands. Frontiers in Neuroscience (2014); NODDI/Tensor PLOS ONE (2016).",
+      "doi": "10.3389/fnins.2014.00258",
+      "verified_for": "OSF dvmrb 16 adult volunteer resting-state EEG-fMRI+NODDI dataset context"
+    }
+  ],
+  "dataset_primary_sources": [
+    {
+      "id": "EBRAINS-10.25493/rsfp-ps6",
+      "doi": "10.25493/rsfp-ps6",
+      "url": "https://search.kg.ebrains.eu/instances/5f17a8ad-14ec-4242-b2c4-734187c34ee6",
+      "license": "CC BY-SA 4.0 (DataCite)",
+      "access_note": "EBRAINS instance page search snippet indicates restricted access; verify account/DUA before payload"
+    },
+    {
+      "id": "ATR-atr-EfP-2025",
+      "doi": "10.34860/atr-EfP-2025",
+      "url": "https://doi.org/10.34860/atr-EfP-2025",
+      "license": "article CC BY-NC-ND 4.0; data noncommercial use/application",
+      "access_note": "registration/email application"
+    },
+    {
+      "id": "ds005795",
+      "doi": "10.18112/openneuro.ds005795.v1.0.0",
+      "url": "https://openneuro.org/datasets/ds005795/versions/1.0.0",
+      "license": "CC0",
+      "access_note": "direct public; 34/34 subjects have rest EEG+BOLD; 300 Scanner pulses in events.tsv verified first and last subjects"
+    },
+    {
+      "id": "ds003768",
+      "doi": "10.18112/openneuro.ds003768.v1.0.13",
+      "url": "https://openneuro.org/datasets/ds003768/versions/1.0.13",
+      "license": "CC0",
+      "access_note": "direct public; P7-A1a technical pilot exposed 3 participants; TECHNICAL_NO_GO"
+    },
+    {
+      "id": "ds007216",
+      "doi": "10.18112/openneuro.ds007216.v1.2.0",
+      "url": "https://openneuro.org/datasets/ds007216/versions/1.2.0",
+      "license": "CC0",
+      "access_note": "direct public; quasi-rest ES probes+GradCPT; trigger anomalies"
+    },
+    {
+      "id": "Gallego-Rudolf",
+      "doi": "10.17632/crhybxpdy6.2",
+      "url": "https://doi.org/10.17632/crhybxpdy6.2",
+      "license": "provider CC BY 4.0 vs embedded PDDL/DOI v1 conflict",
+      "access_note": "public; raw .fdt 15/20; generic channel labels"
+    },
+    {
+      "id": "NIMH-ME-REST",
+      "doi": "10.6084/m9.figshare.28225415.v3",
+      "url": "https://doi.org/10.6084/m9.figshare.28225415.v3",
+      "license": "provider CC BY 4.0 vs API null conflict",
+      "access_note": "public; 10-11 unique participants"
+    },
+    {
+      "id": "ZENODO-15781280",
+      "doi": "10.5281/zenodo.15781280",
+      "url": "https://zenodo.org/records/15781280",
+      "license": "CC BY-NC-SA 4.0",
+      "access_note": "open; n=8"
+    },
+    {
+      "id": "NATVIEW-INDI",
+      "url": "https://fcon_1000.projects.nitrc.org/indi/retro/nat_view.html",
+      "license": "INDI/open per prior records",
+      "access_note": "prior P4 frozen eligibility failure preserved"
+    },
+    {
+      "id": "ds006040",
+      "doi": "10.18112/openneuro.ds006040.v1.0.2",
+      "url": "https://openneuro.org/datasets/ds006040/versions/1.0.2",
+      "license": "CC0",
+      "access_note": "restricted/exposed; P4-S0 NO-GO"
+    },
+    {
+      "id": "OSF-dvmrb",
+      "doi": "10.17605/OSF.IO/DVMRB",
+      "url": "https://osf.io/dvmrb/",
+      "license": "CC BY 4.0 per OSF wiki",
+      "access_note": "public zips; 16 (or 17) participants <20"
+    },
+    {
+      "id": "ds002725",
+      "doi": "10.18112/openneuro.ds002725.v1.0.0",
+      "url": "https://openneuro.org/datasets/ds002725/versions/1.0.0",
+      "license": "CC0",
+      "access_note": "public; task music transportability only; metadata/artifact-state conflict"
+    },
+    {
+      "id": "ds002739",
+      "doi": "10.18112/openneuro.ds002739.v1.0.0",
+      "url": "https://openneuro.org/datasets/ds002739/versions/1.0.0",
+      "license": "CC0",
+      "access_note": "public; task confidence; preprocessed-only"
+    },
+    {
+      "id": "ds002158",
+      "doi": "10.18112/openneuro.ds002158.v1.0.2",
+      "url": "https://openneuro.org/datasets/ds002158/versions/1.0.2",
+      "license": "CC0",
+      "access_note": "public; task/rest BOLD-only no rest EEG"
+    },
+    {
+      "id": "ds006110",
+      "doi": "10.18112/openneuro.ds006110.v1.2.2",
+      "url": "https://openneuro.org/datasets/ds006110/versions/1.2.2",
+      "license": "CC0",
+      "access_note": "separate EEG/fMRI sessions per ANZCTR; not simultaneous"
+    }
+  ],
+  "search_provenance": {
+    "date_utc": "2026-12-21",
+    "methods": [
+      {
+        "repository": "OpenNeuro GraphQL API",
+        "url": "https://openneuro.org/crn/graphql",
+        "queries": "all public datasets ordered by created descending; IDs/created fetched (1996 datasets); recent created>=2024 metadata fetched individually (976 fetched, 8 deleted/unavailable failed); filtered for modalities containing eeg and mri/bold (22 recent candidates); plus targeted dataset/readme/tree/sidecars/events queries for ds005795, ds006110, ds006525, ds005127, ds007181, ds007347, ds007353, ds005982, ds001? etc",
+        "notes": "All candidate facts checked against primary OpenNeuro metadata/tree/sidecars; no payload downloaded"
+      },
+      {
+        "repository": "NEMAR API",
+        "url": "https://api.nemar.org/datasets",
+        "queries": [
+          "fMRI",
+          "simultaneous EEG-fMRI",
+          "resting state",
+          "EEG"
+        ],
+        "notes": "top results screened; non-OpenNeuro hits were task/neurofeedback/different-modality or not resting simultaneous cohort; on007216/on003768 mirror OpenNeuro"
+      },
+      {
+        "repository": "Zenodo API",
+        "url": "https://zenodo.org/api/records",
+        "queries": [
+          "simultaneous EEG-fMRI resting",
+          "EEG-fMRI dataset resting state",
+          "simultaneous EEG fMRI public dataset",
+          "EEG fMRI rest"
+        ],
+        "notes": "candidate records 15781280, 21036622, 10470710, 3905103, 1507643 inspected via API/README; others task/derivative/no EEG"
+      },
+      {
+        "repository": "OSF API",
+        "url": "https://api.osf.io/v2/nodes/",
+        "queries": [
+          "EEG-fMRI",
+          "simultaneous EEG fMRI",
+          "EEG fMRI resting"
+        ],
+        "notes": "no new open simultaneous resting raw cohort; dvmrb=16/17 participant NODDI EEG-fMRI; PsiConnect separate EEG/fMRI; other hits study registrations/protocols/task analyses"
+      },
+      {
+        "repository": "Figshare API",
+        "url": "https://api.figshare.com/v2/articles/search",
+        "queries": [
+          "simultaneous EEG-fMRI resting state",
+          "EEG fMRI resting state dataset"
+        ],
+        "notes": "NIMH ME-REST 28225415 already known; other hits supplementary figures/clinical/task"
+      },
+      {
+        "repository": "DataCite API",
+        "url": "https://api.datacite.org/dois",
+        "queries": [
+          "simultaneous EEG-fMRI resting-state data 50 healthy subjects"
+        ],
+        "notes": "located EBRAINS DOIs 10.25493/rsfp-ps6 (raw), 10.25493/6ckf-mjs (connectomes), 10.25493/r7dj-3nq (simulations)"
+      },
+      {
+        "repository": "Primary literature/search",
+        "sources": [
+          "arXiv 2612.10634 NeuroSync-Bench (curation pointer; 8 simultaneous + 7 excluded + 8 weakly paired datasets, Table 1/6/7/8)",
+          "arXiv 2611.31194 Learning Neurovascular Codes (8 datasets list cross-check)",
+          "Nature Communications 2026 s41467-026-81133-z (confirms ds007216)",
+          "PMC/EuropePMC/PubMed/BioRxiv for Gu 2022/2023, Liu 2012, Kraljic 2022, Meier 2024/2025, Tsutsumi 2026, Telesford 2023, Novelli 2026, Schrooten 2018, etc."
+        ],
+        "notes": "secondary curation pointers were verified against primary dataset metadata/sidecars/papers before inclusion"
+      }
+    ]
+  },
+  "predicted_vs_assumption_rule": "Matrix records evidence_status and assumptions_requiring_payload for every candidate; metadata-confirmed facts are separated from assumptions requiring payload/access qualification; no dataset declared feasible solely from nominal duration/count.",
+  "synthetic_audit": {
+    "script": "pilot/transfer/p7/p7r0/p7r0_synthetic_audit.py",
+    "results": "pilot/transfer/p7/p7r0/P7R0_SYNTHETIC_AUDIT_RESULTS.json",
+    "mne_version_used": "1.13.2",
+    "scope": "synthetic data only; no participant/private payload"
+  },
+  "deliverable_files": [
+    "P7R0_TECHNICAL_AUDIT.md",
+    "P7R0_SOURCE_MANIFEST.json",
+    "P7R0_DATASET_MATRIX.csv",
+    "P7R0_REPLICATION_DESIGN.md",
+    "P7R0_STATISTICAL_FEASIBILITY.md",
+    "P7R0_VERIFICATION_RECEIPT.json",
+    "P7R0_SCIENTIFIC_DECISION.md",
+    "P7R0_NEXT_STAGE_PROPOSAL.md",
+    "P7R0_SYNTHETIC_AUDIT_RESULTS.json",
+    "p7r0_synthetic_audit.py",
+    "p7r0_verify.py"
+  ],
+  "public_safety": "Contains only public dataset identifiers/DOIs/URLs, aggregate public metadata, synthetic fixture outputs and aggregate statistical calculations. No participant identifiers, raw signals, private paths, private hashes, credentials, checkpoints or individual predictions."
+}

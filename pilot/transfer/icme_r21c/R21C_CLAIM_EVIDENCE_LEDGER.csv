@@ -1,0 +1,36 @@
+claim_id,section,manuscript_location,claim_text,source_artifact,verified_value,status
+S01,sources,prior receipt,R21B verification passed,R21B_INDEPENDENT_VERIFICATION.json,71/71,PASS
+S02,sources,prior receipt,R20C verification passed,R20C_INDEPENDENT_VERIFICATION_RECEIPT.json,30,PASS
+S03,sources,prior receipt,R12B energy derivation fixtures passed,R12B_DERIVATION_VERIFICATION.json,35/35,PASS
+S04,sources,prior receipt,R12F_B paired energy/alignment fixtures passed,R12F_B_DERIVATION_VERIFICATION.json,30/30,PASS
+M01,mathematics,main 3.3 Eq.(3); supplement S4,"Eq.(3) defines m, q, L_lambda, M_lambda, mu, Sigma and matches R12B Prop. 1",R12B_ANALYTICAL_DERIVATIONS.md,definitions and formula present,PASS
+M02,mathematics,main 3.3; supplement S4,Incorrect 'shrinkage raises null energy' statement removed; nonzero design/penalty-dependent null energy explained,R12B/R12F_B,verified,PASS
+M03,mathematics,main 3.3; supplement S4,"Fixed-design/V, target-independent-penalty assumptions and non-plug-in caveats retained",R12B/R12F_B,verified,PASS
+M04,mathematics,independent numeric fixture of Eq.(3) i.i.d. corollary,Independent matrix check: tr(L Sigma L^T)/m equals sigma^2[1/n+||M||_F^2/m] and is nonzero,derived from R12B Eq.(3); deterministic fixture,maxdiff=3.55e-15; energy=19.024370,PASS
+M05,mechanism,abstract; RQ2; Discussion,"Abstract, RQ2 and Discussion distinguish shift-invariant prediction energy from alignment-driven delta-D",R16D/R21C revision,verified,PASS
+M06,mechanism,main RQ2; Fig.3,Four-term energy/alignment decomposition matches source,R15B_OFFSET_DECOMPOSITION.csv,exact,PASS
+M07,mechanism,main RQ2; Fig.3C; supplement S4,"delta-D, delta-F1, delta-C1 means/CIs match source and all CIs cross zero",R16D_INDEPENDENT_VERIFICATION_RECEIPT.json,exact,PASS
+C01,design sensitivity,abstract; main RQ1,"30 CV-only seeds: 0/25/5 preferences, 25/30 >=95% retrospective support",R20C_DS007216_PER_SEED.csv,"{'N3': 0, 'N6': 25, 'N9': 5}",PASS
+C02,design sensitivity,abstract; RQ1; Fig.2 caption,0/9 is qualified as the original nine designs; expanded CV-only N9 remains 5/30,R16CS/R16CR/R20C,qualified,PASS
+C03,definition,main 3.2,Useful disagreement defined as distinct preferences AND both readouts passing all available allocation gates,R21C revision,present,PASS
+C04,figures,Fig.2 caption; Fig.3 caption; RQ1/RQ2,Fig.2B-C and Fig.3B captions/text reference the actual allocation designs,R21C revision,verified,PASS
+F01,figures,Figs. 2-4; R21C_FIGURE_DATA.json,Independent recomputation of plotted Fig.2-4 values matches source artifacts,FIG1_F1_ALLOC_CURVES; R20C per-seed; R16D; R19B1; R20C P6B1; synthetic CSV,exact,PASS
+F02,figures,Fig.2C; renderer; caption,Fig.2C uses 0-1 probability axis and annotations outside plot area; sorted seed alignment retained,renderer/main caption/figure data,verified,PASS
+F03,figures,Fig.4; renderer; supplement S5,"Fig.4 uses encoder names, N6/N9 direction labels, simplified legends, and offset-removal sensitivity moved to supplement",renderer/main caption/supplement S5,verified,PASS
+F04,figures,Fig.3; renderer; caption,Fig.3 design retained with simplified labels/caption,renderer/main caption,verified,PASS
+F05,figures,figures/fig1_mechanism.pdf,Figure 1 preserved byte-identically,sha256,1408a2448b8d87f6370212239e61e82aba85536476ecfe929443a81e762795f1,PASS
+F06,figures,"figures/fig2-4.{pdf,svg,png}","Figures 2-4 are vector PDF/SVG with embedded fonts, no Type 3/raster, and PNG previews",pdfinfo/pdffonts/pdfimages,verified,PASS
+T01,tables,Table 1,Table 1 shortened with ragged-right columns and no hyphenation penalty,main Table 1,verified,PASS
+T02,tables,Table 2,Table 2 retained and external-control values match R13B source,R13B_B270 summary,verified,PASS
+T03,tables,main RQ3 vs supplement S11/S12/S17,"Condition inventory, duplicates, PCA and seed IDs moved to supplement and absent from simplified main RQ3",main/supplement,verified,PASS
+W01,writing,main abstract,Abstract under 150 words (138) without internal dataset/arm/budget notation,main.tex,138,PASS
+W02,writing,RQ1-RQ3 subsection openings,Each results subsection leads with its scientific finding,main.tex,verified,PASS
+W03,writing,main 4 synthetic construction,Synthetic construction briefly explained in main and pointed to Supplement S5,main.tex,verified,PASS
+W04,writing,main Discussion/Conclusion,Conclusion gives actionable evaluation guidance,main.tex,verified,PASS
+W05,writing,main Discussion/Limitations,Audit-log language removed and all material limitations retained,main.tex,verified,PASS
+L01,layout,final PDFs,"Main 6 pages, supplement 9 pages, letter, embedded fonts, zero Type3/raster, anonymous, no internal codes",PDF metadata/pdfimages/text,"{'main': {'pages': 6, 'size': '612 x 792 pts (letter)', 'fonts_embedded': True, 'raster_images': 0, 'anonymous': True}, 'supp': {'pages': 9, 'size': '612 x 792 pts (letter)', 'fonts_embedded': True, 'raster_images': 0, 'anonymous': True}}",PASS
+L02,layout,main pages 5-6,No orphaned conclusion/limitations on page 6; Discussion/Limitations complete on page 5,main PDF text pages 5-6,verified,PASS
+L03,layout,supplement tables,Supplement tables S1-S17 present sequentially,supplement PDF text,S1-S17,PASS
+L04,build,clean temp build from workspace sources,"Clean official-template build succeeds: main 6 pages, supplement 9 pages, no overfull/undefined errors, matching PDF text",clean build,"{'issues': [], 'main_pages': 6, 'supp_pages': 9, 'main_text_matches': True, 'supp_text_matches': True}",PASS
+L05,delivery,overleaf_icme2027_r21c.zip,Overleaf-ready ZIP matches current sources and contains official extracted template plus four vector figures,ZIP manifest,verified,PASS
+L06,preservation,legacy renderer,Pre-existing user edits to render_r19a_figures.py preserved untouched,git diff render_r19a_figures.py,preserved,PASS

@@ -1,0 +1,101 @@
+{
+  "created_utc": "2026-12-20T22:56:29Z",
+  "decision": "P6D_BLOCKED_FEASIBILITY_BEFORE_REAL_DATA_EXECUTION",
+  "feasibility_projection": {
+    "exceeds_cap_before_model_load_preprocessing_scaler_and_io": true,
+    "forward_only_gpu_hours_at_best_observed": 1.1030938352501398,
+    "forward_only_minutes_at_batch8": 69.50721719403734,
+    "forward_only_minutes_at_best_observed": 66.1856301150084,
+    "forward_only_seconds_at_batch8": 4170.43303164224,
+    "forward_only_seconds_at_best_observed": 3971.1378069005036,
+    "gpu_cap_hours": 1.0,
+    "profile_jobs_already_consumed_gpu_hours": 0.028611111111111115,
+    "remaining_gpu_hours_under_cap": 0.9713888888888889,
+    "ubm_alternative_literal_protocol_feasible_within_1_gpu_hour": false
+  },
+  "frozen_recovered_scope_sha256": "c6f5178f981ec6fe198602ce5085dbc3f4b39bb9365837d7855c350010de88df",
+  "literal_ubm_alternative_frame_budget": {
+    "allocations": 192,
+    "feature_storage_bytes_float32_1536d": 3490283520,
+    "frozen_planning_feature_cache_bytes": 46172160,
+    "held_evaluation_frames": 360720,
+    "held_scans_per_universe": [
+      4,
+      4,
+      4,
+      3
+    ],
+    "total_half_windows": 1136160,
+    "total_support_frames": 568080,
+    "training_allocated_frames": 207360,
+    "universes": 4
+  },
+  "preaccess_freeze_created": false,
+  "public_safe_receipt": true,
+  "real_data_executed": false,
+  "required_researcher_decision": [
+    "Option A: increase A6000 GPU cap (e.g., >=2 GPU-hours to cover literal per-allocation UBM feature extraction plus smoke/verification) and approve per-allocation feature storage (~3.49 GB, still under 10 GB cap); retain literal frozen methodology.",
+    "Option B: explicitly authorize a clarified/reduced UBM alternative-scaler intervention (e.g., fold-level/global training-only scaler or deferred UBM sensitivity) with fresh versioned protocol/resource freeze; this is a substantive methodology change requiring explicit approval.",
+    "Option C: authorize P6-D Task1 diagnostics + clarified transductive intervention only, deferring UBM sensitivity; requires explicit scope change.",
+    "For any option: resolve transductive multi-scan pooling contract and UBM allocated-segment definition explicitly, create fresh P6-D preaccess freeze, then execute within approved caps."
+  ],
+  "resource_usage_at_blocker": {
+    "cumulative_allocated_cpu_core_hours": 0.04861111111111112,
+    "cumulative_allocated_gpu_hours": 0.028611111111111115,
+    "events_count": 4,
+    "private_storage_current_p6d_root_bytes": 10233,
+    "within_cpu_cap": true,
+    "within_gpu_cap": true,
+    "within_storage_cap": true
+  },
+  "schema": "p6d-task0-feasibility-receipt-v1",
+  "scope": "restored amended P6-B0/P6-B0-A P6-D; 1,344 outer fits (1,152 transductive_full501 + 192 UBM_fullrecord_vs_training_scaler); Task1 geometry/readout diagnostics; Task3 descriptive synthesis",
+  "stage": "P6-D",
+  "stop_boundary": "P6-D execution stopped before real-data access/preaccess freeze; P7 remains NOT AUTHORIZED; preserve P6-B1/P6-C/historical artifacts and all role/exposure boundaries.",
+  "synthetic_official_preprocessing_audit": {
+    "finding": "official UBM Processor source path and RobustScaler insertion point audited; alternative scaler requires full-record filtered/resampled base then per-allocation median/IQR, clip +-20, official encoder; literal extraction is compute/storage infeasible under caps",
+    "fixture": "19-channel 120-s 250-Hz synthetic Gaussian EEG",
+    "official_processor_output_vs_manual_full_record_filter_resample_robustscaler_clip_max_abs_diff": 4.7683716e-07,
+    "relative_diff": 1.46341e-07
+  },
+  "synthetic_official_ubm_profile": {
+    "batch_dependence_note": "Official P6-A1/P6-B1 UBM contract uses batch_frames=8 and Ampere bf16 varlen attention; increasing batch does not improve throughput materially and would alter frozen batch/precision contract.",
+    "batch_frames_128": {
+      "frames": 501,
+      "frames_per_s": 140.3569502169146,
+      "seconds": 3.569470547954552
+    },
+    "batch_frames_256": {
+      "frames": 501,
+      "frames_per_s": 139.9126844424055,
+      "seconds": 3.580804714001715
+    },
+    "batch_frames_32": {
+      "frames": 501,
+      "frames_per_s": 143.05220005532615,
+      "seconds": 3.5022180700907484
+    },
+    "batch_frames_64": {
+      "frames": 501,
+      "frames_per_s": 135.7943076022067,
+      "seconds": 3.6894035460427403
+    },
+    "batch_frames_8": {
+      "frames": 501,
+      "frames_per_s": 136.21607053507833,
+      "seconds": 3.6779801240190864
+    },
+    "device": "NVIDIA RTX A6000",
+    "input": "synthetic random half-windows 19x1600 float32",
+    "model": "UBM Base official source/checkpoint",
+    "model_load_seconds": [
+      30.339,
+      28.041
+    ]
+  },
+  "unresolved_implementation_contracts": [
+    "transductive_full501: per-evaluation-scan scaler vs one model per allocation across multi-scan outer-held folds (4/4/4/3 scans); per-scan normalization implies 4,320 refits/models, not frozen 1,152, while one model per allocation requires unspecified pooling/aggregation of held scans",
+    "UBM alternative scaler: exact definition of allocated outer-training EEG samples (concatenated overlapping half-windows vs deduplicated contiguous sample union vs segment spans) not resolved in frozen text; affects scaler statistics",
+    "frozen P6-D resource ledger 46,172,160 B single feature cache is inconsistent with literal per-allocation 3,490,283,520 B feature storage needed for independent replay; resource increase/decision required"
+  ]
+}

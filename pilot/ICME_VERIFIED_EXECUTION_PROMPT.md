@@ -1,5 +1,9 @@
 # ICME — verified backbone controls and target-side diagnostic
 
+> **R0 historical label (2026-12-18):** Historical "active next batch"
+> instruction, not current authorization/scope. See `../CURRENT_STAGE.md`,
+> `../PROJECT_SCOPE.md`, `../docs/LEGACY_INDEX.md`.
+
 Active next batch: CBraMod controls only, following CBRAMOD_BASELINE_PLAN.md. Later batches require review. Read BASELINE_FIRST_WORKFLOW.md, BASELINE_UNEBOLT_REPORT.md, ICME_INNOVATION_CANDIDATES.md and FAST_TRACK.md. The primary research question is cross-modal predictability and paired-data efficiency, not a repeat of our ICASSP/TMLR adapter studies.
 
 ## Fixed scientific contract

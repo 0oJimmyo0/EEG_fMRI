@@ -1,0 +1,66 @@
+# ICME-R12F-A — Statistical Estimands, Literature Review and Shared Allocation Audit
+
+**Stage:** ICME-R12F-A. **Starting verified HEAD:** `7d09139a4ccd0ca93ece903775523ddc0bb82e23` on `codex/t0-transfer` (PR #3). **Scope:** primary methodological literature review, exact R12 coverage-estimand audit, allocation-seed audit of frozen `r12_synthetic.py`, and specification of an additive shared-manifest synthetic sensitivity. No R12 frozen file is modified; no ds007216 outcome was used to choose thresholds or methods.
+
+## 1. Primary methodological literature reviewed
+
+| ID | Source | Venue/year | Key point relevant to R12F |
+|---|---|---|---|
+| M1 | Bates, Hastie & Tibshirani, *Cross-validation: What does it estimate and how well does it do it?* | JASA 2024, 119(546):1434–1445; arXiv:2104.00673 | For OLS and broad error estimators, CV estimates the **average prediction error of models trained on random training sets of the same size**, not the conditional error of the particular fitted model. Standard CV intervals can have coverage far below nominal; nested CV targets conditional error. Distinguishes algorithmic/training-set estimand from a fixed-fit error. |
+| M2 | Nadeau & Bengio, *Inference for the Generalization Error* | Machine Learning 2003, 52:239–281 | Ordinary resampled/paired t-tests ignore variability across random training sets and correlations between overlapping train/test splits; proposes variance corrections (corrected resampled t-test) for comparing learning algorithms. |
+| M3 | Atanasov, Zavatone-Veth & Pehlevan, *Risk and cross validation in ridge regression with correlated samples* | ICML 2025, PMLR 267:1887–1930; arXiv:2408.04607 | Sharp high-dimensional risk of Ridge with arbitrary sample correlations; ordinary GCV misestimates out-of-sample risk; noise/covariate correlation structure matters; CorrGCV uses correlation structure (code released at GitHub `Pehlevan-Group/S_transform`). Supports covariance-aware risk accounting rather than iid formulas. |
+| M4 | Efron, *Estimating the error rate of a prediction rule: improvement on cross-validation* | JASA 1983, 78(382):316–331 | Classical optimism/apparent-error and conditional-vs-unconditional prediction-error distinctions; motivates explicit estimand identification. |
+| M5 | Saravanan, Berman & Sober, *Application of the hierarchical bootstrap to multi-level data in neuroscience* | arXiv:2007.07797 (2020) / PMC | Neuroscience observations are hierarchically nested (e.g., participants → trials/frames); naive participant/frame resampling treats dependent observations as independent. Hierarchical bootstrap resamples levels appropriately. |
+| M6 | Field & Welsh, *Bootstrapping clustered data* | JRSS-B 2007, 69:369–390 | Naive resampling for clustered observations is inconsistent; cluster-aware/hierarchical resampling needed for valid uncertainty under within-cluster correlation. |
+| M7 | Imhof, *Computing the distribution of quadratic forms in normal variables* | Biometrika 1961, 48:419–426 | Exact CDF of Gaussian quadratic forms via characteristic-function inversion; underpins Gaussian quadratic-form null distributions and shows they are generally non-Gaussian/weighted chi-square mixtures. |
+| M8 | Theiler, Eubank, Longtin, Galdrikian & Farmer, *Testing for nonlinearity in time series: the method of surrogate data* | Physica D 1992, 58:77–94 | Surrogate-data hypothesis testing: construct ensembles matching specified linear/spectral structure while destroying the tested structure; choice of null statistic/constraint is essential. |
+| M9 | Prichard & Theiler, *Generating surrogate data for time series with several simultaneously measured variables* | Physical Review Letters 1994, 73:951 | Multivariate Fourier phase randomization using shared phases across channels preserves univariate autocorrelations and cross-channel correlations/dependence; required for multi-ROI targets. |
+| M10 | Ebisuzaki, *A method to estimate the statistical significance of a correlation when the data are serially correlated* | Journal of Climate 1997, 10:2147–2153 | Fourier phase-randomization null preserves power spectrum/autocorrelation for significance testing of serially correlated series; finite-sample linear edge properties are not exact. |
+| M11 | Lancaster, Iatsenko, Pidde, Ticcinelli & Stefanovska, *Surrogate data for hypothesis testing of physical systems* | Physics Reports 2018, 748:1–60 | Comprehensive treatment of Fourier/phase surrogates, assumptions, finite-sample and nonstationarity/edge limitations, and need to state which structure is preserved vs destroyed. |
+| M12 | Hsu, Kakade & Zhang, *Random design analysis of Ridge regression* | Foundations of Computational Mathematics 2014, 14:569–600 | Random-design Ridge risk depends on covariance/design spectrum; context for conditional/random-X risk distinction. |
+| M13 | Luan, Lee & Zhu, *Predictive Model Degrees of Freedom in Linear Regression* | arXiv:2106.15682 (2021) | Predictive complexity/test-point-dependent risk; reinforces that in-sample df or scalar complexity is not a full predictive-risk description. |
+
+**Synthesis for R12F.** R12's 12.3% coverage result is not evidence for a single vague “participant uncertainty”; it is evidence that a participant-level interval is being used for a different estimand under shared training data. Four estimands must be separated: (i) fixed fitted-model evaluation-participant uncertainty, (ii) fixed-design training-target uncertainty, (iii) training-participant resampling uncertainty, and (iv) joint training/evaluation population uncertainty. Literature M1–M3/M7/M8–M11 shows that the null distribution of paired interactions is a dependent Gaussian quadratic-form/bilinear-form distribution with nonzero possible mean and covariance, and that surrogate construction must preserve the right structure (spectra, cross-ROI dependence, participant blocks) while breaking the tested association.
+
+## 2. Exact audit of the R12 12.3% coverage fixture
+
+Frozen implementation audited: `pilot/transfer/icme_r12/r12_coverage.py`; 600 draws per target model; feature geometry fixed (`shift_p800_iid` scenario seed `2026122399`); fixed N3/N9 allocation seeds (`r12-coverage-alloc|alloc`); fixed arms `fixed_df_0.01`, `fixed_df_0.05`, `fixed_norm_100`, `NEC_0.05`; no Arm A/CV refitting; target models iid and AR(1) `phi_y=0.7`; V fixed to 1; metric is **prediction energy only**.
+
+**What varies:** the training-target matrix `Y_train` (600 independent draws per model; predictions use training targets only; evaluation targets are never generated/used for this energy metric).
+**What is held fixed:** feature matrices, participant identities/roles, allocation segments/folds, penalty, evaluation-participant feature set, and V=1.
+**Truth in the fixture:** for each fixed evaluation participant p, `K_p = mean_t E[P_p^2]` under the fixed operator and target covariance; truth reported is `mean_p K_p` (i.e., conditional on the fixed design/features/penalty, expected over training targets, averaged over the fixed 13 evaluation-participant feature sets).
+**Interval evaluated:** at each training-target draw, an ordinary 95% participant-t interval across the 13 fixed evaluation participants' realized energy values, checked against fixed truth `mean_p K_p`. Coverage across 600 draws was 2.5–35% (mean 12.3%).
+
+**Estimand classification:**
+
+| Estimand | Addressed by R12 fixture? | Explanation |
+|---|---|---|
+| 1. Fixed fitted-model evaluation-participant uncertainty | **No (not its target)** | The fitted operator/model changes on every target draw; the fixture never holds one fitted model fixed while resampling evaluation participants/targets. Evaluation feature values are fixed; evaluation targets are not used for energy. Participant variation enters only as the denominator of a t-interval, not as an independent resampling distribution with fixed truth. |
+| 2. Fixed-design training-target uncertainty | **Yes as target, but interval invalid** | Truth is `mean_p E_{Y_train}[energy_p | fixed X, allocation, penalty, V]`; the 600 draws vary training targets with design fixed. The estimator `mean_p energy_p` is unbiased for this truth (mean bias tiny in fixture), but its sampling variance is driven by shared `Y_train` quadratic forms across participants; the participant-t width reflects between-participant feature dispersion at fixed `Y_train`, not training-target variance. Hence coverage fails despite small Monte Carlo mean bias. |
+| 3. Training-participant resampling uncertainty | **No** | Training participants/slots and their feature matrices are fixed; no participant/cohort/universal resampling occurs. |
+| 4. Joint training/evaluation population uncertainty | **No** | Neither training nor evaluation feature/participant populations are resampled; only training target noise varies with fixed features/participants. |
+
+**Interpretation clarification (additive, preserving the historical 12.3% finding):** the R12 coverage fixture demonstrates that a participant-level t-interval is not a valid interval for the fixed-design training-target expectation of prediction energy when participants share the same training-target realization. It does **not** estimate coverage for a fixed-fitted-model evaluation-participant population interval, a training-cohort resampling interval, or a joint population interval. R12F-C evaluates these estimands separately and reports matched ground truths; R12's original files and 12.3% result remain unchanged.
+
+## 3. Audit of scenario-dependent allocation seeds in frozen `r12_synthetic.py`
+
+Audited seed usages in `pilot/transfer/icme_r12/r12_synthetic.py`:
+
+- Feature draw: `rng(r12-synth-feat|<scenario>|<rep>)` — scenario-specific.
+- Null target draw: `rng(r12-synth-target|<group>|<rep>)` — shared across scenarios in the same target group (`iid` group: `iso_p800_iid`, `pl_p380_iid`, `pl_p800_iid`, `pl_p1140_iid`, `spike_p800_iid`, `shift_p800_iid`; `ar` group: `ar_iso_p800`, `ar_shift_pl_p800`). Thus primary pair targets are paired within group.
+- Allocation seed in `_null_task`: `rng(r12-synth-alloc|<scenario>|<rep>|<alloc>)` — **scenario-specific**. Consequently for the same repetition and target group, each representation scenario receives a **different** N3 participant subset (via `rng.choice(9,3)`), **different** N9 temporal offsets (`rng.integers(0,81,size=9)`), and **different** inner-fold permutations (fold seed is `seed_alloc ^ const`). Features also differ by scenario seed.
+- Known-signal task: feature, signal-column/loading, allocation and noise seeds are all scenario-specific (noise additionally SNR-specific); within one scenario/rep, arms and SNRs reuse the same feature cache/allocation/target-geometry construction, but representation comparisons across scenarios do not share allocations/folds.
+- Coverage fixture: single fixed feature design and shared allocation seed across the iid/AR target models; it was not a multi-representation comparison.
+
+**Contract comparison with R10/R11 real data:** the frozen R10/R11 contract uses one universal allocation manifest and one deterministic inner-fold partition per universe/allocated participant set for **all 14 representations, arms and seeds**; targets and supports are the same participant rows. Therefore R12's representation-interaction `I = G_r - G_ref` in the synthetic experiment confounded representation geometry with different participant subsets, temporal offsets, inner folds and (across target groups) target models, even though targets were shared within group. This is a valid limitation of R12C's original paired synthetic interaction interpretation; it does not change R12's frozen negative results, and it motivates the additive shared-manifest sensitivity.
+
+## 4. Shared-manifest synthetic sensitivity (predeclared in R12F protocol; executed post-freeze)
+
+An additive script will rerun the R12 null scenarios with identical feature and target seeds to R12 where possible, but with a **common allocation manifest per repetition shared by all scenarios**: identical N3 participant subset, N9 per-participant offsets, inner folds, and shared target draws within group. This matches the R10/R11 contract for participant IDs, offsets, folds and targets across representations; scenario-specific feature geometry remains the representation difference. Comparisons will report:
+
+- original vs shared-manifest mean allocation gains `G`, paired representation interactions `I`, energy/alignment components, and paired differences with Monte Carlo uncertainty;
+- sign/reversal rates (including readout reversal vs Arm A and original-vs-shared sign disagreement);
+- rejection rates for `I=0` and **calibrated rejection/false-positive rates relative to the correctly specified nonzero null interaction** (using the null distribution's nonzero expectation, not zero);
+- explicit distinction that rejecting `I=0` when the correct null interaction is nonzero is not a false positive, while participant-t rejection centered at the correct nonzero null or coverage failure is the relevant miscalibration.
+
+Results will be reported in `R12F_A_SHARED_MANIFEST_RESULTS.md` after the frozen experiment and independent verification.

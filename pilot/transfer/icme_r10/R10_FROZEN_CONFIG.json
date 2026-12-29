@@ -1,0 +1,396 @@
+{
+  "allocation": {
+    "N_participants": [
+      3,
+      6,
+      9
+    ],
+    "draws": 12,
+    "frames_per_participant": [
+      120,
+      60,
+      40
+    ],
+    "inner_partition": {
+      "fit_fraction": "2/3",
+      "folds": 3,
+      "hash_to_uint64": "sha256(payload)[:8] big-endian -> numpy.random.default_rng -> permutation(0..N-1); split contiguous chunks",
+      "identical_across_representations_arms": true,
+      "participant_disjoint": true,
+      "seed_payload": "r10-inner3|20261222|<universe>|<pipe-joined sorted allocated private participant IDs>",
+      "tie_rule": "lowest numeric normalized alpha",
+      "validation_fraction": "1/3"
+    },
+    "per_representation_identical": true,
+    "source": "frozen R9B_ALLOCATION_MANIFEST_PRIVATE.json B360 only",
+    "total_frames_per_condition": 360,
+    "universes": 10
+  },
+  "authorization": {
+    "no_new_participant_payload": true,
+    "prohibited": [
+      "B720",
+      "S1-only experiment",
+      "additional datasets",
+      "model fine-tuning",
+      "new architectures",
+      "checkpoint downloads",
+      "R11",
+      "manuscript drafting",
+      "post-outcome methodology changes"
+    ],
+    "scope": "R10 prospective external replication on ds007216 only; B360 primary only; N3/N6/N9; C1/C2/F1/F2/R1(five seeds)/R2(five seeds); Arms A/H/C primary+alternative readouts; mandatory controls; independent verification; STOP after R10.",
+    "sealed_eval_access_requires_freeze_commit": true
+  },
+  "created_utc": "2026-12-22T22:54:06Z",
+  "dataset": {
+    "commit": "b39a218f49dc980913abcb28a841987014b07832",
+    "dataset": "ds007216",
+    "doi": "10.18112/openneuro.ds007216.v1.2.0",
+    "license": "CC0",
+    "version": "1.2.0"
+  },
+  "input_contract": {
+    "channels_19_order": [
+      "Fp1",
+      "Fp2",
+      "F7",
+      "F3",
+      "Fz",
+      "F4",
+      "F8",
+      "T7",
+      "C3",
+      "Cz",
+      "C4",
+      "T8",
+      "P7",
+      "P3",
+      "Pz",
+      "P4",
+      "P8",
+      "O1",
+      "O2"
+    ],
+    "channels_19_order_sha256": "50c49bb20831dbf67efa6e5b4280412edd43c5051ce609908f65330a6a091dd4",
+    "highpass": "P6-A1 Track-A full-record MNE filter_data(200Hz,0.5Hz,None) on R9B 200Hz derivative cache before centering",
+    "history_samples": 3200,
+    "history_semantics": "16-s [t-3200,t) at 200 Hz; P6-A1 inclusive 3201-sample mean centering retaining 3200 samples, sample t enters centering mean only",
+    "nuisance_design_columns": 33,
+    "reference_variance": "per universe u and ROI: ddof=0 variance over 9 outer-fit training-core participants x 120 full B360 support frames of residualized target; evaluator-only, never used in fit/selection",
+    "sampling_hz": 200.0,
+    "target": "R9B frozen residualized DiFuMo-64 target at frozen B360 support; 120x64; no target refit",
+    "units": "uV; F1/F2/R1/R2 adapter divides by 100 once; C1/C2 use uV waves directly"
+  },
+  "metrics": {
+    "common_reference_formula": "per eval participant/universe/draw/N/arm: mean_{ROI} [mean_{120 frames}(y-pred)^2 / Var_{u,ROI}]",
+    "nmse_decomposition": "MSE=(mu_y-mu_p)^2+(sd_y-sd_p)^2+2*(sd_y*sd_p-cov); closure tolerance 1e-8 per scan/ROI",
+    "null_predictors": [
+      "zero",
+      "training-core full-support ROI mean predictor"
+    ],
+    "orientation": "NMSE lower better; Pearson r and R2 higher better; G_r = NMSE(N3)-NMSE(N9); I_r=G_r-G_ref; signs preserved explicitly",
+    "primary": "common_reference_nmse",
+    "secondary": [
+      "raw_mse",
+      "pearson_r",
+      "r2_eval",
+      "bias_signed",
+      "prediction_variance",
+      "target_variance",
+      "calibration_slope",
+      "calibration_intercept",
+      "bias_sq_nmse",
+      "scale_nmse",
+      "corr_nmse"
+    ]
+  },
+  "preoutcome_code_files": [
+    "r10_common.py",
+    "r10_task1_audit.py",
+    "r10_extract.py",
+    "r10_readout_lib.py",
+    "r10_stats.py",
+    "r10_run_matrix.py",
+    "r10_analyze.py",
+    "r10_synthetic_tests.py",
+    "r10_freeze.py"
+  ],
+  "public_private_boundary": {
+    "private_root_outside_git": true,
+    "public": "aggregate counts/metrics, anonymized contrast summaries, protocols/configs/verifier receipts; no participant IDs/private paths/private hashes/predictions/raw signals/checkpoints"
+  },
+  "r9b_reference": {
+    "B360_eligible": 23,
+    "N3_N6_N9_frames_per_participant": [
+      120,
+      60,
+      40
+    ],
+    "N3_N6_N9_participants": [
+      3,
+      6,
+      9
+    ],
+    "amendments": [
+      "PROTOCOL_AMENDMENT_V1.md",
+      "PROTOCOL_AMENDMENT_V2.md",
+      "PROTOCOL_AMENDMENT_V3.md"
+    ],
+    "common_evaluation_support_across_conditions": true,
+    "documentation_discrepancy": "FINAL_R9B_REPORT.md 'evaluation and all roles' pilot phrase overstates actual protocol/manifests; pilots are training-core, outside evaluation; preserved without rewriting R9B.",
+    "draws_per_universe": 12,
+    "identical_allocation_manifest_across_representations": true,
+    "pilot_aliases_in_training_core": 2,
+    "pilot_aliases_in_untouched_eval": 0,
+    "protocol": "EXTERNAL_EXPERIMENT_PROTOCOL_V1.md",
+    "support_frames": 120,
+    "training_core": 10,
+    "universes": 10,
+    "untouched_evaluation": 13
+  },
+  "random_control_plan": {
+    "R1": {
+      "architecture": "F1",
+      "construction": "P6-C clean CPU construction after exact RNG seed order; no checkpoint load; no pretrained parameter leakage; state fingerprints from P6-C qualification verified",
+      "required": true,
+      "seeds": [
+        11,
+        23,
+        47,
+        89,
+        137
+      ]
+    },
+    "R2": {
+      "architecture": "F2",
+      "included_in_frozen_R10": true,
+      "inclusion_basis": "P6-C architecture already qualified; synthetic/GPU smoke and fingerprint/source verification PASS; GPU/CPU/storage costs negligible within R10 caps; included before external outcome access",
+      "no_tokenizer_leakage": true,
+      "required": false,
+      "seeds": [
+        11,
+        23,
+        47,
+        89,
+        137
+      ]
+    },
+    "all_seeds_reported": true,
+    "seed_selection": false,
+    "seeds_are_participants": false
+  },
+  "readout_arms": {
+    "A": {
+      "inner": "3-fold participant-grouped nested selection, mean validation participant/ROI-macro NMSE scaled by inner-fit target variance",
+      "outer": "refit on all 360 allocated rows",
+      "role": "primary"
+    },
+    "C": {
+      "mapping": "300-step bisection on fitting-partition standardized singular values, intercept excluded",
+      "no_inner_selection": true,
+      "rho": 0.01,
+      "role": "prespecified matched-complexity control",
+      "target_df": "0.01*n_fit"
+    },
+    "H": {
+      "inner": "Arm A inner curves restricted to historical 11-point grid",
+      "outer": "refit at selected historical alpha",
+      "role": "prespecified sensitivity"
+    },
+    "alpha_grid_extended": [
+      1e-07,
+      1e-06,
+      1e-05,
+      0.0001,
+      0.001,
+      0.01,
+      0.1,
+      1.0,
+      10.0,
+      100.0,
+      1000.0,
+      10000.0,
+      100000.0
+    ],
+    "alpha_grid_historical": [
+      1e-07,
+      1e-06,
+      1e-05,
+      0.0001,
+      0.001,
+      0.01,
+      0.1,
+      1.0,
+      10.0,
+      100.0,
+      1000.0
+    ],
+    "pca_or_global_variants_in_R10": false,
+    "primitive": "multi-output Ridge sklearn semantics solver=svd fit_intercept=True; train-only StandardScaler-equivalent mean/ddof=0 scale with zero-var scale=1; float64; alpha_actual=alpha_normalized*n_fit"
+  },
+  "representations": {
+    "C1": {
+      "checkpoint": null,
+      "dimension": 380,
+      "source": "historical verified P6-A1 conventional extractor (p6a1_data/p6a1_conventional)"
+    },
+    "C2": {
+      "checkpoint": null,
+      "dimension": 1140,
+      "source": "historical verified P6-A1 conventional extractor (p6a1_data/p6a1_conventional)"
+    },
+    "F1": {
+      "checkpoint": "pretrained_weights.pth",
+      "checkpoint_bytes": 19775842,
+      "checkpoint_sha256": "0792cb808c14e6b7a2bb2ce1dff379bc47bc54c49a779825bdfeb33bf8157178",
+      "dimension": 800,
+      "loaded_state_sha256": "077f9978a7d372ca912221925a84956eacbdea6c9336af5fa6f250901aefe438",
+      "source_file": "models/cbramod.py",
+      "source_file_sha256": "caa7c5a0e4acd488a6f625b56f7b54dc4e7190d6b68ef5b76dff2cef86874a14",
+      "source_repo": "https://github.com/wjq-learning/CBraMod",
+      "source_revision": "b9e961003214326972c567eff390e75b0287e32a"
+    },
+    "F2": {
+      "checkpoint": "labram-base.pth",
+      "checkpoint_bytes": 96612769,
+      "checkpoint_sha256": "7c50583826afac76c4ab18f43d958df40496c8229accc09ed6a227c9bb57c37c",
+      "dimension": 800,
+      "f02_state_fingerprint_sha256": "f4c39e984c0df024fce3d77ca148f5611a8ea4a8e19c731d3a3e43cd59af0173",
+      "loaded_state_sha256": "f5e9baef0fb4ad2b3867b89d0f2e1a945b5cb7e5159d4860b995fa80472ddc36",
+      "readme_sha256": "e5f410f36a9f97601dfef910958ed7a605f35b4ad1cae3d1d93793e61a17ba40",
+      "source_file": "modeling_finetune.py",
+      "source_file_sha256": "7b3514c9a661ebd417a2dd9834a9f2fab0a2e518c8212c73ebebaaa165c29d88",
+      "source_repo": "https://github.com/935963004/LaBraM",
+      "source_revision": "c431221e6cfd23dbfa9950e0180682fb322b0548"
+    },
+    "R1": {
+      "architecture": "F1",
+      "dimension": 800,
+      "key_layout_sha256": "5586815f35ea86926369fad144d7812662e15907f309b141a606fd3bc4609334",
+      "seeds": [
+        11,
+        23,
+        47,
+        89,
+        137
+      ],
+      "state_fingerprints_sha256": {
+        "11": "c565ab583dacf5d99206d46994935f6a502af1196e143cdef33ebe9da38e0ae3",
+        "137": "475e5c43de260bfb2fdb665c07694a7eac1d8a55a218843588ecdc4b4a18c62d",
+        "23": "bc349fd0aac91574c2aec7dc7e19f3a9b9e5f6330c2f5f3c25c4687e82f31782",
+        "47": "6be5425b829c172000fa242be61a7f01bed0ed0d5c1585b7c543ad3503f9520c",
+        "89": "459bbaf617976749612cd8fc6760f13aa78798ba3ee54b4b523b3ccf23a90833"
+      }
+    },
+    "R2": {
+      "architecture": "F2",
+      "dimension": 800,
+      "key_layout_sha256": "d7b4b6a0285792b99f3c44f654a986a4d4129f3985a13f8a4674eaf2a8cf17fd",
+      "seeds": [
+        11,
+        23,
+        47,
+        89,
+        137
+      ],
+      "state_fingerprints_sha256": {
+        "11": "c5355b04cbc998e2f7664e497eb37c92a4f127868d1b4d625cc0dac6c0f73cd9",
+        "137": "98a1e9e7509785fbae39ad98ed562fd021e11e0a885e3b9d4c098e5da5802dc3",
+        "23": "5eff0ccc2c4f0da65812a25f4cbf2d09a8f07f6bcff0803cc371f1c447fd6b65",
+        "47": "4732f948e80fea8a1af2d332efc1c0fa4826c15fadc9db9ad1b2260fe4c3fdf1",
+        "89": "03e2854b82b993d05a79e5f4b5eb5f75135199634bf33c153b7802a0f6c6d97a"
+      }
+    }
+  },
+  "resource_plan": {
+    "caps": {
+      "additional_private_storage_bytes_max": 30000000000,
+      "aggregate_gpu_hours_max": 12.0,
+      "cpu_core_hours_max": 150.0,
+      "max_concurrent_a6000_gpus": 2,
+      "max_concurrent_cpu_workers": 8,
+      "new_checkpoint_downloads": 0,
+      "new_participant_payload_bytes": 0,
+      "ram_gb_max": 64.0
+    },
+    "failed_attempts_preserved_and_counted": true,
+    "preflight_measured_smoke": {
+      "projected_full_extraction": "\u22480.1 GPU-h, \u22480.1 CPU-h, feature caches <0.2 GB",
+      "projected_private_storage": "<=15 GB including main+2 shift prediction arrays, features, metadata, receipts",
+      "projected_readout_and_shifts": "<=35 conservative CPU-h, <=8 workers",
+      "training_core_conventional": "10 participants/120 frames C1+C2 13.7 s wall",
+      "training_core_f1f2_gpu": "10 participants F1+F2 11.2 s wall / 9.2 s GPU, A6000, repeat exact",
+      "training_core_r1_gpu": "5 seeds 15.3 s wall / 13.4 s GPU",
+      "training_core_r2_gpu": "5 seeds 20.9 s wall / 18.9 s GPU"
+    },
+    "stop_if_caps_threatened": true
+  },
+  "robustness_controls": {
+    "LOO": "training-universe/core LOO effects (10) and leave-one-universe-out; evaluation-participant LOO direction stability; descriptive",
+    "decomposition_and_calibration": "prediction variance, target variance, shrinkage slope/intercept, signed bias, bias2/scale/correlation NMSE decomposition and additive primary interaction decomposition",
+    "matched_random": "J_G, J_I vs C1, per-seed J, leave-one-seed-out, all seeds; no seed selection",
+    "nuisance_only": "cross-universe OLS using frozen 33-column nuisance design predicting residualized and raw targets; in-sample raw/residual nuisance R2 and residual covariance audit",
+    "period_composition": {
+      "labels": [
+        "frame_probe",
+        "frame_response",
+        "frame_transition",
+        "frame_fixation_only",
+        "hist_fixation_only"
+      ],
+      "scope": "all support frames and N3/N6/N9 allocations; role aggregates"
+    },
+    "reference_sensitivity": "I vs C1 and I vs C2 for all reporting reps; complete pairwise contrasts among 14 individual representations for Arms A/H/C and N3-N9/N3-N6/N6-N9",
+    "temporal_shift": {
+      "offsets_frames": [
+        30,
+        60
+      ],
+      "operation": "cyclic within-support shift shifted[j]=original[(j-K) mod 120] applied to training and eval features within each participant's frozen support; targets/allocations unchanged; Arm A all 14 reps/10 universes/12 draws/N3-N6-N9",
+      "verification": "bijection, single boundary wrap, equal support/frame counts, no train/test contamination, features changed; empirical null reported descriptively, never used for tuning"
+    }
+  },
+  "schema": "r10-frozen-config-v1",
+  "stage": "ICME-R10",
+  "starting_commit": "12559abefedff85a364c05bf10e3a18ac554478b",
+  "statistical_analysis": {
+    "assumptions": [
+      "independent evaluation participants",
+      "approximately symmetric/normal participant-level contrasts for paired t",
+      "symmetric null for sign-flip diagnostic",
+      "conditional on frozen 10-core training pool/10 overlapping universes/12 draws; not training-population uncertainty"
+    ],
+    "bootstrap": {
+      "replicates": 10000,
+      "seed": 20261222,
+      "type": "participant percentile 95% CI"
+    },
+    "classification_rules": {
+      "C1_baseline_dependence": "REFERENCE_ROBUST_NEGATIVE if F1 vs C1 and vs C2 both negative significant; C1_REFERENCE_DEPENDENT if exactly one significant or opposite signs; else REFERENCE_INCONCLUSIVE",
+      "absolute_predictive_validity": "SUPPORTED iff Arm A B360 F1 and C1 at N3,N9 have mean common-ref NMSE<1, 95%CI upper<1, and paired difference vs both zero and training-mean null has mean<0 and 95%CI upper<0; INCONCLUSIVE if some evidence; else NOT_SUPPORTED",
+      "allocation_replication": "SUPPORTED iff I_F1C1 mean<0, 95%CI upper<0, p<0.05, >=9/13 negative, zero eval-LOO sign reversal; CONTRADICTORY_OPPOSITE_DIRECTION iff positive with CI lower>0,p<0.05,>=9/13 positive; else INCONCLUSIVE",
+      "implementation_correctness": "PASS only after fresh independent verification; else TECHNICALLY_INVALID",
+      "pretraining_attribution": "SUPPORTED_PRETRAINING_SPECIFIC_ALLOCATION_GAIN iff J_G mean<0, 95%CI upper<0, p<0.05, >=9/13 negative, eval-LOO stable, all 5 seed-LOO means negative; opposite p<0.05 & >=9/13 positive -> CONTRADICTORY_OPPOSITE_DIRECTION; else INCONCLUSIVE; F1 primary, F2 secondary rule same"
+    },
+    "hierarchy": "average over 10 universes and 12 draws within participant; random seeds averaged within participant first; universes/draws/frames/ROIs/seeds never inflate n",
+    "independent_unit": "evaluation participant, n=13",
+    "key_secondary_contrasts": [
+      "C2_vs_C1",
+      "F2_vs_C1",
+      "F1_vs_C2",
+      "F2_vs_C2",
+      "J_F1_G_pretrained_minus_random",
+      "J_F2_G_pretrained_minus_random"
+    ],
+    "primary_contrast": "I_F1_vs_C1 Arm A B360 N3-N9 common-reference NMSE",
+    "primary_procedure": "two-sided paired t-test on 13 participant-level values, alpha=0.05, 95% t CI",
+    "secondary_multiplicity": "Holm-Bonferroni across the six predeclared key secondary paired-t p-values",
+    "signflip": {
+      "assignments": 8192,
+      "type": "exact two-sided sign-flip diagnostic; not a gate"
+    }
+  },
+  "title": "ICME-R10 Prospective External Scientific Replication on ds007216 ExperienceSampling",
+  "version": "1.0"
+}

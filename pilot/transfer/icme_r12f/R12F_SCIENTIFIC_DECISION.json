@@ -1,0 +1,446 @@
+{
+  "classifications": {
+    "historical_estimand_interpretation": "R12_COVERAGE_AUDIT_CLARIFIED_ESTIMAND_2_FIXED_DESIGN_TRAINING_TARGET_ENERGY_ONLY",
+    "known_signal_discrimination": "KNOWN_SIGNAL_DISCRIMINATION_SUPPORTED",
+    "oracle_covariance_validity": "ORACLE_COV_VALID",
+    "paired_analytical_characterization": "R12F_B_INDEPENDENTLY_VERIFIED_PASS_30_OF_30",
+    "remaining_methodological_limitations": "Exact fixed-denominator Gaussian quadratic-form moments do not transfer to estimated/random normalization denominators; adaptive Arm A selection has no closed-form fixed-operator null distribution and requires full-pipeline surrogate refits; synthetic feature/target/shift spectra are controlled idealizations; phase-randomized surrogates preserve circular spectra/ROI covariance but not exact linear-edge autocovariance; ds007216 is fragmented/quasi-rest, n=13, retrospective/exploratory, and cannot establish causal mediation or genuine neural alignment from null rejection; no new mitigation method was searched.",
+    "retrospective_diagnostic_evidence": "RETRO_OBSERVED_EXCEEDS_SURROGATE_NULL_ARM_A_TOTAL_ENERGY_ONLY_FIXED_ARMS_NO_EXCEEDANCE",
+    "reversal_sign_accuracy": "REVERSAL_PREDICTION_SUPPORTED;nontrivial_sign_accuracies=ar1_cov_train:1.0, emp_taper_cov_train:1.0, iid_proxy:1.0, oracle_cov:1.0;n_true_fixed_arm_reversals=ar1_cov_train:0, emp_taper_cov_train:0, iid_proxy:0, oracle_cov:0",
+    "shared_manifest_sensitivity": "SHARED_MANIFEST_SENSITIVE",
+    "surrogate_null_calibration": "SURROGATE_NULL_MISCALIBRATED",
+    "train_only_diagnostic_validity": "TRAIN_ONLY_COV_VALID;STRICT_TRAINONLY_CV_VALID;iid_proxy_MISCALIBRATED;PARTICIPANT_T_MISCALIBRATED"
+  },
+  "created_utc": "2026-12-23T18:52:08Z",
+  "derivation_verification": {
+    "n_checks": 30,
+    "n_failures": 0,
+    "status": "PASS"
+  },
+  "final_decision": "COVARIANCE_AWARE_NULL_DIAGNOSTICS_SUPPORTED_IN_NULL_VALIDATION_SURROGATE_MISCALIBRATED",
+  "historical_R12_findings_preserved": true,
+  "known_signal": {
+    "genuine_signal_cells": [
+      {
+        "arm": "fixed_df_0.01",
+        "ci": [
+          -0.0030390845361533757,
+          0.00207154505250064
+        ],
+        "group": "known_iid",
+        "gt2_null_sd": true,
+        "nonzero_ci": false,
+        "shift": -0.00048376974182636796
+      },
+      {
+        "arm": "fixed_df_0.05",
+        "ci": [
+          -0.007100247994878922,
+          0.007741597082697845
+        ],
+        "group": "known_iid",
+        "gt2_null_sd": false,
+        "nonzero_ci": false,
+        "shift": 0.0003206745439094616
+      },
+      {
+        "arm": "fixed_norm_100",
+        "ci": [
+          -0.004950867761352433,
+          0.0038223673157683972
+        ],
+        "group": "known_iid",
+        "gt2_null_sd": false,
+        "nonzero_ci": false,
+        "shift": -0.0005642502227920177
+      },
+      {
+        "arm": "fixed_df_0.01",
+        "ci": [
+          -0.06972522238971374,
+          -0.06128843652993005
+        ],
+        "group": "known_ar",
+        "gt2_null_sd": true,
+        "nonzero_ci": true,
+        "shift": -0.06550682945982189
+      },
+      {
+        "arm": "fixed_df_0.05",
+        "ci": [
+          -0.22987281052105513,
+          -0.19957449562122764
+        ],
+        "group": "known_ar",
+        "gt2_null_sd": true,
+        "nonzero_ci": true,
+        "shift": -0.21472365307114138
+      },
+      {
+        "arm": "fixed_norm_100",
+        "ci": [
+          -0.09491117020603998,
+          -0.08038197459390478
+        ],
+        "group": "known_ar",
+        "gt2_null_sd": true,
+        "nonzero_ci": true,
+        "shift": -0.08764657239997238
+      }
+    ],
+    "label": "KNOWN_SIGNAL_DISCRIMINATION_SUPPORTED",
+    "snr8_power_max_by_group_component": {
+      "known_ar|total": 0.9916666666666667,
+      "known_iid|total": 1.0
+    }
+  },
+  "no_manuscript_drafting": true,
+  "no_new_mitigation_search": true,
+  "null_diagnostic_metrics": {
+    "ar1_metrics": {
+      "energy": {
+        "mean_abs_normalized_bias": 0.008482366720009477,
+        "mean_ensemble_variance_ratio": 1.0124547987142396,
+        "mean_interval_coverage": 0.9503703703703703,
+        "mean_mae_mu_tau": 1.8668432666443812e-05,
+        "mean_predicted_coverage": 0.9503703703703703,
+        "mean_spearman_mu_tau": 0.9941268910932158,
+        "median_variance_ratio": 0.9896845536434007
+      },
+      "total": {
+        "mean_abs_normalized_bias": 0.008482366720009477,
+        "mean_ensemble_variance_ratio": 1.0400816584162056,
+        "mean_interval_coverage": 0.9572222222222222,
+        "mean_mae_mu_tau": 1.8668432666443812e-05,
+        "mean_predicted_coverage": 0.9572222222222222,
+        "mean_spearman_mu_tau": 0.9941268910932158,
+        "median_variance_ratio": 0.9997099636804555
+      }
+    },
+    "emp_metrics": {
+      "energy": {
+        "mean_abs_normalized_bias": 0.034746557059349724,
+        "mean_ensemble_variance_ratio": 0.8922770290751164,
+        "mean_interval_coverage": 0.9294444444444445,
+        "mean_mae_mu_tau": 7.32805184708248e-05,
+        "mean_predicted_coverage": 0.9294444444444445,
+        "mean_spearman_mu_tau": 0.9769985472181867,
+        "median_variance_ratio": 0.9072724317918921
+      },
+      "total": {
+        "mean_abs_normalized_bias": 0.034746557059349724,
+        "mean_ensemble_variance_ratio": 0.9706864627671732,
+        "mean_interval_coverage": 0.948888888888889,
+        "mean_mae_mu_tau": 7.32805184708248e-05,
+        "mean_predicted_coverage": 0.948888888888889,
+        "mean_spearman_mu_tau": 0.9769985472181867,
+        "median_variance_ratio": 0.987570677438468
+      }
+    },
+    "iid_metrics": {
+      "energy": {
+        "mean_abs_normalized_bias": 0.2114899907734062,
+        "mean_ensemble_variance_ratio": 0.7436237638838927,
+        "mean_interval_coverage": 0.7218518518518519,
+        "mean_mae_mu_tau": 0.00043694000749329144,
+        "mean_predicted_coverage": 0.7218518518518519,
+        "mean_spearman_mu_tau": 0.8222947471150381,
+        "median_variance_ratio": 1.0
+      },
+      "total": {
+        "mean_abs_normalized_bias": 0.2114899907734062,
+        "mean_ensemble_variance_ratio": 0.7413565017842125,
+        "mean_interval_coverage": 0.7690740740740741,
+        "mean_mae_mu_tau": 0.00043694000749329144,
+        "mean_predicted_coverage": 0.7690740740740741,
+        "mean_spearman_mu_tau": 0.8222947471150381,
+        "median_variance_ratio": 1.0
+      }
+    },
+    "oracle_cov_valid": true,
+    "oracle_metrics": {
+      "energy": {
+        "mean_abs_normalized_bias": 0.0,
+        "mean_ensemble_variance_ratio": 1.038192534776515,
+        "mean_interval_coverage": 0.9531481481481481,
+        "mean_mae_mu_tau": 0.0,
+        "mean_predicted_coverage": 0.9531481481481481,
+        "mean_spearman_mu_tau": 1.0,
+        "median_variance_ratio": 1.0
+      },
+      "total": {
+        "mean_abs_normalized_bias": 0.0,
+        "mean_ensemble_variance_ratio": 1.058137196013995,
+        "mean_interval_coverage": 0.9600000000000001,
+        "mean_mae_mu_tau": 0.0,
+        "mean_predicted_coverage": 0.9600000000000001,
+        "mean_spearman_mu_tau": 1.0,
+        "median_variance_ratio": 1.0
+      }
+    },
+    "participant_t_centered_rejection_energy": 0.44425925925925924,
+    "participant_t_centered_rejection_total": 0.05777777777777777,
+    "participant_t_coverage_energy": 0.5557407407407408,
+    "participant_t_coverage_total": 0.9422222222222223,
+    "strict_trainonly_valid": true,
+    "train_only_cov_valid": true
+  },
+  "preexecution_tests": {
+    "n_checks": 11,
+    "n_failures": 0,
+    "status": "PASS"
+  },
+  "remaining_reviewer_risks": [
+    "Train-only covariance estimators use actual evaluation features for operator geometry in primary variants (unlabeled-feature-dependent); strict train-only CV variants use different CV estimand and do not condition on actual evaluation features.",
+    "Synthetic null/known-signal DGP is stationary Gaussian with controlled spectra/shifts; real target covariance may be heavy-tailed/nonstationary and cross-ROI dependence stronger.",
+    "Participant-level t intervals target fixed-fit/eval-participant constructs, not fixed-design training-target expectation; energy and total NMSE behave differently because alignment noise masks energy undercoverage.",
+    "Surrogate parametric bootstrap in C assumes the tapered empirical covariance model captures relevant structure; phase-randomized retrospective surrogates have edge assumptions and preserve circular not exact linear covariance.",
+    "Known-signal discrimination is based on planted rank-4 temporal signals and one pair per target geometry; does not establish general neural signal recovery or clinical validity.",
+    "ds007216 retrospective sample n=13 fragmented/quasi-rest, no external validation, no new participant data; all retrospective results exploratory; no manuscript drafting."
+  ],
+  "required_next_steps_if_further_work_authorized": [
+    "Prospective pre-registered covariance-aware diagnostic validation on independent cohorts/representations with target covariance estimation uncertainty quantified and no retrospective tuning.",
+    "Covariance-aware uncertainty intervals for participant-level inference that respect hierarchical training/evaluation sampling (fixed-design target, training-participant, evaluation-participant, joint population).",
+    "Evaluate phase/surrogate calibration and edge corrections for slow BOLD autocorrelation and confirm null exceedance patterns on held-out prospective data before any methodological recommendation."
+  ],
+  "retrospective": {
+    "classification_rows_primary": [
+      {
+        "arm": "A_tuned_ridge",
+        "classification": "RETRO_OBSERVED_EXCEEDS_SURROGATE_NULL",
+        "component": "total",
+        "contrast": "F1_minus_C1",
+        "direction_consistent_across_variants": true,
+        "exceeds_centered_sensitivity": true,
+        "exceeds_primary": true,
+        "observed_mean": 0.004486806549666254,
+        "primary_variant": "mean_preserved",
+        "rank_p_primary": 0.03,
+        "surr_mean_primary": -0.0015571801322802482
+      },
+      {
+        "arm": "A_tuned_ridge",
+        "classification": "RETRO_OBSERVED_EXCEEDS_SURROGATE_NULL",
+        "component": "energy",
+        "contrast": "F1_minus_C1",
+        "direction_consistent_across_variants": true,
+        "exceeds_centered_sensitivity": true,
+        "exceeds_primary": true,
+        "observed_mean": 0.004634216407004677,
+        "primary_variant": "mean_preserved",
+        "rank_p_primary": 0.02,
+        "surr_mean_primary": -0.001709702403203241
+      },
+      {
+        "arm": "A_tuned_ridge",
+        "classification": "RETRO_NO_EXCEEDANCE",
+        "component": "alignment",
+        "contrast": "F1_minus_C1",
+        "direction_consistent_across_variants": true,
+        "exceeds_centered_sensitivity": false,
+        "exceeds_primary": false,
+        "observed_mean": -0.00014740985733839425,
+        "primary_variant": "mean_preserved",
+        "rank_p_primary": 0.42,
+        "surr_mean_primary": 0.00015252227092299323
+      },
+      {
+        "arm": "fixed_df_0.01",
+        "classification": "RETRO_NO_EXCEEDANCE",
+        "component": "total",
+        "contrast": "F1_minus_C1",
+        "direction_consistent_across_variants": false,
+        "exceeds_centered_sensitivity": false,
+        "exceeds_primary": false,
+        "observed_mean": -0.00391588176316844,
+        "primary_variant": "mean_preserved",
+        "rank_p_primary": 0.93,
+        "surr_mean_primary": -0.004789319515848104
+      },
+      {
+        "arm": "fixed_df_0.01",
+        "classification": "RETRO_NO_EXCEEDANCE",
+        "component": "energy",
+        "contrast": "F1_minus_C1",
+        "direction_consistent_across_variants": true,
+        "exceeds_centered_sensitivity": false,
+        "exceeds_primary": false,
+        "observed_mean": -0.00570129183066816,
+        "primary_variant": "mean_preserved",
+        "rank_p_primary": 0.69,
+        "surr_mean_primary": -0.0049944142011662885
+      },
+      {
+        "arm": "fixed_df_0.01",
+        "classification": "RETRO_INCONCLUSIVE",
+        "component": "alignment",
+        "contrast": "F1_minus_C1",
+        "direction_consistent_across_variants": true,
+        "exceeds_centered_sensitivity": true,
+        "exceeds_primary": false,
+        "observed_mean": 0.0017854100674999428,
+        "primary_variant": "mean_preserved",
+        "rank_p_primary": 0.06,
+        "surr_mean_primary": 0.00020509468531818408
+      },
+      {
+        "arm": "fixed_norm_100",
+        "classification": "RETRO_NO_EXCEEDANCE",
+        "component": "total",
+        "contrast": "F1_minus_C1",
+        "direction_consistent_across_variants": true,
+        "exceeds_centered_sensitivity": false,
+        "exceeds_primary": false,
+        "observed_mean": -0.004013953872529478,
+        "primary_variant": "mean_preserved",
+        "rank_p_primary": 0.51,
+        "surr_mean_primary": -0.002912131641827102
+      },
+      {
+        "arm": "fixed_norm_100",
+        "classification": "RETRO_NO_EXCEEDANCE",
+        "component": "energy",
+        "contrast": "F1_minus_C1",
+        "direction_consistent_across_variants": true,
+        "exceeds_centered_sensitivity": false,
+        "exceeds_primary": false,
+        "observed_mean": -0.0050404440843391666,
+        "primary_variant": "mean_preserved",
+        "rank_p_primary": 0.28,
+        "surr_mean_primary": -0.003064907090969515
+      },
+      {
+        "arm": "fixed_norm_100",
+        "classification": "RETRO_NO_EXCEEDANCE",
+        "component": "alignment",
+        "contrast": "F1_minus_C1",
+        "direction_consistent_across_variants": true,
+        "exceeds_centered_sensitivity": false,
+        "exceeds_primary": false,
+        "observed_mean": 0.0010264902118095735,
+        "primary_variant": "mean_preserved",
+        "rank_p_primary": 0.23,
+        "surr_mean_primary": 0.00015277544914241563
+      }
+    ],
+    "parity_max_abs": 2.5760643618255585e-15,
+    "primary_rows": [
+      {
+        "arm": "A_tuned_ridge",
+        "ci95_t_high": 0.0061550238480501,
+        "ci95_t_low": 0.002818589251282408,
+        "component": "total",
+        "contrast": "F1_minus_C1",
+        "negative_count": 0,
+        "observed_mean": 0.004486806549666254,
+        "observed_sd": 0.0027606056500356375,
+        "p_t": 7.715911013050958e-05,
+        "positive_count": 13
+      },
+      {
+        "arm": "fixed_df_0.01",
+        "ci95_t_high": -0.0011648745239983228,
+        "ci95_t_low": -0.006666889002338558,
+        "component": "total",
+        "contrast": "F1_minus_C1",
+        "negative_count": 10,
+        "observed_mean": -0.00391588176316844,
+        "observed_sd": 0.004552432189199452,
+        "p_t": 0.009166127174168088,
+        "positive_count": 3
+      },
+      {
+        "arm": "fixed_norm_100",
+        "ci95_t_high": -0.0014124059990333754,
+        "ci95_t_low": -0.006615501746025581,
+        "component": "total",
+        "contrast": "F1_minus_C1",
+        "negative_count": 11,
+        "observed_mean": -0.004013953872529478,
+        "observed_sd": 0.004305103277234476,
+        "p_t": 0.005656252899046841,
+        "positive_count": 2
+      }
+    ]
+  },
+  "schema": "icme-r12f-scientific-decision-v1",
+  "shared_manifest": {
+    "H_null_original": {
+      "A_tuned_ridge": 4.5137597309749884e-05,
+      "NEC_0.01": 4.4406767540916005e-05,
+      "NEC_0.05": 0.00011435027345948748,
+      "NEC_0.10": 0.00021800702320419517,
+      "NEC_0.25": 0.0012245929130586326,
+      "fixed_df_0.01": 9.137512756328505e-05,
+      "fixed_df_0.05": 0.0015026655168217527,
+      "fixed_norm_100": 0.000184234952808838
+    },
+    "H_null_shared": {
+      "A_tuned_ridge": 9.363560671032464e-06,
+      "NEC_0.01": 6.141316771151233e-06,
+      "NEC_0.05": 9.451006110720715e-05,
+      "NEC_0.10": 0.00018506853241271373,
+      "NEC_0.25": 0.0012704233323023956,
+      "fixed_df_0.01": 6.0258749005693146e-05,
+      "fixed_df_0.05": 0.001483287038698723,
+      "fixed_norm_100": 0.0001557554732757347
+    },
+    "label": "SHARED_MANIFEST_SENSITIVE",
+    "mean_per_rep_sign_agreement": 0.5358333333333334
+  },
+  "stage": "ICME-R12F",
+  "starting_head": "7d09139a4ccd0ca93ece903775523ddc0bb82e23",
+  "stop_after": "ICME-R12F",
+  "strongest_defensible_claims": [
+    "Finite-sample paired Gaussian quadratic/bilinear interaction moment formulas (including intercept/centering, shared training rows/overlap, participant blocks, multi-ROI weighting and alignment/covariance with energy) are derived and independently verified 30/30; estimated denominators do not inherit fixed-V exactness.",
+    "Covariance-aware AR(1) and tapered-empirical train-only diagnostics achieve calibrated conditional null energy/total interactions (coverage ~0.93-0.96, MAE reduction vs iid proxy ~23x/6x, Spearman ~0.99/0.98), and oracle covariance benchmark is valid; the iid proxy is miscalibrated (coverage ~0.72-0.77, normalized bias ~0.21).",
+    "Shared-manifest auditing shows allocation-manifest sharing materially affects synthetic paired interaction rejection/coverage (fixed-arm centered correct-null rejection mostly ~4-9% under shared manifest vs ~12-27% originally) and yields SHARED_MANIFEST_SENSITIVE; R12 original conclusions are preserved but their synthetic scope is clarified.",
+    "SURROGATE_NULL_MISCALIBRATED on nested full-pipeline surrogate null calibration; KNOWN_SIGNAL_DISCRIMINATION_SUPPORTED for known-signal discrimination.",
+    "RETRO_OBSERVED_EXCEEDS_SURROGATE_NULL_ARM_A_TOTAL_ENERGY_ONLY_FIXED_ARMS_NO_EXCEEDANCE on frozen ds007216 retrospective phase-surrogate nulls; exploratory only, no causal/neural-alignment claim."
+  ],
+  "surrogate_null": {
+    "by_component": {
+      "alignment": {
+        "alt_variance_ratios_sensitivity": {
+          "conditional_var_over_unconditional_obs_var": 0.8982912485950575,
+          "mean_conditional_var_over_residual_test_var": 0.8959652429147712,
+          "pooled_mixture_surrogate_var_over_test_var": 0.8984224027398585
+        },
+        "bias_scaled": 0.018776467450851347,
+        "coverage_95": 0.9338888888888889,
+        "mc_se_rejection": 0.0027153354995285576,
+        "pass": true,
+        "rejection_rate_005": 0.05625,
+        "var_ratio": 0.8982912485950576
+      },
+      "energy": {
+        "alt_variance_ratios_sensitivity": {
+          "conditional_var_over_unconditional_obs_var": 0.07161655328795323,
+          "mean_conditional_var_over_residual_test_var": 0.6696039463692292,
+          "pooled_mixture_surrogate_var_over_test_var": 0.799340781922743
+        },
+        "bias_scaled": 0.037614102509254725,
+        "coverage_95": 0.9084722222222222,
+        "mc_se_rejection": 0.0031946855618878523,
+        "pass": false,
+        "rejection_rate_005": 0.0798611111111111,
+        "var_ratio": 0.07161655328795323
+      },
+      "total": {
+        "alt_variance_ratios_sensitivity": {
+          "conditional_var_over_unconditional_obs_var": 0.20280831034889737,
+          "mean_conditional_var_over_residual_test_var": 0.8298942991155653,
+          "pooled_mixture_surrogate_var_over_test_var": 0.8237965040895824
+        },
+        "bias_scaled": 0.027340762552913574,
+        "coverage_95": 0.9358333333333333,
+        "mc_se_rejection": 0.0026963364992106066,
+        "pass": false,
+        "rejection_rate_005": 0.05541666666666667,
+        "var_ratio": 0.20280831034889735
+      }
+    },
+    "label": "SURROGATE_NULL_MISCALIBRATED"
+  },
+  "third_dataset_executed": false
+}

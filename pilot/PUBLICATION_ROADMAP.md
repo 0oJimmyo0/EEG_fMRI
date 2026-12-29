@@ -1,5 +1,10 @@
 # Two-track publication roadmap (proposed, 2026-12-11)
 
+> **R0 historical label (2026-12-18):** Historical planning/deadline text, not
+> current authorization or verified venue scope. See `../CURRENT_STAGE.md`,
+> `../PROJECT_SCOPE.md`, `../docs/CROSS_PROJECT_BOUNDARY.md`; do not execute
+> jobs from this historical file.
+
 **Sequential baseline-first policy:** [BASELINE_FIRST_WORKFLOW.md](BASELINE_FIRST_WORKFLOW.md) controls both papers. The current batch is NeuroBOLT reproduction/bridge only; complete and review each reference before the next, then freeze matched comparisons, diagnose, change one model component, pilot, and scale conditionally. Earlier calendar items are planning windows, not authorization to execute all experiments simultaneously.
 
 **Positioning first:** [ICME_POSITIONING.md](ICME_POSITIONING.md) is the active scientific claim/evidence gate; [ACMMM_POSITIONING.md](ACMMM_POSITIONING.md) defines the separate, deferred paper. The Dec 13 positioning gate precedes experimental expansion. Do not increase experiment count at the expense of a compelling research question.

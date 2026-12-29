@@ -1,5 +1,11 @@
 # Project plan and tracker
 
+> **R0 historical label (2026-12-18):** Original early project/ACM MM roadmap,
+> not current scope or authorization. See `CURRENT_STAGE.md`,
+> `PROJECT_SCOPE.md`, `docs/CROSS_PROJECT_BOUNDARY.md` and
+> `docs/LEGACY_INDEX.md`; do not execute checklist steps or downloads from this
+> historical plan.
+
 **Version:** 0.3 — 2026-12-10  
 **Target:** ACM MM 2027 main track (provisional; verify official CFP)  
 **Resources:** 2 × RTX A6000; initial compute cap 300 aggregate GPU-hours, subject to pilot throughput.  

@@ -1,0 +1,18 @@
+% ICME-R16B Table 1 (booktabs-compatible; IEEE ICME 2027)
+\begin{table*}[t]
+\centering
+\caption{Cohort structure, train/evaluation design, budgets, readout coverage, and evidence roles. Cohorts are analyzed strictly separately and never pooled (68 active-design participants; 78 total including 10 closed NeuroBOLT dev/test participants).}
+\label{tab:cohorts}
+\footnotesize
+\begin{tabular}{@{}p{2.3cm}p{2.9cm}p{2.7cm}p{2.4cm}p{2.9cm}p{3.0cm}@{}}
+\toprule
+Dataset & Evidence Role & Train / Eval $n$ & Budget / Labels & Readouts (Hist. / R15B) & Exposure / Notes \\
+\midrule
+NeuroBOLT (VU rest) & Historical discovery (LOO) & 12 LOO (+10 closed dev/test = 22 total) & B360; N3/N6/N9 & A, H, C (rho=0.01) / N/A (not in R15B) & dev5 closed; locked test5 EXPOSED/closed \\
+ds007216 (ES v1.2.0) & Prospective ext. (R10) + retro audit (R11/R15B/B-V) & 10 train core / 13 disjoint eval (23 total) & B360; N3/N6/N9 & A, H, C (R10) + rho sweep (R11) / A, H, C\_rho0.01, fixed\_norm100, CV\_1SE & eval13 exposed (R10+); conditional on core10 \\
+ds003768 (rest run2) & Prospective primary B270 (R13B) + retro mech. (R13D/R14) & 10 train core / 12 disjoint eval (22 total) & B270 primary; B180 overlapping; N3/N6/N9 & A, H, C (rho=0.01), R100 / N/A (ext. branch only) & B270/B180 share eval12 (not independent) \\
+ds002725 (music) & Exploratory small-n (R13B/R13D/R14) & 6 train core / 5 disjoint eval (11 total) & B360; B180 overlapping; N3/N6 only (no N9) & A, H, C (rho=0.01), R100 / N/A (ext. branch only) & B360/B180 share eval5; p\_sf min=0.0625 \\
+Synthetic (R12H/I/I-V) & Controlled synthetic simulation (no real fMRI) & 0 new participants (reuses ds007216 geom.) & B360 manifests; N3/N6/N9; D=500 test/200 ref & A, H, C\_rho0.01, fixed\_norm100, CV\_1SE / N/A (synthetic) & Synthetic AR(1) RMS-1 targets only \\
+\bottomrule
+\end{tabular}
+\end{table*}

@@ -1,0 +1,72 @@
+claim_id,section,manuscript_location,claim_text,source_artifact,verified_value,status
+S01,sources,prior receipts,R20C artifacts passed independent verification,R20C_INDEPENDENT_VERIFICATION_RECEIPT.json,30/30,PASS
+S02,sources,prior receipts,R20B artifacts passed independent verification,R20B_INDEPENDENT_VERIFICATION_RECEIPT.json,93/93,PASS
+S03,sources,prior receipts,R20A read-only audit passed independent verification,R20A_VERIFICATION_RECEIPT.json,137/137,PASS
+S04,sources,prior receipts,Unchanged legacy manuscript/supplement claims remain verified,R19F_INDEPENDENT_VERIFICATION.json,260 checks,PASS
+S05,sources,prior receipts,R21A integration and claim ledger passed,R21A_INDEPENDENT_VERIFICATION.json,88/88,PASS
+H01,headline,main abstract/5.1; supplement S11,30 CV-only seeds prefer N3/N6/N9 = 0/25/5,R20C_DS007216_PER_SEED.csv,"{'N3': 0, 'N6': 25, 'N9': 5}",PASS
+H02,headline,main abstract/5.1; supplement S11,"25/30 winners have >=95% conditional bootstrap support (20 N6, 5 N9)",R20C_DS007216_PER_SEED.csv,"{'N3': 0, 'N6': 20, 'N9': 5}",PASS
+H03,headline,main 5.1/caption Fig.2; supplement S11,Five remaining N6 winners have support 77.54-92.67%,R20C_DS007216_PER_SEED.csv,"[('N6', 0.7754, 5011), ('N6', 0.785, 5007), ('N6', 0.7908, 5022), ('N6', 0.8958, 5021), ('N6', 0.9267, 5015)]",PASS
+H04,headline,supplement S11,Winner support median 0.9911; N9 winner support 0.9642-1.0,R20C_DS007216_PER_SEED.csv,median=0.99105; n9=0.9642..1.0,PASS
+H05,headline,main abstract/5.1/Fig.2 caption; supplement S11,Retrospective 95% cutoff and historical 91.3%/0/9 kept separate,R20C/R16CS/R16CR,tokens present,PASS
+H06,headline,main 5.1; supplement S11/Table S11,G69 = -0.00155 (SD 0.00184; 25 negative/5 positive),R20C_DS007216_SUMMARY.json,-0.00154897/0.00183941,PASS
+H07,headline,main 5.1; supplement S11/Table S11,G_N3-N6 = +0.00181 (SD 0.00113; 29 positive/1 negative),R20C_DS007216_SUMMARY.json,0.00181140/0.00113203,PASS
+H08,headline,main 5.1; supplement S11/Table S11,G39 = +0.00026 (SD 0.00127),R20C_DS007216_SUMMARY.json,0.00026243/0.00127114,PASS
+H09,headline,supplement S11,Mean preference margin 0.00161,R20C_DS007216_SUMMARY.json,0.00160662,PASS
+H10,headline,main 5.1; supplement S11,Expanded-seed contrasts and N3 exact invariance reported,R20C_DS007216_SUMMARY.json / R20B_CV_RESULTS_V2.json,tokens present,PASS
+D01,denominators,main 4/5.3; supplement S12/Table S17,556 rows / 540 unique; 241/556 useful / 228/540 unique; multi-arm total 146/432,R20C_ELIGIBILITY_AUDIT.json,556/540/241/228,PASS
+D02,denominators,main 5.3; supplement S12,Corrected non-overlapping multi-arm enumeration in main and supplement,R20B_P6_RESCORE_RESULTS.json / R20C_ELIGIBILITY_AUDIT.json,strata present,PASS
+D03,denominators,main/supplement,Duplicated enumeration removed and internal stage labels absent,source texts,clean,PASS
+D04,denominators,main 5.3; supplement S12/Table S17,All discovered condition strata and totals present,R20C_ELIGIBILITY_AUDIT.json,verified,PASS
+F01,pairs,main 5.3; supplement S12/Table S12,Focus four A-Cdf pairs: Delta39 LOO/LOFO 0/48 and 0/16; Delta69 LOO/LOFO 0/48 and 1/16,R20C_P6B1_PAIR_AUDIT.csv,39:0/0; 69:0/1,PASS
+F02,pairs,main 5.3,Main states corrected G39/G69 omission counts with correct contrast attribution,R20C_P6B1_PAIR_AUDIT.csv,"0/48, 0/16, 1/16",PASS
+F03,pairs,supplement S12/Table S12,Supplement states corrected focus G39/G69 omission counts and table footnote,R20C_P6B1_PAIR_AUDIT.csv,verified,PASS
+F04,pairs,main 5.3; supplement S12,All four focus G39 means positive; 3/4 CIs exclude zero; ordered F1 crosses zero,R20C_P6B1_PAIR_AUDIT.csv,3/4 positive CIs,PASS
+F05_F1_ordered,pairs,supplement Table S12,F1 ordered Delta39/Delta69 equal difference of arm gains,R20C_P6B1_PAIR_AUDIT.csv,0.003468327895474299,PASS
+F05_F2_ordered,pairs,supplement Table S12,F2 ordered Delta39/Delta69 equal difference of arm gains,R20C_P6B1_PAIR_AUDIT.csv,0.007818565519770523,PASS
+F05_F1_bridge26,pairs,supplement Table S12,F1 bridge Delta39/Delta69 equal difference of arm gains,R20C_P6B1_PAIR_AUDIT.csv,0.007289903270272273,PASS
+F05_F2_bridge26,pairs,supplement Table S12,F2 bridge Delta39/Delta69 equal difference of arm gains,R20C_P6B1_PAIR_AUDIT.csv,0.006708960297971707,PASS
+F06,pairs,main 5.3; supplement Table S12,Ordered F1/F2 G69 interactions cross zero; bridge26 CIs positive,R20C_P6B1_PAIR_AUDIT.csv,0.0035/0.0078; 0.0073/0.0067,PASS
+F07,pairs,main 5.3; supplement S12/Table S12,Focus bootstrap disagreement 0.6566-0.8741 and max regret 0.773%,R20C_P6B1_PAIR_AUDIT.csv,verified,PASS
+F08,pairs,main 4/5.3; supplement S12,Bridge26 separate/never pooled; Arm-H duplicates; folds share 6/9 and retrospective outcome-informed status,R20C_P6B1_PAIR_AUDIT.csv / R20C report,verified,PASS
+F09,pairs,main 5.3; supplement S12,Retrospective outcome-informed eligibility and no confirmatory/pretraining/external claim,R20C report / claim matrix,verified,PASS
+C01,random controls,main 5.3; supplement S12/Table S14,"Five useful B720 random A-C endpoint reversals (N9 vs N3), N3/N9 only",R20C_P6C_FIVE_USEFUL_REVERSALS.csv,5 pairs,PASS
+C02,random controls,main 5.3; supplement S12/Table S14,"Five reversal Delta39 range, CI count, bootstrap disagreement, regret, omission counts",R20C_P6C_FIVE_USEFUL_REVERSALS.csv,verified,PASS
+C03,random controls,main 5.3; supplement S12/Table S13,"Macro J negative in 7/8 blocks; only one 95% CI excludes zero (negative, F1 Cdf B720)",R20C_P6C_MACRO_COMPARISONS.csv,7/8,PASS
+C04,random controls,main 5.3; supplement S12,"Matched controls: 40 seed comparisons, 8 macro blocks, 35/40 preference agreement, 29/40 negative J",R20C_P6C_ENDPOINT_COMPARISONS.csv,agree=35/40; negJ=29/40,PASS
+C05,random controls,main 5.3; supplement S12,"24 random-control arm pairs: 19 all-useful, 9 strict, 5 useful strict",R20C_P6C_PAIR_AUDIT.csv,19/9/5,PASS
+C06,random controls,main 5.3; supplement S12,No consistent pretraining advantage; random seeds are initialization controls; two-endpoint scope distinct,R20C report / claim matrix,verified,PASS
+T01,temporal,main 5.2; supplement S4; Fig.3,Four-term Delta G decomposition and closure,R15B_OFFSET_DECOMPOSITION.csv,0.00433196,PASS
+T02,temporal,main 5.2; supplement S4; Fig.3,All three delta-D means/CIs cross zero; descriptive 89.0% C1 share not causal,R16D_INDEPENDENT_VERIFICATION_RECEIPT.json,0.00140237,PASS
+T03,temporal,main 5.2/caption Fig.3; supplement S10/Table S10,Pearson |D^(r)| individual attenuation and signed cancellation separated,R19B1_GATE1_REPLAY.json,0.004668/0.000943/0.000050,PASS
+T04,temporal,main 5.2; supplement S10/Table S10,607/618 shifted NMSE D increases; 0/618 N9; dependent-shift caveat,R19B1_GATE1_REPLAY.json,"607/618, 0/618",PASS
+T05,temporal,main 3.3; supplement S4,Fixed-reference analytic energy formula with fixed-V/target-independent-lambda caveats,R12B/R12F_B receipts,verified,PASS
+Y01,synthetic,main 5.3; supplement S5/Table S5; Fig.4,Six stringent synthetic reversals among 120 candidates; offset/centering counts; existence-only framing,R12I_V_SUMMARY.json / original-6 CSV,verified,PASS
+Y02,synthetic,main 5.3/caption Fig.4; supplement S5/Table S5,Synthetic strict reversals reported as controlled existence evidence with teacher/SNR scope,R12I_V_SUMMARY.json,verified,PASS
+Y03,synthetic,main 5.3/caption Fig.4,Fig.4 separates real three-allocation G69 from endpoint synthetic/strict two-endpoint evidence,figure data / caption,verified,PASS
+E01,external,main 5.2; Table II; supplement Table S16,"ds003768 prospective B270 interaction D, CI and p-values reported",git 47f8bbe467dbe1e321363976159354eef9cc1f6d:pilot/transfer/icme_r13b/results/ds003768_B270_summary.json,0.00171102,PASS
+E02,external,main 5.2; Table II; supplement Table S16,ds003768 B180 sensitivity D and uncertainty reported,git 47f8bbe467dbe1e321363976159354eef9cc1f6d:pilot/transfer/icme_r13b/results/ds003768_B180_summary.json,-0.000607,PASS
+E03,external,main 5.2; Table II; supplement Table S16,Five ds003768 B270 negative controls reproduced from source; four exceed primary,git 47f8bbe467dbe1e321363976159354eef9cc1f6d:pilot/transfer/icme_r13b/results/ds003768_B270_summary.json,verified,PASS
+E04,external,main 5.2; supplement S1,ds002725 exploratory minimum sign-flip p=0.0625 and no useful disagreement,git 47f8bbe467dbe1e321363976159354eef9cc1f6d:pilot/transfer/icme_r13b/results/ds002725_B360_summary.json,0.0625,PASS
+E05,external,main 5.2; supplement S1,ds003768 external baseline nuance preserved,R20A/R19B0/R13B,verified,PASS
+B01,baseline,main 5.1; supplement S1/S3,Historical 1/90 point-estimate gain but 0/90 complete useful; 0/360 seeded; all R2<0,R15B_ABSOLUTE_AND_USEFULNESS.csv,verified,PASS
+B02,baseline,supplement S1/S3,Sole historical point zero-beating cell and baseline values verified,R15BV_REPAIRED_COMPLETE_INVENTORY.csv,R2/fixed_norm100/N6,PASS
+B03,baseline,main 5.1; supplement S11,N3 alpha/df/NMSE invariance exact across 30 seeds; historical mean difference 3.33e-16,R20B_CV_RESULTS_V2.json,0.0 ranges,PASS
+B04,baseline,main 5.1; supplement S1,Failed directional replication preserved with opposite-sign Arm-A F1-C1 finding,R16A_CLAIM_TO_EVIDENCE_LEDGER.json / R10,+0.004487,PASS
+B05,baseline,main Limitations; supplement S1/S6,No temporal decoder/calibrated predictor; negative mitigation qualification preserved,R20A audit,verified,PASS
+G01,figures,Fig.2; R21B_FIGURE_DATA.json,"Fig.2 plotted curves, sorted 30-seed G69, aligned support, counts and historical reference match sources",FIG1_F1_ALLOC_CURVES.csv; R20C_DS007216_PER_SEED.csv; R20C_DS007216_SUMMARY.json,exact,PASS
+G02,figures,Fig.3; R21B_FIGURE_DATA.json,"Fig.3 energy terms, six D runs, delta-D joint values and Pearson attenuation/cancellation values match sources",FIG2B_F1_4TERM_DECOMP.csv; R16D_DELTA_D_DECOMPOSITION.csv; R16D receipt; R19B1 replay,exact,PASS
+G03,figures,Fig.4; R21B_FIGURE_DATA.json,Fig.4 real focus G69 estimates/CIs and six synthetic strict reversal pairs match sources; max regret 5.75%,R20C_P6B1_PAIR_AUDIT.csv; FIG3_SYNTHETIC_REVERSALS_REGRET.csv,exact,PASS
+P01,formatting,main/supplement preamble,Official ieeeconf double-anonymous template and exact titles,paper sources,verified,PASS
+P02,formatting,main abstract,Abstract under 150 words,main.tex,130,PASS
+P03,formatting,main disclosure,Unnumbered Generative AI Use Disclosure preserved,main.tex,present,PASS
+P04,formatting,main/supplement texts and PDFs,"No internal stage codes, repository paths, or private identifiers",source and PDF text,clean,PASS
+P05,figures,figures/fig1_mechanism.pdf,Figure 1 preserved byte-identically,sha256 fig1_mechanism.pdf,1408a2448b8d87f6370212239e61e82aba85536476ecfe929443a81e762795f1,PASS
+P06,figures,"figures/fig2-4.{pdf,svg,png}","Figures 2-4 exist as vector PDF/SVG with embedded fonts, no Type 3 and no raster images, plus 300-DPI PNG previews",pdfinfo/pdffonts/pdfimages,verified,PASS
+P07,build,both final PDFs,"Main PDF exactly 6 pages and supplement 9 pages; letter, embedded fonts, no Type 3/raster, anonymous, no internal codes",pdfinfo/pdffonts/pdfimages/pdftotext,"{'main': {'pages': 6, 'size': '612 x 792 pts (letter)', 'fonts_embedded': True, 'raster_images': 0, 'anonymous': True}, 'supp': {'pages': 9, 'size': '612 x 792 pts (letter)', 'fonts_embedded': True, 'raster_images': 0, 'anonymous': True}}",PASS
+P08,formatting,supplement tables,All supplement tables S1-S17 present in sequential order,supplement PDF text,S1-S17,PASS
+P09,formatting,main/supplement cross-references,Main table references resolve to supplement S1-S17,main.tex / supplement captions,"[2, 4, 5, 11, 12, 13, 14, 15, 17]",PASS
+P10,narrative,main sections,Main organized around RQ1-RQ3 with introduction and discussion/conclusion,main.tex/PDF,verified,PASS
+P11,delivery,overleaf_icme2027_r21b.zip,"Overleaf-ready ZIP exists with sources, bib, official extracted ieeeconf.cls, and four vector figures",ZIP manifest/hash equality,verified,PASS
+P12,build,clean temp build from workspace sources,"Clean build from official extracted ieeeconf.cls succeeds with main 6 pages, supplement 9 pages, no overfull/undefined/errors, and matching PDF text",clean build,"{'issues': [], 'main_pages': 6, 'supp_pages': 9, 'main_text_matches': True, 'supp_text_matches': True}",PASS
+P13,preservation,legacy render_r19a_figures.py,Pre-existing user edits to legacy renderer preserved untouched in working tree (not overwritten),git diff render_r19a_figures.py,preserved,PASS

@@ -1,0 +1,679 @@
+{
+  "accepted_training": {
+    "allocations": {
+      "relative_path": "run_04/allocations_private.json",
+      "sha256": "abde39d6f78d2b73fbb3a46c952b8246de13709d5c98bb555caf0a7fbdfaaa89"
+    },
+    "expected_counts": {
+      "arm_a_configurations": 384,
+      "arm_a_inner_fold_partitions": 1152,
+      "arm_c_fixed_configurations": 384,
+      "canonical_allocations": 192,
+      "dataset_family_combinations": 384,
+      "draws": 12,
+      "fit_artifact_bytes_total": 272956416,
+      "fit_artifact_count": 768,
+      "outer_fit_configurations": 768,
+      "training_participants": 12,
+      "training_scans": 15,
+      "universes": 4
+    },
+    "fit_manifest": {
+      "relative_path": "run_04/fit_manifest_private.json",
+      "sha256": "ec83c7dca039f23ce0a3fae14d330f1a45274574b013e347d1016809ec667e6d"
+    },
+    "independent_refit_report": {
+      "relative_path": "run_04/independent_refit_private.json",
+      "sha256": "450cc92a6fd506a3888bcdb5c5ff317b9dc95526482d85dd1bbbfcd4a74acbf7"
+    },
+    "original_readiness_receipt": {
+      "freeze_digest": "dc68260a1690c27e76d486a4e9f28d2ab1317acaddb510281def0eb6c7785050",
+      "relative_path": "readiness/readiness_dc68260a1690.json",
+      "sha256": "67a8819347d710eb31ff5e635f742301e5abff05d960b6b13f87a7481b03c57d"
+    },
+    "private_execution_receipt": {
+      "relative_path": "run_04/training_execution_private.json",
+      "sha256": "67d1b3686438aa0cb2c63f9181f2150bd974e12fff1d6e2f088be9c42abf7bb2"
+    },
+    "private_run_id": "run_04",
+    "reference_variances": {
+      "relative_path": "run_04/reference_variances_private.npz",
+      "sha256": "41c7d4b3709061f55ade131a86a574b61710fdb034988ac03bd57961ab772991"
+    },
+    "starting_commit": "cd5684a846a9b398dfa64b26b62e82c152bb8228",
+    "training_config_path": "pilot/transfer/p5/P5B0_CONFIG.json",
+    "training_config_sha256": "21cb2b42eea3189db97af3ccf2d8428e220ce9965d9d3863fe4f86e3afd1063d",
+    "training_execution_receipt": {
+      "path": "pilot/transfer/p5/P5B0_TRAINING_EXECUTION_RECEIPT.json",
+      "root": "repo",
+      "sha256": "8ffde69661f037847a7682d70a887d0eced4909e77bcf86e6847500cdda0b9b0"
+    }
+  },
+  "arms": [
+    "A_selected_alpha",
+    "C_fixed_complexity"
+  ],
+  "authorization_requirements": {
+    "allowlist_derivation": {
+      "procedure": "Future authorized preparation only: verify immutable original NeuroBOLT split file bytes SHA-256 equals source_contract.immutable_split_sha256, parse split with exact train/dev/test role keys, verify protocol fingerprint equals source_contract.immutable_split_fingerprint, verify participant-disjoint roles and immutable counts train15/12, dev6/5, test8/5, take sorted split['test'] scan IDs; write private allowlist with derivation_schema='p5b0r-locked-test-allowlist-derivation-v1', split_role='test', split_source_sha256, split_fingerprint, scan_ids sorted, scan_count=8, participant_count=5, role='locked_test', scope='locked-test-only'. Do not derive or open real allowlist/split during P5-B0-R.",
+      "required_fields": [
+        "split_role=test",
+        "split_source_sha256",
+        "split_fingerprint",
+        "derivation_schema",
+        "scan_ids",
+        "scan_count",
+        "participant_count"
+      ],
+      "schema": "p5b0r-locked-test-allowlist-derivation-v1"
+    },
+    "allowlist_schema": "p5b1-locked-test-allowlist-v2",
+    "authorization_schema": "p5b1-authorization-v2",
+    "default_private_paths": [
+      "p5b1_authorization_private.json",
+      "p5b1_readiness_receipt_private.json",
+      "p5b1_locked_test_allowlist_private.json"
+    ],
+    "fresh_authorization_required_for_each_stage_scope": true,
+    "no_production_default_authorization_files_installed_in_p5b0r": true,
+    "private_allowlist": "schema p5b1-locked-test-allowlist-v2; 8 unique scan_ids sorted from immutable split['test']; 5 unique participants; role=locked_test; scope=locked-test-only; scan_count=8; participant_count=5; split_role=test; derivation_schema, split_source_sha256 and split_fingerprint exact source_contract values",
+    "private_root": ".work/runs/p5b0-confirmatory",
+    "readiness_schema": "p5b1-readiness-receipt-v2",
+    "required_authorization_fields": [
+      "schema=p5b1-authorization-v2",
+      "stage=P5-B1",
+      "locked_test_access_authorized=true",
+      "authorization_id non-empty",
+      "approved_stages exact authorized C/D/E subset",
+      "role_scope=locked_test_only",
+      "protocol_config_sha256 matching P5B0R_EVALUATION_CONFIG.json",
+      "evaluation_code_freeze_digest matching readiness code hashes / canonical digest",
+      "training_execution_receipt_sha256 matching accepted P5-B0 public receipt / config",
+      "private_execution_receipt_sha256 matching accepted private execution receipt / config",
+      "frozen_fit_manifest_sha256 matching accepted run_04 fit manifest / config",
+      "independent_refit_report_sha256 matching accepted Stage B PASS report / config",
+      "frozen_reference_variances_sha256 matching accepted run_04 reference variances / config",
+      "release_metadata_sha256 64-hex bound to actual release metadata bytes used by Stage C/E",
+      "source_revision equals source_contract.dataset_revision",
+      "official_neurobolt_revision equals source_contract.official_neurobolt_revision",
+      "cbramod_revision equals source_contract.cbramod.official_revision",
+      "cbramod_checkpoint_sha256 equals source_contract.cbramod.checkpoint_sha256",
+      "allowlist_sha256 matching exact private allowlist bytes"
+    ],
+    "required_readiness_fields": [
+      "schema=p5b1-readiness-receipt-v2",
+      "stage=P5-B1",
+      "readiness_verdict=PASS",
+      "locked_test_access_authorized=true",
+      "independent_verification_verdict=PASS",
+      "protocol_config_sha256",
+      "evaluation_code_freeze_digest",
+      "code_sha256 exact current superseding evaluation-code file hash map",
+      "training_execution_receipt_sha256",
+      "private_execution_receipt_sha256",
+      "frozen_fit_manifest_sha256",
+      "independent_refit_report_sha256",
+      "frozen_reference_variances_sha256",
+      "release_metadata_sha256",
+      "source_revision",
+      "official_neurobolt_revision",
+      "cbramod_revision",
+      "cbramod_checkpoint_sha256",
+      "allowlist_sha256"
+    ],
+    "reviewer_schema": "p5b1-reviewer-readiness-v2",
+    "stage_e_additional_field": "prediction_manifest_sha256 in both authorization and readiness binding the frozen Stage D prediction manifest before Stage E target source checksum/decoding"
+  },
+  "bootstrap_resamples": 10000,
+  "bootstrap_seed": 20261221,
+  "budget_local_reference": {
+    "allocation_count": 192,
+    "allocations_relative_path": "run_04/allocations_private.json",
+    "allocations_sha256": "abde39d6f78d2b73fbb3a46c952b8246de13709d5c98bb555caf0a7fbdfaaa89",
+    "bytes": 212732,
+    "description": "Private immutable training-only auxiliary budget-local reference archive computed from accepted run_04 allocations + verified training-role release targets (192 allocations x 64 ROI population means/variances). Used only for secondary budget-local NMSE denominator; never used for fitting, model selection or primary common-reference endpoint. Stage E consumes this verified frozen archive and never reconstructs training caches after target exposure.",
+    "metadata_bytes": 1396,
+    "metadata_relative_path": "p5b0q/budget_local_reference_archive_private.json",
+    "metadata_sha256": "ff14423e3051df9da79cc73167f88d9518122ce0baf04906fe1c278e914bfb7f",
+    "mode": "frozen_archive",
+    "relative_path": "p5b0q/budget_local_reference_archive_private.npz",
+    "roi_count": 64,
+    "schema": "p5b0q-budget-local-reference-archive-v1",
+    "sha256": "14ce89d546e03e9561c8b2f50010de9b817acdd72282f0d431d41db97ce283f3",
+    "support_frames_inclusive": [
+      33,
+      533
+    ]
+  },
+  "budgets": [
+    720,
+    1440
+  ],
+  "evaluation_code_contract": {
+    "code_files": [
+      "p5b0_guard.py",
+      "p5b0r_provenance.py",
+      "p5b1_production_loader.py",
+      "p5b0_stage_c_test_qualification.py",
+      "p5b0_stage_d_prediction.py",
+      "p5b0_stage_e_scoring.py",
+      "p5b0_statistics.py"
+    ],
+    "code_sha256": {
+      "p5b0_guard.py": "e7273a21d5de9122fbad8c6c60af3b06d9806af1719241ee63a0f74c4fd9ad1c",
+      "p5b0_stage_c_test_qualification.py": "68b0a139a3a84598b0f016870b7a1c3fed96d010b2ba90211d170a90db7c3b01",
+      "p5b0_stage_d_prediction.py": "5174682398e50df9820ac7aa76d12be7fa9e044da6bfe46f417e5f7bf38f5330",
+      "p5b0_stage_e_scoring.py": "e665300a55360ebcc7f80cea34c82039060c7bb31c651ad81bca94373e2f021f",
+      "p5b0_statistics.py": "002f88ff5b80b7ec498505f5e23566945f1a714eee1c9b2ebe15872c2295ce9c",
+      "p5b0r_provenance.py": "2b7369e0c606a68f6db471eb40234194270e39b0fe00406d7158db7d239eb09a",
+      "p5b1_production_loader.py": "b2a22f9c1b73b09b9da2e9d202e24b362cc47a61dc33c7f5cc26ea06016d51a7"
+    }
+  },
+  "evaluation_isolation_contract": {
+    "exclusive_private_one_shot_scoring_state": true,
+    "independent_replay_read_only": true,
+    "prediction_freeze_token_required_for_target_decode": true,
+    "production_p5b1_authorization_files_absent_at_freeze": true,
+    "repeated_scoring_blocked_across_output_directories": true,
+    "stage_c_never_opens_or_decodes_targets": true,
+    "stage_d_prediction_freeze_before_target_access": true,
+    "target_source_checksum_verified_before_decode": true
+  },
+  "expected_draws": 12,
+  "expected_frozen_fit_artifact_count": 768,
+  "expected_outer_configurations": 768,
+  "expected_universes": 4,
+  "families": [
+    "band_power",
+    "pretrained_cbramod"
+  ],
+  "feature_dimensions": {
+    "band_power": 520,
+    "pretrained_cbramod": 800
+  },
+  "frame_count_per_scan": 567,
+  "locked_test_access": "PROHIBITED_UNTIL_SEPARATE_EXPLICIT_P5B1_AUTHORIZATION",
+  "n_participants": [
+    3,
+    9
+  ],
+  "one_shot_evaluation_state": {
+    "different_output_directory_blocked": true,
+    "exclusive_creation": true,
+    "independent_verification_permitted": "Read-only independent replay of frozen predictions/metrics under future approved verification protocol does not invoke scientific scoring or create a second scoring summary.",
+    "relative_path": "stage_e_one_shot_state_private.json",
+    "schema": "p5b1-one-shot-evaluation-state-v1",
+    "states": [
+      "TARGET_DECODE_STARTED",
+      "SCORING_COMPLETE",
+      "TECHNICAL_FAILURE_AFTER_TARGET_EXPOSURE"
+    ]
+  },
+  "participant_count": 5,
+  "prediction_archive_dtype": "float64",
+  "primary_budget": 1440,
+  "primary_condition": "B=1440, N=3 vs N=9, band_power vs pretrained_cbramod, full-support BIBD, Arm A selected-alpha, common-reference NMSE interaction",
+  "prohibitions": [
+    "no development-role signal/feature/target/prediction/outcome/private-manifest access",
+    "no production P5-B1 authorization creation or locked-test source/feature/target access during P5-B0-Q; P5-B1 remains unauthorized",
+    "no retuning, alternate primary endpoint, additional conditions, or rescue experiment after test outcomes",
+    "no silent rerun or replacement after technical failure following test exposure; different output directory cannot bypass one-shot scoring state",
+    "no publication of test participant identifiers, predictions, targets, coefficients, or private manifests",
+    "no scientific outcome scoring in P5-B0-Q",
+    "no fallback from verified historical CUDA-autocast CBraMod inference to legacy CPU implementation in production P5-B1; legacy CPU implementation is preserved only for historical receipts and synthetic fixtures"
+  ],
+  "roi_count": 64,
+  "scan_count": 8,
+  "schema": "p5b1-evaluation-freeze-v2",
+  "source_contract": {
+    "cbramod": {
+      "autocast": {
+        "call": "torch.autocast(\"cuda\")",
+        "default_dtype": true,
+        "device_type": "cuda",
+        "dtype": "float16",
+        "enabled": true
+      },
+      "batch_construction": "contiguous frames start:start+16; centered waves numpy float32 (b,26,3200)->reshape(b,26,16,200)->torch.from_numpy(...).cuda()->divide by 100 as float32 CUDA tensor",
+      "batch_size": 16,
+      "checkpoint_sha256": "0792cb808c14e6b7a2bb2ce1dff379bc47bc54c49a779825bdfeb33bf8157178",
+      "cuda_runtime": "13.2",
+      "do_not_silently_substitute_cpu": true,
+      "eval_mode": true,
+      "expected_loaded_state_sha256": "077f9978a7d372ca912221925a84956eacbdea6c9336af5fa6f250901aefe438",
+      "feature_dimension": 800,
+      "historical_seed_lines": {
+        "torch_cuda_manual_seed_all": 12345,
+        "torch_manual_seed": 12345
+      },
+      "inference_backend": "torch.cuda",
+      "inference_device": "cuda",
+      "inference_device_count_required": 1,
+      "inference_device_name_contains": "A6000",
+      "inference_mode": true,
+      "input_scaling": "microvolts divided by 100 once after CUDA transfer",
+      "load_weights_only": true,
+      "mne_version": "1.12.1",
+      "models_tree_clean_check": true,
+      "numpy_distribution_version": "2.4.2+computecanada",
+      "numpy_module_version": "2.4.2",
+      "official_checkpoint_allowed_path": ".work/weights/cbramod/pretrained_weights.pth",
+      "official_revision": "b9e961003214326972c567eff390e75b0287e32a",
+      "official_source_allowed_root": ".work/working/CBraMod",
+      "pandas_distribution_version": "2.3.3+computecanada",
+      "pandas_module_version": "2.3.3",
+      "pooling": "tokens.shape==(b,26,16,200); tokens.float().mean(1).reshape(b,4,4,200).mean(2).flatten(1) CPU numpy float32; 800 dimensions",
+      "preserved_legacy_cpu_implementation": "p5b1_production_loader.encode_cbramod_features remains byte-identical legacy CPU float32 path for historical receipts/synthetic compatibility; production/historical dispatch requires CUDA-autocast fp16 and refuses CPU fallback",
+      "proj_out": "Identity",
+      "python_version": "3.11.5",
+      "requires_grad": false,
+      "scipy_distribution_version": "1.17.0+computecanada",
+      "scipy_module_version": "1.17.0",
+      "source_git_revision_check": true,
+      "strict_state_dict": true,
+      "torch_distribution_version": "2.12.1+computecanada",
+      "torch_version": "2.12.1"
+    },
+    "channel_order_sha256": "0a805ee4bbaeece87d75d63e8726e03159737b29f4b09f6014849a0bd56da66d",
+    "channels": [
+      "FP1",
+      "FP2",
+      "F3",
+      "F4",
+      "C3",
+      "C4",
+      "P3",
+      "P4",
+      "O1",
+      "O2",
+      "F7",
+      "F8",
+      "T7",
+      "T8",
+      "P7",
+      "P8",
+      "FPZ",
+      "FZ",
+      "CZ",
+      "PZ",
+      "POZ",
+      "OZ",
+      "FT9",
+      "FT10",
+      "TP9",
+      "TP10"
+    ],
+    "dataset_revision": "dcec0d2c7fb2e8902b54f5b0245e847667937ea4",
+    "eeg_contract": {
+      "band_power_ordering": "raw (n,26,4,5) -> transpose(0,2,1,3).reshape(n,520) = [time_block, channel, band]; log(max(sum density,1e-12))",
+      "bands_hz": [
+        [
+          0.5,
+          4
+        ],
+        [
+          4,
+          8
+        ],
+        [
+          8,
+          13
+        ],
+        [
+          13,
+          30
+        ],
+        [
+          30,
+          45
+        ]
+      ],
+      "centering": "centered inclusive 16-s window: extended 3201 samples [end-3200..end] inclusive; retain extended[..., :-1] (3200 samples); subtract mean over 3201-sample extended window",
+      "channels": 26,
+      "common_support_frame_count": 501,
+      "common_support_frames_inclusive": [
+        33,
+        533
+      ],
+      "extended_window_samples": 3201,
+      "frame_indices": "local frame_indices(triggers, samples, history=3200, interval=420): require regular triggers spacing 420 +/- 2; valid = flatnonzero((triggers>=3200)&(triggers<=samples)); require 567 selected frames; inclusive window requires max(ends)+1 <= samples",
+      "fs_hz": 200,
+      "highpass_hz": 0.5,
+      "highpass_zero_phase_fir": true,
+      "resampling": "MNE event-preserving 250-to-200 Hz resample with R149 events remapped",
+      "source_fs_hz": 250,
+      "tr_seconds": 2.1,
+      "trigger_label": "R149",
+      "trigger_step_atol": 2,
+      "trigger_step_samples": 420,
+      "units": "MNE get_data(units='uV') once; encoder input additionally divided by 100 once",
+      "welch_block_samples": 800,
+      "welch_blocks": 4,
+      "welch_nperseg": 400,
+      "window_samples": 3200,
+      "window_seconds": 16.0
+    },
+    "immutable_split_fingerprint": "606675d33a92936de7dad8a3d37747253e075b1b434314e66be706337ae1e33d",
+    "immutable_split_sha256": "be6d8f1f6a51ea6dc1b5c65ec081ddd1750fc490f9a73b78c086ed24efe9f359",
+    "immutable_split_source_path": ".work/runs/neurobolt-round2/split.json",
+    "immutable_split_source_root": "repo",
+    "local_paths": {
+      "eeg_fdt": "EEG/{scan}_eeg.fdt",
+      "eeg_set": "EEG/{scan}_eeg.set",
+      "target_pickle": "fMRI_difumo/{scan}_difumo64_roi.pkl"
+    },
+    "official_neurobolt_revision": "b51b966516a9b0c0a87e6ee6a7b997101a443394",
+    "p0_role_manifest_sha256": "dc542c4fd490ddb9304e3060a8611cabe709d2770369dbe9fcfdd4e1dc9bc120",
+    "production_source_object_format": "neurobolt_eeglab_release_v1",
+    "release_metadata": {
+      "checksum_rule": "file bytes SHA-256 equals authorization/readiness release_metadata_sha256 before parsing; metadata.sha equals dataset_revision; every opened source object SHA-256 equals sibling lfs.sha256 before decoding",
+      "checksum_verified_before_decode_required": true,
+      "revision_field": "sha"
+    },
+    "roi_order_sha256": "4dfb892b76d3564ae72f39788dfc2d59d0952a3336ffc0089c94cd51664ea443",
+    "source_object_format": "neurobolt_eeglab_release_v1",
+    "source_object_keys": {
+      "eeg_fdt": "EEG_set/{scan}_eeg.fdt",
+      "eeg_set": "EEG_set/{scan}_eeg.set",
+      "target_pickle": "fMRI_difumo64/{scan}_difumo64_roi.pkl"
+    },
+    "source_target_paths": {
+      "fixture_raw_eeg_npz": "EEG_fixture/{scan}_eeg.npz"
+    },
+    "target_contract": {
+      "identity_check": "sha256 compact json list of 64 unique ROI column names UTF-8 ensure_ascii=False equals roi_order_sha256",
+      "release_row_alignment": "pickle row count must equal Stage C source_trigger_count; Stage E selects rows at Stage C frames indices; selected targets shape (567,64) finite",
+      "roi_count": 64,
+      "roi_order_sha256": "4dfb892b76d3564ae72f39788dfc2d59d0952a3336ffc0089c94cd51664ea443",
+      "source": "release-direct ordered DiFuMo-64 BOLD pickle columns; drop exactly the two global-signal columns; retain 64 ordered ROI columns; no extra filter or normalization"
+    },
+    "target_global_columns": [
+      "global signal clean",
+      "global signal raw"
+    ]
+  },
+  "source_protocol": "P5A_PROPOSED_INTERNAL_PROTOCOL.md",
+  "source_sap": "P5A_STATISTICAL_ANALYSIS_PLAN.md",
+  "stage": "P5-B1",
+  "stage_sequence": [
+    "C_locked_test_eeg_technical_qualification_and_frozen_eeg_feature_extraction",
+    "D_frozen_prediction_generation_and_hash_freeze_before_target_access",
+    "E_one_shot_target_source_checksum_technical_qa_scoring_and_frozen_statistics"
+  ],
+  "statistical_analysis_freeze": {
+    "adequate_power_claim": false,
+    "bootstrap": "participant-level cluster resampling of 5 participants with whole participant histories kept together; 10000 deterministic resamples seed 20261221; descriptive only; 126 distinct multisets maximum",
+    "classification": {
+      "DIRECTIONAL_UNDERPOWERED_OR_DESCRIPTIVE": "I_confirm < 0 and |I_confirm| >= 0.01 and 4/5 participant interactions negative but bounded confirmation not met",
+      "INTERNAL_HELD_OUT_DIRECTIONAL_CONFIRMATION_BOUNDED": "I_confirm < 0 and |I_confirm| >= 0.01 and all 5/5 participant interactions negative and exact one-sided sign-flip p = 0.03125",
+      "NON_REPLICATION_OR_FAILURE": "I_confirm >= 0 or |I_confirm| < 0.01 or participant negative count <= 3/5",
+      "TECHNICAL_INVALID_OR_BLOCKED": "predeclared technical QA/readiness/evaluation-isolation/replay failure"
+    },
+    "exact_sign_flip": "enumerate all 2^5 = 32 sign patterns using exact rational comparison; one-sided p = count(flipped mean <= observed mean)/32; two-sided p = count(|flipped mean| >= |observed mean|)/32; minimum one-sided 0.03125; minimum two-sided 0.0625",
+    "external_cohort_claim": false,
+    "interaction_formula": "I_confirm = [NMSE_BP(9)-NMSE_PT(9)] - [NMSE_BP(3)-NMSE_PT(3)]",
+    "no_additional_conditions_or_rescue": true,
+    "no_retuning_or_alternate_endpoints": true,
+    "one_shot_only": true,
+    "primary_decision_descriptives": [
+      "mean",
+      "median",
+      "sample_sd_df1",
+      "min",
+      "max",
+      "range",
+      "leave_one_participant_out_means",
+      "t_ci95_df4_nonconfirmatory"
+    ],
+    "primary_endpoint": "participant-macro ROI-macro common-reference NMSE interaction averaged over four universes and twelve draws on five locked-test participants",
+    "secondary_definitions": {
+      "achieved_alpha_effective_df": "Condition means/ranges of frozen artifact alpha_normalized, alpha_actual, achieved_df and C-fixed target_df from fit manifest, never retuned",
+      "bias": "mean(prediction - target) across ROIs/support frames",
+      "budget_local_nmse": "ROI-macro MSE divided by variance of allocated fit-segment training targets for that frozen artifact (training-only secondary denominator; never changes fitting or primary classification)",
+      "pearson_r": "ROI mean Pearson correlation between prediction and target on support frames",
+      "per_draw_descriptive": "Per-draw condition/interaction NMSE and secondary metric means/ranges",
+      "per_universe_descriptive": "Per-universe condition/interaction NMSE and secondary metric means/ranges",
+      "prediction_variance": "ROI-mean prediction variance on support frames",
+      "r2_evaluation_mean": "ROI mean of 1 - SSE / sum((target - evaluation_target_mean)^2)",
+      "r2_training_mean": "ROI mean of 1 - SSE / sum((target - universe_training_target_mean)^2)",
+      "ranking_reversal_counts": "Counts of strict ranking reversals between N=3 and N=9 at participant level and universe-draw-unit level; descriptive only",
+      "raw_mse": "ROI-macro mean squared error averaged equally within participant scans, then participant-macro across 5",
+      "representation_ranking_N3_N9": "For each arm/budget and N, lower common-reference NMSE ranks BP vs PT; ties labelled tie; participant-level and universe-draw-unit rankings reported"
+    },
+    "secondary_metrics": [
+      "raw_mse",
+      "budget_local_nmse",
+      "pearson_r",
+      "prediction_variance",
+      "bias",
+      "r2_evaluation_mean",
+      "r2_training_mean",
+      "target_variance",
+      "residual_variance",
+      "absolute_ALLOCATION_BENEFIT_N3_minus_N9_BP",
+      "absolute_ALLOCATION_BENEFIT_N3_minus_N9_PT",
+      "representation_ranking_N3_N9",
+      "ranking_reversal_counts",
+      "achieved_alpha_effective_df",
+      "per_universe_descriptive",
+      "per_draw_descriptive"
+    ],
+    "supporting_controls": "B=720 and Arm C-fixed rho=0.01 at both budgets are reported separately with same metrics/exact p values; they cannot replace or rescue the primary condition"
+  },
+  "status": "PROPOSED_NOT_AUTHORIZED_LOCKED_TEST_ACCESS_PROHIBITED",
+  "supersedes_evaluation_config": {
+    "path": "pilot/transfer/p5/P5B0R_EVALUATION_CONFIG.json",
+    "sha256": "055adc75dabf7f5ece58106a8c030530feaaaaa46f217e12b65c9985fa4c7698"
+  },
+  "supersedes_note": "P5-B0-Q supersedes P5-B0-R evaluation config after bounded real training-only parser/GPU-autocast/feature/prediction/target/reference qualification; original P5-B0/P5-B0-R config/code/receipts preserved.",
+  "support_frame_count": 501,
+  "support_frames_inclusive": [
+    33,
+    533
+  ],
+  "supporting_budget": 720,
+  "technical_qa_freeze": {
+    "allowlist_exact": "8 unique locked-test scans / 5 participants; role locked_test, scope locked-test-only; derivation fields must reconcile with immutable original NeuroBOLT split hash/fingerprint in source_contract",
+    "outcome_dependent_exclusions": false,
+    "required_scans": "all 8 allowed scans must pass technical QA; no partial pass",
+    "stage_c_checks": [
+      "guard provenance and authorization/readiness/allowlist/source-contract bindings",
+      "release metadata file bytes checksum bound before parsing and metadata.sha equals dataset_revision",
+      "EEG source object checksums (.set and .fdt) verified before decoding",
+      "26-channel vocabulary/order exact locked order",
+      "source sampling 250 Hz and event-preserving resample to 200 Hz with R149 events remapped",
+      "R149 trigger mapping, regular spacing 420 +/- 2, exact frame indices 567 selected frames and support 33-533",
+      "0.5-Hz zero-phase FIR high-pass and inclusive-endpoint centered 3201-sample mean over retained 3200 samples",
+      "band_power shape (567,520) finite [time_block,channel,band] and pretrained_cbramod shape (567,800) finite",
+      "Stage C never opens/decodes target source files or creates target archives",
+      "historical CUDA-autocast fp16 batch-16 official CBraMod inference verified on 3 frozen training scans; CPU production fallback refused"
+    ],
+    "stage_d_checks": [
+      "only frozen fitted run_04 artifacts resolved through verified accepted receipt/fit-manifest/independent-report chain",
+      "all 768 artifact hashes/sizes mandatory and exact artifact coverage",
+      "Stage C feature-only archive schema exact; any target/outcome/unknown key rejected",
+      "all prediction files generated and hashed before target decoding; complete coverage/coverage hashes mandatory",
+      "Stage D never opens target source objects or scores outcomes"
+    ],
+    "stage_e_target_checks": [
+      "complete prediction manifest hash binding in authorization/readiness and all prediction file hashes/coverage verified before first target source access",
+      "target source object SHA-256 verified against bound release metadata before decoding target pickle values",
+      "target pickle columns: exactly two global columns plus 64 unique ordered ROI columns matching target roi_order_sha256",
+      "pickle row count equals Stage C source_trigger_count; selected rows at Stage C frames indices form (567,64) finite targets",
+      "frames contiguous length 567; triggers strictly increasing step 420 +/- 2; support 33-533 inside bounds",
+      "all 8 allowed scans/5 participants required; no substitution or outcome-dependent exclusions",
+      "target QA failure stops evaluation, records exact exposure/failure status and consumes one-shot scoring state",
+      "production Stage E consumes only verified frozen budget-local reference archive bound by SHA-256/metadata/allocation correspondence; never reconstructs training caches after target exposure"
+    ],
+    "technical_failure_policy": "fail closed, record exact exposure status, stop for reviewer; never rerun silently or replace participants/scans; repeated scientific scoring blocked by one-shot state"
+  },
+  "verified_historical_extraction": {
+    "audit_config_path": "pilot/transfer/p5/P5B0Q_CONFIG.json",
+    "audit_config_sha256": "1ada13fa1db61e9f648ae75b8c9d09b4d11647bdc29f02c002be83ddc656afa8",
+    "budget_local_reference_summary": {
+      "allocation_correspondence_verified": true,
+      "allocation_count": 192,
+      "archive_bytes": 212732,
+      "archive_sha256": "14ce89d546e03e9561c8b2f50010de9b817acdd72282f0d431d41db97ce283f3",
+      "dataset_ids_exact_accepted_keys_sorted": true,
+      "helper_vs_independent_max_abs_diff": 0.0,
+      "helper_vs_independent_max_rel_diff": 0.0,
+      "metadata_bytes": 1396,
+      "metadata_sha256": "ff14423e3051df9da79cc73167f88d9518122ce0baf04906fe1c278e914bfb7f",
+      "roi_dimension": 64,
+      "source_allocations_sha256": "abde39d6f78d2b73fbb3a46c952b8246de13709d5c98bb555caf0a7fbdfaaa89",
+      "used_for_fitting_or_selection_or_primary_endpoint": false,
+      "within_tolerance": true
+    },
+    "cbramod_state_sha256_after": "077f9978a7d372ca912221925a84956eacbdea6c9336af5fa6f250901aefe438",
+    "cbramod_state_sha256_before": "077f9978a7d372ca912221925a84956eacbdea6c9336af5fa6f250901aefe438",
+    "device_verified": "NVIDIA RTX A6000",
+    "feature_parity_all_pass": true,
+    "feature_parity_receipt_private_sha256": "dccab36539f828fd973f897a8c7438b19bdb87aa10b54581291ab145740abc4e",
+    "feature_parity_summary": {
+      "band_power": {
+        "all_frames": {
+          "cosine": 0.9999999999999035,
+          "dtype_fresh": "float32",
+          "dtype_historical": "float32",
+          "max_abs_diff": 0.0,
+          "mean_abs_diff": 0.0,
+          "relative_rmse": 0.0,
+          "rmse": 0.0,
+          "shape": [
+            1701,
+            520
+          ],
+          "standardized_max_abs_diff": 0.0,
+          "standardized_mean_abs_diff": 0.0,
+          "standardized_rmse": 0.0,
+          "tolerance_failures": [],
+          "tolerance_pass": true
+        },
+        "support_frames": {
+          "cosine": 0.9999999999999153,
+          "dtype_fresh": "float32",
+          "dtype_historical": "float32",
+          "max_abs_diff": 0.0,
+          "mean_abs_diff": 0.0,
+          "relative_rmse": 0.0,
+          "rmse": 0.0,
+          "shape": [
+            1503,
+            520
+          ],
+          "standardized_max_abs_diff": 0.0,
+          "standardized_mean_abs_diff": 0.0,
+          "standardized_rmse": 0.0,
+          "tolerance_failures": [],
+          "tolerance_pass": true
+        }
+      },
+      "pretrained_cbramod": {
+        "all_frames": {
+          "cosine": 0.999999999999917,
+          "dtype_fresh": "float32",
+          "dtype_historical": "float32",
+          "max_abs_diff": 0.0,
+          "mean_abs_diff": 0.0,
+          "relative_rmse": 0.0,
+          "rmse": 0.0,
+          "shape": [
+            1701,
+            800
+          ],
+          "standardized_max_abs_diff": 0.0,
+          "standardized_mean_abs_diff": 0.0,
+          "standardized_rmse": 0.0,
+          "tolerance_failures": [],
+          "tolerance_pass": true
+        },
+        "support_frames": {
+          "cosine": 0.999999999999918,
+          "dtype_fresh": "float32",
+          "dtype_historical": "float32",
+          "max_abs_diff": 0.0,
+          "mean_abs_diff": 0.0,
+          "relative_rmse": 0.0,
+          "rmse": 0.0,
+          "shape": [
+            1503,
+            800
+          ],
+          "standardized_max_abs_diff": 0.0,
+          "standardized_mean_abs_diff": 0.0,
+          "standardized_rmse": 0.0,
+          "tolerance_failures": [],
+          "tolerance_pass": true
+        }
+      }
+    },
+    "fresh_features_bytes": 9013176,
+    "fresh_features_relation": "private p5b0q/fresh_features_private.npz; 3 frozen training scans only; all-criteria pass",
+    "fresh_features_sha256": "43d6bc9a49dd173a4f4f6344109a03313e979f5b65d38ec953fa41f74e946140",
+    "gpu_extraction_receipt_private_sha256": "d25b563089a4b5d810082da34ea21fcca27b2ef2a49fd3464e7622adc0d1b036",
+    "parser_target_reference_pass": true,
+    "parser_targets_reference_receipt_private_sha256": "33b7ab9ac336b47819481637672311d03c412e4d0e6617fee41673f44c0478f0",
+    "pre_execution_freeze_receipt_private_sha256": "5c8e53896a98547656fe36dd5a1f301c852afb0e87794f9d763cec0544b28846",
+    "prediction_parity_all_pass": true,
+    "prediction_parity_receipt_private_sha256": "13b2fe3340b0b3ed61bd64d1caf9c051026f5883ed62a00f443ccfcd041f8941",
+    "prediction_parity_summary": {
+      "all_frames": {
+        "failure_count": 0,
+        "max_abs_diff": 0.0,
+        "max_relative_elementwise": 0.0,
+        "max_relative_rmse": 0.0,
+        "max_rmse": 0.0
+      },
+      "arms": {
+        "A_selected_alpha": 384,
+        "C_fixed_complexity": 384
+      },
+      "artifact_count": 768,
+      "budgets": {
+        "1440": 384,
+        "720": 384
+      },
+      "families": {
+        "band_power": 384,
+        "pretrained_cbramod": 384
+      },
+      "support_frames": {
+        "failure_count": 0,
+        "max_abs_diff": 0.0,
+        "max_relative_elementwise": 0.0,
+        "max_relative_rmse": 0.0,
+        "max_rmse": 0.0
+      }
+    },
+    "runtime_verified": {
+      "cuda_device_count": 1,
+      "cuda_device_name": "NVIDIA RTX A6000",
+      "cudnn_allow_tf32": true,
+      "cudnn_benchmark": false,
+      "cudnn_deterministic": false,
+      "matmul_allow_tf32": false,
+      "mne_version": "1.12.1",
+      "numpy_distribution_version": "2.4.2+computecanada",
+      "numpy_module_version": "2.4.2",
+      "pandas_distribution_version": "2.3.3+computecanada",
+      "pandas_module_version": "2.3.3",
+      "python_version": "3.11.5",
+      "scipy_distribution_version": "1.17.0+computecanada",
+      "scipy_module_version": "1.17.0",
+      "torch_cuda_available": true,
+      "torch_cuda_version": "13.2",
+      "torch_distribution_version": "2.12.1+computecanada",
+      "torch_get_autocast_dtype_cuda": "torch.float16",
+      "torch_module_version": "2.12.1"
+    },
+    "target_parser_summary": {
+      "float64_vs_historical_float32_max_abs_diff": 0.0,
+      "prediction_freeze_token_created": false,
+      "production_float64_cast_float32_bitwise_equal_historical_all": true,
+      "trace_order_checksum_before_decode_all": true,
+      "training_scan_count": 15
+    },
+    "torch_autocast_default_dtype_verified": "torch.float16"
+  }
+}

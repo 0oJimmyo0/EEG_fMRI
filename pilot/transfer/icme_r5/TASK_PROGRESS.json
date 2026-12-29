@@ -1,0 +1,95 @@
+{
+  "final_verification": {
+    "checks": 93,
+    "decision": "ICME_R5_COMPLETE_INDEPENDENTLY_VERIFIED",
+    "failures": 0,
+    "receipt": "ICME_R5_INDEPENDENT_VERIFICATION_RECEIPT.json"
+  },
+  "resource_caps": {
+    "cpu_cores_max": 8,
+    "cpu_hours_max": 16,
+    "downloads": 0,
+    "gpu": 0,
+    "incremental_storage_bytes_max": 2000000000,
+    "new_fitting": 0,
+    "ram_gb_max": 32
+  },
+  "resource_usage_measured": {
+    "cpu_core_hours_approx": 0.02,
+    "downloads": 0,
+    "gpu_hours": 0,
+    "incremental_storage_bytes_approx": 539213,
+    "max_rss_gb": "<1"
+  },
+  "schema": "icme-r5-task-progress-v1",
+  "stage": "ICME-R5",
+  "starting_head": "f2c9de9af0e930956052dd37d0db055ff63ccea5",
+  "status": "COMPLETE_INDEPENDENTLY_VERIFIED",
+  "tasks": {
+    "Task0_recover_state": {
+      "note": "HEAD f2c9de9 local/remote/PR#3 clean; core docs/skills/specs recovered.",
+      "status": "complete",
+      "verified": true
+    },
+    "Task1_reporting_corrections": {
+      "checks": 9,
+      "deliverables": [
+        "REPORTING_CORRECTIONS.md",
+        "METRIC_AGREEMENT_CORRECTED.csv",
+        "task1_findings.json"
+      ],
+      "failures": 0,
+      "notes": "E6 unique-context pairwise counts corrected; E2 closure true 5.329070518200751e-15 vs erroneous 0.0 claim traced/corrected additively.",
+      "status": "complete_verified",
+      "verified": true
+    },
+    "Task2_primary_interaction_robustness": {
+      "checks": 63,
+      "deliverables": [
+        "PRIMARY_INTERACTION_ROBUSTNESS.csv",
+        "task2_findings.json"
+      ],
+      "failures": 0,
+      "notes": "15/15 primary Arm A interactions zero LOO sign reversals; separated from broader 79/480 E3 sensitive effects.",
+      "status": "complete_verified",
+      "verified": true
+    },
+    "Task3_E4_adversarial_audit": {
+      "checks": 125,
+      "deliverables": [
+        "E4_ADVERSARIAL_AUDIT.md",
+        "task3_findings.json"
+      ],
+      "failures": 0,
+      "notes": "Manifest/scan/block/validation/isolation/denominator verified; 6 B-C interactions independently reproduced: 5 negative, 0 positive, 1 inconclusive; no implementation defect, design limitations documented.",
+      "status": "complete_verified",
+      "verified": true
+    },
+    "Task4_error_decomposition_audit": {
+      "checks": 390,
+      "deliverables": [
+        "ERROR_DECOMPOSITION_AUDIT.md",
+        "task4_findings.json"
+      ],
+      "failures": 0,
+      "notes": "Independent closure over 9024 records/33840 scans/2165760 scan-ROI values; correlation term scale dependence and non-causal interpretation documented.",
+      "status": "complete_verified",
+      "verified": true
+    },
+    "Task5_submission_artifacts": {
+      "checks": 93,
+      "deliverables": [
+        "FINAL_VERIFIED_RESULTS.csv",
+        "FINAL_CLAIM_EVIDENCE_MATRIX.md",
+        "UNRESOLVED_REVIEWER_CONCERNS.md",
+        "figures/*.pdf,*.svg",
+        "tables/*.tex",
+        "ICME_R5_INDEPENDENT_VERIFICATION_RECEIPT.json"
+      ],
+      "failures": 0,
+      "notes": "151 submission-facing rows source-verified; corrected vector figures/tables; independent verifier passed.",
+      "status": "complete_verified",
+      "verified": true
+    }
+  }
+}

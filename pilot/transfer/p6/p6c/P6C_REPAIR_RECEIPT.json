@@ -1,0 +1,121 @@
+{
+  "created_utc": "2026-12-20T21:27:35Z",
+  "freeze_bound_originals_preserved_byte_identically": true,
+  "methodology_changed": false,
+  "public_safe_receipt": true,
+  "repairs": [
+    {
+      "attempt_counted": true,
+      "failure": "NameError: json not imported in p6c_extract.py final print(json.dumps(...)) after all F1 caches/receipts/resource event written (slurm job 15459567)",
+      "fix": "added import json only in v2; extraction logic/contracts unchanged; F2 extraction used v2; F1 outputs independently verified",
+      "original_script": {
+        "bytes": 20725,
+        "relative_path": "pilot/transfer/p6/p6c/p6c_extract.py",
+        "sha256": "c68abb175c6b5f2efc759fb177dd5b38b1618175d1326364afe620715c7eee60"
+      },
+      "phase": "post-extraction summary print after all outputs written",
+      "repair_id": "P6C-REPAIR-001-extract-summary-print",
+      "repaired_script": {
+        "bytes": 20737,
+        "relative_path": "pilot/transfer/p6/p6c/p6c_extract_v2.py",
+        "sha256": "96e35aa6760a848ae94099cad10c4c0ad005b643f4f9f61690a3ac999067f3c1"
+      },
+      "resource_accounting": "F1 job wall/CPU/GPU counted once with success corrected to false and error note in private ledger"
+    },
+    {
+      "attempt_counted": true,
+      "failure": "NameError: json not imported in p6c_cache_verify.py final print(json.dumps(...)) after 1787 checks/0 failures and PASS outputs written (slurm job 15459605)",
+      "fix": "added import json only in v2; verification logic unchanged; pre-repair outputs preserved under pre_repair_cache_verify/ and private attempts; clean v2 rerun executed",
+      "original_script": {
+        "bytes": 20751,
+        "relative_path": "pilot/transfer/p6/p6c/p6c_cache_verify.py",
+        "sha256": "45c240b724b1f6ece62e50e24965880b01b319b1f846f946374807a2bbf59431"
+      },
+      "phase": "post-verification summary print after PASS receipt/report/private receipt written",
+      "repair_id": "P6C-REPAIR-002-cache-verify-summary-print",
+      "repaired_script": {
+        "bytes": 20763,
+        "relative_path": "pilot/transfer/p6/p6c/p6c_cache_verify_v2.py",
+        "sha256": "c5b686a35d40e07392b10b07d30a38cec8e5180f486663913b0225d487499bb4"
+      },
+      "resource_accounting": "pre-repair job wall/CPU counted once with success corrected to false and error note; clean v2 rerun counted separately"
+    },
+    {
+      "attempt_counted": false,
+      "failure": "p6c_matrix_run.py has the same final print(json.dumps(...)) without import json; discovered by static audit before submission",
+      "fix": "added import json only in v2; matrix/fitting logic unchanged; original frozen script preserved; no job/resource consumed by this preventive repair",
+      "original_script": {
+        "bytes": 22690,
+        "relative_path": "pilot/transfer/p6/p6c/p6c_matrix_run.py",
+        "sha256": "7af9722e92137f31767bec1ae5875a2d47eb875c95f5960492a204513d9ea96d"
+      },
+      "phase": "static import audit before matrix execution (no job attempted)",
+      "repair_id": "P6C-REPAIR-003-matrix-run-summary-print-preventive",
+      "repaired_script": {
+        "bytes": 22702,
+        "relative_path": "pilot/transfer/p6/p6c/p6c_matrix_run_v2.py",
+        "sha256": "f4b3d31297cd3fc32519d1b959b3b2b9d8cde967e62252a5975407857964ea43"
+      },
+      "resource_accounting": "no job submitted for original matrix script"
+    },
+    {
+      "attempt_counted": true,
+      "failure": "KeyError: ('random', 'F1_ordered', 'A', None, 1440, 3) at p6c_score.py line 682: random group lookup used record representation variant F1_ordered/F2_ordered instead of random encoder_id key; no scoring arrays/results written; slurm job 15459656 failed after 105.78 s CPU",
+      "fix": "changed only random group-key variant field to encoder_id (eid), matching frozen P6-C group_keys layout; record meta/pretrained reuse variant unchanged; scoring method unchanged; failed attempt event counted in private resource ledger",
+      "original_script": {
+        "bytes": 53934,
+        "relative_path": "pilot/transfer/p6/p6c/p6c_score.py",
+        "sha256": "c8a00a972b6d814c4671eaddae8f963832b56a2e481892877638968f93626b4a"
+      },
+      "phase": "production scoring random loop group-key lookup (failed attempt before outputs)",
+      "repair_id": "P6C-REPAIR-004-score-group-key-variant",
+      "repaired_script": {
+        "bytes": 53930,
+        "relative_path": "pilot/transfer/p6/p6c/p6c_score_v2.py",
+        "sha256": "d2433510f202c548ac5f3c189adf3a4b39fc883c678582733ef8842bc5ac4388"
+      },
+      "resource_accounting": "failed scoring job wall/CPU 105.78 s / 0.029383 core-h counted; clean v2 rerun counted separately"
+    },
+    {
+      "attempt_counted": true,
+      "failure": "Replay failed final check because random completeness/parity check used all 96 condition-group slots while the 16 reused-pretrained slots are intentionally filled later by independent pretrained rescore; workers had 0 failures and all 3,840 random records replayed; public failure receipt preserved; slurm job 15459659 counted 759.16 s wall x 8 workers",
+      "fix": "restricted random-array completeness and production parity comparison to the 80 random condition-group indices; pretrained 16 groups remain independently re-scored and compared separately; replay math/data/analysis unchanged; original frozen script preserved; failed attempt counted",
+      "original_script": {
+        "bytes": 97955,
+        "relative_path": "pilot/transfer/p6/p6c/p6c_independent_replay.py",
+        "sha256": "83b792accc186a1752ab25147254b4c1ff3b91ce389e6809dd939ff6b7c57c73"
+      },
+      "phase": "independent replay final random-array completeness/parity comparison after all 40 unit replays and pretrained rescore",
+      "repair_id": "P6C-REPAIR-005-replay-random-array-mask",
+      "repaired_script": {
+        "bytes": 98375,
+        "relative_path": "pilot/transfer/p6/p6c/p6c_independent_replay_v2.py",
+        "sha256": "f92efb4694cea1a4a13e6d2fe04d83c08febe3f6d1d405ad8f1d7ad840a363d1"
+      },
+      "resource_accounting": "failed replay job wall/CPU 759.16 s x 8 workers = 1.687 core-h counted; clean v2 rerun counted separately"
+    },
+    {
+      "attempt_counted": true,
+      "failure": "Closeout failed on overly broad public-key check matching key name private_storage_current_p6c_root in public runtime dictionaries; its value is only aggregate apparent_bytes/file_count, not a private path/hash; freeze-bound Task-1 receipts cannot be altered; slurm job 15459698 failed after clean artifact/public-safety/test checks otherwise",
+      "fix": "removed only the benign aggregate-count key name from the forbidden-key set; private paths/hash-key checks and all closeout verification/test requirements unchanged; failed closeout attempt event counted in private ledger",
+      "original_script": {
+        "bytes": 17315,
+        "relative_path": "pilot/transfer/p6/p6c/p6c_closeout_verify.py",
+        "sha256": "32e1960e012c83965d806fd2bba967b1f1853fce3b54f82a398508dc08467353"
+      },
+      "phase": "closeout public-artifact private-key scan (failed attempt before final receipt)",
+      "repair_id": "P6C-REPAIR-006-closeout-benign-runtime-storage-key",
+      "repaired_script": {
+        "bytes": 17279,
+        "relative_path": "pilot/transfer/p6/p6c/p6c_closeout_verify_v2.py",
+        "sha256": "60d4e46902a7bb6c7a5fcc560c8fc48bc2c429585dd374e6adc9641a57c7a48a"
+      },
+      "resource_accounting": "failed closeout job wall/CPU counted once; clean v2 rerun counted separately"
+    }
+  ],
+  "schema": "p6c-repair-receipt-v1",
+  "scope_unchanged": true,
+  "stage": "P6-C",
+  "stop_boundary": "P6-D/P7 NOT AUTHORIZED; stop after P6-C.",
+  "validation_required": "P6C_CACHE_VERIFICATION_PASS on clean v2 rerun before readout pilot/matrix; independent replay/closeout after production."
+}

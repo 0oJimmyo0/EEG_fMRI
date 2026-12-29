@@ -1,0 +1,79 @@
+{
+  "checks": 328,
+  "config_sha256": "8b756135af0822361abe73dd50dd14c26ed57bc33cdfa0da1755c4820c8e77b8",
+  "created_utc": "2026-12-20T20:35:28Z",
+  "development_access": false,
+  "environment": {
+    "python": "3.11.5",
+    "torch": "2.12.1"
+  },
+  "failures": [
+    "tokenizer audit text missing"
+  ],
+  "failures_count": 1,
+  "independent_contract_checks": [
+    "fresh independent official-source seeded construction of all 10 random encoders",
+    "exact match of all 10 random state fingerprints/key layouts to production qualification receipt",
+    "same-seed independent-build determinism and cross-seed/all-architecture distinct fingerprints",
+    "zero torch.load/load_state_dict calls in independent random construction",
+    "independent official pretrained load reproduces public loaded-state fingerprints and architecture parity",
+    "only CBraMod fixed zero mask_encoding equals pretrained; zero learned tensors equal pretrained",
+    "independent CPU fp32 official forward vs production pooling adapter parity within frozen tolerances",
+    "independent repeat determinism, batch-1 vs batch-4 consistency, channel-permutation sensitivity, state immutability",
+    "qualification CUDA forward-parity/repeat/batch max differences within frozen tolerances",
+    "tokenizer-only/partially pretrained limitation audit present; no real data/targets opened"
+  ],
+  "independent_verifier_source_sha256": "0a250c0eda44df62247b57d21816d967a58cacd1530a08ef5a4be1fe79bdd3a4",
+  "locked_test_access": false,
+  "no_real_data_accessed": true,
+  "phase": "Task1 independent official-source synthetic verification",
+  "public_safe_receipt": true,
+  "qualification_receipt_sha256": "b730885d8c15a41cc10a5d5b27bd32570d5ef91be8805f6133335a377049aaff",
+  "runtime": {
+    "max_rss_kb": 753332,
+    "private_storage_current_p6c_root": {
+      "apparent_bytes": 854506,
+      "file_count": 6
+    },
+    "process_cpu_seconds": 35.04785037,
+    "wall_seconds": 53.797698726993985
+  },
+  "schema": "p6c-task1-independent-verification-receipt-v1",
+  "source_check": {
+    "F1": {
+      "checkpoint_bytes": 19775842,
+      "checkpoint_sha256": "0792cb808c14e6b7a2bb2ce1dff379bc47bc54c49a779825bdfeb33bf8157178",
+      "independent_pretrained_key_layout_sha256": "5586815f35ea86926369fad144d7812662e15907f309b141a606fd3bc4609334",
+      "independent_pretrained_loaded_state_sha256": "077f9978a7d372ca912221925a84956eacbdea6c9336af5fa6f250901aefe438",
+      "independent_pretrained_matches_public_receipt": true,
+      "model_source_sha256": "caa7c5a0e4acd488a6f625b56f7b54dc4e7190d6b68ef5b76dff2cef86874a14",
+      "source_revision": "b9e961003214326972c567eff390e75b0287e32a"
+    },
+    "F2": {
+      "checkpoint_bytes": 96612769,
+      "checkpoint_sha256": "7c50583826afac76c4ab18f43d958df40496c8229accc09ed6a227c9bb57c37c",
+      "independent_pretrained_key_layout_sha256": "d7b4b6a0285792b99f3c44f654a986a4d4129f3985a13f8a4674eaf2a8cf17fd",
+      "independent_pretrained_loaded_state_sha256": "f5e9baef0fb4ad2b3867b89d0f2e1a945b5cb7e5159d4860b995fa80472ddc36",
+      "independent_pretrained_matches_public_receipt": true,
+      "model_source_sha256": "7b3514c9a661ebd417a2dd9834a9f2fab0a2e518c8212c73ebebaaa165c29d88",
+      "source_revision": "c431221e6cfd23dbfa9950e0180682fb322b0548"
+    }
+  },
+  "stage": "P6-C",
+  "target_values_opened": false,
+  "tolerances": {
+    "batch_consistency_F1_atol": 0.005,
+    "batch_consistency_F1_rtol": 0.01,
+    "batch_consistency_F2_atol": 0.02,
+    "batch_consistency_F2_rtol": 0.02,
+    "forward_parity_F1_atol": 0.0001,
+    "forward_parity_F1_rtol": 0.001,
+    "forward_parity_F2_atol": 0.0001,
+    "forward_parity_F2_rtol": 0.001,
+    "repeat_determinism_F1_atol": 0.0001,
+    "repeat_determinism_F1_rtol": 0.001,
+    "repeat_determinism_F2_atol": 0.0001,
+    "repeat_determinism_F2_rtol": 0.001
+  },
+  "verification_passed": false
+}

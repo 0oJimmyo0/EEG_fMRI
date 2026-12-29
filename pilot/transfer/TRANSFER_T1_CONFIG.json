@@ -1,0 +1,138 @@
+{
+  "schema": "eeg-fmri.transfer.t1.v1",
+  "status": "preparation-only; real-data execution not authorized",
+  "scientific_scope": "post-acquisition processing sensitivity of stored release-direct BOLD targets",
+  "dataset": {
+    "name": "NeuroBOLT",
+    "revision": "dcec0d2c7fb2e8902b54f5b0245e847667937ea4",
+    "role": "training only",
+    "participants": 12,
+    "scans": 15,
+    "original_windows": 8505,
+    "frames_per_scan": 567,
+    "tr_seconds": 2.1,
+    "target": "release-direct ordered DiFuMo-64",
+    "development_access": false,
+    "locked_test_access": false,
+    "role_manifest_sha256": "dc542c4fd490ddb9304e3060a8611cabe709d2770369dbe9fcfdd4e1dc9bc120"
+  },
+  "split": {
+    "outer": {
+      "folds": 4,
+      "group": "participant",
+      "held_participants_per_fold": 3,
+      "seed": 42,
+      "provenance": "pilot/p0/guard.py: folds(); sorted training participants then numpy.default_rng(42).permutation",
+      "each_training_participant_held_once": true
+    },
+    "inner": {
+      "method": "leave-one-participant-out over the nine outer-training participants",
+      "selection_uses_outer_heldout_targets": false
+    }
+  },
+  "target_operators": {
+    "implementation": "scipy.signal.butter output='ba' followed by scipy.signal.filtfilt",
+    "sampling_frequency_hz": 0.47619047619047616,
+    "conditions_hz": [0.0, 0.15, 0.1, 0.05],
+    "order": 5,
+    "cutoff_convention": "Wn=cutoff_hz/(fs_hz/2), low-pass, normalized Nyquist fraction",
+    "filtfilt": {
+      "axis": 0,
+      "padtype": "odd",
+      "padlen": null,
+      "method": "pad",
+      "phase": "forward-backward zero phase"
+    },
+    "application": "independently to each complete scan and each ROI; no concatenation across scans or participants",
+    "edge_guard": {
+      "method": "synthetic centered impulse response; exclude samples beyond 1e-3 of peak magnitude; one additional sample guard",
+      "radii_by_cutoff_frames": {"0.0": 0, "0.15": 18, "0.1": 18, "0.05": 32},
+      "guard_frames": 33,
+      "common_frame_indices_zero_based_inclusive": [33, 533],
+      "common_support_frames": 501,
+      "also_intersects_nonwrapping_shift_support": 30
+    },
+    "interpretation_limit": "0.10 and 0.05 Hz are processing stress tests, not HRFs, scanner changes, or physical measurement-process interventions"
+  },
+  "feature_families": [
+    {"id": "F1", "name": "band_power", "blocks": ["band_power"], "readout": "ordinary Ridge"},
+    {"id": "F2", "name": "covariance", "blocks": ["covariance"], "readout": "ordinary Ridge"},
+    {"id": "F3", "name": "band_power_covariance", "blocks": ["band_power", "covariance"], "readout": "Himalaya banded ridge"},
+    {"id": "F4", "name": "random_cbramod", "blocks": ["random_cbramod"], "readout": "ordinary Ridge; one verified random initialization"},
+    {"id": "F5", "name": "pretrained_cbramod", "blocks": ["pretrained_cbramod"], "readout": "ordinary Ridge"},
+    {"id": "F6", "name": "pretrained_labram", "blocks": ["pretrained_labram"], "readout": "ordinary Ridge"},
+    {"id": "F7", "name": "band_power_covariance_pretrained_cbramod", "blocks": ["band_power", "covariance", "pretrained_cbramod"], "readout": "Himalaya banded ridge"},
+    {"id": "F8", "name": "band_power_covariance_random_cbramod", "blocks": ["band_power", "covariance", "random_cbramod"], "readout": "Himalaya banded ridge; included because the verified cache registry supports it"}
+  ],
+  "feature_cache_policy": {
+    "allowed": "verified historical training-role P0/S1 caches only",
+    "regenerate_missing_features": false,
+    "random_labram_available": false,
+    "random_cbramod_seed_count": 1
+  },
+  "readout_selection": {
+    "normalized_alpha_grid": [1e-7, 1e-6, 1e-5, 1e-4, 0.001, 0.01, 0.1, 1.0, 10.0, 100.0, 1000.0],
+    "alpha_convention": "scikit-learn/Himalaya alpha = normalized_alpha * number of fitting frames",
+    "ridge": "StandardScaler fit on inner/outer fitting samples only; multi-output Ridge with intercept and SVD solver",
+    "banded_ridge": {
+      "source": "official Himalaya v0.4.11, commit 8d7a5218081c611ca56687f5d9e466845005744e",
+      "scaling": "one StandardScaler per feature block, fitted only on fitting samples",
+      "gamma_candidates": 64,
+      "gamma_source": "himalaya.kernel_ridge.generate_dirichlet_samples; concentration cycles [0.1, 1.0]; seed 20261214",
+      "gamma_constraint": "strictly positive simplex weights, applied as sqrt(gamma) block scaling",
+      "selection": "one global gamma vector and one global normalized alpha per family/operator, minimizing participant-macro then ROI-macro inner normalized MSE",
+      "adaptation_note": "uses official Himalaya candidate solver and Ridge refit; global scalar alpha/gamma selection is an explicit project protocol, not target-specific default GroupRidgeCV"
+    },
+    "tie_break": "first flattened gamma-major/alpha-minor raw-MSE candidate, matching numpy.argmin; single-family Ridge ties choose smaller alpha",
+    "himalaya_score_adjustment": "Pinned Himalaya _select_best_alphas adds log(alpha)*1e-10 for its internal alpha tie handling. T1 uses one scalar-alpha reference call per alpha to preserve the full gamma×alpha×ROI objective tensor, removes that internal slope when reconstructing raw MSE, and then applies the protocol's deterministic first-candidate tie rule.",
+    "selection_metric": "equal-weight participant, then scan-within-participant, then ROI mean squared error normalized by inner-fit ROI variance",
+    "strongest_conventional_reference": "select among F1, F2, F3 using only the corresponding outer fold's inner participant-grouped selection score"
+  },
+  "prediction_pathways": {
+    "A_direct": "fit readout to QY; predict and score against QY",
+    "B_native_then_filter": "select/refit on native Y once; predict each complete held-out scan; apply Q to the full predicted trajectory; score Q(prediction) against QY",
+    "B_normalization": "for every Q, estimate ROI means/variances from Q applied to outer-training targets only",
+    "fixed_native_hyperparameter_control": "fit QY with alpha/gamma selected on native Y; score against QY with Q-specific outer-training scales",
+    "identity_parity": "Q=I pathway helper must produce exactly the direct native scoring values"
+  },
+  "controls": {
+    "training_mean": "outer-training target ROI mean for each operator; no held-out-run statistics",
+    "timing": "for every Q including identity Q0, use the already fitted direct model for that Q and evaluate features at t-30 and t+30 TR without wrap; score at identical common target indices",
+    "timing_scope": "aligned-training/evaluation-time-shifted controls only; native Q0 controls reuse the native fitted model; no shifted-training/shifted-evaluation arm",
+    "oracle_run_mean": "omitted; if added in a later reviewed protocol, label retrospective oracle and exclude from selection",
+    "interpretation": "timing sensitivity is not proof of neural specificity or evidence equivalent to separately acquired recordings"
+  },
+  "endpoints": {
+    "primary": "participant-macro, ROI-macro MSE divided by outer-training per-ROI target variance; within participant average scans first, then equal participant average",
+    "primary_interaction": {
+      "comparison": "F1 band power versus F5 pretrained CBraMod",
+      "formula": "(NMSE_band,0.05 - NMSE_CBraMod,0.05) - (NMSE_band,0 - NMSE_CBraMod,0)",
+      "screen": "absolute DID >= 0.02; engineering threshold, not significance threshold"
+    },
+    "secondary_screens": {
+      "fusion": "Only F7 versus the foldwise inner-selected strongest conventional reference at Q0 and Q0.05 is screened; G=(reference participant-macro NMSE-candidate participant-macro NMSE)/reference participant-macro NMSE must be >=2%, with improvement in >=9/12 participants",
+      "direct_fit": "Only Q0.05 direct QY fit versus native-fit-then-Q prediction is screened; G=(postprediction participant-macro NMSE-direct participant-macro NMSE)/postprediction participant-macro NMSE must be >=2%",
+      "random_pretrained": "F5 versus F4",
+      "labram_conventional": "F6 versus inner-selected conventional reference",
+      "timing": "aligned versus both nonwrapping shifts at Q0 and each filtered condition",
+      "hierarchy": "Primary: F1-versus-F5 Q0/Q0.05 difference-in-differences. Prespecified positive secondary screens: F7 fusion at Q0/Q0.05 and target-specific fitting at Q0.05 only. All other representation/cutoff comparisons are descriptive. No favorable family or cutoff may be selected after outcomes."
+    },
+    "reported_metrics": ["raw MSE", "training-normalized MSE", "RMSE", "per-ROI Pearson then ROI mean", "R2 against evaluation scan ROI means", "R2 against outer-training ROI means", "target variance", "residual variance", "prediction variance", "bias", "residual spectral energy by prespecified frequency bands", "participant-level results"],
+    "uncertainty": "descriptive paired participant bootstrap with fixed out-of-fold predictions; 10,000 draws, seed 20261214; clearly caveat dependent cross-validation fits and only 12 participant clusters",
+    "multiplicity": "one prespecified primary screening contrast; secondary contrasts are descriptive and no unadjusted secondary p-values or significance claims will be reported"
+  },
+  "execution": {
+    "mode_in_current_runner": "synthetic only",
+    "real_data_loader": "implemented; authorized training-only integrity/profiling path",
+    "gpu_hours": 0,
+    "real_data_access": "training-only integrity and synthetic-target computational profiling",
+    "development_access": false,
+    "locked_test_access": false,
+    "output_namespace": ".work/runs/t1-transfer/",
+    "maximum_output_bytes": 2147483648,
+    "permission_status": "T1-R permits training-only integrity/provenance reads and synthetic-target profiling; scientific fitting/evaluation requires separate explicit T1-E authorization",
+    "endpoint_contract": {"participants": 12, "scans": 15, "outer_folds": 4, "frames_per_scan": 501, "rois": 64, "reject_incomplete": true},
+    "private_prediction_archive": "atomic NPZ plus JSON sidecar; allow_pickle=false; one target copy per scan, fold-specific outer-training targets and normalization; immutable verified fold records",
+    "current_fitting_authorized": false
+  }
+}

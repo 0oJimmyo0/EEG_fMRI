@@ -1,0 +1,607 @@
+{
+  "schema": "p7a0-source-manifest-v1",
+  "stage": "P7-A0",
+  "title": "Metadata-only external EEG-fMRI dataset qualification and replication feasibility",
+  "status": "METADATA_ONLY_COMPLETE_STOP_AFTER_P7A0",
+  "scope_statement": "Public metadata, dataset documentation, pinned provider manifests, public sidecar/header text metadata and primary publications only. No participant-level neural/imaging/event payload was downloaded or opened; no checkpoint was acquired; no scientific fitting, scoring, feature extraction or BOLD target decode was run; no GPU job and no Slurm job was run. No later stage is authorized.",
+  "required_status_vocabulary": [
+    "METADATA_QUALIFIED_FOR_PAYLOAD_GATE",
+    "CONDITIONAL_METADATA_QUALIFICATION",
+    "INSUFFICIENT_METADATA",
+    "INFEASIBLE_UNDER_PROPOSED_PROTOCOL",
+    "RESTRICTED_BY_EXPOSURE_OR_AUTHORIZATION"
+  ],
+  "qualified_representation_inventory_preserved_from_p6a1": {
+    "C1": {"contract": "C1_ORDERED4_19CH", "dim": 380, "supporting_global": {"contract": "C1_GLOBAL_MEAN_19CH", "dim": 95}},
+    "C2": {"contract": "C2_ORDERED4_19CH", "dim": 1140, "supporting_global": {"contract": "C2_GLOBAL_MEAN_19CH", "dim": 285}},
+    "F1_CBraMod": {"contract": "CBRA_MOD_ORDERED4_800", "dim": 800, "supporting_global": {"contract": "CBRA_MOD_GLOBAL_200", "dim": 200}},
+    "F2_LaBraM": {"contract": "LABRAM_ORDERED4_800", "dim": 800, "supporting_global": {"contract": "LABRAM_GLOBAL_200", "dim": 200}},
+    "M1_UBM": {"contract": "UBM_ORDERED2_1536", "dim": 1536, "supporting_global": {"contract": "UBM_GLOBAL_768", "dim": 768}, "track": "Track A official Processor only; Track B smoke only"},
+    "M2_BrainOF": {"contract": "BRAINOF_NATIVE_256", "dim": 256, "supporting_global": null}
+  },
+  "blocked_models_preserved": {
+    "F3_EEGPT": "CONDITIONAL_TECHNICAL_GATE_FAILED: unresolved official Figshare checkpoint provenance/license; no checkpoint/env/runtime; not reopened",
+    "F4_REVE": "CONDITIONAL_TECHNICAL_GATE_FAILED with BLOCKED_PENDING_LICENSE_ACCEPTANCE; no license accepted, checkpoint downloaded or env created; not reopened"
+  },
+  "arithmetic_contract": {
+    "channel_order": ["Fp1", "Fp2", "F7", "F3", "Fz", "F4", "F8", "T7", "C3", "Cz", "C4", "T8", "P7", "P3", "Pz", "P4", "P8", "O1", "O2"],
+    "window_seconds": 16.0,
+    "window_samples_at_200hz": 3200,
+    "window_rule": "16-s pre-trigger observation interval [trigger_sample-3200, trigger_sample) at 200 Hz; historical epoch-centering uses inclusive 3201-sample extended mean; no future-inclusive support",
+    "historical_tr_seconds": 2.1,
+    "budgets": {
+      "B360": {"N3_frames": 120, "N6_frames": 60, "N9_frames": 40, "total": 360, "tr2_1_seconds": {"N3": 252.0, "N6": 126.0, "N9": 84.0}},
+      "B720": {"N3_frames": 240, "N6_frames": 120, "N9_frames": 80, "total": 720, "tr2_1_seconds": {"N3": 504.0, "N6": 252.0, "N9": 168.0}},
+      "B1440": {"N3_frames": 480, "N6_frames": 240, "N9_frames": 160, "total": 1440, "tr2_1_seconds": {"N3": 1008.0, "N6": 504.0, "N9": 336.0}}
+    },
+    "required_minimum_roles_metadata_target": "At least 20 eligible participants (10 training-core + at least 10 untouched evaluation participants) with participant-disjoint training/evaluation roles; 10 leave-one-out 9-participant training universes for N3 vs N9; N6 is a sensitivity arm; role splitting must be metadata-only/deterministic before outcomes.",
+    "frame_history_rule": "A target frame at trigger time t requires 16 s of preceding EEG support ending at t. For a contiguous run whose triggers start at recording start, conservative skipped history frames = ceil(16/TR); dummy-volume and boundary exclusions must be resolved per run before target frames are counted."
+  },
+  "candidate_sources": [
+    {
+      "id": "ds003768",
+      "name": "Simultaneous EEG and fMRI signals during sleep from humans",
+      "provider": "OpenNeuro",
+      "url": "https://openneuro.org/datasets/ds003768/versions/1.0.13",
+      "url_base": "https://openneuro.org/datasets/ds003768",
+      "pinned_version": "1.0.13",
+      "snapshot_commit": "a3b1ccbc491ab764618bda8611311eb710ebbe38",
+      "snapshot_created_utc": "2026-01-06T15:53:55Z",
+      "doi": "10.18112/openneuro.ds003768.v1.0.13",
+      "license": "CC0",
+      "authors": ["Yameng Gu", "Feng Han", "Lucas E. Sainburg", "Margeaux M. Schade", "Xiao Liu"],
+      "publications": [
+        {"citation": "Gu Y, Sainburg LE, Han F, Liu X. Simultaneous EEG and functional MRI data during rest and sleep from humans. Data in Brief 48, 109059 (2023).", "doi": "10.1016/j.dib.2023.109059"},
+        {"citation": "Gu Y, Han F, Sainburg LE, Schade MM, Buxton OM, Duyn JH, Liu X. An orderly sequence of autonomic and neural events at transient arousal changes. NeuroImage 264, 119720 (2022).", "doi": "10.1016/j.neuroimage.2022.119720"}
+      ],
+      "nominal_participants": 33,
+      "sessions": "no BIDS ses entity; each participant has two 10-min resting-state runs and several 15-min sleep runs",
+      "tasks": ["rest", "sleep"],
+      "tr_seconds": 2.1,
+      "eeg_summary": {
+        "format": "raw BrainVision .vhdr/.vmrk/.eeg",
+        "vhdr_sampling_interval_us": 200,
+        "actual_sampling_hz": 5000,
+        "bids_sidecar_sampling_hz_conflict": 250,
+        "sidecar_eeg_channels": 30,
+        "sidecar_eog_channels": 1,
+        "sidecar_ecg_channels": 1,
+        "vhdr_channel_count": 32,
+        "vhdr_channel_layout": ["Fp1", "Fp2", "F3", "F4", "C3", "C4", "P3", "P4", "O1", "O2", "F7", "F8", "T7", "T8", "P7", "P8", "Fz", "Cz", "Pz", "Oz", "FC1", "FC2", "CP1", "CP2", "FC5", "FC6", "CP5", "CP6", "TP9", "TP10", "EOG", "ECG"],
+        "exact_standard_19_channel_subset_present_all_255_vhdr": true,
+        "reference": "FCz",
+        "power_line_hz": 60,
+        "sidecar_recording_duration_s": 600,
+        "actual_file_duration_s_range_for_rest": [613.74, 808.56],
+        "actual_file_duration_s_median_for_rest": 634.82,
+        "trigger_marker": "Response/R128 (BOLD volume trigger per README)",
+        "rest_r128_marker_count_all_66_runs": 286,
+        "rest_r128_span_seconds_all_runs": 598.5,
+        "rest_r128_span_seconds_note": "64 runs span 598.5 s; 2 runs 598.495-598.496 s due sample rounding",
+        "rest_first_trigger_offset_s_range": [9.8856, 165.769],
+        "rest_first_trigger_offset_s_median": 26.9224,
+        "rest_valid_target_frames_after_16s_history_range": [283, 286],
+        "rest_valid_target_frames_after_16s_history_median": 286,
+        "sleep_r128_marker_count_all_189_runs": 429,
+        "sleep_r128_span_seconds": 898.8,
+        "sleep_valid_target_frames_max_metadata": 429
+      },
+      "fMRI_summary": {
+        "format": "raw BOLD NIfTI (.nii.gz) plus BIDS JSON; no fMRIPrep derivatives",
+        "tr_seconds": 2.1,
+        "te_seconds": 0.025,
+        "rest_bold_runs": 66,
+        "sleep_bold_runs": 189,
+        "raw_rest_bold_nii_bytes": 4233126886,
+        "raw_rest_bold_json_bytes": 155182,
+        "raw_rest_eeg_bytes": 13686489600,
+        "raw_rest_vhdr_bytes": 434688,
+        "raw_rest_vmrk_bytes": 1452941,
+        "raw_t1w_nii_count": 33,
+        "raw_t1w_nii_bytes": 355518383,
+        "raw_t1w_json_count": 33,
+        "raw_t1w_json_bytes": 60002,
+        "fieldmap_nii_count": 33,
+        "fieldmap_nii_bytes": 14795616,
+        "sourcedata_processed_fMRI_note": "sourcedata/fMRI_processed_file_1 contains 242 processed NIfTI files totaling 217,104,455,395 bytes and is excluded from the minimal rest allowlist"
+      },
+      "file_inventory_summary": {
+        "manifest_objects_non_directory": 1719,
+        "unique_filenames": 1719,
+        "apple_double_files": 0,
+        "per_object_byte_sum_all_records": 313228864431,
+        "provider_snapshot_declared_size_bytes": 92938507671,
+        "note": "Per-object sum includes sourcedata and exceeds the provider snapshot size field; declared size matches main BIDS raw files only. Use per-object allowlist accounting."
+      },
+      "metadata_inconsistencies": [
+        "Root task-rest_eeg.json declares SamplingFrequency=250 Hz while README, vhdr SamplingInterval=200 microseconds (5000 Hz), and per-object .eeg sizes/channel count all establish 5000 Hz.",
+        "Root task-rest_eeg.json RecordingDuration=600 s does not capture variable pre-acquisition recording onset/offset; actual .eeg file durations from object sizes are 613.74-808.56 s and first R128 marker can occur up to 165.769 s after recording start.",
+        "Provider snapshot declared size excludes sourcedata; per-object manifest accounting is required."
+      ],
+      "exposure_classification": "NO_DOCUMENTED_ACM_MM_EXPOSURE; external eligibility unverified; absence of documented exposure is not proof of absence",
+      "qualification_status": "METADATA_QUALIFIED_FOR_PAYLOAD_GATE",
+      "qualification_scope": "reduced-budget B360/B720 and N6/N9 sensitivity payload gate only; exact B1440/N3 primary contrast is arithmetically infeasible (max 286 rest frames < 480)"
+    },
+    {
+      "id": "ds007216",
+      "name": "A multi-session simultaneous EEG-fMRI dataset with online experience sampling",
+      "provider": "OpenNeuro",
+      "url": "https://openneuro.org/datasets/ds007216/versions/1.2.0",
+      "url_base": "https://openneuro.org/datasets/ds007216",
+      "pinned_version": "1.2.0",
+      "snapshot_commit": "b39a218f49dc980913abcb28a841987014b07832",
+      "snapshot_created_utc": "2026-11-07T03:10:51Z",
+      "doi": "10.18112/openneuro.ds007216.v1.2.0",
+      "license": "CC0",
+      "authors": ["Aaron Kucyi", "Lotus Shareef-Trudeau", "David Braun", "Huiling Peng", "Tiara Bounyarith", "Janet Z. Li"],
+      "publications": [
+        {"citation": "Shareef-Trudeau L, et al. A multi-session simultaneous EEG-fMRI dataset with repeated experience sampling. Scientific Data (2026).", "doi": "10.1038/s41597-026-08722-x"}
+      ],
+      "nominal_participants": 24,
+      "sessions_count": 47,
+      "session_note": "24 participants contribute 47 sessions; one participant contributes one session; one early-stopped session has 3 BOLD runs and only 2 raw EEG runs",
+      "tasks": ["ExperienceSampling", "GradCPT"],
+      "tr_seconds": 2.0,
+      "eeg_summary": {
+        "format": "raw BrainVision .vhdr/.vmrk/.eeg plus derivative EEGLAB .set/.fdt",
+        "sampling_hz": 5000,
+        "raw_eeg_run_count": 186,
+        "experience_sampling_eeg_runs": 140,
+        "gradcpt_eeg_runs": 46,
+        "channels_tsv_unique_layout_rows": 36,
+        "eeg_channels": 31,
+        "ecg_channels": 1,
+        "cwl_channels": 4,
+        "exact_standard_19_channel_subset_present": true,
+        "channel_names": ["Fp1", "Fp2", "F3", "F4", "C3", "C4", "P3", "P4", "O1", "O2", "F7", "F8", "T7", "T8", "P7", "P8", "Fz", "Cz", "Pz", "Oz", "FC1", "FC2", "CP1", "CP2", "FC5", "FC6", "CP5", "CP6", "TP9", "TP10", "POz", "ECG", "CWL1", "CWL2", "CWL3", "CWL4"],
+        "trigger_marker": "Tr/T  1 (fMRI volume marker) plus Stimulus/S codes; README documents volume-marker exceptions",
+        "vmrk_tr_marker_audit": {
+          "real_vmrk_files": 186,
+          "positive_tr_marker_runs": 182,
+          "zero_tr_marker_runs": 4,
+          "zero_tr_marker_note": "All four raw vmrk files of one session contain zero Tr markers; the release provides special derivative event-set files for those four runs and the preprocessing report uses those event sets (eeg_markers = fmri_volumes - 1).",
+          "positive_tr_count_min": 240,
+          "positive_tr_count_max": 407
+        }
+      },
+      "fMRI_summary": {
+        "format": "raw BOLD NIfTI (.nii.gz) plus BIDS JSON; no fMRIPrep/fMRI derivatives",
+        "tr_seconds": 2.0,
+        "te_seconds": 0.025,
+        "bold_runs": 187,
+        "raw_bold_nii_bytes_all_tasks": 68769189971,
+        "experience_sampling_raw_files": {
+          "bold_nii_bytes": 53239203960,
+          "eeg_eeg_bytes": 33322665600,
+          "raw_sidecar_plus_events_bytes": 1331116
+        },
+        "gradcpt_raw_files": {
+          "bold_nii_bytes": 14680576681,
+          "eeg_eeg_bytes": 9832730400
+        },
+        "derivatives_note": "derivatives/ contains 796 non-AppleDouble objects totaling 11,027,141,143 bytes (Bergen and Bergen_CWreg EEGLAB .set/.fdt and 45 eeg_preproc_report.csv files); no fMRI derivatives"
+      },
+      "preproc_report_audit": {
+        "report_csv_count": 45,
+        "reported_sessions": 45,
+        "sessions_total": 47,
+        "sessions_without_report": 2,
+        "report_run_rows": 179,
+        "all_rows_skipped_runs_zero": true,
+        "marker_minus_volume_difference_distribution_all_rows": {"+1": 120, "0": 51, "-1": 4, "+2": 2, "-2": 1, "-32": 1},
+        "by_task": {
+          "ExperienceSampling": {"reported_rows": 134, "differences": {"+1": 120, "0": 8, "-2": 1, "+2": 2, "-1": 3}},
+          "GradCPT": {"reported_rows": 45, "differences": {"0": 43, "-32": 1, "-1": 1}}
+        },
+        "undocumented_exceptions_in_readme": [
+          "One ExperienceSampling report row has eeg_markers - fmri_volumes = -2 (not listed in README exception summary).",
+          "One GradCPT report row has eeg_markers - fmri_volumes = -32 and references a raw EEG filename that is absent from the pinned snapshot manifest (not listed in README exception summary).",
+          "Four rows from one session use special derivative _eeg_events.set event files rather than raw vmrk Tr markers; raw vmrk for those four runs has zero Tr markers."
+        ],
+        "max_valid_target_frames_per_participant_after_16s_history": {"min": 280, "median": 324, "max": 398, "participants_with_ge_480": 0, "participants_with_ge_240": 24, "participants_with_ge_160": 24, "participants_with_ge_120": 24},
+        "experience_sampling_only_max_valid_frames_per_participant": {"min": 280, "median": 324, "max": 398, "participants_with_ge_240": 24}
+      },
+      "file_inventory_summary": {
+        "manifest_objects_non_directory": 3499,
+        "unique_filenames": 3499,
+        "apple_double_files": 199,
+        "apple_double_bytes": 815104,
+        "per_object_byte_sum_all_records": 123450351196,
+        "real_non_apple_double_byte_sum": 123449536092,
+        "raw_non_derivative_bytes": 112422394949,
+        "derivative_bytes": 11027141143,
+        "provider_snapshot_declared_size_bytes": 112421767509,
+        "note": "Provider declared size matches raw main dataset plus root minus tiny AppleDouble accounting; it excludes derivatives. Use real per-object accounting; 199 AppleDouble metadata-junk objects are present."
+      },
+      "metadata_inconsistencies": [
+        "README marker-exception summary does not mention one ExperienceSampling run with -2 marker/volume difference or one GradCPT run with -32 markers versus volumes.",
+        "One preprocessing report row references a GradCPT raw EEG object absent from the pinned manifest; the raw vmrk files of another session contain zero Tr markers and only derivative event-set files supply markers.",
+        "Two sessions lack preprocessing report CSV files; one session has only 2 reported rows (plus a GradCPT report row whose raw EEG object is absent) versus 4 BOLD runs.",
+        "199 AppleDouble metadata-junk files are included in the release manifest."
+      ],
+      "exposure_classification": "NO_DOCUMENTED_ACM_MM_EXPOSURE; external eligibility unverified; absence of documented exposure is not proof of absence",
+      "qualification_status": "CONDITIONAL_METADATA_QUALIFICATION",
+      "qualification_scope": "Fragmented/quasi-rest ExperienceSampling extension only if a future protocol explicitly accepts intermittent experience-sampling probes; exact B1440/N3 is infeasible (max 398 valid frames < 480); reduced-budget B360/B720 and N6/N9 sensitivity are metadata-arithmetic plausible after resolving trigger anomalies"
+    },
+    {
+      "id": "gallego_rudolf_2023",
+      "name": "Simultaneous EEG-fMRI dataset (Gallego-Rudolf et al., Mendeley Data v2)",
+      "provider": "Mendeley Data",
+      "url": "https://data.mendeley.com/datasets/crhybxpdy6/2",
+      "doi": "10.17632/crhybxpdy6.2",
+      "version": 2,
+      "published_utc": "2023-10-02T07:51:39Z",
+      "license_current_provider_metadata": "CC BY 4.0",
+      "license_internal_description_conflict": "Embedded dataset_description.json copies still state DOI 10.17632/crhybxpdy6.1 and Public Domain Dedication and License v1.0; provider page/DataCite metadata state v2 and CC BY 4.0.",
+      "authors": ["Jonathan Gallego-Rudolf", "Maria Corsi-Cabrera", "Luis Concha", "Josefina Ricardo-Garcell", "Erick H. Pasaye-Alcaraz"],
+      "publications": [
+        {"citation": "Gallego-Rudolf J, Corsi-Cabrera M, Concha L, Ricardo-Garcell J, Pasaye-Alcaraz EH. Simultaneous and independent electroencephalography and magnetic resonance imaging: A multimodal neuroimaging dataset. Data in Brief 51, 109661 (2023).", "doi": "10.1016/j.dib.2023.109661"},
+        {"citation": "Gallego-Rudolf J, Corsi-Cabrera M, Concha L, Ricardo-Garcell J, Pasaye-Alcaraz EH. Preservation of EEG spectral power features during simultaneous EEG-fMRI. Frontiers in Neuroscience 16, 951321 (2022).", "doi": "10.3389/fnins.2022.951321"}
+      ],
+      "nominal_participants": 20,
+      "participant_sex_all_male": true,
+      "tasks_including_rest_and_nonrest": ["fmrirestingec", "fmrirestingeo", "fmrieoec", "rest", "eoec", "outside", "inside"],
+      "tr_seconds": 2.0,
+      "eeg_summary": {
+        "format": "EEGLAB .set/.fdt (raw + derivative _gac gradient-artifact-corrected set/fdt)",
+        "system": "GES 400 MR, 32-channel Geodesic Sensor Net, 1000 Hz, Cz reference, Net Station v5.3",
+        "eeg_json_channels": 32,
+        "channels_tsv_rows": 34,
+        "channels_tsv_names": "EEG 1 through EEG 32, EEG VREF, ECG (generic labels; no canonical 10-20 names in BIDS channel sidecar)",
+        "exact_standard_19_channel_names_in_sidecar": false,
+        "simultaneous_10min_ec_rest_eeg_sidecar_count": 20,
+        "simultaneous_rest_raw_set_count": 20,
+        "simultaneous_rest_raw_fdt_count": 15,
+        "simultaneous_rest_gac_set_count": 20,
+        "simultaneous_rest_gac_fdt_count": 20,
+        "missing_raw_fdt_subjects": 5,
+        "simultaneous_rest_recording_duration_s_range": [614.791, 639.32],
+        "trigger_metadata_note": "Paper reports MR TR pulses were used to create event labels inside EEGLAB files; no BIDS events/trigger sidecar for simultaneous rest runs was found in the Mendeley metadata."
+      },
+      "fMRI_summary": {
+        "format": "raw BOLD NIfTI + BIDS JSON only; no fMRI preprocess/confound derivatives beyond raw scans",
+        "bold_json_shape_all_39_rest_runs": [64, 64, 35, 300],
+        "rest_bold_run_count": 39,
+        "rest_runs_per_subject_distribution": {"2": 19, "1": 1},
+        "tr_seconds": 2.0,
+        "te_seconds": 0.04,
+        "rest_bold_nii_bytes": 1661957180,
+        "rest_bold_json_bytes": 16055388,
+        "session_convention": "Paper states Session 1 MRI was acquired concurrently with EEG and Session 2 without EEG cap; sampled BOLD sidecars for both sessions carry ProcedureStepDescription EEG_FMRI, so pairing to simultaneous EEG relies on paper text/trigger QC rather than a distinct sidecar flag."
+      },
+      "file_inventory_summary": {
+        "mendeley_entries": 859,
+        "unique_filenames": 856,
+        "duplicate_root_metadata_copies": 3,
+        "total_bytes_provider_size": 9256685596,
+        "sum_entry_bytes": 9256685596,
+        "extension_counts": {"json": 264, "tsv": 182, "set": 160, "fdt": 151, "gz": 99, "noext_or_bidsignore": 3}
+      },
+      "metadata_inconsistencies": [
+        "BIDS channels.tsv uses generic labels EEG 1..EEG 32, EEG VREF and ECG; no canonical standard 19-channel names appear in the channel sidecar.",
+        "Raw simultaneous 10-min rest EEG .fdt files are listed for only 15/20 participants while .set files exist for 20/20 and gradient-corrected _gac .set/.fdt exist for 20/20.",
+        "No trigger/event sidecar is present for simultaneous rest EEG; sync is reported only in paper text and inside payload EEGLAB events.",
+        "39 rest BOLD runs exist for 20 participants (one participant has one session) and sampled BOLD sidecars do not cleanly distinguish simultaneous-EEG Session 1 from no-EEG Session 2.",
+        "Current provider/DataCite license is CC BY 4.0 while embedded dataset_description copies retain DOI v1 and PDDL v1.0 text."
+      ],
+      "exposure_classification": "NO_DOCUMENTED_ACM_MM_EXPOSURE; external eligibility unverified; absence of documented exposure is not proof of absence",
+      "qualification_status": "INSUFFICIENT_METADATA",
+      "qualification_scope": "Exact B1440/N3 infeasible (300 frames/10 min at TR 2.0 s < 480). Reduced-budget B720/N3=240 frames arithmetic plausible (300 volumes; conservative 292 with 16-s history) but essential 19-channel name mapping, trigger/volume alignment, raw-file completeness and zero-attrition 20-participant requirement are not metadata-established."
+    },
+    {
+      "id": "nimh_bolt_2025",
+      "name": "NIMH Simultaneous EEG-FMRI Dataset Supporting 'Autonomic physiological coupling of the global fMRI signal'",
+      "provider": "Figshare",
+      "url": "https://figshare.com/articles/dataset/28225415",
+      "doi": "10.6084/m9.figshare.28225415.v3",
+      "version": 3,
+      "posted_date": "2025-01-17",
+      "license_provider_page": "CC BY 4.0",
+      "license_public_api_field": null,
+      "license_note": "Provider page search result states CC BY 4.0; Figshare API article object returns null license fields; confirm with provider before any use.",
+      "authors": ["Taylor Bolt"],
+      "publications": [
+        {"citation": "Bolt T, et al. Autonomic physiological coupling of the global fMRI signal. Nature Neuroscience 28, 1327-1335 (2025).", "doi": "10.1038/s41593-025-01945-y"}
+      ],
+      "nominal_participants": {
+        "ME_REST_description": 11,
+        "ME_REST_scans_description": 15,
+        "ME_TASK": 6,
+        "ME_TASK_CUE": 12,
+        "overlap_note": "ME-REST 11 participants/15 scans (4 participants repeated); ME-TASK 6 participants/9 scans (1 overlaps rest); ME-TASK-CUE 12 participants/19 scans? description: nine overlap rest; provider subject_list_chang.csv has 14 rows / 10 unique entries, conflicting with 11 participants/15 scans description.",
+        "subject_list_csv_rest_rows": 14,
+        "subject_list_csv_rest_unique_subjects": 10
+      },
+      "tasks": ["ME-REST (eyes-closed rest)", "ME-TASK", "ME-TASK-CUE"],
+      "tr_seconds": 2.1,
+      "fMRI_summary": {
+        "format": "raw multi-echo NIfTI + preprocessed figure source data; minimally preprocessed EEG/peripheral physiology .mat",
+        "rest_scan_duration_min": 24.5,
+        "rest_volumes": 700,
+        "rest_echo_times_ms": [13.0, 29.4, 45.7],
+        "voxel_mm_isotropic": 3.0
+      },
+      "eeg_summary": {
+        "format": "minimally preprocessed EEG .mat (BrainVision Analyzer gradient average-artifact subtraction, BCG template subtraction + ICA, FCz reference; Goodale et al. 2021)",
+        "sampling_hz": 5000,
+        "channels": 32,
+        "mr_compatible": true,
+        "exact_standard_19_channel_names_metadata_available": false,
+        "trigger_note": "Description says MRI scan triggers were recorded along with EEG/physiology; no per-run channel/trigger event sidecar inspected."
+      },
+      "file_inventory_summary": {
+        "article_files": 262,
+        "total_bytes": 13987441034,
+        "format_counts": {"nii.gz": 144, "mat": 85, "nii": 8, "csv": 4, "txt": 2, "fif": 1, "DS_Store": 18}
+      },
+      "metadata_inconsistencies": [
+        "Rest participant count description (11 participants/15 scans) conflicts with small subject_list_chang.csv (14 rows/10 unique subjects).",
+        "License displayed on provider page vs null license fields in public API."
+      ],
+      "exposure_classification": "NO_DOCUMENTED_ACM_MM_EXPOSURE; external eligibility unverified; absence of documented exposure is not proof of absence",
+      "qualification_status": "INFEASIBLE_UNDER_PROPOSED_PROTOCOL",
+      "qualification_scope": "Frame arithmetic supports B1440/N3 (700 volumes, TR 2.1 s; conservative 692 valid frames after 16-s history) but unique rest participant count is nominally 11 (or 10 in provider list), far below the >=20 participant 10-training-core + >=10 untouched-evaluation role design; channel labels/trigger alignment also unverified from metadata."
+    },
+    {
+      "id": "sainz_martinez_7t_2025",
+      "name": "Simultaneous EEG-fMRI dataset including 1.6mm and 0.8mm-resolution 7T fMRI acquisitions in 8 healthy participants at rest",
+      "provider": "Zenodo",
+      "url": "https://zenodo.org/records/15781280",
+      "doi": "10.5281/zenodo.15781280",
+      "publication_date": "2025-07-01",
+      "record_modified_utc": "2025-11-04T21:31:11Z",
+      "license": "CC BY-NC-SA 4.0",
+      "authors": ["Cristina Sainz Martinez", "Jonathan Wirsich", "Cilia Jäger", "Tracy Warbrick", "Serge Vulliémoz", "Mathieu Lemay", "Jessica Bastiaansen", "Roland Wiest", "João Jorge"],
+      "publications": [
+        {"citation": "Sainz Martinez C, et al. An optimized framework for simultaneous EEG-fMRI at 7T enabling safe, high-quality human brain imaging with millisecond temporal resolution and sub-millimeter spatial resolution. Imaging Neuroscience 3, IMAG.a.983 (2025).", "doi": "10.1162/IMAG.a.983"}
+      ],
+      "nominal_participants": 8,
+      "tasks": ["resting-state eyes-open with 1.6 mm / TR 1.05 s protocol", "resting-state eyes-open with 0.8 mm / TR 3.52 s protocol"],
+      "fMRI_summary": {
+        "tr_seconds_protocols": [1.05, 3.52],
+        "run_duration_min": 8,
+        "volumes_1_6mm_tr1_05": 458,
+        "volumes_0_8mm_tr3_52": 136,
+        "eeg_fmri_runs_per_participant": 2,
+        "prototype_second_cap_runs_additional_participants": 5,
+        "preprocessing": "minimally preprocessed: motion correction, slice-timing correction; no smoothing or temporal filtering/regression; dummy scans removed per data_info.txt",
+        "includes_motion_csv_and_label_images": true
+      },
+      "eeg_summary": {
+        "format": "BrainVision *_EEG_corrected .vhdr/.vmrk/.eeg provided after artifact correction and preprocessing",
+        "bandwidth_hz": [0.75, 70.0],
+        "cropped_to_fMRI": true,
+        "marker": "fMRIvol indicates center of each fMRI volume acquisition (middle of TR)",
+        "cap_channels": 64,
+        "cap_layout": "64 sintered Ag/AgCl ring-type electrodes arranged according to 10-20 system, 1 extended to back for ECG; in-house adapted cap and BrainCap MR7Flex prototype",
+        "exact_standard_19_channel_names_metadata_available": false,
+        "bad_periods_marked": false
+      },
+      "file_inventory_summary": {
+        "files": 9,
+        "total_bytes": 77700351007,
+        "files_list": [{"name": "data_info.txt", "bytes": 5333}, {"name": "8 subject zip archives", "bytes": 77700345674}],
+        "note": "Metadata read from data_info.txt and Zenodo record only; zip payloads not downloaded"
+      },
+      "metadata_inconsistencies": [
+        "Only 8 unique participants; five participants contribute additional prototype-cap runs, so run count must not be treated as independent participant count.",
+        "Noncommercial share-alike CC BY-NC-SA 4.0 license adds a use restriction not present in CC0/CC-BY candidates."
+      ],
+      "exposure_classification": "NO_DOCUMENTED_ACM_MM_EXPOSURE; external eligibility unverified; absence of documented exposure is not proof of absence",
+      "qualification_status": "INFEASIBLE_UNDER_PROPOSED_PROTOCOL",
+      "qualification_scope": "8 participants < >=20 role design; 8-min runs yield 458 volumes at TR 1.05 s and 136 at TR 3.52 s, both <480 for B1440/N3; exact observation-count and duration-matched B1440/N3 both infeasible; preprocessed-only EEG, noncommercial license."
+    },
+    {
+      "id": "natview",
+      "name": "NATVIEW simultaneous EEG-fMRI naturalistic viewing/rest dataset",
+      "provider": "NITRC/FCP-INDI (primary), NEMAR nm000254 mirror",
+      "url": "https://fcon_1000.projects.nitrc.org/indi/retro/nat_view.html",
+      "doi_publication": "10.1038/s41597-023-02458-8",
+      "nemar_doi": "10.82901/nemar.nm000254.v1.0.0",
+      "preprocessing_repo": "https://github.com/NathanKlineInstitute/NATVIEW_EEGFMRI",
+      "preprocessing_commit": "a7ac63d526e13817e1031e8a910cc58b46a18ae7",
+      "license": "CC BY 4.0 per data paper; repository code CC BY-SA 4.0; NEMAR mirror license null",
+      "publications": [
+        {"citation": "Telesford QK, et al. An open-access dataset of naturalistic viewing using simultaneous EEG-fMRI. Scientific Data 10, 554 (2023).", "doi": "10.1038/s41597-023-02458-8"}
+      ],
+      "nominal_participants": 22,
+      "tasks": ["rest", "inscapes", "naturalistic movie tasks", "checkerboard"],
+      "tr_seconds": 2.1,
+      "eeg_summary": {
+        "raw_channels": "64-channel BrainCap MR (61 EEG + 2 EOG + 1 ECG) at 5000 Hz, FCz reference",
+        "paper_preprocessing": "0.5-70 Hz bandpass, FMRIB FASTR gradient + QRS/median pulse removal, average reference excluding ECG/EOG",
+        "official_repo_preprocessing": "250 Hz downsample, non-EEG removal, 0.3-50 Hz bandpass, bad-channel/ASR, average reference, ICA/ICLabel",
+        "prior_p4_technical_finding": "Frozen 26-channel mapping: 0/40 sessions complete; FT9/FT10 absent in all 40 provider-preprocessed sessions; additional bad-channel omissions in 25/40 sessions; longest continuous EEG span in inspected derivative 358.168 s; 288 R128 events, 286 linked after boundary removal"
+      },
+      "fMRI_summary": {
+        "rest_duration_min": 10,
+        "volumes_nominal": 286,
+        "prior_finding": "Preprocessed MNI152 3-mm BOLD; first-five-volume dummy policy unresolved; qform/sform warning; no DiFuMo-64 target product"
+      },
+      "exposure_and_prior_status": "Prior P4-B1 blocked verdict and P4-R INFEASIBLE_UNDER_FROZEN_ELIGIBILITY preserved; no NATVIEW rerun authorized; no new payload accessed in P7-A0",
+      "qualification_status": "INFEASIBLE_UNDER_PROPOSED_PROTOCOL",
+      "prior_status": "INFEASIBLE_UNDER_FROZEN_ELIGIBILITY",
+      "qualification_scope": "Prior frozen technical eligibility failure unchanged; additionally 10-min rest TR 2.1 s nominally ~286 frames <480 for B1440/N3 and longest inspected continuous span 358.168 s (<240-frame B720/N3 duration) makes exact/reduced-budget N3 infeasible without reopening."
+    },
+    {
+      "id": "ds006040",
+      "name": "Sustained Attention Task (gradCPT) Dataset using simultaneous EEG-fMRI and DTI",
+      "provider": "OpenNeuro",
+      "url": "https://openneuro.org/datasets/ds006040/versions/1.0.2",
+      "pinned_version": "1.0.2",
+      "snapshot_commit": "70db5b19189043462a46772e814d70d252e8844d",
+      "doi": "10.18112/openneuro.ds006040.v1.0.2",
+      "license": "CC0",
+      "publication": {"citation": "Scientific Data 13, 573 (2026)", "doi": "10.1038/s41597-026-06616-6"},
+      "nominal_participants": 28,
+      "tr_seconds": 2.0,
+      "rest_volumes_prior_audit": 190,
+      "eeg_summary_prior": "63 EEG + 1 ECG, FCz reference, 5000 Hz raw; paper table conflicts 61 vs 63; rest channel labels/events not verified",
+      "exposure_classification": "RESTRICTED: 16/28 participants previously exposed on ACM MM; 12 nominal participants sealed/unavailable; P4-S0 NO-GO preserved; no reopening of sealed splits or payload access",
+      "qualification_status": "RESTRICTED_BY_EXPOSURE_OR_AUTHORIZATION",
+      "qualification_scope": "Governance restriction primary; exact B1440/N3 also arithmetically infeasible (190 rest volumes TR 2.0 s <480); prior P4-S0 NO-GO and technical blockers unchanged."
+    },
+    {
+      "id": "ds002739",
+      "name": "Simultaneous EEG-fMRI - Confidence in perceptual decisions",
+      "provider": "OpenNeuro",
+      "url": "https://openneuro.org/datasets/ds002739/versions/1.0.0",
+      "pinned_version": "1.0.0",
+      "snapshot_commit": "f71dbc400bbbfb803e5330ec8673ef77e5909fb7",
+      "snapshot_created_utc": "2020-05-05T21:47:33Z",
+      "doi": "10.18112/openneuro.ds002739.v1.0.0",
+      "license": "CC0",
+      "authors": ["Sabina Gherman", "Marios G. Philiastides"],
+      "publications": [
+        {"citation": "Gherman S, Philiastides MG. Human VMPFC encodes early signatures of confidence in perceptual decisions. eLife 7, e38293 (2018).", "doi": "10.7554/eLife.38293"}
+      ],
+      "nominal_participants": 24,
+      "tasks": ["main"],
+      "tr_seconds": 2.0,
+      "runs_per_subject": 2,
+      "total_bold_runs": 48,
+      "eeg_summary": {
+        "format": "preprocessed EEG MATLAB .mat (EEG_data/EEG_events); no raw EEG sidecars",
+        "sampling_hz": 1000,
+        "preprocessing_readme": "gradient average-template subtraction over 80-volume windows, 12 ms median filter, 0.5-40 Hz bandpass, 1000 Hz downsample, eye-movement PCA removal, BCG PCA projection (~1.8 components average), baseline correction; no raw EEG available",
+        "nominal_electrode_layout": "64 labels in additional_files/electrode_info.elp; standard 19 exact labels are present in the nominal ELP",
+        "channels_tsv_or_eeg_json": false,
+        "per_subject_excluded_channels_metadata": false
+      },
+      "fMRI_summary": {
+        "format": "preprocessed BOLD NIfTI + events TSV; CHANGES v2.0.0 correction for original temporal misalignment; preprocessed with FSL FEAT per README",
+        "tr_seconds": 2.0,
+        "readme_volumes_note": "first 10 pre-task and 13 post-task-block volumes discarded; remaining 771 volumes used per run (implies 794 volumes/run nominal)",
+        "rest_task_present": false
+      },
+      "file_inventory_summary": {
+        "manifest_objects_non_directory": 226,
+        "unique_filenames": 226,
+        "per_object_byte_sum_all_records": 45422963916,
+        "provider_snapshot_declared_size_bytes": 7634199975,
+        "note": "Large .mat EEG files dominate 37.79 GB of manifest sum; declared snapshot size excludes them."
+      },
+      "metadata_inconsistencies": [
+        "No BIDS EEG sidecars/channels.tsv/events.tsv for EEG; channel labels only in a separate .elp file and per-subject excluded-channel list is inside payload .mat.",
+        "EEG is preprocessed-only (already 0.5-40 Hz, gradient/BCG/eye PCA), so raw model-specific preprocessing cannot be reproduced from release.",
+        "Task-only confidence perceptual decision paradigm; no resting-state acquisition."
+      ],
+      "exposure_classification": "NO_DOCUMENTED_ACM_MM_EXPOSURE; external eligibility unverified; absence of documented exposure is not proof of absence",
+      "qualification_status": "INFEASIBLE_UNDER_PROPOSED_PROTOCOL",
+      "qualification_scope": "Resting-state protocol inapplicable (task-only); preprocessed-only EEG and missing EEG sidecars prevent metadata-qualified raw preprocessing; task-conditioned extension only and not metadata-qualified."
+    },
+    {
+      "id": "ds002725",
+      "name": "A dataset recording joint EEG-fMRI during affective music listening",
+      "provider": "OpenNeuro",
+      "url": "https://openneuro.org/datasets/ds002725/versions/1.0.0",
+      "pinned_version": "1.0.0",
+      "snapshot_commit": "ee0e53a63685c3f9c55aedfee1a89456f64412cc",
+      "snapshot_created_utc": "2020-04-24T01:44:52Z",
+      "doi": "10.18112/openneuro.ds002725.v1.0.0",
+      "license": "CC0",
+      "authors": ["Ian Daly", "Nicoletta Nicolaou", "Duncan Williams", "Faustina Hwang", "Alexis Kirke", "Eduardo Miranda", "Slawomir J. Nasuto"],
+      "publications": [
+        {"citation": "Daly I, Williams D, Hwang F, Kirke A, Miranda ER, Nasuto SJ. Electroencephalography reflects the activity of sub-cortical brain regions during approach-withdrawal behaviour while listening to music. Scientific Reports 9, 9415 (2019).", "doi": "10.1038/s41598-019-45105-2"}
+      ],
+      "nominal_participants": 21,
+      "tasks": ["classicalMusic", "genMusic01", "genMusic02", "genMusic03", "washout"],
+      "tr_seconds": 2.0,
+      "bold_runs": 105,
+      "eeg_runs": 105,
+      "rest_task_present": false,
+      "eeg_summary": {
+        "format": "raw EDF",
+        "sampling_hz": 1000,
+        "eeg_json_channels": 30,
+        "ecg_channels": 1,
+        "channels_tsv_rows": 46,
+        "channels_tsv_names_note": "31 EEG-named rows including all standard 19 names plus Oz/FC1/FC2/CP1/CP2/FC5/FC6/CP5/CP6/TP9/TP10/POz, ECG and 14 non-signal behavioural/misc columns; sidecar EEGChannelCount=30 conflicts with 31 EEG-named rows in channels.tsv",
+        "reference": "FCz",
+        "power_line_hz": 50,
+        "trigger_markers_in_events_tsv": "TTL code 10 (scanner pulse) and 47 (relay) + other event codes",
+        "ttl10_counts_per_run_by_task": {
+          "classicalMusic": {"min": 929, "median": 930, "max": 930},
+          "genMusic01": {"min": 61, "median": 274, "max": 283},
+          "genMusic02": {"min": 271, "median": 274, "max": 327},
+          "genMusic03": {"min": 271, "median": 274, "max": 278},
+          "washout": {"min": 32, "median": 33, "max": 46}
+        }
+      },
+      "fMRI_summary": {
+        "format": "raw BOLD NIfTI + BIDS JSON; no derivatives",
+        "tr_seconds": 2.0,
+        "te_seconds": 0.03,
+        "bold_runs": 105
+      },
+      "file_inventory_summary": {
+        "manifest_objects_non_directory": 1104,
+        "unique_filenames": 1104,
+        "per_object_byte_sum_all_records": 16447829820,
+        "provider_snapshot_declared_size_bytes": 16445669685
+      },
+      "metadata_inconsistencies": [
+        "channels.tsv lists 31 EEG-named entries while eeg.json declares EEGChannelCount=30 and ECGChannelCount=1; channels.tsv also contains 14 non-signal behavioural/misc columns.",
+        "No resting-state task; all runs are music-listening/affect blocks."
+      ],
+      "exposure_classification": "NO_DOCUMENTED_ACM_MM_EXPOSURE; external eligibility unverified; absence of documented exposure is not proof of absence",
+      "qualification_status": "INFEASIBLE_UNDER_PROPOSED_PROTOCOL",
+      "qualification_scope": "No resting-state task (affective music listening only); task-conditioned extension only. ClassicalMusic runs have ~930 TTL pulses (>480 frames) so task-conditioned frame arithmetic would allow B1440/N3, but non-rest state and absence of artifact-correction/derivative metadata preclude qualification."
+    },
+    {
+      "id": "ds002158",
+      "name": "Simultaneous EEG-fMRI for a speeded discrimination task with confidence",
+      "provider": "OpenNeuro",
+      "url": "https://openneuro.org/datasets/ds002158/versions/1.0.2",
+      "pinned_version": "1.0.2",
+      "snapshot_commit": "56cd59a3022ed6a402e851867d9150da26e8c028",
+      "snapshot_created_utc": "2020-04-25T11:20:01Z",
+      "doi": "10.18112/openneuro.ds002158.v1.0.2",
+      "license": "CC0",
+      "authors": ["Michael Pereira", "Nathan Faivre", "Inaki Iturrate", "Marco Wirthlin", "Luana Serafini", "Stephanie Martin", "Arnaud Desvachez", "Olaf Blanke", "Dimitri Van de Ville", "Jose del R. Millan"],
+      "publications": [
+        {"citation": "Pereira M, et al. Disentangling the origins of confidence in speeded perceptual judgments through multimodal imaging. PNAS 117(15), 8382-8390 (2020).", "doi": "10.1073/pnas.1918335117"}
+      ],
+      "nominal_participants": 20,
+      "tasks": ["main", "rest"],
+      "eeg_summary": {
+        "rest_eeg_files": 0,
+        "main_raw_eeg_runs": 117,
+        "format": "raw BrainVision for main task; derivatives/eegprep has 20 preprocessed .set/.fdt files; README states preprocessing filtered 1-10 Hz and epoched [-0.2, 0.6] s around response onset"
+      },
+      "fMRI_summary": {
+        "rest_bold_runs": 20,
+        "rest_bold_tr_seconds": 1.28,
+        "rest_bold_protocol": "Rest_bold_s4_TR1.28",
+        "main_bold_runs": 117,
+        "note": "Rest BOLD has no matching rest EEG files; rest is BOLD-only in the release. Main-task simultaneous EEG exists but is task-only and preprocessed derivatives are epoched/filtered."
+      },
+      "file_inventory_summary": {
+        "manifest_objects_non_directory": 1358,
+        "unique_filenames": 1358,
+        "apple_double_files": 1,
+        "per_object_byte_sum_all_records": 460190026849,
+        "provider_snapshot_declared_size_bytes": 82185122527
+      },
+      "metadata_inconsistencies": [
+        "Rest BOLD exists without rest EEG; no simultaneous resting-state EEG-fMRI pairing."
+      ],
+      "exposure_classification": "NO_DOCUMENTED_ACM_MM_EXPOSURE; external eligibility unverified; absence of documented exposure is not proof of absence",
+      "qualification_status": "INFEASIBLE_UNDER_PROPOSED_PROTOCOL",
+      "qualification_scope": "No simultaneous resting-state EEG-fMRI; main task-only epoched/preprocessed EEG derivatives unsuitable for 16-s pre-trigger resting protocol."
+    }
+  ],
+  "screened_only_sources": [
+    {"id": "ds002336", "name": "OpenNeuro motor-imagery neurofeedback XP1", "url": "https://openneuro.org/datasets/ds002336", "tag": "2.0.2", "subjects": 10, "tasks": ["fmriNF", "eegfmriNF", "MIpost", "eegNF", "motorloc", "MIpre"], "screen_note": "Motor-imagery neurofeedback task; no resting-state task; screened not qualified."},
+    {"id": "ds002338", "name": "OpenNeuro motor-imagery neurofeedback XP2", "url": "https://openneuro.org/datasets/ds002338", "tag": "2.0.2", "subjects": 17, "tasks": ["1dNF", "MIpost", "MIpre", "2dNF", "1dNF_run-01", "2dNF_run-02"], "screen_note": "Motor-imagery neurofeedback task; no resting-state task; screened not qualified."},
+    {"id": "ds006033", "name": "Synchronous EEG and fMRI dataset on inner speech", "url": "https://openneuro.org/datasets/ds006033", "tag": "1.0.3", "subjects": 3, "tasks": ["innerspeech"], "screen_note": "Inner-speech task and only 3 subjects; screened not qualified."}
+  ],
+  "secondary_discovery_only": [
+    {
+      "citation": "Kim et al. NeuroSync-Bench: A Leakage-Aware Benchmark for Simultaneous EEG-fMRI Representation Learning. arXiv:2612.10634v1 (2026-12-07).",
+      "id": "arXiv:2612.10634",
+      "use": "Discovery pointer only. Preprint claims about corpus size/leakage/harmonization were not accepted as primary evidence; every dataset fact in P7-A0 was verified from provider manifests, pinned metadata or primary publications."
+    }
+  ],
+  "resource_snapshot_note": "All P7-A0 work was metadata/source-only: zero payload download, zero checkpoint download, zero GPU/Slurm jobs, zero scientific fitting/scoring/extraction. Temporary private metadata files were kept outside Git; committed artifacts are public-safe aggregates only."
+}

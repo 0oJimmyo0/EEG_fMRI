@@ -1,0 +1,42 @@
+{
+  "blockers": [
+    "transductive_full501: per-evaluation-scan scaler vs one model per allocation across multi-scan outer-held folds (4/4/4/3 scans); per-scan normalization implies 4,320 refits/models, not frozen 1,152, while one model per allocation requires unspecified pooling/aggregation of held scans",
+    "UBM alternative scaler: exact definition of allocated outer-training EEG samples (concatenated overlapping half-windows vs deduplicated contiguous sample union vs segment spans) not resolved in frozen text; affects scaler statistics",
+    "frozen P6-D resource ledger 46,172,160 B single feature cache is inconsistent with literal per-allocation 3,490,283,520 B feature storage needed for independent replay; resource increase/decision required"
+  ],
+  "created_utc": "2026-12-20T22:56:29Z",
+  "decision": "P6D_BLOCKED_FEASIBILITY_BEFORE_REAL_DATA_EXECUTION",
+  "deliverables_not_generated_due_to_blocker": [
+    "P6D_GEOMETRY_RESULTS.json",
+    "P6D_INTERVENTION_RESULTS.json",
+    "P6D_INDEPENDENT_REPLAY_RECEIPT.json",
+    "P6D_SCIENTIFIC_DECISION.md",
+    "P6D_FINAL_EXECUTION_RECEIPT.json"
+  ],
+  "deliverables_present": [
+    "P6D_FROZEN_CONFIG.json",
+    "P6D_SOURCE_IMPLEMENTATION_AUDIT.md",
+    "P6D_FEASIBILITY_BLOCKER_REPORT.md",
+    "P6D_FEASIBILITY_RECEIPT.json",
+    "P6D_FULL_RESOURCE_LEDGER.md",
+    "P6D_EXTERNAL_REPLICATION_PROPOSAL.md"
+  ],
+  "gpu_cap_hours": 1.0,
+  "gpu_hours_required_forward_only_best_observed": 1.1030938352501398,
+  "preaccess_freeze_created": false,
+  "public_safe_receipt": true,
+  "real_data_executed": false,
+  "resource_usage": {
+    "cumulative_allocated_cpu_core_hours": 0.04861111111111112,
+    "cumulative_allocated_gpu_hours": 0.028611111111111115,
+    "events_count": 4,
+    "private_storage_current_p6d_root_bytes": 10233,
+    "within_cpu_cap": true,
+    "within_gpu_cap": true,
+    "within_storage_cap": true
+  },
+  "schema": "p6d-task0-status-receipt-v1",
+  "stage": "P6-D",
+  "status": "BLOCKED_BEFORE_REAL_DATA_EXECUTION",
+  "stop_boundary": "STOP; await explicit researcher decision; P7 NOT AUTHORIZED."
+}

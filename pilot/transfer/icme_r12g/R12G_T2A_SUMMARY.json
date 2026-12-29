@@ -1,0 +1,85 @@
+{
+  "arms": [
+    "fixed_df_0.01",
+    "fixed_norm_100"
+  ],
+  "created_utc": "2026-12-23T22:12:38Z",
+  "fixed_denominator_only_note": "Fixed-arm analytic/trained intervals are evaluated at fixed V=1; random-V fixed-arm analytical validity is not claimed (see Task 2-B full-pipeline random-V surrogates).",
+  "max_closure": 1.7763568394002505e-15,
+  "methods": [
+    "oracle_cov",
+    "iid_proxy",
+    "ar1_cov_train",
+    "emp_taper_cov_train"
+  ],
+  "n_reps": 600,
+  "oracle_fixed_arm_valid": true,
+  "scenarios": [
+    "iid",
+    "ar1",
+    "ma2",
+    "participant_hetero",
+    "distribution_shift"
+  ],
+  "schema": "icme-r12g-t2a-summary-v1",
+  "stage": "ICME-R12G",
+  "strict_cv_labels": {
+    "ar1_cv": {
+      "distribution_shift_valid": true,
+      "in_domain_valid": false,
+      "label": "STRICT_TRAINONLY_CV_NOT_VALID_IN_DOMAIN",
+      "pass_by_dgp": {
+        "ar1": true,
+        "distribution_shift": true,
+        "iid": false,
+        "ma2": false,
+        "participant_hetero": false
+      }
+    },
+    "emp_cv": {
+      "distribution_shift_valid": true,
+      "in_domain_valid": false,
+      "label": "STRICT_TRAINONLY_CV_NOT_VALID_IN_DOMAIN",
+      "pass_by_dgp": {
+        "ar1": true,
+        "distribution_shift": true,
+        "iid": false,
+        "ma2": true,
+        "participant_hetero": false
+      }
+    }
+  },
+  "strict_methods": [
+    "oracle_cv",
+    "iid_cv",
+    "ar1_cv",
+    "emp_cv"
+  ],
+  "training_covariance_labels": {
+    "ar1_cov_train": {
+      "distribution_shift_valid": false,
+      "in_domain_pass_by_dgp": {
+        "ar1": true,
+        "distribution_shift": false,
+        "iid": true,
+        "ma2": false,
+        "participant_hetero": false
+      },
+      "in_domain_valid": false,
+      "label": "TRAIN_COV_NOT_VALID_IN_DOMAIN"
+    },
+    "emp_taper_cov_train": {
+      "distribution_shift_valid": false,
+      "in_domain_pass_by_dgp": {
+        "ar1": true,
+        "distribution_shift": false,
+        "iid": true,
+        "ma2": true,
+        "participant_hetero": false
+      },
+      "in_domain_valid": false,
+      "label": "TRAIN_COV_NOT_VALID_IN_DOMAIN"
+    }
+  },
+  "unlabeled_eval_geometry_conditional_valid": false
+}

@@ -1,0 +1,91 @@
+{
+  "authorization_basis": "Explicit researcher P6-D prompt after accepting P6C_FULL_COMPLETE_INDEPENDENTLY_VERIFIED; latest P6C_P6D_SCOPE_PROPOSAL rejected as insufficient; original amended P6-B0/P6-B0-A mechanistic P6-D scope restored; feasibility verification before real-data execution is mandatory and stop is required if recovered frozen methodology needs substantive changes, unresolved implementation contracts or increased resources.",
+  "authorization_caps": {
+    "acmmm_modification": false,
+    "all_failed_attempts_and_verification_counted": true,
+    "cpu_core_hours": 12.0,
+    "gpu_hours_a6000": 1.0,
+    "max_concurrent_a6000_gpus": 1,
+    "neural_training_or_finetuning": false,
+    "new_checkpoints": 0,
+    "new_payload_checkpoint_source_dependency_download_bytes": 0,
+    "peak_new_p6d_private_storage_bytes": 10000000000,
+    "shared_environment_modifications": 0,
+    "stop_if_recovered_methodology_requires_substantive_changes_or_increased_resources": true
+  },
+  "created_utc": "2026-12-20T22:54:48Z",
+  "decision": "P6D_BLOCKED_FEASIBILITY_BEFORE_REAL_DATA_EXECUTION",
+  "feasibility_findings": {
+    "blockers": [
+      "literal per-allocation UBM alternative scaler extraction requires 568,080 support frames = 1,136,160 8-second half-window encodes across 192 allocations; synthetic official UBM A6000 benchmark throughput 136.2-143.1 frames/s implies forward-only 66.2-69.5 min (1.10-1.16 GPU-hours) before model load/preprocessing/scaler fitting/IO, exceeding the 1 GPU-hour cap; profile jobs already consumed 0.0286 GPU-h",
+      "literal per-allocation UBM alternative feature arrays for independent replay require 568,080 x 1536 x 4 = 3,490,283,520 B, versus the frozen 46,172,160 B single-cache planning line item; planning resource ledger is internally inconsistent with the literal per-allocation scaler protocol",
+      "transductive_full501 wording uses all 501 support frames of the evaluation scan but outer folds hold 4/4/4/3 scans; per-evaluation-scan scaler implies 4,320 refits/models (not frozen 1,152), while one model per allocation requires an unspecified pooling/aggregation of multiple outer-held scans"
+    ],
+    "real_data_accessed_for_p6d_execution": false,
+    "resolved_synthetic_audit": "official UBM Processor full-record RobustScaler+clip preprocessing reproduced manually from official filtered/resampled full-recording base with max abs diff 4.77e-7 and relative diff 1.46e-7 on synthetic EEG; source/preprocessing insertion point understood",
+    "status": "BLOCKED_BEFORE_REAL_DATA_EXECUTION"
+  },
+  "frozen_resource_ledger_from_p6b0a": {
+    "planned_caps": {
+      "cpu_core_hours": 12.0,
+      "gpu_hours_a6000": 1.0,
+      "peak_storage_bytes": 10000000000
+    },
+    "planned_fit_artifact_bytes": 678546432,
+    "planned_prediction_bytes": 646410240,
+    "planned_storage_refined_bytes": 1371128832,
+    "planned_ubm_alternative_feature_cache_bytes": 46172160,
+    "total_outer_fits": 1344,
+    "transductive_full501_fits": 1152,
+    "ubm_alternative_fits": 192
+  },
+  "governance_bindings": {
+    "p6a1_qualification_config_sha256": "983b5ca0fce678d03a3434d10bcb127eeb890d224efc2e6841be35e5a1cc403b",
+    "p6b0_allocation_manifest_sha256": "692ff8d12b58274d1e4c2ac905ab1c0bd8f951e79edae36676e0f6f7ae44215b",
+    "p6b0_mechanistic_plan_sha256": "ca1ba0b9dc79b01c95d202aef1f5cebb09c701e90edc1aa2c8a68dba153794cd",
+    "p6b0a_frozen_config_sha256": "94118b5733d1aa03c431898f80f2f19630c9e77dbc62718316bf26e98a95cb75",
+    "p6b0a_mechanistic_plan_sha256": "028eb3eb53613f5d276ab6e1a029ee449c094fefe398ecae9ec001652ded0bb5",
+    "p6b0a_resource_ledger_sha256": "582805335c0c55e5f56f682aa9569a84604bff7bb3a3384795420cf0b04484f0",
+    "p6b1_final_execution_receipt_sha256": "930707abdbfc30bec944eb6130e52b6cd501f903adabb566f0fc2290f42019d0",
+    "p6b1_full_config_sha256": "dac7aff7f8cedd6f83179c22afea812b41244ee72402c37817695ea522c25859",
+    "p6c_final_execution_receipt_sha256": "cfbd34d906dbd98a894464321237780297b10800975469ebebdedec6f4148cb7",
+    "p6c_frozen_config_sha256": "8b756135af0822361abe73dd50dd14c26ed57bc33cdfa0da1755c4820c8e77b8",
+    "p6c_p6d_scope_proposal_sha256": "d7fc11d11e9da9f9f1943a0e76d5079dc9c8b9e39e31443aed649da052ea0f8e"
+  },
+  "independent_verification_requirements": [
+    "synthetic fixtures for exact decomposition identities/common-reference closure/reference-variance invariance",
+    "synthetic autocorrelation/ESS fixtures including constant/negative/taper/alternate K cases",
+    "zero-variance/rank-deficient/degenerate covariance/subspace fixtures with null reporting",
+    "transductive scaler/Ridge parity with independent sklearn StandardScaler+Ridge(solver=svd,fit_intercept=True) and target-isolation/access audit",
+    "official UBM normalization implementation and training-only alternative semantic verification before real extraction",
+    "representative real-data extraction/readout smoke qualification before scaling",
+    "independent complete-matrix replay of all 1,344 outer fits, scoring and analyses after real-data execution",
+    "public-safe closeout and fresh contract tests"
+  ],
+  "public_safe": true,
+  "recovered_estimands_and_diagnostics": {
+    "MSE_decomposition_alternative": "B2=b^2, S2=(sigma_p-sigma_y)^2, R=2*sigma_p*sigma_y*(1-rho); same denominator; diagnostic only",
+    "MSE_decomposition_primary": "B2=b^2, A2=(sigma_p-rho*sigma_y)^2, U=sigma_y^2*(1-rho^2); common-reference ROI variance denominator Var_{u,k}; exact closure required",
+    "aggregation_order": "ROI macro within scan -> scans macro within participant -> draw macro -> participant macro (equal 12 participants); per-ROI/fold/draw variation reported",
+    "alpha_df_boundary": "selected normalized alpha exact grid, alpha_actual=alpha_norm*n_fit, achieved df=sum s^2/(s^2+alpha_actual), df/n_fit, Arm C target rho=0.01 and relative error; boundary-hit table lower 1e-7/historical 1e3/intermediate 1e4/extended 1e5/interior by representation/budget/N/arm/universe/draw/seed; near-tie best-to-second gap and inner-fold agreement with predeclared relative gap; no automatic boundary invalidation/retuning",
+    "autocorrelation_ESS": "centered sample autocorrelation lags k=1..K; primary K=10 (21s TR horizon) with sensitivity K=5,20; Bartlett/Newey-West tapered tau_int=1+2*sum_{k=1..K}(1-k/(K+1))*rho_hat(k); ESS=T/max(1,clamp tau_int), raw and clamped reported; secondary initial-positive-sequence raw sum; constant series flagged and ESS not silently converted to N; ESS diagnostic only never rescales sample size/inference",
+    "calibration_removed": "calib64_disjoint and any 52-frame substitute prohibited/not executed",
+    "cross_participant_geometry": "declared centering/scaling convention; trace-normalized covariance Frobenius/cosine similarity, eigenvalue/spectral summaries, leading covariance/canonical subspace principal angles/canonical correlations with fixed prespecified k grid and undefined/rank-deficient nulls; within-participant vs between-participant; no unmatched CKA/RSA",
+    "normalization_UBM_alternative": "UBM_fullrecord_vs_training_scaler: 192 UBM-only outer fits at frozen P6-B1 Arm A selected alpha; per fold/allocation per-channel median/IQR computed only from exact allocated outer-training EEG segments after official filtering base, applied to training and outer-held scans before official encoder with identical other preprocessing/clipping/precision; official full-record RobustScaler baseline contrasted; non-primary non-deployable; Track B not run",
+    "normalization_transductive_full501": "non-deployable retrospective evaluation-participant EEG-only normalization at frozen P6-B1 Arm A selected alpha; 1,152 fixed-alpha outer fits across six primary families x 192 P6-D allocations; includes scored frames; never evaluation BOLD/targets; explicitly labeled transductive non-deployable",
+    "prediction_target_covariance": "descriptive participant-level predicted/target covariance/subspace similarity in common 64-ROI coordinate system; no neural-specificity/mechanistic claim",
+    "standardized_fit_geometry": "singular values s_i of centered standardized fitting-partition X_fit; one stated covariance convention; report rank, nullity, condition number, PR=(sum lambda)^2/sum(lambda^2), entropy erank, rank90/95/99, leading variance, fitting-row dependence; standardized/raw explicitly labeled with standardization sensitivity",
+    "universe_draw_sensitivity": "report all four training universes and 12 draws with ranges/dispersion and leave-one-universe-out descriptive ranges; no favorable universe/draw selection"
+  },
+  "schema": "p6d-recovered-frozen-scope-v1",
+  "scope_reconciliation": {
+    "latest_p6c_proposal": "analysis-only descriptive synthesis / documentation options D1-D2; did not address frozen P6-D geometry diagnostics, normalization interventions or mechanistic synthesis",
+    "preaccess_freeze_created": false,
+    "real_data_execution_started": false,
+    "restored_amended_scope": "P6B0A_MECHANISTIC_ANALYSIS_PLAN.md amendment A2: Task 1 prespecified geometry/readout diagnostics on existing verified P6-B1/P6-C artifacts; Task 2 exactly 1,152 transductive_full501 non-deployable fixed-alpha outer refits + 192 UBM_fullrecord_vs_training_scaler outer refits = 1,344 outer fits (calib64_disjoint removed entirely, no 52-frame substitute); Task 3 descriptive mechanistic synthesis. No confirmatory/FWER/causal/external/post-hoc-rescue claims."
+  },
+  "stage": "P6-D",
+  "starting_commit": "74c2a83be082f84d10dd26b9b0e26789cbf7cd09",
+  "status": "RECOVERED_FROZEN_SCOPE_BLOCKED_FEASIBILITY_UNRESOLVED_CONTRACTS_NO_REAL_DATA_EXECUTION",
+  "stop_boundary": "STOP: P6-D execution blocked before preaccess freeze/real-data access pending explicit researcher decision on protocol clarification and/or increased GPU/storage resources or reduced UBM scope; do not silently modify methodology; P7 remains NOT AUTHORIZED."
+}

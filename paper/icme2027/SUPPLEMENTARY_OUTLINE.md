@@ -1,0 +1,8 @@
+# Supplementary Material Outline — IEEE ICME 2027
+
+1. **Extended Cohort & Preprocessing Contracts:** Full exclusion criteria, EEG/fMRI synchronization gates, DiFuMo-64 ROI extraction, nuisance regression, and non-pooling policy for all four cohorts (VU Resting/NeuroBOLT, ds007216, ds003768, ds002725).
+2. **Exact Allocation Generators & Coupling Audit:** Full specification of balanced $\mathrm{AG}(2,3)$ blocks, shared normalized coordinate $q$ in the historical nested generator ($\mathrm{corr}=0.9998$, $100\%$ nesting), seed-$20261222$ exact reproduction ($360/360$), and comparison with the separate independent-window sensitivity ($\mathrm{corr}=0.01\text{--}0.06$, $23.8\%\text{--}27.9\%$ nesting).
+3. **Complete Per-Seed & Per-Representation Tables:** All raw values for master seeds $\{42, 1024, 3407\}$ across $C_1, C_2, F_1, F_2$, all five readouts ($A, H, C_{\rho=0.01}, F_{100}, \text{CV-1SE}$), per-universe and LOO-universe stability, and $R_1/R_2$ five-initialization-seed historical caches.
+4. **Extended Temporal Controls:** Full circular ($k=0\dots 119$) vs restricted ($k=9\dots 111$) expectations, $3\times 10{,}000$ randomized joint-shift preference frequencies, and full participant-paired CIs for $\delta D = \delta F_1 - \delta C_1$.
+5. **Synthetic Benchmark Specifications:** Exact generative equations for the three distinct teacher--SNR settings and six reversal pairs, offset-removal sensitivity, and directional relative regret.
+6. **Reproducibility & Verification Receipts:** Exhaustive verification counts ($21{,}600/21{,}600$ penalties, $4{,}680/4{,}680$ participant NMSE cells, standalone `sklearn`/`scipy` parity $\le 10^{-15}$), pinned software versions, and negative mitigation qualification summary.

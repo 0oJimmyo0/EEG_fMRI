@@ -1,0 +1,199 @@
+{
+  "schema": "p7a1a-synthetic-fixtures-summary-v1",
+  "stage": "P7-A1a",
+  "all_fixtures_passed": true,
+  "n_fixtures": 7,
+  "n_passed": 7,
+  "failures": [],
+  "fixtures": [
+    {
+      "fixture": "gradient_aas",
+      "passed": true,
+      "metrics": {
+        "artifact_residual_rms_ratio": 7.122613756864211e-17,
+        "neural_tone_retention_slope": 0.9999999999999997,
+        "neural_epoch_error_rms_ratio": 4.645733635500299e-16,
+        "window": [
+          4,
+          4
+        ],
+        "tr_tol": 0,
+        "n_tr": 36,
+        "tr_samples": 420
+      },
+      "checks": {
+        "artifact_residual_rms_ratio_le_0.05": true,
+        "neural_tone_retention_ge_0.95": true,
+        "finite": true
+      }
+    },
+    {
+      "fixture": "bcg_obs",
+      "passed": true,
+      "metrics": {
+        "method": "MNE compute_proj_ecg n_eeg=1 official ECG SSP",
+        "projectors_estimated": 1,
+        "cardiac_template_rms_pre_uv": 9.822387953911278,
+        "cardiac_template_rms_post_uv": 0.22565369244494354,
+        "cardiac_template_residual_rms_ratio": 0.02297340458387089,
+        "tone_amp_pre_uv": 4.814041837107218,
+        "tone_amp_post_uv": 4.631184534163519,
+        "truth_tone_amp_uv": 4.642314216274579,
+        "neural_tone_retention_vs_truth": 0.9976025573469277,
+        "neural_regression_slope": 0.9965020417161662,
+        "n_qrs": 74,
+        "n_eeg": 1
+      },
+      "checks": {
+        "cardiac_template_residual_rms_ratio_le_0.25": true,
+        "neural_tone_retention_ge_0.95": true,
+        "finite": true,
+        "projectors_estimated_ge_1": true
+      }
+    },
+    {
+      "fixture": "qrs_detection",
+      "passed": true,
+      "metrics": {
+        "detected_events": 59,
+        "true_r_peaks": 59,
+        "average_pulse_bpm": 59.0,
+        "count_error": 0,
+        "pulse_relative_error": 0.016666666666666666,
+        "matched_true_peaks": 59,
+        "ecg_channel_index": 0
+      },
+      "checks": {
+        "count_within_2_beats": true,
+        "average_pulse_within_5pct": true,
+        "all_true_peaks_matched_within_50ms": true
+      }
+    },
+    {
+      "fixture": "eog_ssp",
+      "passed": true,
+      "metrics": {
+        "projectors_estimated": 1,
+        "eog_events": 41,
+        "blink_variance_reduction": 0.999018213075094,
+        "non_eog_neural_tone_retention_slope": 0.9997673128382946,
+        "neural_truth_rms_uv": 3.7150594432211532,
+        "projector_explained_var": [
+          0.9864649239675718
+        ]
+      },
+      "checks": {
+        "projectors_estimated_ge_1": true,
+        "blink_variance_reduction_ge_0.90": true,
+        "non_eog_neural_tone_retention_ge_0.95": true,
+        "finite": true
+      }
+    },
+    {
+      "fixture": "resample_and_units",
+      "passed": true,
+      "metrics": {
+        "duration_s": 20.0,
+        "output_shape": [
+          4000
+        ],
+        "passband_10hz_amplitude_uv": 9.999873534305996,
+        "expected_10hz_amplitude_uv": 10.0,
+        "passband_amplitude_relative_error": 1.2646569400409646e-05,
+        "alias_50hz_amplitude_uv": 0.00010056671583109904,
+        "aliased_stopband_to_passband_amplitude_ratio": 1.0056798767113459e-05,
+        "repeat_bitwise_identical": true,
+        "unit_scaling_relative_error": 0.0
+      },
+      "checks": {
+        "passband_10hz_amplitude_error_le_0.01": true,
+        "aliased_150hz_to_10hz_ratio_lt_0.001": true,
+        "repeat_bitwise_identical": true,
+        "unit_scaling_relative_error_lt_1e-9": true
+      }
+    },
+    {
+      "fixture": "spatial_transform",
+      "passed": true,
+      "metrics": {
+        "identity_max_abs_error": 2.7612951036815048e-08,
+        "centroid_error_voxels": 0.0005752002447332889,
+        "expected_centroid_world_mm": [
+          -13.091485452050426,
+          -3.48903205603472,
+          5.5
+        ],
+        "recovered_centroid_world_mm": [
+          -13.090565759483145,
+          -3.4897231142738505,
+          5.499994962343607
+        ],
+        "rotation_deg": 8.0,
+        "translation_mm": [
+          3.0,
+          -2.0,
+          1.5
+        ]
+      },
+      "checks": {
+        "identity_resample_max_abs_error_le_1e-6": true,
+        "rigid_transform_blob_centroid_error_le_1_voxel": true,
+        "affine_finite_nonsingular": true
+      }
+    },
+    {
+      "fixture": "difumo64_extraction_semantics",
+      "passed": true,
+      "metrics": {
+        "n_maps": 64,
+        "n_labels": 64,
+        "extracted_shape": [
+          12,
+          64
+        ],
+        "synthetic_ordered_recovery_relative_error": 9.042115810657601e-07,
+        "label_first": "1",
+        "label_last": "64",
+        "label_order_sha256": "073ca647ca2df434a771adf03f7fd4197d83f5651ea0aefeac2c294f44921013",
+        "atlas_files": [
+          {
+            "name": "README.md",
+            "bytes": 213,
+            "sha256": "7036e160c0ffbf261abef497c8d660ba0d2e74c73bb39a2181c8f79e2af4437e"
+          },
+          {
+            "name": "maps.nii.gz",
+            "bytes": 2247088,
+            "sha256": "c16cd4d84d648be1d6c09719def825fc0028d852b4302e2e4784739f3ee0f0f5"
+          },
+          {
+            "name": "maps.nii.gz",
+            "bytes": 1726795,
+            "sha256": "5dfc063e7d50104cdb88585afe437c808dc3d90a32987b8837409badbc90c634"
+          },
+          {
+            "name": "labels_64_dictionary.csv",
+            "bytes": 6737,
+            "sha256": "0e1d2822391f7916f72e118061fb108a98e3dd6f92e0d4a285a39a0d1e30cd3a"
+          },
+          {
+            "name": "README.md",
+            "bytes": 2773,
+            "sha256": "49a79fa4ded27916716ffa13758fb8c2d56cd2d7f30dec652ced27f40118f26d"
+          }
+        ]
+      },
+      "checks": {
+        "n_maps_64": true,
+        "n_labels_64_ordered": true,
+        "extracted_shape_12x64": true,
+        "synthetic_ordered_recovery_rel_error_le_1e-4": true,
+        "finite_extracted": true
+      }
+    }
+  ],
+  "synthetic_only_no_participant_data": true,
+  "wall_seconds": 8.656158624973614,
+  "cpu_seconds": 8.580595753,
+  "cpu_core_hours_estimate": 0.0023834993675
+}

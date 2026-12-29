@@ -1,0 +1,80 @@
+{
+  "classifications": {
+    "MULTI-CLARID_ds005795": "BLOCKED",
+    "NeuroBOLT": "TECHNICALLY_QUALIFIED_existing_primary_only",
+    "ds002739": "PARTIALLY_QUALIFIED"
+  },
+  "counts": {
+    "compatibility_rows": 3,
+    "ds002739_technical_qc_rows": 93,
+    "task1_synthetic_checks": 43
+  },
+  "failed_attempts": 8,
+  "failed_attempts_recorded": 8,
+  "final_verification": {
+    "checks_total": 66,
+    "decision": "ICME_R7_COMPLETE_INDEPENDENTLY_VERIFIED",
+    "failures_total": 0,
+    "receipt": "ICME_R7_INDEPENDENT_VERIFICATION_RECEIPT.json"
+  },
+  "schema": "icme-r7-task-progress-v1",
+  "stage": "ICME-R7",
+  "starting_head": "544d0742aa86a2171c9ce3636b3491ae1b8b6845",
+  "status": "R7_COMPLETE_INDEPENDENTLY_VERIFIED",
+  "tasks": {
+    "Task0_freeze": {
+      "artifacts": [
+        "SOURCE_MANIFEST.json",
+        "FROZEN_TECHNICAL_SPEC.json"
+      ],
+      "source_manifest_sha256": "60ed642b01d2e91c1d68aa5cd80f9cdd47e6ae03fcd5251bdbe6f30517cda234",
+      "spec_sha256": "cd348aede9f34bd4256cfc31693ba0b1af2e44b7dc1b8b655ed05b6d13c1f99f",
+      "status": "complete"
+    },
+    "Task1_synthetic_tests": {
+      "checks_total": 43,
+      "failures_total": 0,
+      "status": "complete",
+      "verification_passed": true
+    },
+    "Task2_ds002739_acquisition_qualification": {
+      "acquisition_receipt": "DS002739_ACQUISITION_RECEIPT.json",
+      "classification": "PARTIALLY_QUALIFIED",
+      "event_audit": "EVENT_ALIGNMENT_AUDIT.md",
+      "payload_bytes": 1221822402,
+      "status": "complete",
+      "technical_qc_csv": "DS002739_TECHNICAL_QC.csv"
+    },
+    "Task3_ds002739_roi_extraction": {
+      "audit": "ROI_EXTRACTION_AUDIT.md",
+      "reason": "spatial MNI/direct DiFuMo grid gate failed; no ROI extraction/association/modeling",
+      "status": "blocked_not_executed"
+    },
+    "Task4_multiclarid_recovery": {
+      "classification": "BLOCKED",
+      "report": "MULTICLARID_RECOVERY.md",
+      "status": "complete_blocked"
+    },
+    "Task5_compatibility": {
+      "artifact": "THREE_DATASET_COMPATIBILITY.csv",
+      "resource_estimates": "RESOURCE_ESTIMATES.md",
+      "status": "complete"
+    },
+    "Task6_verify_deliverables": {
+      "checks_total": 66,
+      "deliverables": [
+        "FROZEN_TECHNICAL_SPEC.json",
+        "SOURCE_MANIFEST.json",
+        "DS002739_ACQUISITION_RECEIPT.json",
+        "DS002739_TECHNICAL_QC.csv",
+        "EVENT_ALIGNMENT_AUDIT.md",
+        "ROI_EXTRACTION_AUDIT.md",
+        "MULTICLARID_RECOVERY.md",
+        "THREE_DATASET_COMPATIBILITY.csv",
+        "RESOURCE_ESTIMATES.md",
+        "TASK_PROGRESS.json"
+      ],
+      "status": "complete_verified"
+    }
+  }
+}

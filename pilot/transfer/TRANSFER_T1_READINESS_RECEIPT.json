@@ -1,0 +1,109 @@
+{
+  "schema": "eeg-fmri.transfer.t1-readiness.v1",
+  "stage": "T1-E_READINESS",
+  "status": "preparation_and_full_grid_profile_verified",
+  "t1e_decision": "GO",
+  "decision_reason": "Cross-operator QR+SVD decomposition reuse with 16-worker gamma parallelism completed full 64x11x4 real-feature-dimension profiling in 63.5s (F3), 153.3s (F7), and 153.8s (F8) per inner split, matching the official Himalaya 4x2x4 reference within 5.76e-13 with identical selected candidates across all four operators. Four parallel outer-fold array tasks (16 CPUs, 32 GiB, 2h each; ~65m expected wall time, <=140 CPU-hour cap including finalization) are authorized.",
+  "historical_nogo_receipt": "pilot/transfer/TRANSFER_T1_READINESS_RECEIPT_NOGO_T1R.json",
+  "integrity_preflight": {
+    "dataset": "NeuroBOLT",
+    "revision": "dcec0d2c7fb2e8902b54f5b0245e847667937ea4",
+    "role": "training-only",
+    "historical_role_manifest_sha256": "dc542c4fd490ddb9304e3060a8611cabe709d2770369dbe9fcfdd4e1dc9bc120",
+    "expected_participants": 12,
+    "expected_scans": 15,
+    "frames_per_scan": 567,
+    "evaluation_frames": 501,
+    "roi_count": 64,
+    "base_feature_family_count": 5,
+    "private_manifest_written_and_permission_restricted": true,
+    "private_manifest_digest_in_public_receipt": false,
+    "development_signal_arrays_opened": false,
+    "locked_test_signal_arrays_opened": false,
+    "predictive_fit_using_observed_bold": false
+  },
+  "implementation_identity": {
+    "config_sha256": "3ab01950044268c0966d788c511bd6df06ef80bd22303a788ced8bce513d7126",
+    "source_sha256": "22b2fc04275d1cbab0dddecbff6006a38cc10c38142b5bb77af1871c449a8220",
+    "test_sha256": {
+      "test_core.py": "ca2b572db379bd4449df7802652b6b195a361fd2081c3c94dd703095fb5e9e76",
+      "test_t1r.py": "a31304e525937e73e5b13c565f586896df4fdbda2a842130518e80424733c773"
+    },
+    "source_inputs": [
+      "core.py",
+      "runner.py",
+      "data.py",
+      "archive.py",
+      "verify_archive.py",
+      "execute_real.py",
+      "t1_execute.sbatch"
+    ],
+    "dependency_sha256": "ebe7323a8264e8bebfc42df06601b2faa1a60f688b19527a29f915d4be02b3ed",
+    "dependency_identity": {
+      "python": "3.11.5",
+      "numpy": "2.4.2+computecanada",
+      "scipy": "1.17.0+computecanada",
+      "scikit_learn": "1.8.0+computecanada",
+      "threadpoolctl": "3.6.0+computecanada",
+      "himalaya": "0.4.11 source checkout",
+      "himalaya_commit": "8d7a5218081c611ca56687f5d9e466845005744e",
+      "numerical_threads": 1,
+      "cuda_visible": false
+    },
+    "official_neurobolt_commit": "b51b966516a9b0c0a87e6ee6a7b997101a443394"
+  },
+  "verification": {
+    "test_command": "python -m unittest test_core test_t1r -v",
+    "slurm_test_job_id": "15375704",
+    "test_count": 41,
+    "test_result": "PASS",
+    "test_elapsed_seconds": 301.113,
+    "py_compile": "PASS",
+    "slurm_script_syntax": "PASS",
+    "reference_ridge_max_abs_prediction_difference": 3.019806626980426e-14,
+    "himalaya_subset_max_abs_candidate_score_difference": 5.755396159656812e-13,
+    "himalaya_subset_selected_candidate_parity_all_4_ops": true,
+    "full_synthetic_multi_scan_archive_replay_and_resume": "PASS"
+  },
+  "resource_profile": {
+    "profile_inputs": "authorized training feature matrices; independent seeded synthetic targets across all 4 operators",
+    "slurm_profile_job_id": "15375703",
+    "max_workers": 16,
+    "full_grid_64x11x4_wall_seconds": {
+      "F3_band_power_covariance": 63.451,
+      "F7_conventional_pretrained_cbramod": 153.335,
+      "F8_conventional_random_cbramod": 153.77
+    },
+    "single_family_11x4_wall_seconds": {
+      "F1_band_power": 0.788,
+      "F2_covariance": 4.947,
+      "F4_random_cbramod": 1.643,
+      "F5_pretrained_cbramod": 1.639,
+      "F6_pretrained_labram": 1.638
+    },
+    "inner_split_representativeness": {
+      "total_inner_splits": 36,
+      "train_rows_min": 4509,
+      "train_rows_mean": 5010.0,
+      "train_rows_max": 5511
+    },
+    "measured_profile_wall_seconds": 1299.538,
+    "peak_resident_memory_mib": 1943.16,
+    "slurm_job_max_rss_kib": 14130152,
+    "gpu_hours": 0,
+    "projected_t1e_wall_minutes_per_outer_fold": 65,
+    "authorized_t1e_plan": "4 outer-fold array tasks x 16 CPUs x 2h max (128 CPU-h) + finalization (<=140 CPU-h total cap)"
+  },
+  "environment_warning": {
+    "lmod_check_vm_warning_observed": true,
+    "batch_probe_exit_code": 0,
+    "tested_environment_disposition": "nonfatal for isolated imports, package origins, pinned Himalaya and one-thread BLAS/OpenMP probe",
+    "global_cluster_configuration_modified": false
+  },
+  "authorization": {
+    "t1e_authorization_created": true,
+    "t1e_job_submitted": false,
+    "gpu_used": false,
+    "development_or_locked_test_evaluation": false
+  }
+}

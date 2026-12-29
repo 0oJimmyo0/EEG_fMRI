@@ -1,0 +1,252 @@
+{
+  "schema": "p7a1a-source-manifest-v1",
+  "stage": "P7-A1a",
+  "title": "Bounded three-participant ds003768 EEG-fMRI preprocessing, synchronization and support technical pilot",
+  "final_decision": "TECHNICAL_NO_GO",
+  "status": "TECHNICAL_NO_GO_INDEPENDENT_VERIFICATION_PASS_STOP_AFTER_P7A1A",
+  "scope_statement": "Bounded three-participant metadata-selected ds003768 technical pilot only: payload acquisition, source-driven EEG artifact correction, synchronization, contiguous support and fMRI geometry/preprocessing feasibility. No scientific fitting, prediction/scoring, EEG foundation-model extraction, real participant-level DiMo target time series, EEG-BOLD association, evaluation-outcome access or full 436-object cohort acquisition was performed. Three selected participants are technical-pilot exposed and permanently ineligible for untouched external evaluation. No later stage is authorized.",
+  "dataset_pin": {
+    "dataset": "ds003768",
+    "tag": "1.0.13",
+    "commit": "a3b1ccbc491ab764618bda8611311eb710ebbe38",
+    "doi": "10.18112/openneuro.ds003768.v1.0.13"
+  },
+  "selection": {
+    "rule": "p7a1a-pilot|20261220",
+    "n_participants": 3,
+    "runs_per_participant": 1,
+    "run": "rest run-1",
+    "public_run_codes": [
+      "pilot_A",
+      "pilot_B",
+      "pilot_C"
+    ],
+    "metadata_only_no_signal_or_outcome_selection": true,
+    "participant_ids_in_public_artifacts": false,
+    "exposure_role": "technical-pilot exposed; permanently ineligible for untouched external evaluation; may later be training core under frozen eligibility rules"
+  },
+  "frozen_pre_payload_artifacts": {
+    "P7A1A_FROZEN_PROTOCOL.md": {
+      "bytes": 24219,
+      "sha256": "120ea5a8f375e0234d8539bbfad59af3ee3ac58b89f5fcf8fd3cf52551ef529a"
+    },
+    "P7A1A_CONFIG.json": {
+      "bytes": 15589,
+      "sha256": "4ce5e61a35714914c4a2013469979501e9ac4d5a9e9be44f05a87ab60479c3a7"
+    },
+    "P7A1A_PREPROCESSING_SOURCE_AUDIT.md": {
+      "bytes": 18391,
+      "sha256": "eb23936991486e21ac2756ceeed3bd10468e3a1646a85dae352cc8425f2cfc0d"
+    }
+  },
+  "implementation_artifacts": {
+    "p7a1a_fetch_payload.py": {
+      "bytes": 7521,
+      "sha256": "19de386648aa361cf7d865d2de6b2279edaa09fcbc7fcc9167058112dccaddef"
+    },
+    "p7a1a_process_pilot.py": {
+      "bytes": 48814,
+      "sha256": "1d7a4add34620695bfb80f2ed17c789172d149d3d7621766381684c7d4603975"
+    },
+    "p7a1a_synthetic_tests.py": {
+      "bytes": 25014,
+      "sha256": "15debffc4ae2de9abecde807d47fac0a87f0f6d631a24e06320b21f5e0222cea"
+    },
+    "p7a1a_independent_verify.py": {
+      "bytes": 37726,
+      "sha256": "05278f7754cf5cf3c077799797953814c998d192045295290e8154dcdd807aba"
+    },
+    "P7A1A_PROTOCOL_AMENDMENT_V1.md": {
+      "bytes": 6977,
+      "sha256": "f1751b6cf27cc5256e186057260cd3df3797deaba3e7bacd8b676aa6b4c64097"
+    },
+    "P7A1A_PROTOCOL_AMENDMENT_V2.md": {
+      "bytes": 5917,
+      "sha256": "475912420c8ed33066dd18fb01c3415c09f512fd499b6f1896fa35fc51e12c82"
+    },
+    "P7A1A_PUBLIC_SUMMARY.json": {
+      "bytes": 6317,
+      "sha256": "df125b4df352aefdf1fd49bc12510dd1e654b03db859776d7d1cbb0f4eda254b"
+    },
+    "P7A1A_SYNTHETIC_SUMMARY.json": {
+      "bytes": 6056,
+      "sha256": "0e8ccd16fca10dbeb2891e2889cc59b2353326af62cf0600ceedb817b24c55c7"
+    }
+  },
+  "protocol_amendments": {
+    "v1": "implementation repairs only after failed attempts; no threshold/budget change; preserved privately and summarized in public amendment",
+    "v2": "post-payload diagnostic BCG implementation replacement after synthetic retention failure; no threshold change; no fresh researcher authorization recorded; real cardiac criterion failed; no V3 post-outcome tuning"
+  },
+  "acquisition_verification": {
+    "allowlist_objects": 31,
+    "allowlist_bytes_decimal": 836738141,
+    "per_participant_objects": 9,
+    "root_metadata_objects": 4,
+    "pre_transfer_provider_verification_passed": true,
+    "post_transfer_size_and_checksum_verification_passed": true,
+    "post_transfer_exact_allowlist_match": true,
+    "elapsed_seconds": 21.030385494232178,
+    "exact_allowlist_only_no_unapproved_payload": true
+  },
+  "synthetic_reference": {
+    "all_fixtures_passed_under_documented_v2": true,
+    "n_fixtures": 7,
+    "n_passed": 7,
+    "frozen_v1_bcg_synthetic_neural_retention_failed": true,
+    "synthetic_only_no_participant_data": true
+  },
+  "final_evidence_summary": {
+    "raw_sampling_5000hz_exact32_channels_finite_all_runs": true,
+    "sync_gate_pass_all_runs": true,
+    "r128_and_bold_volume_counts": [
+      286,
+      286,
+      286
+    ],
+    "max_trigger_mapping_residual_ms_by_run": {
+      "pilot_A": 0.0,
+      "pilot_B": 0.0,
+      "pilot_C": 2.4000000000228283
+    },
+    "gradient_template_rms_ratio_summary": {
+      "min": 0.0001283794097527464,
+      "median": 0.00014120469277110385,
+      "max": 0.0006719445336111816
+    },
+    "gradient_criterion_pass_all_runs": true,
+    "cardiac_evoked_template_rms_ratio_summary": {
+      "min": 0.5086331542728404,
+      "median": 0.5800758312097299,
+      "max": 0.647812763563518
+    },
+    "cardiac_criterion_pass_all_runs": false,
+    "required19_all_good_by_run": {
+      "pilot_A": true,
+      "pilot_B": false,
+      "pilot_C": true
+    },
+    "required19_hard_failure": true,
+    "longest_contiguous_valid_frames_by_run": {
+      "pilot_A": 115,
+      "pilot_B": 0,
+      "pilot_C": 238
+    },
+    "total_valid_frames_by_run": {
+      "pilot_A": 228,
+      "pilot_B": 0,
+      "pilot_C": 256
+    },
+    "support_gate_pass_all_runs": false,
+    "b720_feasibility_by_run": {
+      "pilot_A": {
+        "N3_240": false,
+        "N6_120": false,
+        "N9_80": true
+      },
+      "pilot_B": {
+        "N3_240": false,
+        "N6_120": false,
+        "N9_80": false
+      },
+      "pilot_C": {
+        "N3_240": false,
+        "N6_120": true,
+        "N9_80": true
+      }
+    },
+    "b360_feasibility_by_run": {
+      "pilot_A": {
+        "N3_120": false,
+        "N6_60": true,
+        "N9_40": true
+      },
+      "pilot_B": {
+        "N3_120": false,
+        "N6_60": false,
+        "N9_40": false
+      },
+      "pilot_C": {
+        "N3_120": true,
+        "N6_60": true,
+        "N9_40": true
+      }
+    },
+    "b1440_feasibility_by_run": {
+      "pilot_A": {
+        "N3_480": false,
+        "N6_240": false,
+        "N9_160": false,
+        "N3_note": "metadata max 286 triggers; 480 infeasible"
+      },
+      "pilot_B": {
+        "N3_480": false,
+        "N6_240": false,
+        "N9_160": false,
+        "N3_note": "metadata max 286 triggers; 480 infeasible"
+      },
+      "pilot_C": {
+        "N3_480": false,
+        "N6_240": false,
+        "N9_160": true,
+        "N3_note": "metadata max 286 triggers; 480 infeasible"
+      }
+    },
+    "fmri_geometry_checks_complete": true,
+    "full_real_fmriprep_executed": false,
+    "fmri_feasibility_status": "PARTIAL_NOT_EXECUTED_WITHIN_CAPS",
+    "dummy_volume_provenance": "not documented in release metadata; counts match one-to-one; no dummy discard invented; limitation recorded"
+  },
+  "decision_basis": [
+    "cardiac_evoked_template_rms_ratio_above_0.30_all_three_runs",
+    "required19_flatline_channel_pilot_B_no_interpolation",
+    "longest_contiguous_valid_support_below_240_all_three_runs",
+    "frozen_v1_synthetic_bcg_neural_retention_failure_and_v2_real_cardiac_failure",
+    "full_real_fmriprep_not_executed_within_caps_partial"
+  ],
+  "resource_contract": {
+    "participants": 3,
+    "max_rest_runs_per_participant": 1,
+    "payload_cap_bytes_decimal": 2000000000,
+    "source_dependency_cap_bytes_decimal": 2000000000,
+    "peak_storage_cap_bytes_decimal": 20000000000,
+    "cpu_core_hours_cap": 24.0,
+    "gpu_hours_cap": 0.0,
+    "checkpoint_downloads_cap": 0,
+    "isolated_task_local_environment_only": true,
+    "shared_environment_modification_authorized": false
+  },
+  "measured_resource_ledger": {
+    "payload_bytes": 836738141,
+    "environment_apparent_bytes": 456437695,
+    "source_apparent_bytes": 4007007,
+    "source_dependency_apparent_bytes": 460444702,
+    "peak_storage_apparent_bytes": 1338560312,
+    "peak_storage_du_block_gib_approx": 2.3,
+    "total_cpu_core_hours_conservative": 1.2,
+    "measured_final_processing_cpu_core_hours": 0.0939,
+    "failed_v12_unit_storage_rerun_cpu_core_hours": 0.0947,
+    "gpu_hours": 0.0,
+    "checkpoint_downloads": 0,
+    "shared_env_modifications": 0,
+    "scientific_fitting_or_target_extraction": 0
+  },
+  "preserved_boundaries": {
+    "historical_p1_to_p7a0_artifacts_byte_identical": true,
+    "neurobolt_development_closed": true,
+    "neurobolt_former_locked_test_exposed": true,
+    "acm_mm_isolation_preserved": true,
+    "ds006040_restrictions_preserved": true,
+    "natview_no_go_preserved": true,
+    "eegpt_f4_reve_blockers_preserved": true,
+    "no_later_stage_authorized": true
+  },
+  "public_safety": {
+    "participant_identifiers_included": false,
+    "object_specific_private_allowlist_paths_included": false,
+    "private_allowlist_hashes_included": false,
+    "raw_signals_or_image_arrays_included": false,
+    "individual_qc_artifacts_included": false,
+    "private_absolute_paths_included": false,
+    "credentials_or_checkpoints_included": false
+  }
+}

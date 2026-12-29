@@ -1,0 +1,253 @@
+{
+  "schema": "p6b0a-resource-ledger-v1",
+  "stage": "P6-B0-A",
+  "created_date_utc": "2026-12-20",
+  "status": "PLANNING_ARITHMETIC_ONLY_NOT_AUTHORIZATION",
+  "source_config": "P6B0A_FROZEN_CONFIG.json",
+  "synthetic_and_source_arithmetic_only": true,
+  "authorization_caps_p6b0a": {
+    "cpu_core_hours_cap": 4.0,
+    "new_private_storage_bytes_cap": 500000000,
+    "gpu_hours_cap": 0.0,
+    "new_neural_payload_bytes": 0,
+    "new_checkpoint_downloads": 0,
+    "real_feature_extraction": false,
+    "bold_target_decoding": false,
+    "scientific_fitting_or_scoring": false,
+    "shared_environment_modifications": false,
+    "p6_b1_p6_c_p6_d_p7_authorized": false,
+    "acmmm_modification": false
+  },
+  "arithmetic_conventions": {
+    "artifact_formula_historical_array_refined": "bytes = (2*d + d*64 + 64 + min(B,d)) * 8 + 12000 for non-PCA; PCA artifact bytes = (2*d + d*K + K*64 + 64 + min(B,K)) * 8 + 12000, with K=64 or 128",
+    "artifact_formula_p6b0_style": "bytes = d*64*8 + 2*d*8 + 30000 non-PCA / K*d*8 + K*64*8 + 2*d*8 + 30000 PCA; conservative flat averages used in P6-B0 plan",
+    "prediction_condition_bytes": "15 scans x 501 frames x 64 ROIs x 4 bytes float32 = 1,923,840 B per aggregate condition",
+    "feature_cache_bytes": "dims x 501 x 4 B float32 x 15 scans",
+    "ridge_solves_convention": "count convention per configuration: extended/PCA Arm A = 3 inner folds x13 alpha +1 outer = 40; fixed-df/historical outer refit counted as 1; runtime must reuse one fitting-partition SVD across all alpha candidates, not perform 475,632 independent SVDs",
+    "byte_caps_decimal": "1 GB = 1,000,000,000 B; storage caps decimal as stated in P6-B0"
+  },
+  "P6_B1": {
+    "matrix_counts_base": {
+      "allocations": 432,
+      "primary_ordered_configs": 2592,
+      "global_native_configs": 2160,
+      "pca_configs": 5184,
+      "outer_fits_breakdown": {
+        "primary_ordered_arms_A_H_C": 7776,
+        "global_native_arms_A_C": 4320,
+        "pca_controls": 5184
+      },
+      "outer_fits": 17280,
+      "inner_partitions_breakdown": {
+        "primary_ordered_arm_A": 7776,
+        "global_native_arm_A": 6480,
+        "pca_controls": 15552
+      },
+      "inner_partitions": 29808,
+      "ridge_solves_breakdown": {
+        "primary_A_extended": 103680,
+        "primary_H_historical_outer_refit": 2592,
+        "primary_C_fixed_df": 2592,
+        "pca_controls_extended": 207360,
+        "global_A_extended": 86400,
+        "global_C_fixed_df": 2160
+      },
+      "ridge_solves_or_equivalent": 404784,
+      "prediction_conditions": {
+        "primary_A_H_C": 1944,
+        "global_A_C": 1080,
+        "pca_controls": 1296,
+        "total": 4320
+      }
+    },
+    "matrix_counts_bridge": {
+      "cells_per_arm": 1728,
+      "outer_fits_breakdown": {
+        "arm_A_extended": 1728,
+        "arm_C_fixed_df": 1728
+      },
+      "outer_fits": 3456,
+      "inner_partitions": 5184,
+      "ridge_solves_breakdown": {
+        "arm_A_extended": 69120,
+        "arm_C_fixed_df": 1728
+      },
+      "ridge_solves_or_equivalent": 70848,
+      "prediction_conditions": 864
+    },
+    "matrix_counts_bridge_inclusive": {
+      "outer_fits": 20736,
+      "inner_partitions": 34992,
+      "ridge_solves_or_equivalent": 475632
+    },
+    "storage_line_items": {
+      "feature_cache_19ch_bytes": 194187600,
+      "feature_cache_26ch_bridge_bytes": 121562640,
+      "feature_cache_total_bytes": 315750240,
+      "per_condition_prediction_float32_bytes": 1923840,
+      "prediction_conditions_base": 4320,
+      "prediction_conditions_bridge": 864,
+      "estimated_prediction_float32_bytes_base": 8310988800,
+      "estimated_prediction_float32_bytes_bridge": 1662197760,
+      "estimated_prediction_float32_bytes_total": 9973186560,
+      "fit_artifact_components_refined": {
+        "primary_ordered": 3494416896,
+        "global_native": 769886208,
+        "pca_controls": 3650918400
+      },
+      "estimated_fit_artifact_bytes_base_refined": 7915221504,
+      "estimated_fit_artifact_bytes_bridge_refined": 1905776640,
+      "estimated_fit_artifact_bytes_total_refined": 9820998144,
+      "base_raw_bytes_refined": 16541960544,
+      "bridge_extra_raw_bytes_refined": 3567974400,
+      "estimated_raw_total_bytes_refined": 20109934944
+    },
+    "reconciliation": {
+      "p6b0_frozen_config_machine_projection_base_only": {
+        "outer_fit_configurations": 17280,
+        "inner_fit_partitions": 29808,
+        "estimated_ridge_solves_or_equivalent": 404784,
+        "estimated_raw_total_bytes": 16794614880
+      },
+      "bridge_inclusive_verified": {
+        "outer_fits": 20736,
+        "inner_partitions": 34992,
+        "ridge_solves_or_equivalent": 475632
+      },
+      "p6b0_resource_plan_stated": {
+        "feature_cache_total_bytes": 315750240,
+        "base_prediction_bytes": 8310988800,
+        "base_fit_artifact_bytes": 8167875840,
+        "base_raw_total_bytes": 16794614880,
+        "bridge_fit_artifact_estimate_bytes": 1597556736,
+        "bridge_prediction_bytes": 1662197760,
+        "bridge_extra_bytes": 3259754496,
+        "bridge_inclusive_raw_total_bytes": 20054369376
+      },
+      "p6b0_style_base_fit_recomputed_from_exact_dims_bytes": 8167882752,
+      "p6b0_stated_vs_exact_dim_recompute_rounding_difference_bytes": -6912,
+      "bridge_fit_underestimate_bytes_plan_estimate_minus_refined": -308219904,
+      "bridge_fit_correction_magnitude_bytes": 308219904,
+      "base_fit_refinement_vs_stated_bytes": -252654336,
+      "base_fit_refinement_vs_exact_dim_p6b0_style_bytes": -252661248,
+      "net_difference_refined_minus_p6b0_stated_bytes": 55565568,
+      "net_difference_refined_minus_p6b0_style_recomputed_bytes": 55558656,
+      "reconciliation_equation": "+308,219,904 B bridge fit refinement - 252,654,336 B base fit refinement vs P6-B0 stated = +55,565,568 B net total discrepancy; minus 6,912 B P6-B0 rounded-average difference when anchored to exact-dimension p6b0-style recompute gives +55,558,656 B",
+      "proposed_storage_cap_bytes": 40000000000,
+      "proposed_storage_headroom_bytes": 19890065056
+    },
+    "runtime_profile_from_p6b0r_synthetic_profile": {
+      "profile_fitted_cpu_coefficient_per_ndmin": 6.09834788235088e-10,
+      "primary_ordered_svd_reuse_cpu_s": 2282.6170468212727,
+      "global_svd_reuse_cpu_s": 437.94924411996493,
+      "pca_controls_svd_reuse_cpu_s_approx_two_ranks": 4565.234093642545,
+      "bridge_svd_reuse_cpu_s": 1936.036339463498,
+      "total_fit_svd_reuse_cpu_s": 9221.836724047282,
+      "total_fit_svd_reuse_cpu_h": 2.561621312235356,
+      "conservative_p6b1_total_cpu_h_estimate": 6.842431968353034,
+      "planning_bound_only_not_authorization": true,
+      "source": "P6-B0-R synthetic profile; must be re-profiled by mandatory real-data smoke gate"
+    },
+    "proposed_caps": {
+      "cpu_core_hours": 24.0,
+      "gpu_hours_a6000": 6.0,
+      "peak_storage_bytes": 40000000000,
+      "new_payload_bytes": 0,
+      "new_checkpoints": 0,
+      "new_source_dependency_bytes": 0,
+      "concurrent_a6000": 1,
+      "max_gpu_job_walltime_minutes": 30,
+      "authorization_status": "PROPOSED_NOT_AUTHORIZED"
+    }
+  },
+  "P6_C": {
+    "scope": "F1 CBraMod/F2 LaBraM random controls only x5 seeds; not authorized/not executed; scope unchanged",
+    "matrix_counts": {
+      "outer_fit_configurations": 3840,
+      "inner_fit_partitions": 5760,
+      "estimated_ridge_solves_or_equivalent": 78720,
+      "random_feature_cache_raw_bytes": 300600000,
+      "estimated_prediction_float32_bytes": 1846886400
+    },
+    "fit_artifact_reconciliation": {
+      "p6b0_resource_plan_stated_total_bytes": 1737216000,
+      "p6b0_stated_total_divides_by_3840_to_bytes_per_config": 452400,
+      "p6b0_table_label_462256_multiplied_by_3840_literal_bytes": 1775063040,
+      "p6b0_table_label_discrepancy_bytes": 37847040,
+      "refined_historical_array_formula_bytes": 1693409280,
+      "refinement_vs_stated_total_bytes": -43806720
+    },
+    "estimated_raw_total_bytes_planning": 3884702400,
+    "estimated_raw_total_bytes_refined": 3840895680,
+    "proposed_storage_cap_bytes": 10000000000,
+    "proposed_storage_headroom_bytes_planning": 6115297600,
+    "proposed_storage_headroom_bytes_refined": 6159104320,
+    "proposed_caps": {
+      "cpu_core_hours": 12.0,
+      "gpu_hours_a6000": 4.0,
+      "peak_storage_bytes": 10000000000,
+      "new_payload_bytes": 0,
+      "new_checkpoints": 0,
+      "new_source_dependency_bytes": 0,
+      "concurrent_a6000": 1,
+      "authorization_status": "PROPOSED_NOT_AUTHORIZED"
+    }
+  },
+  "P6_D": {
+    "scope": "descriptive diagnostics + transductive_full501 normalization-access refits + qualified UBM full-record-vs-training-scaler sensitivity; 64-frame calibration intervention removed entirely with no 52-frame substitute; primary P6-B1 unchanged; not authorized/not executed",
+    "calibration_intervention_removed": true,
+    "substitute_52_frame_alternative_created": false,
+    "recalculation_from_p6b0": {
+      "p6b0_original_raw_total_bytes": 2492021760,
+      "removed_calibration_feature_cache_bytes": 18862080,
+      "removed_calibration_prediction_storage_bytes": 554065920,
+      "removed_calibration_fit_artifacts_bytes": 532518912,
+      "total_removed_bytes": 1105446912,
+      "remaining_p6b0_style_raw_total_check_bytes": 1386574848
+    },
+    "matrix_counts": {
+      "normalization_intervention_transductive_outer_fits": 1152,
+      "ubm_alternative_outer_fits": 192,
+      "outer_fit_configurations_total": 1344,
+      "transductive_aggregate_prediction_conditions": 288,
+      "ubm_alternative_aggregate_prediction_conditions": 48,
+      "prediction_conditions_total": 336
+    },
+    "storage_line_items": {
+      "feature_cache_raw_bytes": {
+        "ubm_alternative_ordered1536": 46172160,
+        "transductive_reuses_existing_p6b1_cache": 0,
+        "total": 46172160
+      },
+      "estimated_prediction_float32_bytes": {
+        "transductive_full501": 554065920,
+        "ubm_alternative": 92344320,
+        "total": 646410240
+      },
+      "estimated_fit_artifact_bytes": {
+        "transductive_refined": 518771712,
+        "ubm_alternative_refined": 159774720,
+        "total_refined": 678546432,
+        "transductive_p6b0_style_comparison": 532518912,
+        "ubm_alternative_p6b0_style_comparison": 161473536,
+        "total_p6b0_style_comparison": 693992448
+      },
+      "estimated_raw_total_bytes_refined": 1371128832,
+      "estimated_raw_total_bytes_p6b0_style_retained_comparison": 1386574848,
+      "refined_vs_p6b0_style_retained_difference_bytes": -15446016,
+      "removed_total_vs_p6b0_recomputed_difference_bytes": 0
+    },
+    "proposed_storage_cap_bytes": 10000000000,
+    "proposed_storage_headroom_bytes_refined": 8628871168,
+    "proposed_caps": {
+      "cpu_core_hours": 12.0,
+      "gpu_hours_a6000": 1.0,
+      "peak_storage_bytes": 10000000000,
+      "new_payload_bytes": 0,
+      "new_checkpoints": 0,
+      "new_source_dependency_bytes": 0,
+      "concurrent_a6000": 1,
+      "authorization_status": "PROPOSED_NOT_AUTHORIZED"
+    }
+  }
+}

@@ -1,0 +1,227 @@
+{
+  "arms": {
+    "B0": {
+      "model": "band_power_520 + Ridge",
+      "role": "conventional reference"
+    },
+    "B1": {
+      "model": "frozen pooled pretrained CBraMod 800 + Ridge",
+      "role": "historical FM reference"
+    },
+    "B2": {
+      "model": "frozen pooled random CBraMod 800 + Ridge",
+      "role": "frozen pretraining control"
+    },
+    "C1": {
+      "model": "frozen pretrained CBraMod native tokens 83200 + trainable linear head 83200->64",
+      "role": "representation accessibility"
+    },
+    "C2": {
+      "model": "frozen random CBraMod native tokens 83200 + identical head",
+      "role": "matched pretraining control"
+    },
+    "C3": {
+      "model": "pretrained CBraMod full fine-tuning + matched linear head",
+      "role": "task-specific adaptation"
+    },
+    "C4": {
+      "model": "random CBraMod full supervised training + matched linear head",
+      "role": "architecture-matched scratch control"
+    },
+    "U1": {
+      "model": "official-source UnEBOLT joint-64 supervised",
+      "role": "task-specific supervised reference"
+    }
+  },
+  "classical_grid": {
+    "banded_ridge_gamma_candidates": 64,
+    "normalized_alphas": [
+      1e-07,
+      1e-06,
+      1e-05,
+      0.0001,
+      0.001,
+      0.01,
+      0.1,
+      1.0,
+      10.0,
+      100.0,
+      1000.0
+    ]
+  },
+  "dataset": {
+    "channels": 26,
+    "participants": 12,
+    "partition": "training_only",
+    "release": "NeuroBOLT simultaneous EEG-fMRI",
+    "revision": "dcec0d2c7fb2e8902b54f5b0245e847667937ea4",
+    "roi_count": 64,
+    "sampling_rate_hz": 200,
+    "scans": 15,
+    "support_count_per_scan": 501,
+    "support_frames_inclusive": [
+      33,
+      533
+    ],
+    "support_windows_total": 7515,
+    "target_definition": "release-direct DiFuMo-64 BOLD; no new target filter or held-out normalization",
+    "tr_frames_per_scan": 567,
+    "tr_seconds": 2.1,
+    "window_seconds": 16
+  },
+  "decision_scope": "D1 only; D2-D4 not authorized automatically",
+  "folds": {
+    "all_selection_inner_only": true,
+    "inner_fit_participants": 6,
+    "inner_fold_count": 3,
+    "inner_fold_seed": 1042,
+    "inner_validation_participants": 3,
+    "outer_fit_participants": 9,
+    "outer_fold_count": 4,
+    "outer_fold_seed": 42,
+    "outer_groups": "participant-grouped; 15 training scans covered once",
+    "private_manifest": ".work/runs/t1-transfer/private-training-manifest-v8.json"
+  },
+  "preprocessing": {
+    "channel_order": [
+      "FP1",
+      "FP2",
+      "F3",
+      "F4",
+      "C3",
+      "C4",
+      "P3",
+      "P4",
+      "O1",
+      "O2",
+      "F7",
+      "F8",
+      "T7",
+      "T8",
+      "P7",
+      "P8",
+      "FPZ",
+      "FZ",
+      "CZ",
+      "PZ",
+      "POZ",
+      "OZ",
+      "FT9",
+      "FT10",
+      "TP9",
+      "TP10"
+    ],
+    "classical_input": "verified T1 feature arrays and target/support definitions through pilot/transfer/t1/data.py",
+    "neural_input": "0.5 Hz high-pass + 0.15 Hz low-pass Butterworth zero-phase (MNE official), 26-channel NeuroBOLT order, x/100 per-window unit scaling",
+    "no_additional_zscore": true
+  },
+  "primary_comparisons": [
+    "C3 vs C4",
+    "C3 vs B0",
+    "B1 vs B2",
+    "C1 vs C2",
+    "C1 vs B1",
+    "C3 vs C1",
+    "C4 vs C2",
+    "U1 vs B0"
+  ],
+  "primary_endpoint": "participant-macro, ROI-macro, outer-training-normalized MSE on frames 33-533 inclusive and 64 ROIs",
+  "recipes": {
+    "CB-R1": {
+      "backbone_lr": 0.0001,
+      "batch_size": 64,
+      "clip_grad": 1.0,
+      "epochs": 50,
+      "eta_min": 1e-06,
+      "head_lr": 0.0005,
+      "warmup_epochs": 0,
+      "weight_decay": 0.05
+    },
+    "CB-R2": {
+      "backbone_lr": 3e-05,
+      "batch_size": 64,
+      "clip_grad": 1.0,
+      "epochs": 50,
+      "eta_min": 1e-06,
+      "head_lr": 2e-05,
+      "warmup_epochs": 3,
+      "weight_decay": 0.1
+    },
+    "HEAD-R1": {
+      "batch_size": 64,
+      "clip_grad": 1.0,
+      "epochs": 50,
+      "eta_min": 1e-06,
+      "head_lr": 0.0005,
+      "warmup_epochs": 0,
+      "weight_decay": 0.05
+    },
+    "HEAD-R2": {
+      "batch_size": 64,
+      "clip_grad": 1.0,
+      "epochs": 50,
+      "eta_min": 1e-06,
+      "head_lr": 2e-05,
+      "warmup_epochs": 3,
+      "weight_decay": 0.1
+    },
+    "U1-R1": {
+      "attn_drop_rate": 0.0,
+      "batch_size": 64,
+      "clip_grad": null,
+      "drop": 0.1,
+      "drop_path": 0.1,
+      "epochs": 20,
+      "init_scale": 0.001,
+      "layer_decay": 0.65,
+      "layer_scale_init_value": 0.1,
+      "loss_mse_weight": 0.8,
+      "loss_roi_weight": 0.1,
+      "loss_temporal_weight": 0.1,
+      "lr": 0.0003,
+      "min_lr": 1e-06,
+      "update_freq": 1,
+      "warmup_epochs": 5,
+      "warmup_steps": -1,
+      "weight_decay": 0.05,
+      "weight_decay_end": null
+    },
+    "U1-R2": {
+      "attn_drop_rate": 0.0,
+      "batch_size": 64,
+      "clip_grad": null,
+      "drop": 0.1,
+      "drop_path": 0.1,
+      "epochs": 30,
+      "init_scale": 0.001,
+      "layer_decay": 0.65,
+      "layer_scale_init_value": 0.1,
+      "loss_mse_weight": 0.8,
+      "loss_roi_weight": 0.1,
+      "loss_temporal_weight": 0.1,
+      "lr": 0.0003,
+      "min_lr": 1e-06,
+      "update_freq": 1,
+      "warmup_epochs": 5,
+      "warmup_steps": -1,
+      "weight_decay": 0.05,
+      "weight_decay_end": null
+    }
+  },
+  "relative_improvement_definition": "G = (reference_nmse - candidate_nmse) / reference_nmse",
+  "schema": "d1-supervised-diagnosis-v1",
+  "seeds": [
+    12345,
+    23456
+  ],
+  "source_pins": {
+    "cbramod_checkpoint_sha256": "0792cb808c14e6b7a2bb2ce1dff379bc47bc54c49a779825bdfeb33bf8157178",
+    "cbramod_revision": "b9e961003214326972c567eff390e75b0287e32a",
+    "labram_checkpoint_sha256": "7c50583826afac76c4ab18f43d958df40496c8229accc09ed6a227c9bb57c37c"
+  },
+  "status": "frozen_before_scientific_execution",
+  "strong_positive_screen": {
+    "improved_participants_min_out_of_12": 9,
+    "relative_macro_nmse_improvement_min": 0.02
+  }
+}

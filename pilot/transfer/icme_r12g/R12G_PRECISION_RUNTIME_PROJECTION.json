@@ -1,0 +1,62 @@
+{
+  "benchmark_constants_seconds": {
+    "cache_build": 0.873,
+    "fast_eval_call": 0.02936,
+    "general_moment_call": 0.0624
+  },
+  "cap_cpu_core_hours": 120.0,
+  "caps_pass_projection": true,
+  "created_utc": "2026-12-23T20:03:48Z",
+  "designs": {
+    "task2_analytic": {
+      "designs": 600,
+      "fixed_arms": 2,
+      "target_dgps": 5
+    },
+    "task2_known_signal": {
+      "arms": 3,
+      "components": 3,
+      "conditions": 5,
+      "designs": 60,
+      "methods": 2,
+      "surrogate_draws": 79,
+      "test_draws_per_design": 3,
+      "total_test_draws": 180
+    },
+    "task2_nested_surrogate": {
+      "arms": 3,
+      "components": 3,
+      "denominator_modes": 2,
+      "designs": 150,
+      "dgps": 5,
+      "methods": 2,
+      "surrogate_draws": 99,
+      "test_draws_per_design": 4,
+      "total_test_draws": 600
+    },
+    "task3_transferability": {
+      "designs_per_config": 80,
+      "surrogate_draws": 49,
+      "test_draws_per_design": 2,
+      "total_test_draws_per_config": 160
+    }
+  },
+  "projected_cpu_core_hours": {
+    "analysis_allowance": 1.0,
+    "task2_analytic": 0.4868333333333334,
+    "task2_known_signal": 1.75687,
+    "task2_nested_surrogate": 5.4994749999999994,
+    "task3_transferability": 1.4271111111111112,
+    "total": 10.170289444444442
+  },
+  "prospective_cluster_se_worst_case": {
+    "task2_known_false_positive_true_0.05_D60": 0.028136571693556888,
+    "task2_known_power_true_0.80_D60": 0.05163977794943222,
+    "task2_nested_coverage_true_0.95_D150": 0.017795130420052194,
+    "task2_nested_rejection_true_0.05_D150": 0.017795130420052183,
+    "task3_coverage_true_0.95_D80": 0.02436698586202242
+  },
+  "rationale": "D_nested=150,H=4 gives 600 independent primary test draws per scenario/component and 150 design clusters; worst-case design-cluster SE for coverage is 0.0178 and for rejection(0.05) is 0.0178, so thresholds coverage [0.90,0.985] and rejection(0.05) [0.015,0.085] are practically attainable with design-cluster uncertainty reported. S=99 resolves tail ranks to ~0.01 add-one floor and empirical quantiles near 2.5%/97.5% with rank uncertainty. D=600 fixed-arm analytic draws give design-independent replication. Known-signal D=60,H=3 gives 180 tests per condition with design-cluster SE ~0.05 for power near 0.8. Task3 D=80,H=2,S=49 provides 160 tests per config/contrast with wider design-level uncertainty reported as a small-cohort limitation.",
+  "schema": "icme-r12g-precision-runtime-projection-v1",
+  "stage": "ICME-R12G"
+}

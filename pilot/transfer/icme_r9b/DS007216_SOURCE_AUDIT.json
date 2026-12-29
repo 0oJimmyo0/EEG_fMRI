@@ -1,0 +1,274 @@
+{
+  "anomalies_resolved_at_run_level": {
+    "minus2_marker_ES_run": {
+      "count": 1,
+      "status": "EXCLUDED_UNRESOLVED_UNDOCUMENTED_TERMINAL_DISCREPANCY"
+    },
+    "minus32_gradcpt_run_without_raw_eeg": {
+      "count": 1,
+      "status": "EXCLUDED_GRADCPT_TASK_AND_NO_RAW_EEG"
+    },
+    "missing_preproc_report_sessions": {
+      "affected_runs": 8,
+      "count": 2,
+      "status": "report omission; raw vmrk/events and BOLD header independently verify counts; selected ES run allowed only with independent raw+derivative verification; disclosed"
+    },
+    "special_zero_raw_tr_session": {
+      "count": 4,
+      "status": "EXCLUDED_SESSION_SPECIAL_DERIVATIVE_EVENTS; raw trigger missing; participant retains normal other session"
+    },
+    "task_marker_func_timing_mismatch": {
+      "count": 3,
+      "status": "EXCLUDED_AMBIGUOUS_EVENT_TIMING"
+    },
+    "zero_fixation_extra_markers": {
+      "count": 9,
+      "status": "NOT_AMBIGUOUS; period definitions use authoritative func events; disclosed"
+    }
+  },
+  "channels_and_acquisition": {
+    "derivative_header_note": "Sampled Bergen_CWreg `.set` headers: EEGLAB 2024.2.1, srate 250 Hz, 36 channels in raw order, ref='common', .fdt float32 backing, CW regression config struct; full provenance/units/reference verification delegated to frozen pilot checks",
+    "derivative_header_ref_sampled": "common",
+    "derivative_sampling_hz_sampled_sets": 250,
+    "raw_channels": 36,
+    "raw_eeg_sampling_hz": 5000,
+    "raw_layout_identical_all_files": true,
+    "raw_reference_sidecar": "n/a (not specified)",
+    "standard19_exact_present": true,
+    "standard19_order": [
+      "Fp1",
+      "Fp2",
+      "F7",
+      "F3",
+      "Fz",
+      "F4",
+      "F8",
+      "T7",
+      "C3",
+      "Cz",
+      "C4",
+      "T8",
+      "P7",
+      "P3",
+      "Pz",
+      "P4",
+      "P8",
+      "O1",
+      "O2"
+    ],
+    "standard19_raw_indices": [
+      0,
+      1,
+      10,
+      2,
+      16,
+      3,
+      11,
+      12,
+      4,
+      17,
+      5,
+      13,
+      14,
+      6,
+      18,
+      7,
+      15,
+      8,
+      9
+    ],
+    "types": [
+      "EEG (31)",
+      "ECG (1)",
+      "CWL (4)"
+    ],
+    "units": "\u00b5V in channels.tsv"
+  },
+  "created_utc": "2026-12-22T19:54:08Z",
+  "dataset": {
+    "doi": "10.18112/openneuro.ds007216.v1.2.0",
+    "github_tags_observed": {
+      "1.0.0": "1b67e2510ff49884d7bfdca907337b637ad2c8e8",
+      "1.1.0": "92f810cd1cadbb6f3fad0585cd98885c3fc5be93",
+      "1.2.0": "b39a218f49dc980913abcb28a841987014b07832"
+    },
+    "license": "CC0",
+    "name": "A multi-session simultaneous EEG-fMRI dataset with online experience sampling",
+    "newer_release_observed": false,
+    "openneuro_id": "ds007216",
+    "pinned_commit": "b39a218f49dc980913abcb28a841987014b07832",
+    "pinned_tag": "1.2.0",
+    "public_access": true,
+    "version_changes": {
+      "1.1.0": "mind-blank episode corrected/original event TSVs added",
+      "1.2.0": "rating value 10 rewritten to 9 in corrected events TSVs; original in events_og"
+    }
+  },
+  "experience_sampling_event_semantics": {
+    "columns": [
+      "onset",
+      "duration",
+      "offset",
+      "trial",
+      "item",
+      "RT",
+      "response"
+    ],
+    "func_events_files": {
+      "corrected_replacement": 29,
+      "main": 111,
+      "original_og_available": 29
+    },
+    "items_per_trial": 13,
+    "marker_pair": "item/fixation event code paired with S255 ~20-22 ms later; 78 item markers per run plus 6 fixation/start extra markers in 126 runs; 9 runs lack fixation-extra markers (all in one participant's two sessions; still defined from func events)",
+    "prospective_period_definitions": {
+      "fixation": "valid run interval outside probe, response and transition periods",
+      "probe": "union of item display intervals [onset_i, offset_i] from authoritative func/*_events.tsv (events_corrected.tsv where present)",
+      "response": "for valid numeric response and 0<=RT<=duration: [onset_i+RT_i, offset_i] (post-keypress remaining item interval); response timestamp onset+RT",
+      "transition": "1.5 s after each probe block end [block_end, min(block_end+1.5s, next probe start/run end)]; dataset median fixation-return marker offset from probe block end 1.5026 s across 630 metadata intervals"
+    },
+    "rows_per_run": 78,
+    "stimulus_marker_types_observed": [
+      "Stimulus/S  1",
+      "Stimulus/S167",
+      "Stimulus/S 39"
+    ],
+    "timing_agreement_runs_pass": 134,
+    "timing_agreement_runs_total": 140,
+    "timing_anomaly_runs_excluded": 3,
+    "trials_per_run": 6
+  },
+  "inventory": {
+    "apple_double_note": "199 AppleDouble metadata/resource-fork files excluded",
+    "appledouble_objects": 199,
+    "bold_runs": 187,
+    "clean_objects_excluding_appledouble": 3300,
+    "es_bold_runs": 140,
+    "es_raw_runs": 140,
+    "full_release_bytes": 123449536092,
+    "gradcpt_bold_runs": 47,
+    "gradcpt_raw_runs": 46,
+    "raw_eeg_runs": 186
+  },
+  "participant_identity_exposure_overlap": {
+    "acm_mm_exposure": "NO_DOCUMENTED_ACM_MM_EXPOSURE (absence not proof; external eligibility unverified)",
+    "all_right_handed_healthy_adults_18_35": true,
+    "cross_project_exposure_note": "P7-A0 metadata-only screening updated to current release; no project payload exposure; no participant-identifying information in public artifacts",
+    "foundation_model_overlap": {
+      "F1_CBraMod": "NO_DOCUMENTED_OVERLAP",
+      "F2_LaBraM": "NO_DOCUMENTED_OVERLAP",
+      "M1_UBM": "UNKNOWN_INSUFFICIENT_DISCLOSURE",
+      "M2_BrainOF": "NO_DOCUMENTED_OVERLAP"
+    },
+    "nominal_participants": 24,
+    "sessions": 47
+  },
+  "provenance_and_sources": {
+    "acquisition_source": "README: Siemens Prisma 3T, 64-ch head coil, 3D MPRAGE 0.8mm, multiband EPI TR 2.0s 81 slices 2mm, B0 fieldmap dual-echo; BrainProducts BrainAmp MRPlus/ExG, BrainCap MR with 4 CWLs, Triggerbox/SyncBox, BrainVision Recorder 1.25 at 5000 Hz",
+    "official_release": "https://openneuro.org/datasets/ds007216 (GitHub OpenNeuroDatasets/ds007216 tag 1.2.0 commit b39a218f...); S3 object inventory 3499 raw / 3300 clean objects; ETag/size verified for metadata",
+    "preprocessing_source": "Release provides derivatives/eeg_preproc_report.csv (45/47 sessions) and Bergen / Bergen_CWreg EEGLAB derivatives; no code/version/filter/units sidecar is published in release; exact Bergen/CWreg algorithm and units/reference require empirical pilot verification (header ref='common', srate 250, 36ch, float32 .fdt)",
+    "synchronization_source": "README: MR TR markers recorded in EEG; forced stop may append extra trailing markers; exceptions documented; all present markers aligned to first fMRI volume; raw vmrk/events and BOLD headers independently audited"
+  },
+  "runtime_wall_seconds": 0.4526987075805664,
+  "schema": "r9b-ds007216-source-audit-public-v1",
+  "selection_and_cost_estimate": {
+    "additional_payload_cap_bytes": 20000000000,
+    "all_selected_ses_001": true,
+    "full_release_bytes": 123449536092,
+    "headroom_after_full_selected_bytes": 2571943162,
+    "metadata_arithmetic_B360_N3_ge120": 24,
+    "metadata_arithmetic_B720_N3_ge240": 24,
+    "metadata_support_frames_nvol_minus_8_min_median_max": [
+      280,
+      317,
+      398
+    ],
+    "private_storage_plan_note": "selected payload <20 GB cap; aligned/ROI/EEG caches kept private within 60 GB cap; no duplicate raw/BOLD download",
+    "selected_file_categories": {
+      "bold": {
+        "bytes": 9897275157,
+        "objects": 96
+      },
+      "derivative_cwreg": {
+        "bytes": 652268296,
+        "objects": 48
+      },
+      "fieldmap": {
+        "bytes": 82756730,
+        "objects": 144
+      },
+      "raw_eeg": {
+        "bytes": 6107764788,
+        "objects": 168
+      },
+      "structural_t1w": {
+        "bytes": 687991867,
+        "objects": 48
+      }
+    },
+    "selected_nvolumes_min_median_max": [
+      288,
+      325,
+      406
+    ],
+    "selected_one_es_run_per_participant": true,
+    "selected_participants": 24,
+    "selected_report_missing": 1,
+    "selected_total_required_bytes": 17428056838,
+    "selected_total_without_raw_eeg_bytes": 11320292050
+  },
+  "stage": "ICME-R9B",
+  "structural_mri_compatibility": {
+    "bold": {
+      "multiband": 3,
+      "phase_encoding": "j-",
+      "qform_sform_codes": [
+        1,
+        1
+      ],
+      "shape_xyz_typical": [
+        96,
+        96,
+        81
+      ],
+      "slice_timing_entries_81": true,
+      "tr_s": 2.0,
+      "volume_range": [
+        239,
+        406
+      ],
+      "voxel_mm": 2.0
+    },
+    "fieldmap_available_sessions": {
+      "all_sessions": true,
+      "magnitude1": 47,
+      "magnitude2": 47,
+      "phasediff": 47
+    },
+    "fmap_bold_geometry_match": {
+      "affine_max_abs_diff_max": 4.58e-05,
+      "same_shape_96x96x81_2mm": true
+    },
+    "registration_compatibility": "R8/R9 direct EPI->MNI (SimpleITK), motion correction and DiFuMo-64 extraction applicable; pilots verify actual R8-style pipeline",
+    "t1w_available_sessions": {
+      "note": "one 0.8 mm MPRAGE per participant at ses-001; selected runs are ses-001",
+      "ses-001": 24,
+      "ses-002": 0
+    }
+  },
+  "synchronization_and_terminal_markers": {
+    "documented_readme_exceptions_verified": true,
+    "first_volume_alignment_evidence": "For all normal ES runs, raw item/fixation markers minus first Tr marker match func event onsets (median residual range ~-0.04..0.00 s; max dev <=0.15 s) after excluding 3 timing-mismatch runs; README explicitly states markers present are aligned with first fMRI volume",
+    "raw_trigger_count_relationship_ES": {
+      "+1 extra trailing marker (use first n_vol triggers)": 125,
+      "aligned (markers==volumes)": 8,
+      "one fewer marker (documented)": 1,
+      "two extra trailing markers (documented)": 2,
+      "two fewer markers (undocumented, excluded)": 1,
+      "zero raw Tr markers special session (excluded)": 3
+    },
+    "spacing_note": "137/140 ES runs uniform 2.0 s; two runs 1-sample jitter (0.2 ms); two documented +2-marker runs have all extra markers trailing after first n_vol regular triggers",
+    "terminal_marker_resolution": "Use first n_vol trigger samples for analysis (discard trailing extra markers); runs with fewer triggers than volumes excluded prospectively; no offset optimized using prediction outcomes",
+    "trigger_spacing_samples_at_5000hz": 10000
+  }
+}

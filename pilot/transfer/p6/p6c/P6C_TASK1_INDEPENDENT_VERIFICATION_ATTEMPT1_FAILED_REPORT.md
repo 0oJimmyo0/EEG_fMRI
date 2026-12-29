@@ -1,0 +1,11 @@
+# P6-C — Task-1 Independent Verification Report
+
+Status: **FAIL — independent synthetic-only official-source verification.** Checks: 328; failures: 1. Created `2026-12-20T20:35:28Z`. Config SHA-256 `8b756135af0822361abe73dd50dd14c26ed57bc33cdfa0da1755c4820c8e77b8`; qualification receipt SHA-256 `b730885d8c15a41cc10a5d5b27bd32570d5ef91be8805f6133335a377049aaff`.
+
+- Reconstructed all ten architecture-matched fully random downstream encoders (F1 CBraMod and F2 LaBraM Base × seeds [11,23,47,89,137]) in a fresh independent implementation from pinned official sources after the frozen seed protocol; every independent state fingerprint and key-layout digest exactly matches the Task-1 production qualification receipt; same-seed reconstruction is deterministic; all ten fingerprints are distinct and differ from independently loaded official pretrained weights.
+
+- Independent pretrained reference load reproduces official loaded-state fingerprints for F1 and F2 and confirms exact state-key/shape/dtype parity with every random encoder. For F1 the sole fixed non-learned parameter `patch_embedding.mask_encoding` is the same zero vector with identical digest; zero learned tensors equal pretrained weights for any encoder. Zero `torch.load`/`load_state_dict` calls occurred during independent random construction; no checkpoint or tokenizer/quantizer state was loaded in the random arm.
+
+- Independent CPU fp32 official-source direct forward and production pooling-adapter forward agree within frozen tolerances; repeat determinism, batch-1 vs batch-4 consistency and channel-permutation sensitivity pass; model states remain unchanged after inference. Qualification CUDA autocast fp16 forward-parity/repeat/batch worst differences recorded in the public qualification receipt are all within frozen tolerances.
+
+- LaBraM tokenizer audit independently confirmed: VQ-NSP tokenizer is pretraining-only; released downstream forward uses learned TemporalConv patch embedding and does not instantiate/load `vqnsp.pth`, so P6-C primary random control is fully random downstream encoding, not tokenizer-only or partially pretrained. No real participant/scan data or target values were opened in Task-1 qualification or independent verification. Pre-access freeze and real-data extraction remain gated on this PASS.

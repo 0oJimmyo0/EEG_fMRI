@@ -1,5 +1,10 @@
 # NeuroBOLT Gate 1 pilot
 
+> **R0 historical label (2026-12-18):** Early exploratory pilot report/rerun
+> instructions, not current scope or authorization. See `../CURRENT_STAGE.md`,
+> `../PROJECT_SCOPE.md`, `../docs/LEGACY_INDEX.md`; do not launch the old
+> rerun commands from this file.
+
 See the [round 2 audit](ROUND2.md) for the controlled implementation checks.
 
 ## Development results

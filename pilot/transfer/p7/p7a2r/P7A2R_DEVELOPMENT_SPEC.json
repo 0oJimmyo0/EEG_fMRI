@@ -1,0 +1,412 @@
+{
+  "schema": "p7a2r-development-spec-v1",
+  "stage": "P7-A2-R",
+  "status": "development_only_not_frozen_for_heldout",
+  "dataset": {
+    "doi": "10.25493/rsfp-ps6",
+    "target": "IEEE ICME 2027 Charite EBRAINS 50"
+  },
+  "contract": {
+    "raw_fs_hz": 5000.0,
+    "target_fs_hz": 200.0,
+    "tr_s": 1.94,
+    "expected_saved_volumes": 661,
+    "published_acquired_volumes": 666,
+    "published_first_five_removed": true,
+    "p6_support_frames": 501,
+    "b1440": {
+      "N3": 480,
+      "N6": 240,
+      "N9": 160
+    },
+    "required19": [
+      "Fp1",
+      "Fp2",
+      "F7",
+      "F3",
+      "Fz",
+      "F4",
+      "F8",
+      "T7",
+      "C3",
+      "Cz",
+      "C4",
+      "T8",
+      "P7",
+      "P3",
+      "Pz",
+      "P4",
+      "P8",
+      "O1",
+      "O2"
+    ],
+    "expected_eeg_count": 61
+  },
+  "alignment": {
+    "hypotheses": {
+      "H0_no_dummy_661_661": {
+        "bold_volumes": 661,
+        "trigger_count": 661,
+        "map": "trigger k -> saved volume k",
+        "discard_bold_volumes": 0,
+        "discard_leading_triggers": 0,
+        "discard_trailing_triggers": 0
+      },
+      "H1_leading5_661_666": {
+        "bold_volumes": 661,
+        "trigger_count": 666,
+        "map": "trigger k+5 -> saved volume k",
+        "discard_bold_volumes": 0,
+        "discard_leading_triggers": 5,
+        "discard_trailing_triggers": 0
+      },
+      "H2_trailing5_661_666": {
+        "bold_volumes": 661,
+        "trigger_count": 666,
+        "map": "trigger k -> saved volume k; drop trailing 5 triggers",
+        "discard_bold_volumes": 0,
+        "discard_leading_triggers": 0,
+        "discard_trailing_triggers": 5
+      },
+      "H3_bold_dummies_present_666_666": {
+        "bold_volumes": 666,
+        "trigger_count": 666,
+        "map": "trigger k -> saved volume k; analysis discards first 5 BOLD volumes and corresponding triggers",
+        "discard_bold_volumes": 5,
+        "discard_leading_triggers": 5,
+        "discard_trailing_triggers": 0
+      },
+      "H4_ambiguous_or_missing_duplicate": {
+        "description": "missing/duplicate triggers, unexplained count mismatch, or count-degenerate dummy provenance unresolved; no mapping permitted -> STOP",
+        "action": "STOP"
+      }
+    },
+    "published_first_five_bold_removed": true,
+    "max_mapping_residual_ms": 2.5,
+    "max_jitter_raw_samples": 2,
+    "min_rr_s": 0.25,
+    "trigger_count_tolerance": 0,
+    "require_unique_strictly_increasing": true,
+    "require_tr_median_tolerance_ms": 2.0,
+    "require_unique_hypothesis": true,
+    "reachable_support_formula": "max_possible_contiguous_frames = V - before - after - ceil(16/TR) for chosen V2 window; updated per Protocol V2",
+    "max_abs_clock_drift_ppm": 100.0,
+    "max_cumulative_drift_ms": 50.0
+  },
+  "candidate_windows": [
+    [
+      4,
+      4
+    ],
+    [
+      8,
+      8
+    ],
+    [
+      12,
+      12
+    ],
+    [
+      16,
+      16
+    ],
+    [
+      24,
+      24
+    ],
+    [
+      32,
+      32
+    ]
+  ],
+  "preprocessing": {
+    "gradient": {
+      "implementation": "mne.preprocessing.remove_fmri_gradient_artifact (GradientRemover) AAS",
+      "tr_tol": 1,
+      "metadata_dynamic": true
+    },
+    "ecg_qrs": {
+      "implementation": "mne.preprocessing.find_ecg_events",
+      "ch_name": "ECG",
+      "l_freq": 5.0,
+      "h_freq": 35.0,
+      "qrs_threshold": "auto",
+      "filter_length": "10s",
+      "tstart": 0.0,
+      "reject_by_annotation": false,
+      "refractory_dedup_s": 0.25,
+      "refractory_dedup_rule": "cluster detected events with inter-event interval < refractory; retain the event with largest absolute 5-35 Hz filtered ECG amplitude; deterministic; record dropped count",
+      "average_pulse_range_bpm": [
+        40,
+        160
+      ],
+      "qrs_sensitivity_min": 0.95,
+      "qrs_precision_min": 0.95,
+      "qrs_median_abs_time_error_ms_max": 20.0
+    },
+    "bcg": {
+      "n_eeg": 2,
+      "ssp_params": {
+        "implementation": "mne.preprocessing.compute_proj_ecg",
+        "n_eeg": 2,
+        "tmin": -0.2,
+        "tmax": 0.4,
+        "l_freq": 1.0,
+        "h_freq": 35.0,
+        "ecg_l_freq": 5.0,
+        "ecg_h_freq": 35.0,
+        "average": true,
+        "avg_ref": false,
+        "no_proj": true,
+        "reject": null,
+        "filter_length": "10s",
+        "n_jobs": 1
+      },
+      "method": "ssp_rank2",
+      "note": "Frozen from P7-A2-P; interaction with gradient remediation assessed."
+    },
+    "bcg_metrics": {
+      "matched_domain_template_residual_max": 0.3,
+      "inps_harmonic_power_ratio_min": 4.0
+    }
+  },
+  "qualification_criteria": {
+    "mapping_residual_ms_max": 2.5,
+    "gradient_template_residual_max": 0.1,
+    "gradient_temporal_residual_max": 0.2,
+    "aggregate_slope_min": 0.95,
+    "aggregate_slope_max": 1.05,
+    "power_ratio_min": 0.9,
+    "power_ratio_max": 1.1,
+    "spatial_covariance_error_max": 0.1,
+    "waveform_correlation_min": 0.98,
+    "temporal_autocovariance_error_max": 0.05,
+    "transient_slope_min": 0.9,
+    "transient_slope_max": 1.1,
+    "transient_correlation_min": 0.95,
+    "overlap_adverse_alpha_power_ratio_below": 0.75,
+    "combined_nonoverlap": {
+      "aggregate_slope_min": 0.95,
+      "aggregate_slope_max": 1.05,
+      "alpha_power_ratio_min": 0.9,
+      "alpha_power_ratio_max": 1.1
+    },
+    "selection_rule": "Eligible candidates pass every gating gate on every non-report-only development fixture. Among eligible, select the candidate minimizing worst absolute log power ratio across all neural power gates (alpha narrowband, alpha band, broadband 5 bands+total) on standard gating fixtures; tie-break smaller window (edge loss). Report-only stress fixtures do not select or veto.",
+    "historical_thresholds_preserved_for_comparison": {
+      "P7A2P_gradient_template_residual_max": 0.1,
+      "P7A2P_neural_retention_min": 0.95,
+      "P7A2P_neural_retention_max": 1.05,
+      "P7A2P_bcg_matched_max": 0.3,
+      "P7A2P_bcg_inps_min": 4.0
+    }
+  },
+  "development_fixtures": [
+    {
+      "id": "dev_grad_alpha8p0",
+      "type": "gradient_neural",
+      "gate_mode": "standard",
+      "seed": 5101,
+      "fs_hz": 200.0,
+      "tr_s": 1.94,
+      "n_volumes": 120,
+      "gradient_amp_uv": 60.0,
+      "drift": 0.08,
+      "phase_jitter_deg": 2.0,
+      "alpha_f_hz": 8.0,
+      "neural_amp_uv": 10.0,
+      "noise_uv": 1.5,
+      "transient_amp_uv": 3.0
+    },
+    {
+      "id": "dev_grad_alpha9p0",
+      "type": "gradient_neural",
+      "gate_mode": "standard",
+      "seed": 5102,
+      "fs_hz": 200.0,
+      "tr_s": 1.94,
+      "n_volumes": 120,
+      "gradient_amp_uv": 70.0,
+      "drift": 0.1,
+      "phase_jitter_deg": 2.5,
+      "alpha_f_hz": 9.0,
+      "neural_amp_uv": 11.0,
+      "noise_uv": 1.5,
+      "transient_amp_uv": 3.0
+    },
+    {
+      "id": "dev_grad_alpha10p0",
+      "type": "gradient_neural",
+      "gate_mode": "standard",
+      "seed": 5103,
+      "fs_hz": 200.0,
+      "tr_s": 1.94,
+      "n_volumes": 120,
+      "gradient_amp_uv": 70.0,
+      "drift": 0.12,
+      "phase_jitter_deg": 3.0,
+      "alpha_f_hz": 10.0,
+      "neural_amp_uv": 10.0,
+      "noise_uv": 1.5,
+      "transient_amp_uv": 3.0
+    },
+    {
+      "id": "dev_grad_alpha11p0",
+      "type": "gradient_neural",
+      "gate_mode": "standard",
+      "seed": 5104,
+      "fs_hz": 200.0,
+      "tr_s": 1.94,
+      "n_volumes": 120,
+      "gradient_amp_uv": 75.0,
+      "drift": 0.14,
+      "phase_jitter_deg": 3.5,
+      "alpha_f_hz": 11.0,
+      "neural_amp_uv": 12.0,
+      "noise_uv": 1.5,
+      "transient_amp_uv": 3.0
+    },
+    {
+      "id": "dev_grad_alpha12p0",
+      "type": "gradient_neural",
+      "gate_mode": "standard",
+      "seed": 5105,
+      "fs_hz": 200.0,
+      "tr_s": 1.94,
+      "n_volumes": 120,
+      "gradient_amp_uv": 65.0,
+      "drift": 0.1,
+      "phase_jitter_deg": 2.5,
+      "alpha_f_hz": 12.0,
+      "neural_amp_uv": 10.0,
+      "noise_uv": 1.5,
+      "transient_amp_uv": 3.0
+    },
+    {
+      "id": "dev_grad_bursts_transients",
+      "type": "gradient_neural",
+      "gate_mode": "standard",
+      "seed": 5106,
+      "fs_hz": 200.0,
+      "tr_s": 1.94,
+      "n_volumes": 120,
+      "gradient_amp_uv": 70.0,
+      "drift": 0.12,
+      "phase_jitter_deg": 3.0,
+      "alpha_f_hz": 10.0,
+      "neural_amp_uv": 10.0,
+      "noise_uv": 1.5,
+      "transient_amp_uv": 6.0,
+      "beta_share": 0.7,
+      "burst_interval_s": 6.0,
+      "alpha_env_mod": 0.55,
+      "broadband_env_mod": 0.5
+    },
+    {
+      "id": "dev_grad_TR1p95",
+      "type": "gradient_neural",
+      "gate_mode": "standard",
+      "seed": 5107,
+      "fs_hz": 200.0,
+      "tr_s": 1.95,
+      "n_volumes": 120,
+      "gradient_amp_uv": 65.0,
+      "drift": 0.1,
+      "phase_jitter_deg": 2.5,
+      "alpha_f_hz": 10.0,
+      "neural_amp_uv": 10.0,
+      "noise_uv": 1.5,
+      "transient_amp_uv": 3.0
+    },
+    {
+      "id": "dev_grad_native5000",
+      "type": "gradient_neural",
+      "gate_mode": "native",
+      "seed": 5108,
+      "fs_hz": 5000.0,
+      "tr_s": 1.94,
+      "n_volumes": 84,
+      "gradient_amp_uv": 55.0,
+      "drift": 0.08,
+      "phase_jitter_deg": 2.0,
+      "alpha_f_hz": 10.0,
+      "neural_amp_uv": 10.0,
+      "noise_uv": 1.5,
+      "transient_amp_uv": 3.0
+    },
+    {
+      "id": "dev_combined_nonoverlap",
+      "type": "combined_bcg",
+      "gate_mode": "combined",
+      "seed": 5109,
+      "fs_hz": 200.0,
+      "tr_s": 1.94,
+      "n_volumes": 120,
+      "gradient_amp_uv": 60.0,
+      "drift": 0.1,
+      "phase_jitter_deg": 2.5,
+      "alpha_f_hz": 10.0,
+      "neural_amp_uv": 10.0,
+      "noise_uv": 1.5,
+      "transient_amp_uv": 3.0,
+      "alpha_overlap_rho": 0.05,
+      "hr_bpm": 72.0,
+      "rr_cv": 0.04
+    },
+    {
+      "id": "dev_combined_overlap",
+      "type": "combined_bcg",
+      "gate_mode": "combined_overlap",
+      "seed": 5110,
+      "fs_hz": 200.0,
+      "tr_s": 1.94,
+      "n_volumes": 120,
+      "gradient_amp_uv": 60.0,
+      "drift": 0.1,
+      "phase_jitter_deg": 2.5,
+      "alpha_f_hz": 10.0,
+      "neural_amp_uv": 10.0,
+      "noise_uv": 1.5,
+      "transient_amp_uv": 3.0,
+      "alpha_overlap_rho": 0.5,
+      "hr_bpm": 72.0,
+      "rr_cv": 0.04
+    },
+    {
+      "id": "dev_stress_severe_nonstationarity",
+      "type": "gradient_neural",
+      "gate_mode": "report_only",
+      "seed": 5111,
+      "fs_hz": 200.0,
+      "tr_s": 1.94,
+      "n_volumes": 120,
+      "gradient_amp_uv": 80.0,
+      "drift": 0.25,
+      "phase_jitter_deg": 7.0,
+      "alpha_f_hz": 10.0,
+      "neural_amp_uv": 10.0,
+      "noise_uv": 1.5,
+      "transient_amp_uv": 3.0,
+      "stress_note": "Beyond predeclared gating nonstationarity envelope (drift<=0.15, jitter<=4 deg); report-only intrinsic AAS nonstationarity trade-off."
+    },
+    {
+      "id": "dev_stress_TR_harmonic_notch",
+      "type": "gradient_neural",
+      "gate_mode": "report_only",
+      "seed": 5112,
+      "fs_hz": 200.0,
+      "tr_s": 1.94,
+      "n_volumes": 120,
+      "gradient_amp_uv": 65.0,
+      "drift": 0.08,
+      "phase_jitter_deg": 2.0,
+      "alpha_f_hz": 8.24742268041237,
+      "neural_amp_uv": 10.0,
+      "noise_uv": 1.5,
+      "transient_amp_uv": 3.0,
+      "alpha_env_mod": 0.03,
+      "alpha_phase_mod_rad": 0.02,
+      "broadband_share": 0.15,
+      "stress_note": "Narrowband carrier at exact 16/TR harmonic (16/1.94=8.2474 Hz); any periodic template subtraction has mathematical null space; report-only intrinsic limitation."
+    }
+  ]
+}

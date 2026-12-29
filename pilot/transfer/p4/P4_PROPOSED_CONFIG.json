@@ -1,0 +1,218 @@
+{
+  "schema": "p4-external-validation-proposal-v1",
+  "status": "PROPOSED_NOT_AUTHORIZED",
+  "frozen_date": "2026-12-17",
+  "base_commit": "64ac489568fe40ee58287077c9ac0e78bfb64454",
+  "execution_authorized": false,
+  "p4b_must_not_start_without_separate_authorization": true,
+  "seed": 20261220,
+  "prior_references": {
+    "p3_schema": "p3-allocation-mechanism-v1",
+    "p3_commit": "64ac489568fe40ee58287077c9ac0e78bfb64454",
+    "p3_seed": 20261219,
+    "p3_primary_budget": 1440,
+    "p1_seed": 20261217,
+    "p2_seed": 20261218,
+    "outer_fold_seed_original": 42
+  },
+  "cohort": {
+    "name": "NATVIEW",
+    "priority": "primary_independent_cohort",
+    "dataset_doi": "10.1038/s41597-023-02458-8",
+    "provider_portal": "https://fcon_1000.projects.nitrc.org/indi/retro/nat_view.html",
+    "preprocessing_repo": "https://github.com/NathanKlineInstitute/NATVIEW_EEGFMRI",
+    "preprocessing_commit": "a7ac63d526e13817e1031e8a910cc58b46a18ae7",
+    "task": "rest",
+    "participant_target_count": 22,
+    "min_eligible_participants": 20,
+    "min_evaluation_participants": 10,
+    "role_split": {
+      "metadata_only_seed_payload": "p4-role-split|20261220",
+      "rule": "deterministic permutation of sorted eligible participant IDs; first 10 training core, remainder untouched evaluation",
+      "training_core_count": 10,
+      "evaluation_count_target": 12,
+      "training_universes": "10 leave-one-training-core-out nine-participant universes",
+      "disjoint_roles": true,
+      "evaluation_never_used_for_scaling_selection_fit": true,
+      "scan_choice": "lexicographically first eligible rest run per participant after metadata-only qualification"
+    },
+    "alternatives_screened": [
+      {
+        "name": "OpenNeuro ds003768",
+        "doi": "10.18112/openneuro.ds003768.v1.0.0",
+        "repo_commit": "665a8082e79926822e2fc81622ed35ccb902b388",
+        "decision": "not_selected",
+        "reason": "raw 32-channel BIDS only, no processed fMRI/ROI derivatives, max rest 10 min / sleep 15 min at TR 2.1 s yields <480 frames"
+      },
+      {
+        "name": "OpenNeuro ds006040",
+        "doi": "10.18112/openneuro.ds006040.v1.0.1",
+        "repo_commit": "fcba697fd4225ffbd735d593d1b7946663e178b4",
+        "decision": "fallback_only_if_natview_pre_outcome_qualification_fails",
+        "reason": "rest EO/EC exists with processed fMRIPrep BOLD but 190 volumes at TR 2.0 s yields <480 frames; large dataset; version pinning required"
+      }
+    ],
+    "exact_b1440_n3_feasible": false,
+    "exact_replication_reason": "B1440/N3 needs 480 contiguous target frames (1008 s at TR 2.1 s); NATVIEW rest scan is 10 min (~286 frames) and inspected recording has boundary gaps with longest continuous span 358.168 s; no concatenation permitted"
+  },
+  "dataset_contract": {
+    "tr_seconds": 2.1,
+    "target_frames_roi_count": 64,
+    "roi_atlas": "DiFuMo-64 (nilearn fetch_difumo dimension=64 resolution_mm=2; ordered labels verified)",
+    "target_extraction_source": "official NeuroBOLT making_difumo.py revision b51b966516a9b0c0a87e6ee6a7b997101a443394; NiftiMapsMasker detrend/standardize/motion confounds; drop global-signal columns",
+    "target_normalization": "release-direct extractor output; no extra filter or evaluation normalization; per-training-universe common ROI variance from its 9 training participants' 120-frame supports",
+    "eeg_preprocessed_source": "NATVIEW author-preprocessed 250 Hz EEGLAB .set (not re-run MATLAB); BIDS channel sidecar says uV, MNE exposes volts, convert V->uV once",
+    "eeg_sampling_target_hz": 200,
+    "eeg_window_seconds": 16.0,
+    "eeg_window_samples": 3200,
+    "eeg_trigger": "R128 scanner trigger with boundary-restored original-time map; no concatenation across boundary events",
+    "eeg_required_channels": 26,
+    "eeg_channel_order_reference": "pilot/transfer/d1/common.py CHANNELS",
+    "dummy_volume_policy": "must resolve per run from provider metadata/triggers before P4-B fitting; paper reports first five volumes discarded; do not blindly subtract five from retained 288-volume derivative",
+    "roi_qform_sform_warning": "inspected derivative qform/sform codes scanner-anatomical despite MNI filename; verify affine/resampling before extraction",
+    "no_target_or_eeg_concatenation": true,
+    "no_extra_data_dependent_filter": true
+  },
+  "feature_families": {
+    "primary": ["band_power", "pretrained_cbramod"],
+    "secondary_controls": ["random_cbramod", "pretrained_labram"],
+    "dimensions": {
+      "band_power": 520,
+      "pretrained_cbramod": 800,
+      "random_cbramod": 800,
+      "pretrained_labram": 800
+    },
+    "band_power_definition": "5 bands (0.5-4, 4-8, 8-13, 13-30, 30-45 Hz), 4 x 4-s Welch blocks nperseg=400, 26 channels, log(max(density,1e-12)) -> 520",
+    "cbramod_pooling": "official CBraMod revision b9e961003214326972c567eff390e75b0287e32a, checkpoint SHA256 0792cb808c14e6b7a2bb2ce1dff379bc47bc54c49a779825bdfeb33bf8157178; 16x200 input, tokens mean over channels then 4x4 time-bin mean flatten -> 800",
+    "random_cbramod": "architecture-matched random initialization frozen seed 12345, state hash recorded before extraction; no training",
+    "labram": "pretrained LaBraM-base revision c431221e6cfd23dbfa9950e0180682fb322b0548 checkpoint SHA256 7c50583826afac76c4ab18f43d958df40496c8229accc09ed6a227c9bb57c37c; pooled 800 same temporal-bin pooling",
+    "no_new_checkpoints": true
+  },
+  "duration_scaled_budget": {
+    "name": "B_ext=360",
+    "reason": "duration-scaled external protocol because exact B1440/N3 is infeasible; changes estimand explicitly, not silent replacement",
+    "tr_seconds": 2.1,
+    "total_frames_per_condition": 360,
+    "n_participants": [3, 9],
+    "frames_per_participant": {
+      "3": 120,
+      "9": 40
+    },
+    "durations_seconds": {
+      "3": 252.0,
+      "9": 84.0
+    },
+    "ratio_frames_n3_to_n9": 3,
+    "participant_support_frames": 120,
+    "support_selection": "centered 120-frame sub-block of longest contiguous boundary-free aligned valid frame run; ties earliest start; metadata/QC only before outcomes",
+    "common_quantile_payload": "p4-start|20261220|u|d|p",
+    "full_support_start_formula": "floor(q * (120 - L + 1)); L=120 -> 0, L=40 -> 0..80",
+    "temporal_nesting": "40-frame N9 window lies inside the same participant's 120-frame support/N3 interval",
+    "participant_allocation_policy": "12-block affine-plane AG(2,3) BIBD (9 lines y=mx+b plus 3 vertical x=c); block size 3; 9 points; each point 4 blocks; each unordered pair exactly once",
+    "participant_mapping_seed_payload": "p4-fold-order|20261220|u",
+    "draws_per_universe": 12,
+    "draw_mapping": "draw d uses BIBD block d for N=3; N=9 uses all nine universe participants with temporal quantile by draw",
+    "no_anchor_arm": true,
+    "no_random_triples_arm": true,
+    "sweeps": "none; no P3 32-cell sweep"
+  },
+  "matched_inner_selection": {
+    "folds": 3,
+    "partition_seed_payload": "p4-inner3|20261220| + '|'.join(sorted_allocated_participants)",
+    "partition_identity_rule": "depends only on sorted allocated participant set",
+    "inner_frames_per_participant": {
+      "3": 120,
+      "9": 40
+    },
+    "inner_fit_frames_per_fold": 240,
+    "inner_validation_frames_per_fold": 120,
+    "inner_scaling": "inner-fit allocated target mean/variance only"
+  },
+  "arms": {
+    "primary": "A_selected_alpha",
+    "robustness_control": "C_fixed_complexity",
+    "secondary_control_arms": ["A_selected_alpha", "C_fixed_complexity"],
+    "A_selected_alpha": {
+      "alpha_grid_normalized": [1e-07, 1e-06, 1e-05, 0.0001, 0.001, 0.01, 0.1, 1.0, 10.0, 100.0, 1000.0],
+      "selection": "matched 3-fold participant-grouped mean inner validation NMSE; tie lowest alpha",
+      "outer_penalty_convention": "alpha_actual = alpha_normalized * n_fit"
+    },
+    "C_fixed_complexity": {
+      "rho": 0.01,
+      "effective_df_formula": "sum_i s_i^2/(s_i^2 + alpha_norm*n_fit)",
+      "target_df_outer_n360": 3.6,
+      "target_df_inner_n240": 2.4,
+      "mapping": "300-step bisection on fitting partition SVD singular values only; no validation or evaluation information",
+      "alpha_normalized": "alpha_actual / n_fit",
+      "report_separately_from_A": true
+    }
+  },
+  "unique_units_expected": 960,
+  "unique_unit_count_formula": "10 training universes x 4 feature families x 2 N x 12 draws = 960, arms share outer SVD/segments, exact dedup frozen in P4-B design receipt",
+  "primary_endpoint": {
+    "metric": "participant-macro ROI-macro common-reference normalized MSE",
+    "condition_averaging": "average over 10 training universes and 12 draws per evaluation participant",
+    "interaction_formula": "I_ext = [NMSE_BP(N=9)-NMSE_PT(N=9)] - [NMSE_BP(N=3)-NMSE_PT(N=3)]",
+    "criterion": {
+      "negative_interaction": true,
+      "abs_interaction_min": 0.01,
+      "min_evaluation_participant_negative_fraction": 0.75,
+      "conditional_eval_bootstrap_95ci_upper_lt_zero": true,
+      "threshold_not_lowered": true
+    },
+    "secondary_metrics": ["raw_mse", "pearson_r", "prediction_variance", "bias", "absolute_allocation_benefit_N3_minus_N9", "representation_ranking_and_reversal"],
+    "secondary_controls": ["BP_vs_random_cbramod", "pretrained_cbramod_vs_random_cbramod", "BP_vs_pretrained_labram"]
+  },
+  "statistical_analysis": {
+    "independent_unit": "evaluation participant",
+    "nonindependent_units_not_treated_as_subjects": ["draws", "windows", "ROIs", "training_universes", "cells"],
+    "conditional_evaluation_bootstrap": {
+      "resamples": 10000,
+      "seed_payload": "p4-bootstrap-eval|20261220",
+      "scope": "resample evaluation participants with training fits fixed"
+    },
+    "training_pool_sensitivity": {
+      "universes": 10,
+      "hierarchical_bootstrap_resamples": 10000,
+      "seed_payload": "p4-bootstrap-hier|20261220",
+      "label": "descriptive sensitivity, overlapping leave-one-core-out universes not independent"
+    },
+    "power_proxy": {
+      "p3_participant_interaction_sd_median": 0.037518604369116595,
+      "n_eval_12_mdd80": 0.0303,
+      "n_eval_10_mdd80": 0.0332,
+      "note": "same-cohort planning proxy only; duration-scaled effect may differ; training-pool uncertainty not included"
+    },
+    "failure_categories": ["confirmed_external_transport", "directional_not_confirmed", "inconclusive_interaction_with_absolute_benefit", "non_replication_or_failure"]
+  },
+  "resource_and_acquisition": {
+    "private_root": ".work/runs/p4-external-validation",
+    "isolated_subdirs": ["raw", "staging", "cache", "private_results", "predictions", "analysis", "logs"],
+    "transfer_cap_bytes_decimal": 6500000000,
+    "peak_storage_cap_bytes_decimal": 25000000000,
+    "cpu_core_hours_cap": 24.0,
+    "a6000_gpu_hours_cap": 0.5,
+    "new_checkpoints": 0,
+    "expected_rest_runs": "up to 22-44 (one rest run per participant target; both sessions only if allowlisted)",
+    "estimated_core_bytes_per_run": 128150648,
+    "no_downloads_in_p4a": true,
+    "no_gpu_jobs_in_p4a": true
+  },
+  "verification_requirements_before_p4b_execution": [
+    "fresh scoped G0-G5 audit and readiness receipt binding this config, code, exact provider allowlist, atlas and checkpoint hashes",
+    "NITRC/institutional noncommercial research-use confirmation and quota check",
+    "per-run boundary/R128/dummy-volume timing reconciliation and no-concatenation proof",
+    "26-channel mapping, V->uV unit audit, 200 Hz resampling and waveform/feature extraction parity",
+    "DiFuMo-64 label-order digest, MNI152 geometry/affine and motion-confound target extraction parity",
+    "checkpoint actual tensor/state-hash verification and random-CBraMod seed state hash",
+    "role manifest isolation with fail-closed refusal of evaluation participants in any fit/selection/normalization",
+    "synthetic regression tests, exact budget/inner-budget checks, BIBD pair balance, temporal nesting, effective-DF parity",
+    "independent post-verification replay of predictions, selections, metrics, archives and role isolation"
+  ],
+  "public_private_boundary": {
+    "public_artifacts_exclude": ["participant identifiers", "scan identifiers", "raw arrays", "predictions", "private manifests", "checkpoints", "credentials"],
+    "training_role_only_within_external_cohort": true,
+    "no_locked_neurobolt_access": true,
+    "no_acmmm_modification": true
+  }
+}

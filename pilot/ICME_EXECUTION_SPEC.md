@@ -1,4 +1,8 @@
 # ICME 2027 — controlling execution specification (proposed Dec 12)
+
+> **R0 historical label (2026-12-18):** Historical proposed execution
+> specification, not current authorization. See `../CURRENT_STAGE.md`,
+> `../PROJECT_SCOPE.md`, `../docs/LEGACY_INDEX.md`.
 Status: PLAN FOR REVIEW. Supersedes ordering in ICME_PRIMARY_COHORT_PLAN.md and earlier innovation candidates; ICME_VERIFIED_EXECUTION_PROMPT.md remains mandatory engineering policy. No experiments or additional access authorized by this document. Latest completed CBraMod batch 585e4e2. Aim: predictable output structure for cross-subject EEG-to-BOLD under scarce pairing; not another EEG-adapter study. Platonic reasoning motivates shared observable information, not a claim of latent equivalence.
 
 ## 1. Dataset acceptance (before model evaluation)

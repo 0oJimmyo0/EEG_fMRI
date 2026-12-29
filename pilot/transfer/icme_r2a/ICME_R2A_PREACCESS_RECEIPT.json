@@ -1,0 +1,154 @@
+{
+  "schema": "icme-r2a-preaccess-receipt-v1",
+  "stage": "ICME-R2A",
+  "created_utc": "2026-12-22T00:19:03Z",
+  "starting_head_verified": "7d054f9ee8f9c8b30a44d6f30e5c73b38551dad2",
+  "starting_head_expected": "7d054f9ee8f9c8b30a44d6f30e5c73b38551dad2",
+  "branch": "codex/t0-transfer",
+  "pr": 3,
+  "dataset": {
+    "id": "ds005795",
+    "version": "1.0.0",
+    "snapshot_hexsha": "a225eb4608bd72e20a6aa6aa6fdda09692f77a7f",
+    "license": "CC0",
+    "doi": "10.18112/openneuro.ds005795.v1.0.0",
+    "official_manifest_verification": {
+      "github_tree_blob_count": 670,
+      "s3_object_count": 670,
+      "path_set_exact_match": true,
+      "s3_total_bytes": 6902188541,
+      "openneuro_snapshot_declared_size_bytes": 6887944978,
+      "size_discrepancy_bytes": 14243563,
+      "discrepancy_recorded_not_resolved": true
+    },
+    "resting_state_availability": {
+      "participants_total": 34,
+      "all_have_rest_eeg_and_bold": true,
+      "all_have_T1w": true,
+      "PDw_present_count": 32,
+      "physio_present_count": 33,
+      "fieldmap_entries": 0,
+      "learning_task_subset_count": 5
+    },
+    "preprocessing_provenance": {
+      "track": "distributed author-preprocessed BrainVision at 500 Hz; BrainVision Analyzer 2.3 MR-artifact correction, 0.3-125 Hz bandpass, downsample to 500 Hz, subsequent CWL correction; raw only on request not acquired",
+      "exact_parameters_documented": false,
+      "eeg_json_reference": "Unknown",
+      "no_raw_aas_bcg_reprocessing": true
+    },
+    "documented_exposure": "no documented prior exposure in this track/ACM MM; released 2025; pretraining overlap caveat recorded; formal audit remains required"
+  },
+  "selection": {
+    "rule_frozen": "all 34 participant_ids from participants.tsv sorted lexicographically then ascending SHA-256('icme-r2a-pilot|20261222|' + participant_id); first three selected; metadata only; no signal quality inspection; pilot_A/B/C in hash-rank order; technical-pilot exposed permanently ineligible untouched evaluation; no replacement",
+    "selected_count": 3,
+    "pool_size": 34,
+    "run": "task-rest",
+    "participant_ids_committed": false,
+    "private_allowlist_relative_under_private_root": "receipts/private_allowlist.json"
+  },
+  "private_allowlist_summary": {
+    "schema": "icme-r2a-allowlist-summary-v1",
+    "n_objects": 60,
+    "total_expected_bytes": 387783761,
+    "root_metadata_objects": 9,
+    "per_pilot_objects": {
+      "pilot_A": 17,
+      "pilot_B": 17,
+      "pilot_C": 17
+    },
+    "per_pilot_bytes": {
+      "pilot_A": 123216237,
+      "pilot_B": 130649383,
+      "pilot_C": 133907436
+    },
+    "categories": {
+      "root_metadata": 9,
+      "anat": 12,
+      "eeg": 24,
+      "func": 12,
+      "subject_metadata": 3
+    },
+    "annexed_objects": 21,
+    "nonannexed_objects": 39,
+    "expected_checksum_modes": [
+      "git-annex SHA256E key from pinned GitHub snapshot symlink",
+      "GitHub raw content SHA-256 at pinned commit for non-annexed metadata",
+      "S3 ETag/MD5 secondary check"
+    ],
+    "excluded": [
+      "task-learning files",
+      "other 31 participants",
+      "raw EEG (request-only)",
+      "full snapshot",
+      "derivatives (none)",
+      "fieldmaps (none in snapshot)",
+      "anat_mod-T1w_physio.tsv.gz (not required)"
+    ]
+  },
+  "private_root": {
+    "label": "icme-r2a-multiclarid under existing project-private runs root outside Git",
+    "absolute_path_recorded_privately_only": true,
+    "separate_from_git": true,
+    "location_receipt_private": "receipts/private_root_location.json"
+  },
+  "acquisition_plan": {
+    "allowlist_frozen_before_acquisition": true,
+    "expected_checksum_sources": [
+      "pinned GitHub snapshot git-annex SHA256E keys for 21 annexed files",
+      "official GitHub raw content SHA-256 at pinned commit for 39 non-annexed metadata files",
+      "S3 ETag/MD5 secondary check (39/39 non-annexed md5==ETag verified pre-freeze)"
+    ],
+    "no_task_learning_data": true,
+    "no_other_participants": true,
+    "no_raw_eeg_request": true,
+    "no_fieldmaps_present": true,
+    "max_payload_bytes": 2000000000,
+    "expected_payload_bytes": 387783761,
+    "max_public_metadata_bytes": 500000000,
+    "metadata_downloaded_so_far_bytes_approx": 607000,
+    "max_incremental_private_storage_bytes": 8000000000,
+    "max_cpu_core_hours": 12.0,
+    "cores_max": 8,
+    "ram_gb_max": 32,
+    "gpu_hours": 0
+  },
+  "environment": {
+    "interpreter_label": "reused task-local isolated MNE 1.13.2 env from P7-A1a read-only with PYTHONDONTWRITEBYTECODE=1; shared environment unmodified",
+    "python": "3.11.5",
+    "mne": "1.13.2",
+    "numpy": "2.4.2",
+    "scipy": "1.17.1",
+    "nibabel": "5.5.0",
+    "nilearn": "0.12.1",
+    "pandas": "3.0.5"
+  },
+  "synthetic_tests": {
+    "report_path": "pilot/transfer/icme_r2a/ICME_R2A_SYNTHETIC_TEST_REPORT.json",
+    "passed": true,
+    "checks_total": 43,
+    "failures_total": 0,
+    "report_sha256": "b00f175441a4935a3d76f61fafdf943a993e44d1b1bd3c646e07b840ec2e55a0"
+  },
+  "freeze_hashes": {
+    "ICME_R2A_FROZEN_CONFIG.json": "7f963275bedd105c18bee8d6c56c1d37de76aea3098527a1fa770a02447de5e0",
+    "icme_r2a_lib.py": "63e113b8bdfd73aa351158ef8a4dd52894d0c2cd9d4d3f3dfb6dcdaa313c9846",
+    "icme_r2a_synthetic_tests.py": "a960908436d3cafa86e810a8eb78e0f535cbda9a761203f23a891a9b2d8fe3eb"
+  },
+  "payload_downloaded_before_receipt_bytes": 0,
+  "preaccess_freeze_passed": true,
+  "quota_snapshot": {
+    "home_used": "53.7G",
+    "home_quota_soft": "186.3G",
+    "home_limit_hard": "232.8G",
+    "home_files_used": 304897,
+    "home_files_soft": 3000000,
+    "group_used": "24.3T",
+    "group_quota": "25.5T",
+    "group_limit": "25.9T",
+    "panfs_total": "5.8P",
+    "panfs_used": "4.0P",
+    "panfs_avail": "1.8P",
+    "group_last_reported": "2026-12-21 17:43:06"
+  },
+  "scope_note": "Freeze before acquisition only; synthetic tests passed; no real payload downloaded yet; STOP after ICME-R2A."
+}

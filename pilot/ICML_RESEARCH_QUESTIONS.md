@@ -1,5 +1,9 @@
 # ICML research discussion — questions before architecture (Dec 13, 2026)
 
+> **R0 historical label (2026-12-18):** Discussion draft only, not current
+> primary scope or authorization. See `../PROJECT_SCOPE.md`,
+> `../CURRENT_STAGE.md`, `../docs/LEGACY_INDEX.md`.
+
 Status: preferred develop ICML hypothesis, defer if necessary. Discussion draft only, not approval of GCPRA or any experiment/data/environment change. Reviewed main afe3527bb26f5202d6b360b2082174a71ec51a53. Existing ICME/ACM MM plans remain historical; consolidate overlapping alignment claims if ICML chosen.
 
 ## Motivation and evidence

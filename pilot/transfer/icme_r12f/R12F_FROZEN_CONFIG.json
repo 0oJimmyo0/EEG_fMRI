@@ -1,0 +1,186 @@
+{
+  "R12F_B_verification": {
+    "n_checks": 30,
+    "n_failures": 0,
+    "status": "PASS"
+  },
+  "R12F_preexecution_tests": {
+    "n_checks": 11,
+    "n_failures": 0,
+    "status": "PASS"
+  },
+  "authorization": "explicit researcher prompt 2026-12-23: R12F-A through R12F-D only; STOP after R12F; preserve R12/prior findings/frozen artifacts/exposures; no new data/checkpoints/downloads; no new NeuroBOLT access; no third dataset/R11G/ACM MM; no manuscript; no new mitigation search; resources CPU<=120 core-h, workers<=8, RAM<=48 GB, GPU 0, private storage<=15 GB",
+  "constants": {
+    "ar_clip": 0.98,
+    "diag_arms": [
+      "A_tuned_ridge",
+      "fixed_df_0.01",
+      "fixed_df_0.05",
+      "fixed_norm_100"
+    ],
+    "diag_reps": 600,
+    "fixed_arms": [
+      "fixed_df_0.01",
+      "fixed_df_0.05",
+      "fixed_norm_100"
+    ],
+    "known_reps": 200,
+    "known_snrs": [
+      0.5,
+      2.0,
+      8.0
+    ],
+    "known_surrogate_designs": 60,
+    "known_surrogate_draws": 99,
+    "known_surrogate_test_draws": 2,
+    "primary_pairs_3": [
+      [
+        "pl_p800_iid",
+        "iso_p800_iid"
+      ],
+      [
+        "shift_p800_iid",
+        "pl_p800_iid"
+      ],
+      [
+        "ar_shift_pl_p800",
+        "ar_iso_p800"
+      ]
+    ],
+    "primary_scenarios_5": [
+      "iso_p800_iid",
+      "pl_p800_iid",
+      "shift_p800_iid",
+      "ar_iso_p800",
+      "ar_shift_pl_p800"
+    ],
+    "retro_phase_draws": 199,
+    "retro_phase_variants": [
+      "mean_preserved",
+      "centered"
+    ],
+    "retro_primary_arms": [
+      "A_tuned_ridge",
+      "fixed_df_0.01"
+    ],
+    "retro_primary_reps": [
+      "F1",
+      "C1"
+    ],
+    "retro_sensitivity_arms": [
+      "fixed_norm_100"
+    ],
+    "retro_sensitivity_reps": [
+      "C2",
+      "F2"
+    ],
+    "scenarios_8": [
+      "iso_p800_iid",
+      "pl_p380_iid",
+      "pl_p800_iid",
+      "pl_p1140_iid",
+      "spike_p800_iid",
+      "shift_p800_iid",
+      "ar_iso_p800",
+      "ar_shift_pl_p800"
+    ],
+    "shared_manifest_reps": 600,
+    "surrogate_designs": 100,
+    "surrogate_draws": 199,
+    "surrogate_test_draws": 6,
+    "taper_K": 20
+  },
+  "data_scope": {
+    "A": "frozen R12 synthetic private metrics read-only plus new additive shared-manifest synthetic sensitivity",
+    "B": "analytical derivations and small deterministic numerical fixtures",
+    "C": "controlled synthetic null/known-signal experiments only",
+    "D": "frozen R10/R11/R12 ds007216 B360 caches/manifests read-only; public aggregates only; no third dataset"
+  },
+  "diagnostics": {
+    "dependency_labels": {
+      "ar1_cov_train": "train-only covariance estimation + unlabeled eval features (primary); Arm A plug-in outcome-dependent; strict CV variant inductive train-only",
+      "emp_taper_cov_train": "train-only tapered empirical covariance + unlabeled eval features (primary); Arm A plug-in outcome-dependent; strict CV variant inductive train-only",
+      "iid_proxy": "unlabeled-evaluation-feature-dependent iid covariance proxy; Arm A plug-in outcome-dependent",
+      "oracle_cov": "oracle true covariance + actual eval features (benchmark only)",
+      "surrogate_full_pipeline": "outcome-dependent train-only tapered covariance parametric Gaussian full-pipeline refitting including Arm A inner CV"
+    },
+    "estimated_V_sensitivity": "estimated V_r from full training pool target variance; fixed-V analytic formula not claimed exact; report descriptive",
+    "intervals": "normal predictive interval mu_hat +/- 1.96 sqrt(var_hat) for analytical diagnostics; surrogate 2.5/97.5 empirical quantiles; participant-t intervals from 13 eval participant values; explicit MC uncertainty",
+    "methods": [
+      "oracle_cov",
+      "iid_proxy",
+      "ar1_cov_train",
+      "emp_taper_cov_train",
+      "surrogate_full_pipeline"
+    ],
+    "strict_trainonly_cv_methods": [
+      "oracle_cv",
+      "iid_cv",
+      "ar1_cv",
+      "emp_cv"
+    ]
+  },
+  "frozen_code_files": [
+    "r12f_common.py",
+    "r12f_analytical.py",
+    "r12f_diag_engine.py",
+    "r12f_shared_manifest.py",
+    "r12f_diag_null.py",
+    "r12f_surrogate.py",
+    "r12f_known.py",
+    "r12f_known_surrogate.py",
+    "r12f_retro_phase.py",
+    "r12f_derive_verify.py",
+    "r12f_prefreeze_tests.py",
+    "r12f_freeze.py"
+  ],
+  "frozen_document_files": [
+    "R12F_A_STATISTICAL_REVIEW_AND_AUDIT.md",
+    "R12F_A_LITERATURE_MATRIX.csv",
+    "R12F_A_LITERATURE_MATRIX.json",
+    "R12F_B_ANALYTICAL_PAIRED.md",
+    "R12F_B_DERIVATION_VERIFICATION.json",
+    "R12F_PROTOCOL.md",
+    "R12F_PREEXECUTION_TESTS.json"
+  ],
+  "frozen_success_criteria": {
+    "known_signal_discrimination": "SNR=8 at least one known group/arm/pair true signal-induced total interaction shift nonzero (95% CI excludes 0 and |shift|>2x null predictive SD) AND method5 null-calibrated total test rejects >=50% known-signal test draws with matched-null false rejection in [0.015,0.085]",
+    "oracle_cov_valid": "fixed-arm cells: mean|bias|/rms(tau)<=0.02 (or abs<=1e-8), median var ratio in [0.85,1.15], predictive coverage in [0.90,0.98] for energy and total",
+    "participant_t_miscalibrated": "fixed-arm participant-t 95% CI coverage of tau_cond <0.85 or centered rejection >0.10 -> PARTICIPANT_T_MISCALIBRATED",
+    "retrospective": "reproduce R10/R11 interactions; phase mean_preserved primary and centered sensitivity; observed vs surrogate null 95% quantile/add-one p; classify RETRO_OBSERVED_EXCEEDS_SURROGATE_NULL only if outside 95% interval and p<=0.05 with direction consistent; else RETRO_NO_EXCEEDANCE/RETRO_INCONCLUSIVE; exploratory only",
+    "reversal_sign_accuracy": "sign agreement mu_hat vs tau_true on |tau_true|>2*MC_SE>=0.75 and readout reversal-pattern agreement; report all",
+    "strict_trainonly_cv_valid": "MAE<=0.5x iid_cv MAE and CV energy coverage in [0.85,0.98] (separately classified)",
+    "surrogate_null_calibrated": "nested test draws primary null method5 total/energy/alignment: rejection at alpha=.05 in [0.015,0.085], 95% surrogate quantile interval coverage in [0.90,0.98], |mean(surr_mean)-mean(I_obs)|/sd(I_obs)<=0.10, variance ratio in [0.80,1.25]",
+    "train_only_cov_valid": "both ar1_cov_train and emp_taper_cov_train on fixed arms: MAE(mu_hat)<=0.5x MAE(iid_proxy), Spearman(mu_hat,tau)>=0.85, median var ratio in [0.5,2.0], energy and total predictive coverage in [0.85,0.98]"
+  },
+  "post_freeze_additive_expected": [
+    "r12f_*_analyze.py",
+    "r12f_decide.py",
+    "r12f_figures.py",
+    "r12f_resource_ledger.py",
+    "r12f_independent_verify.py",
+    "reports/docs/governance"
+  ],
+  "resource_caps": {
+    "additional_private_storage_bytes_max": 15000000000,
+    "cpu_core_hours_max": 120.0,
+    "gpu_a6000_hours_max": 0.0,
+    "max_concurrent_cpu_workers": 8,
+    "no_manuscript_or_mitigation_search": true,
+    "no_new_neurobolt_access": true,
+    "no_new_participant_data_or_checkpoints_or_downloads": true,
+    "no_r11g_worktree_or_acm_mm_access": true,
+    "no_third_dataset_access": true,
+    "ram_gb_max": 48.0
+  },
+  "schema": "r12f-frozen-config-v1",
+  "seed_schemes": {
+    "diag_null": "feature r12f-feat|scenario|rep; target r12f-target|group|rep; manifest r12f-manifest|rep; all shared across scenarios within group/manifest across all; fixed V=1 primary plus estimated-V sensitivity from training-pool target variance",
+    "known": "features r12f-known-feat|scenario|rep; signal r12f-known-signal|group|rep (4 random columns of aligned representation features, participant-time demeaned, SNR scaling); noise r12f-known-noise|group|rep|snr; manifest r12f-known-manifest|rep; surrogate ref/test analogous r12f-known-surr-*",
+    "retro_phase": "phase r12f-retro-phase|variant|draw; multivariate Fourier phase randomization shared phases across ROIs per participant; variants mean_preserved and centered",
+    "shared_manifest": "make_manifest_from_seed(hash_u64('r12f-shared-alloc|'+rep)); features identical R12 r12-synth-feat|scenario|rep; targets identical R12 r12-synth-target|group|rep",
+    "surrogate_null": "reference r12f-surr-ref|group|design; source r12f-surr-source|group|design; test r12f-surr-test|group|design|h; tapered empirical K=20 covariance from reference training pool; Cholesky Gaussian full 22-participant draws"
+  },
+  "stage": "ICME-R12F",
+  "starting_head": "7d09139a4ccd0ca93ece903775523ddc0bb82e23"
+}

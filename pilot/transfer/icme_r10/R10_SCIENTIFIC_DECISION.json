@@ -1,0 +1,801 @@
+{
+  "classifications": {
+    "1_implementation_correctness": {
+      "basis": "Independent verifier PASS including 322 feature cache integrity, representative C1/C2 + 14-representation GPU feature reconstruction exact, 42-case readout/prediction replay, 15,120 main/10,080 shift records, 100/100 checks, public safety and resource caps.",
+      "label": "PASS_INDEPENDENTLY_VERIFIED"
+    },
+    "2_absolute_predictive_validity": {
+      "details": {
+        "C1_N3": {
+          "beats_both_null_predictors_ci_excludes_zero": false,
+          "beats_train_mean_predictor_ci_excludes_zero": false,
+          "beats_zero_predictor_ci_excludes_zero": false,
+          "ci95_upper": 1.4200797043814986,
+          "ci95_upper_lt_1": false,
+          "mean": 0.9750671613822419,
+          "mean_lt_1": true
+        },
+        "C1_N9": {
+          "beats_both_null_predictors_ci_excludes_zero": false,
+          "beats_train_mean_predictor_ci_excludes_zero": false,
+          "beats_zero_predictor_ci_excludes_zero": false,
+          "ci95_upper": 1.4233930970319457,
+          "ci95_upper_lt_1": false,
+          "mean": 0.9773684780666775,
+          "mean_lt_1": true
+        },
+        "F1_N3": {
+          "beats_both_null_predictors_ci_excludes_zero": false,
+          "beats_train_mean_predictor_ci_excludes_zero": false,
+          "beats_zero_predictor_ci_excludes_zero": false,
+          "ci95_upper": 1.4257582177535129,
+          "ci95_upper_lt_1": false,
+          "mean": 0.9804734458288499,
+          "mean_lt_1": true
+        },
+        "F1_N9": {
+          "beats_both_null_predictors_ci_excludes_zero": false,
+          "beats_train_mean_predictor_ci_excludes_zero": false,
+          "beats_zero_predictor_ci_excludes_zero": false,
+          "ci95_upper": 1.4241162308533761,
+          "ci95_upper_lt_1": false,
+          "mean": 0.9782879559562652,
+          "mean_lt_1": true
+        }
+      },
+      "label": "INCONCLUSIVE"
+    },
+    "3_representation_dependent_allocation_replication": {
+      "criteria": {
+        "ci95_upper_below_zero": false,
+        "implementation_pass": true,
+        "negative_mean": false,
+        "negative_participants_ge_9_of_13": false,
+        "no_leave_one_eval_out_sign_reversal": true,
+        "p_two_sided_t_below_0.05": true
+      },
+      "label": "CONTRADICTORY_OPPOSITE_DIRECTION",
+      "opposite_criteria": {
+        "ci95_lower_above_zero": true,
+        "p_two_sided_t_below_0.05": true,
+        "positive_mean": true,
+        "positive_participants_ge_9_of_13": true
+      }
+    },
+    "4_C1_baseline_dependence": {
+      "interpretation_note": "Both F1-vs-C1 and F1-vs-C2 are positive significant (opposite to the historical negative diversity-gain direction); frozen rules map both-positive-significant to REFERENCE_INCONCLUSIVE rather than REFERENCE_ROBUST_NEGATIVE. Not C1-reference-dependent by sign/CI; opposite direction.",
+      "label": "REFERENCE_INCONCLUSIVE",
+      "signs_same": true,
+      "versus_C1": {
+        "ci95_t": [
+          0.0028185892579252678,
+          0.006155023856114857
+        ],
+        "classification": "positive_significant",
+        "mean": 0.004486806557020062
+      },
+      "versus_C2": {
+        "ci95_t": [
+          0.0033102564037898632,
+          0.007256773401474235
+        ],
+        "classification": "positive_significant",
+        "mean": 0.005283514902632049
+      }
+    },
+    "5_pretraining_specific_attribution": {
+      "F1_primary": {
+        "criteria": {
+          "ci95_upper_below_zero": false,
+          "leave_one_seed_out_sign_stable": true,
+          "negative_mean": false,
+          "negative_participants_ge_9_of_13": false,
+          "no_leave_one_eval_out_sign_reversal": true,
+          "p_two_sided_t_below_0.05": true
+        },
+        "label": "CONTRADICTORY_OPPOSITE_DIRECTION"
+      },
+      "F2_secondary": {
+        "criteria": {
+          "ci95_upper_below_zero": true,
+          "leave_one_seed_out_sign_stable": true,
+          "negative_mean": true,
+          "negative_participants_ge_9_of_13": true,
+          "no_leave_one_eval_out_sign_reversal": true,
+          "p_two_sided_t_below_0.05": true
+        },
+        "label": "SUPPORTED_PRETRAINING_SPECIFIC_ALLOCATION_GAIN"
+      },
+      "interpretation_note": "F1 primary matched-random contrast is significantly positive (opposite to predicted negative pretrained-specific allocation gain); F2 secondary contrast is negative significant supported only as secondary and does not rescue F1 primary.",
+      "overall_follows_primary_F1": "CONTRADICTORY_OPPOSITE_DIRECTION"
+    },
+    "6_cross_condition_generalization": {
+      "label": "LIMITED_TO_FRAGMENTED_QUASI_REST_CROSS_CONDITION_EXTENSION",
+      "limitations": [
+        "ds007216 ExperienceSampling is fragmented/quasi-rest, not uninterrupted resting-state; cross-condition external extension only.",
+        "Primary inferential uncertainty conditions on the frozen 10-participant training-core pool, 10 overlapping leave-one-out universes and 12 draws; it does not quantify uncertainty across new training populations.",
+        "n=13 evaluation participants is the independent unit; universes, draws, frames, ROIs and random seeds are not participant replicates.",
+        "No SDC/slice-timing correction; Bergen/CWreg provenance limits remain from R9B."
+      ]
+    }
+  },
+  "created_utc": "2026-12-23T00:16:19Z",
+  "dataset": "ds007216 v1.2.0 CC0 (commit b39a218f49dc980913abcb28a841987014b07832)",
+  "independent_verification": {
+    "n_checks": 100,
+    "n_failed": 0,
+    "n_passed": 100,
+    "receipt": "ICME_R10_INDEPENDENT_VERIFICATION_RECEIPT.json",
+    "status": "PASS"
+  },
+  "key_secondary_results": {
+    "C2_vs_C1": {
+      "bootstrap_replicates": 10000,
+      "bootstrap_seed": 20261222,
+      "ci95_bootstrap_percentile": [
+        -0.0014986755237592993,
+        -0.00012467742522085458
+      ],
+      "ci95_t": [
+        -0.001592267247445049,
+        -1.149443778923967e-06
+      ],
+      "holm_adjusted_p_two_sided_t_family6": 0.09943783788339956,
+      "holm_adjusted_signflip_p_family6_diagnostic": 0.1025390625,
+      "leave_one_eval_out_max_abs_change": 0.00020310149741985695,
+      "leave_one_eval_out_mean_max": -0.0005936068481921295,
+      "leave_one_eval_out_mean_min": -0.0009917802495283841,
+      "leave_one_eval_out_sign_reversal_count": 0,
+      "max": 0.0015441545013847868,
+      "mean": -0.0007967083456119864,
+      "median": -0.0006617601867854095,
+      "min": -0.0032339263146502705,
+      "n": 13,
+      "negative_count": 10,
+      "p_two_sided_t": 0.04971891894169978,
+      "positive_count": 3,
+      "sd_sample": 0.0013165097865033423,
+      "sem": 0.0003651341184529192,
+      "signflip_extreme_counts": {
+        "ge": 7983,
+        "le": 210,
+        "two_sided_abs": 420
+      },
+      "signflip_n_assignments": 8192,
+      "signflip_one_sided_ge_p": 0.9744873046875,
+      "signflip_one_sided_le_p": 0.025634765625,
+      "signflip_two_sided_p": 0.05126953125,
+      "t_stat": -2.181960833974256,
+      "zero_count": 0
+    },
+    "F1_vs_C2": {
+      "bootstrap_replicates": 10000,
+      "bootstrap_seed": 20261222,
+      "ci95_bootstrap_percentile": [
+        0.0035763051501924844,
+        0.007035561434423708
+      ],
+      "ci95_t": [
+        0.0033102564037898632,
+        0.007256773401474235
+      ],
+      "holm_adjusted_p_two_sided_t_family6": 0.0004018436769523746,
+      "holm_adjusted_signflip_p_family6_diagnostic": 0.00146484375,
+      "leave_one_eval_out_max_abs_change": 0.0005141789685466913,
+      "leave_one_eval_out_mean_max": 0.005666238009888066,
+      "leave_one_eval_out_mean_min": 0.004769335934085358,
+      "leave_one_eval_out_sign_reversal_count": 0,
+      "max": 0.011453662525192332,
+      "mean": 0.005283514902632049,
+      "median": 0.005214015129880223,
+      "min": 0.0006908376155598528,
+      "n": 13,
+      "negative_count": 0,
+      "p_two_sided_t": 8.036873539047493e-05,
+      "positive_count": 13,
+      "sd_sample": 0.0032653950814213236,
+      "sem": 0.0009056576462086531,
+      "signflip_extreme_counts": {
+        "ge": 1,
+        "le": 8192,
+        "two_sided_abs": 2
+      },
+      "signflip_n_assignments": 8192,
+      "signflip_one_sided_ge_p": 0.0001220703125,
+      "signflip_one_sided_le_p": 1.0,
+      "signflip_two_sided_p": 0.000244140625,
+      "t_stat": 5.833898631287863,
+      "zero_count": 0
+    },
+    "F2_vs_C1": {
+      "bootstrap_replicates": 10000,
+      "bootstrap_seed": 20261222,
+      "ci95_bootstrap_percentile": [
+        -0.004545235265758597,
+        -0.0008705646986199711
+      ],
+      "ci95_t": [
+        -0.004697027092104557,
+        -0.0003927730656372759
+      ],
+      "holm_adjusted_p_two_sided_t_family6": 0.0727666013473151,
+      "holm_adjusted_signflip_p_family6_diagnostic": 0.0380859375,
+      "leave_one_eval_out_max_abs_change": 0.0007703530811321228,
+      "leave_one_eval_out_mean_max": -0.0017745469977387936,
+      "leave_one_eval_out_mean_min": -0.002916489858567185,
+      "leave_one_eval_out_sign_reversal_count": 0,
+      "max": 0.001914177277484308,
+      "mean": -0.0025449000788709164,
+      "median": -0.002409930008258032,
+      "min": -0.011789137052456388,
+      "n": 13,
+      "negative_count": 10,
+      "p_two_sided_t": 0.024255533782438363,
+      "positive_count": 3,
+      "sd_sample": 0.003561390951935857,
+      "sem": 0.0009877521299367878,
+      "signflip_extreme_counts": {
+        "ge": 8141,
+        "le": 52,
+        "two_sided_abs": 104
+      },
+      "signflip_n_assignments": 8192,
+      "signflip_one_sided_ge_p": 0.9937744140625,
+      "signflip_one_sided_le_p": 0.00634765625,
+      "signflip_two_sided_p": 0.0126953125,
+      "t_stat": -2.576456179379517,
+      "zero_count": 0
+    },
+    "F2_vs_C2": {
+      "bootstrap_replicates": 10000,
+      "bootstrap_seed": 20261222,
+      "ci95_bootstrap_percentile": [
+        -0.0036651062408597033,
+        -9.765559107257119e-05
+      ],
+      "ci95_t": [
+        -0.003820682014879938,
+        0.0003242985483620784
+      ],
+      "holm_adjusted_p_two_sided_t_family6": 0.09943783788339956,
+      "holm_adjusted_signflip_p_family6_diagnostic": 0.1025390625,
+      "leave_one_eval_out_max_abs_change": 0.0007078197162988615,
+      "leave_one_eval_out_mean_max": -0.0010403720169600685,
+      "leave_one_eval_out_mean_min": -0.002114752891238837,
+      "leave_one_eval_out_sign_reversal_count": 0,
+      "max": 0.002650542162499958,
+      "mean": -0.00174819173325893,
+      "median": -0.0016755050303526198,
+      "min": -0.010242028328845265,
+      "n": 13,
+      "negative_count": 9,
+      "p_two_sided_t": 0.09095218724625986,
+      "positive_count": 4,
+      "sd_sample": 0.0034296061949661335,
+      "sem": 0.0009512016146614879,
+      "signflip_extreme_counts": {
+        "ge": 7867,
+        "le": 326,
+        "two_sided_abs": 652
+      },
+      "signflip_n_assignments": 8192,
+      "signflip_one_sided_ge_p": 0.9603271484375,
+      "signflip_one_sided_le_p": 0.039794921875,
+      "signflip_two_sided_p": 0.07958984375,
+      "t_stat": -1.8378771716878064,
+      "zero_count": 0
+    },
+    "J_F1_G_pretrained_minus_random": {
+      "bootstrap_replicates": 10000,
+      "bootstrap_seed": 20261222,
+      "ci95_bootstrap_percentile": [
+        0.0028588020793376356,
+        0.005092331812047103
+      ],
+      "ci95_t": [
+        0.002692266939565503,
+        0.005288549845028317
+      ],
+      "full_J_mean": 0.00399040839229691,
+      "holm_adjusted_p_two_sided_t_family6": 0.000132232735869434,
+      "holm_adjusted_signflip_p_family6_diagnostic": 0.00146484375,
+      "leave_one_eval_out_max_abs_change": 0.00036281642220225034,
+      "leave_one_eval_out_mean_max": 0.004320031930952091,
+      "leave_one_eval_out_mean_min": 0.00362759197009466,
+      "leave_one_eval_out_sign_reversal_count": 0,
+      "max": 0.008344205458723912,
+      "mean": 0.00399040839229691,
+      "median": 0.004115350370013555,
+      "min": 3.492592843473922e-05,
+      "n": 13,
+      "negative_count": 0,
+      "p_two_sided_t": 2.2038789311572335e-05,
+      "per_seed_G_random_means": [
+        -0.002485437416630827,
+        -0.0013139852366819637,
+        -0.0015369023843833768,
+        -0.0014188076652214268,
+        -0.0022694598956439073
+      ],
+      "per_seed_J_means": [
+        -0.002485437416630827,
+        -0.0013139852366819637,
+        -0.0015369023843833768,
+        -0.0014188076652214268,
+        -0.0022694598956439073
+      ],
+      "per_seed_J_seed_means": [
+        0.004670927289215436,
+        0.0034994751092665734,
+        0.003722392256967986,
+        0.0036042975378060365,
+        0.004454949768228516
+      ],
+      "positive_count": 13,
+      "sd_sample": 0.0021481953414747633,
+      "seed_leave_one_out_means": [
+        0.003820278668067278,
+        0.004113141713054494,
+        0.0040574124261291405,
+        0.0040869361059196275,
+        0.0038742730483140083
+      ],
+      "seed_leave_one_out_range": [
+        0.003820278668067278,
+        0.004113141713054494
+      ],
+      "seed_leave_one_out_sign_stable": true,
+      "sem": 0.0005958021887230872,
+      "signflip_extreme_counts": {
+        "ge": 1,
+        "le": 8192,
+        "two_sided_abs": 2
+      },
+      "signflip_n_assignments": 8192,
+      "signflip_one_sided_ge_p": 0.0001220703125,
+      "signflip_one_sided_le_p": 1.0,
+      "signflip_two_sided_p": 0.000244140625,
+      "t_stat": 6.697538995029682,
+      "zero_count": 0
+    },
+    "J_F2_G_pretrained_minus_random": {
+      "bootstrap_replicates": 10000,
+      "bootstrap_seed": 20261222,
+      "ci95_bootstrap_percentile": [
+        -0.005279890802146826,
+        -0.0019500830065595947
+      ],
+      "ci95_t": [
+        -0.005367364368254636,
+        -0.0014537541607389163
+      ],
+      "full_J_mean": -0.003410559264496776,
+      "holm_adjusted_p_two_sided_t_family6": 0.010165336411623756,
+      "holm_adjusted_signflip_p_family6_diagnostic": 0.001953125,
+      "leave_one_eval_out_max_abs_change": 0.0007620454729242538,
+      "leave_one_eval_out_mean_max": -0.0026485137915725223,
+      "leave_one_eval_out_mean_min": -0.003743126336191402,
+      "leave_one_eval_out_sign_reversal_count": 0,
+      "max": 0.0005802455958387397,
+      "mean": -0.003410559264496776,
+      "median": -0.0030619913413505737,
+      "min": -0.012555104939587813,
+      "n": 13,
+      "negative_count": 12,
+      "p_two_sided_t": 0.002541334102905939,
+      "per_seed_G_random_means": [
+        -0.0021198919607880347,
+        -0.000271588613746248,
+        -0.0018611588658124076,
+        -0.000672891088192868,
+        -0.002252756965508412
+      ],
+      "per_seed_J_means": [
+        -0.0021198919607880347,
+        -0.000271588613746248,
+        -0.0018611588658124076,
+        -0.000672891088192868,
+        -0.002252756965508412
+      ],
+      "per_seed_J_seed_means": [
+        -0.0027263248025183352,
+        -0.004574628149560122,
+        -0.002985057897493962,
+        -0.004173325675113501,
+        -0.002593459797797958
+      ],
+      "positive_count": 1,
+      "sd_sample": 0.003238167612028659,
+      "seed_leave_one_out_means": [
+        -0.003581617879991386,
+        -0.003119542043230939,
+        -0.003516934606247479,
+        -0.003219867661842594,
+        -0.00361483413117148
+      ],
+      "seed_leave_one_out_range": [
+        -0.00361483413117148,
+        -0.003119542043230939
+      ],
+      "seed_leave_one_out_sign_stable": true,
+      "sem": 0.0008981061049012394,
+      "signflip_extreme_counts": {
+        "ge": 8191,
+        "le": 2,
+        "two_sided_abs": 4
+      },
+      "signflip_n_assignments": 8192,
+      "signflip_one_sided_ge_p": 0.9998779296875,
+      "signflip_one_sided_le_p": 0.000244140625,
+      "signflip_two_sided_p": 0.00048828125,
+      "t_stat": -3.7975014821570774,
+      "zero_count": 0
+    }
+  },
+  "matched_random_attribution": {
+    "F1_vs_R1_J_G": {
+      "bootstrap_replicates": 10000,
+      "bootstrap_seed": 20261222,
+      "ci95_bootstrap_percentile": [
+        0.0028588020793376356,
+        0.005092331812047103
+      ],
+      "ci95_t": [
+        0.002692266939565503,
+        0.005288549845028317
+      ],
+      "full_J_mean": 0.00399040839229691,
+      "holm_adjusted_p_two_sided_t_family6": 0.000132232735869434,
+      "holm_adjusted_signflip_p_family6_diagnostic": 0.00146484375,
+      "leave_one_eval_out_max_abs_change": 0.00036281642220225034,
+      "leave_one_eval_out_mean_max": 0.004320031930952091,
+      "leave_one_eval_out_mean_min": 0.00362759197009466,
+      "leave_one_eval_out_sign_reversal_count": 0,
+      "max": 0.008344205458723912,
+      "mean": 0.00399040839229691,
+      "median": 0.004115350370013555,
+      "min": 3.492592843473922e-05,
+      "n": 13,
+      "negative_count": 0,
+      "p_two_sided_t": 2.2038789311572335e-05,
+      "per_seed_G_random_means": [
+        -0.002485437416630827,
+        -0.0013139852366819637,
+        -0.0015369023843833768,
+        -0.0014188076652214268,
+        -0.0022694598956439073
+      ],
+      "per_seed_J_means": [
+        -0.002485437416630827,
+        -0.0013139852366819637,
+        -0.0015369023843833768,
+        -0.0014188076652214268,
+        -0.0022694598956439073
+      ],
+      "per_seed_J_seed_means": [
+        0.004670927289215436,
+        0.0034994751092665734,
+        0.003722392256967986,
+        0.0036042975378060365,
+        0.004454949768228516
+      ],
+      "positive_count": 13,
+      "sd_sample": 0.0021481953414747633,
+      "seed_leave_one_out_means": [
+        0.003820278668067278,
+        0.004113141713054494,
+        0.0040574124261291405,
+        0.0040869361059196275,
+        0.0038742730483140083
+      ],
+      "seed_leave_one_out_range": [
+        0.003820278668067278,
+        0.004113141713054494
+      ],
+      "seed_leave_one_out_sign_stable": true,
+      "sem": 0.0005958021887230872,
+      "signflip_extreme_counts": {
+        "ge": 1,
+        "le": 8192,
+        "two_sided_abs": 2
+      },
+      "signflip_n_assignments": 8192,
+      "signflip_one_sided_ge_p": 0.0001220703125,
+      "signflip_one_sided_le_p": 1.0,
+      "signflip_two_sided_p": 0.000244140625,
+      "t_stat": 6.697538995029682,
+      "zero_count": 0
+    },
+    "F1_vs_R1_J_I": {
+      "bootstrap_replicates": 10000,
+      "bootstrap_seed": 20261222,
+      "ci95_bootstrap_percentile": [
+        0.002858802079337637,
+        0.0050923318120471035
+      ],
+      "ci95_t": [
+        0.002692266939565503,
+        0.005288549845028317
+      ],
+      "leave_one_eval_out_max_abs_change": 0.00036281642220225034,
+      "leave_one_eval_out_mean_max": 0.004320031930952091,
+      "leave_one_eval_out_mean_min": 0.00362759197009466,
+      "leave_one_eval_out_sign_reversal_count": 0,
+      "max": 0.008344205458723912,
+      "mean": 0.00399040839229691,
+      "median": 0.004115350370013556,
+      "min": 3.4925928434739566e-05,
+      "n": 13,
+      "negative_count": 0,
+      "p_two_sided_t": 2.2038789311572372e-05,
+      "positive_count": 13,
+      "sd_sample": 0.0021481953414747637,
+      "sem": 0.0005958021887230873,
+      "signflip_extreme_counts": {
+        "ge": 1,
+        "le": 8192,
+        "two_sided_abs": 2
+      },
+      "signflip_n_assignments": 8192,
+      "signflip_one_sided_ge_p": 0.0001220703125,
+      "signflip_one_sided_le_p": 1.0,
+      "signflip_two_sided_p": 0.000244140625,
+      "t_stat": 6.697538995029681,
+      "zero_count": 0
+    },
+    "F2_vs_R2_J_G": {
+      "bootstrap_replicates": 10000,
+      "bootstrap_seed": 20261222,
+      "ci95_bootstrap_percentile": [
+        -0.005279890802146826,
+        -0.0019500830065595947
+      ],
+      "ci95_t": [
+        -0.005367364368254636,
+        -0.0014537541607389163
+      ],
+      "full_J_mean": -0.003410559264496776,
+      "holm_adjusted_p_two_sided_t_family6": 0.010165336411623756,
+      "holm_adjusted_signflip_p_family6_diagnostic": 0.001953125,
+      "leave_one_eval_out_max_abs_change": 0.0007620454729242538,
+      "leave_one_eval_out_mean_max": -0.0026485137915725223,
+      "leave_one_eval_out_mean_min": -0.003743126336191402,
+      "leave_one_eval_out_sign_reversal_count": 0,
+      "max": 0.0005802455958387397,
+      "mean": -0.003410559264496776,
+      "median": -0.0030619913413505737,
+      "min": -0.012555104939587813,
+      "n": 13,
+      "negative_count": 12,
+      "p_two_sided_t": 0.002541334102905939,
+      "per_seed_G_random_means": [
+        -0.0021198919607880347,
+        -0.000271588613746248,
+        -0.0018611588658124076,
+        -0.000672891088192868,
+        -0.002252756965508412
+      ],
+      "per_seed_J_means": [
+        -0.0021198919607880347,
+        -0.000271588613746248,
+        -0.0018611588658124076,
+        -0.000672891088192868,
+        -0.002252756965508412
+      ],
+      "per_seed_J_seed_means": [
+        -0.0027263248025183352,
+        -0.004574628149560122,
+        -0.002985057897493962,
+        -0.004173325675113501,
+        -0.002593459797797958
+      ],
+      "positive_count": 1,
+      "sd_sample": 0.003238167612028659,
+      "seed_leave_one_out_means": [
+        -0.003581617879991386,
+        -0.003119542043230939,
+        -0.003516934606247479,
+        -0.003219867661842594,
+        -0.00361483413117148
+      ],
+      "seed_leave_one_out_range": [
+        -0.00361483413117148,
+        -0.003119542043230939
+      ],
+      "seed_leave_one_out_sign_stable": true,
+      "sem": 0.0008981061049012394,
+      "signflip_extreme_counts": {
+        "ge": 8191,
+        "le": 2,
+        "two_sided_abs": 4
+      },
+      "signflip_n_assignments": 8192,
+      "signflip_one_sided_ge_p": 0.9998779296875,
+      "signflip_one_sided_le_p": 0.000244140625,
+      "signflip_two_sided_p": 0.00048828125,
+      "t_stat": -3.7975014821570774,
+      "zero_count": 0
+    },
+    "F2_vs_R2_J_I": {
+      "bootstrap_replicates": 10000,
+      "bootstrap_seed": 20261222,
+      "ci95_bootstrap_percentile": [
+        -0.005279890802146826,
+        -0.0019500830065595947
+      ],
+      "ci95_t": [
+        -0.005367364368254636,
+        -0.0014537541607389163
+      ],
+      "leave_one_eval_out_max_abs_change": 0.0007620454729242538,
+      "leave_one_eval_out_mean_max": -0.0026485137915725223,
+      "leave_one_eval_out_mean_min": -0.003743126336191402,
+      "leave_one_eval_out_sign_reversal_count": 0,
+      "max": 0.0005802455958387399,
+      "mean": -0.003410559264496776,
+      "median": -0.0030619913413505737,
+      "min": -0.012555104939587813,
+      "n": 13,
+      "negative_count": 12,
+      "p_two_sided_t": 0.002541334102905939,
+      "positive_count": 1,
+      "sd_sample": 0.003238167612028659,
+      "sem": 0.0008981061049012394,
+      "signflip_extreme_counts": {
+        "ge": 8191,
+        "le": 2,
+        "two_sided_abs": 4
+      },
+      "signflip_n_assignments": 8192,
+      "signflip_one_sided_ge_p": 0.9998779296875,
+      "signflip_one_sided_le_p": 0.000244140625,
+      "signflip_two_sided_p": 0.00048828125,
+      "t_stat": -3.7975014821570774,
+      "zero_count": 0
+    }
+  },
+  "numerical_closure_addendum": {
+    "file": "R10_NUMERICAL_CLOSURE_ADDENDUM_V1.md",
+    "max_abs_closure": 0.0001373291015625,
+    "max_rel_closure": 2.50190227981212e-15,
+    "original_1e_8_absolute_met": false,
+    "scale_aware_rule_pass": true
+  },
+  "pre_outcome_freeze_commit": "168fb8edad33afd6e9383396147d912bba546a4d",
+  "primary_result": {
+    "bootstrap_replicates": 10000,
+    "bootstrap_seed": 20261222,
+    "ci95_bootstrap_percentile": [
+      0.0030203786658916407,
+      0.005889660117516569
+    ],
+    "ci95_t": [
+      0.0028185892579252678,
+      0.006155023856114857
+    ],
+    "contrast": "I_F1_vs_C1 Arm A B360 N3-N9 common-reference NMSE",
+    "leave_one_eval_out_max_abs_change": 0.0003683482417442393,
+    "leave_one_eval_out_mean_max": 0.004855154798764302,
+    "leave_one_eval_out_mean_min": 0.004175729085893229,
+    "leave_one_eval_out_sign_reversal_count": 0,
+    "max": 0.008219736210542061,
+    "mean": 0.004486806557020062,
+    "median": 0.004924732106976337,
+    "min": 6.662765608919096e-05,
+    "n": 13,
+    "negative_count": 0,
+    "p_two_sided_t": 7.715910927834883e-05,
+    "positive_count": 13,
+    "sd_sample": 0.0027606056512121317,
+    "sem": 0.000765654248213923,
+    "signflip_extreme_counts": {
+      "ge": 1,
+      "le": 8192,
+      "two_sided_abs": 2
+    },
+    "signflip_n_assignments": 8192,
+    "signflip_one_sided_ge_p": 0.0001220703125,
+    "signflip_one_sided_le_p": 1.0,
+    "signflip_two_sided_p": 0.000244140625,
+    "t_stat": 5.860094902479341,
+    "zero_count": 0
+  },
+  "remaining_reviewer_risks": [
+    "Primary F1 allocation interaction is significantly positive (opposite historical negative direction) and all 13 evaluation participants were positive; replication failed directionally (CONTRADICTORY_OPPOSITE_DIRECTION), not a positive replication.",
+    "Absolute predictive validity is INCONCLUSIVE: mean common-reference NMSE is below 1 (C1/F1 ~0.975-0.980) but 95% CIs include/exceed 1 and models do not beat zero/training-mean null predictors.",
+    "Temporal-shift negative control at 60 frames produced a significant negative interaction; the null control did not establish zero interaction and should be scrutinized as a specificity risk.",
+    "Frozen C1-baseline rule only names REFERENCE_ROBUST_NEGATIVE; both F1-vs-C1 and F1-vs-C2 are positive significant and therefore remain labeled REFERENCE_INCONCLUSIVE under the frozen rule, though clearly reference-robust in positive direction.",
+    "F2 secondary matched-random contrast is negative significant, but F1 primary is contradictory; no overall pretraining-specific benefit claim is made.",
+    "External cohort is fragmented/quasi-rest ExperienceSampling, n=13, conditional on frozen 10-participant training core/10 overlapping universes/12 draws; no training-population uncertainty; no SDC or slice-timing correction; Bergen/CWreg provenance limitation.",
+    "B720, S1-only experiment and additional datasets were not executed; R9B pilot all-roles documentation discrepancy resolved by using actual manifests (pilots in training-core, outside evaluation).",
+    "Closure absolute 1e-8 wording reflects historical normalized-target scale; raw-BOLD-scale relative closure is 2.5e-15 and documented in the additive numerical addendum."
+  ],
+  "resume_checkpoint_head": "168fb8edad33afd6e9383396147d912bba546a4d",
+  "schema": "r10-scientific-decision-v1",
+  "scope": "Prospective cross-condition external replication on ExperienceSampling fragmented/quasi-rest recordings (not uninterrupted resting-state); B360 only; N3/N6/N9; 10 LOO training universes; 12 AG(2,3) draws; 13 sealed untouched evaluation participants; participant n=13.",
+  "stage": "ICME-R10",
+  "starting_head": "12559abefedff85a364c05bf10e3a18ac554478b",
+  "status": "COMPLETE_INDEPENDENTLY_VERIFIED",
+  "stop": "STOP after ICME-R10; no R11, exploratory experiments, manuscripts or post-outcome methodology changes.",
+  "temporal_shift_controls": {
+    "30": {
+      "bootstrap_replicates": 10000,
+      "bootstrap_seed": 20261222,
+      "ci95_bootstrap_percentile": [
+        -0.003918828249763629,
+        -0.0003031782542643328
+      ],
+      "ci95_t": [
+        -0.004217778421606337,
+        2.793581589386829e-05
+      ],
+      "leave_one_eval_out_max_abs_change": 0.0005198646721459575,
+      "leave_one_eval_out_mean_max": -0.0016276804245612855,
+      "leave_one_eval_out_mean_min": -0.0026147859750021915,
+      "leave_one_eval_out_sign_reversal_count": 0,
+      "max": 0.00414345476289526,
+      "mean": -0.002094921302856234,
+      "median": -0.0015214156040979255,
+      "min": -0.007701811842395617,
+      "n": 13,
+      "negative_count": 9,
+      "p_two_sided_t": 0.052630055768359565,
+      "positive_count": 4,
+      "sd_sample": 0.0035129544346035628,
+      "sem": 0.0009743182571024426,
+      "signflip_extreme_counts": {
+        "ge": 7972,
+        "le": 221,
+        "two_sided_abs": 442
+      },
+      "signflip_n_assignments": 8192,
+      "signflip_one_sided_ge_p": 0.97314453125,
+      "signflip_one_sided_le_p": 0.0269775390625,
+      "signflip_two_sided_p": 0.053955078125,
+      "t_stat": -2.1501406625453066,
+      "zero_count": 0
+    },
+    "60": {
+      "bootstrap_replicates": 10000,
+      "bootstrap_seed": 20261222,
+      "ci95_bootstrap_percentile": [
+        -0.005493483180694955,
+        -0.0022316289692864894
+      ],
+      "ci95_t": [
+        -0.005754583434579921,
+        -0.0019578599354251663
+      ],
+      "leave_one_eval_out_max_abs_change": 0.0004665409600887846,
+      "leave_one_eval_out_mean_max": -0.0034767502601040483,
+      "leave_one_eval_out_mean_min": -0.004322762645091328,
+      "leave_one_eval_out_sign_reversal_count": 0,
+      "max": 0.0017422698360628707,
+      "mean": -0.003856221685002544,
+      "median": -0.003690577906211678,
+      "min": -0.008409878783784496,
+      "n": 13,
+      "negative_count": 12,
+      "p_two_sided_t": 0.0008269818949569482,
+      "positive_count": 1,
+      "sd_sample": 0.003141454159941825,
+      "sem": 0.0008712826194761464,
+      "signflip_extreme_counts": {
+        "ge": 8186,
+        "le": 7,
+        "two_sided_abs": 14
+      },
+      "signflip_n_assignments": 8192,
+      "signflip_one_sided_ge_p": 0.999267578125,
+      "signflip_one_sided_le_p": 0.0008544921875,
+      "signflip_two_sided_p": 0.001708984375,
+      "t_stat": -4.425913703318304,
+      "zero_count": 0
+    },
+    "note": "Shift30 CI includes zero; shift60 empirical null is negative significant, so the cyclic temporal-shift control does not yield a clean zero interaction; retained as a specificity/reviewer risk without post-outcome methodology change."
+  },
+  "versioned_repair_005": {
+    "file": "R10_REPAIR_RECORD.md",
+    "summary": "Fixed bootstrap percentile resampling indexing (x[boot_idx].mean); original frozen stats/analyze files preserved; point estimates, t/sign-flip/Holm/classifications unchanged."
+  }
+}

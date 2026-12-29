@@ -1,0 +1,11 @@
+# P6-C — Independent Replay Report
+
+Status: **PASS — decision `INDEPENDENT_REPLAY_PASS`**. Independent complete replay of the 10-encoder ×192-allocation ×Arms A/C matrix (3,840 outer fits / 5,760 inner fold partitions / 78,720 Ridge solves-or-equivalent) and independent verification of reused P6-B1 pretrained subsets. Created `2026-12-20T22:16:13Z`. Config SHA-256 `8b756135af0822361abe73dd50dd14c26ed57bc33cdfa0da1755c4820c8e77b8`; freeze SHA-256 `3e5f8d7d0ad1f2d21ef9b1fd90c765d230b95d5e69e37b074c68ad22d914c511`.
+
+- Independent implementation (own target/feature loaders, own numpy Ridge/fixed-df fitter, own metrics/diagnostics and descriptive analysis; no production fitting/scoring oracle) compared all 3840 production random records: scaler max abs `0.000e+00`/`0.000e+00`, coefficients `0.000e+00`, intercepts `0.000e+00`, predictions abs/rel `0.000e+00`/`0.000e+00`, selection curves `0.000e+00`, achieved-df `0.000e+00`, Arm C target rel `6.168e-16`; all 1920/1920 Arm A selected alphas exact; all within frozen tolerances.
+
+- Independent scoring reproduced production metric arrays: max abs `0.000e+00` / max rel `0.000e+00` across 149,760 metric elements; constant/weak diagnostics max abs `0.000e+00` across 34,560 elements. Independent descriptive analysis compared 96 condition groups (G_pretrained, per-seed G_random, J, seed range/SD/LOO, fold/draw/participant consistency, absolute metrics/differences, alpha/df and constant/weak diagnostics) to production analysis with max abs `0.000e+00` / rel `0.000e+00`.
+
+- Reused pretrained subset: verified P6-B1 extraction/scoring/prediction identities (192 P6-C allocations × Arms A/C × F1/F2 = 768 re-scored prediction records; 16 condition groups); independently recomputed evaluator-only common-reference denominators matched P6-B1 and P6-C hashes for all 4 outer universes; re-scored metrics matched P6-B1 scoring arrays (max abs `0.000e+00`) and P6-C reused arrays (max abs `0.000e+00`). No P6-B1 refit performed; P6-B1 private artifacts untouched.
+
+- Failures: 0. Runtime wall `648.538` s with 8 workers (allocated CPU `1.441195` core-h, GPU 0). Scientific interpretation/reporting may proceed only after this PASS; no methodology changes.

@@ -1,0 +1,332 @@
+{
+  "schema": "icme-r20c-frozen-config-v1",
+  "stage": "ICME-R20C",
+  "protocol_version": "V1",
+  "title": "Useful real-data allocation disagreement audit",
+  "branch": "codex/t0-transfer",
+  "starting_head": "cd430dc2d871a18dedddf5a1490299e5c408191f",
+  "status": "FROZEN_BEFORE_NEW_CALCULATIONS_NO_POST_OUTCOME_CHANGE",
+  "scope": "explicitly retrospective, outcome-informed read-only audit of existing authorized artifacts; no fitting/refit, no scoring of raw targets/features, no GPU, no downloads, no development/locked-test access, no manuscript changes; STOP after ICME-R20C",
+  "caps": {
+    "cpu_core_hours_max": 3.0,
+    "max_workers": 8,
+    "ram_gb_max": 64.0,
+    "gpu_hours_max": 0.0,
+    "downloads_bytes_max": 0,
+    "existing_authorized_artifacts_only": true,
+    "no_new_fitting_or_scoring": true,
+    "no_dev_or_test_access": true,
+    "no_manuscript_changes": true
+  },
+  "inference": {
+    "participant_paired_t_ci": "mean +/- t_(0.975, n-1) * sample_sd(ddof=1)/sqrt(n); if sd=0 then CI=[mean,mean], p_t=1 if mean=0 else 0",
+    "signflip": {
+      "two_sided": true,
+      "n_participants_12_assignments": 4096,
+      "n_participants_13_assignments": 8192,
+      "tolerance": 1e-15,
+      "zero_observed_p": 1.0,
+      "role": "assumption-conditional descriptive diagnostic; never a gate"
+    },
+    "bootstrap": {
+      "replicates": 10000,
+      "seed": 20261222,
+      "rng": "numpy.random.default_rng(20261222)",
+      "sampling": "rng.integers(0, n, size=(10000, n))",
+      "one_shared_matrix_per_n_across_all_arms_labels_contrasts_seeds": true,
+      "percentile_ci": [
+        2.5,
+        97.5
+      ],
+      "support_fraction": "fraction of resampled participant means >0 or <0",
+      "preference_tie_rule": "lowest N (N3<N6<N9; P6C two-endpoint N3<N9)",
+      "role": "descriptive conditional on fixed scored arrays/design/seed; not seed uncertainty and not confirmatory"
+    },
+    "multiplicity": "no confirmatory/FWER/selective claim; report all eligible pairs/contrasts/denominators; outcome-dependent eligibility and shared data/folds/seeds make rows dependent"
+  },
+  "p6b1": {
+    "required_endpoints": [
+      3,
+      6,
+      9
+    ],
+    "condition_rows": 432,
+    "trajectories": 144,
+    "all_alloc_useful_trajectories": 22,
+    "eligible_base_groups": [
+      {
+        "group": "primary",
+        "variant": "F1_ordered",
+        "pca_rank": "",
+        "budget": 1440,
+        "arms": [
+          "A",
+          "C",
+          "H"
+        ]
+      },
+      {
+        "group": "primary",
+        "variant": "F2_ordered",
+        "pca_rank": "",
+        "budget": 1440,
+        "arms": [
+          "A",
+          "C",
+          "H"
+        ]
+      },
+      {
+        "group": "bridge26",
+        "variant": "F1_bridge26",
+        "pca_rank": "",
+        "budget": 1440,
+        "arms": [
+          "A",
+          "C"
+        ]
+      },
+      {
+        "group": "bridge26",
+        "variant": "F2_bridge26",
+        "pca_rank": "",
+        "budget": 1440,
+        "arms": [
+          "A",
+          "C"
+        ]
+      }
+    ],
+    "eligible_pair_count": 8,
+    "focus_A_vs_C_B1440_pairs": [
+      "P6B1|primary|F1_ordered|None|B1440|A_vs_C",
+      "P6B1|primary|F2_ordered|None|B1440|A_vs_C",
+      "P6B1|bridge26|F1_bridge26|None|B1440|A_vs_C",
+      "P6B1|bridge26|F2_bridge26|None|B1440|A_vs_C"
+    ],
+    "contrasts": [
+      "G39_x",
+      "G39_y",
+      "Delta39",
+      "G69_x",
+      "G69_y",
+      "Delta69"
+    ],
+    "regret": "R_X_to_Y=(NMSE_Y(pref_X)-NMSE_Y(pref_Y))/NMSE_Y(pref_Y); max over both directions",
+    "loo_fold": "LOO participant and fold-specific/LOFO using 4 existing participant-disjoint outer folds; folds overlap in training participants (6/9 pairwise), descriptive only"
+  },
+  "p6c": {
+    "condition_rows": 96,
+    "random_conditions": 80,
+    "pretrained_reused_duplicate_conditions": 16,
+    "trajectories": 48,
+    "random_trajectories": 40,
+    "pretrained_reused_trajectories": 8,
+    "architectures": [
+      "F1",
+      "F2"
+    ],
+    "random_seeds": [
+      11,
+      23,
+      47,
+      89,
+      137
+    ],
+    "random_encoders": [
+      "F1_random_seed11",
+      "F1_random_seed23",
+      "F1_random_seed47",
+      "F1_random_seed89",
+      "F1_random_seed137",
+      "F2_random_seed11",
+      "F2_random_seed23",
+      "F2_random_seed47",
+      "F2_random_seed89",
+      "F2_random_seed137"
+    ],
+    "pretrained_reused_variants": [
+      "F1_ordered",
+      "F2_ordered"
+    ],
+    "endpoints": [
+      3,
+      9
+    ],
+    "n6_available": false,
+    "budgets": [
+      720,
+      1440
+    ],
+    "arms": [
+      "A",
+      "C"
+    ],
+    "matched_seed_comparison_count": 40,
+    "matched_macro_block_count": 8,
+    "arm_pair_trajectory_count": 24,
+    "all_alloc_useful_pair_count": 19,
+    "useful_strict_reversal_pair_count": 5,
+    "five_useful_b720_reversals": [
+      "random|F1_random_seed11|B720|A_vs_C",
+      "random|F2_random_seed11|B720|A_vs_C",
+      "random|F2_random_seed47|B720|A_vs_C",
+      "random|F2_random_seed89|B720|A_vs_C",
+      "random|F2_random_seed137|B720|A_vs_C"
+    ],
+    "matched_contrasts": [
+      "D3_rand_minus_pre",
+      "D9_rand_minus_pre",
+      "G39_pretrained",
+      "G39_random",
+      "J_seed",
+      "J_macro"
+    ],
+    "scope_note": "two-endpoint N3/N9 only; N6 unavailable; preferences two-label; no direct three-endpoint comparison with P6B1"
+  },
+  "p6d": {
+    "condition_rows": 28,
+    "transductive_rows": 24,
+    "ubm_alternative_rows": 4,
+    "arm": "A",
+    "deployable": false,
+    "role": "denominator/comparability audit only; excluded from deployable readout pairs"
+  },
+  "ds007216": {
+    "new_seeds": [
+      5001,
+      5002,
+      5003,
+      5004,
+      5005,
+      5006,
+      5007,
+      5008,
+      5009,
+      5010,
+      5011,
+      5012,
+      5013,
+      5014,
+      5015,
+      5016,
+      5017,
+      5018,
+      5019,
+      5020,
+      5021,
+      5022,
+      5023,
+      5024,
+      5025,
+      5026,
+      5027,
+      5028,
+      5029,
+      5030
+    ],
+    "existing_cv_only_seeds_kept_separate": [
+      42,
+      1024,
+      3407
+    ],
+    "historical_seed": 20261222,
+    "n_participants": 13,
+    "labels": [
+      "N3",
+      "N6",
+      "N9"
+    ],
+    "contrasts": {
+      "d69": "NMSE_N6 - NMSE_N9 (positive favors N9)",
+      "d36": "NMSE_N3 - NMSE_N6 (positive favors N6)",
+      "G39_identity": "NMSE_N3 - NMSE_N9 = d36 + d69 (positive favors N9)"
+    },
+    "winner_frequencies": [
+      "full preference N3/N6/N9",
+      "pairwise N6_vs_N9",
+      "pairwise N3_vs_N6"
+    ],
+    "historical_anchor": "pilot/transfer/icme_r16a/FIG1_F1_ALLOC_CURVES.csv orig Arm A rows; boot_pref_stability N9=0.9128",
+    "existing_nested_0_of_9_preserved_separately": true
+  },
+  "audit_checks": {
+    "shared_participants_targets_budgets_preprocessing_normalization_readout_gate": true,
+    "pca_eligibility": {
+      "rows": 108,
+      "trajectories": 36,
+      "ranks": [
+        64,
+        128
+      ],
+      "arm": "A",
+      "all_useful_trajectories": 4,
+      "all_useful_condition_rows": 12,
+      "eligible_pair_count": 0
+    },
+    "duplicates": {
+      "duplicate_conditions": 16,
+      "duplicate_trajectories": 8,
+      "duplicate_useful_conditions": 13,
+      "unique_conditions": 540,
+      "unique_useful_conditions": 228
+    },
+    "condition_rows_total": 556,
+    "useful_condition_rows_total": 241,
+    "by_source": {
+      "P6B1": 432,
+      "P6C": 96,
+      "P6D": 28
+    },
+    "useful_by_source": {
+      "P6B1": 146,
+      "P6C": 90,
+      "P6D": 5
+    },
+    "by_budget": {
+      "360": 144,
+      "720": 206,
+      "1440": 206
+    },
+    "useful_by_budget": {
+      "360": 17,
+      "720": 100,
+      "1440": 124
+    },
+    "by_N": {
+      "3": 206,
+      "6": 144,
+      "9": 206
+    },
+    "useful_by_N": {
+      "3": 78,
+      "6": 62,
+      "9": 101
+    }
+  },
+  "scripts": [
+    "pilot/transfer/icme_r20c/r20c_useful_disagreement_audit.py"
+  ],
+  "outputs": [
+    "R20C_RESULTS.json",
+    "R20C_P6B1_PAIR_AUDIT.csv",
+    "R20C_P6B1_CONTRASTS.csv",
+    "R20C_P6C_ENDPOINT_COMPARISONS.csv",
+    "R20C_P6C_MACRO_COMPARISONS.csv",
+    "R20C_P6C_PAIR_AUDIT.csv",
+    "R20C_P6C_PAIR_CONTRASTS.csv",
+    "R20C_P6C_FIVE_USEFUL_REVERSALS.csv",
+    "R20C_DS007216_PER_SEED.csv",
+    "R20C_DS007216_SUMMARY.json",
+    "R20C_ELIGIBILITY_AUDIT.json",
+    "R20C_CLAIM_MATRIX.csv",
+    "R20C_MANUSCRIPT_TABLES.md",
+    "R20C_RESOURCE_LEDGER.json",
+    "R20C_INDEPENDENT_VERIFICATION_RECEIPT.json",
+    "R20C_FINAL_REPORT.md"
+  ],
+  "require_independent_verification": true,
+  "commit_push_public_safe_results": true,
+  "verify_remote_head": true,
+  "explicit_stop_after": "ICME-R20C"
+}

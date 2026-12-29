@@ -1,0 +1,645 @@
+{
+  "created_utc": "2026-12-22T07:17:40Z",
+  "n_pass": 3,
+  "n_records": 3,
+  "records": {
+    "multiclarid_pilot_A": {
+      "all_pass": true,
+      "atlas_coverage": {
+        "every_map_ge1_valid_voxel": true,
+        "median_ge_0.5": true,
+        "median_positive_weight_coverage": 1.0,
+        "min_coverage": 0.9932676994458753
+      },
+      "composite_transform_point_check": {
+        "all_close_1e-5": true,
+        "max_abs_error": 0.0
+      },
+      "epi_to_t1_qc": {
+        "acceptance_note": "versioned repair: dense whole-image NMI rejected for EPI->T1 due skull/contrast/background mismatch; acceptance uses brain-mask Dice + affine plausibility; dense NMI retained descriptively",
+        "affine_info": {
+          "final_metric": -0.37330719504813054,
+          "iterations": 6,
+          "metric": "mi",
+          "sampling": 0.2,
+          "seed": 20261222,
+          "stop": "RegularStepGradientDescentOptimizerv4: Gradient magnitude tolerance met after 5 iterations. Gradient magnitude (6.85259e-05) is less than gradient magnitude tolerance (0.0001)."
+        },
+        "all_pass": true,
+        "brain_mask_dice": 0.6535417921059844,
+        "checks": {
+          "affine_det_in_0.25_4": true,
+          "affine_rotation_lt_45deg": true,
+          "affine_translation_lt_100mm": true,
+          "brain_mask_dice_ge_0.35": true
+        },
+        "nmi_final_descriptive": 0.1942423610073158,
+        "nmi_pre_identity_descriptive": 0.250040021491419,
+        "plausibility": {
+          "affine_determinant": 0.30683205101250766,
+          "affine_matrix": [
+            [
+              0.8260498932040732,
+              0.02306805493246877,
+              0.04287975979013024
+            ],
+            [
+              0.024911309874642806,
+              0.7494829602170965,
+              -0.18058828875939217
+            ],
+            [
+              -0.029839626622623763,
+              -0.06260477575498688,
+              0.5095174373841975
+            ]
+          ],
+          "affine_polar_rotation_matrix": [
+            [
+              0.998419605805902,
+              0.005413061084687337,
+              0.055937371336879246
+            ],
+            [
+              -0.00011556378521602323,
+              0.9955460606435983,
+              -0.09427633733882729
+            ],
+            [
+              -0.0561985532500439,
+              0.09412087922828966,
+              0.9939733309832288
+            ]
+          ],
+          "affine_rotation_deg": 6.295537717236118,
+          "affine_singular_values": [
+            0.8372223453482858,
+            0.7936940288975334,
+            0.4617498882271349
+          ],
+          "affine_translation_mm": 36.00419116163103
+        },
+        "rigid_info": {
+          "final_metric": -0.5334192975380015,
+          "iterations": 8,
+          "metric": "mi",
+          "sampling": 0.2,
+          "seed": 20261222,
+          "stop": "RegularStepGradientDescentOptimizerv4: Gradient magnitude tolerance met after 7 iterations. Gradient magnitude (9.64734e-05) is less than gradient magnitude tolerance (0.0001)."
+        }
+      },
+      "mean_epi_sha256": "0f132109599575ff0a99f81141823e3ce400b5f86b8156f46a2fb6c2224c829b",
+      "motion_corrected_sha256": "d1e8dd266dfee74a5cf66a088df4d4cc8dee11d4b0ad1170777c3bf8f1377b84",
+      "motion_qc": {
+        "all_pass": true,
+        "checks": {
+          "all_transforms_finite": true,
+          "at_least_95pct_no_degradation": true,
+          "max_rotation_lt_10deg": true,
+          "max_translation_lt_10mm": true
+        },
+        "elapsed_seconds": 349.55971336364746,
+        "finite": true,
+        "fraction_volumes_corr_not_degraded_gt_0.02": 1.0,
+        "max_rotation_deg": 1.0002845633231932,
+        "max_translation_mm": 0.29427942577583044,
+        "n_volumes": 300
+      },
+      "pdw_present": true,
+      "public_alias": "multiclarid_pilot_A",
+      "qc_overlay_files_private": [
+        "qc_t1_mni_overlay_private.png",
+        "qc_mean_epi_mni_overlay_private.png"
+      ],
+      "roi_extraction": {
+        "aligned_bold_sha256": "98fafabe827ca6d4e28e178f6a1fe5c1c9495459a0cebef3bc2028bd10b921f7",
+        "aligned_path_private": "bold_mni_difumo64_crop_private.npy",
+        "aligned_shape": [
+          71,
+          89,
+          62,
+          300
+        ],
+        "crop_bbox": [
+          [
+            13,
+            83
+          ],
+          [
+            13,
+            101
+          ],
+          [
+            20,
+            81
+          ]
+        ],
+        "finite": true,
+        "max": 205627968.0,
+        "min": 84384120.0,
+        "shape": [
+          300,
+          64
+        ],
+        "std_max": 1151535.8095726809,
+        "std_min": 239585.40026559625,
+        "target_path_private": "difumo64_targets_private.npy",
+        "targets_sha256": "077afcadeaa446e9dce1fcd135e1756d1cb5a90b451a7edd8b771e3f086a4996",
+        "zero_variance_rois": 0
+      },
+      "t1_sha256": "f224431dd23ec6b5c39b22a46176e8937f280d0aee63bf80ce9f2bb933554a42",
+      "t1_to_mni_qc": {
+        "all_pass": true,
+        "brain_mask_dice": 0.8254307697032988,
+        "checks": {
+          "affine_det_in_0.25_4": true,
+          "affine_rotation_lt_45deg": true,
+          "affine_translation_lt_100mm": true,
+          "brain_mask_dice_ge_0.35": true,
+          "bspline_jacobian_min_gt_0.1": true,
+          "bspline_max_disp_le_20mm": true,
+          "nmi_final_ge_affine_minus_1e-4": true,
+          "nmi_final_gt_pre": true
+        },
+        "nmi_affine": 0.24338975315370362,
+        "nmi_final": 0.26006451952721704,
+        "nmi_pre_identity": 0.05716422609731382,
+        "plausibility": {
+          "affine_determinant": 0.8624144678549217,
+          "affine_matrix": [
+            [
+              1.0733546153413858,
+              0.017435733277526393,
+              -0.028073648737801542
+            ],
+            [
+              0.012922162861768761,
+              0.9009936125346945,
+              0.17717847314228083
+            ],
+            [
+              0.049291070538884034,
+              -0.22610663942456286,
+              0.8459685959343993
+            ]
+          ],
+          "affine_polar_rotation_matrix": [
+            [
+              0.9991435464124268,
+              0.0075992666273478615,
+              -0.04067462119215148
+            ],
+            [
+              0.0017554448992466408,
+              0.9743215123460656,
+              0.2251544114444164
+            ],
+            [
+              0.04134116683893007,
+              -0.22503297919727733,
+              0.9734737110975281
+            ]
+          ],
+          "affine_rotation_deg": 13.227451237130651,
+          "affine_singular_values": [
+            1.0753079132170011,
+            0.9331482004719224,
+            0.8594736548331645
+          ],
+          "affine_translation_mm": 59.23927561394738,
+          "bspline_jacobian_det_max": 1.3877550558271843,
+          "bspline_jacobian_det_min": 0.46305229075589727,
+          "bspline_jacobian_points_checked": 1872,
+          "bspline_max_displacement_mm": 17.683697686028843
+        }
+      },
+      "wall_seconds": 469.09173560142517
+    },
+    "multiclarid_pilot_B": {
+      "all_pass": true,
+      "atlas_coverage": {
+        "every_map_ge1_valid_voxel": true,
+        "median_ge_0.5": true,
+        "median_positive_weight_coverage": 1.0,
+        "min_coverage": 1.0
+      },
+      "composite_transform_point_check": {
+        "all_close_1e-5": true,
+        "max_abs_error": 0.0
+      },
+      "epi_to_t1_qc": {
+        "acceptance_note": "versioned repair: dense whole-image NMI rejected for EPI->T1 due skull/contrast/background mismatch; acceptance uses brain-mask Dice + affine plausibility; dense NMI retained descriptively",
+        "affine_info": {
+          "final_metric": -0.42030491833052125,
+          "iterations": 8,
+          "metric": "mi",
+          "sampling": 0.2,
+          "seed": 20261222,
+          "stop": "RegularStepGradientDescentOptimizerv4: Gradient magnitude tolerance met after 7 iterations. Gradient magnitude (9.48718e-05) is less than gradient magnitude tolerance (0.0001)."
+        },
+        "all_pass": true,
+        "brain_mask_dice": 0.7063393269294984,
+        "checks": {
+          "affine_det_in_0.25_4": true,
+          "affine_rotation_lt_45deg": true,
+          "affine_translation_lt_100mm": true,
+          "brain_mask_dice_ge_0.35": true
+        },
+        "nmi_final_descriptive": 0.20901154730437563,
+        "nmi_pre_identity_descriptive": 0.22851698735788326,
+        "plausibility": {
+          "affine_determinant": 0.3416809998476957,
+          "affine_matrix": [
+            [
+              0.8142633355899915,
+              0.0013163983211720342,
+              -0.005130992121641586
+            ],
+            [
+              0.019603893166321752,
+              0.7708408294480177,
+              -0.33586029588560895
+            ],
+            [
+              -0.01322759656538542,
+              0.15127653131760263,
+              0.4785721084874112
+            ]
+          ],
+          "affine_polar_rotation_matrix": [
+            [
+              0.99993009619505,
+              -0.0068021052512655476,
+              0.009671302265402276
+            ],
+            [
+              0.00985056540863417,
+              0.9316582146523402,
+              -0.36320233676553226
+            ],
+            [
+              -0.006539807679763053,
+              0.3632722153357779,
+              0.9316600927809174
+            ]
+          ],
+          "affine_rotation_deg": 21.31056950457604,
+          "affine_singular_values": [
+            0.8478111622285914,
+            0.810085223093593,
+            0.49749759876914074
+          ],
+          "affine_translation_mm": 36.60009138140398
+        },
+        "rigid_info": {
+          "final_metric": -0.5554372563352983,
+          "iterations": 11,
+          "metric": "mi",
+          "sampling": 0.2,
+          "seed": 20261222,
+          "stop": "RegularStepGradientDescentOptimizerv4: Gradient magnitude tolerance met after 10 iterations. Gradient magnitude (2.20497e-05) is less than gradient magnitude tolerance (0.0001)."
+        }
+      },
+      "mean_epi_sha256": "60ae34fb8b2996dbf7f4e6e84c69003b4ade1a1a1e201ae7f5e6b5cd4f327119",
+      "motion_corrected_sha256": "c21e02bd21dc063335391b3ab3b2582a4a3c55098fd78166691179219ff20fbf",
+      "motion_qc": {
+        "all_pass": true,
+        "checks": {
+          "all_transforms_finite": true,
+          "at_least_95pct_no_degradation": true,
+          "max_rotation_lt_10deg": true,
+          "max_translation_lt_10mm": true
+        },
+        "elapsed_seconds": 731.2984020709991,
+        "finite": true,
+        "fraction_volumes_corr_not_degraded_gt_0.02": 1.0,
+        "max_rotation_deg": 1.2051533290066023,
+        "max_translation_mm": 0.4196094524155604,
+        "n_volumes": 300
+      },
+      "pdw_present": true,
+      "public_alias": "multiclarid_pilot_B",
+      "qc_overlay_files_private": [
+        "qc_t1_mni_overlay_private.png",
+        "qc_mean_epi_mni_overlay_private.png"
+      ],
+      "roi_extraction": {
+        "aligned_bold_sha256": "233ab17951b811c5541ce6fc4d9da0494f6f783cde80e58924e10a05591684b0",
+        "aligned_path_private": "bold_mni_difumo64_crop_private.npy",
+        "aligned_shape": [
+          71,
+          89,
+          62,
+          300
+        ],
+        "crop_bbox": [
+          [
+            13,
+            83
+          ],
+          [
+            13,
+            101
+          ],
+          [
+            20,
+            81
+          ]
+        ],
+        "finite": true,
+        "max": 202371488.0,
+        "min": 77622928.0,
+        "shape": [
+          300,
+          64
+        ],
+        "std_max": 996677.3494571811,
+        "std_min": 158527.2646838551,
+        "target_path_private": "difumo64_targets_private.npy",
+        "targets_sha256": "53cc3fc4e0b530d2ab2b3aac7fa1359d5760bd5719c7ddc883735702e521d91c",
+        "zero_variance_rois": 0
+      },
+      "t1_sha256": "2adcb1b4e28b196283248eebf42fcf06ac9fa19c63bec4ea658d7e34eb607aac",
+      "t1_to_mni_qc": {
+        "all_pass": true,
+        "brain_mask_dice": 0.781648418036112,
+        "checks": {
+          "affine_det_in_0.25_4": true,
+          "affine_rotation_lt_45deg": true,
+          "affine_translation_lt_100mm": true,
+          "brain_mask_dice_ge_0.35": true,
+          "bspline_jacobian_min_gt_0.1": true,
+          "bspline_max_disp_le_20mm": true,
+          "nmi_final_ge_affine_minus_1e-4": true,
+          "nmi_final_gt_pre": true
+        },
+        "nmi_affine": 0.2545217178783835,
+        "nmi_final": 0.25675970565496015,
+        "nmi_pre_identity": 0.07234086262751184,
+        "plausibility": {
+          "affine_determinant": 0.7990342750243304,
+          "affine_matrix": [
+            [
+              0.9467345071009223,
+              -0.00685428705778723,
+              0.007327260841986172
+            ],
+            [
+              0.07132413590360434,
+              0.9174481278575087,
+              0.21655754726961748
+            ],
+            [
+              -0.03934789203322678,
+              -0.3232706691121005,
+              0.8429742777928896
+            ]
+          ],
+          "affine_polar_rotation_matrix": [
+            [
+              0.9989201294227138,
+              -0.044820195456470965,
+              0.012236221367434783
+            ],
+            [
+              0.03926662243882832,
+              0.9552165247781924,
+              0.2932908507828351
+            ],
+            [
+              -0.024833594108698884,
+              -0.2924936595379743,
+              0.9559449522507706
+            ]
+          ],
+          "affine_rotation_deg": 17.245969351657166,
+          "affine_singular_values": [
+            1.008291487230212,
+            0.9269217872082376,
+            0.8549411442918641
+          ],
+          "affine_translation_mm": 51.07870567950089,
+          "bspline_jacobian_det_max": 1.1452780930362843,
+          "bspline_jacobian_det_min": 0.7922264302061939,
+          "bspline_jacobian_points_checked": 1872,
+          "bspline_max_displacement_mm": 6.614607747467672
+        }
+      },
+      "wall_seconds": 1297.690688610077
+    },
+    "multiclarid_pilot_C": {
+      "all_pass": true,
+      "atlas_coverage": {
+        "every_map_ge1_valid_voxel": true,
+        "median_ge_0.5": true,
+        "median_positive_weight_coverage": 1.0,
+        "min_coverage": 1.0
+      },
+      "composite_transform_point_check": {
+        "all_close_1e-5": true,
+        "max_abs_error": 0.0
+      },
+      "epi_to_t1_qc": {
+        "acceptance_note": "versioned repair: dense whole-image NMI rejected for EPI->T1 due skull/contrast/background mismatch; acceptance uses brain-mask Dice + affine plausibility; dense NMI retained descriptively",
+        "affine_info": {
+          "final_metric": -0.4034785381673322,
+          "iterations": 20,
+          "metric": "mi",
+          "sampling": 0.2,
+          "seed": 20261222,
+          "stop": "RegularStepGradientDescentOptimizerv4: Gradient magnitude tolerance met after 19 iterations. Gradient magnitude (9.22896e-05) is less than gradient magnitude tolerance (0.0001)."
+        },
+        "all_pass": true,
+        "brain_mask_dice": 0.6239048980068008,
+        "checks": {
+          "affine_det_in_0.25_4": true,
+          "affine_rotation_lt_45deg": true,
+          "affine_translation_lt_100mm": true,
+          "brain_mask_dice_ge_0.35": true
+        },
+        "nmi_final_descriptive": 0.1926567531640072,
+        "nmi_pre_identity_descriptive": 0.23163921372029422,
+        "plausibility": {
+          "affine_determinant": 0.33075480812956465,
+          "affine_matrix": [
+            [
+              0.8105818921899862,
+              0.0012363576240577176,
+              -0.0016538597614949955
+            ],
+            [
+              0.002723047917348576,
+              0.7339448290591993,
+              -0.40102361688969584
+            ],
+            [
+              -0.01680960318342644,
+              0.13979387692522804,
+              0.47960437058272004
+            ]
+          ],
+          "affine_polar_rotation_matrix": [
+            [
+              0.9999267937472938,
+              0.00486810113432953,
+              0.011077397600678423
+            ],
+            [
+              6.284398515094772e-05,
+              0.9133945424847296,
+              -0.4070754301229024
+            ],
+            [
+              -0.012099718876532113,
+              0.40704632580390376,
+              0.913327370362156
+            ]
+          ],
+          "affine_rotation_deg": 24.03112732116618,
+          "affine_singular_values": [
+            0.8470222325768211,
+            0.8104196302427951,
+            0.4818383958126426
+          ],
+          "affine_translation_mm": 34.447969583553494
+        },
+        "rigid_info": {
+          "final_metric": -0.5626746605765857,
+          "iterations": 14,
+          "metric": "mi",
+          "sampling": 0.2,
+          "seed": 20261222,
+          "stop": "RegularStepGradientDescentOptimizerv4: Gradient magnitude tolerance met after 13 iterations. Gradient magnitude (2.89523e-05) is less than gradient magnitude tolerance (0.0001)."
+        }
+      },
+      "mean_epi_sha256": "0c5b7cde8ad72deb7ceeba85acd6eeefbaee9825907bf6dbd08f3fc2bd93ae3b",
+      "motion_corrected_sha256": "52f6951c5c877617e1efe977946a0476c38084b2e423bea576aaf02f08db4ed0",
+      "motion_qc": {
+        "all_pass": true,
+        "checks": {
+          "all_transforms_finite": true,
+          "at_least_95pct_no_degradation": true,
+          "max_rotation_lt_10deg": true,
+          "max_translation_lt_10mm": true
+        },
+        "elapsed_seconds": 760.4862694740295,
+        "finite": true,
+        "fraction_volumes_corr_not_degraded_gt_0.02": 1.0,
+        "max_rotation_deg": 0.9553534650935089,
+        "max_translation_mm": 1.001343993219624,
+        "n_volumes": 300
+      },
+      "pdw_present": true,
+      "public_alias": "multiclarid_pilot_C",
+      "qc_overlay_files_private": [
+        "qc_t1_mni_overlay_private.png",
+        "qc_mean_epi_mni_overlay_private.png"
+      ],
+      "roi_extraction": {
+        "aligned_bold_sha256": "28cb4ccdf2458628aecb3ede8d1cf48f91200398d1a3b3b34b87a542661ea0b2",
+        "aligned_path_private": "bold_mni_difumo64_crop_private.npy",
+        "aligned_shape": [
+          71,
+          89,
+          62,
+          300
+        ],
+        "crop_bbox": [
+          [
+            13,
+            83
+          ],
+          [
+            13,
+            101
+          ],
+          [
+            20,
+            81
+          ]
+        ],
+        "finite": true,
+        "max": 180828704.0,
+        "min": 66055960.0,
+        "shape": [
+          300,
+          64
+        ],
+        "std_max": 1094699.0696112975,
+        "std_min": 185759.81231246324,
+        "target_path_private": "difumo64_targets_private.npy",
+        "targets_sha256": "7995d764d51e3054ba829760a3d0cfcc2b745f4102a84122ff2ac92a8703d235",
+        "zero_variance_rois": 0
+      },
+      "t1_sha256": "a3719d1bd4e4ff02bf2ddd5d36e6e02824dfbe9df59c1cab45b5ab60fb15f2a6",
+      "t1_to_mni_qc": {
+        "all_pass": true,
+        "brain_mask_dice": 0.8357348484561147,
+        "checks": {
+          "affine_det_in_0.25_4": true,
+          "affine_rotation_lt_45deg": true,
+          "affine_translation_lt_100mm": true,
+          "brain_mask_dice_ge_0.35": true,
+          "bspline_jacobian_min_gt_0.1": true,
+          "bspline_max_disp_le_20mm": true,
+          "nmi_final_ge_affine_minus_1e-4": true,
+          "nmi_final_gt_pre": true
+        },
+        "nmi_affine": 0.24816761296005818,
+        "nmi_final": 0.26032450792681866,
+        "nmi_pre_identity": 0.05277236231177579,
+        "plausibility": {
+          "affine_determinant": 0.7990009306519604,
+          "affine_matrix": [
+            [
+              0.9658547342999392,
+              0.03566030729334556,
+              -0.029506971272833592
+            ],
+            [
+              -0.008488748959248137,
+              0.9349225099667933,
+              0.22204478598688498
+            ],
+            [
+              0.029610512542453456,
+              -0.29013175101372685,
+              0.814566689302548
+            ]
+          ],
+          "affine_polar_rotation_matrix": [
+            [
+              0.9991845912298994,
+              0.026539211616346876,
+              -0.030427337963101167
+            ],
+            [
+              -0.016916200535801933,
+              0.9594555675341359,
+              0.28135183682922893
+            ],
+            [
+              0.03666053475019894,
+              -0.28060770512323985,
+              0.9591221616756116
+            ]
+          ],
+          "affine_rotation_deg": 16.48760384164917,
+          "affine_singular_values": [
+            0.9859406671129889,
+            0.9617208783298605,
+            0.8426504565731203
+          ],
+          "affine_translation_mm": 63.63514997997485,
+          "bspline_jacobian_det_max": 1.0910750058834249,
+          "bspline_jacobian_det_min": 0.8792104910072509,
+          "bspline_jacobian_points_checked": 1872,
+          "bspline_max_displacement_mm": 5.969059913104394
+        }
+      },
+      "wall_seconds": 1416.4952175617218
+    }
+  },
+  "runtime_wall_seconds": 3183.277641773224,
+  "schema": "icme-r8-multiclarid-registration-summary-v1"
+}

@@ -1,0 +1,86 @@
+# ICME-R10 Prospective External Scientific Replication Protocol — Version 1.0 (FROZEN BEFORE SEALED EVALUATION ACCESS)
+
+**Stage:** ICME-R10. **Starting verified HEAD:** `12559abefedff85a364c05bf10e3a18ac554478b` on `codex/t0-transfer`, PR #3.
+**Dataset:** OpenNeuro `ds007216` v1.2.0, commit `b39a218f49dc980913abcb28a841987014b07832`, DOI `10.18112/openneuro.ds007216.v1.2.0`, **CC0**.
+**Framing:** prospective **cross-condition external extension using fragmented/quasi-rest ExperienceSampling recordings**; **not** uninterrupted resting-state replication. GradCPT, S1-only experiments, B720, additional datasets and author contact are prohibited.
+
+This file and `R10_FROZEN_CONFIG.json` are frozen and hashed before opening any sealed evaluation EEG, target, feature or prediction value. All R9B files/caches are read-only; prior frozen artifacts and decisions are preserved. Only training-core technical smokes and synthetic fixtures were used before this freeze.
+
+## 1. R9B contract/manifest audit and role disclosure
+
+- R9B public freeze and Amendments V1–V3 manifest hashes are verified unchanged.
+- Frozen B360 pool: **23 eligible participants** = **10 training-core** + **13 untouched evaluation**; duplicate processed-signal hashes 0.
+- **Documentation discrepancy recorded, not silently repaired:** `FINAL_R9B_REPORT.md` contains the phrase that pilots were excluded "from evaluation and all roles." The frozen R9B protocol §2/§5 and the frozen private eligibility/sealed/allocation manifests assign both public technical-pilot aliases (`ds007216_pilot_A/B`) to the 10-participant training-core pool and neither to the 13-participant untouched-evaluation set. R10 uses the actual frozen manifests unchanged and keeps both pilots outside evaluation. No R9B artifact was modified.
+- Ten overlapping leave-one-core-out training universes (each 9 training-core participants), 12 AG(2,3) pair-balanced draws per universe, N3/N6/N9 = 3/6/9 participants × 120/60/40 frames = 360 frames each; single universal allocation manifest for all representations. Support intervals are centered 120-frame sub-blocks of each participant's longest contiguous valid span. All 23 B360 supports have length 120; B720 is not used.
+
+## 2. Frozen input, unit and history contract
+
+- Standard-19 ordered channels exactly `Fp1,Fp2,F7,F3,Fz,F4,F8,T7,C3,Cz,C4,T8,P7,P3,Pz,P4,P8,O1,O2`.
+- Input is the R9B verified released `Bergen_CWreg` derivative at 200 Hz, 19 channels, µV (`eeg200_19ch_uv_private.npy`). No additional resampling is applied in R10 (200 Hz cache already verified in R9B).
+- Apply the frozen P6-A1 Track-A full-record high-pass `mne.filter.filter_data(eeg.astype(float64), 200.0, 0.5, None)` to match historical C1/C2/F1/F2/R1/R2 preprocessing; then form 16-s histories with the P6-A1 inclusive 3201-sample mean-centering convention (`centered_windows`), retaining the 3200 samples of `[t_k−3200, t_k)` at 200 Hz. Sample `t_k` enters the centering mean only. No cross-run concatenation.
+- Targets: frozen R9B **residualized DiFuMo-64** target rows at the participant's frozen B360 support (120 frames × 64 ROIs). Nuisance design is the frozen R9B per-run 33-column matrix (probe/response/transition HRF basis + 24 motion + 3 trend); no data-dependent refit/tuning in R10.
+- Every representation/arm/N/draw/universe uses the same participant's single selected run and same 120-frame evaluation support. Evaluation targets never enter fitting, standardization, alpha/complexity selection, PCA, reference variance or feature normalization.
+
+## 3. Frozen representations and checkpoints
+
+All extraction is target-free and uses verified existing local assets/dependencies (no downloads/installs/training/fine-tuning).
+
+| Rep | Identity | Dimension | Source/contract |
+|---|---|---:|---|
+| C1 | Ordered band power | 380 | P6-A1 `p6a1_conventional.extract_c1`: four chronological 4-s blocks × 19 channels × 5 Welch log bands `[0.5–4,4–8,8–13,13–30,30–45] Hz`, float64 Welch/log then float32 |
+| C2 | Ordered band power + log-Euclidean covariance | 1140 | C1 380 concatenated with 4 × 190 upper-triangle `LedoitWolf` covariance matrix-log vectors (off-diagonal ×√2), float64 then float32 |
+| F1 | Frozen pretrained CBraMod | 800 | Official CBraMod revision `b9e961003214326972c567eff390e75b0287e32a`, checkpoint SHA-256 `0792cb808c14e6b7a2bb2ce1dff379bc47bc54c49a779825bdfeb33bf8157178` (19,775,842 B), loaded-state SHA `077f9978…`; `proj_out=Identity`, eval, no grad, input µV/100, shaped (B,19,16,200), CUDA autocast fp16, batch16, channel mean then four chronological 4-patch means → 4×200 |
+| F2 | Frozen pretrained LaBraM-Base | 800 | Official source contract revision `c431221e6cfd23dbfa9950e0180682fb322b0548`, `modeling_finetune.py` SHA `7b3514c9…`, README SHA `e5f410f3…`, checkpoint SHA `7c50583826afac76c4ab18f43d958df40496c8229accc09ed6a227c9bb57c37c` (96,612,769 B), loaded-state/F02 fingerprints verified; `labram_base_patch200_200(num_classes=0,use_mean_pooling=False,init_values=0.1)`, eval/no grad, input µV/100, official standard_1020 `input_chans=[0]+[vocab.index(ch)+1]`, CUDA autocast fp16, batch8, channel mean then four chronological 4-patch means → 4×200 |
+| R1 | Architecture-matched fully random CBraMod | 800 | Same official architecture/source/tokenizer/pooling; construction under frozen seeds `[11,23,47,89,137]` in exact order `random.seed; numpy.random.seed; torch.manual_seed; torch.cuda.manual_seed_all`; no checkpoint/torch.load/tokenizer leakage; pretrained-vs-random provenance flags explicit; state fingerprints frozen from P6-C: 11 `c565ab58…`, 23 `bc349fd0…`, 47 `6be5425b…`, 89 `459bbaf6…`, 137 `475e5c43…` |
+| R2 | Architecture-matched fully random LaBraM-Base | 800 | Same as R1 for LaBraM, five historical seeds; no VQ-NSP tokenizer checkpoint loaded/instantiated; state fingerprints 11 `c5355b04…`, 23 `5eff0ccc…`, 47 `4732f948…`, 89 `03e2854b…`, 137 `98a1e9e7…` |
+
+R1 is required; R2 is included after preflight/resource verification (GPU cost negligible relative to caps; both architectures already qualified in P6-C and synthetic smoke passes). No representation selection by predictive performance. Random seeds are repeated initialization controls, not participants; seeds are averaged within participant before participant-level inference.
+
+## 4. Allocation, readout and metrics
+
+- B360 only: N3/N6/N9 = 120/60/40 frames/participant; 360 total allocated frames per condition. Allocations are exactly the frozen R9B `R9B_ALLOCATION_MANIFEST_PRIVATE.json` B360 manifest: 10 universes × 12 AG(2,3) draws × 3 allocations = 360 states; identical across representations/arms/seeds; participant-disjoint from evaluation.
+- Inner selection: deterministic 3-fold participant-disjoint nested folds over the allocated participants only, independent of representation/arms. Frozen seed payload: `r10-inner3|20261222|<universe>|<pipe-joined sorted allocated participant IDs>`, SHA-256 first 8 bytes big-endian uint64 → `numpy.random.default_rng` → permutation of `0..N−1`; three contiguous validation chunks of length N/3; remaining 2N/3 fit. Inner fit rows 240/validation rows 120 for every N. Tie rule: lowest numeric normalized alpha.
+- **Arm A (primary):** multi-output Ridge `sklearn` semantics `solver=svd, fit_intercept=True`, `alpha_actual=alpha_normalized*n_fit`; 13-point extended normalized alpha grid `1e-7…1e5`; fold-local train-only StandardScaler-equivalent mean/ddof=0 scale with zero-variance scale=1; float64 after feature-cache cast; inner mean over validation participants/ROI-macro normalized MSE scaled by inner-fit target variance; outer refit on all 360 allocated rows.
+- **Arm H (prespecified sensitivity):** same Arm A inner curves restricted to the historical 11-point grid `1e-7…1e3`; outer refit at selected historical alpha, no new inner fits.
+- **Arm C (prespecified matched-complexity control):** fixed effective df `rho=0.01` of `n_fit` via 300-step bisection on outer fitting-partition standardized singular values only; no inner selection; intercept excluded from df.
+- Primary metric: **common-reference NMSE** per evaluation participant/universe/draw/N/arm = mean over 64 ROIs of `MSE_roi / Var_{u,r}`, where `Var_{u,r}` is evaluator-only training-core variance (ddof=0) over the nine universe outer-fit participants' full 120-frame B360 supports (1080 frames), never evaluation variance and never used in fitting/selection. Participant condition value = mean over universes and draws. Secondary metrics: raw MSE, Pearson r (per ROI over 120 frames; constant prediction → r=0), evaluation-mean R², bias, prediction variance, target variance, calibration slope/intercept, and NMSE decomposition `MSE=(mu_y−mu_p)^2+(sd_y−sd_p)^2+2(sd_y sd_p−cov)` (historical R5 convention, closure verified ≤1e-8 per scan/ROI).
+- Null predictors reported for every primary condition: zero predictor and training-core full-support ROI mean predictor. Mean predictor and zero predictor evaluated on the same 13 sealed participants/common reference.
+
+## 5. Hypotheses, estimands, inference and multiplicity
+
+- For representation r, Arm a, metric: `G_r(a) = NMSE_r(a,N3) − NMSE_r(a,N9)`. `I_r(a; ref) = G_r(a) − G_ref(a)`. Primary metric NMSE is lower-is-better; positive G means N3 worse than N9; negative I means representation r has a more negative N3−N9 difference than the reference (relatively larger N9/participant-diversity advantage). For secondary r/R² metrics the same subtraction is reported with explicit higher-is-better orientation.
+- **Primary contrast:** `I_F1(Arm A, ref=C1)` at B360 N3−N9 on common-reference NMSE, participant n=13.
+- **Key secondary contrasts (prespecified family of 6):** `I_C2(C1)`, `I_F2(C1)`, `I_F1(C2)`, `I_F2(C2)`, `J_F1=G_F1−mean_seed G_R1`, `J_F2=G_F2−mean_seed G_R2` at Arm A B360 N3−N9. Holm–Bonferroni adjustment across these six two-sided paired-t p-values; unadjusted and Holm q reported.
+- **Inference hierarchy:** evaluation participant is the independent unit (n=13). Training universes, draws, frames, ROIs and random seeds never inflate n. Participant-level value = average over 10 universes and 12 draws; random representation = mean over five seeds **within participant first**.
+- **Primary inferential procedure:** two-sided paired t-test on 13 participant-level contrast values, α=0.05; report 95% t CI, mean, median, sign counts, min/max, sample SD. Exact two-sided sign-flip over all 2^13=8192 sign assignments is reported as an assumption-light diagnostic. Percentile bootstrap 95% CI uses 10,000 participant resamples with seed 20261222 (common resampling matrix). Paired-t assumes approximately symmetric/normal participant-level contrasts; sign-flip assumes symmetric null; neither claims training-population uncertainty.
+- Conditional training uncertainty: per-universe effects (10 leave-one-training-core-out universes) and leave-one-universe-out means/ranges are reported descriptively; evaluation leave-one-participant-out directional stability is computed for every primary/key secondary contrast. These are not independent training-cohort replicates and do not quantify uncertainty across new training populations.
+- Complete pairwise contrasts among all 14 individual representations (C1,C2,F1,F2, five R1 seeds, five R2 seeds) are reported for Arm A/H/C B360 N3−N9, N3−N6, N6−N9 (NMSE primary; r/R² also Arm A). N6 sensitivity is reported for every reporting representation. These are descriptive no multiplicity claims except the six key secondary contrasts.
+- Matched-random attribution: `J_G = G_pretrained − mean_seed(G_random)`; paired within participant; also `J_I = I_pretrained(C1) − mean_seed I_random(C1)`, per-seed J_seed, leave-one-seed-out J, all seeds reported, no seed selection. `J_G<0` means pretrained has a more negative N3−N9 allocation gain than matched random.
+
+### Predeclared classification rules
+
+1. **Implementation correctness:** `PASS` only after fresh independent verification; otherwise `TECHNICALLY_INVALID`.
+2. **Absolute predictive validity** (Arm A B360, primary F1 and baseline C1, N3 and N9): `SUPPORTED` only if all four conditions have mean common-ref NMSE <1.0, 95% t CI upper <1.0, and paired model-minus-null difference <0 with 95% t CI upper <0 versus **both** zero and training-mean predictors; `INCONCLUSIVE` if some evidence (mean<1 or beats a null) but not all; else `NOT_SUPPORTED`.
+3. **Representation-dependent allocation replication** (primary F1 vs C1): `SUPPORTED` if mean<0, 95% t CI upper<0, two-sided paired-t p<0.05, ≥9/13 negative participants and zero leave-one-eval-out sign reversals; `CONTRADICTORY_OPPOSITE_DIRECTION` if mean>0, 95% t CI lower>0, p<0.05 and ≥9/13 positive; otherwise `INCONCLUSIVE`.
+4. **C1 baseline dependence:** compare F1 vs C1 and F1 vs C2; `REFERENCE_ROBUST_NEGATIVE` if both are negative significant (p<0.05, CI upper<0); `C1_REFERENCE_DEPENDENT` if exactly one is significant or means have opposite signs; else `REFERENCE_INCONCLUSIVE`.
+5. **Pretraining-specific attribution:** F1 primary (vs R1 mean seed) classified `SUPPORTED_PRETRAINING_SPECIFIC_ALLOCATION_GAIN` only if J_G mean<0, 95% t CI upper<0, p<0.05, ≥9/13 negative participants, zero leave-one-eval-out reversals and all five leave-one-seed-out J means negative; opposite direction p<0.05 with ≥9/13 positive → `CONTRADICTORY_OPPOSITE_DIRECTION`; else `INCONCLUSIVE`. F2 vs R2 reported separately as secondary with the same rule; overall attribution label follows primary F1 and never implies F2 without its direct support.
+6. **Cross-condition limitations** are always reported: fragmented/quasi-rest not resting-state, conditional training cohort, n=13, no SDC/slice-timing, Bergen/CWreg provenance.
+
+## 6. Mandatory robustness controls
+
+1. **Within-run temporal-shift negative controls:** two prespecified cyclic shifts of EEG-derived support-frame features by K=30 and K=60 frames (60 s and 120 s) within each participant's 120-frame support: `shifted[j]=original[(j−K) mod 120]`; targets, supports, allocations, arms and participant roles unchanged; training and evaluation features both shifted; Arm A executed for all 14 representations/10 universes/12 draws/N3/N6/N9. Verify permutation bijection, single within-run/support boundary wrap, unchanged support/frame counts, no train/test contamination, and features actually change; report empirical null interactions and J descriptively. No threshold tuning or timing/hyperparameter selection from null results.
+2. **ES period composition and nuisance audit:** compute probe/response/transition/fixation-only frame and history fractions by role, support, and every N3/N6/N9 allocation; audit residual task structure via frozen nuisance design cross-universe nuisance-only OLS prediction of residualized and raw targets (common-reference NMSE/R²/r), and in-sample raw nuisance R²/orthogonality across participants. Descriptive only.
+3. **Prediction variance, calibration and NMSE decomposition:** report prediction/target variance, shrinkage slope/intercept, signed bias, bias²/scale/correlation NMSE components and closure for every representation/arm/N; decompose primary F1−C1 interaction into additive NMSE components.
+4. **C1/C2 reference sensitivity and matched-random attribution:** report G and I against both C1 and C2 for every reporting representation; J_G/J_I, per-seed and seed-leave-one-out diagnostics for F1/R1 and F2/R2.
+5. **Participant/LOO:** primary and key secondary participant-level effects with leave-one-evaluation-participant-out direction stability; per-training-universe (each core omitted once) effects and leave-one-universe-out means/ranges for influence; no participant identifiers in public artifacts.
+
+## 7. Resource plan and stop rules
+
+Caps (cumulative R10): max 2 concurrent A6000 GPUs; aggregate GPU ≤12 GPU-h; CPU ≤150 core-h; RAM ≤64 GB; max 8 concurrent CPU workers; additional private storage ≤30 GB; no new participant payload, no new checkpoint downloads/installs, reuse qualified local checkpoints/dependencies. Preflight: GPU extraction smoke measured 9–19 s per job; projected all-extraction GPU ≈0.1 GPU-h and CPU feature extraction ≈0.1 core-h; readout+shift matrix ≤35 conservative CPU-h; private predictions/features/cache projected ≤15 GB; observed smoke RSS <4 GB. Ledger records all stages and failures; if any cap is threatened, stop and report rather than omit mandatory controls. No R11, exploratory experiments, manuscript drafting or post-outcome methodology changes.
+
+## 8. Freeze checklist (all verified before sealed access)
+
+- [x] R9B freeze/amendments/manifests audited; counts 23/10/13; pilots outside evaluation; B360-only; 10 universes/12 AG(2,3) draws/identical allocations/common 120-frame evaluation support.
+- [x] C1/C2/F1/F2/R1/R2 source, checkpoint, units, channel order, scaling, pooling and finite deterministic smoke verified on synthetic fixtures/training-core only.
+- [x] Arm A/H/C readout reproduced from verified P6-B1 primitives; independent sklearn Ridge parity, fixed-df, metric closure, isolation and statistical helper synthetic tests pass.
+- [x] Negative controls/statistical procedures/classification/resource plan frozen and hashed; pre-outcome public-safe commit/push completed before any sealed evaluation signal/feature/target value access.

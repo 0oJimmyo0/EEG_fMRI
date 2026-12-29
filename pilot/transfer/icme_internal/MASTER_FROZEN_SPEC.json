@@ -1,0 +1,329 @@
+{
+  "authorization_boundaries": {
+    "authorized": "Tasks E1-E7 sequential execution; new CPU Ridge fitting for E4 using existing verified discovery caches ONLY",
+    "data_scope": "existing NeuroBOLT training-role discovery data: 12 participants, 15 scans, existing features, predictions, targets, caches; P5 public-safe aggregates only",
+    "prohibited": [
+      "development/locked-test access",
+      "external datasets",
+      "new feature extraction",
+      "neural training/fine-tuning",
+      "GPU",
+      "containers",
+      "new checkpoints",
+      "downloads",
+      "shared-environment modifications",
+      "removing existing caches/historical artifacts",
+      "literature review",
+      "manuscript drafting",
+      "research-direction selection"
+    ],
+    "resource_caps": {
+      "count_failed_attempts_and_verification": true,
+      "cpu_cores_max": 16,
+      "cumulative_cpu_core_hours_max": 64,
+      "downloads": 0,
+      "gpu_hours": 0,
+      "incremental_private_storage_bytes_max": 10000000000,
+      "ram_gb_max": 64
+    }
+  },
+  "central_question": "Under a fixed paired-observation budget, how does participant diversity affect prediction performance across representation pipelines?",
+  "e1_e7_checklist": [
+    {
+      "deliverables": [
+        "CONSOLIDATED_RESULTS.csv"
+      ],
+      "evidence": [],
+      "status": "PENDING",
+      "task": "E1",
+      "title": "Consolidate existing experimental evidence"
+    },
+    {
+      "deliverables": [
+        "ERROR_DECOMPOSITION.csv",
+        "METRIC_AGREEMENT.csv"
+      ],
+      "evidence": [],
+      "status": "PENDING",
+      "task": "E2",
+      "title": "Prediction-error decomposition"
+    },
+    {
+      "deliverables": [
+        "PARTICIPANT_ROBUSTNESS.csv"
+      ],
+      "evidence": [],
+      "status": "PENDING",
+      "task": "E3",
+      "title": "Statistical robustness"
+    },
+    {
+      "deliverables": [
+        "TEMPORAL_BLOCK_RESULTS.csv"
+      ],
+      "evidence": [
+        "ICME_R2B_R4_E4_FROZEN_CONFIG.json",
+        "ICME_R2B_R4_E4_ALLOCATIONS.json"
+      ],
+      "status": "FROZEN_MANIFEST_QUALIFICATION_PENDING",
+      "task": "E4",
+      "title": "New matched-temporal-block experiment"
+    },
+    {
+      "deliverables": [
+        "READOUT_ROBUSTNESS.csv"
+      ],
+      "evidence": [],
+      "status": "PENDING",
+      "task": "E5",
+      "title": "Readout and dimensionality robustness"
+    },
+    {
+      "deliverables": [
+        "ALLOCATION_EFFICIENCY.csv"
+      ],
+      "evidence": [],
+      "status": "PENDING",
+      "task": "E6",
+      "title": "Practical allocation-efficiency analysis"
+    },
+    {
+      "deliverables": [
+        "figures",
+        "tables",
+        "REVIEWER_CHECKLIST_UPDATED.md",
+        "CLAIM_EVIDENCE_MATRIX.md",
+        "RESOURCE_LEDGER.md",
+        "verification receipt"
+      ],
+      "evidence": [],
+      "status": "PENDING",
+      "task": "E7",
+      "title": "Independent verification and publication-ready results"
+    }
+  ],
+  "frozen_date_utc": "2026-12-21",
+  "frozen_e4": {
+    "config_path": "pilot/transfer/icme_internal/ICME_R2B_R4_E4_FROZEN_CONFIG.json",
+    "config_sha256": "7a9aed3054d9188ddd19ae1f08c1a9124e30e7adb2ce94cc7917e0860fe9c5e3",
+    "entry_counts": {
+      "condition_A": 48,
+      "condition_B": 48,
+      "condition_C": 48
+    },
+    "public_manifest_path": "pilot/transfer/icme_internal/ICME_R2B_R4_E4_ALLOCATIONS.json",
+    "public_manifest_sha256": "17184cc752cac0f672ed276eb2448e1511d8db7371a5ad29a942199331ec8264"
+  },
+  "governance": {
+    "commit_push_public_safe_milestones_incrementally": true,
+    "mandatory_skills": [
+      "source-driven-development",
+      "verification-before-completion",
+      "systematic-debugging"
+    ],
+    "memory_update_required_after_milestones": true,
+    "stop_rule": "stop after E1-E7 complete or genuinely blocked; continue independent work around blockers; never bypass failed methodological gates",
+    "verification_rule": "no completion claims without fresh verification evidence; failed attempts preserved and counted"
+  },
+  "numerical_tolerances": {
+    "achieved_df_max_abs": 1e-08,
+    "alpha_normalized_max_rel": 1e-07,
+    "arm_c_target_df_max_rel": 1e-06,
+    "coefficient_max_abs": 1e-06,
+    "intercept_max_abs": 1e-08,
+    "metric_abs_tol": 1e-08,
+    "observation_count_equality": "exact integer 720",
+    "prediction_max_abs": 1e-05,
+    "prediction_max_rel": 1e-05,
+    "public_summary_abs_tol": 1e-10,
+    "scaler_mean_max_abs": 1e-10,
+    "scaler_scale_max_abs": 1e-10,
+    "selected_alpha": "exact equality",
+    "selection_curve_max_abs": 1e-06,
+    "source": "P6-B1 frozen verification tolerances reused without relaxation",
+    "temporal_overlap": "exact zero 16-s history overlap; minimum frame difference 8 = ceil(3200/420)"
+  },
+  "private_input_manifest": {
+    "committed": false,
+    "contents": "logical private bindings only; no private paths/hashes in public artifacts",
+    "path_label": "ICME_INTERNAL_PRIVATE_ROOT/input_manifest_private.json"
+  },
+  "public_input_manifest": {
+    "pilot/transfer/icme_r0/ICME_R0_VERIFICATION_RECEIPT.json": {
+      "bytes": 39651,
+      "sha256": "f1420786dbf3f662d040f57884f86b764cdaec5b2aca27e938fe916f4a93dae6"
+    },
+    "pilot/transfer/icme_r2a/ICME_R2A_INDEPENDENT_VERIFICATION_RECEIPT.json": {
+      "bytes": 26737,
+      "sha256": "635eca28b32e977a90e3ce45395e0dab3a059741001cd0483f9b46ded978bf8f"
+    },
+    "pilot/transfer/p2/P2_RESULTS.json": {
+      "bytes": 364046,
+      "sha256": "85c55bd8169e828baaa960e24bcf36040eea574e97d13b9cf667b3ba5baf1ee4"
+    },
+    "pilot/transfer/p3/P3_RESULTS.json": {
+      "bytes": 1383154,
+      "sha256": "15b6ed67d168b5c6ce2b99991c7b2737d2a7b913730404bdb2454aa2a3342643"
+    },
+    "pilot/transfer/p4/P4B_BRIDGE_RESULTS.json": {
+      "bytes": 59236,
+      "sha256": "d144f86c323a86750fe00a2787bafc2adc2e5241da93cdc242ae98f441e954c1"
+    },
+    "pilot/transfer/p5/P5B1_RESULTS.json": {
+      "bytes": 189989,
+      "sha256": "84de14a59e140e3094f6ac7a1fdef358670bbfefa45138399502f56dd4497488"
+    },
+    "pilot/transfer/p6/p6b0/P6B0_ALLOCATION_MANIFEST.json": {
+      "bytes": 864915,
+      "sha256": "692ff8d12b58274d1e4c2ac905ab1c0bd8f951e79edae36676e0f6f7ae44215b"
+    },
+    "pilot/transfer/p6/p6b0/P6B0_FROZEN_CONFIG.json": {
+      "bytes": 44658,
+      "sha256": "3ef118584accb3e46152afc2d6a12351edb150bb0a41ce3a47529c476f3bab92"
+    },
+    "pilot/transfer/p6/p6b1/P6B1_FULL_CACHE_VERIFICATION_RECEIPT.json": {
+      "bytes": 4098,
+      "sha256": "fe14ed0f3e9206a818ff480f087366932022eac5dd27b7a4f58ae6b5649ab496"
+    },
+    "pilot/transfer/p6/p6b1/P6B1_FULL_CONFIG.json": {
+      "bytes": 11356,
+      "sha256": "dac7aff7f8cedd6f83179c22afea812b41244ee72402c37817695ea522c25859"
+    },
+    "pilot/transfer/p6/p6b1/P6B1_FULL_EXECUTION_RECEIPT.json": {
+      "bytes": 11729,
+      "sha256": "930707abdbfc30bec944eb6130e52b6cd501f903adabb566f0fc2290f42019d0"
+    },
+    "pilot/transfer/p6/p6b1/P6B1_FULL_PILOT_VERIFICATION_RECEIPT.json": {
+      "bytes": 3701,
+      "sha256": "ce5d043674d0ffc6e7033625668ead00cf3a2f5bd60f7d0607be7e5d231080a5"
+    },
+    "pilot/transfer/p6/p6b1/P6B1_IMPLEMENTATION_VERIFICATION_RECEIPT.json": {
+      "bytes": 2739,
+      "sha256": "87126a9626e7904444dff20fae9511ad14b676d9a1714c0aadba60ba58ec0111"
+    },
+    "pilot/transfer/p6/p6b1/P6B1_INDEPENDENT_REPLAY_RECEIPT.json": {
+      "bytes": 10654,
+      "sha256": "a491abf68db3ad080bc3db91f1c9f8c31a9fe4efeffaa8b2a4ab36ae052853ec"
+    },
+    "pilot/transfer/p6/p6b1/P6B1_SCIENTIFIC_RESULTS.json": {
+      "bytes": 3590646,
+      "sha256": "a7f2b44cedba3e4fa786a40f18e9072d08cec35a9dbf86c26d83571c2cb48528"
+    },
+    "pilot/transfer/p6/p6b1/p6b1_common.py": {
+      "bytes": 23885,
+      "sha256": "89cf8588ed2e38f8ba7121cb1c8248a713e7e88caea79afe2a240bbb85a43f22"
+    },
+    "pilot/transfer/p6/p6b1/p6b1_fitting.py": {
+      "bytes": 32203,
+      "sha256": "690e3366eeee060c010549e84a490d63414399c8c0958ba2fff8faf500f20008"
+    },
+    "pilot/transfer/p6/p6b1/p6b1_full_common.py": {
+      "bytes": 33963,
+      "sha256": "3fce3229a3a66aca514b000282d39b09cb8a4f3bad1de10a31d3dd20e23b6dc7"
+    },
+    "pilot/transfer/p6/p6b1/p6b1_targets.py": {
+      "bytes": 7660,
+      "sha256": "aafc323d1ad67e21429afea3930975f953876f31a68c58dd830929b739e51163"
+    },
+    "pilot/transfer/p6/p6c/P6C_INDEPENDENT_REPLAY_RECEIPT.json": {
+      "bytes": 3136,
+      "sha256": "c8c33f978fbaf0291fde487a0076245460e570604dd418042fd5d49b48f7bff4"
+    },
+    "pilot/transfer/p6/p6c/P6C_SCIENTIFIC_RESULTS.json": {
+      "bytes": 4855457,
+      "sha256": "ba1c01759fe5ac18285fa163ffd221818f830de8e3719ef6ddc27c6e1defd856"
+    },
+    "pilot/transfer/p6/p6d/P6DA_GEOMETRY_RESULTS.json": {
+      "bytes": 25164011,
+      "sha256": "83374de62c340b710af9a180282c318c5e7fcbac1cbf5b07f65746db42bd0fa1"
+    },
+    "pilot/transfer/p6/p6d/P6DA_INDEPENDENT_REPLAY_RECEIPT.json": {
+      "bytes": 5587,
+      "sha256": "8d891da864863fe49507c3014d0e66eb95d4ac18b3e329eb9002fe44356b4514"
+    },
+    "pilot/transfer/p6/p6d/P6DA_INTERVENTION_RESULTS.json": {
+      "bytes": 4277358,
+      "sha256": "18f1322fca3087b746c4f3f9b048192df354324d83a05d10fe93f2725f08aa2c"
+    }
+  },
+  "recovered_historical_contracts": {
+    "common": {
+      "allocation": "B360/B720/B1440 x N3/N6/N9 exact equal observation counts; N3/N6/N9 frames per participant B/N; balanced BIBD N3 12-draw; common-quantile contiguous segments; no concatenation across segments/scans",
+      "cohort": "12 NeuroBOLT discovery participants / 15 training-role scans; 4 participant-grouped outer folds (3 held participants each)",
+      "estimands": "G_r(b)=NMSE_r(N3)-NMSE_r(N9); I_r(b)=G_r(b)-G_C1(b); J=G_pretrained-mean_seed(G_random); negative I means smaller diversity benefit relative to C1",
+      "readout": "multi-output Ridge solver=svd fit_intercept=True; alpha_actual=alpha_normalized*n_fit; train-only StandardScaler ddof=0 zero-variance scale=1; Arm A extended 13-point nested alpha; Arm H historical 11-point sensitivity; Arm C fixed effective df rho=0.01; PCA64/128 train-only sensitivity",
+      "scoring": "common-reference participant-macro ROI-macro NMSE; Var_{fold,r} evaluator-only ddof=0 from all scans of 9 outer-fit participants full 501 support; secondary raw_mse, pearson_r, r2_eval, bias, prediction_variance, target_variance",
+      "support": "501 contiguous frames support indices 33..533 (0-based) / aligned target rows 41..541; TR 2.1 s; 16-s pre-trigger window 3200 samples at 200 Hz; four 4-s ordered bins"
+    },
+    "missing_or_incompatible_cells": [
+      "C2 conventional bundle (19ch/26ch) and M1/M2 are absent from P2/P3/P4-B0/P5 (only P6 stages); never pool across contracts",
+      "P2/P3/P4-B0/P5 use 26ch historical bridge preprocessing; P6 primary uses 19ch ordered Track-A contracts; P6-B1 also has separate 26ch bridge and global/PCA contracts",
+      "P3 has no B360, N6, M1/M2, C2 bundle; P4-B0 is only B360 26ch bridge on 120-frame support; P5 has no N6/B360 and locked-test private predictions unavailable",
+      "P6-C has only F1/F2 random controls (no M1/M2 random encoders); F3/F4 blocked",
+      "E4 adds new matched-temporal-block conditions only at B720 for C1/C2/F1/F2; not a substitute for P6-B1 cross-budget evidence"
+    ],
+    "sources": {
+      "ICME-R0": {
+        "checklist": "pilot/transfer/icme_r0/REVIEWER_CHECKLIST.md",
+        "verification": "205 checks / 0 failures"
+      },
+      "ICME-R2A": {
+        "status": "technical qualification complete; external technical blockers preserved (EEG reference Unknown, dummy-volume provenance, preprocessing artifact parameters, no fieldmaps/fMRIPrep/license, physio inconsistency)",
+        "verification": "106 checks / 0 failures"
+      },
+      "P2": {
+        "contract": "26ch historical bridge (band_power 520, CBraMod/LaBraM 800, random_cbramod); budgets 720/1440; N3/N6/N9; p2b threefold selected alpha and p2c balanced sampling; fixed-alpha sensitivity",
+        "path": "pilot/transfer/p2/P2_RESULTS.json"
+      },
+      "P3": {
+        "contract": "26ch bridge band_power vs pretrained CBraMod; B720/B1440 N3/N9; placements anchor/fullsup; policies random/bibd; arms A_selected_alpha/B_fixed_alpha_10/C_selected_complexity/C_fixed_complexity; 32 cells",
+        "path": "pilot/transfer/p3/P3_RESULTS.json"
+      },
+      "P4-B0": {
+        "contract": "same-cohort B360 discovery budget-transport bridge on 120-frame support; band_power vs pretrained CBraMod; arms A/C; external NATVIEW P4-B1 blocked/0 eligible; P4-R infeasible; P4-S0 NO-GO",
+        "path": "pilot/transfer/p4/P4B_BRIDGE_RESULTS.json"
+      },
+      "P5": {
+        "contract": "locked-test one-shot confirmatory 26ch bridge; EXPOSED/unavailable; public-safe aggregates only; no private access",
+        "path": "pilot/transfer/p5/P5B1_RESULTS.json"
+      },
+      "P6-B1": {
+        "contract": "primary 19ch ordered C1/C2/F1/F2/M1/M2; global 19ch C1/C2/F1/F2/M1; PCA64/128 primary ordered; historical 26ch bridge C1/C2/F1/F2; arms A/H/C; B360/B720/B1440 x N3/N6/N9; 432 condition groups / 207 contrasts",
+        "path": "pilot/transfer/p6/p6b1/P6B1_SCIENTIFIC_RESULTS.json"
+      },
+      "P6-C": {
+        "contract": "architecture-matched random downstream encoders F1/F2 x seeds 11,23,47,89,137; pretrained reused; budgets B1440/B720 N3/N9 arms A/C; 96 condition groups; J definition",
+        "path": "pilot/transfer/p6/p6c/P6C_SCIENTIFIC_RESULTS.json"
+      },
+      "P6-D": {
+        "contract": "descriptive geometry/readout diagnostics (effective rank, ESS, standardization, alpha boundaries) and transductive/UBM-alternative interventions; 28 intervention groups; no causal/confirmatory claim",
+        "path": "pilot/transfer/p6/p6d/P6DA_*_RESULTS.json"
+      }
+    }
+  },
+  "resource_plan": {
+    "cores_used": 1,
+    "count_failed_attempts_and_verification": true,
+    "estimated_e4_independent_replay_cpu_core_hours": "0.2-1.0",
+    "estimated_e4_production_cpu_core_hours": "0.2-1.0",
+    "estimated_incremental_private_storage_bytes": "0.8-1.5e9 including predictions/receipts/attempts",
+    "estimated_other_tasks_cpu_core_hours": "0.2-1.5",
+    "estimated_public_artifacts_bytes": "< 100e6",
+    "gpu": 0,
+    "quota_check_required_before_writes": true
+  },
+  "schema": "icme-r2b-r4-master-frozen-spec-v1",
+  "stage": "ICME-R2B-R4",
+  "starting_state": {
+    "branch": "codex/t0-transfer",
+    "development": "CLOSED",
+    "former_locked_test": "EXPOSED_AND_UNAVAILABLE; P5 COMMITTED PUBLIC-SAFE AGGREGATES ONLY",
+    "icme_r2a_status": "ACCEPTED_COMPLETE_ALL_EXTERNAL_TECHNICAL_BLOCKERS_PRESERVED",
+    "pr": 3,
+    "repository": "https://github.com/0oJimmyo0/EEG_fMRI",
+    "starting_head": "aeeb2e766e05f65a35a1e7976021d4f282fb30ff",
+    "worktree": "authorized .work/t0-transfer"
+  },
+  "target_venue": "IEEE ICME 2027",
+  "title": "More Subjects or More Samples? Representation-Dependent Supervision Allocation for EEG-to-fMRI Prediction \u2014 Complete Internal Experimental Evidence Package"
+}

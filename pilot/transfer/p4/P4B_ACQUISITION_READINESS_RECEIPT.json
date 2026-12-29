@@ -1,0 +1,216 @@
+{
+  "atlas": {
+    "assets": {
+      "2mm/maps.nii.gz": {
+        "bytes": 2247088,
+        "sha256": "c16cd4d84d648be1d6c09719def825fc0028d852b4302e2e4784739f3ee0f0f5"
+      },
+      "3mm/maps.nii.gz": {
+        "bytes": 1726795,
+        "sha256": "5dfc063e7d50104cdb88585afe437c808dc3d90a32987b8837409badbc90c634"
+      },
+      "labels_64_dictionary.csv": {
+        "bytes": 6737,
+        "sha256": "0e1d2822391f7916f72e118061fb108a98e3dd6f92e0d4a285a39a0d1e30cd3a"
+      }
+    },
+    "label_order_digest": "4dfb892b76d3564ae72f39788dfc2d59d0952a3336ffc0089c94cd51664ea443",
+    "maps_affine_2mm": true,
+    "maps_shape": [
+      104,
+      123,
+      104,
+      64
+    ],
+    "matches_release_roi_order": true,
+    "total_asset_bytes": 3980620
+  },
+  "authorization_scope": {
+    "confirmation_reference": "P4-A source audit/read-only prior ACM MM authorization records; this P4-B prompt authorization; no NEMAR license override",
+    "dataset": "NATVIEW task-rest only",
+    "nitrc_registration_and_noncommercial_use_confirmed": true,
+    "no_acmmm_modification": true,
+    "no_gpu_jobs_launched": true,
+    "no_neural_training": true,
+    "no_other_dataset_acquisition": true,
+    "provider": "NITRC/FCP-INDI original provider processed/raw manifests"
+  },
+  "base_commit": "83878798a331ecc1b341440f5cb80c53700420e5",
+  "branch": "codex/t0-transfer",
+  "caps": {
+    "a6000_gpu_hours": 0.5,
+    "cpu_core_hours": 24.0,
+    "new_checkpoints": 0,
+    "peak_storage_bytes_decimal": 25000000000,
+    "transfer_bytes_decimal": 6500000000
+  },
+  "checkpoints": {
+    "cbramod": {
+      "bytes": 19775842,
+      "checkpoint_path": "/panfs/accrepfs.vampire/data/neurogroup/mingyangjiang/EEGxPlore/eeg-fmri/.work/weights/cbramod/pretrained_weights.pth",
+      "checkpoint_sha256": "0792cb808c14e6b7a2bb2ce1dff379bc47bc54c49a779825bdfeb33bf8157178",
+      "source_clean_for_model_code": true,
+      "source_revision": "b9e961003214326972c567eff390e75b0287e32a"
+    },
+    "labram": {
+      "bytes": 96612769,
+      "checkpoint_path": "/panfs/accrepfs.vampire/data/neurogroup/mingyangjiang/EEGxPlore/eeg-fmri/LaBraM/checkpoints/labram-base.pth",
+      "checkpoint_sha256": "7c50583826afac76c4ab18f43d958df40496c8229accc09ed6a227c9bb57c37c",
+      "source_clean_for_model_code": true,
+      "source_revision": "c431221e6cfd23dbfa9950e0180682fb322b0548"
+    }
+  },
+  "checks": {
+    "all_passed": true,
+    "allowlist_shape": {
+      "bytes": 4808204848,
+      "objects": 436,
+      "passed": true
+    },
+    "atlas_pin": {
+      "label_order_digest": "4dfb892b76d3564ae72f39788dfc2d59d0952a3336ffc0089c94cd51664ea443",
+      "passed": true
+    },
+    "checkpoint_pin": {
+      "cbramod": "0792cb808c14e6b7a2bb2ce1dff379bc47bc54c49a779825bdfeb33bf8157178",
+      "labram": "7c50583826afac76c4ab18f43d958df40496c8229accc09ed6a227c9bb57c37c",
+      "passed": true
+    },
+    "environment_pin": {
+      "nilearn": "0.12.1",
+      "p3_env_clean": true,
+      "passed": true
+    },
+    "masker_smoke": {
+      "passed": true,
+      "shape": [
+        8,
+        64
+      ],
+      "wall_seconds": 1.603
+    },
+    "provider_head_revalidation": {
+      "bytes": 4808204848,
+      "mismatches": 0,
+      "object_count": 436,
+      "status": "PASS"
+    },
+    "py_compile": {
+      "files": [
+        "pilot/transfer/p4/p4b_b1_verify.py",
+        "pilot/transfer/p4/p4b_acquire.py"
+      ],
+      "passed": true
+    },
+    "storage_headroom": {
+      "passed": true
+    }
+  },
+  "code_sha256": {
+    "pilot/transfer/p4/p4b_acquire.py": "f461df088ab274aff8b7aa9b5a4752845d5774912c04e30ce389c6c899abd2a3",
+    "pilot/transfer/p4/p4b_b1_verify.py": "2491542d4e0ccc148fd35e362b506cb8d8d3deb1ec75a1ed65a1237aa1e90e9e"
+  },
+  "config_sha256": {
+    "pilot/transfer/p4/P4B_B1_ENVIRONMENT_ATLAS_PIN.md": "f4763b2944e904111acf2756b1198b265facbfd78a54b786fdb56ebb455b37e3",
+    "pilot/transfer/p4/P4B_CONFIG.json": "52d58f82ca30da91accd8b15407262c7a2677c298c65be8810e927434ab4e5d8",
+    "pilot/transfer/p4/P4B_PROTOCOL_AMENDMENT_V1.md": "b4115101128dc836a48f41aa0ae9ce3e08dadc9177911fd5bf1be8b6613e23cf",
+    "pilot/transfer/p4/P4B_SOURCE_AUDIT.md": "60367c7447476b3d637f13c6ed6efcfe39ff666771c2a193b5dab31a03d63e41",
+    "pilot/transfer/p4/P4B_STATISTICAL_AMENDMENT.md": "ed15e797588c2994c3b25471864f3aa2205c1d6afdd0c9625ea85e6dec72bae8"
+  },
+  "created_utc": "2026-12-18T06:52:55.350172+00:00",
+  "created_utc_epoch": 1797576775.3501885,
+  "environment": {
+    "interpreter": "/panfs/accrepfs.vampire/data/neurogroup/mingyangjiang/EEGxPlore/eeg-fmri/.work/env/p4-external/bin/python",
+    "masker_smoke": {
+      "passed": true,
+      "shape": [
+        8,
+        64
+      ],
+      "wall_seconds": 1.603
+    },
+    "nilearn_path": "/panfs/accrepfs.vampire/data/neurogroup/mingyangjiang/EEGxPlore/eeg-fmri/.work/env/p4-external/lib/python3.11/site-packages/nilearn/__init__.py",
+    "p3_env_clean": true,
+    "versions": {
+      "certifi": "2026.11.20+computecanada",
+      "charset-normalizer": "3.5.3+computecanada",
+      "idna": "3.22",
+      "importlib-resources": "7.1.0+computecanada",
+      "jinja2": "3.1.6+computecanada",
+      "joblib": "1.5.3+computecanada",
+      "lxml": "6.1.1+computecanada",
+      "mne": "1.12.1",
+      "nibabel": "5.5.0",
+      "nilearn": "0.12.1",
+      "numpy": "2.4.2+computecanada",
+      "packaging": "26.4+computecanada",
+      "pandas": "3.0.0+computecanada",
+      "requests": "2.34.2+computecanada",
+      "scikit-learn": "1.8.0+computecanada",
+      "scipy": "1.17.0+computecanada",
+      "torch": "2.12.1+computecanada",
+      "urllib3": "2.8.1"
+    }
+  },
+  "max_rss_kb": 1353176,
+  "p4b_bridge_readiness_receipt_sha256": "c5cb08d6c71a9be205b9887ce7190e1164dbba426f1c2f9cff5147203e6f82d8",
+  "provider_allowlist": {
+    "allowlist_sha256": "01ed5b096a52f783457b7abcbc300677e79866ddfbae40f20bd69cf62e1ce28d",
+    "bytes_decimal": 4808204848,
+    "categories": [
+      "bold_json",
+      "bold_nii",
+      "eeg_channels",
+      "eeg_events",
+      "eeg_json",
+      "eeg_set",
+      "motion_confound",
+      "trigger_physio"
+    ],
+    "head_revalidation": {
+      "bytes": 4808204848,
+      "mismatches": 0,
+      "object_count": 436,
+      "status": "PASS"
+    },
+    "object_count": 436,
+    "provider_csv_sha256": {
+      "processed_file_list.csv": "85a92706866aa01452eb00b57486ce4026682dd0e059c1241db18a1e32d71f05",
+      "raw_file_list.csv": "2744eda231b83b3adf4649861f27889b3aa18912da102fe7a00d297d89fcb923"
+    },
+    "session_count": 40,
+    "subject_count": 22
+  },
+  "readiness_verdict": "PASS",
+  "reused_sha256": {
+    "pilot/transfer/p4/P4B_B1_ENVIRONMENT_ATLAS_PIN.md": "f4763b2944e904111acf2756b1198b265facbfd78a54b786fdb56ebb455b37e3",
+    "pilot/transfer/p4/P4B_CONFIG.json": "52d58f82ca30da91accd8b15407262c7a2677c298c65be8810e927434ab4e5d8",
+    "pilot/transfer/p4/P4B_PROTOCOL_AMENDMENT_V1.md": "b4115101128dc836a48f41aa0ae9ce3e08dadc9177911fd5bf1be8b6613e23cf",
+    "pilot/transfer/p4/P4B_SOURCE_AUDIT.md": "60367c7447476b3d637f13c6ed6efcfe39ff666771c2a193b5dab31a03d63e41",
+    "pilot/transfer/p4/P4B_STATISTICAL_AMENDMENT.md": "ed15e797588c2994c3b25471864f3aa2205c1d6afdd0c9625ea85e6dec72bae8",
+    "pilot/transfer/p4/p4b_b1_verify.py": "2491542d4e0ccc148fd35e362b506cb8d8d3deb1ec75a1ed65a1237aa1e90e9e"
+  },
+  "schema": "p4b-acquisition-readiness-receipt-v1",
+  "scientific_outcomes_examined_for_gate": false,
+  "storage": {
+    "accre_storage": {
+      "group_line": "/data/neurogroup\t\t24.2T\t25.5T\t25.9T",
+      "raw_group_line_present": true
+    },
+    "filesystem_free_bytes": 2036931726639104,
+    "headroom_ok": true,
+    "natview_body_objects_present": 0,
+    "peak_cap_bytes_decimal": 25000000000,
+    "private_bytes_current": 59916114
+  },
+  "transfer_accounting": {
+    "atlas_asset_bytes": 3980620,
+    "cap_bytes_decimal": 6500000000,
+    "natview_allowlist_bytes": 4808204848,
+    "projected_total_bytes_decimal": 4812185468,
+    "provider_head_requests_bytes": 0,
+    "remaining_bytes_decimal": 1687814532
+  },
+  "wall_seconds": 37.573,
+  "worktree": ".work/t0-transfer"
+}

@@ -1,0 +1,87 @@
+{
+  "created_utc": "2026-12-22T14:50:09Z",
+  "freeze_repairs": [
+    {
+      "original_spec_sha256": "566ee9da5d5405c7cdf90567107d48c57839748e49aa6080a4b733f1ee345b52",
+      "repair": "inverted identity map to correct public_alias->actual accession label; no protocol change",
+      "utc": "2026-12-21T00:00:00Z"
+    }
+  ],
+  "goal": "External cohort qualification and preparation; prioritize MULTI-CLARID synchronization audit; investigate ds003768 existing pilots; no predictive fitting/scoring, checkpoint access, new NeuroBOLT experiments, ACM MM changes, paper drafting or other acquisition.",
+  "public_aliases": {
+    "ds003768": [
+      "ds003768_pilot_A",
+      "ds003768_pilot_B",
+      "ds003768_pilot_C"
+    ],
+    "policy": "actual release labels remain only in private map outside Git"
+  },
+  "required_public_outputs": [
+    "R9_FROZEN_TECHNICAL_SPEC.json",
+    "MULTI_CLARID_SYNCHRONIZATION_AUDIT.md",
+    "MULTI_CLARID_AUTHOR_CLARIFICATION_REQUEST.md",
+    "P7A2R_FIXED_PROJECTOR_AUDIT.md",
+    "DS003768_SPATIAL_RECOVERY_AUDIT.md",
+    "DS003768_RECOVERY_AUDIT.md",
+    "R9_DATASET_DECISIONS.csv",
+    "RESOURCE_LEDGER.md",
+    "TASK_PROGRESS.json",
+    "ICME_R9_INDEPENDENT_VERIFICATION_RECEIPT.json"
+  ],
+  "resources": {
+    "additional_payload_bytes_max": 10000000000,
+    "concurrent_cpu_workers_max": 8,
+    "cpu_core_hours_max": 150,
+    "gpu": 0,
+    "incremental_private_storage_bytes_max": 60000000000,
+    "ram_gb_max": 48,
+    "task_local_dependencies_only": true
+  },
+  "schema": "icme-r9-frozen-technical-spec-v1",
+  "stage": "ICME-R9",
+  "starting_head": "9c8f6b99a324fd8220f5c4f00444862ee5783387",
+  "task1_multi_synchronization_gate": {
+    "official_inputs": "pinned ds005795 v1.0.0 existing R2A technical-pilot raw metadata/events/BrainVision/scans/physio only; no new payload",
+    "pass_rule": "As-released synchronization contract defensible only if physical relative EEG\u2013BOLD offset and any discarded-volume convention are independently documented/verified with no contradictory unexplained duration; otherwise synchronization is scientifically indefensible: stop MULTI expansion and prepare unsent author clarification request; skip Task2/3.",
+    "required_evidence": [
+      "documented dummy/retained-volume convention or independent cross-modal trigger/time source mapping released BOLD volumes to EEG triggers",
+      "cross-check events.tsv bytes vs BrainVision vmrk positions and acquisition timestamps/scans.tsv/sidecar durations",
+      "assess contradictory timing evidence; identical exported events alone cannot prove synchronization",
+      "never select offsets using prediction performance"
+    ],
+    "task2_to_freeze_only_if": [
+      "B360 primary",
+      "B720",
+      "N3/N6/N9 identical obs budgets",
+      "C1/C2/CBraMod/LaBraM matched random",
+      "common-reference NMSE/absolute/G-I/C2 sensitivity",
+      "motion/nuisance/timing assumptions",
+      "participant-disjoint deterministic allocation/exclusions/reserve",
+      ">=20 eligible per external dataset including >=10 untouched",
+      "exposure/independence/duplicate/leakage"
+    ]
+  },
+  "task4_ds003768": {
+    "fieldmap_audit": "Inspect existing raw single fieldmap JSON/NIfTI units, EchoNumber/TE, geometry vs BOLD, whether phase/B0 fieldmap usable; do not invent distortion correction.",
+    "fixed_projector_audit": {
+      "corrected_evaluation": "Fit SSP BCG projector on mixture condition (and artifact-only control); apply a fixed projector identically to both artifact-only and mixture conditions after gradient AAS; verify paired difference equals fixed-projector isolated neural transfer and quantify old data-dependent projector adaptation bias; report retention metrics/overlap limitations with frozen P7A2R thresholds descriptive; no real-pilot application in R9 unless explicitly frozen after synthetic; preserve prior decisions",
+      "fresh_seed_disjoint_historical": true,
+      "fresh_seeds": [
+        9101,
+        9102,
+        9103,
+        9104
+      ],
+      "fresh_synthetic_verification_only_before_any_pilot_application": true,
+      "history": "P7-A2-R combined condition fitted compute_proj_ecg separately for artifact-only and mixture conditions; paired difference confounded by (P_M-P_A)G A",
+      "official_implementation": "MNE 1.13.2 existing p7a2r public preprocessing/fixture functions read-only"
+    },
+    "frozen_r8_spatial_pipeline_reuse": {
+      "common_code": "pilot/transfer/icme_r8/r8_registration_common.py read-only",
+      "registration": "simpleitk 2.5.7 direct mean EPI -> MNI rigid+affine+early-stopped B-spline max_iters=5, threads=1, random 20% sampling seed20261221, translation threshold <100mm, NMI final>pre and >=affine-1e-4, Dice>=0.35, bspline max displacement<=20mm, Jacobian min>0.1, atlas coverage median>=0.50; no SDC claimed (fieldmap usability independently audited)",
+      "roi": "NiftiMapsMasker existing DiFuMo64 maps, exact union-mask bbox crop; fast mask-voxel sampling if registration passes; independent LS recompute",
+      "template": "R8 private fixed MNI152 2mm template"
+    },
+    "scope": "Revisit existing three P7-A1a technical pilots only using existing private payload; no expansion; preserve prior TECHNICAL_NO_GO, channel failures, exposure restrictions; classify criteria."
+  }
+}

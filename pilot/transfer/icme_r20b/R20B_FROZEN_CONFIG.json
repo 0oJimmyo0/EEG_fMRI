@@ -1,0 +1,72 @@
+{
+  "schema": "icme-r20b-frozen-config-v1",
+  "stage": "ICME-R20B",
+  "protocol_version": "V1",
+  "starting_head": "266aacaf90907d44c1520dc017bdb993dd3cff48",
+  "branch": "codex/t0-transfer",
+  "status": "FROZEN_BEFORE_SCORING_NO_POST_OUTCOME_CHANGE",
+  "caps": {
+    "cpu_core_hours_max": 4.0,
+    "max_workers": 8,
+    "ram_gb_max": 64.0,
+    "gpu_hours_max": 0.0,
+    "downloads_bytes_max": 0,
+    "existing_authorized_caches_only": true,
+    "no_dev_or_test_access": true,
+    "no_manuscript_changes": true
+  },
+  "task_a": {
+    "cohort": "ds007216 B360 fixed historical allocations",
+    "representation": "F1",
+    "readout": "Adaptive CV arm A",
+    "new_seeds": [5001, 5002, 5003, 5004, 5005, 5006, 5007, 5008, 5009, 5010, 5011, 5012, 5013, 5014, 5015, 5016, 5017, 5018, 5019, 5020, 5021, 5022, 5023, 5024, 5025, 5026, 5027, 5028, 5029, 5030],
+    "existing_cv_only_seeds_kept_separate": [42, 1024, 3407],
+    "historical_seed": 20261222,
+    "labels": ["N3", "N6", "N9"],
+    "n_allocations_per_label": 120,
+    "n_participants": 13,
+    "alpha_grid_extended": [1e-7, 1e-6, 1e-5, 0.0001, 0.001, 0.01, 0.1, 1.0, 10.0, 100.0, 1000.0, 10000.0, 100000.0],
+    "tolerances": {
+      "n3_invariance_nmse_df_mean_abs": 1e-9,
+      "n3_invariance_alpha_range": 1e-12
+    },
+    "outputs": [
+      "R20B_CV_RESULTS.json",
+      "R20B_CV_PER_SEED_METRICS.csv",
+      "R20B_CV_PENALTY_DF_PER_SEED.csv"
+    ],
+    "private_ckpt_relative_root": "runs/icme-r20b-internal/cv_ckpts"
+  },
+  "task_b": {
+    "cohort": "NeuroBOLT discovery 12 participants/15 training-role scans, 4 outer folds (9 fit/3 held)",
+    "sources": {
+      "P6B1": {"prediction_shards": 84, "condition_groups": 432, "records": 20736, "budgets": [360, 720, 1440], "N": [3, 6, 9]},
+      "P6C": {"prediction_shards": 40, "condition_groups": 96, "random_groups": 80, "reused_duplicate_groups": 16, "records": 3840, "budgets": [720, 1440], "N": [3, 9]},
+      "P6D": {"transductive_shards": 24, "transductive_condition_groups": 24, "transductive_records": 4320, "ubm_alternative_shards": 192, "ubm_alternative_condition_groups": 4, "ubm_alternative_records": 192, "budgets": [720, 1440], "N": [3, 9]}
+    },
+    "total_condition_rows": 556,
+    "unique_nonduplicate_condition_rows": 540,
+    "gate": "lower 95% paired-t participant CI of gain over zero >0 AND lower 95% paired-t participant CI of gain over allocation-specific training-mean >0 AND mean participant-averaged Pearson r >0 AND mean evaluation R2 >0",
+    "baselines": {
+      "zero": "P=0; mean_t(Y^2)/V_{u,r} averaged across ROIs, held scans within participant, then 12 draws",
+      "training_mean": "allocation-specific allocated-training-row mean per ROI ybar_tr; mean_t((Y-ybar_tr)^2)/V_{u,r}, same aggregation"
+    },
+    "pairwise_parity_tolerance": {"atol": 1e-8, "rtol": 1e-8},
+    "strict_reversal": "opposite signs of endpoint gains G=N3-N9 and distinct preferred labels between two arms of same source/group/variant/pca_rank/budget; useful strict requires both arms pass gate at all available N labels",
+    "regret": "directional relative regret (NMSE_b(N_a*) - NMSE_b(N_b*))/NMSE_b(N_b*)",
+    "outputs": [
+      "R20B_P6_RESCORE_RESULTS.json",
+      "R20B_P6_USEFULNESS_CONDITIONS.csv",
+      "R20B_P6_PREFERENCES.csv",
+      "R20B_P6_REVERSALS_REGRET.csv"
+    ],
+    "fallback_if_unavailable": "fail closed and document refit requirements precisely; do not refit"
+  },
+  "resource_and_verification": {
+    "scripts": ["pilot/transfer/icme_r20b/r20b_cv_sensitivity.py", "pilot/transfer/icme_r20b/r20b_p6_rescore.py"],
+    "public_outputs_dir": "pilot/transfer/icme_r20b",
+    "require_independent_verification": true,
+    "commit_push_public_safe_results": true,
+    "explicit_stop_after": "ICME-R20B"
+  }
+}

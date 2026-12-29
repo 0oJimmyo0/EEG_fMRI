@@ -1,0 +1,94 @@
+record_type,dataset,pilot,run,domain,metric,value,status,detail
+dataset,ds002739,ALL,ALL,inventory,n_subjects,24,PASS,24 participants x 2 sessions in pinned release tree
+dataset,ds002739,ALL,ALL,inventory,n_bold_runs,48,PASS,2 task-main runs per subject
+dataset,ds002739,ALL,ALL,acquisition,payload_bytes,1221822402,PASS,within 2 GB cap; full files=19; bounded EEG chunks=12
+dataset,ds002739,ALL,ALL,eeg,full_record_qc,not_evaluated,BLOCKED,bounded compressed-range acquisition only
+dataset,ds002739,ALL,ALL,eeg,duplicate_prefix_groups,2,BLOCKED,"[[""pilot_B_run-01"", ""pilot_C_run-01""], [""pilot_B_run-02"", ""pilot_C_run-02""]]"
+dataset,ds002739,ALL,ALL,eeg,exact19_row_mapping,not_verified,BLOCKED,ELP has 64 labels; Y row/channel mapping values inaccessible
+dataset,ds002739,ALL,ALL,eeg,tconf_timing_all_runs,partial,BLOCKED,uint8 constant 10 pilots A/B; plausible int32 pilot C
+dataset,ds002739,ALL,ALL,bold,mni_registration,xform_code_1_native_oblique,FAIL,released BOLD not certified MNI; DiFuMo extraction not executed
+dataset,ds002739,ALL,ALL,roi,difumo64_extraction,not_executed,BLOCKED,spatial precondition failed
+pilot_run,ds002739,pilot_A,01,eeg,matlab_rows_x_samples,63x1601780,PASS,"MATLAB v5 single compressed struct; fields=Y,chnan,crr_channels,fd,fs,fsr,nanidx"
+pilot_run,ds002739,pilot_A,01,eeg,duration_s_header,1601.78,PASS,from Y header; continuous sample count/1000 Hz
+pilot_run,ds002739,pilot_A,01,eeg,sampled_prefix_s,68.761,PASS,finite=4331943/4331943; flatline_channels=0; rms_range=7.027-52.129; units undocumented
+pilot_run,ds002739,pilot_A,01,eeg_events,valid_trials,158,PASS,excluded=2; total=160
+pilot_run,ds002739,pilot_A,01,alignment,clock_offset_s_bold_minus_eeg,-32.60756,PASS,stimulus-only OLS estimate; BOLD onsets rounded to 0.1 s
+pilot_run,ds002739,pilot_A,01,alignment,clock_slope,1.000002146,PASS,apparent drift=2.146 ppm; quantization-limited
+pilot_run,ds002739,pilot_A,01,alignment,stim_resid_max_ms,51.3,PASS,heldout_max_ms=53.858; response_max_ms=48.920
+pilot_run,ds002739,pilot_A,01,alignment,confidence_resid_max_ms,,BLOCKED,tconf stored as uint8 with constant value 10 across all valid trials; confidence-prompt timing unusable for this run
+pilot_run,ds002739,pilot_A,01,bold,shape,70x70x32x771,PASS,volumes=771; README=771; motion_rows=771
+pilot_run,ds002739,pilot_A,01,bold,zooms_mm_and_tr_s,3x3x3.3x2,PASS,TR=2.0; orientation=LAS
+pilot_run,ds002739,pilot_A,01,bold,qform_sform_codes,1_1,FAIL,"code 1 scanner anatomical, not MNI template; affine oblique, center=6.79,3.09,0.56"
+pilot_run,ds002739,pilot_A,01,support,B1440_N3_N6_N9_geometry_frames_required,480_240_160,PASS,available BOLD frames=771; full EEG artifact mask not verified
+pilot_run,ds002739,pilot_A,01,support,B720_N3_N6_N9_geometry_frames_required,240_120_80,PASS,available BOLD frames=771; full EEG artifact mask not verified
+pilot_run,ds002739,pilot_A,01,support,B360_N3_N6_N9_geometry_frames_required,120_60_40,PASS,available BOLD frames=771; full EEG artifact mask not verified
+pilot_run,ds002739,pilot_A,02,eeg,matlab_rows_x_samples,63x1619740,PASS,"MATLAB v5 single compressed struct; fields=Y,chnan,crr_channels,fd,fs,fsr,nanidx"
+pilot_run,ds002739,pilot_A,02,eeg,duration_s_header,1619.74,PASS,from Y header; continuous sample count/1000 Hz
+pilot_run,ds002739,pilot_A,02,eeg,sampled_prefix_s,68.757,PASS,finite=4331691/4331691; flatline_channels=0; rms_range=7.073-53.255; units undocumented
+pilot_run,ds002739,pilot_A,02,eeg_events,valid_trials,159,PASS,excluded=1; total=160
+pilot_run,ds002739,pilot_A,02,alignment,clock_offset_s_bold_minus_eeg,-31.163672,PASS,stimulus-only OLS estimate; BOLD onsets rounded to 0.1 s
+pilot_run,ds002739,pilot_A,02,alignment,clock_slope,1.000002154,PASS,apparent drift=2.154 ppm; quantization-limited
+pilot_run,ds002739,pilot_A,02,alignment,stim_resid_max_ms,50.606,PASS,heldout_max_ms=52.377; response_max_ms=50.608
+pilot_run,ds002739,pilot_A,02,alignment,confidence_resid_max_ms,,BLOCKED,tconf stored as uint8 with constant value 10 across all valid trials; confidence-prompt timing unusable for this run
+pilot_run,ds002739,pilot_A,02,bold,shape,70x70x32x771,PASS,volumes=771; README=771; motion_rows=771
+pilot_run,ds002739,pilot_A,02,bold,zooms_mm_and_tr_s,3x3x3.3x2,PASS,TR=2.0; orientation=LAS
+pilot_run,ds002739,pilot_A,02,bold,qform_sform_codes,1_1,FAIL,"code 1 scanner anatomical, not MNI template; affine oblique, center=6.79,3.09,0.56"
+pilot_run,ds002739,pilot_A,02,support,B1440_N3_N6_N9_geometry_frames_required,480_240_160,PASS,available BOLD frames=771; full EEG artifact mask not verified
+pilot_run,ds002739,pilot_A,02,support,B720_N3_N6_N9_geometry_frames_required,240_120_80,PASS,available BOLD frames=771; full EEG artifact mask not verified
+pilot_run,ds002739,pilot_A,02,support,B360_N3_N6_N9_geometry_frames_required,120_60_40,PASS,available BOLD frames=771; full EEG artifact mask not verified
+pilot_run,ds002739,pilot_B,01,eeg,matlab_rows_x_samples,64x1600000,PASS,"MATLAB v5 single compressed struct; fields=crr_channels,fd,fs,fsr,Y,nanidx,chnan"
+pilot_run,ds002739,pilot_B,01,eeg,duration_s_header,1600.0,PASS,from Y header; continuous sample count/1000 Hz
+pilot_run,ds002739,pilot_B,01,eeg,sampled_prefix_s,67.772,PASS,finite=4337408/4337408; flatline_channels=0; rms_range=7.161-57.215; units undocumented
+pilot_run,ds002739,pilot_B,01,eeg_events,valid_trials,150,PASS,excluded=10; total=160
+pilot_run,ds002739,pilot_B,01,alignment,clock_offset_s_bold_minus_eeg,-32.329245,PASS,stimulus-only OLS estimate; BOLD onsets rounded to 0.1 s
+pilot_run,ds002739,pilot_B,01,alignment,clock_slope,0.999996949,PASS,apparent drift=-3.051 ppm; quantization-limited
+pilot_run,ds002739,pilot_B,01,alignment,stim_resid_max_ms,47.876,PASS,heldout_max_ms=48.711; response_max_ms=51.574
+pilot_run,ds002739,pilot_B,01,alignment,confidence_resid_max_ms,,BLOCKED,tconf stored as uint8 with constant value 10 across all valid trials; confidence-prompt timing unusable for this run
+pilot_run,ds002739,pilot_B,01,bold,shape,70x70x32x771,PASS,volumes=771; README=771; motion_rows=771
+pilot_run,ds002739,pilot_B,01,bold,zooms_mm_and_tr_s,3x3x3.3x2,PASS,TR=2.0; orientation=LAS
+pilot_run,ds002739,pilot_B,01,bold,qform_sform_codes,1_1,FAIL,"code 1 scanner anatomical, not MNI template; affine oblique, center=5.68,10.33,-1.96"
+pilot_run,ds002739,pilot_B,01,support,B1440_N3_N6_N9_geometry_frames_required,480_240_160,PASS,available BOLD frames=771; full EEG artifact mask not verified
+pilot_run,ds002739,pilot_B,01,support,B720_N3_N6_N9_geometry_frames_required,240_120_80,PASS,available BOLD frames=771; full EEG artifact mask not verified
+pilot_run,ds002739,pilot_B,01,support,B360_N3_N6_N9_geometry_frames_required,120_60_40,PASS,available BOLD frames=771; full EEG artifact mask not verified
+pilot_run,ds002739,pilot_B,02,eeg,matlab_rows_x_samples,64x1600780,PASS,"MATLAB v5 single compressed struct; fields=crr_channels,fd,fs,fsr,Y,nanidx,chnan"
+pilot_run,ds002739,pilot_B,02,eeg,duration_s_header,1600.78,PASS,from Y header; continuous sample count/1000 Hz
+pilot_run,ds002739,pilot_B,02,eeg,sampled_prefix_s,67.767,PASS,finite=4337088/4337088; flatline_channels=0; rms_range=8.802-55.697; units undocumented
+pilot_run,ds002739,pilot_B,02,eeg_events,valid_trials,151,PASS,excluded=9; total=160
+pilot_run,ds002739,pilot_B,02,alignment,clock_offset_s_bold_minus_eeg,-50.502752,PASS,stimulus-only OLS estimate; BOLD onsets rounded to 0.1 s
+pilot_run,ds002739,pilot_B,02,alignment,clock_slope,1.000000984,PASS,apparent drift=0.984 ppm; quantization-limited
+pilot_run,ds002739,pilot_B,02,alignment,stim_resid_max_ms,49.4,PASS,heldout_max_ms=52.690; response_max_ms=50.779
+pilot_run,ds002739,pilot_B,02,alignment,confidence_resid_max_ms,,BLOCKED,tconf stored as uint8 with constant value 10 across all valid trials; confidence-prompt timing unusable for this run
+pilot_run,ds002739,pilot_B,02,bold,shape,70x70x32x771,PASS,volumes=771; README=771; motion_rows=771
+pilot_run,ds002739,pilot_B,02,bold,zooms_mm_and_tr_s,3x3x3.3x2,PASS,TR=2.0; orientation=LAS
+pilot_run,ds002739,pilot_B,02,bold,qform_sform_codes,1_1,FAIL,"code 1 scanner anatomical, not MNI template; affine oblique, center=5.68,10.33,-1.96"
+pilot_run,ds002739,pilot_B,02,support,B1440_N3_N6_N9_geometry_frames_required,480_240_160,PASS,available BOLD frames=771; full EEG artifact mask not verified
+pilot_run,ds002739,pilot_B,02,support,B720_N3_N6_N9_geometry_frames_required,240_120_80,PASS,available BOLD frames=771; full EEG artifact mask not verified
+pilot_run,ds002739,pilot_B,02,support,B360_N3_N6_N9_geometry_frames_required,120_60_40,PASS,available BOLD frames=771; full EEG artifact mask not verified
+pilot_run,ds002739,pilot_C,01,eeg,matlab_rows_x_samples,64x1600000,PASS,"MATLAB v5 single compressed struct; fields=crr_channels,fd,fs,fsr,Y,nanidx,chnan"
+pilot_run,ds002739,pilot_C,01,eeg,duration_s_header,1600.0,PASS,from Y header; continuous sample count/1000 Hz
+pilot_run,ds002739,pilot_C,01,eeg,sampled_prefix_s,67.772,PASS,finite=4337408/4337408; flatline_channels=0; rms_range=7.161-57.215; units undocumented
+pilot_run,ds002739,pilot_C,01,eeg_events,valid_trials,157,PASS,excluded=3; total=160
+pilot_run,ds002739,pilot_C,01,alignment,clock_offset_s_bold_minus_eeg,-30.077595,PASS,stimulus-only OLS estimate; BOLD onsets rounded to 0.1 s
+pilot_run,ds002739,pilot_C,01,alignment,clock_slope,1.000005134,PASS,apparent drift=5.134 ppm; quantization-limited
+pilot_run,ds002739,pilot_C,01,alignment,stim_resid_max_ms,53.344,PASS,heldout_max_ms=53.416; response_max_ms=55.395
+pilot_run,ds002739,pilot_C,01,alignment,confidence_resid_max_ms,54.367,PASS,tconf usable
+pilot_run,ds002739,pilot_C,01,bold,shape,70x70x32x771,PASS,volumes=771; README=771; motion_rows=771
+pilot_run,ds002739,pilot_C,01,bold,zooms_mm_and_tr_s,3x3x3.3x2,PASS,TR=2.0; orientation=LAS
+pilot_run,ds002739,pilot_C,01,bold,qform_sform_codes,1_1,FAIL,"code 1 scanner anatomical, not MNI template; affine oblique, center=2.28,3.46,-11.40"
+pilot_run,ds002739,pilot_C,01,support,B1440_N3_N6_N9_geometry_frames_required,480_240_160,PASS,available BOLD frames=771; full EEG artifact mask not verified
+pilot_run,ds002739,pilot_C,01,support,B720_N3_N6_N9_geometry_frames_required,240_120_80,PASS,available BOLD frames=771; full EEG artifact mask not verified
+pilot_run,ds002739,pilot_C,01,support,B360_N3_N6_N9_geometry_frames_required,120_60_40,PASS,available BOLD frames=771; full EEG artifact mask not verified
+pilot_run,ds002739,pilot_C,02,eeg,matlab_rows_x_samples,64x1600780,PASS,"MATLAB v5 single compressed struct; fields=crr_channels,fd,fs,fsr,Y,nanidx,chnan"
+pilot_run,ds002739,pilot_C,02,eeg,duration_s_header,1600.78,PASS,from Y header; continuous sample count/1000 Hz
+pilot_run,ds002739,pilot_C,02,eeg,sampled_prefix_s,67.767,PASS,finite=4337088/4337088; flatline_channels=0; rms_range=8.802-55.697; units undocumented
+pilot_run,ds002739,pilot_C,02,eeg_events,valid_trials,155,PASS,excluded=5; total=160
+pilot_run,ds002739,pilot_C,02,alignment,clock_offset_s_bold_minus_eeg,-31.455181,PASS,stimulus-only OLS estimate; BOLD onsets rounded to 0.1 s
+pilot_run,ds002739,pilot_C,02,alignment,clock_slope,1.000004231,PASS,apparent drift=4.231 ppm; quantization-limited
+pilot_run,ds002739,pilot_C,02,alignment,stim_resid_max_ms,53.156,PASS,heldout_max_ms=52.326; response_max_ms=52.449
+pilot_run,ds002739,pilot_C,02,alignment,confidence_resid_max_ms,54.095,PASS,tconf usable
+pilot_run,ds002739,pilot_C,02,bold,shape,70x70x32x771,PASS,volumes=771; README=771; motion_rows=771
+pilot_run,ds002739,pilot_C,02,bold,zooms_mm_and_tr_s,3x3x3.3x2,PASS,TR=2.0; orientation=LAS
+pilot_run,ds002739,pilot_C,02,bold,qform_sform_codes,1_1,FAIL,"code 1 scanner anatomical, not MNI template; affine oblique, center=2.28,3.46,-11.40"
+pilot_run,ds002739,pilot_C,02,support,B1440_N3_N6_N9_geometry_frames_required,480_240_160,PASS,available BOLD frames=771; full EEG artifact mask not verified
+pilot_run,ds002739,pilot_C,02,support,B720_N3_N6_N9_geometry_frames_required,240_120_80,PASS,available BOLD frames=771; full EEG artifact mask not verified
+pilot_run,ds002739,pilot_C,02,support,B360_N3_N6_N9_geometry_frames_required,120_60_40,PASS,available BOLD frames=771; full EEG artifact mask not verified

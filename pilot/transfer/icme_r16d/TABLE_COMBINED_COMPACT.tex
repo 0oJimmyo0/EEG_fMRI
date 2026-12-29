@@ -1,0 +1,33 @@
+\begin{table*}[t]
+\centering
+\caption{Summary of real EEG--fMRI cohorts, experimental roles, budgets, and key allocation-interaction findings. Heterogeneous cohorts are never pooled.}
+\label{tab:cohorts}
+\small
+\begin{tabular}{@{}lllll@{}}
+\toprule
+Cohort & Role & Train / Eval ($n$) & Budget \& Arms & Key Finding \\
+\midrule
+VU Resting (NeuroBOLT) & Discovery (LOO) & 12 LOO (10 closed) & B360; N3/N6/N9 & Directional readout dependence \\
+ds007216 (quasi-rest) & Ext. ref. + 3-seed audit & 10 core / 13 eval & B360; N3/N6/N9 & Sensitive to alloc./CV seed; 0/90 useful \\
+ds003768 (rest run-2) & Prospective primary & 10 train / 12 eval & B270; N3/N6/N9 & Primary $D>0$ replicated prospectively \\
+ds002725 (music) & Exploratory ext. & 6 train / 5 eval & B360/B180; N3/N6 & Exploratory; min.\ sign-flip $p=0.0625$ \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{table}[t]
+\centering
+\caption{Design sensitivity of frozen CBraMod ($F_1$) vs.\ band-power ($C_1$) on ds007216 B360 ($n=13$ evaluation participants). Between-seed SD is reported separately from participant 95\% CIs.}
+\label{tab:robustness}
+\scriptsize
+\begin{tabular}{@{}lrrl@{}}
+\toprule
+Design & $F_1$ $\Delta G_{A-C}$ & $D$ (mean, 95\% CI) & Prefs (A/C/1SE) \\
+\midrule
+Historical (1 seed) & $+0.00433$ & $+0.00840$ [$+0.00553,+0.01128$] & N9/N3/N6 \\
+CV-only (3 seeds) & $+0.00233$ & $+0.00618$ [$+0.00352,+0.00883$] & N6/N3 (3/3) \\
+Alloc-only nested & $-0.00124$ & $+0.00017$ [$-0.00224,+0.00257$] & N3/N3 (2/3) \\
+Joint nested & $+0.00012$ & $+0.00154$ [$-0.00071,+0.00378$] & N3/N3 (2/3) \\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -1,0 +1,574 @@
+{
+  "schema": "icme-r2a-frozen-config-v1",
+  "stage": "ICME-R2A",
+  "title": "MULTI-CLARID three-participant bounded acquisition and technical qualification",
+  "status": "FROZEN_BEFORE_ACQUISITION",
+  "created_utc": "2026-12-22T00:18:45Z",
+  "starting_head": "7d054f9ee8f9c8b30a44d6f30e5c73b38551dad2",
+  "authorization": {
+    "authorized_stage": "ICME-R2A",
+    "prior_stage_accepted": "ICME-R0 complete/independently verified",
+    "scope": "bounded acquisition and technical qualification of exactly three MULTI-CLARID resting-state participants only",
+    "no_literature_review": true,
+    "no_research_direction_selection": true,
+    "no_manuscript_drafting": true,
+    "no_scientific_model_evaluation": true,
+    "no_raw_eeg_aas_bcg_reprocessing": true,
+    "no_fmriprep_execution": true,
+    "no_containers": true,
+    "no_gpu": true,
+    "no_checkpoints": true,
+    "no_model_fitting_or_scoring": true,
+    "no_bold_signal_analysis_or_roi_extraction": true,
+    "no_eeg_bold_association": true,
+    "no_outcome_access": true,
+    "no_shared_environment_modification": true,
+    "no_cohort_expansion": true,
+    "no_replication": true,
+    "no_other_datasets": true,
+    "no_new_neurobolt_experiments": true,
+    "stop_after": "ICME-R2A",
+    "caps": {
+      "payload_bytes_decimal_max": 2000000000,
+      "public_source_metadata_bytes_decimal_max": 500000000,
+      "incremental_private_storage_bytes_decimal_max": 8000000000,
+      "cpu_core_hours_max": 12.0,
+      "cores_max": 8,
+      "ram_gb_max": 32,
+      "gpu_hours": 0,
+      "containers": 0,
+      "checkpoints": 0,
+      "model_fitting_scoring": 0,
+      "outcome_access": 0
+    }
+  },
+  "dataset_pin": {
+    "id": "ds005795",
+    "name": "MULTI-CLARID",
+    "provider": "OpenNeuro",
+    "version": "1.0.0",
+    "doi": "10.18112/openneuro.ds005795.v1.0.0",
+    "url": "https://openneuro.org/datasets/ds005795/versions/1.0.0",
+    "mirror_repository": "https://github.com/OpenNeuroDatasets/ds005795",
+    "snapshot_commit_hexsha": "a225eb4608bd72e20a6aa6aa6fdda09692f77a7f",
+    "snapshot_tag": "1.0.0",
+    "snapshot_created_utc": "2025-01-28T11:38:42.000Z",
+    "license": "CC0",
+    "bids_version": "1.10.0",
+    "s3_object_base": "https://s3.amazonaws.com/openneuro.org/ds005795/",
+    "release_manifest_verification": {
+      "github_tree_blob_count": 670,
+      "s3_object_count": 670,
+      "tree_vs_s3_path_set_exact_match": true,
+      "s3_total_bytes": 6902188541,
+      "openneuro_snapshot_declared_size_bytes": 6887944978,
+      "size_discrepancy_bytes": 14243563,
+      "size_discrepancy_note": "unresolved metadata discrepancy between OpenNeuro snapshot aggregate size and sum of pinned GitHub-tree/S3 object sizes; all 670 paths match; discrepancy recorded, not resolved by dropping files; per-file sizes/checksums frozen from pinned tree/S3 metadata"
+    },
+    "resting_state_file_availability": {
+      "participants_total": 34,
+      "all_have_rest_eeg_eeg_vhdr_vmrk_channels_events_eegjson": true,
+      "all_have_rest_bold_nii_gz_json_events": true,
+      "all_have_T1w_nii_gz_json": true,
+      "PDw_present_count": 32,
+      "PDw_absent_participants_anonymized": [
+        "two_participants_without_PDw_metadata_recorded_in_participants_tsv"
+      ],
+      "physio_present_count": 33,
+      "physio_absent_participants_anonymized": [
+        "one_participant_without_physio_metadata_recorded_in_participants_tsv"
+      ],
+      "fieldmap_entries_in_snapshot": 0,
+      "learning_task_subset_count": 5,
+      "rest_task_primary": "task-rest"
+    },
+    "preprocessing_provenance": {
+      "track": "distributed author-preprocessed BrainVision EEG only",
+      "documented_in_README": [
+        "MR-artifact correction",
+        "bandpass filtering 0.3-125 Hz",
+        "downsampling to 500 Hz",
+        "subsequent CWL correction",
+        "export in BrainVision Analyzer 2.3"
+      ],
+      "documented_parameters_limitations": "exact artifact-correction algorithm parameters/rank/order not documented in BIDS/README; raw data available only on request and not acquired; author-preprocessed track cannot reproduce/verify raw AAS/BCG corrected signal exactly; no raw EEG AAS/BCG/EOG/ICA reprocessing authorized",
+      "eeg_json_reference": "Unknown",
+      "channels_tsv_units": "uV for EEG/physio channels; uS for GSR_MR_100",
+      "eeg_json_sampling_hz": 500,
+      "channels_tsv_sampling_hz": 500,
+      "current_exposure_and_overlap": "no documented prior exposure in this track/ACM MM; dataset released 2025; CBraMod TUEG-only and LaBraM ~20-dataset disclosures show no documented MULTI-CLARID mention; formal exposure/pretraining audit remains required; absence of documented overlap does not prove absence of exposure"
+    }
+  },
+  "selection": {
+    "rule": "Using participants.tsv metadata only (no signal quality), sort all 34 participant_ids ascending lexicographically; order ascending by hex SHA-256 of UTF-8 string 'icme-r2a-pilot|20261222|' + participant_id; select first three distinct participants; assign anonymized labels pilot_A, pilot_B, pilot_C in that hash-rank order; one task-rest run per participant; no replacement.",
+    "metadata_only": true,
+    "no_signal_quality_inspection": true,
+    "seed_payload_prefix": "icme-r2a-pilot|20261222|",
+    "pool_size": 34,
+    "selected_count": 3,
+    "runs_per_participant": 1,
+    "run": "task-rest",
+    "exposure_role": "technical-pilot exposed; permanently ineligible for untouched evaluation and for primary training/evaluation roles under this stage; no cohort-wide eligibility claim",
+    "public_participant_ids": false,
+    "private_allowlist_relative_under_private_root": "receipts/private_allowlist.json",
+    "private_root_label": "icme-r2a-multiclarid under existing project-private runs root outside Git (absolute path recorded privately only)",
+    "expected_allowlist_public_safe_summary": {
+      "n_objects": 60,
+      "total_expected_bytes": 387783761,
+      "root_metadata_objects": 9,
+      "per_pilot_objects": {
+        "pilot_A": 17,
+        "pilot_B": 17,
+        "pilot_C": 17
+      },
+      "categories": {
+        "eeg": 24,
+        "anat": 12,
+        "func": 12,
+        "root_metadata": 9,
+        "subject_metadata": 3
+      },
+      "annexed_objects": 21,
+      "nonannexed_objects": 39
+    }
+  },
+  "acquisition": {
+    "root_metadata_files": [
+      "CHANGES",
+      "README",
+      "dataset_description.json",
+      "participants.json",
+      "participants.tsv",
+      "physio.json",
+      "scans.json",
+      "task-rest_bold.json",
+      "task-rest_events.json"
+    ],
+    "per_pilot_allowlist_categories": {
+      "anat": [
+        "{s}/anat/{s}_T1w.nii.gz",
+        "{s}/anat/{s}_T1w.json",
+        "{s}/anat/{s}_PDw.nii.gz",
+        "{s}/anat/{s}_PDw.json"
+      ],
+      "eeg": [
+        "{s}/eeg/{s}_coordsystem.json",
+        "{s}/eeg/{s}_electrodes.tsv",
+        "{s}/eeg/{s}_task-rest_channels.tsv",
+        "{s}/eeg/{s}_task-rest_eeg.eeg",
+        "{s}/eeg/{s}_task-rest_eeg.vhdr",
+        "{s}/eeg/{s}_task-rest_eeg.vmrk",
+        "{s}/eeg/{s}_task-rest_eeg.json",
+        "{s}/eeg/{s}_task-rest_events.tsv"
+      ],
+      "func": [
+        "{s}/func/{s}_task-rest_bold.nii.gz",
+        "{s}/func/{s}_task-rest_bold.json",
+        "{s}/func/{s}_task-rest_events.tsv",
+        "{s}/func/{s}_task-rest_physio.tsv.gz"
+      ],
+      "subject_metadata": [
+        "{s}/{s}_scans.tsv"
+      ]
+    },
+    "excluded": [
+      "task-learning files",
+      "other 31 participants",
+      "raw EEG request-only data",
+      "full snapshot",
+      "processed derivatives (none present)",
+      "fieldmaps (none present in snapshot)",
+      "anat mod-T1w_physio.tsv.gz (not required for targeted qualification)"
+    ],
+    "expected_checksum_verification": {
+      "annexed_files": "expected SHA-256 and exact size from git-annex SHA256E key in pinned GitHub snapshot symlink at commit a225eb46...; S3 ETag/MD5 secondary check",
+      "nonannexed_files": "expected SHA-256 and exact size from official GitHub raw content at pinned snapshot commit; S3 ETag/MD5 secondary check",
+      "post_transfer": "local SHA-256, MD5 and byte size for every allowlisted object; any mismatch, extra file, missing file or count deviation is fail-closed; no unallowlisted object downloaded"
+    },
+    "no_extra_downloads": true,
+    "no_task_learning_data": true,
+    "transfer_source": "official OpenNeuro S3 object base at pinned ds005795 1.0.0 paths; no versionId invented for nested objects; content verified against pinned-snapshot checksums",
+    "pre_acquisition_integrity": "official manifest/tree/S3 listing/checksums frozen privately before any payload download; synthetic tests must pass before acquisition"
+  },
+  "environment": {
+    "interpreter_label": "reused verified task-local MNE 1.13.2 environment from P7-A1a, read-only import use with PYTHONDONTWRITEBYTECODE=1; no shared environment modification",
+    "python": "3.11.5",
+    "packages": {
+      "mne": "1.13.2",
+      "numpy": "2.4.2",
+      "scipy": "1.17.1",
+      "nibabel": "5.5.0",
+      "nilearn": "0.12.1",
+      "pandas": "3.0.5"
+    },
+    "threads": 1,
+    "official_reference_sources": [
+      "https://github.com/mne-tools/mne-python/tree/v1.13.2",
+      "https://mne.tools/1.13/generated/mne.io.read_raw_brainvision.html",
+      "https://mne.tools/1.13/generated/mne.preprocessing.find_ecg_events.html",
+      "https://github.com/nilearn/nilearn/tree/0.12.1",
+      "https://nipy.org/nibabel/",
+      "https://bids-specification.readthedocs.io/"
+    ],
+    "synthetic_fixtures_must_pass_before_acquisition": true
+  },
+  "contract": {
+    "eeg_track": "distributed author-preprocessed BrainVision only; no raw AAS/BCG/EOG/ICA reprocessing; no extra high-pass beyond author 0.3-125 Hz release filter; full-record author preprocessing/resampling dependence documented",
+    "native_sampling_hz": 500.0,
+    "target_sampling_hz": 200.0,
+    "tr_seconds": 2.0,
+    "target_volume_count_metadata": 300,
+    "required19_order": [
+      "Fp1",
+      "Fp2",
+      "F7",
+      "F3",
+      "Fz",
+      "F4",
+      "F8",
+      "T7",
+      "C3",
+      "Cz",
+      "C4",
+      "T8",
+      "P7",
+      "P3",
+      "Pz",
+      "P4",
+      "P8",
+      "O1",
+      "O2"
+    ],
+    "required19_source_names_case_sensitive": [
+      "Fp1",
+      "Fp2",
+      "F7",
+      "F3",
+      "Fz",
+      "F4",
+      "F8",
+      "T7",
+      "C3",
+      "Cz",
+      "C4",
+      "T8",
+      "P7",
+      "P3",
+      "Pz",
+      "P4",
+      "P8",
+      "O1",
+      "O2"
+    ],
+    "expected_channels_tsv_rows": 72,
+    "expected_header_channels": 72,
+    "expected_scalp_channels": 63,
+    "non_scalp_channels": [
+      "ECG",
+      "EMG1",
+      "EMG2",
+      "EOG",
+      "CWL1",
+      "CWL2",
+      "CWL3",
+      "CWL4",
+      "GSR_MR_100"
+    ],
+    "units": {
+      "required19_and_scalp": "uV",
+      "GSR_MR_100": "uS",
+      "mne_internal": "V; convert once to uV by multiplying by 1e6; no double scaling"
+    },
+    "resampling": {
+      "implementation": "MNE 1.13.2 Raw.resample(sfreq=200.0, npad='auto', window='auto', pad='auto', method='fft', n_jobs=1)",
+      "event_preserving_mapping": "native trigger sample position: BrainVision vmrk Position-1 or events.tsv sample-1; native time t=(position)/500; target sample=int(round(t*200)); require unique strictly increasing; no offset optimization",
+      "max_mapping_residual_ms": 2.5,
+      "expected_target_spacing_samples": 400,
+      "max_spacing_jitter_raw_samples": 2,
+      "max_spacing_jitter_target_samples": 2,
+      "median_spacing_tolerance_ms": 2.0,
+      "max_abs_clock_drift_ppm": 100.0,
+      "max_cumulative_clock_drift_ms": 50.0,
+      "max_nonlinear_timing_residual_ms": 2.5,
+      "synthetic_acceptance": {
+        "passband_hz": 10.0,
+        "stopband_hz": 150.0,
+        "passband_amplitude_error_max": 0.01,
+        "aliased_stopband_to_passband_amplitude_ratio_max": 0.001,
+        "repeat_bitwise_identical": true
+      }
+    },
+    "window_construction": {
+      "duration_seconds": 16.0,
+      "target_samples": 3200,
+      "interval": "[t-3200, t) left-inclusive right-exclusive at 200 Hz",
+      "inclusive_centering_interval_samples": 3201,
+      "centering_rule": "subtract per-channel mean over inclusive 3201-sample extended interval [t-3200,t], then retain first 3200 samples [t-3200,t)",
+      "ordered_bins_half_open": [
+        {
+          "bin": 0,
+          "offsets": [
+            0,
+            800
+          ],
+          "relative_seconds": [
+            -16,
+            -12
+          ]
+        },
+        {
+          "bin": 1,
+          "offsets": [
+            800,
+            1600
+          ],
+          "relative_seconds": [
+            -12,
+            -8
+          ]
+        },
+        {
+          "bin": 2,
+          "offsets": [
+            1600,
+            2400
+          ],
+          "relative_seconds": [
+            -8,
+            -4
+          ]
+        },
+        {
+          "bin": 3,
+          "offsets": [
+            2400,
+            3200
+          ],
+          "relative_seconds": [
+            -4,
+            0
+          ]
+        }
+      ],
+      "no_future_samples": true,
+      "full_record_preprocessing_dependence_documented": true,
+      "no_extra_0_5hz_fir": "distributed release already author-filtered 0.3-125 Hz; do not add hidden filter; document deviation from NeuroBOLT release pipeline"
+    },
+    "support": {
+      "preprocessed_edge_loss_trs": {
+        "before": 0,
+        "after": 0
+      },
+      "history_frames": 8,
+      "history_seconds": 16.0,
+      "first_valid_trigger_index_nominal": 8,
+      "max_possible_support_at_300_triggers": 292,
+      "B720": {
+        "N3_frames": 240,
+        "N6_frames": 120,
+        "N9_frames": 80,
+        "support_requirement_contiguous_frames": 240
+      },
+      "B360": {
+        "N3_frames": 120,
+        "N6_frames": 60,
+        "N9_frames": 40,
+        "support_requirement_contiguous_frames": 120
+      },
+      "require_both_longest_contiguous_and_total_valid_ge_requirement": true,
+      "no_concatenation": true,
+      "no_interpolation": true,
+      "no_outcome_based_alignment_or_exclusion": true,
+      "no_offset_maximizing_signal_correspondence": true,
+      "frame_validity_rule": "frame k valid iff channel_qc_pass AND full 16-s pre-trigger history inside recording AND target/frame interval within recording AND no contaminated frame interval overlaps the 16-s pre-trigger window AND target frame itself not contaminated; no concatenation"
+    }
+  },
+  "alignment": {
+    "expected_trigger_count_from_metadata": 300,
+    "trigger_definition": "events.tsv rows with trial_type=='Scanner' and value=='Scan Start'; also cross-check BrainVision vmrk non-New-Segment markers at exact sample positions",
+    "trigger_time_columns": "events.tsv onset seconds and 1-based sample; sample index zero-based = sample-1; require |onset - (sample-1)/500| <= 0.001 s; unique strictly increasing sample; no duplicates/missing/unexplained extras",
+    "hypotheses": {
+      "H0_equal_no_discard": {
+        "condition": "n_bold == n_trig",
+        "map": "trigger k -> saved volume k",
+        "discard_bold_volumes": 0,
+        "discard_leading_triggers": 0,
+        "discard_trailing_triggers": 0
+      },
+      "H1_leading5_declared": {
+        "condition": "n_trig == n_bold + 5 and documentation/evidence declares leading 5 triggers/volumes discarded",
+        "map": "trigger k+5 -> saved volume k",
+        "discard_bold_volumes": 0,
+        "discard_leading_triggers": 5,
+        "discard_trailing_triggers": 0
+      },
+      "H2_trailing5_declared": {
+        "condition": "n_trig == n_bold + 5 and documentation/evidence declares trailing 5 triggers discarded",
+        "map": "trigger k -> saved volume k; drop trailing 5 triggers",
+        "discard_bold_volumes": 0,
+        "discard_leading_triggers": 0,
+        "discard_trailing_triggers": 5
+      },
+      "H3_bold_dummies_present_equal_count_declared": {
+        "condition": "n_bold == n_trig and documentation/evidence declares first 5 BOLD dummies present and discarded from both",
+        "map": "trigger k -> volume k; discard first 5 BOLD volumes and triggers",
+        "discard_bold_volumes": 5,
+        "discard_leading_triggers": 5,
+        "discard_trailing_triggers": 0
+      },
+      "H4_ambiguous_missing_duplicate_unexplained": {
+        "condition": "count mismatch/missing/duplicate/degenerate undocumented dummy provenance/unexplained evidence",
+        "action": "FAIL_OR_BLOCK_NO_ALIGNMENT"
+      }
+    },
+    "require_unique_count_consistent_hypothesis": true,
+    "dummy_provenance_rule": "PASS only if documentation/evidence explicitly states dummy-volume handling consistent with observed counts; if counts are equal but documentation is silent or H0/H3 degenerate, record alignment count-consistent H0 mapping but set dummy_volume_provenance gate BLOCKED_UNRESOLVED, never automatic PASS; unresolved provenance is BLOCKED",
+    "clock_drift_check": "linear regression of trigger times versus volume index; require median spacing within 2 ms of TR2.0, jitter <=2 samples, linear residual <=2.5 ms, |drift ppm|<=100, cumulative drift <=50 ms"
+  },
+  "eeg_quality": {
+    "sampling_rate_expected_hz": 500.0,
+    "sampling_rate_tolerance_hz": 1e-06,
+    "duration_consistency": "header DataPoints/sampling_rate versus .eeg binary size (channels x samples x 2 bytes for INT16) and MNE n_times; require exact match/consistency",
+    "channel_identity": "exact case-sensitive name mapping of 72 header channels to channels.tsv rows; exact required19 present once each; no missing/duplicate/extra header-vs-tsv mismatch; no interpolation/substitution/rename",
+    "channel_qc": {
+      "applied_to": "63 scalp EEG channels for RMS/flatline/outlier; required19 must all be good",
+      "nonfinite_required19_max": 0,
+      "flatline_std_uv_max": 1e-09,
+      "outlier_rms_rule": "channel RMS > median(RMS of 63 scalp channels) + 6*IQR(RMS of 63 scalp channels) => bad",
+      "clipping_abs_rail_uv": 16380.0,
+      "clipping_extreme_threshold_uv": 1000.0,
+      "clipping_repeat_run_min_samples": 3,
+      "clipping_rule": "sample with |x|>=16380 uV OR run >=3 consecutive identical samples at channel max/min absolute value with |value|>=1000 uV => clipped; clipped fraction/sample count computed per channel; hard fail if any required19 channel has clipped sample/run",
+      "no_interpolation": true,
+      "no_reference_change": true,
+      "outlier_rms_median_plus_k_iqr": 6.0
+    },
+    "bad_interval": {
+      "resampled_fs_hz": 200.0,
+      "channels": 19,
+      "filter": "MNE 1.13.2 filter_data 1.0-15.0 Hz, FIR, phase='zero', filter_length='10s', l_trans_bandwidth=0.5, h_trans_bandwidth=0.5, fir_window='hann', fir_design='firwin2', n_jobs=1, pad default reflect_limited",
+      "frame_rms": "samplewise RMS across 19 channels, average over each TR frame [trigger_k, trigger_k+400) at 200 Hz",
+      "threshold_rule": "median + 6*IQR across defined frames",
+      "hrf": {
+        "implementation": "nilearn 0.12.1 spm_hrf",
+        "t_r": 2.0,
+        "oversampling": 50,
+        "time_length": 32.0,
+        "onset": 0.0,
+        "binning": "sum into TR bins and normalize",
+        "contaminated": "direct_outlier OR convolved>0"
+      },
+      "overlap_rule": "target invalid if contaminated frame interval overlaps 16-s pre-trigger window [t_k-16,t_k) OR target frame k contaminated; same semantics as P7A2P",
+      "public_safe_output": "do not commit frame indices/signal arrays; report counts/longest contiguous/valid mask summary only",
+      "l_freq": 1.0,
+      "h_freq": 15.0
+    },
+    "artifact_diagnostics_descriptive_only": {
+      "limits": "author BrainVision Analyzer preprocessing already applied; no raw/unprocessed reference and no neural truth; cannot isolate gradient/cardiac artifact from neural/physiological signal or verify neural preservation; descriptive only; not used to pass/fail qualification or choose timing offset",
+      "ecg_qrs": {
+        "implementation": "MNE 1.13.2 find_ecg_events(event_id=999,ch_name='ECG',tstart=0,l_freq=5,h_freq=35,qrs_threshold='auto',filter_length='10s',return_ecg=False,reject_by_annotation=False) on native 500 Hz raw",
+        "refractory_dedup_s": 0.25,
+        "min_events": 2,
+        "average_pulse_bpm_range": [
+          40,
+          160
+        ]
+      },
+      "cardiac_template": {
+        "fs_hz": 200.0,
+        "channels": 19,
+        "epoch_s": [
+          -0.4,
+          0.6
+        ],
+        "baseline_s": [
+          -0.4,
+          -0.3
+        ],
+        "metric": "RMS of baseline-corrected averaged cardiac-locked ECG-template across time/channels; report absolute uV and ratio to full-record 19ch RMS; same for CWL1-4 separately; CWL-to-ECG median absolute correlation",
+        "no_pre_post_ratio_available": true
+      },
+      "gradient_harmonic": {
+        "fs_hz": 200.0,
+        "welch_nperseg": 2000,
+        "welch_noverlap": 1000,
+        "hr_hz": 0.5,
+        "harmonics_k": 1,
+        "max_harmonic_k": 199,
+        "bandwidth_bins": 1,
+        "metric": "Welch PSD harmonic-bin sum vs median non-harmonic-bin power across 0.5-99.5 Hz; report median/range over 19 channels and CWL1-4; descriptive only"
+      },
+      "physio": {
+        "file": "func/{s}_task-rest_physio.tsv.gz",
+        "sidecar": "physio.json",
+        "expected_sampling_hz": 496.0,
+        "columns": [
+          "time",
+          "cardiac",
+          "respiratory"
+        ],
+        "checks": "finite rows, duration consistency, descriptive mean/std/range; no timing offset optimization"
+      }
+    }
+  },
+  "fmri_headers": {
+    "header_only": true,
+    "no_bold_signal_analysis": true,
+    "no_roi_extraction": true,
+    "no_eeg_bold_association": true,
+    "checks": [
+      "NIfTI shape/zooms/affine/qform/sform/orientation/voxel sizes",
+      "BOLD TR from sidecar must be 2.0 s",
+      "BOLD volume count must equal aligned saved volume count",
+      "SliceTiming presence, count equals slice count, sorted and within [0,TR)",
+      "PhaseEncodingDirection/EffectiveEchoSpacing/sidecar acquisition metadata presence",
+      "fieldmap availability in snapshot (0 fmap entries)",
+      "T1w and PDw anatomical headers present/complete",
+      "no fMRIPrep/DiMo-64 derivatives present"
+    ],
+    "expected_sidecar_tr_s": 2.0,
+    "expected_slice_count": 37,
+    "fieldmap_available_expected": false,
+    "preprocessing_prerequisite_status": "NO_CONTAINER_FMRIPREP_OR_FSL_ANTS_FREESURFER_BINARIES_FREESURFER_LICENSE_ABSENT_NO_FIELDMAPS_NO_FMRIPREP_EXECUTION_AUTHORIZED"
+  },
+  "decision_rule": {
+    "hard_gate_fail_examples": [
+      "acquisition integrity mismatch",
+      "trigger missing/duplicate/count mismatch",
+      "BOLD/trigger alignment mismatch or ambiguous dummy mapping with no valid mapping",
+      "required19 missing/bad/flatline/nonfinite/clipped",
+      "channel identity/units/header mismatch",
+      "resampling/event mapping residual/exceedance",
+      "window construction check fail",
+      "B720/B360 support requirement fail"
+    ],
+    "blocked_gate_examples": [
+      "EEG reference provenance Unknown/unresolved",
+      "dummy-volume provenance documentation silent/degenerate",
+      "preprocessing artifact-correction exact parameters undocumented (record partial limitation; does not auto-PASS exact reproduction)"
+    ],
+    "pilot_status order": [
+      {
+        "status": "TECHNICAL_NO_GO",
+        "condition": "any hard gate FAIL"
+      },
+      {
+        "status": "TECHNICAL_BLOCKED",
+        "condition": "no hard gate FAIL but any required provenance/alignment/fMRI-prerequisite gate BLOCKED"
+      },
+      {
+        "status": "PARTIAL_TECHNICAL_QUALIFICATION",
+        "condition": "all acquisition/EEG/synchronization/support gates PASS and provenance not blocked but full fMRI preprocessing not executed"
+      },
+      {
+        "status": "PILOT_TECHNICALLY_QUALIFIED_FOR_COHORT_GATE",
+        "condition": "all hard gates and full real fMRI preprocessing technical qualification executed (not possible under ICME-R2A; requires separate authorization)"
+      }
+    ],
+    "no_threshold_relaxation": true,
+    "no_replacement_participants": true,
+    "no_repeated_parameter_tuning": true,
+    "three_pilots_do_not_establish_cohort_wide_eligibility": true,
+    "unresolved_provenance_is_blocked_never_automatic_pass": true
+  }
+}

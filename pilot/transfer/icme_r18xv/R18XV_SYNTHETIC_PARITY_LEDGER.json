@@ -1,0 +1,55 @@
+{
+  "schema": "icme-r18xv-synthetic-parity-ledger-v1",
+  "created_utc": "2026-12-26T16:40:00Z",
+  "starting_head": "742288f5cf19bf03081941f0e37201dada489b46",
+  "root_causes_proven": [
+    {
+      "id": "RC-1",
+      "affected_script": "pilot/transfer/icme_r18x/r18x_exp1_p3_full500.py",
+      "symptom": "max_abs_diff = 7.945e-04 vs R12I_V_ORIGINAL_6_STRINGENT_REVERSALS.csv (8.496e-04 across all 18 F1 pairs)",
+      "root_cause": "Draw-namespace mismatch: r18x_exp1_p3_full500.py evaluated 500 primary 'test' draws (r12h-resid|test|correlated|{d}) and compared their gains against R12I-V expected gains computed on 200 disjoint 'reference' draws (r12h-resid|reference|correlated|{d}).",
+      "proof_numbers": {
+        "exp1_p3_full500_vs_r12i_primary_test500_nmse": 3.656e-10,
+        "exp1_p3_full500_vs_r12i_primary_test500_r": 1.303e-10,
+        "exp1_p3_full500_vs_r12i_reference_200_nmse": 8.496e-04,
+        "r18xv_matched_vs_r12iv_6_reversals_ga_gb": 0.0,
+        "r18xv_matched_vs_r12iv_6_reversals_boot_ci": 0.0
+      },
+      "resolution": "Resolved in R18XV_SYNTHETIC_METRIC_MATCHED.csv: 500 primary test draws for usefulness (frozen Z95 rule) + 200 disjoint reference draws for expected gains, preferred labels, bootstrap exp_rev (BOOT_REPS=2000, BOOT_SEED=20261225), strict reversals, and regret."
+    },
+    {
+      "id": "RC-2",
+      "affected_script": "pilot/transfer/icme_r18x/r18x_exp2_p2_full200.py",
+      "symptom": "200-draw global-arm discrepancies: C_df/F100 ~1.3e-10..5.8e-10 vs A_global up to 3.70e-03 and CV_1SE_global up to 1.33e-02",
+      "root_cause": "Global inner-CV denominator mismatch: line 169 normalized fold ROI MSE by outer universe-core variance V_ch instead of inner fitting-fold variance yvar_fit = yf.var(axis=1, ddof=0) (r12h_engine.py:231). Fixed/matched-df arms do not use inner CV, hence they stayed at ~1e-10.",
+      "proof_numbers": {
+        "F1_orig_A_global": 2.022e-03,
+        "F1_orig_CV_1SE_global": 1.048e-02,
+        "F1_orig_C_df": 3.773e-10,
+        "F1_orig_F100": 5.809e-10,
+        "F1_offset_pc_A_global": 2.472e-03,
+        "F1_offset_pc_CV_1SE_global": 1.331e-02,
+        "C1_orig_A_global": 3.695e-03,
+        "C1_orig_CV_1SE_global": 6.237e-05,
+        "C1_orig_C_df": 1.299e-10,
+        "C1_orig_F100": 3.253e-10,
+        "smoke_r18xv_exp2_matched_vs_r12h_engine_float64": 4.441e-16
+      },
+      "resolution": "Resolved in r18xv_exp2_matched.py (Slurm job 15532190): uses yvar_fit for global CV, exact '<=' 1-SE eligibility (no +1e-15), exact float64 SVD, 500 test draws for usefulness (Z95), and 200 disjoint reference draws for expected gains/bootstrap/reversals/regret."
+    },
+    {
+      "id": "RC-3",
+      "affected_script": "pilot/transfer/icme_r12i/r12i_compute_offset_stats.py (provenance explanation)",
+      "symptom": "Residual ~1e-10..5.8e-10 difference between exact float64 SVD and stored R12I per_draw_36_{primary,reference}_{C1,F1} archives even for fixed arms (F100, C_df)",
+      "root_cause": "R12I inherits repaired_v2 primary__alpha_norm and baseline metrics computed with float32 intermediate precision (confirmed in r12i_36_receipt.json: max_closure = 1.788e-07 C1, 1.341e-07 F1; max_sum_diff_vs_repaired_v2_f64 = 2.983e-06 C1, 3.013e-06 F1). Historical R12I/R12I-V artifacts are NOT erroneous and are preserved unchanged.",
+      "resolution": "Disclosed explicitly; standalone float64-vs-float64 parity against r12h_engine.evaluate_draw_metrics is 4.441e-16."
+    },
+    {
+      "id": "RC-4",
+      "affected_script": "pilot/transfer/icme_r18x/r18x_exp1_p3_full500.py & r18x_exp2_p2_full200.py",
+      "symptom": "Minor 1-SE rule tolerance difference",
+      "root_cause": "Both R18X-R scripts added '+ 1e-15' inside the 1-SE eligibility comparison, whereas r12h_engine.py:293 uses exact 'mean_curve[c] <= thresh'.",
+      "resolution": "Removed '+ 1e-15' in r18xv_exp2_matched.py and r18xv_topk_full_export.py."
+    }
+  ]
+}

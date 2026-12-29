@@ -1,0 +1,9 @@
+# ICME-R12H-R Repair Execution V2 Addendum — Exact-Equivalent Algebraic Metrics
+
+**Stage:** ICME-R12H-R. **Frozen v1 repair code/manifest and all partial v1 outputs remain preserved untouched.** While v1 repaired execution was in progress, host/user-slice CPU contention made the originally projected wall time impractical. This additive v2 execution changes only the aggregation of already-computed finite predictions/targets into the same 11 metrics using per-frame sufficient statistics (`r12h_engine_fast.py`); readout selections, inner CV curves, CV_1SE, fixed-df, predictions, teachers, seeds, grids, draws, thresholds, decomposition and classification rules are unchanged (all engine precompute/inner/selection/V/ybar operations imported from frozen `r12h_engine.py`).
+
+**Parity verification before execution (`R12H_R_V2_PARITY_TEST.json`):** full heavy C1 allocation 245 task (primary D=500, sensitivity 28×100, reference 10×200) executed by v2 matches the independently generated repaired_v1 task file: all keys equal, all counts equal, max per-draw metric abs diff `2.98e-8`, max alpha diff `0`, max sums/sumsq diff `4.36e-9/2.80e-9`, closure `4.44e-16`; PASS.
+
+**Checkpoint reuse/quarantine:** completed v1 task files (repaired existing C1 allocations 0–244 plus missing C1 allocations 245–320 at handoff; 321 files) are preserved in `repaired_v1/tasks` and hard-linked into `repaired_v2/tasks` for reuse; missing tasks are computed by v2. Original frozen `sim_tasks` remain untouched. v2 outputs go to private `repaired_v2/`. All subsequent analysis uses `repaired_v2/`; no original or v1 artifact is overwritten.
+
+**Resources:** v1 partial worker CPU is counted conservatively from the preserved v1 attempt log/upper bound in the cumulative ledger in addition to all prior attempts and v2 CPU. Caps remain unchanged: cumulative ≤150 CPU core-hours, ≤8 workers, ≤48 GB RAM, GPU 0, ≤12 GB incremental private storage, zero downloads.

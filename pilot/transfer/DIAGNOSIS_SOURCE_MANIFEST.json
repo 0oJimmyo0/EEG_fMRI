@@ -1,0 +1,479 @@
+{
+  "schema": "eeg-fmri.d0.source-manifest.v1",
+  "created_utc": "2026-12-15",
+  "scope": "D0 systematic failure diagnosis and second-round literature review for the EEG-fMRI ICME/ICML track; ACM MM worktree not inspected or modified; no new scientific experiments executed",
+  "repository": {
+    "main_repo": "/panfs/accrepfs.vampire/data/neurogroup/mingyangjiang/EEGxPlore/eeg-fmri",
+    "worktree": "/panfs/accrepfs.vampire/data/neurogroup/mingyangjiang/EEGxPlore/eeg-fmri/.work/t0-transfer",
+    "branch": "codex/t0-transfer",
+    "head": "6b408602594933d9f7d6b317699827649b6b4d3a",
+    "remote_tracking_commit": "afd7f44f6213c943e150f408f61b54a3bec7a429",
+    "commits_ahead_of_origin": 3,
+    "unpushed_commits": ["6543e23", "3ff148a", "6b40860"],
+    "remote": "https://github.com/0oJimmyo0/EEG_fMRI.git",
+    "draft_pr": "https://github.com/0oJimmyo0/EEG_fMRI/pull/3",
+    "synchronization_status": "blocked: non-interactive HTTPS push lacks credentials (git push --dry-run failed with could not read Username; git ls-remote origin works and reports origin/codex/t0-transfer afd7f44f6213c943e150f408f61b54a3bec7a429); local commits preserved; no reset/force-push"
+  },
+  "skills": {
+    "source_driven_development": {
+      "path": ".agents/skills/source-driven-development/SKILL.md",
+      "upstream_repo": "https://github.com/addyosmani/agent-skills",
+      "upstream_revision": "57d90c8b288b6d87787e6451f24af6e095ef4488",
+      "status": "read and applied manually (implementation/source grounding, official-reference citations in D0 docs, deviations documented, unverified items flagged)"
+    },
+    "verification_before_completion": {
+      "path": ".agents/skills/verification-before-completion/SKILL.md",
+      "upstream_repo": "https://github.com/obra/superpowers",
+      "upstream_revision": "522986dabe61efd8bee711a6ffe30df679cf6195",
+      "status": "read and applied manually (fresh verification commands/outputs required before completion claims; receipts invalidated on changes)"
+    },
+    "systematic_debugging": {
+      "path": ".agents/skills/systematic-debugging/SKILL.md",
+      "upstream_repo": "https://github.com/obra/superpowers",
+      "upstream_revision": "522986dabe61efd8bee711a6ffe30df679cf6195",
+      "status": "read and applied manually (root-cause investigation of diagnostic inconsistency before fix; regression checks retained)"
+    }
+  },
+  "dataset_and_cohort": {
+    "name": "NeuroBOLT simultaneous EEG-fMRI release",
+    "revision": "dcec0d2c7fb2e8902b54f5b0245e847667937ea4",
+    "roles": {
+      "training": {"participants": 12, "scans": 15, "windows": 8505, "minutes": 297.675},
+      "development": {"participants": 5, "scans": 6, "windows": 3402, "minutes": 119.07, "note": "previously exposed; not accessed in D0"},
+      "locked_test": {"participants": 5, "scans": 8, "note": "not accessed"}
+    },
+    "primary_task": "26 EEG channels, 200 Hz, 16-s EEG windows, TR 2.1 s, 567 aligned frames/scan, 64 ordered release-direct DiFuMo ROIs; training partition used for T1-E and D0 retrospective diagnostics",
+    "T1_common_support": "501 frames, zero-based indices 33-533 inclusive"
+  },
+  "historical_artifact_references": {
+    "public_docs": [
+      "pilot/ICME_PILOT_REPORT.md",
+      "pilot/ICME_PAPER_READINESS_GATE.md",
+      "pilot/PRIMARY_COHORT_BASELINE_REPORT.md",
+      "pilot/BASELINE_FIDELITY_AUDIT_REPORT.md",
+      "pilot/F0_2_LABRAM_CACHE_REPORT.md",
+      "pilot/F1_NEUROBOLT_ANCHOR_REPORT.md",
+      "pilot/BASELINE_CBRAMOD_REPORT.md",
+      "pilot/BASELINE_NEUROBOLT_REPORT.md",
+      "pilot/BASELINE_NEUROBOLT_SCALING_REPORT.md",
+      "pilot/BASELINE_UNEBOLT_REPORT.md",
+      "pilot/ICML_M0_REVIEW.md",
+      "pilot/ICML_S0_REVIEW.md",
+      "pilot/ICML_S1_CLOSEOUT_REVIEW.md",
+      "pilot/ICML_S2_CLOSEOUT_REVIEW.md",
+      "pilot/ICML_S2B_CLOSEOUT_REVIEW.md",
+      "pilot/ICML_S2C_CLOSEOUT_REVIEW.md",
+      "pilot/ICML_S2D_FINAL_DECISION.md",
+      "pilot/p0/results/verified-baseline-registry.json",
+      "pilot/transfer/TRANSFER_LITERATURE_REVIEW.md",
+      "pilot/transfer/TRANSFER_DATA_FEASIBILITY.md",
+      "pilot/transfer/TRANSFER_RESEARCH_PLAN.md",
+      "pilot/transfer/TRANSFER_T1_FROZEN_PROTOCOL.md",
+      "pilot/transfer/TRANSFER_T1_CONFIG.json",
+      "pilot/transfer/TRANSFER_T1_SOURCE_MAP.md",
+      "pilot/transfer/TRANSFER_T1_REPAIR_LEDGER.md",
+      "pilot/transfer/TRANSFER_T1_RESOURCE_PROFILE.md",
+      "pilot/transfer/TRANSFER_T1_VERIFICATION_REPORT.md",
+      "pilot/transfer/TRANSFER_T1_READINESS_RECEIPT.json",
+      "pilot/transfer/TRANSFER_T1_EXECUTION_REPORT.md",
+      "pilot/transfer/TRANSFER_T1_RESULTS.md",
+      "pilot/transfer/TRANSFER_T1_FINAL_VERIFICATION_REPORT.md",
+      "pilot/transfer/TRANSFER_T1_SCIENTIFIC_DECISION.md",
+      "pilot/transfer/TRANSFER_T1_EXECUTION_RECEIPT.json",
+      "pilot/transfer/TRANSFER_PROGRESS.md",
+      "pilot/transfer/t1/core.py",
+      "pilot/transfer/t1/runner.py",
+      "pilot/transfer/t1/data.py",
+      "pilot/transfer/t1/archive.py",
+      "pilot/transfer/t1/verify_archive.py",
+      "pilot/transfer/t1/profile_resources.py",
+      "pilot/transfer/t1/execute_real.py",
+      "pilot/transfer/t1/test_core.py",
+      "pilot/transfer/t1/test_t1r.py"
+    ],
+    "recovered_icml_reports_outside_active_worktree": [
+      ".work/icml-s0r/pilot/icml_privileged/S1_RQ1_REPORT.md",
+      ".work/icml-s0r/pilot/icml_privileged/S0_SOURCE_AND_NOVELTY_REPORT.md",
+      ".work/icml-s0r/pilot/icml_privileged/S0R_RESOLUTION_REPORT.md",
+      ".work/icml-s0r/pilot/S2_FEASIBILITY_REPORT.md",
+      ".work/icml-s0r/pilot/S2B_FEASIBILITY_REPORT.md",
+      ".work/icml-s0r/pilot/S2C_DOWNSTREAM_BASELINE_REPORT.md",
+      ".work/icml-s0r/pilot/S2D_EXPLORATORY_BASELINE_REPORT.md",
+      ".work/icml-s0r/pilot/S2D_FIT_COMPLETION_REPORT.md",
+      ".work/f1a-recovery/pilot/ICML_M0_FEASIBILITY_REPORT.md"
+    ],
+    "private_t1_and_diagnostics": {
+      "t1e_output_dir": ".work/runs/t1-transfer/t1e-output/",
+      "t1e_files": ["fold-01.json", "fold-01.npz", "fold-02.json", "fold-02.npz", "fold-03.json", "fold-03.npz", "fold-04.json", "fold-04.npz", "summary.json", "execution-complete.json"],
+      "t1_identity": {
+        "config_sha256": "3ab01950044268c0966d788c511bd6df06ef80bd22303a788ced8bce513d7126",
+        "source_sha256": "22b2fc04275d1cbab0dddecbff6006a38cc10c38142b5bb77af1871c449a8220",
+        "dependency_sha256": "ebe7323a8264e8bebfc42df06601b2faa1a60f688b19527a29f915d4be02b3ed"
+      },
+      "private_training_manifest_referenced": ".work/runs/t1-transfer/private-training-manifest-v8.json",
+      "d0_private_outputs": [
+        ".work/runs/t1-transfer/diagnosis-round2/t1_selection_diagnostics.json",
+        ".work/runs/t1-transfer/diagnosis-round2/t1_prediction_diagnostics.json",
+        ".work/runs/t1-transfer/diagnosis-round2/t1_feature_diagnostics.json",
+        ".work/runs/t1-transfer/diagnosis-round2/feature_diag.log",
+        ".work/runs/t1-transfer/diagnosis-round2/d0_verification_log.txt"
+      ],
+      "d0_scratch_recovery_reports": [
+        ".work/runs/t1-transfer/diagnosis-round2/scratch/historical_recovery.md",
+        ".work/runs/t1-transfer/diagnosis-round2/scratch/training_audit.md",
+        ".work/runs/t1-transfer/diagnosis-round2/scratch/lit_a.md",
+        ".work/runs/t1-transfer/diagnosis-round2/scratch/lit_b.md"
+      ],
+      "verification_status": "T1-E archives verified by independent replay (max tolerance 2e-10) before D0; D0 recomputation matched published summary normalized_mse within 4.44e-16 and pearson_r within 1.67e-16; all fold array SHA-256 checks matched; D0 diagnostics are exploratory/retrospective and do not alter T1 thresholds/decision"
+    },
+    "run_directories_inspected_read_only": [
+      ".work/runs/neurobolt-replication",
+      ".work/runs/neurobolt-scaling-12",
+      ".work/runs/unebolt-pilot",
+      ".work/runs/cbramod-pilot",
+      ".work/runs/icme-pilot-v1",
+      ".work/runs/primary-cohort-p0",
+      ".work/runs/s1-rq1-v1",
+      ".work/runs/s2b-feasibility",
+      ".work/runs/s2c",
+      ".work/runs/s2d",
+      ".work/runs/stage-c-v1",
+      ".work/runs/stage-d-v1"
+    ]
+  },
+  "d0_implementation": {
+    "diagnostic_script": "pilot/transfer/d0_diagnosis/t1_regularization_audit.py",
+    "verification_script": "pilot/transfer/d0_diagnosis/verify_d0_diagnostics.py",
+    "python_lexical_path": ".work/env/neurobolt-replication/bin/python",
+    "runtime": {
+      "python": "3.11.5",
+      "numpy": "2.4.2+computecanada",
+      "scipy": "1.17.0+computecanada",
+      "scikit-learn": "1.8.0+computecanada",
+      "himalaya": "0.4.11 pinned source commit 8d7a5218081c611ca56687f5d9e466845005744e"
+    },
+    "new_scientific_training": false,
+    "new_feature_extraction": false,
+    "new_dataset_download": false,
+    "development_or_locked_test_access": false,
+    "gpu_used_hours": 0
+  },
+  "literature_primary_approved": [
+    {
+      "id": 1,
+      "title": "Are EEG Foundation Models Worth It? Comparative Evaluation with Traditional Decoders in Diverse BCI Tasks",
+      "authors": ["Liuyin Yang", "Qiang Sun", "Ang Li", "Marc Van Hulle"],
+      "year": 2026,
+      "venue": "ICLR 2026",
+      "paper_url": "https://proceedings.iclr.cc/paper_files/paper/2026/hash/f0f39b7686634fc81ca0112566b2c05f-Abstract-Conference.html",
+      "code_url": "https://github.com/LiuyinYang1101/STEEGFormer",
+      "code_revision": "542ee17918c3c2c36ba1d4ea02bedff5eb149370",
+      "inclusion": "PASS_WITH_CAVEAT",
+      "caveat": "supplied https://github.com/mpicek/are_EEG_FMs_worth_it is a fork behind canonical STEEGFormer by 5 commits; canonical repo has checkpoints"
+    },
+    {
+      "id": 2,
+      "title": "EEG-FM-Compass: progress, benchmarking and future directions for EEG foundation models",
+      "authors": ["Dingkun Liu", "Yuheng Chen", "Zhu Chen", "Zhenyao Cui", "Yaozhi Wen", "Jiayu An", "Jingwei Luo", "Dongrui Wu"],
+      "year": 2026,
+      "venue": "National Science Review 13, DOI 10.1093/nsr/nwag466",
+      "paper_url": "https://doi.org/10.1093/nsr/nwag466",
+      "code_url": "https://github.com/Dingkun0817/EEG-FM-Benchmark",
+      "code_revision": "f962bba68f51f6c3a8c3e43536c0a8c18c8a0137",
+      "inclusion": "PASS_WITH_CAVEAT",
+      "caveat": "publisher page returned HTTP 403/Cloudflare; metadata verified via Crossref/PubMed/arXiv/repo; pretrained weights not bundled"
+    },
+    {
+      "id": 3,
+      "title": "What Do EEG Foundation Models Capture from Human Brain Signals? (BrainPEC)",
+      "authors": ["Ling Tang", "Qian Chen", "Jilin Mei", "Houshi Xu", "Quanshi Zhang", "Jing Shao", "Na Zou", "Xia Hu", "Dongrui Liu"],
+      "year": 2026,
+      "venue": "NeurIPS 2026 Spotlight",
+      "paper_url": "https://arxiv.org/abs/2605.11410",
+      "verification_url": "https://neurips.cc/virtual/2026/loc/sydney/poster/150770",
+      "code_url": "https://github.com/Kian-Chen/BrainPEC",
+      "code_revision": "982b1df393a846e6418cee715bdfaa57d041cee3",
+      "inclusion": "PASS_WITH_CAVEAT",
+      "caveat": "repo/arXiv v2 use 63 features/945 units; camera-ready reports 72 features/1080 units; checkpoints not bundled; checkpoint provenance partly UNVERIFIED"
+    },
+    {
+      "id": 4,
+      "title": "EEG-FM-Bench: A Comprehensive Benchmark for the Systematic Evaluation and Diagnostic Analyses of EEG Foundation Models",
+      "authors": ["Wei Xiong", "Jiangtong Li", "Jie Li", "Kun Zhu", "Changjun Jiang"],
+      "year": 2026,
+      "venue": "ICML 2026, PMLR 306:140324-140359",
+      "paper_url": "https://proceedings.mlr.press/v306/xiong26f.html",
+      "code_url": "https://github.com/xw1216/EEG-FM-Bench",
+      "code_revision": "325398d7d057ecc1216fb3510d70c16eb60337cc",
+      "inclusion": "PASS_WITH_CAVEAT",
+      "caveat": "README citation omits fifth author; datasets/checkpoints external"
+    },
+    {
+      "id": 5,
+      "title": "Scaling laws for language encoding models in fMRI",
+      "authors": ["Richard Antonello", "Aditya Vaidya", "Alexander Huth"],
+      "year": 2023,
+      "venue": "NeurIPS 2023",
+      "paper_url": "https://proceedings.neurips.cc/paper_files/paper/2023/hash/4533e4a352440a32558c1c227602c323-Abstract.html",
+      "code_url": "https://github.com/HuthLab/encoding-model-scaling-laws",
+      "code_revision": "8dd1126a90693787ff6d68f4c4013cf5a144c55f",
+      "inclusion": "PASS"
+    },
+    {
+      "id": 6,
+      "title": "Longer scans boost prediction and cut costs in brain-wide association studies",
+      "authors": ["Leon Qi Rong Ooi", "Csaba Orban", "Shaoshi Zhang", "Thomas E. Nichols", "Trevor Wei Kiat Tan", "Ru Kong", "Scott Marek", "Nico U. F. Dosenbach", "Timothy O. Laumann", "Evan M. Gordon", "Kwong Hsia Yap", "Fang Ji", "Joanna Su Xian Chong", "Christopher Chen", "Lijun An", "Nicolai Franzmeier", "Sebastian N. Roemer-Cassiano", "Qingyu Hu", "Jianxun Ren", "Hesheng Liu", "Sidhant Chopra", "Carrisa V. Cocuzza", "Justin T. Baker", "Juan Helen Zhou", "Danilo Bzdok", "Simon B. Eickhoff", "Avram J. Holmes", "B. T. Thomas Yeo", "Alzheimer's Disease Neuroimaging Initiative"],
+      "year": 2025,
+      "venue": "Nature 644(8077):731-740, DOI 10.1038/s41586-025-09250-1",
+      "paper_url": "https://www.nature.com/articles/s41586-025-09250-1",
+      "code_url": "https://github.com/ThomasYeoLab/CBIG/tree/master/stable_projects/predict_phenotypes/Ooi2024_ME",
+      "code_revision": "CBIG 10858c07f8c7de85343be5d8b5ab3fac05efaf61; standalone https://github.com/ThomasYeoLab/Standalone_Ooi2024_ME last pushed 2025-08-29",
+      "inclusion": "PASS"
+    },
+    {
+      "id": 7,
+      "title": "Fine-Tuning Can Distort Pretrained Features and Underperform Out-of-Distribution (LP-FT)",
+      "authors": ["Ananya Kumar", "Aditi Raghunathan", "Robbie Jones", "Tengyu Ma", "Percy Liang"],
+      "year": 2022,
+      "venue": "ICLR 2022 Oral",
+      "paper_url": "https://arxiv.org/abs/2202.10054",
+      "verification_url": "https://www.iclr.cc/virtual/2022/oral/5946",
+      "code_url": "https://github.com/AnanyaKumar/transfer_learning",
+      "code_revision": "13c3e2bbb8a34bbb781e28cee96ddf20bed5f76f",
+      "inclusion": "PASS"
+    },
+    {
+      "id": 8,
+      "title": "Feature-space selection with banded ridge regression",
+      "authors": ["Tom Dupre la Tour", "Michael Eickenberg", "Anwar O. Nunez-Elizalde", "Jack L. Gallant"],
+      "year": 2022,
+      "venue": "NeuroImage 264:119728, DOI 10.1016/j.neuroimage.2022.119728",
+      "paper_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9807218/",
+      "code_url": "https://github.com/gallantlab/himalaya",
+      "code_revision": "current latest inspected ecb16a8de4831f363b349799e2bdae7471cc0bde; project T1 pinned v0.4.11 revision 8d7a5218081c611ca56687f5d9e466845005744e",
+      "inclusion": "PASS"
+    },
+    {
+      "id": 9,
+      "title": "Parameter-Efficient Self-Supervised Adaptation for EEG-FM under Fixed Computational Budgets",
+      "authors": ["Meghal Dani", "Stefanie Liebe"],
+      "year": 2026,
+      "venue": "MICCAI 2026, LNCS 16894:449-459, DOI 10.1007/978-3-032-38239-9_43",
+      "paper_url": "https://papers.miccai.org/miccai-2026/0756-Paper4755.html",
+      "code_url": "https://github.com/c3n-group/efficient-eeg-adapt",
+      "code_revision": "d056cdf94a6a680917218deae1f7815143ded27c",
+      "inclusion": "PASS_WITH_CAVEAT",
+      "caveat": "supplied descriptive title was wrong (corrected here); no weights bundled; exact hyperparameter selection UNVERIFIED from README/abstract; MICCAI page header author anomaly noted"
+    },
+    {
+      "id": 10,
+      "title": "Rest-Tuning: Data-Efficient Adaptation of EEG Foundation Models to Individuals via Resting-State Signals",
+      "authors": ["Yinuo Zhang", "Xinyu Fu", "Qing Wang", "Yinte Zhang", "Junjie Yu", "Kexin Lou", "Quanying Liu"],
+      "year": 2026,
+      "venue": "NeurIPS 2026",
+      "paper_url": "https://nips.cc/virtual/2026/loc/sydney/poster/153812",
+      "code_url": "https://github.com/ncclab-sustech/Rest-Tuning",
+      "code_revision": "84bd34c4bcaa0c7ec11ea4c88c642b69c9b196ec",
+      "inclusion": "PASS_WITH_CAVEAT",
+      "caveat": "no license file; hyperparameter protocol UNVERIFIED from README"
+    },
+    {
+      "id": 11,
+      "title": "NeuroBOLT: Resting-state EEG-to-fMRI Synthesis with Multi-dimensional Feature Mapping",
+      "authors": ["Yamin Li", "Ange Lou", "Ziyuan Xu", "Shengchao Zhang", "Shiyu Wang", "Dario J. Englot", "Soheil Kolouri", "Daniel Moyer", "Roza G. Bayrak", "Catie Chang"],
+      "year": 2024,
+      "venue": "NeurIPS 2024",
+      "paper_url": "https://proceedings.neurips.cc/paper_files/paper/2024/hash/29c294ddc628c94cd2c636383ef106c1-Abstract-Conference.html",
+      "code_url": "https://github.com/soupeeli/NeuroBOLT",
+      "code_revision": "b51b966516a9b0c0a87e6ee6a7b997101a443394",
+      "dataset_url": "https://huggingface.co/datasets/NeurdyLab/NeuroBOLT",
+      "checkpoint_url": "https://huggingface.co/ssssssup/NeuroBOLT",
+      "inclusion": "PASS"
+    },
+    {
+      "id": 12,
+      "title": "MARBLE: Lightweight EEG-to-fMRI Translation via Mamba-Attention and ROI-Conditioned Decoding",
+      "authors": ["Emil Kim", "Jin Kyu Gahm"],
+      "year": 2026,
+      "venue": "MICCAI 2026, LNCS 16894:340-350, DOI 10.1007/978-3-032-38239-9_33",
+      "paper_url": "https://papers.miccai.org/miccai-2026/0612-Paper4437.html",
+      "code_url": "https://github.com/emeelkaa/marble",
+      "code_revision": "28ae2ab16585f7a0cd57fcc961952661cce3e1d6",
+      "inclusion": "PASS_WITH_CAVEAT",
+      "caveat": "checkpoints advertised but not released in repo"
+    },
+    {
+      "id": 13,
+      "title": "CBraMod: A Criss-Cross Brain Foundation Model for EEG Decoding",
+      "authors": ["Jiquan Wang", "Sha Zhao", "Zhiling Luo", "Yangxuan Zhou", "Haiteng Jiang", "Shijian Li", "Tao Li", "Gang Pan"],
+      "year": 2025,
+      "venue": "ICLR 2025",
+      "paper_url": "https://proceedings.iclr.cc/paper_files/paper/2025/hash/bbbd6d915cb90be21c1254a82d45cedd-Abstract-Conference.html",
+      "code_url": "https://github.com/wjq-learning/CBraMod",
+      "code_revision": "b9e961003214326972c567eff390e75b0287e32a",
+      "checkpoint_url": "https://huggingface.co/weighting666/CBraMod",
+      "inclusion": "PASS"
+    },
+    {
+      "id": 14,
+      "title": "Large Brain Model for Learning Generic Representations with Tremendous EEG Data in BCI (LaBraM)",
+      "authors": ["Wei-Bang Jiang", "Li-Ming Zhao", "Bao-Liang Lu"],
+      "year": 2024,
+      "venue": "ICLR 2024 Spotlight",
+      "paper_url": "https://openreview.net/forum?id=QzTpTRVtrP",
+      "code_url": "https://github.com/935963004/LaBraM",
+      "code_revision": "c431221e6cfd23dbfa9950e0180682fb322b0548",
+      "inclusion": "PASS"
+    }
+  ],
+  "literature_additional_approved": [
+    {
+      "id": "A1",
+      "title": "UnEBOLT: A Unified Model for EEG-to-BOLD Translation and Functional Connectivity Reconstruction",
+      "authors": ["Yamin Li", "Ange Lou", "Chang Li", "Shiyu Wang", "Haatef Pourmotabbed", "Ziyuan Xu", "Shengchao Zhang", "Dario J. Englot", "Soheil Kolouri", "Daniel Moyer", "Roza G. Bayrak", "Catie Chang"],
+      "year": 2026,
+      "venue": "MIDL 2026 Spotlight, PMLR 315:2338-2351",
+      "paper_url": "https://proceedings.mlr.press/v315/li26g.html",
+      "code_url": "https://github.com/neurdylab/UnEBOLT",
+      "code_revision": "09a382897b85820854ddd4e47a1f851fa43d32d9",
+      "inclusion": "PASS"
+    },
+    {
+      "id": "A2",
+      "title": "Accuracy of Noise Ceiling Estimators for Brain Scores",
+      "authors": ["Aude Maier", "Lucas Gruaz", "Martin Schrimpf", "Johanni Brea"],
+      "year": 2026,
+      "venue": "NeurIPS 2026",
+      "paper_url": "https://arxiv.org/abs/2611.32792",
+      "verification_url": "https://neurips.cc/virtual/2026/loc/paris/poster/154840",
+      "code_url": "https://github.com/AudeMaier/noise-ceiling",
+      "code_revision": "55969313023c2ed7119796f455664de809d48343",
+      "inclusion": "PASS_WITH_CAVEAT",
+      "caveat": "no license file; data on OSF"
+    },
+    {
+      "id": "A3",
+      "title": "BrainFLORA: Uncovering Brain Concept Representation via Multimodal Neural Embeddings",
+      "authors": ["Dongyang Li", "Haoyang Qin", "Mingyang Wu", "Chen Wei", "Quanying Liu"],
+      "year": 2025,
+      "venue": "ACM MM 2025, pp. 5577-5586, DOI 10.1145/3746027.3754996",
+      "paper_url": "https://arxiv.org/abs/2507.09747",
+      "code_url": "https://github.com/ncclab-sustech/BrainFLORA",
+      "code_revision": "531a97f0f761452596e93fc3bf6650b4cc706098",
+      "inclusion": "PASS"
+    },
+    {
+      "id": "A4",
+      "title": "Duala: Dual-Level Alignment of Subjects and Stimuli for Cross-Subject fMRI Decoding",
+      "authors": ["Shumeng Li", "Jintao Guo", "Jian Zhang", "Yulin Zhou", "Luyang Cao", "Yinghuan Shi"],
+      "year": 2026,
+      "venue": "CVPR 2026, pp. 42722-42731",
+      "paper_url": "https://openaccess.thecvf.com/content/CVPR2026/html/Li_Duala_Dual-Level_Alignment_of_Subjects_and_Stimuli_for_Cross-Subject_fMRI_CVPR_2026_paper.html",
+      "code_url": "https://github.com/ShumengLI/Duala",
+      "code_revision": "09d2aaf4e68a548c786e4612644cc568a29fd47c",
+      "inclusion": "PASS"
+    },
+    {
+      "id": "A5",
+      "title": "SATTC: Structure-Aware Label-Free Test-Time Calibration for Cross-Subject EEG-to-Image Retrieval",
+      "authors": ["Qunjie Huang", "Weina Zhu"],
+      "year": 2026,
+      "venue": "CVPR 2026, pp. 16887-16896",
+      "paper_url": "https://arxiv.org/abs/2603.20738",
+      "code_url": "https://github.com/QunjieHuang/SATTC-CVPR2026",
+      "code_revision": "617cba60db52fa2e51e52f05b8f75bc13259f8ef",
+      "inclusion": "PASS"
+    },
+    {
+      "id": "A6",
+      "title": "BLEND: Behavior-guided Neural Population Dynamics Modeling via Privileged Knowledge Distillation",
+      "authors": ["Zhengrui Guo", "Fangxu Zhou", "Wei Wu", "Qichen Sun", "Lishuang Feng", "Jinzhuo Wang", "Hao Chen"],
+      "year": 2025,
+      "venue": "ICLR 2025",
+      "paper_url": "https://openreview.net/forum?id=jE5ZbtMtcU",
+      "code_url": "https://github.com/dddavid4real/BLEND",
+      "code_revision": "91267cf3b6cd830adc36d0a55af54164e1413e62",
+      "inclusion": "PASS"
+    },
+    {
+      "id": "A7",
+      "title": "Standing on the Shoulders of Giants: Rethinking EEG Foundation Model Pretraining via Multi-Teacher Distillation (MTDP)",
+      "authors": ["Chenqi Li", "Yu Liu", "Shuo Zhang", "Timothy Denison", "Tingting Zhu"],
+      "year": 2026,
+      "venue": "NeurIPS 2026",
+      "paper_url": "https://arxiv.org/abs/2603.04478",
+      "code_url": "https://github.com/chenqi-li/MTDP",
+      "code_revision": "168549f2c827005252922a1f5e60ce242e152f9a",
+      "inclusion": "PASS_WITH_CAVEAT",
+      "caveat": "clean-install validation pending per repo README"
+    },
+    {
+      "id": "A8",
+      "title": "CMD-AD: Cross-Modality Distillation from fMRI-EEG for Single-Modality Alzheimer's Disease Diagnosis",
+      "authors": ["Xin Lin", "Yuxiao Liu", "Wenfei Yu", "Yulong Dou", "Weiqi Li", "Minhui Tan", "Yuanzhe He", "Zhiming Cui", "Dinggang Shen"],
+      "year": 2026,
+      "venue": "MICCAI 2026, LNCS 16886:174-184, DOI 10.1007/978-3-032-38098-2_17",
+      "paper_url": "https://papers.miccai.org/miccai-2026/0175-Paper1174.html",
+      "code_url": "https://github.com/yizhixiaolinya/Code-TMI2026_fMRI-EEG",
+      "code_revision": "87433e7b011b3dd14f9052d7cd2dccac7da55fa4",
+      "inclusion": "PASS_WITH_CAVEAT",
+      "caveat": "paper repo archived/moved; data loader and public datasets not included; no license"
+    },
+    {
+      "id": "A9",
+      "title": "Brain-OF: An Omnifunctional Foundation Model for fMRI, EEG and MEG",
+      "authors": ["Hanning Guo", "Hanwen Bi", "Farah Abdellatif", "Andrei Galbenus", "Jon N. Shah", "Abigail Morrison", "Jurgen Dammers"],
+      "year": 2026,
+      "venue": "NeurIPS 2026",
+      "paper_url": "https://arxiv.org/abs/2602.23410",
+      "code_url": "https://github.com/HanningGuo/BrainOF",
+      "code_revision": "4b6f4e11f928ea9659c66d0b77871d8c2f0e624c",
+      "inclusion": "PASS"
+    }
+  ],
+  "literature_novelty_threats_not_approved": [
+    {"name": "UniEFS / Mind the State", "status": "ICML 2026 accepted PMLR 306:70744-70768; no public code (soupeeli/UniEFS is project website only)", "url": "https://proceedings.mlr.press/v306/li26gp.html"},
+    {"name": "NVCode", "status": "arXiv 2611.31194; linked code https://github.com/Y-Research-SBU/NVCode returns 404", "url": "https://arxiv.org/abs/2611.31194"},
+    {"name": "NeuroSync-Bench", "status": "arXiv 2612.10634; code promised, not verified", "url": "https://arxiv.org/abs/2612.10634"},
+    {"name": "NEST/NESTOR", "status": "arXiv 2612.18127; public HF dataset tcong13/NEST, code 404/conflicting", "url": "https://arxiv.org/abs/2612.18127"},
+    {"name": "Band2Net", "status": "arXiv 2611.01548; code upon publication, not public", "url": "https://arxiv.org/abs/2611.01548"},
+    {"name": "FRIST", "status": "arXiv 2609.12298; code upon acceptance, not public", "url": "https://arxiv.org/abs/2609.12298"},
+    {"name": "Beyond Accuracy", "status": "arXiv 2605.17562; no official code", "url": "https://arxiv.org/abs/2605.17562"},
+    {"name": "Layer-Readout Interfaces in EEG Foundation Models", "status": "arXiv 2611.31320; no code", "url": "https://arxiv.org/abs/2611.31320"},
+    {"name": "FMTS@NeurIPS 2026 controlled multi-seed audit", "status": "workshop paper, not main venue; code https://github.com/fbdeme/eeg-fm-controlled-audit commit fc6c2f66dd4eb5379994f4013454d1a8dbf71c73", "url": "https://arxiv.org/abs/2610.32067"},
+    {"name": "EEG-Bench", "status": "workshop paper; code https://github.com/ETH-DISCO/EEG-Bench", "url": "https://arxiv.org/abs/2512.08959"},
+    {"name": "NeuralBench", "status": "white paper; code https://github.com/facebookresearch/neuroai", "url": "https://arxiv.org/abs/2605.08495"},
+    {"name": "Are Large Brainwave Foundation Models Capable Yet?", "status": "ICML 2025 peer-reviewed but no official code found; excluded by code criterion", "url": "https://proceedings.mlr.press/v267/lee25a.html"}
+  ],
+  "literature_verification_gaps": [
+    "No literature repository was cloned or executed; runtime completeness not claimed.",
+    "PDF-only method/hyperparameter details for several papers remain UNVERIFIED (marked in review).",
+    "MICCAI 2026 HTML page author-header anomaly (template); authors taken from BibTeX/proceedings/repos.",
+    "BrainPEC camera-ready vs repo version mismatch; checkpoints not bundled.",
+    "MARBLE checkpoints not released; Rest-Tuning no license; CMD-AD data loader missing.",
+    "NSR publisher page blocked; metadata verified via Crossref/PubMed/arXiv/repo."
+  ],
+  "d0_deliverables": [
+    "pilot/transfer/DIAGNOSIS_ROUND2_LITERATURE_REVIEW.md",
+    "pilot/transfer/DIAGNOSIS_HISTORICAL_EVIDENCE_MATRIX.md",
+    "pilot/transfer/DIAGNOSIS_TRAINING_RECIPE_AUDIT.md",
+    "pilot/transfer/DIAGNOSIS_T1_REGULARIZATION_AUDIT.md",
+    "pilot/transfer/DIAGNOSIS_RESEARCH_GAP_MATRIX.md",
+    "pilot/transfer/DIAGNOSIS_PROPOSED_RESEARCH_PLAN.md",
+    "pilot/transfer/DIAGNOSIS_SOURCE_MANIFEST.json",
+    "pilot/transfer/DIAGNOSIS_VERIFICATION_REPORT.md",
+    "pilot/transfer/TRANSFER_PROGRESS.md"
+  ],
+  "key_d0_findings_summary": {
+    "t1_archives_verified": true,
+    "t1_replay_max_abs_diff_vs_summary": {"normalized_mse": 4.440892098500626e-16, "pearson_r": 1.6653345369377348e-16},
+    "t1_alpha_selection_interior": true,
+    "t1_f3_equals_f1_max_abs_prediction_diff": 1.6653345369377348e-14,
+    "t1_banded_gamma_selection_flat_and_unstable": true,
+    "full12_joint64_supervised_gate_status": "ABSENT_UNSTARTED",
+    "historical_smoke_vs_scientific": "NeuroBOLT/LaBraM 4-epoch smokes are smoke tests; NeuroBOLT/UnEBOLT/CBraMod 4-person bridges are scientifically trained partial reproductions; full-12 scalar NeuroBOLT diagnostic is not joint64",
+    "privileged_fmri_direct_downstream_never_run": true,
+    "recommended_direction": "Direction A refined: data- and adaptation-dependent cross-modal transfer",
+    "d1_recommendation": "GO for D1 only, conditional on separate authorization and passing mandatory fidelity gates"
+  }
+}

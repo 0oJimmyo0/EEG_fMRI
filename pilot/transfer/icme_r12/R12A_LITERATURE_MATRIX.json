@@ -1,0 +1,149 @@
+{
+  "schema": "icme-r12a-literature-matrix-v1",
+  "created_utc": "2026-12-23T00:00:00Z",
+  "rows": [
+    {
+      "citation_id": "L1",
+      "authors_year": "Bomatter & Gouk 2025",
+      "venue": "NeurIPS 2025",
+      "title": "Is Limited Participant Diversity Impeding EEG-Based Machine Learning?",
+      "url_or_doi": "https://arxiv.org/abs/2503.13497",
+      "nearest_to_R12": "Participant diversity vs segment allocation; EEG multi-level data generation",
+      "what_it_establishes": "Separates participant count from segments per participant; shows participant distribution shift constrains scaling and evaluates augmentations/pretraining",
+      "what_it_does_not_do": "Does not derive Ridge null prediction-energy formulas, matched-df counterexamples, or train-only energy-budget controls",
+      "implementation_inspected": "https://github.com/bomatter/participant-diversity-paper README"
+    },
+    {
+      "citation_id": "L2",
+      "authors_year": "Ooi et al. 2025",
+      "venue": "Nature 2025",
+      "title": "Longer scans boost prediction and cut costs in brain-wide association studies",
+      "url_or_doi": "https://doi.org/10.1038/s41586-025-09250-1",
+      "nearest_to_R12": "Sample size vs scan time allocation; KRR nested CV prediction accuracy",
+      "what_it_establishes": "Theoretical model relating prediction accuracy to N and scan time T; empirical validation across 76 phenotypes; cost-optimal design",
+      "what_it_does_not_do": "Does not analyze standardized Ridge null prediction energy, participant-cluster allocation interactions, or matched-df non-identifiability",
+      "implementation_inspected": "https://github.com/ThomasYeoLab/CBIG Ooi2024_ME README"
+    },
+    {
+      "citation_id": "L3",
+      "authors_year": "Li et al. 2024 (NeuroBOLT)",
+      "venue": "NeurIPS 2024",
+      "title": "NeuroBOLT: Resting-state EEG-to-fMRI Synthesis with Multi-dimensional Feature Mapping",
+      "url_or_doi": "https://arxiv.org/abs/2410.05341",
+      "nearest_to_R12": "EEG-to-fMRI representation and evaluation benchmark context",
+      "what_it_establishes": "Deep EEG-to-fMRI synthesis with multi-dimensional feature mapping; official training/evaluation pipeline",
+      "what_it_does_not_do": "Not a Ridge readout allocation study; no prediction-energy decomposition or matched-df analysis",
+      "implementation_inspected": "https://github.com/soupeeli/NeuroBOLT README and main.py"
+    },
+    {
+      "citation_id": "L4",
+      "authors_year": "NeuroSync-Bench authors 2026",
+      "venue": "arXiv:2612.10634",
+      "title": "NeuroSync-Bench: A Leakage-Aware Benchmark for Simultaneous EEG-fMRI Representation Learning",
+      "url_or_doi": "https://arxiv.org/abs/2612.10634",
+      "nearest_to_R12": "Leakage-aware EEG-fMRI evaluation and nuisance controls",
+      "what_it_establishes": "Subject-wise leakage-aware retrieval protocol; non-overlapping candidates; subject-cluster bootstrap; nuisance/global-summary baseline and linear/Ridge baselines",
+      "what_it_does_not_do": "No conditional null prediction-energy derivation or train-only energy complexity control",
+      "implementation_inspected": "Code described in paper; no public repository URL located in v1 text"
+    },
+    {
+      "citation_id": "L5",
+      "authors_year": "Janson, Fithian & Hastie 2015",
+      "venue": "Biometrika 2015; arXiv:1312.7851",
+      "title": "Effective Degrees of Freedom: A Flawed Metaphor",
+      "url_or_doi": "https://arxiv.org/abs/1312.7851",
+      "nearest_to_R12": "Critique of effective df as complexity; selection/adaptivity",
+      "what_it_establishes": "Shows degrees of freedom are not synonymous with complexity/capacity; non-monotonic and unbounded DF examples",
+      "what_it_does_not_do": "Does not analyze standardized Ridge out-of-sample prediction energy under participant allocations",
+      "implementation_inspected": "Theoretical/counterexample; no code required"
+    },
+    {
+      "citation_id": "L6",
+      "authors_year": "Kaufman & Rosset 2014",
+      "venue": "Biometrika 2014; arXiv:1311.2791",
+      "title": "When Does More Regularization Imply Fewer Degrees of Freedom? Sufficient Conditions and Counter Examples from Lasso and Ridge Regression",
+      "url_or_doi": "https://arxiv.org/abs/1311.2791",
+      "nearest_to_R12": "Ridge degrees of freedom counterexamples",
+      "what_it_establishes": "Counterexamples where more regularization increases DF/training error; sufficient conditions for monotonicity",
+      "what_it_does_not_do": "Does not connect DF to out-of-sample null prediction energy or allocation interactions",
+      "implementation_inspected": "Theoretical; no code required"
+    },
+    {
+      "citation_id": "L7",
+      "authors_year": "Hsu, Kakade & Zhang 2014",
+      "venue": "Foundations of Computational Mathematics 2014; arXiv:1106.2363",
+      "title": "Random Design Analysis of Ridge Regression",
+      "url_or_doi": "https://arxiv.org/abs/1106.2363",
+      "nearest_to_R12": "Random-X Ridge risk",
+      "what_it_establishes": "Risk bounds for Ridge and OLS under random design; distinction from fixed design",
+      "what_it_does_not_do": "Asymptotic/excess-risk bounds; no finite-sample EEG allocation contrast or diagnostic",
+      "implementation_inspected": "Theoretical; no code required"
+    },
+    {
+      "citation_id": "L8",
+      "authors_year": "Mourtada 2022",
+      "venue": "Comptes Rendus Mathematique 2022; arXiv:2203.08564",
+      "title": "An elementary analysis of ridge regression with random design",
+      "url_or_doi": "https://arxiv.org/abs/2203.08564",
+      "nearest_to_R12": "Random-design Ridge risk bias-variance proof",
+      "what_it_establishes": "Short self-contained excess-risk analysis using bias-variance, exchangeability and operator convexity",
+      "what_it_does_not_do": "No finite-sample null energy formula for standardized intercept Ridge or ds007216 allocation statistics",
+      "implementation_inspected": "Theoretical; no code required"
+    },
+    {
+      "citation_id": "L9",
+      "authors_year": "Tsigler & Bartlett 2023",
+      "venue": "JMLR 2023; arXiv:2009.14286",
+      "title": "Benign Overfitting in Ridge Regression",
+      "url_or_doi": "https://arxiv.org/abs/2009.14286",
+      "nearest_to_R12": "Spectrum-dependent Ridge risk",
+      "what_it_establishes": "Risk depends on covariance eigenvalues and noise alignment; characterizes benign overfitting and overparameterized ridge behavior",
+      "what_it_does_not_do": "Does not derive train-only energy-budget control or matched-df counterexample in the project readout",
+      "implementation_inspected": "Theoretical; no code required"
+    },
+    {
+      "citation_id": "L10",
+      "authors_year": "Luan, Lee & Zhu 2021",
+      "venue": "arXiv:2106.15682",
+      "title": "Predictive Model Degrees of Freedom in Linear Regression",
+      "url_or_doi": "https://arxiv.org/abs/2106.15682",
+      "nearest_to_R12": "Predictive degrees of freedom; test-point-dependent complexity",
+      "what_it_establishes": "Introduces predictive model degrees of freedom (PDOF) evaluating test points; distinguishes interpolating models and double descent; JSM 2025 extends to LASSO",
+      "what_it_does_not_do": "Does not analyze participant-allocation prediction-energy interactions or train-only complexity calibration",
+      "implementation_inspected": "Theoretical/PDOF; no code required; JSM 2025 abstract inspected"
+    },
+    {
+      "citation_id": "L11",
+      "authors_year": "Dubois et al. 2023",
+      "venue": "ICML 2023; arXiv:2302.03068",
+      "title": "Evaluating Self-Supervised Learning via Risk Decomposition",
+      "url_or_doi": "https://arxiv.org/abs/2302.03068",
+      "nearest_to_R12": "Representation evaluation risk decomposition and linear probing",
+      "what_it_establishes": "Decomposes SSL evaluation into approximation, representation usability, probe generalization and encoder generalization; evaluates design choices",
+      "what_it_does_not_do": "Does not decompose null prediction energy by allocation or analyze matched-df Ridge energy",
+      "implementation_inspected": "Theoretical/empirical; no code required"
+    },
+    {
+      "citation_id": "L12",
+      "authors_year": "Ye 1998",
+      "venue": "JASA 1998",
+      "title": "On Measuring and Correcting the Effects of Data Mining and Model Selection",
+      "url_or_doi": "https://doi.org/10.1080/01621459.1998.10474094",
+      "nearest_to_R12": "Adaptive procedure optimism and generalized degrees of freedom",
+      "what_it_establishes": "Generalized degrees of freedom for data-dependent fitting and model selection; optimism correction",
+      "what_it_does_not_do": "Does not address Ridge prediction energy or EEG participant allocation",
+      "implementation_inspected": "Theoretical; no code required"
+    },
+    {
+      "citation_id": "L13",
+      "authors_year": "Hewitt & Liang 2019",
+      "venue": "EMNLP 2019",
+      "title": "Designing and Interpreting Probes with Control Tasks",
+      "url_or_doi": "https://arxiv.org/abs/1909.03368",
+      "nearest_to_R12": "Probe controls and regularization sensitivity",
+      "what_it_establishes": "Control tasks to separate probe selectivity from representation quality; probe choices affect interpretation",
+      "what_it_does_not_do": "Not about Ridge prediction-energy decomposition or matched df",
+      "implementation_inspected": "Theoretical/experimental; no code required"
+    }
+  ]
+}

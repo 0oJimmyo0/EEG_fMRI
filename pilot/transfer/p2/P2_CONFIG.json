@@ -1,0 +1,114 @@
+{
+  "schema": "p2-allocation-robustness-v1",
+  "protocol_schema": "p2-allocation-robustness-v1",
+  "p1_protocol_schema": "p1-paired-allocation-v1",
+  "seed": 20261218,
+  "p1_seed": 20261217,
+  "fold_seed": 42,
+  "support_frames_inclusive": [33, 533],
+  "support_frame_count": 501,
+  "tr_seconds": 2.1,
+  "roi_count": 64,
+  "alpha_grid_normalized": [
+    1e-07,
+    1e-06,
+    1e-05,
+    0.0001,
+    0.001,
+    0.01,
+    0.1,
+    1.0,
+    10.0,
+    100.0,
+    1000.0
+  ],
+  "fixed_alpha_normalized": [1.0, 10.0, 100.0],
+  "families": [
+    "band_power",
+    "pretrained_cbramod",
+    "random_cbramod",
+    "pretrained_labram"
+  ],
+  "primary_families": ["band_power", "pretrained_cbramod"],
+  "secondary_control_families": ["random_cbramod", "pretrained_labram"],
+  "family_dimensions": {
+    "band_power": 520,
+    "pretrained_cbramod": 800,
+    "random_cbramod": 800,
+    "pretrained_labram": 800
+  },
+  "budgets": [720, 1440],
+  "primary_budget": 1440,
+  "supporting_budget": 720,
+  "n_participants": [3, 6, 9],
+  "frames_per_participant": {
+    "720": {"3": 240, "6": 120, "9": 80},
+    "1440": {"3": 480, "6": 240, "9": 160}
+  },
+  "outer_folds": 4,
+  "outer_fit_participants": 9,
+  "outer_held_participants": 3,
+  "training_participants": 12,
+  "training_scans": 15,
+  "p2b": {
+    "allocations": "exact reuse of frozen P1 allocations, outer folds, features and targets",
+    "selection": "deterministic participant-grouped 3-fold inner selection at every N",
+    "inner_fold_rng_seed": "uint64(sha256('p2b-inner3|20261218|fold|draw|budget|N')[:8])",
+    "inner_fit_frames": "2*B/3 per split",
+    "inner_val_frames": "B/3 per split",
+    "inner_fit_participants": "2*N/3",
+    "inner_val_participants": "N/3",
+    "outer_refit": "all allocated B frames with selected alpha",
+    "config_count": 288
+  },
+  "p2b_fixed_alpha_sensitivity": {
+    "families": ["band_power", "pretrained_cbramod"],
+    "n_participants": [3, 9],
+    "budgets": [720, 1440],
+    "alphas_normalized": [1.0, 10.0, 100.0],
+    "outer_refit": "all allocated P1 frames with fixed alpha; no outer-alpha choice",
+    "config_count": 288
+  },
+  "p2c": {
+    "draws_per_fold": 9,
+    "balanced_appearances": {"N3": 3, "N6": 6},
+    "participant_order": "rng(uint64(sha256('p2c-order|20261218|fold')[:8])).permutation(sorted outer-fit participants)",
+    "draw_mapping": {
+      "positions_mod_9": {
+        "N3": ["d", "d+3", "d+6"],
+        "N6": ["d", "d+1", "d+3", "d+4", "d+6", "d+7"],
+        "N9": ["0..8"]
+      },
+      "nested": "N3 subset N6 subset N9"
+    },
+    "scan_choice": "lexicographically first outer-fit scan_id per selected participant; metadata only",
+    "segment_start": "floor(q * (501 - L)), q = uint64(sha256('p2c-start|20261218|fold|draw|participant')[:8]) / 2^64",
+    "temporal_nesting": "same q across segment lengths L; shorter segments contained in longer segments",
+    "selection": "matched P2-B deterministic 3-fold inner selection",
+    "config_count": 864
+  },
+  "waveform_preprocessing_contract": {
+    "eeg_fs_hz": 200,
+    "window_seconds": 16.0,
+    "window_samples": 3200,
+    "trigger_step_samples": 420,
+    "formula": "L contiguous target frames cover 3200+(L-1)*420 samples = 16+(L-1)*2.1 seconds"
+  },
+  "audit_tolerances": {
+    "prediction_abs": 1e-05,
+    "prediction_rel": 1e-05,
+    "metric_abs": 1e-06,
+    "interaction_abs": 1e-06
+  },
+  "endpoints": {
+    "primary": "participant-macro ROI-macro common-reference normalized MSE",
+    "interaction": "[NMSE_band_power(N=9)-NMSE_pretrained_cbramod(N=9)] - [NMSE_band_power(N=3)-NMSE_pretrained_cbramod(N=3)]",
+    "practical_screen": {
+      "negative_interaction": true,
+      "abs_interaction_min": 0.01,
+      "min_directionally_consistent_participants": 9,
+      "participant_count": 12
+    },
+    "uncertainty": "descriptive only; overlapping outer fits and shared discovery cohort; not independent subjects"
+  }
+}
