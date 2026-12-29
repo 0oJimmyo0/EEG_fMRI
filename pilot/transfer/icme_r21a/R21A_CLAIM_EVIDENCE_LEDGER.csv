@@ -1,0 +1,89 @@
+claim_id,section,manuscript_location,claim_text,source_artifact,verified_value,status
+S01,source,prior receipt,R20C artifacts passed independent verification,R20C_INDEPENDENT_VERIFICATION_RECEIPT.json,30/30 PASS,PASS
+S02,source,prior receipt,R20B artifacts passed independent verification,R20B_INDEPENDENT_VERIFICATION_RECEIPT.json,93/93 PASS,PASS
+S03,source,prior receipt,R20A read-only audit passed independent verification,R20A_VERIFICATION_RECEIPT.json,137/137 PASS,PASS
+S04,source,prior receipt,Unchanged R19F manuscript/supplement claims remain verified,R19F_INDEPENDENT_VERIFICATION.json,260 checks PASS,PASS
+H01,Design sensitivity,main abstract/5.1; supplement S11,30 predeclared CV-only preferences are N3/N6/N9 = 0/25/5,R20C_DS007216_PER_SEED.csv,"{'N3': 0, 'N6': 25, 'N9': 5}",PASS
+H02,Design sensitivity,main abstract/5.1; supplement S11,"25/30 designs have >=95% conditional bootstrap support for winner (20 N6, 5 N9), retrospective cutoff",R20C_DS007216_PER_SEED.csv,"{'N3': 0, 'N6': 20, 'N9': 5}",PASS
+H03,Design sensitivity,main 5.1; supplement S11,Remaining five N6 winners have support 77.5%-92.7% (77.54-92.67%),R20C_DS007216_PER_SEED.csv,"[(5011, 'N6', 0.7754), (5007, 'N6', 0.785), (5022, 'N6', 0.7908), (5021, 'N6', 0.8958), (5015, 'N6', 0.9267)]",PASS
+H04,Design sensitivity,supplement S11,"Winner support median 0.9911, range 0.7754-1.0",R20C_DS007216_PER_SEED.csv,median=0.99105,PASS
+H05,Design sensitivity,supplement S11,N9 winner support 0.9642-1.0,R20C_DS007216_PER_SEED.csv,"[0.9642, 0.9718, 1.0, 0.981, 0.9867]",PASS
+H06,Design sensitivity,main abstract/5.1,"Main reports headline 0/25/5, 25/30 (20 N6,5 N9), retrospective 95% cutoff and remaining support range",R20C_DS007216_PER_SEED.csv,tokens present,PASS
+H07,Design sensitivity,supplement S11,Supplement reports exact support cutoff and remaining range,R20C_DS007216_PER_SEED.csv,tokens present,PASS
+H08,Design sensitivity,main abstract/5.1; supplement S3/S11,"Historical 91.3% fixed-design bootstrap, original 0/9 count and expanded 30-seed results remain separate",R16CS/R16CR + R20C,kept separate,PASS
+H09,Design sensitivity,main 5.1; supplement S11,Existing 3 CV-only seeds and cumulative 33 kept separate (all N6; 28/5),R20C_DS007216_SUMMARY.json,tokens present,PASS
+H10,Design sensitivity,main 5.1; supplement Table S11,G69 mean -0.00155 (SD 0.00184; 25 negative/5 positive),R20C_DS007216_SUMMARY.json,-0.001549/0.001839,PASS
+H11,Design sensitivity,main 5.1; supplement Table S11,G_N3-N6 mean +0.00181 (SD 0.00113; 29 positive/1 negative),R20C_DS007216_SUMMARY.json,0.001811/0.001132,PASS
+H12,Design sensitivity,main 5.1; supplement Table S11,G39 mean +0.00026 (SD 0.00127),R20C_DS007216_SUMMARY.json,0.000262/0.001271,PASS
+H13,Design sensitivity,main 5.1,Mean preference margin 0.00161,R20C_DS007216_SUMMARY.json,0.00160662,PASS
+H14,Design sensitivity,main 5.1; supplement Table S11,Conditional bootstrap 95% CI excludes zero (pos/cross/neg): G69 4/5/21; G3-6 22/8/0,R20C_DS007216_SUMMARY.json,tokens present,PASS
+H15,Design sensitivity,main 5.1,Historical comparison values verified,R20C_DS007216_SUMMARY.json,tokens present,PASS
+H16,Design sensitivity,main 5.1; supplement Table S11,N3 alpha/df/NMSE invariance across 30 seeds (ranges 0.0; historical diff 3.3e-16),R20B_CV_RESULTS_V2.json/R20C,tokens present,PASS
+N01,NeuroBOLT discovery,main 5.4; supplement S12,556 conditions / 540 unique; 241/556 useful; 228/540 unique; sources 432/96/28,R20C_ELIGIBILITY_AUDIT.json,556/540/241/228,PASS
+N02,NeuroBOLT discovery,main 5.4; supplement S12/Table S17,Useful denominators and strata counts reported,R20C_ELIGIBILITY_AUDIT.json,tokens present,PASS
+N03,NeuroBOLT discovery,supplement Table S17,Useful by budget and endpoint counts,R20C_ELIGIBILITY_AUDIT.json,verified,PASS
+N04,NeuroBOLT discovery,main 5.4; supplement S12/S17,16 duplicate rows / 8 trajectories exactly equal (max diff 0.0),R20C_ELIGIBILITY_AUDIT.json,16/8/0.0,PASS
+N05,NeuroBOLT discovery,main 5.4; supplement S12/S17,"PCA eligibility 108 rows/36 trajectories/arm A/ranks 64,128/4 all-useful/0 pairs",R20C_ELIGIBILITY_AUDIT.json,verified,PASS
+N06,NeuroBOLT discovery,main 5.4; supplement S12/S17,Matched strata 40/8/24/19/5 and two-endpoint scope,R20C_ELIGIBILITY_AUDIT.json,verified,PASS
+N07,NeuroBOLT discovery,main 5.4; supplement S12,"All eligibility, duplicate, fold, preprocessing/readout comparability audit checks pass",R20C_ELIGIBILITY_AUDIT.json,28 checks,PASS
+N08_F1_ordered,P6-B1,main 5.4; supplement Table S12,F1_ordered B1440 A prefers N9 and Cdf prefers N6 with all three allocations useful,R20C_P6B1_PAIR_AUDIT.csv,N9/N6,PASS
+N08_F2_ordered,P6-B1,main 5.4; supplement Table S12,F2_ordered B1440 A prefers N9 and Cdf prefers N6 with all three allocations useful,R20C_P6B1_PAIR_AUDIT.csv,N9/N6,PASS
+N08_F1_bridge26,P6-B1,main 5.4; supplement Table S12,F1_bridge26 B1440 A prefers N9 and Cdf prefers N6 with all three allocations useful,R20C_P6B1_PAIR_AUDIT.csv,N9/N6,PASS
+N08_F2_bridge26,P6-B1,main 5.4; supplement Table S12,F2_bridge26 B1440 A prefers N9 and Cdf prefers N6 with all three allocations useful,R20C_P6B1_PAIR_AUDIT.csv,N9/N6,PASS
+N09,P6-B1,main 5.4; supplement S12/Table S12,Ordered G69 interactions and 95% CIs (cross zero),R20C_P6B1_PAIR_AUDIT.csv,+0.0035/+0.0078,PASS
+N10,P6-B1,main 5.4; supplement S12/Table S12,Bridge26 G69 interactions and 95% CIs (positive); bridge reported separately,R20C_P6B1_PAIR_AUDIT.csv,+0.0073/+0.0067,PASS
+N11,P6-B1,main 5.4; supplement S12,G39 is distinct from G69; positive in three of four focus pairs; ordered F1 CI crosses zero,R20C_P6B1_PAIR_AUDIT.csv,3/4 positive,PASS
+N12,P6-B1,main 5.4; supplement Table S12,Ordered F1 G39 interaction crosses zero; F2 excludes zero,R20C_P6B1_PAIR_AUDIT.csv,verified,PASS
+N13,P6-B1,main 5.4; supplement S12,Bootstrap preference-disagreement range 0.657-0.874 (0.6566-0.8741),R20C_P6B1_PAIR_AUDIT.csv,0.6566-0.8741,PASS
+N14,P6-B1,main 5.4; supplement S12,Maximum relative regret 0.773% (<0.8%) across eligible pairs,R20C_P6B1_PAIR_AUDIT.csv,0.773%,PASS
+N15,P6-B1,main 5.4; supplement S12,"No leave-one-participant or leave-one-fold-out sign reversals (focus 0/48, 0/16)",R20C_P6B1_PAIR_AUDIT.csv,"0/48, 0/16",PASS
+N16,P6-B1,main 4/5.4; supplement S1/S12,"4 folds (9 fit/3 held), pairwise training overlap 6/9",R20C_ELIGIBILITY_AUDIT.json / P6B1 meta,verified,PASS
+N17,P6-B1,main 4/5.4; supplement S12,Bridge26 distinct 26-channel preprocessing and never pooled with ordered,P6 frozen configs / R20C audit,tokens present,PASS
+N18,P6-B1,main 5.4; supplement S12,Arm-H pairs exact duplicates of Arm-A at ordered B1440,R20C_P6B1_PAIR_AUDIT.csv / R20C audit,0.0,PASS
+N19,P6-B1,main 5.4; supplement S12,Selection retrospective/outcome-informed; no confirmatory or pretraining-specific claim,R20C protocol/report,verified,PASS
+N20,P6-C,main 5.4; supplement S12/Table S14,Exactly five useful B720 random A-C endpoint reversals (N9 vs N3),R20C_P6C_FIVE_USEFUL_REVERSALS.csv,5 pairs,PASS
+N21,P6-C,main 5.4; supplement Table S14,Five reversal DeltaG39 means 0.00349-0.00795; only 2/5 CIs positive,R20C_P6C_FIVE_USEFUL_REVERSALS.csv,2/5 positive,PASS
+N22,P6-C,main 5.4; supplement S12/Table S14,Five reversals bootstrap disagreement 0.557-0.999 and regret 0.318%-0.553%,R20C_P6C_FIVE_USEFUL_REVERSALS.csv,0.557-0.999 / 0.318-0.553%,PASS
+N23,P6-C,main 5.4; supplement S12/Table S14,Five reversals LOO/LOFO sign reversals 0/60 and 0/20; fold-specific crossings reported,R20C_P6C_FIVE_USEFUL_REVERSALS.csv,"0/60, 0/20",PASS
+N24,P6-C,main 5.4; supplement S12,"24 pair audit: 19 all-useful, 9 strict, 5 useful strict",R20C_P6C_PAIR_AUDIT.csv,19/9/5,PASS
+N25,P6-C,main 5.4; supplement S12/Table S13,Macro J negative 7/8; only F1 Cdf B720 CI excludes zero (negative),R20C_P6C_MACRO_COMPARISONS.csv,7/8; one negative CI,PASS
+N26,P6-C,supplement S12,Seed-matched comparator counts: J neg 29/40; CI pos1/neg5/cross34; D3 10/3; D9 8/3; preference agreement 35/40,R20C_P6C_ENDPOINT_COMPARISONS.csv,"agree=35, negJ=29, CI=1/5",PASS
+N27,P6-C,main 5.4; supplement S12,No pretraining-specific advantage; retrospective/outcome-selected; random seeds repeated init,R20C report/claim matrix,verified,PASS
+T01,Temporal specificity,main 5.3; supplement S4,Four-term decomposition closure and values,R15B_OFFSET_DECOMPOSITION.csv,0.00433196,PASS
+T02,Temporal specificity,main 5.3; supplement Table S3,"Temporal D: original .00840, full .00997, restricted .01005",R16CR_SUMMARY.json,verified,PASS
+T03,Temporal specificity,main 5.3; supplement S10/Table S9,"607/618 D>D0, 0/618 N9, winner persistence 583/464/618; 618=6x103 dependent",R19B1_GATE1_REPLAY.json,verified,PASS
+T04,Temporal specificity,main 5.3; supplement S10,"Pearson individual attenuation (.004668 -> .000943), signed cancellation (.000050), percentiles",R19B1_GATE1_REPLAY.json,0.000943/0.000050,PASS
+T05,Temporal specificity,main 3.3/5.3; supplement S4,Restricted shifts approximately zero (residual 0.0003-0.0012); full circular exact zero,R16CR_TEMPORAL_NULL_TABLE.csv,orig 0.01864-0.01893,PASS
+T06,Temporal specificity,main 5.3; supplement S4,All three delta-D means and 95% CIs cross zero; descriptive 89.0% C1 share,R16D_INDEPENDENT_VERIFICATION_RECEIPT.json,0.001402,PASS
+T07,Temporal specificity,main 5.3; supplement S4,"Shift counts D 6/6, F1 signed/abs 4/6, C1 falls 6/6, pref labels persist 6/6",R16D_INDEPENDENT_VERIFICATION_RECEIPT.json,verified,PASS
+T08,Temporal specificity,main 3.3; supplement S4,Fixed-reference prediction-energy formula with verified fixed-V assumptions and caveats,R12B/R12F_B verification receipts,35/35 + 30/30 PASS,PASS
+T09,Temporal specificity,supplement S4/S10,Analytical/mechanism derivations previously verified and preserved,R12B/R12F_B/R16D receipts,verified,PASS
+B01,Baseline/reporting,main 5.1; supplement S1/S3,Historical Adaptive N9 0.00090 over N6 and 0.00493 above zero; baseline values,R15BV_F1_READOUT_TABLE.csv,0.000899822/0.004927150,PASS
+B02,Baseline/reporting,main 5.1; supplement Table S10,CV-1SE alpha=1e5 saturation and training-mean collapse,R15BV_F1_READOUT_TABLE.csv,verified,PASS
+B03,Baseline/reporting,main 5.1; supplement S1,"0/90 complete useful; 1/90 historical point beats zero; offset/center 8/90,71/90 point gains but 0/90 complete and all R2<0; 0/360 seeded",R15B_ABSOLUTE_AND_USEFULNESS.csv,verified,PASS
+B04,Baseline/reporting,supplement S1,The sole historical point-estimate zero-beating cell is R2/fixed_norm100/N6,R15BV_REPAIRED_COMPLETE_INVENTORY.csv,R2/fixed_norm100/N6,PASS
+B05,Design sensitivity,main 5.1; supplement S3,Original nine nested design realizations: 0/9 N9; earlier independent-window six: 0/6,R16CS/R16CR per-seed metrics,0/9 and 0/6,PASS
+B06,Design sensitivity,main Table 2; supplement Table S2,"Table 2 CV-only/alloc-only/joint nested means, SDs, CIs and p-values",R16CS_SUMMARY.json / R16CR_SUMMARY.json,verified,PASS
+B07,Design sensitivity,main Table 2,Nested design p_t and p_sf values in Table 2,R16CS/R16CR summaries,verified,PASS
+E01,External cohorts,main 5.2; supplement Table S16,ds003768 primary and B180 interaction statistics match verified source records,R13B/R16D public aggregates,verified,PASS
+E02,External cohorts,main Table 1/5.2; supplement S1/Table S16,"ds003768/ds002725 R2, r, p_sf and negative-control statistics",R19B0/R20A audit source values,verified,PASS
+E03,External cohorts,supplement S1,Training-mean beat yet negative deployable R2; non-deployable evaluation-centered diagnostics; calibration slopes,R20A/R13D/R10/P6D verified records,verified,PASS
+E04,Synthetic robustness,main 5.5; supplement S5,"Synthetic original/offset/centering counts; 6 reversals, 5 F1-planted, 2 offset-dependent/4 persist, max regret 5.75%",R12I_V_SUMMARY.json / original-6 CSV,verified,PASS
+E05,Synthetic robustness,main 5.5; supplement S7/Table S5,Matched Pearson-r reversal counts: 6/18 strict; useful 3/8 strict+4/8 boot; original6 2/6 strict+3/6 boot,R18XV_SYNTHETIC_METRIC_MATCHED.csv,verified,PASS
+E06,ROI supervision,main 5.5; supplement S9/Table S8,"Top-k ROI counts 183/768 point, 0/768 useful, max R2 -0.0018/-0.0058; 9-participant ranking, 0/5760 leaks",R18XV_REAL_DATA_AUDIT.json / R18X audit,verified,PASS
+E07,ROI supervision,supplement S8/S9/Table S6,Per-ROI real 0/48; F1 A_ROI N3 4/4; D_ROI rises 4/4; synthetic strict 7/8/12 of 15,R18XV_REAL_DATA_AUDIT.json,verified,PASS
+E08,ROI supervision,main 5.5; supplement S8,C1 per-ROI synthetic replay omitted at compute cap; 1/12 global arms,R20A report / R18XV,verified,PASS
+E09,Supplement taxonomy,supplement S3/S10,"Historical bootstrap probabilities, means, partition counts and exhaustive replay cost",R19F/R20A verified source records,verified,PASS
+E10,Scope,main 6; supplement S1,No temporal decoder / calibrated predictor evaluated,R20A audit,verified,PASS
+P01,Formatting,main/supplement preamble,"Official ieeeconf template with 10pt,doubleanonymous",paper sources,verified,PASS
+P02,Formatting,main/supplement title,Title preserved exactly,paper sources,When Linear Probes Disagree: Auditing Data Allocation in EEG-to-fMRI Translation,PASS
+P03,Formatting,main abstract,Abstract under 150 words (145 detex tokens),main.tex,145,PASS
+P04_79,Formatting,main.tex,"Preserved required string: \nocite{wang2025cbramod,jiang2024labram,",main.tex,present,PASS
+P04_80,Formatting,main.tex,Preserved required string: Generative AI Use Disclosure,main.tex,present,PASS
+P05,Figures,paper/icme2027/figures + render script,Existing figure assets and renderer preserved unchanged (pre-existing dirty edits untouched),figure files,"{'paper/icme2027/figures/fig1_mechanism.pdf': '1408a2448b8d87f6', 'paper/icme2027/figures/fig2_stability_vs_design.pdf': '60a210d97d205902', 'paper/icme2027/figures/fig2_stability_vs_design.svg': 'ba6a267676f79af8', 'paper/icme2027/figures/fig2_stability_vs_design.png': 'b26dbe3cbc91c083', 'paper/icme2027/figures/fig3_temporal_and_delta_d.pdf': '50d3c606aa48f36a', 'paper/icme2027/figures/fig3_temporal_and_delta_d.svg': '280083147d47b55e', 'paper/icme2027/figures/fig3_temporal_and_delta_d.png': '99ad851bd7431204', 'paper/icme2027/figures/fig4_synthetic_reversals.pdf': 'b33d76babe187891', 'paper/icme2027/figures/fig4_synthetic_reversals.svg': 'ed591868d6bd0abb', 'paper/icme2027/figures/fig4_synthetic_reversals.png': 'b3e0853a1136d562', 'paper/icme2027/render_r19a_figures.py': 'feb2516b80a32841'}",PASS
+P06,Build,clean temp build,Clean build from official extracted ieeeconf.cls succeeds with no overfull/undefined/warnings and matches final PDFs,main.tex/supplement.tex,"{'issues': [], 'main_pages': 6, 'supp_pages': 9, 'main_text_matches': True, 'supp_text_matches': True}",PASS
+P07,Build,both PDFs,"Main PDF ≤6 pages (6), letter size, zero Type3, embedded fonts, zero raster images, anonymous, no internal identifiers",PDF metadata/pdfimages/pdftotext,"{'main': {'pages': 6, 'size': '612 x 792 pts (letter)', 'fonts_embedded': True, 'raster_images': 0, 'anonymous': True}, 'supp': {'pages': 9, 'size': '612 x 792 pts (letter)', 'fonts_embedded': True, 'raster_images': 0, 'anonymous': True}}",PASS
+P08,Formatting,main text/supplement,All new supplement table cross-references S11-S16 and captions S11-S17 resolve,PDF/text,verified,PASS
+P09,Baseline/reporting,main 5.1,Baseline contradiction removed: reports 1/90 point gain and 0/90 complete usefulness,main.tex,verified,PASS
+P10,Cohort roles,main Table 1/4; supplement S1/Table S1,"Discovery cohort corrected to four folds (9 fit / 3 held), no LOO or aggregate-only wording",main/supplement,verified,PASS
+P11,Temporal specificity,main 5.3; supplement S4,All three delta-D CIs crossing zero explicitly stated,main/supp,verified,PASS
