@@ -1,12 +1,16 @@
 {
+  "additional_v2_defect": "v2 handled G39 fields but existing-CV-only 3 seed margin call passed string keys to int-keyed pref_margin helper; failed before output writing.",
   "defect": "v1 analysis script wrote G39_* fields without G39_boot_support_pos/neg (and counts) into per-seed rows; summary crashed with KeyError G39_boot_support_pos after all pair audit computations but before any output file writing. No outputs written.",
   "fix": "Add G39_boot_support_pos, G39_boot_support_neg, G39_positive_count, G39_negative_count fields to per-seed rows. No protocol, scoring, eligibility, formulas, families or inferential definitions changed; original frozen script preserved byte-identically; v2 verifies original R20C freeze manifest and is bound by this repair record.",
+  "fix_v3": "Pass integer label keys {3,6,9} to pref_margin for existing CV-only rows. No scoring/formula/eligibility/protocol change; v1 and v2 preserved byte-identically.",
   "original_frozen_script": "pilot/transfer/icme_r20c/r20c_useful_disagreement_audit.py",
   "original_script_preserved": true,
   "original_sha256": "7e0e61c2129927e8dd8083d9a0a923da54604f22b93603c522f43fdbe0467641",
   "post_outcome_protocol_adjustment": false,
   "repaired_sha256": "19f776bc57b96fa38ec4bd8612f8b26a67237edcca79e2c67a7860c753c5f7b3",
+  "repaired_sha256_v3": "e3fc0d288e05a1ea365d6d720c8a1fa858ad44bf12ac2c0dc92423799e11011f",
   "repaired_versioned_script": "pilot/transfer/icme_r20c/r20c_useful_disagreement_audit_v2.py",
+  "repaired_versioned_script_v3": "pilot/transfer/icme_r20c/r20c_useful_disagreement_audit_v3.py",
   "schema": "icme-r20c-implementation-repair-v1",
   "stage": "ICME-R20C"
 }
