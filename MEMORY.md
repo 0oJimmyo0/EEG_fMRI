@@ -1,6 +1,13 @@
 # MEMORY.md — ACM MM Paper B (`codex/acmmm-robust-fusion`)
 
-## Current PB-B2B status — COMPLETE_VERIFIED (STOP after PB-B2B; no redirection decision)
+## Current PB-B2C status — COMPLETE_VERIFIED (STOP after PB-B2C)
+
+- **Freeze & verify (`9/9 PASSED`, zero prod imports):** Freeze `f048b04a...`; Slurm `15572441` `0:0` (`11:18`, `0.173` core-h, `0.87 GiB`, `0` GPU). Exact `C ⊂ B` (`0` violations), `B-exclusive` **`S1=374`**, **`U02=567`**; raw `F0` vis/IMU parity `0.0`, exact cross-fitted `visual_residual_F0` LL parity.
+- **B2B correction (paired `F_k - F_0`):** Shared-perm + paired bootstrap (`B=2000`) confirms **zero `F_k - F_0` `jmin` differences survive Holm-3** (`ww p=0.306–0.489`, `xs p=0.911–1.000`, `cw p=1.000`).
+- **Boundary mechanism (`3×3` cross design):** Fixed-A `B-exclusive` matches approx to 4 decimals (`F0 -0.13647`, `F1 -0.13025`, `F2 -0.16584`, `F3 -0.16598`). **ALL 12 `Train × Feature` cells are negative on `B-exclusive` (`-0.0610..-0.1863`)** vs mostly positive on `regC` (`+0.0208..+0.2002`) → **evaluation-population difference** (`cur_dur 4.0s` vs `10.0s`, `66.8%` prev-op overlap, `2.65%` vs `5.63%` rare edges). `B-exclusive` fails cross-modal conjunction in every mode (`conj_p=0.136–0.879`), unlike `regC F0` (`conj_p=0.003–0.025`).
+- **Source exposure & strong priors:** Thinning feasible rare self-loop `(700, 700)` (`s1=16`, class `700` always present) monotonically lowers visual tail penalty (`lvl=0 d_ll=+0.0838, d_p90=+0.3891` → `full +0.1133, +0.9370`); common-edge control flat (`+0.1133..+0.1145`). Cross-fitted offset **`visual_residual_F0`** achieves **best Top-1 (`0.8503/0.8486`), MRR (`0.8767/0.8792`), and Brier (`0.2797` on `regB`)** of all arms! CPU `~0.28/30.0` core-h, new priv `<1 MiB`. **STOP after PB-B2C.**
+
+## Prior PB-B2B status — COMPLETE_VERIFIED (preserved; superseded by PB-B2C)
 
 - **Freeze, errata & verify (`8/8 PASSED`, zero prod imports):** Freeze `534c6388...`; R2 V3 (`9df2941f...`) preserved untouched. Errata: **`ERR-01`** optimistic tie inflation (`+0.1115..+0.1339` Top-3, `+0.0348..+0.0557` MRR on smoothed baselines); **`ERR-02`** strictly convex `L2(W,b)` eliminates zero-count bias rays (`28/28` L2 arms `max_g<=1.58e-8`, `|sum(b)|<=7.4e-14`, `decomp_err<=5.55e-17`, exact LL parity on first run!); **`ERR-03`** tie-aware Spearman. Slurm `15570905` `0:0` (`50:41`, `0.836` core-h, `1.01 GiB`, `0` GPU).
 - **Synthetic identification (`3 paths × 5 conds × 500 reps`):** Null calibrated (`.016–.060`). On `visual_only`/`imu_only`, **`jmin` falsely triggers `84.2%–95.4%`**, whereas **conjunction `max(p_vis, p_imu)`** controls FPR at **`0.048–0.058`** and achieves `0.920–0.994` power when both modalities are predictive (cannot distinguish shared vs complementary).

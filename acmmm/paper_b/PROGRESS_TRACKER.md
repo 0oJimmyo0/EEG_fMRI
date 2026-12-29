@@ -1,4 +1,16 @@
-# PROGRESS_TRACKER.md — ACM MM Paper B PB-B2B (COMPLETE_VERIFIED; STOP after PB-B2B)
+# PROGRESS_TRACKER.md — ACM MM Paper B PB-B2C (COMPLETE_VERIFIED; STOP after PB-B2C)
+**Stage:** PB-B2C procedural support and boundary mechanisms (retrospective development on exposed workers; PB-B2B preserved).
+**Status:** **PB_B2C_COMPLETE_VERIFIED** (**`9/9 PASSED`**, zero prod imports); freeze `f048b04a...`; Slurm `15572441` `0:0`.
+| Task | Required work | Status | Evidence |
+|---|---|---|---|
+| 1. B2B paired correction | Shared-perm + paired bootstrap (`B=2000`) for `F_k - F_0` | COMPLETE | Zero `F_k - F_0` `jmin` diffs survive Holm-3 (`ww .306–.489`, `xs .911–1.000`, `cw 1.000`) |
+| 2. Boundary mechanism | `C ⊂ B`, `B-excl` (`374/567`), fixed-A check, `3×3` cross, masked ctrl | COMPLETE | Fixed-A 4-dec match; all 12 `B-excl` cells neg (`-.061..-.186`) → eval-pop effect |
+| 3. Source exposure | Nested random thinning `0/1/2/4/8/full` × 20 seeds on `(700,700)` | COMPLETE | `d_p90 +0.3891→+0.9370`, `d_ll +0.0838→+0.1133`; common ctrl flat; class `700` present |
+| 4–5. Priors & CM | Cross-fitted `visual_residual_F0/F2`; CM on `C` vs `B-excl` (`5×1000`) | COMPLETE | `vr_F0` best Top-1 (`0.8503/0.8486`), MRR, `regB` Brier (`0.2797`); `B-excl conj_p=.136–.879` |
+| 6. Indep verify & closeout | Zero-import raw-data verifier; report, trackers, push | COMPLETE | **`9/9 PASSED`**; CPU `~0.28/30.0` core-h, RSS `0.87 GiB`, GPU `0` |
+
+---
+# PROGRESS_TRACKER.md — ACM MM Paper B PB-B2B (COMPLETE_VERIFIED; preserved; superseded by PB-B2C)
 **Stage:** PB-B2B predictive capability and underestimation audit (retrospective development on exposed workers; R2 V3 preserved).
 **Status:** **PB_B2B_COMPLETE_VERIFIED** (**`8/8 PASSED`**, zero prod imports); freeze `534c6388...`; Slurm `15570905` `0:0`.
 | Task | Required work | Status | Evidence |
