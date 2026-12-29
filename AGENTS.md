@@ -1,6 +1,10 @@
 # EEG-fMRI repository execution rules
 
-## Current PB-B2A status (COMPLETE_VERIFIED; frozen rec: PAUSE; STOP after PB-B2A)
+## Current PB-B2A-R1 status (REPAIR_VERIFIED_WITH_EXTERNAL_LIMITATIONS; STOP after PB-B2A-R1)
+
+- **PB-B2A-R1 — Methodological Repair:** Freeze `59f9dfd4...`; zero-prod-import verifier `7/9` (2 diagnostic flags preserved verbatim). Exact KKT 5-way LL decomp (`+0.13675`): `seen_rare (1–4)` drives **`72.29%`**, `unseen` `22.33%`, `seen_common` `5.38%` (correcting `ISS-03`). Repaired node-level permutations (`n_perm=1000`, within-worker distinct boxes) strongly positive even in strict Regime C (no boundary crossing): **`vis +0.1077 (p=0.002)`, `imu +0.1356 (p=0.001)`, `cm r=+0.5048 (null=+0.1855, p=0.001)`**. `ISS-05` (PoseWarper RF) & `ISS-06` (`U0107 S0400` doc) flagged `EXTERNAL_PROVENANCE_UNAVAILABLE`. Proposed PB-B2A-R2 protocol ready (not executed). CPU `~0.03/15` core-h, GPU `0`, new priv `0 B`. **STOP after PB-B2A-R1.**
+
+## Prior PB-B2A status (COMPLETE_VERIFIED; frozen rec: PAUSE; preserved; superseded by PB-B2A-R1)
 
 - **PB-B2A — Procedural Ambiguity & Cross-Modal Predictive Info:** Freeze commit `af541ad9...` before sensor outcomes; `9/9` indep verify PASSED (`0` prod imports). Genuine ambiguity `SUPPORTED` (`1,801` trans / `28` multi-worker ctx). `71.4%` (`322/451`) of U02 deviations unseen in S1 → S1 visual probe `NOT_SUPPORTED_SOURCE_SUPPORT_FAILURE` (`LL 1.1742->1.3126`, `Brier 0.3050->0.2959`). Frozen pooled `delta_sim` negative (`vis -0.1488`, `imu -0.1177`) → frozen rec **`PAUSE`**, cross-modal `r=+0.4562` (`p=0.002`). Post-hoc decomposition found **Simpson's paradox** (`cross: -0.2239/-0.2234`; **within-worker `+0.0100/+0.0864` pooled, `+0.1467/+0.1441` per-ctx**). CPU `~0.04/10` core-h, GPU `0`, new priv `0 B`. **STOP after PB-B2A.**
 

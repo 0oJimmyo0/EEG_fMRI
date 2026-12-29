@@ -1,6 +1,13 @@
 # MEMORY.md — ACM MM Paper B (`codex/acmmm-robust-fusion`)
 
-## Current PB-B2A status — COMPLETE_VERIFIED (frozen rec: PAUSE; STOP after PB-B2A)
+## Current PB-B2A-R1 status — REPAIR_VERIFIED_WITH_EXTERNAL_LIMITATIONS (STOP after PB-B2A-R1)
+
+- **Freeze & verify:** Freeze commit `59f9dfd4...`; zero-prod-import verifier `7/9` (both flags preserved verbatim: synthetic Simpson's `+0.0454, p=0.0033` vs `>0.05` threshold; strict KKT `d_all=+0.13675` vs historical `+0.13840`). Historical PB-B2A `PAUSE` & Direction A `ARCHIVED_PAUSED` preserved.
+- **Exact 5-way LL decomp (`h=3s, C=1.0`, KKT `grad_inf=1.71e-8`):** `seen_rare (1–4 in S1, n=128)` drives **`72.29%` (`+0.0989`)** of total deterioration (`+0.1368`), `unseen (n=321)` **`22.33%`**, `seen_common` `5.38%` — correcting PB-B2A's earlier attribution (`ISS-03`).
+- **Repaired node-level permutations (`n_perm=1000`, within `(scen, worker, cur, h1)` distinct boxes):** Regime A (`35` strata): `ctx_bal vis +0.1246`, `imu +0.1980`, `cm r=+0.5095` (`null=+0.1299`, `p=0.001`). Strict Regime C (no boundary crossing, `22` strata): **`vis +0.1077 (p=0.002)`**, **`imu +0.1356 (p=0.001)`**, **`cm r=+0.5048 (null=+0.1855, p=0.001)`**.
+- **External limits & next:** PoseWarper temporal receptive field (`ISS-05`) & `U0107 S0400` doc mismatch (`ISS-06`) flagged `EXTERNAL_PROVENANCE_UNAVAILABLE`; proposed PB-B2A-R2 protocol ready (not executed). CPU `~0.03/15` core-h, GPU `0`, new private `0 B`. **STOP after PB-B2A-R1.**
+
+## Prior PB-B2A status — COMPLETE_VERIFIED (frozen rec: PAUSE; preserved; superseded by PB-B2A-R1)
 
 - **Freeze & verify:** Protocol freeze commit `af541ad9...` (SHA `438cf993...`) before sensor outcomes. `9/9` indep verify PASSED (`0` prod imports); CPU `~0.04/10` core-h, GPU `0`, new private `0 B`, sealed/anchors untouched.
 - **Ambiguity & source-support failure:** `U02` has `1,801` trans in `28` multi-worker `(scen, cur, h1)` contexts (`SUPPORTED`); **`322/451` (`71.4%`)** of U02 deviations are **unseen in S1** (`127` rare, `2` common). S1-only visual probe improves S1 LOWO (`0.0891->0.0739`) and U02 Brier (`0.3050->0.2959`), but worsens U02 LL (`1.1742->1.3126`) due to unseen deviations (`dev LL 6.59–7.34`).

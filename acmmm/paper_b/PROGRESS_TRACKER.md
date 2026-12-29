@@ -1,4 +1,14 @@
-# PROGRESS_TRACKER.md — ACM MM Paper B PB-B2A (COMPLETE_VERIFIED; frozen rec: PAUSE; STOP after PB-B2A)
+# PROGRESS_TRACKER.md — ACM MM Paper B PB-B2A-R1 (REPAIR_VERIFIED_WITH_EXTERNAL_LIMITATIONS; STOP after PB-B2A-R1)
+**Stage:** PB-B2A-R1 comprehensive implementation & methodological repair.
+**Status:** **PB_B2AR1_COMPLETE** (`REPAIR_VERIFIED_WITH_EXTERNAL_LIMITATIONS`; `7/9` zero-import verify, 2 flags preserved; PB-B2A `PAUSE` & Direction A `ARCHIVED_PAUSED` preserved); freeze `59f9dfd4...`.
+| Task | Required work | Status | Evidence |
+|---|---|---|---|
+| 1–2. Issue matrix & official source audit | 12 issues classified; `activity-class`/`wearables`/`vision` verified | COMPLETE | `7 RESOLVED`, `2 VERIFIED_CORRECT`, `2 EXTERNAL_PROVENANCE_UNAVAILABLE`, `1 UNRESOLVED` |
+| 3–5. Regimes A/B/C, node-perm stats, KKT LL decomp | Synthetic tests + bounded real-data checks (`n_perm=1000`) | COMPLETE | `seen_rare=72.29%`; Regime C: `vis +0.1077`, `imu +0.1356`, `cm +0.5048` (`null +0.1855`, `p=0.001`) |
+| 6–7. Zero-import verify & R2 proposal | Verify + draft `CMJ_PBB2AR2_PROPOSED_PROTOCOL.json` | COMPLETE | `7/9` (2 diagnostic flags preserved verbatim); R2 protocol ready (not executed); CPU `~0.03/15` core-h, GPU `0`, new priv `0 B` |
+
+---
+# PROGRESS_TRACKER.md — ACM MM Paper B PB-B2A (COMPLETE_VERIFIED; frozen rec: PAUSE; preserved; superseded by PB-B2A-R1)
 **Stage:** PB-B2A procedural ambiguity & cross-modal predictive information qualification.
 **Status:** **PB_B2A_COMPLETE_VERIFIED** (`9/9` indep checks PASSED, zero prod imports; frozen rec **`PAUSE`**, Simpson's paradox diagnosed post-hoc); freeze commit `af541ad9...`.
 | Task | Required work | Status | Evidence |
