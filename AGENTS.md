@@ -1,6 +1,10 @@
 # EEG-fMRI repository execution rules
 
-## Current PB-R2D-R2 status (complete with 3 unresolved 3m projection gaps; STOP after PB-R2D-R2)
+## Current PB-B0 status (Direction A ARCHIVED_PAUSED; Direction B FEASIBLE_WITH_DOCUMENTED_GAPS; STOP after PB-B0)
+
+- **PB-B0:** Direction A archived (`vanilla_barycentric_method = PAUSED`); all R1A–R2D-R2 outputs, failures, and 3 unresolved `3m` gaps preserved. Binary `_rows_digest` erratum verified **`68/68` seed-42** / **`340/340` all-seeds** (`0` mismatches, zero prod imports). Direction B primary benchmark **OpenPack v1.0.0** (`0485a97`, CC BY-NC-SA 4.0 non-RGB, `5.13/13.53 GiB`); group 5 alias pairs → 16 people (`6` S1-only, `5` both, `5` S2–S4-only). `zenodo.csv` lists `84` sessions/`17` IDs (`U0107/U0108/U0111/U0201` zip-only). Blockers: `S0100–S0500 -> S1–S4` mapping, 4 zip-only IDs, download auth. **MM-Fit** secondary/limited; **WEAR** unsuitable for procedural transfer. CPU `<0.01`/3 core-h, GPU `0`, priv `0`, pub `<100 KB`. **STOP after PB-B0.**
+
+## Prior PB-R2D-R2 status (complete with 3 unresolved 3m projection gaps; preserved; Direction A archived)
 
 - **PB-R2D-R2 — Final Numerical and Provenance Correction:** Frozen protocol SHA `c506d62c...` (freeze commit `ba657154...`). Item 1 R2C `1,360/1,360` standalone audit `PASSED` (`+171` `all_pair` trailing rows; max err `0.02515 -> 2.43e-13`, `0` row mismatches, `manifest_digest_matches="0/68"` wrapper format note). Item 2 refined only the 14 unresolved cells: **`65/68` strictly qualified** (`34/34` at `10m`), **`68/68` strictly feasible**, **`3/68` unresolved** (`3m` only: `rot=5 nat 1.70e-6`, `rot=6 nat 6.32e-6`, `rot=16 pca16 1.50e-6`). Item 3 recomputed all 14 improved cells: at `10m`, `BARY-MIX` does not beat `P`/`P-HIST` on discrimination (`nat 19MF1 -0.0019`, `pwAUC -0.0047`, `AUPRC -0.0087`; `pca16 rMF1 -0.0070`, `pwAUC -0.0097`); at `3m nat`, `BARY-MIX` improves `NLLu` vs `P` (`-0.4086`) but worsens `NLLu` vs `P-HIST` (`+0.0820`). CPU `2.4287`/15.0 core-h, RSS `3.568`/32 GiB, GPU `0`, priv `13.34 MiB`/2 GiB. **STOP after PB-R2D-R2.**
 

@@ -1,6 +1,12 @@
 # MEMORY.md — ACM MM Paper B (`codex/acmmm-robust-fusion`)
 
-## Current PB-R2D-R2 status — COMPLETE_WITH_3_UNRESOLVED_PROJECTION_GAPS (STOP after PB-R2D-R2)
+## Current PB-B0 status — COMPLETE_VERIFIED (STOP after PB-B0)
+
+- **Direction A (`ARCHIVED_PAUSED`):** All PB-R1A–PB-R2D-R2 outputs, failed receipts, and 3 unresolved `3m_uniform` projection gaps preserved untouched; vanilla barycentric method classified as **`PAUSED`**. Manifest digest erratum independently verified (zero production imports) using exact binary `pbr1a_common._rows_digest`: **`68/68` seed-42** and **`340/340` all-seeds** exact matches (`0` mismatches).
+- **Direction B (`FEASIBLE_WITH_DOCUMENTED_GAPS`):** Primary benchmark **OpenPack v1.0.0** (`0485a97`, CC BY-NC-SA 4.0 non-RGB: `5.13 GiB` zip / `13.53 GiB` extracted). Strict person-disjoint cross-scenario splits (`S1 -> S2–S4`) feasible ONLY after grouping **5 alias pairs** (`16` distinct people: `6` S1-only, `5` both, `5` S2–S4-only). `zenodo.csv` lists `84` unpacked sessions across `17` IDs (`kpt2d 84/84`, `atr 84/84`, `kpt3d 76/84`, `e401 83/84`); `U0107/U0108/U0111/U0201` are zip-only in index. **MM-Fit** secondary/limited; **WEAR** unsuitable for procedural transfer. Blockers: exact `S0100–S0500 -> S1–S4` mapping (`scenarios.md` 404), 4 zip-only IDs, local download authorization.
+- **Resources:** CPU `<0.01`/3 core-h, GPU `0`, private `0`/512 MiB, public `<100 KB`/3 MB, downloads/installs `0`, no sealed/`sbj_0`. **STOP after PB-B0.**
+
+## Prior PB-R2D-R2 status — COMPLETE_WITH_3_UNRESOLVED_PROJECTION_GAPS (preserved; Direction A archived)
 
 - **Scope/protocol:** PB-R2D-R2 final numerical and provenance correction; base HEAD `7837b9f0...`, freeze commit `ba657154...`, protocol SHA `c506d62cdd549dd11d26d9d1ebcf8d9ba208e1cf567ff21e473caecfd1986277`; all historical PB-R2B/R2C/R2D/R2D-R outputs and flags preserved.
 - **Item 1 (R2C 1,360-cert fix):** Standalone zero-prod-import verifier (`15565038`, `0:0`) fixed `all_pair` `sampled_T` trailing rows (`+171`); error `0.02515 -> 2.4336e-13`, `1,360/1,360` class matches, `0` row mismatches, `max_perm_mq_err=6.22e-15` (`manifest_digest_matches="0/68"` from JSON wrapper format difference).

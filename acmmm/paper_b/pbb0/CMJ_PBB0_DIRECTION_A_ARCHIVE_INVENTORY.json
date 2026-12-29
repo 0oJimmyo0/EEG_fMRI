@@ -1,0 +1,59 @@
+{
+  "schema": "pbb0-direction-a-archive-inventory-v1",
+  "direction_a_status": "ARCHIVED_PAUSED",
+  "vanilla_barycentric_method_status": "PAUSED",
+  "base_head": "f4605c2f45bc2ba674d1a1f644ccf153cbe0a1a3",
+  "further_refinement_or_scoring_authorized": false,
+  "preserved_stages": [
+    {"stage": "PB-R1A", "status": "COMPLETE_VERIFIED", "note": "All 4 dev gates FAIL; 35/35 indep checks"},
+    {"stage": "PB-R1B", "status": "COMPLETE_VERIFIED", "note": "Exploratory soft-distillation diagnostics; convergence denominators superseded by PB-R1B-R erratum"},
+    {"stage": "PB-R1B-R", "status": "COMPLETE_VERIFIED", "note": "1,632/1,632 fits converged (max_grad=9.78e-9); optimization effect negligible (|dF1|<=0.0004)"},
+    {"stage": "PB-R1C", "status": "COMPLETE_VERIFIED", "note": "Teacher transferability grid; deterministic Haswell+X86_V3 env pinned"},
+    {"stage": "PB-R1C-R", "status": "COMPLETE_VERIFIED", "note": "Corrected BG probability matching (raw-logit erratum preserved)"},
+    {"stage": "PB-R1D", "status": "COMPLETE_VERIFIED", "note": "Post-hoc controls A-E; foreground invariance verified"},
+    {"stage": "PB-R1E", "status": "COMPLETE_VERIFIED", "note": "Full-class intercept control F; OpenPack/MM-Fit benchmark qualification"},
+    {"stage": "PB-R2A", "status": "COMPLETE_VERIFIED", "note": "Exact sufficient-statistic decomposition; pairwise AUROC; regularization confound audit"},
+    {"stage": "PB-R2B", "status": "COMPLETE_VERIFIED", "note": "1,360 fits; SS destabilizes norms & degrades NLL (+1.0754)/pwAUC (-0.0260); S 89.4-96.1% within-participant"},
+    {"stage": "PB-R2C", "status": "COMPLETE_VERIFIED", "note": "Exact feasibility certificates; LambertW threshold 29.9094; SS 53/136 direct D>0 (34/34 at 3m)"},
+    {"stage": "PB-R2D", "status": "COMPLETE_WITH_STRICT_TOLERANCE_FLAGS", "note": "Vanilla barycentric repair pilot; 19/68 strict, 2 flags preserved"},
+    {"stage": "PB-R2D-R", "status": "COMPLETE_WITH_PRESERVED_FLAGS", "note": "68/68 feasible, 54/68 strict gap; 2 flags preserved (all_pair trailing rows bug in verifier)"},
+    {"stage": "PB-R2D-R2", "status": "COMPLETE_WITH_3_UNRESOLVED_PROJECTION_GAPS", "note": "R2C 1,360/1,360 fixed (max_err=2.43e-13); 65/68 strict gap (34/34 at 10m); 3 3m gaps retained"}
+  ],
+  "manifest_digest_erratum": "acmmm/paper_b/pbb0/CMJ_PBB0_R2DR2_MANIFEST_DIGEST_ERRATUM.json (68/68 seed-42 and 340/340 all-seeds exact matches; 0 mismatches)",
+  "unresolved_3m_projection_gaps_preserved": [
+    {"rotation": 5, "condition": "3m_uniform", "teacher": "native", "new_gap": 1.6999249390428628e-06, "rel_gap": 3.0446124287149765e-05, "weighted_centroid_err_ub": 0.001303811707082586},
+    {"rotation": 6, "condition": "3m_uniform", "teacher": "native", "new_gap": 6.324191409126656e-06, "rel_gap": 9.593959904194055e-05, "weighted_centroid_err_ub": 0.0025147945168491116},
+    {"rotation": 16, "condition": "3m_uniform", "teacher": "pca16_standardized", "new_gap": 1.4996365647612642e-06, "rel_gap": 1.87971444478879e-05, "weighted_centroid_err_ub": 0.0012245965027199302}
+  ],
+  "established_findings": [
+    "Exact sufficient-statistic decomposition reproduces ordinary soft distillation to machine precision (PB-R2A/R2B).",
+    "Naive semi-supervised moment substitution (SS) causes severe moment incompatibility (34/34 at 3m, 53/136 overall), norm blow-up (||W||_F 21.89/51.60 vs P 8.48/10.24), and calibration collapse (10m NLL +1.0754; 3m NLLu +6.64 vs P).",
+    "Exact feasibility certificates (D > 0) and sharp LambertW stationary threshold (sqrt(W((K-1)/e)/lambda) = 29.9094 for K=19, lambda=1/600) cleanly explain incompatibility across all 1,360 fits with zero contradictions.",
+    "Vanilla quadratic barycentric projection (arXiv:1808.02681) eliminates norm/NLL explosion (3m BARY-MIX - MIX NLLu -1.0755; 10m -0.0957) and beats strong shrinkage/null controls (P-STRONG/P-SMOOTH/NULL-MIX), but does NOT beat paired-only P on primary 10m discrimination (native 19MF1 -0.0019, pwAUC -0.0047, FG/BG AUPRC -0.0087; pca16 rMF1 -0.0070, pwAUC -0.0097) and worsens 3m native NLLu vs P-HIST (+0.0820).",
+    "Cross-modal association matrix S is 89.4-96.1% within-participant (PB-R2B Task 3); unpaired moment repair alone cannot inject new discriminative cross-modal structure beyond scarce paired anchors on WEAR."
+  ],
+  "prior_art_dependencies": [
+    "Yuval & Rosset arXiv:2009.00606 Eq.2 and arXiv:2302.09526 (semi-supervised moment-based ERM baseline).",
+    "Gozlan & Juillet arXiv:1808.02681 (weak optimal transport / barycentric projection).",
+    "Official WEAR benchmark pin mariusbock/wear@65cb6c4fda912dbce9b243e67d8a9bc73f4d87ba."
+  ],
+  "key_limitations": [
+    "WEAR development-only cohort (sbj_1..17); sbj_0/sealed never accessed.",
+    "3/68 3m barycentric projections remain slightly above the strict 1e-6 absolute gap gate (all 68/68 strictly feasible; 34/34 10m strictly qualified).",
+    "WEAR lacks procedural multi-step workflow structure, optional/repeated/skipped operation sequences, and scenario shifts.",
+    "Unverified upstream WEAR I3D extraction details (receptive field, flow padding, normalization)."
+  ],
+  "reusable_infrastructure": [
+    "Deterministic CPU numerical environment (OPENBLAS_CORETYPE=Haswell, FLEXIBLAS=openblas, NPY_DISABLE_CPU_FEATURES=X86_V4,AVX512_ICL,AVX512_SPR, single-thread BLAS).",
+    "Binary manifest digest verification (_rows_digest: little-endian uint64 slot + int64 row bytes).",
+    "Zero-production-import independent verification harness pattern with versioned errata and preserved failure receipts.",
+    "Participant-paired 10,000-draw shared bootstrap CI machinery, tie-aware pairwise AUROC, stable unclipped logsumexp NLL, and Brier/AUPRC evaluation.",
+    "Exact Lagrangian dual + log-IPFP column-normalized barycentric projection solver (for future use if moment repair is revisited).",
+    "Feasibility certificate checker (D, LambertW threshold) and strict gradient-verified convex multinomial logistic solver."
+  ],
+  "retired_scientific_assumptions": [
+    "Naive unpaired IMU feature-marginal substitution (SS) improves distillation when S is estimated from scarce anchors.",
+    "Vanilla barycentric feasibility repair on static frame-level WEAR soft targets yields discrimination gains over paired-only distillation at 10m.",
+    "Unclipped NLL can be approximated with historical probability-floor clipping under high-norm incompatible solutions."
+  ]
+}

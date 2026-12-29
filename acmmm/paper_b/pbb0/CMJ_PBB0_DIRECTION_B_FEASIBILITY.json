@@ -1,0 +1,127 @@
+{
+  "schema": "pbb0-direction-b-feasibility-v1",
+  "research_question": "Transfer procedural structure from independently collected visual demonstrations to IMU-only operation recognition, task-progress estimation, and next-operation prediction using scarce synchronized anchors and zero target training labels.",
+  "primary_benchmark": "OpenPack Dataset v1.0.0",
+  "pinned_official_sources": {
+    "openpack-dataset": "0485a97c508c74018320dfc3eb90a1b6bc2d7d54",
+    "openpack-torch": "1be49f8180c1606d82f05687d1740a6a4ad41506",
+    "openpack-toolkit": "8e3f0ac2b763ed661f8848ffb753148dc7bab510",
+    "open-pack.github.io": "65484de9636294e06fc36bf0d0e394be739503a1",
+    "mm-fit": "e4b6b7e1fff68e3d93130ed087d23593c9016c94",
+    "wear": "65cb6c4fda912dbce9b243e67d8a9bc73f4d87ba"
+  },
+  "openpack_audit": {
+    "scenarios": {
+      "S1": "Standard sequential packing following work instruction manual; collected ONLY on U0101-U0111 (11 IDs).",
+      "S2": "Worker-decided sequence changes/optimizations; collected on U0201-U0210 (>2 months after S1).",
+      "S3": "Irregular actions/exceptions (e.g., pre-assembled boxes, small-item bags, multi-order batch picking); collected on U0201-U0210.",
+      "S4": "Time-sensitive rush/stress conditions (auditory alarms); collected on U0201-U0210.",
+      "caveat": "Exact mapping from session IDs (S0100-S0500) to S1-S4 scenario labels per user is NOT verified from the inspected markdown table (404 on docs/data-collection/scenarios.md); must be verified from dataset metadata/paper before split freezing (UNVERIFIED)."
+    },
+    "workers_and_aliases": {
+      "total_subject_ids": 21,
+      "distinct_people": 16,
+      "s1_only_ids": ["U0101", "U0102", "U0104", "U0106", "U0109", "U0111"],
+      "s2_s4_only_ids": ["U0201", "U0206", "U0207", "U0208", "U0209"],
+      "overlapping_alias_pairs": [
+        ["U0103", "U0210"],
+        ["U0105", "U0202"],
+        ["U0107", "U0205"],
+        ["U0108", "U0203"],
+        ["U0110", "U0204"]
+      ],
+      "official_challenge_2022_split_participant_disjoint": false,
+      "note": "Official Challenge 2022 split shares subjects across train/val/test. Any strict participant-disjoint split MUST group all 5 alias pairs as single people."
+    },
+    "zenodo_index_completeness": {
+      "index_file": "release/v1.0.0/file_index/zenodo.csv",
+      "listed_zip_archives": 22,
+      "subject_ids_with_unpacked_file_listings": 17,
+      "subject_ids_zip_only_in_index": ["U0107", "U0108", "U0111", "U0201"],
+      "unpacked_sessions_listed": 84,
+      "note": "U0104 lists 4 sessions (S0100-S0400); the other 16 listed IDs list 5 sessions (S0100-S0500). U0107/U0108/U0111/U0201 zip contents MUST be audited upon authorized download.",
+      "modality_completeness_among_84_listed_sessions": {
+        "annotation_operations_1hz": "84/84",
+        "annotation_actions_1hz": "84/84",
+        "annotation_outliers": "84/84",
+        "atr_imu_01_to_04": "84/84",
+        "kinect_2d_kpt": "84/84",
+        "kinect_3d_kpt": "76/84 (missing 8 CSVs across U0101-U0105, U0110, U0206)",
+        "e401_acc": "83/84 (missing 1 in U0203)",
+        "system_iot_ht_printer": "84/84",
+        "system_order_sheet": "85 entries"
+      }
+    },
+    "annotations_and_timing": {
+      "operations": "10 work-operation classes (100-1000) + Null/Exclude (8100-8106); 20,129 operation instances; segment start/end CSV + 1 Hz timeslot CSV.",
+      "actions": "52,529 fine-grained action instances; segment CSV + 1 Hz CSV.",
+      "work_periods_and_orders": "Box/order-sheet IDs annotated per segment/timeslot; exact box-boundary alignment and optional/repeated/skipped-step frequencies require local data audit (UNVERIFIED until download).",
+      "synchronization": "Per-record Unix ms timestamps; 1 s timeslots via floor(unixtime_ms / 1000). ATR IMUs 30 Hz (4 sensors); Kinect 2D/3D keypoints 15 Hz. No precomputed frame-exact IMU-keypoint alignment beyond unix timestamps."
+    },
+    "licenses_and_access": {
+      "non_rgb_data": "CC BY-NC-SA 4.0 (Zenodo DOI 10.5281/zenodo.8145223 / v1.0.0; 5.134 GiB compressed, 13.526 GiB extracted, 18.66 GiB combined).",
+      "rgb_data": "OpenPack Dataset (+RGB) License: academic research only, no commercial use, no redistribution; Google Drive only; exact size UNVERIFIED.",
+      "code": "MIT (openpack-dataset, openpack-toolkit, openpack-torch)."
+    },
+    "source_only_preprocessing_feasibility": "FEASIBLE on non-RGB Zenodo data (2D keypoints 15 Hz + 4 ATR IMUs 30 Hz + 1 Hz operation labels). Fits well within standard cluster CPU/RAM once authorized."
+  },
+  "candidate_role_split_design": {
+    "unit_of_splitting": "Distinct person (grouping all 5 alias pairs: 16 people total).",
+    "option_1_within_s1_pilot_11_people": {
+      "eligible_people": 11,
+      "roles": "4 visual-source (U01-only/alias), 3 IMU-only, 2 scarce paired-anchor, 2 held-out eval (leave-group-out rotation).",
+      "purpose": "Lowest-complexity sanity check before cross-scenario shift."
+    },
+    "option_2_cross_scenario_s1_to_s2_s4_recommended": {
+      "visual_source_s1": ["U0101", "U0102", "U0104", "U0106", "U0109", "U0111"],
+      "scarce_paired_anchor_pool": "Select from U01/U02 overlapping cohort OR dedicated subset; STRICTLY NEVER share the same person between eval and visual-source/IMU-only/anchor.",
+      "imu_only_target_train_s2_s4": "2-3 distinct people from S2-S4 cohort (zero target labels).",
+      "eval_held_out_workers_s2_s4": "2-3 strictly held-out people from S2-S4 cohort (e.g., from {U0201, U0206, U0207, U0208, U0209} so they NEVER appear in S1 visual source either!).",
+      "caveat": "Confirm U0107/U0108/U0111/U0201 archive contents and S0100-S0500->S1-S4 mapping before freezing exact IDs."
+    },
+    "feasible": true
+  },
+  "potential_shortcuts_and_controls": [
+    {"shortcut": "Canonical operation order (especially in S1)", "control": "Report S1 and S2-S4 (non-canonical) separately; evaluate next-op on transition steps only and compare against Markov/canonical-order baseline."},
+    {"shortcut": "Elapsed wall-clock time / box duration", "control": "Strip absolute/relative session timestamps from model inputs; report progress MAE against constant/linear-time baselines."},
+    {"shortcut": "Worker identity / experience level", "control": "Strict person-disjoint splits grouping all 5 alias pairs; never include subject metadata as features."},
+    {"shortcut": "Session metadata / S0x00 ID", "control": "Strip session IDs; balance/stratify evaluation across sessions."},
+    {"shortcut": "Order-sheet / box-ID / item metadata", "control": "Exclude system/order-sheet and box IDs from IMU-only inference inputs; use only offline for label/boundary audit."},
+    {"shortcut": "Privileged work-period boundaries", "control": "Evaluate progress & next-op both with ground-truth box boundaries (oracle-segmented) and causal streaming windows without future boundary peeking."},
+    {"shortcut": "IoT event leakage (ht scanner, printer)", "control": "Exclude system/ht and system/printer logs from IMU-only target inputs; document strictly as forbidden privileged streams."}
+  ],
+  "independent_validation_datasets": {
+    "MM-Fit": {
+      "suitable_for_procedural_transfer": "LIMITED / PARTIAL",
+      "reason": "10 participants, 21 workouts, set-level exercise intervals + rep counts (not dense multi-step workflow operations or exception handling); standard split overlaps train/val/test (use unseen_test [2,3,4,9] for disjoint check). Main S3 zip license unverified; legacy Python 3.6/PyTorch 1.6 env. Best used only as an optional secondary repetition/segment auxiliary check, NOT a primary procedural benchmark."
+    },
+    "WEAR": {
+      "suitable_for_procedural_transfer": "NO (frame-level recognition only)",
+      "reason": "18 activities (17 workout + BG) with isolated non-procedural exercise bouts; lacks multi-step packaging/assembly workflow order, optional/repeated/skipped steps, task progress, or next-op semantics. Keep archived as Direction A evidence."
+    }
+  },
+  "reuse_inventory": {
+    "reusable_implementation": [
+      "Deterministic CPU BLAS/NumPy environment pinning (Haswell + X86_V3).",
+      "Binary manifest digest verification (_rows_digest).",
+      "Zero-production-import independent verifier pattern + versioned errata.",
+      "Participant-paired 10,000-draw shared bootstrap CI and stable calibration/ranking metric utilities."
+    ],
+    "retired_scientific_assumptions": [
+      "Static frame-level cross-modal moment substitution (SS) as a transfer mechanism.",
+      "Vanilla barycentric feasibility repair on WEAR frame-level soft targets.",
+      "Historical probability-floor clipped NLL."
+    ]
+  },
+  "resource_estimates_and_mvp": {
+    "acquisition_storage_openpack_non_rgb": "5.134 GiB compressed / 13.526 GiB extracted / 18.66 GiB combined (CC BY-NC-SA 4.0). Preprocessed IMU-only subset ~491 MB zip. Do NOT acquire RGB initially (separate academic-only license, unknown size).",
+    "compute_estimate_mvp": "CPU-only preprocessing & linear/temporal baselines: ~2-5 core-hours; deep sequence/keypoint-teacher baselines (openpack-torch U-Net/DCL/ST-GCN, 300 epochs): GPU-scale (~10-40 GPU-hours on 1x GPU for full grid; ~1-2 GPU-hours for 1-fold MVP).",
+    "unresolved_dependencies": [
+      "Exact session ID (S0100-S0500) -> scenario (S1-S4) mapping table.",
+      "Archive contents verification for U0107, U0108, U0111, U0201 (zip-only in zenodo.csv).",
+      "Explicit task definition for Null/Exclude (8100-8106) and causal vs oracle box boundaries.",
+      "Local authorization to download OpenPack v1.0.0 non-RGB Zenodo archives (currently 0 local hits, 0 packages installed)."
+    ],
+    "minimum_viable_pilot_design": "Download OpenPack v1.0.0 non-RGB Zenodo archives (CC BY-NC-SA 4.0, no RGB). Verify all 21 zip contents and build exact person-disjoint S1 -> S2-S4 manifest. Train 2D-keypoint teacher on S1 visual-source people only; evaluate zero-target-label IMU-only transfer on operation recognition (macro-F1, Null ignored), task-progress estimation (MAE vs linear-time baseline), and next-operation prediction (transition accuracy/NLL vs Markov baseline) with scarce paired anchors (e.g., 3m/10m) and zero IoT/order-sheet/boundary leakage."
+  }
+}

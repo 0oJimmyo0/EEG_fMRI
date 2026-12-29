@@ -1,4 +1,14 @@
-# PROGRESS_TRACKER.md — ACM MM Paper B PB-R2D-R2 (COMPLETE_WITH_3_UNRESOLVED_PROJECTION_GAPS; STOP after PB-R2D-R2)
+# PROGRESS_TRACKER.md — ACM MM Paper B PB-B0 (COMPLETE_VERIFIED; STOP after PB-B0)
+**Stage:** PB-B0 Direction A archival closeout & Direction B procedural-transfer feasibility.
+**Status:** **PB_B0_COMPLETE_VERIFIED** (Direction A `ARCHIVED_PAUSED`, vanilla barycentric `PAUSED`; Direction B `FEASIBLE_WITH_DOCUMENTED_GAPS`); base HEAD `f4605c2f...`.
+| Task | Required work | Status | Evidence |
+|---|---|---|---|
+| 1. Direction A archive & digest erratum | Preserve R1A–R2D-R2 + 3 unresolved 3m gaps; fix binary `_rows_digest` independently | COMPLETE | `68/68` seed-42 / `340/340` all-seeds exact (`0` mismatches, zero prod imports); `CMJ_PBB0_R2DR2_MANIFEST_DIGEST_ERRATUM.json` |
+| 2. Direction B dataset audit | Official OpenPack (`0485a97`), MM-Fit (`e4b6b7e`), WEAR (`65cb6c4`) docs/metadata | COMPLETE | `16` distinct people (5 alias pairs); `84` sessions/`17` IDs in `zenodo.csv` (4 zip-only); `scenarios.md` 404 flagged; shortcut controls defined |
+| 3. Reuse, blockers & MVP readiness | Inventory reusable infra vs retired assumptions; storage/compute estimates; MVP plan | COMPLETE | Non-RGB `5.13/13.53 GiB`; CPU `<0.01`/3 core-h, GPU `0`, downloads `0`, pub `<100 KB`/3 MB |
+
+---
+# PROGRESS_TRACKER.md — ACM MM Paper B PB-R2D-R2 (COMPLETE_WITH_3_UNRESOLVED_PROJECTION_GAPS; preserved; Direction A archived)
 **Stage:** PB-R2D-R2 final numerical and provenance correction, development cohort `sbj_1..17`, CPU-only.
 **Status:** **PB_R2DR2_COMPLETE** (Item 1 `1,360/1,360 PASSED`; Item 2 **`65/68` strict gap**, `3` `3m` cells unresolved; Item 3 recomputed); protocol SHA `c506d62cdd549dd11d26d9d1ebcf8d9ba208e1cf567ff21e473caecfd1986277`, freeze commit `ba657154...`; base head `7837b9f0...`.
 | Task | Required work | Status | Evidence |
