@@ -1,0 +1,46 @@
+{
+  "schema": "pbb2ar2-protocol-v2-frozen",
+  "classification": "RETROSPECTIVE_DEVELOPMENT_ON_EXPOSED_WORKERS",
+  "base_head": "9ef1d219037cdc28880120d0de1f4bace3d6dd65",
+  "prior_protocol_preserved": "acmmm/paper_b/pbb2ar1v/CMJ_PBB2AR2_FINAL_PROTOCOL.json",
+  "authorized_access": {
+    "s1_visual": ["U0101", "U0102", "U0104"],
+    "u02_exposed_visual_imu": ["U0206", "U0208", "U0209"],
+    "forbidden": ["U0106", "U0109", "U0111", "U0103", "U0210", "U0105", "U0202", "U0107", "U0205", "U0108", "U0203", "U0110", "U0204", "U0201", "U0207"]
+  },
+  "window_and_gap_thresholds": {
+    "window_len_s": 3.0,
+    "horizons_s": [1, 3, 5],
+    "primary_horizon_s": 3,
+    "min_kpt_frames": 10,
+    "min_atr_samples_per_sensor": 30,
+    "max_within_window_kpt_gap_ms": 500.0,
+    "max_within_window_atr_gap_ms": 200.0
+  },
+  "permutations": {
+    "type": "node-level whole-observation permutations within admissible strata (NEVER flattened pairs)",
+    "n_perm_per_seed": 1000,
+    "seeds": [42, 1027, 3407, 67, 666],
+    "seeds_note": "Monte Carlo repetitions, NOT independent experimental units",
+    "null_calibration_repetitions": 500
+  },
+  "source_only_probes": {
+    "arms": ["history", "history_timing", "history_visual", "history_timing_visual"],
+    "solver": "stable log-softmax L2 multinomial logistic regression (ftol=1e-14, gtol=1e-9, zero clipping)",
+    "reg_selection": "C in [0.01, 0.1, 1.0, 10.0] selected strictly by S1 LOWO log loss",
+    "calibration": "scalar temperature T > 0 fitted strictly on S1 LOWO log loss (never U02 labels)"
+  },
+  "tolerances": {
+    "raw_feature_err": 1e-10,
+    "kkt_grad_inf": 1e-6,
+    "ll_decomp_err": 1e-10
+  },
+  "hard_limits": {
+    "cpu_core_hours": 20.0,
+    "ram_gib_per_job": 32.0,
+    "gpu": 0,
+    "new_private_gib": 1.0,
+    "cumulative_private_gib": 25.0,
+    "public_mb": 8.0
+  }
+}
