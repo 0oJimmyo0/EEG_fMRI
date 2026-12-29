@@ -228,10 +228,13 @@ def _extract_imu_strict(sensors, t_lo: int, t_hi: int):
 def _fit_logsoftmax(X: np.ndarray, y: np.ndarray, C: float, n_classes: int = 10):
     n, d = X.shape
     lam = 1.0 / (C * n)
-
+    # Fix softmax shift gauge b[n_classes - 1] = 0 for well-conditioned convergence.
     def obj_grad(params):
         W = params[:n_classes * d].reshape(n_classes, d)
-        b = params[n_classes * d:]
+        b_free = params[n_classes * d:]
+        b = np.empty(n_classes, dtype=np.float64)
+        b[:-1] = b_free
+        b[-1] = 0.0
         Z = X @ W.T + b[None, :]
         lse = logsumexp(Z, axis=1)
         logP = Z - lse[:, None]
@@ -242,16 +245,44 @@ def _fit_logsoftmax(X: np.ndarray, y: np.ndarray, C: float, n_classes: int = 10)
         G /= float(n)
         gW = G.T @ X + lam * W
         gb = np.sum(G, axis=0)
-        return loss, np.concatenate([gW.ravel(), gb])
+        return loss, np.concatenate([gW.ravel(), gb[:-1]])
 
-    x0 = np.zeros(n_classes * d + n_classes, dtype=np.float64)
+    x0 = np.zeros(n_classes * d + (n_classes - 1), dtype=np.float64)
     res = minimize(
         obj_grad, x0, jac=True, method="L-BFGS-B",
-        options={"maxiter": 1000, "ftol": 1e-14, "gtol": 1e-9},
+        options={"maxiter": 2000, "maxfun": 50000, "ftol": 1e-15, "gtol": 1e-9},
     )
     loss_f, g_f = obj_grad(res.x)
-    g_inf = float(np.max(np.abs(g_f)))
-    return res.x[:n_classes * d].reshape(n_classes, d), res.x[n_classes * d:], g_inf, bool(res.success), float(loss_f)
+    # Check full gradient (including b[-1] = -sum(gb[:-1]) = 0 by exact softmax invariance)
+    W = res.x[:n_classes * d].reshape(n_classes, d)
+    b = np.zeros(n_classes, dtype=np.float64)
+    b[:-1] = res.x[n_classes * d:]
+    Z = X @ W.T + b[None, :]
+    P = np.exp(Z - logsumexp(Z, axis=1)[:, None])
+    P[np.arange(n), y] -= 1.0
+    P /= float(n)
+    gW_full = P.T @ X + lam * W
+    gb_full = np.sum(P, axis=0)
+    g_inf = float(max(np.max(np.abs(gW_full)), np.max(np.abs(gb_full))))
+    # Fallback polish with larger maxiter if strict tolerance not yet met
+    if g_inf > 1e-6:
+        res2 = minimize(
+            obj_grad, res.x, jac=True, method="BFGS",
+            options={"maxiter": 1000, "gtol": 1e-9},
+        )
+        loss_f, _ = obj_grad(res2.x)
+        W = res2.x[:n_classes * d].reshape(n_classes, d)
+        b = np.zeros(n_classes, dtype=np.float64)
+        b[:-1] = res2.x[n_classes * d:]
+        Z = X @ W.T + b[None, :]
+        P = np.exp(Z - logsumexp(Z, axis=1)[:, None])
+        P[np.arange(n), y] -= 1.0
+        P /= float(n)
+        gW_full = P.T @ X + lam * W
+        gb_full = np.sum(P, axis=0)
+        g_inf = float(max(np.max(np.abs(gW_full)), np.max(np.abs(gb_full))))
+        res = res2
+    return W, b, g_inf, bool(res.success or g_inf <= 1e-6), float(loss_f)
 
 
 def _logits(X: np.ndarray, W: np.ndarray, b: np.ndarray) -> np.ndarray:
@@ -343,6 +374,8 @@ def _round_dict(d):
     if isinstance(d, dict):
         return {k: _round_dict(v) for k, v in d.items()}
     if isinstance(d, float):
+        if d != 0.0 and abs(d) < 1e-3:
+            return d
         return round(d, 6)
     return d
 
