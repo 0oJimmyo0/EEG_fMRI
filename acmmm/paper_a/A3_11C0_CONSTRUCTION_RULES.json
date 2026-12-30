@@ -1,0 +1,82 @@
+{
+  "schema_version": "paper_a_a3_11c0_construction_rules_v1",
+  "status": "FROZEN_BEFORE_A3_11C0_SOLVING",
+  "date": "2026-12-29",
+  "branch": "codex/acmmm-audit",
+  "starting_head": "84c46138701b692feab2b8168775a46cf9f39dd2",
+  "preserve_historical_artifacts": true,
+  "seeds": [42, 1027, 3407, 67, 666],
+  "task1_inherited_verification_gaps": {
+    "max_dev_metric_err_tol": 1e-12,
+    "derive_gates_from_recomputed_values": true,
+    "verify_artifact_hashes_feature_binding_oof_row_ids_pairs_states_folds": true,
+    "recompute_shortcut_controls_from_logits": true,
+    "fp32_replay_tol": 1e-4,
+    "required_corruptions": [
+      "ROW_PERMUTATION",
+      "WRONG_FOLD_ID",
+      "ALTERED_METRIC",
+      "NONFINITE_LOGITS",
+      "HASH_MISMATCH",
+      "FEATURE_ID_MISMATCH",
+      "GATE_DECISION_MISMATCH"
+    ]
+  },
+  "task2_joint_pairing_milp": {
+    "inventory": "repaired v2 B600 (600 blocks, 20 fit speakers, 30 blocks/spk)",
+    "target_support": "q1 states 01 and 10 (both orientations)",
+    "per_assignment_constraints": {
+      "nuisance_threshold_exact": "3/100",
+      "speaker_m0_m1_balance": "15 M0 + 15 M1 per speaker (300/300 total)",
+      "no_relaxation": true
+    },
+    "lexicographic_objective": [
+      "stage1: maximize D = sum_b XOR(A_b, B_b) via exact linearization d_b <= A_b + B_b, d_b <= 2 - A_b - B_b, d_b >= A_b - B_b, d_b >= B_b - A_b",
+      "stage2: fix D = D*, maximize m = min_s sum_{b in s} d_b (minimum per-speaker disagreement)"
+    ],
+    "fallback_if_infeasible": "A = all M0, B = existing 300/300 feasible assignment (D=300); never relax 0.03"
+  },
+  "task3_primary_grid_replication": {
+    "background": "B600 fixed",
+    "distinguishing_levels": ["k20_a0", "k20_a1", "k20_a2", "k200", "k600"],
+    "targets": ["cmd_mismatch", "col_mismatch"],
+    "directions": ["q0_bg_q1_dist", "q1_bg_q0_dist"],
+    "alphas": [0.01, 0.10],
+    "seeds": [42, 1027, 3407, 67, 666],
+    "total_unique_runs": 200,
+    "updates": {"primary": 80, "secondary_trajectory": [40, 120]},
+    "sampling": "3 complete blocks/speaker/stream/update (60 blocks x 16 rows/stream = 960 rows per stream)",
+    "loss": "(1 - alpha) * CE_bg + alpha * CE_dist (independent stream means)",
+    "expected_per_block_visits_at_u80": {"k20": 240, "k200": 24, "k600": 8}
+  },
+  "task4_mechanism_design": {
+    "background": "q0",
+    "distinguishing": "q1",
+    "inventory": "B600",
+    "alpha": 0.10,
+    "targets": ["cmd_mismatch", "col_mismatch"],
+    "seeds": [42, 1027, 3407, 67, 666],
+    "schedules": ["AA", "BB", "AB", "BA"],
+    "total_unique_runs": 40,
+    "per_block_visit_alternation": "AA all A, BB all B, AB alternating A/B, BA alternating B/A; at update 80 exactly 8 visits/block (4+4 for AB/BA)"
+  },
+  "task5_analysis_and_evaluation": {
+    "primary_metric": "speaker-macro distinguishing accuracy",
+    "aggregation": "average seeds and k20 assignments within speaker first; equal target/direction averaging for primary",
+    "hypotheses": {
+      "H1": "k600 - k20 at alpha=0.10",
+      "H2": "alpha=0.10 - alpha=0.01 at k20",
+      "H3": "(k600 - k20 at alpha=0.10) - (k600 - k20 at alpha=0.01)",
+      "H4": "(AB + BA - AA - BB) / 2 averaged across targets"
+    },
+    "inference": "Joint Holm-4, two-sided paired speaker t inference, 95% CIs, exact 1024 sign-flip sensitivity, LOSO, 5pp practical reference"
+  },
+  "caps": {
+    "cpu_only": true,
+    "max_cpu_core_hours": 20.0,
+    "additional_private_gib": 2.0,
+    "no_downloads": true,
+    "no_training": true,
+    "no_sealed_access": true
+  }
+}
