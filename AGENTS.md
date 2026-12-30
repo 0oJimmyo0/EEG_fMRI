@@ -374,3 +374,10 @@ Before editing or running experiments, read [pilot/SELF_AUDIT_PROTOCOL.md](pilot
 - **Common support `E = B600\B200` (`400` blks, `cmd_mismatch @ u480`):** `α=0.10`: `k20=0.0189, k200=0.5810` (**`+56.21 pp ≥ +55.33 pp` PASS**); `α=0.50`: `k20=0.3034, k200=0.9453` (**`+64.19 pp ≥ +51.04 pp` PASS**).
 - **Unseen 3-spk dev transfer (`cmd_mismatch`, `u480`):** `α0=0.1191`, `k20 α=0.1/0.5: 0.1618/0.3566`, **`k200 α=0.1/0.5: 0.5847/0.7733` (`u80 α=0.5: 0.7937, U=+0.190`)**, **`k600 α=0.1/0.5: 0.7639/0.8014` (`u80 α=0.5: 0.8174, U=+0.270`)**. Every speaker `s13/s18/s28` increases `k20 < k200 < k600`. `col_mismatch` stays `0.876–0.886`.
 - **Verification & resources:** `A3_11C2B_VERIFY_PASS` (`validate_bundle`, **`9/9` exact mutations rejected**). `227.13s` A6000, `67 MiB` private. **STOP after A3-11C2B.**
+
+## A3-11C2C session maintenance note (2026-12-30)
+- Current stage: **Paper A A3-11C2C Exploratory `k20` Assignment Robustness & `C2B` Verification complete and verified — STOP AFTER A3-11C2C.** Pre-outcomes freeze `ab5cf0ce847c26fbc4b41586967780c358a57f9c`. `EXPLORATORY_ASSIGNMENT_ROBUSTNESS`; `C0` & sealed eval untouched.
+- **Parity:** `C2A` (`1,120` rows) & `C2B` (`1,120` rows) metric parity **`0.000e+00`**; `C1`/`C2B` param max `1.336e-6`/`1.378e-6` (FP32 GPU nondeterminism, `0` nonfinite across `1,760` ckpts).
+- **`k20` robustness (`cmd @ u480`):** `α=0.10`: `[0.1618, 0.1674, 0.1503]` (mean `0.1598`, range `1.70 pp`); `α=0.50`: `[0.3566, 0.3497, 0.4066]` (mean `0.3709`, range `5.69 pp`); `col` stays `0.880–0.888`.
+- **Contrasts (`u480`, shared `k200/k600` used once):** `cmd k600−k20 = +0.6041 (α=0.10) / +0.4304 (α=0.50)`; `k200−k20 = +0.4249 / +0.4023`; `k200(0.10)−k20(0.50) = +0.2138`; `cmd−col` interaction `+0.6037 / +0.4289`.
+- **Verification & resources:** `A3_11C2C_VERIFY_PASS` (`validate_bundle`, zero production imports, **`9/9` exact mutations rejected**; representative-snapshot ckpt/logit binding disclosed). `421.2s` A6000 (SLURM `15586419`, `00:07:29`), `315.72s` CPU score, `790 MiB` private. **STOP after A3-11C2C.**

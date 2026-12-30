@@ -333,3 +333,11 @@
 - **Unseen 3-spk dev (`cmd @ u480`):** `α0=0.119`, `k20=0.162/0.357`, `k200=0.585/0.773`, `k600=0.764/0.801`; monotonic on `s13/s18/s28`. `col` stays `0.876–0.886`.
 - **Verification & resources:** `9/9` exact mutations rejected; `227.13s` A6000, `67 MiB` private.
 - **Artifacts:** `acmmm/paper_a/A3_11C2B_{REPORT.md,E_COMMON.csv,DEV_TRAJ.csv,DEV_PER_SPEAKER_U480.csv}`, `receipts/A3_11C2B_*.json`.
+
+## A3-11C2C — Exploratory `k20` Assignment Robustness & `C2B` Verification (2026-12-30)
+- **Status:** `A3_11C2C_TRAIN_PARITY_VERIFIED` / `A3_11C2C_SCORE_COMPLETE` / `A3_11C2C_VERIFY_PASS` (pre-outcomes freeze `ab5cf0ce847c26fbc4b41586967780c358a57f9c`). **STOP after A3-11C2C.**
+- **Parity:** `C2A` (`1,120` rows) & `C2B` (`1,120` rows) metric parity **`0.000e+00`**; `C1`/`C2B` param max `1.336e-6`/`1.378e-6` (FP32 GPU nondeterminism, `0` nonfinite across `1,760` ckpts).
+- **`k20` robustness (`cmd @ u480`):** `α=0.10`: `[0.1618, 0.1674, 0.1503]` (mean `0.1598`, range `1.70 pp`); `α=0.50`: `[0.3566, 0.3497, 0.4066]` (mean `0.3709`, range `5.69 pp`); `col` stays `0.880–0.888`.
+- **Contrasts (`u480`, shared `k200/k600` used once):** `cmd k600−k20 = +0.6041 (α=0.10) / +0.4304 (α=0.50)`; `k200−k20 = +0.4249 / +0.4023`; `k200(0.10)−k20(0.50) = +0.2138`; `cmd−col` interaction `+0.6037 / +0.4289`.
+- **Verification & resources:** `9/9` exact mutations rejected (`sample_acc_err=0.0, contrast_err=0.0`; representative-snapshot ckpt/logit binding disclosed); `421.2s` A6000 (`00:07:29` SLURM `15586419`), `315.72s` CPU score, `790 MiB` private.
+- **Artifacts:** `acmmm/paper_a/A3_11C2C_{REPORT.md,FROZEN_PROTOCOL.json,TRAJ_ALL_220.csv,CONTRASTS.csv}`, `receipts/A3_11C2C_{TRAIN,SCORE,VERIFY}_RECEIPT.json`.
