@@ -305,3 +305,10 @@
 - **Planned runs:** `240` unique (`200` primary + `40` mechanism).
 - **Verification:** `max_metric_err=9.714e-16`, `max_ctrl_err=1.110e-16`, `7/7` exact mutations rejected, synthetic analysis `all_passed=true`.
 - **Artifacts:** `acmmm/paper_a/A3_11C0_{REPORT.md,FROZEN_PROTOCOL.json,CONSTRUCTION_RULES.json}`, `a3_11c0_*.py`, `receipts/A3_11C0_*.json`.
+
+## A3-11C1 — Independent Construction Verification & Fit-Only Training (2026-12-30)
+- **Status:** `A3_11C1_PREFLIGHT_PASS` / `A3_11C1_TRAIN_COMPLETE` / `A3_11C1_REPLAY_EXACT` / `A3_11C1_INDEPENDENT_VERIFICATION_PASS` (pre-train push `a43f82f1ceed2624f82a0de9d36f8803dd725f28`). **STOP after A3-11C1.**
+- **Preflight:** Analytical proof `min_s D_s=28` optimal; `AA/BB` `9,600` (`{2:9600}`), `AB/BA` `19,168` (`{1:19136,2:32}`); `loss/grad_ref_diff=0.0`; `6/6` corruptions rejected; `sched_sha=5d9673d5...`.
+- **Training:** `240/240` runs (`680` ckpts) in `114.29s` A6000 (`97.05 MiB`, `301 MiB` private, `nonfinite=0`). Zero dev/eval scoring.
+- **Verification:** Replay `0.0` (`8` runs); pure-NumPy fwd `max_err=0.0`; synthetic `240`-cond `H1–H4`/Holm-4/`1,024` sign-flip/LOSO passed.
+- **Artifacts:** `acmmm/paper_a/A3_11C1_REPORT.md`, `a3_11c1_*.{py,sbatch}`, `receipts/A3_11C1_*.json`.
