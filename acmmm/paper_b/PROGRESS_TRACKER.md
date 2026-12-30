@@ -1,4 +1,15 @@
-# PROGRESS_TRACKER.md — ACM MM Paper B PB-B4A (COMPLETE_VERIFIED; STOP after PB-B4A)
+# PROGRESS_TRACKER.md — ACM MM Paper B PB-B4A-R1 (COMPLETE_VERIFIED; STOP after PB-B4A-R1)
+**Stage:** PB-B4A-R1 Candidate 1 failure identification (CPU-only, hash-verified B4A manifests, `U0109/U0111` anchors only; PB-B4A preserved).
+**Status:** **PB_B4AR1_COMPLETE_VERIFIED** (**`8/8 PASSED`** + **`8/8` blind mutations rejected**); freeze `8e842946...`; speedup `5f213b6`; `15586539` & `15586626` `0:0`.
+| Task | Required work | Status | Evidence |
+|---|---|---|---|
+| 1. Audit & synthetic | `16/16 k=1`, `c=1/10` CC, 5-seed synthetic test | COMPLETE | `1.14803` / `0.16952` / `0.16870`; `V0->V3 R²=+0.356/+0.482` |
+| 2. Factorial `S0..S3` | 6 pairs × 4 controls, exact penalized RRR, `X->V` diag | COMPLETE | `X0/V3 S3=0.29365` vs `pca_tuned=0.28984`; `rrr_svd=2.64e-16` |
+| 3. Structured Ridge | `r∈{0.1..10}`, `r=1` parity, normal eqs, subsp ctrls | COMPLETE | `sym=0.0, r1=0.0, neq=3.89e-16`; `struct=0.29581` vs `dir=0.29425` |
+| 4. Stats & blind verify | Loss-avg, stratified 30s boot, 0-import verifier + 8 muts | COMPLETE | **`15586626`**: `8/8` (`boot=0.0`) + `8/8 exit=1`; `0.85/40` core-h |
+
+---
+# PROGRESS_TRACKER.md — ACM MM Paper B PB-B4A (COMPLETE_VERIFIED; preserved; superseded by PB-B4A-R1)
 **Stage:** PB-B4A shared predictive subspace feasibility (CPU-only, no U02, no sealed, no GPU; PB-B3C-R2 preserved).
 **Status:** **PB_B4A_COMPLETE_VERIFIED** (**`8/8 PASSED`** + **`7/7` blind artifact corruptions rejected**); freeze `df1dde72...`; fix `394f3e0`; `15584199` & `15585146` `0:0`.
 | Task | Required work | Status | Evidence |

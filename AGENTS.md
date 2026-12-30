@@ -1,6 +1,10 @@
 # EEG-fMRI repository execution rules
 
-## Current PB-B4A status (COMPLETE_VERIFIED; STOP after PB-B4A; no B4B or architecture dev)
+## Current PB-B4A-R1 status (COMPLETE_VERIFIED; STOP after PB-B4A-R1; no B4B or neural dev)
+
+- **PB-B4A-R1 — Candidate 1 Failure Identification:** Freeze `8e842946...`, mask-grouping `5f213b6` (`15586382` cancelled), `15586539` (`0:0`, `00:12:21`, `0.79` core-h), blind verifier `15586626` (`0:0`, `0.85 GiB`): **`8/8 PASSED`** (`s0/s3=7.22e-16`, `rrr_svd=3.12e-16`, `r1=0.0`, `neq=3.89e-16`, `boot=0.0`) + **`8/8` blind mutations rejected (`exit=1`)**. `16/16` B4A `k=1` confirmed; synthetic `1.14803/0.16952/0.16870`; `V0->V3` cross-worker `mv R²=+0.3556/+0.4822`. **`X0/V3` `S3=0.29365` fails to rescue `S0=0.29284` and loses to `pose_wrong=0.29168` (`p_floor=0.001`) & `pca_tuned=0.28984` (`best`, `persistence=0.29150`). Structured Ridge picks `r<1` in inner CV yet loses to `direct_x` (`0.29581 vs 0.29425`, `p_floor=0.001`).** CPU `0.85` (`~2.02` incl. cancelled)/`40` core-h, priv `95 MiB/8 GiB`, pub `1.2 MiB/10 MB`. **STOP after PB-B4A-R1.**
+
+## Prior PB-B4A status (COMPLETE_VERIFIED; preserved; superseded by PB-B4A-R1)
 
 - **PB-B4A — Shared Predictive Subspace Feasibility (CPU-only):** Freeze `df1dde72...`, fix `394f3e0` (`15584017` preserved), `15584199` (`0:0`, `00:50:37`, `3.13` core-h), blind verifier `15585146` (`0:0`, `2.91 GiB`): **`8/8 PASSED`** (`raw=0.0`, `wres=3.21e-14`, `sres=2.57e-16`, `metric=8.88e-16`) + **`7/7` corruptions rejected (`exit=1`)**. Unimodal `X1 mv R²=+0.2184`, `V2 wR²=+0.2738`, `V3 ΔwR²=+0.1186`. **Cross-worker primary `X0/V3` `correct` vs `pose_wrong`: `2A mv R²=-0.0768 vs -0.0469` (`Δ=-0.0298`, `p_floor=0.001`), `2C ccaMSE=0.29309 vs 0.29196` (`Δ=+0.00113`, `p_floor=0.001`).** Static/history `X0/V1`: `mv R²=+0.0090 vs -0.0084` (`Δ=+0.0174`). No U02/sealed/GPU; 2 anchor workers only. CPU `3.17/40` core-h, priv `451 MiB/8 GiB`, pub `1.4 MiB/10 MB`. **STOP after PB-B4A.**
 
