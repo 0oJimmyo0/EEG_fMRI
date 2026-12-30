@@ -1,0 +1,99 @@
+{
+  "schema": "pbb4ar1-protocol-frozen-v1",
+  "stage": "PB-B4A-R1",
+  "title": "Identify Candidate 1 Failure: Rank Selection, Alignment/Forecast Mismatch, Private IMU Loss, and Regularization",
+  "classification": "RETROSPECTIVE_DIAGNOSTIC_NO_U02_NO_SEALED_CPU_ONLY",
+  "base_head": "a6ddc6057f82bb5fd761b558689a74edae353154",
+  "branch": "codex/acmmm-robust-fusion",
+  "b4a_manifest_sha256": {
+    "anchor_representations.npz": "80a66664a2f1d2bc1abffccda5c3c7d3729eb469fe66c2edf278495010df3a9b",
+    "pairing_manifests.npz": "6a8c86ce6881e5b7799324e4c9d9be7467cf1c591c937397192f5b72190a5ece",
+    "task1_frozen_maps.npz": "c61771f366bc4602b781bda2a61a3ce7cf378a1251fb6101bf8243f66ee85cdc",
+    "oof_primary_and_secondary.npz": "834775917dc6e20918b508263d2efadd7d30a33b2f9e1e9c80c7d62c23c45a46"
+  },
+  "data_scope": {
+    "anchors_only": ["U0109", "U0111"],
+    "outer_folds": [["U0109", "U0111"], ["U0111", "U0109"]],
+    "inner_cv": "session-disjoint LOSO strictly inside outer training worker",
+    "u02_access": false,
+    "sealed_access": false,
+    "gpu": 0,
+    "downloads": 0,
+    "installs": 0
+  },
+  "grids": {
+    "k": [1, 2, 4, 8, 12],
+    "c": [0.01, 0.1, 1.0, 10.0],
+    "alpha": [1.0, 10.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0, "inf"],
+    "r_structured": [0.1, 0.3, 1.0, 3.0, 10.0],
+    "seeds": [42, 1027, 3407, 67, 666]
+  },
+  "task1_repro_and_synthetic": {
+    "reproduce_b4a_primary_rounding": true,
+    "audit_items": [
+      "16/16 correct configs selected k=1",
+      "forecast inherited alignment k while changing c",
+      "X0/V3 c=1/10 held-out comp-1/comp-2 CC",
+      "PCA inherited rank; random predictions ensembled; global bootstrap; incomplete replay",
+      "positive-alpha RRR truncation != exact penalized RRR"
+    ],
+    "synthetic_test": {
+      "n": 1600,
+      "d": 8,
+      "n_train": 1000,
+      "n_inner_session": 200,
+      "seeds": [42, 1027, 3407, 67, 666],
+      "k_grid": [1, 2, 4, 8],
+      "expected_approx": {
+        "b4a_rank1_mse": 1.14813,
+        "forecast_selected_k_mse": 0.16938,
+        "direct_mse": 0.16870
+      }
+    }
+  },
+  "task2_factorial_selection": {
+    "primary": "X0/V3",
+    "secondary": ["X1/V3", "X0/V2", "X1/V2"],
+    "controls_static_history": ["X0/V0", "X0/V1"],
+    "pairing_controls": ["correct", "pose_wrong", "rand_wrong", "circ_shift"],
+    "selection_rules": {
+      "S0": "alignment-selected k, then forecast selects (c, alpha)",
+      "S1": "alignment-selected (k, c), then forecast selects alpha",
+      "S2": "alignment-selected c per k, then forecast selects (k, alpha)",
+      "S3": "joint forecast selection over (k, c, alpha)"
+    },
+    "comparators": ["direct_x", "pca_proj_rank_matched_and_tuned", "rand_ortho_5seed_loss_avg", "exact_penalized_rrr_complete_case"],
+    "v0_to_v3_cross_worker": true,
+    "xv_recovery_diagnostics": true
+  },
+  "task3_structured_ridge": {
+    "primary": "X0/V3",
+    "secondary": ["X1/V3", "X0/V2"],
+    "objective": "sum masked sq err + alpha * (r ||P W||_F^2 + ||(I-P) W||_F^2)",
+    "transform": "X' = Xs [(I-P) + P/sqrt(r)] without re-standardizing",
+    "unpenalized_intercept": true,
+    "exact_weighted_centering": true,
+    "subspace_controls": ["correct", "pose_wrong", "rand_wrong", "circ_shift", "pca_subspace", "rand_ortho_subspace"]
+  },
+  "task4_stats_and_verification": {
+    "seed_aggregation": "average seed LOSSES (never ensemble predictions unless separately labeled)",
+    "bootstrap": "stratified paired 30s block bootstrap B=1000, independently within EACH (worker, session) with exact original block counts asserted per replicate",
+    "boot_seed": 2026,
+    "verifier": "standalone zero-production-import blind verifier rebuilding S0/S3 RCCA, PCA, direct, structured Ridge, pose_wrong, bootstrap, RRR equivalence, r=1 parity",
+    "blind_mutations": ["rank", "c", "pairing", "normalization", "projector", "targets", "bootstrap_strata", "metrics"],
+    "tolerances": {
+      "whitening_svd": 1e-10,
+      "projector_sym_idem": 1e-10,
+      "r1_ordinary_ridge_parity": 1e-10,
+      "rrr_augmented_svd_parity": 1e-10,
+      "prediction_metric_parity": 1e-8
+    }
+  },
+  "resource_caps": {
+    "cpu_core_h": 40.0,
+    "ram_gib_per_job": 32.0,
+    "private_gib": 8.0,
+    "public_mb": 10.0,
+    "gpu": 0
+  }
+}
