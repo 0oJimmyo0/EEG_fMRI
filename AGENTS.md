@@ -342,3 +342,10 @@ Before editing or running experiments, read [pilot/SELF_AUDIT_PROTOCOL.md](pilot
 - **Task 2 repaired verifier:** `A3_11B5B_R_REPAIRED_VERIFIER_PASS` — zero production imports, single entrypoint `validate_bundle(bundle)`, **`11/11` exact intended reason matches** on genuinely corrupted artifact copies. Historical B5B `7/7` receipt preserved with qualification.
 - **Task 3 outcome-blind `q1` pairing feasibility:** `M0/M0` PASS (`3/100=0.03000`); `M1/M1` FAIL (`37/1200=0.03083`, `let` `01`); `M0/M1` FAIL (`29/960=0.03021`, `let` `01`); **`MILP_counterbalanced` (`300 M0 + 300 M1`, `15/15`/spk, `0.31s`) PASS (`3/100=0.03000`)**. Exposure parity & `ln(2)` certs verified; `q0` state `00` structural limitation documented. Zero model outcomes.
 - **Resources:** `105.15s` A6000 (`129.62 MiB`), `5.3 MiB` private, `0` downloads. **STOP after A3-11B5B-R.**
+
+## A3-11C0 session maintenance note (2026-12-29)
+- Current stage: **Paper A A3-11C0 Outcome-Blind Construction, Verification & Confirmatory Protocol Freeze complete and verified — STOP AFTER A3-11C0.** Pre-solving rules pushed at `94ddcbf7763a3eb4e9f668be2042e4dd135421b9`. CPU-only (`0` GPU, `0` training, `0` sealed access).
+- **Protocol SHA-256:** **`e1bad456625ad5e2d360bb4dce66ad6bda10753279b2cc7efc7292fdbd1a132e`** (`A3_11C0_FROZEN_PROTOCOL.json`).
+- **Joint pairing MILP `(A, B)`:** Stage 1 **`D* = 598 / 600` Optimal (`mip_gap=0.0`, `7.168s`)**; Stage 2 hit `60s` limit (`Status 13`), retaining `min_spk_D=28` (`s16`), `max_spk_D=30` (`19/20` at ceiling). All `4` schedules (`AA/BB`: `9,600` uniq, `3/100`; `AB/BA`: **`19,168`** uniq, `143/4800=0.02979`) **PASS exact `≤3/100`**, `ln(2)` certified, `[4]` per-rec A/V inc, zero self/`q0` overlap.
+- **Planned runs:** `240` unique (`200` primary replication + `40` mechanism `AA/BB/AB/BA`, SHA `95a9b4ba...`).
+- **Verification:** `A3_11C0_INDEPENDENT_VERIFICATION_PASS` (`max_metric_err=9.714e-16`, `max_ctrl_err=1.110e-16`, **`7/7` exact intended mutations rejected**, synthetic analysis tests `all_passed=true`). **STOP after A3-11C0.**

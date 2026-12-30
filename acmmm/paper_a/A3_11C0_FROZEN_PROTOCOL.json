@@ -1,0 +1,117 @@
+{
+  "branch": "codex/acmmm-audit",
+  "date": "2026-12-29",
+  "joint_pairing_ab": {
+    "AA_max_abs_dev": "3/100",
+    "AB_max_abs_dev": "143/4800",
+    "BA_max_abs_dev": "143/4800",
+    "BB_max_abs_dev": "3/100",
+    "D_opt": 598,
+    "artifact": "paper_a-a3_11c0/joint_pairing_ab_v1.json",
+    "diverse_unique_directed_pairs": 19168,
+    "max_spk_disagreement": 30,
+    "min_spk_disagreement": 28,
+    "repeated_unique_directed_pairs": 9600,
+    "sha256": "6c2a28e7cb876b510b487ed2f06ba2057c50fbcb7f27e077928b04a059c75b39"
+  },
+  "mechanism_design": {
+    "alpha": 0.1,
+    "background": "q0",
+    "distinguishing": "q1",
+    "inventory": "B600",
+    "per_block_visit_alternation": "AA all A, BB all B, AB alternating A/B, BA alternating B/A (8 visits/block at u80; 4+4 for AB/BA)",
+    "schedules": [
+      "AA",
+      "BB",
+      "AB",
+      "BA"
+    ],
+    "targets": [
+      "cmd_mismatch",
+      "col_mismatch"
+    ]
+  },
+  "planned_runs": {
+    "artifact": "paper_a-a3_11c0/planned_runs_240_v1.json",
+    "n_mechanism": 40,
+    "n_primary": 200,
+    "n_total": 240,
+    "sha256": "95a9b4ba1afa26b11bc389dedcc549fb77637df3de40d0c908e7f4c5bad03a04"
+  },
+  "primary_design": {
+    "alphas": [
+      0.01,
+      0.1
+    ],
+    "background": "B600 fixed",
+    "directions": [
+      "q0_bg_q1_dist",
+      "q1_bg_q0_dist"
+    ],
+    "dist_levels": [
+      "k20_a0",
+      "k20_a1",
+      "k20_a2",
+      "k200",
+      "k600"
+    ],
+    "loss": "(1 - alpha) * CE_bg + alpha * CE_dist (independent stream means)",
+    "model": "B5B frozen raw PCA128 + fit-only video std, make_asym_model(h=64), AdamW(lr=0.001, wd=1e-4)",
+    "per_block_visits_at_u80": {
+      "k20": 240,
+      "k200": 24,
+      "k600": 8
+    },
+    "stream_batch": "3 complete blocks/speaker/stream/update (60 blocks x 16 rows/stream = 960 rows/stream)",
+    "targets": [
+      "cmd_mismatch",
+      "col_mismatch"
+    ],
+    "updates_primary": 80,
+    "updates_secondary_trajectory": [
+      40,
+      120
+    ],
+    "within_update_k20_repetition_note": "Each k20 assignment has 1 block/speaker; sampling 3 complete blocks/speaker/update repeats each k20 block 3x within every update (240 total visits at update 80)."
+  },
+  "rules_freeze_commit": "94ddcbf7763a3eb4e9f668be2042e4dd135421b9",
+  "schema_version": "paper_a_a3_11c0_frozen_protocol_v1",
+  "sealed_evaluation_policy": {
+    "block_construction_rule": "Apply identical recording-disjoint 2x2x2 natural block packing + exact <=3/100 nuisance verification + additive ln(2) convexity certificate; no adaptive exclusions or threshold relaxation.",
+    "failure_handling": "Exclude only physically truncated/unreadable source files (e.g. <200 KB header-truncated .mpg like fit speaker s8) prior to block construction using an outcome-blind pre-check receipt; stop and report if any speaker lacks feasible blocks.",
+    "mapping_rule": "Reconstruct exact 1,000/1,000 media->align bijection per speaker from raw archive filename inventories before any extraction; enforce unique injection and 6-char lexical code match.",
+    "sealed_eval_speakers_count": 10,
+    "speaker_ids_not_accessed_during_c0": true
+  },
+  "seeds": [
+    42,
+    1027,
+    3407,
+    67,
+    666
+  ],
+  "starting_head": "84c46138701b692feab2b8168775a46cf9f39dd2",
+  "statistical_analysis": {
+    "family_wise_error": "Joint Holm-4 across H1..H4",
+    "hypotheses": {
+      "H1": "k600 - k20 at alpha=0.10",
+      "H2": "alpha=0.10 - alpha=0.01 at k20",
+      "H3": "(k600 - k20 at alpha=0.10) - (k600 - k20 at alpha=0.01)",
+      "H4": "(AB + BA - AA - BB) / 2 averaged across targets"
+    },
+    "inference": "two-sided paired speaker t inference, 95% CIs, exact 1024 sign-flip sensitivity (n=10 eval speakers), LOSO, 5pp practical reference",
+    "primary_metric": "speaker-macro distinguishing accuracy",
+    "secondary_diagnostics": [
+      "raw NLL",
+      "raw U = ln(2) - NLL",
+      "AUROC",
+      "background performance",
+      "train acquisition",
+      "unselected-block transfer",
+      "confidence",
+      "trajectory u40/u80/u120"
+    ],
+    "within_speaker_aggregation": "average seeds and k20 assignments within speaker first; equal target/direction averaging for primary"
+  },
+  "status": "FROZEN_BEFORE_A3_11C_TRAINING"
+}

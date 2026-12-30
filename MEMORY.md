@@ -297,3 +297,11 @@
 - **Task 2 repaired verifier:** Single entrypoint `validate_bundle(bundle)`, zero production imports, **`11/11` exact intended reason matches** on genuinely corrupted artifact copies. Historical B5B `7/7` preserved with qualification.
 - **Task 3 `q1` pairing feasibility (outcome-blind):** `M0/M0` PASS (`0.03000`); `M1/M1` FAIL (`0.03083`); `M0/M1` FAIL (`0.03021`); `MILP_counterbalanced` (`300 M0 + 300 M1`, `15/15`/spk) **PASS (`0.03000`)**. Parity & `ln(2)` verified; `q0` state `00` structural limit documented.
 - **Artifacts:** `acmmm/paper_a/A3_11B5B_R_{REPORT.md,FROZEN_PROTOCOL.json}`, `a3_11b5b_r_*.{py,sbatch}`, `receipts/A3_11B5B_R_*.json`.
+
+## A3-11C0 — Outcome-Blind Construction & Confirmatory Protocol Freeze (2026-12-29)
+- **Status:** `A3_11C0_CONSTRUCTION_AND_PROTOCOL_FROZEN` / `A3_11C0_INDEPENDENT_VERIFICATION_PASS` (rules freeze `94ddcbf7763a3eb4e9f668be2042e4dd135421b9`). CPU-only. **STOP after A3-11C0.**
+- **Protocol SHA-256:** **`e1bad456625ad5e2d360bb4dce66ad6bda10753279b2cc7efc7292fdbd1a132e`**.
+- **Joint MILP `(A,B)`:** **`D*=598/600` (`mip_gap=0.0`, `7.168s`)**, `min_spk_D=28, max_spk_D=30` (`19/20` at `30/30`). `AA/BB`: `9,600` uniq (`3/100` PASS); `AB/BA`: **`19,168`** uniq (`143/4800=0.02979` PASS), `[4]` A/V inc, `ln(2)` certified.
+- **Planned runs:** `240` unique (`200` primary + `40` mechanism).
+- **Verification:** `max_metric_err=9.714e-16`, `max_ctrl_err=1.110e-16`, `7/7` exact mutations rejected, synthetic analysis `all_passed=true`.
+- **Artifacts:** `acmmm/paper_a/A3_11C0_{REPORT.md,FROZEN_PROTOCOL.json,CONSTRUCTION_RULES.json}`, `a3_11c0_*.py`, `receipts/A3_11C0_*.json`.
