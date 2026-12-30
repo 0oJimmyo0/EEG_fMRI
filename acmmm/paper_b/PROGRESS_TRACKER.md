@@ -1,4 +1,15 @@
-# PROGRESS_TRACKER.md — ACM MM Paper B PB-B3C-R2 (COMPLETE_VERIFIED; STOP after PB-B3C-R2)
+# PROGRESS_TRACKER.md — ACM MM Paper B PB-B4A (COMPLETE_VERIFIED; STOP after PB-B4A)
+**Stage:** PB-B4A shared predictive subspace feasibility (CPU-only, no U02, no sealed, no GPU; PB-B3C-R2 preserved).
+**Status:** **PB_B4A_COMPLETE_VERIFIED** (**`8/8 PASSED`** + **`7/7` blind artifact corruptions rejected**); freeze `df1dde72...`; fix `394f3e0`; `15584199` & `15585146` `0:0`.
+| Task | Required work | Status | Evidence |
+|---|---|---|---|
+| 1. Unimodal reps | `X0/X1` (`U0106` IMU-only `3,434`), `V0/V1/V2/V3` (src LOWO `9,889`) | COMPLETE | `X1 R²=+0.2184`; `V2 wR²=+0.2738`; `V3 ΔwR²=+0.1186` |
+| 2. Cross-worker CCA/Ridge | 2 outer anchor folds (`U0109↔U0111`), LOSO inner CV, 8 pairs | COMPLETE | `X0/V3` `2A R²=-0.0768`, `te_cc=+0.199/+0.306`; `X0/V1 R²=+0.0090` |
+| 3. Pairing specificity | `correct`, `rand_wrong` (5s), `pose_wrong`, `circ_shift >=30s` | COMPLETE | `100%` feas (`3684/3629`); `X0/V3` `correct < pose_wrong` |
+| 4. Stats & blind verify | 30s block boot (`741` blks), 0-import verifier + 7 corruptions | COMPLETE | **`15585146`**: `8/8` (`8.88e-16`) + `7/7 exit=1`; `3.17/40` core-h |
+
+---
+# PROGRESS_TRACKER.md — ACM MM Paper B PB-B3C-R2 (COMPLETE_VERIFIED; preserved; superseded by PB-B4A)
 **Stage:** PB-B3C-R2 verification repair & paired teacher-value identification (PB-B3C-R1 preserved).
 **Status:** **PB_B3CR2_COMPLETE_VERIFIED** (**`9/9 PASSED`** + **`8/8` blind artifact corruptions rejected**); freeze `434c138c...`; CPU `15579830` & GPU `15579831` `0:0`.
 | Task | Required work | Status | Evidence |

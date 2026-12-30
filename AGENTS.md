@@ -1,6 +1,10 @@
 # EEG-fMRI repository execution rules
 
-## Current PB-B3C-R2 status (COMPLETE_VERIFIED; STOP after PB-B3C-R2; no architecture search or autonomous decisions)
+## Current PB-B4A status (COMPLETE_VERIFIED; STOP after PB-B4A; no B4B or architecture dev)
+
+- **PB-B4A — Shared Predictive Subspace Feasibility (CPU-only):** Freeze `df1dde72...`, fix `394f3e0` (`15584017` preserved), `15584199` (`0:0`, `00:50:37`, `3.13` core-h), blind verifier `15585146` (`0:0`, `2.91 GiB`): **`8/8 PASSED`** (`raw=0.0`, `wres=3.21e-14`, `sres=2.57e-16`, `metric=8.88e-16`) + **`7/7` corruptions rejected (`exit=1`)**. Unimodal `X1 mv R²=+0.2184`, `V2 wR²=+0.2738`, `V3 ΔwR²=+0.1186`. **Cross-worker primary `X0/V3` `correct` vs `pose_wrong`: `2A mv R²=-0.0768 vs -0.0469` (`Δ=-0.0298`, `p_floor=0.001`), `2C ccaMSE=0.29309 vs 0.29196` (`Δ=+0.00113`, `p_floor=0.001`).** Static/history `X0/V1`: `mv R²=+0.0090 vs -0.0084` (`Δ=+0.0174`). No U02/sealed/GPU; 2 anchor workers only. CPU `3.17/40` core-h, priv `451 MiB/8 GiB`, pub `1.4 MiB/10 MB`. **STOP after PB-B4A.**
+
+## Prior PB-B3C-R2 status (COMPLETE_VERIFIED; preserved; superseded by PB-B4A)
 
 - **PB-B3C-R2 — Verification Repair & Paired Teacher-Value ID:** Freeze `434c138c...`; PB-B3C-R1 preserved. `15579830` CPU (`0:0`, `07:05`), `15579831` GPU (`1× A6000`, `0:0`, `16:37`, `0.277/20` GPU-h, `2.34 GiB`), blind verifier **`15579978_0..8`**: **`9/9 PASSED`** (`decomp=9.06e-17`, `ckpts_incl_wrong=6.65e-6`) + **`8/8` real artifact corruptions rejected (`exit=1`)**. **`aa_hc160` (`7,313/7,313` bijections, `0` dup/`0` ov): `A_correct=0.132572` beats `C_pose_wrong`, `E_actual_mean`, `B_rand_wrong` (`p_floor=0.001`), `-0.000056` vs `actual_only` (`p_floor=0.526`). Strict fold-isolated Task 4 (5 seeds): ALL `9/9` arms pick `α=100k`; at common `edf=10.0`, `E_phys_correct=0.1349` beats `D_correct`/`E_pose_wrong`/`E_rand_wrong`/`C_correct`.** **STOP after PB-B3C-R2.**
 
