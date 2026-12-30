@@ -11,6 +11,7 @@ set -euo pipefail
 export OMP_NUM_THREADS=4
 export OPENBLAS_NUM_THREADS=4
 export MKL_NUM_THREADS=4
+export PYTHONUNBUFFERED=1
 
 SCRIPT="/panfs/accrepfs.vampire/data/neurogroup/mingyangjiang/EEGxPlore/eeg-fmri/.work/acmmm-robust-fusion/acmmm/paper_b/pbb4a/pbb4a_run.py"
 python3 "$SCRIPT"

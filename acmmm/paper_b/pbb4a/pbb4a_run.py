@@ -342,7 +342,7 @@ def _fit_ridge_masked(Xtr: np.ndarray, Ytr: np.ndarray, Mtr: np.ndarray, alpha):
         xb = (w[:, None] * Xn).sum(axis=0) / ws
         Xc = Xn - xb
         yc = Y[:, j] - yb
-        G = (Xc * w[:, None]).T @ Xc + float(alpha) * np.eye(d, np.float64)
+        G = (Xc * w[:, None]).T @ Xc + float(alpha) * np.eye(d, dtype=np.float64)
         rhs = (Xc * w[:, None]).T @ yc
         wj = np.linalg.solve(G, rhs)
         W[:, j] = wj
@@ -413,8 +413,8 @@ def _fit_rcca(Xtr: np.ndarray, Vtr: np.ndarray, c: float, max_k: int):
     Vs = _std_apply(Vtr, mu_v, sd_v)
     n, dx = Xs.shape
     dv = Vs.shape[1]
-    Cxx = (Xs.T @ Xs) / n + c * np.eye(dx, np.float64)
-    Cvv = (Vs.T @ Vs) / n + c * np.eye(dv, np.float64)
+    Cxx = (Xs.T @ Xs) / n + c * np.eye(dx, dtype=np.float64)
+    Cvv = (Vs.T @ Vs) / n + c * np.eye(dv, dtype=np.float64)
     Cxv = (Xs.T @ Vs) / n
     isq_x, _, rx, _ = _inv_sqrt_spd(Cxx)
     isq_v, _, rv, _ = _inv_sqrt_spd(Cvv)
@@ -488,7 +488,7 @@ def _fit_rrr_exact_cc(Xtr: np.ndarray, Ytr: np.ndarray, alpha: float, rank: int)
     ym = Ytr.mean(axis=0)
     Yc = Ytr - ym[None, :]
     d = Xs.shape[1]
-    G = Xs.T @ Xs + float(alpha) * np.eye(d, np.float64)
+    G = Xs.T @ Xs + float(alpha) * np.eye(d, dtype=np.float64)
     W_ols = np.linalg.solve(G, Xs.T @ Yc)
     Yhat = Xs @ W_ols
     _, _, Vh = np.linalg.svd(Yhat, full_matrices=False)
