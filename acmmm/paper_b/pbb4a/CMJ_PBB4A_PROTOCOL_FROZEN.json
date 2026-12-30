@@ -1,0 +1,117 @@
+{
+  "schema": "pbb4a-protocol-frozen-v1",
+  "stage": "PB-B4A",
+  "title": "Shared Predictive Subspace Feasibility (CPU-only Identification Pilot)",
+  "classification": "RETROSPECTIVE_DEVELOPMENT_NO_U02_NO_SEALED",
+  "base_head": "939f8b53a42b9ec053915d6957f70d3149662f70",
+  "branch": "codex/acmmm-robust-fusion",
+  "stack_verified": {
+    "numpy": "2.4.2",
+    "scipy": "1.17.0",
+    "scikit_learn": "1.8.0",
+    "official_docs_refs": [
+      "https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.linear_sum_assignment.html",
+      "https://numpy.org/doc/stable/reference/generated/numpy.linalg.eigh.html",
+      "https://numpy.org/doc/stable/reference/generated/numpy.linalg.svd.html"
+    ]
+  },
+  "data_scope": {
+    "dataset": "OpenPack v1.0.0 non-RGB (DOI 10.5281/zenodo.8145223)",
+    "source_visual_users": ["U0101", "U0102", "U0104"],
+    "unpaired_imu_users": ["U0106"],
+    "unpaired_imu_visual_access": false,
+    "anchor_users": ["U0109", "U0111"],
+    "u02_access": false,
+    "sealed_access": false,
+    "iss05_preserved": "PoseWarper stage-2 external temporal receptive-field provenance unavailable"
+  },
+  "window_spec": {
+    "causal_context_ms": 3000,
+    "future_horizon_ms": 3000,
+    "step_ms": 3000,
+    "stride_ms": 100,
+    "n_frames": 30,
+    "max_gap_ms": 500.0,
+    "min_conf": 0.1,
+    "upper_body_joints": [5, 6, 7, 8, 9, 10],
+    "imu_sensors": ["atr01", "atr02", "atr03", "atr04"],
+    "imu_anti_alias": "causal bin mean over [grid_k, min(grid_k+100, t_hi))",
+    "u0106_imu_only_validity": true
+  },
+  "dtype": "float64",
+  "ridge_alpha_grid": [1.0, 10.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0, "inf"],
+  "cca_ridge_grid": [0.01, 0.1, 1.0, 10.0],
+  "cca_ranks": [1, 2, 4, 8],
+  "representations": {
+    "X0": "R2 anti-aliased HC160 (160D: mean, std, last, last-first over 30x40)",
+    "X1": "U0106-only session-CV Ridge from X0 to next 3s IMU acc/gyro mean/std (48D: 4 sensors x 6 ch x 2)",
+    "V0": "R2 last valid normalized 6-joint pose (12D)",
+    "V1": "30-frame normalized 6-joint coordinates (360D), valid-mask-aware train-fold mean imputation",
+    "V2": "Source-only (U0101/0102/0104) LOWO masked Ridge V1 -> future 12D displacement",
+    "V3": "V2 minus independently fitted source-only LOWO masked Ridge V0 -> same future 12D displacement"
+  },
+  "task2_protocol": {
+    "outer_folds": [["U0109", "U0111"], ["U0111", "U0109"]],
+    "inner_cv": "session-disjoint LOSO strictly within outer training worker",
+    "A_cross_modal_ridge": {
+      "standardization": "train-fold mean/std (sd>1e-12 else 1.0) on both X and V",
+      "selection_metric": "inner-CV recovery MSE (standardized V)",
+      "reported_metrics": ["multivariate_r2_vs_train_mean", "per_coord_r2_mean", "per_coord_pearson_mean", "std_mse", "raw_mse"]
+    },
+    "B_regularized_cca": {
+      "centering_standardization": "train-fold only",
+      "covariance_ridge": "C_xx = Xs^T Xs / n + cI, C_vv = Vs^T Vs / n + cI, C_xv = Xs^T Vs / n",
+      "whitening_and_svd": "numpy.linalg.eigh (eig > 1e-12) and numpy.linalg.svd",
+      "sign_convention": "deterministic on training fold only (largest-|a| entry of A[:,j] positive); never realigned on outer holdout",
+      "selection_metric": "inner-CV mean signed canonical correlation"
+    },
+    "C_downstream_forecast": {
+      "target": "actual 12D masked displacement (d3, m3)",
+      "selection_metric": "inner-CV actual pooled masked MSE",
+      "comparators": ["cca_proj", "direct_x", "pca_proj", "rand_ortho_5seed", "rrr_exact_complete_case"],
+      "complete_case_sensitivity_separate": true
+    }
+  },
+  "task3_pairing_controls": {
+    "min_separation_ms": 6000,
+    "circular_shift_min_ms": 30000,
+    "within_worker_session_only": true,
+    "construct_inside_train_support_only": true,
+    "evaluate_on_correct_untouched_holdout": true,
+    "permute_visual_alignment_only": true,
+    "preserve_actual_targets_and_imu": true,
+    "no_self_no_dup_no_fallback": true,
+    "controls": ["correct", "rand_wrong", "pose_wrong", "circ_shift"],
+    "stochastic_seeds": [42, 1027, 3407, 67, 666],
+    "equal_candidate_grids": true,
+    "primary_comparison": {
+      "pair": "X0/V3",
+      "contrast": "correct vs pose_wrong",
+      "metrics": ["cross_modal_recovery_r2", "downstream_masked_disp_mse"]
+    },
+    "secondary_pairs": ["X1/V3", "X0/V2", "X1/V2"],
+    "static_history_controls": ["V0", "V1"]
+  },
+  "task4_stats_and_verification": {
+    "bootstrap": "paired 30s block bootstrap independently within each worker/session, recomputing pooled metric per replicate",
+    "n_boot": 1000,
+    "boot_seed": 2026,
+    "no_population_claims": true,
+    "verifier_mode": "blind_zero_production_imports",
+    "synthetic_cases": ["shared_predictive", "shared_nuisance", "independent_view"],
+    "corruption_categories": ["membership", "timestamps", "pairing", "normalization", "projections", "targets", "metrics"],
+    "tolerances": {
+      "whitening_svd_residual": 1e-10,
+      "prediction_parity": 1e-8
+    }
+  },
+  "resource_caps": {
+    "cpu_core_h": 40.0,
+    "ram_gib_per_job": 32.0,
+    "private_gib": 8.0,
+    "public_mb": 10.0,
+    "gpu": 0,
+    "downloads": 0,
+    "installs": 0
+  }
+}
