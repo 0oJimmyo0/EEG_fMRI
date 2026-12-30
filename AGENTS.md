@@ -1,6 +1,10 @@
 # EEG-fMRI repository execution rules
 
-## Current PB-B3C status (COMPLETE_VERIFIED; STOP after PB-B3C; no sealed evaluation or architecture search)
+## Current PB-B3C-R1 status (COMPLETE_VERIFIED; STOP after PB-B3C-R1; no architecture search or redirection)
+
+- **PB-B3C-R1 — Correctness Repair & Cross-Modal Transfer Mechanism ID:** Freeze `097bb456...`; PB-B3C preserved. `15577920` CPU (`0:0`, `04:56`), `15577921` GPU (`1× A6000`, `0:0`, `16:53`, `0.281/20` GPU-h, `2.38 GiB`), `15578019_0..6` verifier **`7/7 PASSED`** (`float64` parity `<=6.66e-16`, same-seed replay `4.86e-6 <= 1e-4`) + **`6/6` corruptions rejected (`exit=1`)**. **Anchor-worker LOWO fixes `α=10k` (`0.1355→0.1330`), 5 nested orders strictly monotonic, LOWO selects `mix=0.25` (`0.13298`), causal `anti_aliased_hc_160` best (`3s=0.1326, 1s=0.0723`). Reversal mechanism: correct pairing induces `10×–100×` weaker LOWO shrinkage (`C: α=100`, `E: α=1k` vs `gwrong: 10k–1M`); when matched (`D`, `α=10k`), `D_inst_correct` (`0.1368`) beats `gwrong`/`pneg`.** **STOP after PB-B3C-R1.**
+
+## Prior PB-B3C status (COMPLETE_VERIFIED; preserved; superseded by PB-B3C-R1)
 
 - **PB-B3C — First Cross-Modal Predictive Transfer Pilot:** Freeze `3cd018fc...`; PB-B3B-R2 preserved. Task 1 (`15576491`, `0:0`): weighted-Gram diff `1.65e-7` (`false` vs `1e-10` preserved); common-cutoff `3s=0.09953 → 6s=0.09356`. GPU **`15576509`** (`1× A6000`, `0:0`, `01:05:19`, `1.089/20` GPU-h, `3.16 GiB`). Verifier **`15577073_0..5`**: **`7/7 PASSED`** + `5/5` corruptions rejected (`exit=1`). Coverage **`10/10`**. **Best overall `A_handcrafted_imu=0.1355` vs `persistence=0.1401` (`A_static_quat=0.1404`). `E_vis_phys` & `F_jepa` crush `C_direct` (`-0.057 MSE`, `p=0.0`); `E` native (`0.1525`) beats `C` (`0.1705`), `E_global_wrong` (`0.1713`), AND `E_pose_matched_neg` (`0.1675`), but 2-anchor neural overfitting leaves probes behind `A_handcrafted`/`B_rand` (`0.1390`) and `D_inst` (`0.1410`).** Ready for regularized cross-worker method design. **STOP after PB-B3C.**
 

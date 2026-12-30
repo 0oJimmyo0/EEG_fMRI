@@ -1,4 +1,16 @@
-# PROGRESS_TRACKER.md — ACM MM Paper B PB-B3C (COMPLETE_VERIFIED; STOP after PB-B3C)
+# PROGRESS_TRACKER.md — ACM MM Paper B PB-B3C-R1 (COMPLETE_VERIFIED; STOP after PB-B3C-R1)
+**Stage:** PB-B3C-R1 correctness repair & cross-modal transfer mechanism identification (PB-B3C preserved).
+**Status:** **PB_B3CR1_COMPLETE_VERIFIED** (**`7/7 PASSED`** + **`6/6` corruptions rejected**); freeze `097bb456...`; CPU `15577920` & GPU `15577921` `0:0`.
+| Task | Required work | Status | Evidence |
+|---|---|---|---|
+| 1. Repair B3C correctness | `float64` weighted-Gram (`<=1e-10`), anchor LOWO vs session-CV, 5 nested orders | COMPLETE | `max_syn=1.55e-14/real=6.66e-16`; LOWO `α=10k` (`0.1330`); monotonic `5/5` |
+| 2. Linear teacher transfer | `mix∈{0..1}`, true derangement, nonoverlap pose-neg, anchor acc | COMPLETE | LOWO picks `mix=0.25` (`0.13298 vs 0.13304`); `0` fallback/`0` overlap |
+| 3. Reversal mechanism | Replay `C/D/E/F × 3` controls × 3 seeds, `α`/L2/spectrum, `1024` step ctrl | COMPLETE | `C/E α=100/1k` vs `gwrong 10k–1M`; `D_corr=0.1368`; `E_nat - gwrong=-0.0290` |
+| 4. Physical diagnostics | ATR units, anti-aliased/rot-rel/mag-energy, diag targets | COMPLETE | `aa_hc_160` best (`3s=0.1326, 1s=0.0723`); `dmag +7.3%`, `wrel +6.6%` |
+| 5. Verify & closeout | Zero-import same-seed verify (`<=1e-4`), 6 corruptions, push | COMPLETE | **`15578019_0..6`**: `7/7` (`4.86e-6`) + `6/6 exit=1`; `0.281/20` GPU-h |
+
+---
+# PROGRESS_TRACKER.md — ACM MM Paper B PB-B3C (COMPLETE_VERIFIED; preserved; superseded by PB-B3C-R1)
 **Stage:** PB-B3C first cross-modal predictive transfer pilot (`U0101/0102/0104` frozen teachers, `U0106` IMU SSL, `U0109/0111` anchors, `U0206/0208/0209` eval only).
 **Status:** **PB_B3C_COMPLETE_VERIFIED** (**`7/7 PASSED`** + **`5/5` corruptions rejected**, `10/10` coverage); freeze `3cd018fc...`; GPU `15576509` `0:0`.
 | Task | Required work | Status | Evidence |
