@@ -1,0 +1,39 @@
+{
+  "schema_version": "paper_a_a3_11c2c_frozen_protocol_v1",
+  "status": "FROZEN_BEFORE_A3_11C2C_OUTCOMES",
+  "classification": "EXPLORATORY_ASSIGNMENT_ROBUSTNESS",
+  "date": "2026-12-30",
+  "branch": "codex/acmmm-audit",
+  "starting_head": "719543c8569a7a1b3ee2a19edcbd51f719ed1352",
+  "preserve_c0_and_historical": true,
+  "seeds": [42, 1027, 3407, 67, 666],
+  "scope": "Existing B600 fit (20 spks) and unchanged 3 dev speakers (s13, s18, s28). ZERO sealed access, ZERO downloads, ZERO extraction, ZERO backbone training.",
+  "design": {
+    "new_conditions": "k20_a1, k20_a2 x alpha {0.10, 0.50} x 2 targets x 2 directions x 5 seeds = 80 runs",
+    "reproduced_c2b_conditions": "k20_a0, k200, k600 x alpha {0.10, 0.50} + 20 alpha=0 = 140 runs",
+    "total_runs": 220,
+    "updates": 480,
+    "record_steps": [20, 40, 80, 120, 160, 240, 320, 480],
+    "total_snapshots": 1760,
+    "separate_training_and_dev_scoring": true,
+    "persist_all_1760_checkpoints": true
+  },
+  "required_verifier_reasons": [
+    "SCHEDULE_SUBSTITUTION",
+    "VALID_BINARY_LABEL_FLIP",
+    "CKPT_SWAP",
+    "WRONG_DIRECTION",
+    "ROW_PERMUTATION",
+    "ASSIGNMENT_SUBSTITUTION",
+    "E_CONTAMINATION",
+    "FINITE_LOGIT_CORRUPTION",
+    "ALTERED_DERIVED_METRIC"
+  ],
+  "caps": {
+    "max_gpus": 1,
+    "max_gpu_hours": 5.0,
+    "max_cpu_core_hours": 40.0,
+    "additional_private_gib": 8.0,
+    "no_sealed_access": true
+  }
+}
