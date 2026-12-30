@@ -1,6 +1,10 @@
 # EEG-fMRI repository execution rules
 
-## Current PB-B4A-R1 status (COMPLETE_VERIFIED; STOP after PB-B4A-R1; no B4B or neural dev)
+## Current PB-B5A status (COMPLETE_VERIFIED; STOP after PB-B5A; Candidate 1 FEASIBILITY_SCREEN_FAILED; no B5B)
+
+- **PB-B5A — Candidate 2 Motion-Prior Transfer Feasibility:** Freeze `48f892cc...`, `15586777` (`0:0`, `00:04:15`, `0.21` core-h), blind verifier `15586812` (`0:0`, `00:00:18`, `0.29 GiB`): **`6/6 PASSED`** (`cov=0.0`, `spec_vs_coupled=2.50e-16`, `tau0=1.53e-16`, `missing_kkt=6.39e-14`, `syn 22.92 vs 37.88`, `b64=4.16e-17`, `full=3.61e-16`, `boot=0.0`) + **`6/6` mutations rejected (`exit=1`)**. Candidate 1 archived `FEASIBILITY_SCREEN_FAILED`; R1 errata recorded (`c` changed `15/16`; `2C` re-standardization vs R1 `S0`). `S_src` low-rank (`effR=4.56`, top-4 `85.8%`, `cos=0.925/0.952` with anchors, `0.921` with disrupted). **Across `64/256/1024/full`, `D_src_full` gives no reliable gain over isotropic Ridge (`τ=0.0`, `full=0.29425` identical; `E_diag=0.29413`; all > `persistence=0.29150`).** CPU `0.21/40` core-h, priv `35 MiB/8 GiB`, pub `440 KiB/10 MB`. **STOP after PB-B5A.**
+
+## Prior PB-B4A-R1 status (COMPLETE_VERIFIED; preserved; Candidate 1 FEASIBILITY_SCREEN_FAILED; superseded by PB-B5A)
 
 - **PB-B4A-R1 — Candidate 1 Failure Identification:** Freeze `8e842946...`, mask-grouping `5f213b6` (`15586382` cancelled), `15586539` (`0:0`, `00:12:21`, `0.79` core-h), blind verifier `15586626` (`0:0`, `0.85 GiB`): **`8/8 PASSED`** (`s0/s3=7.22e-16`, `rrr_svd=3.12e-16`, `r1=0.0`, `neq=3.89e-16`, `boot=0.0`) + **`8/8` blind mutations rejected (`exit=1`)**. `16/16` B4A `k=1` confirmed; synthetic `1.14803/0.16952/0.16870`; `V0->V3` cross-worker `mv R²=+0.3556/+0.4822`. **`X0/V3` `S3=0.29365` fails to rescue `S0=0.29284` and loses to `pose_wrong=0.29168` (`p_floor=0.001`) & `pca_tuned=0.28984` (`best`, `persistence=0.29150`). Structured Ridge picks `r<1` in inner CV yet loses to `direct_x` (`0.29581 vs 0.29425`, `p_floor=0.001`).** CPU `0.85` (`~2.02` incl. cancelled)/`40` core-h, priv `95 MiB/8 GiB`, pub `1.2 MiB/10 MB`. **STOP after PB-B4A-R1.**
 

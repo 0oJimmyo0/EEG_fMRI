@@ -1,0 +1,65 @@
+{
+  "schema": "pbb5a-verification-receipt-v1",
+  "zero_production_imports": true,
+  "blind_mode": true,
+  "n_passed": 6,
+  "n_total": 6,
+  "all_passed": true,
+  "checks": {
+    "hash_and_scope": {
+      "passed": true,
+      "detail": {
+        "sha_ok": true,
+        "anchors": [
+          "U0109",
+          "U0111"
+        ],
+        "src": [
+          "U0101",
+          "U0102",
+          "U0104"
+        ]
+      }
+    },
+    "covariance_and_spd": {
+      "passed": true,
+      "detail": {
+        "cov_err": 0.0,
+        "wc_err": 0.0,
+        "min_eig_k": 0.028823812174503086,
+        "rot_eig_err": 1.3322676295501878e-15
+      }
+    },
+    "solver_parity_and_missing_masks": {
+      "passed": true,
+      "detail": {
+        "spec_vs_coupled": 2.498001805406602e-16,
+        "tau0_vs_ridge": 1.5265566588595902e-16,
+        "missing_mask_kkt_err": 6.394884621840902e-14
+      }
+    },
+    "synthetic_correlated_output": {
+      "passed": true,
+      "detail": {
+        "mse_prior": 22.92435985279867,
+        "mse_iso": 37.87929403679423
+      }
+    },
+    "budget_membership_and_nested_replay": {
+      "passed": true,
+      "detail": {
+        "mem_ok": true,
+        "b64_err": 4.163336342344337e-17,
+        "full_err": 3.608224830031759e-16
+      }
+    },
+    "stratified_bootstrap_and_metrics": {
+      "passed": true,
+      "detail": {
+        "stratum_counts_ok": true,
+        "metric_err": 0.0,
+        "boot_err": 0.0
+      }
+    }
+  }
+}

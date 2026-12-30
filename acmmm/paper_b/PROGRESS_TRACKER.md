@@ -1,4 +1,14 @@
-# PROGRESS_TRACKER.md — ACM MM Paper B PB-B4A-R1 (COMPLETE_VERIFIED; STOP after PB-B4A-R1)
+# PROGRESS_TRACKER.md — ACM MM Paper B PB-B5A (COMPLETE_VERIFIED; STOP after PB-B5A)
+**Stage:** PB-B5A Candidate 2 cross-modal motion-prior transfer feasibility (CPU-only, zero U02/sealed/GPU; Candidate 1 `FEASIBILITY_SCREEN_FAILED`).
+**Status:** **PB_B5A_COMPLETE_VERIFIED** (**`6/6 PASSED`** + **`6/6` blind mutations rejected**); freeze `48f892cc...`; `15586777` & `15586812` `0:0`.
+| Task | Required work | Status | Evidence |
+|---|---|---|---|
+| 1. Motion audit | `S_src`, `S_src_wc`, `S_diag`, `S_arm`, `S_dis`, anchor desc | COMPLETE | `effR=4.56`, top-4 `85.8%`, `cos=0.925/0.952`, `dis=0.921` |
+| 2–3. Structured `K(τ)` & budgets | `A–I`, `64/256/1024/full`, 5-seed loss-avg, inner CV | COMPLETE | `full D_src=A_dir=0.29425` (`τ=0`), `E_diag=0.29413`; `persist=0.29150` |
+| 4. Stats & blind verify | Stratified 30s boot, 0-import verifier + 6 mutations | COMPLETE | **`15586812`**: `6/6` (`boot=0.0`) + `6/6 exit=1`; `0.21/40` core-h |
+
+---
+# PROGRESS_TRACKER.md — ACM MM Paper B PB-B4A-R1 (COMPLETE_VERIFIED; preserved; Candidate 1 FEASIBILITY_SCREEN_FAILED; superseded by PB-B5A)
 **Stage:** PB-B4A-R1 Candidate 1 failure identification (CPU-only, hash-verified B4A manifests, `U0109/U0111` anchors only; PB-B4A preserved).
 **Status:** **PB_B4AR1_COMPLETE_VERIFIED** (**`8/8 PASSED`** + **`8/8` blind mutations rejected**); freeze `8e842946...`; speedup `5f213b6`; `15586539` & `15586626` `0:0`.
 | Task | Required work | Status | Evidence |
