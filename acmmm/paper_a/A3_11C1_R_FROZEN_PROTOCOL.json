@@ -1,0 +1,39 @@
+{
+  "schema_version": "paper_a_a3_11c1_r_frozen_protocol_v1",
+  "status": "FROZEN_BEFORE_A3_11C1_R_DIAGNOSTICS",
+  "date": "2026-12-30",
+  "branch": "codex/acmmm-audit",
+  "starting_head": "f3865a34a8b6ee29d38fefff35423195b51655c2",
+  "preserve_c0_confirmatory_protocol": true,
+  "c0_protocol_sha256": "e1bad456625ad5e2d360bb4dce66ad6bda10753279b2cc7efc7292fdbd1a132e",
+  "seeds": [42, 1027, 3407, 67, 666],
+  "scope": "Existing fit data and 680 saved checkpoints ONLY. Zero training, zero optimizer steps, zero dev/eval access, zero downloads, zero historical overwrites.",
+  "mechanism_u120_omission_documented": "C1 saved mechanism checkpoints at u40/u80 only (no u120); C1-R audits u40/u80 without extending training.",
+  "mechanism_one_matching_erratum": "Original C1 eval_blocks evaluated mechanism checkpoints on a single matching (st_A for AA/AB, st_B for BB/BA). C1-R evaluates every mechanism checkpoint on BOTH A and B, equal-mixture A/B, and actual exposure-weighted support.",
+  "tolerances": {
+    "checkpoint_tensor_finite": true,
+    "numpy_fwd_vs_stored_bg_acc_tol": 1e-12,
+    "analytic_loss_grad_tol": 1e-6,
+    "gradient_finite_diff_tol": 1e-5
+  },
+  "required_verifier_reasons": [
+    "CONDITION_SWAP",
+    "CKPT_TENSOR_CORRUPT",
+    "WRONG_ALPHA",
+    "WRONG_ENDPOINT",
+    "LABEL_MISMATCH",
+    "ROW_MASK_INVALID",
+    "SCHEDULE_VISIT_INVALID",
+    "MATCHING_ALTERNATION_INVALID",
+    "DIST_METRIC_MISMATCH",
+    "INCOMPLETE_AB_BA_EVAL"
+  ],
+  "caps": {
+    "max_gpus": 1,
+    "max_gpu_hours": 2.0,
+    "max_cpu_core_hours": 30.0,
+    "additional_private_gib": 3.0,
+    "no_training": true,
+    "no_dev_eval_access": true
+  }
+}
