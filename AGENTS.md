@@ -367,3 +367,10 @@ Before editing or running experiments, read [pilot/SELF_AUDIT_PROTOCOL.md](pilot
 - **Key discovery (`α=0` bg-only control):** Strong **`col_mismatch` inductive preference** on `B600`: at `u480`, `cmd α=0` gives `common_dist=0.0058` (`99.42%` `col`), `col α=0` gives `0.9944`, paired `dist_agree=0.9980`.
 - **Phase transition (`cmd_mismatch`, `u80→u240→u480`):** `k20_a0` stays trapped in `col` (`α=0.1: 0.068→0.052`, `α=0.5: 0.449→0.323`); `k200` crosses over (`α=0.1: 0.102→0.721`, `α=0.5: 0.919→0.964`); `k600` flips completely (`α=0.1: 0.098→0.999`, `α≥0.2: 1.000`). `col_mismatch` stays `0.982–1.000` everywhere. Paired `u480 dist_agree`: `α0=0.998, k20=0.862, k200=0.134, k600=0.0003`.
 - **Gradients & verification:** `cos` flips `-0.141/-0.216` (`cancel ~0.55`) to `+0.551/+0.801` (`cancel ~0.89–0.95`). **`α=0.10` `C1` parity `0.0`**, `comp_err=1.11e-16`, **`A3_11C2A_VERIFY_PASS` (`7/7` exact mutations)**. `417.53s` A6000, `1.1 MiB` private. **STOP after A3-11C2A.**
+
+## A3-11C2B session maintenance note (2026-12-30)
+- Current stage: **Paper A A3-11C2B Exploratory Development Transfer & Common-Support `E` Verification complete and verified — STOP AFTER A3-11C2B.** Pre-outcomes push `ba9bbb3b95cc58b88a5f5cb3a853f386834ba19d`. `EXPLORATORY_DEV_TRANSFER`; zero sealed eval access.
+- **Parity:** `max_c1_alpha010_param_parity_diff=0.0`, `max_c2a_metric_parity_diff=0.0` across all `140` runs (`1,120` snapshots).
+- **Common support `E = B600\B200` (`400` blks, `cmd_mismatch @ u480`):** `α=0.10`: `k20=0.0189, k200=0.5810` (**`+56.21 pp ≥ +55.33 pp` PASS**); `α=0.50`: `k20=0.3034, k200=0.9453` (**`+64.19 pp ≥ +51.04 pp` PASS**).
+- **Unseen 3-spk dev transfer (`cmd_mismatch`, `u480`):** `α0=0.1191`, `k20 α=0.1/0.5: 0.1618/0.3566`, **`k200 α=0.1/0.5: 0.5847/0.7733` (`u80 α=0.5: 0.7937, U=+0.190`)**, **`k600 α=0.1/0.5: 0.7639/0.8014` (`u80 α=0.5: 0.8174, U=+0.270`)**. Every speaker `s13/s18/s28` increases `k20 < k200 < k600`. `col_mismatch` stays `0.876–0.886`.
+- **Verification & resources:** `A3_11C2B_VERIFY_PASS` (`validate_bundle`, **`9/9` exact mutations rejected**). `227.13s` A6000, `67 MiB` private. **STOP after A3-11C2B.**

@@ -325,3 +325,11 @@
 - **Phase transition (`cmd_mismatch`, `u480`):** `k20` trapped (`0.052–0.323`); `k200` crosses over (`0.721–0.964`); `k600` flips (`0.999–1.000`). Paired `u480 dist_agree`: `α0=0.998, k20=0.862, k200=0.134, k600=0.0003`.
 - **Verification & resources:** `C1 α=0.10` parity **`0.0`**, `comp_err=1.11e-16`, `7/7` exact mutations rejected. `417.53s` A6000, `1.1 MiB` private.
 - **Artifacts:** `acmmm/paper_a/A3_11C2A_{REPORT.md,TRAJ_FULL.csv,GRAD_TABLE.csv,PAIR_AGREE.csv,C1R_TARGET_CORRECTED.csv}`, `receipts/A3_11C2A_*.json`.
+
+## A3-11C2B — Exploratory Dev Transfer & Common-Support `E` (2026-12-30)
+- **Status:** `A3_11C2B_COMPLETE` / `A3_11C2B_VERIFY_PASS` (pre-outcomes push `ba9bbb3b95cc58b88a5f5cb3a853f386834ba19d`). **STOP after A3-11C2B.**
+- **Parity:** `C1` & `C2A` exact `0.0` across `140` runs (`1,120` snapshots).
+- **`E = B600\B200` (`cmd @ u480`):** `α=0.10: +56.21 pp` (`PASS ≥ +55.33`); `α=0.50: +64.19 pp` (`PASS ≥ +51.04`).
+- **Unseen 3-spk dev (`cmd @ u480`):** `α0=0.119`, `k20=0.162/0.357`, `k200=0.585/0.773`, `k600=0.764/0.801`; monotonic on `s13/s18/s28`. `col` stays `0.876–0.886`.
+- **Verification & resources:** `9/9` exact mutations rejected; `227.13s` A6000, `67 MiB` private.
+- **Artifacts:** `acmmm/paper_a/A3_11C2B_{REPORT.md,E_COMMON.csv,DEV_TRAJ.csv,DEV_PER_SPEAKER_U480.csv}`, `receipts/A3_11C2B_*.json`.
