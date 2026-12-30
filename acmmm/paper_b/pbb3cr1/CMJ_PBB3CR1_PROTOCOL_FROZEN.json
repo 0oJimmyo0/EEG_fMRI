@@ -1,0 +1,52 @@
+{
+  "schema": "pbb3cr1-protocol-v1-frozen",
+  "classification": "RETROSPECTIVE_DEVELOPMENT_ON_EXPOSED_WORKERS",
+  "base_head": "97372db6f4e0f802d5692fa830bbb00974334da2",
+  "official_dataset_pin": {
+    "name": "OpenPack",
+    "version": "v1.0.0",
+    "doi": "10.5281/zenodo.8145223",
+    "commit": "0485a97c508c74018320dfc3eb90a1b6bc2d7d54"
+  },
+  "atr_official_conventions": {
+    "device": "ATR-TSND151",
+    "placement": {"atr01": "R_wrist", "atr02": "L_wrist", "atr03": "R_upper_arm", "atr04": "L_upper_arm"},
+    "quaternion_order": "scalar-first [quat_w, quat_x, quat_y, quat_z]",
+    "acc_unit": "g (1g ~ 9.80665 m/s^2)",
+    "gyro_unit": "deg/s"
+  },
+  "authorized_roles": {
+    "visual_teacher_train": ["U0101", "U0102", "U0104"],
+    "unlabeled_imu_ssl": ["U0106"],
+    "unlabeled_paired_anchors": ["U0109", "U0111"],
+    "exposed_eval_only": ["U0206", "U0208", "U0209"],
+    "forbidden_sealed": ["U0103", "U0105", "U0107", "U0108", "U0110", "U0201", "U0202", "U0203", "U0204", "U0205", "U0207", "U0210"]
+  },
+  "weighted_gram_parity_tol": 1e-10,
+  "same_seed_replay_tol": 1e-4,
+  "anchor_lowo_folds": ["holdout_U0109", "holdout_U0111"],
+  "alpha_grid_extended": [1.0, 10.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0, "inf_mean_only"],
+  "mixture_grid": [0.0, 0.25, 0.5, 0.75, 1.0],
+  "n_random_nested_orders": 5,
+  "seeds": [42, 1027, 3407],
+  "primary_endpoint": "masked_3s_12d_displacement_mse_pooled",
+  "secondary_endpoints": ["1s_disp_mse", "disp_mae", "per_joint_mse", "per_worker_mse", "worker_drop_mse"],
+  "verdicts_required": [
+    "IMPLEMENTATION_CORRECTNESS",
+    "IMU_PHYSICAL_PREDICTABILITY",
+    "TEACHER_TRANSFERABILITY",
+    "PAIRING_SPECIFICITY",
+    "NATIVE_VS_REPRESENTATION_MECHANISM",
+    "WORKER_OVERFITTING_EVIDENCE",
+    "METHOD_DEVELOPMENT_READINESS"
+  ],
+  "corruption_modes_required": ["timestamps", "targets", "pairing", "fold_leak", "weights", "metrics"],
+  "hard_limits": {
+    "max_concurrent_gpus": 2,
+    "gpu_hours": 20.0,
+    "cpu_core_hours": 40.0,
+    "ram_gib_per_job": 32.0,
+    "new_private_gib": 8.0,
+    "public_mb": 10.0
+  }
+}
