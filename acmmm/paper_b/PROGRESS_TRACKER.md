@@ -1,4 +1,15 @@
-# PROGRESS_TRACKER.md — ACM MM Paper B PB-B3C-R1 (COMPLETE_VERIFIED; STOP after PB-B3C-R1)
+# PROGRESS_TRACKER.md — ACM MM Paper B PB-B3C-R2 (COMPLETE_VERIFIED; STOP after PB-B3C-R2)
+**Stage:** PB-B3C-R2 verification repair & paired teacher-value identification (PB-B3C-R1 preserved).
+**Status:** **PB_B3CR2_COMPLETE_VERIFIED** (**`9/9 PASSED`** + **`8/8` blind artifact corruptions rejected**); freeze `434c138c...`; CPU `15579830` & GPU `15579831` `0:0`.
+| Task | Required work | Status | Evidence |
+|---|---|---|---|
+| 1. R1 errata & manifests | Document 5 R1 defects; persist fold/row/norm/hash manifests | COMPLETE | `CMJ_PBB3CR2_R1_ERRATA.json`; `task4_fold_manifest.json` |
+| 2–3. Linear & decomp | `raw`/`aa` HC160, 1-to-1 `linear_sum_assignment`, exact `A,B`, pooled boot | COMPLETE | `7313/7313`, `0` dup/`0` ov; `q_err=9.06e-17`; `A_corr=0.13257` |
+| 4. Fold-isolated GPU | `C/D/E × 3` controls × 5 seeds, `edf=10` alpha inversion | COMPLETE | ALL `9/9` `α=100k`; `E_corr edf10=0.1349, nat=0.1502` |
+| 5. Blind verify & push | Zero-import blind verifier + 8 real corruptions, report, push | COMPLETE | **`15579978_0..8`**: `9/9` + `8/8 exit=1`; `0.277/20` GPU-h |
+
+---
+# PROGRESS_TRACKER.md — ACM MM Paper B PB-B3C-R1 (COMPLETE_VERIFIED; preserved; superseded by PB-B3C-R2)
 **Stage:** PB-B3C-R1 correctness repair & cross-modal transfer mechanism identification (PB-B3C preserved).
 **Status:** **PB_B3CR1_COMPLETE_VERIFIED** (**`7/7 PASSED`** + **`6/6` corruptions rejected**); freeze `097bb456...`; CPU `15577920` & GPU `15577921` `0:0`.
 | Task | Required work | Status | Evidence |

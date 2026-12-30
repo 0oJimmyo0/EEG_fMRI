@@ -1,6 +1,10 @@
 # EEG-fMRI repository execution rules
 
-## Current PB-B3C-R1 status (COMPLETE_VERIFIED; STOP after PB-B3C-R1; no architecture search or redirection)
+## Current PB-B3C-R2 status (COMPLETE_VERIFIED; STOP after PB-B3C-R2; no architecture search or autonomous decisions)
+
+- **PB-B3C-R2 — Verification Repair & Paired Teacher-Value ID:** Freeze `434c138c...`; PB-B3C-R1 preserved. `15579830` CPU (`0:0`, `07:05`), `15579831` GPU (`1× A6000`, `0:0`, `16:37`, `0.277/20` GPU-h, `2.34 GiB`), blind verifier **`15579978_0..8`**: **`9/9 PASSED`** (`decomp=9.06e-17`, `ckpts_incl_wrong=6.65e-6`) + **`8/8` real artifact corruptions rejected (`exit=1`)**. **`aa_hc160` (`7,313/7,313` bijections, `0` dup/`0` ov): `A_correct=0.132572` beats `C_pose_wrong`, `E_actual_mean`, `B_rand_wrong` (`p_floor=0.001`), `-0.000056` vs `actual_only` (`p_floor=0.526`). Strict fold-isolated Task 4 (5 seeds): ALL `9/9` arms pick `α=100k`; at common `edf=10.0`, `E_phys_correct=0.1349` beats `D_correct`/`E_pose_wrong`/`E_rand_wrong`/`C_correct`.** **STOP after PB-B3C-R2.**
+
+## Prior PB-B3C-R1 status (COMPLETE_VERIFIED; preserved; superseded by PB-B3C-R2)
 
 - **PB-B3C-R1 — Correctness Repair & Cross-Modal Transfer Mechanism ID:** Freeze `097bb456...`; PB-B3C preserved. `15577920` CPU (`0:0`, `04:56`), `15577921` GPU (`1× A6000`, `0:0`, `16:53`, `0.281/20` GPU-h, `2.38 GiB`), `15578019_0..6` verifier **`7/7 PASSED`** (`float64` parity `<=6.66e-16`, same-seed replay `4.86e-6 <= 1e-4`) + **`6/6` corruptions rejected (`exit=1`)**. **Anchor-worker LOWO fixes `α=10k` (`0.1355→0.1330`), 5 nested orders strictly monotonic, LOWO selects `mix=0.25` (`0.13298`), causal `anti_aliased_hc_160` best (`3s=0.1326, 1s=0.0723`). Reversal mechanism: correct pairing induces `10×–100×` weaker LOWO shrinkage (`C: α=100`, `E: α=1k` vs `gwrong: 10k–1M`); when matched (`D`, `α=10k`), `D_inst_correct` (`0.1368`) beats `gwrong`/`pneg`.** **STOP after PB-B3C-R1.**
 

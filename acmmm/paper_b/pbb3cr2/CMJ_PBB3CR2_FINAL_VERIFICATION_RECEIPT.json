@@ -1,0 +1,84 @@
+{
+  "schema": "pbb3cr2-blind-verify-v1",
+  "zero_production_imports": true,
+  "blind_to_corruption": true,
+  "fail_closed": true,
+  "wall_s": 53.57,
+  "n_checks": 9,
+  "n_passed": 9,
+  "all_passed": true,
+  "items": [
+    {
+      "item": "fold_membership_strictly_disjoint",
+      "expected": true,
+      "observed": true,
+      "tol": 0,
+      "passed": true,
+      "source": "task4_fold_manifest.json"
+    },
+    {
+      "item": "norm_provenance_distinct_per_fold",
+      "expected": 2,
+      "observed": 2,
+      "tol": 0,
+      "passed": true,
+      "source": "mu_imu_sha256 per fold"
+    },
+    {
+      "item": "pairing_bijection_perm_rand_s42",
+      "expected": "dup=0,self=0,ov=0",
+      "observed": "dup=0,self=0,ov=0",
+      "tol": 0,
+      "passed": true,
+      "source": "perm_rand_s42"
+    },
+    {
+      "item": "pairing_bijection_perm_pose_s42",
+      "expected": "dup=0,self=0,ov=0",
+      "observed": "dup=0,self=0,ov=0",
+      "tol": 0,
+      "passed": true,
+      "source": "perm_pose_s42"
+    },
+    {
+      "item": "raw_timestamps_and_disjointness",
+      "expected": 0,
+      "observed": 0,
+      "tol": 0,
+      "passed": true,
+      "source": "ts_bad=0 raw_ov=0"
+    },
+    {
+      "item": "raw_eval_targets_exact_parity",
+      "expected": 0.0,
+      "observed": 0.0,
+      "tol": 1e-08,
+      "passed": true,
+      "source": "max_err=0.00e+00"
+    },
+    {
+      "item": "teacher_decomp_identity_le_1e10",
+      "expected": "<=1e-10",
+      "observed": 9.063930161978817e-17,
+      "tol": 1e-10,
+      "passed": true,
+      "source": "raw_hc160+aa_hc160"
+    },
+    {
+      "item": "indep_replay_aa_hc160_selected_mix",
+      "expected": 0.0,
+      "observed": 2.9046905436480586e-09,
+      "tol": 1e-05,
+      "passed": true,
+      "source": "obs=0.132572 exp=0.132572"
+    },
+    {
+      "item": "same_seed42_ckpts_incl_wrong_arms_le_1e4",
+      "expected": 0.0,
+      "observed": 6.651243795202655e-06,
+      "tol": 0.0001,
+      "passed": true,
+      "source": "max_err=6.65e-06"
+    }
+  ]
+}
