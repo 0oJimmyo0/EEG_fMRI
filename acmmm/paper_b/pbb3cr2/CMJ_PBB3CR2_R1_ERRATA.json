@@ -1,0 +1,36 @@
+{
+  "schema": "pbb3cr2-r1-errata-v1",
+  "preserves_untouched": "acmmm/paper_b/pbb3cr1/ (commit 20f5119464761be6a79990e169bc420388bd624b)",
+  "items": [
+    {
+      "id": "ERR-B3CR2-01",
+      "component": "pbb3cr1_gpu_task3.py",
+      "defect": "GPU encoder, IMU normalization, and target normalization were fitted on both anchor workers BEFORE anchor-worker LOWO probe selection.",
+      "resolution": "PB-B3C-R2 Task 4 fits normalization, target stats, pairings, encoder, and probe exclusively inside each LOWO fold (U0109-only and U0111-only) and persists fold manifests and checkpoints."
+    },
+    {
+      "id": "ERR-B3CR2-02",
+      "component": "pbb3cr1_standalone_verify.py:218-220",
+      "defect": "fold_leak check directly evaluated `fold_leaked = (corrupt == 'fold_leak')` instead of inspecting actual fold-membership artifacts.",
+      "resolution": "PB-B3C-R2 verifier is blind (accepts only --artifact-dir, zero corruption flag) and inspects actual persisted fold manifests, hashes, normalization stats, pairings, checkpoints, and predictions."
+    },
+    {
+      "id": "ERR-B3CR2-03",
+      "component": "pbb3cr1_standalone_verify.py",
+      "defect": "Selected 0.25 mixture and Task 3 probe rankings were not independently replayed.",
+      "resolution": "PB-B3C-R2 verifier independently replays mixture selection, teacher decomposition identity, fixed-alpha probe comparisons, and same-seed checkpoints including wrong arms."
+    },
+    {
+      "id": "ERR-B3CR2-04",
+      "component": "pbb3cr1_cpu_tasks.py:_pose_matched_nonoverlap",
+      "defect": "Wrong mixtures were unmatched and pose-matched negative targets reused duplicates (4,676 unique out of 7,313, max reuse 6).",
+      "resolution": "PB-B3C-R2 constructs one-to-one nonoverlapping (|dt|>=6s) derangements inside each (worker, session) using scipy.optimize.linear_sum_assignment with np.inf forbidden edges, zero replacement and zero fallback."
+    },
+    {
+      "id": "ERR-B3CR2-05",
+      "component": "pbb3cr1_gpu_task3.py:_block_boot_all_seed",
+      "defect": "Bootstrap averaged per-row masked MSE instead of recomputing pooled numerator/denominator sum(sq*w)/sum(w) inside each 30s block replicate.",
+      "resolution": "PB-B3C-R2 bootstrap recomputes pooled numerator and denominator on every 30s block replicate and averages paired seed losses consistently."
+    }
+  ]
+}

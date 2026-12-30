@@ -1,0 +1,55 @@
+{
+  "schema": "pbb3cr2-protocol-v1-frozen",
+  "classification": "RETROSPECTIVE_DEVELOPMENT_ON_EXPOSED_WORKERS",
+  "base_head": "20f5119464761be6a79990e169bc420388bd624b",
+  "official_dataset_pin": {
+    "name": "OpenPack",
+    "version": "v1.0.0",
+    "doi": "10.5281/zenodo.8145223",
+    "commit": "0485a97c508c74018320dfc3eb90a1b6bc2d7d54"
+  },
+  "authorized_roles": {
+    "visual_teacher_train": ["U0101", "U0102", "U0104"],
+    "unlabeled_paired_anchors": ["U0109", "U0111"],
+    "exposed_eval_only": ["U0206", "U0208", "U0209"],
+    "forbidden_sealed": ["U0103", "U0105", "U0107", "U0108", "U0110", "U0201", "U0202", "U0203", "U0204", "U0205", "U0207", "U0210"]
+  },
+  "seeds": [42, 1027, 3407, 67, 666],
+  "budgets": [64, 256, 1024, "full"],
+  "features_linear": ["raw_hc160", "aa_hc160"],
+  "alpha_grid_extended": [1.0, 10.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0, "inf"],
+  "common_fixed_alphas_task4": [100.0, 1000.0, 10000.0, 100000.0],
+  "lambda_grid": [0.0, 0.25, 0.5, 0.75, 1.0],
+  "pairing_constraints": {
+    "scope": "within (worker, session) inside each training fold and budget",
+    "min_abs_dt_ms": 6000,
+    "bijection": "one-to-one derangement via scipy.optimize.linear_sum_assignment with np.inf forbidden edges",
+    "replacement": false,
+    "fallback": false
+  },
+  "tolerances": {
+    "float64_weighted_gram_parity": 1e-10,
+    "decomposition_identity": 1e-10,
+    "same_seed_checkpoint_replay": 1e-4
+  },
+  "primary_endpoint": "pooled_valid_coordinate_masked_3s_mse",
+  "bootstrap": "paired 30s blocks within (worker, session), recomputing pooled numerator/denominator each replicate, B=1000",
+  "artifact_corruptions_required": [
+    "fold_membership",
+    "norm_provenance",
+    "timestamps",
+    "targets",
+    "dup_pairing",
+    "overlap_pairing",
+    "weights",
+    "metrics"
+  ],
+  "hard_limits": {
+    "max_concurrent_gpus": 2,
+    "gpu_hours": 20.0,
+    "cpu_core_hours": 40.0,
+    "ram_gib_per_job": 32.0,
+    "new_private_gib": 8.0,
+    "public_mb": 10.0
+  }
+}
