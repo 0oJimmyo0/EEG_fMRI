@@ -1,0 +1,37 @@
+{
+  "schema_version": "paper_a_a3_11c2a_frozen_protocol_v1",
+  "status": "FROZEN_BEFORE_A3_11C2A_OUTCOMES",
+  "classification": "EXPLORATORY_FIT_ONLY",
+  "date": "2026-12-30",
+  "branch": "codex/acmmm-audit",
+  "starting_head": "012a0d64e77665555b2b7613728b3b9bd08a0da8",
+  "preserve_c0_c1_artifacts": true,
+  "seeds": [42, 1027, 3407, 67, 666],
+  "scope": "Fit-only B600 (20 fit speakers, 600 blocks). Zero dev/eval access, zero downloads, zero extraction, zero backbone training.",
+  "competing_rule_definition": {
+    "q0_background": "other_target (cmd <-> col)",
+    "q1_background": "1 - other_target (cmd <-> 1 - col)",
+    "fixed_across_all_evaluated_supports": true,
+    "exact_dist_identity": "on distinguishing support, fixed competing-rule agreement == 1 - distinguishing accuracy"
+  },
+  "trajectories": {
+    "k_levels": ["k20_a0", "k200", "k600"],
+    "alphas": [0.10, 0.20, 0.30, 0.50],
+    "alpha0_control": true,
+    "targets": ["cmd_mismatch", "col_mismatch"],
+    "directions": ["q0_bg_q1_dist", "q1_bg_q0_dist"],
+    "total_runs": 260,
+    "updates": 480,
+    "record_steps": [20, 40, 80, 120, 160, 240, 320, 480],
+    "uninterrupted_from_init": true,
+    "schedule_prefix_bit_exact_with_c1": true,
+    "alpha010_c1_parity_check_steps": [40, 80, 120]
+  },
+  "caps": {
+    "max_gpus": 1,
+    "max_gpu_hours": 5.0,
+    "max_cpu_core_hours": 30.0,
+    "additional_private_gib": 5.0,
+    "no_dev_eval_access": true
+  }
+}
