@@ -282,3 +282,11 @@
 - **`s8` source-corruption repair & inventories:** Only `s8.zip` has truncated `<200 KB` `.mpg` files (`105/1000`, `0` in other `22` spks; `50` in `v1 B1200`, `48` failed); replaced `40` `s8` blocks (`nested_inventories_20fit_v2.json`). Nested `B200 ⊂ B600 ⊂ B1200` + `k20/k200/k600` all feasible at exact `<=3/100` with exact `ln(2)` convexity (`max |grad(0)|=0.0`).
 - **Extraction & verification:** `9,744/9,744` (`9,600` fit + `144` dev; `fail=0`, `nonfinite=0`, `overshoot=0.0`, SHA `32a4f0ff...`, `132.76 MiB`). Cross-node FP32 replay `da=1.965e-4, dv=1.624e-4` (`gpu0301→gpu0078`). Verifier **`7/7` mutations rejected**, `max_temp_err=5.25e-6`, `max_cal_u_err=4.00e-9`. `18 GiB` private, `~0.44` A6000 GPU-h.
 - **Artifacts:** `acmmm/paper_a/A3_11B5A_{REPORT.md,FROZEN_PROTOCOL.json}`, `a3_11b5a_*.{py,sbatch}`, `receipts/A3_11B5A_*.json`.
+
+## A3-11B5B — Full-Fit Accessibility & Nested Distinguishing-Support Certification (2026-12-29)
+- **Status:** `A3_11B5B_NESTED_K_3OF3_CERTIFIED` / `A3_11B5B_TRAIN_COMPLETE` / `A3_11B5B_REPLAY_EXACT` / `A3_11B5B_VERIFY_VERIFIED` (starting HEAD `e2fa5259e001bd2480d00a60aa00eb0b191a51ef`). **STOP after A3-11B5B.**
+- **Nested `k`:** `3` disjoint `k20 ⊂ k200=B200 ⊂ k600=B600` assignments inside repaired `v2` `B600` (`0/0/0` block & rec overlap, `<=3/100` exact, `exact_ln2_certified=true`, `6.27s`).
+- **5-fold `B600` CV & exposure:** Selected **`80` updates** (`mean_U=+0.3314, cmd_U=+0.2015, col_U=+0.4612`). Exact full cycles (`remainder=0`): `B200=24, B600=8, B1200=4`.
+- **Primary `B600` raw gates (BOTH PASS 3/3):** `cmd_mismatch` **`FUSE2=0.9015, d=+0.4048, U=+0.2804`**; `col_mismatch` **`FUSE2=0.9434, d=+0.4400, U=+0.3437`**. `B1200` PASS 3/3 both (`0.9199 U=+0.3338`, `0.9374 U=+0.3399`). Zero shortcut flags (`<=0.5514`).
+- **Controls & verification:** Audio word probes `80.56%/90.97%`, video `92.36%/88.89%`. OOF `T`: `cmd 1.722→cal_U=+0.2963`, `col 1.493→cal_U=+0.4012`. Replay `0.0` (`8` arrays); verifier `metric_err=9.71e-16, temp_err=0.0, 7/7` mutations rejected. `113.17s` A6000, `1.6 MiB` private.
+- **Artifacts:** `acmmm/paper_a/A3_11B5B_{REPORT.md,FROZEN_PROTOCOL.json}`, `a3_11b5b_*.{py,sbatch}`, `receipts/A3_11B5B_*.json`.

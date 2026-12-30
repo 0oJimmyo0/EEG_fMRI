@@ -1,0 +1,64 @@
+{
+  "schema_version": "paper_a_a3_11b5b_frozen_protocol_v1",
+  "status": "FROZEN_BEFORE_A3_11B5B_OUTCOMES",
+  "date": "2026-12-29",
+  "branch": "codex/acmmm-audit",
+  "starting_head": "e2fa5259e001bd2480d00a60aa00eb0b191a51ef",
+  "preserve_historical_artifacts": true,
+  "inputs": {
+    "manifest_v2": "paper_a-a3_11b5a/nested_inventories_20fit_v2.json",
+    "features_b5a": "paper_a-a3_11b5a/features/b5a_all_features_private.npz",
+    "features_b5a_sha256": "32a4f0ffc1755b588baabb0156533062733a0d040659de4a7b953904124edcf7",
+    "fit_speakers_20": ["s1", "s4", "s6", "s7", "s8", "s10", "s11", "s16", "s17", "s19", "s20", "s22", "s24", "s25", "s26", "s27", "s29", "s30", "s31", "s34"],
+    "dev_speakers_3": ["s13", "s18", "s28"],
+    "sealed_eval_10": ["s2", "s3", "s5", "s9", "s12", "s14", "s15", "s23", "s32", "s33"]
+  },
+  "seeds": [42, 1027, 3407, 67, 666],
+  "step1_nested_k_certification": {
+    "n_assignments": 3,
+    "target_hierarchy": "k20 subset k200 subset k600 == B600",
+    "prefer_k200_equals_B200": true,
+    "nuisance_threshold_exact": "3/100",
+    "exact_speaker_balance": {"k20": 1, "k200": 10, "k600": 30},
+    "exact_cmd_col_incidence": {"k20": 10, "k200": 100, "k600": 300},
+    "no_relaxation": true
+  },
+  "step2_primary_and_secondary": {
+    "primary_inventory": "B600",
+    "secondary_inventories": ["B200", "B1200"],
+    "audio_representation": "fixed B3 real_pre200ms mean6_9 4bin raw PCA128 (no post-PCA standardization)",
+    "video_representation": "unchanged strict auto_avsr mean-pooled 768-d, fit-only standardization",
+    "architecture": "B4-R make_asym_model(h=64), ADD2/FUSE2",
+    "optimizer": "AdamW(lr=0.001, weight_decay=1e-4, fused=True on CUDA)"
+  },
+  "step3_duration_cv": {
+    "n_folds": 5,
+    "fold_assignment": "deterministic round-robin on integer-sorted 20 fit speakers: fold f holds spks[f::5] (4 val / 16 train)",
+    "fold_local_preprocessing": true,
+    "complete_block_sampling": {"blocks_per_spk_per_update": 3, "fold_blocks_per_update": 48, "fold_rows_per_update": 1536, "full_blocks_per_update": 60, "full_rows_per_update": 1920},
+    "candidate_updates": [20, 40, 80, 120, 160],
+    "selection_criterion": "maximize mean speaker-macro raw FUSE2 U across both targets and all 5 seeds on B600 fit-CV only; tie-break earliest update",
+    "no_dev_based_reselection": true
+  },
+  "step4_preprocessing_scope": {
+    "B600_primary": "B600-fitted audio std + PCA128 + video std",
+    "B200_secondary": "B200-fitted audio std + PCA128 + video std",
+    "B1200_secondary": "B1200-fitted audio std + PCA128 + video std"
+  },
+  "gates_unchanged": {
+    "fuse2_auroc_ge": 0.80,
+    "fuse2_minus_add2_auroc_ge": 0.10,
+    "fuse2_u_gt": 0.0,
+    "flag_nuisance_timing_prefix_auroc_gt": 0.60
+  },
+  "caps": {
+    "max_gpus": 2,
+    "max_gpu_hours": 10.0,
+    "max_cpu_core_hours": 40.0,
+    "additional_private_gib": 5.0,
+    "no_downloads": true,
+    "no_extraction": true,
+    "no_backbone_training": true,
+    "no_eval_access": true
+  }
+}
