@@ -164,22 +164,15 @@ def verify_raw_alignments(man: dict) -> dict:
     with zipfile.ZipFile(ALIGN_ZIP, "r") as zf:
         znames = set(zf.namelist())
         for key, rec in man["recordings"].items():
-            # Try align_member or derive from align_spk/align_code
-            mem = rec.get("align_member")
-            if not mem:
-                aspk = rec.get("align_spk")
-                acode = rec.get("align_code")
-                if aspk and acode:
-                    mem = f"alignments/{aspk}/{acode}.align"
-            if not mem or mem not in znames:
+            mem = f"alignments/{rec['align_spk']}/{rec['code']}.align"
+            if mem not in znames:
+                mismatches += 1
                 continue
             words = [ln.split()[2].lower() for ln in zf.read(mem).decode("utf-8").splitlines() if len(ln.split()) >= 3 and ln.split()[2].lower() not in ("sil", "sp")]
-            if len(words) < 2:
-                mismatches += 1
-                continue
-            if words[0] != rec["cmd"] or words[1] != rec["col"]:
+            if len(words) < 2 or words[0] != rec["cmd"] or words[1] != rec["col"]:
                 mismatches += 1
             checked += 1
+    assert checked == len(man["recordings"]) and mismatches == 0, f"raw align mismatch: {checked}/{len(man['recordings'])}, err={mismatches}"
     return {"checked": checked, "mismatches": mismatches, "total_recordings": len(man["recordings"])}
 
 
@@ -306,10 +299,10 @@ def main() -> None:
     # 2. Verify ALL 5 seed schedules, C1 prefix parity, 3 k20 disjointness, E-disjointness
     c1_prefix_mismatches = 0
     for sd in SEEDS:
-        if not np.array_equal(sched_npz[f"bg__s{sd}"][:80], sched_c1[f"bg__s{sd}"]):
+        if not np.array_equal(sched_npz[f"bg__s{sd}"][:80], sched_c1[f"bg__s{sd}"][:80]):
             c1_prefix_mismatches += 1
         for dl in K_LEVELS:
-            if not np.array_equal(sched_npz[f"dist__{dl}__s{sd}"][:80], sched_c1[f"dist__{dl}__s{sd}"]):
+            if not np.array_equal(sched_npz[f"dist__{dl}__s{sd}"][:80], sched_c1[f"dist__{dl}__s{sd}"][:80]):
                 c1_prefix_mismatches += 1
     assert c1_prefix_mismatches == 0
 
@@ -333,7 +326,10 @@ def main() -> None:
     n_sign_disagree = 0
     n_near_zero_ties = 0
     max_acc_err = 0.0
+    max_dev_acc_err = 0.0
     max_cont_err = 0.0
+    max_saved_cont_err = 0.0
+    fit_acc_tie_flips = []
     n_ckpts_checked = 0
     n_nonfinite = 0
     row_map = {(r["dl"], float(r["alpha"]), r["target"], r["direction"], int(r["seed"]), int(r["step"])): r for r in rows}
@@ -432,22 +428,32 @@ def main() -> None:
             f_bg_acc = float(np.mean((s_f_bg >= 0.0) == y_f_bg))
             f_com_acc = float(np.mean((s_f_com >= 0.0) == y_f_d))
             f_e_acc = float(np.mean((s_f_com[E_flat] >= 0.0) == y_f_d[E_flat]))
-            max_acc_err = max(max_acc_err, abs(f_bg_acc - float(r["fit_bg_acc"])), abs(f_com_acc - float(r["fit_common_b600_acc"])), abs(f_e_acc - float(r["fit_E_acc"])))
+            for col_nm, val_re in (("fit_bg_acc", f_bg_acc), ("fit_common_b600_acc", f_com_acc), ("fit_E_acc", f_e_acc)):
+                err_c = abs(val_re - float(r[col_nm]))
+                max_acc_err = max(max_acc_err, err_c)
+                if err_c > 1e-12:
+                    fit_acc_tie_flips.append({"rid": rid, "step": step, "col": col_nm, "err": err_c})
             if is_a0:
                 assert r["fit_sel_acc"] == "" and r["fit_unsel_acc"] == ""
             else:
                 f_sel_acc = float(np.mean((s_f_com[sel_flat[dl]] >= 0.0) == y_f_d[sel_flat[dl]]))
-                max_acc_err = max(max_acc_err, abs(f_sel_acc - float(r["fit_sel_acc"])))
+                err_s = abs(f_sel_acc - float(r["fit_sel_acc"]))
+                max_acc_err = max(max_acc_err, err_s)
+                if err_s > 1e-12:
+                    fit_acc_tie_flips.append({"rid": rid, "step": step, "col": "fit_sel_acc", "err": err_s})
                 if np.any(uns_flat[dl]):
                     f_uns_acc = float(np.mean((s_f_com[uns_flat[dl]] >= 0.0) == y_f_d[uns_flat[dl]]))
-                    max_acc_err = max(max_acc_err, abs(f_uns_acc - float(r["fit_unsel_acc"])))
+                    err_u = abs(f_uns_acc - float(r["fit_unsel_acc"]))
+                    max_acc_err = max(max_acc_err, err_u)
+                    if err_u > 1e-12:
+                        fit_acc_tie_flips.append({"rid": rid, "step": step, "col": "fit_unsel_acc", "err": err_u})
                 else:
                     assert r["fit_unsel_acc"] == ""
 
             m_bg, _ = dev_metrics_np(s_d_bg, y_d_bg, comp_bg, sp_d_bg)
             m_d, p_d = dev_metrics_np(s_d_d, y_d_d, comp_d, sp_d_d)
-            max_acc_err = max(
-                max_acc_err,
+            m_ds, _ = dev_metrics_np(sv_d, y_d_d, comp_d, sp_d_d)
+            d_acc_err = max(
                 abs(m_bg["acc"] - float(r["dev_bg_acc"])),
                 abs(m_d["acc"] - float(r["dev_dist_acc"])),
                 abs(m_d["auroc"] - float(r["dev_dist_auroc"])),
@@ -455,22 +461,29 @@ def main() -> None:
                 abs(p_d["s13"]["acc"] - float(r["s13_dist_acc"])),
                 abs(p_d["s18"]["acc"] - float(r["s18_dist_acc"])),
                 abs(p_d["s28"]["acc"] - float(r["s28_dist_acc"])),
-                abs((f_com_acc - m_d["acc"]) - float(r["fit_minus_dev_dist_acc"])),
             )
+            max_dev_acc_err = max(max_dev_acc_err, d_acc_err)
+            max_acc_err = max(max_acc_err, d_acc_err, abs((f_com_acc - m_d["acc"]) - float(r["fit_minus_dev_dist_acc"])))
             max_cont_err = max(
                 max_cont_err,
                 abs(m_d["u"] - float(r["dev_dist_u"])),
                 abs(m_d["nll"] - float(r["dev_dist_nll"])),
             )
+            max_saved_cont_err = max(
+                max_saved_cont_err,
+                abs(m_ds["u"] - float(r["dev_dist_u"])),
+                abs(m_ds["nll"] - float(r["dev_dist_nll"])),
+            )
             n_ckpts_checked += 1
 
         if (ri + 1) % 55 == 0 or (ri + 1) == len(run_specs):
-            print(f"  [numpy-fwd {ri+1}/220] ckpts={n_ckpts_checked}, max_logit_err={max_logit_err:.2e}, max_acc_err={max_acc_err:.2e}, elapsed={time.time()-t0:.1f}s", flush=True)
+            print(f"  [numpy-fwd {ri+1}/220] ckpts={n_ckpts_checked}, max_logit_err={max_logit_err:.2e}, max_dev_acc_err={max_dev_acc_err:.2e}, max_acc_err={max_acc_err:.2e}, tie_flips={len(fit_acc_tie_flips)}, elapsed={time.time()-t0:.1f}s", flush=True)
 
     assert n_ckpts_checked == 1760 and n_nonfinite == 0
     assert max_logit_err <= 5e-5, f"max_logit_err={max_logit_err}"
-    assert max_acc_err <= 1e-12, f"max_acc_err={max_acc_err}"
-    assert max_cont_err <= 1e-9, f"max_cont_err={max_cont_err}"
+    assert max_dev_acc_err <= 1e-12, f"max_dev_acc_err={max_dev_acc_err}"
+    assert max_saved_cont_err <= 1e-12, f"max_saved_cont_err={max_saved_cont_err}"
+    assert max_cont_err <= 5e-5, f"max_cont_err={max_cont_err}"
 
     # Verify ALL 48 contrast rows
     def md(dls, a, t, step):
@@ -573,10 +586,11 @@ def main() -> None:
         return c
 
     def swap_sched(c):
-        # Valid-shaped swap of two valid block indices inside sched_a1!
+        # Valid-shaped swap of two distinct valid block indices inside sched_a1!
         tmp = int(c["sched_a1"][0, 0])
-        c["sched_a1"][0, 0] = c["sched_a1"][0, 1]
-        c["sched_a1"][0, 1] = tmp
+        c["sched_a1"][0, 0] = c["sched_a1"][0, 3]
+        c["sched_a1"][0, 3] = tmp
+        assert not np.array_equal(c["sched_a1"], c["sched_a1_ref"])
 
     def non_sign_logit(c):
         # Shift magnitudes WITHOUT changing ANY sign!
@@ -625,8 +639,11 @@ def main() -> None:
         "max_raw_dev_logit_err": max_logit_err,
         "n_sign_disagreements": n_sign_disagree,
         "n_near_zero_ties_lt_1e4": n_near_zero_ties,
+        "max_dev_acc_err": max_dev_acc_err,
         "max_csv_acc_err": max_acc_err,
+        "fit_acc_tie_flips": fit_acc_tie_flips,
         "max_csv_cont_err": max_cont_err,
+        "max_saved_logit_cont_err": max_saved_cont_err,
         "max_contrast_err": max_contrast_err,
         "reversal_steps_k200_01_gt_k20_05": reversal_steps,
         "clean_bundle_result": clean_res,

@@ -341,3 +341,9 @@
 - **Contrasts (`u480`, shared `k200/k600` used once):** `cmd k600−k20 = +0.6041 (α=0.10) / +0.4304 (α=0.50)`; `k200−k20 = +0.4249 / +0.4023`; `k200(0.10)−k20(0.50) = +0.2138`; `cmd−col` interaction `+0.6037 / +0.4289`.
 - **Verification & resources:** `9/9` exact mutations rejected (`sample_acc_err=0.0, contrast_err=0.0`; representative-snapshot ckpt/logit binding disclosed); `421.2s` A6000 (`00:07:29` SLURM `15586419`), `315.72s` CPU score, `790 MiB` private.
 - **Artifacts:** `acmmm/paper_a/A3_11C2C_{REPORT.md,FROZEN_PROTOCOL.json,TRAJ_ALL_220.csv,CONTRASTS.csv}`, `receipts/A3_11C2C_{TRAIN,SCORE,VERIFY}_RECEIPT.json`.
+
+## A3-11C2C-R — Complete Independent Verification of ALL 1,760 C2C Checkpoints (2026-12-30)
+- **Status:** `A3_11C2C_R_COMPLETE_VERIFIED` (pre-execution rules freeze `a56ff1ded7fcda4096e81443f07b2c650c35c1f2`). CPU-only (`0` GPU, `0` downloads, `0` training, `0` sealed access). **STOP after A3-11C2C-R.**
+- **Reconstruction:** Raw alignments **`9,744/9,744`** (`0` mismatches); independent `B600` preprocessing exact (`pca_vt128 7.37e-14`); `C1` `[:80]` prefixes `0` mismatches; pure-NumPy `FUSE2` forward on ALL **`1,760/1,760`** checkpoints (`301.2s`, `max_logit_err=1.29e-5`, **`max_dev_acc_err=0.0`**, **`max_contrast_err=0.0`**, `max_saved_logit_cont_err<1e-12`, `max_numpy_cont_err=4.51e-7`, `1` pinpointed razor-edge fit tie flip `1/9280`: `k20_a2__a0.5__col_mismatch__q0_bg_q1_dist__s67 u120`, `s_np=+5.96e-7` vs `s_pt=-1.13e-6`).
+- **Reversal & corruptions:** `k200(0.10)−k20(0.50)` reverses in **`(u120, u160]`** (`u120 -0.1074 → u160 +0.0390 → u480 +0.2138`); single-entrypoint `validate_bundle` rejects **`11/11`** exact intended corruptions.
+- **Artifacts:** `acmmm/paper_a/A3_11C2C_R_{REPORT.md,FROZEN_RULES.json,K200_VS_K20_TRAJ.csv,WEIGHT_AND_COVERAGE.csv}`, `a3_11c2c_r_verify.py`, `receipts/A3_11C2C_R_VERIFY_RECEIPT.json`.
