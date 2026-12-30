@@ -1,0 +1,68 @@
+{
+  "schema": "pbb3c-standalone-verify-v1",
+  "zero_production_imports": true,
+  "fail_closed": true,
+  "corruption_injected": "none",
+  "wall_s": 70.74,
+  "n_checks": 7,
+  "n_passed": 7,
+  "all_passed": true,
+  "items": [
+    {
+      "item": "indep_eval_disjoint_zero_violations",
+      "expected": 0,
+      "observed": 0,
+      "tol": 0,
+      "passed": true,
+      "source": "reconstructed=8469 expected=8469"
+    },
+    {
+      "item": "indep_full_baseline_parity",
+      "expected": 0.0,
+      "observed": 3.5975966564127937e-07,
+      "tol": 1e-05,
+      "passed": true,
+      "source": "zero=0.140135 anc_mean=0.140144"
+    },
+    {
+      "item": "ckpt_replay_C_direct_paired_disp_imu_only",
+      "expected": 0.170502,
+      "observed": 0.16414811233439264,
+      "tol": 0.02,
+      "passed": true,
+      "source": "s42_obs=0.16415 3seed_mean=0.17050"
+    },
+    {
+      "item": "ckpt_replay_E_vis_phys_future_distill_imu_only",
+      "expected": 0.152521,
+      "observed": 0.14858213482174276,
+      "tol": 0.02,
+      "passed": true,
+      "source": "s42_obs=0.14858 3seed_mean=0.15252"
+    },
+    {
+      "item": "raw_post_cutoff_imu_vis_leak_zero",
+      "expected": true,
+      "observed": true,
+      "tol": 0.0,
+      "passed": true,
+      "source": "imu_diff=0.0 vis_diff=6.11"
+    },
+    {
+      "item": "coverage_budgets_controls_params",
+      "expected": true,
+      "observed": true,
+      "tol": 0,
+      "passed": true,
+      "source": "budgets=True neg256_full=True max_p=160128"
+    },
+    {
+      "item": "private_ssl_ckpt_loadable",
+      "expected": true,
+      "observed": true,
+      "tol": 0,
+      "passed": true,
+      "source": "B_imu_ssl_mtr_U0106_seed42.pt"
+    }
+  ]
+}

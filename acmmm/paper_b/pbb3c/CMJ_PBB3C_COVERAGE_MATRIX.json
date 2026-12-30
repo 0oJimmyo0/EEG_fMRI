@@ -1,0 +1,15 @@
+{
+  "schema": "pbb3c-coverage-matrix-v1",
+  "requirements": [
+    {"id": "task1_r2_masked_ridge_exact_parity_3s_6s_pose_neg", "check": "pbb3c_task1_r2_fix.py (Slurm 15576491)", "status": "COMPLETE", "evidence": "CMJ_PBB3C_TASK1_R2_CORRECTIONS.json (max_exp_diff=1.65e-7, explicit_valid_row_parity_ok=false vs 1e-10 preserved verbatim; common-cutoff 3s=0.09953 vs 6s=0.09356; pose-neg 6277/9841 unique)"},
+    {"id": "atr_visual_sync_audit_4_sensors_all_roles", "check": "CMJ_PBB3C_RESULTS.json:sync_audit_summary", "status": "COMPLETE", "evidence": "All 4 ATR sensors audited across U0106, U0109, U0111, U0206, U0208, U0209"},
+    {"id": "strict_role_isolation_no_labels_no_sealed_no_u02_vis", "check": "assert guards in pbb3c_run.py + raw post-cutoff mutation test", "status": "COMPLETE", "evidence": "imu_ctx_diff=0.0, vis_fut_diff=6.113; zero labels for U0106/0109/0111; zero sealed access; IMU-only U02 inference"},
+    {"id": "independent_frozen_visual_teachers_U0101_0102_0104", "check": "Loaded PB-B3B-R2 seed-42 E_future_phys_disp & G_jepa_token_correct frozen", "status": "COMPLETE", "evidence": "Zero anchor exposure during teacher training"},
+    {"id": "nested_balanced_budgets_64_256_1024_full", "check": "CMJ_PBB3C_RESULTS.json:budgets", "status": "COMPLETE", "evidence": "Nested balanced 8-window block sampling across U0109/U0111 x 5 sessions"},
+    {"id": "arms_A_through_G_matched_backbone_3_seeds", "check": "All baselines, B_rand, B_ssl, C, D, E, F + global_wrong & pose_matched_neg at 256/full", "status": "COMPLETE", "evidence": "CMJ_PBB3C_RESULTS.json:budgets (3 seeds: 42, 1027, 3407)"},
+    {"id": "temporal_controls_static_vs_dynamic_imu", "check": "50x frame/block5/last_frame_pres + reversal on C/D/E/F full", "status": "COMPLETE", "evidence": "CMJ_PBB3C_RESULTS.json:budgets.full.arms.*.temporal_controls"},
+    {"id": "per_worker_drop_and_paired_block_bootstrap", "check": "U0206/0208/0209, drop_*, 30s block bootstrap (B=1000)", "status": "COMPLETE", "evidence": "CMJ_PBB3C_RESULTS.json:budgets.full.paired_block_bootstrap_seed42"},
+    {"id": "independent_verifier_clean_leaks_and_5_corruptions", "check": "pbb3c_standalone_verify.py clean + 5 real corruptions (Slurm 15577073)", "status": "COMPLETE", "evidence": "CMJ_PBB3C_FINAL_VERIFICATION_RECEIPT.json (7/7 passed, exit=0); 5/5 real corruptions rejected (exit=1); CMJ_PBB3C_CORRUPTION_RECEIPT.json"},
+    {"id": "private_checkpoints_and_receipts_retained", "check": "acmmm-data/paper-b/pbb3c/checkpoints/ seed-42 ckpts + replay_meta.npz", "status": "COMPLETE", "evidence": "Retained privately; zero weights/raw data committed"}
+  ]
+}

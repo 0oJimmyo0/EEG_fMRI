@@ -1,4 +1,15 @@
-# PROGRESS_TRACKER.md — ACM MM Paper B PB-B3B-R2 (COMPLETE_VERIFIED; STOP after PB-B3B-R2)
+# PROGRESS_TRACKER.md — ACM MM Paper B PB-B3C (COMPLETE_VERIFIED; STOP after PB-B3C)
+**Stage:** PB-B3C first cross-modal predictive transfer pilot (`U0101/0102/0104` frozen teachers, `U0106` IMU SSL, `U0109/0111` anchors, `U0206/0208/0209` eval only).
+**Status:** **PB_B3C_COMPLETE_VERIFIED** (**`7/7 PASSED`** + **`5/5` corruptions rejected**, `10/10` coverage); freeze `3cd018fc...`; GPU `15576509` `0:0`.
+| Task | Required work | Status | Evidence |
+|---|---|---|---|
+| 1. R2 corrections | Weighted-Gram Ridge, common-cutoff `3s` vs `6s`, pose-neg audit | COMPLETE | `15576491` `0:0`; diff `1.65e-7`; `3s=0.0995→6s=0.0936`; reuse `6277/9841` |
+| 2. Sync & roles | 4 ATR vs kpt audit, disjointness, post-cutoff mut, zero labels | COMPLETE | `ssl=3439`, `anc=7313/0`, `eval=8469/0`; mut `imu=0.0/vis=6.113` |
+| 3–4. Pilot & eval | `64/256/1024/full`, `A–G`, 3 seeds, `50×` temp, block boot | COMPLETE | `A_hc=0.1355`; `E-C=-0.0577`; `E_nat=0.1525` < `gwrong/pneg/C`; `D=0.1410` |
+| 5. Verify & closeout | Zero-import verify + 5 real corruptions, report, push | COMPLETE | **`15577073_0..5`**: `7/7` + `5/5 exit=1`; `1.089/20` GPU-h; `~2.95/40` core-h |
+
+---
+# PROGRESS_TRACKER.md — ACM MM Paper B PB-B3B-R2 (COMPLETE_VERIFIED; preserved; superseded by PB-B3C)
 **Stage:** PB-B3B-R2 final bounded physical mechanism validation (PB-B3B & PB-B3B-R1 preserved).
 **Status:** **PB_B3BR2_COMPLETE_VERIFIED** (**`8/8 PASSED`** + **`5/5` corruptions rejected**, `10/10` coverage); freeze `58f372c1...`; GPU `15576171` `0:0`.
 | Task | Required work | Status | Evidence |

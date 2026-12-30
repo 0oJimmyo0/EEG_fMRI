@@ -1,6 +1,10 @@
 # EEG-fMRI repository execution rules
 
-## Current PB-B3B-R2 status (COMPLETE_VERIFIED; STOP after PB-B3B-R2; no cross-modal training)
+## Current PB-B3C status (COMPLETE_VERIFIED; STOP after PB-B3C; no sealed evaluation or architecture search)
+
+- **PB-B3C — First Cross-Modal Predictive Transfer Pilot:** Freeze `3cd018fc...`; PB-B3B-R2 preserved. Task 1 (`15576491`, `0:0`): weighted-Gram diff `1.65e-7` (`false` vs `1e-10` preserved); common-cutoff `3s=0.09953 → 6s=0.09356`. GPU **`15576509`** (`1× A6000`, `0:0`, `01:05:19`, `1.089/20` GPU-h, `3.16 GiB`). Verifier **`15577073_0..5`**: **`7/7 PASSED`** + `5/5` corruptions rejected (`exit=1`). Coverage **`10/10`**. **Best overall `A_handcrafted_imu=0.1355` vs `persistence=0.1401` (`A_static_quat=0.1404`). `E_vis_phys` & `F_jepa` crush `C_direct` (`-0.057 MSE`, `p=0.0`); `E` native (`0.1525`) beats `C` (`0.1705`), `E_global_wrong` (`0.1713`), AND `E_pose_matched_neg` (`0.1675`), but 2-anchor neural overfitting leaves probes behind `A_handcrafted`/`B_rand` (`0.1390`) and `D_inst` (`0.1410`).** Ready for regularized cross-worker method design. **STOP after PB-B3C.**
+
+## Prior PB-B3B-R2 status (COMPLETE_VERIFIED; preserved; superseded by PB-B3C)
 
 - **PB-B3B-R2 — Final Bounded Physical Mechanism Validation:** Freeze `58f372c1...`; PB-B3B & PB-B3B-R1 preserved. Repaired R1 verifier `6/6` + `5/5` corruptions rejected (`15576177_0..4`). GPU **`15576171`** (`1× A6000`, `0:0`, `36:53`, `0.615/12` GPU-h, `3.18 GiB`); R2 verifier **`15576443_0..5`**: **`8/8 PASSED`** + `5/5` real corruptions rejected (`exit=1`). Coverage **`10/10`**. **Static `last_frame_ridge` (`0.1183`) accounts for `72%` of gain over persistence (`0.1460`); temporal `last3_ar`/`full_context` (`0.1101`/`0.1077`) & `E_disp` MLP/native (`0.1094`/`0.1114`) add real gain. `E_disp` beats speed ablation everywhere. `pose_matched_neg` recovers JEPA `effR` (`71.2/70.9 vs 75.6/73.9`) & MLP 3s (`0.1252/0.1280 vs 0.1254/0.1247`), showing JEPA mainly captures static pose.** Cross-modal feasible for physical/motion targets. **STOP after PB-B3B-R2.**
 
