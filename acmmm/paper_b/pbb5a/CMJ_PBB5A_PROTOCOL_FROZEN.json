@@ -1,0 +1,72 @@
+{
+  "schema": "pbb5a-protocol-frozen-v1",
+  "stage": "PB-B5A",
+  "title": "Candidate 2: Cross-Modal Motion-Prior Transfer Feasibility",
+  "classification": "RETROSPECTIVE_DEVELOPMENT_NO_U02_NO_SEALED_CPU_ONLY",
+  "base_head": "835639266aae3c43cdfadd05acb9d361300e8116",
+  "branch": "codex/acmmm-robust-fusion",
+  "candidate_1_archive": {
+    "status": "FEASIBILITY_SCREEN_FAILED",
+    "r1_errata": [
+      "B4A c changed between 2B and 2C in 15/16 correct configs (X1/V2 U0109->U0111 kept c=0.01 in both)",
+      "Projected-feature standardization in B4A 2C differs from R1 S0 un-restandardized Z_x Ridge"
+    ]
+  },
+  "b4a_manifest_sha256": {
+    "anchor_representations.npz": "80a66664a2f1d2bc1abffccda5c3c7d3729eb469fe66c2edf278495010df3a9b",
+    "task1_frozen_maps.npz": "c61771f366bc4602b781bda2a61a3ce7cf378a1251fb6101bf8243f66ee85cdc"
+  },
+  "data_scope": {
+    "source_visual_users": ["U0101", "U0102", "U0104"],
+    "anchor_users": ["U0109", "U0111"],
+    "X": "R2 anti-aliased HC160 (160D)",
+    "Y": "masked 3s 12D upper-body displacement",
+    "u02_access": false,
+    "sealed_access": false,
+    "gpu": 0,
+    "downloads": 0,
+    "installs": 0
+  },
+  "structured_ridge": {
+    "prior_formula": "K(tau) = (1 - tau) * I + tau * S / (trace(S) / d)",
+    "objective": "min ||M * (X W + b - Y)||_F^2 + alpha * tr(W K^{-1} W^T)",
+    "tau_grid": [0.0, 0.25, 0.5, 0.75, 0.9, 0.99],
+    "alpha_grid": [1.0, 10.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0, "inf"],
+    "standardization": "train-fold X mean/std (sd>1e-12 else 1.0), unpenalized intercept",
+    "exact_masked_solver": "spectral solver when all columns share identical mask; exact coupled normal equations otherwise",
+    "pca_k_grid": [1, 2, 4, 8, 12, 24, 48, 80, 160],
+    "rrr_k_grid": [1, 2, 4, 8, 12]
+  },
+  "comparators": {
+    "A": "Direct Ridge (tau=0)",
+    "B": "Independently tuned PCA Ridge",
+    "C": "Exact reduced-rank Ridge (complete-case sensitivity)",
+    "D": "Full visual source covariance",
+    "D_wc": "Within-worker-centered visual source covariance (sensitivity)",
+    "E": "Diagonal source covariance",
+    "F": "Anchor-training-only covariance (budget-local)",
+    "G": "Random orthogonal rotations of source covariance preserving eigenvalues (5 seeds, loss-averaged)",
+    "H": "Anatomical block covariance (left arm [0,1,4,5,8,9], right arm [2,3,6,7,10,11] separately)",
+    "I": "Temporally disrupted source covariance (within-session nonoverlapping |dt|>=6s incorrect futures)"
+  },
+  "evaluation": {
+    "outer_folds": [["U0109", "U0111"], ["U0111", "U0109"]],
+    "budgets": [64, 256, 1024, "full"],
+    "seeds": [42, 1027, 3407, 67, 666],
+    "order_construction": "session-balanced randomized 8-row block orders",
+    "inner_cv": "session-disjoint LOSO strictly within each budget",
+    "seed_aggregation": "average seed losses (never ensemble predictions)",
+    "bootstrap": "stratified paired 30s block bootstrap B=1000 (seed 2026), exact per-(worker, session) block counts asserted"
+  },
+  "tolerances": {
+    "float64_parity": 1e-10,
+    "prediction_replay": 1e-8
+  },
+  "resource_caps": {
+    "cpu_core_h": 40.0,
+    "ram_gib_per_job": 32.0,
+    "private_gib": 8.0,
+    "public_mb": 10.0,
+    "gpu": 0
+  }
+}
