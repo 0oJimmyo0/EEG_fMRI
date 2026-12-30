@@ -1,0 +1,45 @@
+{
+  "schema_version": "paper_a_a3_11c2b_frozen_protocol_v1",
+  "status": "FROZEN_BEFORE_A3_11C2B_OUTCOMES",
+  "classification": "EXPLORATORY_DEV_TRANSFER",
+  "date": "2026-12-30",
+  "branch": "codex/acmmm-audit",
+  "starting_head": "6d7efd56b616cf5c7160c9018d22c79614a73be8",
+  "preserve_c0_c1_c2a_artifacts": true,
+  "seeds": [42, 1027, 3407, 67, 666],
+  "scope": "Existing B600 fit (20 spks) and unchanged B5B dev blocks (3 spks: s13, s18, s28). ZERO sealed evaluation access, ZERO downloads, ZERO extraction.",
+  "design": {
+    "k_levels": ["k20_a0", "k200", "k600"],
+    "alphas": [0.10, 0.50],
+    "alpha0_control": true,
+    "targets": ["cmd_mismatch", "col_mismatch"],
+    "directions": ["q0_bg_q1_dist", "q1_bg_q0_dist"],
+    "total_runs": 140,
+    "updates": 480,
+    "record_steps": [20, 40, 80, 120, 160, 240, 320, 480],
+    "total_snapshots": 1120
+  },
+  "common_support_E": {
+    "definition": "E = B600 \\ B200 (400 blocks; excludes all k20_a0 and k200 distinguishing supervision; labeled 'trained' for k600)",
+    "bound_formula": "A20(E) <= min(1, (580/400) * A20(unselected))",
+    "u480_cmd_check_pp": {"alpha_0.10_ge": 55.33, "alpha_0.50_ge": 51.04}
+  },
+  "required_verifier_reasons": [
+    "VALID_BINARY_LABEL_FLIP",
+    "WRONG_DIRECTION",
+    "CKPT_SUBSTITUTION",
+    "WRONG_ALPHA",
+    "ROW_MAPPING_INVALID",
+    "SCHEDULE_CORRUPT",
+    "E_CONTAMINATION",
+    "LOGIT_CORRUPT",
+    "TABLE_METRIC_ALTERED"
+  ],
+  "caps": {
+    "max_gpus": 1,
+    "max_gpu_hours": 4.0,
+    "max_cpu_core_hours": 30.0,
+    "additional_private_gib": 5.0,
+    "no_sealed_access": true
+  }
+}
