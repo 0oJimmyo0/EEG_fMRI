@@ -312,3 +312,9 @@
 - **Training:** `240/240` runs (`680` ckpts) in `114.29s` A6000 (`97.05 MiB`, `301 MiB` private, `nonfinite=0`). Zero dev/eval scoring.
 - **Verification:** Replay `0.0` (`8` runs); pure-NumPy fwd `max_err=0.0`; synthetic `240`-cond `H1–H4`/Holm-4/`1,024` sign-flip/LOSO passed.
 - **Artifacts:** `acmmm/paper_a/A3_11C1_REPORT.md`, `a3_11c1_*.{py,sbatch}`, `receipts/A3_11C1_*.json`.
+
+## A3-11C1-R — Independent 680-Checkpoint & Acquisition Audit (2026-12-30)
+- **Status:** `A3_11C1_R_AUDIT_COMPLETE` / `A3_11C1_R_VERIFY_PASS` (pre-diag freeze `37c34937d169cbd60f85970258a30c9a6096f5d4`). **STOP after A3-11C1-R.**
+- **Audit (`680/680` ckpts):** `bg_acc_err=0.0`, FD grad `abs_err=1.01e-5`, preprocessing persisted (`SHA 7035fef7...`). `k20 α=0.10`: `sel ~0.955, unsel ~0.510`; `k200 α=0.10`: `sel 0.573, unsel 0.531`; `k600 α=0.10`: `sel 0.544`; `α=0.01`: bg `~0.995`. Mechanism `AA/BB/AB/BA` evaluated on BOTH `A`/`B` (`~0.545–0.547`, `cos ~-0.120`).
+- **Verification & resources:** Single entrypoint `validate_bundle`, **`10/10` exact mutations rejected**. `32.86s` A6000, `3.8 MiB` private.
+- **Artifacts:** `acmmm/paper_a/A3_11C1_R_{REPORT.md,PRIMARY_TABLE.csv,MECHANISM_TABLE.csv,GRAD_TABLE.csv}`, `a3_11c1_r_*.{py,sbatch}`, `receipts/A3_11C1_R_*.json`.
