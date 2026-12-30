@@ -290,3 +290,10 @@
 - **Primary `B600` raw gates (BOTH PASS 3/3):** `cmd_mismatch` **`FUSE2=0.9015, d=+0.4048, U=+0.2804`**; `col_mismatch` **`FUSE2=0.9434, d=+0.4400, U=+0.3437`**. `B1200` PASS 3/3 both (`0.9199 U=+0.3338`, `0.9374 U=+0.3399`). Zero shortcut flags (`<=0.5514`).
 - **Controls & verification:** Audio word probes `80.56%/90.97%`, video `92.36%/88.89%`. OOF `T`: `cmd 1.722→cal_U=+0.2963`, `col 1.493→cal_U=+0.4012`. Replay `0.0` (`8` arrays); verifier `metric_err=9.71e-16, temp_err=0.0, 7/7` mutations rejected. `113.17s` A6000, `1.6 MiB` private.
 - **Artifacts:** `acmmm/paper_a/A3_11B5B_{REPORT.md,FROZEN_PROTOCOL.json}`, `a3_11b5b_*.{py,sbatch}`, `receipts/A3_11B5B_*.json`.
+
+## A3-11B5B-R — Independent Verification Repair & Pairing Feasibility (2026-12-29)
+- **Status:** `A3_11B5B_R_CV_REPLAY_CROSS_NODE_FP32` / `A3_11B5B_R_REPAIRED_VERIFIER_PASS` / `A3_11B5B_R_PAIRING_FEASIBILITY_VERIFIED` (pre-execution freeze commit `0b49211682229e5f889eab2f51b2cfb1c47dff36`). **STOP after A3-11B5B-R.**
+- **Task 1 CV replay:** `50` candidate `B600` OOF arrays saved (`19,200` rows, `1×` coverage, `4.05 MiB`, SHA `820ebe72...`); `max_sel_diff=5.722e-6`, `max_cv_err=4.340e-8`, `max_metric_err=9.714e-16`, `max_temp_err=0.0`.
+- **Task 2 repaired verifier:** Single entrypoint `validate_bundle(bundle)`, zero production imports, **`11/11` exact intended reason matches** on genuinely corrupted artifact copies. Historical B5B `7/7` preserved with qualification.
+- **Task 3 `q1` pairing feasibility (outcome-blind):** `M0/M0` PASS (`0.03000`); `M1/M1` FAIL (`0.03083`); `M0/M1` FAIL (`0.03021`); `MILP_counterbalanced` (`300 M0 + 300 M1`, `15/15`/spk) **PASS (`0.03000`)**. Parity & `ln(2)` verified; `q0` state `00` structural limit documented.
+- **Artifacts:** `acmmm/paper_a/A3_11B5B_R_{REPORT.md,FROZEN_PROTOCOL.json}`, `a3_11b5b_r_*.{py,sbatch}`, `receipts/A3_11B5B_R_*.json`.

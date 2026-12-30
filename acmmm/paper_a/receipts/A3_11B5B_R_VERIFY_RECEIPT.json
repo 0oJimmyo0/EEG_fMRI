@@ -1,0 +1,84 @@
+{
+  "clean_stats": {
+    "max_cv_err": 4.340277803827064e-08,
+    "max_metric_err": 9.71445146547012e-16,
+    "max_oof_sel_diff": 5.7220458984375e-06,
+    "max_temp_err": 0.0
+  },
+  "date": "2026-12-29",
+  "historical_b5b_verify_receipt_preserved_note": "Historical A3_11B5B_VERIFY_RECEIPT.json (7/7) is preserved unmodified; it used standalone Boolean checks rather than routing corrupted artifact copies through a single validate_bundle() entrypoint.",
+  "mutations": {
+    "CV_LOGITS_MISMATCH": {
+      "actual": "CV_LOGITS_MISMATCH",
+      "detail": "max_oof_sel_diff=101.07694673538208",
+      "exact_reason_match": true,
+      "expected": "CV_LOGITS_MISMATCH"
+    },
+    "CV_SCORE_MISMATCH": {
+      "actual": "CV_SCORE_MISMATCH",
+      "detail": "max_cv_err=0.6676344756915205",
+      "exact_reason_match": true,
+      "expected": "CV_SCORE_MISMATCH"
+    },
+    "FEATURE_ROW_MAPPING_INVALID": {
+      "actual": "FEATURE_ROW_MAPPING_INVALID",
+      "detail": "feat_n=9744 vs man_n=9744",
+      "exact_reason_match": true,
+      "expected": "FEATURE_ROW_MAPPING_INVALID"
+    },
+    "FOLD_ASSIGNMENT_INVALID": {
+      "actual": "FOLD_ASSIGNMENT_INVALID",
+      "detail": "cv_folds_round_robin != deterministic round-robin",
+      "exact_reason_match": true,
+      "expected": "FOLD_ASSIGNMENT_INVALID"
+    },
+    "GATE_DECISION_MISMATCH": {
+      "actual": "GATE_DECISION_MISMATCH",
+      "detail": "B600/col_mismatch gate mismatch",
+      "exact_reason_match": true,
+      "expected": "GATE_DECISION_MISMATCH"
+    },
+    "K20_OVERLAP_NONZERO": {
+      "actual": "K20_OVERLAP_NONZERO",
+      "detail": "overlap between a0 and a1",
+      "exact_reason_match": true,
+      "expected": "K20_OVERLAP_NONZERO"
+    },
+    "LABEL_MISMATCH": {
+      "actual": "LABEL_MISMATCH",
+      "detail": "dev labels mismatch raw alignments",
+      "exact_reason_match": true,
+      "expected": "LABEL_MISMATCH"
+    },
+    "NESTING_BROKEN": {
+      "actual": "NESTING_BROKEN",
+      "detail": "k20 assign 0 not subset of B200",
+      "exact_reason_match": true,
+      "expected": "NESTING_BROKEN"
+    },
+    "NUISANCE_EXCEEDS_03": {
+      "actual": "NUISANCE_EXCEEDS_03",
+      "detail": "devs=(999.00000,0.03000,0.02979)",
+      "exact_reason_match": true,
+      "expected": "NUISANCE_EXCEEDS_03"
+    },
+    "ROLE_LEAK_SEALED_EVAL": {
+      "actual": "ROLE_LEAK_SEALED_EVAL",
+      "detail": "sealed eval speaker present in fit/dev roles",
+      "exact_reason_match": true,
+      "expected": "ROLE_LEAK_SEALED_EVAL"
+    },
+    "TEMPERATURE_MISMATCH": {
+      "actual": "TEMPERATURE_MISMATCH",
+      "detail": "max_temp_err=8.301734839596508",
+      "exact_reason_match": true,
+      "expected": "TEMPERATURE_MISMATCH"
+    }
+  },
+  "n_mutations_exact_reason_matched": 11,
+  "n_mutations_total": 11,
+  "schema_version": "paper_a_a3_11b5b_r_verify_receipt_v1",
+  "single_entrypoint": "validate_bundle(bundle)",
+  "status": "A3_11B5B_R_REPAIRED_VERIFIER_PASS",
+  "zero_production_imports": true
+}
