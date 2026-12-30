@@ -1,0 +1,64 @@
+{
+  "schema_version": "paper_a_a3_11b5b_r_frozen_protocol_v1",
+  "status": "FROZEN_BEFORE_A3_11B5B_R_EXECUTION",
+  "date": "2026-12-29",
+  "branch": "codex/acmmm-audit",
+  "starting_head": "f9f39a9177a514e4049d011fc6530a1cdd5bb68d",
+  "preserve_historical_artifacts": true,
+  "original_b5b_freeze_provenance": {
+    "protocol_file": "acmmm/paper_a/A3_11B5B_FROZEN_PROTOCOL.json",
+    "protocol_sha256": "8d7653d0c3051d1be472a6fac7894bc2cc754c03cdc4b6459169e3e191f6b57f",
+    "note": "Original B5B protocol was written on disk before training/CV execution and verified by SHA-256 inside A3_11B5B_RECEIPT.json, but committed in the same final closeout commit f9f39a9 rather than a separate pre-execution commit. This repair stage enforces a separate pre-execution freeze-and-push commit."
+  },
+  "seeds": [42, 1027, 3407, 67, 666],
+  "task1_b5b_independent_audit": {
+    "replay_b600_5fold_cv": true,
+    "save_all_candidate_oof_logits": [20, 40, 80, 120, 160],
+    "save_metadata_per_row": ["spk", "a_code", "v_code", "row_id", "fold_id", "state", "cmd_mismatch", "col_mismatch"],
+    "verify_against_historical_selected_oof": true,
+    "recompute_all_gates_controls_cal_nesting_nuisance_convexity_hashes": true
+  },
+  "task2_repaired_verifier": {
+    "zero_production_imports": true,
+    "single_validation_entrypoint": "validate_bundle(bundle)",
+    "real_corrupted_artifact_copies": true,
+    "no_tautological_booleans": true,
+    "required_rejection_reasons": [
+      "FOLD_ASSIGNMENT_INVALID",
+      "CV_SCORE_MISMATCH",
+      "CV_LOGITS_MISMATCH",
+      "ROLE_LEAK_SEALED_EVAL",
+      "NESTING_BROKEN",
+      "K20_OVERLAP_NONZERO",
+      "LABEL_MISMATCH",
+      "NUISANCE_EXCEEDS_03",
+      "TEMPERATURE_MISMATCH",
+      "GATE_DECISION_MISMATCH",
+      "FEATURE_ROW_MAPPING_INVALID"
+    ]
+  },
+  "task3_outcome_blind_pairing_feasibility": {
+    "inventory": "repaired v2 B600 (600 blocks, 20 fit speakers, 30 blocks/spk)",
+    "target_support": "q1 states 01 and 10 (both orientations)",
+    "matchings": ["M0_same_index", "M1_opposite_index"],
+    "mixtures": ["M0_M0_repeated", "M1_M1_repeated", "M0_M1_diverse"],
+    "nuisance_threshold_exact": "3/100",
+    "no_relaxation": true,
+    "milp_counterbalanced_if_needed": true,
+    "document_q0_state_00_limitation": true,
+    "no_model_outcomes": true,
+    "no_distinguishing_budget_training": true,
+    "no_c0_freeze": true
+  },
+  "caps": {
+    "max_gpus": 1,
+    "gpu_type": "nvidia_rtx_a6000",
+    "max_gpu_hours": 2.0,
+    "max_cpu_core_hours": 20.0,
+    "additional_private_gib": 2.0,
+    "no_downloads": true,
+    "no_extraction": true,
+    "no_backbone_training": true,
+    "no_eval_access": true
+  }
+}
