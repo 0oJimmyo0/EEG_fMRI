@@ -1,4 +1,16 @@
-# PROGRESS_TRACKER.md — ACM MM Paper B PB-B5A (COMPLETE_VERIFIED; STOP after PB-B5A)
+# PROGRESS_TRACKER.md — ACM MM Paper B PB-B5A-R1 (COMPLETE_VERIFIED; STOP after PB-B5A-R1)
+**Stage:** PB-B5A-R1 Candidate 2 failure identification & predictive motion-prior feasibility (CPU-only, zero U02/sealed/GPU; PB-B5A preserved).
+**Status:** **PB_B5AR1_COMPLETE_VERIFIED** (**`6/6 PASSED`** + **`7/7` blind mutations rejected**); freeze `f0e48354...`; `15591895` & `15592032` `0:0`.
+| Task | Required work | Status | Evidence |
+|---|---|---|---|
+| 1. Repair & audit | B5A repro, inner-only `F_anchor`, PCA grids, `1024 s666` | COMPLETE | `|Δ|<=3.64e-7`; `pca_hist=0.28984`; `s666` = `α 1k→10k` jump |
+| 2. Fixed headroom | Full `α×τ` surfaces, train/fixed-`τ`/oracle | COMPLETE | `full` oracle picks `τ=0.0, α=10k` (`0.28821`) |
+| 3. Predictive priors | Nested OOF `S_pred/S_pose/S_dynamic/S_error` | COMPLETE | `oof_r2_hist=+0.282`; all pick `τ=0.0` at `full` |
+| 4. `1s` vs `3s` diag | Matched eval sessions & training counts | COMPLETE | `U0111 3s` within `-9.0%`; `within→cross` `+0.0165` |
+| 5. Verify & boot | Stratified 30s boot, inner-resel verifier + 7 muts | COMPLETE | **`15592032`**: `6/6` (`3.72e-15`) + `7/7 exit=1`; `0.57/40` core-h |
+
+---
+# PROGRESS_TRACKER.md — ACM MM Paper B PB-B5A (COMPLETE_VERIFIED; preserved; superseded by PB-B5A-R1)
 **Stage:** PB-B5A Candidate 2 cross-modal motion-prior transfer feasibility (CPU-only, zero U02/sealed/GPU; Candidate 1 `FEASIBILITY_SCREEN_FAILED`).
 **Status:** **PB_B5A_COMPLETE_VERIFIED** (**`6/6 PASSED`** + **`6/6` blind mutations rejected**); freeze `48f892cc...`; `15586777` & `15586812` `0:0`.
 | Task | Required work | Status | Evidence |

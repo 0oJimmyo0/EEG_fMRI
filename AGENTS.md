@@ -1,6 +1,10 @@
 # EEG-fMRI repository execution rules
 
-## Current PB-B5A status (COMPLETE_VERIFIED; STOP after PB-B5A; Candidate 1 FEASIBILITY_SCREEN_FAILED; no B5B)
+## Current PB-B5A-R1 status (COMPLETE_VERIFIED; STOP after PB-B5A-R1; no B5B or neural dev)
+
+- **PB-B5A-R1 — Candidate 2 Failure ID & Predictive Motion-Prior Feasibility:** Freeze `f0e48354...`, `15591895` (`0:0`, `00:09:26`, `0.55` core-h), blind verifier `15592032` (`0:0`, `00:01:29`, `1.97 GiB`): **`6/6 PASSED`** (`source_oof=1.85e-15`, `inner_resel_1024_s666=3.72e-15`, `h1_raw=0.0`, `spec_vs_coupled=3.61e-16`, `boot=0.0`) + **`7/7` mutations rejected (`exit=1`)**. B5A repro `<=3.64e-7`. **`B_pca_hist (k<=12)` beats `B_pca_exp (k<=160)` (`full: 0.28984 vs 0.29425`, `1024: 0.29099 vs 0.29621`, `p=.001`). `1024 seed 666` is an `α=1k→10k` shrinkage jump (`G_rot_total=0.22652` beats `D_total=0.22785`). Even the `full` common oracle picks `τ=0.0, α=10k` (`0.28821`) across `D_total/P_pred/P_dynamic/P_pose/P_error/F_anchor_repaired`.** `1s/3s` diagnostic confirms strong within-worker signal (`U0111 3s -9.0%`) with large `+0.0165` cross-worker shift. CPU `0.57/40` core-h, priv `236 MiB/8 GiB`, pub `656 KiB/10 MB`. **STOP after PB-B5A-R1.**
+
+## Prior PB-B5A status (COMPLETE_VERIFIED; preserved; superseded by PB-B5A-R1)
 
 - **PB-B5A — Candidate 2 Motion-Prior Transfer Feasibility:** Freeze `48f892cc...`, `15586777` (`0:0`, `00:04:15`, `0.21` core-h), blind verifier `15586812` (`0:0`, `00:00:18`, `0.29 GiB`): **`6/6 PASSED`** (`cov=0.0`, `spec_vs_coupled=2.50e-16`, `tau0=1.53e-16`, `missing_kkt=6.39e-14`, `syn 22.92 vs 37.88`, `b64=4.16e-17`, `full=3.61e-16`, `boot=0.0`) + **`6/6` mutations rejected (`exit=1`)**. Candidate 1 archived `FEASIBILITY_SCREEN_FAILED`; R1 errata recorded (`c` changed `15/16`; `2C` re-standardization vs R1 `S0`). `S_src` low-rank (`effR=4.56`, top-4 `85.8%`, `cos=0.925/0.952` with anchors, `0.921` with disrupted). **Across `64/256/1024/full`, `D_src_full` gives no reliable gain over isotropic Ridge (`τ=0.0`, `full=0.29425` identical; `E_diag=0.29413`; all > `persistence=0.29150`).** CPU `0.21/40` core-h, priv `35 MiB/8 GiB`, pub `440 KiB/10 MB`. **STOP after PB-B5A.**
 
