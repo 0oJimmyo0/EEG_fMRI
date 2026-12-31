@@ -91,7 +91,7 @@ class _IndepMM(nn.Module):
                     lt = t - a
                     if mode != "Z":
                         idx = torch.tensor([s for s, _ in evs], dtype=torch.long)
-                        va[lt] = self.visual_proj(xv.index_select(0, idx)).mean(dim=0)
+                        va[lt] = self.visual_proj(xv.index_select(0, idx)).sum(dim=0)
                     vc[lt, 0] = float(len(evs))
                     dm[lt, 0] = float(np.mean([ds for _, ds in evs])) / 8.0
             y, h = self.gru(torch.cat([xe, va, vc, dm], dim=-1).unsqueeze(1), h)

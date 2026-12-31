@@ -74,7 +74,7 @@ def _forward_intervention(model: ArrivalGRUASY1, xi: torch.Tensor, xv: torch.Ten
                 lt = t - a
                 if mode != "Z":
                     idx = torch.tensor([s for s, _ in evs], dtype=torch.long, device=dev)
-                    v_agg[lt] = model.visual_proj(xv.index_select(0, idx)).mean(dim=0)
+                    v_agg[lt] = model.visual_proj(xv.index_select(0, idx)).sum(dim=0)
                 v_cnt[lt, 0] = float(len(evs))
                 d_sum[lt, 0] = float(np.mean([ds for _, ds in evs])) / 8.0
         y, h = model.gru(torch.cat([xe, v_agg, v_cnt, d_sum], dim=-1).unsqueeze(1), h)

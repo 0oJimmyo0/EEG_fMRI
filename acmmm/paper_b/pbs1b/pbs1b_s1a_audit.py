@@ -67,7 +67,7 @@ class _IndepGRU(nn.Module):
                 if not evs: continue
                 lt = t - a
                 idx = torch.tensor([s for s, _ in evs], dtype=torch.long, device=dev)
-                v_agg[lt] = self.visual_proj(xv.index_select(0, idx)).mean(dim=0)
+                v_agg[lt] = self.visual_proj(xv.index_select(0, idx)).sum(dim=0)
                 v_cnt[lt, 0] = float(len(evs))
                 d_sum[lt, 0] = float(np.mean([ds for _, ds in evs])) / 8.0
             y, h = self.gru(torch.cat([xe, v_agg, v_cnt, d_sum], dim=-1).unsqueeze(1), h)
@@ -220,7 +220,7 @@ def main():
     mut_caught["schedules"] = (h_bad != ck0["arrival_stats"]["delay_hist"])
     # ckpt_params
     mdl_b = _IndepGRU(); sd_b = {k: v.clone() for k, v in ck0["state_dict"].items()}
-    sd_b["classifier.bias"] = sd_b["classifier.bias"] + 0.5
+    sd_b["classifier.bias"][0] = sd_b["classifier.bias"][0] + 5.0
     mdl_b.load_state_dict(sd_b); mdl_b.eval()
     xi0, xv0, y0 = (torch.as_tensor(np.asarray(load_standardized(0, "sbj_1", "inertial"), np.float32)),
                     torch.as_tensor(np.asarray(load_standardized(0, "sbj_1", "visual"), np.float32)),
