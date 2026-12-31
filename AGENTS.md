@@ -1,6 +1,10 @@
 # EEG-fMRI repository execution rules
 
-## Current PB-B5A-R1 status (COMPLETE_VERIFIED; STOP after PB-B5A-R1; no B5B or neural dev)
+## Current PB-S1A status (COMPLETE_VERIFIED; STOP after PB-S1A; descriptive only)
+
+- **PB-S1A — Real-Data Asynchronous Training Degradation Audit:** WEAR `sbj_1..17` (`140` configs, `A–G`, zero `sbj_0`/sealed). Erratum records `578` reversed CIs in `PB_ASY1R_RESULTS.json` & `36` in report md (`sign_adjust()` bug). Freeze `8348ab6d...`; 2× A6000 `15592397_0/1` (`0:0`, `1.29/15.0` GPU-h, `5.03 GiB`); zero-import verifier **`6/6 PASSED`** (`fg_ep20=0.0`, `reversed_cis=0`, `boot=0.0`, `future_leak=0.0`). **Exact parity `A=R6`, `B=M4` (`diff=0.0` all 7 regimes).** **`B−A=-0.058322` (`2/0/15`); `C−B=+0.041885` (`15/0/2`, recovers `71.8%`, `fixed0 CE 1.0987 < A 1.1190`, beats `B` on ALL 7 regimes incl. `iid +0.0190`, `corr +0.0256`, `fix4 +0.0281`, `fix8 +0.0283`); 40ep (`F−B=+0.0018`, `G−C=-0.0087`) worsens CE; `D−B=+0.0124` at `fix0` but `-0.0214` at `iid`.** Private `347 MiB/8 GiB`. **STOP after PB-S1A.**
+
+## Prior PB-B5A-R1 status (COMPLETE_VERIFIED; preserved; superseded by PB-S1A)
 
 - **PB-B5A-R1 — Candidate 2 Failure ID & Predictive Motion-Prior Feasibility:** Freeze `f0e48354...`, `15591895` (`0:0`, `00:09:26`, `0.55` core-h), blind verifier `15592032` (`0:0`, `00:01:29`, `1.97 GiB`): **`6/6 PASSED`** (`source_oof=1.85e-15`, `inner_resel_1024_s666=3.72e-15`, `h1_raw=0.0`, `spec_vs_coupled=3.61e-16`, `boot=0.0`) + **`7/7` mutations rejected (`exit=1`)**. B5A repro `<=3.64e-7`. **`B_pca_hist (k<=12)` beats `B_pca_exp (k<=160)` (`full: 0.28984 vs 0.29425`, `1024: 0.29099 vs 0.29621`, `p=.001`). `1024 seed 666` is an `α=1k→10k` shrinkage jump (`G_rot_total=0.22652` beats `D_total=0.22785`). Even the `full` common oracle picks `τ=0.0, α=10k` (`0.28821`) across `D_total/P_pred/P_dynamic/P_pose/P_error/F_anchor_repaired`.** `1s/3s` diagnostic confirms strong within-worker signal (`U0111 3s -9.0%`) with large `+0.0165` cross-worker shift. CPU `0.57/40` core-h, priv `236 MiB/8 GiB`, pub `656 KiB/10 MB`. **STOP after PB-B5A-R1.**
 

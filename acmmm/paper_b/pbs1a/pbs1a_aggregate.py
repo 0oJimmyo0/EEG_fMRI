@@ -135,6 +135,8 @@ def main():
     for new_a, old_a in [("A", "R6"), ("B", "M4")]:
         parity[f"{new_a}_vs_{old_a}"] = {}
         for reg in REGIME_NAMES:
+            if old_a not in hist["regime_results"][reg]["arms"]:
+                continue
             nv = summary[reg][new_a]["macro_f1_19"]["mean"]
             ov = hist["regime_results"][reg]["arms"][old_a]["metrics"]["macro_f1_19"]["mean"]
             parity[f"{new_a}_vs_{old_a}"][reg] = {"new": nv, "historical": ov, "diff": nv - ov}

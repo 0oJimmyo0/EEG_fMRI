@@ -1,4 +1,14 @@
-# PROGRESS_TRACKER.md — ACM MM Paper B PB-B5A-R1 (COMPLETE_VERIFIED; STOP after PB-B5A-R1)
+# PROGRESS_TRACKER.md — ACM MM Paper B PB-S1A (COMPLETE_VERIFIED; STOP after PB-S1A)
+**Stage:** PB-S1A real-data asynchronous training degradation audit (WEAR `sbj_1..17`, `140` configs, zero `sbj_0`/sealed).
+**Status:** **PB_S1A_COMPLETE_VERIFIED** (**`6/6 PASSED`**); freeze `8348ab6d...`; `15592397_0/1` `0:0` (`1.29/15.0` GPU-h).
+| Task | Required work | Status | Evidence |
+|---|---|---|---|
+| 1. Historical audit | `M4/R6` parity, `sign_adjust` reversed CI erratum | COMPLETE | `578` JSON / `36` md reversed CIs documented; `A=R6, B=M4 (0.0)` |
+| 2–4. Train & eval | `140` configs (`A–G × 4 rots × 5 seeds`), 7 regimes | COMPLETE | `B−A=-0.05832`, **`C−B=+0.04189` (`15/0/2`, beats B all 7 regs)** |
+| 5. Verify & closeout | Zero-import verifier, report, push | COMPLETE | `6/6 PASSED` (`fg_ep20=0.0, rev=0, leak=0.0`); `347 MiB` priv |
+
+---
+# PROGRESS_TRACKER.md — ACM MM Paper B PB-B5A-R1 (COMPLETE_VERIFIED; preserved; superseded by PB-S1A)
 **Stage:** PB-B5A-R1 Candidate 2 failure identification & predictive motion-prior feasibility (CPU-only, zero U02/sealed/GPU; PB-B5A preserved).
 **Status:** **PB_B5AR1_COMPLETE_VERIFIED** (**`6/6 PASSED`** + **`7/7` blind mutations rejected**); freeze `f0e48354...`; `15591895` & `15592032` `0:0`.
 | Task | Required work | Status | Evidence |
