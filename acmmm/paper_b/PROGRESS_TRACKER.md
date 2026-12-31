@@ -1,4 +1,14 @@
-# PROGRESS_TRACKER.md — ACM MM Paper B PB-S1C (COMPLETE_VERIFIED; STOP after PB-S1C)
+# PROGRESS_TRACKER.md — ACM MM Paper B PB-S2B1 (COMPLETE_VERIFIED; STOP after PB-S2B1)
+**Stage:** PB-S2B1 Event-Conditioned Evidence Propagation (ECEP) full-cohort evaluation (WEAR `sbj_1..17`, `20` configs, zero `sbj_0`/sealed).
+**Status:** **PB_S2B1_COMPLETE_VERIFIED** (**`all_passed: true`, `510/510` replays `<=9.53e-7`, `7/7` mutations rejected**); freeze `8bd62b62...`; `15596993_0/1` & `15597095` `0:0` (`0.180/20.0` GPU-h).
+| Task | Required work | Status | Evidence |
+|---|---|---|---|
+| 1–5. Train, controls & eval | `f_src`, temp cal, `A–J`, `bgcal`, 7 regimes, `10k` boot | COMPLETE | `H_raw=0.6622` vs `G=0.6618`, `J=0.6620` (n.s.); `C_bgcal=0.7043` |
+| 6. Zero-import verify | Direct prod `.npz` replay (`A–J`), `7` real muts | COMPLETE | `<=9.53e-7`, `d0=8.88e-16`, `leak=0.0`, `7/7` rejected |
+| 7. Closeout | Report, accounting, push | COMPLETE | `266 MiB` priv, `1.6 MiB` pub |
+
+---
+# PROGRESS_TRACKER.md — ACM MM Paper B PB-S1C (COMPLETE_VERIFIED; preserved; superseded by PB-S2B1)
 **Stage:** PB-S1C activity status (`q`) vs semantic identity (`r`) under delay (WEAR `sbj_1..17`, zero training, zero `sbj_0`/sealed).
 **Status:** **PB_S1C_COMPLETE_VERIFIED** (**`all_passed: true`, S1B repro `0.0`, `204/204` replays, `7/7` mutations rejected**); freeze `55027a5f...`; `15596311` `0:0` (`0.860/5.0` GPU-h incl. failed).
 | Task | Required work | Status | Evidence |

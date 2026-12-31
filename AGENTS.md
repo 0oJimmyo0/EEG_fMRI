@@ -1,6 +1,10 @@
 # EEG-fMRI repository execution rules
 
-## Current PB-S1C status (COMPLETE_VERIFIED; STOP after PB-S1C; descriptive only)
+## Current PB-S2B1 status (COMPLETE_VERIFIED; STOP after PB-S2B1; descriptive only)
+
+- **PB-S2B1 — Event-Conditioned Evidence Propagation (ECEP):** WEAR `sbj_1..17` (`20` configs, zero `sbj_0`/sealed, zero IMU retraining). Freeze `8bd62b62...`, verifier `a04a35f`; `15596993_0/1` (`0:0`, `00:05:15`/`00:05:23`) + `15597095` (`0:0`, `00:00:11`): **`0.180/20.0` GPU-h, `nonfinite=0`, `d0=8.88e-16`, `neutral=1.78e-15`, `pending_leak=0.0`, `510/510` replays `<=9.53e-7` vs prod `.npz`, `7/7` mutations rejected**. **`fixed4` raw: `H=0.6622` beats `A/I/D/C` (`+0.0857/+0.0580/+0.0101/+0.0061`), but indistinguishable from empirical `G=0.6618` (`Δ=+0.00042`, `9/0/8`) & shuffled `J=0.6620` (`Δ=+0.00021`, `9/0/8`). `policy_fit` `bgcal`: `C_bgcal=0.7043` leads (`H=0.6998`).** Priv `266 MiB/8 GiB`, pub `1.6 MiB/10 MB`. **STOP after PB-S2B1.**
+
+## Prior PB-S1C status (COMPLETE_VERIFIED; preserved; superseded by PB-S2B1)
 
 - **PB-S1C — Activity Status vs Semantic Identity under Delay:** WEAR `sbj_1..17` (zero training, zero `sbj_0`/sealed; `60` `A/C/D` + `20` `IMU-only`). Freeze `55027a5f...`, fix `58a6543` (`< end` midpoint + `class_support` check; `15596120` preserved). `15596311` (`0:0`, `00:26:04`, `0.860/5.0` GPU-h incl. failed, `4.00 GiB` RSS): **`max_rec=7.77e-16`, S1B repro `0.0`, `204/204` replays, `7/7` mutations rejected via common `validate_bundle()`**. **`fixed4`: `A_IMU/MM=0.6128` loses to `A_MM/MM=0.6679` (`Δ=-0.05508`, `5/0/12`) & `A_mix_w0.5=0.6818` (`Δ=-0.06904`, `1/0/16`); `A_mix_w0.5` beats `A_MM/MM` across ALL 7 regimes; `A_fac_wq0.5_wr0.5` hits best NLL (`0.9357`) & `cond18` (`0.8307`); `A_bgoff_-2.0=0.6963` (descriptive).** Priv `576 KiB/3 GiB`, pub `5.9 MiB/10 MB`. **STOP after PB-S1C.**
 
