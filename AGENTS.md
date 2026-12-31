@@ -1,6 +1,10 @@
 # EEG-fMRI repository execution rules
 
-## Current PB-S2B1 status (COMPLETE_VERIFIED; STOP after PB-S2B1; descriptive only)
+## Current PB-S2B1-R status (COMPLETE_VERIFIED; STOP after PB-S2B1-R; descriptive only)
+
+- **PB-S2B1-R — ECEP Temporal Utility & Fragmentation Audit:** WEAR `sbj_1..17` (`20` configs, zero `sbj_0`/sealed/new arch). Freeze `070d9746...`; `15597252_0/1` (`0:0`, `00:09:21`/`00:09:15`, `0.310/4.0` GPU-h, `1.52 GiB` RSS): **exact S2B1 repro `0.00e+00` (`20/20`)**, zero-import verifier **`all_passed: true` + `6/6` real mutations rejected**. **`H` learns strong real change detection (`AUC d=1/2/4/8: 0.772/0.784/0.800/0.814` vs `J=0.625–0.640`, `G=0.486–0.577`), yet `H−J` flips only `1.91%` at `fixed4` & adds slight flicker (`+2.93` vs `G`, `+1.93` vs `J`). Joint `policy_fit` `(γ,b)` EMA: `F_emasel_f1=0.7160` (`seg50=0.231, fp1k=34.1`, dominates `H=0.7155`); `F_emasel_seg50=0.6966` (`seg50=0.445, fp1k=15.9`).** Priv `259 MiB/3 GiB`, pub `2.8 MiB/10 MB`. **STOP after PB-S2B1-R.**
+
+## Prior PB-S2B1 status (COMPLETE_VERIFIED; preserved; superseded by PB-S2B1-R)
 
 - **PB-S2B1 — Event-Conditioned Evidence Propagation (ECEP):** WEAR `sbj_1..17` (`20` configs, zero `sbj_0`/sealed, zero IMU retraining). Freeze `8bd62b62...`, verifier `a04a35f`; `15596993_0/1` (`0:0`, `00:05:15`/`00:05:23`) + `15597095` (`0:0`, `00:00:11`): **`0.180/20.0` GPU-h, `nonfinite=0`, `d0=8.88e-16`, `neutral=1.78e-15`, `pending_leak=0.0`, `510/510` replays `<=9.53e-7` vs prod `.npz`, `7/7` mutations rejected**. **`fixed4` raw: `H=0.6622` beats `A/I/D/C` (`+0.0857/+0.0580/+0.0101/+0.0061`), but indistinguishable from empirical `G=0.6618` (`Δ=+0.00042`, `9/0/8`) & shuffled `J=0.6620` (`Δ=+0.00021`, `9/0/8`). `policy_fit` `bgcal`: `C_bgcal=0.7043` leads (`H=0.6998`).** Priv `266 MiB/8 GiB`, pub `1.6 MiB/10 MB`. **STOP after PB-S2B1.**
 

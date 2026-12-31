@@ -1,4 +1,14 @@
-# PROGRESS_TRACKER.md — ACM MM Paper B PB-S2B1 (COMPLETE_VERIFIED; STOP after PB-S2B1)
+# PROGRESS_TRACKER.md — ACM MM Paper B PB-S2B1-R (COMPLETE_VERIFIED; STOP after PB-S2B1-R)
+**Stage:** PB-S2B1-R ECEP temporal utility, relationship diagnostics & fragmentation audit (WEAR `sbj_1..17`, `20` configs, zero `sbj_0`/sealed).
+**Status:** **PB_S2B1R_COMPLETE_VERIFIED** (**S2B1 repro `0.00e+00`, verifier `all_passed: true` + `6/6` real mutations rejected**); freeze `070d9746...`; `15597252_0/1` `0:0` (`0.310/4.0` GPU-h).
+| Task | Required work | Status | Evidence |
+|---|---|---|---|
+| 1–4. Replay, diags, EMA | `20/20` repro, `H/J/G` rel diags, joint `(γ,b)` EMA, Pareto | COMPLETE | `H AUC=0.77–0.81` vs `J=0.62–0.64`; `F_emasel_f1=0.7160` |
+| 5. Zero-import verify | Real `.npz` arrays + `6` real mutated copies | COMPLETE | `all_passed: true`, `6/6` rejected |
+| 6. Closeout | Report, accounting, push | COMPLETE | `259 MiB` priv, `2.8 MiB` pub |
+
+---
+# PROGRESS_TRACKER.md — ACM MM Paper B PB-S2B1 (COMPLETE_VERIFIED; preserved; superseded by PB-S2B1-R)
 **Stage:** PB-S2B1 Event-Conditioned Evidence Propagation (ECEP) full-cohort evaluation (WEAR `sbj_1..17`, `20` configs, zero `sbj_0`/sealed).
 **Status:** **PB_S2B1_COMPLETE_VERIFIED** (**`all_passed: true`, `510/510` replays `<=9.53e-7`, `7/7` mutations rejected**); freeze `8bd62b62...`; `15596993_0/1` & `15597095` `0:0` (`0.180/20.0` GPU-h).
 | Task | Required work | Status | Evidence |
