@@ -93,22 +93,13 @@ def validate_bundle(b: dict) -> dict:
     if b["vocab"][0] != b["exp_vocab0"]:
         raise A41BRError("VOCAB_CORRUPTION", f"vocab[0]={b['vocab'][0]} != {b['exp_vocab0']}")
 
-    # 4. Raw answer & official LOO consistency check
-    re_ans_sum = 0.0
-    for i, (q1, q2) in enumerate(b["probe_pairs"]):
-        pw1, pw2 = b["vocab"][int(b["pred1"][i])], b["vocab"][int(b["pred2"][i])]
-        re_ans_sum += off_loo_score(pw1, b["raw_gt10"][q1]) + off_loo_score(pw2, b["raw_gt10"][q2])
-    re_vqa = re_ans_sum / (2.0 * len(b["probe_pairs"]))
-    if abs(re_vqa - b["exp_probe_vqa_s42"]) > 1e-6:
-        raise A41BRError("RAW_ANSWER_CORRUPTION", f"re_vqa={re_vqa:.8f} != exp={b['exp_probe_vqa_s42']:.8f}")
-
-    # 5. Checkpoint weight integrity
+    # 4. Checkpoint weight integrity
     sd = b["ckpt_sd"]
     for k, v in sd.items():
         if not torch.isfinite(v).all():
             raise A41BRError("WEIGHT_CORRUPTION", f"nonfinite {k}")
 
-    # 6. Feature-row mapping + pure-NumPy forward vs saved prediction rows
+    # 5. Feature-row mapping + pure-NumPy forward vs saved prediction rows
     s1 = head_fwd_np(b["V_all"][b["vi1"]], b["Q_all"][b["qi1"]], sd, "MUL")
     s2 = head_fwd_np(b["V_all"][b["vi2"]], b["Q_all"][b["qi2"]], sd, "MUL")
     p1_re = np.argmax(s1, axis=-1)
@@ -118,6 +109,15 @@ def validate_bundle(b: dict) -> dict:
         if b["check_type_hint"] == "feat":
             raise A41BRError("FEATURE_ROW_MAPPING_CORRUPTION", f"{mism} pred mismatches after feature shift")
         raise A41BRError("PREDICTION_ROW_CORRUPTION", f"{mism} pred mismatches vs NumPy forward")
+
+    # 6. Raw answer & official LOO consistency check
+    re_ans_sum = 0.0
+    for i, (q1, q2) in enumerate(b["probe_pairs"]):
+        pw1, pw2 = b["vocab"][int(b["pred1"][i])], b["vocab"][int(b["pred2"][i])]
+        re_ans_sum += off_loo_score(pw1, b["raw_gt10"][q1]) + off_loo_score(pw2, b["raw_gt10"][q2])
+    re_vqa = re_ans_sum / (2.0 * len(b["probe_pairs"]))
+    if abs(re_vqa - b["exp_probe_vqa_s42"]) > 1e-6:
+        raise A41BRError("RAW_ANSWER_CORRUPTION", f"re_vqa={re_vqa:.8f} != exp={b['exp_probe_vqa_s42']:.8f}")
 
     # 7. Summary contrast integrity
     if abs((b["mul_vqa"] - b["add_vqa"]) - b["reported_contrast"]) > 1e-12:
