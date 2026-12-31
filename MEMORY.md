@@ -401,3 +401,10 @@
 - **Task 4 (`MUL` ep10 `both_inv` `7,751/1,927`):** `both_top1 32.3/33.6%`, **`same_pred_one 40.3/39.3%`** (`yes/no 53.0%`), `bidir_fail 16.6/16.1%`, `bidir_ok_top1_fail 7.0/7.2%`, `same_pred_neither 3.8/3.9%`; 5-seed `any_failure` Jaccard `0.680/0.674`.
 - **Verification & resources:** `a4_1b_r_verify.py` (`18.28s`, **`8/8` exact corruptions**, rerun parity `EXACT_MATCH`), `977.87s` audit (`<0.3/30` CPU-h), `1.6 MiB/5 GiB` private.
 - **Artifacts:** `acmmm/paper_a/A4_1B_R_{REPORT.md,FROZEN_RULES.json,RESULTS_ALL_120.csv,BG_EPOCH10.csv,FAILURE_XTABS_MUL_EP10.csv}`, `a4_1b_r_{audit,verify}.py`, `receipts/A4_1B_R_{AUDIT,VERIFY}_RECEIPT.json`.
+
+## A4-1C — Real-Data Corrective Acquisition vs Transfer (`yes/no`) (2026-12-31)
+- **Status:** `A4_1C_FEASIBLE_AND_FROZEN` / `A4_1C_RUN_COMPLETE` / `A4_1C_VERIFY_PASS` (freezes `6dfac7d`, `f40578a`, `e5860f9`). **`development` role UNOPENED/SEALED.** **STOP after A4-1C.**
+- **Feasibility:** Uncalipered failed SMD `0.62–0.70`; standard Rosenbaum–Rubin caliper `0.2*sqrt(3)=0.3464` passed **`5/5` seeds** (`matched_pool 172–216`, `max|SMD| 0.0924–0.0986 <= 0.10`).
+- **Results (`85` runs / `510` ckpts, `102.93s` A6000, SLURM `15597103`, `u80` primary):** **`Y-MATCH-O − Y-MATCH-R = +0.01005`** (`4/5` positive, `[-0.00029, +0.01987]`; `sel 0.9495 vs 0.7604`). **`REPLAY` (`+0.01770`, `mastered_ret 0.8768`)** beats ALL corrective arms (`Y-MATCH-O +0.01519`, `Y-OVERRIDE +0.01040`, `Y-RANDOM +0.00555`, `Y-MATCH-R +0.00514`, `Y-REVERSE +0.00257`, `Y-LOSS -0.00245` / `mastered_ret 0.7360`).
+- **Verification & resources:** `a4_1c_verify.py` (`511.88s` CPU, zero A4 imports, **ALL `510/510` ckpts `0.00e+00` err**, **`7/7` corruptions**). `0.03/5.0` GPU-h, `13/20 GiB` private.
+- **Artifacts:** `acmmm/paper_a/A4_1C_{REPORT.md,FROZEN_PROTOCOL.json,FEASIBILITY_TABLE.csv,RESULTS_ALL_510.csv}`, `a4_1c_{feasibility,train_and_eval,verify}.py`, `a4_1c_run.sbatch`, `receipts/A4_1C_{FEASIBILITY,RUN,VERIFY}_RECEIPT.json`.
