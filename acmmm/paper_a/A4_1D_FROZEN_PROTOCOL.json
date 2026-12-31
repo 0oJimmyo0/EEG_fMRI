@@ -1,0 +1,102 @@
+{
+  "schema_version": "paper_a_a4_1d_frozen_protocol_v1",
+  "stage": "A4-1D",
+  "date": "2026-12-31",
+  "branch": "codex/acmmm-audit",
+  "starting_head": "1d266b0ff6129d6889c0d347e326ebf22842f996",
+  "split": "B40_seed42",
+  "init_seeds": [42, 1027, 3407, 67, 666],
+  "subset_draws": [0, 1, 2],
+  "authorized_roles": ["background", "candidate", "probe"],
+  "sealed_roles": ["development"],
+  "active_revisions": ["R1", "R2", "R3", "R4"],
+  "inactive_revisions": {
+    "R5": "pending",
+    "R6": "pending",
+    "R7": "pending",
+    "R8": "reserved",
+    "R9": "fallback"
+  },
+  "reused_a4_1c_inputs": {
+    "subsets_and_schedules_sha256": "8c1b3d2a03c69cee881577a6f6fa43a6efec89496d6a36949cc90188d04ce5d8",
+    "subset_arms_det": ["Y-LOSS"],
+    "subset_arms_stoch_3_draws": ["Y-RANDOM", "Y-MATCH-O", "Y-MATCH-R"],
+    "subset_instances_total": 50,
+    "reselection_allowed": false,
+    "reused_replay128_runs": 5,
+    "reused_bg64_full_050_runs": 50
+  },
+  "new_runs": {
+    "bg128_corrective_runs": 450,
+    "replay64_control_runs": 5,
+    "total_new_runs": 455,
+    "checkpoints_per_run": 6,
+    "total_new_checkpoints": 2730,
+    "total_runs_with_reused": 510,
+    "total_checkpoint_rows": 3060
+  },
+  "training": {
+    "init_ckpt": "A4-1B MUL epoch10 per seed",
+    "optimizer": "fresh AdamW(lr=1e-4, weight_decay=1e-4), FP32",
+    "updates": 160,
+    "save_updates": [0, 10, 20, 40, 80, 160],
+    "primary_update": 80,
+    "batch_corrective_pairs": 32,
+    "bg64_questions_per_update": "bg_main_64 (64)",
+    "bg128_questions_per_update": "bg_main_64 + bg_extra_64 (128, exact REPLAY128 schedule)",
+    "alphas": [0.02, 0.10, 0.50],
+    "loss_combination": "L = (1 - alpha) * L_bg + alpha * L_corr",
+    "L_bg": "mean endpoint BCE summed over vocabulary",
+    "objectives": {
+      "FULL": "mean endpoint BCE summed over vocabulary on 64 corrective endpoints",
+      "ENDPOINT": "mean[(softplus(-m1) + softplus(-m2)) / 2], raw logits, no adaptive scaling",
+      "RELATION": "mean[softplus(-(m1 + m2) / 2)], raw logits, no adaptive scaling"
+    },
+    "margins": {
+      "m1": "s(v1,q,y1) - s(v1,q,y2)",
+      "m2": "s(v2,q,y2) - s(v2,q,y1)"
+    }
+  },
+  "diagnostics": {
+    "updates": [0, 20, 80],
+    "source": "actual next batch (u+1) without modifying optimizer or RNG",
+    "metrics": ["grad_bg_norm", "grad_corr_norm", "grad_cos", "weighted_norm_ratio", "param_disp_l2"]
+  },
+  "evaluation": {
+    "primary_probe": "yes/no eligible probe pairs",
+    "secondary_probe": "all-type eligible probe pairs",
+    "answer_type_breakdown": ["yes/no", "number", "other"],
+    "question_novelty_breakdown": ["repeated", "unseen"],
+    "metrics": [
+      "pair_acc",
+      "pair_gain",
+      "vqa",
+      "bidir_acc",
+      "bce",
+      "R_mean",
+      "absB_mean",
+      "mastered_ret",
+      "failure_repair_rate",
+      "n_gained",
+      "n_lost",
+      "gained_both_vs_replay128",
+      "gained_excl_arm_vs_replay128",
+      "gained_excl_replay_vs_replay128",
+      "lost_both_vs_replay128",
+      "lost_excl_arm_vs_replay128",
+      "lost_excl_replay_vs_replay128",
+      "pair_gain_minus_replay128"
+    ],
+    "no_adaptive_tuning": true,
+    "no_selective_reporting": true
+  },
+  "storage_and_verification": {
+    "sharding": "5 sequential per-seed shards (91 new runs / 546 new ckpts per shard)",
+    "verify_before_cleanup": true,
+    "zero_production_imports_verifier": "acmmm/paper_a/a4_1d_verify_shard.py",
+    "retained_weights": "all 455 final u160 checkpoints + 5 REPLAY64 u80 checkpoints + compact probe prediction masks",
+    "budget_gpu_h": 5.0,
+    "budget_cpu_core_h": 50.0,
+    "budget_additional_private_gib": 30.0
+  }
+}
