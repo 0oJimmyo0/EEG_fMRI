@@ -1,0 +1,36 @@
+{
+  "schema_version": "paper_a_a4_1a_frozen_protocol_v1",
+  "status": "FROZEN_BEFORE_A4_1A_EXECUTION",
+  "classification": "REAL_VQA_V2_COHORT_AND_COCO_TRAIN2014_ACQUISITION",
+  "date": "2026-12-31",
+  "branch": "codex/acmmm-audit",
+  "starting_head": "131180824612c7b0cd831daf54410ee25dbf9097",
+  "seeds": [42, 1027, 3407, 67, 666],
+  "primary_seed": 42,
+  "authorized_downloads": {
+    "vqa_eval_py": "https://raw.githubusercontent.com/GT-Vision-Lab/VQA/a013f0043c1e2cdc995922dfe257f7149aa9af06/PythonEvaluationTools/vqaEvaluation/vqaEval.py",
+    "coco_train2014_zip": "https://images.cocodataset.org/zips/train2014.zip"
+  },
+  "split_configs": {
+    "B50": {"background": 0.50, "candidate": 0.30, "probe": 0.10, "development": 0.10},
+    "B40": {"background": 0.40, "candidate": 0.30, "probe": 0.15, "development": 0.15}
+  },
+  "primary_split_config": "B40",
+  "primary_eligibility": "both endpoints unique normalized modal answer, >=7/10 agreement, different modal answers",
+  "required_mutation_reasons": [
+    "RAW_ANSWER_CORRUPTION",
+    "BROKEN_JOIN",
+    "DUPLICATE_PAIR",
+    "IMAGE_LEAKAGE",
+    "CROSSING_PAIR",
+    "ASSIGNMENT_CORRUPTION",
+    "MISSING_JPEG",
+    "ALTERED_SUMMARY"
+  ],
+  "caps": {
+    "gpu": 0,
+    "max_cpu_core_hours": 25.0,
+    "max_additional_private_gib": 40.0,
+    "no_training_no_models_no_val_test_no_sealed": true
+  }
+}
