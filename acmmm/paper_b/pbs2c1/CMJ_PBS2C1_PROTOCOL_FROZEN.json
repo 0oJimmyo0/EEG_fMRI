@@ -1,0 +1,93 @@
+{
+  "schema": "pbs2c1-protocol-frozen-v1",
+  "experiment": "PB-S2C1 Survival-Conditioned Persistent Memory",
+  "repo": "https://github.com/0oJimmyo0/EEG_FMRI",
+  "branch": "codex/acmmm-robust-fusion",
+  "start_head": "14d5af52fa813664d8351c62201926293a372559",
+  "dataset": "WEAR sbj_1..17 (zero sbj_0/sealed access, zero backbone retraining, zero new datasets)",
+  "rotations": [0, 1, 2, 3],
+  "seeds": [42, 1027, 3407, 67, 666],
+  "delay_regimes": ["fixed0", "fixed1", "fixed2", "fixed4", "fixed8", "iid_uniform_0_8", "correlated_0_8"],
+  "primary_regime": "fixed4",
+  "secondary_regimes": ["fixed0", "fixed1", "fixed2", "fixed8", "iid_uniform_0_8", "correlated_0_8"],
+  "primary_input": "F_raw",
+  "secondary_input": "H_raw",
+  "persistent_memory": {
+    "formula": "c_t = clip(s(t,1), 0, 1)^beta; M_t = rho*c_t*M_{t-1} + p_t; Z_t = rho*c_t*Z_{t-1} + 1; q_t = M_t/Z_t",
+    "init": "M_0 = p_0, Z_0 = 1.0",
+    "reset": "sequence (participant) boundaries only",
+    "accumulation_dtype": "float64",
+    "bg_offset_application": "log(max(q_t, 1e-15)); lp[:, 0] += b; applied after integration"
+  },
+  "grids": {
+    "rho": [0.8, 0.9, 0.95, 0.975, 0.99, 1.0],
+    "beta": [0.5, 1, 2, 4, 8, 16],
+    "b": [-3.0, -2.0, -1.0, 0.0, 1.0, 2.0, 3.0],
+    "gamma_A": [0.01, 0.025, 0.05, 0.1, 0.25, 0.5, 0.75, 1.0],
+    "B_L": [4, 8],
+    "B_lambda": [0.0, 0.1, 0.3],
+    "B_beta": [1, 4, 16]
+  },
+  "methods": {
+    "A": {"type": "fixed_ema", "deployable": true},
+    "A_eff": {"type": "matched_effective_memory_fixed_ema", "deployable": true, "gamma_def": "clip(1.0 / mean_Z_G_policy_fit, 0.01, 1.0), b selected on policy_fit"},
+    "B": {"type": "s2b2_bounded_survival_G", "deployable": true},
+    "C": {"type": "persistent_constant_c1", "deployable": true},
+    "D": {"type": "persistent_sH", "deployable": true},
+    "E": {"type": "persistent_sJ", "deployable": true},
+    "F": {"type": "persistent_imu_continuity", "deployable": true},
+    "G": {"type": "persistent_sF_proposed", "deployable": true},
+    "H": {"type": "persistent_temporally_shuffled_sF", "deployable": false, "diagnostic_only": true, "matched_to": "G_selected"},
+    "I": {"type": "persistent_true_boundary_reset_oracle", "deployable": false, "diagnostic_only": true},
+    "J": {"type": "s2b2_bounded_survival_extended_L16_32_64", "status": "OMITTED_UNSUPPORTED_LAGS", "reason": "m_F SurvivalGate trained strictly on lags d in [1, 8] (d_norm = d/8 in [0.125, 1.0]). Lags d in [9, 64] have zero direct training support; extrapolation omitted per protocol."}
+  },
+  "selection": {
+    "split": "policy_fit",
+    "regime": "iid_uniform_0_8",
+    "per": "(rotation, seed)",
+    "no_eval_selection": true,
+    "no_constraint_relaxation": true,
+    "operating_points": {
+      "sel_f1": {
+        "objective": "max macro_f1_19",
+        "tie_break": ["desc mean_early03_acc", "asc false_changes_per_1k_stable", "asc abs(b)", "asc repr(params)", "asc b"]
+      },
+      "sel_seg50": {
+        "objective": "max seg_f1_50_nobg",
+        "tie_break": ["desc macro_f1_19", "asc false_changes_per_1k_stable", "asc abs(b)", "asc repr(params)", "asc b"]
+      },
+      "sel_early_constrained": {
+        "objective": "max mean_early03_acc",
+        "reference_ema": "A selected by sel_seg50 on same (rotation, seed) policy_fit iid_uniform_0_8",
+        "constraints": {
+          "macro_f1_19_min": "ref_A.macro_f1_19 - 0.005",
+          "seg_f1_50_nobg_min": "ref_A.seg_f1_50_nobg - 0.01",
+          "false_changes_per_1k_stable_max": "1.05 * ref_A.false_changes_per_1k_stable",
+          "bg2fg_pre_false_rate_max": "ref_A.BG_to_FG.pre_false_rate + 0.02",
+          "fg2bg_pre_false_rate_max": "ref_A.FG_to_BG.pre_false_rate + 0.02"
+        },
+        "tie_break": ["desc macro_f1_19", "asc false_changes_per_1k_stable", "asc abs(b)", "asc repr(params)", "asc b"]
+      }
+    }
+  },
+  "contrasts": ["G_vs_A", "G_vs_A_eff", "G_vs_B", "G_vs_C", "G_vs_D", "G_vs_E", "G_vs_F"],
+  "bootstrap": {
+    "unit": "participant (n=17), seeds averaged within participant first",
+    "draws": 10000,
+    "seed": [42],
+    "generator": "PCG64",
+    "ci_method": "linear percentile [2.5, 97.5], strictly ordered",
+    "wtl": "win/tie/loss across 17 participants"
+  },
+  "resource_caps": {
+    "partition": "batch_gpu",
+    "account": "neurogroup_acc",
+    "max_gpus": 2,
+    "gpu_type": "nvidia_rtx_a6000",
+    "max_gpu_hours": 8.0,
+    "max_cpu_core_hours": 40.0,
+    "max_ram_gib_per_job": 32.0,
+    "max_private_gib": 5.0,
+    "max_public_mb": 10.0
+  }
+}
