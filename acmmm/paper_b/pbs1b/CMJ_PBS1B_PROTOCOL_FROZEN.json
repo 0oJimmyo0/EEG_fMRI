@@ -1,0 +1,57 @@
+{
+  "schema": "pbs1b-protocol-frozen-v1",
+  "stage": "PB-S1B",
+  "title": "Stale Visual Interference and Transition Headroom",
+  "classification": "RETROSPECTIVE_DEVELOPMENT_DESCRIPTIVE_ONLY",
+  "base_head": "eac8c0f2fc44f6b3bb4f737f026a0dc65c0e4827",
+  "branch": "codex/acmmm-robust-fusion",
+  "dataset": "WEAR sbj_1..17 (zero sbj_0/sealed access; no retraining)",
+  "reused_checkpoints": {
+    "s1a_arms": ["A", "B", "C", "D", "E"],
+    "s1a_count": 100,
+    "imu_only": "pbasy/checkpoints/method1_*.pt (20 checkpoints)"
+  },
+  "rotations": [0, 1, 2, 3],
+  "seeds": [42, 1027, 3407, 67, 666],
+  "regimes": ["fixed0", "fixed1", "fixed2", "fixed4", "fixed8", "iid_uniform_0_8", "correlated_0_8"],
+  "interventions": {
+    "N": "normal delayed visual arrivals",
+    "Z": "distribution-shift intervention: zero projected visual embeddings preserving count & mean-delay metadata",
+    "M": "distribution-shift intervention: remove all visual arrivals, count & delay metadata",
+    "S": "privileged synchronized visual delivery reference (delay=0)"
+  },
+  "transition_analysis": {
+    "offsets": [-4, -3, -2, -1, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+    "post_change_stop": "next actual label change (no duplicate rows in pooled windows)",
+    "types": ["pooled", "fg_to_fg", "bg_to_fg", "fg_to_bg"],
+    "stable_interior_margin": 8,
+    "detection_cap_rows": 12,
+    "segmental_f1_ious": [0.10, 0.25, 0.50],
+    "background_handling": "reported both excluding background (class 0, standard) and including background"
+  },
+  "baselines_and_headroom": {
+    "mix_weights_mm": [0.0, 0.25, 0.5, 0.75, 1.0],
+    "ema_current_weights": [0.5, 0.8],
+    "oracle": "diagnostic label-informed per-row IMU/MM selection (descriptive only)"
+  },
+  "primary_regime": "fixed4",
+  "primary_contrasts": ["D-A", "C-A", "D-C", "A-IMU", "C-IMU", "D-IMU", "A_N-A_Z", "A_N-A_M", "C_N-C_Z", "C_N-C_M", "D_N-D_Z", "D_N-D_M"],
+  "bootstrap": {
+    "unit": "participant (n=17)",
+    "draws": 10000,
+    "seed": 42,
+    "ordering": "strictly ci95_low <= ci95_high"
+  },
+  "resource_caps": {
+    "partition": "batch_gpu",
+    "account": "neurogroup_acc",
+    "max_gpus": 2,
+    "gpu_h": 8.0,
+    "cpu_core_h": 40.0,
+    "ram_gib_per_job": 32.0,
+    "private_gib": 5.0,
+    "public_mb": 10.0,
+    "downloads": 0,
+    "installs": 0
+  }
+}
