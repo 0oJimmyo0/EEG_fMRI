@@ -95,6 +95,24 @@ class _ECEP(nn.Module):
         return self.head_fg(z), self.head_bg(z)
 
 
+class _Surv(nn.Module):
+    def __init__(self):
+        super().__init__()
+        self.net = nn.Sequential(nn.Linear(385, 64), nn.ReLU(), nn.Linear(64, 1))
+
+    def forward(self, hu, ht, dn):
+        return self.net(torch.cat([hu, ht, ht - hu, dn], dim=-1)).squeeze(-1)
+
+
+class _Disc(nn.Module):
+    def __init__(self):
+        super().__init__()
+        self.net = nn.Sequential(nn.Linear(404, 64), nn.ReLU(), nn.Linear(64, 19))
+
+    def forward(self, hu, ht, dn, ll):
+        return self.net(torch.cat([hu, ht, ht - hu, dn, ll], dim=-1))
+
+
 def _build_B(fg_p, bg_p, pIu):
     N = pIu.shape[0]
     B = np.zeros((N, 19, 19), np.float64)
@@ -143,8 +161,8 @@ def validate_bundle(bundle: dict, res: dict, pf1: dict, bidx: np.ndarray) -> dic
     # 3. Pending visual corruption invariance
     if bundle["pending_leak"] > 1e-6:
         reasons.append(f"pending_leak_{bundle['pending_leak']:.3e}")
-    # 4. Relationship matrix B column-stochasticity & d=0/neutral evidence identities
-    if bundle["max_B_col_err"] > 1e-10:
+    # 4. Relationship matrix B column-stochasticity (float32 softmax output ~1.5e-7) & d=0/neutral evidence identities
+    if bundle["max_B_col_err"] > 1e-6:
         reasons.append(f"B_col_err_{bundle['max_B_col_err']:.3e}")
     if bundle["d0_err"] > 1e-10:
         reasons.append(f"d0_err_{bundle['d0_err']:.3e}")
@@ -193,6 +211,9 @@ def main():
             m_imu.load_state_dict(torch.load(os.path.join(IMU_CKPT, f"method1_rotation{r}_seed42.pt"), map_location="cpu", weights_only=False)["state_dict"]); m_imu.eval()
             f_src = _Src().to(dev); f_src.load_state_dict(ck["f_src"]); f_src.eval()
             m_H = _ECEP().to(dev); m_H.load_state_dict(ck["m_H"]); m_H.eval()
+            m_J = _ECEP().to(dev); m_J.load_state_dict(ck["m_J"]); m_J.eval()
+            m_F = _Surv().to(dev); m_F.load_state_dict(ck["m_F"]); m_F.eval()
+            m_I = _Disc().to(dev); m_I.load_state_dict(ck["m_I"]); m_I.eval()
             max_B_col_err = max(max_B_col_err, float(np.max(np.abs(emp_B.sum(axis=1) - 1.0))))
             cand_j = torch.arange(19, dtype=torch.long, device=dev)
 
@@ -242,10 +263,42 @@ def main():
                             max_B_col_err = max(max_B_col_err, float(np.max(np.abs(B.sum(axis=1) - 1.0))))
                             lpH[ts] = _ecep_upd(lpi[ts], ll[us_b], B)
                     per_method_diff["H"] = max(per_method_diff["H"], float(np.max(np.abs(lpH - prod["lp_H"]))))
+                    # F survival gate
+                    lpF = lpi.copy()
+                    if d0.size: lpF[d0] = lpv_u[d0]
+                    if vt.size:
+                        ut_t = torch.as_tensor(u[vt], dtype=torch.long, device=dev)
+                        vt_t = torch.as_tensor(vt, dtype=torch.long, device=dev)
+                        dn_t = torch.as_tensor((d[vt].astype(np.float32) / 8.0)[:, None], device=dev)
+                        gf = torch.sigmoid(m_F(h[ut_t], h[vt_t], dn_t)).cpu().numpy().astype(np.float64)[:, None]
+                        lpF[vt] = _lsm(lpi[vt] + gf * ll_u[vt])
+                    per_method_diff["F"] = max(per_method_diff["F"], float(np.max(np.abs(lpF - prod["lp_F"]))))
+                    # I disc MLP
+                    lpI_d = lpi.copy()
+                    if d0.size: lpI_d[d0] = lpv_u[d0]
+                    if vt.size:
+                        ll_t = torch.as_tensor(ll[u[vt]].astype(np.float32), device=dev)
+                        lpI_d[vt] = _lsm(m_I(h[ut_t], h[vt_t], dn_t, ll_t).cpu().numpy().astype(np.float64))
+                    per_method_diff["I"] = max(per_method_diff["I"], float(np.max(np.abs(lpI_d - prod["lp_I"]))))
+                    # J shuffled ECEP
+                    lpJ = lpi.copy()
+                    if d0.size: lpJ[d0] = lpv_u[d0]
+                    if vt.size:
+                        for a in range(0, vt.size, 1024):
+                            ts = vt[a:a + 1024]; us_b = u[ts]; ds_b = (ts - us_b).astype(np.float32) / 8.0; nb = len(ts)
+                            fg_lg, bg_lg = m_J.forward_pair(
+                                h[torch.as_tensor(us_b, device=dev)].unsqueeze(1).expand(nb, 19, 128),
+                                h[torch.as_tensor(ts, device=dev)].unsqueeze(1).expand(nb, 19, 128),
+                                torch.as_tensor(ds_b, device=dev).view(nb, 1, 1).expand(nb, 19, 1),
+                                cand_j.unsqueeze(0).expand(nb, 19),
+                            )
+                            BJ = _build_B(torch.softmax(fg_lg[:, 1:19, :], dim=-1).cpu().numpy().astype(np.float64),
+                                          torch.softmax(bg_lg[:, 0, :], dim=-1).cpu().numpy().astype(np.float64), pi[us_b])
+                            lpJ[ts] = _ecep_upd(lpi[ts], ll[us_b], BJ)
+                    per_method_diff["J"] = max(per_method_diff["J"], float(np.max(np.abs(lpJ - prod["lp_J"]))))
                     n_seq += 1
 
-    max_replay_diff = max(per_method_diff["A"], per_method_diff["B"], per_method_diff["C"],
-                          per_method_diff["D"], per_method_diff["E"], per_method_diff["G"], per_method_diff["H"])
+    max_replay_diff = max(per_method_diff.values())
 
     # Mathematical identities: d=0 recovery, neutral evidence, pending visual corruption
     ck0 = torch.load(os.path.join(CKPT_DIR, "rot0_seed42.pt"), map_location="cpu", weights_only=False)
