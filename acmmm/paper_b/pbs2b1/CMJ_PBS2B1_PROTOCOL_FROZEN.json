@@ -1,0 +1,66 @@
+{
+  "schema": "pbs2b1-protocol-frozen-v1",
+  "stage": "PB-S2B1",
+  "title": "Event-Conditioned Evidence Propagation (ECEP)",
+  "classification": "RETROSPECTIVE_DEVELOPMENT_FULL_COHORT_AUDIT",
+  "base_head": "c78c24f83e8bab2cd1c054f6d0e8b687ce1a4197",
+  "branch": "codex/acmmm-robust-fusion",
+  "dataset": "WEAR sbj_1..17 (zero sbj_0/sealed access; zero IMU backbone retraining)",
+  "rotations": [0, 1, 2, 3],
+  "seeds": [42, 1027, 3407, 67, 666],
+  "regimes": ["fixed0", "fixed1", "fixed2", "fixed4", "fixed8", "iid_uniform_0_8", "correlated_0_8"],
+  "primary_regime": "fixed4",
+  "policy_fit_selection_regime": "iid_uniform_0_8 (spans ages 0..8 without per-evaluation-regime tuning)",
+  "source_time_evidence": {
+    "selection": "u = max{s : s + d_s <= t}; never read pending visual features; fallback to pI_t if none",
+    "head": "Linear(2048,128)->ReLU->LayerNorm(128) + concat(h_u, pv_u) -> Linear(256,128)->ReLU->Linear(128,19)",
+    "optimizer": "AdamW(lr=1e-3, weight_decay=1e-4), 20 epochs, select epoch on policy_fit NLL",
+    "calibration": "independent scalar temperature T_I, T_IV minimizing NLL on policy_fit (float64)",
+    "log_likelihood_ratio": "logL = log_softmax(zIV_u/T_IV) - log_softmax(zI_u/T_I), float64, no silent clipping"
+  },
+  "ecep": {
+    "ages": [1, 2, 3, 4, 5, 6, 7, 8],
+    "sampling": "uniform over age d in 1..8 on backbone_train pairs",
+    "inputs": "concat(h_u, h_t, h_t-h_u, d/8, candidate_class_emb(8)) = 393D",
+    "arch": "shared MLP(393->64->ReLU), head_fg(64->3: same_fg, hist_bg, other_fg), head_bg(64->2: hist_bg, hist_fg)",
+    "allocation": "other_fg allocated by renormalized pI_u(i|FG, i!=j); hist_fg allocated by pI_u(i|FG)",
+    "d0": "exact identity matrix I_19",
+    "update": "log m(j) = logsumexp_i(log B(i,j) + logL(i)); log pECEP_t = log_softmax(log pI_t + log m)"
+  },
+  "methods": {
+    "A": "IMU-only calibrated posterior pI_t",
+    "B": "stale source-time fusion posterior pIV_u",
+    "C": "probability mixture w*pIV_u + (1-w)*pI_t, w in [0,0.25,0.5,0.75,1]",
+    "D": "logit mixture log_softmax(w*log pIV_u + (1-w)*log pI_t), w in [0,0.25,0.5,0.75,1]",
+    "E": "age-only gate log_softmax(log pI_t + exp(-lambda*d)*logL), lambda in [0,0.1,0.25,0.5,1]",
+    "F": "learned survival gate BCE(no true boundary in (u,t]), log_softmax(log pI_t + g*logL)",
+    "G": "unconditional empirical B(i,j|d), backbone_train counts, Laplace=1, identity at d=0",
+    "H": "proposed ECEP",
+    "I": "parameter-matched discriminative MLP(h_u,h_t,h_t-h_u,d/8,logL) -> direct 19-class CE",
+    "J": "shuffled relationship supervision ECEP (permute within participant, age, current class)"
+  },
+  "bg_logit_calibration": {
+    "grid": [-3.0, -2.0, -1.0, -0.5, 0.0, 0.5, 1.0, 2.0, 3.0],
+    "note": "wait: exact prompt grid [-3,-2,-1,0,1,2,3] selected on policy_fit macro_f1_19",
+    "exact_grid": [-3.0, -2.0, -1.0, 0.0, 1.0, 2.0, 3.0]
+  },
+  "primary_contrasts": ["H-C", "H-D", "H-E", "H-F", "H-G", "H-I", "H-J", "H-A"],
+  "bootstrap": {
+    "unit": "participant (n=17), seed metrics averaged within participant first",
+    "draws": 10000,
+    "seed": 42,
+    "ordering": "strictly ci95_low <= ci95_high"
+  },
+  "resource_caps": {
+    "partition": "batch_gpu",
+    "account": "neurogroup_acc",
+    "max_gpus": 2,
+    "gpu_h": 20.0,
+    "cpu_core_h": 40.0,
+    "ram_gib_per_job": 32.0,
+    "private_gib": 8.0,
+    "public_mb": 10.0,
+    "downloads": 0,
+    "installs": 0
+  }
+}
