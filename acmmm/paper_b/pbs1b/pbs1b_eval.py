@@ -297,7 +297,7 @@ def main():
                 imu_probs = {}
                 for p in ev_parts:
                     d = ev_data[p]
-                    lg = inertial_stream_forward(m_imu, d["inertial"], chunk_size=128)["logits"].cpu().numpy().astype(np.float64)
+                    lg = inertial_stream_forward(m_imu, d["inertial"], chunk_size=128).cpu().numpy().astype(np.float64)
                     pr = np.exp(log_softmax_np64(lg))
                     imu_probs[p] = pr
                     mt = _seq_metrics(pr, d["labels"].cpu().numpy())
