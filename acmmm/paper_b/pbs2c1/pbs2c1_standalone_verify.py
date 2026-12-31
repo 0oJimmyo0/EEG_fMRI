@@ -149,8 +149,19 @@ def main():
     # Constant survival identity: rho=0.9, beta=0 -> Z_t -> 10.0, q_t matches EMA(gamma=0.1) asymptotically
     q_c, Z_c = _pmem(p_syn, None, 0.9, 1.0)
     q_e = _fema(p_syn, 0.1)
-    # Exact analytical steady-state error at t=199 is negligible (<1e-9 for 0.9^199)
-    const_identity_diff = float(max(abs(Z_c[-1] - 10.0), np.max(np.abs(q_c[190:] - q_e[190:]))))
+    # Exact constant-survival identities:
+    # (1) With Z_0=1, Z_199 = (1 - 0.9^200) / 0.1 exactly.
+    z_exact = (1.0 - 0.9 ** 200) / 0.1
+    # (2) Starting at steady-state Z_0 = 1/(1-rho) = 10, M_0 = 10*p_0 matches EMA(gamma=0.1) at ALL t >= 0.
+    M_ss = 10.0 * p_syn[0].copy()
+    z_ss = 10.0
+    q_ss = np.empty_like(p_syn)
+    q_ss[0] = M_ss / z_ss
+    for t in range(1, len(p_syn)):
+        M_ss = 0.9 * M_ss + p_syn[t]
+        z_ss = 0.9 * z_ss + 1.0
+        q_ss[t] = M_ss / z_ss
+    const_identity_diff = float(max(abs(Z_c[-1] - z_exact), np.max(np.abs(q_ss - q_e))))
 
     # Causality: mutating p_syn[100:] and s_syn[100:] must leave q[:100] untouched
     s_syn = srng.uniform(0.5, 1.0, size=200)

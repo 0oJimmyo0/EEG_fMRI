@@ -1,0 +1,68 @@
+{
+  "schema": "pbs2c1-verify-receipt-v1",
+  "zero_production_imports": true,
+  "all_passed": true,
+  "replay_bundles_verified": 510,
+  "checks": {
+    "max_s2b2_macro_f1_diff": 0.0,
+    "causality_diff": 0.0,
+    "const_identity_diff": 3.552713678800501e-15,
+    "reset_diff": 0.0,
+    "max_norm_err": 1.3322676295501878e-15,
+    "policy_fit_sel_verified": true
+  },
+  "clean_validation": {
+    "passed": true,
+    "reasons": []
+  },
+  "mutations": {
+    "future_leakage": {
+      "rejected": true,
+      "reasons": [
+        "causality_leak_1.000e-03"
+      ]
+    },
+    "const_identity_broken": {
+      "rejected": true,
+      "reasons": [
+        "const_identity_1.000e-02"
+      ]
+    },
+    "reset_broken": {
+      "rejected": true,
+      "reasons": [
+        "reset_mismatch_5.000e-01"
+      ]
+    },
+    "norm_broken": {
+      "rejected": true,
+      "reasons": [
+        "norm_err_1.000e-01"
+      ]
+    },
+    "altered_predictions": {
+      "rejected": true,
+      "reasons": [
+        "altered_predictions_detected"
+      ]
+    },
+    "altered_labels": {
+      "rejected": true,
+      "reasons": [
+        "altered_labels_detected"
+      ]
+    },
+    "altered_selection": {
+      "rejected": true,
+      "reasons": [
+        "altered_selection_detected"
+      ]
+    },
+    "reversed_cis": {
+      "rejected": true,
+      "reasons": [
+        "reversed_ci_F_fixed4_sel_f1__G_vs_A__macro_f1_19"
+      ]
+    }
+  }
+}

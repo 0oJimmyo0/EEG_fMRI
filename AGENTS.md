@@ -1,6 +1,10 @@
 # EEG-fMRI repository execution rules
 
-## Current PB-S2B2 status (COMPLETE_VERIFIED; STOP after PB-S2B2; descriptive only)
+## Current PB-S2C1 status (COMPLETE_VERIFIED; STOP after PB-S2C1; honest negative)
+
+- **PB-S2C1 — Survival-Conditioned Persistent Memory:** WEAR `sbj_1..17` (`20` configs, `7` regimes; zero `sbj_0`/sealed/backbone retraining; reuses `20/20` S2B1/S2B2 ckpts; `J` `L=16/32/64` omitted: unsupported `d>8`). Freeze `32e90162...`; `15599423_0/1` (`0:0`, `00:14:48`/`00:14:20`, `0.4856/8.0` GPU-h, `0.4776/40.0` core-h, `3.086 GiB` RSS): **S2B2 parity `0.00e+00` (`20/20`)**, zero-import verifier **`all_passed: true` (`510` replays, `8/8` real mutations rejected)**. **Oracle `I`: `sel_f1 0.7224/S50=0.3527/Early=0.252`, `sel_seg50 0.7133/S50=0.5003/Early=0.271`. Deployable `G` (`sF`): loses to `B` on `sel_f1` (`0.7171/0.231` vs `0.7195/0.255`), trails `A` on `sel_seg50` (`0.4986` vs `0.5182`, `c_bnd=0.965` vs `c_st=0.981`), only `3/20` feasible on strict `sel_early_constrained` (`B=0/20`).** Priv `168 MiB/5 GiB`, pub `4.4 MiB/10 MB`. **STOP after PB-S2C1. Do not implement S2C2.**
+
+## Prior PB-S2B2 status (COMPLETE_VERIFIED; preserved; superseded by PB-S2C1)
 
 - **PB-S2B2 — Event-Conditioned Predictive Memory (ECEP-v2):** WEAR `sbj_1..17` (`20` configs, `7` regimes, zero `sbj_0`/sealed/backbone retraining). Freeze `4e8edd82...`; `15599092_0/1` (`0:0`, `00:11:36`/`00:10:52`, `0.3744/8.0` GPU-h, `0.3639/40.0` core-h, `5.723 GiB` RSS): **exact S2B1 parity `0.00e+00` (`20/20`)**, zero-import verifier **`all_passed: true` (`510` replays, `7/7` real mutations rejected)**. Deployable `AUROC d=1/2/4/8`: `sF=0.648/0.688/0.734/0.768` > `sH=0.613/0.646/0.692/0.727` > `sJ=0.559/0.568/0.584/0.605`. `fixed4` `H`-input `sel_f1`: **`G=0.7181 / Early=0.255`**, `H=0.7175 / 0.256`, `I=0.7163 / 0.222`, `F=0.7160 / 0.216`, `A=0.7155 / 0.216` (`H−F/I/A/E Early = +0.040/+0.034/+0.041/+0.031`; `sel_early_constrained` `B=3/20`, `C=19/20`, `H−G=-0.0161`, `0/0/17`). `sel_seg50`: `A=0.4362` (`L<=8` horizon limit; oracle `J L=8` `Seg50=0.2833`). Priv `253 MiB/5 GiB`, pub `5.7 MiB/10 MB`. **STOP after PB-S2B2.**
 

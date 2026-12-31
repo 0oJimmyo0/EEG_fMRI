@@ -1,6 +1,15 @@
 # MEMORY.md — ACM MM Paper B (`codex/acmmm-robust-fusion`)
 
-## Current PB-S2B2 status — COMPLETE_VERIFIED (STOP after PB-S2B2; descriptive only)
+## Current PB-S2C1 status — COMPLETE_VERIFIED (STOP after PB-S2C1; honest negative)
+
+- **Scope, freeze & zero-import verify (`all_passed: true`, `510` replays, `8/8` real mutations rejected):** WEAR `sbj_1..17` (`20` configs, `7` regimes; zero `sbj_0`/sealed/backbone retraining; reuses `20/20` S2B1/S2B2 ckpts). Freeze `32e90162...`; 2× A6000 `15599423_0/1` (`0:0`, `00:14:48`/`00:14:20`, `0.4856/8.0` GPU-h, `0.4776/40.0` core-h, `3.086 GiB` RSS): **exact S2B2 parity `0.00e+00` (`20/20`)**. `J` (`L=[16,32,64]`) explicitly omitted (`m_F` has zero direct training support for `d>8`). Zero-import verifier **`all_passed: true`, `8/8` mutations rejected**.
+- **Core `fixed4` `F`-input findings (oracle proves headroom; deployable `G` falls short):**
+  - **Oracle `I_oracle_diag`:** `sel_f1`: `F1=0.7224, S50=0.3527, FP1k=18.65, MeanE=0.252`; `sel_seg50`: `F1=0.7133, S50=0.5003, FP1k=8.27, MeanE=0.271`.
+  - **`sel_f1`:** **`B` (S2B2 bounded `G`) leads `F1=0.7195 / S50=0.2102 / MeanE=0.255`** vs **`G` (persistent `sF`) `0.7171 / 0.2081 / 0.231`** (`G−B: F1=-0.0024 [-0.0041,-0.0004], MeanE=-0.0242 [-0.0341,-0.0145]`). `G` beats `A/A_eff/C/E` on `MeanE` (`+0.023/+0.028/+0.036/+0.019`, all `17/0/0`) but loses to `A` on `S50` (`-0.0230`) & `FP1k` (`+3.65`).
+  - **`sel_seg50`:** extended EMA `A` (`gamma=[0.01..1]`) hits `S50=0.5182` (`F1=0.6540`); `G` hits `S50=0.4986` (`G−A: -0.0196`, `c_bnd=0.965` vs `c_st=0.981`, collapses near constant `C=0.5155`).
+  - **`sel_early_constrained` (strict, no relaxation):** **`G=3/20` feasible** (`B=0/20`, `F=0/20`, `D=3/20`, `E=4/20`, `A_eff=3/20`, `A=20/20`, `C=20/20`). Bottleneck: weak one-step boundary-vs-stable separation in `sF(t,1)` (`c_bnd=0.746` vs `c_st=0.836` under `sel_f1`, `6.6%` stable `Z<2`). Priv `168 MiB/5 GiB`, pub `4.4 MiB/10 MB`. **STOP after PB-S2C1. Do not implement S2C2.**
+
+## Prior PB-S2B2 status — COMPLETE_VERIFIED (preserved; superseded by PB-S2C1)
 
 - **Scope, freeze & zero-import verify (`all_passed: true`, `510` replays, `7/7` real artifact mutations rejected):** WEAR `sbj_1..17` (`20` configs: `4` rots × `5` seeds, all `7` regimes; zero `sbj_0`/sealed/backbone retraining). Freeze `4e8edd82...`; 2× A6000 `15599092_0/1` (`0:0`, `00:11:36`/`00:10:52`, `0.3744/8.0` GPU-h, `0.3639/40.0` CPU core-h, `5.723 GiB` RSS): **exact S2B1 parity `0.00e+00` across ALL `20/20` configs** (`4` reused + `16` reconstructed ckpts). Zero-import verifier **`all_passed: true`** (`future_leak=0.0`, `rel_matrix_diff=0.0`, `cpu_cuda=3.98e-5`, `mem_wt=8.88e-16`, `mem_replay=0.0`, `policy_fit_sel=true`, `7/7` mutations rejected).
 - **Deployable event signals (all 19 candidates, strictly causal):** `sF` (survival) beats `sH` (ECEP) & `sJ` (shuffled) at every lag — **`AUROC d=1/2/4/8: sF=0.648/0.688/0.734/0.768` vs `sH=0.613/0.646/0.692/0.727` vs `sJ=0.559/0.568/0.584/0.605`** (AUPRC `d=4`: `0.171/0.146/0.063`).

@@ -1,4 +1,15 @@
-# PROGRESS_TRACKER.md — ACM MM Paper B PB-S2B2 (COMPLETE_VERIFIED; STOP after PB-S2B2)
+# PROGRESS_TRACKER.md — ACM MM Paper B PB-S2C1 (COMPLETE_VERIFIED; STOP after PB-S2C1)
+**Stage:** PB-S2C1 Survival-Conditioned Persistent Memory (WEAR `sbj_1..17`, `20` configs, `7` regimes, zero `sbj_0`/sealed/backbone retraining; `J` `L=[16,32,64]` omitted: unsupported `d>8`).
+**Status:** **PB_S2C1_COMPLETE_VERIFIED** (**S2B2 parity `0.00e+00`, verifier `all_passed: true`, `510` replays, `8/8` real mutations rejected**); freeze `32e90162...`; `15599423_0/1` `0:0` (`0.4856/8.0` GPU-h, `0.4776/40.0` core-h).
+| Task | Required work | Status | Evidence |
+|---|---|---|---|
+| 1–4. Protocol, controls & selection | `A/A_eff/B/C/D/E/F/G` + diags `H/I`, 3 ops, `J` omitted | COMPLETE | `sel_early_constrained` feas: `G=3/20`, `B=0/20`, `A/C=20/20` |
+| 5. Evaluation & diagnostics | Primary `F`/`fixed4`, 7 regs, 10k boot, mem diags | COMPLETE | `I_oracle=0.7224/0.353/0.252`; `G` loses to `B` (`sel_f1`) & `A` (`sel_seg50`) |
+| 6. Zero-import verify | `510` replays, identities, `8/8` real muts | COMPLETE | `all_passed: true`, `8/8` rejected |
+| 7. Closeout | Report, accounting, governance, push | COMPLETE | `168 MiB` priv, `4.4 MiB` pub |
+
+---
+# PROGRESS_TRACKER.md — ACM MM Paper B PB-S2B2 (COMPLETE_VERIFIED; preserved; superseded by PB-S2C1)
 **Stage:** PB-S2B2 Event-Conditioned Predictive Memory (ECEP-v2) full-cohort evaluation (WEAR `sbj_1..17`, `20` configs, `7` regimes, zero `sbj_0`/sealed/backbone retraining).
 **Status:** **PB_S2B2_COMPLETE_VERIFIED** (**S2B1 parity `0.00e+00`, verifier `all_passed: true`, `510` replays, `7/7` real mutations rejected**); freeze `4e8edd82...`; `15599092_0/1` `0:0` (`0.3744/8.0` GPU-h, `0.3639/40.0` core-h).
 | Task | Required work | Status | Evidence |
