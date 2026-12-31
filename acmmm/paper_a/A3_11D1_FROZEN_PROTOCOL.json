@@ -1,0 +1,44 @@
+{
+  "schema_version": "paper_a_a3_11d1_frozen_protocol_v1",
+  "status": "FROZEN_BEFORE_A3_11D1_OUTCOMES",
+  "classification": "EXPLORATORY_PRIVILEGED_COVERAGE_INTERVENTION",
+  "date": "2026-12-30",
+  "branch": "codex/acmmm-audit",
+  "starting_head": "bc3832ec790574811202deb5b79034f8cf6e3934",
+  "preserve_c0_and_historical": true,
+  "seeds": [42, 1027, 3407, 67, 666],
+  "scope": "Existing B600 fit (20 spks, 4,800 unique recs) + unchanged 3 dev speakers (s13, s18, s28). ZERO sealed access, downloads, or backbone extraction.",
+  "energy_controls": {
+    "scalar_def": "c = ||CMD8(X_fit)||_F / ||X_fit||_F per modality on 4,800 B600 unique fit recordings",
+    "CMD8_NORM": "CMD8(X) / c",
+    "GLOBAL8": "c * X",
+    "no_samplewise_or_extra_norm": true
+  },
+  "design": {
+    "new_coverage_arms": ["CMD4", "CMD8", "CMD8_NORM", "GLOBAL8"],
+    "coverage_grid": "4 arms x (k20_a0/a1/a2, k200, k600) x alpha=0.10 x 2 targets x 2 directions x 5 seeds = 400 runs",
+    "new_extra_controls": "2 arms (CMD8_NORM, GLOBAL8) x (alpha=0, k600 alpha=0.50) x 2 targets x 2 directions x 5 seeds = 80 runs",
+    "total_new_runs": 480,
+    "record_steps": [20, 40, 80, 120, 160, 240, 320, 480],
+    "total_new_checkpoints": 3840,
+    "reused_controls": {
+      "BASE_a0.1": "A3_11C2C_TRAJ_ALL_220.csv",
+      "BASE_alpha0_k600_a0.5": "A3_11D0_TRAJ_ALL_240.csv",
+      "CMD4_CMD8_alpha0_k600_a0.5": "A3_11D0_TRAJ_ALL_240.csv"
+    }
+  },
+  "primary_endpoint_step": 480,
+  "cmd8_meaningful_reversal_criterion": {
+    "D_le": -0.10,
+    "G_col_gt": 0.0,
+    "D_both_directions_lt": 0.0,
+    "preserve_d0_accessibility": true
+  },
+  "caps": {
+    "max_gpus": 1,
+    "max_gpu_hours": 5.0,
+    "max_cpu_core_hours": 40.0,
+    "max_additional_private_gib": 10.0,
+    "no_sealed_access": true
+  }
+}
