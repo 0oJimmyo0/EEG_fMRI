@@ -1,0 +1,38 @@
+{
+  "schema_version": "paper_a_a3_11d1_r_frozen_rules_v1",
+  "status": "FROZEN_BEFORE_A3_11D1_R_RECOMPUTATION",
+  "date": "2026-12-30",
+  "branch": "codex/acmmm-audit",
+  "starting_head": "8f0d835faba0556f880bd275e1aa89af091238de",
+  "scope": "CPU-only provenance repair & complete independent zero-production-import verification of ALL 3,840 A3-11D1 checkpoints, reused C2C/D0 controls, all 40 summary rows (including reversal & accessibility decisions), exact AUROC rank-swap localization, 12 non-self-copy genuine mutation tests, and post-freeze supplementary descriptive tables. ZERO GPU, training, downloads, extraction, or sealed access.",
+  "tolerances": {
+    "projector_max_abs": 1e-12,
+    "energy_scalar_max_abs": 1e-12,
+    "raw_logit_numpy_vs_saved_max_abs": 1e-4,
+    "saved_logit_metric_max_abs": 1e-12,
+    "numpy_dev_acc_max_abs": 1e-12,
+    "numpy_dev_auroc_non_swap_max_abs": 1e-12,
+    "numpy_cont_max_abs": 1e-4,
+    "summary_40_rows_max_abs": 1e-12
+  },
+  "required_mutation_reasons": [
+    "DEV_LEAKAGE_IN_BASIS",
+    "ENERGY_SCALAR_CORRUPTION",
+    "WRONG_BASIS_OR_GAIN",
+    "HIDDEN_NORMALIZATION",
+    "SCHEDULE_SUBSTITUTION",
+    "ASSIGNMENT_REUSE_ERROR",
+    "WRONG_DIRECTION",
+    "WEIGHT_CORRUPTION",
+    "FINITE_LOGIT_CORRUPTION",
+    "E_METRIC_CORRUPTION",
+    "REUSED_CONTROL_CORRUPTION",
+    "ALTERED_SUMMARY_OR_REVERSAL"
+  ],
+  "caps": {
+    "gpu": 0,
+    "max_cpu_core_hours": 20.0,
+    "max_additional_private_gib": 3.0,
+    "no_sealed_access": true
+  }
+}
