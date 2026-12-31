@@ -1,4 +1,14 @@
-# PROGRESS_TRACKER.md — ACM MM Paper B PB-S1B (COMPLETE_VERIFIED; STOP after PB-S1B)
+# PROGRESS_TRACKER.md — ACM MM Paper B PB-S1C (COMPLETE_VERIFIED; STOP after PB-S1C)
+**Stage:** PB-S1C activity status (`q`) vs semantic identity (`r`) under delay (WEAR `sbj_1..17`, zero training, zero `sbj_0`/sealed).
+**Status:** **PB_S1C_COMPLETE_VERIFIED** (**`all_passed: true`, S1B repro `0.0`, `204/204` replays, `7/7` mutations rejected**); freeze `55027a5f...`; `15596311` `0:0` (`0.860/5.0` GPU-h incl. failed).
+| Task | Required work | Status | Evidence |
+|---|---|---|---|
+| 1–3. Replay & factorize | `MM/MM`, `IMU/IMU`, `IMU/MM`, `MM/IMU`, mixes, `bgoff`, EMA, decomp | COMPLETE | `max_rec=7.77e-16`; **`mix_w0.5=0.6818` beats all 7 regs** |
+| 4. Common validator | Zero-import, `204` real replays, `7` real mutated copies | COMPLETE | `7/7` rejected; S1B repro `0.0` exact |
+| 5. Deliver & closeout | Report, accounting, push | COMPLETE | `576 KiB` priv, `5.9 MiB` pub |
+
+---
+# PROGRESS_TRACKER.md — ACM MM Paper B PB-S1B (COMPLETE_VERIFIED; preserved; superseded by PB-S1C)
 **Stage:** PB-S1B stale visual interference & transition headroom (WEAR `sbj_1..17`, zero retraining, zero `sbj_0`/sealed).
 **Status:** **PB_S1B_COMPLETE_VERIFIED** (**S1A audit `5/5` muts, `255` replays `0.0`; verifier `7/7` + `6/6` muts**); freeze `edcdbcc1...`; `15593069` `0:0` (`0.631/8.0` GPU-h incl. failed/cancelled).
 | Task | Required work | Status | Evidence |

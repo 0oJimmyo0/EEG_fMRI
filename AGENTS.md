@@ -1,6 +1,10 @@
 # EEG-fMRI repository execution rules
 
-## Current PB-S1B status (COMPLETE_VERIFIED; STOP after PB-S1B; descriptive only)
+## Current PB-S1C status (COMPLETE_VERIFIED; STOP after PB-S1C; descriptive only)
+
+- **PB-S1C — Activity Status vs Semantic Identity under Delay:** WEAR `sbj_1..17` (zero training, zero `sbj_0`/sealed; `60` `A/C/D` + `20` `IMU-only`). Freeze `55027a5f...`, fix `58a6543` (`< end` midpoint + `class_support` check; `15596120` preserved). `15596311` (`0:0`, `00:26:04`, `0.860/5.0` GPU-h incl. failed, `4.00 GiB` RSS): **`max_rec=7.77e-16`, S1B repro `0.0`, `204/204` replays, `7/7` mutations rejected via common `validate_bundle()`**. **`fixed4`: `A_IMU/MM=0.6128` loses to `A_MM/MM=0.6679` (`Δ=-0.05508`, `5/0/12`) & `A_mix_w0.5=0.6818` (`Δ=-0.06904`, `1/0/16`); `A_mix_w0.5` beats `A_MM/MM` across ALL 7 regimes; `A_fac_wq0.5_wr0.5` hits best NLL (`0.9357`) & `cond18` (`0.8307`); `A_bgoff_-2.0=0.6963` (descriptive).** Priv `576 KiB/3 GiB`, pub `5.9 MiB/10 MB`. **STOP after PB-S1C.**
+
+## Prior PB-S1B status (COMPLETE_VERIFIED; preserved; superseded by PB-S1C)
 
 - **PB-S1B — Stale Visual Interference and Transition Headroom:** WEAR `sbj_1..17` (zero `sbj_0`/sealed, zero retraining; `100` S1A `A–E` + `20` `IMU-only`). Freeze `edcdbcc1...`; `15593069` (`0:0`, `00:15:31`, `0.631/8.0` GPU-h incl. failed/cancelled, `1.49 GiB` RSS). **S1A audit `all_passed: true` (`140/140` sched/split `0`, `255` WEAR replays `0.0`, `5/5` muts). Verifier `7/7 PASSED` + `6/6` muts (`rev_ci=0`, `98` contrasts `boot=0.0`, `future_leak=0.0`, `z/m_inv=0.0`, `trans=1093/546/544/3`).** **`fixed4`: `A_N pc03=0.2103 → A_Z=0.4158 / A_M=0.4006` (matches `IMU=0.4186`), while overall `A_N=0.6679` beats `A_Z/A_M=0.3711/0.3829` (`17/0/0`). Fixed 50/50 mix `A_w0.5=0.6818` beats `A_N` (`+0.0139`); oracle `A=0.7885`.** Priv `516 KiB/5 GiB`, pub `1.8 MiB/10 MB`. **STOP after PB-S1B.**
 
