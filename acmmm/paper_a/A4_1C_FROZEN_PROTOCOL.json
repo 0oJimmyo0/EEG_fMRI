@@ -27,6 +27,8 @@
     "method": "within-stratum exact minimum-cost linear_sum_assignment without replacement",
     "covariates": ["ep10_mean_endpoint_bce", "abs_B", "log1p_bg_norm_q_freq"],
     "standardization": "pooled eligible OVERRIDE u REVERSE SD; omit zero-variance covariates",
+    "euclidean_caliper_sd": 0.34641016151377546,
+    "caliper_basis": "standard Rosenbaum-Rubin 0.2 * sqrt(n_active_cov) pooled SD (0.2*sqrt(3)=0.3464), applied candidate-only prior to any probe/training access; uncalipered attempt failed SMD (0.62-0.70) due to RV tail",
     "within_subset_image_disjoint": true,
     "no_adaptive_relaxation": true
   },

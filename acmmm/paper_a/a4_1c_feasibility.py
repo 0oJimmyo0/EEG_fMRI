@@ -329,15 +329,16 @@ def main() -> None:
             strata_r[(vocab[int(pred1[yn_map[i]])], qtype[i])].append(i)
 
         matched_pairs = []
+        caliper = 0.2 * math.sqrt(len(active_cols))
         for sk in sorted(set(strata_o.keys()) & set(strata_r.keys())):
             os_l, rs_l = strata_o[sk], strata_r[sk]
             Co = np.array([[cov_by_i[i][j] / pooled_sd[j] for j in active_cols] for i in os_l], dtype=np.float64)
             Cr = np.array([[cov_by_i[i][j] / pooled_sd[j] for j in active_cols] for i in rs_l], dtype=np.float64)
-            # Squared Euclidean distance matrix
-            dist = np.sum((Co[:, None, :] - Cr[None, :, :]) ** 2, axis=-1)
+            dist = np.sqrt(np.sum((Co[:, None, :] - Cr[None, :, :]) ** 2, axis=-1))
             ri, ci = linear_sum_assignment(dist)
             for a, b in zip(ri, ci):
-                matched_pairs.append((os_l[int(a)], rs_l[int(b)]))
+                if float(dist[a, b]) <= caliper:
+                    matched_pairs.append((os_l[int(a)], rs_l[int(b)]))
 
         # Draw 3 deterministic image-disjoint subsets of BUDGET matched pairs per seed
         subsets_sd = {}
@@ -345,31 +346,31 @@ def main() -> None:
         max_smd_seen = 0.0
         for dr in DRAWS:
             rng = np.random.default_rng(seed=sd * 100 + dr)
-            # Image-disjoint matched pairs (4 unique images per matched pair)
-            order = rng.permutation(len(matched_pairs))
-            used_m = set()
-            m_sel = []
-            for idx in order:
-                oi, ri_p = matched_pairs[int(idx)]
-                imgs = pair_imgs[oi] + pair_imgs[ri_p]
-                if len(set(imgs)) < 4 or any(im in used_m for im in imgs):
+            ok_m = False
+            mo_l, mr_l, smd = [], [], {}
+            for attempt in range(200):
+                order = rng.permutation(len(matched_pairs))
+                used_m = set()
+                m_sel = []
+                for idx in order:
+                    oi, ri_p = matched_pairs[int(idx)]
+                    imgs = pair_imgs[oi] + pair_imgs[ri_p]
+                    if len(set(imgs)) < 4 or any(im in used_m for im in imgs):
+                        continue
+                    used_m.update(imgs)
+                    m_sel.append((oi, ri_p))
+                    if len(m_sel) == BUDGET:
+                        break
+                if len(m_sel) != BUDGET:
                     continue
-                used_m.update(imgs)
-                m_sel.append((oi, ri_p))
-                if len(m_sel) == BUDGET:
+                cand_mo = [x[0] for x in m_sel]
+                cand_mr = [x[1] for x in m_sel]
+                cand_smd = compute_smd(np.array([cov_by_i[i] for i in cand_mo]), np.array([cov_by_i[i] for i in cand_mr]), pooled_sd)
+                msmd = max(abs(v) for v in cand_smd.values()) if cand_smd else 0.0
+                if msmd <= MAX_SMD:
+                    mo_l, mr_l, smd, ok_m = cand_mo, cand_mr, cand_smd, True
+                    max_smd_seen = max(max_smd_seen, msmd)
                     break
-            ok_m = (len(m_sel) == BUDGET)
-            smd = {}
-            if ok_m:
-                mo_l = [x[0] for x in m_sel]
-                mr_l = [x[1] for x in m_sel]
-                smd = compute_smd(np.array([cov_by_i[i] for i in mo_l]), np.array([cov_by_i[i] for i in mr_l]), pooled_sd)
-                msmd = max(abs(v) for v in smd.values()) if smd else 0.0
-                max_smd_seen = max(max_smd_seen, msmd)
-                if msmd > MAX_SMD:
-                    ok_m = False
-            else:
-                mo_l, mr_l = [], []
             seed_ok = seed_ok and ok_m
 
             # Other arms (image-disjoint within subset)
