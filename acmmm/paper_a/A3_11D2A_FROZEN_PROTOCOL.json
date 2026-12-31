@@ -1,0 +1,44 @@
+{
+  "schema_version": "paper_a_a3_11d2a_frozen_protocol_v1",
+  "status": "FROZEN_BEFORE_A3_11D2A_TRAINING",
+  "classification": "EXPLORATORY_INDEPENDENT_ARCHITECTURE_BILL64",
+  "date": "2026-12-30",
+  "branch": "codex/acmmm-audit",
+  "starting_head": "8fca5816d9606c9420e30ae98de15c7b42195616",
+  "preserve_c0_and_historical": true,
+  "seeds": [42, 1027, 3407, 67, 666],
+  "model": {
+    "name": "BILL64",
+    "za": "Linear(128, 64, bias=False)(audio)",
+    "zv": "Linear(768, 64, bias=False)(video)",
+    "logit": "(za * zv).sum(-1) / sqrt(64) + scalar_bias",
+    "scalar_bias_init": 0.0,
+    "linear_init": "PyTorch default",
+    "loss": "BCEWithLogitsLoss (labels 0/1)",
+    "trainable_params": 57345,
+    "no_extra_nonlinearities_norm_additive_dropout_temp_or_pretrained": true
+  },
+  "optimizer": {"name": "AdamW", "lr": 0.001, "weight_decay": 0.0001, "fused_cuda": true},
+  "arms": ["BASE", "CMD4", "CMD8", "CMD8_NORM", "GLOBAL8"],
+  "regimes": ["alpha0", "k600_a0.5"],
+  "targets": ["cmd_mismatch", "col_mismatch"],
+  "directions": ["q0_bg_q1_dist", "q1_bg_q0_dist"],
+  "total_runs": 200,
+  "updates": 480,
+  "record_steps": [20, 40, 80, 120, 160, 240, 320, 480],
+  "total_checkpoints": 1600,
+  "feasibility_criteria": {
+    "pref_u480_min": 0.20,
+    "pref_u480_both_directions_gt_0": true,
+    "alpha0_u480_dev_bg_acc_both_targets_min": 0.75,
+    "bal_u80_dev_dist_auroc_both_targets_min": 0.80,
+    "bal_u80_dev_dist_auroc_max_drop_vs_bill64_base": 0.05
+  },
+  "caps": {
+    "max_gpus": 1,
+    "max_gpu_hours": 3.0,
+    "max_cpu_core_hours": 30.0,
+    "max_additional_private_gib": 6.0,
+    "no_sealed_access": true
+  }
+}
