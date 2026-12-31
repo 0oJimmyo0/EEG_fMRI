@@ -82,8 +82,8 @@ def main() -> None:
                 "inv_err_fit": inv_zn_err if nm == "CMD8_NORM" else (inv_g8_err if nm == "GLOBAL8" else 0.0),
             })
 
-        assert abs(float(np.linalg.norm(Z_norm[fit_mask], ord="fro")) - norm_X_fit) <= 1e-10
-        assert abs(float(np.linalg.norm(G8[fit_mask], ord="fro")) - norm_Z_fit) <= 1e-10
+        assert abs(float(np.linalg.norm(Z_norm[fit_mask], ord="fro")) - norm_X_fit) <= 1e-12 * norm_X_fit
+        assert abs(float(np.linalg.norm(G8[fit_mask], ord="fro")) - norm_Z_fit) <= 1e-12 * norm_Z_fit
 
     out_npz = os.path.join(D1, "d1_energy_controls_private.npz")
     np.savez_compressed(out_npz, c_a=scalars["c_a"], c_v=scalars["c_v"], fit_mask=fit_mask, dev_mask=dev_mask)

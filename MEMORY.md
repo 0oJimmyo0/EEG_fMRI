@@ -354,3 +354,9 @@
 - **Feasibility (`P_u480 = cmd−col` under `α=0`):** **`CMD8` PASS 5/5** (`P=+0.3875`, `q0 +0.4056 / q1 +0.3694`, `bg 0.8705/0.8722`, `bal u80 AUC 0.9230 (+0.0214) / 0.9425 (+0.0023)`); `BASE=-0.7635`, `CMD2=-0.7573`, `CMD4=+0.0236` (boundary), `COL4=-0.7694` (`cmd ΔAUC -0.0538`), `RAND4=-0.7677`.
 - **Verification & resources:** `BASE==C2C 0.0`. Full zero-import NumPy verify across ALL **`1,920/1,920`** ckpts (`sub_err=0.0`, `logit_err=4.10e-5`, **`dev_acc_err=0.0`**, **`pref_err=0.0`**, `9/9` corruptions). `00:07:05` A6000 (SLURM `15591894`), `302.75s` CPU verify, `857 MiB` private.
 - **Artifacts:** `acmmm/paper_a/A3_11D0_{REPORT.md,FROZEN_PROTOCOL.json,GEOMETRY_TABLE.csv,FEASIBILITY_TABLE.csv,PREF_TRAJ.csv,TRAJ_ALL_240.csv}`, `receipts/A3_11D0_{GEOMETRY,RUN,VERIFY}_RECEIPT.json`.
+
+## A3-11D1 — Exploratory Preference-Dependent Coverage Intervention (2026-12-30)
+- **Status:** `A3_11D1_ENERGY_CONTROLS_VERIFIED` / `A3_11D1_RUN_COMPLETE` / `A3_11D1_VERIFY_PASS` (pre-outcomes freeze `2fd4bb7775bd4135ab01efc7beeb5cc27010278a`). **STOP after A3-11D1.**
+- **Double dissociation (`u480`):** **`CMD8` `MEANINGFUL_REVERSAL=True`** (`P=+0.3875`, `G_cmd=+0.0178`, `G_col=+0.1359`, **`D=-0.1181`**, **`ΔD=-0.7218`**, `q0 -0.0977 / q1 -0.1384`, `E: +0.0200/+0.1763`); `BASE` (`P=-0.7635`, `D=+0.6037`); **`GLOBAL8`** (`c_a=2.499, c_v=3.024`, `P=-0.7601`, `D=+0.6022`, **`ΔD=-0.0015`**); **`CMD8_NORM`** (`P=+0.2434`, `D=-0.0317`, **`ΔD=-0.6354`**, both dirs `<0`, `E: +0.0594/+0.0984`); `CMD4` (`D=+0.0564`).
+- **Verification & resources:** Full zero-import NumPy verify across ALL **`3,840/3,840`** new ckpts (`510.5s`, `logit_err=3.53e-5`, `sl_err=0.0`, `sum_err=0.0`, `8/8` corruptions). `00:14:43` A6000 (SLURM `15592260`), `1.7 GiB` private.
+- **Artifacts:** `acmmm/paper_a/A3_11D1_{REPORT.md,FROZEN_PROTOCOL.json,GEOMETRY_TABLE.csv,SUMMARY_U480.csv,SUMMARY_ALL_STEPS.csv,TRAJ_NEW_480.csv}`, `receipts/A3_11D1_{GEOMETRY,RUN,VERIFY}_RECEIPT.json`.
