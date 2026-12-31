@@ -1,0 +1,74 @@
+{
+  "schema": "pbs1c-protocol-frozen-v1",
+  "stage": "PB-S1C",
+  "title": "Activity Status vs Semantic Identity under Delay",
+  "classification": "RETROSPECTIVE_DEVELOPMENT_DESCRIPTIVE_ONLY",
+  "base_head": "823c9bb8a5fb2c086d31c69414342a61d1e0aab1",
+  "branch": "codex/acmmm-robust-fusion",
+  "dataset": "WEAR sbj_1..17 (zero sbj_0/sealed access; zero training)",
+  "reused_checkpoints": {
+    "s1a_arms": ["A", "C", "D"],
+    "s1a_count": 60,
+    "imu_only": "pbasy/checkpoints/method1_rotation{rot}_seed{seed}.pt (20 checkpoints)"
+  },
+  "rotations": [0, 1, 2, 3],
+  "seeds": [42, 1027, 3407, 67, 666],
+  "regimes": ["fixed0", "fixed1", "fixed2", "fixed4", "fixed8", "iid_uniform_0_8", "correlated_0_8"],
+  "factorization": {
+    "dtype": "float64",
+    "q": "1 - p[0] (foreground probability)",
+    "r": "softmax(original foreground logits[1:19])",
+    "reconstruct": "P(q, r) = [1 - q, q * r]",
+    "parity_tol": 1e-12
+  },
+  "interventions": {
+    "factorized_cross": ["MM/MM", "IMU/IMU", "IMU/MM", "MM/IMU"],
+    "prob_mix_weights_mm": [0.0, 0.25, 0.5, 0.75, 1.0],
+    "factorized_mix_wq_wr": [0.0, 0.5, 1.0],
+    "bg_logit_offsets": [-2.0, -1.0, -0.5, 0.0, 0.5, 1.0, 2.0],
+    "ema_current_weights": [0.5, 0.8]
+  },
+  "primary_regime": "fixed4",
+  "primary_arm": "A",
+  "primary_contrasts": ["IMU/MM-MM/MM", "IMU/MM-IMU/IMU", "IMU/MM-MM/IMU", "IMU/MM-mix_w0.5"],
+  "secondary_arms": ["C", "D"],
+  "transitions": {
+    "types": ["BG_to_FG", "FG_to_BG", "FG_to_FG_descriptive_only"],
+    "offsets": [-4, -3, -2, -1, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+    "stop_at_next_change": true,
+    "onset_rows": "0..3 after BG->FG or FG->FG stopped at next change",
+    "stable_margin": 8,
+    "detection_cap_rows": 12
+  },
+  "bootstrap": {
+    "unit": "participant (n=17)",
+    "draws": 10000,
+    "seed": 42,
+    "ordering": "strictly ci95_low <= ci95_high"
+  },
+  "verification": {
+    "zero_production_imports": true,
+    "real_replay_scope": "seed 42, rotations 0..3, fixed0/fixed4/iid_uniform_0_8, A/C/D/IMU",
+    "common_validator_mutations": [
+      "altered_logits",
+      "altered_timestamps",
+      "altered_foreground_labels",
+      "altered_mixture_weights",
+      "altered_checkpoint_params",
+      "altered_split_membership",
+      "reversed_cis"
+    ]
+  },
+  "resource_caps": {
+    "partition": "batch_gpu",
+    "account": "neurogroup_acc",
+    "max_gpus": 2,
+    "gpu_h": 5.0,
+    "cpu_core_h": 35.0,
+    "ram_gib_per_job": 32.0,
+    "private_gib": 3.0,
+    "public_mb": 10.0,
+    "downloads": 0,
+    "installs": 0
+  }
+}
