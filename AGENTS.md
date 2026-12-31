@@ -422,3 +422,9 @@ Before editing or running experiments, read [pilot/SELF_AUDIT_PROTOCOL.md](pilot
 - **Cohort (`B40` primary, seed `42`):** `82,783` imgs, `0` overlap, `qt_in_bg=1.000`; eligible pairs (`≥7/10`, uniq, diff): **`cand=7,980`, `probe=1,979`, `dev=1,991`** (vs `B50`: `7,825 / 884 / 916`).
 - **COCO `train2014.zip`:** Official path-style S3 HTTPS (`13,510,573,713` B, CRC OK, `0` dups, **`82,783 / 82,783` matched & JPEG-decoded, `0` corrupt**).
 - **Verification:** `a4_1a_verify.py` (`2.91s`, zero production imports, **`8/8` exact corruptions rejected**). **STOP after A4-1A.**
+
+## A4-1B session maintenance note (2026-12-31)
+- Current stage: **Paper A A4-1B Full-Cohort Frozen CLIP (`ViT-B/16`) VQA Baseline & Correction Diagnostics complete and verified — STOP AFTER A4-1B.** Pre-outcomes freeze `6c75b59fc1138bd4c85008ae81ae28ebcff7353c`. `B40` seed `42`, init seeds `[42,1027,3407,67,666]`, **`development` role UNOPENED/SEALED**.
+- **Addendum & extraction:** `A4-1A` exact match (`cand=7,980`, `probe=1,979`, corrupted raw rejected). Pinned `openai/CLIP@d05afc43` (`ViT-B-16.pt` `SHA 5806e77c...`): `82,783` imgs + `151,455` uniq norm Qs (`non_ascii=0`, lossless `ftfy` identity shim, `trunc=0`, `replay=4.88e-4`, `1648.99s` A6000).
+- **Epoch-10 results (`120` ckpts, `268.82s` A6000, SLURM `15596613`):** `QONLY cand_vqa=0.4673, r=-9.57e-11, both=0.000`; `IONLY 0.3447, r=1.213, both=0.127`; `ADD 0.5690, r=1.977, both=0.219`; **`MUL 0.6175, probe_vqa=0.6255, r=3.483 (probe 3.676), both=0.314`** (`MUL−ADD: +0.0485 VQA / +1.507 r`).
+- **Verification & resources:** `a4_1b_verify.py` (`48.49s` CPU, `120/120` finite/bound, pure-NumPy s42 ep10 `probe_r_err=1.85e-7`, `7/7` exact corruptions rejected; `norm_ans/norm_q` import & s42-ep10 slice disclosed). `2.8 GiB / 12 GiB` private. **STOP after A4-1B.**

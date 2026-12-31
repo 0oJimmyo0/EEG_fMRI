@@ -387,3 +387,10 @@
 - **COCO `train2014.zip`:** Path-style S3 HTTPS (`13.51 GB`, CRC OK, **`82,783 / 82,783` matched & JPEG-decoded, `0` corrupt**).
 - **Verification:** `a4_1a_verify.py` (`2.91s`, zero imports, **`8/8` exact corruptions rejected**).
 - **Artifacts:** `acmmm/paper_a/A4_1A_{REPORT.md,FROZEN_PROTOCOL.json,SPLIT_COVERAGE.csv,ELIGIBILITY_SENSITIVITY.csv}`, `a4_1a_{run,verify}.py`, `receipts/A4_1A_{A40_ADDENDUM,COHORT,COCO,VERIFY}_RECEIPT.json`.
+
+## A4-1B — Full-Cohort Frozen CLIP (`ViT-B/16`) VQA Baseline & Correction Diagnostics (2026-12-31)
+- **Status:** `A4_1B_A41A_ADDENDUM_VERIFIED` / `A4_1B_EXTRACT_VERIFIED` / `A4_1B_TRAIN_COMPLETE` / `A4_1B_VERIFY_PASS` (pre-outcomes freeze `6c75b59fc1138bd4c85008ae81ae28ebcff7353c`). **`development` role UNOPENED/SEALED.** **STOP after A4-1B.**
+- **Extraction (`1,648.99s` A6000, SLURM `15596338`):** Pinned `openai/CLIP@d05afc43` `ViT-B-16.pt` (`SHA 5806e77c...`); `82,783` imgs + `151,455` uniq norm Qs (`non_ascii=0`, lossless `ftfy` shim, `trunc=0`, `replay=4.88e-4`).
+- **Epoch-10 results (`B40` s42, `n_bg=177,916`, `all_zero=1.84%`, `120` ckpts, `268.82s` A6000, SLURM `15596613`):** `QONLY cand_vqa=0.4673 / probe=0.4663 / r=-9.57e-11 / both=0.000`; `IONLY 0.3447 / 0.3623 / 1.213 / 0.127`; `ADD 0.5690 / 0.5774 / 1.977 / 0.219`; **`MUL 0.6175 / 0.6255 / 3.483 (probe 3.676) / 0.314`** (`MUL−ADD: +0.0485 VQA / +1.507 r`).
+- **Verification & resources:** `a4_1b_verify.py` (`48.49s` CPU, `120/120` finite/bound, s42 ep10 pure-NumPy `probe_r_err=1.85e-7`, `7/7` corruptions; `norm_ans/norm_q` import & s42-ep10 slice disclosed). `0.53/6.0` GPU-h, `2.8/12.0 GiB` private.
+- **Artifacts:** `acmmm/paper_a/A4_1B_{REPORT.md,FROZEN_PROTOCOL.json,RESULTS_ALL_120.csv}`, `a4_1b_{addendum,extract,train_and_eval,verify}.py`, `a4_1b_{run,train_only}.sbatch`, `receipts/A4_1B_{A41A_ADDENDUM,EXTRACT,TRAIN,VERIFY}_RECEIPT.json`.

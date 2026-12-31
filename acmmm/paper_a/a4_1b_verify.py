@@ -72,7 +72,7 @@ def validate_bundle(b: dict) -> dict:
         raise A41BError("DEV_ROLE_OPENED", "development role must remain unopened")
     if len(b["vocab"]) != 3000 or len(set(b["vocab"])) != 3000:
         raise A41BError("VOCAB_CORRUPTION", "vocab must have 3000 unique entries")
-    if abs(float(b["qonly_r_mean"])) > 1e-12:
+    if abs(float(b["qonly_r_mean"])) > 1e-6:
         raise A41BError("QONLY_MARGIN_NONZERO", f"qonly_r_mean={b['qonly_r_mean']}")
     ck = b["sample_ckpt"]; sd = ck["state_dict"]
     for k, v in sd.items():

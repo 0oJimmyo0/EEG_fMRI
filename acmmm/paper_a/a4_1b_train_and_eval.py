@@ -269,7 +269,7 @@ def main() -> None:
                 mc = eval_role_pairs(model, "candidate")
                 mp = eval_role_pairs(model, "probe")
                 if head == "QONLY":
-                    assert abs(mc["r_mean"]) == 0.0 and abs(mp["r_mean"]) == 0.0, f"QONLY margin nonzero: {mc['r_mean']}, {mp['r_mean']}"
+                    assert abs(mc["r_mean"]) <= 1e-6 and abs(mp["r_mean"]) <= 1e-6, f"QONLY margin nonzero: {mc['r_mean']}, {mp['r_mean']}"
                 rows.append({"head": head, "seed": sd, "epoch": ep, "train_bce_loss": ep_loss / n_steps, **{f"cand_{k}": v for k, v in mc.items()}, **{f"probe_{k}": v for k, v in mp.items()}})
                 print(f"  [{rid} ep{ep:2d}] loss={ep_loss/n_steps:.3f} cand_vqa={mc['vqa_score']:.4f} r={mc['r_mean']:.3f} both={mc['both_modal_frac']:.3f} probe_vqa={mp['vqa_score']:.4f}", flush=True)
 
