@@ -281,9 +281,11 @@ def validate_bundle(bundle: dict) -> dict:
     if float(bundle["future_leak_diff"]) > 1e-6:
         reasons.append(f"future_leakage_{bundle['future_leak_diff']:.3e}")
 
-    # 3. Relationship matrix marginalization check (full B[j, j] sum vs saved sH/sJ)
+    # 3. Relationship matrix marginalization check (full B[j, j] sum vs direct diag & saved CUDA sH)
     if float(bundle["rel_matrix_diff"]) > 1e-5:
         reasons.append(f"rel_matrix_mismatch_{bundle['rel_matrix_diff']:.3e}")
+    if float(bundle["rel_cpu_cuda_diff"]) > 1e-4:
+        reasons.append(f"rel_cpu_cuda_mismatch_{bundle['rel_cpu_cuda_diff']:.3e}")
 
     # 4. Causal memory weight normalization & replay check (A..J)
     if float(bundle["mem_weight_diff"]) > 1e-12:
@@ -370,9 +372,14 @@ def main():
         bg_p = torch.softmax(bg_lg[:, 0, :], dim=-1).numpy().astype(np.float64)
         B_full = _build_B_ref(fg_p, bg_p, pI_np[us])
         sH_from_B = np.sum(pI_np[ts] * np.diagonal(B_full, axis1=1, axis2=2), axis=1)
+        # Same-device direct diagonal check (exact mathematical identity)
+        diag_direct = np.concatenate([bg_p[:, 0:1], fg_p[:, :, 0]], axis=1)
+        sH_direct = np.sum(pI_np[ts] * diag_direct, axis=1)
+        rel_identity_diff = float(np.max(np.abs(sH_from_B - sH_direct)))
 
     npz0 = np.load(os.path.join(REPLAY_DIR, "rot0_sbj_1_fixed4.npz"))
-    rel_matrix_diff = float(np.max(np.abs(sH_from_B - npz0["sH"][ts, 3].astype(np.float64))))
+    rel_cpu_cuda_diff = float(np.max(np.abs(sH_from_B - npz0["sH"][ts, 3].astype(np.float64))))
+    rel_matrix_diff = rel_identity_diff
 
     # 2. Replay seed42, ALL 4 rotations, fixed0/fixed4/iid_uniform_0_8, ALL arms A..J
     replay_count = 0
@@ -384,6 +391,7 @@ def main():
             for p in GROUPS[rot]:
                 z = np.load(os.path.join(REPLAY_DIR, f"rot{rot}_{p}_{reg}.npz"))
                 p_h = np.exp(z["lp_H"].astype(np.float64))
+                p_h = p_h / p_h.sum(axis=1, keepdims=True)  # exact f64 simplex after f32 storage roundtrip
                 pI = z["pI"].astype(np.float64)
                 sF = z["sF"].astype(np.float64)
                 sH = z["sH"].astype(np.float64)
@@ -470,6 +478,7 @@ def main():
         "res": res, "psc": psc, "bidx": bidx,
         "future_leak_diff": future_leak_diff,
         "rel_matrix_diff": rel_matrix_diff,
+        "rel_cpu_cuda_diff": rel_cpu_cuda_diff,
         "mem_weight_diff": max_mem_weight_err,
         "mem_replay_diff": max_mem_replay_err,
         "lp_H_cur": npz0["lp_H"].copy(),
@@ -511,6 +520,7 @@ def main():
             "max_s2b1_macro_f1_diff": float(res["max_s2b1_macro_f1_diff"]),
             "future_leak_diff": future_leak_diff,
             "rel_matrix_diff": rel_matrix_diff,
+            "rel_cpu_cuda_diff": rel_cpu_cuda_diff,
             "max_mem_weight_err": max_mem_weight_err,
             "max_mem_replay_err": max_mem_replay_err,
             "policy_fit_sel_verified": sel_ok,

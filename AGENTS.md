@@ -1,6 +1,10 @@
 # EEG-fMRI repository execution rules
 
-## Current PB-S2B1-R status (COMPLETE_VERIFIED; STOP after PB-S2B1-R; descriptive only)
+## Current PB-S2B2 status (COMPLETE_VERIFIED; STOP after PB-S2B2; descriptive only)
+
+- **PB-S2B2 — Event-Conditioned Predictive Memory (ECEP-v2):** WEAR `sbj_1..17` (`20` configs, `7` regimes, zero `sbj_0`/sealed/backbone retraining). Freeze `4e8edd82...`; `15599092_0/1` (`0:0`, `00:11:36`/`00:10:52`, `0.3744/8.0` GPU-h, `0.3639/40.0` core-h, `5.723 GiB` RSS): **exact S2B1 parity `0.00e+00` (`20/20`)**, zero-import verifier **`all_passed: true` (`510` replays, `7/7` real mutations rejected)**. Deployable `AUROC d=1/2/4/8`: `sF=0.648/0.688/0.734/0.768` > `sH=0.613/0.646/0.692/0.727` > `sJ=0.559/0.568/0.584/0.605`. `fixed4` `H`-input `sel_f1`: **`G=0.7181 / Early=0.255`**, `H=0.7175 / 0.256`, `I=0.7163 / 0.222`, `F=0.7160 / 0.216`, `A=0.7155 / 0.216` (`H−F/I/A/E Early = +0.040/+0.034/+0.041/+0.031`; `sel_early_constrained` `B=3/20`, `C=19/20`, `H−G=-0.0161`, `0/0/17`). `sel_seg50`: `A=0.4362` (`L<=8` horizon limit; oracle `J L=8` `Seg50=0.2833`). Priv `253 MiB/5 GiB`, pub `5.7 MiB/10 MB`. **STOP after PB-S2B2.**
+
+## Prior PB-S2B1-R status (COMPLETE_VERIFIED; preserved; superseded by PB-S2B2)
 
 - **PB-S2B1-R — ECEP Temporal Utility & Fragmentation Audit:** WEAR `sbj_1..17` (`20` configs, zero `sbj_0`/sealed/new arch). Freeze `070d9746...`; `15597252_0/1` (`0:0`, `00:09:21`/`00:09:15`, `0.310/4.0` GPU-h, `1.52 GiB` RSS): **exact S2B1 repro `0.00e+00` (`20/20`)**, zero-import verifier **`all_passed: true` + `6/6` real mutations rejected**. **`H` learns strong real change detection (`AUC d=1/2/4/8: 0.772/0.784/0.800/0.814` vs `J=0.625–0.640`, `G=0.486–0.577`), yet `H−J` flips only `1.91%` at `fixed4` & adds slight flicker (`+2.93` vs `G`, `+1.93` vs `J`). Joint `policy_fit` `(γ,b)` EMA: `F_emasel_f1=0.7160` (`seg50=0.231, fp1k=34.1`, dominates `H=0.7155`); `F_emasel_seg50=0.6966` (`seg50=0.445, fp1k=15.9`).** Priv `259 MiB/3 GiB`, pub `2.8 MiB/10 MB`. **STOP after PB-S2B1-R.**
 

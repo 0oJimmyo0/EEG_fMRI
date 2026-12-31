@@ -1,0 +1,63 @@
+{
+  "schema": "pbs2b2-verify-receipt-v1",
+  "zero_production_imports": true,
+  "all_passed": true,
+  "replay_bundles_verified": 510,
+  "checks": {
+    "max_s2b1_macro_f1_diff": 0.0,
+    "future_leak_diff": 0.0,
+    "rel_matrix_diff": 0.0,
+    "rel_cpu_cuda_diff": 3.982031916627271e-05,
+    "max_mem_weight_err": 8.881784197001252e-16,
+    "max_mem_replay_err": 0.0,
+    "policy_fit_sel_verified": true
+  },
+  "clean_validation": {
+    "passed": true,
+    "reasons": []
+  },
+  "mutations": {
+    "future_leakage": {
+      "rejected": true,
+      "reasons": [
+        "future_leakage_5.000e-02"
+      ]
+    },
+    "altered_relationship_matrix": {
+      "rejected": true,
+      "reasons": [
+        "rel_matrix_mismatch_5.000e-02"
+      ]
+    },
+    "altered_memory_weights": {
+      "rejected": true,
+      "reasons": [
+        "mem_weight_mismatch_5.000e-02"
+      ]
+    },
+    "altered_predictions": {
+      "rejected": true,
+      "reasons": [
+        "altered_predictions_detected"
+      ]
+    },
+    "altered_labels": {
+      "rejected": true,
+      "reasons": [
+        "altered_labels_detected"
+      ]
+    },
+    "altered_selection": {
+      "rejected": true,
+      "reasons": [
+        "altered_selection_detected"
+      ]
+    },
+    "altered_or_reversed_cis": {
+      "rejected": true,
+      "reasons": [
+        "reversed_ci_H_fixed4_sel_f1__H_vs_F__macro_f1_19"
+      ]
+    }
+  }
+}
