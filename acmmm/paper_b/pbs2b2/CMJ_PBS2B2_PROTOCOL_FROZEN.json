@@ -1,0 +1,106 @@
+{
+  "schema": "pbs2b2-protocol-frozen-v1",
+  "experiment": "PB-S2B2 Event-Conditioned Predictive Memory (ECEP-v2)",
+  "repo": "https://github.com/0oJimmyo0/EEG_FMRI",
+  "branch": "codex/acmmm-robust-fusion",
+  "start_head": "3d80e2c0339ac909b759c77b07a5e7aedf6b9bdb",
+  "dataset": "WEAR sbj_1..17 (zero sbj_0/sealed access, zero backbone retraining)",
+  "rotations": [0, 1, 2, 3],
+  "seeds": [42, 1027, 3407, 67, 666],
+  "delay_regimes": ["fixed0", "fixed1", "fixed2", "fixed4", "fixed8", "iid_uniform_0_8", "correlated_0_8"],
+  "primary_regime": "fixed4",
+  "secondary_regimes": ["fixed0", "fixed1", "fixed2", "fixed8", "iid_uniform_0_8", "correlated_0_8"],
+  "primary_input": "H_raw",
+  "secondary_input": "F_raw",
+  "deployable_event_signals": {
+    "lags": [1, 2, 3, 4, 5, 6, 7, 8],
+    "sH": "sum_{j=0..18} pI_t(j) * B_H(t-d, t)[j, j]",
+    "sJ": "sum_{j=0..18} pI_t(j) * B_J(t-d, t)[j, j]",
+    "sF": "sigmoid(F_surv(h_{t-d}, h_t, d/8))",
+    "s_d0": 1.0,
+    "causal_all_candidates": true,
+    "targets": ["endpoint_change", "any_intervening_boundary"],
+    "metrics": ["auroc", "auprc", "brier", "mean_pred_change", "prevalence", "cal_gap", "ece_10bin"]
+  },
+  "memory_methods": {
+    "A": {"type": "fixed_ema", "gamma": [0.1, 0.25, 0.5, 0.75, 1.0]},
+    "B": {"type": "adaptive_ema", "score": "1 - max(p_t)", "g_slow": [0.1, 0.25, 0.5], "g_fast": [0.75, 1.0]},
+    "C": {"type": "adaptive_ema", "score": "0.5 * L1(pI_t - pI_{t-1})", "g_slow": [0.1, 0.25, 0.5], "g_fast": [0.75, 1.0]},
+    "D": {"type": "adaptive_ema", "score": "1 - sF(t, 1)", "g_slow": [0.1, 0.25, 0.5], "g_fast": [0.75, 1.0]},
+    "E": {"type": "adaptive_ema", "score": "1 - sH(t, 1)", "g_slow": [0.1, 0.25, 0.5], "g_fast": [0.75, 1.0]},
+    "F": {"type": "bounded_mem", "signal": "1", "L": [4, 8], "lambda": [0.0, 0.1, 0.3], "beta": [1]},
+    "G": {"type": "bounded_mem", "signal": "sF", "L": [4, 8], "lambda": [0.0, 0.1, 0.3], "beta": [1, 4, 16]},
+    "H": {"type": "bounded_mem", "signal": "sH", "L": [4, 8], "lambda": [0.0, 0.1, 0.3], "beta": [1, 4, 16]},
+    "I": {"type": "bounded_mem", "signal": "sJ", "L": [4, 8], "lambda": [0.0, 0.1, 0.3], "beta": [1, 4, 16]},
+    "J": {"type": "oracle_uninterrupted", "oracle_only": true, "never_select_or_deploy": true, "L": [4, 8], "lambda": [0.0, 0.1, 0.3]}
+  },
+  "bg_logit_grid": [-3.0, -2.0, -1.0, 0.0, 1.0, 2.0, 3.0],
+  "bg_logit_application": "log(max(m_t, 1e-15)); lp[:, 0] += b; after memory integration",
+  "selection": {
+    "split": "policy_fit",
+    "regime": "iid_uniform_0_8",
+    "per": "(rotation, seed)",
+    "no_eval_selection": true,
+    "no_constraint_relaxation": true,
+    "operating_points": {
+      "sel_f1": {
+        "objective": "max macro_f1_19",
+        "tie_break": ["desc mean_early03_acc", "asc false_changes_per_1k_stable", "asc abs(b)", "asc repr(param_tuple)", "asc b"]
+      },
+      "sel_seg50": {
+        "objective": "max seg_f1_50_nobg",
+        "tie_break": ["desc macro_f1_19", "asc false_changes_per_1k_stable", "asc abs(b)", "asc repr(param_tuple)", "asc b"]
+      },
+      "sel_early_constrained": {
+        "objective": "max mean_early03_acc (0.5 * (BG_to_FG.early03_acc + FG_to_BG.early03_acc))",
+        "reference_ema": "A selected by sel_f1 on same (rotation, seed) policy_fit iid_uniform_0_8",
+        "constraints": {
+          "macro_f1_19_min": "ref_A.macro_f1_19 - 0.01",
+          "false_changes_per_1k_stable_max": "1.10 * ref_A.false_changes_per_1k_stable",
+          "bg2fg_pre_false_rate_max": "ref_A.BG_to_FG.pre_false_rate + 0.02",
+          "fg2bg_pre_false_rate_max": "ref_A.FG_to_BG.pre_false_rate + 0.02"
+        },
+        "tie_break": ["desc macro_f1_19", "asc false_changes_per_1k_stable", "asc abs(b)", "asc repr(param_tuple)", "asc b"],
+        "infeasible_policy": "report infeasible explicitly; never relax constraints"
+      }
+    }
+  },
+  "primary_contrasts": [
+    "H_vs_F", "H_vs_G", "H_vs_I", "H_vs_A",
+    "E_vs_A", "E_vs_B", "E_vs_C", "E_vs_D",
+    "H_vs_E"
+  ],
+  "historical_comparisons": ["s2b1r_F_emasel_f1", "s2b1r_F_emasel_seg50", "s2b1r_H_emasel_f1", "s2b1r_H_emasel_seg50"],
+  "bootstrap": {
+    "unit": "participant (n=17), seeds averaged within participant first",
+    "draws": 10000,
+    "seed": [42],
+    "generator": "PCG64",
+    "ci_method": "linear percentile [2.5, 97.5], strictly ordered",
+    "wtl": "win/tie/loss across 17 participants"
+  },
+  "resource_caps": {
+    "partition": "batch_gpu",
+    "account": "neurogroup_acc",
+    "max_gpus": 2,
+    "gpu_type": "nvidia_rtx_a6000",
+    "max_gpu_hours": 8.0,
+    "max_cpu_core_hours": 40.0,
+    "max_ram_gib_per_job": 32.0,
+    "max_private_gib": 5.0,
+    "max_public_mb": 10.0
+  },
+  "verification": {
+    "zero_production_imports": true,
+    "replay_scope": "seed 42, all 4 rotations, fixed0/fixed4/iid_uniform_0_8, all arms A-J",
+    "mutations_rejected": [
+      "future_leakage",
+      "altered_relationship_matrix",
+      "altered_memory_weights",
+      "altered_predictions",
+      "altered_labels",
+      "altered_selection",
+      "altered_or_reversed_cis"
+    ]
+  }
+}
