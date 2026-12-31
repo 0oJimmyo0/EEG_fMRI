@@ -360,3 +360,9 @@
 - **Double dissociation (`u480`):** **`CMD8` `MEANINGFUL_REVERSAL=True`** (`P=+0.3875`, `G_cmd=+0.0178`, `G_col=+0.1359`, **`D=-0.1181`**, **`ΔD=-0.7218`**, `q0 -0.0977 / q1 -0.1384`, `E: +0.0200/+0.1763`); `BASE` (`P=-0.7635`, `D=+0.6037`); **`GLOBAL8`** (`c_a=2.499, c_v=3.024`, `P=-0.7601`, `D=+0.6022`, **`ΔD=-0.0015`**); **`CMD8_NORM`** (`P=+0.2434`, `D=-0.0317`, **`ΔD=-0.6354`**, both dirs `<0`, `E: +0.0594/+0.0984`); `CMD4` (`D=+0.0564`).
 - **Verification & resources:** Full zero-import NumPy verify across ALL **`3,840/3,840`** new ckpts (`510.5s`, `logit_err=3.53e-5`, `sl_err=0.0`, `sum_err=0.0`, `8/8` corruptions). `00:14:43` A6000 (SLURM `15592260`), `1.7 GiB` private.
 - **Artifacts:** `acmmm/paper_a/A3_11D1_{REPORT.md,FROZEN_PROTOCOL.json,GEOMETRY_TABLE.csv,SUMMARY_U480.csv,SUMMARY_ALL_STEPS.csv,TRAJ_NEW_480.csv}`, `receipts/A3_11D1_{GEOMETRY,RUN,VERIFY}_RECEIPT.json`.
+
+## A3-11D1-R — Verification Provenance Repair & Consolidation (2026-12-30)
+- **Status:** `A3_11D1_R_COMPLETE_VERIFIED` (pre-execution freeze `ba8bdbf0b114ecdad7a671d8e030869c1b8bab25`). CPU-only (`630.9s`, `0` GPU/downloads/sealed). **STOP after A3-11D1-R.**
+- **Provenance & full verification:** Standalone `a3_11d1_r_verify.py` (`SHA 4a04ef66...`) repaired D1 inline-heredoc receipt origin; verified ALL **`3,840/3,840`** ckpts (`logit_err=3.53e-5`, **`saved_metric_err=0.0`**, **`np_dev_acc_err=0.0`**, **`summary_40_err=0.0`**, `3` localized AUROC tie-swaps `|gap|≤1.55e-6`, `3` fit tie entries), **`12/12` non-self-copy corruptions rejected**. Historical D1 receipt preserved.
+- **`POST_FREEZE` geometry (`u480`):** `P`: `low=+1.0069, high=+1.1476, int=+0.1406`; `D`: `low=-0.6354, high=-0.7203, int=-0.0848`.
+- **Artifacts:** `acmmm/paper_a/A3_11D1_R_{REPORT.md,FROZEN_RULES.json,SUPP_GEOMETRY_CONTRASTS.csv,SUPP_BREAKDOWN_U480.csv,SUPP_METRICS_TRAJ.csv}`, `a3_11d1_r_verify.py`, `receipts/A3_11D1_R_VERIFY_RECEIPT.json`.
