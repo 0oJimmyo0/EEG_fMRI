@@ -1,0 +1,43 @@
+{
+  "schema_version": "paper_a_a4_1b_r_frozen_rules_v1",
+  "stage": "A4-1B-R",
+  "date": "2026-12-31",
+  "branch": "codex/acmmm-audit",
+  "starting_head": "902924668a04ea73b5143d407aba5be7fe9ef60e",
+  "split": "B40_seed42",
+  "init_seeds": [42, 1027, 3407, 67, 666],
+  "heads": ["QONLY", "IONLY", "ADD", "MUL"],
+  "epochs": [1, 2, 4, 6, 8, 10],
+  "cpu_only": true,
+  "authorized_roles": ["background", "candidate", "probe"],
+  "sealed_roles": ["development"],
+  "authoritative_sha256": {
+    "A4_1B_FROZEN_PROTOCOL.json": "27536b7a6ee68d8387805c226fa1c2a162d3f5ce4478eaf622557442833dbb0b",
+    "a4_1b_train_and_eval.py": "c5e0cae902f7284c58df0bffad859be51c95cdb0854109157e2e242a20183033",
+    "A4_1B_RESULTS_ALL_120.csv": "932d4f5bce1d2c00977542d8a7729a6c8af77e2258c82f8f7844adf66a803e70",
+    "vqaEval.py": "f08edfcad5be0112500993e245c706b6cb928eadebe203f89f838e5e0d04bec8",
+    "b40_s42_bg_vocab3000_private.json": "c273245d5cc3a5f47c5efa3bfe92bbbf9eb06469756ba844b0ca940c07cf3b3f"
+  },
+  "tolerances": {
+    "primary_tie_tol": 1e-6,
+    "tie_tol_sensitivity_grid": [0.0, 1e-6, 1e-4, 1e-2],
+    "qonly_margin_tol": 1e-6,
+    "numpy_vs_historical_r_mean_tol": 1e-4,
+    "numpy_vs_historical_approx_vqa_tol": 1e-6,
+    "official_loo_formula_tol": 1e-12,
+    "contrast_tol": 1e-12
+  },
+  "stop_policy": {
+    "if_training_target_or_vocab_differs": "complete_independent_diagnostics_then_stop_no_retrain_no_relabel",
+    "no_development_outcomes": true,
+    "no_corrective_training": true,
+    "no_gpu": true
+  },
+  "failure_categories": [
+    "both_top1_correct",
+    "same_pred_one_correct",
+    "same_pred_neither_correct",
+    "bidir_ok_top1_fail",
+    "bidir_fail"
+  ]
+}
