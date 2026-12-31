@@ -1,0 +1,31 @@
+{
+  "schema": "pbs1b-resource-accounting-v1",
+  "stage": "PB-S1B",
+  "caps": {
+    "gpu_h": 8.0,
+    "cpu_core_h": 40.0,
+    "ram_gib_per_job": 32.0,
+    "private_gib": 5.0,
+    "public_mb": 10.0,
+    "downloads": 0,
+    "installs": 0
+  },
+  "jobs": [
+    {"job_id": "15592862", "name": "pbs1b_gpu", "state": "FAILED", "exit_code": "1:0", "elapsed": "00:05:15", "elapsed_s": 315, "max_rss_kib": 949428, "note": "numpy.bool_ JSON serialization in pbs1b_s1a_audit.py"},
+    {"job_id": "15592925", "name": "pbs1b_gpu", "state": "FAILED", "exit_code": "1:0", "elapsed": "00:05:14", "elapsed_s": 314, "max_rss_kib": 920636, "note": "caught mean->sum mismatch vs pbasy_models.py index_add and shift-invariant bias mutation"},
+    {"job_id": "15592978", "name": "pbs1b_gpu", "state": "FAILED", "exit_code": "1:0", "elapsed": "00:04:58", "elapsed_s": 298, "max_rss_kib": 921980, "note": "Task 1 S1A audit PASSED (0.0 err, 5/5 mutations); Task 2 failed on inertial_stream_forward return type"},
+    {"job_id": "15593028", "name": "pbs1b_eval", "state": "CANCELLED", "exit_code": "0:0", "elapsed": "00:06:52", "elapsed_s": 412, "max_rss_kib": 1253032, "note": "cancelled unvectorized per-timestep GPU loop"},
+    {"job_id": "15593069", "name": "pbs1b_eval", "state": "COMPLETED", "exit_code": "0:0", "elapsed": "00:15:31", "elapsed_s": 931, "max_rss_kib": 1566872, "note": "vectorized chunk index_add; all 4 rotations, 5 seeds, 7 regimes, 4 interventions"}
+  ],
+  "local_verifier": {"script": "pbs1b_standalone_verify.py", "exit_code": 0, "elapsed_s": 18, "zero_production_imports": true},
+  "usage": {
+    "gpu_h_completed_only": 0.259,
+    "gpu_h_total_incl_failed_cancelled": 0.631,
+    "peak_rss_gib": 1.494,
+    "private_kib": 516,
+    "public_mb": 1.8,
+    "downloads": 0,
+    "installs": 0
+  },
+  "all_within_caps": true
+}

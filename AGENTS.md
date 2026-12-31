@@ -1,6 +1,10 @@
 # EEG-fMRI repository execution rules
 
-## Current PB-S1A status (COMPLETE_VERIFIED; STOP after PB-S1A; descriptive only)
+## Current PB-S1B status (COMPLETE_VERIFIED; STOP after PB-S1B; descriptive only)
+
+- **PB-S1B — Stale Visual Interference and Transition Headroom:** WEAR `sbj_1..17` (zero `sbj_0`/sealed, zero retraining; `100` S1A `A–E` + `20` `IMU-only`). Freeze `edcdbcc1...`; `15593069` (`0:0`, `00:15:31`, `0.631/8.0` GPU-h incl. failed/cancelled, `1.49 GiB` RSS). **S1A audit `all_passed: true` (`140/140` sched/split `0`, `255` WEAR replays `0.0`, `5/5` muts). Verifier `7/7 PASSED` + `6/6` muts (`rev_ci=0`, `98` contrasts `boot=0.0`, `future_leak=0.0`, `z/m_inv=0.0`, `trans=1093/546/544/3`).** **`fixed4`: `A_N pc03=0.2103 → A_Z=0.4158 / A_M=0.4006` (matches `IMU=0.4186`), while overall `A_N=0.6679` beats `A_Z/A_M=0.3711/0.3829` (`17/0/0`). Fixed 50/50 mix `A_w0.5=0.6818` beats `A_N` (`+0.0139`); oracle `A=0.7885`.** Priv `516 KiB/5 GiB`, pub `1.8 MiB/10 MB`. **STOP after PB-S1B.**
+
+## Prior PB-S1A status (COMPLETE_VERIFIED; preserved; superseded by PB-S1B)
 
 - **PB-S1A — Real-Data Asynchronous Training Degradation Audit:** WEAR `sbj_1..17` (`140` configs, `A–G`, zero `sbj_0`/sealed). Erratum records `578` reversed CIs in `PB_ASY1R_RESULTS.json` & `36` in report md (`sign_adjust()` bug). Freeze `8348ab6d...`; 2× A6000 `15592397_0/1` (`0:0`, `1.29/15.0` GPU-h, `5.03 GiB`); zero-import verifier **`6/6 PASSED`** (`fg_ep20=0.0`, `reversed_cis=0`, `boot=0.0`, `future_leak=0.0`). **Exact parity `A=R6`, `B=M4` (`diff=0.0` all 7 regimes).** **`B−A=-0.058322` (`2/0/15`); `C−B=+0.041885` (`15/0/2`, recovers `71.8%`, `fixed0 CE 1.0987 < A 1.1190`, beats `B` on ALL 7 regimes incl. `iid +0.0190`, `corr +0.0256`, `fix4 +0.0281`, `fix8 +0.0283`); 40ep (`F−B=+0.0018`, `G−C=-0.0087`) worsens CE; `D−B=+0.0124` at `fix0` but `-0.0214` at `iid`.** Private `347 MiB/8 GiB`. **STOP after PB-S1A.**
 

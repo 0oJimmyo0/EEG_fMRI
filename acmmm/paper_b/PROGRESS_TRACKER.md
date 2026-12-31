@@ -1,4 +1,14 @@
-# PROGRESS_TRACKER.md — ACM MM Paper B PB-S1A (COMPLETE_VERIFIED; STOP after PB-S1A)
+# PROGRESS_TRACKER.md — ACM MM Paper B PB-S1B (COMPLETE_VERIFIED; STOP after PB-S1B)
+**Stage:** PB-S1B stale visual interference & transition headroom (WEAR `sbj_1..17`, zero retraining, zero `sbj_0`/sealed).
+**Status:** **PB_S1B_COMPLETE_VERIFIED** (**S1A audit `5/5` muts, `255` replays `0.0`; verifier `7/7` + `6/6` muts**); freeze `edcdbcc1...`; `15593069` `0:0` (`0.631/8.0` GPU-h incl. failed/cancelled).
+| Task | Required work | Status | Evidence |
+|---|---|---|---|
+| 1. S1A repair | `140/140` sched/split, `255` replays, `10k` boot, `5` muts | COMPLETE | `0` mismatch, `max_f1_err=0.0`, `5/5` muts |
+| 2–4. Eval & headroom | `N/Z/M/S`, transitions, seg F1/edit, mixes, EMA, oracle | COMPLETE | `fix4 A_N pc03=0.2103 → A_Z=0.4158`; **`mix w0.5=0.6818`** |
+| 5. Verify & closeout | Zero-import verifier, report, push | COMPLETE | `7/7 PASSED`, `6/6` muts, `516 KiB` priv, `1.8 MiB` pub |
+
+---
+# PROGRESS_TRACKER.md — ACM MM Paper B PB-S1A (COMPLETE_VERIFIED; preserved; superseded by PB-S1B)
 **Stage:** PB-S1A real-data asynchronous training degradation audit (WEAR `sbj_1..17`, `140` configs, zero `sbj_0`/sealed).
 **Status:** **PB_S1A_COMPLETE_VERIFIED** (**`6/6 PASSED`**); freeze `8348ab6d...`; `15592397_0/1` `0:0` (`1.29/15.0` GPU-h).
 | Task | Required work | Status | Evidence |
