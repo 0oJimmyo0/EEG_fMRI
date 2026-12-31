@@ -50,34 +50,42 @@ IOUS = [0.10, 0.25, 0.50]
 
 
 def _forward_intervention(model: ArrivalGRUASY1, xi: torch.Tensor, xv: torch.Tensor, delays: np.ndarray, mode: str, chunk_size: int = 128):
-    """Exact N/Z/M/S intervention semantics; zero future/pending visual access in N/Z/M."""
+    """Exact N/Z/M/S intervention semantics; vectorized chunk index_add; zero future/pending visual access in N/Z/M."""
     T = int(xi.shape[0]); dev = xi.device
     dl = np.zeros(T, dtype=np.int64) if mode == "S" else np.asarray(delays, dtype=np.int64)
-    by_arr = [[] for _ in range(T)]
     if mode != "M":
-        for s in range(T):
-            ds = int(dl[s])
-            if 0 <= ds and s + ds < T:
-                by_arr[s + ds].append((s, ds))
+        s_all = np.arange(T, dtype=np.int64)
+        arr_all = s_all + dl
+        valid = (dl >= 0) & (arr_all < T)
+        s_v = s_all[valid]
+        a_v = arr_all[valid]
+        order = np.argsort(a_v, kind="mergesort")
+        a_sorted = a_v[order]
+        s_sorted = s_v[order]
+        d_sorted = (a_sorted - s_sorted).astype(np.float32)
     h = torch.zeros((1, 1, HIDDEN), dtype=torch.float32, device=dev)
     outs = []
     for a in range(0, T, chunk_size):
         b = min(T, a + chunk_size); L = b - a
         xe = model.inertial_proj(xi[a:b])
         v_agg = torch.zeros((L, HIDDEN), dtype=torch.float32, device=dev)
-        v_cnt = torch.zeros((L, 1), dtype=torch.float32, device=dev)
-        d_sum = torch.zeros((L, 1), dtype=torch.float32, device=dev)
+        v_cnt = torch.zeros((L,), dtype=torch.float32, device=dev)
+        d_sum = torch.zeros((L,), dtype=torch.float32, device=dev)
         if mode != "M":
-            for t in range(a, b):
-                evs = by_arr[t]
-                if not evs: continue
-                lt = t - a
+            lo = int(np.searchsorted(a_sorted, a, side="left"))
+            hi = int(np.searchsorted(a_sorted, b, side="left"))
+            if hi > lo:
+                t_idx = torch.as_tensor(a_sorted[lo:hi] - a, dtype=torch.long, device=dev)
                 if mode != "Z":
-                    idx = torch.tensor([s for s, _ in evs], dtype=torch.long, device=dev)
-                    v_agg[lt] = model.visual_proj(xv.index_select(0, idx)).sum(dim=0)
-                v_cnt[lt, 0] = float(len(evs))
-                d_sum[lt, 0] = float(np.mean([ds for _, ds in evs])) / 8.0
-        y, h = model.gru(torch.cat([xe, v_agg, v_cnt, d_sum], dim=-1).unsqueeze(1), h)
+                    o_idx = torch.as_tensor(s_sorted[lo:hi], dtype=torch.long, device=dev)
+                    v_emb = model.visual_proj(xv.index_select(0, o_idx))
+                    v_agg = v_agg.index_add(0, t_idx, v_emb)
+                ones = torch.ones((hi - lo,), dtype=torch.float32, device=dev)
+                v_cnt = v_cnt.index_add(0, t_idx, ones)
+                d_t = torch.as_tensor(d_sorted[lo:hi], dtype=torch.float32, device=dev)
+                d_sum = d_sum.index_add(0, t_idx, d_t)
+        mean_delay = torch.where(v_cnt > 0, d_sum / torch.clamp(v_cnt, min=1.0), torch.zeros_like(v_cnt)) / 8.0
+        y, h = model.gru(torch.cat([xe, v_agg, v_cnt.unsqueeze(-1), mean_delay.unsqueeze(-1)], dim=-1).unsqueeze(1), h)
         outs.append(model.classifier(y.squeeze(1)))
     return torch.cat(outs, dim=0)
 
