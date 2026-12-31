@@ -27,7 +27,7 @@ REF_DIR = os.path.join(A41A, "refs")
 COCO_DIR = os.path.join(A41A, "coco")
 
 VQA_EVAL_URL = "https://raw.githubusercontent.com/GT-Vision-Lab/VQA/a013f0043c1e2cdc995922dfe257f7149aa9af06/PythonEvaluationTools/vqaEvaluation/vqaEval.py"
-COCO_URL = "https://images.cocodataset.org/zips/train2014.zip"
+COCO_URL = "https://s3.amazonaws.com/images.cocodataset.org/zips/train2014.zip"
 SEEDS = [42, 1027, 3407, 67, 666]
 SPLIT_CFGS = {
     "B50": [("background", 0.50), ("candidate", 0.30), ("probe", 0.10), ("development", 0.10)],

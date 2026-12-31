@@ -380,3 +380,10 @@
 - **Split feasibility:** Giant component (`82,229 / 82,266 = 99.955%` imgs) → **`Policy A` infeasible**; **`Policy B` feasible** (`71.3K–72.5K` retained = `35.6–36.2%`, `0` overlap, `100%` `question_type` cov, `21.5–24.2%` norm-Q overlap). Local COCO/models: `0` (est. `~13.5 GiB` images).
 - **Verification:** `a4_0_verify.py` (`12.32s`, zero imports, **`7/7` exact corruptions rejected**).
 - **Artifacts:** `acmmm/paper_a/A4_0_{REPORT.md,FROZEN_PROTOCOL.json,RELATIONSHIP_SUPPORT.csv,SPLIT_FEASIBILITY.csv}`, `a4_0_{acquire_and_audit,verify}.py`, `receipts/A4_0_{ACQUIRE,AUDIT,VERIFY}_RECEIPT.json`.
+
+## A4-1A — VQA v2 Cohort Finalization & COCO `train2014` Acquisition (2026-12-31)
+- **Status:** `A4_1A_A40_ADDENDUM_VERIFIED` / `A4_1A_COHORT_VERIFIED` / `A4_1A_COCO_VERIFIED` / `A4_1A_VERIFY_PASS` (pre-execution freeze `7eba58d3ba3183138d45a299d5f09121fd2cb073`). CPU-only (`16 GiB / 40 GiB` private, `0` GPU/training/models/val/test/sealed). **STOP after A4-1A.**
+- **Addendum & cohort:** Pinned `vqaEval.py@a013f004` **`0 / 4,437,570`** diffs (`raw_overlap=93,047`, `ties=28,857`). **`B40` primary (seed `42`):** `82,783` imgs, `0` overlap, `qt_in_bg=1.0`, **`cand=7,980 / probe=1,979 / dev=1,991`** (vs `B50`: `7,825 / 884 / 916`).
+- **COCO `train2014.zip`:** Path-style S3 HTTPS (`13.51 GB`, CRC OK, **`82,783 / 82,783` matched & JPEG-decoded, `0` corrupt**).
+- **Verification:** `a4_1a_verify.py` (`2.91s`, zero imports, **`8/8` exact corruptions rejected**).
+- **Artifacts:** `acmmm/paper_a/A4_1A_{REPORT.md,FROZEN_PROTOCOL.json,SPLIT_COVERAGE.csv,ELIGIBILITY_SENSITIVITY.csv}`, `a4_1a_{run,verify}.py`, `receipts/A4_1A_{A40_ADDENDUM,COHORT,COCO,VERIFY}_RECEIPT.json`.

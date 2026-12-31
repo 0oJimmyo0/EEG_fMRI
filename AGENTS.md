@@ -415,3 +415,10 @@ Before editing or running experiments, read [pilot/SELF_AUDIT_PROTOCOL.md](pilot
 - **Inventory & eligibility:** `443,757` questions == annotations (`0` dup/missing/mismatch); `200,394` raw pairs (`51` dup → **`200,343` unique edges**, `0` bad join/same-img, `100%` identical norm Q). Disagreeing modal ans: `179,428` (`89.6%`). Eligible `≥5/7/9`: `140,835 / 98,323 / 58,272` (`123,375 / 88,184 / 53,866` disagreeing).
 - **Split feasibility:** Giant component (`82,229 / 82,266` imgs = **`99.955%`**) makes **`Policy A` infeasible** (`99.99%` pairs in 1 role). **`Policy B` (image-hash, discard crossing) feasible** (`71.3K–72.5K` retained = `35.6–36.2%`, `0` img/qid overlap, `100%` `question_type` coverage, `21.5–24.2%` exact norm-Q overlap).
 - **Verification:** `a4_0_verify.py` (`12.32s`, zero production imports, direct ZIP read, **`7/7` exact corruptions rejected**). **STOP after A4-0.**
+
+## A4-1A session maintenance note (2026-12-31)
+- Current stage: **Paper A A4-1A VQA v2 Training Cohort Finalization & COCO `train2014` Acquisition complete and verified — STOP AFTER A4-1A.** Pre-execution freeze `7eba58d3ba3183138d45a299d5f09121fd2cb073`. CPU-only (`16 GiB / 40 GiB` private, `0` GPU/training/models/val/test/sealed).
+- **`A4-0` addendum:** Pinned official `GT-Vision-Lab/VQA@a013f004` `vqaEval.py` (`SHA f08edfcad5be...`): **`0 / 4,437,570`** normalization diffs; `raw_overlap=93,047`, `ties=28,857`.
+- **Cohort (`B40` primary, seed `42`):** `82,783` imgs, `0` overlap, `qt_in_bg=1.000`; eligible pairs (`≥7/10`, uniq, diff): **`cand=7,980`, `probe=1,979`, `dev=1,991`** (vs `B50`: `7,825 / 884 / 916`).
+- **COCO `train2014.zip`:** Official path-style S3 HTTPS (`13,510,573,713` B, CRC OK, `0` dups, **`82,783 / 82,783` matched & JPEG-decoded, `0` corrupt**).
+- **Verification:** `a4_1a_verify.py` (`2.91s`, zero production imports, **`8/8` exact corruptions rejected**). **STOP after A4-1A.**
