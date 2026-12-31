@@ -112,9 +112,9 @@ def _load_labels(ann_db, p, T):
     out = np.zeros(T, dtype=np.int64)
     j = 0
     for i, m in enumerate(mids):
-        while j < len(ivs) and ivs[j][1] < m:
+        while j < len(ivs) and ivs[j][1] <= m:
             j += 1
-        if j < len(ivs) and ivs[j][0] <= m <= ivs[j][1]:
+        if j < len(ivs) and ivs[j][0] <= m < ivs[j][1]:
             out[i] = ivs[j][2]
     return out
 
@@ -156,14 +156,18 @@ def validate_bundle(bundle: dict, res: dict, pf1: dict, bidx: np.ndarray) -> dic
         sp = bundle["splits"][r]
         if ("sbj_0" in sp["train"]) or ("sbj_0" in sp["eval"]) or (set(sp["train"]) & set(sp["eval"])) or (set(sp["eval"]) != set(GROUPS[r])):
             reasons.append(f"split_membership_bad_rot{r}")
-    # 2. Check foreground labels & transition counts
+    # 2. Check foreground labels, class support & transition counts
     tc = {"BG_to_FG": 0, "FG_to_BG": 0, "FG_to_FG": 0}
+    cs = np.zeros(19, dtype=np.int64)
     for p, y in bundle["labels"].items():
+        cs += np.bincount(y, minlength=19)[:19]
         for c in (np.flatnonzero(y[1:] != y[:-1]) + 1):
             py, ny = int(y[c - 1]), int(y[c])
             tc["FG_to_FG" if (py > 0 and ny > 0) else ("BG_to_FG" if py == 0 else "FG_to_BG")] += 1
     if tc != res["transition_counts"]:
         reasons.append("transition_counts_mismatch")
+    if cs.tolist() != res["class_support"]:
+        reasons.append("class_support_mismatch")
     # 3. Check factorized logits, timestamps, checkpoint params & mixture weight parity against reference replay
     ref = bundle["ref_logits"]
     cur = bundle["cur_logits"]

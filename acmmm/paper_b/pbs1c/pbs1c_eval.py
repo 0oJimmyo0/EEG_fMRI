@@ -122,9 +122,9 @@ def load_labels_raw(ann_db: dict, participant: str, T: int) -> np.ndarray:
     labels = np.zeros(T, dtype=np.int64)
     j, n_iv = 0, len(intervals)
     for i, m in enumerate(midpoints):
-        while j < n_iv and intervals[j][1] < m:
+        while j < n_iv and intervals[j][1] <= m:
             j += 1
-        if j < n_iv and intervals[j][0] <= m <= intervals[j][1]:
+        if j < n_iv and intervals[j][0] <= m < intervals[j][1]:
             labels[i] = intervals[j][2]
     return labels
 
