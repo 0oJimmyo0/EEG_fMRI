@@ -366,3 +366,10 @@
 - **Provenance & full verification:** Standalone `a3_11d1_r_verify.py` (`SHA 4a04ef66...`) repaired D1 inline-heredoc receipt origin; verified ALL **`3,840/3,840`** ckpts (`logit_err=3.53e-5`, **`saved_metric_err=0.0`**, **`np_dev_acc_err=0.0`**, **`summary_40_err=0.0`**, `3` localized AUROC tie-swaps `|gap|≤1.55e-6`, `3` fit tie entries), **`12/12` non-self-copy corruptions rejected**. Historical D1 receipt preserved.
 - **`POST_FREEZE` geometry (`u480`):** `P`: `low=+1.0069, high=+1.1476, int=+0.1406`; `D`: `low=-0.6354, high=-0.7203, int=-0.0848`.
 - **Artifacts:** `acmmm/paper_a/A3_11D1_R_{REPORT.md,FROZEN_RULES.json,SUPP_GEOMETRY_CONTRASTS.csv,SUPP_BREAKDOWN_U480.csv,SUPP_METRICS_TRAJ.csv}`, `a3_11d1_r_verify.py`, `receipts/A3_11D1_R_VERIFY_RECEIPT.json`.
+
+## A3-11D2A — Independent Low-Rank Bilinear Learner (`BILL64`) + `D1-R` Addendum (2026-12-30)
+- **Status:** `A3_11D1_R_ADDENDUM_VERIFIED` / `A3_11D2A_RUN_COMPLETE` / `A3_11D2A_VERIFY_PASS` (pre-execution freeze `502953b1f4339ec7667946078ea664d3f34888e6`). **STOP after A3-11D2A. No D2B.**
+- **Task 0 (`D1-R` addendum):** `indep_E_err=0.0`, `3` tie flips pinpointed, `800` `C2C` + `960` `D0` rows bound, `rem_sum_err=0.0`.
+- **`BILL64` (`57,345` params, `inv_err=2.57e-5`):** `col_mismatch` replicates (`BASE P_u480=-0.4997`, `u80 AUC 0.840/0.924`). **`0/5` feasible at `u480`** (negative preserved): `CMD8`/`CMD8_NORM` flip early (`u20 +0.166/+0.265`, `u40 +0.033/+0.209`) then drift back by `u480` (`-0.315/-0.307`).
+- **Verification & resources:** ALL **`1,600/1,600`** ckpts pure-NumPy verified (`63.4s`, `logit=3.81e-5`, `saved=0.0`, `dev_acc=0.0`, `pref=0.0`, `8/8` corruptions). `220.3s` A6000 (SLURM `15592876`), `602 MiB` private.
+- **Artifacts:** `acmmm/paper_a/A3_11D2A_{REPORT.md,FROZEN_PROTOCOL.json,FEASIBILITY_TABLE.csv,PREF_TRAJ.csv,TRAJ_ALL_200.csv}`, `receipts/{A3_11D1_R_ADDENDUM,A3_11D2A_RUN,A3_11D2A_VERIFY}_RECEIPT.json`.
