@@ -373,3 +373,10 @@
 - **`BILL64` (`57,345` params, `inv_err=2.57e-5`):** `col_mismatch` replicates (`BASE P_u480=-0.4997`, `u80 AUC 0.840/0.924`). **`0/5` feasible at `u480`** (negative preserved): `CMD8`/`CMD8_NORM` flip early (`u20 +0.166/+0.265`, `u40 +0.033/+0.209`) then drift back by `u480` (`-0.315/-0.307`).
 - **Verification & resources:** ALL **`1,600/1,600`** ckpts pure-NumPy verified (`63.4s`, `logit=3.81e-5`, `saved=0.0`, `dev_acc=0.0`, `pref=0.0`, `8/8` corruptions). `220.3s` A6000 (SLURM `15592876`), `602 MiB` private.
 - **Artifacts:** `acmmm/paper_a/A3_11D2A_{REPORT.md,FROZEN_PROTOCOL.json,FEASIBILITY_TABLE.csv,PREF_TRAJ.csv,TRAJ_ALL_200.csv}`, `receipts/{A3_11D1_R_ADDENDUM,A3_11D2A_RUN,A3_11D2A_VERIFY}_RECEIPT.json`.
+
+## A4-0 — VQA v2 Metadata-Only Corrective-Transfer Feasibility Audit (2026-12-31)
+- **Status:** `A4_0_ACQUIRE_VERIFIED` / `A4_0_AUDIT_COMPLETE` / `A4_0_VERIFY_PASS` (pre-analysis freeze `2351a5930a533831d3d6a8458d30206f2d2a9d14`). CPU-only (`42 MiB` private, `0` GPU/images/models/val/test/sealed). **STOP after A4-0.**
+- **Inventory:** `443,757` Q==A; `200,394` raw pairs (**`51` dup** → **`200,343` unique edges**, `100%` same norm Q, `89.6%` disagreeing modal ans). Eligible `≥5/7/9`: `140,835 / 98,323 / 58,272` (`123,375 / 88,184 / 53,866` disagreeing).
+- **Split feasibility:** Giant component (`82,229 / 82,266 = 99.955%` imgs) → **`Policy A` infeasible**; **`Policy B` feasible** (`71.3K–72.5K` retained = `35.6–36.2%`, `0` overlap, `100%` `question_type` cov, `21.5–24.2%` norm-Q overlap). Local COCO/models: `0` (est. `~13.5 GiB` images).
+- **Verification:** `a4_0_verify.py` (`12.32s`, zero imports, **`7/7` exact corruptions rejected**).
+- **Artifacts:** `acmmm/paper_a/A4_0_{REPORT.md,FROZEN_PROTOCOL.json,RELATIONSHIP_SUPPORT.csv,SPLIT_FEASIBILITY.csv}`, `a4_0_{acquire_and_audit,verify}.py`, `receipts/A4_0_{ACQUIRE,AUDIT,VERIFY}_RECEIPT.json`.

@@ -88,14 +88,21 @@ def main() -> None:
     assert len(qs) == 443757 and len(anns) == 443757 and len(pairs) == 200394
     assert qset == aset and img_mm == 0
 
+    seen_e = set()
     edges = []
+    dup_raw = 0
     bad_joins = []
     for q1, q2 in pairs:
         q1, q2 = int(q1), int(q2)
+        ek = (min(q1, q2), max(q1, q2))
+        if ek in seen_e:
+            dup_raw += 1
+            continue
+        seen_e.add(ek)
         if q1 not in q_img or q2 not in q_img:
             bad_joins.append((q1, q2)); continue
-        edges.append((min(q1, q2), max(q1, q2)))
-    assert len(bad_joins) == 0 and len(edges) == len(set(edges))
+        edges.append(ek)
+    assert len(bad_joins) == 0 and dup_raw == int(audit_rcpt["inventory"]["dup_pairs"]) and len(edges) == int(audit_rcpt["inventory"]["n_unique_edges"])
 
     # Verify Policy A seed 42 from actual private manifest
     irA = {int(k): v for k, v in manifests["A_component"].items()}
