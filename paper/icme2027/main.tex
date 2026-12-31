@@ -25,8 +25,8 @@ Cross-modal EEG-to-fMRI translation, foundation models, linear probing, supervis
 \section{Introduction}
 \begin{figure*}[t]
 \centering
-\includegraphics[width=\textwidth]{figures/fig1_questions_r23c.pdf}
-\caption{Three-question overview. (A) With $B=360$, designs trade participant count against observations each ($N_3$: $3\times120$; $N_6$: $6\times60$; $N_9$: $9\times40$; one bar per participant). On ds007216 quasi-rest ($n=13$), 30 inner-CV seeds give conflicting high-support winners: 20 $N_6$ and 5 $N_9$ above a retrospective 95\% cutoff (5 $N_6$ below); the historical fixed-design bootstrap (91.3\% $N_9$) is separate. (B) Shifting target timing leaves prediction energy unchanged; original and shifted targets share fixed predictions and a time axis, and restricted shifts attenuate correlation while historical $D$ rises. (C) In retrospective NeuroBOLT discovery ($n=12$; $B=1440$), Adaptive CV and matched-df pass usefulness at $N_3$/$N_6$/$N_9$ but prefer $N_9$ and $N_6$ (max regret 0.773\%; no external validation). A--B and C use different cohorts.}
+\includegraphics[width=\textwidth]{figures/fig1_mechanism_r24_final.pdf}
+\caption{How we test whether linear probes can guide data allocation. (A) On ds007216, we distribute 360 paired observations across 3, 6, or 9 training participants and evaluate on 13 held-out participants. We vary sampling windows or inner-CV seeds to test stability and bootstrap held-out participants to measure support within a fixed design. (B) Circular shifts of the fMRI target preserve prediction energy and target variance while changing temporal alignment. Averaging over all shifts cancels the covariance term. (C) Readouts $a$ and $b$ disagree when they prefer different allocations. A strict reversal also requires opposite signs for their $N_3$-to-$N_9$ gains. We check whether both readouts pass the usefulness criteria at every allocation and quantify the relative cost of following the other readout's choice.}
 \label{fig:mechanism}
 \end{figure*}
 
