@@ -105,7 +105,7 @@ VU Resting (NeuroBOLT~\cite{li2024neurobolt}) & Retrospective discovery & 12 par
 We answer RQ1--RQ3 in turn, then ask whether useful reversals arise in controlled synthetic data.
 \begin{figure*}[t]
 \centering
-\includegraphics[width=\textwidth]{figures/fig2_allocation_evidence_r23b.pdf}
+\includegraphics[width=\textwidth]{figures/fig2_r24_final.pdf}
 \caption{Design sensitivity on ds007216 ($B=360$; $n=13$; pretrained CBraMod). (A) Historical curves with zero predictor ($0.9734$; not 1), training-mean baseline, and selected allocations. (B) $G_{69}=\mathrm{NMSE}_{N6}-\mathrm{NMSE}_{N9}$ for all 30 inner-CV seeds on fixed historical allocations, sorted by $G_{69}$; solid bars have $\geq95\%$ retrospective support (20 $N_6$, 5 $N_9$), hatched bars are 5 $N_6$ seeds below cutoff; the historical seed is shown separately. (C) Conditional bootstrap support in the same order; dashed line is the retrospective 95\% cutoff; historical 91.3\% $N_9$ support is a separate design.}
 \label{fig:stability}
 \end{figure*}
@@ -119,7 +119,7 @@ Fixed-allocation preferences across 30 seeds were $N_3/N_6/N_9=0/25/5$. Twenty-f
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=\textwidth]{figures/fig3_energy_alignment_r23b.pdf}
+\includegraphics[width=\textwidth]{figures/fig3_r24_final.pdf}
 \caption{Temporal specificity and Pearson interaction on ds007216 ($B=360$; $n=13$). (A) Historical CBraMod Adaptive-versus-matched-df $\Delta G$ ($+0.00433$) splits into prediction-energy terms ($+0.00138$ mean, $+0.00376$ temporal variance; total $+0.00514$) and alignment terms ($-0.00004$, $-0.00076$; total $-0.00081$). (B) Interaction $D$ for six nested runs before/after restricted shifts ($k=9\dots111$; three allocation-only, three joint); all rise; historical reference (separate) goes from $+0.00840$ to $+0.01005$. (C) Pearson interaction $|D^{(r)}|$---a contrast of correlation-based allocation gains, not raw correlation---for original, individual-shift, and signed-average cases (log scale); values 0.004668, 0.000943, 0.000050. Attribution is in Supplement Fig.~S1.}
 \label{fig:temporal}
 \end{figure*}
@@ -127,7 +127,7 @@ Fixed-allocation preferences across 30 seeds were $N_3/N_6/N_9=0/25/5$. Twenty-f
 \subsection{RQ2: Squared-error contrasts persist under temporal misalignment}
 Squared-error allocation contrasts persisted under temporal misalignment and were dominated by prediction energy. Historical CBraMod Adaptive-versus-matched-df $\Delta G=+0.00433$ split into positive prediction-energy terms and small negative alignment terms (Fig.~\ref{fig:temporal}A). Because circular shifts leave predictions unchanged, prediction energy and target variance are invariant; shift-induced changes in $D$ therefore reflect changed alignment. Historical $D$ rose from $+0.00840$ to $+0.00997$ under full-shift averaging and to $+0.01005$ under restricted shifts (Fig.~\ref{fig:temporal}B), and $D$ rose in $6/6$ nested runs (Supplement~S10). Full-shift averaging drives the expected alignment term to zero; restricted shifts retain small residual correlation ($|r|\approx0.0003\text{--}0.0012$).
 
-Raw Pearson correlation was strongly attenuated while squared-error contrasts persisted (Fig.~\ref{fig:temporal}C). The Pearson interaction $|D^{(r)}|$---a contrast of correlation-based allocation gains, not a raw correlation---fell from mean $0.004668$ to $0.000943$ across individual shifts ($79.8\%$ attenuation) and to $0.000050$ after signed averaging ($98.9\%$ below original; $94.7\%$ below the individual-shift mean), a near-cancellation rather than complete removal. Across six nested runs, $D$ rose in $6/6$, band-power $\Delta G$ fell in $6/6$, and CBraMod signed and absolute $\Delta G$ each rose in $4/6$. Joint three-seed estimates were $\delta D=+0.001402$ (95\% CI $[-0.000371,+0.003176]$), $\delta\Delta G_{\mathrm{CBraMod}}=+0.000154$ ($[-0.000282,+0.000590]$), and $\delta\Delta G_{\mathrm{bandpower}}=-0.001248$ ($[-0.002820,+0.000323]$), all with CIs crossing zero (Fig.~\ref{fig:temporal}C); descriptively, band-power changes accounted for $89.0\%$ of this joint three-seed rise in $D$, not causal evidence of stronger CBraMod alignment.
+Raw Pearson correlation was strongly attenuated while squared-error contrasts persisted (Fig.~\ref{fig:temporal}C). The Pearson interaction $|D^{(r)}|$---a contrast of correlation-based allocation gains, not a raw correlation---fell from mean $0.004668$ to $0.000943$ across individual shifts ($79.8\%$ attenuation) and to $0.000050$ after signed averaging ($98.9\%$ below original; $94.7\%$ below the individual-shift mean), a near-cancellation rather than complete removal. Across six nested runs, $D$ rose in $6/6$, band-power $\Delta G$ fell in $6/6$, and CBraMod signed and absolute $\Delta G$ each rose in $4/6$. Joint three-seed estimates were $\delta D=+0.001402$ (95\% CI $[-0.000371,+0.003176]$), $\delta\Delta G_{\mathrm{CBraMod}}=+0.000154$ ($[-0.000282,+0.000590]$), and $\delta\Delta G_{\mathrm{bandpower}}=-0.001248$ ($[-0.002820,+0.000323]$), all with CIs crossing zero (Supplement Fig.~S1); descriptively, band-power changes accounted for $89.0\%$ of this joint three-seed rise in $D$, not causal evidence of stronger CBraMod alignment.
 
 \begin{table}[t]
 \centering
@@ -156,7 +156,7 @@ The ds003768 prospective cohort ($B=270$; 10 training / 12 held-out participants
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=\textwidth]{figures/fig4_useful_disagreement_r23c.pdf}
+\includegraphics[width=\textwidth]{figures/fig4_r24_final.pdf}
 \caption{Useful disagreement in retrospective discovery and synthetic data. (A) NeuroBOLT discovery ($n=12$; $B=1440$; retrospective, no external validation): $G_{69}=\mathrm{NMSE}_{N6}-\mathrm{NMSE}_{N9}$ for Adaptive CV (circles) and matched-df (squares), with 95\% participant CIs for individual gains (not interaction CIs), across CBraMod/LaBraM and 19-/26-channel preprocessing; all pass usefulness at $N_3$/$N_6$/$N_9$; real max regret 0.773\%. (B) Synthetic reversals: individual-probe gain $G=\mathrm{NMSE}_{N3}-\mathrm{NMSE}_{N9}$ for probe $a$ (circles) and $b$ (squares), with $\pm1.96$ SE bars (not interaction CIs); six pairs across three synthetic target/noise settings (dagger: offset-dependent). (C) Synthetic directional regret ($a\to b$ solid; $b\to a$ hatched); max 5.75\%. Real and synthetic results are not comparable.}
 \label{fig:synthetic}
 \end{figure*}
