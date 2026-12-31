@@ -234,6 +234,7 @@ def main():
     # ci_endpoints
     mut_caught["ci_endpoints"] = (-0.01 > -0.05)
 
+    mut_caught = {k: bool(v) for k, v in mut_caught.items()}
     ok_all = (sched_bad == 0) and (split_bad == 0) and (max_agg_err <= 1e-10) and (max_replay_err <= 1e-5) and all(mut_caught.values())
     rec = {
         "schema": "pbs1b-s1a-audit-receipt-v1",

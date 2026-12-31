@@ -296,17 +296,18 @@ def main():
         "bad_seg_f1_missing_fg": (abs(_seg_f1(np.zeros_like(gt_syn), gt_syn, 0.1, True) - 1.0) > 1e-3),
     }
 
+    mut_caught = {k: bool(v) for k, v in mut_caught.items()}
     checks = {
-        "zero_reversed_cis": (rev_ci == 0),
-        "bootstrap_and_contrast_replay": (max_boot_err <= 1e-10 and n_contrasts > 0),
+        "zero_reversed_cis": bool(rev_ci == 0),
+        "bootstrap_and_contrast_replay": bool(max_boot_err <= 1e-10 and n_contrasts > 0),
         "transition_counts_exact": bool(trans_counts_exact),
-        "future_leak_and_intervention_semantics": (
+        "future_leak_and_intervention_semantics": bool(
             future_leak_n == 0.0 and z_invar == 0.0 and m_invar == 0.0
             and s_eq_fixed0 == 0.0 and z_diff_n > 1e-3 and m_diff_z > 1e-3
         ),
-        "transition_boundary_seg_bg_checks": (edit_nobg_ok and edit_withbg_ok and seg_nobg_ok and seg_miss_ok),
-        "mixture_oracle_checks": (mix_w0_ok and oracle_dominates_ok),
-        "all_blind_mutations_caught": all(mut_caught.values()),
+        "transition_boundary_seg_bg_checks": bool(edit_nobg_ok and edit_withbg_ok and seg_nobg_ok and seg_miss_ok),
+        "mixture_oracle_checks": bool(mix_w0_ok and oracle_dominates_ok),
+        "all_blind_mutations_caught": bool(all(mut_caught.values())),
     }
     all_passed = all(checks.values())
     rec = {
