@@ -1,0 +1,61 @@
+{
+  "schema": "pbs1a-protocol-frozen-v1",
+  "stage": "PB-S1A",
+  "title": "Real-Data Asynchronous Training Degradation Audit",
+  "classification": "RETROSPECTIVE_DEVELOPMENT_DESCRIPTIVE_ONLY",
+  "base_head": "7d63ffea16ec82d4965190008237d9437847d7c0",
+  "branch": "codex/acmmm-robust-fusion",
+  "dataset": "WEAR sbj_1..17 (development cohort only; zero sbj_0/sealed access)",
+  "architecture": {
+    "class": "ArrivalGRUASY1(delay_conditioned=True) (M4/R6 exact parity)",
+    "parameter_count": 491155,
+    "hidden_dim": 128,
+    "num_classes": 19,
+    "optimizer": {"type": "AdamW", "lr": 0.001, "weight_decay": 0.0001, "foreach": false},
+    "chunk_size": 128,
+    "grad_clip_norm": 1.0,
+    "checkpoint_selection": "final checkpoint without selection"
+  },
+  "rotations": [0, 1, 2, 3],
+  "seeds": [42, 1027, 3407, 67, 666],
+  "arms": {
+    "A": {"schedule": "zero delay", "epochs": 20},
+    "B": {"schedule": "IID integer Uniform[0,8]", "epochs": 20, "rng_key": "[9100,seed,rotation,epoch,pnum]"},
+    "C": {"schedule": "seq-level 50% zero else B", "epochs": 20, "coin_rng_key": "[9300,seed,rotation,epoch,pnum]"},
+    "D": {"schedule": "one constant Uniform[0,8] per sequence", "epochs": 20, "rng_key": "[9400,seed,rotation,epoch,pnum]"},
+    "E": {"schedule": "seq-level 50% zero else one constant Uniform[1,8] per sequence", "epochs": 20, "coin_rng_key": "[9300,...]", "val_rng_key": "[9500,...]"},
+    "F": {"schedule": "B for 40 epochs (ep 1..20 exact B snapshot)", "epochs": 40},
+    "G": {"schedule": "C for 40 epochs (ep 1..20 exact C snapshot)", "epochs": 40}
+  },
+  "total_configurations": 140,
+  "historical_reuse_policy": "retrain all 140 cleanly with matched initialization/ordering/RNG; explicitly audit parity of newly trained A vs historical R6 and B vs historical M4",
+  "sequence_semantics": "complete participant sequence per epoch; never redraw sequence-level choices at chunk boundaries; preserve pending arrivals and original timestamp semantics",
+  "evaluation_regimes": ["fixed0", "fixed1", "fixed2", "fixed4", "fixed8", "iid_uniform_0_8", "correlated_0_8"],
+  "metrics": [
+    "macro_f1_19", "foreground_macro_f1_18", "accuracy", "ce",
+    "transition_f1", "transition_accuracy", "transition_ce", "transition_n_rows",
+    "post_change_0_3_accuracy", "post_change_0_3_n_rows"
+  ],
+  "primary_contrasts": ["B-A", "C-B", "D-B", "E-C", "F-B", "G-C"],
+  "secondary_contrasts": ["E-D", "G-F"],
+  "bootstrap": {
+    "unit": "participant (n=17)",
+    "aggregation": "average seed metrics within participant first",
+    "draws": 10000,
+    "seed": 42,
+    "ordering": "strictly ci95_low <= ci95_high guaranteed"
+  },
+  "resource_caps": {
+    "partition": "batch_gpu",
+    "account": "neurogroup_acc",
+    "max_gpus": 2,
+    "gpu_type": "A6000",
+    "gpu_h": 15.0,
+    "cpu_core_h": 40.0,
+    "ram_gib_per_job": 32.0,
+    "new_private_gib": 8.0,
+    "public_mb": 10.0,
+    "downloads": 0,
+    "installs": 0
+  }
+}
