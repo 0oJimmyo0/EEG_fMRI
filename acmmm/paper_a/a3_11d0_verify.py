@@ -201,8 +201,10 @@ def main() -> None:
     assert int(fit_mask.sum()) == 4800 and int((fit_mask & dev_mask).sum()) == 0
 
     A_raw, V_raw = fb5["audio_4bin"].astype(np.float32), fb5["video_mean"].astype(np.float32)
-    A_base = (((A_raw - pre["a_mu"]) / pre["a_sd"]).astype(np.float64) @ pre["pca_vt128"].T).astype(np.float32)
-    V_base = ((V_raw - pre["v_mu"]) / pre["v_sd"]).astype(np.float32)
+    A_base64 = (((A_raw - pre["a_mu"]) / pre["a_sd"]).astype(np.float64) @ pre["pca_vt128"].T).astype(np.float64)
+    V_base64 = ((V_raw - pre["v_mu"]) / pre["v_sd"]).astype(np.float64)
+    A_base = A_base64.astype(np.float32)
+    V_base = V_base64.astype(np.float32)
 
     # Independently rebuild cmd/col subspaces and verify match (up to column sign flips!)
     cmd_fit = np.array([raw_media[(s, c)]["cmd"] for s, c in zip(spks_arr[fit_mask], codes_arr[fit_mask])])
@@ -210,8 +212,8 @@ def main() -> None:
     spk_fit = spks_arr[fit_mask]
     basis_errs = {}
     for mod, Xb, attr, classes in (
-        ("a", A_base, "cmd", CMD_CLASSES), ("a", A_base, "col", COL_CLASSES),
-        ("v", V_base, "cmd", CMD_CLASSES), ("v", V_base, "col", COL_CLASSES),
+        ("a", A_base64, "cmd", CMD_CLASSES), ("a", A_base64, "col", COL_CLASSES),
+        ("v", V_base64, "cmd", CMD_CLASSES), ("v", V_base64, "col", COL_CLASSES),
     ):
         U_re = fit_subspace_indep(Xb[fit_mask], spk_fit, cmd_fit if attr == "cmd" else col_fit, classes)
         U_sv = sub[f"U_{mod}_{attr}"]
