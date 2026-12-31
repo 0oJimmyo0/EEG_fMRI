@@ -1,0 +1,41 @@
+{
+  "schema_version": "paper_a_a4_1b_frozen_protocol_v1",
+  "status": "FROZEN_BEFORE_A4_1B_OUTCOMES",
+  "classification": "REAL_VQA_V2_FROZEN_CLIP_BASELINE_AND_CORRECTION_DIAGNOSTICS",
+  "date": "2026-12-31",
+  "branch": "codex/acmmm-audit",
+  "starting_head": "d6c8dc02e788ec07f9fff44ff0f9256da924afc2",
+  "split": {"cfg": "B40", "seed": 42},
+  "init_seeds": [42, 1027, 3407, 67, 666],
+  "clip": {
+    "repo": "https://github.com/openai/CLIP",
+    "commit": "d05afc436d78f1c48dc0dbf8e5980a9d471f35f6",
+    "arch": "ViT-B/16",
+    "checkpoint_sha256": "5806e77cd80f8b59890b7e101eabd078d9fb84e6937f9e85e4ecb61988df416f",
+    "missing_env_deps": ["clip (loaded via pinned clone sys.path)", "ftfy (documented identity shim for ASCII; non-ASCII count audited)"]
+  },
+  "training": {
+    "role": "background ONLY (zero complementary metadata, candidate/probe/dev labels)",
+    "vocab": "top-3000 normalized modal answers from background only (freq desc, lexical asc)",
+    "targets": "10-annotator VQA soft consensus: 0/1/2/3/>=4 -> 0/0.3/0.6/0.9/1.0",
+    "heads": ["QONLY", "IONLY", "ADD", "MUL"],
+    "loss": "BCEWithLogits summed over 3000 classes, mean over examples",
+    "optimizer": {"name": "AdamW", "lr": 0.001, "weight_decay": 0.0001},
+    "batch_size": 256,
+    "precision": "FP32",
+    "epochs": 10,
+    "checkpoints": [1, 2, 4, 6, 8, 10],
+    "primary_epoch": 10,
+    "total_runs": 20,
+    "total_checkpoints": 120
+  },
+  "evaluation_roles": ["background", "candidate", "probe"],
+  "development_role_status": "UNOPENED_SEALED",
+  "caps": {
+    "max_gpus": 1,
+    "max_gpu_hours": 6.0,
+    "max_cpu_core_hours": 40.0,
+    "max_additional_private_gib": 12.0,
+    "no_val_test_no_grid_sealed_no_b50_no_backbone_training": true
+  }
+}
