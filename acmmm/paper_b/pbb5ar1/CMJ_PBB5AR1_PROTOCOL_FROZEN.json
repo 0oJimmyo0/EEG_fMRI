@@ -1,0 +1,52 @@
+{
+  "schema": "pbb5ar1-protocol-frozen-v1",
+  "stage": "PB-B5A-R1",
+  "title": "Candidate 2 Failure Identification and Predictive Motion-Prior Feasibility",
+  "classification": "RETROSPECTIVE_DIAGNOSTIC_NO_U02_NO_SEALED_CPU_ONLY",
+  "base_head": "2be653e9e9d908656320c745ecf1f28f8166487d",
+  "branch": "codex/acmmm-robust-fusion",
+  "b4a_b5a_sha256": {
+    "anchor_representations.npz": "80a66664a2f1d2bc1abffccda5c3c7d3729eb469fe66c2edf278495010df3a9b",
+    "task1_frozen_maps.npz": "c61771f366bc4602b781bda2a61a3ce7cf378a1251fb6101bf8243f66ee85cdc",
+    "frozen_priors.npz": "checked_at_runtime",
+    "budget_orders.npz": "checked_at_runtime"
+  },
+  "data_scope": {
+    "source_visual_users": ["U0101", "U0102", "U0104"],
+    "anchor_users": ["U0109", "U0111"],
+    "outer_folds": [["U0109", "U0111"], ["U0111", "U0109"]],
+    "primary_endpoint": "3s masked 12D displacement",
+    "diagnostic_secondary": "1s masked 12D displacement (same anchor obs & causal 3s context)",
+    "u02_access": false,
+    "sealed_access": false,
+    "gpu": 0,
+    "downloads": 0,
+    "installs": 0
+  },
+  "grids": {
+    "tau": [0.0, 0.25, 0.5, 0.75, 0.9, 0.99],
+    "alpha": [1.0, 10.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0, "inf"],
+    "pca_hist": [1, 2, 4, 8, 12],
+    "pca_exp": [1, 2, 4, 8, 12, 24, 48, 80, 160],
+    "budgets": [64, 256, 1024, "full"],
+    "seeds": [42, 1027, 3407, 67, 666]
+  },
+  "repairs_and_tasks": {
+    "task1": "Reproduce B5A curves/orders; repair F_anchor_cov to inner-fold-only; both PCA grids; audit 1024 seed666 & matched random rotations",
+    "task2": "Full alpha x tau inner/outer surfaces; train-selected, fixed-tau train-alpha, outer oracle (descriptive), common-fixed oracle (descriptive); persistence & mean baselines",
+    "task3": "Source-only nested OOF V0_pose & V2_history; S_total, S_pred, S_pose, S_dynamic, S_error on identical complete source support; diag & 5-seed rand rot for S_pred/S_dynamic",
+    "task4": "1s vs 3s future displacement on matched anchor obs & causal context; horizon-specific visual priors; within-worker session-LOSO vs cross-worker on matched eval sessions & training counts",
+    "task5": "Stratified paired 30s block bootstrap B=1000 (seed 2026), averaging seed losses before resampling; blind zero-import verifier reselecting alpha/tau from inner data + 7 mutations"
+  },
+  "tolerances": {
+    "spectral_coupled_and_tau0_parity": 1e-10,
+    "prediction_replay": 1e-8
+  },
+  "resource_caps": {
+    "cpu_core_h": 40.0,
+    "ram_gib_per_job": 32.0,
+    "private_gib": 8.0,
+    "public_mb": 10.0,
+    "gpu": 0
+  }
+}
