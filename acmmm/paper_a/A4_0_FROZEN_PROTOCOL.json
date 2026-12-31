@@ -1,0 +1,44 @@
+{
+  "schema_version": "paper_a_a4_0_frozen_protocol_v1",
+  "status": "FROZEN_BEFORE_A4_0_DATA_ANALYSIS",
+  "classification": "METADATA_ONLY_FEASIBILITY_AUDIT",
+  "date": "2026-12-31",
+  "branch": "codex/acmmm-audit",
+  "starting_head": "26f69f4883e666f68bdc3ddc47065b26d63e2a83",
+  "seeds": [42, 1027, 3407, 67, 666],
+  "authorized_urls": [
+    "https://cvmlp.s3.amazonaws.com/vqa/mscoco/vqa/v2_Questions_Train_mscoco.zip",
+    "https://cvmlp.s3.amazonaws.com/vqa/mscoco/vqa/v2_Annotations_Train_mscoco.zip",
+    "https://cvmlp.s3.amazonaws.com/vqa/mscoco/vqa/v2_Complementary_Pairs_Train_mscoco.zip"
+  ],
+  "expected_counts": {
+    "train_questions": 443757,
+    "train_complementary_pairs": 200394
+  },
+  "target_role_fractions": {
+    "background": 0.50,
+    "candidate": 0.30,
+    "probe": 0.10,
+    "development": 0.10
+  },
+  "agreement_thresholds": [5, 7, 9],
+  "split_policies": [
+    "A_whole_connected_component",
+    "B_image_hash_discard_crossing"
+  ],
+  "required_mutation_reasons": [
+    "BROKEN_JOIN",
+    "SWAPPED_IDS",
+    "DUPLICATE_EDGE",
+    "ANSWER_CORRUPTION",
+    "IMAGE_LEAKAGE",
+    "CROSSING_EDGE",
+    "ALTERED_SUMMARY"
+  ],
+  "caps": {
+    "gpu": 0,
+    "max_cpu_core_hours": 10.0,
+    "max_additional_private_gib": 8.0,
+    "no_images_no_models_no_val_test_no_sealed": true
+  }
+}
