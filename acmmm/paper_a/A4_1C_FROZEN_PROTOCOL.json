@@ -1,0 +1,54 @@
+{
+  "schema_version": "paper_a_a4_1c_frozen_protocol_v1",
+  "stage": "A4-1C",
+  "date": "2026-12-31",
+  "branch": "codex/acmmm-audit",
+  "starting_head": "14daf656e950ab2a9b7f9f52260184f4f53146ec",
+  "split": "B40_seed42",
+  "init_seeds": [42, 1027, 3407, 67, 666],
+  "subset_draws": [0, 1, 2],
+  "primary_budget_pairs": 128,
+  "tie_tol": 1e-6,
+  "max_abs_smd": 0.10,
+  "authorized_roles": ["background", "candidate", "probe"],
+  "sealed_roles": ["development"],
+  "decomposition": {
+    "canonical_pair_order": "q1 < q2",
+    "d1": "s(v1,q,y1) - s(v1,q,y2)",
+    "d2": "s(v2,q,y1) - s(v2,q,y2)",
+    "R": "(d1 - d2) / 2",
+    "B": "(d1 + d2) / 2",
+    "bidir_ranking_equiv": "R > |B| + tol",
+    "category_priority": ["MASTERED", "COMPETITOR", "OVERRIDE", "REVERSE", "NEUTRAL"]
+  },
+  "primary_eligible_pool": "both answer_type=='yes/no', modal answers {yes,no}, both in vocab, same top1 pred, exactly one correct endpoint",
+  "matching": {
+    "exact_strata": ["pred_word", "question_type"],
+    "method": "within-stratum exact minimum-cost linear_sum_assignment without replacement",
+    "covariates": ["ep10_mean_endpoint_bce", "abs_B", "log1p_bg_norm_q_freq"],
+    "standardization": "pooled eligible OVERRIDE u REVERSE SD; omit zero-variance covariates",
+    "within_subset_image_disjoint": true,
+    "no_adaptive_relaxation": true
+  },
+  "arms": {
+    "deterministic_per_seed": ["REPLAY", "Y-LOSS"],
+    "stochastic_3_draws_per_seed": ["Y-RANDOM", "Y-OVERRIDE", "Y-REVERSE", "Y-MATCH-O", "Y-MATCH-R"],
+    "total_runs": 85
+  },
+  "training": {
+    "init_ckpt": "A4-1B MUL epoch10 per seed",
+    "optimizer": "fresh AdamW(lr=1e-4, weight_decay=1e-4), FP32",
+    "updates": 160,
+    "save_updates": [0, 10, 20, 40, 80, 160],
+    "primary_update": 80,
+    "batch_corrective_pairs": 32,
+    "batch_background_questions": 64,
+    "replay_batch_background_questions": 128,
+    "loss": "0.5 * mean_endpoint_BCE_sum_vocab + 0.5 * mean_background_BCE_sum_vocab"
+  },
+  "evaluation": {
+    "primary_probe": "yes/no eligible probe pairs",
+    "secondary_probe": "all-type eligible probe pairs",
+    "primary_contrast": "Y-MATCH-O minus Y-MATCH-R yes/no probe pair gain at u80 (draws averaged within seed)"
+  }
+}
