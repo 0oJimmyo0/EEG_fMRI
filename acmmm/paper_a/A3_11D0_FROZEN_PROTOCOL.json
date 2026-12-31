@@ -1,0 +1,42 @@
+{
+  "schema_version": "paper_a_a3_11d0_frozen_protocol_v1",
+  "status": "FROZEN_BEFORE_A3_11D0_OUTCOMES",
+  "classification": "EXPLORATORY_PRIVILEGED_MECHANISM_INTERVENTION",
+  "date": "2026-12-30",
+  "branch": "codex/acmmm-audit",
+  "starting_head": "bd720182a382fa0120e1c9ca25ac4cce25021277",
+  "preserve_c0_and_historical": true,
+  "seeds": [42, 1027, 3407, 67, 666],
+  "rand_basis_seed": 202701,
+  "scope": "Existing B600 fit (20 spks, 4,800 unique recordings) and unchanged 3 dev speakers (s13, s18, s28). ZERO sealed access, downloads, or feature extraction.",
+  "privileged_annotation_use": "Fit-only command/color word annotations are used strictly to estimate speaker-centered 3D attribute subspaces U on the 4,800 B600 fitting recordings. No dev data enter basis estimation. Applied identically as a fixed invertible linear map X' = X + (gamma-1)(XU)U^T before training.",
+  "arms": {
+    "BASE": {"attr": "none", "gamma": 1.0},
+    "CMD2": {"attr": "cmd", "gamma": 2.0},
+    "CMD4": {"attr": "cmd", "gamma": 4.0},
+    "CMD8": {"attr": "cmd", "gamma": 8.0},
+    "COL4": {"attr": "col", "gamma": 4.0},
+    "RAND4": {"attr": "rand_cmd_rank", "gamma": 4.0, "seed": 202701}
+  },
+  "regimes": ["alpha0", "k600_a0.5"],
+  "targets": ["cmd_mismatch", "col_mismatch"],
+  "directions": ["q0_bg_q1_dist", "q1_bg_q0_dist"],
+  "total_runs": 240,
+  "updates": 480,
+  "record_steps": [20, 40, 80, 120, 160, 240, 320, 480],
+  "total_checkpoints": 1920,
+  "feasibility_criteria": {
+    "pref_u480_min": 0.20,
+    "pref_u480_both_directions_gt_0": true,
+    "alpha0_u480_dev_bg_acc_both_targets_min": 0.75,
+    "bal_u80_dev_dist_auroc_both_targets_min": 0.80,
+    "bal_u80_dev_dist_auroc_max_drop_vs_base": 0.05
+  },
+  "caps": {
+    "max_gpus": 1,
+    "max_gpu_hours": 5.0,
+    "max_cpu_core_hours": 40.0,
+    "max_private_gib": 8.0,
+    "no_sealed_access": true
+  }
+}
