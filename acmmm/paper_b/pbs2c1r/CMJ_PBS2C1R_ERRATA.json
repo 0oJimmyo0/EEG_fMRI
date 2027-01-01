@@ -1,0 +1,13 @@
+{
+  "schema": "pbs2c1r-errata-v1",
+  "target": "acmmm/paper_b/pbs2c1/pbs2c1_standalone_verify.py",
+  "historical_files_preserved": true,
+  "shortcomings_identified": [
+    "Previous verifier only checked row-sum normalization of reconstructed memory outputs rather than comparing reconstructed predictions and metrics directly against saved production pbs2c1/eval/*.json outputs.",
+    "Previous verifier only reconstructed policy_fit selection for method C (sel_f1) on rot0 seed42 rather than all deployable methods (A, A_eff, B, C, D, E, F, G) and all three objectives (sel_f1, sel_seg50, sel_early_constrained) across all four rotations.",
+    "Previous verifier checked bootstrap CIs only on macro_f1_19 using cached part_scores.json rather than recomputing full participant-first aggregation, paired contrasts, CIs, and W/T/L directly from raw pbs2c1/eval/*.json files including temporal/transition metrics.",
+    "Previous verifier did not re-parse wear_split_1.json annotations or run checkpoint forward passes to independently verify saved replay labels and model predictions.",
+    "Previous verifier injected scalar/boolean flags for several mutation checks instead of mutating real artifact copies and recomputing checks inside validate_bundle()."
+  ],
+  "remediation": "All five shortcomings repaired in acmmm/paper_b/pbs2c1r/pbs2c1r_standalone_verify.py with zero production imports, full real-artifact recomputation, and genuine artifact-copy mutations routed through validate_bundle()."
+}

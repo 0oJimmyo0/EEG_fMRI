@@ -1,4 +1,15 @@
-# PROGRESS_TRACKER.md — ACM MM Paper B PB-S2C1 (COMPLETE_VERIFIED; STOP after PB-S2C1)
+# PROGRESS_TRACKER.md — ACM MM Paper B PB-S2C1-R + PB-S2D0 (COMPLETE_VERIFIED; STOP after PB-S2D0)
+**Stage:** PB-S2C1-R verification repair + PB-S2D0 temporal evidence valuation feasibility (WEAR `sbj_1..17`, `20` configs, `7` regimes, zero `sbj_0`/sealed/backbone retraining).
+**Status:** **COMPLETE_VERIFIED** (S2C1-R `1,149` replays `<=5.67e-09`, `boot=0.0`, `8/8` muts; S2D0 `all_passed: true`, `max_f1_err=0.0`, `boot=0.0`, `7/7` muts); S2D0 freeze `e5bc279c...`, fix `69f718a`; `15602773_0/1` `0:0` (`0.2869/12.0` GPU-h incl. failed).
+| Task | Required work | Status | Evidence |
+|---|---|---|---|
+| 1. PB-S2C1-R | Errata, full replay, sel, labels, temporal boot, real muts | COMPLETE | `max_err=5.67e-09`, `boot=0.0`, `0` lbl/sel/const err, `8/8` muts |
+| 2. PB-S2D0 decomp & audit | `d=1..8` utility strata, arrival/discarded audit | COMPLETE | `R²(sF,Δ1)<0.01`, `61.6%` iid disc (`alone +0.29`, `cond -0.025`) |
+| 3. PB-S2D0 learnability | `A..H` (3-fold OOF), `I`, 5 S2B1 refs, 7 regs, EMA, 10k boot | COMPLETE | `F−G=+0.0095`, `H AUC=0.715`, `F−S2B1_F=-0.0439` |
+| 4. Verify & closeout | Zero-import verify, reports, trackers, push | COMPLETE | `184 MiB` priv, `1.3 MiB` pub combined |
+
+---
+# PROGRESS_TRACKER.md — ACM MM Paper B PB-S2C1 (COMPLETE_VERIFIED; preserved; audited by PB-S2C1-R)
 **Stage:** PB-S2C1 Survival-Conditioned Persistent Memory (WEAR `sbj_1..17`, `20` configs, `7` regimes, zero `sbj_0`/sealed/backbone retraining; `J` `L=[16,32,64]` omitted: unsupported `d>8`).
 **Status:** **PB_S2C1_COMPLETE_VERIFIED** (**S2B2 parity `0.00e+00`, verifier `all_passed: true`, `510` replays, `8/8` real mutations rejected**); freeze `32e90162...`; `15599423_0/1` `0:0` (`0.4856/8.0` GPU-h, `0.4776/40.0` core-h).
 | Task | Required work | Status | Evidence |

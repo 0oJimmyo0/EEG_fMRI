@@ -1,6 +1,11 @@
 # EEG-fMRI repository execution rules
 
-## Current PB-S2C1 status (COMPLETE_VERIFIED; STOP after PB-S2C1; honest negative)
+## Current PB-S2C1-R + PB-S2D0 status (COMPLETE_VERIFIED; STOP after PB-S2D0)
+
+- **PB-S2C1-R (verification repair):** Zero-import `pbs2c1r_standalone_verify.py` (no injected scalars/booleans) confirms PB-S2C1: **`1,149` metric replays `max_metric_err=5.67e-09`, `max_boot_err=0.0` (incl. temporal), `lbl_mismatches=0`, `sel_mismatches=0`, `constraint_violations=0`, `8/8` genuine mutations rejected** (CPU-vs-CUDA `f32` GRU `1.90e-4/2.29e-4` vs `1e-4` noted honestly). Pub `212 KiB`.
+- **PB-S2D0 (temporal evidence valuation feasibility):** WEAR `sbj_1..17` (`20` configs, `7` regimes, 3-fold OOF `backbone_train`). Freeze `e5bc279c...`, fix `69f718a` (failed `15602756` preserved); `15602773_0/1` `0:0` (`0.2869/12.0` GPU-h, `0.2299/60.0` core-h, `4.843 GiB` RSS); verifier **`all_passed: true`, `max_f1_err=0.0`, `max_boot_err=0.0`, `7/7` genuine mutations rejected**. **`R²(sF, Δ(1))<0.01`, oracle `F1=0.7291/dNLL=+0.4776`. Discarded arrivals (`61.6%` iid, `23.9%` corr): alone `+0.29/+0.28`, cond. `-0.025/-0.023`. `F` beats `G` (`+0.0095`, `16/0/1`); `H` best utility `AUROC=0.715`; yet all OOF arms `0.608–0.619` lose to `S2B1_F_surv=0.6609` (`-0.0439`).** Priv `184 MiB/8 GiB`, pub `1.1 MiB/10 MB`. **STOP after PB-S2D0. Do not implement S2D1 or evidence memory.**
+
+## Prior PB-S2C1 status (COMPLETE_VERIFIED; preserved; audited by PB-S2C1-R)
 
 - **PB-S2C1 — Survival-Conditioned Persistent Memory:** WEAR `sbj_1..17` (`20` configs, `7` regimes; zero `sbj_0`/sealed/backbone retraining; reuses `20/20` S2B1/S2B2 ckpts; `J` `L=16/32/64` omitted: unsupported `d>8`). Freeze `32e90162...`; `15599423_0/1` (`0:0`, `00:14:48`/`00:14:20`, `0.4856/8.0` GPU-h, `0.4776/40.0` core-h, `3.086 GiB` RSS): **S2B2 parity `0.00e+00` (`20/20`)**, zero-import verifier **`all_passed: true` (`510` replays, `8/8` real mutations rejected)**. **Oracle `I`: `sel_f1 0.7224/S50=0.3527/Early=0.252`, `sel_seg50 0.7133/S50=0.5003/Early=0.271`. Deployable `G` (`sF`): loses to `B` on `sel_f1` (`0.7171/0.231` vs `0.7195/0.255`), trails `A` on `sel_seg50` (`0.4986` vs `0.5182`, `c_bnd=0.965` vs `c_st=0.981`), only `3/20` feasible on strict `sel_early_constrained` (`B=0/20`).** Priv `168 MiB/5 GiB`, pub `4.4 MiB/10 MB`. **STOP after PB-S2C1. Do not implement S2C2.**
 

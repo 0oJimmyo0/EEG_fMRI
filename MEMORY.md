@@ -1,6 +1,15 @@
 # MEMORY.md — ACM MM Paper B (`codex/acmmm-robust-fusion`)
 
-## Current PB-S2C1 status — COMPLETE_VERIFIED (STOP after PB-S2C1; honest negative)
+## Current PB-S2C1-R + PB-S2D0 status — COMPLETE_VERIFIED (STOP after PB-S2D0)
+
+- **PB-S2C1-R (verification repair; historical `pbs2c1/` preserved):** Additive errata (`CMJ_PBS2C1R_ERRATA.json`). Repaired zero-import verifier (`pbs2c1r_standalone_verify.py`, no injected scalars/booleans): **`1,149` metric replays `max_metric_err=5.67e-09`, `max_boot_err=0.0` (incl. temporal), `lbl_mismatches=0` (`68/68` vs `wear_split_1.json`), `sel_mismatches=0` (`rot0` 8×3 ops), `constraint_violations=0` (`20/20`×`F/H`), `8/8` genuine artifact-copy mutations rejected.** Sole tight-tol note: cross-device CPU-vs-CUDA `f32` GRU `pI=1.90e-4, sF=2.29e-4` vs `1e-4`. Pub `212 KiB`.
+- **PB-S2D0 (temporal evidence valuation feasibility):** WEAR `sbj_1..17` (`20` configs, `7` regimes; zero `sbj_0`/sealed/backbone retraining; 3-fold OOF `backbone_train`). Freeze `e5bc279c...`, fix `69f718a` (`out_alpha->out_al`, failed `15602756` preserved); `15602773_0/1` `0:0` (`00:06:25`/`00:05:30`, **`0.2869/12.0` GPU-h**, `0.2299/60.0` core-h, `4.843 GiB` RSS). Verifier **`all_passed: true`, `syn_ok=true`, `max_f1_err=0.0`, `max_nll_err=2.82e-09`, `max_boot_err=0.0`, `7/7` genuine mutations rejected**.
+- **Core PB-S2D0 findings (`fixed4` raw):**
+  - **Utility decomposition:** **`R²(sF, Δ(1)) = 0.0085/0.0025/0.0023/0.0068`** (`d=1/2/4/8`); within `sF>=0.95` at `d=4`, `mean=+0.2580, std=0.882, 14,205+/5,506−`. Oracle `I`: `F1=0.7291, NLL=0.7180 (dNLL=+0.4776)`.
+  - **Arrival audit:** `iid_uniform_0_8` discards **`61.6%`** (`3,746/6,080`, `3,067` OOO); `correlated_0_8` discards **`23.9%`**. Discarded arrivals help *alone* (`+0.295/+0.280`) but hurt *conditionally* on newest (`c05=-0.025/-0.023`, `c10=-0.168/-0.165`).
+  - **Learnability (`F` vs controls):** `F` beats shuffled `G` (`+0.0095 [+.0068,+.0122], 16/0/1`) and `E` (`+0.0041, 14/0/3`); recognition-NLL gate `H` achieves best utility **`AUROC=0.715/AUPRC=0.850`**. **Yet ALL 3-fold OOF utility arms `A..H` (`F1=0.608–0.619`) lose sharply to full-train `S2B1_F_surv` (`0.6609`, `F−S2B1_F_surv=-0.0439, NLL=+0.1469`)** due to conservative `α=0` choices. Priv `184 MiB/8 GiB`, pub `1.1 MiB/10 MB`. **STOP after PB-S2D0. Do not implement S2D1 or evidence memory.**
+
+## Prior PB-S2C1 status — COMPLETE_VERIFIED (preserved; audited by PB-S2C1-R)
 
 - **Scope, freeze & zero-import verify (`all_passed: true`, `510` replays, `8/8` real mutations rejected):** WEAR `sbj_1..17` (`20` configs, `7` regimes; zero `sbj_0`/sealed/backbone retraining; reuses `20/20` S2B1/S2B2 ckpts). Freeze `32e90162...`; 2× A6000 `15599423_0/1` (`0:0`, `00:14:48`/`00:14:20`, `0.4856/8.0` GPU-h, `0.4776/40.0` core-h, `3.086 GiB` RSS): **exact S2B2 parity `0.00e+00` (`20/20`)**. `J` (`L=[16,32,64]`) explicitly omitted (`m_F` has zero direct training support for `d>8`). Zero-import verifier **`all_passed: true`, `8/8` mutations rejected**.
 - **Core `fixed4` `F`-input findings (oracle proves headroom; deployable `G` falls short):**

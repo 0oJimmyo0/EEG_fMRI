@@ -96,6 +96,10 @@ def validate_bundle(b: dict) -> dict:
                 # Verify tie-break alpha identity on simple synthetic check inside validator
                 for k_npz, arm in (("lp_F_arm", "F"), ("lp_B_arm", "B"), ("lp_G_arm", "G"), ("lp_H_arm", "H"), ("lp_I_oracle", "I")):
                     lp = z[k_npz].astype(np.float64)
+                    # Check log-probability normalization (logsumexp == 0)
+                    lse_err = float(np.max(np.abs(np.log(np.sum(np.exp(lp - np.max(lp, axis=1, keepdims=True)), axis=1)) + np.max(lp, axis=1))))
+                    if lse_err > 1e-4:
+                        reasons.append(f"unnormalized_logprobs_{arm}_{lse_err:.2e}")
                     f1 = _f1_19(np.argmax(lp, axis=1), y)
                     nll = float(-np.mean(lp[np.arange(T), y]))
                     prod = ej["metrics"][reg][p][arm]
@@ -186,7 +190,7 @@ def main():
         o = validate_bundle(mb)
         muts[name] = {"rejected": not o["passed"], "reasons": o["reasons"]}
 
-    run_mut("altered_prediction", lambda b: b["replay_npzs"]["0|sbj_1|fixed4"]["lp_F_arm"].__setitem__((0, 0), 5.0))
+    run_mut("altered_prediction", lambda b: b["replay_npzs"]["0|sbj_1|fixed4"]["lp_F_arm"].__setitem__((0, 5), 5.0))
     run_mut("altered_label", lambda b: b["replay_npzs"]["0|sbj_1|fixed4"]["y"].__setitem__(0, (int(b["replay_npzs"]["0|sbj_1|fixed4"]["y"][0]) + 1) % 19))
     run_mut("future_u_idx", lambda b: b["replay_npzs"]["0|sbj_1|fixed4"]["u_idx"].__setitem__(5, 25))
     run_mut("alpha_out_of_range", lambda b: b["replay_npzs"]["0|sbj_1|fixed4"]["alpha_F"].__setitem__(10, 1.5))
