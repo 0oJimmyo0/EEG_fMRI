@@ -122,9 +122,11 @@ def main():
         contrasts[reg] = {}; interactions[reg] = {}
         for ma, mb, nm in CONTRAST_DEFS:
             for mk in ("macro_f1_19", "nll", "seg_f1_50_nobg", "false_changes_per_1k_stable", "mean_early03_acc"):
+                if f"{ma}__{mk}" not in raw_ps[reg] or f"{mb}__{mk}" not in raw_ps[reg]:
+                    continue
                 d = raw_ps[reg][f"{ma}__{mk}"] - raw_ps[reg][f"{mb}__{mk}"]
                 contrasts[reg][f"{nm}__{mk}"] = pboot(d, bidx)
-                if reg != "fixed0":
+                if reg != "fixed0" and f"{ma}__{mk}" in raw_ps["fixed0"] and f"{mb}__{mk}" in raw_ps["fixed0"]:
                     d0 = raw_ps["fixed0"][f"{ma}__{mk}"] - raw_ps["fixed0"][f"{mb}__{mk}"]
                     interactions[reg][f"{nm}__{mk}"] = pboot(d - d0, bidx)
 

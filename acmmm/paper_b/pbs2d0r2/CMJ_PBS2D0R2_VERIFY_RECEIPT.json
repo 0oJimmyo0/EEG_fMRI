@@ -1,0 +1,58 @@
+{
+  "schema": "pbs2d0r2-verify-receipt-v1",
+  "zero_production_imports": true,
+  "ckpts_present": true,
+  "all_passed": true,
+  "clean_validation": {
+    "passed": true,
+    "reasons": [],
+    "max_f1_err": 0.0,
+    "max_nll_err": 2.0044170767619107e-09,
+    "max_boot_err": 0.0
+  },
+  "mutations": {
+    "fold_leakage": {
+      "rejected": true,
+      "reasons": [
+        "fold_leakage_1"
+      ]
+    },
+    "altered_prediction": {
+      "rejected": true,
+      "reasons": [
+        "unnormalized_logprobs_1"
+      ]
+    },
+    "altered_label": {
+      "rejected": true,
+      "reasons": [
+        "label_mismatch_1"
+      ]
+    },
+    "future_u_idx": {
+      "rejected": true,
+      "reasons": [
+        "arrival_causality_mismatch_2"
+      ]
+    },
+    "altered_prod_metric": {
+      "rejected": true,
+      "reasons": [
+        "metric_err_f1=3.15e-01_nll=2.00e-09",
+        "bootstrap_err_1.000e+00"
+      ]
+    },
+    "reversed_ci": {
+      "rejected": true,
+      "reasons": [
+        "reversed_cis_1"
+      ]
+    },
+    "altered_bootstrap": {
+      "rejected": true,
+      "reasons": [
+        "bootstrap_err_5.000e-02"
+      ]
+    }
+  }
+}

@@ -1,6 +1,15 @@
 # MEMORY.md — ACM MM Paper B (`codex/acmmm-robust-fusion`)
 
-## Current PB-S2D0-R status — COMPLETE_VERIFIED (STOP after PB-S2D0-R)
+## Current PB-S2D0-R2 status — COMPLETE_VERIFIED (STOP after PB-S2D0-R2)
+
+- **Scope, freeze & verify (`all_passed=true`, `7/7` real mutations rejected):** WEAR `sbj_1..17` (`20` configs, `7` regimes; zero `sbj_0`/sealed). Strict fold-local preprocessing from raw `pbn3a/pbn3b` + retrained fold-local `FrozenIMU` + ep-1 `SourceFusionHead` + `SurvivalGate` + inner-val `T_I`/`T_IV`. Freeze `ce56088a...`, fix `7de9631` (failed/cancelled `15603052` preserved); `15603055_0/1` `0:0` (`00:09:30`/`00:09:30`, **`0.4117/20.0` GPU-h**, `0.3947/60.0` core-h, `5.691 GiB` RSS). Zero-import verifier **`all_passed=true`, `ckpt_ok=true`, `max_f1_err=0.0`, `max_nll_err=2.00e-09`, `max_boot_err=0.0`, `7/7` mutations rejected**.
+- **Hypothesis CONFIRMED (symmetric cross-fitting eliminates utility failure!):** `tr_asym_R1` `src_adv_nll=-0.270` (`IMU=0.963/0.250` vs `SRC=0.866/0.519`) → **`tr_sym_OOF` `src_adv_nll=+0.355`** (matches `pf=+0.316`, `ev=+0.328`).
+  - **`C − A` (sym vs asym `414d`):** **`F1 = +0.0372 [+0.0201, +0.0556]` (`14/0/3`), `NLL = -0.1279` (`0/0/17`)**.
+  - **`D − D_asym` (sym vs asym `87d`):** **`F1 = +0.0490 [+0.0294, +0.0702]` (`16/0/1`), `NLL = -0.1589` (`0/0/17`)**.
+  - **`D` (sym pred-space `87d`, NO hidden states) leads ALL 6 nonzero delay regimes raw F1:** `fixed4 = 0.6651` (`H` NLL gate = `0.6655 / FP1k=83.0 / S50=0.0651`) vs `S2B1_F_surv = 0.6609`, `S2B1_H_ecep = 0.6622`, `pf_const_alpha = 0.6602`. **`D−C=+0.0083 (15/0/2)`, `D−G=+0.0108 (14/0/3)`, `D−mean_alpha_const_D=+0.0197 (15/0/2)`!**
+  - **Honest limitations:** `D−S2B1_F_surv = +0.0042 [-0.0029, +0.0105]` (`13/0/4`) & `D−pf_const_alpha = +0.0049` cross zero on raw `fixed4`; after EMA, `S2B1_F_surv = 0.7160` still leads `D_biascal = 0.7105` / `D = 0.7079`. Priv `93 MiB/12 GiB`, pub `1.2 MiB/10 MB`. **STOP after PB-S2D0-R2. No S2D1 or evidence memory.**
+
+## Prior PB-S2D0-R status — COMPLETE_VERIFIED (preserved; superseded by PB-S2D0-R2)
 
 - **Task 1 (S2C1-R CUDA parity, orig `1e-4` tol preserved):** `15602913` (`0:0`, `00:01:57`): **`device=cuda`, `all_passed=true`, `pI_err=6.99e-06`, `sF_err=1.19e-07`, `sel_mm=0` (`20/20`), `cv=0` (`20/20`), `4/4` mutations rejected.** Confirms prior `1.90e-4/2.29e-4` was CPU-vs-CUDA `f32` GRU rounding.
 - **Tasks 2–6 (PB-S2D0-R controlled source repair & failure diagnosis):** Freeze `0110910...`, fix `5f6363f` (failed `15602904` & cancelled `15602905` preserved); `15602914_0/1` (`0:0`, `00:10:14`/`00:10:11`, **`0.3750/15.0` GPU-h**, `0.3710/60.0` core-h, `2.020 GiB` RSS). Zero-import verifier **`all_passed=true`, `max_f1_err=0.0`, `max_nll_err=1.76e-09`, `max_boot_err=0.0`, `6/6` genuine mutations rejected**.

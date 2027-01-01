@@ -1,4 +1,14 @@
-# PROGRESS_TRACKER.md — ACM MM Paper B PB-S2D0-R (COMPLETE_VERIFIED; STOP after PB-S2D0-R)
+# PROGRESS_TRACKER.md — ACM MM Paper B PB-S2D0-R2 (COMPLETE_VERIFIED; STOP after PB-S2D0-R2)
+**Stage:** PB-S2D0-R2 Symmetric Cross-Fitting & Utility Learning Repair (WEAR `sbj_1..17`, `20` configs, `7` regimes, strict fold-local norm/IMU/src/Surv/temps).
+**Status:** **COMPLETE_VERIFIED** (verifier `all_passed=true`, `f1=0.0`, `boot=0.0`, `7/7` muts); freeze `ce56088a...`, fix `7de9631`; `0.4117/20.0` GPU-h incl. failed/cancelled.
+| Task | Required work | Status | Evidence |
+|---|---|---|---|
+| 1–3. Symmetric OOF & 9 arms | `A/B/C/D/D_asym/E/F/G/H` + `biascal` + controls | COMPLETE | `src_adv`: `-0.270 → +0.355` (eval `+0.328`) |
+| 4–6. Eval & contrasts | 7 regs, raw+EMA, 10k boot, interactions | COMPLETE | `C−A=+0.0372`, `D−D_asym=+0.0490`, **`D=0.6651` leads all 6 nz regs** |
+| 7–8. Verify & closeout | Zero-import verify, ckpts, report, push | COMPLETE | `all_passed=true`, `7/7` muts, `93 MiB` priv, `1.2 MiB` pub |
+
+---
+# PROGRESS_TRACKER.md — ACM MM Paper B PB-S2D0-R (COMPLETE_VERIFIED; preserved; superseded by PB-S2D0-R2)
 **Stage:** PB-S2D0-R source training consistency repair, S2C1-R CUDA parity & failure diagnosis (WEAR `sbj_1..17`, `20` configs, `7` regimes, zero `sbj_0`/sealed/IMU retraining).
 **Status:** **COMPLETE_VERIFIED** (S2C1-R CUDA `pI=6.99e-6, sF=1.19e-7, sel_mm=0`; S2D0-R `all_passed=true, f1=0.0, boot=0.0, 6/6` muts); freeze `0110910...`, fix `5f6363f`; `0.3750/15.0` GPU-h incl. failed.
 | Task | Required work | Status | Evidence |

@@ -1,6 +1,10 @@
 # EEG-fMRI repository execution rules
 
-## Current PB-S2D0-R status (COMPLETE_VERIFIED; STOP after PB-S2D0-R)
+## Current PB-S2D0-R2 status (COMPLETE_VERIFIED; STOP after PB-S2D0-R2)
+
+- **PB-S2D0-R2 (symmetric cross-fitting & utility learning repair):** WEAR `sbj_1..17` (`20` configs, `7` regimes, strict fold-local norm + IMU + ep-1 src + Surv + inner `T_I/T_IV`). Freeze `ce56088a...`, fix `7de9631` (`15603052` preserved); `15603055_0/1` `0:0` (`0.4117/20.0` GPU-h, `5.691 GiB` RSS); zero-import verifier **`all_passed=true`, `f1=0.0`, `boot=0.0`, `7/7` muts**. **`tr_sym_OOF src_adv_nll=+0.355` (vs `ev=+0.328`, `asym=-0.270`). `C−A=+0.0372 (14/0/3)`, `D−D_asym=+0.0490 (16/0/1)`, `D−C=+0.0083 (15/0/2)`, `D−G=+0.0108 (14/0/3)`, `D−mean_alpha_const_D=+0.0197 (15/0/2)`. `D=0.6651` leads raw F1 on ALL 6 nonzero delay regimes (`H=0.6655, FP1k=83.0`); `D−S2B1_F_surv=+0.0042` CI crosses 0; EMA `S2B1_F_surv=0.7160` still leads `D_biascal=0.7105`.** Priv `93 MiB/12 GiB`, pub `1.2 MiB/10 MB`. **STOP after PB-S2D0-R2. No S2D1 or evidence memory.**
+
+## Prior PB-S2D0-R status (COMPLETE_VERIFIED; preserved; superseded by PB-S2D0-R2)
 
 - **S2C1-R CUDA parity (`15602913`, orig `1e-4` tol preserved):** **`all_passed=true`, `pI_err=6.99e-06`, `sF_err=1.19e-07`, `sel_mm=0` (`20/20`), `cv=0` (`20/20`), `4/4` muts rejected.**
 - **PB-S2D0-R controlled source repair (`15602914_0/1`, `0:0`, `0.3750/15.0` GPU-h incl. failed, `2.020 GiB` RSS):** Verifier **`all_passed=true`, `max_f1_err=0.0`, `max_boot_err=0.0`, `6/6` muts rejected**. **Root cause: `backbone_train` in-sample IMU (`F1=0.963/NLL=0.250`) vs `pf`/`ev` (`0.596–0.621/1.130–1.146`, `+0.88 nat` shift).** `R0/R1/R1m/R2/R3` repairs move `F1` only `±0.003` (`0.616–0.619`); `F_biascal` jumps **`+0.019 to +0.022`** (`R1=0.6412, R3=0.6351`) vs `S2B1_F_surv=0.6609`. Priv `68 MiB/8 GiB`, pub `1.2 MiB/10 MB`. **STOP after PB-S2D0-R.**
