@@ -1,0 +1,55 @@
+{
+  "schema_version": "paper_a_a5_0a_frozen_rules_v1",
+  "stage": "A5-0A",
+  "date": "2026-12-31",
+  "branch": "codex/acmmm-audit",
+  "starting_head": "720842769a24cfa7e197875b2764db3abed1cd03",
+  "split": "B40_seed42",
+  "init_seeds": [42, 1027, 3407, 67, 666],
+  "authorized_roles": ["background", "candidate", "probe"],
+  "sealed_roles": ["development"],
+  "cpu_only": true,
+  "no_training": true,
+  "no_external_models": true,
+  "task1_transition_rules": {
+    "source_replay128": "original A4-1C REPLAY__s{sd}__d0__u{up}.pt via pure-NumPy forward",
+    "source_baseline_u0": "original A4-1B MUL__s{sd}__ep10.pt via pure-NumPy forward",
+    "source_eval_masks": "A4-1E retained a4_1e_probe_preds_private.npz (750 x 1979 bool)",
+    "definitions": {
+      "n_gained": "sum(~base & curr)",
+      "n_lost": "sum(base & ~curr)",
+      "n_retained": "sum(base & curr)",
+      "n_persist_wrong": "sum(~base & ~curr)",
+      "repair_rate": "n_gained / sum(~base)",
+      "retention": "n_retained / sum(base)",
+      "net_gain": "(n_gained - n_lost) / N",
+      "delta_repairs_vs_ref": "n_gained_arm - n_gained_ref",
+      "delta_avoided_regressions_vs_ref": "n_lost_ref - n_lost_arm",
+      "delta_net_pairs_vs_ref": "delta_repairs + delta_avoided_regressions"
+    },
+    "aggregation": "average draws within seed first, then across 5 seeds; avoid unstable percentage ratios"
+  },
+  "task2_lexical_proxy_rules": {
+    "label_disclaimer": "Lexical proxies from deterministic keyword/regex rules on normalized question text; NOT semantic ground truth. Constructed strictly outcome-blind (zero probe predictions/correctness).",
+    "priority_order": [
+      "counting_comparison",
+      "existence",
+      "spatial_relations",
+      "actions",
+      "attributes_color",
+      "other_ambiguous"
+    ],
+    "multi_match_policy": "Report both priority-assigned counts and strict single-match exclusive counts; zero-match cases remain other_ambiguous.",
+    "patterns": {
+      "counting_comparison": "\\b(how many|more than|less than|fewer|same number|equal|bigger|smaller|taller|shorter|larger|older|younger|longer|higher|lower|count|number of|both|at least|pairs of|all the|enough)\\b|\\b(is|are) there more\\b|\\bthe same\\b",
+      "existence": "^(is there|are there|can you see|do you see|does this .* have|does the .* have|does it have|are any|is any|is anyone|are there any)\\b|\\b(present|visible|shown|pictured)\\b",
+      "spatial_relations": "\\b(next to|in front of|behind|above|below|under|underneath|on top of|beside|between|inside|outside|to the left|to the right|on the left|on the right|left side|right side|near|far|across from|against|middle of|corner of|background|foreground|in the air|on the ground|on the table|on the wall)\\b",
+      "actions": "\\b(playing|eating|drinking|holding|wearing|riding|walking|running|sitting|standing|sleeping|jumping|flying|swimming|reading|writing|driving|watching|looking|talking|cooking|smiling|crying|working|carrying|pushing|pulling|throwing|catching|kicking|hitting|opening|closing|cutting|using|pointing|waving|climbing|falling|moving|turning|crossing|waiting|dancing|singing|laughing|kissing|hugging|play|eat|drink|hold|wear|ride|walk|run|sit|stand|sleep|jump|fly|swim|read|write|drive|watch|look|talk|cook|smile|cry|work|carry|push|pull|throw|catch|kick|hit|cut|point|wave|climb|dance|sing|laugh|kiss|hug)\\b",
+      "attributes_color": "\\b(red|blue|green|yellow|black|white|brown|orange|pink|purple|gray|grey|silver|gold|blonde|dark|light|bright|colorful|striped|spotted|plaid|checkered|polka|wooden|wood|metal|glass|plastic|leather|brick|stone|paper|cloth|wet|dry|clean|dirty|empty|full|open|closed|broken|new|old|hot|cold|warm|cool|round|square|rectangular|flat|curved|sharp|soft|hard|rough|smooth|blurry|clear|sunny|cloudy|rainy|snowy|foggy|daytime|night|nighttime|indoors|outdoors|indoor|outdoor|adult|young|male|female|happy|sad|angry|tired|awake|asleep|electric|digital|analog|long|short|tall|big|small|large|tiny|huge|thick|thin|wide|narrow|heavy|patterned|modern|vintage|classic|ceramic|furry|fuzzy|shiny|dull|rusty|color|colored|colour)\\b"
+    },
+    "feasibility_thresholds": {
+      "category_correction_budgets": [32, 64, 128],
+      "independent_probe_min_pairs": [50, 100, 200]
+    }
+  }
+}
