@@ -452,3 +452,10 @@
 - **Factorial (`R=[4,8] × K=[2,4,8] × N=[128,256] × 3 draws`):** **Tier A `0/36` feasible.** **Tier B `4/36` feasible** (`K=8, d=0, R in [4,8], N in [128,256]`, ALL 4 pass simultaneous `PB=128` common `UI/UC/WP` probes). Bottleneck: equal quota `N/(R*K)` at small `K` under strict canonical-program equality.
 - **Verification & resources:** `2/2` bundles (`4/4` cells, `2,014` qids) verified zero-import (`15602916`, `60.55s`), **`12/12` exact `validate_bundle` rejections**. `<0.2/40.0` core-h, `424 KiB/15 GiB` private.
 - **Artifacts:** `acmmm/paper_a/A5_1A_{REPORT.md,ERRATA_A5_0B_R.md,FROZEN_PROTOCOL.json,FEASIBILITY_GRID.csv}`, `a5_1a_{construct,verify}.py`, `a5_1a_run.sbatch`, `receipts/A5_1A_{CONSTRUCT,VERIFY}_RECEIPT.json`.
+
+## A5-1A-R — Repaired Feasibility Gating & Compact Matched GQA Coverage Designs (2027-01-01)
+- **Status:** `A5_1A_R_CONSTRUCT_COMPLETE` / `A5_1A_R_VERIFY_PASS` (pre-recompute freeze `4ddbdc8`). Metadata only, CPU-only (`batch/neurogroup`, SLURM `15602933`, `00:01:56`, empty stderr). **STOP after A5-1A-R.**
+- **Repaired original grid:** Fixing shared `ok_k` bug changed **`17` classifications (`False → True`, all `N=128`)**; feasible cells jumped **`4/72 → 21/72`**.
+- **Compact matched grid (`K2N64, K4N64, K8N64, K4N128, K8N128, K8N256`) + `3×128` common disjoint probes (`UI/UC/WP`):** **`TB, R=4` achieves `3/3` distinct complete 6-arm bundles + `PB=128`** (Jaccard `0.280–0.333`). `TB, R=8` achieves `6/6 (d0)` and `5/6 (d1, d2)` + `PB=128`. `TA, R=4 d0` achieves all 3 primary `N=64` arms + `K8N128` + `PB=128`. `TA, R=8 d0` achieves `5/6` + `PB=128`.
+- **Grounding/verification/resources:** Positive-endpoint SG check `619/640` both present (`20` subj / `1` obj absent). `10/10` bundles (`4,237` qids, both endpoints) verified zero-import (`47.11s`), `N128-valid/N256-invalid` regression PASS, `8/8` exact `validate_bundle` rejections. `<0.2/30.0` core-h, `1.2 MiB/5 GiB` private.
+- **Artifacts:** `acmmm/paper_a/A5_1A_R_{REPORT.md,ERRATA.md,FROZEN_PROTOCOL.json,ORIGINAL_GRID_RECOMPUTED.csv,COMPACT_GRID.csv}`, `a5_1a_r_{construct,verify}.py`, `a5_1a_r_run.sbatch`, `receipts/A5_1A_R_{CONSTRUCT,VERIFY}_RECEIPT.json`.
