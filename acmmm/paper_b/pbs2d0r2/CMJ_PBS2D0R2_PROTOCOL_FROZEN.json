@@ -1,0 +1,48 @@
+{
+  "schema": "pbs2d0r2-protocol-frozen-v1",
+  "experiment": "PB-S2D0-R2 Symmetric Cross-Fitting & Utility Learning Repair",
+  "repo": "https://github.com/0oJimmyo0/EEG_FMRI",
+  "branch": "codex/acmmm-robust-fusion",
+  "start_head": "c2271db8c38d149f9cd85ac65a30e601f822d51b",
+  "dataset": "WEAR sbj_1..17 (zero sbj_0/sealed access)",
+  "rotations": [0, 1, 2, 3],
+  "seeds": [42, 1027, 3407, 67, 666],
+  "delay_regimes": ["fixed0", "fixed1", "fixed2", "fixed4", "fixed8", "iid_uniform_0_8", "correlated_0_8"],
+  "primary_regime": "fixed4",
+  "alpha_grid": [0.0, 0.125, 0.25, 0.5, 0.75, 1.0],
+  "symmetric_cross_fitting": {
+    "folds": 3,
+    "partition": "tr_parts[fi::3] identical to S2D0-R",
+    "preprocessing": "raw pbn3b features standardized strictly on inner_fit (fit_p \\ inner_val), float64 mean/std, std_floor=1e-6, stored float32",
+    "imu_recipe": "FrozenIMU (Linear(600,128)->ReLU->LN->GRU(128)->Linear(128,19)), AdamW(1e-3, wd=1e-4, foreach=False), 20 epochs, chunk_size=128 detached hidden, grad_clip=1.0",
+    "source_epoch": 1,
+    "survival_recipe": "SurvivalGate, 20 epochs uniform-age d=1..8, selected on inner_val BCE",
+    "temperature_fitting": "T_I_fold and T_IV_fold fitted strictly on inner_val NLL (held-out val_p never touched)"
+  },
+  "arms": {
+    "A": "Historical R1 asymmetric OOF (in-sample IMU + 3-fold OOF ep-1 source + transferred T_IV), full-feature 414-dim",
+    "B": "Both experts in-sample diagnostic control, full-feature 414-dim",
+    "C": "Fully symmetric OOF, full-feature 414-dim",
+    "D": "Fully symmetric OOF, prediction-space 87-dim (age, sF, conf/ent, JS, pI_t, pI_u, pIV_u, ell_u; excludes hidden states)",
+    "D_asym": "Asymmetric R1 OOF, prediction-space 87-dim counterpart to D",
+    "E": "C with utility targets shuffled within (participant, age)",
+    "F": "C with direct recognition-NLL scalar gate (sigmoid)",
+    "G": "D with utility targets shuffled within (participant, age)",
+    "H": "D with direct recognition-NLL scalar gate (sigmoid)"
+  },
+  "capacity_note": "Full-feature arms (A/B/C/E/F) have 414 inputs vs prediction-space arms (D/D_asym/G/H) 87 inputs; hidden width 64, 2 layers, AdamW(1e-3, wd=1e-4), 20 epochs, 40k uniform-age samples/epoch, policy_fit IID checkpoint selection.",
+  "contrasts": [
+    "C_minus_A", "D_minus_D_asym", "D_minus_C",
+    "C_minus_E", "C_minus_F", "D_minus_G", "D_minus_H",
+    "C_minus_S2B1_F_surv", "D_minus_S2B1_F_surv",
+    "C_minus_pf_const_alpha", "D_minus_pf_const_alpha",
+    "C_biascal_minus_C", "D_biascal_minus_D",
+    "C_biascal_minus_S2B1_F_surv", "D_biascal_minus_S2B1_F_surv"
+  ],
+  "bootstrap": {"unit": "participant (n=17), seeds averaged first", "draws": 10000, "seed": [42], "generator": "PCG64"},
+  "resource_caps": {
+    "partition": "batch_gpu", "account": "neurogroup_acc", "max_gpus": 2,
+    "max_gpu_hours": 20.0, "max_cpu_core_hours": 60.0, "max_ram_gib_per_job": 32.0,
+    "max_private_gib": 12.0, "max_public_mb": 10.0
+  }
+}
