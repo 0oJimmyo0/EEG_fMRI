@@ -1,0 +1,56 @@
+{
+  "schema": "pbs2d0-protocol-frozen-v1",
+  "experiment": "PB-S2D0 Temporal Evidence Valuation Feasibility",
+  "repo": "https://github.com/0oJimmyo0/EEG_FMRI",
+  "branch": "codex/acmmm-robust-fusion",
+  "start_head": "74de33dfb82b6e0b847e6d5acb146e5fe69c66f4",
+  "dataset": "WEAR sbj_1..17 (zero sbj_0/sealed access, zero IMU backbone retraining)",
+  "rotations": [0, 1, 2, 3],
+  "seeds": [42, 1027, 3407, 67, 666],
+  "delay_regimes": ["fixed0", "fixed1", "fixed2", "fixed4", "fixed8", "iid_uniform_0_8", "correlated_0_8"],
+  "primary_regime": "fixed4",
+  "alpha_grid": [0.0, 0.125, 0.25, 0.5, 0.75, 1.0],
+  "utility_formula": {
+    "ell_u": "log pIV_u - log pI_u",
+    "p_alpha": "softmax(log pI_t + alpha * ell_u)",
+    "Delta_alpha": "log p_alpha[y_t] - log pI_t[y_t]",
+    "g": "ell_u[y_t] - dot(pI_t, ell_u)"
+  },
+  "cross_fitting": {
+    "backbone_train_folds": 3,
+    "purpose": "Generate out-of-fold source fusion logits on backbone_train participants to prevent in-sample utility target bias.",
+    "limitation": "3-fold OOF uses ~2/3 of backbone_train per fold vs full f_src at policy_fit/evaluation."
+  },
+  "arms": {
+    "A": "age only (1 dim)",
+    "B": "age + sF (2 dims)",
+    "C": "age + source/current confidence and entropy (7 dims)",
+    "D": "age + posterior JS disagreement (4 dims)",
+    "E": "union of B/C/D (11 dims)",
+    "F": "E + h_u, h_t, h_t - h_u, ell_u (414 dims)",
+    "G": "F with utility targets shuffled within (participant, age) on backbone_train",
+    "H": "matched F-input scalar gate (sigmoid) trained directly by recognition NLL",
+    "I": "label-informed optimal alpha (diagnostic oracle only)"
+  },
+  "references": ["S2B1_A_imu", "S2B1_C_mix", "S2B1_E_age", "S2B1_F_surv", "S2B1_H_ecep"],
+  "training": {
+    "architecture": "2-layer MLP (in -> 64 -> ReLU -> 64 -> ReLU -> out), MSE on nonzero alphas for A-G, CE for H",
+    "optimizer": "AdamW(lr=1e-3, weight_decay=1e-4)",
+    "epochs": 20,
+    "samples_per_epoch": "40,000 uniform across d=1..8 (5,000 per lag)",
+    "alpha_selection": "argmax predicted gain over [0, 0.125, 0.25, 0.5, 0.75, 1.0] (gain=0 at alpha=0), ties favor smaller alpha",
+    "epoch_selection": "policy_fit IID MSE (A-G) or NLL (H); zero evaluation tuning"
+  },
+  "secondary_ema": {
+    "gamma": [0.1, 0.25, 0.5, 0.75, 1.0],
+    "b": [-3.0, -2.0, -1.0, 0.0, 1.0, 2.0, 3.0],
+    "selection": "policy_fit IID max macro_f1_19"
+  },
+  "contrasts": ["F_vs_B", "F_vs_E", "F_vs_G", "F_vs_H", "F_vs_S2B1_F"],
+  "bootstrap": {"unit": "participant (n=17), seeds averaged first", "draws": 10000, "seed": [42], "generator": "PCG64"},
+  "resource_caps": {
+    "partition": "batch_gpu", "account": "neurogroup_acc", "max_gpus": 2,
+    "max_gpu_hours": 12.0, "max_cpu_core_hours": 60.0, "max_ram_gib_per_job": 32.0,
+    "max_private_gib": 8.0, "max_public_mb": 10.0
+  }
+}
