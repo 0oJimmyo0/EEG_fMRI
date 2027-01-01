@@ -1,0 +1,55 @@
+{
+  "schema_version": "paper_a_a5_0b_frozen_protocol_v1",
+  "stage": "A5-0B",
+  "date": "2026-12-31",
+  "branch": "codex/acmmm-audit",
+  "starting_head": "376a313584182c8a15fdb6d089492d8de6fd12aa",
+  "cpu_only": true,
+  "no_training": true,
+  "no_feature_extraction": true,
+  "no_gpu": true,
+  "seeds": [42, 1027, 3407, 67, 666],
+  "sources": {
+    "official_page": "https://cs.stanford.edu/people/dorarad/gqa/download.html",
+    "license": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)",
+    "sceneGraphs_v1_1": {
+      "url": "https://downloads.cs.stanford.edu/nlp/data/gqa/sceneGraphs.zip",
+      "sha256": "59f6a3f6ac5227bac6cc615508e542dd546e309c7dbbdb666de05e42d7c51989",
+      "extracted_members": ["readme.txt", "train_sceneGraphs.json"],
+      "unextracted_sealed_members": ["val_sceneGraphs.json"]
+    },
+    "questions_v1_2": {
+      "url": "https://downloads.cs.stanford.edu/nlp/data/gqa/questions1.2.zip",
+      "sha256": "cffe92775624693799d70c15db631d4373e4d09b44153e1757ccf1d5fb3fc623",
+      "primary_member": "train_balanced_questions.json",
+      "secondary_streamed_members": "train_all_questions/train_all_questions_{0..9}.json",
+      "unextracted_sealed_members": [
+        "val_all_questions.json", "val_balanced_questions.json",
+        "testdev_all_questions.json", "testdev_balanced_questions.json",
+        "test_all_questions.json", "test_balanced_questions.json",
+        "challenge_all_questions.json", "challenge_balanced_questions.json",
+        "submission_all_questions.json"
+      ]
+    }
+  },
+  "relationship_keys": {
+    "forbidden_fields": ["answer", "fullAnswer", "types.detailed", "entailed", "equivalent"],
+    "A_norm_q": "lowercase, collapse whitespace, strip trailing ?.!",
+    "B_program_skeleton": "ordered tuple of (operation, tuple(dependencies))",
+    "C_predicate_program": "skeleton + normalized non-instance predicate/direction/attribute arguments; object IDs removed; object concept names replaced with _ / <OBJ>",
+    "D_grounded_composition": "Key C + recovered subject/object concept names with numeric object IDs stripped"
+  },
+  "pair_feasibility": {
+    "exact_norm_q_pairs": "same Key A, one answer=='yes', one answer=='no', distinct imageId",
+    "equiv_grounded_diff_wording_pairs": "same Key D, different Key A, one answer=='yes', one answer=='no', distinct imageId (Key B alone insufficient)",
+    "capacity_bounds": "greedy deterministic image-disjoint lower bound vs trivial upper bound min(|Y|, |N|); clearly labeled as NOT certified maxima"
+  },
+  "coverage_audit_grid": {
+    "example_budgets": [128, 256, 512, 1024],
+    "relationship_counts": [4, 8, 16, 32]
+  },
+  "budgets": {
+    "max_cpu_core_hours": 20.0,
+    "max_additional_private_gib": 25.0
+  }
+}
