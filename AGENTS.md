@@ -1,6 +1,10 @@
 # EEG-fMRI repository execution rules
 
-## Current PB-S2D0-R3 status (COMPLETE_VERIFIED; STOP after PB-S2D0-R3)
+## Current PB-S2D0-R3V status (COMPLETE_VERIFIED; STOP after PB-S2D0-R3V)
+
+- **PB-S2D0-R3V (verification repair & matched op-point audit):** Freeze `007e414...`; `15604397_0/1` `0:0` (`4` replay + `16` regen, exact `0.00e+00` vs R3); GPU verifier `15604579` `0:0` (`00:00:33`, failed `15604494`/`15604537` preserved): **`all_passed=true`, `20/20` ckpts executed (`4,165` seqs), `f1_err=0.0`, `nll_err=2.21e-13`, `simplex=8.88e-16`, `d0=0.0`, `boot=0.0`, `11/11` muts rejected**. `0.7694/15.0` GPU-h, `3.0778/60.0` core-h, `9.673 GiB` RSS, priv `65.38 MiB/12 GiB`, pub `<5.0 MiB/10 MB`. **Errata (`pbs2d0r3/` untouched):** `pf_const_alpha` `d=0` fix changed `1/20` (`r2s42: 1.0->0.75`), `28` W/T/L reversed, joint intersection collapses R3 `sel_early_constrained` (`H−H_asym=0/20`). **Audit (`fixed4`):** `op_5pct/10pct` infeasible (`1–7/20` learned); FP budgets `20/20` (`n=17`) yet realized eval `FP/1k`/`pre_false` diverge materially; `H` loses `NLL` to `S2B1_F_surv` (`+0.023..+0.050`) while trading small `MeanE`/`Seg50` shifts. **STOP after PB-S2D0-R3V.**
+
+## Prior PB-S2D0-R3 status (COMPLETE_VERIFIED; preserved; errata in pbs2d0r3v/)
 
 - **PB-S2D0-R3 (matched mechanism ablations + R2 errata):** `CMJ_PBS2D0R2_ERRATA.json` fixes R2 ranking (`H > D` raw F1/NLL/FP1k all 6 nz regs). Freeze `93c0dca...`; `15603113_0/1` `0:0` (`0.5594/15.0` GPU-h, `7.008 GiB` RSS); zero-import verifier executes saved checkpoints: **`all_passed=true`, `exec_gate_err=9.38e-05`, `f1=0.0`, `boot=0.0`, `8/8` muts rejected**. **Verdict (`fixed4` raw, `H=0.6662`): (1) Symmetric OOF essential (`H−H_asym=+0.0379, H−H_in=+0.0130`); (2) Pred-space essential, not capacity (`H−H_hidden_cap=+0.0125, 15/0/2`); (3) Explicit `age`/`sF` add ~0 (`H−H_noS=+0.0001, H−H_noAge=+0.0003, H−H_noTime=+0.0001`). EMA/BM_surv `S2B1_F_surv` leads F1 (`0.7160/0.7195` vs `H=0.7102/0.7141`), `H` lowers `FP1k` & raises `MeanE`.** Priv `105 MiB/12 GiB`, pub `1.6 MiB/10 MB`. **STOP after PB-S2D0-R3.**
 

@@ -1,6 +1,14 @@
 # MEMORY.md — ACM MM Paper B (`codex/acmmm-robust-fusion`)
 
-## Current PB-S2D0-R3 status — COMPLETE_VERIFIED (STOP after PB-S2D0-R3)
+## Current PB-S2D0-R3V status — COMPLETE_VERIFIED (STOP after PB-S2D0-R3V)
+
+- **Scope, freeze & verify (`all_passed=true`, `20/20` checkpoints executed, `4,165` seqs, `11/11` muts):** WEAR `sbj_1..17` (`20` configs, `7` regimes; zero `sbj_0`/sealed). Freeze `007e414...`; `15604397_0/1` (`0:0`, `00:22:40`/`00:22:51`, **`4` replayed + `16` regenerated, exact `r3_f1_d=0.00e+00`, `r3_nll_d=0.00e+00`**); GPU verifier `15604579` (`0:0`, `00:00:33`; failed `15604494`/`15604537` preserved): **`all_passed=true`, `f1_err=0.00e+00`, `nll_err=2.21e-13`, `simplex=8.88e-16`, `d0=0.00e+00`, `boot=0.00e+00`, `11/11` mutations rejected**. Total **`0.7694/15.0` GPU-h**, `3.0778/60.0` core-h, `9.673 GiB` RSS, priv `65.38 MiB/12 GiB`, pub `<5.0 MiB/10 MB`.
+- **R3 additive errata (`CMJ_PBS2D0R3_ERRATA.json`, `pbs2d0r3/` untouched):** (1) `pf_const_alpha` `d=0` fix changed **`1/20`** (`rot=2 seed=42`: `1.0->0.75`); (2) `wtl_direction_fix` reversed **`28`** raw `fixed4` entries (`nll`, `FP/1k`); (3) exact joint `(rot, seed, p)` intersection for `sel_early_constrained` shrinks coverage (`H−H_asym`: `0/20`; `H−H_in`: `1/20`; `H−D`: `2/20` EMA, `6/20` BM).
+- **Matched operating-point audit (`fixed4` primary, direction-correct W/T/L):**
+  - Strict `op_5pct`/`op_10pct` collapse for learned heads (`ema op_5pct`: `H=2, D=2, H_noTime=1, H_conf=3, S2B1_H_ecep=4, pf_const=14, S2B1_F_surv=20`; `bm op_5pct`: `H=4, D=4, H_noTime=2, H_conf=4, S2B1_H_ecep=5, pf_const=17`). Common FP budgets `fp_b20..fp_b100`: `20/20` (`n=17`).
+  - Full-cohort `H − S2B1_F_surv`: **EMA `sel_f1`**: `F1=-0.0058`, `NLL=+0.0369 (5/0/12)`, `MeanE=+0.0146 (16/0/1)`, `FG→BG pre=+0.0055`; **EMA `fp_b20`**: `Seg50=-0.0323`, `FP/1k=+1.85`, `MeanE=+0.0166`; **BM `sel_f1`**: `F1=-0.0054`, `NLL=+0.0321 (3/0/14)`, `Seg50=+0.0121 (15/0/2)`, `FP/1k=-3.74 (15/0/2)`, `MeanE=+0.0052`; **BM `fp_b20`**: realized eval diverges materially (`BG→FG pre=+0.0634`, `FG→BG pre=-0.0900`). **STOP after PB-S2D0-R3V.**
+
+## Prior PB-S2D0-R3 status — COMPLETE_VERIFIED (preserved; errata in pbs2d0r3v/)
 
 - **R2 errata (`CMJ_PBS2D0R2_ERRATA.json`):** Corrects R2 report ranking error — **`H` exceeds `D` in raw F1, NLL, and lower FP/1k across ALL 6 nonzero delay regimes** (`fixed4`: `H=0.6655/0.8874/83.0` vs `D=0.6651/0.8975/88.2`).
 - **Scope, freeze & verify (`all_passed=true`, executes saved checkpoints, `8/8` real muts rejected):** WEAR `sbj_1..17` (`20` configs, `7` regimes; zero `sbj_0`/sealed). Freeze `93c0dca...`; `15603113_0/1` `0:0` (`00:16:43`/`00:16:51`, **`0.5594/15.0` GPU-h**, `0.5408/60.0` core-h, `7.008 GiB` RSS). Zero-import verifier **`all_passed=true`, `exec_gate_err=9.38e-05`, `max_f1_err=0.0`, `max_nll_err=1.63e-09`, `max_boot_err=0.0`, `8/8` mutations rejected**.

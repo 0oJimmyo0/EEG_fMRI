@@ -1,0 +1,99 @@
+{
+  "schema": "pbs2d0r3v-verify-receipt-v1",
+  "zero_production_imports": true,
+  "device": "cuda",
+  "n_ckpt_executed_of_20": 20,
+  "n_replay_seqs": 4165,
+  "priority_arms_executed": [
+    "H",
+    "D",
+    "H_noTime",
+    "H_conf",
+    "H_asym",
+    "H_in",
+    "H_hidden_cap"
+  ],
+  "clean_errors": [],
+  "metrics_errors": {
+    "max_raw_f1_err": 0.0,
+    "max_raw_nll_err": 2.2071233729548112e-13,
+    "max_simplex_err": 8.881784197001252e-16,
+    "max_d0_err": 0.0,
+    "causality_violations": 0,
+    "feas_mismatch": 0,
+    "seed_pair_mismatch": 0,
+    "wtl_dir_mismatch": 0,
+    "boot_err": 0.0
+  },
+  "mutations": {
+    "checkpoint_weights": {
+      "rejected": true,
+      "errors": [
+        "checkpoint_weights_or_inference_mismatch:0.05"
+      ]
+    },
+    "scaler_stats": {
+      "rejected": true,
+      "errors": [
+        "scaler_or_logit_mismatch:0.050000000000220715"
+      ]
+    },
+    "normalized_predictions": {
+      "rejected": true,
+      "errors": [
+        "normalized_prediction_violation:0.05"
+      ]
+    },
+    "arrival_causality": {
+      "rejected": true,
+      "errors": [
+        "arrival_causality_violation:1"
+      ]
+    },
+    "fold_leakage": {
+      "rejected": true,
+      "errors": [
+        "fold_leakage_rot0"
+      ]
+    },
+    "d0_recovery": {
+      "rejected": true,
+      "errors": [
+        "d0_recovery_violation:0.1"
+      ]
+    },
+    "temporal_params": {
+      "rejected": true,
+      "errors": [
+        "invalid_ema_param:0.37"
+      ]
+    },
+    "feasibility_mask": {
+      "rejected": true,
+      "errors": [
+        "feasibility_mask_mismatch:1"
+      ]
+    },
+    "seed_pairing": {
+      "rejected": true,
+      "errors": [
+        "seed_pairing_mismatch:1"
+      ]
+    },
+    "metric_direction": {
+      "rejected": true,
+      "errors": [
+        "metric_direction_mismatch:1"
+      ]
+    },
+    "bootstrap_ci": {
+      "rejected": true,
+      "errors": [
+        "bootstrap_ci_mismatch:0.01"
+      ]
+    }
+  },
+  "n_mutations_rejected": 11,
+  "n_mutations_total": 11,
+  "all_passed": true
+}

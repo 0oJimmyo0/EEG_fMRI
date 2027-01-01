@@ -206,11 +206,14 @@ def build_r3_errata(r3_configs: dict, r3v_configs: dict, bidx17: np.ndarray) -> 
     r3_res = json.load(open(R3_RES))
     wtl_fixes = []
     for ck, cd in r3_res["contrasts_raw"]["fixed4"].items():
-        for mk in ("nll", "false_changes_per_1k_stable"):
-            old_wtl = cd[mk]["win_tie_loss"]
+        if "__" not in ck:
+            continue
+        cname, mk = ck.split("__", 1)
+        if mk in ("nll", "false_changes_per_1k_stable"):
+            old_wtl = cd["win_tie_loss"]
             new_wtl = [old_wtl[2], old_wtl[1], old_wtl[0]]
             if old_wtl != new_wtl:
-                wtl_fixes.append({"contrast": ck, "metric": mk, "old_wtl": old_wtl, "corrected_wtl": new_wtl, "rule": "lower_is_better"})
+                wtl_fixes.append({"contrast": cname, "metric": mk, "old_wtl": old_wtl, "corrected_wtl": new_wtl, "rule": "lower_is_better"})
 
     # 3. R3 constrained temporal contrasts (sel_early_constrained) recomputed with EXACT joint (rot, seed, p) intersection
     r3_temp_arms = ["H", "D", "H_asym", "H_in", "H_noTime", "S2B1_F_surv", "pf_const_alpha"]

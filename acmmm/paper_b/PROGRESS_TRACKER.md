@@ -1,4 +1,15 @@
-# PROGRESS_TRACKER.md — ACM MM Paper B PB-S2D0-R3 (COMPLETE_VERIFIED; STOP after PB-S2D0-R3)
+# PROGRESS_TRACKER.md — ACM MM Paper B PB-S2D0-R3V (COMPLETE_VERIFIED; STOP after PB-S2D0-R3V)
+**Stage:** PB-S2D0-R3V Verification Repair & Matched Operating-Point Audit (WEAR `sbj_1..17`, `20` configs, `7` regimes, `EMA`/`BM_surv`, `op_5pct`/`op_10pct`/`fp_b10..100`, R3 errata).
+**Status:** **COMPLETE_VERIFIED** (verifier executes `20/20` ckpts, `4,165` seqs: `all_passed=true`, `f1=0.0`, `nll=2.21e-13`, `boot=0.0`, `11/11` muts); freeze `007e414...`; `0.7694/15.0` GPU-h.
+| Task | Required work | Status | Evidence |
+|---|---|---|---|
+| 1. Full ckpt replay/regen | `4` replay + `16` regen, execute `20/20` in verifier | COMPLETE | `r3_f1_d=0.0`, `4,165` seqs, `11/11` muts |
+| 2. R3 additive errata | `pf_const_alpha` `d=0`, W/T/L dir, joint intersect | COMPLETE | `1/20` ca fix, `28` W/T/L, `H−H_asym=0/20` |
+| 3. Matched op-point audit | `op_5pct/10pct` + `fp_b10..100`, EMA & BM | COMPLETE | Strict `1–7/20` feas; `fp_b20..100` `20/20`, eval diverges |
+| 4–5. Verify & closeout | Report, accounting, trackers, push | COMPLETE | `65.38 MiB` priv, `<5.0 MiB` pub |
+
+---
+# PROGRESS_TRACKER.md — ACM MM Paper B PB-S2D0-R3 (COMPLETE_VERIFIED; preserved; errata in pbs2d0r3v/)
 **Stage:** PB-S2D0-R3 Matched Mechanism Identification & Verification (WEAR `sbj_1..17`, `20` configs, `7` regimes, `11` ablations, EMA + BM_surv, R2 errata).
 **Status:** **COMPLETE_VERIFIED** (verifier executes saved ckpts: `all_passed=true`, `exec_gate_err=9.38e-05`, `f1=0.0`, `boot=0.0`, `8/8` muts); freeze `93c0dca...`; `0.5594/15.0` GPU-h.
 | Task | Required work | Status | Evidence |

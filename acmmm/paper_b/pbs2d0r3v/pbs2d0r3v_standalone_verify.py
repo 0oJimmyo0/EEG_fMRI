@@ -43,6 +43,7 @@ ANN_PATH = os.path.join(PRIV, "pbn3a", "annotations", "60fps", "wear_split_1.jso
 STD_DIR = os.path.join(PRIV, "pbn3c", "standardized")
 IMU_CKPT = os.path.join(PRIV, "pbasy", "checkpoints")
 S2_CKPT = os.path.join(PRIV, "pbs2b1", "checkpoints")
+S2B2_CKPT = os.path.join(PRIV, "pbs2b2", "checkpoints")
 R3_CKPT = os.path.join(PRIV, "pbs2d0r3", "checkpoints")
 R3_EVAL = os.path.join(PRIV, "pbs2d0r3", "eval")
 R3V_CKPT = os.path.join(PRIV, "pbs2d0r3v", "checkpoints")
@@ -152,13 +153,12 @@ def _eval_trace(reg, rot, p, T):
     if reg.startswith("fixed"):
         return np.full(T, int(reg[5:]), dtype=np.int64)
     pid = int(p.split("_")[1])
-    seed = [2027001, rot, pid, {"iid_uniform_0_8": 1, "correlated_0_8": 2}[reg]]
-    rng = np.random.Generator(np.random.PCG64(np.random.SeedSequence(seed)))
     if reg == "iid_uniform_0_8":
-        return rng.integers(0, 9, size=T, dtype=np.int64)
-    out = np.zeros(T, dtype=np.int64); cur = int(rng.integers(0, 9)); out[0] = cur
+        return np.random.Generator(np.random.PCG64(np.random.SeedSequence([9200, rot, pid, 5]))).integers(0, 9, size=T).astype(np.int64)
+    rng = np.random.Generator(np.random.PCG64(np.random.SeedSequence([9200, rot, pid, 6])))
+    out = np.empty(T, dtype=np.int64); cur = int(rng.integers(0, 9)); out[0] = cur
     for t in range(1, T):
-        if rng.random() < 0.25:
+        if float(rng.random()) >= 0.8:
             cur = int(rng.integers(0, 9))
         out[t] = cur
     return out
@@ -202,15 +202,16 @@ def _macro_f1(y, pred, n_cls=19):
 
 
 def _load_labels(ann_db, p, T):
-    segs = ann_db["database"][p]["annotations"]; y = np.zeros(T, dtype=np.int64)
-    lbls = sorted({a["label"] for v in ann_db["database"].values() for a in v["annotations"]})
-    l2i = {l: i + 1 for i, l in enumerate(lbls)}
-    for seg in segs:
-        s = max(0, int(round(float(seg["segment"][0]) * 60.0 / 30.0)))
-        e = min(T, int(round(float(seg["segment"][1]) * 60.0 / 30.0)))
-        if e > s:
-            y[s:e] = l2i[seg["label"]]
-    return y
+    ivs = sorted([(float(a["segment"][0]), float(a["segment"][1]), int(a["label_id"]) + 1)
+                  for a in ann_db["database"][p]["annotations"]], key=lambda x: x[0])
+    mids = (np.arange(T, dtype=np.float64) * 0.5) + 0.5
+    out = np.zeros(T, dtype=np.int64); j = 0
+    for i, m in enumerate(mids):
+        while j < len(ivs) and ivs[j][1] <= m:
+            j += 1
+        if j < len(ivs) and ivs[j][0] <= m < ivs[j][1]:
+            out[i] = ivs[j][2]
+    return out
 
 
 def _wtl(d, metric):
@@ -293,7 +294,10 @@ def main():
             imu = IndepIMU().to(device)
             imu.load_state_dict(torch.load(os.path.join(IMU_CKPT, f"method1_rotation{r}_seed{s}.pt"), map_location="cpu", weights_only=False)["state_dict"])
             imu.eval()
-            s2ck = torch.load(os.path.join(S2_CKPT, f"rotation{r}_seed{s}.pt"), map_location="cpu", weights_only=False)
+            s2_path = os.path.join(S2_CKPT, f"rot{r}_seed{s}.pt")
+            if not os.path.exists(s2_path):
+                s2_path = os.path.join(S2B2_CKPT, f"rot{r}_seed{s}.pt")
+            s2ck = torch.load(s2_path, map_location="cpu", weights_only=False)
             src = IndepSrc().to(device); src.load_state_dict(s2ck["f_src"]); src.eval()
             surv = IndepSurv().to(device); surv.load_state_dict(s2ck["m_F"]); surv.eval()
             T_I = float(s2ck["T_I"]); T_IV = float(s2ck["T_IV"])
@@ -340,11 +344,13 @@ def main():
                     if vt.size:
                         dn = np.minimum(d[vt], 8).astype(np.float32) / 8.0
                         sf_v = sf[vt, np.minimum(d[vt], 8) - 1].astype(np.float32)
+                        pIu = pi[u[vt]]; pIt = pi[vt]; pIVu = piv[u[vt]]
                         fb_raw = np.column_stack([
                             dn, sf_v,
-                            pi[u[vt]].max(1), pi[vt].max(1), piv[u[vt]].max(1),
-                            _ent(pi[u[vt]]), _ent(pi[vt]), _ent(piv[u[vt]]),
-                            _js(pi[u[vt]], pi[vt]),
+                            pIVu.max(1), _ent(pIVu),
+                            pIu.max(1), _ent(pIu),
+                            pIt.max(1), _ent(pIt),
+                            _js(pIt, pIu), _js(pIt, pIVu), _js(pIu, pIVu),
                         ]).astype(np.float32)
                         hu = h[torch.as_tensor(u[vt], device=device)]; ht = h[torch.as_tensor(vt, device=device)]
                         eu = torch.as_tensor(ell[u[vt]].astype(np.float32), device=device)
