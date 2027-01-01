@@ -1,0 +1,59 @@
+{
+  "schema_version": "paper_a_a5_1d_frozen_protocol_v1",
+  "stage": "A5-1D",
+  "date": "2027-01-01",
+  "branch": "codex/acmmm-audit",
+  "starting_head": "c35627b91c586bd969a970ca5d1c0b1dbcd6eef0",
+  "seeds": [42, 1027, 3407, 67, 666],
+  "heads": ["QONLY", "IONLY", "ADD", "MUL"],
+  "backgrounds": ["CONTROLLED", "NATURAL"],
+  "epoch": 10,
+  "cpu_only": true,
+  "max_cpu_core_h": 30.0,
+  "max_additional_private_gib": 5.0,
+  "no_training": true,
+  "no_downloads": true,
+  "no_feature_extraction": true,
+  "no_sealed_access": true,
+  "failure_decomposition": {
+    "d1": "s(v_yes, q_yes, yes) - s(v_yes, q_yes, no)",
+    "d2": "s(v_no, q_no, yes) - s(v_no, q_no, no)",
+    "R": "(d1 - d2) / 2",
+    "B": "(d1 + d2) / 2",
+    "partition": {
+      "MASTERED": "both full-vocabulary endpoints correct",
+      "COMPETITOR": "not MASTERED AND both binary-restricted endpoints correct (d1 >= 0 and d2 < 0)",
+      "OVERRIDE": "binary-restricted fails AND R > 0",
+      "REVERSE": "binary-restricted fails AND R < 0",
+      "NEUTRAL": "binary-restricted fails AND R == 0"
+    },
+    "note": "Because Tier B wording differs between endpoints, R/B are behavioral pair contrasts, not isolated visual effects."
+  },
+  "counterfactual_2x2": {
+    "d_ij": "yes - no logit for image i in {1=yes,2=no}, question j in {1=yes,2=no}",
+    "V": "(d11 + d12 - d21 - d22) / 4",
+    "Q": "(d11 + d21 - d12 - d22) / 4",
+    "I": "(d11 - d12 - d21 + d22) / 4",
+    "grand_mean": "(d11 + d12 + d21 + d22) / 4",
+    "identities": ["R == V + Q", "B == grand_mean + I"],
+    "expected_model_invariants": {
+      "ADD": "I ~ 0 (tol 1e-6 FP64)",
+      "QONLY": "V ~ 0, I ~ 0 (tol 1e-6 FP64)",
+      "IONLY": "Q ~ 0, I ~ 0 (tol 1e-6 FP64)"
+    }
+  },
+  "failure_conditioned_feasibility": {
+    "primary_model": "CONTROLLED MUL epoch 10",
+    "candidate_bank": "existing A5-1B TB_R4_d0/d1/d2 control_K8_N256 (no expansion, no relaxation)",
+    "eligibility_types": ["ELIGIBLE", "STRICT_ELIGIBLE"],
+    "designs_audited": [
+      {"name": "R4_K1_N16", "R": 4, "K": 1, "N": 16, "q_per_comp": 4},
+      {"name": "R4_K2_N16", "R": 4, "K": 2, "N": 16, "q_per_comp": 2},
+      {"name": "R4_K4_N16", "R": 4, "K": 4, "N": 16, "q_per_comp": 1},
+      {"name": "R4_K2_N32", "R": 4, "K": 2, "N": 32, "q_per_comp": 4},
+      {"name": "R4_K4_N32", "R": 4, "K": 4, "N": 32, "q_per_comp": 2},
+      {"name": "R4_K8_N32", "R": 4, "K": 8, "N": 32, "q_per_comp": 1}
+    ],
+    "original_n64_arms": ["K2_g0", "K2_g1", "K2_g2", "K2_g3", "K4_g01", "K4_g23", "K8_all"]
+  }
+}
