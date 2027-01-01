@@ -1,0 +1,42 @@
+{
+  "schema_version": "paper_a_a5_1c1_frozen_protocol_v1",
+  "stage": "A5-1C1",
+  "date": "2027-01-01",
+  "branch": "codex/acmmm-audit",
+  "starting_head": "5aa6678ae590791ca17b5ca5eb8efbaa5d7b6d3b",
+  "seeds": [42, 1027, 3407, 67, 666],
+  "draws": [0, 1, 2],
+  "no_downloads": true,
+  "no_training": true,
+  "no_scoring": true,
+  "no_sealed_access": true,
+  "clip_extraction": {
+    "source_checkpoint": "local A4-1B refs/ViT-B-16.pt",
+    "expected_sha256": "5806e77cd80f8b59890b7e101eabd078d9fb84e6937f9e85e4ecb61988df416f",
+    "clip_repo": "local A4-1B refs/CLIP (openai/CLIP@d05afc436d78f1c48dc0dbf8e5980a9d471f35f6)",
+    "mode": "eval / torch.no_grad()",
+    "normalization": "FP32 L2 normalize -> FP16 512-D cache",
+    "images": "all 72,140 authorized A5-1C0 train images",
+    "questions": "all unique normalized questions from 943,000 train_balanced_questions.json records"
+  },
+  "balanced_probes": {
+    "tier": "Tier B strict complete canonical program, different wording, distinct images, opposite yes/no",
+    "UC": "equal quotas across all 4 fitted predicates (on|s, wearing|o, in|s, of|s), compositions absent from fitting union",
+    "WP": ">=4 distinct withheld base predicates (excluding all fitted base predicates regardless of role), equal quotas",
+    "UI": "retain existing A5-1B per-composition UI banks unchanged",
+    "target_pairs_per_regime": 128,
+    "fallback_order": [64, 32],
+    "disjoint_from": "union of fitting images + retention images + cross-regime probes"
+  },
+  "v2_manifests": {
+    "retention": "preserved identically from A5-1C0 (7,030 images)",
+    "bg_NATURAL_v2": "all balanced train questions on remaining images excluding fit union + retention + all v2 probes",
+    "bg_CONTROLLED_v2": "bg_NATURAL_v2 minus any question containing any eval composition, any withheld base predicate (incl. multi-step), or any unresolved rel op"
+  },
+  "budgets": {
+    "max_a6000": 1,
+    "max_gpu_h": 3.0,
+    "max_cpu_core_h": 30.0,
+    "max_additional_private_gib": 15.0
+  }
+}
