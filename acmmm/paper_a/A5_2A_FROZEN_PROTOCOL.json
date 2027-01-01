@@ -1,0 +1,53 @@
+{
+  "schema_version": "paper_a_a5_2a_frozen_protocol_v1",
+  "stage": "A5-2A",
+  "date": "2027-01-01",
+  "branch": "codex/acmmm-audit",
+  "starting_head": "e19dbc7fe162bf7f8459a1cbfd306d0123e35bec",
+  "seeds": [42, 1027, 3407, 67, 666],
+  "draws": ["TB_R4_d0", "TB_R4_d1", "TB_R4_d2"],
+  "arms": ["K2-A", "K2-B", "K4-A", "K4-B"],
+  "controls": ["REPLAY128"],
+  "source_witnesses": "A5-1D CONTROLLED MUL epoch10 ELIGIBLE FAM_N16_K24 (all 15 instances, no reselection)",
+  "construction": {
+    "per_instance": "4 predicates x 4 compositions x 2 pairs = 32 unique pairs",
+    "permutation": "deterministic outcome-independent permutation of comps within predicate and pair order within comp",
+    "K2-A": "comps [0,1] per predicate, both pairs [0,1] -> 16 pairs",
+    "K2-B": "comps [2,3] per predicate, both pairs [0,1] -> 16 pairs",
+    "K4-A": "all 4 comps [0,1,2,3] per predicate, pair [0] -> 16 pairs",
+    "K4-B": "all 4 comps [0,1,2,3] per predicate, pair [1] -> 16 pairs",
+    "exact_counterbalancing": "K2-A cap K2-B = empty; K4-A cap K4-B = empty; K2-A cup K2-B = K4-A cup K4-B (32 pairs)"
+  },
+  "training": {
+    "init": "CONTROLLED__MUL__s{seed}__e10.pt (independent per run)",
+    "vocab": "original frozen CONTROLLED-only 1,162-answer vocabulary",
+    "optimizer": "fresh AdamW lr=1e-4 weight_decay=1e-4 FP32",
+    "updates": 160,
+    "save_updates": [0, 10, 20, 40, 80, 160],
+    "primary_update": 80,
+    "retain_weights_updates": [80, 160],
+    "bg_batch": 128,
+    "corr_pairs_per_update": 8,
+    "alpha": 0.10,
+    "loss_corrective": "0.90 * mean_background_CE + 0.10 * mean_corrective_endpoint_CE",
+    "loss_replay": "mean_background_CE",
+    "total_runs": 65
+  },
+  "evaluation": {
+    "primary_contrast": "K4 - K2 on UC_bal full-vocabulary strict pair accuracy at u80 (rotations averaged within draw, draws averaged within seed)",
+    "secondary": [
+      "selected 16-pair acquisition and unselected 16-pair witness performance",
+      "UC_bal and WP_bal original and swapped wording, full/restricted acc, CE, R/B/V/Q/I",
+      "A5-1D failure decomposition and transitions (repaired, regressed, retained, net, replay-adjusted)",
+      "per-predicate effects and trajectories",
+      "UI fixed bank macro-averaged separately over exposed and unexposed compositions",
+      "retention_v2 overall / yes-no / non-yes-no at u0/u80/u160"
+    ]
+  },
+  "budgets": {
+    "max_a6000": 1,
+    "max_gpu_h": 3.0,
+    "max_cpu_core_h": 30.0,
+    "max_additional_private_gib": 15.0
+  }
+}
