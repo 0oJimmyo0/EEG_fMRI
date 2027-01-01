@@ -1,0 +1,43 @@
+{
+  "schema": "pbs2d0r3v-protocol-frozen-v1",
+  "experiment": "PB-S2D0-R3V Verification Repair & Matched Operating-Point Audit",
+  "repo": "https://github.com/0oJimmyo0/EEG_FMRI",
+  "branch": "codex/acmmm-robust-fusion",
+  "start_head": "ab9296257844abdcd815501d2b62aeadcdc93261",
+  "dataset": "WEAR sbj_1..17 (zero sbj_0/sealed access)",
+  "rotations": [0, 1, 2, 3],
+  "seeds": [42, 1027, 3407, 67, 666],
+  "delay_regimes": ["fixed0", "fixed1", "fixed2", "fixed4", "fixed8", "iid_uniform_0_8", "correlated_0_8"],
+  "primary_regime": "fixed4",
+  "audit_arms": ["H", "D", "H_noTime", "H_conf", "S2B1_F_surv", "S2B1_H_ecep", "pf_const_alpha_fixed"],
+  "all_r3_arms_replayed": ["H", "D", "H_asym", "H_in", "H_hidden", "H_hidden_cap", "H_noS", "H_noAge", "H_noTime", "H_conf", "H_shuffle"],
+  "checkpoint_provenance": {
+    "seed_42": "replay (reused saved pbs2d0r3/checkpoints/rot{r}_seed42_heads.pt)",
+    "seeds_1027_3407_67_666": "regenerated deterministically using frozen R3 settings and parity-checked against pbs2d0r3/eval/*.json"
+  },
+  "pf_const_alpha_fix": "Enforce alpha=1.0 at d=0 during policy_fit IID selection, matching deployment.",
+  "wtl_direction": {
+    "higher_is_better": ["macro_f1_19", "seg_f1_50_nobg", "edit_nobg", "stable_acc", "early03_acc", "mean_early03_acc"],
+    "lower_is_better": ["nll", "false_changes_per_1k_stable", "pre_false_rate"]
+  },
+  "matched_operating_points": {
+    "smoothers": ["ema", "bm_surv"],
+    "reference": "S2B1_F_surv sel_f1 per (rotation, seed) and smoother on policy_fit IID",
+    "op_5pct": {"fp_rel_tol": 0.05, "f1_margin": 0.005, "pre_margin": 0.02, "objective": "max MeanE"},
+    "op_10pct_sensitivity": {"fp_rel_tol": 0.10, "f1_margin": 0.010, "pre_margin": 0.02, "objective": "max MeanE"},
+    "fp_budgets": [10, 20, 30, 40, 50, 75, 100],
+    "fp_budget_objective": "max macro_f1_19 subject to policy_fit IID FP1k <= budget",
+    "intersection_policy": "Exact (rot, seed, participant) intersection BEFORE seed averaging"
+  },
+  "temporal_grids": {
+    "ema_gamma": [0.1, 0.25, 0.5, 0.75, 1.0],
+    "bm_L": [4, 8], "bm_lambda": [0.0, 0.1, 0.3], "bm_beta": [1, 4, 16],
+    "bg_logit": [-3.0, -2.0, -1.0, 0.0, 1.0, 2.0, 3.0]
+  },
+  "bootstrap": {"unit": "participant (n=17), seeds averaged after joint intersection", "draws": 10000, "seed": [42], "generator": "PCG64"},
+  "resource_caps": {
+    "partition": "batch_gpu", "account": "neurogroup_acc", "max_gpus": 2,
+    "max_gpu_hours": 15.0, "max_cpu_core_hours": 60.0, "max_ram_gib_per_job": 32.0,
+    "max_private_gib": 12.0, "max_public_mb": 10.0
+  }
+}
