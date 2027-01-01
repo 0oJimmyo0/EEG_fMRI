@@ -495,3 +495,10 @@
 - **Failure-conditioned feasibility (`CONTROLLED__MUL` e10, `/15` seed×draw):** `FAM_N16_K24` = **`15/15` elig / `14/15` strict**; `FAM_N16_K124` & `FAM_N32_K24` = `3/15` elig / `0/15` strict; `FAM_N32_K248` = `0/15`. Original `N64` arms: `elig=0.483–0.548`, `strict=0.376–0.450`.
 - **Verification:** `A5_1D_VERIFY_PASS` (`57.66s`, `zero_production_imports=True`), `320` decomp + `320` CF rows, `35/35` witnesses (`1,312` pairs) reconstructed from raw metadata/weights, `8/8` exact mutation rejections.
 - **Artifacts:** `acmmm/paper_a/A5_1D_{REPORT.md,FROZEN_PROTOCOL.json,FAILURE_DECOMPOSITION.csv,COUNTERFACTUAL_2X2.csv,FEASIBILITY_SUMMARY.csv,N64_ARMS_AUDIT.csv}`, `a5_1d_{audit,verify}.py`, `a5_1d_run.sbatch`, `receipts/A5_1D_{AUDIT,VERIFY}_RECEIPT.json`.
+
+## A5-2A — Failure-Conditioned GQA Composition Coverage (`N=16`, `K2` vs `K4`) (2027-01-01)
+- **Status:** `A5_2A_BUILD_COMPLETE` / `A5_2A_TRAIN_EVAL_COMPLETE` / `A5_2A_VERIFY_PASS` (pre-outcome freeze `a99f22e`, `65` runs / `130` retained ckpts). GPU `0.02/3.0` h, `1.5/15 GiB`. **STOP after A5-2A.**
+- **Primary (`K4 − K2`, `UC_bal` full-vocab strict pair acc, `u80`):** **`+0.002344 ± 0.004454`** (`[-0.003906, +0.006510]`, `3+/1−/1=`; `K4=0.4581, K2=0.4557, REPLAY128=0.4547`).
+- **Secondary:** `u160 UC_bal`: `K4−K2 = -0.002604 ± 0.003566` (`1+/4−/0=`; `K2=0.4625, K4=0.4599, REP=0.4547`). `WP_bal u80`: `-0.002344` (`K2=0.3935, K4=0.3911, REP=0.3875`). `SEL=1.0000` both; `UNSEL u80`: **`K4=0.1354 vs K2=0.0979`** (`u160: 0.1437 vs 0.1083`). `retention_v2 u80`: `K2=0.4519, K4=0.4519, REP=0.4522` (`u0=0.4494`).
+- **Verification (`15606280`, `91.22s`):** `A5_2A_VERIFY_PASS`, `zero_production_imports=True`, `130/130` retained ckpts verified pure-NumPy FP64 (`66,560` preds, `0` raw ties, `0` non-tie mismatches), `8/8` exact mutation rejections.
+- **Artifacts:** `acmmm/paper_a/A5_2A_{REPORT.md,FROZEN_PROTOCOL.json,EVAL_RESULTS.csv,RETENTION_RESULTS.csv,UI_EXPOSURE_RESULTS.csv}`, `a5_2a_{build_manifests,train_and_eval,verify}.py`, `a5_2a_gpu.sbatch`, `receipts/A5_2A_{BUILD,TRAIN,VERIFY}_RECEIPT.json`.
