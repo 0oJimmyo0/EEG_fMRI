@@ -1,6 +1,16 @@
 # MEMORY.md — ACM MM Paper B (`codex/acmmm-robust-fusion`)
 
-## Current PB-S2D0-R2 status — COMPLETE_VERIFIED (STOP after PB-S2D0-R2)
+## Current PB-S2D0-R3 status — COMPLETE_VERIFIED (STOP after PB-S2D0-R3)
+
+- **R2 errata (`CMJ_PBS2D0R2_ERRATA.json`):** Corrects R2 report ranking error — **`H` exceeds `D` in raw F1, NLL, and lower FP/1k across ALL 6 nonzero delay regimes** (`fixed4`: `H=0.6655/0.8874/83.0` vs `D=0.6651/0.8975/88.2`).
+- **Scope, freeze & verify (`all_passed=true`, executes saved checkpoints, `8/8` real muts rejected):** WEAR `sbj_1..17` (`20` configs, `7` regimes; zero `sbj_0`/sealed). Freeze `93c0dca...`; `15603113_0/1` `0:0` (`00:16:43`/`00:16:51`, **`0.5594/15.0` GPU-h**, `0.5408/60.0` core-h, `7.008 GiB` RSS). Zero-import verifier **`all_passed=true`, `exec_gate_err=9.38e-05`, `max_f1_err=0.0`, `max_nll_err=1.63e-09`, `max_boot_err=0.0`, `8/8` mutations rejected**.
+- **Mechanism verdict (`fixed4` raw, `H=0.6662`, `D=0.6665`, `mean_lat_H=0.00199s`/participant):**
+  1. **Symmetric cross-fitting: YES (dominant).** `H−H_asym = +0.0379 [+0.0216,+0.0560] (15/0/2)`, `H−H_in = +0.0130 [+0.0056,+0.0220] (15/0/2)`, `H−H_shuffle = +0.0684 (17/0/0)`.
+  2. **Prediction-space representation (no hidden states): YES (NOT capacity!).** `H−H_hidden_cap = +0.0125 [+0.0071,+0.0184] (15/0/2; 9,857 vs 9,659 params)`, `H−H_hidden = +0.0108 (14/0/3)`.
+  3. **Explicit temporal conditioning (`age`, `sF`): NO marginal raw F1 gain.** `H−H_noS=+0.0001`, `H−H_noAge=+0.0003`, `H−H_noTime=+0.0001` (`H−H_conf=+0.0031`).
+  4. **Controls & temporal:** `H−S2B1_F_surv = +0.0053 [-0.0023,+0.0118] (FP1k -12.0)`, `H−mean_alpha_const_H = +0.0183 (15/0/2)`, `has_boundary net vs pf_const = +0.0108`. After EMA/BM_surv (`sel_f1`), `S2B1_F_surv` leads F1 (`0.7160/0.7195` vs `H=0.7102/0.7141`) while `H` lowers flicker (`FP1k 32.8/32.7` vs `34.1/36.4`) and improves early responsiveness (`0.223/0.260` vs `0.208/0.255`). Priv `105 MiB/12 GiB`, pub `1.6 MiB/10 MB`. **STOP after PB-S2D0-R3.**
+
+## Prior PB-S2D0-R2 status — COMPLETE_VERIFIED (preserved; errata in pbs2d0r3/)
 
 - **Scope, freeze & verify (`all_passed=true`, `7/7` real mutations rejected):** WEAR `sbj_1..17` (`20` configs, `7` regimes; zero `sbj_0`/sealed). Strict fold-local preprocessing from raw `pbn3a/pbn3b` + retrained fold-local `FrozenIMU` + ep-1 `SourceFusionHead` + `SurvivalGate` + inner-val `T_I`/`T_IV`. Freeze `ce56088a...`, fix `7de9631` (failed/cancelled `15603052` preserved); `15603055_0/1` `0:0` (`00:09:30`/`00:09:30`, **`0.4117/20.0` GPU-h**, `0.3947/60.0` core-h, `5.691 GiB` RSS). Zero-import verifier **`all_passed=true`, `ckpt_ok=true`, `max_f1_err=0.0`, `max_nll_err=2.00e-09`, `max_boot_err=0.0`, `7/7` mutations rejected**.
 - **Hypothesis CONFIRMED (symmetric cross-fitting eliminates utility failure!):** `tr_asym_R1` `src_adv_nll=-0.270` (`IMU=0.963/0.250` vs `SRC=0.866/0.519`) → **`tr_sym_OOF` `src_adv_nll=+0.355`** (matches `pf=+0.316`, `ev=+0.328`).

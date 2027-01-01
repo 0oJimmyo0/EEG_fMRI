@@ -1,4 +1,14 @@
-# PROGRESS_TRACKER.md — ACM MM Paper B PB-S2D0-R2 (COMPLETE_VERIFIED; STOP after PB-S2D0-R2)
+# PROGRESS_TRACKER.md — ACM MM Paper B PB-S2D0-R3 (COMPLETE_VERIFIED; STOP after PB-S2D0-R3)
+**Stage:** PB-S2D0-R3 Matched Mechanism Identification & Verification (WEAR `sbj_1..17`, `20` configs, `7` regimes, `11` ablations, EMA + BM_surv, R2 errata).
+**Status:** **COMPLETE_VERIFIED** (verifier executes saved ckpts: `all_passed=true`, `exec_gate_err=9.38e-05`, `f1=0.0`, `boot=0.0`, `8/8` muts); freeze `93c0dca...`; `0.5594/15.0` GPU-h.
+| Task | Required work | Status | Evidence |
+|---|---|---|---|
+| 1–2. R2 errata & replay | Fix `H > D` ranking error, preserve R2 | COMPLETE | `CMJ_PBS2D0R2_ERRATA.json` |
+| 3–6. 11 ablations & temporal | `H/D/asym/in/hidden/cap/noS/noAge/noTime/conf/shuf`, EMA/BM | COMPLETE | Sym OOF `+0.0379`, pred-space `+0.0125`, `noTime=+0.0001` |
+| 7–8. Verify & closeout | Exec saved ckpts, `8/8` muts, report, push | COMPLETE | `all_passed=true`, `105 MiB` priv, `1.6 MiB` pub |
+
+---
+# PROGRESS_TRACKER.md — ACM MM Paper B PB-S2D0-R2 (COMPLETE_VERIFIED; preserved; errata in pbs2d0r3/)
 **Stage:** PB-S2D0-R2 Symmetric Cross-Fitting & Utility Learning Repair (WEAR `sbj_1..17`, `20` configs, `7` regimes, strict fold-local norm/IMU/src/Surv/temps).
 **Status:** **COMPLETE_VERIFIED** (verifier `all_passed=true`, `f1=0.0`, `boot=0.0`, `7/7` muts); freeze `ce56088a...`, fix `7de9631`; `0.4117/20.0` GPU-h incl. failed/cancelled.
 | Task | Required work | Status | Evidence |

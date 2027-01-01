@@ -1,6 +1,10 @@
 # EEG-fMRI repository execution rules
 
-## Current PB-S2D0-R2 status (COMPLETE_VERIFIED; STOP after PB-S2D0-R2)
+## Current PB-S2D0-R3 status (COMPLETE_VERIFIED; STOP after PB-S2D0-R3)
+
+- **PB-S2D0-R3 (matched mechanism ablations + R2 errata):** `CMJ_PBS2D0R2_ERRATA.json` fixes R2 ranking (`H > D` raw F1/NLL/FP1k all 6 nz regs). Freeze `93c0dca...`; `15603113_0/1` `0:0` (`0.5594/15.0` GPU-h, `7.008 GiB` RSS); zero-import verifier executes saved checkpoints: **`all_passed=true`, `exec_gate_err=9.38e-05`, `f1=0.0`, `boot=0.0`, `8/8` muts rejected**. **Verdict (`fixed4` raw, `H=0.6662`): (1) Symmetric OOF essential (`H−H_asym=+0.0379, H−H_in=+0.0130`); (2) Pred-space essential, not capacity (`H−H_hidden_cap=+0.0125, 15/0/2`); (3) Explicit `age`/`sF` add ~0 (`H−H_noS=+0.0001, H−H_noAge=+0.0003, H−H_noTime=+0.0001`). EMA/BM_surv `S2B1_F_surv` leads F1 (`0.7160/0.7195` vs `H=0.7102/0.7141`), `H` lowers `FP1k` & raises `MeanE`.** Priv `105 MiB/12 GiB`, pub `1.6 MiB/10 MB`. **STOP after PB-S2D0-R3.**
+
+## Prior PB-S2D0-R2 status (COMPLETE_VERIFIED; preserved; errata in pbs2d0r3/)
 
 - **PB-S2D0-R2 (symmetric cross-fitting & utility learning repair):** WEAR `sbj_1..17` (`20` configs, `7` regimes, strict fold-local norm + IMU + ep-1 src + Surv + inner `T_I/T_IV`). Freeze `ce56088a...`, fix `7de9631` (`15603052` preserved); `15603055_0/1` `0:0` (`0.4117/20.0` GPU-h, `5.691 GiB` RSS); zero-import verifier **`all_passed=true`, `f1=0.0`, `boot=0.0`, `7/7` muts**. **`tr_sym_OOF src_adv_nll=+0.355` (vs `ev=+0.328`, `asym=-0.270`). `C−A=+0.0372 (14/0/3)`, `D−D_asym=+0.0490 (16/0/1)`, `D−C=+0.0083 (15/0/2)`, `D−G=+0.0108 (14/0/3)`, `D−mean_alpha_const_D=+0.0197 (15/0/2)`. `D=0.6651` leads raw F1 on ALL 6 nonzero delay regimes (`H=0.6655, FP1k=83.0`); `D−S2B1_F_surv=+0.0042` CI crosses 0; EMA `S2B1_F_surv=0.7160` still leads `D_biascal=0.7105`.** Priv `93 MiB/12 GiB`, pub `1.2 MiB/10 MB`. **STOP after PB-S2D0-R2. No S2D1 or evidence memory.**
 
