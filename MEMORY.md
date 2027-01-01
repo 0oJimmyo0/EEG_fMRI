@@ -509,3 +509,12 @@
 - **Secondary `u160` (`UC_bal`):** `C1 = -0.005469 ± 0.006853` (`1+/4−/0=`); **`C2 = +0.010417 ± 0.008171` (`5+/0−/0=`)** — monotonic `K8_N64 (0.4583) < K8_N128 (0.4661) < K8_N256 (0.4688)` vs `REPLAY128 (0.4547)`. `K8_N64` memorizes `98.8%` selected (`UI` drops `0.5436→0.5378`), while `K8_N256` reaches `69.7%` selected (`UI` rises `0.5550→0.5601`, `retention_v2=0.4534`).
 - **Verification (`15606326`, `201.56s`):** `A5_2B_VERIFY_PASS`, `zero_production_imports=True`, `450/450` retained ckpts verified pure-NumPy FP64 (`230,400` preds, `0` non-tie mismatches, `1` boundary tie gap `6.647e-07`), `8/8` exact mutation rejections.
 - **Artifacts:** `acmmm/paper_a/A5_2B_{REPORT.md,FROZEN_PROTOCOL.json,EVAL_RESULTS.csv,RETENTION_RESULTS.csv,ACQ_RESULTS.csv,UI_EXPOSURE_RESULTS.csv}`, `a5_2b_{build_manifests,train_and_eval,verify}.py`, `a5_2b_gpu.sbatch`, `receipts/A5_2B_{BUILD,TRAIN,VERIFY}_RECEIPT.json`.
+
+## A5-2C — GQA Transfer-Localization & Wording-Robustness Audit (EXPLORATORY, 2027-01-01)
+- **Status:** `A5_2C_AUDIT_COMPLETE` / `A5_2C_VERIFY_PASS` (pre-execution freeze `3377bab`, SLURM `15606508`, CPU-only `1.10/30.0` core-h incl. failed `15606490`, `176 KiB/5 GiB`). **STOP after A5-2C.**
+- **Key bug caught by verifier:** Initial `15606490` failed `spot_diff = 0.014389 (2/139)` due to `np.bool_ + np.bool_` logical OR in `a5_2c_audit.py:291` (clipped `comp_absent` from `1.0→0.5`, creating spurious `+0.454` `INIT_MAST`). Fixed with explicit `float(...)` casts.
+- **`K4_N64` within-target transfer (`scu − absent`):** `u80 INIT_FAIL ALL` = **`+0.047614 ± 0.016435` (`5+/0−/0=`; `G01: +0.0481, G23: +0.0465`; `scu − REP = +0.0637, 5+/0−`)**. `u160 INIT_FAIL ALL` = **`+0.055826 ± 0.018842` (`5+/0−/0=`)**. `INIT_MAST` is null (`u80: +0.0080, u160: +0.0027, 3+/2−`).
+- **`UI` vs `REPLAY128` (`u80`):** `K2_N64` exp `+0.0394` vs unexp `+0.0051`; `K4_N64` exp `+0.0246` vs unexp `+0.0016`; `K8_N64/128/256` all-exp `+0.0166 / +0.0251 / +0.0339`.
+- **Wording robustness (`C2: K8_N256 − K8_N64` `UC_bal`):** `u80` swap **`+0.005078 (4+/1−)`**; `u160` orig **`+0.010417 (5+/0−)`**, swap **`+0.005078 (4+/1−)`**.
+- **Verification:** `A5_2C_VERIFY_PASS` (`32.46s`, `zero_production_imports=True`), `k4_diff=6.67e-08`, `spot_diff=3.45e-07`, `8/8` exact mutation rejections.
+- **Artifacts:** `acmmm/paper_a/A5_2C_{REPORT.md,FROZEN_PROTOCOL.json,K4_WITHIN_TARGET.csv,OTHER_COND_BANK.csv,UI_EXPOSURE_DELTA.csv,PROBE_WORDING_DECOMP.csv,PREDICATE_HETEROGENEITY.csv}`, `a5_2c_{audit,verify}.py`, `a5_2c_run.sbatch`, `receipts/A5_2C_{AUDIT,VERIFY}_RECEIPT.json`.

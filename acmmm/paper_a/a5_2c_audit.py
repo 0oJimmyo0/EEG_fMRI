@@ -288,7 +288,7 @@ def main() -> None:
                                 continue
                             dir_v.append(float(arm_bank_res[info["direct"]][i]))
                             scu_v.append(float(arm_bank_res[info["same_comp_unsel"]][i]))
-                            abs_v.append(float(0.5 * (arm_bank_res[info["comp_absent"][0]][i] + arm_bank_res[info["comp_absent"][1]][i])))
+                            abs_v.append(0.5 * (float(arm_bank_res[info["comp_absent"][0]][i]) + float(arm_bank_res[info["comp_absent"][1]][i])))
                             rp_v.append(float(b_rp[i]))
                         dm, sm, am, rpm = np.mean(dir_v), np.mean(scu_v), np.mean(abs_v), np.mean(rp_v)
                         k4_rows.append({
