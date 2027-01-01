@@ -1,0 +1,41 @@
+{
+  "schema": "pbs2d0r-protocol-frozen-v1",
+  "experiment": "PB-S2D0-R Source Training Consistency Repair & Failure Diagnosis",
+  "repo": "https://github.com/0oJimmyo0/EEG_FMRI",
+  "branch": "codex/acmmm-robust-fusion",
+  "start_head": "e734642b44ed71a5a65597e680cdbcb89df587ef",
+  "dataset": "WEAR sbj_1..17 (zero sbj_0/sealed access, zero IMU retraining)",
+  "rotations": [0, 1, 2, 3],
+  "seeds": [42, 1027, 3407, 67, 666],
+  "delay_regimes": ["fixed0", "fixed1", "fixed2", "fixed4", "fixed8", "iid_uniform_0_8", "correlated_0_8"],
+  "primary_regime": "fixed4",
+  "alpha_grid": [0.0, 0.125, 0.25, 0.5, 0.75, 1.0],
+  "source_oof_regimes": {
+    "R0": "Original 3-fold OOF (~2/3 backbone_train), epoch 12, transferred full-source T_IV",
+    "R1": "Same 3-fold OOF (~2/3 backbone_train), epoch 1, transferred full-source T_IV",
+    "R1m": "Matched-size inner-fit OOF (fit_p \\ inner_val), epoch 1, transferred full-source T_IV",
+    "R2": "Same inner-fit OOF (fit_p \\ inner_val), best epoch in 1..12 by inner_val NLL, transferred full-source T_IV",
+    "R3": "Same R2 checkpoints, temperature T_IV_inner fitted strictly on inner_val NLL"
+  },
+  "utility_selection_modes": {
+    "unif": "Historical S2D0 uniform-lag policy_fit checkpoint selection (for R0 reproduction)",
+    "iid": "Actual policy_fit iid_uniform_0_8 checkpoint selection (applied to R0, R1, R1m, R2, R3)"
+  },
+  "utility_arms": ["F", "F_biascal", "G", "H"],
+  "controls": [
+    "S2B1_A_imu", "S2B1_E_age", "S2B1_F_surv", "S2B1_H_ecep", "oracle_I",
+    "fixed_alpha_0.0", "fixed_alpha_0.125", "fixed_alpha_0.25", "fixed_alpha_0.5", "fixed_alpha_0.75", "fixed_alpha_1.0",
+    "pf_const_alpha"
+  ],
+  "contrasts": [
+    "R1_minus_R0", "R2_minus_R1m", "R3_minus_R2",
+    "F_minus_S2B1_F_surv", "F_minus_pf_const_alpha", "F_minus_G", "F_minus_H",
+    "F_biascal_minus_F", "F_biascal_minus_S2B1_F_surv"
+  ],
+  "bootstrap": {"unit": "participant (n=17), seeds averaged first", "draws": 10000, "seed": [42], "generator": "PCG64"},
+  "resource_caps": {
+    "partition": "batch_gpu", "account": "neurogroup_acc", "max_gpus": 2,
+    "max_gpu_hours": 15.0, "max_cpu_core_hours": 60.0, "max_ram_gib_per_job": 32.0,
+    "max_private_gib": 8.0, "max_public_mb": 10.0
+  }
+}
