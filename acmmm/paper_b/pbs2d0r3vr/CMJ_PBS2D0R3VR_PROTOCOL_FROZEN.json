@@ -1,0 +1,35 @@
+{
+  "schema": "pbs2d0r3vr-protocol-frozen-v1",
+  "experiment": "PB-S2D0-R3V-R Independent Verification Repair",
+  "repo": "https://github.com/0oJimmyo0/EEG_FMRI",
+  "branch": "codex/acmmm-robust-fusion",
+  "start_head": "0aad8ccc0aedfba5fc76a76c1cdc29d761f24b84",
+  "dataset": "WEAR sbj_1..17 (zero sbj_0/sealed access)",
+  "rotations": [0, 1, 2, 3],
+  "seeds": [42, 1027, 3407, 67, 666],
+  "delay_regimes": ["fixed0", "fixed1", "fixed2", "fixed4", "fixed8", "iid_uniform_0_8", "correlated_0_8"],
+  "primary_regime": "fixed4",
+  "verified_arms": ["H", "H_conf", "H_noTime", "D", "S2B1_F_surv", "pf_const_alpha_fixed"],
+  "disclosed_unverified_temporal_replay_arm": ["S2B1_H_ecep"],
+  "smoothers": ["ema", "bm_surv"],
+  "operating_points": ["sel_f1", "op_5pct", "op_10pct", "fp_b10", "fp_b20", "fp_b30", "fp_b40", "fp_b50", "fp_b75", "fp_b100"],
+  "repairs_from_r3v": [
+    "Replace reuse of production temporal JSON metrics (r3v verifier lines 386-423) with full zero-production-import reconstruction of EMA, bounded survival memory, BG logit offset, policy_fit IID grid selection, feasibility masks, exact joint intersections, evaluation metrics, and 10k bootstrap CIs.",
+    "Replace simulated counter-mutation tests (r3v verifier lines 442-454) with 11 genuine artifact/input-copy mutations that rerun the real reconstruction/validation path and verify exact intended rejection reason."
+  ],
+  "audit_contrasts": ["H_conf_minus_H", "H_conf_minus_S2B1_F_surv", "H_minus_S2B1_F_surv"],
+  "audit_views": ["raw", "ema", "bm_surv"],
+  "tolerances": {
+    "metric_abs_tol": 1e-6,
+    "nll_abs_tol": 1e-6,
+    "simplex_abs_tol": 1e-6,
+    "d0_sync_abs_tol": 1e-6,
+    "bootstrap_abs_tol": 1e-8
+  },
+  "bootstrap": {"unit": "participant (n=17), seeds averaged after joint intersection", "draws": 10000, "seed": [42], "generator": "PCG64"},
+  "resource_caps": {
+    "partition": "batch_gpu", "account": "neurogroup_acc", "max_gpus": 2,
+    "max_gpu_hours": 5.0, "max_cpu_core_hours": 60.0, "max_ram_gib_per_job": 32.0,
+    "max_private_gib": 8.0, "max_public_mb": 10.0
+  }
+}
