@@ -1,0 +1,355 @@
+{
+  "base_head": "7aeb965a443321071ff0165df9eec84398e270e5",
+  "code_hashes": {
+    "acmmm/paper_b/pbneuro1a/pbneuro1a_common.py": "756b5a6cd2727c210fcf4fcdb094778304ce77b0f80b52f5a52b2cc7966025f5",
+    "acmmm/paper_b/pbneuro1b/jobs/run_evaluate.sbatch": "cf130772154a8677784238f53a8f1a3a8f695e97da8ad849cdee36c40a6c90d5",
+    "acmmm/paper_b/pbneuro1b/jobs/run_inference.sbatch": "c3c2b8a39c47ffd2eaff7edd42bc4e417d10ba4ae10e4ad2cc55e0b3e7dd49bb",
+    "acmmm/paper_b/pbneuro1b/jobs/run_linear.sbatch": "f882abc3965e03faaa784758ed35bc99fbb1dc23ebd3baef03b4fba4714a9620",
+    "acmmm/paper_b/pbneuro1b/jobs/run_markov.sbatch": "b8c2cd8070e2db4798a2f1234578a80d7377ddd2484a0c824688193ce9f072d4",
+    "acmmm/paper_b/pbneuro1b/jobs/run_neural.sbatch": "5a4e91b369a79150564d8ff7b8bb8f5f14698fc5d17bc4f1bf954f33f7959d6e",
+    "acmmm/paper_b/pbneuro1b/jobs/run_operating.sbatch": "9df29e485f3d24966f4e19b955bb621d3cdfb3589b7a3cd7cf4f10374165bf39",
+    "acmmm/paper_b/pbneuro1b/jobs/run_select.sbatch": "a9cca15566b607410858551bca2df343dc157ac76c8c28df06ad7d38c02092c4",
+    "acmmm/paper_b/pbneuro1b/jobs/run_verify.sbatch": "6cb13a0709970e50ce7e0fbf75ba65226b56618917792ac3b71326c8aeb495cc",
+    "acmmm/paper_b/pbneuro1b/pbneuro1b_common.py": "099e320e6ac0bdf73322b50046f7b7aff1eff24ec155861061b7b621064483e9",
+    "acmmm/paper_b/pbneuro1b/pbneuro1b_evaluate.py": "212a6e11f85e3d48663208ce42aed6c1571c6f528bfe1bc4b5808a8a5333e423",
+    "acmmm/paper_b/pbneuro1b/pbneuro1b_inference.py": "159230ac0badf71e9b37bb747d85279e54349e24fc63da15109250c0d210fb72",
+    "acmmm/paper_b/pbneuro1b/pbneuro1b_linear.py": "33b09c25207e7c099c5a14b5b573c7bba8906328db3bfdf6a4b2f801e5434a43",
+    "acmmm/paper_b/pbneuro1b/pbneuro1b_markov.py": "3a57c86545f9149c4c0675a439c4d34e88e9c0c4676f8f771c67dc60cca01161",
+    "acmmm/paper_b/pbneuro1b/pbneuro1b_neural.py": "30c81db93a0d8e39593ee4d01412d84c04cf58f9279094caae8e1986e5a3488a",
+    "acmmm/paper_b/pbneuro1b/pbneuro1b_operating.py": "633d75e88d642b7f4cee7e8053aa3e4c75b904b30652a92534d3b4c9151a44fa",
+    "acmmm/paper_b/pbneuro1b/pbneuro1b_select.py": "5af3b6676b1e4d90c41a2262c74167f9ddb68392bfe8d2fd367745e8bb52da7e",
+    "acmmm/paper_b/pbneuro1b/pbneuro1b_tests.py": "c528af5423e006f8a7ea9891a55f2ba6f1a3933db9167636b9e185bcea45a638",
+    "acmmm/paper_b/pbneuro1b/pbneuro1b_verify.py": "679ecb90256769aa43df6ad8878675f23d99604fbaaf8fba3b5ef56ca63b372c"
+  },
+  "data": {
+    "checkpoints": [
+      2027,
+      2028,
+      2029
+    ],
+    "discontinuity_reset": "per modality: raw_max_adjacent_jump > 0.5*(physmax-physmin) from raw EDF headers + cache; new recording start; same as 1A",
+    "embeddings": "existing frozen 1A standardized-input source: checkpoint_{2027,2028,2029}.npz branch embeddings [N,4,128] float32 and standardization_{seed}.npz source-only mean/std; standardized via 1A source-only formula",
+    "labels": "source_train labels for fitting only; validation labels for epoch/model/operating selection only; dev labels only in final evaluation; no label-derived feature or oracle; sealed 21 never accessed",
+    "paired_seeds": [
+      42,
+      1027,
+      3407,
+      67,
+      666
+    ],
+    "private_embeddings_root": "/panfs/accrepfs.vampire/data/neurogroup/mingyangjiang/EEGxPlore/acmmm-data/paper-b/pbneuro1a/embeddings",
+    "splits": {
+      "dev_test": {
+        "epochs": 18287,
+        "subjects": 20
+      },
+      "source_train": {
+        "epochs": 80698,
+        "subjects": 90
+      },
+      "validation": {
+        "epochs": 18242,
+        "subjects": 20
+      }
+    }
+  },
+  "execution_constraints": {
+    "account": "neurogroup_acc",
+    "acquisition_install_external_data": false,
+    "encoder_retraining": false,
+    "gpu_model": "nvidia_rtx_a6000",
+    "max_cpu_cores_concurrent": 16,
+    "max_gpu_hours": 15,
+    "max_gpus_concurrent": 2,
+    "max_new_private_gib": 20,
+    "max_ram_gib": 64,
+    "partition": "batch_gpu",
+    "preserve_historical_outputs": true,
+    "public_safe_aggregates_only": true,
+    "real_hmc_only": true,
+    "sealed_access": false,
+    "synthetic_fixtures_correctness_only": true
+  },
+  "frozen_utc": "2027-01-01T23:50:43Z",
+  "one_a_protocol_sha256": "fe9b53594758418be0925a5e3579bfc961266856b184c1f3f23a6ff3a59521db",
+  "one_a_results_sha256": "e944eaaa5df5cc42f826390ec0cd0f4cddb845d860925402d9f2a4e29178875a",
+  "research_plan": {
+    "path": "acmmm/paper_b/PB_NEURO_RESEARCH_PLAN.md",
+    "sha256": "3ea2a7ea7d6009dc6735837c213c93ee51a0ab773cf8c7781059a4491f644aac"
+  },
+  "schema": "pbneuro1b-protocol-frozen-v1",
+  "stage": "PB-NEURO-1B",
+  "status": "FROZEN_BEFORE_TRAINING_SELECTION_SCORING",
+  "task1_modality_attribution": {
+    "current_inputs": "all four current modalities always available, standardized 512",
+    "effects": {
+      "add_one": "single modality vs T1_none",
+      "leave_one_out": "all except modality vs T1_all"
+    },
+    "fixed_masks": {
+      "T1_ECG": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "T1_EEG": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "T1_EMG": [
+        0,
+        0,
+        1,
+        0
+      ],
+      "T1_EOG": [
+        0,
+        1,
+        0,
+        0
+      ],
+      "T1_all": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "T1_noECG": [
+        1,
+        1,
+        1,
+        0
+      ],
+      "T1_noEEG": [
+        0,
+        1,
+        1,
+        1
+      ],
+      "T1_noEMG": [
+        1,
+        1,
+        0,
+        1
+      ],
+      "T1_noEOG": [
+        1,
+        0,
+        1,
+        1
+      ],
+      "T1_none": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "history": "1A lag bands [1,2] and [3,8] past-only per-modality means with per-modality discontinuity reset; candidate summaries 4 modalities x 2 bands x 128 and availability 16 (8 counts/bandlen, 8 masks)",
+    "mask_rule": "mask multiplies excluded modality summaries and both count and mask availability slots to zero; fixed padded classifier input 1552 = current512 + summaries1024 + availability16; excluded evidence excluded from every feature path",
+    "multiplicity": {
+      "B": 10000,
+      "alpha": 0.05,
+      "family": "8 attribution contrasts on primary_subject_macro_f1 (4 add-one + 4 leave-one-out)",
+      "method": "Holm-Bonferroni step-down on two-sided paired participant bootstrap p-values",
+      "p_rule": "p=min(1,2*min((1+#draws<=0)/(B+1),(1+#draws>=0)/(B+1)))",
+      "primary_mechanism_excluded_from_family": true,
+      "seed": 20270101
+    },
+    "readout": "linear bias Linear(1552,5); AdamW lr1e-3 betas(0.9,0.999) eps1e-8 wd1e-4 batch512 max30 epochs; seed law torch.manual_seed(probe_seed) per model and PCG64(probe_seed*1000+epoch) batch permutations; validation-only best epoch by primary subject-macro F1 earliest tie; 15 runs/arm"
+  },
+  "task2_temporal_range": {
+    "K0": "current-only alias T1_none",
+    "K_values": [
+      1,
+      2,
+      4,
+      8,
+      16,
+      32
+    ],
+    "common_support": "dev epochs where all four modalities have 32 contiguous available predecessors (lag32 mask all true); report primary F1/NLL/fixed5 and contrasts on that fixed common subset, plus epoch counts/coverage",
+    "common_support_rule": "same support mask for all K and modes; no label-based cropping",
+    "features": "cumulative past-only mean over available lags 1..K per included modality with per-modality discontinuity reset; same padded 1552 dims: current512 + summary block1024 where band0 slot for each modality holds cumulative mean and band1 slots zero + availability16 where counts/bandlen and masks placed in band0 slots and band1 zero; excluded modality slots zero",
+    "mode": [
+      "joint",
+      "EEG",
+      "EOG",
+      "EMG",
+      "ECG"
+    ],
+    "readout": "same fixed linear 1552->5 and identical 30-epoch training/selection budget as task1; K0 reuses T1_none"
+  },
+  "task3_baselines": {
+    "Attention": {
+      "causal": "query from current timestep; keys/values over 33 lags; scale 1/sqrt(80); mask lags with no available modality; output proj+ReLU -> Linear(80,5)",
+      "dim": 80,
+      "heads": 1,
+      "params": 130965
+    },
+    "GRU": {
+      "forward": "GRU batch_first, last timestep hidden -> Linear(80,5)",
+      "hidden": 80,
+      "input": 516,
+      "params": 143925
+    },
+    "MLP_control": {
+      "architecture": "Linear(512,256)->ReLU->Linear(256,5)",
+      "hidden": 256,
+      "input": "current standardized 512 only",
+      "params": 132613
+    },
+    "Markov": {
+      "emission": "reused 1A C selected current-only linear probabilities",
+      "filter": "reset at subject start and any modality discontinuity epoch: posterior=emission (no double multiply); otherwise prior_t=T @ posterior_{t-1}; emission likelihood=q_t/source_prior; posterior_t \u221d prior_t*likelihood normalized; source prior removed once",
+      "no_validation_tuning": true,
+      "transition_prior": "fit on source_train labels only: ordered class transition counts with Laplace alpha=1.0 per previous class; source class marginal prior with Laplace alpha=1.0; 25+5 fitted params plus 2565 emission params =2595"
+    },
+    "TCN": {
+      "causal": "left padding 2*d then convolution; residual add; input conv1 516->80; last timestep -> Linear(80,5)",
+      "channels": 80,
+      "dilations": [
+        1,
+        2,
+        4,
+        8,
+        16
+      ],
+      "kernel": 3,
+      "params": 138165
+    },
+    "baseline_selection": {
+      "MLP_control_excluded_from_primary_selection": "reported separately as capacity control",
+      "criterion": "mean validation primary participant-macro F1 across 15 runs x 20 validation participants",
+      "eligible_new_causal_baselines": [
+        "GRU",
+        "TCN",
+        "Attention",
+        "Markov"
+      ],
+      "selected_in": "PB_NEURO1B_SELECTION.json validation-only before dev scoring",
+      "tie_order": [
+        "GRU",
+        "TCN",
+        "Attention",
+        "Markov"
+      ]
+    },
+    "reuse_1A": "legacy,E,C,P,H,F,S,M predictions loaded unchanged from 1A private artifacts; no 1A rerun",
+    "sequence_input": "33 timesteps ordered lag32...lag0 (max 32 previous epochs + current); per step standardized current embeddings masked to zero where unavailable + 4 modality availability bits = 516 dims; all neural sequence models identical inputs; no future",
+    "training_neural_mlp": {
+      "batch_size": 256,
+      "betas": [
+        0.9,
+        0.999
+      ],
+      "deterministic": true,
+      "eps": 1e-08,
+      "loss": "cross_entropy source_train only",
+      "lr": 0.001,
+      "max_epochs": 20,
+      "optimizer": "AdamW",
+      "precision": "FP32 no AMP/TF32",
+      "seed_law": "torch.manual_seed(probe_seed); PCG64(probe_seed*1000+epoch) permutations",
+      "selection": "best validation primary subject-macro F1 epoch, earliest tie",
+      "weight_decay": 0.0001
+    }
+  },
+  "task4_stability_responsiveness": {
+    "common_targets": "arm ranges [min_delta,max_delta]; overlap [L=max arm min, U=min arm max]; candidates=linspace(L,U,81); retain candidates within tol=0.25 changes/h of every arm validation curve (nearest delta); choose <=5 targets evenly spaced through retained candidates (all if <=5); fallback evenly spaced candidates if none retained; if overlap empty targets empty",
+    "error_decomposition": "evaluated over all consecutive valid epochs t-1->t (including stable a->a, where incorrect_persistence category absent); all evaluation-only label-derived; no feature path",
+    "hysteresis_grid": [
+      0.0,
+      0.05,
+      0.1,
+      0.15,
+      0.2,
+      0.25,
+      0.3,
+      0.35,
+      0.4,
+      0.45,
+      0.5,
+      0.55,
+      0.6,
+      0.65,
+      0.7,
+      0.75,
+      0.8,
+      0.85,
+      0.9,
+      0.95
+    ],
+    "operator": "causal class-probability hysteresis as 1A: switch only if current argmax prob exceeds held-state prob by delta; reset at subject start and any modality discontinuity",
+    "per_run_setting": "for each arm/run/target choose delta minimizing |validation run FCR - target|, ties smaller delta; apply frozen delta to same run dev; never claim exact matching",
+    "principal_arms": [
+      "legacy",
+      "E",
+      "C",
+      "P",
+      "H",
+      "F",
+      "S",
+      "M",
+      "GRU",
+      "TCN",
+      "Attention",
+      "Markov",
+      "MLP",
+      "T1_all",
+      "T1_EEG"
+    ],
+    "reporting": "validation mean/max abs residual and coverage within tol; dev realized FCR, dev residual vs target, coverage; exact and +/-1 recall and precision, missed events, signed delay, stable accuracy, short-run recall; error decomposition by previous->current true stage pair into correct / incorrect persistence (pred=previous stage != current) / other error",
+    "validation_curves": "for each principal arm and 15 runs, mean over 20 validation participants of participant false_changes_per_hour at each delta; arm curve mean over 15 runs"
+  },
+  "task5_analysis": {
+    "all_baselines_reported": [
+      "legacy",
+      "E",
+      "C",
+      "P",
+      "H",
+      "F",
+      "S",
+      "M",
+      "GRU",
+      "TCN",
+      "Attention",
+      "Markov",
+      "MLP"
+    ],
+    "bootstrap": "paired participant bootstrap after within-participant averaging across 15 seed x checkpoint runs; 10,000 shared-index PCG64 replicates seed 20270101; 95% percentile CI; seed and checkpoint spreads and participant heterogeneity quantiles reported; epochs/seeds not independent subjects",
+    "dev_tuning": false,
+    "metrics": [
+      "primary participant-macro F1",
+      "fixed-five F1",
+      "NLL participant mean",
+      "per-stage F1",
+      "transition/stability metrics",
+      "missed/false/delay/counts"
+    ],
+    "oracle_features": false,
+    "primary_baseline_contrast": "M minus selected strongest validation-selected new causal baseline among GRU/TCN/Attention/Markov",
+    "primary_mechanism_contrast": "T1_all minus T1_EEG (matched fixed F-style readouts)",
+    "validation_only_selection": true
+  },
+  "verification": {
+    "requirements": [
+      "protocol/code hashes and public safety",
+      "source-only normalization",
+      "task1 fixed masks padded dimensions and all linear predictions",
+      "chronology/window construction/prefix invariance incl future perturbation",
+      "neural and Markov predictions including source-only transition fit reset and no double counting",
+      "validation selection and operating curves/targets/deltas",
+      "dev operating points realized FCR/residual/coverage and metrics",
+      "independent metric/bootstrap/decomposition reconstruction",
+      "genuine mutation rejection",
+      "inference cost receipt"
+    ],
+    "script": "acmmm/paper_b/pbneuro1b/pbneuro1b_verify.py",
+    "zero_production_imports": true
+  }
+}
