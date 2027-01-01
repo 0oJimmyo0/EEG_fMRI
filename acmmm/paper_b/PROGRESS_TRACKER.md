@@ -1,4 +1,15 @@
-# PROGRESS_TRACKER.md — ACM MM Paper B PB-S2D0-R3V (COMPLETE_VERIFIED; STOP after PB-S2D0-R3V)
+# PROGRESS_TRACKER.md — ACM MM Paper B PB-S2D0-R3V-R (COMPLETE_VERIFIED; STOP after PB-S2D0-R3V-R)
+**Stage:** PB-S2D0-R3V-R Independent Verification Repair (`20/20` configs, `60,683` temporal eval seqs, `11/11` genuine artifact-copy mutations, `H_conf`/`H`/`surv` numerical audit).
+**Status:** **COMPLETE_VERIFIED** (`all_passed=true`, `m_err=0.0`, `nll_err=0.0`, `d0=1.78e-15`, `boot=0.0`, `11/11` genuine muts); freeze `312d569...`; `0.3336/5.0` GPU-h.
+| Task | Required work | Status | Evidence |
+|---|---|---|---|
+| 1. Full zero-import replay | `20/20` ckpts, `ema`+`bm_surv`, 10 ops, 7 regs, 6 arms | COMPLETE | `60,683` seqs, `0.00e+00` (`S2B1_H_ecep` disclosed unverified) |
+| 2. Genuine mutations | Real copied artifacts, rerun validation path | COMPLETE | `11/11` rejected for intended reasons |
+| 3. Numerical audit | `H_conf−H`, `H_conf−surv`, `H−surv`, raw+EMA+BM | COMPLETE | `H_conf−H` `ema/bm sel_f1`: `+0.0057/+0.0053` |
+| 4. Closeout | Report, accounting, trackers, push | COMPLETE | `0.3336` GPU-h, `<1.0 MiB` pub |
+
+---
+# PROGRESS_TRACKER.md — ACM MM Paper B PB-S2D0-R3V (COMPLETE_VERIFIED; preserved; verified by pbs2d0r3vr/)
 **Stage:** PB-S2D0-R3V Verification Repair & Matched Operating-Point Audit (WEAR `sbj_1..17`, `20` configs, `7` regimes, `EMA`/`BM_surv`, `op_5pct`/`op_10pct`/`fp_b10..100`, R3 errata).
 **Status:** **COMPLETE_VERIFIED** (verifier executes `20/20` ckpts, `4,165` seqs: `all_passed=true`, `f1=0.0`, `nll=2.21e-13`, `boot=0.0`, `11/11` muts); freeze `007e414...`; `0.7694/15.0` GPU-h.
 | Task | Required work | Status | Evidence |

@@ -1,6 +1,10 @@
 # EEG-fMRI repository execution rules
 
-## Current PB-S2D0-R3V status (COMPLETE_VERIFIED; STOP after PB-S2D0-R3V)
+## Current PB-S2D0-R3V-R status (COMPLETE_VERIFIED; STOP after PB-S2D0-R3V-R)
+
+- **PB-S2D0-R3V-R (independent verification repair):** Freeze `312d569...`; `15604773` `0:0` (`1201s`, `0.3336/5.0` GPU-h, `3.165 GiB` RSS): **`all_passed=true`, `20/20` configs, `60,683` temporal eval seqs independently reconstructed (zero prod imports/reused metrics, `S2B1_H_ecep` disclosed unverified), `m_err=0.0`, `nll_err=0.0`, `simplex=8.88e-16`, `d0=1.78e-15`, `boot=0.0`, `11/11` genuine artifact-copy muts rejected**. `H_conf − H` `ema/bm sel_f1`: `F1=+0.0057/+0.0053`; `policy_fit` budget ≠ realized eval matching. **STOP after PB-S2D0-R3V-R.**
+
+## Prior PB-S2D0-R3V status (COMPLETE_VERIFIED; preserved; verified by pbs2d0r3vr/)
 
 - **PB-S2D0-R3V (verification repair & matched op-point audit):** Freeze `007e414...`; `15604397_0/1` `0:0` (`4` replay + `16` regen, exact `0.00e+00` vs R3); GPU verifier `15604579` `0:0` (`00:00:33`, failed `15604494`/`15604537` preserved): **`all_passed=true`, `20/20` ckpts executed (`4,165` seqs), `f1_err=0.0`, `nll_err=2.21e-13`, `simplex=8.88e-16`, `d0=0.0`, `boot=0.0`, `11/11` muts rejected**. `0.7694/15.0` GPU-h, `3.0778/60.0` core-h, `9.673 GiB` RSS, priv `65.38 MiB/12 GiB`, pub `<5.0 MiB/10 MB`. **Errata (`pbs2d0r3/` untouched):** `pf_const_alpha` `d=0` fix changed `1/20` (`r2s42: 1.0->0.75`), `28` W/T/L reversed, joint intersection collapses R3 `sel_early_constrained` (`H−H_asym=0/20`). **Audit (`fixed4`):** `op_5pct/10pct` infeasible (`1–7/20` learned); FP budgets `20/20` (`n=17`) yet realized eval `FP/1k`/`pre_false` diverge materially; `H` loses `NLL` to `S2B1_F_surv` (`+0.023..+0.050`) while trading small `MeanE`/`Seg50` shifts. **STOP after PB-S2D0-R3V.**
 

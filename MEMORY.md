@@ -1,6 +1,11 @@
 # MEMORY.md — ACM MM Paper B (`codex/acmmm-robust-fusion`)
 
-## Current PB-S2D0-R3V status — COMPLETE_VERIFIED (STOP after PB-S2D0-R3V)
+## Current PB-S2D0-R3V-R status — COMPLETE_VERIFIED (STOP after PB-S2D0-R3V-R)
+
+- **Independent verification repair (zero prod imports, zero reused prod temporal metrics, zero counter mutations):** Freeze `312d569...`; `15604773` (`batch_gpu`, `ExitCode 0:0`, `1201s`, **`0.3336/5.0` GPU-h**, `1.3344/60.0` core-h, `3.165 GiB` RSS): **`all_passed=true`, `20/20` configs, `60,683` temporal eval sequences independently reconstructed (`ema` + `bm_surv`, 10 ops, 7 regs, 6 priority arms: `H/H_conf/H_noTime/D/S2B1_F_surv/pf_const_alpha_fixed`; `S2B1_H_ecep` disclosed unverified)**. **`max_metric_err=0.00e+00`, `max_nll_err=0.00e+00`, `max_simplex_err=8.88e-16`, `max_d0_sync_err=1.78e-15`, `max_boot_err=0.00e+00`, `pf_const_alpha_mismatches=0`, `11/11` genuine artifact-copy mutations rejected.**
+- **Key numerical audit (`fixed4`, `20/20`, `n=17`):** `H_conf − H`: raw `F1=-0.0031, Seg50=-0.0053, FP1k=+2.66, BG→FG e03=-0.0244 (0/0/17)`; `ema:sel_f1` **`F1=+0.0057 [+0.0021,+0.0100] (12/0/5)`**; `bm:sel_f1` **`F1=+0.0053 [+0.0018,+0.0093] (11/0/6)`**. `policy_fit` budget matching ≠ realized eval matching (`bm:fp_b20` `FG→BG e03` `-0.0693/-0.1152`). **STOP after PB-S2D0-R3V-R.**
+
+## Prior PB-S2D0-R3V status — COMPLETE_VERIFIED (preserved; verified by pbs2d0r3vr/)
 
 - **Scope, freeze & verify (`all_passed=true`, `20/20` checkpoints executed, `4,165` seqs, `11/11` muts):** WEAR `sbj_1..17` (`20` configs, `7` regimes; zero `sbj_0`/sealed). Freeze `007e414...`; `15604397_0/1` (`0:0`, `00:22:40`/`00:22:51`, **`4` replayed + `16` regenerated, exact `r3_f1_d=0.00e+00`, `r3_nll_d=0.00e+00`**); GPU verifier `15604579` (`0:0`, `00:00:33`; failed `15604494`/`15604537` preserved): **`all_passed=true`, `f1_err=0.00e+00`, `nll_err=2.21e-13`, `simplex=8.88e-16`, `d0=0.00e+00`, `boot=0.00e+00`, `11/11` mutations rejected**. Total **`0.7694/15.0` GPU-h**, `3.0778/60.0` core-h, `9.673 GiB` RSS, priv `65.38 MiB/12 GiB`, pub `<5.0 MiB/10 MB`.
 - **R3 additive errata (`CMJ_PBS2D0R3_ERRATA.json`, `pbs2d0r3/` untouched):** (1) `pf_const_alpha` `d=0` fix changed **`1/20`** (`rot=2 seed=42`: `1.0->0.75`); (2) `wtl_direction_fix` reversed **`28`** raw `fixed4` entries (`nll`, `FP/1k`); (3) exact joint `(rot, seed, p)` intersection for `sel_early_constrained` shrinks coverage (`H−H_asym`: `0/20`; `H−H_in`: `1/20`; `H−D`: `2/20` EMA, `6/20` BM).

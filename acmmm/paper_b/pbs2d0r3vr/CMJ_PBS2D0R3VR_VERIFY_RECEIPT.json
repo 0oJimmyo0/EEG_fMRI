@@ -1,0 +1,116 @@
+{
+  "schema": "pbs2d0r3vr-verify-receipt-v1",
+  "zero_production_imports": true,
+  "reuses_production_temporal_metrics": false,
+  "simulated_counter_mutations": false,
+  "device": "cuda",
+  "elapsed_sec": 1192.06,
+  "n_configs_verified": "20/20",
+  "n_temporal_seqs_verified": 60683,
+  "verified_arms": [
+    "H",
+    "H_conf",
+    "H_noTime",
+    "D",
+    "S2B1_F_surv",
+    "pf_const_alpha_fixed"
+  ],
+  "disclosed_unverified_temporal_replay_arm": [
+    "S2B1_H_ecep"
+  ],
+  "smoothers_verified": [
+    "ema",
+    "bm_surv"
+  ],
+  "operating_points_verified": [
+    "sel_f1",
+    "op_5pct",
+    "op_10pct",
+    "fp_b10",
+    "fp_b20",
+    "fp_b30",
+    "fp_b40",
+    "fp_b50",
+    "fp_b75",
+    "fp_b100"
+  ],
+  "max_errors": {
+    "max_metric_err": 0.0,
+    "max_nll_err": 0.0,
+    "max_simplex_err": 8.881784197001252e-16,
+    "max_d0_sync_err": 1.7763568394002505e-15,
+    "max_boot_err": 0.0,
+    "pf_const_alpha_mismatches": 0
+  },
+  "clean_errors": [],
+  "mutations": {
+    "checkpoint_weights": {
+      "rejected": true,
+      "reason": "checkpoint_weight_metric_mismatch",
+      "delta_nll": 0.011807055253761356
+    },
+    "scaler_stats": {
+      "rejected": true,
+      "reason": "scaler_metric_mismatch",
+      "delta_nll": 0.04748762961995656
+    },
+    "normalized_predictions": {
+      "rejected": true,
+      "errors": [
+        "probability_simplex_violation:2.500e-01"
+      ]
+    },
+    "arrival_indices": {
+      "rejected": true,
+      "errors": [
+        "future_arrival_leakage:u_plus_dl_gt_t"
+      ]
+    },
+    "fold_manifest": {
+      "rejected": true,
+      "errors": [
+        "fold_participant_leakage:rot0"
+      ]
+    },
+    "d0_output": {
+      "rejected": true,
+      "errors": [
+        "d0_sync_posterior_mismatch:4.584e+00"
+      ]
+    },
+    "temporal_params": {
+      "rejected": true,
+      "errors": [
+        "temporal_selection_mismatch:mut7:H:sel_f1:[0.25]/-1.0!=[0.1]/-1.0"
+      ]
+    },
+    "feasibility_mask": {
+      "rejected": true,
+      "errors": [
+        "feasibility_mask_mismatch:mut8:H:op_5pct:True!=False"
+      ]
+    },
+    "seed_identity": {
+      "rejected": true,
+      "errors": [
+        "joint_intersection_or_seed_mismatch:ema:sel_f1:H_minus_S2B1_F_surv:cfg:19!=20",
+        "joint_intersection_or_seed_mismatch:ema:sel_f1:H_minus_D:cfg:19!=20"
+      ]
+    },
+    "metric_direction": {
+      "rejected": true,
+      "errors": [
+        "wtl_direction_mismatch:ema:sel_f1:H_minus_S2B1_F_surv:nll:[5, 0, 12]!=[12, 0, 5]"
+      ]
+    },
+    "bootstrap_ci": {
+      "rejected": true,
+      "errors": [
+        "bootstrap_ci_mismatch:ema:sel_f1:H_minus_S2B1_F_surv:macro_f1_19:1.000e-02"
+      ]
+    }
+  },
+  "n_mutations_rejected": 11,
+  "n_mutations_total": 11,
+  "all_passed": true
+}
