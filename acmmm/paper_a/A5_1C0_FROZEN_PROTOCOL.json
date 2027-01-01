@@ -1,0 +1,31 @@
+{
+  "schema_version": "paper_a_a5_1c0_frozen_protocol_v1",
+  "stage": "A5-1C0",
+  "date": "2027-01-01",
+  "branch": "codex/acmmm-audit",
+  "starting_head": "59e9919c3f72ade5e5d6ed36348fe9af5271a752",
+  "cpu_only": true,
+  "no_gpu": true,
+  "no_training": true,
+  "no_feature_extraction": true,
+  "no_model_scoring": true,
+  "split_seed_retention": 42,
+  "retention_fraction": 0.10,
+  "reused_design": "A5-1B Tier B R=4 d0/d1/d2 (designs_sha256=1a79405933d7f939e906b37a6ee4e429a21525f5d513bc8583d895a387f49a78)",
+  "background_manifests": {
+    "NATURAL": "all balanced train questions on remaining 90% image-disjoint bg_pool images",
+    "CONTROLLED": "NATURAL minus any question containing: (a) any withheld base predicate (from WP across draws), (b) any evaluation composition (from UI/UC/WP/fit across draws) including multi-step programs, or (c) any unresolved relational op"
+  },
+  "official_image_source": {
+    "page": "https://cs.stanford.edu/people/dorarad/gqa/download.html",
+    "url": "https://downloads.cs.stanford.edu/nlp/data/gqa/images.zip",
+    "expected_content_length_bytes": 21817965542,
+    "accept_ranges": "bytes",
+    "license": "CC BY 4.0",
+    "selective_extraction_only": true
+  },
+  "budgets": {
+    "max_cpu_core_hours": 50.0,
+    "max_additional_private_gib": 130.0
+  }
+}
