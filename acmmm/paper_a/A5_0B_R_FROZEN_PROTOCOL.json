@@ -1,0 +1,40 @@
+{
+  "schema_version": "paper_a_a5_0b_r_frozen_protocol_v1",
+  "stage": "A5-0B-R",
+  "date": "2026-12-31",
+  "branch": "codex/acmmm-audit",
+  "starting_head": "d2d224dba05adc287ba9643a52aa75a9c3dee617",
+  "cpu_only": true,
+  "no_training": true,
+  "no_downloads": true,
+  "no_images": true,
+  "seeds": [42, 1027, 3407, 67, 666],
+  "historical_defects_corrected": [
+    "A5-0B Key D greedy matching ignored wording inequality (ka1 != ka2)",
+    "A5-0B propagated Key A polarity across multiple Key D groups, causing mathematically impossible diff_wording_keys (13592) > pairable_keys (8737)",
+    "A5-0B coverage grid summed independent per-Key-C capacities instead of constructing globally image-disjoint joint witnesses",
+    "A5-0B did not parse verify rel operations or record (-) missing-object markers"
+  ],
+  "semantic_levels": {
+    "P": "explicit directed predicate (pred, dir_role) from reliably parsed relate / verify rel ops",
+    "C": "grounded (subj_concept, pred, obj_concept) composition with numeric IDs and (-) markers stripped",
+    "I": "independent visual instances (distinct imageId) of composition C",
+    "B": "broader reasoning-program families (Key B skeleton / Key C predicate program)"
+  },
+  "pairing_rules": {
+    "exact_compatible": "same Key A, same Key D, distinct imageId, opposite yes/no answers",
+    "grounded_diff_wording": "same Key D, different Key A, distinct imageId, opposite yes/no answers",
+    "ambiguous_same_wording": "same Key A with >1 distinct Key D in train_balanced (excluded from exact_compatible)"
+  },
+  "witness_grid": {
+    "N_pairs": [128, 256, 512, 1024],
+    "R_predicates": [4, 8, 16, 32],
+    "quota": "equal N/R per predicate, globally unique images across ALL predicates",
+    "probe_budgets_per_regime": [32, 64, 128],
+    "probe_regimes": ["unseen_image", "unseen_composition", "withheld_predicate"]
+  },
+  "budgets": {
+    "max_cpu_core_hours": 30.0,
+    "max_additional_private_gib": 10.0
+  }
+}
