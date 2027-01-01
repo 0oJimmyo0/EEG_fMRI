@@ -1,0 +1,44 @@
+{
+  "schema_version": "paper_a_a5_1a_frozen_protocol_v1",
+  "stage": "A5-1A",
+  "date": "2027-01-01",
+  "branch": "codex/acmmm-audit",
+  "starting_head": "8976f9dcdd8b2faa469f1b5b5d128d707949efc3",
+  "cpu_only": true,
+  "no_training": true,
+  "no_downloads": true,
+  "no_images": true,
+  "seeds": [42, 1027, 3407, 67, 666],
+  "draws": [0, 1, 2],
+  "strict_semantic_pairing": {
+    "exact_rel_ops_in_program": 1,
+    "unresolved_rel_ops": 0,
+    "explicit_subj_obj_required": true,
+    "reject_placeholders": ["_", "<OBJ>", "<REL>", ""],
+    "canonicalization": "strip numeric instance IDs and (-) missing markers ONLY; preserve concepts, predicates, roles, attributes, logic, and DAG",
+    "forbidden_fields": ["answer", "fullAnswer", "types.detailed", "entailed", "equivalent"],
+    "tier_A": "exact normalized question (ka1 == ka2) AND identical complete canonical program, distinct imageId, opposite yes/no",
+    "tier_B": "identical complete canonical program AND different normalized wording (ka1 != ka2), distinct imageId, opposite yes/no"
+  },
+  "controlled_factorial": {
+    "R_predicates": [4, 8],
+    "distinct_base_predicates_required": true,
+    "K_comps_per_pred": [2, 4, 8],
+    "N_pairs": [128, 256],
+    "quota_formula": "N / (R * K) pairs per composition",
+    "nesting": "K2 subset K4 subset K8; N128 subset N256 within each K",
+    "alternative_assignments": 3
+  },
+  "common_probes": {
+    "budgets_per_regime": [32, 64, 128],
+    "disjoint_from": "UNION of ALL fitting images across every (K, N) arm in (tier, R, draw)",
+    "UI": "seen predicates AND compositions common to every fit arm (K2), unseen images",
+    "UC": "seen predicates, compositions absent from every fit arm (not in K8), unseen images",
+    "WP": "base predicate names absent from every fit arm, unseen images",
+    "cross_regime_image_disjoint": true
+  },
+  "budgets": {
+    "max_cpu_core_hours": 40.0,
+    "max_additional_private_gib": 15.0
+  }
+}
