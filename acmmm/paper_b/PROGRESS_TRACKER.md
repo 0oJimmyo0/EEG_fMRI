@@ -1,4 +1,14 @@
-# PROGRESS_TRACKER.md — ACM MM Paper B PB-S2C1-R + PB-S2D0 (COMPLETE_VERIFIED; STOP after PB-S2D0)
+# PROGRESS_TRACKER.md — ACM MM Paper B PB-S2D0-R (COMPLETE_VERIFIED; STOP after PB-S2D0-R)
+**Stage:** PB-S2D0-R source training consistency repair, S2C1-R CUDA parity & failure diagnosis (WEAR `sbj_1..17`, `20` configs, `7` regimes, zero `sbj_0`/sealed/IMU retraining).
+**Status:** **COMPLETE_VERIFIED** (S2C1-R CUDA `pI=6.99e-6, sF=1.19e-7, sel_mm=0`; S2D0-R `all_passed=true, f1=0.0, boot=0.0, 6/6` muts); freeze `0110910...`, fix `5f6363f`; `0.3750/15.0` GPU-h incl. failed.
+| Task | Required work | Status | Evidence |
+|---|---|---|---|
+| 1. S2C1-R CUDA parity | Matched device, `1e-4` tol, `20`-cfg sel | COMPLETE | `all_passed=true`, `pI=6.99e-6`, `sF=1.19e-7`, `sel_mm=0` |
+| 2–4. Diagnose & repair | `R0/R1/R1m/R2/R3`, `unif`/`iid`, `biascal`, refs | COMPLETE | In-sample IMU `0.963/0.250` vs eval `0.621/1.130`; `R1_biascal=0.6412` |
+| 5–6. Verify & closeout | Zero-import verify, report, trackers, push | COMPLETE | `all_passed=true`, `6/6` muts, `68 MiB` priv, `1.2 MiB` pub |
+
+---
+# PROGRESS_TRACKER.md — ACM MM Paper B PB-S2C1-R + PB-S2D0 (COMPLETE_VERIFIED; preserved; audited by PB-S2D0-R)
 **Stage:** PB-S2C1-R verification repair + PB-S2D0 temporal evidence valuation feasibility (WEAR `sbj_1..17`, `20` configs, `7` regimes, zero `sbj_0`/sealed/backbone retraining).
 **Status:** **COMPLETE_VERIFIED** (S2C1-R `1,149` replays `<=5.67e-09`, `boot=0.0`, `8/8` muts; S2D0 `all_passed: true`, `max_f1_err=0.0`, `boot=0.0`, `7/7` muts); S2D0 freeze `e5bc279c...`, fix `69f718a`; `15602773_0/1` `0:0` (`0.2869/12.0` GPU-h incl. failed).
 | Task | Required work | Status | Evidence |
