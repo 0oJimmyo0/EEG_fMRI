@@ -1,0 +1,53 @@
+{
+  "schema": "pbs2d0r3-protocol-frozen-v1",
+  "experiment": "PB-S2D0-R3 Matched Mechanism Identification & Verification",
+  "repo": "https://github.com/0oJimmyo0/EEG_FMRI",
+  "branch": "codex/acmmm-robust-fusion",
+  "start_head": "3d8f7c82a271a8e2a465aca873e6da9210c38467",
+  "dataset": "WEAR sbj_1..17 (zero sbj_0/sealed access)",
+  "rotations": [0, 1, 2, 3],
+  "seeds": [42, 1027, 3407, 67, 666],
+  "delay_regimes": ["fixed0", "fixed1", "fixed2", "fixed4", "fixed8", "iid_uniform_0_8", "correlated_0_8"],
+  "primary_regime": "fixed4",
+  "primary_arm": "H",
+  "comparator_arm": "D",
+  "arms": {
+    "H":            "Symmetric OOF pred-space gate (87d, hid=64, 9857 params, direct NLL)",
+    "D":            "Symmetric OOF pred-space utility regression (87d, hid=64, 10117 params, MSE)",
+    "H_asym":       "Asymmetric R1 OOF pred-space gate (87d, hid=64, direct NLL)",
+    "H_in":         "Both experts in-sample pred-space gate (87d, hid=64, direct NLL)",
+    "H_hidden":     "Symmetric OOF hidden-state gate (414d, hid=64, 30785 params, direct NLL)",
+    "H_hidden_cap": "Symmetric OOF hidden-state gate capacity-matched (414d, hid=22, 9659 params, direct NLL)",
+    "H_noS":        "H with survival feature removed (86d, hid=64, direct NLL)",
+    "H_noAge":      "H with explicit observation age removed (86d, hid=64, direct NLL)",
+    "H_noTime":     "H with both age and survival removed (85d, hid=64, direct NLL)",
+    "H_conf":       "Confidence, entropy and JS disagreement only (9d, hid=64, direct NLL)",
+    "H_shuffle":    "H with recognition supervision shuffled within (participant, age) on backbone_train (87d)"
+  },
+  "controls": [
+    "S2B1_A_imu", "S2B1_C_mix", "S2B1_E_age", "S2B1_F_surv", "S2B1_H_ecep",
+    "fixed_alpha_0.0", "fixed_alpha_0.125", "fixed_alpha_0.25", "fixed_alpha_0.5", "fixed_alpha_0.75", "fixed_alpha_1.0",
+    "pf_const_alpha", "mean_alpha_const_H", "oracle_I"
+  ],
+  "temporal_arms": ["H", "D", "H_asym", "H_in", "H_noTime", "S2B1_F_surv", "pf_const_alpha"],
+  "temporal_grids": {
+    "ema_gamma": [0.1, 0.25, 0.5, 0.75, 1.0],
+    "bounded_surv_L": [4, 8],
+    "bounded_surv_lambda": [0.0, 0.1, 0.3],
+    "bounded_surv_beta": [1, 4, 16],
+    "bg_logit": [-3.0, -2.0, -1.0, 0.0, 1.0, 2.0, 3.0],
+    "selection": "policy_fit IID only; sel_f1, sel_seg50, sel_early_constrained (no relaxation)"
+  },
+  "contrasts": [
+    "H_minus_D", "H_minus_H_asym", "H_minus_H_in", "H_minus_H_hidden_cap",
+    "H_minus_H_hidden", "H_minus_H_noS", "H_minus_H_noAge", "H_minus_H_noTime",
+    "H_minus_H_conf", "H_minus_H_shuffle",
+    "H_minus_S2B1_F_surv", "H_minus_S2B1_H_ecep", "H_minus_pf_const_alpha"
+  ],
+  "bootstrap": {"unit": "participant (n=17), seeds averaged first", "draws": 10000, "seed": [42], "generator": "PCG64"},
+  "resource_caps": {
+    "partition": "batch_gpu", "account": "neurogroup_acc", "max_gpus": 2,
+    "max_gpu_hours": 15.0, "max_cpu_core_hours": 60.0, "max_ram_gib_per_job": 32.0,
+    "max_private_gib": 12.0, "max_public_mb": 10.0
+  }
+}
