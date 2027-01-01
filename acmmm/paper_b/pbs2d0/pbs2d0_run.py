@@ -600,8 +600,8 @@ def run_config(rot: int, seed: int, ann_db: dict, device: torch.device):
                     lp_G_arm=out_lp["G"].astype(np.float32),
                     lp_H_arm=out_lp["H"].astype(np.float32),
                     lp_I_oracle=out_lp["I"].astype(np.float32),
-                    alpha_F=out_alpha["F"].astype(np.float32),
-                    alpha_I=out_alpha["I"].astype(np.float32),
+                    alpha_F=out_al["F"].astype(np.float32),
+                    alpha_I=out_al["I"].astype(np.float32),
                     sF=sF_map[p].astype(np.float32),
                 )
 
