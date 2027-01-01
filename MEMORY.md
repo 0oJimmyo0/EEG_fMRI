@@ -444,3 +444,11 @@
 - **Joint witnesses (`N=[128,256,512,1024] × R=[4,8,16,32]`):** **`15/16` `CONSTRUCTIVE_LB_FEASIBLE`** with simultaneous `3×128` globally disjoint probes (`ui/uc/wp`); only `R=32, N=1024` is `UNRESOLVED_SEARCH_FAILED`. Alt counterbalanced `R=8, N=512, PB=128`: feasible.
 - **Verification & resources:** `26/26` witnesses verified zero-import (`15602880`, `39.74s`), `8/8` exact `validate_bundle` rejections. `<0.2/30.0` core-h, `2.0 MiB/10 GiB` private.
 - **Artifacts:** `acmmm/paper_a/A5_0B_R_{REPORT.md,FROZEN_PROTOCOL.json,PREDICATES_TOP50.csv,JOINT_GRID.csv}`, `a5_0b_r_{audit,verify}.py`, `a5_0b_r_run.sbatch`, `receipts/A5_0B_R_{AUDIT,VERIFY}_RECEIPT.json`.
+
+## A5-1A — GQA Controlled Composition-Coverage Construction Feasibility (2027-01-01)
+- **Status:** `A5_1A_CONSTRUCT_COMPLETE` / `A5_1A_VERIFY_PASS` (pre-construction freeze `831cbd9`). Partial feasibility under zero relaxation; CPU-only (`batch/neurogroup`). **STOP after A5-1A.**
+- **Errata recorded:** `A5_1A_ERRATA_A5_0B_R.md` (`15/16` fit, `11/12` `PB=128` attempted, `N=128` probes untested, historical `UI` didn't enforce seen comp, comp/inst grids were marginal).
+- **Strict parsing:** `99,820 / 331,898` single-relation `yes/no` records (`rel_count_ne_1 = 203,312`, `unresolved = 28,766`, `missing (-) = 41 yes / 30,420 no`). Tier A (`59` preds / `2,847` groups); Tier B (`62` preds / `4,323` groups).
+- **Factorial (`R=[4,8] × K=[2,4,8] × N=[128,256] × 3 draws`):** **Tier A `0/36` feasible.** **Tier B `4/36` feasible** (`K=8, d=0, R in [4,8], N in [128,256]`, ALL 4 pass simultaneous `PB=128` common `UI/UC/WP` probes). Bottleneck: equal quota `N/(R*K)` at small `K` under strict canonical-program equality.
+- **Verification & resources:** `2/2` bundles (`4/4` cells, `2,014` qids) verified zero-import (`15602916`, `60.55s`), **`12/12` exact `validate_bundle` rejections**. `<0.2/40.0` core-h, `424 KiB/15 GiB` private.
+- **Artifacts:** `acmmm/paper_a/A5_1A_{REPORT.md,ERRATA_A5_0B_R.md,FROZEN_PROTOCOL.json,FEASIBILITY_GRID.csv}`, `a5_1a_{construct,verify}.py`, `a5_1a_run.sbatch`, `receipts/A5_1A_{CONSTRUCT,VERIFY}_RECEIPT.json`.

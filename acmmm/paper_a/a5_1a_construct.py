@@ -381,12 +381,15 @@ def main() -> None:
                         break
 
                 bundle_key = f"T{tier_name}_R{r_cnt}_d{dr}"
-                if all_k_ok:
+                # Save bundle whenever at least one (K, N) cell succeeded (no silent relaxation!)
+                feasible_arms = {f"K{k}_N{n}": arm_fits[(k, n)][0] for k in K_GRID for n in N_GRID if arm_fits[(k, n)][1]}
+                if feasible_arms:
                     witnesses_priv[bundle_key] = {
                         "tier": tier_name, "R": r_cnt, "draw": dr,
+                        "all_6_arms_feasible": all_k_ok,
                         "selected_ps": sel_ps, "fit_base_preds": sorted(used_bases),
                         "comps_nested": comps_nested,
-                        "arms": {f"K{k}_N{n}": arm_fits[(k, n)][0] for k in K_GRID for n in N_GRID},
+                        "arms": feasible_arms,
                         "probe_ui": p_ui, "probe_uc": p_uc, "probe_wp": p_wp,
                     }
                 for k_cnt in K_GRID:

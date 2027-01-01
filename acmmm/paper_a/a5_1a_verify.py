@@ -91,38 +91,38 @@ def validate_bundle(b: dict) -> dict:
     k2_all = {ck for pk in w["selected_ps"] for ck in w["comps_nested"][pk]["K2"]}
     k8_all = {ck for pk in w["selected_ps"] for ck in w["comps_nested"][pk]["K8"]}
 
+    for arm_k, arm in w["arms"].items():
+        k_cnt, n_cnt = [int(x[1:]) for x in arm_k.split("_")]
+        quota = n_cnt // (r_cnt * k_cnt)
+        arm_imgs = set()
+        for ck, plist in arm.items():
+            if len(plist) != quota:
+                raise A51AError("QUOTA_VIOLATION", f"{arm_k} {ck}: {len(plist)} != {quota}")
+            for qy, iy, qn, in_, ck_r, pk_r, bp_r, _ in plist:
+                ay, iyr, kay, cpy, bpy, pky, cky = rm[qy]
+                an, inr, kan, cpn, bpn, pkn, ckn = rm[qn]
+                if ay != "yes" or an != "no":
+                    raise A51AError("INCORRECT_POLARITY", f"{ay}/{an}")
+                if cpy != cpn or cky != ck or ckn != ck or ck_r != ck:
+                    raise A51AError("SEMANTIC_MISMATCH", f"prog/comp mismatch on {qy}/{qn}")
+                if pky != pk_r or pkn != pk_r:
+                    raise A51AError("ROLE_REVERSAL", f"{pky}/{pkn} != {pk_r}")
+                if (tier == "A" and kay != kan) or (tier == "B" and kay == kan):
+                    raise A51AError("SEMANTIC_MISMATCH", f"wording mismatch for tier {tier}")
+                if iy != iyr or in_ != inr:
+                    raise A51AError("IMAGE_SUBSTITUTION", f"{iy}/{in_} != {iyr}/{inr}")
+                if iyr in arm_imgs or inr in arm_imgs or iyr == inr:
+                    raise A51AError("IMAGE_SUBSTITUTION", f"dup img in {arm_k}")
+                arm_imgs.add(iyr); arm_imgs.add(inr)
+        fit_union_imgs.update(arm_imgs)
+    # Verify N128 subset N256 within K whenever both exist
     for k_cnt in (2, 4, 8):
-        for n_cnt in (128, 256):
-            arm_k = f"K{k_cnt}_N{n_cnt}"
-            arm = w["arms"][arm_k]
-            quota = n_cnt // (r_cnt * k_cnt)
-            arm_imgs = set()
-            for ck, plist in arm.items():
-                if len(plist) != quota:
-                    raise A51AError("QUOTA_VIOLATION", f"{arm_k} {ck}: {len(plist)} != {quota}")
-                for qy, iy, qn, in_, ck_r, pk_r, bp_r, _ in plist:
-                    ay, iyr, kay, cpy, bpy, pky, cky = rm[qy]
-                    an, inr, kan, cpn, bpn, pkn, ckn = rm[qn]
-                    if ay != "yes" or an != "no":
-                        raise A51AError("INCORRECT_POLARITY", f"{ay}/{an}")
-                    if cpy != cpn or cky != ck or ckn != ck:
-                        raise A51AError("SEMANTIC_MISMATCH", f"prog/comp mismatch on {qy}/{qn}")
-                    if pky != pk_r or pkn != pk_r:
-                        raise A51AError("ROLE_REVERSAL", f"{pky}/{pkn} != {pk_r}")
-                    if (tier == "A" and kay != kan) or (tier == "B" and kay == kan):
-                        raise A51AError("SEMANTIC_MISMATCH", f"wording mismatch for tier {tier}")
-                    if iy != iyr or in_ != inr:
-                        raise A51AError("IMAGE_SUBSTITUTION", f"{iy}/{in_} != {iyr}/{inr}")
-                    if iyr in arm_imgs or inr in arm_imgs or iyr == inr:
-                        raise A51AError("IMAGE_SUBSTITUTION", f"dup img in {arm_k}")
-                    arm_imgs.add(iyr); arm_imgs.add(inr)
-            fit_union_imgs.update(arm_imgs)
-        # Verify N128 subset N256 within K
-        a128 = w["arms"][f"K{k_cnt}_N128"]
-        a256 = w["arms"][f"K{k_cnt}_N256"]
-        for ck in a128:
-            if not (a128[ck] == a256[ck][:len(a128[ck])]):
-                raise A51AError("NESTING_VIOLATION", f"N128 not prefix of N256 in K{k_cnt} {ck}")
+        if f"K{k_cnt}_N128" in w["arms"] and f"K{k_cnt}_N256" in w["arms"]:
+            a128 = w["arms"][f"K{k_cnt}_N128"]
+            a256 = w["arms"][f"K{k_cnt}_N256"]
+            for ck in a128:
+                if not (a128[ck] == a256[ck][:len(a128[ck])]):
+                    raise A51AError("NESTING_VIOLATION", f"N128 not prefix of N256 in K{k_cnt} {ck}")
 
     # Common probes: disjoint from fit_union_imgs and cross-regime disjoint!
     probe_imgs = set()
@@ -183,7 +183,9 @@ def main() -> None:
         n_ok += 1
 
     # 12 genuine corrupted copies through single validate_bundle
-    sw = wit["TA_R4_d0"]
+    sw_key = sorted(wit.keys())[0]
+    sw = wit[sw_key]
+    arm0_k = sorted(sw["arms"].keys())[0]
     clean = {"bundle": json.loads(json.dumps(sw)), "rec_map": rm, "reported_cap": 256, "actual_cap": 256}
     validate_bundle(clean)
 
@@ -192,10 +194,10 @@ def main() -> None:
         fn(c); return c
 
     p0 = sw["selected_ps"][0]
-    ck0 = sw["comps_nested"][p0]["K2"][0]
+    ck0 = sw["comps_nested"][p0]["K8"][0]
 
     def m_role(c):
-        q = c["bundle"]["arms"]["K2_N128"][ck0][0][0]
+        q = c["bundle"]["arms"][arm0_k][ck0][0][0]
         t = list(c["rec_map"][q]); t[5] = t[5].replace("|s", "|X").replace("|o", "|s").replace("|X", "|o")
         c["rec_map"][q] = tuple(t)
 
@@ -211,18 +213,22 @@ def main() -> None:
         q = c["bundle"]["probe_wp"][0][0]
         t = list(c["rec_map"][q]); t[4] = c["bundle"]["fit_base_preds"][0]; c["rec_map"][q] = tuple(t)
 
+    def m_sem(c):
+        q = c["bundle"]["arms"][arm0_k][ck0][0][0]
+        t = list(c["rec_map"][q]); t[6] = "fake|comp|x|s"; c["rec_map"][q] = tuple(t)
+
     cases = [
-        ("SEMANTIC_MISMATCH", lambda c: c["bundle"]["arms"]["K2_N128"][ck0][0].__setitem__(4, "fake|comp|x|s")),
-        ("INCORRECT_POLARITY", lambda c: c["bundle"]["arms"]["K2_N128"][ck0][0].__setitem__(2, c["bundle"]["arms"]["K2_N128"][ck0][0][0])),
-        ("IMAGE_SUBSTITUTION", lambda c: c["bundle"]["arms"]["K2_N128"][ck0][0].__setitem__(1, "999999999")),
+        ("SEMANTIC_MISMATCH", m_sem),
+        ("INCORRECT_POLARITY", lambda c: c["bundle"]["arms"][arm0_k][ck0][0].__setitem__(2, c["bundle"]["arms"][arm0_k][ck0][0][0])),
+        ("IMAGE_SUBSTITUTION", lambda c: c["bundle"]["arms"][arm0_k][ck0][0].__setitem__(1, "999999999")),
         ("ROLE_REVERSAL", m_role),
-        ("QUOTA_VIOLATION", lambda c: c["bundle"]["arms"]["K2_N128"][ck0].pop()),
+        ("QUOTA_VIOLATION", lambda c: c["bundle"]["arms"][arm0_k][ck0].pop()),
         ("NESTING_VIOLATION", lambda c: c["bundle"]["comps_nested"][p0]["K2"].append("nonexistent|comp")),
         ("PROBE_SUBSTITUTION", lambda c: c["bundle"]["probe_ui"][0].__setitem__(1, "999999999")),
         ("UI_UNSEEN_COMPOSITION", m_ui_unseen),
         ("UC_SEEN_COMPOSITION", m_uc_seen),
         ("WP_SEEN_PREDICATE", m_wp_seen),
-        ("FIT_PROBE_LEAKAGE", lambda c: (c["bundle"]["probe_ui"].__setitem__(0, list(c["bundle"]["arms"]["K2_N128"][ck0][0])))),
+        ("FIT_PROBE_LEAKAGE", lambda c: (c["bundle"]["probe_ui"].__setitem__(0, list(c["bundle"]["arms"][arm0_k][ck0][0])))),
         ("FABRICATED_CAPACITY", lambda c: c.__setitem__("reported_cap", 9999)),
     ]
     mut_out = {}
