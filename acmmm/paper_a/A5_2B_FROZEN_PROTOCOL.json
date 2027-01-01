@@ -1,0 +1,44 @@
+{
+  "schema_version": "paper_a_a5_2b_frozen_protocol_v1",
+  "stage": "A5-2B",
+  "date": "2027-01-01",
+  "branch": "codex/acmmm-audit",
+  "starting_head": "34ceef8292cab72ab8ee65f2804402be2a1368fc",
+  "seeds": [42, 1027, 3407, 67, 666],
+  "draws": ["TB_R4_d0", "TB_R4_d1", "TB_R4_d2"],
+  "conditions": {
+    "K2_N64": ["K2_N64_g0", "K2_N64_g1", "K2_N64_g2", "K2_N64_g3"],
+    "K4_N64": ["K4_N64_g01_h0", "K4_N64_g01_h1", "K4_N64_g23_h0", "K4_N64_g23_h1"],
+    "K8_N64": ["K8_N64_q0", "K8_N64_q1", "K8_N64_q2", "K8_N64_q3"],
+    "K8_N128": ["K8_N128_h0", "K8_N128_h1"],
+    "K8_N256": ["K8_N256_all"]
+  },
+  "reused_artifacts": {
+    "background_schedules": "paper_a-a5_2a/a5_2a_manifests_and_schedules_private.json::bg_sched_idx",
+    "replay_control": "acmmm/paper_a/A5_2A_EVAL_RESULTS.csv & A5_2A_RETENTION_RESULTS.csv (REPLAY128, 5 seeds)",
+    "init_checkpoints": "paper_a-a5_1c2/checkpoints/CONTROLLED__MUL__s{seed}__e10.pt",
+    "bank": "A5-1B Tier B R4 control_K8_N256 d0/d1/d2 (all 256 pairs, mixed supervision)"
+  },
+  "training": {
+    "optimizer": "fresh AdamW lr=1e-4 weight_decay=1e-4 FP32",
+    "alpha": 0.10,
+    "bg_batch": 128,
+    "corr_pairs_per_update": 8,
+    "updates": 160,
+    "save_updates": [0, 10, 20, 40, 80, 160],
+    "primary_update": 80,
+    "retain_weights_updates": [80, 160],
+    "total_new_runs": 225,
+    "total_retained_ckpts": 450
+  },
+  "primary_contrasts": {
+    "C1": "K8_N64 - K2_N64 on UC_bal full-vocab strict pair accuracy at u80 (composition coverage)",
+    "C2": "K8_N256 - K8_N64 on UC_bal full-vocab strict pair accuracy at u80 (instance coverage)"
+  },
+  "budgets": {
+    "max_a6000": 1,
+    "max_gpu_h": 3.0,
+    "max_cpu_core_h": 40.0,
+    "max_additional_private_gib": 25.0
+  }
+}
