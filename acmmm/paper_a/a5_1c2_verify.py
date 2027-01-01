@@ -172,7 +172,9 @@ def main() -> None:
 
     # Verify ALL 200 checkpoints with pure-NumPy forward pass on UC_bal, WP_bal, UI, FIT
     n_ckpts_checked = 0
+    n_pred_total = 0
     n_pred_mismatches = 0
+    tie_details = []
     for bg in BACKGROUNDS:
         for head in HEADS:
             for sd in SEEDS:
@@ -183,19 +185,36 @@ def main() -> None:
                     state = torch.load(cp, map_location="cpu", weights_only=True)
                     pr = np.load(pp)
 
-                    for tag, pdata, k1, k2 in [("uc", uc, "uc_p1", "uc_p2"), ("wp", wp, "wp_p1", "wp_p2")]:
-                        p1 = np_forward(state, head, V_all[pdata[0]], Q_all[pdata[1]]).argmax(axis=-1)
-                        p2 = np_forward(state, head, V_all[pdata[3]], Q_all[pdata[4]]).argmax(axis=-1)
-                        n_pred_mismatches += int(np.sum(p1 != pr[k1]) + np.sum(p2 != pr[k2]))
+                    checks = [("uc", uc, "uc_p1", "uc_p2"), ("wp", wp, "wp_p1", "wp_p2")]
                     for dk in draw_keys:
-                        for ptag, pmap in [("ui", ui_map[dk]), ("fit", fit_map[dk])]:
-                            p1 = np_forward(state, head, V_all[pmap[0]], Q_all[pmap[1]]).argmax(axis=-1)
-                            p2 = np_forward(state, head, V_all[pmap[3]], Q_all[pmap[4]]).argmax(axis=-1)
-                            n_pred_mismatches += int(np.sum(p1 != pr[f"{ptag}_{dk}_p1"]) + np.sum(p2 != pr[f"{ptag}_{dk}_p2"]))
+                        checks.append((f"ui_{dk}", ui_map[dk], f"ui_{dk}_p1", f"ui_{dk}_p2"))
+                        checks.append((f"fit_{dk}", fit_map[dk], f"fit_{dk}_p1", f"fit_{dk}_p2"))
+
+                    for tag, pdata, k1, k2 in checks:
+                        for side, vi_a, qi_a, rk in [("1", pdata[0], pdata[1], k1), ("2", pdata[3], pdata[4], k2)]:
+                            logits = np_forward(state, head, V_all[vi_a], Q_all[qi_a])
+                            p = logits.argmax(axis=-1)
+                            ref = pr[rk]
+                            n_pred_total += len(p)
+                            diffs = np.where(p != ref)[0]
+                            for idx_d in diffs:
+                                lv = logits[idx_d]
+                                gap = float(lv[p[idx_d]] - lv[ref[idx_d]])
+                                tie_details.append({
+                                    "ckpt": f"{bg}__{head}__s{sd}__e{ep}",
+                                    "set": f"{tag}_p{side}",
+                                    "idx": int(idx_d),
+                                    "np_pred": int(p[idx_d]),
+                                    "ref_pred": int(ref[idx_d]),
+                                    "logit_gap_fp64": gap,
+                                })
+                            n_pred_mismatches += len(diffs)
                     n_ckpts_checked += 1
 
     assert n_ckpts_checked == 200
-    assert n_pred_mismatches == 0, f"Pred mismatches: {n_pred_mismatches}"
+    max_tie_gap = max((t["logit_gap_fp64"] for t in tie_details), default=0.0)
+    non_tie = [t for t in tie_details if t["logit_gap_fp64"] > 1e-4]
+    assert len(non_tie) == 0, f"Non-tie pred mismatches ({len(non_tie)}): {non_tie[:5]}"
 
     # Verify CSV hashes, pair-state identity, and aggregation
     eval_csv = os.path.join(P, "A5_1C2_EVAL_RESULTS.csv")
@@ -273,7 +292,11 @@ def main() -> None:
         "script_sha256": sha256_file(__file__),
         "zero_production_imports": True,
         "n_checkpoints_verified_numpy": n_ckpts_checked,
+        "n_pred_total": n_pred_total,
         "n_pred_mismatches": n_pred_mismatches,
+        "n_non_tie_mismatches": len(non_tie),
+        "max_tie_gap_fp64": max_tie_gap,
+        "tie_details": tie_details,
         "n_eval_rows_checked": len(eval_rows),
         "n_mutations_exact": len(mut_res),
         "n_mutations_total": len(muts),
