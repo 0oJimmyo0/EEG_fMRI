@@ -1,6 +1,6 @@
 #!/bin/bash
 #SBATCH --job-name=a5_0b
-#SBATCH --account=neurogroup_acc
+#SBATCH --account=neurogroup
 #SBATCH --partition=batch
 #SBATCH --cpus-per-task=4
 #SBATCH --mem=32G
