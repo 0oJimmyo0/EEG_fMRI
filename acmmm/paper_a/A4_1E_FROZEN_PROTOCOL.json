@@ -1,0 +1,61 @@
+{
+  "schema_version": "paper_a_a4_1e_frozen_protocol_v1",
+  "stage": "A4-1E",
+  "date": "2026-12-31",
+  "branch": "codex/acmmm-audit",
+  "starting_head": "2f5116ab924558e5b4ad69f1637dd6703706c6ae",
+  "split": "B40_seed42",
+  "init_seeds": [42, 1027, 3407, 67, 666],
+  "subset_draws": [0, 1, 2],
+  "authorized_roles": ["background", "candidate", "probe"],
+  "sealed_roles": ["development"],
+  "arm": "Y-RANDOM",
+  "bg_regime": "BG128",
+  "objective": "FULL",
+  "coverages_k": [128, 256, 512, 1024],
+  "alphas": [0.10, 0.50],
+  "nesting": "k128 subset k256 subset k512 subset k1024 (image-disjoint, 2*k unique images, no replacement)",
+  "manifests_and_schedules": {
+    "a4_1c_subsets_and_schedules_sha256": "8c1b3d2a03c69cee881577a6f6fa43a6efec89496d6a36949cc90188d04ce5d8",
+    "a4_1e_subsets_and_schedules_sha256": "cc21693fc2758571feefcb66ec2639fa08a6976e47c55b4f98b8baa4c16a03b6",
+    "k128_order": "exact historical A4-1C/1D pair_orders",
+    "larger_k_order": "deterministic shuffled complete cycles without replacement, shared across alpha, max-min exposure <= 1 at every saved checkpoint, no duplicate pair within batch"
+  },
+  "reuse": {
+    "k128_reused_runs": 30,
+    "replay128_reused_runs": 5,
+    "new_runs": 90,
+    "total_config_runs": 120,
+    "total_rows_with_replay": 750,
+    "reused_limitation_disclosure": "A4-1D intermediate k128 weights (u10, u20, u40, u80) were deleted after exact zero-import verification. A4-1E reuses verified A4-1D metrics and retained probe correctness masks for u10-u80, and freshly verifies u0 (MUL ep10), all 30 retained k128 u160 weights, and all 30 REPLAY128 checkpoints."
+  },
+  "training": {
+    "init_ckpt": "A4-1B MUL epoch10 per seed",
+    "optimizer": "fresh AdamW(lr=1e-4, weight_decay=1e-4), FP32",
+    "updates": 160,
+    "save_updates": [0, 10, 20, 40, 80, 160],
+    "primary_update": 80,
+    "batch_corrective_pairs": 32,
+    "batch_background_questions": 128,
+    "loss": "L = (1 - alpha) * L_bg + alpha * L_corr (FULL mean endpoint BCE summed over vocab)"
+  },
+  "contrasts": {
+    "primary": "k1024 - k128, alpha=0.50, u80, independent yes/no probe strict pair accuracy",
+    "secondary": [
+      "k1024 - k128, alpha=0.10, u80",
+      "adjacent coverage contrasts: k256-k128, k512-k256, k1024-k512 at alpha=0.50 and 0.10",
+      "coverage-by-weight interaction: (k1024-k128 | a=0.50) - (k1024-k128 | a=0.10)",
+      "trajectories u0/10/20/40/80/160",
+      "acquisition (selected, exposed-only, common k128) vs transfer",
+      "repair/regression decomposition and gain minus REPLAY128"
+    ],
+    "tie_tol_contrast": 1e-12,
+    "aggregation": "average draws within seed first; report 5 paired seed effects, mean, SD, range, sign consistency"
+  },
+  "storage_and_budget": {
+    "retained_new_weights": "all 180 new u80/u160 checkpoints + compact probe prediction masks",
+    "max_gpu_h": 2.0,
+    "max_cpu_core_h": 30.0,
+    "max_additional_private_gib": 20.0
+  }
+}
