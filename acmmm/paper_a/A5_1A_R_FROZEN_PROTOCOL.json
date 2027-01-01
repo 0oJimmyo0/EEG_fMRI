@@ -1,0 +1,38 @@
+{
+  "schema_version": "paper_a_a5_1a_r_frozen_protocol_v1",
+  "stage": "A5-1A-R",
+  "date": "2027-01-01",
+  "branch": "codex/acmmm-audit",
+  "starting_head": "7233aa1f612c49bba9f1ac885297f27de8cb4204",
+  "cpu_only": true,
+  "no_training": true,
+  "no_downloads": true,
+  "no_images": true,
+  "seeds": [42, 1027, 3407, 67, 666],
+  "draws": [0, 1, 2],
+  "repaired_original_grid": {
+    "rule": "evaluate each (R, K, N) budget independently: fit_ok = (len(arm) == R*K) and all(len(v) == N/(R*K) for v in arm.values())",
+    "distinction": "UNRESOLVED_SEARCH_FAILED (greedy shortfall) vs FEASIBLE"
+  },
+  "compact_grid": {
+    "primary": "R=4, N=64, K in [2, 4, 8]",
+    "secondary": "R=4, K=8, N in [64, 128, 256]",
+    "additional": "R=4, K=4, N=128",
+    "also_sought": "Tier A exact wording and R=8",
+    "arms": ["K2_N64", "K4_N64", "K8_N64", "K4_N128", "K8_N128", "K8_N256"],
+    "nesting": "K2 subset K4 subset K8; N64 subset N128 subset N256 within K8; N64 subset N128 within K4",
+    "reuse_existing": "TB_R4_d0 and TB_R8_d0 from A5-1A reused verbatim for K8_N128/K8_N256 where compatible",
+    "replication": "seek 3 distinct composition assignments; never duplicate identical assignments as independent draws"
+  },
+  "common_probes": {
+    "budgets_per_regime": [32, 64, 128],
+    "UI": "seen predicates AND compositions present in K2 (EVERY compared arm), unseen images",
+    "UC": "seen predicates, compositions absent from K8 (ALL compared arms), unseen images",
+    "WP": "base predicate names absent from ALL fit arms, unseen images",
+    "disjoint_from": "UNION of ALL fitting images across every constructed arm in (tier, R, draw)"
+  },
+  "budgets": {
+    "max_cpu_core_hours": 30.0,
+    "max_additional_private_gib": 5.0
+  }
+}
