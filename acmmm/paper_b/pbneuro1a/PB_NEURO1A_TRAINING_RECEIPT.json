@@ -1,0 +1,114 @@
+{
+  "schema": "pbneuro1a-training-public-receipt-v1",
+  "generated_utc": "2027-01-01T22:20:12Z",
+  "elapsed_s": 430.5151491165161,
+  "device": "NVIDIA RTX A6000",
+  "gpu_max_memory_allocated_bytes": 895139840,
+  "training_config": {
+    "optimizer": "AdamW",
+    "lr": 0.001,
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "eps": 1e-08,
+    "weight_decay": 0.0001,
+    "batch_size": 512,
+    "max_epochs": 30,
+    "loss": "cross_entropy",
+    "grad_clip": null,
+    "amp_tf32": false,
+    "gate_hidden_dim": 64
+  },
+  "checkpoint_seeds": [
+    2027,
+    2028,
+    2029
+  ],
+  "probe_seeds": [
+    42,
+    1027,
+    3407,
+    67,
+    666
+  ],
+  "learned_arms": [
+    "E",
+    "C",
+    "H",
+    "F",
+    "S",
+    "M"
+  ],
+  "arms_evaluated": [
+    "legacy",
+    "E",
+    "C",
+    "P",
+    "H",
+    "F",
+    "S",
+    "M"
+  ],
+  "param_counts": {
+    "E": 645,
+    "C": 2565,
+    "H": 3925,
+    "F": 7765,
+    "S": 107677,
+    "M": 107677
+  },
+  "P_rule": "reuse selected C readout; causal probability EMA; validation-select current weight from [0.25,0.5,0.75,1], ties to larger alpha",
+  "selection_rule": "best validation primary subject-macro F1 across 30 epochs; earliest epoch wins exact ties",
+  "validation_only_selection": true,
+  "dev_test_labels_loaded": false,
+  "dev_test_predictions_saved": true,
+  "n_runs": 105,
+  "selected_epoch_summary_by_arm": {
+    "E": {
+      "mean": 28.0,
+      "min": 25,
+      "max": 30
+    },
+    "C": {
+      "mean": 12.266666666666667,
+      "min": 3,
+      "max": 27
+    },
+    "H": {
+      "mean": 7.933333333333334,
+      "min": 2,
+      "max": 20
+    },
+    "F": {
+      "mean": 11.666666666666666,
+      "min": 1,
+      "max": 29
+    },
+    "S": {
+      "mean": 13.866666666666667,
+      "min": 4,
+      "max": 26
+    },
+    "M": {
+      "mean": 8.666666666666666,
+      "min": 4,
+      "max": 14
+    },
+    "P": {
+      "mean": 12.266666666666667,
+      "min": 3,
+      "max": 27
+    }
+  },
+  "best_val_f1_mean_by_arm": {
+    "E": 0.6911176053584082,
+    "C": 0.7287369951377459,
+    "H": 0.7424829181869995,
+    "F": 0.7442593164613905,
+    "S": 0.7454605705391079,
+    "M": 0.7416848651269731,
+    "P": 0.7326178201573327
+  },
+  "sealed_subjects_accessed": 0
+}

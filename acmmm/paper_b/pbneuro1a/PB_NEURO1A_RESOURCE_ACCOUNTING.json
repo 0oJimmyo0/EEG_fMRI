@@ -1,0 +1,109 @@
+{
+  "schema": "pbneuro1a-resource-accounting-v1",
+  "generated_utc": "2027-01-01T22:28:12Z",
+  "partition": "batch_gpu",
+  "account": "neurogroup_acc",
+  "max_concurrent_gpus": 1,
+  "gpu_model": "nvidia_rtx_a6000",
+  "jobs": [
+    {
+      "job_id": "15606319",
+      "name": "pbneuro1a_extract",
+      "state": "COMPLETED",
+      "exit_code": "0:0",
+      "gpus": 1,
+      "cpus": 4,
+      "elapsed_sec": 87,
+      "max_rss_kb": 4013552,
+      "purpose": "frozen eval-mode embedding/logit extraction"
+    },
+    {
+      "job_id": "15606324",
+      "name": "pbneuro1a_train",
+      "state": "COMPLETED",
+      "exit_code": "0:0",
+      "gpus": 1,
+      "cpus": 4,
+      "elapsed_sec": 433,
+      "max_rss_kb": 2016280,
+      "purpose": "90 probe model trainings + P EMA selection"
+    },
+    {
+      "job_id": "15606344",
+      "name": "pbneuro1a_eval",
+      "state": "COMPLETED",
+      "exit_code": "0:0",
+      "gpus": 1,
+      "cpus": 4,
+      "elapsed_sec": 83,
+      "max_rss_kb": 431264,
+      "purpose": "dev evaluation, transitions, sensitivity, bootstrap"
+    },
+    {
+      "job_id": "15606348",
+      "name": "pbneuro1a_verify",
+      "state": "FAILED",
+      "exit_code": "1:0",
+      "gpus": 1,
+      "cpus": 4,
+      "elapsed_sec": 30,
+      "max_rss_kb": 3044512,
+      "purpose": "original frozen verifier (failed verifier helper bug; log preserved)"
+    },
+    {
+      "job_id": "15606352",
+      "name": "pbneuro1a_verify_v2",
+      "state": "COMPLETED",
+      "exit_code": "0:0",
+      "gpus": 1,
+      "cpus": 4,
+      "elapsed_sec": 29,
+      "max_rss_kb": 3091332,
+      "purpose": "verifier v2 (ran; internal verifier bug receipt all_passed=false; log preserved)"
+    },
+    {
+      "job_id": "15606353",
+      "name": "pbneuro1a_verify",
+      "state": "COMPLETED",
+      "exit_code": "0:0",
+      "gpus": 1,
+      "cpus": 4,
+      "elapsed_sec": 30,
+      "max_rss_kb": 2891464,
+      "purpose": "verifier v3 all_passed=true 10/10"
+    }
+  ],
+  "failed_attempts_preserved": [
+    "15606348",
+    "15606352"
+  ],
+  "totals": {
+    "gpu_hours": 0.1922,
+    "cpu_core_hours_slurm_allocated": 0.7689,
+    "local_conservative_cpu_core_hours": 0.05,
+    "total_cpu_core_hours_upper": 0.8189,
+    "max_rss_gib": 3.828,
+    "private_new_bytes": 818468930,
+    "private_new_gib": 0.7623,
+    "public_additions_bytes": 743307,
+    "public_additions_mb": 0.743
+  },
+  "caps": {
+    "max_gpus": 2,
+    "max_gpu_hours": 12.0,
+    "max_cpu_cores_concurrent": 16,
+    "max_ram_gib": 64.0,
+    "max_new_private_gib": 15.0
+  },
+  "within_all_caps": true,
+  "constraints": {
+    "real_hmc_only": true,
+    "synthetic_fixtures_for_correctness_only": true,
+    "sealed_subjects_accessed": 0,
+    "downloads_or_installs": 0,
+    "new_encoder_training": false,
+    "new_tca_tta": false,
+    "external_data_reused": 0
+  },
+  "notes": "All jobs used batch_gpu/neurogroup_acc, 1 A6000, 4 CPUs, 24 GiB request. Failed v1/v2 verifier attempts counted. Local conservative estimate covers synthetic tests/audit/governance commands. Historical artifacts untouched."
+}

@@ -1,3 +1,16 @@
+# PROGRESS_TRACKER.md — ACM MM Paper B PB-NEURO-0 + PB-NEURO-1A (COMPLETE_VERIFIED; STOP after PB-NEURO-1A)
+**Stage:** PB-NEURO-0 HMC recovery inventory + PB-NEURO-1A full nonsealed HMC temporal retention experiment (90/20/20; 117,227 epochs; 3 historical checkpoints x 5 paired probe seeds; 8 arms legacy/E/C/P/H/F/S/M).
+**Status:** **COMPLETE_VERIFIED** (`PB-NEURO-0` 21/21 PASSED; extraction parity `0.0`/`5.96e-7`; independent verifier v3 `all_passed=true` 10/10, 4/4 mutations rejected; primary M−S `+0.00427 [-0.000606,+0.009277]` CI includes zero).
+| Task | Required work | Status | Evidence |
+|---|---|---|---|
+| 0. Recovery audit | Raw receipts, cache, partition, norm, chronology, checkpoints | COMPLETE | `21/21`, 390/390 raw SHA, 117,227 epochs, 0 gaps, 21 sealed untouched |
+| 1. Extraction | Frozen eval-mode 4x128 embeddings + logits x 3 ckpts | COMPLETE | CMJ-0C2 parity `0.0`, CMJ-0B legacy diff `5.96e-7`/0 argmax |
+| 2. Probe comparison | 90 models, 15 paired runs/arm, validation-only selection | COMPLETE | M F1 `0.7527`, S `0.7484`; M−S CI crosses 0 |
+| 3. Transitions/sensitivity | Stable/transition, short runs, delays, matched-FCR | COMPLETE | M/S lower false changes but lower exact recall; full tables/results |
+| 4. Verification | Independent chronology/prefix/norm/gate/metrics/mutations | COMPLETE | v3 `all_passed=true`, max metric/boot err `0.0`; v1/v2 failures preserved |
+| 5. Closeout | Report, accounting, governance, push, clean local=remote | COMPLETE | `0.1922` GPU-h, `0.762 GiB` priv, `~0.74 MB` pub |
+
+---
 # PROGRESS_TRACKER.md — ACM MM Paper B PB-S2D0-R3V-R (COMPLETE_VERIFIED; STOP after PB-S2D0-R3V-R)
 **Stage:** PB-S2D0-R3V-R Independent Verification Repair (`20/20` configs, `60,683` temporal eval seqs, `11/11` genuine artifact-copy mutations, `H_conf`/`H`/`surv` numerical audit).
 **Status:** **COMPLETE_VERIFIED** (`all_passed=true`, `m_err=0.0`, `nll_err=0.0`, `d0=1.78e-15`, `boot=0.0`, `11/11` genuine muts); freeze `312d569...`; `0.3336/5.0` GPU-h.

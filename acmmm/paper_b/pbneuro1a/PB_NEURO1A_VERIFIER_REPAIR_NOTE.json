@@ -1,0 +1,51 @@
+{
+  "schema": "pbneuro1a-verifier-repair-note-v1",
+  "generated_utc": "2027-01-01T22:28:12Z",
+  "status": "ORIGINAL_FROZEN_VERIFIER_PRESERVED; POST-OUTCOME VERIFIER-ONLY REPAIRS IN V2/V3; PRODUCTION/PROTOCOL/OUTCOMES UNCHANGED",
+  "original_frozen_verifier": {
+    "path": "acmmm/paper_b/pbneuro1a/pbneuro1a_verify.py",
+    "sha256": "37289524d8457228765c21ce5baea7fbd2804d68487eef168b6f67f6d7b53284",
+    "preserved_unchanged": true
+  },
+  "repairs": [
+    {
+      "path": "acmmm/paper_b/pbneuro1a/pbneuro1a_verify_v2.py",
+      "sha256": "20867ab592472a479d4a0191be3bfafe803a4ca45e4bc9974434d9cc95e85407",
+      "job_id": "15606352",
+      "changes": "fixed summarize_v call mapping, output path alias; job still had verifier-only contrast_v indexing bug; receipt all_passed=false preserved"
+    },
+    {
+      "path": "acmmm/paper_b/pbneuro1a/pbneuro1a_verify_v3.py",
+      "sha256": "63c89ac8bf412e54046f409cf1b65b8b3975d3a6a98e1ac1d656144334ef293b",
+      "job_id": "15606353",
+      "changes": "fixed contrast_v mapping; all_passed=true 10/10 checks 4/4 mutations rejected"
+    }
+  ],
+  "failed_verifier_attempts": [
+    {
+      "job_id": "15606348",
+      "script": "pbneuro1a_verify.py",
+      "exit_code": "1:0",
+      "reason": "verifier helper IndexError (summarize_v mapping) and missing C path alias; private log logs/verify_15606348.err preserved"
+    },
+    {
+      "job_id": "15606352",
+      "script": "pbneuro1a_verify_v2.py",
+      "exit_code": "0:0",
+      "all_passed": false,
+      "reason": "verifier helper IndexError (contrast_v mapping); receipt preserved; private log logs/v2_verify_15606352.err preserved"
+    }
+  ],
+  "successful_verification": {
+    "job_id": "15606353",
+    "script": "pbneuro1a_verify_v3.py",
+    "exit_code": "0:0",
+    "all_passed": true,
+    "receipt": "PB_NEURO1A_VERIFY_RECEIPT.json",
+    "check_count": 10,
+    "failure_count": 0
+  },
+  "production_files_modified_after_freeze": false,
+  "protocol_modified_after_freeze": false,
+  "outcomes_changed_by_verifier_repair": false
+}

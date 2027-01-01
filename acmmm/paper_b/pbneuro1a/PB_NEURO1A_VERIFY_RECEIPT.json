@@ -1,0 +1,221 @@
+{
+  "schema": "pbneuro1a-verification-receipt-v1",
+  "generated_utc": "2027-01-01T22:26:30Z",
+  "protocol_sha256": "fe9b53594758418be0925a5e3579bfc961266856b184c1f3f23a6ff3a59521db",
+  "all_passed": true,
+  "check_count": 10,
+  "failure_count": 0,
+  "failures": [],
+  "checks": [
+    {
+      "name": "protocol_provenance_partition_sealed",
+      "passed": true,
+      "details": {
+        "protocol_sha256": "fe9b53594758418be0925a5e3579bfc961266856b184c1f3f23a6ff3a59521db",
+        "bad_code_hashes": [],
+        "counts_ok": true,
+        "sealed_overlap_count": 0,
+        "embedding_checks": {
+          "2027": {
+            "shapes_ok": true,
+            "finite_ok": true,
+            "ids_ok": true
+          },
+          "2028": {
+            "shapes_ok": true,
+            "finite_ok": true,
+            "ids_ok": true
+          },
+          "2029": {
+            "shapes_ok": true,
+            "finite_ok": true,
+            "ids_ok": true
+          }
+        },
+        "code_hash_count": 11
+      }
+    },
+    {
+      "name": "source_only_normalization",
+      "passed": true,
+      "details": {
+        "cache_attrs_ok": true,
+        "max_stored_stats_diff": 0.0,
+        "max_standardized_mean_abs": 9.643248800567097e-09,
+        "max_standardized_std_dev": 9.638174036652458e-09,
+        "per_checkpoint": {
+          "2027": {
+            "stored_mean_abs_max": 1.651133354656254,
+            "stored_std_min": 0.07479286799849369,
+            "variance_recompute_mean_diff": 0.0,
+            "variance_recompute_std_diff": 0.0,
+            "standardized_mean_abs_max": 9.032067255776996e-09,
+            "standardized_std_dev_max": 7.637278143235449e-09
+          },
+          "2028": {
+            "stored_mean_abs_max": 1.4613108253127969,
+            "stored_std_min": 0.16823653738436808,
+            "variance_recompute_mean_diff": 0.0,
+            "variance_recompute_std_diff": 0.0,
+            "standardized_mean_abs_max": 8.504855634458578e-09,
+            "standardized_std_dev_max": 8.160973563597906e-09
+          },
+          "2029": {
+            "stored_mean_abs_max": 1.550597743905768,
+            "stored_std_min": 0.2048273232853928,
+            "variance_recompute_mean_diff": 0.0,
+            "variance_recompute_std_diff": 0.0,
+            "standardized_mean_abs_max": 9.643248800567097e-09,
+            "standardized_std_dev_max": 9.638174036652458e-09
+          }
+        }
+      }
+    },
+    {
+      "name": "extraction_source_parity",
+      "passed": true,
+      "details": {
+        "cmj0c2_source_max_diff": 0.0,
+        "cmj0c2_validation_max_diff": 0.0,
+        "legacy_dev_max_diff": 5.960464477539062e-07,
+        "legacy_dev_argmax_mismatch": 0
+      }
+    },
+    {
+      "name": "chronology_prefix_invariance",
+      "passed": true,
+      "details": {
+        "synthetic_rule_ok": true,
+        "disc_totals": {
+          "validation": 590,
+          "dev_test": 466
+        },
+        "disc_matches_phase0": true,
+        "disc_rule": "raw_max_adjacent_jump > 0.5*(physmax-physmin) from raw EDF headers",
+        "prefix_lengths_tested": "1,2,3,9,mid,n-1; first+last dev participant; future perturbation",
+        "max_prefix_feature_diff": 0.0,
+        "max_prefix_prob_diff": 2.0265579223632812e-06
+      }
+    },
+    {
+      "name": "selected_prediction_reconstruction",
+      "passed": true,
+      "details": {
+        "max_prob_abs_diff_by_arm": {
+          "legacy": 0.0,
+          "E": 1.6689300537109375e-06,
+          "C": 2.5033950805664062e-06,
+          "P": 2.5033950805664062e-06,
+          "H": 3.874301910400391e-06,
+          "F": 3.874301910400391e-06,
+          "S": 4.0531158447265625e-06,
+          "M": 3.5762786865234375e-06
+        },
+        "argmax_mismatch_by_arm": {
+          "legacy": 0,
+          "E": 0,
+          "C": 0,
+          "P": 0,
+          "H": 0,
+          "F": 0,
+          "S": 0,
+          "M": 0
+        },
+        "tolerance": "max_abs_prob<=2e-4; argmax_mismatch<=50 across >100k rows/arm",
+        "runs_reconstructed": "all 15 checkpoint x probe_seed runs, validation+dev_test, all learned arms + P"
+      }
+    },
+    {
+      "name": "selection_rule_and_P_alpha",
+      "passed": true,
+      "details": {
+        "metas_ok": true,
+        "model_files": 90,
+        "prediction_files": 105,
+        "P_alpha_matches_all": true,
+        "P_alpha_n_runs": 15
+      }
+    },
+    {
+      "name": "gate_behavior_matched_capacity",
+      "passed": true,
+      "details": {
+        "S_M_state_shapes_identical": true,
+        "S_M_param_counts": {
+          "S": [
+            107677
+          ],
+          "M": [
+            107677
+          ]
+        },
+        "S_effective_weights_tied": true,
+        "M_raw_weight_modality_mad": 0.40879201889038086,
+        "S_loss_gradient_tied_in_raw_weight_grad": true,
+        "S_raw_weight_grad_maxdiff": 0.0,
+        "M_separate_weight_gradient_active": true,
+        "M_raw_weight_grad_modality_mad": 3.0,
+        "S_modality_input_gradient_maxdiff": 1.8585536479949951,
+        "M_modality_input_gradient_maxdiff": 0.5345098972320557,
+        "S_modality_grad_norms": [
+          16.70145606994629,
+          18.85283088684082,
+          13.970780372619629,
+          16.73089599609375
+        ],
+        "M_modality_grad_norms": [
+          5.709493637084961,
+          6.3310017585754395,
+          5.029232978820801,
+          7.198539733886719
+        ]
+      }
+    },
+    {
+      "name": "metric_transition_bootstrap_reconstruction",
+      "passed": true,
+      "details": {
+        "max_arm_metric_or_ci_abs_error": 0.0,
+        "max_contrast_delta_or_ci_or_count_abs_error": 0.0,
+        "max_transition_count_mean_abs_error": 0.0,
+        "arm_metric_cells_checked": 184,
+        "contrast_metric_cells_checked": 138,
+        "bootstrap_replicates": 10000,
+        "bootstrap_seed": 20270101
+      }
+    },
+    {
+      "name": "mutation_tests",
+      "passed": true,
+      "details": {
+        "rejected": {
+          "prediction_row_perturbation": true,
+          "source_standardization_mean_corruption": true,
+          "S_untied_raw_weights": true,
+          "future_leaky_history": true
+        },
+        "n_mutations": 4,
+        "all_rejected": true
+      }
+    },
+    {
+      "name": "public_safety_aggregate_only",
+      "passed": true,
+      "details": {
+        "public_files_checked": [
+          "PB_NEURO1A_PROTOCOL_FROZEN.json",
+          "PB_NEURO1A_RESULTS.json",
+          "PB_NEURO1A_COMPARISON_TABLE.csv",
+          "PB_NEURO1A_TRANSITION_TABLE.csv",
+          "PB_NEURO1A_EXTRACTION_RECEIPT.json",
+          "PB_NEURO1A_TRAINING_RECEIPT.json"
+        ],
+        "leaked_subject_id_files": {},
+        "embeddings_contain_labels": false
+      }
+    }
+  ],
+  "independent_production_imports": 0,
+  "sealed_subjects_accessed": 0,
+  "elapsed_s": 27.634766817092896
+}
