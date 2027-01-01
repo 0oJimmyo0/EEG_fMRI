@@ -436,3 +436,11 @@
 - **Leakage/pairs/coverage:** `types.detailed` encodes exact `yes/no` polarity (`relVerify` 100% yes, `relVerifyCo` 100% no); `595/1,263` `Key C` (`n>=20`) are single-polarity. Complementary pairs (distinct imgs): Key A exact `lb=ub=31,680`; Key D diff-wording `13,592` keys (`lb=28,925, ub=29,012`). **`16/16` coverage grid cells (`R in [4,8,16,32] × N in [128,256,512,1024]`) feasible** (`R=32 min_lb=299`).
 - **Verification & resources:** `a5_0b_verify.py` (`64.28s`, zero A4 imports, exact parity, `7/7` exact `validate_bundle` rejections). `<0.9/20.0` core-h, `3.2/25 GiB` private.
 - **Artifacts:** `acmmm/paper_a/A5_0B_{REPORT.md,FROZEN_PROTOCOL.json,INVENTORY.csv,KEYC_CAPACITY_TOP50.csv,COVERAGE_GRID.csv}`, `a5_0b_{audit,verify}.py`, `a5_0b_run.sbatch`, `receipts/A5_0B_{AUDIT,VERIFY}_RECEIPT.json`.
+
+## A5-0B-R — Corrected GQA Semantic Pairing & Globally Disjoint Coverage Feasibility (2026-12-31)
+- **Status:** `A5_0B_R_AUDIT_COMPLETE` / `A5_0B_R_VERIFY_PASS` (pre-recompute freeze `376c37c`). Metadata only, CPU-only (`batch/neurogroup`), **A5-0B preserved unchanged.** **STOP after A5-0B-R.**
+- **Errata fixed:** Recomputed record-level pairings directly (fixing A5-0B `ka_to_kd` polarity propagation and `ka1 != ka2` omission), parsed `verify rel` & `(-)` missing-object markers (`0/ALL no` for `|o` role predicates), keyed `c_stats` by `(p_key, c_key)` (caught by verifier in `15602845`).
+- **Corrected pairings:** Exact `Key A+D` `13,658` groups (`lb=ub=28,457`); `Key D` all `16,684` (`lb=55,390, ub=55,812`); `Key D` diff-wording **`15,413` (`lb=52,840`)** (`<= all` holds). `77` two-polarity directed predicates (`Gini=0.8519, top5=0.623`).
+- **Joint witnesses (`N=[128,256,512,1024] × R=[4,8,16,32]`):** **`15/16` `CONSTRUCTIVE_LB_FEASIBLE`** with simultaneous `3×128` globally disjoint probes (`ui/uc/wp`); only `R=32, N=1024` is `UNRESOLVED_SEARCH_FAILED`. Alt counterbalanced `R=8, N=512, PB=128`: feasible.
+- **Verification & resources:** `26/26` witnesses verified zero-import (`15602880`, `39.74s`), `8/8` exact `validate_bundle` rejections. `<0.2/30.0` core-h, `2.0 MiB/10 GiB` private.
+- **Artifacts:** `acmmm/paper_a/A5_0B_R_{REPORT.md,FROZEN_PROTOCOL.json,PREDICATES_TOP50.csv,JOINT_GRID.csv}`, `a5_0b_r_{audit,verify}.py`, `a5_0b_r_run.sbatch`, `receipts/A5_0B_R_{AUDIT,VERIFY}_RECEIPT.json`.

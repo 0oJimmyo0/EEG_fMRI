@@ -205,7 +205,7 @@ def main() -> None:
             if pr["has_missing_marker"]:
                 if ans == "yes": ps["miss_yes"] += 1
                 else: ps["miss_no"] += 1
-            cs = c_stats[pr["c_key"]]
+            cs = c_stats[(pr["p_key"], pr["c_key"])]
             cs[ans].append((qid, iid, pr["ka"])); cs["p_key"] = pr["p_key"]
     del qb
 
@@ -264,7 +264,7 @@ def main() -> None:
         n_comp_pairable = 0
         c_list = []
         for ck in st["comps"]:
-            cd = c_stats[ck]
+            cd = c_stats[(p_key, ck)]
             if cd["yes"] and cd["no"]:
                 prs = pair_greedy_distinct_img(cd["yes"], cd["no"], False, set())
                 if prs:

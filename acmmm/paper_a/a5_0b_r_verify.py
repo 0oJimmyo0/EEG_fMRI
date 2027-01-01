@@ -168,16 +168,22 @@ def main() -> None:
     validate_bundle(clean)
 
     def mut(fn):
-        c = dict(clean); c["witness"] = json.loads(json.dumps(clean["witness"])); fn(c); return c
+        c = dict(clean); c["witness"] = json.loads(json.dumps(clean["witness"])); c["rec_map"] = dict(clean["rec_map"]); fn(c); return c
 
     first_p = next(iter(sample_w["fit_by_p"].keys()))
     second_p = list(sample_w["fit_by_p"].keys())[1]
+
+    def mut_rep_img(c):
+        q1 = c["witness"]["fit_by_p"][first_p][0][0]
+        q2 = c["witness"]["fit_by_p"][second_p][0][0]
+        t2 = list(c["rec_map"][q2]); t2[1] = c["rec_map"][q1][1]
+        c["rec_map"][q2] = tuple(t2)
 
     cases = [
         ("WRONG_GROUNDING", lambda c: c["witness"]["fit_by_p"][first_p][0].__setitem__(4, "fake_s|fake_p|fake_o")),
         ("SAME_WORDING", lambda c: c.__setitem__("diffw_sample_ka2", c["diffw_sample_ka1"])),
         ("SAME_POLARITY", lambda c: (c["witness"]["fit_by_p"][first_p][0].__setitem__(2, c["witness"]["fit_by_p"][first_p][0][0]))),
-        ("REPEATED_IMAGE_ACROSS_PREDICATES", lambda c: c["witness"]["fit_by_p"][second_p].__setitem__(0, list(c["witness"]["fit_by_p"][first_p][0][:4]) + c["witness"]["fit_by_p"][second_p][0][4:])),
+        ("REPEATED_IMAGE_ACROSS_PREDICATES", mut_rep_img),
         ("INVALID_QUOTA", lambda c: c["witness"]["fit_by_p"][first_p].pop()),
         ("PREDICATE_SUBSTITUTION", lambda c: c["witness"]["fit_by_p"][first_p][0].__setitem__(5, second_p)),
         ("FIT_PROBE_LEAKAGE", lambda c: c["witness"]["probe_ui"][0].__setitem__(1, c["witness"]["fit_by_p"][first_p][0][1])),
