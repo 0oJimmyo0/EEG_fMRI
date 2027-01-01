@@ -1,0 +1,43 @@
+{
+  "schema_version": "paper_a_a5_1b_frozen_protocol_v1",
+  "stage": "A5-1B",
+  "date": "2027-01-01",
+  "branch": "codex/acmmm-audit",
+  "starting_head": "95e26cb9d2c467d56ed92e00d9d9c107dfbde1a9",
+  "cpu_only": true,
+  "no_training": true,
+  "no_downloads": true,
+  "no_images": true,
+  "no_model_scoring": true,
+  "seeds": [42, 1027, 3407, 67, 666],
+  "draws": [0, 1, 2],
+  "reused_source": "A5-1A-R Tier B R=4 d0/d1/d2 K8_N256 witnesses",
+  "counterbalanced_design": {
+    "N_fixed": 64,
+    "R": 4,
+    "permutation": "deterministic per (draw, predicate) independent of support frequency",
+    "partition": "4 disjoint groups of 2 compositions per predicate (G0, G1, G2, G3)",
+    "arms": {
+      "K2": "4 arms (G0, G1, G2, G3), 2 comps/pred x 8 pairs = 64 pairs each",
+      "K4": "2 arms (G0uG1, G2uG3), 4 comps/pred x 4 pairs (nested prefix) = 64 pairs each",
+      "K8": "1 arm (G0uG1uG2uG3), 8 comps/pred x 2 pairs (nested prefix) = 64 pairs"
+    },
+    "controls_retained": ["K8_N128 (4 pairs/comp)", "K8_N256 (8 pairs/comp)"],
+    "representation_invariant": "equal mean 2.0 pairs/comp across all 32 compositions after averaging arms within K2, K4, or K8"
+  },
+  "common_probes": {
+    "UC_primary": "identical unseen-composition probes across all rotations within draw, absent from all K8 fit compositions",
+    "WP_secondary": "withheld base predicates absent from all fit arms",
+    "UI_bank": "fixed per-composition probe bank across all 32 K8 compositions using new images disjoint from fit union + UC + WP",
+    "budgets_audited": [32, 64, 128]
+  },
+  "baseline_prep": {
+    "background_exclusion": "exclude UNION of all fit/probe images across all 3 draws",
+    "local_images_cached": false,
+    "no_download_performed": true
+  },
+  "budgets": {
+    "max_cpu_core_hours": 20.0,
+    "max_additional_private_gib": 5.0
+  }
+}
