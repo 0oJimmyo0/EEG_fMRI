@@ -40,6 +40,17 @@ import pbs2d0_run as s2d0  # noqa: E402
 PRIV = "/panfs/accrepfs.vampire/data/neurogroup/mingyangjiang/EEGxPlore/acmmm-data/paper-b"
 RAW_I_DIR = os.path.join(PRIV, "pbn3b", "features", "inertial", "50hz", "60_frames_30_stride")
 RAW_V_DIR = os.path.join(PRIV, "pbn3b", "features", "i3d", "60fps", "60_frames_30_stride")
+RAW_I_ALT = os.path.join(PRIV, "pbn3a", "processed", "inertial_features", "50hz", "60_frames_30_stride")
+RAW_V_ALT = os.path.join(PRIV, "pbn3a", "processed", "i3d_features", "60fps", "60_frames_30_stride")
+
+
+def _load_raw(p: str, kind: str) -> np.ndarray:
+    d1, d2 = (RAW_I_DIR, RAW_I_ALT) if kind == "i" else (RAW_V_DIR, RAW_V_ALT)
+    for d in (d1, d2):
+        fp = os.path.join(d, f"{p}.npy")
+        if os.path.exists(fp):
+            return np.asarray(np.load(fp), np.float64)
+    raise FileNotFoundError(f"Missing raw {kind} feature for {p}")
 PRIV_OUT = os.path.join(PRIV, "pbs2d0r2")
 EVAL_OUT = os.path.join(PRIV_OUT, "eval")
 CKPT_OUT = os.path.join(PRIV_OUT, "checkpoints")
@@ -305,8 +316,8 @@ def run_config(rot: int, seed: int, ann_db: dict, device: torch.device):
     tr_parts, pf_parts, ev_parts = sp["backbone_train"], sp["policy_fit"], sp["evaluation"]
 
     # Load raw unstandardized features for backbone_train (for strict fold-local preprocessing)
-    raw_i = {p: np.asarray(np.load(os.path.join(RAW_I_DIR, f"{p}.npy")), np.float64) for p in tr_parts}
-    raw_v = {p: np.asarray(np.load(os.path.join(RAW_V_DIR, f"{p}.npy")), np.float64) for p in tr_parts}
+    raw_i = {p: _load_raw(p, "i") for p in tr_parts}
+    raw_v = {p: _load_raw(p, "v") for p in tr_parts}
 
     # Load original full-training experts (for A/B, policy_fit, and evaluation)
     m_imu = s2.FrozenIMU().to(device)
