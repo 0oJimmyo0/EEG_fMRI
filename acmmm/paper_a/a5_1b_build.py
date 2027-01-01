@@ -225,7 +225,8 @@ def main() -> None:
             for an in arm_names:
                 for ck, pl in arms_64[an].items():
                     cc[ck] += len(pl)
-            assert len(cc) == 32 and all(v == 8 for v in cc.values()), f"Imbalance in {bk} {grp_name}: {set(cc.values())}"
+            exp_sum = 2 * len(arm_names)
+            assert len(cc) == 32 and all(v == exp_sum for v in cc.values()), f"Imbalance in {bk} {grp_name}: {set(cc.values())} != {exp_sum}"
 
         # Common UC and WP probes (reused from verified A5-1A-R, guaranteed disjoint from fit_imgs)
         p_uc = list(src["probe_uc"])

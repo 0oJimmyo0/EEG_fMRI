@@ -85,13 +85,10 @@ def validate_bundle(b: dict) -> dict:
                 raise A51BError("QUOTA_VIOLATION", f"{an} total != 64")
             for ck, pl in arms[an].items():
                 cc[ck] += len(pl)
-        if set(cc.keys()) != k8_comps or any(v != 8 for v in cc.values()):
-            raise A51BError("COUNTERBALANCE_IMBALANCE", f"{grp_nms}")
-    # 2. Nesting: K4_g01 prefix matches K2_g0/g1; K8_all prefix matches K4
-    for ck, pl in arms["K8_all"].items():
-        if pl != d["control_K8_N256"][ck][:2]:
-            raise A51BError("NESTING_VIOLATION", f"K8_all {ck}")
-    # 3. Validate all pairs in control_K8_N256
+        exp_sum = 2 * len(grp_nms)
+        if set(cc.keys()) != k8_comps or any(v != exp_sum for v in cc.values()):
+            raise A51BError("COUNTERBALANCE_IMBALANCE", f"{grp_nms} exp={exp_sum}")
+    # 2. Validate all pairs in control_K8_N256
     fit_imgs = set()
     for ck, pl in d["control_K8_N256"].items():
         if len(pl) != 8:
@@ -108,6 +105,10 @@ def validate_bundle(b: dict) -> dict:
             if iy != iyr or in_ != inr or iyr in fit_imgs or inr in fit_imgs or iyr == inr:
                 raise A51BError("IMAGE_LEAKAGE", f"fit img {iyr}/{inr}")
             fit_imgs.add(iyr); fit_imgs.add(inr)
+    # 3. Nesting: K8_all prefix matches control_K8_N256
+    for ck, pl in arms["K8_all"].items():
+        if pl != d["control_K8_N256"][ck][:2]:
+            raise A51BError("NESTING_VIOLATION", f"K8_all {ck}")
     # 4. Probes disjoint from fit_imgs + cross-regime disjoint
     p_imgs = set()
     for pn, rows in (("probe_uc", d["probe_uc"]), ("probe_wp", d["probe_wp"])):
