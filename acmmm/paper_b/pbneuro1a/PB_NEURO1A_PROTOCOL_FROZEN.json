@@ -1,0 +1,357 @@
+{
+  "arms": {
+    "C": {
+      "classifier": "Linear(512,5,bias)",
+      "classifier_input": "current standardized vectors all 4 modalities concatenated modality order 512"
+    },
+    "E": {
+      "classifier": "Linear(128,5,bias)",
+      "classifier_input": "current standardized EEG vector 128"
+    },
+    "F": {
+      "classifier": "Linear(1552,5,bias)",
+      "classifier_input": "current 512 + all 8 candidate summaries concatenated modality*2+band 1024 with fixed unit weights + availability 16 = 1552"
+    },
+    "H": {
+      "classifier": "Linear(784,5,bias)",
+      "classifier_input": "current 512 + EEG summaries 256 (band0,band1) + availability 16 = 784"
+    },
+    "M": {
+      "classifier": "Linear(1552,5,bias)",
+      "classifier_input": "current 512 + weighted summaries 1024 + availability 16 = 1552",
+      "gate": "identical architecture to S: Linear(1552,64,bias)->ReLU->Linear(64,8,bias)->Sigmoid",
+      "gate_input": "identical to S: current 512 + raw candidate summaries 1024 + availability 16 = 1552",
+      "param_count": 107677,
+      "tying": "none; 8 separate modality x band weights retained"
+    },
+    "P": {
+      "definition": "C selected model probabilities with causal probability EMA alpha*p_t+(1-alpha)*p_ema_{t-1}; p_ema=p_t at reset; validation-select alpha from [0.25,0.5,0.75,1] by validation primary subject-macro F1, tie to larger alpha; same selected alpha on dev; reuses C selected epoch",
+      "extra_training": false
+    },
+    "S": {
+      "classifier": "Linear(1552,5,bias)",
+      "classifier_input": "current 512 + weighted summaries 1024 + availability 16 = 1552",
+      "gate": "Linear(1552,64,bias)->ReLU->Linear(64,8,bias)->Sigmoid, 8 sigmoid weights reshape(4,2)",
+      "gate_input": "current 512 + raw candidate summaries 1024 + availability 16 = 1552",
+      "param_count": 107677,
+      "tying": "average 4 modality weights within each band then broadcast to all modalities (effective weights tied per band)"
+    },
+    "legacy": {
+      "definition": "frozen checkpoint fused logits softmax; no probe training"
+    },
+    "matched_inputs_capacity": "S and M use identical classifier/gate architecture, identical current/summary/availability inputs, identical parameter count, same seeds/checkpoints/budget; only weight sharing differs"
+  },
+  "base_head": "158403c232f2a5fea99786056851745667e5b462",
+  "code_hashes": {
+    "acmmm/paper_b/pbneuro0/pbneuro0_audit.py": "e9e46cd2a5dd000c13ed5e5d04c871b5c1c83342318d1e3ff75d6d8e93faaa9e",
+    "acmmm/paper_b/pbneuro1a/jobs/run_evaluate.sbatch": "49b4a277de1dd424420b4cfa83a160ba32a2c81fecd0c61325f9f82298bfc285",
+    "acmmm/paper_b/pbneuro1a/jobs/run_extract.sbatch": "ba4c669b7cc5343bd4bfb6766d658898e86240f619caae6614ad080dc71208e7",
+    "acmmm/paper_b/pbneuro1a/jobs/run_train.sbatch": "823623bdacb2b32f71631fd773fb802cac6f902177ea0503405c7abe50b2219d",
+    "acmmm/paper_b/pbneuro1a/jobs/run_verify.sbatch": "96047a06cc9b7b05561a32f1975d4a60661767c99e9bbac1f1d77470ef682eed",
+    "acmmm/paper_b/pbneuro1a/pbneuro1a_common.py": "756b5a6cd2727c210fcf4fcdb094778304ce77b0f80b52f5a52b2cc7966025f5",
+    "acmmm/paper_b/pbneuro1a/pbneuro1a_evaluate.py": "ff7532096579ca9ec9650109c2029181670335903c62e8d3805db7700d067840",
+    "acmmm/paper_b/pbneuro1a/pbneuro1a_extract.py": "aa5f34b1ee6194aac2bd4117a361b14ff1d33cc9095ed2798a7e61323fcaed73",
+    "acmmm/paper_b/pbneuro1a/pbneuro1a_tests.py": "c1cd5ff39d09749fd756664faaeaffd43a44f2d7ef6400b85f4822b5c62602d0",
+    "acmmm/paper_b/pbneuro1a/pbneuro1a_train.py": "60251da32044412761644e36544835b764c452f2272ad607d33248facceb46d6",
+    "acmmm/paper_b/pbneuro1a/pbneuro1a_verify.py": "37289524d8457228765c21ce5baea7fbd2804d68487eef168b6f67f6d7b53284"
+  },
+  "data": {
+    "cache_root": "/panfs/accrepfs.vampire/data/neurogroup/mingyangjiang/EEGxPlore/acmmm-data/paper-b/cmj0b/cache",
+    "channel_order": [
+      "EEG F4-M1",
+      "EEG C4-M1",
+      "EEG O2-M1",
+      "EEG C3-M2",
+      "EOG E1-M2",
+      "EOG E2-M2",
+      "EMG chin",
+      "ECG"
+    ],
+    "checkpoint_dir": "/panfs/accrepfs.vampire/data/neurogroup/mingyangjiang/EEGxPlore/acmmm-data/paper-b/cmj0b/checkpoints",
+    "checkpoint_exposure": "historical source-only encoders trained on source_train 90; validation-informed historical checkpoint selection; dev_test unseen at extraction; exploratory comparison only",
+    "checkpoint_hashes": {
+      "2027": {
+        "bytes": 3019247,
+        "sha256": "f52546cd276b7593f51df1f42967afce87d5e3d904e87f7cb26624f847173771"
+      },
+      "2028": {
+        "bytes": 3019695,
+        "sha256": "72ee2b0371ec97706025e100ca8af340ba42f1ec041bf90ad0409771e4cb8152"
+      },
+      "2029": {
+        "bytes": 3019247,
+        "sha256": "84fac1c000ac6eeffc9948d1494da03a87e8b8f7096fad7c0b0f157e93c2c260"
+      }
+    },
+    "checkpoint_seeds": [
+      2027,
+      2028,
+      2029
+    ],
+    "modality_order": [
+      "EEG",
+      "EOG",
+      "EMG",
+      "ECG"
+    ],
+    "modality_slices": {
+      "ECG": [
+        7,
+        8
+      ],
+      "EEG": [
+        0,
+        4
+      ],
+      "EMG": [
+        6,
+        7
+      ],
+      "EOG": [
+        4,
+        6
+      ]
+    },
+    "private_root": "/panfs/accrepfs.vampire/data/neurogroup/mingyangjiang/EEGxPlore/acmmm-data/paper-b",
+    "sealed_final_test": "never accessed, 21 subjects",
+    "split_roles": "source_train=90 probe fit; validation=20 epoch/gate/P-alpha selection; dev_test=20 one-shot evaluation after selection",
+    "subject_order": "lexicographic sorted subject IDs within each frozen manifest partition"
+  },
+  "evaluation": {
+    "dev_epochs": 18287,
+    "dev_participants": 20,
+    "planned_contrasts": [
+      "M-S",
+      "M-F",
+      "M-P",
+      "M-H",
+      "F-C",
+      "C-E"
+    ],
+    "primary_contrast": "M-S",
+    "primary_metric": "participant-mean primary_subject_macro_f1 using legacy CMJ-0B subject-macro F1 over classes present in true labels",
+    "secondary_metrics": [
+      "fixed5_subject_macro_f1",
+      "NLL participant-mean with clip 1e-12",
+      "balanced_accuracy",
+      "accuracy",
+      "per-stage F1 each W/N1/N2/N3/R participant-mean eligible",
+      "transition/stability metrics"
+    ],
+    "sensitivity_matched_fcr": {
+      "grid": [
+        0.0,
+        0.05,
+        0.1,
+        0.15,
+        0.2,
+        0.25,
+        0.3,
+        0.4,
+        0.5
+      ],
+      "operator": "causal class-probability hysteresis: switch only if new argmax probability exceeds held-state probability by delta; reset at subject start and any modality discontinuity",
+      "selection": "per run and arm choose delta minimizing absolute difference between validation false_changes_per_hour and C raw validation false_changes_per_hour for same checkpoint/probe_seed; ties smaller delta; apply selected delta to dev"
+    },
+    "transition_definitions": {
+      "exact_transition_recall": "fraction true transitions where predicted change occurs at exact t with correct destination y_t",
+      "false_changes_per_hour": "unmatched predicted changes / participant recording hours (30s epochs); participant-mean",
+      "missed_transition_rate": "1 - one_to_one_recall",
+      "one_to_one_match": "one-to-one matching within +/-1 epoch with correct destination; greedy sorted by (abs(delay), delay, t, p)",
+      "predicted_change": "t>0 with argmax_t != argmax_{t-1} contiguous; label gaps excluded",
+      "short_runs": "maximal true same-label runs; length-1 and length-2 epoch recall and exact all-epoch preservation; counts reported",
+      "signed_delay": "matched predicted onset epoch minus true onset epoch; mean/median/counts at -1,0,+1",
+      "stable_interior": "t in [1,n-2] with y_{t-1}=y_t=y_{t+1} contiguous; accuracy and predicted-state agreement",
+      "true_transition": "first epoch t>0 with y_t!=y_{t-1} and contiguous 30s onset; label-gap boundaries excluded (none in dev)"
+    },
+    "uncertainty": "paired participant bootstrap after within-participant averaging over 15 seed x checkpoint runs; 10,000 shared-index PCG64 replicates seed 20270101; percentile 2.5/97.5; seed/checkpoint spreads reported; epochs/seeds not counted as independent subjects"
+  },
+  "execution_constraints": {
+    "accce_partition": "batch_gpu",
+    "account": "neurogroup_acc",
+    "acquisition_or_install_or_external_data": false,
+    "encoder_retraining": false,
+    "gpu_model": "nvidia_rtx_a6000",
+    "max_cpu_cores": 16,
+    "max_gpu_hours": 12,
+    "max_gpus": 2,
+    "max_new_private_gib": 15,
+    "max_ram_gib": 64,
+    "preserve_historical_results": true,
+    "public_safe_aggregates_only": true,
+    "real_hmc_only": true,
+    "sealed_access": false,
+    "synthetic_fixtures_for_correctness_only": true
+  },
+  "extraction": {
+    "legacy_arm": "direct softmax of extracted frozen fused logits on matched dev rows; parity checked to archived CMJ-0B source-only probabilities",
+    "mode": "frozen checkpoint model.eval(), torch.no_grad, epoch-local independent forward, no adaptation/TTA/retraining, batch size 256",
+    "outputs": {
+      "embeddings": "per checkpoint [N,4,128] float32 branch vectors in modality order EEG,EOG,EMG,ECG",
+      "fused_logits": "per checkpoint [N,5] float32"
+    },
+    "source_parity_checks": {
+      "cmj0b_dev_archived_slice": "stream clean_chronological index 1, seed 2027/2028/2029 order, method source_only index 0, all 18287 dev rows",
+      "cmj0b_dev_source_only_prob_max_abs_diff_tol": 2e-05,
+      "cmj0c2_embedding_max_abs_diff_tol": 1e-05,
+      "internal_recompute_logit_tol": 1e-06
+    },
+    "splits_extracted": {
+      "dev_test": 18287,
+      "source_train": 80698,
+      "validation": 18242
+    }
+  },
+  "frozen_utc": "2027-01-01T22:09:45Z",
+  "history_features": {
+    "availability": "per modality-band count (0..band_len) and binary mask; 16 availability features order first 8 counts/band_len in modality*2+band order (EEG b0,b1, EOG b0,b1, EMG b0,b1, ECG b0,b1), then 8 masks same order",
+    "bands_lags_epochs": [
+      [
+        1,
+        2
+      ],
+      [
+        3,
+        8
+      ]
+    ],
+    "cold_start": "unavailable summaries zero; classifier still receives current features and availability; P probability EMA resets to current probability at subject start and any modality discontinuity epoch",
+    "discontinuity_rule": "per epoch and modality: any channel in modality with cache raw_max_adjacent_jump > 0.5*(physmax-physmin) from raw EDF header physical ranges",
+    "epoch_seconds": 30,
+    "label_gap_rule": "labels never enter features/masks; no observable reset from label changes or missing labels; HMC cache has 0 label/onset gaps",
+    "reset_rule": "new recording starts a segment; a modality discontinuity epoch starts a new segment for that modality; past lag is available only if same segment; discontinuity epoch itself has no history; next epoch may use it; no cross-subject history",
+    "summary": "for each modality and band, mean of standardized past epoch branch vectors over available contiguous lags; float64 accumulation cast float32; zero vector when count=0"
+  },
+  "phase0": {
+    "channel_order": [
+      "EEG F4-M1",
+      "EEG C4-M1",
+      "EEG O2-M1",
+      "EEG C3-M2",
+      "EOG E1-M2",
+      "EOG E2-M2",
+      "EMG chin",
+      "ECG"
+    ],
+    "checks_passed": 21,
+    "checks_total": 21,
+    "epochs_total": 117227,
+    "inventory_private": "/panfs/accrepfs.vampire/data/neurogroup/mingyangjiang/EEGxPlore/acmmm-data/paper-b/pbneuro0/pbneuro0_audit_receipt.json",
+    "inventory_public": "acmmm/paper_b/pbneuro0/PB_NEURO0_INVENTORY.json",
+    "label_gaps": 0,
+    "modality_slices": {
+      "ECG": [
+        7,
+        8
+      ],
+      "EEG": [
+        0,
+        4
+      ],
+      "EMG": [
+        6,
+        7
+      ],
+      "EOG": [
+        4,
+        6
+      ]
+    },
+    "onsets_contiguous_30s_all": true,
+    "original_indices_0_to_n_minus_1_all": true,
+    "partition_manifest_sha256": "d530c490162761aaccf1cd9abd71f9613f639dc1848527a1f9aed5c63e5c9d07",
+    "sealed_final_test_untouched": 21,
+    "signal_shape": [
+      8,
+      3000
+    ],
+    "source_channel_stats_sha256": "768e7395f078d718a4c1a2467240154ef7284bf7a5ee710d9dc64add3b27e2d3",
+    "source_only_normalization": true,
+    "split_counts": {
+      "dev_test": {
+        "epochs": 18287,
+        "subjects": 20
+      },
+      "source_train": {
+        "epochs": 80698,
+        "subjects": 90
+      },
+      "validation": {
+        "epochs": 18242,
+        "subjects": 20
+      }
+    },
+    "status": "PASSED"
+  },
+  "phase0_inventory_sha256": "73f7c944899e18baa03c097689ffb36a0193b65b7601cb091c98c75341a1bc58",
+  "research_plan": {
+    "commit": "158403c232f2a5fea99786056851745667e5b462",
+    "path": "acmmm/paper_b/PB_NEURO_RESEARCH_PLAN.md",
+    "sha256": "3ea2a7ea7d6009dc6735837c213c93ee51a0ab773cf8c7781059a4491f644aac"
+  },
+  "schema": "pbneuro1a-protocol-frozen-v1",
+  "source_standardization": {
+    "fit_data": "all 80,698 source_train embeddings per checkpoint independently, per modality and feature dimension",
+    "formula": "mean and population std (ddof=0) in float64; z=((x-mean)/max(std,1e-6)) cast float32; no val/dev statistics used",
+    "stats_saved_per_checkpoint": "mean,std float64 [4,128]"
+  },
+  "stage": "PB-NEURO-1A",
+  "status": "FROZEN_BEFORE_EXTRACTION_TRAINING_SCORING",
+  "training": {
+    "batch_size": 512,
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "checkpoints": [
+      2027,
+      2028,
+      2029
+    ],
+    "deterministic": true,
+    "dev_labels_loaded_during_extraction_or_training": false,
+    "early_stopping": false,
+    "eps": 1e-08,
+    "loss": "cross_entropy source_train labels only",
+    "lr": 0.001,
+    "max_epochs": 30,
+    "optimizer": "AdamW",
+    "paired_design": "each probe_seed paired across all arms and all three checkpoints; 15 runs per learned arm; identical training epochs/steps per run",
+    "param_counts": {
+      "C": 2565,
+      "E": 645,
+      "F": 7765,
+      "H": 3925,
+      "M": 107677,
+      "S": 107677
+    },
+    "partial_final_batch_retained": true,
+    "precision": "FP32 no AMP no TF32",
+    "probe_seeds": [
+      42,
+      1027,
+      3407,
+      67,
+      666
+    ],
+    "seed_law": "torch.manual_seed(probe_seed) before each ProbeModel init; epoch batch permutation numpy PCG64(probe_seed*1000+epoch).permutation(N_source)",
+    "validation_selection": "for each run choose epoch 1..30 maximizing validation primary subject-macro F1 (legacy CMJ-0B subject metric); earliest epoch wins exact ties; dev evaluated after selection",
+    "weight_decay": 0.0001
+  },
+  "verification": {
+    "notes": "lightweight exploratory verification; no production imports in verifier",
+    "requirements": [
+      "protocol/code hashes",
+      "independent source-only normalization recomputation",
+      "extraction source parity",
+      "chronology/prefix invariance",
+      "selected prediction reconstruction from saved model states + independent features",
+      "selection rule/P alpha",
+      "S/M gate tying and matched capacity",
+      "independent metric/transition/bootstrap reconstruction",
+      "genuine mutation rejection",
+      "public aggregate-only safety"
+    ],
+    "script": "acmmm/paper_b/pbneuro1a/pbneuro1a_verify.py"
+  }
+}

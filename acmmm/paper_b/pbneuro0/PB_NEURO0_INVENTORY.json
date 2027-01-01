@@ -1,0 +1,208 @@
+{
+  "available_assets": {
+    "branch_embeddings": "4x128 from each historical checkpoint; CMJ-0C2 existing only source+validation",
+    "cmj0c1": "validation predictions/normalization diagnostics",
+    "cmj0c3h": "validation action logits; parity blocker preserved",
+    "fusion_heads_logits": "frozen gated fusion + linear classifier from checkpoints; CMJ-0B source_only dev probs preserved",
+    "quality_features": "CMJ-0C2 source_train+validation quality arrays only; optional for 1A not reused"
+  },
+  "cache_shape": [
+    8,
+    3000
+  ],
+  "channel_mapping": {
+    "modality_slices": {
+      "ECG": [
+        7,
+        8
+      ],
+      "EEG": [
+        0,
+        4
+      ],
+      "EMG": [
+        6,
+        7
+      ],
+      "EOG": [
+        4,
+        6
+      ]
+    },
+    "raw_order_mapped_to_cache": [
+      "EEG F4-M1",
+      "EEG C4-M1",
+      "EEG O2-M1",
+      "EEG C3-M2",
+      "EOG E1-M2",
+      "EOG E2-M2",
+      "EMG chin",
+      "ECG"
+    ]
+  },
+  "checkpoints": {
+    "2027": {
+      "bytes": 3019247,
+      "ok": true,
+      "parameter_count": 727173,
+      "sha256": "f52546cd276b7593f51df1f42967afce87d5e3d904e87f7cb26624f847173771"
+    },
+    "2028": {
+      "bytes": 3019695,
+      "ok": true,
+      "parameter_count": 727173,
+      "sha256": "72ee2b0371ec97706025e100ca8af340ba42f1ec041bf90ad0409771e4cb8152"
+    },
+    "2029": {
+      "bytes": 3019247,
+      "ok": true,
+      "parameter_count": 727173,
+      "sha256": "84fac1c000ac6eeffc9948d1494da03a87e8b8f7096fad7c0b0f157e93c2c260"
+    }
+  },
+  "checks": {
+    "acq_allowlist_count_390": true,
+    "acq_failure_count_zero": true,
+    "acq_file_count_390": true,
+    "acq_no_sealed_access": true,
+    "all_cache_attrs_shapes_chronology_ok": true,
+    "cache_no_extra_files": true,
+    "dev_test_epochs_expected": true,
+    "dev_test_files_match_partition": true,
+    "normalization_sample_parity": true,
+    "partition_manifest_sha256_ok": true,
+    "partition_payload_sha256_ok": true,
+    "qa_130_records": true,
+    "raw_all_390_exist_size_sha": true,
+    "source_stats_fit_source_train_only": true,
+    "source_stats_sha256_ok": true,
+    "source_train_epochs_expected": true,
+    "source_train_files_match_partition": true,
+    "three_checkpoints_integrity": true,
+    "total_epochs_117227": true,
+    "validation_epochs_expected": true,
+    "validation_files_match_partition": true
+  },
+  "chronology": {
+    "all_onsets_contiguous_30s": true,
+    "all_original_indices_0_to_n_minus_1": true,
+    "discontinuity_epochs_any_modality_by_split": {
+      "dev_test": 466,
+      "source_train": 3337,
+      "validation": 590
+    },
+    "discontinuity_epochs_any_modality_total": 4393,
+    "discontinuity_rule": "raw_max_adjacent_jump > 0.5*(physmax-physmin) per channel/epoch",
+    "high_clipping_rule": "raw_clipped_fraction>=0.05 per channel/epoch (diagnostic only)",
+    "label_gaps": 0
+  },
+  "compatibility_gaps": [
+    "CMJ-0B cache contains labeled stage epochs only; no unlabeled epochs are stored, but all 130 records have contiguous 30s stage onsets so no unlabeled history is needed.",
+    "Discontinuity reset must be derived from cached raw_max_adjacent_jump and raw EDF physical ranges; QA half-range rule flags epoch/channel jumps.",
+    "Existing CMJ-0C2 embeddings cover source_train+validation only and include corruption-target arrays; PB-NEURO-1A requires fresh all-130 clean extraction including dev_test.",
+    "No local ds003768 data or WEAR R2/R3 HMC-compatible embeddings; both are non-blocking optional inventory items."
+  ],
+  "downloads_or_installs": 0,
+  "elapsed_s": 8.795,
+  "encoder_exposure": {
+    "checkpoint_selection": "validation 20 subjects (validation-informed)",
+    "dev_test": "not used for training or checkpoint selection; labels withheld pre-outcome",
+    "extraction_mode": "eval mode, epoch-local, no adaptation/TTA",
+    "trained_on": "source_train 90 subjects only"
+  },
+  "epochs_by_split": {
+    "dev_test": 18287,
+    "source_train": 80698,
+    "validation": 18242
+  },
+  "epochs_total": 117227,
+  "failure_count": 0,
+  "failures": [],
+  "generated_utc": "2027-01-01T21:58:45Z",
+  "normalization_sample": {
+    "all_within_1e-4": true,
+    "max_abs_diff": 1.1920928955078125e-07,
+    "n_epochs_checked": 36,
+    "sample_rule": "per split: first,last,one-third,two-third subject; first,mid,last epoch"
+  },
+  "normalized_source_only": true,
+  "partition_counts": {
+    "dev_test": 20,
+    "sealed_final_test_untouched": 21,
+    "source_train": 90,
+    "validation": 20
+  },
+  "partition_manifest_sha256": "d530c490162761aaccf1cd9abd71f9613f639dc1848527a1f9aed5c63e5c9d07",
+  "raw_receipt": {
+    "raw_bytes": 14425265765,
+    "raw_file_sha256_all_ok": true,
+    "sealed_files_accessed": 0,
+    "verified_files": 390
+  },
+  "reuse_inventory": {
+    "cmj0c1": {
+      "private": {
+        "bytes": 59958476,
+        "exists": true,
+        "files": 17
+      },
+      "role": "validation-only normalization/entropy mechanism diagnostics; no dev_test"
+    },
+    "cmj0c2": {
+      "features": [
+        "extraction_metadata_v1.json",
+        "source_train_embeddings_s2027.npz",
+        "source_train_embeddings_s2028.npz",
+        "source_train_embeddings_s2029.npz",
+        "validation_embeddings_s2027.npz",
+        "validation_embeddings_s2028.npz",
+        "validation_embeddings_s2029.npz"
+      ],
+      "private": {
+        "bytes": 1296103960,
+        "exists": true,
+        "files": 108
+      },
+      "quality": [
+        "quality_metadata_v1.json",
+        "source_quality_features_v1.npz",
+        "validation_quality_features_v1.npz"
+      ],
+      "role": "source_train+validation 128d embeddings, quality features, ridge/MLP predictors, source residual features"
+    },
+    "cmj0c3h": {
+      "private": {
+        "bytes": 492682204,
+        "exists": true,
+        "files": 45
+      },
+      "role": "validation-only intervention headroom action logits/metadata; failed parity v1 preserved"
+    },
+    "icme_ds003768": {
+      "local_private_found": false,
+      "role": "planning registry metadata-only candidate; no local acquisition; optional future external reuse"
+    },
+    "wear_r2_r3": {
+      "private_r2": {
+        "bytes": 73576626,
+        "exists": true,
+        "files": 49
+      },
+      "private_r3": {
+        "bytes": 81370400,
+        "exists": true,
+        "files": 79
+      },
+      "role": "WEAR sbj_1..17 R2/R3 regression/temporal utility audits; separate cohort; no HMC reuse"
+    }
+  },
+  "schema": "pbneuro0-inventory-v1",
+  "sealed_access": {
+    "accessed": 0,
+    "sealed_subjects": 21
+  },
+  "signal_dtype": "float32",
+  "source_channel_stats_file_sha256": "aeafaa6b4aa1e588554b3f1840f19d796f7d8a1d1cb2146dcd960de6f629dad8",
+  "source_channel_stats_sha256": "768e7395f078d718a4c1a2467240154ef7284bf7a5ee710d9dc64add3b27e2d3",
+  "status": "PASSED"
+}
