@@ -1,0 +1,26 @@
+{
+  "schema_version": "paper_a_a5_2c_frozen_protocol_v1",
+  "stage": "A5-2C",
+  "date": "2027-01-01",
+  "branch": "codex/acmmm-audit",
+  "starting_head": "2b980c77f0d9221ab1b52334aef37064251c3610",
+  "seeds": [42, 1027, 3407, 67, 666],
+  "draws": ["TB_R4_d0", "TB_R4_d1", "TB_R4_d2"],
+  "cpu_only": true,
+  "exploratory_label": "ALL newly introduced A5-2C analyses are explicitly labeled EXPLORATORY.",
+  "reused_artifacts": {
+    "a5_1c2_u0": "paper_a-a5_1c2/checkpoints/CONTROLLED__MUL__s{seed}__e10.pt",
+    "a5_2a_replay128": "paper_a-a5_2a/checkpoints/REPLAY128__s{seed}__u{80,160}.pt",
+    "a5_2b_ckpts": "paper_a-a5_2b/checkpoints/{draw}__s{seed}__{arm}__u{80,160}.pt (450 ckpts)",
+    "a5_2b_manifests": "paper_a-a5_2b/a5_2b_manifests_and_schedules_private.json"
+  },
+  "analyses": {
+    "1_K4_within_target_transfer": "For every (seed, draw) and all 256 bank pairs, exact [1 direct, 1 same_comp_unsel, 2 comp_absent] partition across K4_N64 rotations. Primary contrast: same_comp_unsel - mean(comp_absent) on baseline failures (u80 primary, u160 secondary). Mastered pairs reported separately. Rotation-group confounding (G01 vs G23) disclosed explicitly.",
+    "2_K2_K8_UI_exposure": "K2_N64 [1 direct, 3 comp_absent], K8_N64 [1 direct, 3 same_comp_unsel], K8_N128 [1 direct, 1 same_comp_unsel], K8_N256 [1 direct], and fixed UI banks with matched REPLAY128 deltas. Never silently pools incomparable target populations.",
+    "3_C1_C2_wording_decomposition": "Reproduce A5-2B C1/C2 and replay contrasts on UC_bal/WP_bal under original/swapped wording and full-vocab/binary-restricted scoring. Decompose into repairs, regressions, competitor failures, V, Q, I, and per-predicate heterogeneity."
+  },
+  "budgets": {
+    "max_cpu_core_h": 30.0,
+    "max_additional_private_gib": 5.0
+  }
+}
