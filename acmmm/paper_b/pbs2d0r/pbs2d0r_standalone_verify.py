@@ -53,7 +53,7 @@ def _newest_u_ref(delays):
     T = len(delays); out = np.full(T, -1, np.int64)
     cur = -1
     best_at = np.full(T, -1, np.int64)
-    s = np.arange(T, np.int64); a = s + delays; v = (delays >= 0) & (a < T)
+    s = np.arange(T, dtype=np.int64); a = s + delays; v = (delays >= 0) & (a < T)
     np.maximum.at(best_at, a[v], s[v])
     for t in range(T):
         if best_at[t] > cur: cur = int(best_at[t])
