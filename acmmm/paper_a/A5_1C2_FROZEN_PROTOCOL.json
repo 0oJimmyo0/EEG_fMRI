@@ -1,0 +1,68 @@
+{
+  "schema_version": "paper_a_a5_1c2_frozen_protocol_v1",
+  "stage": "A5-1C2",
+  "date": "2027-01-01",
+  "branch": "codex/acmmm-audit",
+  "starting_head": "b3f4e17256f007ea7eb201fc5fb8b61e63a18539",
+  "seeds": [42, 1027, 3407, 67, 666],
+  "heads": ["QONLY", "IONLY", "ADD", "MUL"],
+  "backgrounds": ["CONTROLLED", "NATURAL"],
+  "primary_background": "CONTROLLED",
+  "secondary_background": "NATURAL",
+  "architecture": {
+    "source": "acmmm/paper_a/a4_1b_train_and_eval.py::VQAHead",
+    "input_dim": 512,
+    "hidden_dim": 512,
+    "dtype": "fp32",
+    "activation": "gelu",
+    "norm": "LayerNorm(512)"
+  },
+  "vocabulary": {
+    "source": "bg_CONTROLLED_v2 ONLY (all observed normalized answers: strip().lower())",
+    "oov_training_handling": "nn.CrossEntropyLoss(ignore_index=-100); examples outside CONTROLLED vocab skipped in loss while preserving shared batch shuffle; both total and valid example counts logged",
+    "oov_eval_handling": "target=-100; exact normalized top-1 counts OOV as incorrect; NLL computed over in-vocab examples only and OOV counts reported explicitly"
+  },
+  "training": {
+    "loss": "single-answer multiclass cross-entropy (GQA native, not VQA soft-consensus)",
+    "optimizer": "AdamW",
+    "lr": 1e-3,
+    "weight_decay": 1e-4,
+    "batch_size": 256,
+    "epochs": 10,
+    "save_epochs": [0, 1, 2, 5, 10],
+    "primary_epoch": 10,
+    "early_stopping": false,
+    "shared_shuffle": "deterministic np.random.default_rng(seed) permutation per epoch shared across all 4 heads within (background, seed)",
+    "total_runs": 40,
+    "total_checkpoints": 200
+  },
+  "evaluation": {
+    "fit_banks": "A5-1B TB_R4_d0/d1/d2 control_K8_N256 + arms_N64 (read-only; no refill/reselection)",
+    "UI": "A5-1B TB_R4_d0/d1/d2 ui_bank_per_comp (per-comp and macro-comp)",
+    "UC_bal": "A5-1C1 128 balanced pairs (evaluated once per model/checkpoint, not duplicated across draws)",
+    "WP_bal": "A5-1C1 128 balanced pairs (evaluated once per model/checkpoint, not duplicated across draws)",
+    "retention": "A5-1C1 frozen retention_v2 (91,307 Qs: overall, yes/no, non-yes/no)",
+    "binary_restricted": "argmax over {yes, no} logits only",
+    "eligibility_states": {
+      "MASTERED": "both endpoints exact top-1 correct",
+      "PARTIAL": "exactly one endpoint exact top-1 correct",
+      "COMPLETE_FAILURE": "neither endpoint exact top-1 correct",
+      "ELIGIBLE": "at least one endpoint incorrect (PARTIAL or COMPLETE_FAILURE)",
+      "STRICT_ELIGIBLE": "same full-vocabulary argmax prediction on both endpoints AND exactly one correct"
+    }
+  },
+  "budgets": {
+    "max_a6000": 1,
+    "max_gpu_h": 5.0,
+    "max_cpu_core_h": 40.0,
+    "max_additional_private_gib": 30.0
+  },
+  "prohibitions": [
+    "no downloads",
+    "no feature re-extraction",
+    "no backbone updates",
+    "no corrective training",
+    "no sealed/val/test/challenge access",
+    "no historical/ICME/Paper B modifications"
+  ]
+}
