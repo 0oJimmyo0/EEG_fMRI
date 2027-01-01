@@ -104,11 +104,11 @@ def validate_bundle(b: dict) -> dict:
     if len(uc_c) != 4 or len(set(uc_c.values())) != 1:
         raise A51C1Error("UC_IMBALANCE", f"{dict(uc_c)}")
     wp_c = collections.Counter(row[6] for row in b["wp_bal"])
-    if len(wp_c) < 4 or len(set(wp_c.values())) != 1:
-        raise A51C1Error("WP_IMBALANCE", f"{dict(wp_c)}")
     fit_bps = set(b["fit_base_preds"])
     if set(wp_c.keys()) & fit_bps:
         raise A51C1Error("WP_SEEN_PREDICATE", "withheld pred overlaps fit")
+    if len(wp_c) < 4 or len(set(wp_c.values())) != 1:
+        raise A51C1Error("WP_IMBALANCE", f"{dict(wp_c)}")
     if b["n_bad_polarity"] > 0:
         raise A51C1Error("BAD_POLARITY", f"bad={b['n_bad_polarity']}")
     return {"ok": True}
