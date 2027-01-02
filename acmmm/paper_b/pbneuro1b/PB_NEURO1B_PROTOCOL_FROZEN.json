@@ -1,4 +1,16 @@
 {
+  "amendment_repair": {
+    "affected_arch_files": [
+      "acmmm/paper_b/pbneuro1b/pbneuro1b_common.py"
+    ],
+    "failed_attempts_preserved": [
+      "15606541_1 failed",
+      "15606541_0 cancelled"
+    ],
+    "preserved_linear_runs_unchanged": true,
+    "reason": "TCN causal residual forward bug discovered during frozen neural training job 15606541_1 (F.pad overwrote residual length 33->35); fixed hp=F.pad(h,...); h=relu(conv(hp))+h; no methodology/parameter/outcome change; no dev scoring before repair",
+    "utc": "2027-01-02T00:15:56Z"
+  },
   "base_head": "7aeb965a443321071ff0165df9eec84398e270e5",
   "code_hashes": {
     "acmmm/paper_b/pbneuro1a/pbneuro1a_common.py": "756b5a6cd2727c210fcf4fcdb094778304ce77b0f80b52f5a52b2cc7966025f5",
@@ -10,7 +22,7 @@
     "acmmm/paper_b/pbneuro1b/jobs/run_operating.sbatch": "9df29e485f3d24966f4e19b955bb621d3cdfb3589b7a3cd7cf4f10374165bf39",
     "acmmm/paper_b/pbneuro1b/jobs/run_select.sbatch": "a9cca15566b607410858551bca2df343dc157ac76c8c28df06ad7d38c02092c4",
     "acmmm/paper_b/pbneuro1b/jobs/run_verify.sbatch": "6cb13a0709970e50ce7e0fbf75ba65226b56618917792ac3b71326c8aeb495cc",
-    "acmmm/paper_b/pbneuro1b/pbneuro1b_common.py": "099e320e6ac0bdf73322b50046f7b7aff1eff24ec155861061b7b621064483e9",
+    "acmmm/paper_b/pbneuro1b/pbneuro1b_common.py": "d6db53104dae91bf15e20f089c80fede37c6682b7deb418a63c3f5dc9ad0c9ea",
     "acmmm/paper_b/pbneuro1b/pbneuro1b_evaluate.py": "212a6e11f85e3d48663208ce42aed6c1571c6f528bfe1bc4b5808a8a5333e423",
     "acmmm/paper_b/pbneuro1b/pbneuro1b_inference.py": "159230ac0badf71e9b37bb747d85279e54349e24fc63da15109250c0d210fb72",
     "acmmm/paper_b/pbneuro1b/pbneuro1b_linear.py": "33b09c25207e7c099c5a14b5b573c7bba8906328db3bfdf6a4b2f801e5434a43",

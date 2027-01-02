@@ -337,8 +337,8 @@ class TCNNet(nn.Module):
     def forward(self, seq):
         h = self.inp(seq.transpose(1, 2))
         for conv, d in zip(self.convs, (1, 2, 4, 8, 16)):
-            h = F.pad(h, (2 * d, 0))
-            h = F.relu(conv(h)) + h
+            hp = F.pad(h, (2 * d, 0))
+            h = F.relu(conv(hp)) + h
         return self.classifier(h[:, :, -1])
 
 
