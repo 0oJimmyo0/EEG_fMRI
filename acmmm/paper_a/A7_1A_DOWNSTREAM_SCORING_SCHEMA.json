@@ -1,0 +1,68 @@
+{
+  "cohorts": [
+    "INIT_FAIL",
+    "INIT_MAST",
+    "ALL"
+  ],
+  "pooling_rule": "Evaluate FAMILY_A_B60P4, FAMILY_B_B60P4, and FAMILY_B_B62P2 strictly separately. Never pool substitution sizes.",
+  "primary_estimand": {
+    "aggregation": "Mean delta across target pairs within intervention (weighted identically in point estimate and bootstrap), averaged across rotations/draws within seed, then mean/SD/range/sign (+/-/=) across SEEDS=[42,1027,3407,67,666].",
+    "definition": "For each eligible intervention i=(seed, draw, focal_comp, rotation) and target pair t in T_i: delta_{i,t} = acc(local_i, t) - acc(distant_i, t).",
+    "name": "paired_local_minus_distant_transfer"
+  },
+  "schema_version": "paper_a_a7_1b_downstream_scoring_schema_v1",
+  "secondary_estimands": {
+    "counterfactual_2x2_decomposition": {
+      "I": "(d11 - d12 - d21 + d22) / 4",
+      "Q": "(d11 + d21 - d12 - d22) / 4",
+      "R": "(d11 - d22) / 2",
+      "V": "(d11 + d12 - d21 - d22) / 4",
+      "identity_check": "max |R - (V + Q)| <= 1e-12"
+    },
+    "replay_adjusted_utility": {
+      "distant_minus_replay": "acc(distant_i, t) - acc(REPLAY128_seed, t)",
+      "local_minus_replay": "acc(local_i, t) - acc(REPLAY128_seed, t)",
+      "net_replay_adjusted": "(acc(local_i, t) - acc(REPLAY128_seed, t)) - (acc(distant_i, t) - acc(REPLAY128_seed, t))"
+    },
+    "transitions_vs_u0": {
+      "net_rate": "(repaired - regressed) / N_cohort",
+      "persist_fail": "u0 == 0 and u_end == 0",
+      "regressed": "u0 == 1 and u_end == 0",
+      "repaired": "u0 == 0 and u_end == 1",
+      "retained": "u0 == 1 and u_end == 1"
+    },
+    "wording_did": "(local_orig - distant_orig) - (local_swap - distant_swap)"
+  },
+  "status": "PROPOSED_ONLY_NO_OUTCOMES_COMPUTED",
+  "uncertainty": {
+    "matched_weighting_rule": "Each cluster resample computes the exact same pair-count/intervention weighting as the point estimate.",
+    "method": "Composition-clustered bootstrap (B=2000, fixed RNG seed) resampling focal compositions with replacement.",
+    "reported_fields": [
+      "seed_mean",
+      "seed_sd",
+      "seed_min",
+      "seed_max",
+      "pos_neg_tie",
+      "comp_cluster_ci95_lo",
+      "comp_cluster_ci95_hi",
+      "n_clusters",
+      "n_obs"
+    ]
+  },
+  "updates": [
+    80,
+    160
+  ],
+  "wording_caution_stratification": [
+    "ALL_TARGETS",
+    "EXCLUDE_CAUTION_TOKEN_PRESENT",
+    "VALID_DIFF_INTERROGATIVE_ONLY",
+    "LEAVE_ONE_PREDICATE_OUT"
+  ],
+  "wording_regimes": [
+    "orig_full",
+    "orig_yn",
+    "swap_full",
+    "swap_yn"
+  ]
+}
