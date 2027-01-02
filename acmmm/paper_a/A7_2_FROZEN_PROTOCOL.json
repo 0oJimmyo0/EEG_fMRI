@@ -1,0 +1,68 @@
+{
+  "schema_version": "paper_a_a7_2_frozen_protocol_v1",
+  "stage": "A7-2",
+  "title": "Semantic Validity, Transfer Attribution and Benchmark Consolidation",
+  "date": "2027-01-01",
+  "branch": "codex/acmmm-audit",
+  "starting_head": "fba306212a580d614f0e1a29ccec4e9080592948",
+  "reused_stage_refs": {
+    "a7_1a_bundle": "$ACMMM_DATA/paper_a-a7_1a/a7_1a_manifests_and_schedules_private.json",
+    "a7_1a_bundle_sha256": "7f4e2bc8a6c854c53bdd529afa55eb0f85d788b3f1861b923f23a14716c54c15",
+    "a7_1b_verify_receipt": "acmmm/paper_a/receipts/A7_1B_VERIFY_RECEIPT.json",
+    "a7_1b_replay_tolerance_note": "Preserves A7-1B disclosed CPU-vs-A6000 FP32 AdamW replay difference (2.066e-05 <= 1e-4). No further threshold relaxations permitted in A7-2.",
+    "train_questions": "$ACMMM_DATA/paper_a-a5_0b/train_only/train_balanced_questions.json",
+    "train_scene_graphs": "$ACMMM_DATA/paper_a-a5_0b/train_only/train_sceneGraphs.json",
+    "train_images_dir": "$ACMMM_DATA/paper_a-a5_1c0/train_images"
+  },
+  "semantic_validity_rules": {
+    "metadata_only_disclaimer": "Automated checks use GQA functional programs and scene-graph metadata only. NEVER label as human verification.",
+    "classifications": {
+      "CONTRADICTED": "Positive endpoint missing subject or object in scene graph, OR answer polarity contradicts scene-graph verify_rel expectation (missing directed edge on positive endpoint when both entities exist, or positive edge present on negative endpoint when matched entities exist).",
+      "UNCERTAIN": "Program operation sequences differ between yes/no endpoints, OR lexical caution/negation/quantifier token present, OR semantic parsing/grounding incomplete.",
+      "METADATA_SUPPORTED": "Not CONTRADICTED and not UNCERTAIN: identical program operation sequences, no caution tokens, positive endpoint both entities and directed edge grounded in scene graph."
+    },
+    "caution_tokens": ["not", "no", "never", "none", "any", "both", "all", "some", "either", "neither", "only", "different", "same"],
+    "stopwords_for_content_overlap": ["is", "are", "does", "do", "there", "a", "an", "the", "this", "that", "these", "those", "it", "they", "be", "to", "of", "in", "on", "at", "by", "for", "with", "from", "into", "or", "and"],
+    "composition_token_separation": "Composition-defining tokens are tokens extracted from comp string split on '|', spaces, and underscores. Residual wording = normalized question tokens minus composition-defining tokens and stopwords."
+  },
+  "sensitivity_strata": {
+    "metadata_subsets": ["ALL_TARGETS", "METADATA_SUPPORTED", "NO_CAUTION_TOKENS", "VALID_DIFF_INTERROGATIVE", "EXACT_INTERROGATIVE_MATCH", "EXACT_SG_GROUNDED_POS"],
+    "residual_lexical_similarity_strata": ["ZERO (jaccard == 0)", "LOW (0 < jaccard <= 0.25)", "HIGH (jaccard > 0.25)"],
+    "adjusted_ols_covariates": ["mean_q_word_len_diff", "mean_prog_depth_diff", "lead_interrogative_tv", "caution_rate_diff", "resid_jaccard_diff"],
+    "collinearity_diagnostics": ["matrix_rank", "condition_number", "per_feature_vif"],
+    "uncertainty": "Composition-clustered paired bootstrap (B=5000, RNG seed 20270102) with exact matched point-estimate weighting."
+  },
+  "transfer_and_forgetting_accounting": {
+    "strictly_separate_families": ["FAMILY_A_B60P4", "FAMILY_B_B60P4", "FAMILY_B_B62P2"],
+    "updates": [80, 160],
+    "cohorts": ["INIT_FAIL", "INIT_MAST", "ALL"],
+    "wordings": ["orig_full", "orig_yn", "swap_full", "swap_yn"],
+    "empty_cohort_rule": "NA (never zero); preserve exact aggregation weights.",
+    "retained_checkpoint_reuse_note": "Existing A7-1B retained checkpoints are scored ONLY on fixed target pairs to materialize an imported-predictions cache for A7-2 new subsets and model-independent CLI parity verification. Zero training, zero new arms, zero new feature extraction."
+  },
+  "human_annotation_package": {
+    "target_sample_size": 400,
+    "sampling_seed": 20270102,
+    "strategy": "Outcome-blind deterministic proportional stratified sampling across (predicate, metadata_status, caution_present), allocating at least 1 record per non-empty stratum where feasible and recording exact inclusion probabilities pi_i.",
+    "blinded_id_pattern": "ANN_{0001..0400}",
+    "offline_html_features": ["local relative image symlinks", "original and swapped questions", "two independent annotator panes", "supported/uncertain/contradicted/skip options", "adjudication tab", "JSON export/import", "in-browser Cohen's kappa agreement calculation"],
+    "no_fabricated_judgments": true
+  },
+  "reusable_benchmark_packaging": {
+    "cli": "acmmm/paper_a/a7_benchmark_cli.py",
+    "docs": "acmmm/paper_a/A7_BENCHMARK_PACKAGING.md",
+    "tests": "acmmm/paper_a/test_a7_benchmark_cli.py",
+    "parity_target": "Exact A7-1B metric parity from imported predictions (diff <= 1e-6)."
+  },
+  "constraints": {
+    "cpu_only": true,
+    "max_cpu_core_hours": 30.0,
+    "max_gpu_hours": 0.0,
+    "max_new_private_storage_gib": 8.0,
+    "no_training": true,
+    "no_new_model_runs": true,
+    "no_downloads_or_extraction": true,
+    "no_development_sealed_val_test_access": true,
+    "stop_after": "A7-2"
+  }
+}
