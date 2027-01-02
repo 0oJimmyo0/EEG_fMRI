@@ -1,0 +1,96 @@
+{
+  "schema": "pbneuro2c-verify-receipt-v1",
+  "generated_utc": "2027-01-02T05:33:03Z",
+  "all_passed": true,
+  "checks_passed": 8,
+  "checks_total": 8,
+  "elapsed_s": 113.67632269859314,
+  "checks": [
+    {
+      "check": "protocol_and_code_hashes",
+      "passed": true,
+      "detail": {
+        "protocol_sha256": "d045e4fec0f8333a16b128d25ee7522203ac4cf41c76d498b04f828c0f99ec89",
+        "bad_hashes": []
+      }
+    },
+    {
+      "check": "nested_3fold_isolation",
+      "passed": true,
+      "detail": {
+        "outer_sizes": [
+          30,
+          30,
+          30
+        ],
+        "inner_sizes": [
+          45,
+          15
+        ],
+        "zero_leak": true
+      }
+    },
+    {
+      "check": "temperature_calibration_disjoint_replay",
+      "passed": true,
+      "detail": {
+        "min_temp": 1.0172921407184317,
+        "max_temp_diff": 0.0,
+        "max_cal_prob_diff": 0.0
+      }
+    },
+    {
+      "check": "gate_mixture_causality_and_mod_loo",
+      "passed": true,
+      "detail": {
+        "param_counts": [
+          8674
+        ],
+        "max_mix_diff": 0.0,
+        "max_gate_diff": 1.7881393432617188e-07,
+        "max_pref_feat": 0.0,
+        "max_pref_alpha": 0.0
+      }
+    },
+    {
+      "check": "selectivity_never_override_exact",
+      "passed": true,
+      "detail": {
+        "families": [
+          "GRU",
+          "TCN"
+        ]
+      }
+    },
+    {
+      "check": "metrics_bootstrap_wavg_holm_replay",
+      "passed": true,
+      "detail": {
+        "max_metric_err": 0.0,
+        "max_boot_err": 0.0,
+        "max_wavg_err": 0.0
+      }
+    },
+    {
+      "check": "genuine_mutation_tests",
+      "passed": true,
+      "detail": {
+        "nested_outer_leak": true,
+        "outer_fold_overlap": true,
+        "tampered_temp_detected": true,
+        "tampered_mixture": true,
+        "unzeroed_mod_loo": true,
+        "tampered_protocol_hash": true,
+        "future_leak_detected": true,
+        "selectivity_endpoint_guard": true
+      }
+    },
+    {
+      "check": "public_artifact_hygiene",
+      "passed": true,
+      "detail": {
+        "subject_id_leaks": []
+      }
+    }
+  ]
+}

@@ -1,3 +1,15 @@
+# PROGRESS_TRACKER.md — ACM MM Paper B PB-NEURO-2C (COMPLETE_VERIFIED; STOP after PB-NEURO-2C)
+**Stage:** PB-NEURO-2C Strong Expert Training, Calibration & Multimodal Correction Mechanism Isolation (full HMC 90/20/20; nested 3-fold outer 30/30/30 & inner 45/15 early stopping; fold-disjoint temp scaling; raw/cal 8 arms + 24 ablations; GRU primary + TCN replication).
+**Status:** **COMPLETE_VERIFIED** (independent verifier `15607795` `all_passed=true` 8/8 checks, 8/8 mutations rejected; 5/5 jobs `0:0`; primary `cal MG−WAVG` GRU `-0.0003 [-0.0031,+0.0024]`, TCN `-0.0002 [-0.0024,+0.0019]`; `add_dis_conf−G` GRU `+0.0012` Holm-8 `0.0084`, NLL `0.4963`).
+| Task | Required work | Status | Evidence |
+|---|---|---|---|
+| 1. Strong experts | Nested 45/15 inner early stop, 60 outer refit, 90/20 final | COMPLETE | Exact 1B parity (`C` 0.7393, `GRU` 0.7533, `TCN` 0.7552) |
+| 2. Calibration & controls | Disjoint temp scaling, raw/cal `C/H/AVG/WAVG/G/U/MG/MU` | COMPLETE | `max_temp_diff=0.0`, `NLL` `0.626→0.508` (`GRU`), `MG−WAVG` null |
+| 3. Mechanism isolation | 12 new ablations × `MG`/`MU` × `GRU`/`TCN`, zero indirect leak | COMPLETE | `add_dis_conf−G` `+0.0012` Holm `0.0084`; `no_probs`/`no_EMG` improve |
+| 4. Harmful correction | Stratifications, persistence, selectivity curves (`τ=1.01`) | COMPLETE | Net gain on transitions only; prec `0.48` vs `WAVG` `0.49–0.50` |
+| 5. Verify/resources/closeout | Zero-import verify, 8/8 muts, receipts, report, push | COMPLETE | `0.0` temp/metric/boot/wavg err; `3.4656/30` GPU-h; `2.13/30 GiB` |
+
+---
 # PROGRESS_TRACKER.md — ACM MM Paper B PB-NEURO-2B (COMPLETE_VERIFIED; STOP after PB-NEURO-2B)
 **Stage:** PB-NEURO-2B Multimodal Evidence-Conditioned Temporal Correction (full HMC 90/20/20; symmetric 3-fold head-level cross-fitting; matched 8,674-param correction gate; GRU primary + TCN replication; 3 ckpts × 5 paired seeds).
 **Status:** **COMPLETE_VERIFIED** (independent verifier `15607671` `all_passed=true` 9/9 checks, 6/6 mutations rejected; primary `MU−H` GRU `+0.0050 [+0.0002,+0.0095]`, TCN `+0.0108 [+0.0052,+0.0158]`; multimodal `MU−U` GRU `+0.0022` Holm `0.1176`, TCN `+0.0032` Holm `0.0384`).
