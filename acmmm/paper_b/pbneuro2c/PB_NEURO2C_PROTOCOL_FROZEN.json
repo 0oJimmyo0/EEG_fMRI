@@ -1,0 +1,302 @@
+{
+  "schema": "pbneuro2c-protocol-frozen-v1",
+  "status": "FROZEN_BEFORE_TRAINING_SELECTION_SCORING",
+  "frozen_utc": "2027-01-02T03:41:29Z",
+  "cohort": "full nonsealed HMC 90/20/20 (117,227 epochs); 21 sealed untouched",
+  "checkpoint_seeds": [
+    2027,
+    2028,
+    2029
+  ],
+  "probe_seeds": [
+    42,
+    1027,
+    3407,
+    67,
+    666
+  ],
+  "outer_folds": 3,
+  "outer_fold_seed": 20270202,
+  "inner_split_seed_base": 20270300,
+  "inner_val_count": 15,
+  "expert_neural_cfg": {
+    "optimizer": "AdamW",
+    "lr": 0.001,
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "eps": 1e-08,
+    "weight_decay": 0.0001,
+    "batch_size": 256,
+    "max_epochs": 20,
+    "loss": "cross_entropy",
+    "grad_clip": null,
+    "amp_tf32": false
+  },
+  "expert_linear_cfg": {
+    "optimizer": "AdamW",
+    "lr": 0.001,
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "eps": 1e-08,
+    "weight_decay": 0.0001,
+    "batch_size": 512,
+    "max_epochs": 30,
+    "loss": "cross_entropy",
+    "grad_clip": null,
+    "amp_tf32": false,
+    "gate_hidden_dim": 64
+  },
+  "head_level_crossfit_only_disclosure": "Frozen upstream CMJ-0B encoders saw source_train participants during historical training; validation informed historical checkpoint selection. Cross-fitting is head-level only.",
+  "calibration": "positive scalar temperature scaling (NLL golden-section over log_T in [-3,3]); OOF fold-disjoint (other 2 outer folds); final validation only",
+  "main_arms": [
+    "C",
+    "H",
+    "AVG",
+    "WAVG",
+    "G",
+    "U",
+    "MG",
+    "MU"
+  ],
+  "wavg_alpha_grid": [
+    0.0,
+    0.05,
+    0.1,
+    0.15,
+    0.2,
+    0.25,
+    0.3,
+    0.35,
+    0.4,
+    0.45,
+    0.5,
+    0.55,
+    0.6,
+    0.65,
+    0.7,
+    0.75,
+    0.8,
+    0.85,
+    0.9,
+    0.95,
+    1.0
+  ],
+  "loss_grid": {
+    "G": [
+      0.0
+    ],
+    "MG": [
+      0.0
+    ],
+    "U": [
+      0.1,
+      0.25,
+      0.5,
+      1.0
+    ],
+    "MU": [
+      0.1,
+      0.25,
+      0.5,
+      1.0
+    ]
+  },
+  "feature_groups": {
+    "probs": [
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55
+    ],
+    "dis_conf": [
+      56,
+      57,
+      58,
+      59,
+      60,
+      61,
+      62,
+      63,
+      64,
+      65,
+      66,
+      67,
+      68,
+      69,
+      70,
+      71,
+      72,
+      73,
+      74,
+      75,
+      76
+    ],
+    "temporal": [
+      77,
+      78,
+      79,
+      80,
+      81,
+      82,
+      83,
+      84
+    ],
+    "sigq": [
+      85,
+      86,
+      87,
+      88,
+      89,
+      90,
+      91,
+      92,
+      93,
+      94,
+      95,
+      96,
+      97,
+      98,
+      99,
+      100
+    ]
+  },
+  "ablation_new_configs": [
+    "add_probs",
+    "add_dis_conf",
+    "add_temporal",
+    "add_sigq",
+    "no_probs",
+    "no_dis_conf",
+    "no_temporal",
+    "no_sigq",
+    "no_EEG",
+    "no_EOG",
+    "no_EMG",
+    "no_ECG"
+  ],
+  "primary_contrast": [
+    "MG",
+    "WAVG"
+  ],
+  "key_contrasts_holm4": [
+    [
+      "MG",
+      "H"
+    ],
+    [
+      "MG",
+      "G"
+    ],
+    [
+      "MU",
+      "MG"
+    ],
+    [
+      "MU",
+      "WAVG"
+    ]
+  ],
+  "margin_bins": [
+    [
+      0.0,
+      0.2
+    ],
+    [
+      0.2,
+      0.4
+    ],
+    [
+      0.4,
+      0.6
+    ],
+    [
+      0.6,
+      0.8
+    ],
+    [
+      0.8,
+      1.01
+    ]
+  ],
+  "gate_bins": [
+    [
+      0.0,
+      0.2
+    ],
+    [
+      0.2,
+      0.4
+    ],
+    [
+      0.4,
+      0.5
+    ],
+    [
+      0.5,
+      0.6
+    ],
+    [
+      0.6,
+      0.8
+    ],
+    [
+      0.8,
+      1.01
+    ]
+  ],
+  "selectivity_thresholds": [
+    0.0,
+    0.3,
+    0.4,
+    0.45,
+    0.5,
+    0.55,
+    0.6,
+    0.7,
+    0.8,
+    0.9,
+    1.01
+  ],
+  "selectivity_target_rates": [
+    0.0,
+    0.02,
+    0.05,
+    0.1,
+    0.2,
+    1.0
+  ],
+  "oneb_operating_targets": [
+    2.4735632188967074,
+    3.1514890401041002,
+    3.780991588368108,
+    4.894726866065968,
+    5.814769051990286
+  ],
+  "code_hashes": {
+    "acmmm/paper_b/pbneuro2c/pbneuro2c_common.py": "733368df6f7923fbc0044868f694e0c0fe6f661023af2bda9ce7c6cc1dd4c35e",
+    "acmmm/paper_b/pbneuro2c/pbneuro2c_experts.py": "c3ac02b75d633dadc5f0614db5014e7bd8f8b990f4dbf1a3171c93a11ea4b8e1",
+    "acmmm/paper_b/pbneuro2c/pbneuro2c_run.py": "5e5eb3b9999071cac492216894769ce99d721761fcb35b9730baf63e3fccf446",
+    "acmmm/paper_b/pbneuro2c/pbneuro2c_merge.py": "90b96ee5d7ec15854d2fe7574810f1d5eaa1e0cb25e289a9f768927e2cbd1a7f",
+    "acmmm/paper_b/pbneuro2c/pbneuro2c_verify.py": "b92e249361cad44fdde24bc42c48ce9435c18e5f26b56975f959438c97b4663c"
+  }
+}
