@@ -1,3 +1,14 @@
+# PROGRESS_TRACKER.md — ACM MM Paper B PB-NEURO-3A (COMPLETE_VERIFIED; STOP after PB-NEURO-3A)
+**Stage:** PB-NEURO-3A Disagreement-Only Selective Correction with Asymmetric Risk (full HMC 90/20/20; exact 2C reuse for final B/A/C/H; leakage-safe outer 3-fold OOF `B_f`/`A_f`; matched 7,491p 3-class MLP; GRU primary + TCN replication; 2C clarification note).
+**Status:** **COMPLETE_VERIFIED** (zero-import verifier `15608693` `all_passed=true` 7/7 checks, 8/8 mutations rejected; primary `SEL_M_A−B` GRU `+0.0014 [-0.0003,+0.0032]`, TCN `+0.0003 [-0.0013,+0.0019]`; all 4 Holm-4 mechanism contrasts `1.0000` on both backbones).
+| Task | Required work | Status | Evidence |
+|---|---|---|---|
+| 1. Reuse & headroom | Exact 2C parity, `A/C vs B` oracle headroom | COMPLETE | Parity `0.0`; oracle `+0.0139/+0.0396` (GRU), `+0.0152/+0.0384` (TCN) |
+| 2. OOF & selective MLP | Outer 3-fold `B_f`/`A_f`, 82-d 7,491p, `λ∈{1,1.5,2}` | COMPLETE | `max_oof_b_diff=0.0`, `max_pref_feat/q=0.0`, `SEL_M_A` prec `0.505` (GRU) |
+| 3. 2C clarification | Pooled vs part-mean ECE, exact net partition | COMPLETE | `PB_NEURO2C_CLARIFICATION_NOTE.md` (historical 2C untouched) |
+| 4. Verify & closeout | Zero-import verify, 8/8 muts, receipts, report, push | COMPLETE | `0.0` metric/boot err; `0.2206/35` GPU-h; `0.481/35 GiB` priv |
+
+---
 # PROGRESS_TRACKER.md — ACM MM Paper B PB-NEURO-2C (COMPLETE_VERIFIED; STOP after PB-NEURO-2C)
 **Stage:** PB-NEURO-2C Strong Expert Training, Calibration & Multimodal Correction Mechanism Isolation (full HMC 90/20/20; nested 3-fold outer 30/30/30 & inner 45/15 early stopping; fold-disjoint temp scaling; raw/cal 8 arms + 24 ablations; GRU primary + TCN replication).
 **Status:** **COMPLETE_VERIFIED** (independent verifier `15607795` `all_passed=true` 8/8 checks, 8/8 mutations rejected; 5/5 jobs `0:0`; primary `cal MG−WAVG` GRU `-0.0003 [-0.0031,+0.0024]`, TCN `-0.0002 [-0.0024,+0.0019]`; `add_dis_conf−G` GRU `+0.0012` Holm-8 `0.0084`, NLL `0.4963`).
