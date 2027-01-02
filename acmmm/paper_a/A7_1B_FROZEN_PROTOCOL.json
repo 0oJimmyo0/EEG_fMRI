@@ -1,0 +1,71 @@
+{
+  "schema_version": "paper_a_a7_1b_frozen_protocol_v1",
+  "stage": "A7-1B",
+  "title": "Matched Corrective Transfer Training, Evaluation and Diagnosis (EXPLORATORY)",
+  "date": "2027-01-01",
+  "branch": "codex/acmmm-audit",
+  "starting_head": "7aeb0fad875c680c906cc5b7c385166bae777d1b",
+  "a7_1a_bundle_sha256": "7f4e2bc8a6c854c53bdd529afa55eb0f85d788b3f1861b923f23a14716c54c15",
+  "seeds": [42, 1027, 3407, 67, 666],
+  "draws": ["TB_R4_d0", "TB_R4_d1", "TB_R4_d2"],
+  "predicates": ["in|s", "of|s", "on|s", "wearing|o"],
+  "training": {
+    "n_unique_arms": 1796,
+    "model": "A5-2B frozen VQAHead('MUL', 1162)",
+    "init_ckpt": "CONTROLLED__MUL__s{seed}__e10.pt",
+    "optimizer": "AdamW(lr=1e-4, weight_decay=1e-4)",
+    "precision": "FP32",
+    "alpha": 0.10,
+    "bg_batch": 128,
+    "corr_pairs_per_update": 8,
+    "updates": 160,
+    "retain_weight_updates": [80, 160],
+    "loss": "(1 - 0.10) * CE(bg_128) + 0.10 * CE(corr_16)",
+    "bg_schedule": "Exact A5-2A bg_sched_idx[str(seed)]",
+    "replay_control": "Reuse existing A5-2A REPLAY128__s{seed}__u{80,160}.pt",
+    "no_hyperparameter_search": true,
+    "no_new_interventions": true
+  },
+  "primary_analysis": {
+    "family": "FAMILY_A_B60P4",
+    "update": 80,
+    "cohort": "INIT_FAIL",
+    "wording": "orig",
+    "scoring": "full_vocab_strict_pair_acc",
+    "contrast": "paired local minus distant on identical held-out target set T_i",
+    "empty_cohort_rule": "Empty cohort = NA (never zero); excluded from mean over non-empty interventions while preserving total intervention count and reporting n_empty explicitly.",
+    "hierarchical_aggregation": "Within each non-empty intervention i=(seed, draw, focal_comp, rotation), compute mean delta across cohort targets t in T_i intersect C_i; average non-empty interventions within draw, average draws within seed, then compute mean/SD/range/sign (+/-/=) across SEEDS=[42,1027,3407,67,666].",
+    "uncertainty": "Composition-clustered paired bootstrap (B=5000, RNG seed 20270101) resampling focal compositions with replacement, preserving repeated identities and using exact matched point-estimate weighting; plus paired-block sensitivity bootstrap (B=5000) resampling matched unordered pairs {u, v}."
+  },
+  "secondary_analyses": {
+    "families": ["FAMILY_A_B60P4 (u160)", "FAMILY_B_B60P4 (u80, u160)", "FAMILY_B_B62P2 (u80, u160)"],
+    "strict_separation": "Never pool FAMILY_A_B60P4, FAMILY_B_B60P4, and FAMILY_B_B62P2.",
+    "cohorts": ["INIT_FAIL", "INIT_MAST", "ALL", "JOINT_FAIL", "JOINT_MAST"],
+    "wordings": ["orig_full", "orig_yn", "swap_full", "swap_yn"],
+    "caution_sensitivity": ["ALL_TARGETS", "NO_CAUTION_TOKENS", "VALID_DIFF_INTERROGATIVE"],
+    "references": ["local_minus_replay128", "distant_minus_replay128", "net_replay_adjusted"],
+    "transitions": ["repaired", "regressed", "retained", "persist_fail", "net_rate"],
+    "decomposition": ["V", "Q", "I", "R", "wording_did", "competitor_rate"],
+    "acquisition": "Report substituted-example acquisition (slots 60..63 or 62..63) separately from held-out transfer."
+  },
+  "robustness": [
+    "predicate_heterogeneity",
+    "draw_heterogeneity",
+    "rotation_heterogeneity",
+    "seed_heterogeneity",
+    "leave_one_predicate_out",
+    "matching_quality_stratification (zero vs nonzero word_len_diff, zero vs nonzero prog_depth_diff, zero vs nonzero lead_tv, zero vs nonzero caution_diff)",
+    "repeated_target_identities_and_shared_arm_dependence",
+    "paired_block_cluster_bootstrap_sensitivity"
+  ],
+  "constraints": {
+    "max_gpus": 1,
+    "gpu_type": "nvidia_rtx_a6000",
+    "max_gpu_hours": 4.0,
+    "max_cpu_core_hours": 60.0,
+    "max_new_private_storage_gib": 50.0,
+    "no_downloads_or_feature_extraction": true,
+    "no_development_sealed_val_test_access": true,
+    "stop_after": "A7-1B"
+  }
+}
