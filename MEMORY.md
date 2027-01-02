@@ -518,3 +518,11 @@
 - **Wording robustness (`C2: K8_N256 − K8_N64` `UC_bal`):** `u80` swap **`+0.005078 (4+/1−)`**; `u160` orig **`+0.010417 (5+/0−)`**, swap **`+0.005078 (4+/1−)`**.
 - **Verification:** `A5_2C_VERIFY_PASS` (`32.46s`, `zero_production_imports=True`), `k4_diff=6.67e-08`, `spot_diff=3.45e-07`, `8/8` exact mutation rejections.
 - **Artifacts:** `acmmm/paper_a/A5_2C_{REPORT.md,FROZEN_PROTOCOL.json,K4_WITHIN_TARGET.csv,OTHER_COND_BANK.csv,UI_EXPOSURE_DELTA.csv,PROBE_WORDING_DECOMP.csv,PREDICATE_HETEROGENEITY.csv}`, `a5_2c_{audit,verify}.py`, `a5_2c_run.sbatch`, `receipts/A5_2C_{AUDIT,VERIFY}_RECEIPT.json`.
+
+## A5-2C-R — Within-Target Transfer Validity Audit (EXPLORATORY, 2027-01-01)
+- **Status:** `A5_2C_R_AUDIT_COMPLETE` / `A5_2C_R_VERIFY_PASS` (pre-execution freeze `aeb0896`, SLURM `15606830`, `00:02:31`, CPU-only `0.17/30.0` core-h, `80 KiB/5 GiB`). **STOP after A5-2C-R.**
+- **A5-2C exact parity:** `u80 INIT_FAIL diff=3.38e-09`, `u160 diff=2.21e-08`, `u80 INIT_MAST diff=2.60e-07`; explicit `np.bool_` guard verified.
+- **Survives swapped wording & regressions (`5+/0−/0=`):** `u80 INIT_FAIL`: `orig_full +0.047614` (`95% CI [+0.0306, +0.0675]`), `swap_full +0.032950` (`[+0.0196, +0.0472]`), DiD `+0.014664 (4+/1−)`. `JOINT_FAIL`: `+0.0470 / +0.0396 (5+/0−)`. `ALL_256`: `u80 +0.0284 / +0.0204`, `u160 +0.0299 / +0.0224 (5+/0−)`.
+- **Mechanism (`V/Q/I`, `u80 INIT_FAIL`):** **`V = +0.043004 ± 0.010223 (5+/0−/0=)`**, `Q = +0.000897 (2+/3−)`, `I = +0.000988 (2+/3−)`. Transitions (`u80 ALL_256`): `local net=+8.3 (+0.0326)` vs `distant +1.1 (+0.0042)` vs `replay +1.9 (+0.0073)`. All LOPO strictly positive (`orig: +0.0459..+0.0682`, `swap: +0.0290..+0.0410`).
+- **Verification:** `A5_2C_R_VERIFY_PASS` (`zero_production_imports=True`), `max_trans_err=0.0`, `8/8` exact mutation rejections.
+- **Artifacts:** `acmmm/paper_a/A5_2C_R_{REPORT.md,FROZEN_PROTOCOL.json,COHORT_CONTRASTS.csv,TRANSITIONS.csv,PREDICATE_HET.csv}`, `a5_2c_r_{audit,verify}.py`, `a5_2c_r_run.sbatch`, `receipts/A5_2C_R_{AUDIT,VERIFY}_RECEIPT.json`.
