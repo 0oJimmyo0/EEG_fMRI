@@ -1,0 +1,134 @@
+{
+  "schema": "pbneuro3b-protocol-frozen-v1",
+  "status": "FROZEN_BEFORE_TRAINING_SELECTION_SCORING",
+  "frozen_utc": "2027-01-02T06:45:22Z",
+  "cohort": "full nonsealed HMC 90/20/20 (117,227 epochs); 21 sealed untouched",
+  "checkpoint_seeds": [
+    2027,
+    2028,
+    2029
+  ],
+  "probe_seeds": [
+    42,
+    1027,
+    3407,
+    67,
+    666
+  ],
+  "head_level_crossfit_only_disclosure": "Frozen upstream CMJ-0B encoders saw source_train participants during historical training; validation informed historical checkpoint selection. Cross-fitting is head-level only.",
+  "stage1_prediction": {
+    "K_list": [
+      1,
+      4,
+      8,
+      16
+    ],
+    "primary_K": 8,
+    "predictors": [
+      "P0_persistence",
+      "P1_hist_mean",
+      "P2_ridge",
+      "P3_mod_gru",
+      "P4_shared_gru"
+    ],
+    "ridge_alphas": [
+      10.0,
+      100.0,
+      1000.0,
+      10000.0
+    ],
+    "p3_param_count": 183040,
+    "p4_param_count": 184992,
+    "train_cfg": {
+      "optimizer": "AdamW",
+      "lr": 0.001,
+      "betas": [
+        0.9,
+        0.999
+      ],
+      "eps": 1e-08,
+      "weight_decay": 0.0001,
+      "batch_size": 512,
+      "max_epochs": 15,
+      "loss": "smooth_l1_beta_1.0",
+      "beta": 1.0,
+      "amp_tf32": false
+    },
+    "selection_rule": "validation-only mean MSE across 4 modalities at primary K=8 (never dev outcomes)"
+  },
+  "stage3_geometry": {
+    "num_anchors": 128,
+    "anchor_draw_seeds": [
+      1001,
+      1002,
+      1003
+    ],
+    "primary_anchor_seed": 1001,
+    "shuffle_anchor_seed": 2001,
+    "mod_pairs": [
+      "EEG_EOG",
+      "EEG_EMG",
+      "EEG_ECG",
+      "EOG_EMG",
+      "EOG_ECG",
+      "EMG_ECG"
+    ]
+  },
+  "stage4_probes": {
+    "arms": [
+      "F0",
+      "F1",
+      "F2",
+      "F3",
+      "F4",
+      "F5"
+    ],
+    "padded_dim": 140,
+    "stage_param_count": 11269,
+    "bin_param_count": 11137,
+    "train_cfg": {
+      "optimizer": "AdamW",
+      "lr": 0.001,
+      "betas": [
+        0.9,
+        0.999
+      ],
+      "eps": 1e-08,
+      "weight_decay": 0.0001,
+      "batch_size": 512,
+      "max_epochs": 20,
+      "amp_tf32": false
+    },
+    "primary_contrast": [
+      "F3",
+      "F1"
+    ],
+    "key_contrasts_holm3": [
+      [
+        "F2",
+        "F1"
+      ],
+      [
+        "F3",
+        "F2"
+      ],
+      [
+        "F3",
+        "F4"
+      ]
+    ],
+    "binary_tasks": [
+      "transition",
+      "recoverable_error",
+      "override_ch",
+      "override_ab"
+    ]
+  },
+  "code_hashes": {
+    "acmmm/paper_b/pbneuro3b/pbneuro3b_common.py": "4cfa5a3e46319d23f026dab2d92b145fa32e628eb355dd1ef46872ba5cf0cb58",
+    "acmmm/paper_b/pbneuro3b/pbneuro3b_predictors.py": "c89347c744dc0115dd449d90c07f7fd9e9478bb36863f33f9d138732132f29d8",
+    "acmmm/paper_b/pbneuro3b/pbneuro3b_probes.py": "163c5b2f48d4ffb11a7f4e21307b06a91245fba668a450413a8ac22ea2f4c3be",
+    "acmmm/paper_b/pbneuro3b/pbneuro3b_merge.py": "7b4c1397a1e3214a5a840f0790f9e573a501d16d75cb24d9c12e5b4368ae8e43",
+    "acmmm/paper_b/pbneuro3b/pbneuro3b_verify.py": "16a76875cfc764d23e2b940d1990a0e0cdd1c3695298ee88ac20c414821e0181"
+  }
+}
