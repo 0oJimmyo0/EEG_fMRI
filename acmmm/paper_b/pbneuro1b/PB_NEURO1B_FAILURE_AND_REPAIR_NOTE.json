@@ -1,0 +1,55 @@
+{
+  "schema": "pbneuro1b-failure-and-repair-note-v1",
+  "generated_utc": "2027-01-02T00:47:34Z",
+  "status": "COMPLETED_WITH_PRESERVED_FAILURES_AND_REPAIRS; FINAL_VERIFICATION_ALL_PASSED",
+  "production_or_protocol_methodology_changed_after_dev_scoring": false,
+  "attempts": [
+    {
+      "job_id": "15606511_2",
+      "stage": "linear training array task 2",
+      "status": "COMPLETED 0:0, 0 arms trained, 88s",
+      "cause": "sbatch array declared 1-2 with num_shards=2; task id 2 matched no arm_idx (0/1). Preserved log/receipt.",
+      "resolution": "Submitted shard 0 job 15606513_0 under unchanged frozen code/protocol; shard 1 job 15606511_1 completed odd arms; all 40 linear arms x 15 runs present (600 models)."
+    },
+    {
+      "job_id": "15606541_1",
+      "stage": "neural training array task 1",
+      "status": "FAILED 1:0, 54s",
+      "cause": "TCN forward padded h in place before residual add (33 vs 35 timesteps).",
+      "resolution": "Minimal fix in pbneuro1b_common.py: hp=F.pad(h,(2*d,0)); h=F.relu(conv(hp))+h; protocol re-frozen SHA aa597672432d8f6ef42a8aff581117e41999ee001ed73fd24c1db4ca5c5444a9 at commit f64c774 before any dev scoring; linear results unaffected."
+    },
+    {
+      "job_id": "15606541_0",
+      "stage": "neural training array task 0",
+      "status": "CANCELLED 0:15 after 160s",
+      "cause": "Cancelled after discovering TCN bug in sibling task; completed GRU/Attention artifacts already written were valid and unaffected by TCN-only fix.",
+      "resolution": "Resumed via 15606546_0/1; skip-existing reused unaffected GRU/Attention runs and completed all 60 neural+MLP runs."
+    },
+    {
+      "job_id": "15606865",
+      "stage": "independent verification v1",
+      "status": "COMPLETED exit 0:0 but receipt all_passed=false (184s)",
+      "cause": "Verifier-only bugs: mutation test shadowed start timer t0; transition count reconstruction read metric dict instead of counts dict (KeyError n_epochs).",
+      "resolution": "Original frozen verifier preserved unchanged; verifier-only v2 pbneuro1b_verify_v2.py fixed those two bugs; job 15606873 all_passed=true 9/9 checks, 6/6 mutations rejected; production/protocol/outcomes unchanged."
+    }
+  ],
+  "preserved_public_failed_verifier_receipt": "PB_NEURO1B_VERIFY_RECEIPT_V1_FAILED.json",
+  "private_failed_logs": [
+    "logs/pbneuro1b_linear_15606511_2.out",
+    "logs/pbneuro1b_neural_15606541_0.out",
+    "logs/pbneuro1b_neural_15606541_0.err",
+    "logs/pbneuro1b_neural_15606541_1.out",
+    "logs/pbneuro1b_neural_15606541_1.err",
+    "logs/pbneuro1b_verify_15606865.out",
+    "logs/pbneuro1b_verify_15606865.err"
+  ],
+  "verifier_v2_path": "acmmm/paper_b/pbneuro1b/pbneuro1b_verify_v2.py",
+  "verifier_v2_sha256": "de75557799e17266f1f2ce86ce5b4bdcc4b0e77901ce19defc5f57289e129060",
+  "verifier_v1_path": "acmmm/paper_b/pbneuro1b/pbneuro1b_verify.py",
+  "verifier_v1_sha256": "679ecb90256769aa43df6ad8878675f23d99604fbaaf8fba3b5ef56ca63b372c",
+  "freeze_commits": [
+    "afe86d8d77a76b7a92d12e4222b6beea68f17e4b (initial freeze)",
+    "f6aa745a5f81ae8d3c90f3ad30cf7070dd49c6fe (initial freeze receipt)",
+    "f64c77491a67024c22d16eeeb3347b872b34cc0e (TCN repair re-freeze before dev scoring)"
+  ]
+}

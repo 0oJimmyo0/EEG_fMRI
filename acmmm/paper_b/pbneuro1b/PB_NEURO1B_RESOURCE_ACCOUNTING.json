@@ -1,0 +1,185 @@
+{
+  "schema": "pbneuro1b-resource-accounting-v1",
+  "generated_utc": "2027-01-02T00:47:34Z",
+  "partition": "batch_gpu",
+  "account": "neurogroup_acc",
+  "max_concurrent_gpus": 2,
+  "gpu_model": "nvidia_rtx_a6000",
+  "request_per_job": {
+    "gpus": 1,
+    "cpus": 4,
+    "mem_gib": 24
+  },
+  "jobs": [
+    {
+      "job_id": "15606511_1",
+      "name": "pbneuro1b_linear",
+      "array_task": "1",
+      "state": "COMPLETED",
+      "exit_code": "0:0",
+      "elapsed_sec": 943,
+      "max_rss_kb": 3003872,
+      "outcome": "linear shard 1: 300 runs (odd arm indices) completed"
+    },
+    {
+      "job_id": "15606511_2",
+      "name": "pbneuro1b_linear",
+      "array_task": "2",
+      "state": "COMPLETED",
+      "exit_code": "0:0",
+      "elapsed_sec": 88,
+      "max_rss_kb": 2423876,
+      "outcome": "shard id 2 matched no arms (0 runs); preserved wasted attempt"
+    },
+    {
+      "job_id": "15606513_0",
+      "name": "pbneuro1b_linear",
+      "array_task": "0",
+      "state": "COMPLETED",
+      "exit_code": "0:0",
+      "elapsed_sec": 1013,
+      "max_rss_kb": 3372900,
+      "outcome": "linear shard 0: 300 runs (even arm indices) completed; all 600 linear runs present"
+    },
+    {
+      "job_id": "15606541_0",
+      "name": "pbneuro1b_neural",
+      "array_task": "0",
+      "state": "CANCELLED",
+      "exit_code": "0:15",
+      "elapsed_sec": 160,
+      "max_rss_kb": 2143196,
+      "outcome": "cancelled after sibling TCN bug; unaffected partial GRU/Attention runs preserved/reused"
+    },
+    {
+      "job_id": "15606541_1",
+      "name": "pbneuro1b_neural",
+      "array_task": "1",
+      "state": "FAILED",
+      "exit_code": "1:0",
+      "elapsed_sec": 54,
+      "max_rss_kb": 1563116,
+      "outcome": "TCN residual pad bug; failed attempt preserved"
+    },
+    {
+      "job_id": "15606546_0",
+      "name": "pbneuro1b_neural",
+      "array_task": "0",
+      "state": "COMPLETED",
+      "exit_code": "0:0",
+      "elapsed_sec": 258,
+      "max_rss_kb": 2118688,
+      "outcome": "resume shard 0 after TCN repair; completed/skipped existing unaffected runs"
+    },
+    {
+      "job_id": "15606546_1",
+      "name": "pbneuro1b_neural",
+      "array_task": "1",
+      "state": "COMPLETED",
+      "exit_code": "0:0",
+      "elapsed_sec": 1005,
+      "max_rss_kb": 2287440,
+      "outcome": "resume shard 1 after TCN repair; completed remaining runs"
+    },
+    {
+      "job_id": "15606825",
+      "name": "pbneuro1b_markov",
+      "state": "COMPLETED",
+      "exit_code": "0:0",
+      "elapsed_sec": 10,
+      "max_rss_kb": 329776,
+      "outcome": "source-only transition/prior fit and 15 Markov prediction artifacts"
+    },
+    {
+      "job_id": "15606829",
+      "name": "pbneuro1b_inference",
+      "state": "COMPLETED",
+      "exit_code": "0:0",
+      "elapsed_sec": 55,
+      "max_rss_kb": 1044708,
+      "outcome": "param counts and GPU forward latency receipt"
+    },
+    {
+      "job_id": "15606853",
+      "name": "pbneuro1b_select",
+      "state": "COMPLETED",
+      "exit_code": "0:0",
+      "elapsed_sec": 37,
+      "max_rss_kb": 354084,
+      "outcome": "validation-only baseline selection and common FCR operating targets"
+    },
+    {
+      "job_id": "15606857",
+      "name": "pbneuro1b_eval",
+      "state": "COMPLETED",
+      "exit_code": "0:0",
+      "elapsed_sec": 48,
+      "max_rss_kb": 504356,
+      "outcome": "dev Task1/2/3/5 metrics, contrasts, bootstraps, decomposition"
+    },
+    {
+      "job_id": "15606858",
+      "name": "pbneuro1b_oper",
+      "state": "COMPLETED",
+      "exit_code": "0:0",
+      "elapsed_sec": 77,
+      "max_rss_kb": 350588,
+      "outcome": "dev frozen operating-point evaluation"
+    },
+    {
+      "job_id": "15606865",
+      "name": "pbneuro1b_verify",
+      "state": "COMPLETED",
+      "exit_code": "0:0",
+      "elapsed_sec": 184,
+      "max_rss_kb": 2106152,
+      "outcome": "verifier v1 ran but receipt all_passed=false due verifier-only bugs; preserved"
+    },
+    {
+      "job_id": "15606873",
+      "name": "pbneuro1b_verify_v2",
+      "state": "COMPLETED",
+      "exit_code": "0:0",
+      "elapsed_sec": 178,
+      "max_rss_kb": 1997112,
+      "outcome": "verifier v2 all_passed=true 9/9 checks, 6/6 mutations rejected"
+    }
+  ],
+  "failed_or_wasted_attempts_preserved": [
+    "15606511_2",
+    "15606541_0",
+    "15606541_1",
+    "15606865"
+  ],
+  "totals": {
+    "elapsed_seconds_all_attempts": 4110,
+    "gpu_hours_including_failures": 1.1417,
+    "slurm_cpu_core_hours_allocated": 4.5667,
+    "local_conservative_cpu_core_hours": 0.1,
+    "total_cpu_core_hours_upper": 4.6667,
+    "max_rss_gib": 3.217,
+    "private_new_bytes": 547664118,
+    "private_new_gib": 0.5101,
+    "public_additions_bytes": 9140348,
+    "public_additions_mb": 9.14
+  },
+  "caps": {
+    "max_gpus_concurrent": 2,
+    "max_gpu_hours": 15.0,
+    "max_cpu_cores_concurrent": 16,
+    "max_ram_gib": 64.0,
+    "max_new_private_gib": 20.0
+  },
+  "within_all_caps": true,
+  "constraints": {
+    "real_hmc_only": true,
+    "synthetic_fixtures_correctness_only": true,
+    "sealed_subjects_accessed": 0,
+    "downloads_or_installs": 0,
+    "encoder_retraining": false,
+    "new_tta": false,
+    "external_data_used": false,
+    "historical_outputs_preserved": true
+  },
+  "notes": "All jobs batch_gpu/neurogroup_acc with 1 A6000, 4 CPUs, 24 GiB request. Failed/cancelled/wasted attempts included in GPU/CPU totals. Local conservative 0.10 core-h covers synthetic tests/governance/inspection. Private new bytes for pbneuro1b only; existing 1A artifacts reused read-only."
+}

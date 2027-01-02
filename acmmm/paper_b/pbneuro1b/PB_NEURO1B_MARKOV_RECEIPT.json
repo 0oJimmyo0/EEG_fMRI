@@ -1,0 +1,14 @@
+{
+  "schema": "pbneuro1b-markov-public-receipt-v1",
+  "smooth_alpha": 1.0,
+  "param_count": {
+    "emission_C": 2565,
+    "transition": 25,
+    "prior": 5,
+    "total": 2595
+  },
+  "emission": "1A C selected current-only linear readout probabilities",
+  "transition_prior_estimation": "source_train labels only; ordered stage transition counts with Laplace alpha=1; source stage marginal prior",
+  "filter": "reset at subject start and any modality discontinuity -> posterior=emission; else prior_t=T@posterior_{t-1}; posterior_t \u221d prior_t*(q_t/source_prior), normalized (source prior removed once)",
+  "n_runs": 15
+}

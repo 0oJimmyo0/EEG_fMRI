@@ -1,0 +1,971 @@
+{
+  "schema": "pbneuro1b-selection-v1",
+  "generated_utc": "2027-01-02T00:35:40Z",
+  "protocol_sha256": "aa597672432d8f6ef42a8aff581117e41999ee001ed73fd24c1db4ca5c5444a9",
+  "validation_only": true,
+  "dev_labels_or_predictions_used": false,
+  "strongest_new_causal_baseline": {
+    "eligible_arms": [
+      "GRU",
+      "TCN",
+      "Attention",
+      "Markov"
+    ],
+    "selection_metric": "mean validation primary participant-macro F1 across 15 runs x 20 validation participants",
+    "tie_rule": "predeclared order GRU,TCN,Attention,Markov",
+    "validation_scores": {
+      "GRU": 0.7519810806697275,
+      "TCN": 0.7500845735801265,
+      "Attention": 0.7224886940978565,
+      "Markov": 0.7284900193187955,
+      "MLP": 0.7307870596105931
+    },
+    "selected_arm": "GRU",
+    "mlp_control_score_separate": 0.7307870596105931
+  },
+  "operating_targets": {
+    "principal_arms": [
+      "legacy",
+      "E",
+      "C",
+      "P",
+      "H",
+      "F",
+      "S",
+      "M",
+      "GRU",
+      "TCN",
+      "Attention",
+      "Markov",
+      "MLP",
+      "T1_all",
+      "T1_EEG"
+    ],
+    "hysteresis_grid": [
+      0.0,
+      0.05,
+      0.1,
+      0.15,
+      0.2,
+      0.25,
+      0.3,
+      0.35,
+      0.4,
+      0.45,
+      0.5,
+      0.55,
+      0.6,
+      0.65,
+      0.7,
+      0.75,
+      0.8,
+      0.85,
+      0.9,
+      0.95
+    ],
+    "target_tolerance_changes_per_hour": 0.25,
+    "overlap_L": 2.4735632188967074,
+    "overlap_U": 6.347425054367523,
+    "overlap_nonempty": true,
+    "candidate_grid_points": 81,
+    "retained_common_attainable_count": 50,
+    "targets": [
+      2.4735632188967074,
+      3.1514890401041002,
+      3.780991588368108,
+      4.894726866065968,
+      5.814769051990286
+    ],
+    "selection_rule": "targets evenly spaced over retained common attainable validation candidates; per arm/run nearest validation FCR grid point with tie to smaller delta",
+    "validation_curves_arm_delta_mean_over_runs": {
+      "legacy": [
+        13.902395579878936,
+        12.873812446595604,
+        11.871597651545999,
+        10.95902868342795,
+        10.155475292497263,
+        9.14695420318415,
+        8.38115327426726,
+        7.648216965612034,
+        6.969903698538121,
+        6.2753688732451245,
+        5.67598180938138,
+        4.963900615463341,
+        4.503410218375845,
+        4.008966233720689,
+        3.594367490567802,
+        3.118859782367351,
+        2.6999932474719155,
+        2.3424822682079633,
+        2.049391296126269,
+        1.8305731288575455
+      ],
+      "E": [
+        19.813365263831148,
+        17.912409900787168,
+        16.069454091963234,
+        14.384274695178584,
+        12.873043072666034,
+        11.407270406425186,
+        10.048713871160128,
+        8.812216892780294,
+        7.68702114106749,
+        6.625743523293903,
+        5.662232408722702,
+        4.841043412154848,
+        4.157533190560072,
+        3.549965279735684,
+        3.1127091014823853,
+        2.784405186119587,
+        2.50752625480157,
+        2.2687632679035112,
+        2.0440040636850334,
+        1.6560197712304532
+      ],
+      "C": [
+        14.959582300079417,
+        13.952470185184763,
+        12.975985630161425,
+        12.001530689948327,
+        11.084390802544492,
+        10.226038662260214,
+        9.395736430762547,
+        8.601983938145427,
+        7.848420088845777,
+        7.081398308830303,
+        6.400384052481571,
+        5.712622245988121,
+        5.039908151044139,
+        4.438889434559235,
+        3.9365375718710234,
+        3.452202558304514,
+        3.0192151538346956,
+        2.6378752833622534,
+        2.284051035421176,
+        1.8722821540027723
+      ],
+      "P": [
+        11.644878494681798,
+        10.47788947480908,
+        9.418857091871281,
+        8.372307694799852,
+        7.4062845900978855,
+        6.518229417175395,
+        5.717970944268454,
+        5.068761833700317,
+        4.406962482508286,
+        3.890354216631901,
+        3.4405787143393733,
+        3.0913943160038913,
+        2.821305338020108,
+        2.6160729851500926,
+        2.4191918213392136,
+        2.275109104888824,
+        2.156570057313997,
+        2.0362465954795708,
+        1.9806113620089079,
+        1.8230232247964901
+      ],
+      "H": [
+        11.473945313125919,
+        10.62750121781008,
+        9.810186980042866,
+        9.07852686000385,
+        8.391202291099566,
+        7.767241450520782,
+        7.146534249346759,
+        6.608689424543396,
+        6.079358410477072,
+        5.601688239459345,
+        5.111778682190458,
+        4.613458744610991,
+        4.201056623282312,
+        3.833371871135383,
+        3.4750622653645835,
+        3.127682763632854,
+        2.815623521559091,
+        2.4704226426619416,
+        2.156305663790846,
+        1.8819565574856463
+      ],
+      "F": [
+        10.437764585922922,
+        9.70491801201756,
+        8.98690747169579,
+        8.329158673796238,
+        7.71858212437647,
+        7.1414332466016,
+        6.609934434968455,
+        6.103486593879241,
+        5.641903211099237,
+        5.232396063511141,
+        4.816720027215905,
+        4.41517966760399,
+        4.063117543432513,
+        3.748615721387367,
+        3.432730711382206,
+        3.1292039896712875,
+        2.8547719003357632,
+        2.5707284114192954,
+        2.2833658209012544,
+        1.9734895709467153
+      ],
+      "S": [
+        10.510710901508668,
+        9.7837718298789,
+        9.140181773402272,
+        8.536570053373087,
+        7.997776981673596,
+        7.4731778113450975,
+        7.0057850692126795,
+        6.538818947098312,
+        6.097692333678562,
+        5.668469365604834,
+        5.270610077652589,
+        4.850151426035831,
+        4.476440689371878,
+        4.123729975653135,
+        3.758597801644203,
+        3.426199094830508,
+        3.0797735189152453,
+        2.7837599873626555,
+        2.457000753047903,
+        2.0989098550958865
+      ],
+      "M": [
+        10.535750485361818,
+        9.823773372219522,
+        9.157991723916208,
+        8.52857338806741,
+        7.997238110563603,
+        7.455107546637156,
+        6.993450328645922,
+        6.532539018739921,
+        6.109153704203009,
+        5.7106102675602015,
+        5.287878396323473,
+        4.912886554343041,
+        4.563008755463803,
+        4.180205902118391,
+        3.832213712599417,
+        3.500404128334375,
+        3.167957441897494,
+        2.8166167844309364,
+        2.5079908166406235,
+        2.11488805254729
+      ],
+      "GRU": [
+        9.840854842433355,
+        9.256470468019677,
+        8.680764299897222,
+        8.191927595871103,
+        7.70564050086771,
+        7.257539960508566,
+        6.826385011554388,
+        6.385700971120838,
+        5.999405324922663,
+        5.608411713165213,
+        5.218573700853236,
+        4.83313364378823,
+        4.476680968133546,
+        4.155411454641497,
+        3.8529591177756424,
+        3.5418009659809604,
+        3.219670085842797,
+        2.912147968923206,
+        2.5638680331707064,
+        2.2098437504815682
+      ],
+      "TCN": [
+        10.671859682165632,
+        10.066164592020487,
+        9.500118847320925,
+        8.947633804060567,
+        8.456412385903807,
+        7.972159392586961,
+        7.519628763186445,
+        7.095083045476226,
+        6.690602744149132,
+        6.295192092684536,
+        5.896554934437741,
+        5.516417228190605,
+        5.14140965857008,
+        4.780860438526712,
+        4.411491460730799,
+        4.066392540545209,
+        3.698417496886273,
+        3.315180726908214,
+        2.9295006997783024,
+        2.4735632188967074
+      ],
+      "Attention": [
+        13.009772405161497,
+        12.101174550519893,
+        11.339316994404884,
+        10.597635170063574,
+        9.914170862357093,
+        9.27862370049188,
+        8.668747526797112,
+        8.053162241566437,
+        7.460876723895578,
+        6.868342789063011,
+        6.219220271380567,
+        5.613481922632337,
+        5.018296685884828,
+        4.481744287802398,
+        3.989106862512998,
+        3.5101933542803225,
+        3.0746226056518133,
+        2.661048592563324,
+        2.2696282563046988,
+        1.888083985089166
+      ],
+      "Markov": [
+        6.347425054367523,
+        6.038134553469986,
+        5.772088793188761,
+        5.505266041840431,
+        5.269667031302111,
+        5.045196646837138,
+        4.852652759980625,
+        4.666967462797282,
+        4.473609210605978,
+        4.298078489086562,
+        4.128468563083568,
+        3.9477460187802005,
+        3.7692732835623137,
+        3.5976190399953314,
+        3.4591801557190576,
+        3.289843254846097,
+        3.122183119892324,
+        2.9102734785372975,
+        2.7358681311869746,
+        2.4185042751439303
+      ],
+      "MLP": [
+        15.12024027322135,
+        14.232920514714378,
+        13.371311489892127,
+        12.571226351650887,
+        11.815436765961802,
+        11.099944601298757,
+        10.389292198219493,
+        9.673987468039188,
+        8.952797479722108,
+        8.284289158253907,
+        7.574010095201223,
+        6.871531898234991,
+        6.217826088731486,
+        5.60685999180356,
+        5.043623178992069,
+        4.4806248951812,
+        3.953162570987549,
+        3.390345124006464,
+        2.8419340169464746,
+        2.295009860994128
+      ],
+      "T1_all": [
+        10.437764585922922,
+        9.70491801201756,
+        8.98690747169579,
+        8.329158673796238,
+        7.71858212437647,
+        7.1414332466016,
+        6.609934434968455,
+        6.103486593879241,
+        5.641903211099237,
+        5.232396063511141,
+        4.816720027215905,
+        4.41517966760399,
+        4.063117543432513,
+        3.748615721387367,
+        3.432730711382206,
+        3.1292039896712875,
+        2.8547719003357632,
+        2.5707284114192954,
+        2.2833658209012544,
+        1.9734895709467153
+      ],
+      "T1_EEG": [
+        11.584016447384235,
+        10.709737958631319,
+        9.875953025216237,
+        9.13835459653041,
+        8.416554961930832,
+        7.753593811602224,
+        7.216774478598087,
+        6.673274216152279,
+        6.161653681821718,
+        5.65356140417068,
+        5.15260338851033,
+        4.679538149897725,
+        4.260468810433306,
+        3.901815110426073,
+        3.5611808769055346,
+        3.203136564558123,
+        2.8755160813690575,
+        2.5352204979464164,
+        2.2367867747370633,
+        1.9450918175295455
+      ]
+    },
+    "per_arm_target_validation": {
+      "legacy": [
+        {
+          "target": 2.4735632188967074,
+          "mean_validation_residual": 0.07818767132295108,
+          "max_validation_residual": 0.12200446349641103,
+          "coverage_within_tol": 1.0,
+          "mean_selected_delta": 0.8166666666666669
+        },
+        {
+          "target": 3.1514890401041002,
+          "mean_validation_residual": 0.155931739830779,
+          "max_validation_residual": 0.2244743634918165,
+          "coverage_within_tol": 1.0,
+          "mean_selected_delta": 0.75
+        },
+        {
+          "target": 3.780991588368108,
+          "mean_validation_residual": 0.10734458501534998,
+          "max_validation_residual": 0.2340956293135794,
+          "coverage_within_tol": 1.0,
+          "mean_selected_delta": 0.6833333333333335
+        },
+        {
+          "target": 4.894726866065968,
+          "mean_validation_residual": 0.10724122218780845,
+          "max_validation_residual": 0.18614033082580494,
+          "coverage_within_tol": 1.0,
+          "mean_selected_delta": 0.55
+        },
+        {
+          "target": 5.814769051990286,
+          "mean_validation_residual": 0.09458601422352982,
+          "max_validation_residual": 0.24125346395760516,
+          "coverage_within_tol": 1.0,
+          "mean_selected_delta": 0.4833333333333334
+        }
+      ],
+      "E": [
+        {
+          "target": 2.4735632188967074,
+          "mean_validation_residual": 0.07253651354493532,
+          "max_validation_residual": 0.11926575989123167,
+          "coverage_within_tol": 1.0,
+          "mean_selected_delta": 0.8033333333333333
+        },
+        {
+          "target": 3.1514890401041002,
+          "mean_validation_residual": 0.10611682002472198,
+          "max_validation_residual": 0.20886484642286307,
+          "coverage_within_tol": 1.0,
+          "mean_selected_delta": 0.6899999999999998
+        },
+        {
+          "target": 3.780991588368108,
+          "mean_validation_residual": 0.13875151679436698,
+          "max_validation_residual": 0.24246653695752451,
+          "coverage_within_tol": 1.0,
+          "mean_selected_delta": 0.6333333333333334
+        },
+        {
+          "target": 4.894726866065968,
+          "mean_validation_residual": 0.12671955798329826,
+          "max_validation_residual": 0.3974944666751057,
+          "coverage_within_tol": 0.9333333333333333,
+          "mean_selected_delta": 0.5466666666666666
+        },
+        {
+          "target": 5.814769051990286,
+          "mean_validation_residual": 0.16650822824803194,
+          "max_validation_residual": 0.49243369658056224,
+          "coverage_within_tol": 0.7333333333333333,
+          "mean_selected_delta": 0.4966666666666667
+        }
+      ],
+      "C": [
+        {
+          "target": 2.4735632188967074,
+          "mean_validation_residual": 0.10004492431495825,
+          "max_validation_residual": 0.19631550517330343,
+          "coverage_within_tol": 1.0,
+          "mean_selected_delta": 0.8733333333333332
+        },
+        {
+          "target": 3.1514890401041002,
+          "mean_validation_residual": 0.12515751020719434,
+          "max_validation_residual": 0.21270994616407002,
+          "coverage_within_tol": 1.0,
+          "mean_selected_delta": 0.7866666666666668
+        },
+        {
+          "target": 3.780991588368108,
+          "mean_validation_residual": 0.14383509293912605,
+          "max_validation_residual": 0.30305460015038266,
+          "coverage_within_tol": 0.8666666666666667,
+          "mean_selected_delta": 0.7099999999999997
+        },
+        {
+          "target": 4.894726866065968,
+          "mean_validation_residual": 0.1562839695954007,
+          "max_validation_residual": 0.3347975202019784,
+          "coverage_within_tol": 0.8,
+          "mean_selected_delta": 0.6099999999999999
+        },
+        {
+          "target": 5.814769051990286,
+          "mean_validation_residual": 0.18697742848393617,
+          "max_validation_residual": 0.37921940864265835,
+          "coverage_within_tol": 0.8,
+          "mean_selected_delta": 0.5466666666666666
+        }
+      ],
+      "P": [
+        {
+          "target": 2.4735632188967074,
+          "mean_validation_residual": 0.04803533836866387,
+          "max_validation_residual": 0.09538635839937593,
+          "coverage_within_tol": 1.0,
+          "mean_selected_delta": 0.6833333333333335
+        },
+        {
+          "target": 3.1514890401041002,
+          "mean_validation_residual": 0.10260411166151968,
+          "max_validation_residual": 0.21140461596354765,
+          "coverage_within_tol": 1.0,
+          "mean_selected_delta": 0.5399999999999999
+        },
+        {
+          "target": 3.780991588368108,
+          "mean_validation_residual": 0.11833401010838826,
+          "max_validation_residual": 0.2738912987270794,
+          "coverage_within_tol": 0.8666666666666667,
+          "mean_selected_delta": 0.4566666666666668
+        },
+        {
+          "target": 4.894726866065968,
+          "mean_validation_residual": 0.17614663917426654,
+          "max_validation_residual": 0.37708259433757263,
+          "coverage_within_tol": 0.8,
+          "mean_selected_delta": 0.3566666666666666
+        },
+        {
+          "target": 5.814769051990286,
+          "mean_validation_residual": 0.20952480682121433,
+          "max_validation_residual": 0.3569075032930149,
+          "coverage_within_tol": 0.5333333333333333,
+          "mean_selected_delta": 0.2966666666666666
+        }
+      ],
+      "H": [
+        {
+          "target": 2.4735632188967074,
+          "mean_validation_residual": 0.0839974666439678,
+          "max_validation_residual": 0.18289902623622245,
+          "coverage_within_tol": 1.0,
+          "mean_selected_delta": 0.8500000000000001
+        },
+        {
+          "target": 3.1514890401041002,
+          "mean_validation_residual": 0.06731366469020876,
+          "max_validation_residual": 0.16780509907789387,
+          "coverage_within_tol": 1.0,
+          "mean_selected_delta": 0.7399999999999999
+        },
+        {
+          "target": 3.780991588368108,
+          "mean_validation_residual": 0.09705821226121462,
+          "max_validation_residual": 0.25136047265039396,
+          "coverage_within_tol": 0.9333333333333333,
+          "mean_selected_delta": 0.6566666666666666
+        },
+        {
+          "target": 4.894726866065968,
+          "mean_validation_residual": 0.12797022640797504,
+          "max_validation_residual": 0.2452350043496212,
+          "coverage_within_tol": 1.0,
+          "mean_selected_delta": 0.5233333333333333
+        },
+        {
+          "target": 5.814769051990286,
+          "mean_validation_residual": 0.14836297121272082,
+          "max_validation_residual": 0.2681920836293319,
+          "coverage_within_tol": 0.9333333333333333,
+          "mean_selected_delta": 0.4333333333333334
+        }
+      ],
+      "F": [
+        {
+          "target": 2.4735632188967074,
+          "mean_validation_residual": 0.07203661919062405,
+          "max_validation_residual": 0.1416100353864027,
+          "coverage_within_tol": 1.0,
+          "mean_selected_delta": 0.8699999999999999
+        },
+        {
+          "target": 3.1514890401041002,
+          "mean_validation_residual": 0.0753199762505043,
+          "max_validation_residual": 0.1962086398104903,
+          "coverage_within_tol": 1.0,
+          "mean_selected_delta": 0.7399999999999999
+        },
+        {
+          "target": 3.780991588368108,
+          "mean_validation_residual": 0.08247636068523959,
+          "max_validation_residual": 0.18848367153670997,
+          "coverage_within_tol": 1.0,
+          "mean_selected_delta": 0.6433333333333333
+        },
+        {
+          "target": 4.894726866065968,
+          "mean_validation_residual": 0.09289535342511908,
+          "max_validation_residual": 0.20945481585421444,
+          "coverage_within_tol": 1.0,
+          "mean_selected_delta": 0.49
+        },
+        {
+          "target": 5.814769051990286,
+          "mean_validation_residual": 0.1429259852949403,
+          "max_validation_residual": 0.2970710804197765,
+          "coverage_within_tol": 0.9333333333333333,
+          "mean_selected_delta": 0.38666666666666666
+        }
+      ],
+      "S": [
+        {
+          "target": 2.4735632188967074,
+          "mean_validation_residual": 0.07543319834935704,
+          "max_validation_residual": 0.2036758628545643,
+          "coverage_within_tol": 1.0,
+          "mean_selected_delta": 0.89
+        },
+        {
+          "target": 3.1514890401041002,
+          "mean_validation_residual": 0.07582503943150912,
+          "max_validation_residual": 0.16472668273451907,
+          "coverage_within_tol": 1.0,
+          "mean_selected_delta": 0.7866666666666666
+        },
+        {
+          "target": 3.780991588368108,
+          "mean_validation_residual": 0.08994912724078799,
+          "max_validation_residual": 0.17076601971549943,
+          "coverage_within_tol": 1.0,
+          "mean_selected_delta": 0.6866666666666668
+        },
+        {
+          "target": 4.894726866065968,
+          "mean_validation_residual": 0.0968337521756979,
+          "max_validation_residual": 0.23927017282437113,
+          "coverage_within_tol": 1.0,
+          "mean_selected_delta": 0.5466666666666666
+        },
+        {
+          "target": 5.814769051990286,
+          "mean_validation_residual": 0.13058147644953297,
+          "max_validation_residual": 0.27650996669135797,
+          "coverage_within_tol": 0.9333333333333333,
+          "mean_selected_delta": 0.4333333333333333
+        }
+      ],
+      "M": [
+        {
+          "target": 2.4735632188967074,
+          "mean_validation_residual": 0.09564990200750913,
+          "max_validation_residual": 0.20660060888990195,
+          "coverage_within_tol": 1.0,
+          "mean_selected_delta": 0.89
+        },
+        {
+          "target": 3.1514890401041002,
+          "mean_validation_residual": 0.08483397057138703,
+          "max_validation_residual": 0.1835106394002377,
+          "coverage_within_tol": 1.0,
+          "mean_selected_delta": 0.7933333333333333
+        },
+        {
+          "target": 3.780991588368108,
+          "mean_validation_residual": 0.09657234418371775,
+          "max_validation_residual": 0.21724372522707602,
+          "coverage_within_tol": 1.0,
+          "mean_selected_delta": 0.7066666666666666
+        },
+        {
+          "target": 4.894726866065968,
+          "mean_validation_residual": 0.12124296959110599,
+          "max_validation_residual": 0.21386563760613075,
+          "coverage_within_tol": 1.0,
+          "mean_selected_delta": 0.5466666666666666
+        },
+        {
+          "target": 5.814769051990286,
+          "mean_validation_residual": 0.10770105817405681,
+          "max_validation_residual": 0.23165095218782472,
+          "coverage_within_tol": 1.0,
+          "mean_selected_delta": 0.4400000000000001
+        }
+      ],
+      "GRU": [
+        {
+          "target": 2.4735632188967074,
+          "mean_validation_residual": 0.13457889746270268,
+          "max_validation_residual": 0.4480235575730034,
+          "coverage_within_tol": 0.9333333333333333,
+          "mean_selected_delta": 0.8933333333333332
+        },
+        {
+          "target": 3.1514890401041002,
+          "mean_validation_residual": 0.09578755105133174,
+          "max_validation_residual": 0.22990226363438948,
+          "coverage_within_tol": 1.0,
+          "mean_selected_delta": 0.8033333333333332
+        },
+        {
+          "target": 3.780991588368108,
+          "mean_validation_residual": 0.10040460205063913,
+          "max_validation_residual": 0.1997085321046419,
+          "coverage_within_tol": 1.0,
+          "mean_selected_delta": 0.7
+        },
+        {
+          "target": 4.894726866065968,
+          "mean_validation_residual": 0.07009387188623967,
+          "max_validation_residual": 0.20077397204406466,
+          "coverage_within_tol": 1.0,
+          "mean_selected_delta": 0.5399999999999999
+        },
+        {
+          "target": 5.814769051990286,
+          "mean_validation_residual": 0.11032483151088328,
+          "max_validation_residual": 0.2057203661397482,
+          "coverage_within_tol": 1.0,
+          "mean_selected_delta": 0.42666666666666664
+        }
+      ],
+      "TCN": [
+        {
+          "target": 2.4735632188967074,
+          "mean_validation_residual": 0.2618357219552323,
+          "max_validation_residual": 1.485170339700487,
+          "coverage_within_tol": 0.8666666666666667,
+          "mean_selected_delta": 0.9266666666666665
+        },
+        {
+          "target": 3.1514890401041002,
+          "mean_validation_residual": 0.1435489058053709,
+          "max_validation_residual": 0.8072445184930941,
+          "coverage_within_tol": 0.8666666666666667,
+          "mean_selected_delta": 0.8433333333333334
+        },
+        {
+          "target": 3.780991588368108,
+          "mean_validation_residual": 0.12545162332775195,
+          "max_validation_residual": 0.28109858790125264,
+          "coverage_within_tol": 0.9333333333333333,
+          "mean_selected_delta": 0.7733333333333333
+        },
+        {
+          "target": 4.894726866065968,
+          "mean_validation_residual": 0.07753747846391405,
+          "max_validation_residual": 0.24975535925728298,
+          "coverage_within_tol": 1.0,
+          "mean_selected_delta": 0.6266666666666666
+        },
+        {
+          "target": 5.814769051990286,
+          "mean_validation_residual": 0.07822439761152158,
+          "max_validation_residual": 0.20059180658792464,
+          "coverage_within_tol": 1.0,
+          "mean_selected_delta": 0.5033333333333334
+        }
+      ],
+      "Attention": [
+        {
+          "target": 2.4735632188967074,
+          "mean_validation_residual": 0.07518149585806314,
+          "max_validation_residual": 0.1614278192594476,
+          "coverage_within_tol": 1.0,
+          "mean_selected_delta": 0.8666666666666667
+        },
+        {
+          "target": 3.1514890401041002,
+          "mean_validation_residual": 0.11977700389208848,
+          "max_validation_residual": 0.19953192089622673,
+          "coverage_within_tol": 1.0,
+          "mean_selected_delta": 0.7966666666666669
+        },
+        {
+          "target": 3.780991588368108,
+          "mean_validation_residual": 0.13196331765273925,
+          "max_validation_residual": 0.2715807567784174,
+          "coverage_within_tol": 0.9333333333333333,
+          "mean_selected_delta": 0.7100000000000001
+        },
+        {
+          "target": 4.894726866065968,
+          "mean_validation_residual": 0.12181653347024242,
+          "max_validation_residual": 0.2822258974455858,
+          "coverage_within_tol": 0.8,
+          "mean_selected_delta": 0.6133333333333333
+        },
+        {
+          "target": 5.814769051990286,
+          "mean_validation_residual": 0.16789150299992006,
+          "max_validation_residual": 0.31117143966439365,
+          "coverage_within_tol": 0.6666666666666666,
+          "mean_selected_delta": 0.5299999999999999
+        }
+      ],
+      "Markov": [
+        {
+          "target": 2.4735632188967074,
+          "mean_validation_residual": 0.07007479347708019,
+          "max_validation_residual": 0.15856036171693066,
+          "coverage_within_tol": 1.0,
+          "mean_selected_delta": 0.9399999999999998
+        },
+        {
+          "target": 3.1514890401041002,
+          "mean_validation_residual": 0.03918072133653524,
+          "max_validation_residual": 0.10886650955443011,
+          "coverage_within_tol": 1.0,
+          "mean_selected_delta": 0.7866666666666667
+        },
+        {
+          "target": 3.780991588368108,
+          "mean_validation_residual": 0.06183616792324177,
+          "max_validation_residual": 0.10660426028105974,
+          "coverage_within_tol": 1.0,
+          "mean_selected_delta": 0.5966666666666666
+        },
+        {
+          "target": 4.894726866065968,
+          "mean_validation_residual": 0.0517267801689251,
+          "max_validation_residual": 0.1292574239150941,
+          "coverage_within_tol": 1.0,
+          "mean_selected_delta": 0.2833333333333333
+        },
+        {
+          "target": 5.814769051990286,
+          "mean_validation_residual": 0.06088599074225011,
+          "max_validation_residual": 0.16624621180831323,
+          "coverage_within_tol": 1.0,
+          "mean_selected_delta": 0.09666666666666669
+        }
+      ],
+      "MLP": [
+        {
+          "target": 2.4735632188967074,
+          "mean_validation_residual": 0.1237236006512893,
+          "max_validation_residual": 0.37573465246180193,
+          "coverage_within_tol": 0.8666666666666667,
+          "mean_selected_delta": 0.9233333333333333
+        },
+        {
+          "target": 3.1514890401041002,
+          "mean_validation_residual": 0.13251309473853512,
+          "max_validation_residual": 0.30219116874559093,
+          "coverage_within_tol": 0.8,
+          "mean_selected_delta": 0.8766666666666667
+        },
+        {
+          "target": 3.780991588368108,
+          "mean_validation_residual": 0.15045502883873063,
+          "max_validation_residual": 0.32841626713090477,
+          "coverage_within_tol": 0.8666666666666667,
+          "mean_selected_delta": 0.81
+        },
+        {
+          "target": 4.894726866065968,
+          "mean_validation_residual": 0.12447154013262854,
+          "max_validation_residual": 0.27947612084869533,
+          "coverage_within_tol": 0.8,
+          "mean_selected_delta": 0.7100000000000001
+        },
+        {
+          "target": 5.814769051990286,
+          "mean_validation_residual": 0.17449497916122958,
+          "max_validation_residual": 0.3442074782319047,
+          "coverage_within_tol": 0.7333333333333333,
+          "mean_selected_delta": 0.6300000000000001
+        }
+      ],
+      "T1_all": [
+        {
+          "target": 2.4735632188967074,
+          "mean_validation_residual": 0.07203661919062405,
+          "max_validation_residual": 0.1416100353864027,
+          "coverage_within_tol": 1.0,
+          "mean_selected_delta": 0.8699999999999999
+        },
+        {
+          "target": 3.1514890401041002,
+          "mean_validation_residual": 0.0753199762505043,
+          "max_validation_residual": 0.1962086398104903,
+          "coverage_within_tol": 1.0,
+          "mean_selected_delta": 0.7399999999999999
+        },
+        {
+          "target": 3.780991588368108,
+          "mean_validation_residual": 0.08247636068523959,
+          "max_validation_residual": 0.18848367153670997,
+          "coverage_within_tol": 1.0,
+          "mean_selected_delta": 0.6433333333333333
+        },
+        {
+          "target": 4.894726866065968,
+          "mean_validation_residual": 0.09289535342511908,
+          "max_validation_residual": 0.20945481585421444,
+          "coverage_within_tol": 1.0,
+          "mean_selected_delta": 0.49
+        },
+        {
+          "target": 5.814769051990286,
+          "mean_validation_residual": 0.1429259852949403,
+          "max_validation_residual": 0.2970710804197765,
+          "coverage_within_tol": 0.9333333333333333,
+          "mean_selected_delta": 0.38666666666666666
+        }
+      ],
+      "T1_EEG": [
+        {
+          "target": 2.4735632188967074,
+          "mean_validation_residual": 0.06356679121030444,
+          "max_validation_residual": 0.15262190416305144,
+          "coverage_within_tol": 1.0,
+          "mean_selected_delta": 0.8533333333333334
+        },
+        {
+          "target": 3.1514890401041002,
+          "mean_validation_residual": 0.06586213101281328,
+          "max_validation_residual": 0.15493178344087388,
+          "coverage_within_tol": 1.0,
+          "mean_selected_delta": 0.7499999999999999
+        },
+        {
+          "target": 3.780991588368108,
+          "mean_validation_residual": 0.11994137616977397,
+          "max_validation_residual": 0.21654378301171917,
+          "coverage_within_tol": 1.0,
+          "mean_selected_delta": 0.66
+        },
+        {
+          "target": 4.894726866065968,
+          "mean_validation_residual": 0.1114783907476939,
+          "max_validation_residual": 0.2419375183292365,
+          "coverage_within_tol": 1.0,
+          "mean_selected_delta": 0.5266666666666666
+        },
+        {
+          "target": 5.814769051990286,
+          "mean_validation_residual": 0.14717268888248458,
+          "max_validation_residual": 0.2183292086822588,
+          "coverage_within_tol": 1.0,
+          "mean_selected_delta": 0.43000000000000005
+        }
+      ]
+    }
+  },
+  "elapsed_s": 34.539265871047974
+}

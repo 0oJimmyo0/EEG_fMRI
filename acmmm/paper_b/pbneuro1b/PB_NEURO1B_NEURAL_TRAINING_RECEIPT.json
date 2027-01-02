@@ -1,0 +1,44 @@
+{
+  "schema": "pbneuro1b-neural-training-public-receipt-v1",
+  "config": {
+    "optimizer": "AdamW",
+    "lr": 0.001,
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "eps": 1e-08,
+    "weight_decay": 0.0001,
+    "batch_size": 256,
+    "max_epochs": 20,
+    "loss": "cross_entropy",
+    "grad_clip": null,
+    "amp_tf32": false
+  },
+  "n_runs_expected": 60,
+  "n_runs_found": 60,
+  "param_counts_declared": {
+    "GRU": 143925,
+    "TCN": 138165,
+    "Attention": 130965,
+    "MLP": 132613
+  },
+  "selected_epoch_mean_by_arm": {
+    "GRU": 7.0,
+    "TCN": 7.333333333333333,
+    "Attention": 10.333333333333334,
+    "MLP": 11.2
+  },
+  "best_val_f1_mean_by_arm": {
+    "GRU": 0.7519810806697275,
+    "TCN": 0.7500845735801265,
+    "Attention": 0.7224886940978565,
+    "MLP": 0.7307870596105931
+  },
+  "model_inputs": {
+    "GRU/TCN/Attention": "sequence 33 x 516: lag32..0 masked standardized embeddings + 4 modality availability bits",
+    "MLP": "current standardized 512 only"
+  },
+  "max_previous_epochs": 32,
+  "causal": true
+}

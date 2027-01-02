@@ -1,3 +1,15 @@
+# PROGRESS_TRACKER.md — ACM MM Paper B PB-NEURO-1B (COMPLETE_VERIFIED; STOP after PB-NEURO-1B)
+**Stage:** PB-NEURO-1B Temporal Evidence Characterization & Strong Causal Baselines (full HMC 90/20/20; 40 new linear probes Task1/2; 60 neural/MLP + 15 Markov; 15 principal operating arms; 3 ckpts x 5 paired seeds).
+**Status:** **COMPLETE_VERIFIED** (independent verifier v2 `15606873` `all_passed=true` 9/9 checks, 6/6 mutations rejected; primary mechanism F1 `+0.0013 [-0.0028,+0.0055]`; primary baseline M−GRU `-0.0006 [-0.0073,+0.0072]`).
+| Task | Required work | Status | Evidence |
+|---|---|---|---|
+| 1. Attribution | fixed-mask 10 arms, add-one/LOO, stable/transition/stage, Holm-8 | COMPLETE | primary mech F1/NLL CI includes0; add EEG/EOG/EMG & leave-out noECG significant |
+| 2. Temporal range | K=1..32 joint/individual + common support + saturation | COMPLETE | joint for K32−K0 `+0.0139`, K32−K16 null; support 14,646 epochs |
+| 3. Causal baselines | GRU/TCN/Attention/Markov/MLP + reuse 1A, params/cost | COMPLETE | val-selected GRU; M−GRU null; dev F1 GRU .7533, TCN .7552, M .7527 |
+| 4. Operating curves | corrected valid overlap targets, dev FCR/residual/coverage, decomposition | COMPLETE | 5 targets, 75 arm-target points exact; systematic residual positive |
+| 5. Verify/resources/closeout | independent predictions/metrics/operating/mutations + receipts | COMPLETE | 0.0 metric/selection errors; `1.1417` GPU-h incl failures; `0.510 GiB` priv |
+
+---
 # PROGRESS_TRACKER.md — ACM MM Paper B PB-NEURO-0 + PB-NEURO-1A (COMPLETE_VERIFIED; STOP after PB-NEURO-1A)
 **Stage:** PB-NEURO-0 HMC recovery inventory + PB-NEURO-1A full nonsealed HMC temporal retention experiment (90/20/20; 117,227 epochs; 3 historical checkpoints x 5 paired probe seeds; 8 arms legacy/E/C/P/H/F/S/M).
 **Status:** **COMPLETE_VERIFIED** (`PB-NEURO-0` 21/21 PASSED; extraction parity `0.0`/`5.96e-7`; independent verifier v3 `all_passed=true` 10/10, 4/4 mutations rejected; primary M−S `+0.00427 [-0.000606,+0.009277]` CI includes zero).

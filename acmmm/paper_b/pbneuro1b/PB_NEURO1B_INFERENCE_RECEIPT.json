@@ -1,0 +1,120 @@
+{
+  "schema": "pbneuro1b-inference-receipt-v1",
+  "generated_utc": "2027-01-02T00:26:57Z",
+  "dev_epochs": 18287,
+  "device_name": "NVIDIA RTX A6000",
+  "scope": "forward inference on frozen standardized branch embeddings; excludes encoder/embedding extraction; linear feature tensor preassembled; sequence model input pre-gathered for timing",
+  "sequence_feature_build_seconds": 0.025525114964693785,
+  "results": {
+    "linear_1552_T1_T2": {
+      "param_count": 7765,
+      "latency_seconds": 0.00020267092622816563,
+      "microseconds_per_epoch": 0.011082787019640489,
+      "batch_size": 2048,
+      "device": "cuda",
+      "note": "representative T1_all and all T2/T1 1552-d linear readouts"
+    },
+    "E": {
+      "param_count": 645,
+      "latency_seconds": 4.450604319572449e-05,
+      "microseconds_per_epoch": 0.002433753114000355,
+      "batch_size": 2048,
+      "device": "cuda"
+    },
+    "C": {
+      "param_count": 2565,
+      "latency_seconds": 8.314289152622223e-05,
+      "microseconds_per_epoch": 0.004546557200537115,
+      "batch_size": 2048,
+      "device": "cuda"
+    },
+    "H": {
+      "param_count": 3925,
+      "latency_seconds": 0.00011334894225001335,
+      "microseconds_per_epoch": 0.006198334458905963,
+      "batch_size": 2048,
+      "device": "cuda"
+    },
+    "F": {
+      "param_count": 7765,
+      "latency_seconds": 0.00019723409786820412,
+      "microseconds_per_epoch": 0.010785481373008374,
+      "batch_size": 2048,
+      "device": "cuda"
+    },
+    "S": {
+      "param_count": 107677,
+      "latency_seconds": 0.001561175798997283,
+      "microseconds_per_epoch": 0.08537079887336813,
+      "batch_size": 2048,
+      "device": "cuda"
+    },
+    "M": {
+      "param_count": 107677,
+      "latency_seconds": 0.0015617369208484888,
+      "microseconds_per_epoch": 0.08540148306712358,
+      "batch_size": 2048,
+      "device": "cuda"
+    },
+    "P": {
+      "param_count": 2565,
+      "latency_seconds": 0.038419072749093175,
+      "microseconds_per_epoch": 2.100895321763722,
+      "latency_forward_c": 8.321786299347878e-05,
+      "latency_ema_cpu": 0.038335854886099696,
+      "batch_size": 2048,
+      "device": "cuda_forward+CPU_ema"
+    },
+    "legacy": {
+      "param_count": 0,
+      "latency_seconds": 0.0,
+      "microseconds_per_epoch": 0.0,
+      "device": "frozen logits",
+      "note": "no temporal readout; frozen fused logits"
+    },
+    "GRU": {
+      "param_count": 143925,
+      "latency_seconds": 0.015895692165941,
+      "microseconds_per_epoch": 0.8692345472707935,
+      "batch_size": 512,
+      "device": "cuda",
+      "sequence_feature_build_seconds": 0.025525114964693785
+    },
+    "TCN": {
+      "param_count": 138165,
+      "latency_seconds": 0.043254482094198465,
+      "microseconds_per_epoch": 2.3653131784436194,
+      "batch_size": 512,
+      "device": "cuda",
+      "sequence_feature_build_seconds": 0.025525114964693785
+    },
+    "Attention": {
+      "param_count": 130965,
+      "latency_seconds": 0.01745823980309069,
+      "microseconds_per_epoch": 0.9546803632684799,
+      "batch_size": 512,
+      "device": "cuda",
+      "sequence_feature_build_seconds": 0.025525114964693785
+    },
+    "MLP": {
+      "param_count": 132613,
+      "latency_seconds": 0.0006389410700649023,
+      "microseconds_per_epoch": 0.03493963307622367,
+      "batch_size": 2048,
+      "device": "cuda"
+    },
+    "Markov": {
+      "param_count": 2595,
+      "param_breakdown": {
+        "emission_C": 2565,
+        "transition": 25,
+        "prior": 5
+      },
+      "latency_seconds": 0.17189074587076902,
+      "latency_filter_cpu": 0.17180752800777555,
+      "latency_emission_C": 8.321786299347878e-05,
+      "microseconds_per_epoch": 9.399614254430416,
+      "device": "cuda_emission+CPU_filter"
+    }
+  }
+}
