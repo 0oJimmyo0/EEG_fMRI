@@ -1,0 +1,78 @@
+{
+  "schema_version": "paper_a_a8_1a_frozen_protocol_v1",
+  "stage": "A8-1A",
+  "title": "Modern VLM Integration and Baseline Pipeline",
+  "date": "2027-01-02",
+  "branch": "codex/acmmm-audit",
+  "starting_head": "76ecbd6b73dd6a7cb271977855059c7a014af238",
+  "seeds": [42, 1027, 3407, 67, 666],
+  "local_vlm_inventory_result": {
+    "eligible_local_vlm_found": false,
+    "checked_locations": [
+      "$ACMMM_DATA/hf_cache/hub",
+      "~/.cache/huggingface/hub",
+      "$ACMMM_DATA (maxdepth 4)",
+      "/panfs/accrepfs.vampire/data/neurogroup/mingyangjiang/data"
+    ],
+    "only_local_safetensors_encoder": "$ACMMM_DATA/paper_a-a3_11b0/encoders/wav2vec2-base-960h (audio-only, not a VLM)",
+    "only_local_vl_backbone": "Frozen CLIP ViT-B/16 ($ACMMM_DATA/paper_a-a4_1b/refs/CLIP + cached embeddings in paper_a-a5_1c1/)",
+    "action_per_protocol": "Complete reusable VLM adapter, synthetic schema tests, exact acquisition requirements, resource estimates, and A7-2 technical limitation resolutions. Zero synthetic results substituted for real-model evaluation."
+  },
+  "target_vlm_priority": [
+    {
+      "rank": 1,
+      "model_id": "Qwen/Qwen2.5-VL-3B-Instruct",
+      "family": "qwen2_5_vl",
+      "approx_weight_gib_bf16": 7.5,
+      "min_vram_infer_gib": 10.0,
+      "min_vram_lora_gib": 18.0,
+      "license": "Apache-2.0"
+    },
+    {
+      "rank": 2,
+      "model_id": "OpenGVLab/InternVL2_5-2B",
+      "family": "internvl2_5",
+      "approx_weight_gib_bf16": 4.4,
+      "min_vram_infer_gib": 8.0,
+      "min_vram_lora_gib": 14.0,
+      "license": "MIT"
+    },
+    {
+      "rank": 3,
+      "model_id": "llava-hf/llava-1.5-7b-hf",
+      "family": "llava_1_5",
+      "approx_weight_gib_bf16": 14.1,
+      "min_vram_infer_gib": 16.0,
+      "min_vram_lora_gib": 28.0,
+      "license": "Llama-2 community / Apache-2.0 adapter"
+    }
+  ],
+  "adapter_spec": {
+    "module": "acmmm/paper_a/a8_1a_vlm_adapter.py",
+    "answer_categories": ["valid_yes", "valid_no", "invalid_other", "abstain"],
+    "invalid_handling": "Preserve invalid_other and abstain as distinct outcomes; never collapse to yes or no.",
+    "yes_no_scoring": "Tokenizer-aware multi-token sequence log-likelihood P(yes | prompt, img) vs P(no | prompt, img) normalized over exact token IDs.",
+    "pair_metrics": ["orig_full", "orig_yn", "swap_full", "swap_yn"],
+    "export_schema": "a7_predictions_import_v1",
+    "family_b_rule": "Model-specific: regenerate Family B partitions (B60+4, B62+2, INFEASIBLE) strictly from target VLM's own u0 orig_full failures. Never reuse CLIP failures."
+  },
+  "a7_2_reconciliation": {
+    "preserve_historical_classifications": true,
+    "granularity": ["METADATA_SUPPORTED", "UNCERTAIN", "ABSENT_GROUNDING_EVIDENCE", "PARSER_DISAGREEMENT", "EXPLICIT_CONTRADICTION"],
+    "focus_predicate": "of|s (all 81 unique pairs)",
+    "utility_reconciliation": "Report both hierarchical (primary) and pooled (prevalence-weighted) replay-adjusted utility across all 3 families x u80/u160 x INIT_FAIL/INIT_MAST/ALL x orig/swap."
+  },
+  "constraints": {
+    "max_gpus": 1,
+    "gpu_type": "nvidia_rtx_a6000",
+    "max_gpu_hours": 3.0,
+    "max_cpu_core_hours": 30.0,
+    "max_new_private_storage_gib": 30.0,
+    "no_corrective_training": true,
+    "no_unapproved_downloads": true,
+    "no_remote_code": true,
+    "no_env_changes": true,
+    "no_sealed_dev_val_test_access": true,
+    "stop_after": "A8-1A"
+  }
+}
