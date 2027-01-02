@@ -1,3 +1,15 @@
+# PROGRESS_TRACKER.md — ACM MM Paper B PB-NEURO-2B (COMPLETE_VERIFIED; STOP after PB-NEURO-2B)
+**Stage:** PB-NEURO-2B Multimodal Evidence-Conditioned Temporal Correction (full HMC 90/20/20; symmetric 3-fold head-level cross-fitting; matched 8,674-param correction gate; GRU primary + TCN replication; 3 ckpts × 5 paired seeds).
+**Status:** **COMPLETE_VERIFIED** (independent verifier `15607671` `all_passed=true` 9/9 checks, 6/6 mutations rejected; primary `MU−H` GRU `+0.0050 [+0.0002,+0.0095]`, TCN `+0.0108 [+0.0052,+0.0158]`; multimodal `MU−U` GRU `+0.0022` Holm `0.1176`, TCN `+0.0032` Holm `0.0384`).
+| Task | Required work | Status | Evidence |
+|---|---|---|---|
+| 1. Recoverable errors | Legacy/MLP × GRU/TCN, oracle switch, stage/stability/trans | COMPLETE | Oracle headroom `+0.0473` (MLP×GRU), `+0.0509` (MLP×TCN) |
+| 2. Cross-fitted experts | Symmetric 3-fold (30/30/30), fold-local std, fixed schedules | COMPLETE | 15 bundles, `max_std_diff=0.0`, `max_exp_diff=4.05e-6` |
+| 3–4. Correction arms | Matched 8,674p gate, 10 arms × GRU/TCN, val-only grid | COMPLETE | `MG` 0.7569 / `MU` 0.7577 (GRU); `MG` 0.7580 / `MU` 0.7575 (TCN) |
+| 5. Eval & operating | Bootstrap, Holm-4, error corr, 1B operating curves | COMPLETE | `MU−AVG` +0.0020 (GRU) / +0.0040 (TCN); residual mismatch disclosed |
+| 6. Verify/resources/closeout | Zero-import verify, 6/6 muts, receipts, report, push | COMPLETE | `0.0` metric/boot/op err; `2.1506/20` GPU-h; `0.568/25 GiB` priv |
+
+---
 # PROGRESS_TRACKER.md — ACM MM Paper B PB-NEURO-1B (COMPLETE_VERIFIED; STOP after PB-NEURO-1B)
 **Stage:** PB-NEURO-1B Temporal Evidence Characterization & Strong Causal Baselines (full HMC 90/20/20; 40 new linear probes Task1/2; 60 neural/MLP + 15 Markov; 15 principal operating arms; 3 ckpts x 5 paired seeds).
 **Status:** **COMPLETE_VERIFIED** (independent verifier v2 `15606873` `all_passed=true` 9/9 checks, 6/6 mutations rejected; primary mechanism F1 `+0.0013 [-0.0028,+0.0055]`; primary baseline M−GRU `-0.0006 [-0.0073,+0.0072]`).

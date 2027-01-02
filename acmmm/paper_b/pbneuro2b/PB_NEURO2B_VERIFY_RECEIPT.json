@@ -1,0 +1,99 @@
+{
+  "schema": "pbneuro2b-verify-receipt-v1",
+  "generated_utc": "2027-01-02T03:10:26Z",
+  "all_passed": true,
+  "checks_passed": 9,
+  "checks_total": 9,
+  "elapsed_s": 133.82856941223145,
+  "checks": [
+    {
+      "check": "protocol_and_code_hashes",
+      "passed": true,
+      "detail": {
+        "protocol_sha256": "64971f6b93a9ad9ba1968fe3ad9b6031706887bb9b61a5fd67337f01d3611013",
+        "bad_hashes": []
+      }
+    },
+    {
+      "check": "symmetric_3fold_isolation",
+      "passed": true,
+      "detail": {
+        "sizes": [
+          30,
+          30,
+          30
+        ],
+        "zero_leak": true
+      }
+    },
+    {
+      "check": "oof_provenance_std_and_expert_replay",
+      "passed": true,
+      "detail": {
+        "max_std_diff": 0.0,
+        "max_expert_prob_diff": 4.0531158447265625e-06,
+        "bundles_checked": 15
+      }
+    },
+    {
+      "check": "gate_capacity_mixture_and_causality",
+      "passed": true,
+      "detail": {
+        "param_counts": [
+          8674
+        ],
+        "max_mix_diff": 0.0,
+        "max_gate_diff": 1.7881393432617188e-07,
+        "max_prefix_feat": 0.0,
+        "max_prefix_alpha": 0.0
+      }
+    },
+    {
+      "check": "utility_target_exact",
+      "passed": true,
+      "detail": {
+        "mean_u": -0.001759647042490542,
+        "frac_pos": 0.057795732236238816,
+        "frac_neg": 0.0595553793154725
+      }
+    },
+    {
+      "check": "validation_selection_replay",
+      "passed": true,
+      "detail": {
+        "families": [
+          "GRU",
+          "TCN"
+        ]
+      }
+    },
+    {
+      "check": "metrics_bootstrap_holm_and_operating_replay",
+      "passed": true,
+      "detail": {
+        "max_metric_err": 0.0,
+        "max_boot_err": 0.0,
+        "max_op_err": 0.0
+      }
+    },
+    {
+      "check": "genuine_mutation_tests",
+      "passed": true,
+      "detail": {
+        "fold_overlap": true,
+        "tampered_std": true,
+        "tampered_utility": true,
+        "tampered_mixture": true,
+        "tampered_protocol_hash": true,
+        "future_leak_detected": true
+      }
+    },
+    {
+      "check": "public_artifact_hygiene",
+      "passed": true,
+      "detail": {
+        "subject_id_leaks": []
+      }
+    }
+  ]
+}

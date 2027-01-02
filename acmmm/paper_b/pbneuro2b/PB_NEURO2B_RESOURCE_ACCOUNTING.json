@@ -1,0 +1,37 @@
+{
+  "schema": "pbneuro2b-resource-accounting-v1",
+  "partition": "batch_gpu",
+  "account": "neurogroup_acc",
+  "max_concurrent_gpus": 2,
+  "gpu_type": "nvidia_rtx_a6000",
+  "jobs": [
+    {"job_id": "15607030_0", "name": "pbneuro2b_cf", "state": "COMPLETED", "exit_code": "0:0", "elapsed_s": 2136, "cpus": 4, "max_rss_kb": 2691996},
+    {"job_id": "15607030_1", "name": "pbneuro2b_cf", "state": "COMPLETED", "exit_code": "0:0", "elapsed_s": 1862, "cpus": 4, "max_rss_kb": 2705552},
+    {"job_id": "15607031", "name": "pbneuro2b_rec", "state": "COMPLETED", "exit_code": "0:0", "elapsed_s": 19, "cpus": 4, "max_rss_kb": 323900},
+    {"job_id": "15607032", "name": "pbneuro2b_tr", "state": "FAILED", "exit_code": "1:0", "elapsed_s": 3584, "cpus": 4, "max_rss_kb": 2666412, "note": "Completed all training, evaluation, JSON, COMPARISON/MECHANISM CSVs, and private artifacts; exited in DictWriter on ERROR_CORRECTION_TABLE.csv"},
+    {"job_id": "15607033", "name": "pbneuro2b_ver", "state": "CANCELLED", "exit_code": "0:0", "elapsed_s": 0, "cpus": 0, "max_rss_kb": 0, "note": "DependencyNeverSatisfied after 15607032"},
+    {"job_id": "15607671", "name": "pbneuro2b_ver", "state": "COMPLETED", "exit_code": "0:0", "elapsed_s": 141, "cpus": 4, "max_rss_kb": 1797404}
+  ],
+  "totals": {
+    "gpu_seconds": 7742,
+    "gpu_hours": 2.1506,
+    "gpu_hours_cap": 20.0,
+    "slurm_cpu_core_hours": 8.6022,
+    "max_cpus_per_job": 4,
+    "cpus_cap": 16,
+    "peak_rss_gib": 2.5802,
+    "ram_gib_cap": 64.0,
+    "private_new_bytes": 609901592,
+    "private_new_gib": 0.568,
+    "private_files": 826,
+    "storage_gib_cap": 25.0
+  },
+  "policy_checks": {
+    "encoder_retraining": false,
+    "new_data_acquisition": false,
+    "package_installations": false,
+    "sealed_access": false,
+    "historical_outputs_preserved": true,
+    "public_safe_aggregates_only": true
+  }
+}

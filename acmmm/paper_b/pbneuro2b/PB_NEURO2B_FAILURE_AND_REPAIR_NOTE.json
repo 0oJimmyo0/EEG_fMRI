@@ -1,0 +1,18 @@
+{
+  "schema": "pbneuro2b-failure-and-repair-note-v1",
+  "failed_job_id": "15607032",
+  "failed_job_name": "pbneuro2b_tr",
+  "exit_code": "1:0",
+  "elapsed": "00:59:44",
+  "root_cause": "csv.DictWriter fieldnames in write_csv() inferred columns from corr_rows[0] (scope='overall'), omitting transition-only persistence keys present in scope='transition' rows.",
+  "completed_before_failure": [
+    "All GRU and TCN grid searches (38 configs x 15 runs = 570 gate trainings)",
+    "All validation-only loss-weight and epoch selections",
+    "All private gate.pt, predictions.npz, meta.json, selection_operating.npz artifacts",
+    "PB_NEURO2B_RESULTS.json (full GRU + TCN results, contrasts, Holm-4, error corrections, operating curves)",
+    "PB_NEURO2B_COMPARISON_TABLE.csv",
+    "PB_NEURO2B_MECHANISM_TABLE.csv"
+  ],
+  "repair": "Added standalone pbneuro2b_export_tables.py that reads PB_NEURO2B_RESULTS.json only (zero recomputation) and writes PB_NEURO2B_ERROR_CORRECTION_TABLE.csv (with union of fieldnames) and PB_NEURO2B_OPERATING_TABLE.csv. Frozen production scripts and protocol SHA-256 hashes were NOT modified.",
+  "downstream_resubmission": "Cancelled DependencyNeverSatisfied verifier job 15607033 and submitted fresh pbneuro2b_ver job."
+}
