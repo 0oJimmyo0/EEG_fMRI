@@ -1,0 +1,32 @@
+{
+  "schema_version": "paper_a_a5_2c_r_frozen_protocol_v1",
+  "stage": "A5-2C-R",
+  "date": "2027-01-01",
+  "branch": "codex/acmmm-audit",
+  "starting_head": "7383eaa3385e55cf364d49ce5eec6f5bdbcd3d58",
+  "seeds": [42, 1027, 3407, 67, 666],
+  "draws": ["TB_R4_d0", "TB_R4_d1", "TB_R4_d2"],
+  "updates": [80, 160],
+  "cpu_only": true,
+  "exploratory": true,
+  "reused_artifacts": {
+    "a5_1c2_u0": "paper_a-a5_1c2/checkpoints/CONTROLLED__MUL__s{seed}__e10.pt",
+    "a5_2a_replay128": "paper_a-a5_2a/checkpoints/REPLAY128__s{seed}__u{80,160}.pt",
+    "a5_2b_k4_ckpts": "paper_a-a5_2b/checkpoints/{draw}__s{seed}__K4_N64_{arm}__u{80,160}.pt",
+    "a5_2b_manifests": "paper_a-a5_2b/a5_2b_manifests_and_schedules_private.json",
+    "a5_2c_receipt": "acmmm/paper_a/receipts/A5_2C_AUDIT_RECEIPT.json"
+  },
+  "analyses": {
+    "1_reproduce_a5_2c": "Exact reproduction of A5-2C K4_N64 [1 direct, 1 same_comp_unsel, 2 comp_absent] within-target results (tol 1e-6).",
+    "2_swap_semantic_validity": "Metadata audit of all 3 x 256 = 768 draw-pair records: verify normalized wording inequality, presence of negation/quantifier cues, and canonical-program compatibility.",
+    "3_cohorts_wording_scoring": "Evaluate direct/local/distant/replay at u80/u160 under orig/swap wording and full/yn scoring across INIT_FAIL, INIT_MAST, JOINT_FAIL, JOINT_MAST, and ALL_256.",
+    "4_contrasts_and_vqi": "Paired contrasts: direct-local, local-distant, local-replay, distant-replay, wording DiD ((local_orig-distant_orig)-(local_swap-distant_swap)), plus V/Q/I decomposition and competitor counts.",
+    "5_transitions": "Repairs, regressions, retention, persistent failures, and net gain vs u0 and vs replay (raw counts, denominators, conditional rates, prevalence-weighted ALL_256 net effect).",
+    "6_heterogeneity_and_uncertainty": "Per-predicate, leave-one-predicate-out (LOPO), rotation groups (G01/G23), draws, 5 seeds, and 2,000-resample composition-clustered bootstrap over the 32 unique compositions.",
+    "7_explicit_regressions": "Explicit np.bool_ aggregation regression test (float(a)+float(b)), R==V+Q, cohort matching, swap indexing, and transition sum identity."
+  },
+  "budgets": {
+    "max_cpu_core_h": 30.0,
+    "max_additional_private_gib": 5.0
+  }
+}
