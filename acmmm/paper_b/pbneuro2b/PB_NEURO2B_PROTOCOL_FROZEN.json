@@ -1,0 +1,243 @@
+{
+  "schema": "pbneuro2b-protocol-frozen-v1",
+  "status": "FROZEN_BEFORE_TRAINING_SELECTION_SCORING",
+  "frozen_utc": "2027-01-02T01:24:51Z",
+  "cohort": "full nonsealed HMC 90/20/20 (117,227 epochs); 21 sealed untouched",
+  "checkpoint_seeds": [
+    2027,
+    2028,
+    2029
+  ],
+  "probe_seeds": [
+    42,
+    1027,
+    3407,
+    67,
+    666
+  ],
+  "num_folds": 3,
+  "fold_split_seed": 20270202,
+  "expert_families": [
+    "GRU",
+    "TCN"
+  ],
+  "current_expert": "MLP",
+  "modality_heads": [
+    "EEG",
+    "EOG",
+    "EMG",
+    "ECG"
+  ],
+  "expert_neural_cfg": {
+    "optimizer": "AdamW",
+    "lr": 0.001,
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "eps": 1e-08,
+    "weight_decay": 0.0001,
+    "batch_size": 256,
+    "epochs": 20,
+    "loss": "cross_entropy",
+    "amp_tf32": false
+  },
+  "expert_linear_cfg": {
+    "optimizer": "AdamW",
+    "lr": 0.001,
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "eps": 1e-08,
+    "weight_decay": 0.0001,
+    "batch_size": 512,
+    "epochs": 30,
+    "loss": "cross_entropy",
+    "amp_tf32": false
+  },
+  "head_level_crossfit_only_disclosure": "Frozen upstream CMJ-0B encoders saw the 90 source_train participants during historical training; validation informed historical checkpoint selection. Cross-fitting is head-level only.",
+  "feature_dims": {
+    "fused": 36,
+    "multimodal_extra": 65,
+    "total_padded": 101
+  },
+  "gate_param_count": 8674,
+  "correction_arms": [
+    "H",
+    "C",
+    "AVG",
+    "CONF",
+    "BND",
+    "G",
+    "U",
+    "MG",
+    "MU",
+    "MU+B"
+  ],
+  "corr_train_cfg": {
+    "optimizer": "AdamW",
+    "lr": 0.001,
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "eps": 1e-08,
+    "weight_decay": 0.0001,
+    "batch_size": 512,
+    "max_epochs": 20,
+    "amp_tf32": false,
+    "prob_clip": 1e-07
+  },
+  "loss_grid": {
+    "G": [
+      [
+        0.0,
+        0.0
+      ]
+    ],
+    "MG": [
+      [
+        0.0,
+        0.0
+      ]
+    ],
+    "U": [
+      [
+        0.1,
+        0.0
+      ],
+      [
+        0.25,
+        0.0
+      ],
+      [
+        0.5,
+        0.0
+      ],
+      [
+        1.0,
+        0.0
+      ]
+    ],
+    "MU": [
+      [
+        0.1,
+        0.0
+      ],
+      [
+        0.25,
+        0.0
+      ],
+      [
+        0.5,
+        0.0
+      ],
+      [
+        1.0,
+        0.0
+      ]
+    ],
+    "BND": [
+      [
+        0.0,
+        0.1
+      ],
+      [
+        0.0,
+        0.25
+      ],
+      [
+        0.0,
+        0.5
+      ]
+    ],
+    "MU+B": [
+      [
+        0.25,
+        0.1
+      ],
+      [
+        0.25,
+        0.25
+      ],
+      [
+        0.5,
+        0.1
+      ],
+      [
+        0.5,
+        0.25
+      ],
+      [
+        1.0,
+        0.1
+      ],
+      [
+        1.0,
+        0.25
+      ]
+    ]
+  },
+  "primary_contrast": [
+    "MU",
+    "H"
+  ],
+  "mechanism_contrasts": [
+    [
+      "MU",
+      "U"
+    ],
+    [
+      "MU",
+      "MG"
+    ],
+    [
+      "U",
+      "G"
+    ],
+    [
+      "MU+B",
+      "MU"
+    ]
+  ],
+  "oneb_operating_targets": [
+    2.4735632188967074,
+    3.1514890401041002,
+    3.780991588368108,
+    4.894726866065968,
+    5.814769051990286
+  ],
+  "hysteresis_grid": [
+    0.0,
+    0.05,
+    0.1,
+    0.15,
+    0.2,
+    0.25,
+    0.3,
+    0.35,
+    0.4,
+    0.45,
+    0.5,
+    0.55,
+    0.6,
+    0.65,
+    0.7,
+    0.75,
+    0.8,
+    0.85,
+    0.9,
+    0.95
+  ],
+  "operating_target_tol": 0.25,
+  "bootstrap_seed": 20270101,
+  "bootstrap_reps": 10000,
+  "code_hashes": {
+    "acmmm/paper_b/pbneuro2b/pbneuro2b_common.py": "950362a3c50ae0f0f9e8d138633cff38e0b624af0806a913e9eb3a70226740c9",
+    "acmmm/paper_b/pbneuro2b/pbneuro2b_recoverable.py": "a4ba1e0d1bddefb4703c5d7acefc027dff045e7636eb1ed2bd3dfa4750a32781",
+    "acmmm/paper_b/pbneuro2b/pbneuro2b_crossfit.py": "5eeb1126946a3e4e367325c1d412e875988ad6ee1de6878779e94b0ed33fca22",
+    "acmmm/paper_b/pbneuro2b/pbneuro2b_train_eval.py": "47d682023282b72b164c94d013e71aa8feaf65480de27fe7847c35dd07255fa5",
+    "acmmm/paper_b/pbneuro2b/pbneuro2b_verify.py": "d839af804cf868e2692350ee0c379b2bd3f20c71f7a578a520bcc77a31919578"
+  }
+}
