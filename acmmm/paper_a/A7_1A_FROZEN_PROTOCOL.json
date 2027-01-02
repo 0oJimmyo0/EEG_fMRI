@@ -1,0 +1,111 @@
+{
+  "schema_version": "paper_a_a7_1a_frozen_protocol_v1",
+  "stage": "A7-1A",
+  "title": "Matched Within-Target Corrective Transfer Benchmark Construction",
+  "date": "2027-01-01",
+  "branch": "codex/acmmm-audit",
+  "starting_head": "d3cd233ca8a3a4ebba77a2b7b71104ee3f598b38",
+  "scope": {
+    "benchmark_construction_only": true,
+    "compute": "CPU-only <= 40 core-hours, GPU 0",
+    "max_new_private_storage_gib": 10.0,
+    "no_training": true,
+    "no_new_inference": true,
+    "no_feature_extraction": true,
+    "no_downloads": true,
+    "no_development_sealed_val_test_access": true,
+    "authorized_baseline_predictions_only": true,
+    "stop_after": "A7-1A"
+  },
+  "seeds": [42, 1027, 3407, 67, 666],
+  "draws": ["TB_R4_d0", "TB_R4_d1", "TB_R4_d2"],
+  "predicates": ["in|s", "of|s", "on|s", "wearing|o"],
+  "reused_inputs": {
+    "a5_1b_designs": "$ACMMM_DATA/paper_a-a5_1b/a5_1b_designs_private.json",
+    "a5_1c1_role_manifests_v2": "$ACMMM_DATA/paper_a-a5_1c1/a5_1c1_role_manifests_v2_private.json",
+    "a5_1c1_balanced_probes": "$ACMMM_DATA/paper_a-a5_1c1/a5_1c1_balanced_probes_private.json",
+    "a5_1c2_vocab": "$ACMMM_DATA/paper_a-a5_1c2/gqa_controlled_vocab_private.json",
+    "a5_1c2_u0_predictions_pattern": "$ACMMM_DATA/paper_a-a5_1c2/predictions/CONTROLLED__MUL__s{seed}__e10.npz",
+    "a5_1c2_u0_checkpoint_pattern": "$ACMMM_DATA/paper_a-a5_1c2/checkpoints/CONTROLLED__MUL__s{seed}__e10.pt",
+    "a5_2a_manifests_and_schedules": "$ACMMM_DATA/paper_a-a5_2a/a5_2a_manifests_and_schedules_private.json",
+    "a5_2a_replay128_ckpt_pattern": "$ACMMM_DATA/paper_a-a5_2a/checkpoints/REPLAY128__s{seed}__u{u}.pt",
+    "a5_2b_manifests_and_schedules": "$ACMMM_DATA/paper_a-a5_2b/a5_2b_manifests_and_schedules_private.json",
+    "a5_0b_train_questions": "$ACMMM_DATA/paper_a-a5_0b/train_only/train_balanced_questions.json"
+  },
+  "training_schedule_spec": {
+    "n_pairs_per_arm": 64,
+    "pairs_per_predicate_per_arm": 16,
+    "bg_batch": 128,
+    "corr_pairs_per_update": 8,
+    "updates": 160,
+    "complete_cycles": 20,
+    "save_updates": [0, 10, 20, 40, 80, 160],
+    "retain_weight_updates": [80, 160],
+    "optimizer": "AdamW",
+    "lr": 1e-4,
+    "wd": 1e-4,
+    "alpha": 0.10,
+    "precision": "FP32",
+    "slot_parity_rule": "Slots 0..59 (or 0..61 for B62+2) hold identical shared background core in identical order; slots 60..63 (or 62..63 for B62+2) hold substituted local/distant blocks in matched slot order; both arms share the exact same index-space batch schedule.",
+    "bg_schedule_rule": "Reuse exact A5-2A bg_sched_idx[str(seed)] (160 x 128 CONTROLLED_v2 qids)."
+  },
+  "matching_priorities_lexicographic": [
+    "1. abs(yes_fraction_diff) -- always 0.0 for balanced yes/no pairs",
+    "2. abs(mean_q_word_len_diff) -- mean word count across both questions in each pair",
+    "3. abs(mean_prog_depth_diff) -- mean len(semantic) across both questions in each pair",
+    "4. lead_interrogative_tv_diff -- 0.5 * L1 distance between leading interrogative word histograms",
+    "5. abs(caution_token_rate_diff) -- difference in fraction of pairs with lexical caution tokens",
+    "6. abs(swap_valid_diff_rate_diff) -- difference in fraction of pairs labeled VALID_DIFF_INTERROGATIVE",
+    "7. abs(mean_q_char_len_diff) -- mean normalized character length across both questions",
+    "8. tie_break -- lexicographically smallest tuple of sorted canonical pair keys"
+  ],
+  "caution_tokens": ["not", "no", "never", "none", "any", "both", "all", "some", "either", "neither", "only", "different", "same"],
+  "family_a_controlled_exposure": {
+    "id": "FAMILY_A_CONTROLLED_N64_B60P4",
+    "description": "Balanced N64 matched interventions using existing Tier-B control_K8_N256 banks (4 preds x 8 comps x 8 pairs = 256 pairs/draw).",
+    "pairing_strategy": "Exact globally optimal perfect matching (all 105 matchings of 8 compositions per predicate/draw) paired with optimal 2-way half-pairing [(H0u,H0v),(H1u,H1v)] vs [(H0u,H1v),(H1u,H0v)], minimizing the frozen lexicographic nuisance cost tuple.",
+    "half_split_rng": "np.random.default_rng(71000 + draw_idx * 1000 + pred_idx * 100 + comp_idx * 7)",
+    "shared_core_b60_rule": "For each unordered matched pair {u, v} in predicate p: exclude u and v; include 2 pairs (first 2 in deterministic perm) from each of the 6 remaining compositions in C_p \\ {u, v} (12 pairs) and 2 pairs from each of the 8 compositions in each of the 3 other predicates p' != p (48 pairs). Total = 60 pairs.",
+    "substitution_size": 4,
+    "rotations": 2,
+    "counterbalancing": "Every composition serves exactly once as focal c* and once as alternative a* per rotation; both halves H0 and H1 serve once as supervised block and once as held-out target (100% target coverage: 768/768 draw-pairs).",
+    "arm_symmetry_deduplication": "For matched pair {u, v} and matched halves (H_r(u), H_r'(v)), Local(u,r) == Distant(v,r') and Distant(u,r) == Local(v,r'), sharing identical B60, slots 0..63, and index schedule."
+  },
+  "family_b_failure_conditioned": {
+    "id": "FAMILY_B_FAILURE_CONDITIONED",
+    "description": "Failure-conditioned correction using ONLY authorized frozen u0 (CONTROLLED__MUL__s{seed}__e10.npz) orig_full failures for substituted supervision blocks, separately per seed.",
+    "pooling_prohibition": "NEVER pool B60+4 and B62+2 or silently substitute mastered pairs for failures.",
+    "b60_plus_4": {
+      "id": "FAMILY_B_N64_B60P4",
+      "eligibility": "focal |F(c*)| >= 4 AND exists alt a* in C_p \\ {c*} with |F(a*)| >= 4",
+      "selection": "Choose (a*, S_local subset F(c*), S_distant subset F(a*)) of size 4 minimizing the frozen lexicographic nuisance cost tuple.",
+      "shared_core_b60_rule": "Same as Family A: 2 pairs from each of the 6 remaining comps in p (12) + 2 pairs from each of the 8 comps in the 3 other preds (48) = 60 pairs.",
+      "target_set": "c* \\ S_local (4 pairs, disjoint from both Local and Distant)."
+    },
+    "b62_plus_2": {
+      "id": "FAMILY_B_N64_B62P2",
+      "when_constructed": "Constructed strictly for (seed, draw, c*) where B60+4 is INFEASIBLE, provided |F(c*)| >= 2 AND exists alt a* in C_p \\ {c*} with |F(a*)| >= 2.",
+      "selection": "Choose (a*, S_local subset F(c*), S_distant subset F(a*)) of size 2 minimizing the frozen lexicographic nuisance cost tuple.",
+      "shared_core_b62_rule": "Exclude c* and a*; include 2 pairs from each of the 6 remaining comps in p (12) plus 1 extra pair (3rd pair in deterministic perm) from the first 2 sorted remaining comps of p (total 14 in p) + 2 pairs from each of the 8 comps in the 3 other preds (48) = 62 pairs.",
+      "target_set": "c* \\ S_local (6 pairs, disjoint from both Local and Distant)."
+    }
+  },
+  "disjointness_rules": {
+    "no_target_overlap": true,
+    "no_target_image_overlap": true,
+    "within_arm_unique_images": true,
+    "no_probe_image_overlap": ["uc_bal", "wp_bal", "ui_bank_per_comp"],
+    "no_retention_image_overlap": true
+  },
+  "cohorts": {
+    "INIT_FAIL": "target pairs where authorized u0 CONTROLLED__MUL__s{seed}__e10.npz orig_full == 0",
+    "INIT_MAST": "target pairs where authorized u0 CONTROLLED__MUL__s{seed}__e10.npz orig_full == 1",
+    "ALL": "all target pairs in T"
+  },
+  "reference_mappings": {
+    "REPLAY128": "Existing A5-2A checkpoints REPLAY128__s{seed}__u{80,160}.pt using identical bg_sched_idx[seed] and u0 init.",
+    "direct": "Exact target-pair overlap mapping against existing A5-2B K4_N64/K8_N128/K8_N256 arms; explicitly flag partial/missing direct references without silent substitution."
+  },
+  "downstream_scoring_schema_only": true,
+  "no_new_downstream_outcomes": true
+}
